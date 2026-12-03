@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { QUESTIONS, UNITS, TOOLBOX_TREE } from './places.js';
 import {
   STAGE,
-  STATION,
+  HUB,
   SPAN,
   MAP,
   VIEW,
@@ -13,6 +13,7 @@ import {
   START,
   stationAt,
   centreOf,
+  hubAt,
   cameraAt,
   hopTop,
   lens,
@@ -208,8 +209,8 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
       style={{
         left: at.x,
         top: at.y,
-        width: STATION.w,
-        height: STATION.h,
+        width: at.w,
+        height: at.h,
         // An answer shown in parts needs the room: its headline steps down.
         '--hs': `${cell?.parts ? Math.min(headlineSize(headline), 56) : headlineSize(headline)}px`,
         '--d': `${Math.min(d, 6) * 70}ms`,
@@ -295,7 +296,7 @@ function Tracks({ q, u, depth, trail }) {
     <svg className="trv-tracks" width={MAP.w} height={MAP.h} aria-hidden="true">
       <mask id="trv-laid" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
         {edges.map((t) => {
-          const from = centreOf(...t.from);
+          const { from } = t;
           return (
             <path
               key={t.key}
@@ -308,8 +309,15 @@ function Tracks({ q, u, depth, trail }) {
       </mask>
       <g className="trv-tracks__laid" mask="url(#trv-laid)">
         {edges.map((t) => (
-          <path key={t.key} d={t.d} />
+          <path key={t.key} className={t.kind} d={t.d} />
         ))}
+        {edges
+          .filter((t) => t.why)
+          .map((t) => (
+            <text key={`${t.key}-why`} className="trv-tracks__why" x={t.mid.x} y={t.mid.y}>
+              {t.why}
+            </text>
+          ))}
       </g>
       <path className="walked" d={walked(trail)} />
       {depth >= 4 ? (
@@ -320,6 +328,32 @@ function Tracks({ q, u, depth, trail }) {
       ) : null}
     </svg>
   );
+}
+
+/**
+ * The hubs: each question as a node of its own, its answers on spokes
+ * around it. Taking a hub goes to that question in the unit you are in.
+ */
+function Hubs({ q, u, onGo }) {
+  return QUESTIONS.map((question, i) => {
+    const at = hubAt(i);
+    const here = i === q;
+    return (
+      <button
+        key={question.slug}
+        type="button"
+        className={`trv-hub${here ? ' on' : ''}`}
+        style={{ left: at.x - HUB.r, top: at.y - HUB.r, '--r': `${HUB.r}px` }}
+        data-goto={here ? undefined : `${i}:${u}`}
+        tabIndex={-1}
+        aria-label={question.question}
+        onClick={here ? undefined : () => onGo(i, u)}
+      >
+        <b>{String(i + 1).padStart(2, '0')}</b>
+        <span>{question.short}</span>
+      </button>
+    );
+  });
 }
 
 /** The whole, small: every place as a dot, your trail through them. */
@@ -671,6 +705,14 @@ export default function Travelling() {
     let sum = [0, 0];
     let last = 0;
     let spent = false;
+    // The place under the pointer counts only once the pointer has moved
+    // since the last hop: a hop slides the map under a still pointer, and
+    // the next tick should not go wherever that happened to leave it.
+    let aimed = false;
+    const onMove = () => {
+      aimed = true;
+      stage.classList.add('is-aimed');
+    };
     const onWheel = (event) => {
       if (idleRef.current) return;
       event.preventDefault();
@@ -698,7 +740,9 @@ export default function Travelling() {
       // Over a place (a station, a stop on the route, a dot in the
       // matrix, a unit), the tick goes there, whichever way it turned.
       // Elsewhere it takes one step along the axis it turned on.
-      const target = event.target.closest?.('[data-goto]');
+      const target = aimed && event.target.closest?.('[data-goto]');
+      aimed = false;
+      stage.classList.remove('is-aimed');
       if (target) {
         const [tq, tu] = target.dataset.goto.split(':').map(Number);
         go(tq, tu);
@@ -709,7 +753,11 @@ export default function Travelling() {
       else go(here.q + (sum[1] > 0 ? 1 : -1), here.u);
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
-    return () => stage.removeEventListener('wheel', onWheel);
+    stage.addEventListener('pointermove', onMove);
+    return () => {
+      stage.removeEventListener('wheel', onWheel);
+      stage.removeEventListener('pointermove', onMove);
+    };
   }, []);
 
   const panel = ph === 'leaving' || ph === 'here';
@@ -738,6 +786,7 @@ export default function Travelling() {
             >
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
                 {flow ? null : <Tracks q={q} u={u} depth={depth} trail={trail} />}
+                {flow ? null : <Hubs q={q} u={u} onGo={go} />}
                 {stations.map(([i, j]) => (
                   <Station key={`${i}:${j}`} i={i} j={j} q={q} u={u} lit={lit} depth={depth} onGo={go} />
                 ))}

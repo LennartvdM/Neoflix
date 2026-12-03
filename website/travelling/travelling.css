@@ -189,6 +189,7 @@
 }
 .trv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .trv-view.is-going .trv-tracks,
+.trv-view.is-going .trv-hub,
 .trv-view.is-going .trv-sat,
 .trv-view.is-going .trv-st { opacity: 0 !important; transition: opacity 0.3s; }
 
@@ -226,6 +227,20 @@
 .trv.arriving .trv-tracks mask path { animation: trv-lay 0.9s var(--d, 0s) cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes trv-lay { from { stroke-dashoffset: 1; } }
 .trv-tracks .walked { stroke: var(--accent); stroke-opacity: 0.5; stroke-linejoin: round; }
+/* The story's spine is the broadest line; the threads that tie a unit's
+   answers together are thinner; a cross-link carries its reason. */
+.trv-tracks__laid .spine { stroke-width: 16; stroke-dasharray: 26 26; stroke-opacity: 0.95; }
+.trv-tracks__laid .thread { stroke-width: 7; stroke-opacity: 0.5; }
+.trv-tracks__laid .link { stroke: var(--teal); stroke-opacity: 0.4; stroke-width: 8; stroke-dasharray: 6 22; }
+.trv-tracks__why { font: 500 34px var(--text); fill: var(--teal); fill-opacity: 0.75; text-anchor: middle; paint-order: stroke; stroke: rgba(233, 240, 249, 0.9); stroke-width: 10px; }
+
+/* A hub: the question itself, as a node. */
+.trv-hub { position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 0; padding: 0; background: #fff; box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.45), var(--shadow); display: grid; place-items: center; cursor: pointer; z-index: 3; transition: background-color 0.35s, box-shadow 0.25s; }
+.trv-hub b { font: 600 40px var(--display); color: var(--brand); transition: color 0.35s; }
+.trv-hub span { position: absolute; top: calc(100% + 22px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 30px var(--display); color: var(--brand); padding: 4px 14px; border-radius: 999px; background: rgba(248, 251, 255, 0.85); }
+.trv-hub.on { background: var(--night); cursor: default; }
+.trv-hub.on b { color: #fff; }
+.trv-stage.is-aimed .trv-hub[data-goto]:hover { box-shadow: 0 0 0 8px var(--accent), var(--shadow-hi); }
 .trv-tracks circle { fill: #fff; }
 .trv-tracks .spur { animation: trv-appear 0.6s ease-out both; }
 @keyframes trv-appear { from { opacity: 0; } }
@@ -261,9 +276,9 @@
    distance; on a hop the whole map is legible. */
 /* Under the pointer a station is where the next scroll tick goes: it
    comes up, ringed, and says so. */
-.trv-st[data-goto]:hover { opacity: 1; box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
+.trv-stage.is-aimed .trv-st[data-goto]:hover { opacity: 1; box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
 .trv-st[data-goto]::after { content: 'scroll to go here'; position: absolute; right: 22px; top: 20px; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 14px var(--text); letter-spacing: 0.02em; opacity: 0; transform: translateY(-4px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
-.trv-st[data-goto]:hover::after { opacity: 1; transform: none; }
+.trv-stage.is-aimed .trv-st[data-goto]:hover::after { opacity: 1; transform: none; }
 .trv-world.is-hopping .trv-st[data-goto]:hover { box-shadow: var(--shadow); }
 .trv-world.is-hopping .trv-st[data-goto]::after { opacity: 0; }
 .trv-st.off { opacity: 0.5; }
@@ -280,18 +295,24 @@
 .trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 28px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
 
 /* a place nobody has filled */
-.trv-st.none { background: rgba(255, 255, 255, 0.3); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75); }
+.trv-st.none { background: rgba(255, 255, 255, 0.3); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75); padding: 24px 28px; }
+.trv-st.none:not(.here) .trv-st__hd { font-size: 32px; }
+.trv-st.none:not(.here) .trv-st__bd { font-size: 16px; }
 .trv-st.none .trv-st__hd,
 .trv-st.none .trv-st__tag { color: var(--ink-mute); }
 .trv-st.here.none { background: rgba(233, 240, 249, 0.96); box-shadow: inset 0 0 0 3px #fff, var(--shadow-hi); color: var(--ink); }
-.trv-st.here.none .trv-st__hd { color: var(--brand); }
+.trv-st.here.none { padding: 26px 30px; }
+.trv-st.here.none .trv-st__hd { color: var(--brand); font-size: 44px; }
+.trv-st.here.none .trv-st__bd { font-size: 17px; margin-top: 14px; }
+.trv-st.here.none .trv-st__city { font-size: 110px; }
 .trv-st.here.none .trv-st__bd { color: var(--ink-soft); border-left-color: var(--ink-mute); }
 .trv-st.here.none .trv-st__city { color: rgba(28, 28, 110, 0.06); }
 .trv-st.here.none .trv-st__tag { color: var(--teal); }
 .trv-st.here.none .trv-st__src { color: var(--ink-mute); }
 
 /* Arriving from the call: the stations rise around the one you land on. */
-.trv.arriving .trv-st { animation: trv-rise 0.6s var(--d, 0s) ease-out both; }
+.trv.arriving .trv-st,
+.trv.arriving .trv-hub { animation: trv-rise 0.6s var(--d, 0s) ease-out both; }
 @keyframes trv-rise { from { opacity: 0; transform: translateY(18px); } }
 
 /* Seams: an answer that has parts is one surface, cut where the parts

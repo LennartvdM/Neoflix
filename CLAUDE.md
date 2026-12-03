@@ -86,9 +86,10 @@ working in; they're short, and GitHub renders them when browsing too.
   and `START-HERE.md` / `DIRECTION.md` (the owner's own words). Rebuild
   it when the design or the material moves on.
 - **The travelling interface** → `website/travelling/` (read its README),
-  at `/travelling`. Four units' answers to the same questions as a map
-  of stations, a graph rather than a grid (curved tracks, no right
-  angles). It opens on one call to action that unfolds into a control
+  at `/travelling`. Four units' answers to the same questions as a
+  network: each question a hub with its answers clustered round it,
+  hubs along the story's spine, threads per unit, cross-links where two
+  questions rest on the same source. It opens on one call to action that unfolds into a control
   panel; moving is a camera hop (out, over, in; one gesture, one
   station), staying goes deeper. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers

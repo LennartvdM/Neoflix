@@ -12,11 +12,14 @@ replaced the first version's rule that there is no camera and the
 world exists only around you; that version is in the history before
 this change.
 
-1. **Every place is a station on one map, and the map is a graph, not a
-   grid** (the owner, 2026-12). Stations lie where they lie, not on rows
-   and columns, and the tracks between them curve. The order holds
-   (units left to right, questions top to bottom), so the arrows keep
-   their meaning.
+1. **The map is a network, not a grid** (the owner, 2026-12: "a
+   stereotypical graph network, not a compact grid"). Each question is a
+   hub with its four answers clustered around it on spokes; the hubs
+   follow the story along a spine; threads tie each unit's answers from
+   one question to the next; and questions that rest on the same source
+   are cross-linked, the reason written on the link. The arrows keep
+   their meaning (← → another unit, ↑ ↓ another question), even though
+   "left" is no longer literally left.
 2. **Moving is a hop.** The camera pulls out until the station you leave
    and the one you go to are both in view, crosses over, and comes down
    on the new one. A step next door pulls out to about three stations
@@ -28,7 +31,10 @@ this change.
    over a station, a stop on the route, a dot in the matrix or a unit,
    a scroll tick hops there, whichever way the wheel turned (anything
    with `data-goto="q:u"`). Over empty map, it takes one step along the
-   axis the wheel turned on.
+   axis the wheel turned on. The place under the pointer only counts
+   once the pointer has moved since the last tick: a hop slides the map
+   under a still pointer, and the next tick should not go wherever that
+   left it. (The cue on a station shows only then, too.)
 5. **A neighbour's reason is always legible.** Two axes, one meaning
    each: the same question in another unit (left/right), the same unit on
    another question (up/down).
@@ -82,11 +88,25 @@ route (`VIEW` in `world.js`).
 ## Stations, the camera, the tracks
 
 Every place (question × unit) is a `.trv-st` button at a fixed spot on
-the map, all 32 always drawn. `stationAt` in `world.js` puts each one
-off where a grid would: slow waves (neighbours lean the same way, so the
-gaps stay open) plus a little of its own, from a fixed seed so the map
-is the same on every visit. `DRIFT` is how far; keep it under about a
-third of the gaps (`SPAN` minus `STATION`) or stations collide. What a station is to you is a class:
+the map, all 32 always drawn; a place nobody has filled is a smaller
+node (`sizeOf`). The layout (`world.js`) is computed once, from fixed
+seeds, so it is the same on every visit:
+
+- **Hubs** (`.trv-hub`, one per question) are placed by a small force
+  simulation: springs along the spine and the cross-links (`LAYOUT`),
+  every hub pushing every other away. That is what spreads the clusters
+  in two directions.
+- **Stations** go round their hub in unit order, a quarter turn apart
+  give or take, each cluster turned its own way, on spokes of their own
+  length (`SPOKE`).
+- **Cross-links** (`LINKS`) are derived from the material: two questions
+  not next to each other that share a source (`under`) or a toolbox
+  chapter (`pages`). The units' own pages and the FAQ are under nearly
+  every question, so they don't count.
+
+Change any of these and check nothing overlaps (a station, or a hub
+with its label, against every other); the layout is not checked by the
+build. What a station is to you is a class:
 
 | Class | Which station | Look |
 |---|---|---|
@@ -109,11 +129,16 @@ step mid-hop starts the next hop from wherever the camera is. Arriving
 from the call, a deep link and reduced motion are not hops: the camera
 is simply there.
 
-**The tracks** (`tracks` in `world.js`) are the graph's edges: one
-between every two places a step apart, from middle to middle, under the
-stations, each a curve that bows to one side by its own amount. The way
-you came (`walked`) is drawn again over them in blue, along the same
-curves (a jump goes along its question first, then down its unit). After the
+**The tracks** (`tracks` in `world.js`) are the network's edges, each a
+curve that bows by its own amount, under the nodes: spokes (hub to
+answer), the spine (hub to next hub, broadest), threads (a unit's answer
+to its next answer, thin) and cross-links (teal, dotted, with their
+reason). The way you came (`walked`) is drawn again in blue along the
+same curves: to another unit in and out through the hub, to another
+question along the unit's thread.
+
+The camera rests on the station, leaning a third of the way toward its
+hub (`CAMERA.towardHub`), so the question it answers stays in view. After the
 owner (2026-11): the dashed lines imply planning, coordination,
 protocol, and should form the graph you travel along.
 
