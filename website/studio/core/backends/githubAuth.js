@@ -213,6 +213,17 @@ export function loadToken() {
   return null;
 }
 
+/** Swap in a renewed token wherever the current one is kept (same "remember" choice). */
+export function replaceToken(token) {
+  let remembered = false;
+  try {
+    remembered = !!storage('localStorage')?.getItem(TOKEN_KEY) && !storage('sessionStorage')?.getItem(TOKEN_KEY);
+  } catch {
+    /* unavailable */
+  }
+  return saveToken(token, { remember: remembered });
+}
+
 export function clearToken() {
   remove('sessionStorage');
   remove('localStorage');

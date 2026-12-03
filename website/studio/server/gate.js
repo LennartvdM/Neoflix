@@ -1,0 +1,403 @@
+/**
+ * gate.js — Google sign-in for the hosted Studio, and the gate that does
+ * the GitHub work for people who signed in that way.
+ *
+ * Why it exists: an editor shouldn't need a GitHub account. She signs in
+ * with Google; this server-side piece checks her address against a list,
+ * hands her browser a signed session, and from then on forwards the
+ * Studio's GitHub calls with a credential only the server holds. The
+ * browser code is the same GitHubBackend as ever: it just talks to
+ * /studio-api/gate instead of /studio-api/github.
+ *
+ * It runs as one Netlify Function (functions/studio-gate.mjs) and is
+ * written against the web-standard Request/Response so the tests can drive
+ * it without Netlify. No dependencies, no cookies, nothing stored: the
+ * session is a signed token in the editor's browser.
+ *
+ *   GET  /studio-api/google/config     → { enabled, missing[] }
+ *   GET  /studio-api/google/start      → 302 to Google
+ *   GET  /studio-api/google/callback   → 302 back to /studio/#studio-signin=…
+ *   ANY  /studio-api/gate/<GitHub API path>
+ *
+ * What the gate lets through is the short list of endpoints github.js
+ * calls, on this one repository, with a few writes narrowed further (no
+ * forced ref updates, branch deletes only under studio/). It also signs the
+ * work with the editor's name: commits get her as author, comments and
+ * change requests carry her name in their invisible studio: header, and
+ * publishing adds a `Studio-Editor: <name>` line. Her Google address is never
+ * written into the (public) repository.
+ *
+ * Settings, all Netlify environment variables (STUDIO.md, "Sign in with
+ * Google"):
+ *   STUDIO_GOOGLE_CLIENT_ID, STUDIO_GOOGLE_CLIENT_SECRET   Google OAuth client
+ *   STUDIO_EDITORS             addresses allowed in (comma/space separated)
+ *   STUDIO_SESSION_SECRET      ≥ 32 random characters; changing it signs everyone out
+ *   STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY   a GitHub App …
+ *     (STUDIO_GITHUB_APP_INSTALLATION_ID optional; looked up otherwise)
+ *   STUDIO_GITHUB_TOKEN        … or a fine-grained token instead
+ *   STUDIO_REPO                owner/name, default LennartvdM/Neoflix
+ *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@neoflix.care
+ */
+import { createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
+
+export const DEFAULT_REPO = 'LennartvdM/Neoflix';
+const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
+const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
+const GOOGLE_ISSUERS = new Set(['accounts.google.com', 'https://accounts.google.com']);
+const GITHUB_API = 'https://api.github.com';
+
+const DAY = 86400;
+export const SESSION_DAYS = 30; // signed in for a month after the last visit…
+const RENEW_AFTER = DAY; // …because any call more than a day after issue gets a fresh token
+const STATE_SECONDS = 10 * 60; // time allowed on Google's pages
+const SESSION_PREFIX = 'nfs1.';
+
+const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
+const SHA = '[0-9a-f]{40}';
+
+// What github.js calls, relative to /repos/{owner}/{repo}. Anything else is refused.
+export const ROUTES = [
+  ['GET', /^$/],
+  ['GET', /^\/commits$/],
+  ['GET', new RegExp(`^/commits/${SHA}/(check-runs|statuses)$`)],
+  ['GET', /^\/compare\/.+$/],
+  ['GET', /^\/contents\/.+$/],
+  ['POST', /^\/git\/blobs$/],
+  ['GET', new RegExp(`^/git/blobs/${SHA}$`)],
+  ['POST', /^\/git\/trees$/],
+  ['GET', /^\/git\/trees\/.+$/],
+  ['POST', /^\/git\/commits$/],
+  ['GET', new RegExp(`^/git/commits/${SHA}$`)],
+  ['GET', /^\/git\/ref\/heads\/.+$/],
+  ['POST', /^\/git\/refs$/],
+  ['PATCH', /^\/git\/refs\/heads\/.+$/],
+  ['DELETE', /^\/git\/refs\/heads\/.+$/],
+  ['POST', /^\/merges$/],
+  ['GET', /^\/pulls$/],
+  ['POST', /^\/pulls$/],
+  ['GET', /^\/pulls\/\d+$/],
+  ['PATCH', /^\/pulls\/\d+$/],
+  ['PUT', /^\/pulls\/\d+\/merge$/],
+  ['GET', /^\/issues$/],
+  ['POST', /^\/issues$/],
+  ['GET', /^\/issues\/\d+$/],
+  ['PATCH', /^\/issues\/\d+$/],
+  ['GET', /^\/issues\/\d+\/comments$/],
+  ['POST', /^\/issues\/\d+\/comments$/],
+];
+
+// Response headers worth passing back to the Studio.
+const PASS_HEADERS = ['content-type', 'etag', 'last-modified', 'retry-after', 'x-ratelimit-limit', 'x-ratelimit-remaining', 'x-ratelimit-reset', 'x-github-request-id'];
+
+// =============================================================================
+// small helpers
+// =============================================================================
+
+const b64url = (v) => Buffer.from(v).toString('base64url');
+const fromB64url = (s) => Buffer.from(String(s), 'base64url').toString('utf8');
+
+const json = (status, body, headers = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+
+const redirect = (location) => new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+
+/** "a@x.com, B@y.com\nc@z.com" → Set of lower-case addresses */
+export function parseEditors(s) {
+  return new Set(
+    String(s || '')
+      .split(/[\s,;]+/)
+      .map((e) => e.trim().toLowerCase())
+      .filter((e) => e.includes('@')),
+  );
+}
+
+/** The private key as Netlify may hand it over: real newlines, literal \n, or base64 of the PEM. */
+export function readPrivateKey(raw) {
+  let pem = String(raw || '').trim();
+  if (!pem) return null;
+  if (!pem.includes('BEGIN')) pem = Buffer.from(pem, 'base64').toString('utf8');
+  pem = pem.replace(/\\n/g, '\n');
+  return createPrivateKey(pem);
+}
+
+/** Thread/CR header (same escaping as github.js): `<` and `>` never appear raw in the JSON. */
+export function formatMeta(meta, text) {
+  const j = JSON.stringify(meta).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+  return `<!-- studio:${j} -->\n${text}`;
+}
+
+export function parseMeta(body) {
+  const s = String(body || '');
+  const m = s.match(META_RE);
+  if (!m) return { meta: {}, text: s };
+  try {
+    const meta = JSON.parse(m[1]);
+    return { meta: meta && typeof meta === 'object' ? meta : {}, text: s.slice(m[0].length) };
+  } catch {
+    return { meta: {}, text: s };
+  }
+}
+
+/** Trailer naming her on commits GitHub makes under the server's identity (merges). */
+const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')}`;
+
+// =============================================================================
+// the gate
+// =============================================================================
+
+export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes } = {}) {
+  const cfg = {
+    googleId: env.STUDIO_GOOGLE_CLIENT_ID || '',
+    googleSecret: env.STUDIO_GOOGLE_CLIENT_SECRET || '',
+    editors: parseEditors(env.STUDIO_EDITORS),
+    secret: env.STUDIO_SESSION_SECRET || '',
+    appId: env.STUDIO_GITHUB_APP_ID || '',
+    appKey: env.STUDIO_GITHUB_APP_PRIVATE_KEY || '',
+    installationId: env.STUDIO_GITHUB_APP_INSTALLATION_ID || '',
+    token: env.STUDIO_GITHUB_TOKEN || '',
+    repo: (env.STUDIO_REPO || DEFAULT_REPO).trim(),
+    email: env.STUDIO_COMMIT_EMAIL || 'noreply@neoflix.care',
+  };
+  const [owner, repoName] = cfg.repo.split('/');
+  const repoPrefix = `/repos/${owner}/${repoName}`.toLowerCase();
+
+  const missing = [];
+  if (!cfg.googleId) missing.push('STUDIO_GOOGLE_CLIENT_ID');
+  if (!cfg.googleSecret) missing.push('STUDIO_GOOGLE_CLIENT_SECRET');
+  if (!cfg.editors.size) missing.push('STUDIO_EDITORS');
+  if (cfg.secret.length < 32) missing.push('STUDIO_SESSION_SECRET');
+  if (!cfg.token && !(cfg.appId && cfg.appKey)) missing.push('STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY (or STUDIO_GITHUB_TOKEN)');
+  const enabled = missing.length === 0;
+  const secs = () => Math.floor(now() / 1000);
+
+  // --- signed tokens (sessions and OAuth state) ----------------------------
+  const mac = (data) => createHmac('sha256', cfg.secret).update(data).digest('base64url');
+  const seal = (payload) => {
+    const body = b64url(JSON.stringify(payload));
+    return `${body}.${mac(body)}`;
+  };
+  /** The payload if the signature is ours (expired or not), else null. */
+  const signed = (token) => {
+    const [body, sig, extra] = String(token || '').split('.');
+    if (!body || !sig || extra !== undefined || !cfg.secret) return null;
+    const want = Buffer.from(mac(body));
+    const got = Buffer.from(sig);
+    if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
+    try {
+      const p = JSON.parse(fromB64url(body));
+      return p && typeof p === 'object' ? p : null;
+    } catch {
+      return null;
+    }
+  };
+  const open = (token, typ) => {
+    const p = signed(token);
+    return p && p.typ === typ && p.exp > secs() ? p : null;
+  };
+  const newSession = ({ email, name }) => SESSION_PREFIX + seal({ typ: 'session', email, name, iat: secs(), exp: secs() + SESSION_DAYS * DAY });
+  const readSession = (req) => {
+    const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
+    if (!m || !m[1].startsWith(SESSION_PREFIX)) return null;
+    const p = open(m[1].slice(SESSION_PREFIX.length), 'session');
+    return p && typeof p.email === 'string' && typeof p.iat === 'number' ? p : null;
+  };
+
+  // --- GitHub credential ----------------------------------------------------
+  let appToken = null; // { token, until (ms) }
+  let installation = cfg.installationId || null;
+  let key = null;
+
+  const appJwt = () => {
+    key ||= readPrivateKey(cfg.appKey);
+    const t = secs();
+    const head = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+    const body = b64url(JSON.stringify({ iat: t - 60, exp: t + 9 * 60, iss: String(cfg.appId) }));
+    const sig = rsaSign('RSA-SHA256', Buffer.from(`${head}.${body}`), key).toString('base64url');
+    return `${head}.${body}.${sig}`;
+  };
+
+  const appCall = async (method, path, body) => {
+    const res = await fetch(GITHUB_API + path, {
+      method,
+      headers: { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'neoflix-studio-gate', authorization: `Bearer ${appJwt()}`, ...(body ? { 'content-type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw Object.assign(new Error(`GitHub App ${method} ${path} → ${res.status}${data?.message ? `: ${data.message}` : ''}`), { status: res.status });
+    return data;
+  };
+
+  const githubToken = async () => {
+    if (cfg.token) return cfg.token;
+    if (appToken && appToken.until - now() > 5 * 60 * 1000) return appToken.token;
+    if (!installation) installation = String((await appCall('GET', `/repos/${owner}/${repoName}/installation`)).id);
+    const t = await appCall('POST', `/app/installations/${installation}/access_tokens`, { repositories: [repoName] });
+    appToken = { token: t.token, until: Date.parse(t.expires_at) || now() + 50 * 60 * 1000 };
+    return appToken.token;
+  };
+
+  const github = async (method, path, { headers = {}, body } = {}) => {
+    const send = async () =>
+      fetch(GITHUB_API + path, {
+        method,
+        headers: { 'user-agent': 'neoflix-studio-gate', 'x-github-api-version': '2022-11-28', accept: 'application/vnd.github+json', ...headers, authorization: `Bearer ${await githubToken()}` },
+        body,
+      });
+    let res = await send();
+    if (res.status === 401 && !cfg.token) {
+      appToken = null; // revoked or expired early: one fresh try
+      res = await send();
+    }
+    return res;
+  };
+
+  // --- routes -----------------------------------------------------------------
+
+  async function start(url) {
+    const n = url.searchParams.get('n') || '';
+    if (!enabled) return redirect(`/studio/#studio-signin=error&reason=not-configured`);
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(n)) return redirect(`/studio/#studio-signin=error&reason=invalid`);
+    const state = seal({ typ: 'state', n, r: url.searchParams.get('r') === '1' ? 1 : 0, exp: secs() + STATE_SECONDS, j: b64url(randomBytes(8)) });
+    const q = new URLSearchParams({
+      client_id: cfg.googleId,
+      redirect_uri: `${url.origin}/studio-api/google/callback`,
+      response_type: 'code',
+      scope: 'openid email profile',
+      state,
+      prompt: 'select_account',
+      access_type: 'online',
+      include_granted_scopes: 'false',
+    });
+    return redirect(`${GOOGLE_AUTH}?${q}`);
+  }
+
+  async function callback(url) {
+    const back = (fields) => redirect(`/studio/#${new URLSearchParams({ 'studio-signin': fields.session ? 'ok' : 'error', ...fields })}`);
+    const rawState = url.searchParams.get('state') || '';
+    const state = open(rawState, 'state');
+    if (!state) {
+      // Ours but too old gets a kinder message than forged or garbled.
+      const old = signed(rawState);
+      return back({ reason: old?.typ === 'state' ? 'expired' : 'invalid' });
+    }
+    const n = state.n;
+    if (!enabled) return back({ reason: 'not-configured', n });
+    const err = url.searchParams.get('error');
+    if (err) return back({ reason: err === 'access_denied' ? 'cancelled' : 'google', n });
+    const code = url.searchParams.get('code');
+    if (!code) return back({ reason: 'invalid', n });
+
+    // The ID token comes straight from Google's token endpoint over TLS, so
+    // (OpenID Connect Core §3.1.3.7) its signature needn't be re-checked;
+    // its claims still are.
+    let claims;
+    try {
+      const res = await fetch(GOOGLE_TOKEN, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+        body: new URLSearchParams({ code, client_id: cfg.googleId, client_secret: cfg.googleSecret, redirect_uri: `${url.origin}/studio-api/google/callback`, grant_type: 'authorization_code' }).toString(),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.id_token) throw new Error(data?.error || res.status);
+      claims = JSON.parse(fromB64url(String(data.id_token).split('.')[1]));
+    } catch {
+      return back({ reason: 'google', n });
+    }
+    if (!GOOGLE_ISSUERS.has(claims.iss) || claims.aud !== cfg.googleId || !(claims.exp > secs() - 60)) return back({ reason: 'google', n });
+    const email = String(claims.email || '').toLowerCase();
+    if (!email || claims.email_verified === false || claims.email_verified === 'false') return back({ reason: 'unverified', n });
+    if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, n });
+    const name = String(claims.name || claims.given_name || email.split('@')[0]).slice(0, 80);
+    return back({ session: newSession({ email, name }), n, r: String(state.r) });
+  }
+
+  async function gate(req, url, rest) {
+    const s = readSession(req);
+    if (!s) return json(401, { message: 'Your sign-in has expired. Sign in again.' });
+    if (!cfg.editors.has(s.email)) return json(401, { message: `${s.email} is no longer on the Studio's list of editors.` });
+    const renewed = secs() - s.iat > RENEW_AFTER ? { 'x-studio-session': newSession(s) } : {};
+    if (!enabled) return json(503, { message: 'The Studio’s Google sign-in is not fully set up on the server.' });
+
+    const method = req.method.toUpperCase();
+    if (method === 'GET' && rest === '/user') {
+      return json(200, { login: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google' }, renewed);
+    }
+
+    // /repos/{owner}/{repo}… on this repository only, one of the routes above.
+    const lower = rest.toLowerCase();
+    if (!(lower === repoPrefix || lower.startsWith(`${repoPrefix}/`))) return json(403, { message: 'The Studio only works on its own repository.' });
+    const sub = rest.slice(repoPrefix.length);
+    if (!ROUTES.some(([m, re]) => m === method && re.test(sub))) return json(403, { message: `The Studio doesn't use ${method} ${sub || '/'}.` });
+
+    let body = null;
+    if (!['GET', 'HEAD', 'DELETE'].includes(method)) {
+      const text = await req.text();
+      try {
+        body = text ? JSON.parse(text) : {};
+      } catch {
+        return json(400, { message: 'Expected a JSON body.' });
+      }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { message: 'Expected a JSON object.' });
+    }
+
+    // Narrower than GitHub would be, for the writes that could lose work.
+    if (method === 'PATCH' && sub.startsWith('/git/refs/') && body.force) return json(403, { message: 'The Studio never force-moves a branch.' });
+    if (method === 'DELETE' && !sub.startsWith('/git/refs/heads/studio/')) return json(403, { message: 'The Studio only deletes its own change-request branches.' });
+    if (method === 'POST' && sub === '/git/refs' && !String(body.ref || '').startsWith('refs/heads/')) return json(403, { message: 'The Studio only creates branches.' });
+
+    // Her name on the work.
+    const by = s.name;
+    if (method === 'POST' && sub === '/git/commits') {
+      body.author = { name: by, email: cfg.email };
+      delete body.committer;
+    } else if (method === 'POST' && (sub === '/issues' || sub === '/pulls' || /^\/issues\/\d+\/comments$/.test(sub))) {
+      const { meta, text } = parseMeta(body.body);
+      body.body = formatMeta({ ...meta, by }, text);
+    } else if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub) && typeof body.body === 'string') {
+      // Editing a description keeps whoever opened the change request.
+      const cur = await github('GET', `/repos/${owner}/${repoName}${sub}`);
+      const was = cur.ok ? parseMeta((await cur.json()).body).meta : {};
+      const { meta, text } = parseMeta(body.body);
+      body.body = formatMeta({ ...meta, by: was.by || by }, text);
+    } else if ((method === 'PUT' && /\/merge$/.test(sub)) || (method === 'POST' && sub === '/merges')) {
+      const t = trailer(by);
+      body.commit_message = body.commit_message ? `${body.commit_message}\n\n${t}` : t;
+    }
+
+    const headers = {};
+    for (const h of ['accept', 'if-none-match', 'content-type']) {
+      const v = req.headers.get(h);
+      if (v) headers[h] = v;
+    }
+    if (body) headers['content-type'] = 'application/json';
+    let res;
+    try {
+      res = await github(method, `/repos/${owner}/${repoName}${sub}${url.search}`, { headers, body: body ? JSON.stringify(body) : undefined });
+    } catch (e) {
+      return json(502, { message: `The Studio's server couldn't reach GitHub: ${e.message}` });
+    }
+    const out = { 'cache-control': 'no-store', ...renewed };
+    for (const h of PASS_HEADERS) {
+      const v = res.headers.get(h);
+      if (v) out[h] = v;
+    }
+    const data = res.status === 204 || res.status === 304 ? null : await res.arrayBuffer();
+    return new Response(data, { status: res.status, headers: out });
+  }
+
+  async function handle(req) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    try {
+      if (p === '/studio-api/google/config') return json(200, { enabled, missing });
+      if (p === '/studio-api/google/start' && req.method === 'GET') return await start(url);
+      if (p === '/studio-api/google/callback' && req.method === 'GET') return await callback(url);
+      if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
+      return json(404, { message: 'Not found.' });
+    } catch (e) {
+      return json(500, { message: `The Studio's server failed: ${e.message}` });
+    }
+  }
+
+  return { handle, enabled, missing };
+}

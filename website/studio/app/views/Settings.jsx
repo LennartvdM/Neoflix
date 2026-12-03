@@ -9,7 +9,7 @@
 import React, { useId } from 'react';
 import {
   Palette, UploadCloud, PenLine, UserRound, RefreshCw, Sun, Moon, Monitor, Laptop, Github, LogOut, AlertTriangle, CheckCircle2,
-  ExternalLink, Keyboard, RotateCcw, GitPullRequest, Zap,
+  ExternalLink, Keyboard, RotateCcw, GitPullRequest, Zap, Mail,
 } from 'lucide-react';
 import TopBar from '../components/TopBar.jsx';
 import { useSettings, setSetting, settings, applyTheme, DEFAULT_SETTINGS } from '../state/settings.js';
@@ -278,6 +278,7 @@ function Account() {
   const live = useWs((st) => st.live);
   const ask = useAsk();
   const github = kind === 'github';
+  const viaGoogle = github && user?.via === 'google';
   const repoName = repo ? (repo.owner && repo.owner !== 'local' ? `${repo.owner}/${repo.name}` : repo.name) : '—';
   return (
     <Panel icon={UserRound} title="Account">
@@ -286,7 +287,7 @@ function Account() {
           <Avatar user={user} size={44} />
           <div style={{ minWidth: 0 }}>
             <div className="st-set-account-name st-truncate">{user?.name || user?.login || 'Unknown'}</div>
-            <div className="st-small st-muted">{github ? `@${user?.login}` : 'Editing on this computer'}</div>
+            <div className="st-small st-muted st-truncate">{!github ? 'Editing on this computer' : viaGoogle ? user?.login : `@${user?.login}`}</div>
           </div>
         </div>
         {github && (
@@ -311,7 +312,12 @@ function Account() {
         <dl className="st-set-facts">
           <dt>Connected</dt>
           <dd>
-            {github ? (
+            {viaGoogle ? (
+              <>
+                <Mail size={14} aria-hidden="true" /> Google as <strong>{user?.login}</strong>{' '}
+                <span className="st-muted">— the site’s server does the GitHub work for you</span>
+              </>
+            ) : github ? (
               <>
                 <Github size={14} aria-hidden="true" /> GitHub as <strong>@{user?.login}</strong>
               </>

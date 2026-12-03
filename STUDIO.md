@@ -4,7 +4,8 @@
 toolbox and the site's own pages, with a GitBook-style interface and
 nothing in between you and the published site.
 
-- **Online:** https://www.neoflix.care/studio/ — sign in with GitHub.
+- **Online:** https://www.neoflix.care/studio/ — sign in with Google (no
+  GitHub account needed) or with GitHub.
 - **On a computer with this repository:** `cd website && npm run studio`
   (no sign-in; saves go straight into your local copy).
 
@@ -108,9 +109,92 @@ site outside the toolbox. `CONTENT.md` says where each of those lives.
 
 ## Setting up sign-in (once, by a developer)
 
-The online Studio signs people in with GitHub. Anyone with **write access to
-`LennartvdM/Neoflix`** can edit; add an editor under the repository's
-**Settings → Collaborators** (they need a free GitHub account).
+The online Studio can sign editors in two ways; set up either or both.
+
+- **With Google**, for editors without a GitHub account: they click
+  *Continue with Google*, pick their account, and are in. The site's one
+  server-side piece checks the address against a list and does the GitHub
+  work for them.
+- **With GitHub**, for editors who have an account with write access to
+  the repository.
+
+### Sign in with Google
+
+Nothing to install: three free accounts' settings pages and a redeploy.
+
+1. **A Google sign-in client** — at console.cloud.google.com create a
+   project (say *Neoflix Studio*), then under *Google Auth Platform*:
+   - *Branding*: app name *Neoflix Studio*, your support address.
+   - *Audience*: **External**, then **Publish app**. With only the basic
+     sign-in scopes (name and email) Google asks for no review; left in
+     *Testing*, only addresses listed as test users can sign in.
+   - *Clients* → *Create client* → **Web application**, with the
+     authorized redirect URI
+     `https://www.neoflix.care/studio-api/google/callback`
+     (add `https://neoflix.care/studio-api/google/callback` too if the
+     Studio is ever opened on the bare domain).
+
+   Keep the **Client ID** and **Client secret**.
+2. **Something to do the GitHub work** — preferably a GitHub App:
+   github.com → Settings → Developer settings → GitHub Apps → *New GitHub
+   App*:
+   - name *Neoflix Studio* (any free name), homepage
+     `https://www.neoflix.care/studio/`; untick **Webhook → Active**;
+   - repository permissions: **Contents**, **Pull requests**, **Issues**:
+     read and write; **Commit statuses** and **Checks**: read-only (for the
+     preview link); installable *only on this account*.
+
+   Create it, note the **App ID**, *Generate a private key* (a `.pem`
+   file downloads), then *Install App* → only `LennartvdM/Neoflix`.
+
+   The two-minute alternative is a fine-grained personal access token for
+   the repository with the same permissions. It works the same in the
+   Studio, but on GitHub her pull requests and comments then show your
+   account, and the token expires.
+3. **Netlify** → Site configuration → Environment variables (mark the
+   secret ones as secret; they only need the *Functions* scope):
+
+   | Variable | Value |
+   |---|---|
+   | `STUDIO_GOOGLE_CLIENT_ID` | from step 1 |
+   | `STUDIO_GOOGLE_CLIENT_SECRET` | from step 1 (secret) |
+   | `STUDIO_EDITORS` | the Google addresses allowed in, comma-separated |
+   | `STUDIO_SESSION_SECRET` | 32+ random characters, e.g. `openssl rand -base64 48` (secret) |
+   | `STUDIO_GITHUB_APP_ID` | from step 2 |
+   | `STUDIO_GITHUB_APP_PRIVATE_KEY` | the whole `.pem` file (secret) |
+   | `STUDIO_GITHUB_TOKEN` | *instead of the two above*, the token (secret) |
+
+   Then *Deploys → Trigger deploy*. Optional: `STUDIO_COMMIT_EMAIL` (the
+   address on her commits, default `noreply@neoflix.care`),
+   `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent).
+4. **Check**: `https://www.neoflix.care/studio-api/google/config` says
+   `"enabled": true`, or lists what is still missing. Then sign in at
+   `/studio/`.
+
+**Who can sign in** is exactly `STUDIO_EDITORS`. Add or remove an address
+and redeploy; someone removed is refused on their next click. Changing
+`STUDIO_SESSION_SECRET` signs everyone out. A sign-in lasts 30 days from
+the last visit on that device when *Stay signed in* is ticked (the default),
+otherwise until the tab closes.
+
+**What GitHub sees.** Her saves are commits with her name as author and
+`STUDIO_COMMIT_EMAIL` as the address; her change requests, comments and
+merges are made by the app's account, with her name in each one's hidden
+`studio:` header and a `Studio-Editor:` line on merges. The Studio reads
+those back, so it shows her name everywhere. **Her Google address is never
+written into the repository**, which is public.
+
+**Limits.** Netlify caps a function request at 6 MB, so an upload of a
+file over about 4 MB fails for Google-signed-in editors (use a smaller
+image). Netlify Functions also allow only 4 KB of environment variables
+in total; the private key takes about 1.7 KB, so if Netlify complains,
+take unrelated variables out of the *Functions* scope.
+
+### Sign in with GitHub
+
+Anyone with **write access to `LennartvdM/Neoflix`** can edit this way; add
+an editor under the repository's **Settings → Collaborators** (they need a
+free GitHub account).
 
 1. **Create a GitHub OAuth App** — github.com → Settings → Developer
    settings → OAuth Apps → *New OAuth App*:
@@ -147,7 +231,12 @@ posts on each commit.
 
 - The GitHub token stays in the browser that signed in (for the tab only,
   unless “Stay signed in” is ticked) and is only ever sent to GitHub.
-- The Studio reaches GitHub through four same-origin paths
+- Google sign-in uses no cookies either: the session is a signed token kept
+  the same way, sent only to the site's own `/studio-api/gate`. The one
+  server-side piece (`website/studio/server/gate.js`, a Netlify Function)
+  stores nothing; it lets through only the GitHub calls the Studio makes,
+  on this repository, and never a forced overwrite of a branch.
+- The Studio reaches GitHub through same-origin paths
   (`/studio-api/…`, see `netlify.toml`), so the site's strict
   Content-Security-Policy is unchanged: no page may talk to any other host.
 - `/studio/` is `noindex`, excluded in `robots.txt`, never framed and never
@@ -215,7 +304,7 @@ don't trust (`--host`).
 | `website/studio/core/gitbook/` | GitBook markdown ⟷ editor document, **source-preserving**: untouched blocks are written back byte-for-byte |
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
-| `website/studio/server/` | The dev-server plugin and local git API |
+| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`), and `gate.js`: Google sign-in and the GitHub gate, deployed as the Netlify Function in `server/functions/` — the site's only server-side code |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
@@ -256,6 +345,12 @@ Traps:
   `IconButton`'s `label`) when there is a shortcut to show.
 - **Jargon gets a `<Term k="…">`** (`glossary.jsx`). Never inside a
   `<label>` or a button: a click on the term would also toggle the control.
+- **A new GitHub call needs a gate route.** Google-signed-in editors reach
+  GitHub only through `server/gate.js`, which refuses any endpoint not in
+  its `ROUTES`; GitHub-signed-in editors don't pass through it, so the
+  breakage would only show for her. `gate.test.mjs` fails when `github.js`
+  calls something the gate doesn't list. The gate also signs her work —
+  keep the `studio:` header format in step with `github.js`.
 - The save card names files with `lib/describePath.js`, which lists the
   site files the editors write; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

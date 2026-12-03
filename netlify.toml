@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The site's one server-side piece: the Studio's Google sign-in and the gate
+# that does GitHub work for editors without a GitHub account
+# (website/studio/server/gate.js, STUDIO.md "Sign in with Google"). It
+# answers /studio-api/google/* and /studio-api/gate/* only; visitors never
+# touch it, and it sets no cookies.
+[functions]
+  directory = "website/studio/server/functions"
+
 # Routing: there is deliberately no /* -> /index.html SPA rewrite here.
 # build-route-html.mjs writes a physical index.html for every real route
 # (so deep links and social scrapers get the right head), dist/_redirects

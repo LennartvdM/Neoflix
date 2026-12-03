@@ -522,7 +522,7 @@ function SidebarFoot() {
           <div className="st-truncate" style={{ fontWeight: 500, fontSize: 13 }}>
             {user?.name || user?.login}
           </div>
-          <div className="st-small st-muted">{kind === 'local' ? 'Editing on this computer' : 'Signed in with GitHub'}</div>
+          <div className="st-small st-muted">{kind === 'local' ? 'Editing on this computer' : user?.via === 'google' ? 'Signed in with Google' : 'Signed in with GitHub'}</div>
         </div>
         <IconButton icon={ThemeIcon} label={`Theme: ${theme} (switch to ${next})`} onClick={() => setSetting('theme', next)} />
         {kind === 'github' && <IconButton icon={LogOut} label="Sign out" onClick={signOut} />}

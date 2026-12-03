@@ -609,11 +609,14 @@ export class FakeGitHub {
       return { body: this.#gitCommitJSON(sha) };
     }],
 
-    ['POST', /^\/git\/commits$/, function (_, q, { message, tree, parents = [] }) {
+    ['POST', /^\/git\/commits$/, function (_, q, { message, tree, parents = [], author }) {
       if (!message) throw new HttpError(422, 'Invalid request.', { errors: ['message is missing'] });
       if (this.objects.get(tree)?.type !== 'tree') throw new HttpError(422, 'Tree SHA does not exist');
       for (const p of parents) if (this.objects.get(p)?.type !== 'commit') throw new HttpError(422, 'Parent SHA does not exist or is not a commit object');
-      const sha = this.putCommit({ tree, parents, message, author: { name: this.user.name, login: this.user.login } });
+      // Like GitHub: an explicit author is used as given (and the token's
+      // account is only linked when it is that account's own address).
+      const who = author?.name && author?.email ? { name: author.name, email: author.email } : { name: this.user.name, login: this.user.login };
+      const sha = this.putCommit({ tree, parents, message, author: who });
       return { status: 201, body: this.#gitCommitJSON(sha) };
     }],
 

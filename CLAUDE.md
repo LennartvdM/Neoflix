@@ -40,7 +40,10 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The Studio** → `website/studio/`, served at `/studio/`: the GitBook-style
   editor the owner's client uses (toolbox, homepage both surfaces, /neoflix,
   /publications, SEO). `STUDIO.md` documents it; read rule 13 before
-  reshaping any content module.
+  reshaping any content module. Its Google sign-in is the site's only
+  server-side code: `studio/server/gate.js`, a Netlify Function that does
+  the GitHub work for editors without a GitHub account and lets through
+  only the calls `github.js` makes (`ROUTES`; `gate.test.mjs` checks).
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only

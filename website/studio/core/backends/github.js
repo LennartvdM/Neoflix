@@ -26,6 +26,14 @@
  *                    followed by the opening comment's text. Issues never
  *                    touch the repo, so comments never trigger a build.
  *
+ * Through the Google sign-in gate (server/gate.js) the same calls go to
+ * /studio-api/gate instead, with a Studio session instead of a GitHub
+ * token, and GitHub sees the server's identity. The gate puts the editor's
+ * name back: as commit author, as `"by"` in the studio: header of issues,
+ * comments and pull request descriptions, and as a `Studio-Editor:` line on
+ * merges. This file reads those names back (authorOf, editorOf), so the
+ * Studio shows who did the work, not the server's account.
+ *
  * Rate limits: an authenticated token gets 5,000 requests/hour. GETs carry
  * the ETag of the previous identical response (If-None-Match); GitHub
  * answers an unchanged resource with 304, which does not count against the
@@ -55,17 +63,23 @@ export class GitHubBackend {
   #owner;
   #repo;
   #token;
+  #onSession;
   #apiBase;
   #rawBase;
   #fetch;
   #defaultBranch = null;
   #etags = new Map(); // `${token}\n${url}` → { etag, text }
 
-  constructor({ owner, repo, token, apiBase = '/studio-api/github', rawBase = '/studio-api/raw', fetch = globalThis.fetch.bind(globalThis) } = {}) {
+  /**
+   * `onSession(token)`: the gate renews a Google session now and then; the
+   * new token is used from then on and handed here to be stored.
+   */
+  constructor({ owner, repo, token, apiBase = '/studio-api/github', rawBase = '/studio-api/raw', fetch = globalThis.fetch.bind(globalThis), onSession = null } = {}) {
     if (!owner || !repo) throw new StudioError('invalid', 'GitHubBackend needs an owner and a repo.');
     this.#owner = owner;
     this.#repo = repo;
     this.#token = token || null;
+    this.#onSession = onSession;
     this.#apiBase = String(apiBase).replace(/\/+$/, '');
     this.#rawBase = String(rawBase).replace(/\/+$/, '');
     this.#fetch = fetch;
@@ -119,6 +133,11 @@ export class GitHubBackend {
       throw new StudioError('network', `Could not reach GitHub (${method} ${path}): ${err?.message || err}`, { method, path, cause: err });
     }
     this.#noteRateLimit(res.headers);
+    const renewed = res.headers.get('x-studio-session');
+    if (renewed && renewed !== this.#token) {
+      this.#token = renewed;
+      this.#onSession?.(renewed);
+    }
 
     if (res.status === 304 && cached) {
       // Refresh LRU position.
@@ -186,7 +205,7 @@ export class GitHubBackend {
     const [u, r] = await Promise.all([this.#get('/user'), this.#get(this.#repoPath())]);
     this.#defaultBranch = r.default_branch;
     return {
-      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null },
+      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github' },
       repo: { owner: r.owner?.login || this.#owner, name: r.name, defaultBranch: r.default_branch, htmlUrl: r.html_url },
     };
   }
@@ -386,7 +405,7 @@ export class GitHubBackend {
       sha: c.sha,
       message: c.commit.message,
       date: c.commit.author?.date || c.commit.committer?.date,
-      author: {
+      author: editorOf(c.commit.message) || {
         name: c.commit.author?.name || c.author?.login || 'unknown',
         login: c.author?.login,
         avatarUrl: c.author?.avatar_url,
@@ -404,14 +423,15 @@ export class GitHubBackend {
   // ===========================================================================
 
   #toCR(pr) {
+    const { meta, text } = parseThreadBody(pr.body);
     return {
       id: String(pr.number),
       number: pr.number,
       title: pr.title,
-      description: pr.body || '',
+      description: text,
       branch: pr.head.ref,
       status: pr.merged_at ? 'merged' : pr.state === 'closed' ? 'closed' : 'open',
-      author: userOf(pr.user),
+      author: authorOf(meta, pr.user),
       createdAt: pr.created_at,
       updatedAt: pr.updated_at,
       url: pr.html_url,
@@ -444,7 +464,11 @@ export class GitHubBackend {
   async updateChangeRequest(id, { title, description, status } = {}) {
     const body = {};
     if (title !== undefined) body.title = title;
-    if (description !== undefined) body.body = description;
+    if (description !== undefined) {
+      // Keep the header naming who opened it (see the top of this file).
+      const { meta } = parseThreadBody((await this.#get(this.#repoPath(`/pulls/${prNumber(id)}`))).body);
+      body.body = meta.by ? formatThreadBody({ by: meta.by }, description) : description;
+    }
     if (status !== undefined) {
       if (status !== 'open' && status !== 'closed') {
         throw new StudioError('invalid', `status must be 'open' or 'closed' (merge with mergeChangeRequest), got "${status}".`);
@@ -510,8 +534,11 @@ export class GitHubBackend {
       createdAt: issue.created_at,
       url: issue.html_url,
       comments: [
-        { id: `issue-${issue.number}`, body: text, createdAt: issue.created_at, author: userOf(issue.user) },
-        ...comments.map((c) => ({ id: String(c.id), body: c.body || '', createdAt: c.created_at, author: userOf(c.user) })),
+        { id: `issue-${issue.number}`, body: text, createdAt: issue.created_at, author: authorOf(meta, issue.user) },
+        ...comments.map((c) => {
+          const own = parseThreadBody(c.body);
+          return { id: String(c.id), body: own.text, createdAt: c.created_at, author: authorOf(own.meta, c.user) };
+        }),
       ],
     };
   }
@@ -617,6 +644,17 @@ function validateChange(c) {
 function userOf(u) {
   if (!u) return { name: 'unknown' };
   return { name: u.name || u.login, login: u.login, avatarUrl: u.avatar_url };
+}
+
+/** Who wrote an issue, comment or pull request: the gate's "by", else the GitHub account. */
+function authorOf(meta, u) {
+  return typeof meta?.by === 'string' && meta.by ? { name: meta.by } : userOf(u);
+}
+
+/** The editor the gate named on a commit GitHub made for it (a merge). */
+function editorOf(message) {
+  const m = /^Studio-Editor: (.+)$/m.exec(String(message || ''));
+  return m ? { name: m[1].trim() } : null;
 }
 
 function prNumber(id) {

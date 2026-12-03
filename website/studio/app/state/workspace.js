@@ -35,7 +35,8 @@ import { STUDIO } from '../config.js';
 import { StudioError, branchForTitle } from '../../core/backends/contract.js';
 import { LocalBackend } from '../../core/backends/local.js';
 import { GitHubBackend } from '../../core/backends/github.js';
-import { loadToken, saveToken, clearToken } from '../../core/backends/githubAuth.js';
+import { loadToken, saveToken, clearToken, replaceToken } from '../../core/backends/githubAuth.js';
+import { isGateSession, GATE_API, takeGoogleRedirect } from '../lib/googleSignIn.js';
 import { toast } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
 
@@ -81,27 +82,45 @@ const pendingKey = (branch) => `pendingcr:${scope()}:${branch}`;
 // boot & sign-in
 // ---------------------------------------------------------------------------
 
+// Coming back from Google: read (and wipe) the address-bar fragment before
+// the router can treat it as a route. See lib/googleSignIn.js.
+let signInReturn = null;
+export function takeSignInReturn() {
+  signInReturn = takeGoogleRedirect();
+}
+
+/** A GitHub token talks to GitHub (via the proxy); a Google session talks to the gate. */
+function backendFor(token) {
+  const repo = { owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token };
+  return isGateSession(token) ? new GitHubBackend({ ...repo, apiBase: GATE_API, onSession: replaceToken }) : new GitHubBackend(repo);
+}
+
 export async function boot() {
   ws.set({ phase: 'boot', error: null });
+  const returned = signInReturn;
+  signInReturn = null;
   try {
     // Only `npm run studio` (the Vite dev server) serves the local API.
     if (import.meta.env.DEV && (await LocalBackend.available())) {
       return await connect(new LocalBackend());
     }
     const token = loadToken();
-    if (!token) return ws.set({ phase: 'signin', kind: 'github' });
-    await connect(new GitHubBackend({ owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token }));
+    if (!token) return ws.set({ phase: 'signin', kind: 'github', error: returned?.error || null });
+    await connect(backendFor(token));
   } catch (e) {
     if (e?.code === 'auth') {
+      const token = loadToken();
       clearToken();
-      return ws.set({ phase: 'signin', kind: 'github', error: e.message });
+      // The gate words its refusals for people ("Your sign-in has expired…").
+      const said = isGateSession(token) ? e.detail?.github?.message : null;
+      return ws.set({ phase: 'signin', kind: 'github', error: said || e.message });
     }
     ws.set({ phase: 'fatal', error: e?.message || String(e) });
   }
 }
 
 export async function signInWithToken(token, { remember = false } = {}) {
-  const b = new GitHubBackend({ owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token });
+  const b = backendFor(token);
   await connect(b); // throws on a bad token, before we store it
   saveToken(token, { remember });
 }

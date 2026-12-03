@@ -894,6 +894,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-center { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(1200px 600px at 20% -10%, var(--st-accent-soft), transparent), var(--st-bg); }
 .st-signin { width: min(440px, 100%); background: var(--st-panel); border: 1px solid var(--st-border); border-radius: 18px; box-shadow: var(--st-shadow-lg); padding: 32px; }
 .st-signin h1 { margin: 16px 0 4px; font-size: 22px; letter-spacing: -0.02em; }
+/* Google's G keeps its own white tile on our coloured button, as Google's buttons show it. */
+.st-google-g { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); margin-left: -4px; flex: none; }
 .st-device-code { font: 700 30px/1 var(--st-mono); letter-spacing: 0.12em; text-align: center; padding: 18px; border-radius: 12px; background: var(--st-bg-sunken); margin: 16px 0; user-select: all; }
 
 /* preview pane (renders the real toolbox components) */

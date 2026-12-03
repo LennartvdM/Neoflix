@@ -80,7 +80,7 @@ test('init reports the user and the repo, with the headers GitHub expects', asyn
   });
 
   assert.deepEqual(await backend.init(), {
-    user: { login: 'owner', name: 'Site Owner', avatarUrl: 'https://avatars.example/u/1' },
+    user: { login: 'owner', name: 'Site Owner', avatarUrl: 'https://avatars.example/u/1', via: 'github' },
     repo: { owner: 'neoflix', name: 'site', defaultBranch: 'main', htmlUrl: 'https://github.com/neoflix/site' },
   });
   assert.deepEqual(sent.map((s) => s.url).sort(), [`${gh.apiBase}/repos/neoflix/site`, `${gh.apiBase}/user`]);
