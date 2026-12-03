@@ -48,15 +48,18 @@ export default function DocPage({ rel }) {
   // when the change is the draft this editor just wrote.
   useEffect(() => {
     let live = true;
+    const of = `${path}@${branch}`;
     readText(path)
       .then((text) => {
         if (!live) return;
         if (text != null && text === lastWritten.current) return;
         lastWritten.current = text;
-        setLoaded(text == null ? { status: 'missing' } : { status: 'ready', text });
+        // Tagged with its page and version: until the new text arrives, the
+        // previous one must never be mounted under the new path or branch.
+        setLoaded(text == null ? { status: 'missing', of } : { status: 'ready', text, of });
         setNonce((n) => n + 1);
       })
-      .catch((e) => live && setLoaded({ status: 'error', error: e.message }));
+      .catch((e) => live && setLoaded({ status: 'error', error: e.message, of }));
     return () => {
       live = false;
     };
@@ -66,15 +69,16 @@ export default function DocPage({ rel }) {
     lastWritten.current = null;
   }, [path, branch]);
 
+  const state = loaded.of === `${path}@${branch}` ? loaded.status : 'loading';
   return (
     <>
-      <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={loaded.status === 'ready'} threadCount={threads} />
+      <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} />
       <MirrorBanner />
       <ChangeRequestStrip />
-      {loaded.status === 'loading' && <PageSkeleton />}
-      {loaded.status === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
-      {loaded.status === 'missing' && <MissingPage rel={rel} />}
-      {loaded.status === 'ready' && (
+      {state === 'loading' && <PageSkeleton />}
+      {state === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
+      {state === 'missing' && <MissingPage rel={rel} />}
+      {state === 'ready' && (
         <Editor
           key={`${path}@${branch}#${nonce}`}
           rel={rel}

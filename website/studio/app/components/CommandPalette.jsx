@@ -33,6 +33,7 @@ import { useSummary, addPage, findByPath } from '../state/tree.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { quote } from '../lib/quote.js';
+import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
 import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui.jsx';
 import '../styles/commands.css';
 
@@ -41,36 +42,6 @@ const SHIFT = isMac ? '⇧' : 'Shift';
 // ---------------------------------------------------------------------------
 // Recent pages (per browser; a convenience, so every access is guarded)
 // ---------------------------------------------------------------------------
-
-const RECENT_KEY = 'neoflix-studio-recent';
-const RECENT_MAX = 8;
-
-function readRecent() {
-  try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
-function pushRecent(key) {
-  if (!key) return;
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify([key, ...readRecent().filter((k) => k !== key)].slice(0, RECENT_MAX)));
-  } catch {
-    /* private mode or storage full: recents just don't stick */
-  }
-}
-
-const routeKey = (r) => (r.view === 'docs' && r.rest ? `docs:${r.rest}` : r.view === 'site' ? `site:${r.rest || 'home'}` : null);
-
-// Once this chunk has loaded (first ⌘K), keep noting where the writer goes,
-// so "Recent" reflects pages opened from the sidebar too.
-if (typeof window !== 'undefined') {
-  pushRecent(routeKey(parseHash()));
-  window.addEventListener('hashchange', () => pushRecent(routeKey(parseHash())));
-}
 
 // ---------------------------------------------------------------------------
 // Search index (module-level cache, keyed on the pages-index object)

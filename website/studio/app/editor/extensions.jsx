@@ -89,10 +89,12 @@ const SlashCommand = Extension.create({
           let renderer;
           let el;
           const place = (clientRect) => {
-            if (!clientRect || !el) return;
+            const target = el;
+            if (!clientRect || !target) return;
             const virtual = { getBoundingClientRect: clientRect };
-            computePosition(virtual, el, { placement: 'bottom-start', strategy: 'fixed', middleware: [offset(6), flip({ padding: 8 }), shift({ padding: 8 })] }).then(({ x, y }) => {
-              Object.assign(el.style, { left: `${x}px`, top: `${y}px` });
+            computePosition(virtual, target, { placement: 'bottom-start', strategy: 'fixed', middleware: [offset(6), flip({ padding: 8 }), shift({ padding: 8 })] }).then(({ x, y }) => {
+              // The menu may have closed while this was measuring.
+              if (target.isConnected) Object.assign(target.style, { left: `${x}px`, top: `${y}px` });
             });
           };
           return {
@@ -268,6 +270,9 @@ const Keys = Extension.create({
   addKeyboardShortcuts() {
     return {
       'Mod-k': () => {
+        // With text selected ⌘K makes a link; from a bare caret it falls
+        // through to the Studio-wide search.
+        if (this.editor.state.selection.empty) return false;
         this.editor.view.dom.dispatchEvent(new CustomEvent('studio:link', { bubbles: true }));
         return true;
       },

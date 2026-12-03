@@ -38,7 +38,7 @@ export default function Overview() {
   }, [pages]);
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  const firstName = (user?.name || user?.login || '').split(/\s+/)[0];
+  const firstName = callName(user?.name || user?.login || '');
 
   return (
     <>
@@ -193,4 +193,17 @@ function Quick({ icon: Icon, title, desc, to }) {
       <ArrowRight size={15} color="var(--st-faint)" style={{ marginTop: 4 }} />
     </a>
   );
+}
+
+/**
+ * What to call someone in the greeting: their first name, skipping a title
+ * ("Dr. Jane Smith" → "Jane"). With only a title and a surname, keep both
+ * ("Dr. Smith"), rather than greeting them as "Dr.".
+ */
+function callName(name) {
+  const words = String(name).trim().split(/\s+/).filter(Boolean);
+  const isTitle = (w) => /^(dr|drs|prof|ir|mr|mrs|ms|mx|mevr|dhr)\.?$/i.test(w);
+  const rest = words.filter((w, i) => !(i === 0 && isTitle(w)));
+  if (!rest.length) return '';
+  return rest.length === 1 && rest.length < words.length ? words.join(' ') : rest[0];
 }

@@ -15,7 +15,6 @@ export const DEFAULT_SETTINGS = {
   width: 'normal',            // 'normal' | 'wide'
   spellcheck: true,
   outline: true,
-  showSourceIds: false,
 };
 
 function load() {

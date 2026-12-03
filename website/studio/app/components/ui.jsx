@@ -548,6 +548,7 @@ export function useHotkey(combo, handler, { enabled = true, allowInInputs = true
     const key = parts.pop();
     const want = { mod: parts.includes('mod'), shift: parts.includes('shift'), alt: parts.includes('alt') };
     const on = (e) => {
+      if (e.defaultPrevented) return; // already handled closer to the target (the editor's own keys)
       const mod = isMac ? e.metaKey : e.ctrlKey;
       if (mod !== want.mod || e.shiftKey !== want.shift || e.altKey !== want.alt) return;
       if (e.key.toLowerCase() !== key && e.code?.toLowerCase() !== `key${key}`) return;

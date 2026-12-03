@@ -5,8 +5,10 @@ import './studio.css';
 import { applyTheme } from './state/settings.js';
 import { ws } from './state/workspace.js';
 import App from './App.jsx';
+import { trackRecent } from './lib/recent.js';
 
 applyTheme();
+trackRecent();
 // Dev only: lets end-to-end checks read the workspace state.
 if (import.meta.env.DEV) window.__studio = { ws };
 createRoot(document.getElementById('studio-root')).render(<App />);

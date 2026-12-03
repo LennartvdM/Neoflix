@@ -249,12 +249,6 @@ function EditorPrefs({ s }) {
         desc="See the page as visitors will, next to what you are writing."
         render={(a) => <Toggle checked={s.preview === 'split'} onChange={(v) => setSetting('preview', v ? 'split' : 'off')} {...a} />}
       />
-      <Row
-        inline
-        label="Show block ids"
-        desc="For troubleshooting only: marks each block with the id that ties it to the original page file. Useful when a page saves in an unexpected way."
-        render={(a) => <Toggle checked={s.showSourceIds} onChange={(v) => setSetting('showSourceIds', v)} {...a} />}
-      />
     </Panel>
   );
 }

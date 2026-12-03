@@ -77,8 +77,8 @@ export function analyzePage(path, text) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/&#?[a-z0-9]+;/gi, ' ') // before '#' goes, or &#x20; leaves "& x20;"
     .replace(/[#>*_`~|\\-]+/g, ' ')
-    .replace(/&[a-z]+;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   out.words = out.text ? out.text.split(' ').length : 0;

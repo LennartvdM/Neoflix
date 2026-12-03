@@ -5,7 +5,7 @@ const narrow = () => typeof window !== 'undefined' && window.innerWidth <= 860;
 
 export const ui = createStore({
   palette: false, // command palette (⌘K)
-  paletteMode: 'search', // 'search' | 'commands'
+  paletteMode: 'search', // 'search' | 'actions' (alias: 'commands') — actions-only list
   sidebar: narrow() ? 'closed' : 'open',
   rightPanel: null, // null | 'comments' | 'history' | 'info'
   shortcuts: false,
