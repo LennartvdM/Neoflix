@@ -23,7 +23,12 @@ this change.
    across; a jump down the route pulls out to the whole map.
 3. **Staying goes deeper.** While you stay, the place comes up around
    its station: what it rests on, where it stops.
-4. **One gesture is one step.** Pagination, momentum swallowed.
+4. **One gesture is one step.** Pagination, momentum swallowed. **The
+   hover decides where it goes** (the owner, 2026-12): with the pointer
+   over a station, a stop on the route, a dot in the matrix or a unit,
+   a scroll tick hops there, whichever way the wheel turned (anything
+   with `data-goto="q:u"`). Over empty map, it takes one step along the
+   axis the wheel turned on.
 5. **A neighbour's reason is always legible.** Two axes, one meaning
    each: the same question in another unit (left/right), the same unit on
    another question (up/down).

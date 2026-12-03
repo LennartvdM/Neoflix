@@ -217,6 +217,7 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
       tabIndex={reach === 'next' ? 0 : -1}
       aria-current={here ? 'true' : undefined}
       aria-label={here ? undefined : `${question.short}, ${unit.name}: ${headline}`}
+      data-goto={here ? undefined : `${i}:${j}`}
       onClick={here ? undefined : () => onGo(i, j)}
     >
       <span className="trv-st__city">{unit.name}</span>
@@ -354,6 +355,7 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
               style={{ left: j * CW, top: i * CH }}
               aria-label={`${question.question} ${unit.name}`}
               aria-current={here ? 'true' : undefined}
+              data-goto={`${i}:${j}`}
               onClick={() => onGo(i, j)}
             />
           );
@@ -421,6 +423,7 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
             className={question.cells[j] ? undefined : 'none'}
             aria-pressed={j === u}
             tabIndex={panel ? 0 : -1}
+            data-goto={`${q}:${j}`}
             onClick={() => onGo(q, j)}
           >
             {unit.name}
@@ -477,6 +480,7 @@ function Route({ q, u, seen, shown, onGo }) {
             style={{ left: at(i) }}
             aria-current={i === q ? 'step' : undefined}
             tabIndex={shown ? 0 : -1}
+            data-goto={`${i}:${u}`}
             onClick={() => onGo(i, u)}
           >
             <span className="trv-route__dot" />
@@ -689,6 +693,15 @@ export default function Travelling() {
       if (at === 'call') {
         // Scrolling on is setting off.
         if (ay >= ax && sum[1] > 0) setOff();
+        return;
+      }
+      // Over a place (a station, a stop on the route, a dot in the
+      // matrix, a unit), the tick goes there, whichever way it turned.
+      // Elsewhere it takes one step along the axis it turned on.
+      const target = event.target.closest?.('[data-goto]');
+      if (target) {
+        const [tq, tu] = target.dataset.goto.split(':').map(Number);
+        go(tq, tu);
         return;
       }
       if (ax > ay) go(here.q, here.u + (sum[0] > 0 ? 1 : -1));

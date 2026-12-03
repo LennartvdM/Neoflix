@@ -259,7 +259,13 @@
 
 /* Near and far: the ways on are plain; further off fades with the
    distance; on a hop the whole map is legible. */
-.trv-st.next:hover { box-shadow: var(--shadow-hi); }
+/* Under the pointer a station is where the next scroll tick goes: it
+   comes up, ringed, and says so. */
+.trv-st[data-goto]:hover { opacity: 1; box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
+.trv-st[data-goto]::after { content: 'scroll to go here'; position: absolute; right: 22px; top: 20px; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 14px var(--text); letter-spacing: 0.02em; opacity: 0; transform: translateY(-4px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.trv-st[data-goto]:hover::after { opacity: 1; transform: none; }
+.trv-world.is-hopping .trv-st[data-goto]:hover { box-shadow: var(--shadow); }
+.trv-world.is-hopping .trv-st[data-goto]::after { opacity: 0; }
 .trv-st.off { opacity: 0.5; }
 .trv-st.soon { opacity: 0.85; }
 .trv-st.far { opacity: 0.3; }
