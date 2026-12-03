@@ -289,16 +289,30 @@ export async function writeText(path, content) {
   putDraft({ path, content, baseSha: prev ? prev.baseSha : base.sha, updatedAt: Date.now() });
 }
 
+/**
+ * The branch's blob sha for a file, without downloading it when the tree
+ * listing already knows it — a replaced or deleted video can be tens of MB.
+ * null when the file doesn't exist on the branch.
+ */
+async function baseShaOf(path) {
+  if (cache.has(path)) return cache.get(path).sha;
+  const listed = ws.get().files.find((f) => f.path === path);
+  if (listed) return listed.sha;
+  if (ws.get().files.length && path.startsWith(`${STUDIO.docsRoot}/`)) return null;
+  return (await loadBase(path).catch(() => ({ sha: null }))).sha;
+}
+
 export async function writeBinary(path, base64) {
-  const base = await loadBase(path).catch(() => ({ sha: null }));
-  putDraft({ path, base64, baseSha: base.sha, updatedAt: Date.now() });
+  putDraft({ path, base64, baseSha: await baseShaOf(path), updatedAt: Date.now() });
 }
 
 export async function deleteFile(path) {
-  const base = await loadBase(path);
-  if (base.content == null && !ws.get().drafts[path]) return;
-  if (base.content == null) return dropDraft(path); // never saved: just forget it
-  putDraft({ path, delete: true, baseSha: base.sha, updatedAt: Date.now() });
+  const sha = await baseShaOf(path);
+  if (sha == null) {
+    if (ws.get().drafts[path]) dropDraft(path); // never saved: just forget it
+    return;
+  }
+  putDraft({ path, delete: true, baseSha: sha, updatedAt: Date.now() });
 }
 
 export function discard(path) {
@@ -376,7 +390,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
 
   if (branch === live && settings.get().publishMode === 'change-requests') {
     const title = crTitle || describe(list);
-    const cr = await openChangeRequest(title, { carryDrafts: true, quiet: auto });
+    const cr = await openChangeRequest(title, { carryDrafts: true, fromSave: true });
     branch = cr.branch;
   }
 
@@ -490,7 +504,7 @@ export async function refreshChangeRequests() {
  * first save (GitHub refuses a PR with no commits); until then the CR is
  * "pending" — it has a title and a branch, and shows as a draft.
  */
-export async function openChangeRequest(title, { description = '', carryDrafts = false, quiet = false } = {}) {
+export async function openChangeRequest(title, { description = '', carryDrafts = false, fromSave = false } = {}) {
   const { live, drafts } = ws.get();
   const name = branchForTitle(title);
   await backend.createBranch(name, live);
@@ -504,8 +518,8 @@ export async function openChangeRequest(title, { description = '', carryDrafts =
   }
   ws.set((s) => ({ pending: { ...s.pending, [name]: meta } }));
   await switchBranch(name, { quiet: true });
-  if (!quiet) toast(`Change request ${quote(title)} started — it opens for review when you first save`);
-  else toast(`Your edits went into a new change request: ${quote(title)}`);
+  if (fromSave) toast(`Saved as a new change request, ${quote(title)} — nothing is live until it’s merged`);
+  else toast(`Change request ${quote(title)} started — it opens for review when you first save`);
   return { ...meta, status: 'draft', id: null };
 }
 

@@ -91,6 +91,24 @@ export function studioDevApi({ repoRoot } = {}) {
           }
           // SVG is a document: never let one run script in the Studio's origin.
           if (ext === '.svg') res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'");
+          // Byte ranges, so a <video> preview can seek without the whole file.
+          res.setHeader('Accept-Ranges', 'bytes');
+          const size = r.buf.length;
+          const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+          if (m && (m[1] || m[2])) {
+            const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+            const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+            if (start >= size || start > end) {
+              res.statusCode = 416;
+              res.setHeader('Content-Range', `bytes */${size}`);
+              return res.end();
+            }
+            res.statusCode = 206;
+            res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+            res.setHeader('Content-Length', String(end - start + 1));
+            return res.end(r.buf.subarray(start, end + 1));
+          }
+          res.setHeader('Content-Length', String(size));
           res.end(r.buf);
         } catch (e) {
           res.statusCode = e.code === 'invalid' ? 400 : 404;

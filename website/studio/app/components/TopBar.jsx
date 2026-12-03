@@ -226,7 +226,7 @@ export function MergeDialog({ open, onClose, cr }) {
         <strong style={{ color: 'var(--st-text)' }}>{cr.title}</strong>
         {cr.id != null && <span className="st-muted"> · #{cr.id}</span>}
         <br />
-        Merging publishes these changes to the live {kind === 'github' ? 'site (Netlify rebuilds it in a minute or two)' : 'branch on this computer'}.
+        Merging publishes these changes to the live {kind === 'github' ? 'site (Netlify rebuilds it in a minute or two)' : 'version on this computer'}.
       </p>
       {unsaved > 0 && (
         <div className="st-banner" style={{ borderRadius: 8, border: 0, marginBottom: 12 }}>
