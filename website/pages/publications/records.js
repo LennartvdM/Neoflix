@@ -278,8 +278,11 @@ export function shortAuthors(record, max = 3) {
   const names = record?.authors || [];
   const initials = names.slice(0, max).map((name) => {
     const parts = name.split(' ').filter(Boolean);
-    const surname = parts.pop();
-    return `${surname} ${parts.map((p) => p[0]).join('')}`;
+    const surname = [parts.pop()];
+    // Lowercase particles stay with the surname: "Henriette A. van Zanten"
+    // → "van Zanten HA", "Arjan B. te Pas" → "te Pas AB".
+    while (parts.length > 1 && /^\p{Ll}/u.test(parts[parts.length - 1])) surname.unshift(parts.pop());
+    return `${surname.join(' ')} ${parts.map((p) => p[0]).join('')}`;
   });
   return names.length > max ? `${initials.join(', ')}, et al.` : initials.join(', ');
 }
