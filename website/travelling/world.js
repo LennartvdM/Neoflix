@@ -15,6 +15,18 @@ import { QUESTIONS, UNITS } from './places.js';
 // The stage is drawn at this size and scaled as one piece.
 export const STAGE = { w: 1440, h: 900 };
 
+/**
+ * Where the world sits on the stage. The slots below are drawn for the
+ * full 1440×900; since the console took the top of the stage and the
+ * route the bottom, the world is shown smaller, in the window between
+ * them: `scale`, with its origin at (`x`, `y`) on the stage, seen through
+ * a window from `top` to `bottom`. Nothing inside moves; the whole
+ * world is placed as one piece, so its slots and tracks keep their
+ * numbers.
+ */
+export const VIEW = { top: 128, bottom: 792, x: 190, y: 87, scale: 0.8 };
+export const toStage = (x, y) => ({ x: x * VIEW.scale + VIEW.x, y: y * VIEW.scale + VIEW.y });
+
 // Where each role stands, in stage coordinates.
 // The places keep their distance from the subject (some 50 to 80 px), so
 // a stretch of track shows between any two of them. Move a slot and the
@@ -75,6 +87,7 @@ export const SEAMS_OPEN_AT = 3;
  */
 const TRACK = {
   // row
+  beyondPassed: 'M-220 384 L262 388',
   passed: 'M262 388 L670 400',
   near: 'M670 400 C860 400 950 301 1125 301',
   beyondNear: 'M1125 301 L1480 298',
@@ -90,6 +103,9 @@ const TRACK = {
 // Where the edge spur stops.
 export const TERMINUS = { x: 978, y: 762 };
 
+// The dash pattern of every track: 14 on, 17 off (also in travelling.css).
+export const DASH = { on: 14, off: 17, width: 7 };
+
 // How far the dashes flow per step, per axis: about one step of the world.
 export const DASH_FLOW = { row: 372, column: 248 };
 
@@ -99,6 +115,7 @@ export function tracks(q, u, depth) {
   const lastU = UNITS.length - 1;
   const out = [];
   const line = (key, axis) => out.push({ key, axis, d: TRACK[key] });
+  if (u > 1) line('beyondPassed', 'row');
   if (u > 0) line('passed', 'row');
   if (u < lastU) line('near', 'row');
   if (u < lastU - 1) line('beyondNear', 'row');

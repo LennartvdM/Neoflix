@@ -15,7 +15,7 @@ Prezi (one camera move over a world that already lies there whole):
 2. **There is no camera.** The reader stays put. Nothing zooms. What is
    ahead is small and faint, grows when you reach it, shrinks behind you.
 3. **The world exists only around you.** Two steps ahead, one behind. The
-   whole is never on the stage; it is the small matrix in the sidebar.
+   whole is never on the stage; it is the small matrix in the panel.
 4. **One gesture is one step.** Pagination, momentum swallowed.
 5. **A neighbour's reason is always legible.** Two axes, one meaning
    each: the same question in another unit (left/right), the same unit on
@@ -28,13 +28,48 @@ Prezi (one camera move over a world that already lies there whole):
 |---|---|
 | `places.js` | The words: units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
 | `world.js` | The rules, no drawing: slots, depths and their timings, the wheel thresholds, `around(q, u, depth)` (what stands where), addresses. Node-safe. **Tune the feel here.** |
-| `Travelling.jsx` | Draws it and listens: the card lifecycle, keys, wheel, the matrix, "Your way here", the "As published" control. |
+| `Travelling.jsx` | Draws it and listens: the phases, the card lifecycle, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `Dust.jsx` | The loose dashes on the call, and their falling into line as the tracks. A canvas. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 
 It has its own chrome, so `App.jsx` renders it outside the navbar and
 the page slide, like the composition. Its address is in
 `shared/routeMeta.js` (canonical points at `/`, so it stays out of the
 sitemap).
+
+## The call, the panel and the route
+
+After the owner's look at Google's Antigravity sign-in (2026-12): a page
+that opens with one call to action and one function, and on a scroll
+clears out of the way.
+
+- **The call.** The console is the page: the name, one sentence, one
+  question in a field (↑↓ chooses another), one button. Behind it the
+  stage is strewn with loose dashes that turn away from the pointer
+  (`Dust.jsx`). On Antigravity that effect is decoration; here it has a
+  job.
+- **Setting off** (the button, scroll down, ↓ → Enter or Space): the
+  console clears upward and unfolds into the **panel** across the top
+  (the question row travels from the field to the panel's first line;
+  units, view switch, depth and the small matrix unfold a beat later),
+  and the loose dashes **fall into line as the tracks** of the place you
+  arrive at: what was loose becomes a plan. Each place on a track takes
+  the nearest loose dash; the rest fade. The tracks are measured from the
+  same paths and dash offsets they are drawn with, so the hand-over from
+  canvas to SVG is seamless.
+- **The route** along the bottom is the story walked: the eight
+  questions in the order a unit meets them, a dark marker with the unit
+  you are in, what you have walked in blue. Every stop is a link.
+- **Back to the call:** up from the first question (↑ or a scroll up),
+  or the name in the panel. The world goes, the line breaks up into
+  dust, the panel folds back into the call.
+
+The phases are `call → leaving → here → returning` (`data-phase` on the
+root). A link to a place arrives straight in `here`; so does a screen
+under 900 px, which has no call. The world is drawn at its old full-stage
+coordinates and placed, smaller, in the window between panel and route
+as one piece (`VIEW` in `world.js`); move the window there, never the
+slots.
 
 ## Roles and slots
 
@@ -113,7 +148,7 @@ follows the reader with `replaceState`, so Back leaves the interface.
   wide it falls back to a stack that is not designed, only made not to
   break.
 - **The answers are shortened by Claude, not the researcher's wording**,
-  and the sidebar says so. Keep that label or replace the sentences
+  and the panel says so. Keep that label or replace the sentences
   before this is more than a design study. Film lines are verbatim
   subtitles; never edit those.
 - **No Google Fonts.** The prototype linked them; here the faces come
@@ -121,6 +156,9 @@ follows the reader with `replaceState`, so Back leaves the interface.
 
 ## Not yet verified
 
+- **The call's timings are guesses too:** the fold (.85 s), the dust
+  (`MOVE_MS`, `SPREAD_MS` in `Dust.jsx`). The tracks on the light stage
+  are faint once the cards are in; maybe they want more contrast.
 - **Never felt on a real trackpad or mouse.** The wheel threshold and
   gap (`WHEEL`) and the dwell timings (`DEPTHS`) are guesses.
 - Rough spots carried over from the prototype: the `passed` card is

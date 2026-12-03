@@ -2,6 +2,9 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { QUESTIONS, UNITS, TOOLBOX_TREE } from './places.js';
 import {
   STAGE,
+  VIEW,
+  toStage,
+  DASH,
   SLOTS,
   PITCH,
   DEPTHS,
@@ -18,6 +21,7 @@ import {
   addressOf,
   placeAt,
 } from './world.js';
+import Dust from './Dust.jsx';
 import './travelling.css';
 
 /**
@@ -149,6 +153,25 @@ function reducer(state, action) {
       const next = { ...state, depth, held: state.held || !!action.hold };
       return reconcile(next, around(state.q, state.u, depth), 'dwell', action.now);
     }
+    case 'arrive': {
+      // Setting off from the call: the world is drawn afresh around the
+      // chosen question, everything coming out from behind the subject.
+      const { q } = action;
+      const { u } = state;
+      const first = state.step === 0;
+      const next = {
+        ...state,
+        q,
+        depth: 1,
+        held: false,
+        step: state.step + 1,
+        move: [0, 0],
+        cards: [],
+        trail: first ? [[q, u]] : q === state.q ? state.trail : [...state.trail, [q, u]],
+        seen: { ...(first ? {} : state.seen), [`${q}:${u}`]: true },
+      };
+      return reconcile(next, around(q, u, 1), 'dwell', action.now);
+    }
     case 'settle':
       if (!state.cards.some((c) => c.phase === 'enter')) return state;
       return {
@@ -271,88 +294,173 @@ function Card({ card, onGo, apart }) {
   );
 }
 
-/** The whole, small. It is never on the stage; this is where it lives. */
-function Matrix({ q, u, depth, seen, trail, onGo }) {
+/** The whole, small: every place as a dot, your trail through them. */
+function Mini({ q, u, depth, seen, trail, onGo }) {
+  const CW = 12;
+  const CH = 10;
   const points = trail
     .slice(-7)
-    .map(([i, j]) => `${j * 22 + 11},${i * 36 + 18}`)
+    .map(([i, j]) => `${j * CW + CW / 2},${i * CH + CH / 2}`)
     .join(' ');
   return (
-    <div className="trv-matrix" style={{ '--units': UNITS.length }}>
-      <span />
-      {UNITS.map((unit) => (
-        <span key={unit.id} className="trv-matrix__col" title={unit.name}>
-          {unit.id}
-        </span>
-      ))}
-      {QUESTIONS.map((question, i) => (
-        <React.Fragment key={question.slug}>
-          <span className={`trv-matrix__lab${i === q ? ' on' : ''}`}>{question.short}</span>
-          {UNITS.map((unit, j) => {
-            const here = i === q && j === u;
-            const classes = [
-              'trv-matrix__cell',
-              !question.cells[j] && 'none',
-              here && 'on',
-              isNeighbour(i, j, q, u, depth) && 'nb',
-              seen[`${i}:${j}`] && 'seen',
-            ]
-              .filter(Boolean)
-              .join(' ');
-            return (
-              <button
-                key={unit.id}
-                type="button"
-                className={classes}
-                aria-label={`${question.question} ${unit.name}`}
-                aria-current={here ? 'true' : undefined}
-                onClick={() => onGo(i, j)}
-              >
-                <span className="trv-matrix__dot" />
-              </button>
-            );
-          })}
-        </React.Fragment>
-      ))}
-      <svg
-        className="trv-matrix__trail"
-        width={UNITS.length * 22}
-        height={QUESTIONS.length * 36}
-        viewBox={`0 0 ${UNITS.length * 22} ${QUESTIONS.length * 36}`}
-        aria-hidden="true"
-      >
+    <div className="trv-mini panel-only" style={{ '--d': '0.5s' }} role="group" aria-label="Every place">
+      <svg width={UNITS.length * CW} height={QUESTIONS.length * CH} aria-hidden="true">
         <polyline points={points} />
       </svg>
+      {QUESTIONS.map((question, i) =>
+        UNITS.map((unit, j) => {
+          const here = i === q && j === u;
+          const classes = [
+            'trv-mini__cell',
+            !question.cells[j] && 'none',
+            here && 'on',
+            isNeighbour(i, j, q, u, depth) && 'nb',
+            seen[`${i}:${j}`] && 'seen',
+          ]
+            .filter(Boolean)
+            .join(' ');
+          return (
+            <button
+              key={`${i}:${j}`}
+              type="button"
+              className={classes}
+              style={{ left: j * CW, top: i * CH }}
+              aria-label={`${question.question} ${unit.name}`}
+              aria-current={here ? 'true' : undefined}
+              onClick={() => onGo(i, j)}
+            />
+          );
+        })
+      )}
     </div>
   );
 }
 
-/** The last moves, as words. */
-function Way({ trail }) {
-  const recent = trail.slice(-6);
+const number = (i) => String(i + 1).padStart(2, '0');
+
+/**
+ * The console. On arrival it is the whole page: a name, one sentence, one
+ * question in a field and one button (after the owner's look at Google's
+ * Antigravity sign-in, 2026-12: a page that opens with a simple call to
+ * action and a function). When you set off it clears out of the way,
+ * upward, and unfolds into the control panel. The question itself
+ * travels: the same element goes from the field to the panel's first
+ * line. Everything else either belongs to the call and folds away, or
+ * belongs to the panel and unfolds, a beat after the move.
+ */
+function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+  const question = QUESTIONS[q];
   return (
-    <div className="trv-way">
-      <div className="trv-way__t">Your way here</div>
-      {recent.map(([i, j], n) => {
-        const unit = UNITS[j];
-        const question = QUESTIONS[i];
-        const from = recent[n - 1];
-        const dq = from ? i - from[0] : 0;
-        const du = from ? j - from[1] : 0;
-        let arrow = '·';
-        let words = `${unit.name}, ${question.short.toLowerCase()}`;
-        if (from && dq && du) arrow = '↘';
-        else if (from && du) [arrow, words] = [du > 0 ? '→' : '←', unit.name];
-        else if (from) [arrow, words] = [dq > 0 ? '↓' : '↑', question.short];
+    <section className={`trv-console${panel ? ' is-panel' : ''}`} aria-label={panel ? 'Controls' : 'Start'}>
+      <h1 className="trv-console__brand">
+        <button type="button" onClick={panel ? onHome : undefined} tabIndex={panel ? 0 : -1} title={panel ? 'Back to the start' : undefined}>
+          <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
+            {[4, 16, 28, 40].map((cx, i) => (
+              <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
+            ))}
+          </svg>
+          Neoflix
+        </button>
+      </h1>
+      <p className="trv-console__lede call-only">
+        Four neonatal units film their care and review it together. Ask all four the same question.
+      </p>
+      <div className="trv-console__field call-only" aria-hidden="true" />
+      <div className="trv-console__ask">
+        <b>{number(q)}</b>
+        <h2>{question.question}</h2>
+        <span className="trv-console__steps">
+          <button type="button" aria-label="Previous question" disabled={q === 0} onClick={() => onStep(-1)}>
+            ↑
+          </button>
+          <button type="button" aria-label="Next question" disabled={q === QUESTIONS.length - 1} onClick={() => onStep(1)}>
+            ↓
+          </button>
+        </span>
+      </div>
+      <button type="button" className="trv-console__go call-only" onClick={onSetOff} tabIndex={panel ? -1 : 0}>
+        Ask the four units
+      </button>
+      <p className="trv-console__hint call-only">or scroll down · arrows and a trackpad work all the way</p>
+
+      <p className="trv-console__note panel-only" style={{ '--d': '0.3s' }}>
+        A design study. Answers are shortened from each unit’s own page; film lines are its subtitles.
+      </p>
+      <div className="trv-console__units panel-only" style={{ '--d': '0.36s' }} role="group" aria-label="Unit">
+        {UNITS.map((unit, j) => (
+          <button
+            key={unit.id}
+            type="button"
+            className={question.cells[j] ? undefined : 'none'}
+            aria-pressed={j === u}
+            tabIndex={panel ? 0 : -1}
+            onClick={() => onGo(q, j)}
+          >
+            {unit.name}
+          </button>
+        ))}
+      </div>
+      <div className="trv-console__switch panel-only" style={{ '--d': '0.42s' }} role="group" aria-label="View">
+        <button type="button" aria-pressed={!published} tabIndex={panel ? 0 : -1} onClick={() => onPublished(false)}>
+          Travelling
+        </button>
+        <button type="button" aria-pressed={published} tabIndex={panel ? 0 : -1} onClick={() => onPublished(true)}>
+          As published
+        </button>
+      </div>
+      <div className="trv-console__depth panel-only" style={{ '--d': '0.48s' }} role="group" aria-label="Depth">
+        <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
+        {DEPTHS.map((level, i) => (
+          <button
+            key={level.name}
+            type="button"
+            className={i + 1 <= depth ? 'on' : undefined}
+            aria-pressed={i + 1 <= depth}
+            tabIndex={panel ? 0 : -1}
+            onClick={() => onDepth(i + 1)}
+          >
+            {level.name}
+          </button>
+        ))}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * The route: the eight questions in the order a unit meets them, as a
+ * line along the bottom. The story is walked along it: going down a
+ * question is a stop further on, and the dark marker (with the unit you
+ * are in) travels the line. What you have walked is drawn in blue.
+ */
+function Route({ q, u, seen, shown, onGo }) {
+  const at = (i) => `${(i / (QUESTIONS.length - 1)) * 100}%`;
+  return (
+    <nav className={`trv-route${shown ? ' shown' : ''}`} aria-label="The questions, in the order a unit meets them">
+      <span className="trv-route__line" />
+      <span className="trv-route__walked" style={{ width: at(q) }} />
+      {QUESTIONS.map((question, i) => {
+        const been = UNITS.some((unit, j) => seen[`${i}:${j}`]);
         return (
-          // The trail only grows, so its position from the end is stable.
-          <div key={trail.length - recent.length + n} className="trv-way__st">
-            <i>{arrow}</i>
-            {words}
-          </div>
+          <button
+            key={question.slug}
+            type="button"
+            className={`trv-route__stop${i === q ? ' on' : ''}${been ? ' been' : ''}`}
+            style={{ left: at(i) }}
+            aria-current={i === q ? 'step' : undefined}
+            tabIndex={shown ? 0 : -1}
+            onClick={() => onGo(i, u)}
+          >
+            <span className="trv-route__dot" />
+            <span className="trv-route__lab">{question.short}</span>
+          </button>
         );
       })}
-    </div>
+      <span className="trv-route__here" style={{ left: at(q) }} aria-hidden="true">
+        <i>{UNITS[u].name}</i>
+      </span>
+    </nav>
   );
 }
 
@@ -399,17 +507,108 @@ function AsPublished({ question }) {
   );
 }
 
-const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const inWords = (n) => NUMBER_WORDS[n] ?? String(n);
+function useReducedMotion() {
+  const [reduced] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  return reduced;
+}
 
+// Where the subject sits in the world: the tracks are laid outward from it.
+const HUB = { x: 670, y: 400 };
+
+/**
+ * The phases of a visit:
+ *   call       the console is the page; the dashes are loose
+ *   leaving    the console clears upward; the dashes fall into line
+ *   here       travelling: the panel on top, the world, the route below
+ *   returning  the world goes, the line breaks up, the panel folds back
+ * A link to a place (?q=…&unit=…) arrives straight in `here`.
+ */
 export default function Travelling() {
-  const [state, dispatch] = useReducer(reducer, null, () => init(placeAt(window.location.search) || START));
+  const [linked] = useState(() => placeAt(window.location.search));
+  const [state, dispatch] = useReducer(reducer, null, () => init(linked || START));
+  const [phase, setPhase] = useState(linked ? 'here' : 'call');
+  const [choice, setChoice] = useState((linked || START).q);
+  const [arriving, setArriving] = useState(false);
   const [published, setPublished] = useState(false);
   const { scale, flow } = useFit();
+  const reduced = useReducedMotion();
   const stageRef = useRef(null);
+  const probeRef = useRef(null);
   const { q, u, depth, held, step, trail, seen, cards, serial, leaves } = state;
+  // On a narrow screen there is no call: it opens on the stack.
+  const ph = flow ? 'here' : phase;
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const phaseRef = useRef(ph);
+  phaseRef.current = ph;
+  const choiceRef = useRef(choice);
+  choiceRef.current = choice;
+  const flowRef = useRef(flow);
+  flowRef.current = flow;
+  const idleRef = useRef(published || flow);
+  idleRef.current = published || flow;
 
   const go = (nq, nu) => dispatch({ type: 'go', q: nq, u: nu, now: performance.now() });
+  const setOff = () => {
+    if (phaseRef.current === 'call') setPhase('leaving');
+  };
+  const toCall = () => {
+    if (phaseRef.current !== 'here' || flowRef.current) return;
+    setChoice(stateRef.current.q);
+    setPublished(false);
+    setPhase('returning');
+  };
+  const onDustDone = (inLine) => {
+    if (inLine) {
+      dispatch({ type: 'arrive', q: choiceRef.current, now: performance.now() });
+      setPhase('here');
+      setArriving(true);
+    } else setPhase('call');
+  };
+
+  useEffect(() => {
+    if (!arriving) return undefined;
+    const timer = setTimeout(() => setArriving(false), 900);
+    return () => clearTimeout(timer);
+  }, [arriving]);
+
+  /**
+   * Where the tracks' dashes are, on the stage, for the dust to fall into
+   * (or break up from). Measured from the same paths and dash offsets the
+   * tracks are drawn with, so the hand-over is seamless.
+   */
+  const targetsFor = () => {
+    const path = probeRef.current;
+    if (!path) return [];
+    const st = stateRef.current;
+    const [tq, tu, td] = phaseRef.current === 'leaving' ? [choiceRef.current, st.u, 1] : [st.q, st.u, st.depth];
+    const period = DASH.on + DASH.off;
+    const out = [];
+    for (const line of tracks(tq, tu, td)) {
+      const offset = line.axis === 'row' ? tu * DASH_FLOW.row : line.axis === 'column' ? tq * DASH_FLOW.column : 0;
+      path.setAttribute('d', line.d);
+      const len = path.getTotalLength();
+      for (let c = DASH.on / 2 - (((offset % period) + period) % period); c < len; c += period) {
+        if (c < 0) continue;
+        const p = path.getPointAtLength(c);
+        const a = path.getPointAtLength(Math.max(0, c - 1));
+        const b = path.getPointAtLength(Math.min(len, c + 1));
+        const on = toStage(p.x, p.y);
+        if (on.y < VIEW.top + 4 || on.y > VIEW.bottom - 4 || on.x < -10 || on.x > STAGE.w + 10) continue;
+        out.push({
+          x: on.x,
+          y: on.y,
+          a: Math.atan2(b.y - a.y, b.x - a.x),
+          len: DASH.on * VIEW.scale,
+          w: DASH.width * VIEW.scale,
+          // Laid outward from where you stand.
+          delay: Math.min(460, Math.hypot(p.x - HUB.x, p.y - HUB.y) * 0.55),
+        });
+      }
+    }
+    return out;
+  };
 
   // New cards are painted once where they start, then sent to their slot.
   useEffect(() => {
@@ -432,35 +631,46 @@ export default function Travelling() {
 
   // Staying goes deeper. Every move starts the clock again.
   useEffect(() => {
-    if (held || published) return undefined;
+    if (held || published || ph !== 'here') return undefined;
     const timers = DEPTHS.map((level, i) =>
       i === 0
         ? null
         : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise', now: performance.now() }), level.after)
     );
     return () => timers.forEach(clearTimeout);
-  }, [step, held, published]);
+  }, [step, held, published, ph]);
 
   // A place has an address. It follows the reader without filling the
   // history: Back leaves the interface, the trail is the way back in it.
   useEffect(() => {
-    if (step === 0) return;
+    if (step === 0 || ph !== 'here') return;
     try {
       window.history.replaceState(window.history.state, '', window.location.pathname + addressOf(q, u));
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
     }
-  }, [step, q, u]);
+  }, [step, q, u, ph]);
 
   useEffect(() => {
     const onKey = (event) => {
       if (event.target.closest?.('textarea,input') || event.metaKey || event.ctrlKey || event.altKey) return;
       const here = stateRef.current;
-      if (event.key === 'ArrowRight') go(here.q, here.u + 1);
+      const onButton = !!event.target.closest?.('button');
+      const now = phaseRef.current;
+      if (now === 'call') {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) setOff();
+        else return;
+      } else if (now !== 'here') {
+        // Mid-move: keys wait.
+        if (!event.key.startsWith('Arrow')) return;
+      } else if (event.key === 'ArrowRight') go(here.q, here.u + 1);
       else if (event.key === 'ArrowLeft') go(here.q, here.u - 1);
       else if (event.key === 'ArrowDown') go(here.q + 1, here.u);
-      else if (event.key === 'ArrowUp') go(here.q - 1, here.u);
-      else if (event.key === ' ' && !event.target.closest?.('button')) {
+      else if (event.key === 'ArrowUp') {
+        // Up from the first question is back to the start.
+        if (here.q === 0) toCall();
+        else go(here.q - 1, here.u);
+      } else if (event.key === ' ' && !onButton) {
         // Space brings the next depth now.
         dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise', now: performance.now() });
       } else return;
@@ -472,10 +682,6 @@ export default function Travelling() {
 
   // One gesture, one step (see WHEEL in world.js). A native listener:
   // React's wheel events are passive and could not stop the page.
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  const idleRef = useRef(published || flow);
-  idleRef.current = published || flow;
   useEffect(() => {
     const stage = stageRef.current;
     let sum = [0, 0];
@@ -491,6 +697,8 @@ export default function Travelling() {
       }
       last = now;
       if (spent) return;
+      const at = phaseRef.current;
+      if (at === 'leaving' || at === 'returning') return;
       sum[0] += event.deltaX;
       sum[1] += event.deltaY;
       const ax = Math.abs(sum[0]);
@@ -498,94 +706,97 @@ export default function Travelling() {
       if (Math.max(ax, ay) < WHEEL.threshold) return;
       spent = true;
       const here = stateRef.current;
+      if (at === 'call') {
+        // Scrolling on is setting off.
+        if (ay >= ax && sum[1] > 0) setOff();
+        return;
+      }
       if (ax > ay) go(here.q, here.u + (sum[0] > 0 ? 1 : -1));
+      else if (sum[1] < 0 && here.q === 0) toCall();
       else go(here.q + (sum[1] > 0 ? 1 : -1), here.u);
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onWheel);
   }, []);
 
+  const panel = ph === 'leaving' || ph === 'here';
+  const shownQ = ph === 'call' || ph === 'leaving' ? choice : q;
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
   const lines = tracks(q, u, depth);
+  const world = ph === 'here' || ph === 'returning';
 
   return (
-    <div className={`trv${flow ? ' flow' : ''}`} style={{ '--s': scale }}>
+    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}`} data-phase={ph} style={{ '--s': scale }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
-          <aside className="trv-side">
-            <h1>Neoflix</h1>
-            <div className="trv-side__sub">
-              {inWords(QUESTIONS.length)} questions, {inWords(UNITS.length)} units
-            </div>
-            <Matrix q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
-            <Way trail={trail} />
-            <div className="trv-side__hint">
-              <b>← →</b> another unit, <b>↑ ↓</b> another question. Arrows, a swipe, or a click.
-              <br />
-              <b>Moving</b> goes sideways. <b>Staying</b> goes deeper; <b>Space</b> brings it now.
-            </div>
-            <div className="trv-side__note">
-              A design study. Answers are shortened from each unit’s own page in the Neoflix toolbox; film lines are the
-              film’s subtitles.
-            </div>
-          </aside>
-
-          <div className="trv-head">
-            <b>{String(q + 1).padStart(2, '0')}</b>
-            <h2>{question.question}</h2>
-            <span>the question is the same anywhere</span>
-          </div>
-          <div className="trv-sr" aria-live="polite">
-            {unit.name}: {cell ? `${cell.h} ${cell.b}` : 'Not said.'}
-          </div>
-
-          <div className="trv-switch" role="group" aria-label="View">
-            <button type="button" aria-pressed={!published} onClick={() => setPublished(false)}>
-              Travelling
-            </button>
-            <button type="button" aria-pressed={published} onClick={() => setPublished(true)}>
-              As published
-            </button>
-          </div>
-
-          {published ? (
-            <AsPublished question={question} />
-          ) : (
-            <>
-              <svg className="trv-tracks" viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} aria-hidden="true">
-                {lines.map((line) => (
-                  <path
-                    key={line.key}
-                    d={line.d}
-                    // The dashes pass with the world: a step right sends them left.
-                    style={{ strokeDashoffset: line.axis === 'row' ? u * DASH_FLOW.row : line.axis === 'column' ? q * DASH_FLOW.column : 0 }}
-                  />
-                ))}
-                {depth >= DEPTHS.length ? <circle cx={TERMINUS.x} cy={TERMINUS.y} r="7" /> : null}
-              </svg>
-              <div className="trv-field">
-                {cards.map((card) => (
-                  <Card key={card.id} card={card} onGo={go} apart={depth >= SEAMS_OPEN_AT} />
-                ))}
-              </div>
-              <div className="trv-meter" role="group" aria-label="Depth">
-                {DEPTHS.map((level, i) => (
-                  <button
-                    key={level.name}
-                    type="button"
-                    className={i + 1 <= depth ? 'on' : undefined}
-                    aria-pressed={i + 1 <= depth}
-                    onClick={() => dispatch({ type: 'depth', depth: i + 1, hold: true, now: performance.now() })}
-                  >
-                    {level.name}
-                  </button>
-                ))}
-                <i>{depth < DEPTHS.length && !held ? 'stay …' : ''}</i>
-              </div>
-            </>
+          <svg className="trv-probe" aria-hidden="true">
+            <path ref={probeRef} />
+          </svg>
+          {flow ? null : (
+            <Dust
+              className={`trv-dust${ph === 'here' ? ' is-done' : ''}`}
+              gathered={ph === 'leaving' || ph === 'here'}
+              targetsFor={targetsFor}
+              onDone={onDustDone}
+              scale={scale}
+              reduced={reduced}
+            />
           )}
+
+          {world && published ? <AsPublished question={question} /> : null}
+          {world && !published ? (
+            <div
+              className={`trv-view${ph === 'returning' ? ' is-going' : ''}`}
+              style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}
+            >
+              <div
+                className="trv-world"
+                style={{ transform: `translate(${VIEW.x}px, ${VIEW.y - VIEW.top}px) scale(${VIEW.scale})` }}
+              >
+                <svg className="trv-tracks" viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} aria-hidden="true">
+                  {lines.map((line) => (
+                    <path
+                      key={line.key}
+                      d={line.d}
+                      // The dashes pass with the world: a step right sends them left.
+                      style={{ strokeDashoffset: line.axis === 'row' ? u * DASH_FLOW.row : line.axis === 'column' ? q * DASH_FLOW.column : 0 }}
+                    />
+                  ))}
+                  {depth >= DEPTHS.length ? <circle cx={TERMINUS.x} cy={TERMINUS.y} r="7" /> : null}
+                </svg>
+                <div className="trv-field">
+                  {cards.map((card) => (
+                    <Card key={card.id} card={card} onGo={go} apart={depth >= SEAMS_OPEN_AT} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          <Console
+            panel={panel}
+            q={shownQ}
+            u={u}
+            onStep={(d) => (ph === 'here' ? go(q + d, u) : setChoice((c) => Math.max(0, Math.min(QUESTIONS.length - 1, c + d))))}
+            onSetOff={setOff}
+            onHome={toCall}
+            onGo={go}
+            depth={depth}
+            held={held}
+            onDepth={(d) => dispatch({ type: 'depth', depth: d, hold: true, now: performance.now() })}
+            published={published}
+            onPublished={setPublished}
+          >
+            <Mini q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
+          </Console>
+
+          <Route q={q} u={u} seen={seen} shown={ph === 'here'} onGo={go} />
+
+          <div className="trv-sr" aria-live="polite">
+            {ph === 'here' ? `${unit.name}: ${cell ? `${cell.h} ${cell.b}` : 'Not said.'}` : ''}
+          </div>
         </div>
       </div>
     </div>
