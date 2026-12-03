@@ -19,6 +19,13 @@ import { SiteLoading, SiteSection, FileProblem } from './common.jsx';
 
 const NEOFLIX_CONTENT = 'website/pages/neoflix/content.js';
 
+/** A phone panel's poster as a repo path. Some panels name a constant
+ *  (`poster: INTRO_BLUR_POSTER`), which arrives as `{ $ref }`. */
+const posterOf = (phone, panel) => {
+  const p = panel?.poster ?? phone.get('INTRO_BLUR_POSTER');
+  return publicFile(p && typeof p === 'object' && p.$ref ? phone.get(p.$ref) : p);
+};
+
 export default function HomeEditor() {
   const story = useJsFile(HOME_FILES.story);
   const phone = useJsFile(HOME_FILES.phone);
@@ -101,7 +108,7 @@ function HeroCard({ hero, content, phone }) {
           </span>
           <span className="st-laptop-sub">{content.get('TAGLINE')}</span>
         </LaptopPreview>
-        <PhonePreview poster={publicFile(intro?.poster ?? phone.get('INTRO_BLUR_POSTER'))} lines={intro?.lines} />
+        <PhonePreview poster={posterOf(phone, intro)} lines={intro?.lines} />
       </div>
       <div className="st-pair-fields">
         <div>
@@ -177,7 +184,7 @@ function ChapterCard({ s, story, phone }) {
             {header.line4 && <span>{header.line4}</span>}
           </span>
         </LaptopPreview>
-        <PhonePreview poster={publicFile(panel.poster ?? phone.get('INTRO_BLUR_POSTER'))} header={panel.chapterHeader} />
+        <PhonePreview poster={posterOf(phone, panel)} header={panel.chapterHeader} />
       </div>
       <div className="st-pair-fields" data-single>
         <div>
@@ -234,7 +241,7 @@ function SentenceCard({ s, i, h, story, phone, opens }) {
       </header>
       <div className="st-pair-stage">
         <LaptopStoryPreview headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} videoLeft={story.get(`STORIES.${s.key}.orientation`) === 'video-left'} />
-        {panel ? <PhonePreview poster={publicFile(panel.poster)} lines={panel.lines} /> : <div className="st-phone-missing">No phone panel</div>}
+        {panel ? <PhonePreview poster={posterOf(phone, panel)} lines={panel.lines} /> : <div className="st-phone-missing">No phone panel</div>}
       </div>
       <div className="st-pair-fields">
         <div>
