@@ -72,36 +72,84 @@ function reusable(node, ctx) {
   return !!(s && s.json != null && canonString(node) === s.json);
 }
 
+// Two lists of the same kind side by side are ONE list to markdown, and a
+// loose one, so its items spread apart on the site. That happens as soon
+// as the paragraph between two lists is deleted. CommonMark starts a new
+// list when the marker changes, so the second one gets the other marker:
+// `-` after `*`, `1)` after `1.`. (A task list is a bullet list to markdown.)
+const KIND = { bulletList: 'ul', taskList: 'ul', orderedList: 'ol' };
+const DEFAULT_MARKER = { ul: '*', ol: '.' };
+const OTHER_MARKER = { '*': '-', '-': '*', '+': '*', '.': ')', ')': '.' };
+function markerOf(src) {
+  const m = /^[ \t]*(?:([*+-])|\d{1,9}([.)]))/.exec(src || '');
+  return m ? m[1] || m[2] : null;
+}
+/** The marker `node` must use after `prev` (null: its usual one), and whether `src` can stay. */
+function listMarker(prev, node, prevMarker, src) {
+  const kind = KIND[node.type];
+  if (!kind || !prev || KIND[prev.type] !== kind) return { marker: null, keep: true };
+  const own = src ? markerOf(src) : DEFAULT_MARKER[kind];
+  if (own !== prevMarker) return { marker: null, keep: true };
+  return { marker: OTHER_MARKER[prevMarker] || DEFAULT_MARKER[kind], keep: false };
+}
+
 /** Blocks at column 0 (doc, hint, tab, details…), reusing sources. */
 export function serializeBlocks(nodes, ctx) {
   let out = '';
+  let prevReused = false;
+  let prevMarker = null;
+  let seen = null; // the last block markdown can see (an empty paragraph it can't)
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
-    const reused = reusable(node, ctx);
+    let reused = reusable(node, ctx);
+    const { marker, keep } = listMarker(seen, node, prevMarker, reused && ctx.sources[node.attrs.bid].src);
+    if (!keep) reused = false;
     if (i > 0) {
       const prev = nodes[i - 1];
       const ps = prev.attrs?.bid && ctx.sources[prev.attrs.bid];
-      out += reusable(prev, ctx) && reused && ps.next === node.attrs.bid && ps.after != null ? ps.after : '\n\n';
+      out += prevReused && reused && ps.next === node.attrs.bid && ps.after != null ? ps.after : '\n\n';
     }
-    out += reused ? ctx.sources[node.attrs.bid].src : serializeBlock(node, ctx);
+    const text = reused ? ctx.sources[node.attrs.bid].src : serializeBlock(node, ctx, marker);
+    out += text;
+    prevReused = reused;
+    if (isEmptyParagraph(node)) continue;
+    seen = node;
+    prevMarker = KIND[node.type] ? markerOf(text) : null;
   }
   return out;
 }
 
+/** Blocks written fresh (inside list items and quotes), keeping neighbouring lists apart. */
+function freshBlocks(kids) {
+  let prevMarker = null;
+  let seen = null;
+  return kids.map((b) => {
+    const text = serializeBlock(b, fresh, listMarker(seen, b, prevMarker, null).marker);
+    if (!isEmptyParagraph(b)) {
+      seen = b;
+      prevMarker = KIND[b.type] ? markerOf(text) : null;
+    }
+    return text;
+  });
+}
+
 const fresh = { sources: {} };
 
-export function serializeBlock(node, ctx = fresh) {
+export function serializeBlock(node, ctx = fresh, marker = null) {
   const a = node.attrs || {};
   const kids = node.content || [];
   switch (node.type) {
     case 'paragraph':
-      return escapeLineStarts(inline(kids));
+      return escapeLineStarts(inline(trailingBreaks(kids)));
     case 'heading':
-      return heading(a.level || 1, inline(kids).replace(/\n/g, ' ').trim(), a.anchor);
+      // A markdown heading is one line: a line break in it becomes a space
+      // (written as-is it would be `\` + newline, and the site would print
+      // the backslash).
+      return heading(a.level || 1, inline(kids.map((k) => (k.type === 'hardBreak' ? { type: 'text', text: ' ' } : k))).replace(/\n/g, ' ').trim(), a.anchor);
     case 'horizontalRule':
       return '***';
     case 'blockquote': {
-      const body = kids.map((k) => serializeBlock(k, fresh)).join('\n\n');
+      const body = freshBlocks(kids).join('\n\n');
       return body
         .split('\n')
         .map((l) => (l ? `> ${l}` : '>'))
@@ -110,7 +158,7 @@ export function serializeBlock(node, ctx = fresh) {
     case 'bulletList':
     case 'orderedList':
     case 'taskList':
-      return list(node);
+      return list(node, marker);
     case 'codeBlock':
       return codeBlock(node);
     case 'table':
@@ -161,6 +209,15 @@ export function serializeBlock(node, ctx = fresh) {
   }
 }
 
+// A line break at the very end of a paragraph breaks before nothing:
+// markdown has no way to say it (`text\` at the end of a block is a
+// literal backslash), so it's dropped, with any spaces after it.
+function trailingBreaks(kids) {
+  let end = kids.length;
+  while (end > 0 && (kids[end - 1].type === 'hardBreak' || (kids[end - 1].type === 'text' && !kids[end - 1].text.trim()))) end--;
+  return end === kids.length || !kids.slice(end).some((k) => k.type === 'hardBreak') ? kids : kids.slice(0, end);
+}
+
 function children(kids, ctx) {
   // tabs/steps/columns: siblings, separated the way they were, or by a blank line
   return serializeBlocks(kids, ctx);
@@ -171,20 +228,29 @@ function heading(level, text, anchor) {
   return `${'#'.repeat(level)} ${text}${a}`;
 }
 
-function list(node) {
+function list(node, char) {
   const a = node.attrs || {};
   const tight = a.tight !== false;
   const start = a.start ?? 1;
+  const ch = char || DEFAULT_MARKER[KIND[node.type]];
   return (node.content || [])
     .map((item, i) => {
-      let marker = '* ';
-      if (node.type === 'orderedList') marker = `${start + i}. `;
-      if (node.type === 'taskList') marker = `* [${item.attrs?.checked ? 'x' : ' '}] `;
+      let marker = `${ch} `;
+      if (node.type === 'orderedList') marker = `${start + i}${ch} `;
+      if (node.type === 'taskList') marker = `${ch} [${item.attrs?.checked ? 'x' : ' '}] `;
       const indent = node.type === 'orderedList' ? marker.length : 2;
-      const body = (item.content || []).map((b) => serializeBlock(b, fresh)).join(tight ? '\n' : '\n\n');
+      // markdown has no empty paragraphs; one leading an item would leave a
+      // bare `*` line, which can't interrupt a paragraph above it
+      const content = (item.content || []).filter((b, k, all) => !isEmptyParagraph(b) || all.every(isEmptyParagraph) && k === 0);
+      let body = freshBlocks(content).join(tight ? '\n' : '\n\n');
+      // a checklist item is only one when a paragraph follows `[ ]`
+      if (node.type === 'taskList' && content[0] && content[0].type !== 'paragraph') body = `\n${body}`;
       return body
         .split('\n')
-        .map((l, j) => (j === 0 ? `${marker}${l}`.trimEnd() || marker.trimEnd() : l ? `${' '.repeat(indent)}${l}` : ''))
+        // Some empty items need an encoded space (GitBook writes the same):
+        // a checklist item, or GFM reads a bullet saying "[ ]"; and a list's
+        // first item, which can't interrupt the paragraph above it empty.
+        .map((l, j) => (j === 0 ? (!l.trim() && (node.type === 'taskList' || i === 0) ? `${marker}&#x20;` : `${marker}${l}`.trimEnd() || marker.trimEnd()) : l ? `${' '.repeat(indent)}${l}` : ''))
         .join('\n');
     })
     .join(tight ? '\n' : '\n\n');
@@ -293,7 +359,8 @@ const mk = (m) => `${m.type}:${JSON.stringify(m.attrs || {})}`;
 
 function linkDest(href) {
   const h = String(href ?? '');
-  if (/[\s<>()]/.test(h)) return `<${h.replace(/>/g, '%3E')}>`;
+  // <…> holds spaces and parentheses; inside it, `<`, `>` and `\` take a backslash
+  if (/[\s<>()\\]/.test(h)) return `<${h.replace(/[\\<>]/g, '\\$&')}>`;
   return h;
 }
 
@@ -301,7 +368,18 @@ function linkDest(href) {
 export function inline(nodes, opts = {}) {
   let out = '';
   let active = [];
+  const runs = []; // where each `**`/`_`/`~~` went, for flank()
   const has = (marks, m) => (marks || []).some((x) => mk(x) === mk(m));
+  const DELIMS = new Set(['bold', 'italic', 'strike']);
+
+  // Bold on nothing but a space can't be written (the space moves outside
+  // the `**`, leaving `****`) and can't be seen: such a space keeps only
+  // the formatting its neighbours share.
+  nodes = nodes.map((n, i) => {
+    if (n.type !== 'text' || !/^\s+$/.test(n.text) || !n.marks?.some((m) => DELIMS.has(m.type))) return n;
+    const shared = (m) => has(nodes[i - 1]?.marks, m) && has(nodes[i + 1]?.marks, m);
+    return { ...n, marks: n.marks.filter((m) => !DELIMS.has(m.type) || shared(m)) };
+  });
 
   const extent = (i, m) => {
     let n = 0;
@@ -339,10 +417,10 @@ export function inline(nodes, opts = {}) {
     while (endIdx + 1 < nodes.length && has(nodes[endIdx + 1].marks, { type: 'italic' })) endIdx++;
     const next = nodes[endIdx + 1];
     const after = next && next.type === 'text' ? next.text[0] : '';
-    return /[\p{L}\p{N}]/u.test(before) || /[\p{L}\p{N}]/u.test(after || '') ? '*' : '_';
+    const wordy = (c) => !!c && !isWs(c) && !isPunct(c);
+    return wordy(before) || wordy(after) ? '*' : '_';
   }
 
-  const DELIMS = new Set(['bold', 'italic', 'strike']);
 
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
@@ -356,13 +434,7 @@ export function inline(nodes, opts = {}) {
 
     let text = node.type === 'text' ? node.text : null;
     const closing = active.slice(keep).reverse();
-    if (closing.length) {
-      // trailing whitespace inside a delimiter run must move outside it
-      const ws = out.match(/[ \t]+$/);
-      if (ws && closing.some((m) => DELIMS.has(m.type))) out = out.slice(0, -ws[0].length);
-      for (const m of closing) out += closeMark(m);
-      if (ws && closing.some((m) => DELIMS.has(m.type))) out += ws[0];
-    }
+    if (closing.length) out = closeAll(out, closing);
     active = active.slice(0, keep);
 
     const opening = marks
@@ -377,16 +449,18 @@ export function inline(nodes, opts = {}) {
           extent(i, b) - extent(i, a) ||
           RANK[a.type] - RANK[b.type],
       );
-    if (opening.length && text != null && opening.some((m) => DELIMS.has(m.type))) {
-      const lead = text.match(/^[ \t]+/);
-      if (lead) {
-        out += lead[0];
-        text = text.slice(lead[0].length);
-      }
-    }
+    // leading whitespace can't follow an opening `**`: it goes just before
+    // the first one (still inside a colour or link that opens outside it)
+    let lead = text != null && opening.some((m) => DELIMS.has(m.type)) ? text.match(/^[ \t]+/) : null;
+    if (lead) text = text.slice(lead[0].length);
     for (const m of opening) {
+      if (lead && DELIMS.has(m.type)) {
+        out += lead[0];
+        lead = null;
+      }
       const d = openMark(m, i);
-      const copy = { ...m, _delim: d };
+      const copy = { ...m, _delim: d, _at: out.length };
+      if (DELIMS.has(m.type)) runs.push({ at: out.length, len: d.length, open: true });
       out += d;
       active.push(copy);
     }
@@ -394,7 +468,7 @@ export function inline(nodes, opts = {}) {
     const inCode = active.some((m) => m.type === 'code');
     switch (node.type) {
       case 'text':
-        out += inCode ? text : escapeText(text, opts);
+        out += inCode ? (opts.table ? text.replace(/\|/g, '\\|') : text) : escapeText(text, opts);
         break;
       case 'hardBreak':
         out += opts.table ? '<br>' : '\\\n';
@@ -412,14 +486,90 @@ export function inline(nodes, opts = {}) {
         break;
     }
   }
-  if (active.length) {
-    const ws = out.match(/[ \t]+$/);
-    const moves = ws && active.some((m) => DELIMS.has(m.type));
-    if (moves) out = out.slice(0, -ws[0].length);
-    for (const m of [...active].reverse()) out += closeMark(m);
-    if (moves) out += ws[0];
+  if (active.length) out = closeAll(out, [...active].reverse());
+  return flank(out, runs);
+
+  // Closes marks innermost first. Trailing whitespace can't precede a
+  // closing `**`: it goes just after the last one (still inside a colour
+  // or link that closes outside it).
+  function closeAll(s, marks) {
+    const last = marks.map((m) => DELIMS.has(m.type)).lastIndexOf(true);
+    const ws = last === -1 ? null : s.match(/[ \t]+$/);
+    if (ws) s = s.slice(0, -ws[0].length);
+    marks.forEach((m, k) => {
+      if (DELIMS.has(m.type)) runs.push({ at: s.length, len: closeMark(m).length, open: false });
+      if (m.type === 'code') s = codeSpan(s, m._at);
+      else s += closeMark(m);
+      if (ws && k === last) s += ws[0];
+    });
+    return s;
   }
-  return out;
+}
+
+// Rewrites the code span opened at `at` (a lone backtick so far) once its
+// text is known: the fence must be longer than any run of backticks inside,
+// and CommonMark strips one space from each end when both ends have one,
+// so text that starts or ends with a space or backtick gets padded.
+function codeSpan(out, at) {
+  const text = out.slice(at + 1);
+  let n = 1;
+  while (new RegExp(`(^|[^\`])\`{${n}}(?!\`)`).test(text)) n++;
+  const fence = '`'.repeat(n);
+  const pad = /^`|`$/.test(text) || (/^ /.test(text) && / $/.test(text) && /[^ ]/.test(text)) ? ' ' : '';
+  return `${out.slice(0, at)}${fence}${pad}${text}${pad}${fence}`;
+}
+
+// `**`, `_` and `~~` only open or close where CommonMark's flanking rules
+// allow: with a letter outside and punctuation inside (`refused**)**`,
+// `**eye-**tracking`) the parser reads literal asterisks and the bold is
+// gone. Writing that outside letter as a character reference
+// (`refuse&#x64;**)**`) makes it punctuation to the parser and the same
+// letter to every reader — the site, GitBook and the Studio all decode it.
+// It's the fix mdast-util-to-markdown uses. `\p{P}|\p{S}` is micromark's
+// own definition of punctuation, applied the way micromark applies it: per
+// UTF-16 unit, so an emoji (two units) counts as a letter.
+const isWs = (c) => c === '' || /^\s$/u.test(c);
+const isPunct = (c) => c.length === 1 && /^[\p{P}\p{S}]$/u.test(c);
+function charBefore(s, i) {
+  if (i <= 0) return '';
+  const lo = s.charCodeAt(i - 1);
+  return lo >= 0xdc00 && lo <= 0xdfff && i >= 2 ? s.slice(i - 2, i) : s[i - 1];
+}
+const charAt = (s, i) => (i < s.length ? String.fromCodePoint(s.codePointAt(i)) : '');
+function escaped(s, i) {
+  let n = 0;
+  while (i - 1 - n >= 0 && s[i - 1 - n] === '\\') n++;
+  return n % 2 === 1;
+}
+
+function flank(s, runs) {
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let r = runs.length - 1; r >= 0; r--) {
+      const { at, len, open } = runs[r];
+      const ch = s[at];
+      // the parser sees the whole run of this character, not our token
+      let a = at;
+      let b = at + len;
+      while (a > 0 && s[a - 1] === ch && !escaped(s, a - 1)) a--;
+      while (b < s.length && s[b] === ch) b++;
+      const before = charBefore(s, a);
+      const after = charAt(s, b);
+      const left = !isWs(after) && (!isPunct(after) || isWs(before) || isPunct(before));
+      const right = !isWs(before) && (!isPunct(before) || isWs(after) || isPunct(after));
+      const ok = ch === '_' ? (open ? left && (!right || isPunct(before)) : right && (!left || isPunct(after))) : open ? left : right;
+      if (ok) continue;
+      const c = open ? before : after;
+      if (isWs(c) || isPunct(c)) continue; // not something a reference fixes
+      const pos = open ? a - c.length : b;
+      const ref = `&#x${c.codePointAt(0).toString(16).toUpperCase()};`;
+      s = s.slice(0, pos) + ref + s.slice(pos + c.length);
+      for (const x of runs) if (x.at > pos) x.at += ref.length - c.length;
+      changed = true;
+    }
+    if (!changed) break;
+  }
+  return s;
 }
 
 function styleOf(attrs = {}) {
@@ -452,7 +602,10 @@ function escapeLineStarts(text) {
     .map((line, i, all) => {
       if (i > 0 && all[i - 1].endsWith('\\') === false && line === '') return line;
       // Trailing spaces are invisible at best and a hard break at worst.
-      let l = line.replace(/^ {4,}/, (m) => (i === 0 ? '' : m)).replace(/[ \t]+$/, '');
+      // Leading spaces mean nothing in a paragraph, but 1–3 of them would
+      // slip a `#` or `>` past the checks below, and in a list item they
+      // move the item's content column (its nested list would fall out).
+      let l = line.replace(/^[ \t]+/, '').replace(/[ \t]+$/, '');
       if (/^(#{1,6})(\s|$)/.test(l)) l = `\\${l}`;
       else if (/^>/.test(l)) l = `\\${l}`;
       else if (/^[-+](\s|$)/.test(l)) l = `\\${l}`;
