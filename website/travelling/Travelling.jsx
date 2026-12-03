@@ -2,19 +2,25 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { QUESTIONS, UNITS, TOOLBOX_TREE } from './places.js';
 import {
   STAGE,
+  STATION,
+  SPAN,
+  MAP,
   VIEW,
-  toStage,
+  CAMERA,
   DASH,
-  SLOTS,
-  PITCH,
   DEPTHS,
   SEAMS_OPEN_AT,
-  TERMINUS,
-  DASH_FLOW,
-  tracks,
   WHEEL,
   START,
-  around,
+  stationAt,
+  centreOf,
+  cameraAt,
+  hopTop,
+  lens,
+  onStage,
+  tracks,
+  satellites,
+  stepsBetween,
   cellOf,
   inWorld,
   isNeighbour,
@@ -25,106 +31,34 @@ import Dust from './Dust.jsx';
 import './travelling.css';
 
 /**
- * The travelling interface: a grid of places (a question in a unit), of
- * which the reader only ever sees the one they are on and what stands
- * around it. A train, not a drone:
+ * The travelling interface: a map of places (a question in a unit), each
+ * a station at a fixed spot, joined by dashed tracks. The reader looks
+ * at one station at a time.
  *
- *   - Moving goes sideways. A step carries the world one place past you.
+ *   - Moving is a hop. The camera pulls out until the station you leave
+ *     and the one you go to are both in view, crosses over along the
+ *     tracks, and comes down on the new one (the owner's direction,
+ *     2026-12: "zoom out, and zoom in").
  *   - Staying goes deeper. What lies further on, what the place rests
- *     on and where it stops come up from behind it while you stay.
- *   - There is no camera. Nothing zooms; the reader stays put.
+ *     on and where it stops come up around the station while you stay.
  *   - One gesture is one step.
  *
- * The rules (who stands where, at which depth) are world.js; the words
- * are places.js; this file draws them and listens.
- *
- * HOW A CARD TRAVELS. Every card on the stage is kept in `cards` with
- * the box it is drawn at and a phase. A place keeps one card (one DOM
- * element) for as long as it is on the stage, whatever its role, so the
- * CSS transitions on left/top/width/height carry it from slot to slot.
- *   enter  just added: drawn at its starting box, invisible
- *   in     drawn at its slot
- *   leave  no longer wanted: fading out, removed after the fade
- * Cards are only ever appended, never re-sorted: moving a DOM node
- * restarts its transitions.
+ * The rules (where stations stand, how the camera hops, what comes up
+ * when) are world.js; the words are places.js; this file draws them and
+ * listens. The camera is driven per frame, outside React: a hop is a
+ * transform on one element, the map itself never re-renders for it.
  */
 
-const LEAVE_MS = 520;
-
-function startBox(item, moving, move) {
-  const { slot } = item;
-  // What a place rests on always slides down from under the subject.
-  if (item.role === 'slip') return { ...slot, y: slot.y - 70 };
-  // On a move, a new place comes in from one step away, in the
-  // direction of travel.
-  if (moving && item.q !== undefined) {
-    return { ...slot, x: slot.x + move[1] * PITCH.x, y: slot.y + move[0] * PITCH.y };
-  }
-  // On staying, it comes out along its line: what lies two steps on from
-  // behind the place one step on, everything else from behind the subject.
-  const s = item.role === 'far' ? SLOTS.near : item.role === 'qfar' ? SLOTS.down : SLOTS.subject;
-  return { ...slot, x: s.x + s.w / 2 - slot.w / 2, y: s.y + s.h / 2 - slot.h / 2 };
-}
-
-function reconcile(state, wanted, cause, now) {
-  const moving = cause === 'move';
-  const { move } = state;
-  const byKey = new Map(wanted.map((item) => [item.key, item]));
-  const live = new Set();
-  let { serial, leaves } = state;
-
-  const cards = state.cards.map((card) => {
-    if (card.phase === 'leave') return card;
-    const item = byKey.get(card.key);
-    if (item) {
-      live.add(card.key);
-      // A card still on its way in keeps its starting box until it settles.
-      return card.phase === 'enter' ? { ...card, item } : { ...card, item, box: item.slot };
-    }
-    leaves += 1;
-    return {
-      ...card,
-      phase: 'leave',
-      slide: moving,
-      leftAt: now,
-      // Left behind: carried three quarters of a step the other way.
-      box: moving
-        ? { ...card.box, x: card.box.x - move[1] * PITCH.x * 0.75, y: card.box.y - move[0] * PITCH.y * 0.75 }
-        : card.box,
-    };
-  });
-
-  wanted.forEach((item) => {
-    if (live.has(item.key)) return;
-    serial += 1;
-    cards.push({
-      id: `${item.key}#${serial}`,
-      key: item.key,
-      item,
-      phase: 'enter',
-      slide: moving && item.q !== undefined,
-      box: startBox(item, moving, move),
-    });
-  });
-
-  return { ...state, cards, serial, leaves };
-}
-
 function init(start) {
-  const base = {
+  return {
     q: start.q,
     u: start.u,
     depth: 1,
     held: false, // the reader set the depth by hand; staying no longer raises it
     step: 0,
-    move: [0, 0],
     trail: [[start.q, start.u]],
     seen: { [`${start.q}:${start.u}`]: true },
-    cards: [],
-    serial: 0,
-    leaves: 0,
   };
-  return reconcile(base, around(start.q, start.u, 1), 'dwell', 0);
 }
 
 function reducer(state, action) {
@@ -132,54 +66,39 @@ function reducer(state, action) {
     case 'go': {
       const { q, u } = action;
       if (!inWorld(q, u) || (q === state.q && u === state.u)) return state;
-      const next = {
+      return {
         ...state,
         q,
         u,
         depth: 1,
         held: false,
         step: state.step + 1,
-        move: [Math.sign(q - state.q), Math.sign(u - state.u)],
         trail: [...state.trail, [q, u]],
         seen: { ...state.seen, [`${q}:${u}`]: true },
       };
-      return reconcile(next, around(q, u, 1), 'move', action.now);
     }
     case 'depth': {
       // `only: 'raise'` is staying (never takes anything away again).
       if (action.only === 'raise' && state.depth >= action.depth) return state;
       const depth = Math.max(1, Math.min(DEPTHS.length, action.depth));
       if (depth === state.depth && !action.hold) return state;
-      const next = { ...state, depth, held: state.held || !!action.hold };
-      return reconcile(next, around(state.q, state.u, depth), 'dwell', action.now);
+      return { ...state, depth, held: state.held || !!action.hold };
     }
     case 'arrive': {
-      // Setting off from the call: the world is drawn afresh around the
-      // chosen question, everything coming out from behind the subject.
+      // Setting off from the call, on the chosen question.
       const { q } = action;
       const { u } = state;
       const first = state.step === 0;
-      const next = {
+      return {
         ...state,
         q,
         depth: 1,
         held: false,
         step: state.step + 1,
-        move: [0, 0],
-        cards: [],
         trail: first ? [[q, u]] : q === state.q ? state.trail : [...state.trail, [q, u]],
         seen: { ...(first ? {} : state.seen), [`${q}:${u}`]: true },
       };
-      return reconcile(next, around(q, u, 1), 'dwell', action.now);
     }
-    case 'settle':
-      if (!state.cards.some((c) => c.phase === 'enter')) return state;
-      return {
-        ...state,
-        cards: state.cards.map((c) => (c.phase === 'enter' ? { ...c, phase: 'in', slide: false, box: c.item.slot } : c)),
-      };
-    case 'sweep':
-      return { ...state, cards: state.cards.filter((c) => !(c.phase === 'leave' && c.leftAt <= action.before)) };
     default:
       return state;
   }
@@ -202,82 +121,116 @@ function useFit() {
   return fit;
 }
 
-const ARROW = { up: '↑', down: '↓' };
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+/**
+ * The camera. Rests on the station (q, u); when that changes it hops:
+ * the zoom dips (in log space, so the pull-out feels even) while the
+ * point it looks at crosses over, eased so most of the crossing happens
+ * high up. A new step during a hop starts the next hop from wherever the
+ * camera is. `camRef` always holds where it is now.
+ */
+function useCamera(worldRef, q, u, active, reduced, onLand) {
+  const landRef = useRef(onLand);
+  landRef.current = onLand;
+  const camRef = useRef(cameraAt(q, u));
+  const rafRef = useRef(0);
+  const wasActive = useRef(false);
+  useLayoutEffect(() => {
+    const el = worldRef.current;
+    const to = cameraAt(q, u);
+    // Arriving on the map is not a hop: the camera is simply there.
+    const arriving = !wasActive.current;
+    wasActive.current = active && !!el;
+    cancelAnimationFrame(rafRef.current);
+    if (!el) {
+      camRef.current = to;
+      return undefined;
+    }
+    const from = { ...camRef.current };
+    const far = Math.hypot(to.x - from.x, to.y - from.y);
+    if (!active || arriving || reduced || far < 1) {
+      camRef.current = to;
+      el.style.transform = lens(to);
+      el.classList.remove('is-hopping');
+      landRef.current({ q, u });
+      return undefined;
+    }
+    const top = hopTop(from, to);
+    const dip = Math.log(Math.min(from.s, to.s) / top);
+    const ms = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
+    const t0 = performance.now();
+    el.classList.add('is-hopping');
+    // Taking off: no station is lit until the camera comes down.
+    landRef.current(null);
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      const e = easeInOut(t);
+      const ls = Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * e - dip * Math.sin(Math.PI * t);
+      const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: Math.exp(ls) };
+      camRef.current = cam;
+      el.style.transform = lens(cam);
+      if (t < 1) rafRef.current = requestAnimationFrame(frame);
+      else {
+        el.classList.remove('is-hopping');
+        landRef.current({ q, u });
+      }
+    };
+    rafRef.current = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [q, u, active, reduced]);
+  return camRef;
+}
 
 // The answer's size follows its length: a two-word answer fills the card.
 const headlineSize = (text) => (text.length <= 12 ? 80 : text.length <= 20 ? 62 : text.length <= 27 ? 50 : 42);
 
-function Card({ card, onGo, apart }) {
-  const { item, box, phase, slide } = card;
-  const leaving = phase === 'leave';
-  const state = [phase !== 'in' && phase, slide && 'slide'].filter(Boolean).join(' ');
-  const style = { left: box.x, top: box.y, width: box.w, height: box.h, order: item.order };
-  const hidden = leaving ? { 'aria-hidden': true } : null;
-
-  if (item.role === 'slip') {
-    return (
-      <div className={`trv-card slip ${state}`} style={style} {...hidden}>
-        Rests on<b>{item.source[0]}</b>
-        {item.source[1]}
-      </div>
-    );
-  }
-  if (item.role === 'film') {
-    const { film } = item;
-    return (
-      <div
-        className={`trv-card film ${state}`}
-        style={{ ...style, backgroundImage: `url(${import.meta.env.BASE_URL}videos/session/${film.frame}.webp)` }}
-        {...hidden}
-      >
-        <span className="trv-card__tag">On film · {film.at}</span>
-        <span className="trv-card__who">{film.who}</span>
-        <span className="trv-card__line">{film.line}</span>
-      </div>
-    );
-  }
-  if (item.role === 'edge') {
-    return (
-      <div className={`trv-card edge ${state}`} style={style} {...hidden}>
-        <span className="trv-card__tag">Nobody has said</span>
-        <span className="trv-card__hd">{item.text}</span>
-      </div>
-    );
-  }
-
-  const question = QUESTIONS[item.q];
-  const unit = UNITS[item.u];
-  const cell = cellOf(item.q, item.u);
-  const isSubject = item.role === 'subject';
+/**
+ * One station: one place on the map. The one you are on is the one dark
+ * object; the ways on (a step away) are white and can be taken; further
+ * off they fade with the distance, until you stay or hop, when the map
+ * is legible everywhere.
+ */
+function Station({ i, j, q, u, lit, depth, onGo }) {
+  const question = QUESTIONS[i];
+  const unit = UNITS[j];
+  const cell = cellOf(i, j);
+  const here = i === q && j === u;
+  const d = stepsBetween(i, j, q, u);
+  const at = stationAt(i, j);
   const headline = cell ? cell.h : 'Not said.';
   const body = cell ? cell.b : `${unit.name}’s page does not say.`;
-  const tag = isSubject
-    ? `${unit.name} · ${unit.where}`
-    : item.role === 'ques' || item.role === 'qfar'
-      ? `${unit.name} · ${question.short}`
-      : `In ${unit.name}`;
-  const classes = ['trv-card', item.role, !cell && 'none', (item.q + item.u) % 2 && 'alt', state].filter(Boolean).join(' ');
-
+  // The one you are on turns dark when the camera has come down on it.
+  const reach = here && lit ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
+  const classes = ['trv-st', reach, !cell && 'none'].filter(Boolean).join(' ');
   return (
     <button
       type="button"
       className={classes}
-      // An answer shown in parts needs the room: its headline steps down.
-      style={{ ...style, '--hs': `${cell?.parts ? Math.min(headlineSize(headline), 56) : headlineSize(headline)}px` }}
-      data-arrow={item.role === 'ques' ? ARROW[item.dir] : undefined}
-      tabIndex={isSubject || leaving ? -1 : 0}
-      aria-current={isSubject ? 'true' : undefined}
-      onClick={isSubject || leaving ? undefined : () => onGo(item.q, item.u)}
-      {...hidden}
+      style={{
+        left: at.x,
+        top: at.y,
+        width: STATION.w,
+        height: STATION.h,
+        // An answer shown in parts needs the room: its headline steps down.
+        '--hs': `${cell?.parts ? Math.min(headlineSize(headline), 56) : headlineSize(headline)}px`,
+        '--d': `${Math.min(d, 6) * 70}ms`,
+      }}
+      tabIndex={reach === 'next' ? 0 : -1}
+      aria-current={here ? 'true' : undefined}
+      aria-label={here ? undefined : `${question.short}, ${unit.name}: ${headline}`}
+      onClick={here ? undefined : () => onGo(i, j)}
     >
-      <span className="trv-card__city">{unit.name}</span>
-      <span className="trv-card__src">{cell ? 'from the unit’s own page' : 'an open place'}</span>
-      <span className="trv-card__tag">{tag}</span>
-      <span className="trv-card__hd">{headline}</span>
-      {isSubject && cell?.parts ? (
+      <span className="trv-st__city">{unit.name}</span>
+      <span className="trv-st__src">{cell ? 'from the unit’s own page' : 'an open place'}</span>
+      <span className="trv-st__tag">
+        {here ? `${unit.name} · ${unit.where}` : `${unit.name} · ${question.short}`}
+      </span>
+      <span className="trv-st__hd">{headline}</span>
+      {here && lit && cell?.parts ? (
         // One surface, cut where the answer has parts. Staying opens the
         // seams; what holds for every part stays fused beneath them.
-        <span className={`trv-parts${apart ? ' apart' : ''}${cell.all ? ' has-all' : ''}`}>
+        <span className={`trv-parts${depth >= SEAMS_OPEN_AT ? ' apart' : ''}${cell.all ? ' has-all' : ''}`}>
           <span className="trv-parts__row">
             {cell.parts.map((part) => (
               <span key={part} className="trv-part">
@@ -288,9 +241,76 @@ function Card({ card, onGo, apart }) {
           {cell.all ? <span className="trv-parts__all">{cell.all}</span> : null}
         </span>
       ) : (
-        <span className="trv-card__bd">{body}</span>
+        <span className="trv-st__bd">{body}</span>
       )}
     </button>
+  );
+}
+
+/** What comes up around the station you are on while you stay. */
+function Satellites({ q, u, depth }) {
+  if (depth < 3) return null;
+  const question = QUESTIONS[q];
+  const cell = cellOf(q, u);
+  const at = satellites(q, u);
+  const box = (b) => ({ left: b.x, top: b.y, width: b.w, height: b.h });
+  return (
+    <>
+      {question.under.slice(0, at.slips.length).map((source, i) => (
+        <div key={`s${q}:${u}:${i}`} className="trv-sat slip" style={{ ...box(at.slips[i]), '--d': `${i * 90}ms` }}>
+          Rests on<b>{source[0]}</b>
+          {source[1]}
+        </div>
+      ))}
+      {cell?.film ? (
+        <div
+          key={`f${q}:${u}`}
+          className="trv-sat film"
+          style={{ ...box(at.film), backgroundImage: `url(${import.meta.env.BASE_URL}videos/session/${cell.film.frame}.webp)` }}
+        >
+          <span className="trv-st__tag">On film · {cell.film.at}</span>
+          <span className="trv-sat__who">{cell.film.who}</span>
+          <span className="trv-sat__line">{cell.film.line}</span>
+        </div>
+      ) : null}
+      {depth >= 4 ? (
+        <div key={`e${q}:${u}`} className="trv-sat edge" style={{ left: at.edge.x, top: at.edge.y, width: at.edge.w }}>
+          <span className="trv-st__tag">Nobody has said</span>
+          <span className="trv-st__hd">{question.edge}</span>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * The tracks, and on them the way you came: every step you took drawn
+ * again in blue (a jump goes along the row, then down the column).
+ */
+function Tracks({ q, u, depth, trail }) {
+  const walked = [];
+  for (let k = 1; k < trail.length; k += 1) {
+    const [aq, au] = trail[k - 1];
+    const [bq, bu] = trail[k];
+    const a = centreOf(aq, au);
+    const m = centreOf(aq, bu);
+    const b = centreOf(bq, bu);
+    walked.push(`M${a.x} ${a.y} L${m.x} ${m.y} L${b.x} ${b.y}`);
+  }
+  const at = satellites(q, u);
+  return (
+    <svg className="trv-tracks" width={MAP.w} height={MAP.h} aria-hidden="true">
+      {tracks().map((t) => (
+        <line key={t.key} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
+      ))}
+      <path className="walked" d={walked.join(' ')} />
+      {depth >= 4 ? (
+        <g key={`spur${q}:${u}`} className="spur">
+          <path d={at.spur} />
+          <circle cx={at.end.x} cy={at.end.y} r="10" />
+        </g>
+      ) : null}
+    </svg>
   );
 }
 
@@ -512,15 +532,12 @@ function useReducedMotion() {
   return reduced;
 }
 
-// Where the subject sits in the world: the tracks are laid outward from it.
-const HUB = { x: 670, y: 400 };
-
 /**
  * The phases of a visit:
  *   call       the console is the page; the dashes are loose
  *   leaving    the console clears upward; the dashes fall into line
- *   here       travelling: the panel on top, the world, the route below
- *   returning  the world goes, the line breaks up, the panel folds back
+ *   here       travelling: the panel on top, the map, the route below
+ *   returning  the map goes, the line breaks up, the panel folds back
  * A link to a place (?q=…&unit=…) arrives straight in `here`.
  */
 export default function Travelling() {
@@ -533,10 +550,13 @@ export default function Travelling() {
   const { scale, flow } = useFit();
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
-  const probeRef = useRef(null);
-  const { q, u, depth, held, step, trail, seen, cards, serial, leaves } = state;
+  const worldRef = useRef(null);
+  const { q, u, depth, held, step, trail, seen } = state;
   // On a narrow screen there is no call: it opens on the stack.
   const ph = flow ? 'here' : phase;
+  const world = ph === 'here' || ph === 'returning';
+  const [lit, setLit] = useState(true);
+  const camRef = useCamera(worldRef, q, u, world && !flow, reduced, (at) => setLit(!!at));
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -549,7 +569,7 @@ export default function Travelling() {
   const idleRef = useRef(published || flow);
   idleRef.current = published || flow;
 
-  const go = (nq, nu) => dispatch({ type: 'go', q: nq, u: nu, now: performance.now() });
+  const go = (nq, nu) => dispatch({ type: 'go', q: nq, u: nu });
   const setOff = () => {
     if (phaseRef.current === 'call') setPhase('leaving');
   };
@@ -561,7 +581,7 @@ export default function Travelling() {
   };
   const onDustDone = (inLine) => {
     if (inLine) {
-      dispatch({ type: 'arrive', q: choiceRef.current, now: performance.now() });
+      dispatch({ type: 'arrive', q: choiceRef.current });
       setPhase('here');
       setArriving(true);
     } else setPhase('call');
@@ -569,65 +589,40 @@ export default function Travelling() {
 
   useEffect(() => {
     if (!arriving) return undefined;
-    const timer = setTimeout(() => setArriving(false), 900);
+    const timer = setTimeout(() => setArriving(false), 1200);
     return () => clearTimeout(timer);
   }, [arriving]);
 
   /**
    * Where the tracks' dashes are, on the stage, for the dust to fall into
-   * (or break up from). Measured from the same paths and dash offsets the
-   * tracks are drawn with, so the hand-over is seamless.
+   * (or break up from): the same lines and dash pattern the tracks are
+   * drawn with, seen through the camera that will (or did) rest there.
    */
   const targetsFor = () => {
-    const path = probeRef.current;
-    if (!path) return [];
     const st = stateRef.current;
-    const [tq, tu, td] = phaseRef.current === 'leaving' ? [choiceRef.current, st.u, 1] : [st.q, st.u, st.depth];
+    const cam = phaseRef.current === 'leaving' ? cameraAt(choiceRef.current, st.u) : camRef.current;
+    const mid = onStage(cam, cam.x, cam.y);
     const period = DASH.on + DASH.off;
     const out = [];
-    for (const line of tracks(tq, tu, td)) {
-      const offset = line.axis === 'row' ? tu * DASH_FLOW.row : line.axis === 'column' ? tq * DASH_FLOW.column : 0;
-      path.setAttribute('d', line.d);
-      const len = path.getTotalLength();
-      for (let c = DASH.on / 2 - (((offset % period) + period) % period); c < len; c += period) {
-        if (c < 0) continue;
-        const p = path.getPointAtLength(c);
-        const a = path.getPointAtLength(Math.max(0, c - 1));
-        const b = path.getPointAtLength(Math.min(len, c + 1));
-        const on = toStage(p.x, p.y);
+    for (const t of tracks()) {
+      const len = Math.hypot(t.x2 - t.x1, t.y2 - t.y1);
+      const a = Math.atan2(t.y2 - t.y1, t.x2 - t.x1);
+      for (let c = DASH.on / 2; c < len; c += period) {
+        const on = onStage(cam, t.x1 + Math.cos(a) * c, t.y1 + Math.sin(a) * c);
         if (on.y < VIEW.top + 4 || on.y > VIEW.bottom - 4 || on.x < -10 || on.x > STAGE.w + 10) continue;
         out.push({
           x: on.x,
           y: on.y,
-          a: Math.atan2(b.y - a.y, b.x - a.x),
-          len: DASH.on * VIEW.scale,
-          w: DASH.width * VIEW.scale,
+          a,
+          len: DASH.on * cam.s,
+          w: DASH.width * cam.s,
           // Laid outward from where you stand.
-          delay: Math.min(460, Math.hypot(p.x - HUB.x, p.y - HUB.y) * 0.55),
+          delay: Math.min(460, Math.hypot(on.x - mid.x, on.y - mid.y) * 0.6),
         });
       }
     }
     return out;
   };
-
-  // New cards are painted once where they start, then sent to their slot.
-  useEffect(() => {
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => dispatch({ type: 'settle' }));
-    });
-    return () => {
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
-  }, [serial]);
-
-  // Cards that have left are removed once their fade is over.
-  useEffect(() => {
-    if (!leaves) return undefined;
-    const timer = setTimeout(() => dispatch({ type: 'sweep', before: performance.now() - LEAVE_MS + 40 }), LEAVE_MS);
-    return () => clearTimeout(timer);
-  }, [leaves]);
 
   // Staying goes deeper. Every move starts the clock again.
   useEffect(() => {
@@ -635,7 +630,7 @@ export default function Travelling() {
     const timers = DEPTHS.map((level, i) =>
       i === 0
         ? null
-        : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise', now: performance.now() }), level.after)
+        : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise' }), level.after + (step ? 0 : 400))
     );
     return () => timers.forEach(clearTimeout);
   }, [step, held, published, ph]);
@@ -672,7 +667,7 @@ export default function Travelling() {
         else go(here.q - 1, here.u);
       } else if (event.key === ' ' && !onButton) {
         // Space brings the next depth now.
-        dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise', now: performance.now() });
+        dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
       } else return;
       event.preventDefault();
     };
@@ -724,16 +719,19 @@ export default function Travelling() {
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
-  const lines = tracks(q, u, depth);
-  const world = ph === 'here' || ph === 'returning';
+  // On a narrow screen only the place and its ways on, as a stack.
+  const stations = [];
+  QUESTIONS.forEach((_, i) =>
+    UNITS.forEach((__, j) => {
+      if (!flow || stepsBetween(i, j, q, u) <= 1) stations.push([i, j]);
+    })
+  );
+  if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
     <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}`} data-phase={ph} style={{ '--s': scale }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
-          <svg className="trv-probe" aria-hidden="true">
-            <path ref={probeRef} />
-          </svg>
           {flow ? null : (
             <Dust
               className={`trv-dust${ph === 'here' ? ' is-done' : ''}`}
@@ -751,26 +749,12 @@ export default function Travelling() {
               className={`trv-view${ph === 'returning' ? ' is-going' : ''}`}
               style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}
             >
-              <div
-                className="trv-world"
-                style={{ transform: `translate(${VIEW.x}px, ${VIEW.y - VIEW.top}px) scale(${VIEW.scale})` }}
-              >
-                <svg className="trv-tracks" viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} aria-hidden="true">
-                  {lines.map((line) => (
-                    <path
-                      key={line.key}
-                      d={line.d}
-                      // The dashes pass with the world: a step right sends them left.
-                      style={{ strokeDashoffset: line.axis === 'row' ? u * DASH_FLOW.row : line.axis === 'column' ? q * DASH_FLOW.column : 0 }}
-                    />
-                  ))}
-                  {depth >= DEPTHS.length ? <circle cx={TERMINUS.x} cy={TERMINUS.y} r="7" /> : null}
-                </svg>
-                <div className="trv-field">
-                  {cards.map((card) => (
-                    <Card key={card.id} card={card} onGo={go} apart={depth >= SEAMS_OPEN_AT} />
-                  ))}
-                </div>
+              <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
+                {flow ? null : <Tracks q={q} u={u} depth={depth} trail={trail} />}
+                {stations.map(([i, j]) => (
+                  <Station key={`${i}:${j}`} i={i} j={j} q={q} u={u} lit={lit} depth={depth} onGo={go} />
+                ))}
+                {lit ? <Satellites q={q} u={u} depth={depth} /> : null}
               </div>
             </div>
           ) : null}
@@ -785,7 +769,7 @@ export default function Travelling() {
             onGo={go}
             depth={depth}
             held={held}
-            onDepth={(d) => dispatch({ type: 'depth', depth: d, hold: true, now: performance.now() })}
+            onDepth={(d) => dispatch({ type: 'depth', depth: d, hold: true })}
             published={published}
             onPublished={setPublished}
           >

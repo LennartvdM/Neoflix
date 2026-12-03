@@ -1,9 +1,10 @@
 /**
  * world.js — the rules of the travelling interface, without any drawing.
  *
- * Where a place is (its address), what stands around the place you are
- * on (`around`), and where on the stage each of those stands (`SLOTS`).
- * Travelling.jsx draws what this returns. Node-safe.
+ * Where every place stands on the map (its station), where the camera
+ * looks and how it hops, the tracks, what comes up when you stay, and
+ * where a place is (its address). Travelling.jsx draws what this
+ * returns. Node-safe.
  *
  * Two axes, one meaning each, so a neighbour's reason is always legible:
  *   left / right  the same question in another unit
@@ -16,40 +17,62 @@ import { QUESTIONS, UNITS } from './places.js';
 export const STAGE = { w: 1440, h: 900 };
 
 /**
- * Where the world sits on the stage. The slots below are drawn for the
- * full 1440×900; since the console took the top of the stage and the
- * route the bottom, the world is shown smaller, in the window between
- * them: `scale`, with its origin at (`x`, `y`) on the stage, seen through
- * a window from `top` to `bottom`. Nothing inside moves; the whole
- * world is placed as one piece, so its slots and tracks keep their
- * numbers.
+ * THE MAP. Every place is a station at a fixed spot: units run left to
+ * right, questions top to bottom. The camera looks at one station at a
+ * time and hops to the next: out, over, in (the owner's direction,
+ * 2026-12, after the first version had no camera at all).
  */
-export const VIEW = { top: 128, bottom: 792, x: 190, y: 87, scale: 0.8 };
-export const toStage = (x, y) => ({ x: x * VIEW.scale + VIEW.x, y: y * VIEW.scale + VIEW.y });
-
-// Where each role stands, in stage coordinates.
-// The places keep their distance from the subject (some 50 to 80 px), so
-// a stretch of track shows between any two of them. Move a slot and the
-// line through its middle (TRACK, below) has to move with it.
-export const SLOTS = {
-  subject: { x: 430, y: 200, w: 480, h: 400 },
-  near: { x: 990, y: 176, w: 270, h: 250 },
-  far: { x: 1330, y: 206, w: 230, h: 190 }, // cropped by the stage's edge
-  passed: { x: 286, y: 236, w: 196, h: 300 }, // half behind the subject
-  up: { x: 430, y: 84, w: 340, h: 70 },
-  down: { x: 430, y: 650, w: 270, h: 80 },
-  downFar: { x: 446, y: 780, w: 230, h: 70 },
-  slip: [
-    { x: 700, y: 574, w: 100, h: 96 },
-    { x: 810, y: 574, w: 100, h: 96 },
-  ],
-  film: { x: 990, y: 450, w: 270, h: 250 },
-  edge: { x: 1000, y: 730, w: 330, h: 90 },
+export const STATION = { w: 480, h: 400 };
+// Centre to centre. The gaps hold the tracks, and what comes up when you
+// stay: what a place rests on tucked under its lower corners, where it
+// stops in the gap to its upper right.
+export const SPAN = { x: 780, y: 620 };
+// The whole map, in its own units.
+export const MAP = {
+  w: (UNITS.length - 1) * SPAN.x + STATION.w,
+  h: (QUESTIONS.length - 1) * SPAN.y + STATION.h,
 };
+export const stationAt = (q, u) => ({ x: u * SPAN.x, y: q * SPAN.y });
+export const centreOf = (q, u) => ({ x: u * SPAN.x + STATION.w / 2, y: q * SPAN.y + STATION.h / 2 });
 
-// One step of the world, in stage pixels: how far a card is carried in
-// or out when you move.
-export const PITCH = { x: 380, y: 250 };
+/**
+ * The window on the map: between the panel and the route, the full
+ * width of the stage. The camera's point sits in its middle.
+ */
+export const VIEW = { top: 128, bottom: 792 };
+const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
+
+/**
+ * The camera. `here` is the zoom you look at a station with; on a hop
+ * it pulls out to at most `out` × that, further when the hop is long, so
+ * both stations and the track between them are in view at the top of
+ * the hop; then it comes down on the new one. `ms` is a one-step hop;
+ * longer ones take longer, up to `maxMs`. Guesses, like the timings below.
+ */
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, lift: { x: 0, y: 0 } };
+
+/** Where the camera rests to look at the station (q, u). */
+export function cameraAt(q, u) {
+  const c = centreOf(q, u);
+  return { x: c.x + CAMERA.lift.x, y: c.y + CAMERA.lift.y, s: CAMERA.here };
+}
+
+/** How far a hop from camera a to camera b pulls out, at its top. */
+export function hopTop(a, b) {
+  const w = Math.abs(a.x - b.x) + STATION.w * 1.6;
+  const h = Math.abs(a.y - b.y) + STATION.h * 1.6;
+  const fit = Math.min(STAGE.w / w, (VIEW.bottom - VIEW.top) / h);
+  return Math.min(fit, Math.min(a.s, b.s) * CAMERA.out);
+}
+
+/** The transform that puts the camera's point in the middle of the window. */
+export const lens = (cam) => `translate(${VIEW_MID.x - cam.x * cam.s}px, ${VIEW_MID.y - cam.y * cam.s}px) scale(${cam.s})`;
+
+/** A point on the map, on the stage, seen through the camera. */
+export const onStage = (cam, x, y) => ({
+  x: VIEW_MID.x + (x - cam.x) * cam.s,
+  y: VIEW.top + VIEW_MID.y + (y - cam.y) * cam.s,
+});
 
 /**
  * Depth, by staying. Each level names what comes up and after how long
@@ -70,100 +93,55 @@ export const DEPTHS = [
 export const SEAMS_OPEN_AT = 3;
 
 /**
- * The tracks: the graph around the place you are on, drawn as broad
- * dashed lines. They are what you travel along. One line runs through
- * the units (the row), one through the questions (the column); each
- * passes through the middle of every slot on it, so a card moving from
- * slot to slot moves along its line, and what comes up when you stay
- * comes out along a line too.
- *
- * A line runs on, off the stage, only where the world does: at the last
- * unit there is nothing to the right, so no line goes there. Two spurs
- * leave the subject: to the film moment, and to what nobody has said,
- * where the line stops on the stage (the one place a track ends).
- *
- * Row segments are written left to right and column segments top to
- * bottom, so one dash offset per axis makes every dash flow the same way.
+ * The tracks: the graph of the map, drawn as broad dashed lines through
+ * the stations' middles. One line per question runs through the units,
+ * one per unit runs through the questions; a line ends where the world
+ * does. Lines lie under the stations, so they show in the gaps.
  */
-const TRACK = {
-  // row
-  beyondPassed: 'M-220 384 L262 388',
-  passed: 'M262 388 L670 400',
-  near: 'M670 400 C860 400 950 301 1125 301',
-  beyondNear: 'M1125 301 L1480 298',
-  // column
-  beyondUp: 'M640 -30 C615 30 600 70 600 119',
-  up: 'M600 119 C600 230 670 290 670 400',
-  down: 'M670 400 C670 520 565 590 565 690',
-  beyondDown: 'M565 690 C565 790 565 860 590 930',
-  // spurs
-  film: 'M670 400 C880 430 990 520 1125 575',
-  edge: 'M670 400 C740 610 870 740 978 762',
-};
-// Where the edge spur stops.
-export const TERMINUS = { x: 978, y: 762 };
-
-// The dash pattern of every track: 14 on, 17 off (also in travelling.css).
-export const DASH = { on: 14, off: 17, width: 7 };
-
-// How far the dashes flow per step, per axis: about one step of the world.
-export const DASH_FLOW = { row: 372, column: 248 };
-
-/** The lines on the stage for the place (q, u) at a depth. */
-export function tracks(q, u, depth) {
+export function tracks() {
+  const out = [];
   const lastQ = QUESTIONS.length - 1;
   const lastU = UNITS.length - 1;
-  const out = [];
-  const line = (key, axis) => out.push({ key, axis, d: TRACK[key] });
-  if (u > 1) line('beyondPassed', 'row');
-  if (u > 0) line('passed', 'row');
-  if (u < lastU) line('near', 'row');
-  if (u < lastU - 1) line('beyondNear', 'row');
-  if (q > 1) line('beyondUp', 'column');
-  if (q > 0) line('up', 'column');
-  if (q < lastQ) line('down', 'column');
-  if (q < lastQ - 1) line('beyondDown', 'column');
-  if (depth >= 3 && cellOf(q, u)?.film) line('film', null);
-  if (depth >= 4) line('edge', null);
+  for (let q = 0; q <= lastQ; q += 1) {
+    const a = centreOf(q, 0);
+    const b = centreOf(q, lastU);
+    out.push({ key: `row${q}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+  }
+  for (let u = 0; u <= lastU; u += 1) {
+    const a = centreOf(0, u);
+    const b = centreOf(lastQ, u);
+    out.push({ key: `col${u}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+  }
   return out;
 }
+
+// The dash pattern of every track, in map units (also in travelling.css).
+export const DASH = { on: 20, off: 24, width: 10 };
+
+/**
+ * What comes up around a station while you stay, in map coordinates:
+ * the sources it rests on and the film moment tucked under its lower
+ * corners (under = what it rests on), and where it stops: a spur into
+ * the gap at its upper right that ends there.
+ */
+export function satellites(q, u) {
+  const { x, y } = stationAt(q, u);
+  const c = centreOf(q, u);
+  const end = { x: x + STATION.w + 70, y: y - 120 };
+  return {
+    slips: [0, 1].map((i) => ({ x: x + 36 + i * 164, y: y + STATION.h - 36, w: 152, h: 134 })),
+    film: { x: x + STATION.w - 90, y: y + STATION.h - 110, w: 270, h: 240 },
+    edge: { x: end.x + 22, y: end.y - 26, w: 230 },
+    spur: `M${c.x} ${c.y} C${c.x + 190} ${c.y - 60} ${end.x - 60} ${end.y + 120} ${end.x} ${end.y}`,
+    end,
+  };
+}
+
+/** Steps between two places along the tracks. */
+export const stepsBetween = (q, u, i, j) => Math.abs(q - i) + Math.abs(u - j);
 
 export const inWorld = (q, u) => q >= 0 && q < QUESTIONS.length && u >= 0 && u < UNITS.length;
 export const cellOf = (q, u) => QUESTIONS[q].cells[u];
-export const placeKey = (q, u) => `c:${q}:${u}`;
-
-/**
- * Everything on the stage for the place (q, u) at a depth: the subject
- * and what has come up around it. A cell keeps its key whichever role it
- * is in, which is what lets one element travel from slot to slot.
- */
-export function around(q, u, depth) {
-  const question = QUESTIONS[q];
-  const cell = cellOf(q, u);
-  const lastQ = QUESTIONS.length - 1;
-  const lastU = UNITS.length - 1;
-  const out = [];
-  const place = (role, slot, pq, pu, order, dir) =>
-    out.push({ key: placeKey(pq, pu), role, slot, q: pq, u: pu, order, dir });
-
-  place('subject', SLOTS.subject, q, u, 0);
-  if (u < lastU) place('near', SLOTS.near, q, u + 1, 1);
-  if (u > 0) place('passed', SLOTS.passed, q, u - 1, 2);
-  if (q > 0) place('ques', SLOTS.up, q - 1, u, 3, 'up');
-  if (q < lastQ) place('ques', SLOTS.down, q + 1, u, 4, 'down');
-  if (depth >= 2) {
-    if (u < lastU - 1) place('far', SLOTS.far, q, u + 2, 5);
-    if (q < lastQ - 1) place('qfar', SLOTS.downFar, q + 2, u, 6);
-  }
-  if (depth >= 3) {
-    question.under.slice(0, SLOTS.slip.length).forEach((source, i) => {
-      out.push({ key: `s:${q}:${i}`, role: 'slip', slot: SLOTS.slip[i], source, order: 7 + i });
-    });
-    if (cell?.film) out.push({ key: `f:${q}:${u}`, role: 'film', slot: SLOTS.film, film: cell.film, order: 9 });
-  }
-  if (depth >= 4) out.push({ key: `e:${q}`, role: 'edge', slot: SLOTS.edge, text: question.edge, order: 10 });
-  return out;
-}
 
 /** Is (i, j) one of the ways on from (q, u) at this depth? For the matrix. */
 export function isNeighbour(i, j, q, u, depth) {

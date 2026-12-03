@@ -4,16 +4,15 @@ import React, { useEffect, useRef } from 'react';
  * Dust: the dashes before they are a track.
  *
  * On the call (the page before you set off) the stage is strewn with
- * short dashes that turn to face away from the pointer, brightest in a
- * ring around it: lively, and pointing every which way. After the
- * owner's look at Google's Antigravity sign-in page (2026-12), where the
- * same effect is decoration. Here it has a job. When you set off, the
- * dashes fall into line and become the tracks you travel along: what
- * was loose becomes a plan, which is what this material is about
+ * short dashes lying every which way, drifting a little: loose. When you
+ * set off they fall into line and become the tracks you travel along:
+ * what was loose becomes a plan, which is what this material is about
  * (coordination, protocol, everyone on one line). Going back to the call
- * breaks the line up again.
+ * breaks the line up again. (The owner's look at Google's Antigravity
+ * sign-in, 2026-12, started this; its pointer effect was only there to
+ * explain the idea and is not wanted, so nothing here follows the mouse.)
  *
- * `gathered`  false: loose, following the pointer. true: in line.
+ * `gathered`  false: loose. true: in line.
  * `targetsFor()`  where the track's dashes are, in stage coordinates:
  *                 [{ x, y, a, len, w, delay }]. Asked at the moment the
  *                 dashes start to gather, and again when they break up,
@@ -21,7 +20,7 @@ import React, { useEffect, useRef } from 'react';
  * `onDone(gathered)`  called when the dashes are in line, or loose again.
  *
  * It draws on a canvas over the whole stage (1440×900 design units),
- * under the cards and the console. Cold colours only.
+ * under the map and the console. Cold colours only.
  */
 
 const W = 1440;
@@ -29,7 +28,7 @@ const H = 900;
 const MOVE_MS = 760; // one dash, from loose to in line
 const SPREAD_MS = 460; // the last dash starts this much after the first
 
-// Around the pointer, by angle: accent blue, teal, mint, indigo, periwinkle.
+// Accent blue, teal, mint, indigo, periwinkle.
 const PALETTE = [
   [59, 91, 219],
   [20, 134, 140],
@@ -37,18 +36,11 @@ const PALETTE = [
   [28, 28, 110],
   [104, 118, 232],
 ];
-const FAR = [28, 28, 110];
 const LINE = [255, 255, 255];
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
-
-function colourAt(angle) {
-  const f = ((angle + Math.PI) / (2 * Math.PI)) * PALETTE.length;
-  const i = Math.floor(f) % PALETTE.length;
-  return mix(PALETTE[i], PALETTE[(i + 1) % PALETTE.length], f - Math.floor(f));
-}
 
 function strew() {
   // A jittered grid: even, without looking ruled.
@@ -61,7 +53,11 @@ function strew() {
         hx: ((c + 0.15 + Math.random() * 0.7) / cols) * W,
         hy: ((r + 0.15 + Math.random() * 0.7) / rows) * H,
         ph: Math.random() * Math.PI * 2,
-        sp: 0.0004 + Math.random() * 0.0006,
+        sp: 0.0003 + Math.random() * 0.0005,
+        a: Math.random() * Math.PI,
+        len: 5 + Math.random() * 7,
+        al: 0.22 + Math.random() * 0.3,
+        rgb: PALETTE[Math.floor(Math.random() * PALETTE.length)],
         t: null, // its place on the track, when it has one
         f: null, // its loose state this frame
       });
@@ -78,35 +74,26 @@ export default function Dust({ gathered, targetsFor, onDone, scale, reduced, cla
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const host = canvas.parentElement;
     const ctx = canvas.getContext('2d');
     const s = {
       dust: strew(),
       mode: gathered ? 'gathered' : 'loose', // loose | gather | gathered | scatter
       t0: 0,
-      pointer: { x: 1040, y: 360, tx: 1040, ty: 360, last: -1e9 },
       raf: 0,
       size: 0,
     };
     sim.current = s;
 
     const loose = (p, now) => {
-      const c = s.pointer;
       const drift = props.current.reduced ? 0 : 1;
-      const dx = p.hx - c.x;
-      const dy = p.hy - c.y;
-      const d = Math.hypot(dx, dy) || 1;
-      const a = Math.atan2(dy, dx);
-      const ring = Math.exp(-(((d - 230) / 150) ** 2));
-      const push = 16 * Math.exp(-((d / 210) ** 2));
       p.f = {
-        x: p.hx + (dx / d) * push + Math.sin(now * p.sp + p.ph) * 2.5 * drift,
-        y: p.hy + (dy / d) * push + Math.cos(now * p.sp * 1.3 + p.ph) * 2.5 * drift,
-        a,
-        len: 1.6 + 10 * ring,
-        w: 1.3 + 1.5 * ring,
-        al: 0.2 + 0.7 * ring,
-        rgb: mix(FAR, colourAt(a), Math.min(1, ring * 1.6)),
+        x: p.hx + Math.sin(now * p.sp + p.ph) * 3 * drift,
+        y: p.hy + Math.cos(now * p.sp * 1.3 + p.ph) * 3 * drift,
+        a: p.a + Math.sin(now * p.sp * 0.7 + p.ph) * 0.25 * drift,
+        len: p.len,
+        w: 1.8,
+        al: p.al,
+        rgb: p.rgb,
       };
       return p.f;
     };
@@ -127,15 +114,6 @@ export default function Dust({ gathered, targetsFor, onDone, scale, reduced, cla
       s.raf = 0;
       fit();
       ctx.clearRect(0, 0, W, H);
-      const c = s.pointer;
-      // With no pointer for a while, the ring wanders on its own.
-      if (now - c.last > 2200 && !props.current.reduced) {
-        c.tx = 1000 + Math.cos(now * 0.00021) * 260;
-        c.ty = 420 + Math.sin(now * 0.00033) * 170;
-      }
-      c.x += (c.tx - c.x) * 0.12;
-      c.y += (c.ty - c.y) * 0.12;
-
       const el = now - s.t0;
       const all = clamp01(el / (MOVE_MS + SPREAD_MS));
       const settling = s.mode === 'gather' || s.mode === 'scatter';
@@ -190,18 +168,8 @@ export default function Dust({ gathered, targetsFor, onDone, scale, reduced, cla
       if (!s.raf) s.raf = requestAnimationFrame(frame);
     };
 
-    const onMove = (event) => {
-      const r = host.getBoundingClientRect();
-      const k = props.current.scale || 1;
-      s.pointer.tx = (event.clientX - r.left) / k;
-      s.pointer.ty = (event.clientY - r.top) / k;
-      s.pointer.last = performance.now();
-      if (s.mode === 'loose') s.kick();
-    };
-    host.addEventListener('pointermove', onMove);
     if (s.mode === 'loose') s.kick();
     return () => {
-      host.removeEventListener('pointermove', onMove);
       cancelAnimationFrame(s.raf);
     };
   }, []);

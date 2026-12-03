@@ -1,34 +1,39 @@
 # website/travelling/ — units and questions as places you move between
 
 `/travelling`. Four units' answers to the same eight questions, laid out
-as a grid of places. The reader is on one place and sees only what
-stands around it. Ported 2026-11 from the owner's single-file prototype
+as a map of stations. The reader looks at one station at a time and
+hops between them. Ported 2026-11 from the owner's single-file prototype
 (`neoflix-travelling.html`, the demonstrator hand-off); the interface
-logic is his and is the part to keep.
+logic is the owner's and is the part to keep.
 
-**A train, not a drone.** It should travel, and it must not feel like
-Prezi (one camera move over a world that already lies there whole):
+**Stations and a camera that hops** (the owner, 2026-12: "the camera,
+the viewport, hops between the stations: zoom out, and zoom in"). This
+replaced the first version's rule that there is no camera and the
+world exists only around you; that version is in the history before
+this change.
 
-1. **Moving goes sideways. Staying goes deeper.** A step moves the world
-   one place past you. Only when you stop does the place come up: what
-   lies further on, what it rests on, where it stops.
-2. **There is no camera.** The reader stays put. Nothing zooms. What is
-   ahead is small and faint, grows when you reach it, shrinks behind you.
-3. **The world exists only around you.** Two steps ahead, one behind. The
-   whole is never on the stage; it is the small matrix in the panel.
+1. **Every place is a station on one map.** Units left to right,
+   questions top to bottom, joined by broad dashed tracks.
+2. **Moving is a hop.** The camera pulls out until the station you leave
+   and the one you go to are both in view, crosses over, and comes down
+   on the new one. A step next door pulls out to about three stations
+   across; a jump down the route pulls out to the whole map.
+3. **Staying goes deeper.** While you stay, the place comes up around
+   its station: what it rests on, where it stops.
 4. **One gesture is one step.** Pagination, momentum swallowed.
 5. **A neighbour's reason is always legible.** Two axes, one meaning
    each: the same question in another unit (left/right), the same unit on
    another question (up/down).
-6. **One dark object: where you are.** Everything else is light.
+6. **One dark object: where you are.** It turns dark when the camera
+   comes down on it and light again when it takes off.
 
 ## The pieces
 
 | | |
 |---|---|
 | `places.js` | The words: units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
-| `world.js` | The rules, no drawing: slots, depths and their timings, the wheel thresholds, `around(q, u, depth)` (what stands where), addresses. Node-safe. **Tune the feel here.** |
-| `Travelling.jsx` | Draws it and listens: the phases, the card lifecycle, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `world.js` | The rules, no drawing: where stations stand, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
+| `Travelling.jsx` | Draws it and listens: the phases, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `Dust.jsx` | The loose dashes on the call, and their falling into line as the tracks. A canvas. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 
@@ -45,18 +50,18 @@ clears out of the way.
 
 - **The call.** The console is the page: the name, one sentence, one
   question in a field (↑↓ chooses another), one button. Behind it the
-  stage is strewn with loose dashes that turn away from the pointer
-  (`Dust.jsx`). On Antigravity that effect is decoration; here it has a
-  job.
+  stage is strewn with loose dashes lying every which way (`Dust.jsx`).
+  Nothing follows the mouse: Antigravity's pointer effect was only there
+  to explain the idea (the owner, 2026-12).
 - **Setting off** (the button, scroll down, ↓ → Enter or Space): the
   console clears upward and unfolds into the **panel** across the top
   (the question row travels from the field to the panel's first line;
   units, view switch, depth and the small matrix unfold a beat later),
   and the loose dashes **fall into line as the tracks** of the place you
   arrive at: what was loose becomes a plan. Each place on a track takes
-  the nearest loose dash; the rest fade. The tracks are measured from the
-  same paths and dash offsets they are drawn with, so the hand-over from
-  canvas to SVG is seamless.
+  the nearest loose dash; the rest fade. The targets are the same lines
+  and dash pattern the tracks are drawn with, seen through the camera
+  that will rest there, so the hand-over from canvas to SVG is seamless.
 - **The route** along the bottom is the story walked: the eight
   questions in the order a unit meets them, a dark marker with the unit
   you are in, what you have walked in blue. Every stop is a link.
@@ -66,48 +71,43 @@ clears out of the way.
 
 The phases are `call → leaving → here → returning` (`data-phase` on the
 root). A link to a place arrives straight in `here`; so does a screen
-under 900 px, which has no call. The world is drawn at its old full-stage
-coordinates and placed, smaller, in the window between panel and route
-as one piece (`VIEW` in `world.js`); move the window there, never the
-slots.
+under 900 px, which has no call (it shows the station you are on and its
+ways on as a stack). The map is seen through a window between panel and
+route (`VIEW` in `world.js`).
 
-## Roles and slots
+## Stations, the camera, the tracks
 
-Every card is one place (question × unit) in one role. A place keeps the
-same DOM element as its role changes, so the CSS transitions on
-left/top/width/height carry it from slot to slot.
+Every place (question × unit) is a `.trv-st` button at a fixed spot on
+the map (`STATION`, `SPAN`, `stationAt` in `world.js`), all 32 always
+drawn. What a station is to you is a class:
 
-| Role | Which place | Look |
+| Class | Which station | Look |
 |---|---|---|
-| `subject` | where you are | dark card, big headline, the unit's name huge and faint behind it |
-| `near` | same question, next unit | white card, headline and body |
-| `far` | same question, two units on | faded, cropped by the stage edge |
-| `passed` | same question, previous unit | tucked half behind the subject's left edge |
-| `ques` up / down | same unit, previous / next question | small card, teal label |
-| `qfar` | same unit, two questions on | faded |
-| `slip` ×2 | what the question rests on | tucked under the subject's bottom edge (under = rests on) |
-| `film` | a session-film moment (Leiden only) | a frame feathered into a dark card |
-| `edge` | what nobody has said | words only, no card |
+| `here` | where you are, once the camera is down | dark, big headline, the unit's name huge and faint behind it |
+| `next` | one step away: the ways on | white; can be taken (click or Tab) |
+| `off` / `soon` | two steps away | half faded; brighter after 1.2 s of staying |
+| `far` | further | faint |
+| `none` | a place a unit has not answered | a ghost card, "Not said.", still a station you can go to |
 
-A place a unit has not answered is still a place: "Not said." in a ghost
-card, and you can travel to it.
+On a hop (`.is-hopping` on the map) every station is legible, so the
+pulled-out view reads as the whole map.
 
-### Tracks: the lines you travel along
+**The camera** (`useCamera` in `Travelling.jsx`, numbers in `CAMERA` in
+`world.js`) is a transform on one element, driven per frame outside
+React. A hop dips the zoom in log space (so pulling out and coming down
+feel even) while the point it looks at crosses with an ease-in-out, so
+most of the crossing happens high up. `hopTop` picks how far out: at
+least `out` × the resting zoom, further until both stations fit. A new
+step mid-hop starts the next hop from wherever the camera is. Arriving
+from the call, a deep link and reduced motion are not hops: the camera
+is simply there.
 
-The broad dashed lines are the graph around the place you are on
-(`tracks` in `world.js`), after the owner (2026-11): the dashed lines
-imply planning, coordination, protocol, "but we don't travel along them
-yet; ideally they form a graph along which the percolation moves". One
-line runs through the units, one through the questions, each through
-the middle of every slot on it. So a card going from slot to slot goes
-along its line, the dashes flow with it on every step, and what comes
-up when you stay comes out along a line: two steps on from behind one
-step on, the film moment and the open question down a spur from the
-subject. A line runs on off the stage only where the world does (at the
-last unit nothing leads right). The spur to what nobody has said is the
-one line that stops on the stage. The slots keep 50 to 80 px from the
-subject so a stretch of track shows between places; before this the
-lines were tethers that only pointed off the stage.
+**The tracks** (`tracks` in `world.js`) are one dashed line per question
+through the units and one per unit through the questions, through the
+stations' middles, under them. The way you came is drawn again over them
+in blue (a jump goes along the row, then down the column). After the
+owner (2026-11): the dashed lines imply planning, coordination,
+protocol, and should form the graph you travel along.
 
 ### Seams: what is inside a card
 
@@ -125,26 +125,28 @@ open or fused). This is plain CSS, enough for a row on a spine; the
 hollow corners where a tooth meets the spine stay square, which the
 real engine would round.
 
-Depth by staying (`DEPTHS` in `world.js`): the ways on at once; `far`
-and `qfar` after 1.2 s; `slip` and `film` after 3 s; `edge` after 5.2 s.
-Every move resets it. Space brings the next depth now; the four pills
-set it by hand (for presenting) and stop the clock until the next move.
-
-Entering and leaving: on a **move** a new card comes in from one step
-away in the direction of travel, and one no longer wanted is carried
-three quarters of a step the other way while it fades; no scaling. On
-**staying** a new card comes out from behind the middle of the subject.
+Depth by staying (`DEPTHS` in `world.js`): the ways on at once; the
+stations two steps away brighten after 1.2 s; after 3 s the sources the
+question rests on slide out from under the station's lower edge and a
+film moment (Leiden only) from under its lower right corner (under =
+rests on); after 5.2 s a spur runs into the gap at the upper right and
+stops there, at what nobody has said. Every move resets it. Space
+brings the next depth now; the four pills set it by hand (for
+presenting) and stop the clock until the next move.
 
 A place has an address: `/travelling?q=the-staffs-say&unit=vienna`. It
 follows the reader with `replaceState`, so Back leaves the interface.
 
 ## Traps
 
-- **Cards are appended, never re-sorted.** Moving a DOM node restarts its
-  transitions. A place that returns while its old card is still fading
-  gets a second card (ids are `key#serial`).
-- **The stage is 1440×900 design coordinates, scaled as one piece.** Slots
-  are plain numbers; don't make them responsive one by one. Below 900 px
+- **Two coordinate systems.** The stage is 1440×900 design units, scaled
+  to the window as one piece (console, route, dust). The map has its own
+  units (stations 480×400), seen through the camera; its text sizes are
+  map units too, so they read at about 0.7 of what the CSS says.
+  `onStage` converts a map point to the stage (the dust needs it).
+- **Don't put the camera's transform in React state.** It changes every
+  frame of a hop; `useCamera` writes it straight to the element. The
+  inline `transform` React renders is only where the camera is now. Below 900 px
   wide it falls back to a stack that is not designed, only made not to
   break.
 - **The answers are shortened by Claude, not the researcher's wording**,
@@ -156,26 +158,24 @@ follows the reader with `replaceState`, so Back leaves the interface.
 
 ## Not yet verified
 
-- **The call's timings are guesses too:** the fold (.85 s), the dust
-  (`MOVE_MS`, `SPREAD_MS` in `Dust.jsx`). The tracks on the light stage
+- **The call's and the camera's timings are guesses too:** the fold
+  (.85 s), the dust (`MOVE_MS`, `SPREAD_MS` in `Dust.jsx`), the hop
+  (`CAMERA` in `world.js`). The tracks on the light stage
   are faint once the cards are in; maybe they want more contrast.
 - **Never felt on a real trackpad or mouse.** The wheel threshold and
   gap (`WHEEL`) and the dwell timings (`DEPTHS`) are guesses.
-- Rough spots carried over from the prototype: the `passed` card is
-  large and mostly empty; cards leaving upward pass over the view switch
-  for a moment; the drift on the ways on may distract more than it adds;
-  8 × 4 may be too small a world to feel like travelling at all.
+- The stations above and below show only as a white edge at rest; the
+  station you are on is smaller than the first version's subject card.
+  8 × 4 may be too small a map to feel like travelling at all.
 
 ## Where next
 
 1. Feel it on a trackpad and tune `WHEEL`, `DEPTHS`, the curve (`--ease`).
 2. Lengthen the axes with more of the questions below, filled from
    `docs-content/`. Keep the unanswered places.
-3. Decide what `passed` should be: narrower, or a stack that deepens
-   with the trail.
-4. Join it to the composition (`website/composition/`): `around` is the
-   plane-shaped sibling of `atlas.js`'s `move`, and the roles are the
-   ontology's need / adjacent / under / witness.
+3. Join it to the composition (`website/composition/`): the hop is the
+   map-shaped sibling of `atlas.js`'s `move`, and the station classes
+   are the ontology's need / adjacent / under / witness.
 
 ## The toolbox as twenty-four questions
 
