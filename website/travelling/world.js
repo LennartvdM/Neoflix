@@ -17,23 +17,44 @@ import { QUESTIONS, UNITS } from './places.js';
 export const STAGE = { w: 1440, h: 900 };
 
 /**
- * THE MAP. Every place is a station at a fixed spot: units run left to
- * right, questions top to bottom. The camera looks at one station at a
- * time and hops to the next: out, over, in (the owner's direction,
- * 2026-12, after the first version had no camera at all).
+ * THE MAP. Every place is a station at a fixed spot, and the map is a
+ * graph, not a grid (the owner, 2026-12): the stations lie where they
+ * lie, not on rows and columns, and the tracks between them curve. The
+ * order still holds (units run left to right, questions top to bottom),
+ * so the arrows keep their meaning. The camera looks at one station at a
+ * time and hops to the next: out, over, in.
  */
 export const STATION = { w: 480, h: 400 };
-// Centre to centre. The gaps hold the tracks, and what comes up when you
-// stay: what a place rests on tucked under its lower corners, where it
-// stops in the gap to its upper right.
-export const SPAN = { x: 780, y: 620 };
+// Centre to centre, on average. The gaps hold the tracks, and what comes
+// up when you stay: what a place rests on tucked under its lower edge,
+// where it stops in the gap to its upper right.
+export const SPAN = { x: 860, y: 690 };
+// How far a station lies from where a grid would put it. Slow waves
+// (neighbours lean the same way, so gaps stay open) plus a little of
+// each station's own. Keep these under about a third of the gaps.
+const DRIFT = { x: 118, y: 92, own: 26 };
+const MARGIN = 260;
+
+// A fixed pseudo-random number in [-1, 1] per station: the map is the
+// same on every visit.
+function noise(q, u, k) {
+  const v = Math.sin(q * 127.1 + u * 311.7 + k * 74.7) * 43758.5453;
+  return (v - Math.floor(v)) * 2 - 1;
+}
+
+export const stationAt = (q, u) => ({
+  x: Math.round(MARGIN + u * SPAN.x + DRIFT.x * Math.sin(q * 0.93 + u * 1.71 + 0.4) + DRIFT.own * noise(q, u, 1)),
+  y: Math.round(MARGIN + q * SPAN.y + DRIFT.y * Math.sin(u * 1.37 + q * 0.61 + 1.9) + DRIFT.own * noise(q, u, 2)),
+});
+export const centreOf = (q, u) => {
+  const at = stationAt(q, u);
+  return { x: at.x + STATION.w / 2, y: at.y + STATION.h / 2 };
+};
 // The whole map, in its own units.
 export const MAP = {
-  w: (UNITS.length - 1) * SPAN.x + STATION.w,
-  h: (QUESTIONS.length - 1) * SPAN.y + STATION.h,
+  w: 2 * MARGIN + (UNITS.length - 1) * SPAN.x + STATION.w,
+  h: 2 * MARGIN + (QUESTIONS.length - 1) * SPAN.y + STATION.h,
 };
-export const stationAt = (q, u) => ({ x: u * SPAN.x, y: q * SPAN.y });
-export const centreOf = (q, u) => ({ x: u * SPAN.x + STATION.w / 2, y: q * SPAN.y + STATION.h / 2 });
 
 /**
  * The window on the map: between the panel and the route, the full
@@ -68,12 +89,6 @@ export function hopTop(a, b) {
 /** The transform that puts the camera's point in the middle of the window. */
 export const lens = (cam) => `translate(${VIEW_MID.x - cam.x * cam.s}px, ${VIEW_MID.y - cam.y * cam.s}px) scale(${cam.s})`;
 
-/** A point on the map, on the stage, seen through the camera. */
-export const onStage = (cam, x, y) => ({
-  x: VIEW_MID.x + (x - cam.x) * cam.s,
-  y: VIEW.top + VIEW_MID.y + (y - cam.y) * cam.s,
-});
-
 /**
  * Depth, by staying. Each level names what comes up and after how long
  * (ms since arriving). Moving resets to the first.
@@ -93,46 +108,95 @@ export const DEPTHS = [
 export const SEAMS_OPEN_AT = 3;
 
 /**
- * The tracks: the graph of the map, drawn as broad dashed lines through
- * the stations' middles. One line per question runs through the units,
- * one per unit runs through the questions; a line ends where the world
- * does. Lines lie under the stations, so they show in the gaps.
+ * The tracks: the edges of the graph, one between every two places a
+ * step apart (the same question in the next unit, the same unit on the
+ * next question), each a curve that bows to one side or the other.
+ * Broad dashed lines under the stations, so they show in the gaps.
  */
+function edge(a, b, bow) {
+  const A = centreOf(...a);
+  const B = centreOf(...b);
+  const dx = B.x - A.x;
+  const dy = B.y - A.y;
+  // Bend sideways, by a share of the edge's length.
+  const nx = -dy * bow;
+  const ny = dx * bow;
+  return {
+    A,
+    B,
+    c1: { x: A.x + dx / 3 + nx, y: A.y + dy / 3 + ny },
+    c2: { x: A.x + (2 * dx) / 3 + nx, y: A.y + (2 * dy) / 3 + ny },
+  };
+}
+const curve = (e, back) =>
+  back
+    ? `C${e.c2.x} ${e.c2.y} ${e.c1.x} ${e.c1.y} ${e.A.x} ${e.A.y}`
+    : `C${e.c1.x} ${e.c1.y} ${e.c2.x} ${e.c2.y} ${e.B.x} ${e.B.y}`;
+
+const across = (q, u) => edge([q, u], [q, u + 1], 0.22 * noise(q, u, 3));
+const down = (q, u) => edge([q, u], [q + 1, u], 0.2 * noise(q, u, 4));
+
 export function tracks() {
   const out = [];
-  const lastQ = QUESTIONS.length - 1;
-  const lastU = UNITS.length - 1;
-  for (let q = 0; q <= lastQ; q += 1) {
-    const a = centreOf(q, 0);
-    const b = centreOf(q, lastU);
-    out.push({ key: `row${q}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y });
-  }
-  for (let u = 0; u <= lastU; u += 1) {
-    const a = centreOf(0, u);
-    const b = centreOf(lastQ, u);
-    out.push({ key: `col${u}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y });
-  }
+  QUESTIONS.forEach((_, q) =>
+    UNITS.forEach((__, u) => {
+      for (const [key, e, ok] of [
+        [`a${q}:${u}`, u < UNITS.length - 1 && across(q, u), u < UNITS.length - 1],
+        [`d${q}:${u}`, q < QUESTIONS.length - 1 && down(q, u), q < QUESTIONS.length - 1],
+      ]) {
+        if (ok) out.push({ key, from: [q, u], d: `M${e.A.x} ${e.A.y} ${curve(e)}` });
+      }
+    })
+  );
   return out;
 }
 
-// The dash pattern of every track, in map units (also in travelling.css).
-export const DASH = { on: 20, off: 24, width: 10 };
+/**
+ * The way you came, along the tracks: every step of the trail, a jump
+ * going along its question first, then down its unit.
+ */
+export function walked(trail) {
+  const parts = [];
+  for (let k = 1; k < trail.length; k += 1) {
+    let [q, u] = trail[k - 1];
+    const [bq, bu] = trail[k];
+    const start = centreOf(q, u);
+    let d = `M${start.x} ${start.y}`;
+    while (u !== bu) {
+      d += u < bu ? curve(across(q, u)) : curve(across(q, u - 1), true);
+      u += Math.sign(bu - u);
+    }
+    while (q !== bq) {
+      d += q < bq ? curve(down(q, u)) : curve(down(q - 1, u), true);
+      q += Math.sign(bq - q);
+    }
+    parts.push(d);
+  }
+  return parts.join(' ');
+}
 
 /**
  * What comes up around a station while you stay, in map coordinates:
  * the sources it rests on and the film moment tucked under its lower
- * corners (under = what it rests on), and where it stops: a spur into
- * the gap at its upper right that ends there.
+ * edge (under = what it rests on), and where it stops: a spur into the
+ * middle of the gap at its upper right, which ends there.
  */
 export function satellites(q, u) {
   const { x, y } = stationAt(q, u);
   const c = centreOf(q, u);
-  const end = { x: x + STATION.w + 70, y: y - 120 };
+  // The middle of the gap between this station, the one to its right
+  // and the ones above them; past the map's edge, where they would be.
+  const right = u < UNITS.length - 1 ? stationAt(q, u + 1) : { x: x + SPAN.x, y };
+  const up = q > 0 ? stationAt(q - 1, u) : { x, y: y - SPAN.y };
+  const end = {
+    x: Math.round((x + STATION.w + right.x) / 2),
+    y: Math.round((y + up.y + STATION.h) / 2),
+  };
   return {
     slips: [0, 1].map((i) => ({ x: x + 36 + i * 164, y: y + STATION.h - 36, w: 152, h: 134 })),
-    film: { x: x + STATION.w - 90, y: y + STATION.h - 110, w: 270, h: 240 },
-    edge: { x: end.x + 22, y: end.y - 26, w: 230 },
-    spur: `M${c.x} ${c.y} C${c.x + 190} ${c.y - 60} ${end.x - 60} ${end.y + 120} ${end.x} ${end.y}`,
+    film: { x: x + STATION.w - 120, y: y + STATION.h - 110, w: 270, h: 240 },
+    edge: { x: end.x - 104, y: end.y + 18, w: 220 },
+    spur: `M${c.x} ${c.y} C${c.x + 150} ${c.y - 40} ${end.x - 40} ${end.y + 140} ${end.x} ${end.y}`,
     end,
   };
 }

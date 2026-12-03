@@ -7,7 +7,6 @@ import {
   MAP,
   VIEW,
   CAMERA,
-  DASH,
   DEPTHS,
   SEAMS_OPEN_AT,
   WHEEL,
@@ -17,9 +16,9 @@ import {
   cameraAt,
   hopTop,
   lens,
-  onStage,
   tracks,
   satellites,
+  walked,
   stepsBetween,
   cellOf,
   inWorld,
@@ -27,7 +26,6 @@ import {
   addressOf,
   placeAt,
 } from './world.js';
-import Dust from './Dust.jsx';
 import './travelling.css';
 
 /**
@@ -285,25 +283,34 @@ function Satellites({ q, u, depth }) {
 
 /**
  * The tracks, and on them the way you came: every step you took drawn
- * again in blue (a jump goes along the row, then down the column).
+ * again in blue. Arriving from the call, the tracks lay themselves out
+ * from the station you land on (a mask drawn along each edge).
  */
 function Tracks({ q, u, depth, trail }) {
-  const walked = [];
-  for (let k = 1; k < trail.length; k += 1) {
-    const [aq, au] = trail[k - 1];
-    const [bq, bu] = trail[k];
-    const a = centreOf(aq, au);
-    const m = centreOf(aq, bu);
-    const b = centreOf(bq, bu);
-    walked.push(`M${a.x} ${a.y} L${m.x} ${m.y} L${b.x} ${b.y}`);
-  }
   const at = satellites(q, u);
+  const here = centreOf(q, u);
+  const edges = tracks();
   return (
     <svg className="trv-tracks" width={MAP.w} height={MAP.h} aria-hidden="true">
-      {tracks().map((t) => (
-        <line key={t.key} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
-      ))}
-      <path className="walked" d={walked.join(' ')} />
+      <mask id="trv-laid" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
+        {edges.map((t) => {
+          const from = centreOf(...t.from);
+          return (
+            <path
+              key={t.key}
+              d={t.d}
+              pathLength="1"
+              style={{ '--d': `${Math.min(900, Math.hypot(from.x - here.x, from.y - here.y) * 0.3)}ms` }}
+            />
+          );
+        })}
+      </mask>
+      <g className="trv-tracks__laid" mask="url(#trv-laid)">
+        {edges.map((t) => (
+          <path key={t.key} d={t.d} />
+        ))}
+      </g>
+      <path className="walked" d={walked(trail)} />
       {depth >= 4 ? (
         <g key={`spur${q}:${u}`} className="spur">
           <path d={at.spur} />
@@ -579,50 +586,28 @@ export default function Travelling() {
     setPublished(false);
     setPhase('returning');
   };
-  const onDustDone = (inLine) => {
-    if (inLine) {
-      dispatch({ type: 'arrive', q: choiceRef.current });
-      setPhase('here');
-      setArriving(true);
-    } else setPhase('call');
-  };
+  // The console's fold takes .85 s; the map comes when it has cleared.
+  useEffect(() => {
+    if (phase === 'leaving') {
+      const timer = setTimeout(() => {
+        dispatch({ type: 'arrive', q: choiceRef.current });
+        setPhase('here');
+        setArriving(true);
+      }, reduced ? 0 : 700);
+      return () => clearTimeout(timer);
+    }
+    if (phase === 'returning') {
+      const timer = setTimeout(() => setPhase('call'), reduced ? 0 : 450);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [phase, reduced]);
 
   useEffect(() => {
     if (!arriving) return undefined;
-    const timer = setTimeout(() => setArriving(false), 1200);
+    const timer = setTimeout(() => setArriving(false), 1700);
     return () => clearTimeout(timer);
   }, [arriving]);
-
-  /**
-   * Where the tracks' dashes are, on the stage, for the dust to fall into
-   * (or break up from): the same lines and dash pattern the tracks are
-   * drawn with, seen through the camera that will (or did) rest there.
-   */
-  const targetsFor = () => {
-    const st = stateRef.current;
-    const cam = phaseRef.current === 'leaving' ? cameraAt(choiceRef.current, st.u) : camRef.current;
-    const mid = onStage(cam, cam.x, cam.y);
-    const period = DASH.on + DASH.off;
-    const out = [];
-    for (const t of tracks()) {
-      const len = Math.hypot(t.x2 - t.x1, t.y2 - t.y1);
-      const a = Math.atan2(t.y2 - t.y1, t.x2 - t.x1);
-      for (let c = DASH.on / 2; c < len; c += period) {
-        const on = onStage(cam, t.x1 + Math.cos(a) * c, t.y1 + Math.sin(a) * c);
-        if (on.y < VIEW.top + 4 || on.y > VIEW.bottom - 4 || on.x < -10 || on.x > STAGE.w + 10) continue;
-        out.push({
-          x: on.x,
-          y: on.y,
-          a,
-          len: DASH.on * cam.s,
-          w: DASH.width * cam.s,
-          // Laid outward from where you stand.
-          delay: Math.min(460, Math.hypot(on.x - mid.x, on.y - mid.y) * 0.6),
-        });
-      }
-    }
-    return out;
-  };
 
   // Staying goes deeper. Every move starts the clock again.
   useEffect(() => {
@@ -732,17 +717,6 @@ export default function Travelling() {
     <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}`} data-phase={ph} style={{ '--s': scale }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
-          {flow ? null : (
-            <Dust
-              className={`trv-dust${ph === 'here' ? ' is-done' : ''}`}
-              gathered={ph === 'leaving' || ph === 'here'}
-              targetsFor={targetsFor}
-              onDone={onDustDone}
-              scale={scale}
-              reduced={reduced}
-            />
-          )}
-
           {world && published ? <AsPublished question={question} /> : null}
           {world && !published ? (
             <div

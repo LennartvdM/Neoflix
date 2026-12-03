@@ -12,8 +12,11 @@ replaced the first version's rule that there is no camera and the
 world exists only around you; that version is in the history before
 this change.
 
-1. **Every place is a station on one map.** Units left to right,
-   questions top to bottom, joined by broad dashed tracks.
+1. **Every place is a station on one map, and the map is a graph, not a
+   grid** (the owner, 2026-12). Stations lie where they lie, not on rows
+   and columns, and the tracks between them curve. The order holds
+   (units left to right, questions top to bottom), so the arrows keep
+   their meaning.
 2. **Moving is a hop.** The camera pulls out until the station you leave
    and the one you go to are both in view, crosses over, and comes down
    on the new one. A step next door pulls out to about three stations
@@ -34,7 +37,6 @@ this change.
 | `places.js` | The words: units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
 | `world.js` | The rules, no drawing: where stations stand, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the phases, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
-| `Dust.jsx` | The loose dashes on the call, and their falling into line as the tracks. A canvas. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 
 It has its own chrome, so `App.jsx` renders it outside the navbar and
@@ -50,24 +52,21 @@ clears out of the way.
 
 - **The call.** The console is the page: the name, one sentence, one
   question in a field (↑↓ chooses another), one button. Behind it the
-  stage is strewn with loose dashes lying every which way (`Dust.jsx`).
-  Nothing follows the mouse: Antigravity's pointer effect was only there
-  to explain the idea (the owner, 2026-12).
+  stage is empty. (A field of loose dashes that fell into line as the
+  tracks was tried and dropped, 2026-12: "ditch the confetti".)
 - **Setting off** (the button, scroll down, ↓ → Enter or Space): the
   console clears upward and unfolds into the **panel** across the top
   (the question row travels from the field to the panel's first line;
-  units, view switch, depth and the small matrix unfold a beat later),
-  and the loose dashes **fall into line as the tracks** of the place you
-  arrive at: what was loose becomes a plan. Each place on a track takes
-  the nearest loose dash; the rest fade. The targets are the same lines
-  and dash pattern the tracks are drawn with, seen through the camera
-  that will rest there, so the hand-over from canvas to SVG is seamless.
+  units, view switch, depth and the small matrix unfold a beat later).
+  Then the map comes: the stations rise around the one you land on and
+  the tracks lay themselves out from it, each edge drawn along its
+  length (a mask in `Tracks`).
 - **The route** along the bottom is the story walked: the eight
   questions in the order a unit meets them, a dark marker with the unit
   you are in, what you have walked in blue. Every stop is a link.
 - **Back to the call:** up from the first question (↑ or a scroll up),
-  or the name in the panel. The world goes, the line breaks up into
-  dust, the panel folds back into the call.
+  or the name in the panel. The map fades and the panel folds back into
+  the call.
 
 The phases are `call → leaving → here → returning` (`data-phase` on the
 root). A link to a place arrives straight in `here`; so does a screen
@@ -78,8 +77,11 @@ route (`VIEW` in `world.js`).
 ## Stations, the camera, the tracks
 
 Every place (question × unit) is a `.trv-st` button at a fixed spot on
-the map (`STATION`, `SPAN`, `stationAt` in `world.js`), all 32 always
-drawn. What a station is to you is a class:
+the map, all 32 always drawn. `stationAt` in `world.js` puts each one
+off where a grid would: slow waves (neighbours lean the same way, so the
+gaps stay open) plus a little of its own, from a fixed seed so the map
+is the same on every visit. `DRIFT` is how far; keep it under about a
+third of the gaps (`SPAN` minus `STATION`) or stations collide. What a station is to you is a class:
 
 | Class | Which station | Look |
 |---|---|---|
@@ -102,10 +104,11 @@ step mid-hop starts the next hop from wherever the camera is. Arriving
 from the call, a deep link and reduced motion are not hops: the camera
 is simply there.
 
-**The tracks** (`tracks` in `world.js`) are one dashed line per question
-through the units and one per unit through the questions, through the
-stations' middles, under them. The way you came is drawn again over them
-in blue (a jump goes along the row, then down the column). After the
+**The tracks** (`tracks` in `world.js`) are the graph's edges: one
+between every two places a step apart, from middle to middle, under the
+stations, each a curve that bows to one side by its own amount. The way
+you came (`walked`) is drawn again over them in blue, along the same
+curves (a jump goes along its question first, then down its unit). After the
 owner (2026-11): the dashed lines imply planning, coordination,
 protocol, and should form the graph you travel along.
 
@@ -140,10 +143,9 @@ follows the reader with `replaceState`, so Back leaves the interface.
 ## Traps
 
 - **Two coordinate systems.** The stage is 1440×900 design units, scaled
-  to the window as one piece (console, route, dust). The map has its own
+  to the window as one piece (console, route). The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
-  `onStage` converts a map point to the stage (the dust needs it).
 - **Don't put the camera's transform in React state.** It changes every
   frame of a hop; `useCamera` writes it straight to the element. The
   inline `transform` React renders is only where the camera is now. Below 900 px
@@ -159,7 +161,7 @@ follows the reader with `replaceState`, so Back leaves the interface.
 ## Not yet verified
 
 - **The call's and the camera's timings are guesses too:** the fold
-  (.85 s), the dust (`MOVE_MS`, `SPREAD_MS` in `Dust.jsx`), the hop
+  (.85 s), the tracks laying themselves out (.9 s), the hop
   (`CAMERA` in `world.js`). The tracks on the light stage
   are faint once the cards are in; maybe they want more contrast.
 - **Never felt on a real trackpad or mouse.** The wheel threshold and

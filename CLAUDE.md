@@ -87,10 +87,10 @@ working in; they're short, and GitHub renders them when browsing too.
   it when the design or the material moves on.
 - **The travelling interface** → `website/travelling/` (read its README),
   at `/travelling`. Four units' answers to the same questions as a map
-  of stations. It opens on one call to action that unfolds into a
-  control panel while loose dashes fall into line as the tracks; moving
-  is a camera hop (out, over, in; one gesture, one station), staying
-  goes deeper. Ported from the owner's prototype (2026-11); the newest
+  of stations, a graph rather than a grid (curved tracks, no right
+  angles). It opens on one call to action that unfolds into a control
+  panel; moving is a camera hop (out, over, in; one gesture, one
+  station), staying goes deeper. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers
   are shortened by Claude, not the researcher's wording, and it says so.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a

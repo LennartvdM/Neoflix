@@ -175,10 +175,7 @@
 .trv-mini__cell.none::after { background: none; box-shadow: inset 0 0 0 1px rgba(28, 28, 110, 0.35); }
 .trv-mini__cell.on::after { left: 2px; top: 1px; width: 8px; height: 8px; background: var(--night); box-shadow: 0 0 0 2px #fff; }
 
-/* ── the dust, and the window on the world ────────────────────────── */
-.trv-probe { position: absolute; width: 0; height: 0; visibility: hidden; }
-.trv-dust { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; pointer-events: none; z-index: 1; transition: opacity 0.55s 0.1s; }
-.trv-dust.is-done { opacity: 0; }
+/* ── the window on the map ───────────────────────────────────────── */
 /* The world is placed as one piece (VIEW in world.js) and seen through
    a window between the panel and the route, its edges feathered. */
 .trv-view {
@@ -220,8 +217,14 @@
    Broad, dashed, white, under the stations so they show in the gaps.
    The way you came is drawn again over them, in blue. */
 .trv-tracks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
-.trv-tracks line,
-.trv-tracks path { fill: none; stroke: #fff; stroke-opacity: 0.85; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 20 24; }
+.trv-tracks__laid path,
+.trv-tracks .walked,
+.trv-tracks .spur path { fill: none; stroke: #fff; stroke-opacity: 0.85; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 20 24; }
+/* Arriving from the call, each edge is drawn along its length, the ones
+   nearest the station you land on first. */
+.trv-tracks mask path { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.trv.arriving .trv-tracks mask path { animation: trv-lay 0.9s var(--d, 0s) cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes trv-lay { from { stroke-dashoffset: 1; } }
 .trv-tracks .walked { stroke: var(--accent); stroke-opacity: 0.5; stroke-linejoin: round; }
 .trv-tracks circle { fill: #fff; }
 .trv-tracks .spur { animation: trv-appear 0.6s ease-out both; }
@@ -347,8 +350,7 @@
 .trv.flow .trv-console > * { position: static; transform: none; }
 .trv.flow .trv-console .call-only,
 .trv.flow .trv-mini,
-.trv.flow .trv-route,
-.trv.flow .trv-dust { display: none; }
+.trv.flow .trv-route { display: none; }
 .trv.flow .trv-console .panel-only { opacity: 1; visibility: visible; pointer-events: auto; }
 .trv.flow .trv-console__brand { font-size: 22px; width: 100%; }
 .trv.flow .trv-console__ask { width: 100%; height: auto; }
