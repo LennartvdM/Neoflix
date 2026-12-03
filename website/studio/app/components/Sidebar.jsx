@@ -1,0 +1,528 @@
+/**
+ * Sidebar.jsx — GitBook's left column: the space, search, and the page
+ * tree (drag to reorder or nest, hover for + and ⋯), then the site's own
+ * pages and the workspace tools.
+ */
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
+  Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
+  LogOut, Moon, Sun, Monitor, ArrowUp, ArrowDown, FolderPlus, FilePlus2, Laptop,
+} from 'lucide-react';
+import { useWs, ws, signOut, currentCR } from '../state/workspace.js';
+import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
+import {
+  useSummary, addPage, addGroup, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
+} from '../state/tree.js';
+import { useSettings, setSetting } from '../state/settings.js';
+import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
+import { href, go, useRoute } from '../lib/router.js';
+import { STUDIO, docAbs } from '../config.js';
+import { IconButton, Menu, Popover, Kbd, Avatar, modKey, useAsk, toast, Badge } from './ui.jsx';
+import EmojiPicker from './EmojiPicker.jsx';
+
+const EXPANDED_KEY = 'neoflix-studio-expanded';
+
+function useExpanded() {
+  const [set, setSet] = useState(() => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(EXPANDED_KEY) || '[]'));
+    } catch {
+      return new Set();
+    }
+  });
+  const toggle = useCallback((key, force) => {
+    setSet((prev) => {
+      const next = new Set(prev);
+      const open = force ?? !next.has(key);
+      if (open) next.add(key);
+      else next.delete(key);
+      try {
+        localStorage.setItem(EXPANDED_KEY, JSON.stringify([...next]));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+  return [set, toggle];
+}
+
+export default function Sidebar() {
+  const route = useRoute();
+  const tree = useSummary();
+  const pages = usePagesIndex((s) => s.pages);
+  const drafts = useWs((s) => s.drafts);
+  const branch = useWs((s) => s.branch);
+  const crCount = useWs((s) => s.crs.filter((c) => c.status === 'open').length + Object.keys(s.pending).length);
+  const [expanded, toggleExpanded] = useExpanded();
+  const [drag, setDrag] = useState(null);
+  const [drop, setDrop] = useState(null);
+  const [renaming, setRenaming] = useState(null);
+  const [iconFor, setIconFor] = useState(null); // { rel, anchor }
+  const ask = useAsk();
+  const currentRel = route.view === 'docs' ? route.rest : null;
+
+  useEffect(() => {
+    ensurePagesIndex().catch(() => {});
+  }, [branch]);
+
+  // Reveal the open page: expand its ancestors.
+  useEffect(() => {
+    if (!tree || !currentRel) return;
+    const walk = (items, chain) => {
+      for (const n of items) {
+        if (n.path === currentRel) {
+          chain.forEach((c) => toggleExpanded(c, true));
+          return true;
+        }
+        if (walk(n.children, [...chain, n.path])) return true;
+      }
+      return false;
+    };
+    for (const g of tree.groups) walk(g.items, []);
+  }, [tree, currentRel, toggleExpanded]);
+
+  const ctx = {
+    currentRel, expanded, toggleExpanded, drag, setDrag, drop, setDrop, renaming, setRenaming, pages, drafts,
+    openIcon: (rel, anchor) => setIconFor({ rel, anchor }),
+    async onAdd(where) {
+      const rel = await addPage({ where, title: 'Untitled' });
+      if (where.inside) toggleExpanded(tree && findPath(tree, where.inside), true);
+      go('docs', rel);
+      setTimeout(() => document.querySelector('.st-title-input')?.select(), 120);
+    },
+    async onDelete(node) {
+      const n = countNodes(node);
+      const ok = await ask.confirm({
+        title: `Delete “${node.title}”?`,
+        message: n > 1 ? `This also deletes its ${n - 1} sub-page${n > 2 ? 's' : ''}. You can undo by discarding the change before it is saved.` : 'You can undo by discarding the change before it is saved.',
+        confirmLabel: 'Delete',
+        tone: 'danger',
+      });
+      if (!ok) return;
+      const gone = await deletePage(node.id);
+      if (gone.includes(currentRel)) go('home');
+      toast(`Deleted “${node.title}”`);
+    },
+  };
+
+  return (
+    <aside className="st-sidebar" aria-label="Studio navigation">
+      <SpaceHeader />
+      <button type="button" className="st-search-trigger" onClick={() => openPalette('search')}>
+        <Search size={15} />
+        <span>Search</span>
+        <Kbd>{modKey}</Kbd>
+        <Kbd>K</Kbd>
+      </button>
+      <nav className="st-nav" onClick={(e) => e.target.closest('a[href]') && closeSidebarOnNarrow()}>
+        <NavLink icon={Home} to={href('home')} active={route.view === 'home'}>
+          Overview
+        </NavLink>
+        <NavLink icon={GitPullRequest} to={href('changes')} active={route.view === 'changes'} badge={crCount || null}>
+          Change requests
+        </NavLink>
+
+        <div className="st-nav-section">
+          <span>{STUDIO.spaceName}</span>
+          <span className="st-row" style={{ gap: 0 }}>
+            <Menu
+              placement="bottom-end"
+              trigger={(p) => <IconButton {...p} icon={Plus} size="sm" label="Add" />}
+              items={[
+                { label: 'New page', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: tree.groups[tree.groups.length - 1].id }) },
+                {
+                  label: 'New group',
+                  icon: FolderPlus,
+                  onSelect: async () => {
+                    const title = await ask.prompt({ title: 'New group', placeholder: 'e.g. Level 4: Mastery', confirmLabel: 'Create' });
+                    if (title) addGroup(title.trim());
+                  },
+                },
+              ]}
+            />
+          </span>
+        </div>
+        {!tree ? (
+          <TreeSkeleton />
+        ) : (
+          tree.groups.map((g, gi) => (
+            <Group key={g.id} group={g} first={gi === 0} last={gi === tree.groups.length - 1} ctx={ctx} />
+          ))
+        )}
+
+        <div className="st-nav-section">
+          <span>Site pages</span>
+        </div>
+        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'}>
+          Home
+        </NavLink>
+        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'}>
+          Neoflix
+        </NavLink>
+        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'}>
+          Publications
+        </NavLink>
+        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'}>
+          Search &amp; sharing
+        </NavLink>
+
+        <div className="st-nav-section">
+          <span>Workspace</span>
+        </div>
+        <NavLink icon={ImageIcon} to={href('media')} active={route.view === 'media'}>
+          Files &amp; media
+        </NavLink>
+        <NavLink icon={HeartPulse} to={href('health')} active={route.view === 'health'}>
+          Site health
+        </NavLink>
+        <NavLink icon={SettingsIcon} to={href('settings')} active={route.view === 'settings'}>
+          Settings
+        </NavLink>
+      </nav>
+      <SidebarFoot />
+      <Popover anchor={iconFor?.anchor} open={!!iconFor} onClose={() => setIconFor(null)} placement="right-start" label="Page icon">
+        {iconFor && (
+          <EmojiPicker
+            onPick={(e) => {
+              setPageIcon(iconFor.rel, e);
+              setIconFor(null);
+            }}
+            onRemove={pages[docAbs(iconFor.rel)]?.icon ? () => (setPageIcon(iconFor.rel, null), setIconFor(null)) : null}
+          />
+        )}
+      </Popover>
+    </aside>
+  );
+}
+
+function findPath(tree, id) {
+  let out = null;
+  const walk = (items) => items.forEach((n) => (n.id === id ? (out = n.path) : walk(n.children)));
+  tree.groups.forEach((g) => walk(g.items));
+  return out;
+}
+
+function countNodes(n) {
+  return 1 + n.children.reduce((a, c) => a + countNodes(c), 0);
+}
+
+function SpaceHeader() {
+  const kind = useWs((s) => s.kind);
+  const repo = useWs((s) => s.repo);
+  return (
+    <div className="st-space">
+      <div className="st-space-logo" aria-hidden="true">
+        N
+      </div>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="st-space-name">{STUDIO.name}</div>
+        <div className="st-space-sub st-truncate">
+          {kind === 'local' ? (
+            <>
+              <Laptop size={11} style={{ verticalAlign: -1 }} /> This computer · {repo?.name}
+            </>
+          ) : (
+            `${repo?.owner}/${repo?.name}`
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavLink({ icon: Icon, to, active, children, badge }) {
+  return (
+    <a className="st-nav-item" href={to} aria-current={active ? 'page' : undefined}>
+      <span className="st-nav-emoji">
+        <Icon size={15} />
+      </span>
+      <span className="st-nav-label">{children}</span>
+      {badge != null && <Badge tone="purple">{badge}</Badge>}
+    </a>
+  );
+}
+
+function Group({ group, first, last, ctx }) {
+  const ask = useAsk();
+  const key = `group:${group.title}`;
+  const collapsed = ctx.expanded.has(key); // groups are open by default; the set records collapsed ones
+  const [renaming, setRenaming] = useState(false);
+  return (
+    <div role="group" aria-label={group.title || 'Pages'}>
+      {group.title != null && (
+        <div
+          className="st-nav-item"
+          style={{ marginTop: 8, fontWeight: 600, color: 'var(--st-text)', fontSize: 13 }}
+          onClick={() => !renaming && ctx.toggleExpanded(key)}
+          onDragOver={(e) => {
+            if (!ctx.drag) return;
+            e.preventDefault();
+            ctx.setDrop({ id: group.id, zone: 'group' });
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (ctx.drag) movePage(ctx.drag, { group: group.id, index: 0 });
+            ctx.setDrag(null);
+            ctx.setDrop(null);
+          }}
+          data-drop={ctx.drop?.id === group.id ? 'inside' : undefined}
+        >
+          <button type="button" className="st-chevron" data-open={!collapsed || undefined} aria-label={collapsed ? 'Expand group' : 'Collapse group'} tabIndex={-1}>
+            <ChevronRight size={14} />
+          </button>
+          {renaming ? (
+            <RenameInput
+              initial={group.title}
+              onDone={(t) => {
+                setRenaming(false);
+                if (t && t !== group.title) renameGroup(group.id, t);
+              }}
+            />
+          ) : (
+            <span className="st-nav-label">{group.title}</span>
+          )}
+          <span className="st-nav-actions" onClick={(e) => e.stopPropagation()}>
+            <IconButton icon={Plus} size="sm" label="Add page to group" onClick={() => ctx.onAdd({ group: group.id })} />
+            <Menu
+              placement="bottom-end"
+              trigger={(p) => <IconButton {...p} icon={MoreHorizontal} size="sm" label="Group options" />}
+              items={[
+                { label: 'Rename group', icon: Pencil, onSelect: () => setRenaming(true) },
+                { label: 'Move up', icon: ArrowUp, disabled: first, onSelect: () => moveGroup(group.id, -1) },
+                { label: 'Move down', icon: ArrowDown, disabled: last, onSelect: () => moveGroup(group.id, 1) },
+                'sep',
+                {
+                  label: 'Delete group',
+                  icon: Trash2,
+                  tone: 'danger',
+                  onSelect: async () => {
+                    const n = group.items.reduce((a, c) => a + countNodes(c), 0);
+                    const ok = await ask.confirm({
+                      title: `Delete group “${group.title}”?`,
+                      message: n ? `Its ${n} page${n > 1 ? 's are' : ' is'} deleted too.` : 'The group is empty.',
+                      confirmLabel: 'Delete',
+                      tone: 'danger',
+                    });
+                    if (ok) deleteGroup(group.id);
+                  },
+                },
+              ]}
+            />
+          </span>
+        </div>
+      )}
+      {!collapsed && group.items.map((n) => <TreeItem key={n.id} node={n} depth={0} ctx={ctx} />)}
+    </div>
+  );
+}
+
+function TreeItem({ node, depth, ctx }) {
+  const ref = useRef(null);
+  const hasKids = node.children.length > 0;
+  const open = ctx.expanded.has(node.path);
+  const active = ctx.currentRel === node.path;
+  const meta = ctx.pages[docAbs(node.path)];
+  const dirty = !!ctx.drafts[docAbs(node.path)];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const drop = ctx.drop?.id === node.id ? ctx.drop.zone : undefined;
+
+  const onDragOver = (e) => {
+    if (!ctx.drag || ctx.drag === node.id) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const r = ref.current.getBoundingClientRect();
+    const y = (e.clientY - r.top) / r.height;
+    const zone = y < 0.28 ? 'before' : y > 0.72 ? 'after' : 'inside';
+    if (ctx.drop?.id !== node.id || ctx.drop.zone !== zone) ctx.setDrop({ id: node.id, zone });
+  };
+
+  const onDrop = (e) => {
+    e.preventDefault();
+    const zone = ctx.drop?.zone;
+    if (ctx.drag && zone) {
+      movePage(ctx.drag, { [zone]: node.id });
+      if (zone === 'inside') ctx.toggleExpanded(node.path, true);
+    }
+    ctx.setDrag(null);
+    ctx.setDrop(null);
+  };
+
+  return (
+    <>
+      <a
+        ref={ref}
+        href={href('docs', node.path)}
+        className="st-nav-item"
+        style={{ '--depth': depth }}
+        aria-current={active ? 'page' : undefined}
+        draggable={ctx.renaming !== node.id}
+        data-dragging={ctx.drag === node.id || undefined}
+        data-drop={drop}
+        data-menu-open={menuOpen || undefined}
+        onDragStart={(e) => {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', node.title);
+          ctx.setDrag(node.id);
+        }}
+        onDragEnd={() => {
+          ctx.setDrag(null);
+          ctx.setDrop(null);
+        }}
+        onDragOver={onDragOver}
+        onDragLeave={(e) => {
+          if (!ref.current.contains(e.relatedTarget) && ctx.drop?.id === node.id) ctx.setDrop(null);
+        }}
+        onDrop={onDrop}
+        onKeyDown={(e) => {
+          if (e.key === 'F2') {
+            e.preventDefault();
+            ctx.setRenaming(node.id);
+          }
+          if (e.key === 'ArrowRight' && hasKids && !open) ctx.toggleExpanded(node.path, true);
+          if (e.key === 'ArrowLeft' && hasKids && open) ctx.toggleExpanded(node.path, false);
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const all = [...document.querySelectorAll('.st-nav a.st-nav-item')];
+            const i = all.indexOf(e.currentTarget);
+            all[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
+          }
+        }}
+      >
+        {hasKids ? (
+          <button
+            type="button"
+            className="st-chevron"
+            data-open={open || undefined}
+            aria-label={open ? 'Collapse' : 'Expand'}
+            tabIndex={-1}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              ctx.toggleExpanded(node.path);
+            }}
+          >
+            <ChevronRight size={14} />
+          </button>
+        ) : (
+          <span className="st-chevron-spacer" />
+        )}
+        <span className="st-nav-emoji" aria-hidden="true">
+          {meta?.icon || <FileText size={14} color="var(--st-faint)" />}
+        </span>
+        {ctx.renaming === node.id ? (
+          <RenameInput
+            initial={node.title}
+            onDone={(t) => {
+              ctx.setRenaming(null);
+              if (t && t !== node.title) renamePage(node.path, t);
+            }}
+          />
+        ) : (
+          <span className="st-nav-label" title={node.title}>
+            {node.title}
+          </span>
+        )}
+        {dirty && <span className="st-dirty-dot" title="Unsaved changes" />}
+        <span
+          className="st-nav-actions"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          <IconButton icon={Plus} size="sm" label="Add sub-page" onClick={() => ctx.onAdd({ inside: node.id })} />
+          <Menu
+            placement="bottom-end"
+            onOpenChange={setMenuOpen}
+            trigger={(p) => <IconButton {...p} icon={MoreHorizontal} size="sm" label="Page options" />}
+            items={() => [
+              { label: 'Add sub-page', icon: FilePlus2, onSelect: () => ctx.onAdd({ inside: node.id }) },
+              { label: 'Rename', icon: Pencil, shortcut: 'F2', onSelect: () => ctx.setRenaming(node.id) },
+              { label: meta?.icon ? 'Change icon' : 'Add icon', icon: Smile, onSelect: () => ctx.openIcon(node.path, ref.current) },
+              {
+                label: 'Duplicate',
+                icon: Copy,
+                onSelect: async () => {
+                  const rel = await duplicatePage(node.id);
+                  if (rel) go('docs', rel);
+                },
+              },
+              'sep',
+              {
+                label: 'Copy link to live page',
+                icon: Link2,
+                onSelect: () => navigator.clipboard.writeText(liveUrlFor(node.path)).then(() => toast('Link copied')),
+              },
+              { label: 'Open on neoflix.care', icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
+              { label: 'Page history', icon: History, onSelect: () => go('history', node.path) },
+              'sep',
+              { label: 'Delete', icon: Trash2, tone: 'danger', onSelect: () => ctx.onDelete(node) },
+            ]}
+          />
+        </span>
+      </a>
+      {hasKids && open && node.children.map((c) => <TreeItem key={c.id} node={c} depth={depth + 1} ctx={ctx} />)}
+    </>
+  );
+}
+
+function RenameInput({ initial, onDone }) {
+  const [v, setV] = useState(initial);
+  const done = useRef(false);
+  const finish = (val) => {
+    if (done.current) return;
+    done.current = true;
+    onDone(val);
+  };
+  return (
+    <input
+      className="st-nav-rename"
+      autoFocus
+      value={v}
+      onFocus={(e) => e.target.select()}
+      onChange={(e) => setV(e.target.value)}
+      onClick={(e) => (e.preventDefault(), e.stopPropagation())}
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') finish(v.trim());
+        if (e.key === 'Escape') finish(null);
+      }}
+      onBlur={() => finish(v.trim())}
+    />
+  );
+}
+
+function TreeSkeleton() {
+  return (
+    <div style={{ padding: '6px 8px', display: 'grid', gap: 10 }}>
+      {[70, 55, 80, 62, 48, 74, 58].map((w, i) => (
+        <div key={i} className="st-skeleton" style={{ height: 14, width: `${w}%`, marginLeft: i % 3 === 2 ? 18 : 0 }} />
+      ))}
+    </div>
+  );
+}
+
+function SidebarFoot() {
+  const user = useWs((s) => s.user);
+  const kind = useWs((s) => s.kind);
+  const theme = useSettings((s) => s.theme);
+  const next = { system: 'light', light: 'dark', dark: 'system' }[theme];
+  const ThemeIcon = { system: Monitor, light: Sun, dark: Moon }[theme];
+  return (
+    <div className="st-sidebar-foot">
+      <div className="st-row" style={{ padding: '4px 6px' }}>
+        <Avatar user={user} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="st-truncate" style={{ fontWeight: 500, fontSize: 13 }}>
+            {user?.name || user?.login}
+          </div>
+          <div className="st-small st-muted">{kind === 'local' ? 'Editing on this computer' : 'Signed in with GitHub'}</div>
+        </div>
+        <IconButton icon={ThemeIcon} label={`Theme: ${theme} (switch to ${next})`} onClick={() => setSetting('theme', next)} />
+        {kind === 'github' && <IconButton icon={LogOut} label="Sign out" onClick={signOut} />}
+      </div>
+    </div>
+  );
+}

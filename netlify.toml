@@ -13,6 +13,42 @@
 # genuine 404 status. The 404 shell is still the app, so visitors see
 # the styled not-found page with the navbar intact.
 
+# --- Neoflix Studio (/studio/) ---------------------------------------------
+# The Studio (the site's editor, see STUDIO.md) works on the GitHub
+# repository from the browser. GitHub's login endpoints don't allow
+# cross-origin calls, and the CSP below only lets pages talk to their own
+# origin (connect-src 'self', img-src 'self'), so the Studio reaches GitHub
+# through these same-origin proxy paths instead. Netlify forwards the
+# request (including the visitor's own GitHub token) to GitHub and nothing
+# else; no token is stored or seen anywhere but the visitor's browser and
+# GitHub.
+# These are proxies for four fixed GitHub hosts, not an SPA fallback —
+# the "no /* rewrite" rule above still holds.
+[[redirects]]
+  from = "/studio-api/github/*"
+  to = "https://api.github.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/studio-api/github-login/*"
+  to = "https://github.com/login/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/studio-api/raw/*"
+  to = "https://raw.githubusercontent.com/:splat"
+  status = 200
+  force = true
+
+# Editors' profile pictures (img-src is 'self' too).
+[[redirects]]
+  from = "/studio-api/avatars/*"
+  to = "https://avatars.githubusercontent.com/:splat"
+  status = 200
+  force = true
+
 # Security headers. The CSP is strict because the app is self-contained:
 # fonts are self-hosted, the only iframe is the Vimeo player, and the two
 # extra img-src hosts serve favicon/screenshot fallbacks for external
@@ -26,6 +62,23 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://s.wordpress.com; media-src 'self'; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+# The Studio is a tool, not content: never index it, never cache its
+# page (a stale copy would load chunks a newer deploy has removed), never
+# frame it, and never leak its URLs (they carry page paths) as referrers.
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/studio-api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 # Cache static assets
 [[headers]]

@@ -11,21 +11,6 @@ const defaultSlides = [
   { id: "2", video: assetUrl("/videos/focus.mp4"), alt: "Medical focus and precision" },
 ];
 
-const headlines = [
-  {
-    firstLine: "Medical interventions demand",
-    secondLine: "precision and urgency."
-  },
-  {
-    firstLine: "Which makes coordination within",
-    secondLine: "teams vital for success."
-  },
-  {
-    firstLine: "Task‑driven focus can lead to",
-    secondLine: "tunnel vision and misalignment."
-  }
-];
-
 /*
 IMPORTANT: This is NOT a crossfade - it's a sequential card removal system.
 State 0: A=100%, B=100% (stacked on top of each other)

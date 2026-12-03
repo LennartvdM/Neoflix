@@ -1,0 +1,201 @@
+/**
+ * summary.js — docs-content/SUMMARY.md as an editable tree.
+ *
+ * SUMMARY.md is GitBook's table of contents: `## Group` headings, then
+ * nested `* [Title](path.md)` bullets. The toolbox sidebar is built from
+ * it, so reordering pages in the Studio is an edit to this file only —
+ * page files stay where they are, which keeps every URL stable.
+ *
+ * Tree shape:
+ *   { heading: '# Table of contents', groups: [
+ *       { id, title, items: [ { id, title, path, children: [...] } ] } ] }
+ */
+
+let seq = 0;
+const nid = (p) => `${p}${(seq++).toString(36)}`;
+
+export function parseSummary(src) {
+  const lines = String(src || '').replace(/\r/g, '').split('\n');
+  const tree = { heading: '# Table of contents', groups: [] };
+  let group = null;
+  let stack = [];
+  for (const line of lines) {
+    const h1 = line.match(/^#\s+(.*)$/);
+    if (h1) {
+      tree.heading = line;
+      continue;
+    }
+    const h2 = line.match(/^##\s+(.*)$/);
+    if (h2) {
+      group = { id: nid('g'), title: h2[1].trim(), items: [] };
+      tree.groups.push(group);
+      stack = [{ depth: -1, items: group.items }];
+      continue;
+    }
+    const m = line.match(/^(\s*)[*-]\s+\[(.*)\]\((.*)\)\s*$/);
+    if (!m) continue;
+    if (!group) {
+      group = { id: nid('g'), title: null, items: [] };
+      tree.groups.push(group);
+      stack = [{ depth: -1, items: group.items }];
+    }
+    const depth = Math.floor(m[1].length / 2);
+    let path = m[3].trim();
+    if (path.startsWith('<') && path.endsWith('>')) path = path.slice(1, -1);
+    const node = { id: nid('p'), title: m[2], path, children: [] };
+    while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop();
+    stack[stack.length - 1].items.push(node);
+    stack.push({ depth, items: node.children });
+  }
+  return tree;
+}
+
+export function serializeSummary(tree) {
+  let out = `${tree.heading || '# Table of contents'}\n`;
+  const walk = (items, depth) => {
+    for (const it of items) {
+      const dest = /[\s()<>]/.test(it.path) ? `<${it.path}>` : it.path;
+      out += `${'  '.repeat(depth)}* [${it.title}](${dest})\n`;
+      walk(it.children || [], depth + 1);
+    }
+  };
+  for (const g of tree.groups) {
+    out += '\n';
+    if (g.title != null) out += `## ${g.title}\n\n`;
+    walk(g.items, 0);
+  }
+  return out;
+}
+
+/** Depth-first list of { node, parent (node|null), group, index, depth }. */
+export function flatten(tree) {
+  const out = [];
+  for (const group of tree.groups) {
+    const walk = (items, parent, depth) =>
+      items.forEach((node, index) => {
+        out.push({ node, parent, group, index, depth });
+        walk(node.children || [], node, depth + 1);
+      });
+    walk(group.items, null, 0);
+  }
+  return out;
+}
+
+export function findById(tree, id) {
+  return flatten(tree).find((e) => e.node.id === id) || null;
+}
+
+export function findByPath(tree, path) {
+  return flatten(tree).find((e) => e.node.path === path) || null;
+}
+
+function siblingsOf(tree, entry) {
+  return entry.parent ? entry.parent.children : entry.group.items;
+}
+
+const clone = (t) => structuredClone(t);
+
+/** Remove a page (and its subpages) from the tree. Returns [tree, removedNode]. */
+export function removeNode(tree, id) {
+  const t = clone(tree);
+  const e = findById(t, id);
+  if (!e) return [t, null];
+  siblingsOf(t, e).splice(e.index, 1);
+  return [t, e.node];
+}
+
+/**
+ * Move a page. `where` is { before: id } | { after: id } | { inside: id }
+ * | { group: groupId, index }.
+ */
+export function moveNode(tree, id, where) {
+  const moving = findById(tree, id);
+  if (!moving) return tree;
+  // A page can't move inside its own subtree.
+  const target = where.before || where.after || where.inside;
+  if (target) {
+    let cur = findById(tree, target);
+    const descendants = new Set();
+    const collect = (n) => n.children.forEach((c) => (descendants.add(c.id), collect(c)));
+    collect(moving.node);
+    if (target === id || descendants.has(target) || !cur) return tree;
+  }
+  let [t, node] = removeNode(tree, id);
+  return insertNode(t, node, where);
+}
+
+export function insertNode(tree, node, where) {
+  const t = clone(tree);
+  if (where.group) {
+    const g = t.groups.find((x) => x.id === where.group);
+    if (!g) return t;
+    g.items.splice(where.index ?? g.items.length, 0, node);
+    return t;
+  }
+  const ref = findById(t, where.before || where.after || where.inside);
+  if (!ref) return t;
+  if (where.inside) {
+    ref.node.children.splice(where.index ?? ref.node.children.length, 0, node);
+    return t;
+  }
+  const sibs = siblingsOf(t, ref);
+  sibs.splice(ref.index + (where.after ? 1 : 0), 0, node);
+  return t;
+}
+
+export function renameNode(tree, id, title) {
+  const t = clone(tree);
+  const e = findById(t, id);
+  if (e) e.node.title = title;
+  return t;
+}
+
+export function newPageNode(title, path) {
+  return { id: nid('p'), title, path, children: [] };
+}
+
+export function newGroup(title) {
+  return { id: nid('g'), title, items: [] };
+}
+
+export function slugify(title) {
+  return String(title || 'page')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9.]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80) || 'page';
+}
+
+/**
+ * Where a new page's file goes. Under a parent that is a folder's
+ * README it lands in that folder; under a leaf page it lands in a folder
+ * named after the leaf (the leaf's own URL doesn't change); at the top of
+ * a group it lands next to the group's first page.
+ */
+export function pathForNewPage(tree, title, where, existing) {
+  const slug = slugify(title);
+  let dir = '';
+  const ref = where.inside ? findById(tree, where.inside) : where.before || where.after ? findById(tree, where.before || where.after) : null;
+  if (where.inside && ref) {
+    const p = ref.node.path;
+    dir = /(^|\/)README\.md$/i.test(p) ? p.replace(/(^|\/)README\.md$/i, '') : p.replace(/\.md$/i, '');
+  } else if (ref) {
+    const p = ref.node.path;
+    const parentDir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+    // a sibling of a folder README lives beside that folder
+    dir = /(^|\/)README\.md$/i.test(p) ? (parentDir.includes('/') ? parentDir.slice(0, parentDir.lastIndexOf('/')) : '') : parentDir;
+  } else if (where.group) {
+    const g = tree.groups.find((x) => x.id === where.group);
+    const first = g?.items[0]?.path || '';
+    dir = first.includes('/') ? first.split('/')[0] : '';
+  }
+  const base = dir ? `${dir}/` : '';
+  let candidate = `${base}${slug}.md`;
+  let n = 2;
+  const taken = new Set(existing || []);
+  while (taken.has(candidate)) candidate = `${base}${slug}-${n++}.md`;
+  return candidate;
+}

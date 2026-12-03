@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # Claude Code internal state
 .claude/
+
+# Neoflix Studio's local-mode change requests and comments (per machine)
+.studio/

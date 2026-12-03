@@ -1,0 +1,659 @@
+/**
+ * github.js — the hosted Studio's storage: the GitHub REST API.
+ *
+ * Implements the Backend interface in contract.js (read that first; this
+ * file only adds the GitHub-specific "how"). Everything goes through the
+ * same-origin proxy at /studio-api/github/* (Netlify forwards it to
+ * https://api.github.com), so the site's CSP needs no exception and the
+ * token never leaves this origin except towards GitHub.
+ *
+ * How each contract concept maps onto GitHub
+ *
+ *   files            Git Data API. A Studio save is ONE commit, built by
+ *                    hand: blobs → tree (on top of the branch's tree) →
+ *                    commit → move the branch ref with force:false. If
+ *                    someone else moved the branch meanwhile, GitHub
+ *                    refuses the ref update and we report 'conflict'
+ *                    instead of silently overwriting their work.
+ *   change request   a pull request from a `studio/<slug>` branch into the
+ *                    default branch. Netlify builds a deploy preview for it
+ *                    and reports the URL as a commit status, which
+ *                    previewUrl() reads back. Publishing = squash merge.
+ *   comment thread   an issue labelled `studio-comment`. Its anchor (page
+ *                    path, quoted passage, CR id) rides in the issue body
+ *                    as an invisible first line:
+ *                      <!-- studio:{"path":"…","quote":"…","cr":"12"} -->
+ *                    followed by the opening comment's text. Issues never
+ *                    touch the repo, so comments never trigger a build.
+ *
+ * Rate limits: an authenticated token gets 5,000 requests/hour. GETs carry
+ * the ETag of the previous identical response (If-None-Match); GitHub
+ * answers an unchanged resource with 304, which does not count against the
+ * limit. That cache is in memory, per backend instance, and always
+ * revalidates — it can never serve stale data, only save quota.
+ * Writes are sent one at a time, as GitHub asks of API clients, to stay
+ * clear of its secondary (abuse) rate limits.
+ */
+
+import { StudioError, CR_PREFIX, textToBase64, base64ToText } from './contract.js';
+
+const COMMENT_LABEL = 'studio-comment';
+const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
+const SHA_RE = /^[0-9a-f]{40}$/i;
+const ETAG_CACHE_MAX = 500; // entries; oldest dropped first
+const LIST_PAGE_LIMIT = 10; // ×100 items: how far back list endpoints look
+
+/** 'docs/a b.md' → 'docs/a%20b.md' — encode each segment, keep the slashes. */
+const encodePath = (p) => String(p).split('/').map(encodeURIComponent).join('/');
+
+export class GitHubBackend {
+  kind = 'github';
+
+  /** Last-seen rate-limit headers, for a UI that wants to show them. */
+  rateLimit = { limit: null, remaining: null, resetAt: null };
+
+  #owner;
+  #repo;
+  #token;
+  #apiBase;
+  #rawBase;
+  #fetch;
+  #defaultBranch = null;
+  #etags = new Map(); // `${token}\n${url}` → { etag, text }
+
+  constructor({ owner, repo, token, apiBase = '/studio-api/github', rawBase = '/studio-api/raw', fetch = globalThis.fetch.bind(globalThis) } = {}) {
+    if (!owner || !repo) throw new StudioError('invalid', 'GitHubBackend needs an owner and a repo.');
+    this.#owner = owner;
+    this.#repo = repo;
+    this.#token = token || null;
+    this.#apiBase = String(apiBase).replace(/\/+$/, '');
+    this.#rawBase = String(rawBase).replace(/\/+$/, '');
+    this.#fetch = fetch;
+  }
+
+  // ===========================================================================
+  // HTTP plumbing
+  // ===========================================================================
+
+  /** `/repos/{owner}/{repo}` + rest — every repo-scoped endpoint starts here. */
+  #repoPath(rest = '') {
+    return `/repos/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}${rest}`;
+  }
+
+  /**
+   * One REST call. Returns { status, data, headers }; throws StudioError for
+   * anything that isn't 2xx/304. `query` values that are null/undefined are
+   * skipped. GETs go through the ETag cache.
+   */
+  async #request(method, path, { query, body } = {}) {
+    let url = this.#apiBase + path;
+    if (query) {
+      const qs = new URLSearchParams();
+      for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== null && v !== '') qs.set(k, String(v));
+      const s = qs.toString();
+      if (s) url += `?${s}`;
+    }
+
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    if (this.#token) headers.Authorization = `Bearer ${this.#token}`;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+
+    const cacheKey = method === 'GET' ? `${this.#token}\n${url}` : null;
+    const cached = cacheKey ? this.#etags.get(cacheKey) : null;
+    if (cached) headers['If-None-Match'] = cached.etag;
+
+    let res;
+    try {
+      res = await this.#fetch(url, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        // Our ETag cache is the only cache: the browser's HTTP cache would
+        // happily replay GitHub's `max-age=60` responses after a commit.
+        cache: 'no-store',
+      });
+    } catch (err) {
+      throw new StudioError('network', `Could not reach GitHub (${method} ${path}): ${err?.message || err}`, { method, path, cause: err });
+    }
+    this.#noteRateLimit(res.headers);
+
+    if (res.status === 304 && cached) {
+      // Refresh LRU position.
+      this.#etags.delete(cacheKey);
+      this.#etags.set(cacheKey, cached);
+      return { status: 200, data: parseBody(cached.text), headers: res.headers, fromCache: true };
+    }
+
+    const text = res.status === 204 || res.status === 304 ? '' : await res.text();
+    if (!res.ok) throw httpError(res, method, path, parseBody(text));
+
+    if (cacheKey) {
+      const etag = res.headers.get('etag');
+      if (etag && res.status === 200) {
+        this.#etags.delete(cacheKey);
+        this.#etags.set(cacheKey, { etag, text });
+        if (this.#etags.size > ETAG_CACHE_MAX) this.#etags.delete(this.#etags.keys().next().value);
+      } else {
+        this.#etags.delete(cacheKey);
+      }
+    }
+    return { status: res.status, data: parseBody(text), headers: res.headers };
+  }
+
+  async #get(path, query) {
+    return (await this.#request('GET', path, { query })).data;
+  }
+
+  #noteRateLimit(h) {
+    const remaining = h.get('x-ratelimit-remaining');
+    if (remaining === null) return;
+    const reset = Number(h.get('x-ratelimit-reset'));
+    this.rateLimit = {
+      limit: Number(h.get('x-ratelimit-limit')) || null,
+      remaining: Number(remaining),
+      resetAt: reset ? new Date(reset * 1000).toISOString() : null,
+    };
+  }
+
+  /** Fetch every page of a `per_page=100` list endpoint (bounded). */
+  async #getAllPages(path, query) {
+    const out = [];
+    for (let page = 1; page <= LIST_PAGE_LIMIT; page++) {
+      const items = await this.#get(path, { ...query, per_page: 100, page: page > 1 ? page : undefined });
+      if (!Array.isArray(items)) break;
+      out.push(...items);
+      if (items.length < 100) break;
+    }
+    return out;
+  }
+
+  async #ensureDefaultBranch() {
+    if (!this.#defaultBranch) {
+      const r = await this.#get(this.#repoPath());
+      this.#defaultBranch = r.default_branch;
+    }
+    return this.#defaultBranch;
+  }
+
+  // ===========================================================================
+  // init
+  // ===========================================================================
+
+  async init() {
+    const [u, r] = await Promise.all([this.#get('/user'), this.#get(this.#repoPath())]);
+    this.#defaultBranch = r.default_branch;
+    return {
+      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null },
+      repo: { owner: r.owner?.login || this.#owner, name: r.name, defaultBranch: r.default_branch, htmlUrl: r.html_url },
+    };
+  }
+
+  // ===========================================================================
+  // files
+  // ===========================================================================
+
+  async listTree(ref, prefix = '') {
+    ref = ref || (await this.#ensureDefaultBranch());
+    const dir = String(prefix || '').replace(/^\/+|\/+$/g, '');
+    const under = (p) => !dir || p === dir || p.startsWith(`${dir}/`);
+
+    const res = await this.#get(this.#repoPath(`/git/trees/${encodePath(ref)}`), { recursive: 1 });
+    if (!res.truncated) {
+      return res.tree.filter((e) => e.type === 'blob' && under(e.path)).map(({ path, sha, size }) => ({ path, sha, size }));
+    }
+    // The recursive listing is capped (100k entries / 7 MB). Walk the tree one
+    // level at a time instead, descending only into directories that can
+    // contain `prefix`.
+    const out = [];
+    const walk = async (treeSha, base) => {
+      const { tree } = await this.#get(this.#repoPath(`/git/trees/${treeSha}`));
+      for (const e of tree) {
+        const p = base ? `${base}/${e.path}` : e.path;
+        if (e.type === 'blob' && under(p)) out.push({ path: p, sha: e.sha, size: e.size });
+        else if (e.type === 'tree' && (under(p) || dir.startsWith(`${p}/`))) await walk(e.sha, p);
+      }
+    };
+    await walk(res.sha, '');
+    return out;
+  }
+
+  /** Contents API, with the git/blobs fallback for files over 1 MB. null on 404. */
+  async #readBase64(ref, path) {
+    let file;
+    try {
+      file = await this.#get(this.#repoPath(`/contents/${encodePath(path)}`), { ref: ref || (await this.#ensureDefaultBranch()) });
+    } catch (err) {
+      if (err.code === 'not-found') return null;
+      throw err;
+    }
+    if (Array.isArray(file) || file.type === 'dir') throw new StudioError('invalid', `${path} is a directory, not a file.`);
+    if (file.encoding === 'base64' && (file.content || file.size === 0)) {
+      return { base64: String(file.content || '').replace(/\s+/g, ''), sha: file.sha };
+    }
+    // Files over 1 MB come back with encoding "none" and no content.
+    const blob = await this.#get(this.#repoPath(`/git/blobs/${file.sha}`));
+    return { base64: String(blob.content || '').replace(/\s+/g, ''), sha: file.sha };
+  }
+
+  async readFile(ref, path) {
+    const r = await this.#readBase64(ref, path);
+    return r && { content: base64ToText(r.base64), sha: r.sha };
+  }
+
+  async readBinary(ref, path) {
+    return this.#readBase64(ref, path);
+  }
+
+  rawUrl(ref, path) {
+    // raw.githubusercontent.com reads `refs/heads/<branch>/<path>`
+    // unambiguously even when the branch name has slashes (studio/…).
+    return `${this.#rawBase}/${this.#owner}/${this.#repo}/refs/heads/${encodePath(ref)}/${encodePath(path)}`;
+  }
+
+  async head(ref) {
+    const r = await this.#get(this.#repoPath(`/git/ref/heads/${encodePath(ref)}`));
+    return r.object.sha;
+  }
+
+  async commit(ref, { message, changes, expectedHead } = {}) {
+    if (!ref) throw new StudioError('invalid', 'commit() needs a branch.');
+    if (!message || !String(message).trim()) throw new StudioError('invalid', 'A commit needs a message.');
+    if (!Array.isArray(changes) || changes.length === 0) throw new StudioError('invalid', 'Nothing to commit: no changes given.');
+    for (const c of changes) validateChange(c);
+
+    // 1. Where is the branch now? Refuse early if it moved since the editor loaded it.
+    const headSha = await this.head(ref);
+    if (expectedHead && expectedHead !== headSha) {
+      throw new StudioError('conflict', `${ref} has new commits since you started editing. Reload to see them before saving.`, { expectedHead, actualHead: headSha });
+    }
+    const parent = await this.#get(this.#repoPath(`/git/commits/${headSha}`));
+
+    // 2. Upload contents as blobs (serially — see the header on secondary limits).
+    const entries = [];
+    for (const c of changes) {
+      if (c.delete) {
+        entries.push({ path: c.path, mode: '100644', type: 'blob', sha: null });
+        continue;
+      }
+      const content = c.base64 !== undefined ? String(c.base64).replace(/\s+/g, '') : textToBase64(c.content);
+      const { data: blob } = await this.#request('POST', this.#repoPath('/git/blobs'), { body: { content, encoding: 'base64' } });
+      entries.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+
+    // 3. New tree on top of the parent's, then the commit.
+    const { data: tree } = await this.#request('POST', this.#repoPath('/git/trees'), { body: { base_tree: parent.tree.sha, tree: entries } });
+    if (tree.sha === parent.tree.sha) return { sha: headSha }; // the edits changed nothing; don't make an empty commit
+    const { data: commit } = await this.#request('POST', this.#repoPath('/git/commits'), {
+      body: { message, tree: tree.sha, parents: [headSha] },
+    });
+
+    // 4. Move the branch — only as a fast-forward, so a concurrent save is never lost.
+    await this.#request('PATCH', this.#repoPath(`/git/refs/heads/${encodePath(ref)}`), { body: { sha: commit.sha, force: false } });
+    return { sha: commit.sha };
+  }
+
+  // ===========================================================================
+  // branches
+  // ===========================================================================
+
+  async listBranches(prefix = '') {
+    const path = prefix ? `/git/matching-refs/heads/${encodePath(prefix)}` : '/git/matching-refs/heads';
+    const refs = await this.#get(this.#repoPath(path));
+    return refs.map((r) => ({ name: r.ref.replace(/^refs\/heads\//, ''), sha: r.object.sha }));
+  }
+
+  async createBranch(name, fromRef) {
+    const sha = SHA_RE.test(fromRef || '') ? fromRef : await this.head(fromRef || (await this.#ensureDefaultBranch()));
+    try {
+      await this.#request('POST', this.#repoPath('/git/refs'), { body: { ref: `refs/heads/${name}`, sha } });
+    } catch (err) {
+      if (err.code === 'invalid' && /already exists/i.test(err.message)) {
+        throw new StudioError('conflict', `A branch named ${name} already exists.`, err.detail);
+      }
+      throw err;
+    }
+    return { name, sha };
+  }
+
+  /** Idempotent: deleting a branch that is already gone succeeds. */
+  async deleteBranch(name) {
+    if (name === (await this.#ensureDefaultBranch())) {
+      throw new StudioError('invalid', `Refusing to delete the live branch (${name}).`);
+    }
+    try {
+      await this.#request('DELETE', this.#repoPath(`/git/refs/heads/${encodePath(name)}`));
+    } catch (err) {
+      // GitHub answers 422 "Reference does not exist" (or 404) — e.g. after a
+      // merge when the repo auto-deletes head branches.
+      if (err.code === 'not-found' || (err.code === 'invalid' && /does not exist/i.test(err.message))) return;
+      throw err;
+    }
+  }
+
+  async compare(base, head) {
+    const r = await this.#get(this.#repoPath(`/compare/${encodePath(base)}...${encodePath(head)}`));
+    const files = [];
+    for (const f of r.files || []) {
+      const status = { added: 'added', removed: 'removed', modified: 'modified', renamed: 'renamed', copied: 'added', changed: 'modified' }[f.status];
+      if (!status) continue; // 'unchanged'
+      const entry = { path: f.filename, status };
+      if (status === 'renamed' && f.previous_filename) entry.previousPath = f.previous_filename;
+      files.push(entry);
+    }
+    return { aheadBy: r.ahead_by, behindBy: r.behind_by, files };
+  }
+
+  /** POST /merges, shared by mergeInto and updateFromBase. */
+  async #merge(base, head, message) {
+    let res;
+    try {
+      res = await this.#request('POST', this.#repoPath('/merges'), { body: { base, head, commit_message: message } });
+    } catch (err) {
+      if (err.code === 'conflict') {
+        throw new StudioError('conflict', `${head} and ${base} contain conflicting edits; they can't be merged automatically.`, err.detail);
+      }
+      throw err;
+    }
+    if (res.status === 204) return { sha: await this.head(base) }; // already contains everything
+    return { sha: res.data.sha };
+  }
+
+  async mergeInto(head, base, { message } = {}) {
+    return this.#merge(base, head, message || `Merge ${head} into ${base}`);
+  }
+
+  async updateFromBase(head, base) {
+    return this.#merge(head, base, `Update ${head} with the latest from ${base}`);
+  }
+
+  // ===========================================================================
+  // history
+  // ===========================================================================
+
+  async history(ref, path, { limit = 30 } = {}) {
+    ref = ref || (await this.#ensureDefaultBranch());
+    const perPage = Math.max(1, Math.min(100, limit));
+    const out = [];
+    for (let page = 1; out.length < limit && page <= LIST_PAGE_LIMIT; page++) {
+      const items = await this.#get(this.#repoPath('/commits'), { sha: ref, path, per_page: perPage, page: page > 1 ? page : undefined });
+      out.push(...items);
+      if (items.length < perPage) break;
+    }
+    return out.slice(0, limit).map((c) => ({
+      sha: c.sha,
+      message: c.commit.message,
+      date: c.commit.author?.date || c.commit.committer?.date,
+      author: {
+        name: c.commit.author?.name || c.author?.login || 'unknown',
+        login: c.author?.login,
+        avatarUrl: c.author?.avatar_url,
+      },
+    }));
+  }
+
+  async readFileAt(sha, path) {
+    const r = await this.readFile(sha, path);
+    return r && { content: r.content };
+  }
+
+  // ===========================================================================
+  // change requests (pull requests from studio/* branches)
+  // ===========================================================================
+
+  #toCR(pr) {
+    return {
+      id: String(pr.number),
+      number: pr.number,
+      title: pr.title,
+      description: pr.body || '',
+      branch: pr.head.ref,
+      status: pr.merged_at ? 'merged' : pr.state === 'closed' ? 'closed' : 'open',
+      author: userOf(pr.user),
+      createdAt: pr.created_at,
+      updatedAt: pr.updated_at,
+      url: pr.html_url,
+      headSha: pr.head.sha,
+    };
+  }
+
+  #isStudioPR(pr) {
+    if (!pr.head?.ref?.startsWith(CR_PREFIX)) return false;
+    // A fork could carry a studio/* branch too; only our own repo's count.
+    const full = pr.head.repo?.full_name;
+    return !full || full.toLowerCase() === `${this.#owner}/${this.#repo}`.toLowerCase();
+  }
+
+  async listChangeRequests() {
+    const prs = await this.#getAllPages(this.#repoPath('/pulls'), { state: 'all' });
+    return prs.filter((pr) => this.#isStudioPR(pr)).map((pr) => this.#toCR(pr));
+  }
+
+  async createChangeRequest({ title, description = '', branch } = {}) {
+    if (!title || !String(title).trim()) throw new StudioError('invalid', 'A change request needs a title.');
+    if (!branch || !branch.startsWith(CR_PREFIX)) {
+      throw new StudioError('invalid', `A change request's branch must start with "${CR_PREFIX}" (got "${branch}").`);
+    }
+    const base = await this.#ensureDefaultBranch();
+    const { data } = await this.#request('POST', this.#repoPath('/pulls'), { body: { title, body: description, head: branch, base } });
+    return this.#toCR(data);
+  }
+
+  async updateChangeRequest(id, { title, description, status } = {}) {
+    const body = {};
+    if (title !== undefined) body.title = title;
+    if (description !== undefined) body.body = description;
+    if (status !== undefined) {
+      if (status !== 'open' && status !== 'closed') {
+        throw new StudioError('invalid', `status must be 'open' or 'closed' (merge with mergeChangeRequest), got "${status}".`);
+      }
+      body.state = status;
+    }
+    const { data } = await this.#request('PATCH', this.#repoPath(`/pulls/${prNumber(id)}`), { body });
+    return this.#toCR(data);
+  }
+
+  async mergeChangeRequest(id, { message } = {}) {
+    const n = prNumber(id);
+    const body = { merge_method: 'squash' };
+    if (message) body.commit_title = message; // otherwise GitHub uses "<title> (#n)"
+    try {
+      await this.#request('PUT', this.#repoPath(`/pulls/${n}/merge`), { body });
+    } catch (err) {
+      // 405: not mergeable (conflict, closed, or blocked); 409: head moved under us.
+      if (err.detail?.status === 405 || err.code === 'conflict') {
+        throw new StudioError('conflict', `This change request can't be published: ${err.detail?.github?.message || err.message}`, err.detail);
+      }
+      throw err;
+    }
+    return this.#toCR(await this.#get(this.#repoPath(`/pulls/${n}`)));
+  }
+
+  async previewUrl(cr) {
+    let sha = cr?.headSha;
+    if (!sha) {
+      if (!cr?.id) return null;
+      sha = (await this.#get(this.#repoPath(`/pulls/${prNumber(cr.id)}`))).head.sha;
+    }
+    const statuses = await this.#get(this.#repoPath(`/commits/${sha}/statuses`), { per_page: 100 });
+    // Newest first. Netlify's context is "netlify/<site>/deploy-preview".
+    const hit = statuses.find((s) => s.state === 'success' && /deploy-preview/.test(s.context || '') && s.target_url);
+    if (hit) return hit.target_url;
+    // Newer Netlify installs report through the Checks API instead.
+    const checks = await this.#get(this.#repoPath(`/commits/${sha}/check-runs`), { per_page: 100 }).catch(() => null);
+    const run = (checks?.check_runs || []).find(
+      (r) => r.conclusion === 'success' && /netlify/i.test(`${r.app?.slug || ''} ${r.name || ''}`) && /deploy-preview/.test(r.details_url || r.html_url || ''),
+    );
+    return run ? run.details_url || null : null;
+  }
+
+  // ===========================================================================
+  // comment threads (issues labelled studio-comment)
+  // ===========================================================================
+
+  async #toThread(issue) {
+    const comments = issue.comments > 0 ? await this.#getAllPages(this.#repoPath(`/issues/${issue.number}/comments`)) : [];
+    const { meta, text } = parseThreadBody(issue.body);
+    return {
+      id: String(issue.number),
+      number: issue.number,
+      path: meta.path ?? null,
+      quote: meta.quote ?? null,
+      cr: meta.cr ?? null,
+      resolved: issue.state === 'closed',
+      createdAt: issue.created_at,
+      url: issue.html_url,
+      comments: [
+        { id: `issue-${issue.number}`, body: text, createdAt: issue.created_at, author: userOf(issue.user) },
+        ...comments.map((c) => ({ id: String(c.id), body: c.body || '', createdAt: c.created_at, author: userOf(c.user) })),
+      ],
+    };
+  }
+
+  async listThreads() {
+    const issues = await this.#getAllPages(this.#repoPath('/issues'), { labels: COMMENT_LABEL, state: 'all' });
+    // The issues endpoint also returns pull requests; those are never threads.
+    return mapLimit(issues.filter((i) => !i.pull_request), 4, (i) => this.#toThread(i));
+  }
+
+  async createThread({ path, quote = null, body, cr = null } = {}) {
+    if (!path) throw new StudioError('invalid', 'A comment thread needs a page path.');
+    if (!body || !String(body).trim()) throw new StudioError('invalid', 'A comment needs some text.');
+    const { data } = await this.#request('POST', this.#repoPath('/issues'), {
+      body: {
+        title: `Comment on ${path}`,
+        body: formatThreadBody({ path, quote: quote || null, cr: cr == null ? null : String(cr) }, body),
+        labels: [COMMENT_LABEL],
+      },
+    });
+    return this.#toThread(data);
+  }
+
+  async reply(threadId, body) {
+    if (!body || !String(body).trim()) throw new StudioError('invalid', 'A reply needs some text.');
+    const n = issueNumber(threadId);
+    await this.#request('POST', this.#repoPath(`/issues/${n}/comments`), { body: { body } });
+    return this.#toThread(await this.#get(this.#repoPath(`/issues/${n}`)));
+  }
+
+  async setResolved(threadId, resolved) {
+    const { data } = await this.#request('PATCH', this.#repoPath(`/issues/${issueNumber(threadId)}`), {
+      body: { state: resolved ? 'closed' : 'open' },
+    });
+    return this.#toThread(data);
+  }
+}
+
+// =============================================================================
+// helpers
+// =============================================================================
+
+function parseBody(text) {
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+}
+
+/**
+ * Turn a non-2xx response into a StudioError. GitHub's own message (and any
+ * per-field `errors`) goes into the text, so the UI can show something
+ * specific.
+ */
+function httpError(res, method, path, body) {
+  const status = res.status;
+  const ghMessage = (body && typeof body === 'object' && body.message) || (typeof body === 'string' && body.slice(0, 200)) || res.statusText || '';
+  const fieldErrors = Array.isArray(body?.errors)
+    ? body.errors.map((e) => (typeof e === 'string' ? e : e.message || [e.resource, e.field, e.code].filter(Boolean).join(' '))).filter(Boolean)
+    : [];
+  const said = [ghMessage, ...fieldErrors].filter(Boolean).join(' — ');
+  const detail = { status, method, path, github: body };
+
+  let code = 'unknown';
+  if (status === 401) code = 'auth';
+  else if (status === 403 || status === 429) {
+    const limited = res.headers.get('x-ratelimit-remaining') === '0' || status === 429 || /rate limit/i.test(ghMessage);
+    code = limited ? 'rate-limit' : 'auth';
+    if (limited) {
+      const reset = Number(res.headers.get('x-ratelimit-reset'));
+      const retry = Number(res.headers.get('retry-after'));
+      if (reset) detail.resetAt = new Date(reset * 1000).toISOString();
+      if (retry) detail.retryAfterSeconds = retry;
+    }
+  } else if (status === 404) code = 'not-found';
+  else if (status === 409) code = 'conflict';
+  else if (status === 422) code = /fast[- ]forward/i.test(said) ? 'conflict' : 'invalid';
+  else if (status === 502 || status === 503 || status === 504) code = 'network';
+
+  const lead = {
+    auth: status === 401 ? 'GitHub did not accept the sign-in' : 'GitHub refused this action for your account',
+    'rate-limit': 'GitHub rate limit reached',
+    'not-found': 'Not found on GitHub',
+    conflict: 'Someone else changed this first',
+    invalid: 'GitHub rejected the request',
+    network: 'GitHub is unreachable right now',
+    unknown: 'GitHub returned an error',
+  }[code];
+  return new StudioError(code, `${lead} (${status} on ${method} ${path})${said ? `: ${said}` : ''}`, detail);
+}
+
+function validateChange(c) {
+  if (!c || typeof c.path !== 'string' || !c.path) throw new StudioError('invalid', 'Every change needs a path.');
+  if (c.path.startsWith('/') || c.path.split('/').some((s) => s === '' || s === '.' || s === '..')) {
+    throw new StudioError('invalid', `Not a repo-relative path: "${c.path}".`);
+  }
+  const kinds = [c.delete === true, typeof c.content === 'string', typeof c.base64 === 'string'].filter(Boolean).length;
+  if (kinds !== 1) throw new StudioError('invalid', `Change to ${c.path} must have exactly one of content, base64 or delete.`);
+}
+
+function userOf(u) {
+  if (!u) return { name: 'unknown' };
+  return { name: u.name || u.login, login: u.login, avatarUrl: u.avatar_url };
+}
+
+function prNumber(id) {
+  const n = Number(id);
+  if (!Number.isInteger(n) || n <= 0) throw new StudioError('invalid', `Not a change request id: "${id}".`);
+  return n;
+}
+const issueNumber = prNumber;
+
+/**
+ * Thread metadata lives in an HTML comment, so `<` and `>` inside the JSON
+ * are escaped — a quoted passage containing "-->" must not end it early.
+ */
+function formatThreadBody(meta, text) {
+  const json = JSON.stringify(meta).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+  return `<!-- studio:${json} -->\n${text}`;
+}
+
+function parseThreadBody(body) {
+  const s = String(body || '');
+  const m = s.match(META_RE);
+  if (!m) return { meta: {}, text: s };
+  let meta = {};
+  try {
+    meta = JSON.parse(m[1]) || {};
+  } catch {
+    /* hand-edited issue: treat as unanchored */
+  }
+  return { meta, text: s.slice(m[0].length) };
+}
+
+/** Promise.all with at most `limit` in flight, results in input order. */
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i], i);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}

@@ -1,0 +1,62 @@
+/**
+ * SitePage.jsx — the site's own pages (#/site/<which>): the words that
+ * live in the site's code rather than in the toolbox.
+ *
+ *   home          homepage, laptop + phone          site/HomeEditor.jsx
+ *   neoflix       /neoflix and /contact             site/NeoflixEditor.jsx
+ *   publications  /publications + paper pages       site/PublicationsEditor.jsx
+ *   seo           titles, descriptions, sharing     site/SeoEditor.jsx
+ *
+ * These files are not part of the GitBook sync, so the mirror warning
+ * doesn't apply here.
+ */
+import React, { useEffect } from 'react';
+import { Home, Clapperboard, BookOpen, Share2, ExternalLink } from 'lucide-react';
+import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
+import { ensurePagesIndex } from '../state/pages.js';
+import { STUDIO } from '../config.js';
+import HomeEditor from '../site/HomeEditor.jsx';
+import NeoflixEditor from '../site/NeoflixEditor.jsx';
+import PublicationsEditor from '../site/PublicationsEditor.jsx';
+import SeoEditor from '../site/SeoEditor.jsx';
+import '../styles/site.css';
+
+const PAGES = {
+  home: { title: 'Homepage', icon: Home, live: '/', sub: 'Headlines for laptop and phone', Editor: HomeEditor },
+  neoflix: { title: 'Neoflix page', icon: Clapperboard, live: '/neoflix', sub: 'The story behind each homepage sentence', Editor: NeoflixEditor },
+  publications: { title: 'Publications', icon: BookOpen, live: '/publications', sub: 'The papers, their text and their citations', Editor: PublicationsEditor },
+  seo: { title: 'Search & sharing', icon: Share2, live: null, sub: 'How pages look in Google and when shared', Editor: SeoEditor },
+};
+
+export default function SitePage({ which = 'home' }) {
+  const page = PAGES[which] || PAGES.home;
+  const { Editor, icon: Icon } = page;
+  useEffect(() => {
+    ensurePagesIndex().catch(() => {});
+  }, []);
+  return (
+    <>
+      <TopBar title={page.title} crumbs={[{ label: 'Site pages' }]} />
+      <ChangeRequestStrip />
+      <div className="st-scroll">
+        <div className="st-site-page" data-which={which}>
+          <div className="st-site-hero">
+            <span className="st-site-hero-icon">
+              <Icon size={22} />
+            </span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <h1>{page.title}</h1>
+              <p>{page.sub}</p>
+            </div>
+            {page.live && (
+              <a className="st-btn" href={`${STUDIO.siteUrl}${page.live}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                <ExternalLink size={14} /> <span className="st-hide-narrow">View live</span>
+              </a>
+            )}
+          </div>
+          <Editor key={which} />
+        </div>
+      </div>
+    </>
+  );
+}

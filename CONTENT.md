@@ -4,6 +4,12 @@ Look up what you can see on the site; this tells you the file it lives in.
 Paths are under `website/` unless noted. After editing, `bash build.sh` from
 the repository root must pass.
 
+**Most of this can be edited without opening a file** in Neoflix Studio
+(`/studio/` on the site, or `cd website && npm run studio`) — the toolbox,
+the homepage on both surfaces, /neoflix, /publications and every page's
+search/sharing text. See `STUDIO.md`. The tables below are for everything
+else, and for working directly in the files.
+
 **Everything for one page lives in that page's folder.** If you only remember
 one thing, remember that: the Publications page is `pages/publications/`, the
 homepage is `pages/home/`, and so on. Each folder holds the desktop version,

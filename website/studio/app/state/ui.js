@@ -1,0 +1,20 @@
+/** ui.js — app-level UI state shared across distant components. */
+import { createStore, useStore } from './store.js';
+
+const narrow = () => typeof window !== 'undefined' && window.innerWidth <= 860;
+
+export const ui = createStore({
+  palette: false, // command palette (⌘K)
+  paletteMode: 'search', // 'search' | 'commands'
+  sidebar: narrow() ? 'closed' : 'open',
+  rightPanel: null, // null | 'comments' | 'history' | 'info'
+  shortcuts: false,
+  focusThread: null,
+});
+
+export const useUi = (sel) => useStore(ui, sel);
+export const openPalette = (mode = 'search') => ui.set({ palette: true, paletteMode: mode });
+export const closePalette = () => ui.set({ palette: false });
+export const toggleSidebar = () => ui.set((s) => ({ sidebar: s.sidebar === 'open' ? 'closed' : 'open' }));
+export const closeSidebarOnNarrow = () => narrow() && ui.set({ sidebar: 'closed' });
+export const setRightPanel = (p) => ui.set((s) => ({ rightPanel: s.rightPanel === p ? null : p }));

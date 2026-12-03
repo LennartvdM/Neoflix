@@ -3,7 +3,7 @@ import { assetUrl } from '../../../lib/utils/assetUrl';
 
 // GitBook {% file src="..." %} — downloadable attachment. src is already
 // rewritten to /docs-assets/... by the transformer.
-export default function FileLink({ src, name }) {
+export default function FileLink({ src, name, caption }) {
   const displayName = name || (src ? src.split('/').pop() : 'Download');
   const ext = extOf(displayName);
   return (
@@ -43,7 +43,10 @@ export default function FileLink({ src, name }) {
       >
         {ext.toUpperCase()}
       </span>
-      <span style={{ fontWeight: 500 }}>{displayName}</span>
+      <span style={{ display: 'flex', flexDirection: 'column' }}>
+        <span style={{ fontWeight: 500 }}>{displayName}</span>
+        {caption && <span style={{ fontSize: 12.5, color: '#5a6674' }}>{caption}</span>}
+      </span>
     </a>
   );
 }

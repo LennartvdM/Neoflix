@@ -16,6 +16,7 @@ phone version, its words and its styles, side by side.
 | `public/` | Files served exactly as they are: videos, paper PDFs, fonts, icons |
 | `scripts/` | The four build steps — see `scripts/README.md` |
 | `framer-map/` | The world map, exported from Framer — vendored, see its README |
+| `studio/` | Neoflix Studio, the site's editor at `/studio/` — see `studio/README.md` and `../STUDIO.md` |
 | `generated/` | Build output. Not in git, never edit. |
 | `App.jsx` | The route table: which URL renders which page |
 | `main.jsx`, `index.css`, `index.html` | Entry point and global styles |
