@@ -35,6 +35,7 @@ import { STUDIO, docAbs } from '../config.js';
 import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
 import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui.jsx';
+import { usePresenceState } from './overlay.jsx';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -240,6 +241,7 @@ function selectNewTitle() {
 // ---------------------------------------------------------------------------
 
 export default function CommandPalette() {
+  const presence = usePresenceState();
   const mode = useUi((s) => s.paletteMode);
   const [query, setQuery] = useState(() => (mode === 'actions' || mode === 'commands' ? '> ' : ''));
   const [active, setActive] = useState(0);
@@ -599,7 +601,7 @@ export default function CommandPalette() {
   let index = -1;
 
   return createPortal(
-    <div className="st-overlay st-cmd-overlay" onPointerDown={(e) => e.target === e.currentTarget && closePalette()}>
+    <div className="st-overlay st-cmd-overlay" data-state={presence} onPointerDown={(e) => e.target === e.currentTarget && closePalette()}>
       <div className="st-cmd" role="dialog" aria-modal="true" aria-label="Search the Studio">
         <div className="st-cmd-head">
           {actionsOnly ? <Zap size={18} className="st-cmd-head-icon" aria-hidden="true" /> : <Search size={18} className="st-cmd-head-icon" aria-hidden="true" />}

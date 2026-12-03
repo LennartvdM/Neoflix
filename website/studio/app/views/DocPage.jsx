@@ -14,7 +14,7 @@ import { parsePage } from '../../core/gitbook/parse.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
 import { editorExtensions, commentKey } from '../editor/extensions.jsx';
-import { FormattingToolbar, TableToolbar } from '../editor/Toolbars.jsx';
+import { FormattingToolbar, TableToolbar, LinkPeek } from '../editor/Toolbars.jsx';
 import BlockHandle from '../editor/BlockHandle.jsx';
 import { ws, useWs, readVersion, writeText, discard, onBeforeSave } from '../state/workspace.js';
 import { toast } from '../components/toast.js';
@@ -335,6 +335,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
                 <EditorContent editor={editor} />
                 <FormattingToolbar editor={editor} onComment={startComment} />
                 <TableToolbar editor={editor} />
+                <LinkPeek editor={editor} />
                 <BlockHandle editor={editor} liveUrl={liveUrl} />
               </div>
             ) : (

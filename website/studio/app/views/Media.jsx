@@ -20,7 +20,7 @@ import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetName, assetPath, formatBytes, readFileAsBase64 } from '../lib/assets.js';
 import { uploadFiles } from '../components/pickers.jsx';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
-import { Button, Badge, Dialog, Empty, Segmented, Menu, Spinner, useAsk, toast } from '../components/ui.jsx';
+import { Button, Badge, Dialog, Empty, Segmented, Menu, Spinner, useAsk, toast, Presence } from '../components/ui.jsx';
 import '../styles/library.css';
 
 // ---------------------------------------------------------------------------
@@ -376,7 +376,9 @@ export default function Media() {
           </div>
         )}
       </div>
-      {open && <Detail key={open.path} item={open} pages={pages} pagesReady={pagesReady} onClose={closeDetail} />}
+      <Presence when={open}>
+        {open && <Detail key={open.path} item={open} pages={pages} pagesReady={pagesReady} onClose={closeDetail} />}
+      </Presence>
     </>
   );
 }

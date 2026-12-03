@@ -134,6 +134,24 @@ function Appearance({ s }) {
         )}
       />
       <Row
+        label="Effects"
+        desc="“Full” blurs the page behind dialogs and explanations and lets menus and tips glide. “Calm” keeps plain fades — easier on slower computers and on the eyes. Your computer’s “reduce motion” setting always wins."
+        render={() => (
+          <Segmented
+            label="Effects"
+            value={s.effects}
+            onChange={(v) => {
+              setSetting('effects', v);
+              applyTheme();
+            }}
+            options={[
+              { value: 'full', label: 'Full' },
+              { value: 'calm', label: 'Calm' },
+            ]}
+          />
+        )}
+      />
+      <Row
         label="Page width"
         desc="How wide the writing area is while you edit. Readers of the website are not affected."
         render={() => (

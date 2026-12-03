@@ -31,6 +31,14 @@ careful person would have made by hand.
 To publish without review, switch **Settings → Saving & publishing** to
 “Publish directly”. Change requests are the recommended default.
 
+Rest the mouse on things and the Studio explains them. Words with a dashed
+underline (*change request*, *merge*, *the GitBook sync*) open a short
+explanation while the rest of the screen blurs; the save state in the top
+bar lists exactly which pages are waiting to be saved; a link in the text
+shows where it goes. Menus and explanations go away by themselves once the
+mouse moves well away from them. If the blur and movement are too much,
+**Settings → Appearance → Effects → Calm** keeps plain fades.
+
 ---
 
 ## What you can edit
@@ -208,6 +216,7 @@ don't trust (`--host`).
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
 | `website/studio/server/` | The dev-server plugin and local git API |
+| `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
 
@@ -228,3 +237,25 @@ Traps:
   Studio's sync badges will show it.
 - `shared/routeMeta.js` and `pages/publications/records.js` stay Node-safe
   (CLAUDE.md); the Studio imports helpers from both.
+- **Floating UI goes through the kit** rather than a hand-rolled portal
+  (the command palette and the editor's slash menu are the exceptions,
+  styled by the same classes): `Popover`/`Menu`/`Dialog` from `ui.jsx`, `HoverCard`/`FloatingCard`/
+  `Tooltip` from `overlay.jsx`. That is what gives every overlay its exit
+  animation, its place in the layer stack (a popover inside a popover
+  doesn't close its parent) and the safe area — opened with the mouse, it
+  closes once the pointer is a margin outside the hull of trigger and
+  overlay (`safeArea.js`; 40px for menus, 20px for cards), never while a
+  button is held, never once something was typed into it, never when it
+  was opened from the keyboard. A dialog that a parent mounts
+  conditionally (`{x && <Dialog open …/>}`) gets its exit only inside
+  `<Presence when={x}>`.
+- **A plain `title=` is enough for a tooltip.** `overlay.jsx` turns every
+  `title` into the Studio's tip while hovered (and puts the attribute
+  back after); a title that repeats the element's own text only unfolds
+  the label in place when it is actually cut off. Use `<Tooltip>` (or
+  `IconButton`'s `label`) when there is a shortcut to show.
+- **Jargon gets a `<Term k="…">`** (`glossary.jsx`). Never inside a
+  `<label>` or a button: a click on the term would also toggle the control.
+- The save card names files with `lib/describePath.js`, which lists the
+  site files the editors write; `overlay-geometry.test.mjs` fails when a
+  site editor starts writing a file that list doesn't know.

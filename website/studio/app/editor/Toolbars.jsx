@@ -7,14 +7,16 @@ import { BubbleMenu } from '@tiptap/react/menus';
 import { useEditorState } from '@tiptap/react';
 import {
   Bold, Italic, Strikethrough, Code, Link2, Unlink, ExternalLink, Palette, MessageSquarePlus, ChevronDown, Pencil, FileText, Check,
-  ArrowUpToLine, ArrowDownToLine, ArrowLeftToLine, ArrowRightToLine, Trash2, Rows3, Columns3, PanelTop,
+  ArrowUpToLine, ArrowDownToLine, ArrowLeftToLine, ArrowRightToLine, Trash2, Rows3, Columns3, PanelTop, Globe, ArrowRight, Hash,
 } from 'lucide-react';
 import { COLORS } from '../../editor/schema.js';
 import { TURNABLE } from './blocks.js';
 import { usePagesIndex } from '../state/pages.js';
 import { relativeMd, resolveMd } from '../components/pickers.jsx';
 import { docAbs } from '../config.js';
-import { IconButton, Menu, Popover, modKey } from '../components/ui.jsx';
+import { IconButton, Menu, Popover, Button, modKey } from '../components/ui.jsx';
+import { FloatingCard, claimCard, cardsWarm } from '../components/overlay.jsx';
+import { go } from '../lib/router.js';
 
 const SWATCH = { blue: '#3b6fd4', green: '#2d8a4e', orange: '#d27b2b', red: '#cf3f3f', purple: '#7b55d6', yellow: '#c9a400' };
 const BG = { blue: '#dbe7fb', green: '#d9f0e1', orange: '#fde5cc', red: '#fbdcdc', purple: '#e8e0fb', yellow: '#fbf1bf' };
@@ -227,6 +229,107 @@ function LinkCard({ editor, onEdit, hidden }) {
         <IconButton icon={Unlink} label="Remove link" onClick={() => editor.chain().focus().extendMarkRange('link').unsetLink().run()} />
       </div>
     </BubbleMenu>
+  );
+}
+
+/**
+ * Resting the mouse on a link in the text: where does it go? A card with
+ * the page it points to (red when that page doesn't exist), or the web
+ * address, and a way to follow it. Leaves like every hover card: move a
+ * margin away, press elsewhere, Escape, or start typing.
+ */
+export function LinkPeek({ editor }) {
+  const [anchor, setAnchor] = useState(null);
+  const [open, setOpen] = useState(false);
+  const timer = useRef(null);
+  const release = useRef(null);
+  const state = useRef({ anchor: null, open: false });
+  state.current = { anchor, open };
+  const rel = editor.storage.studioMeta?.rel || '';
+  useEffect(() => {
+    const dom = editor.view.dom;
+    const hide = () => {
+      clearTimeout(timer.current);
+      setOpen(false);
+    };
+    const show = (a) => {
+      release.current?.();
+      release.current = claimCard(hide);
+      setAnchor(a);
+      setOpen(true);
+    };
+    const over = (e) => {
+      if (e.pointerType === 'touch' || e.buttons) return;
+      const a = e.target.closest?.('a[data-href], a[href]');
+      if (!a || !dom.contains(a)) return;
+      if (a === state.current.anchor && state.current.open) return;
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => show(a), cardsWarm() ? 40 : 550);
+    };
+    const out = (e) => {
+      const a = e.target.closest?.('a[data-href], a[href]');
+      if (a && !a.contains(e.relatedTarget) && !state.current.open) clearTimeout(timer.current);
+    };
+    const busy = () => {
+      clearTimeout(timer.current);
+      if (state.current.open) hide();
+    };
+    dom.addEventListener('pointerover', over);
+    dom.addEventListener('pointerout', out);
+    dom.addEventListener('keydown', busy);
+    return () => {
+      clearTimeout(timer.current);
+      dom.removeEventListener('pointerover', over);
+      dom.removeEventListener('pointerout', out);
+      dom.removeEventListener('keydown', busy);
+    };
+  }, [editor]);
+  useEffect(() => {
+    if (!open) {
+      release.current?.();
+      release.current = null;
+    }
+  }, [open]);
+  // the editor renders links with data-href, so a click edits rather than navigates
+  const link = anchor?.getAttribute('data-href') || anchor?.getAttribute('href') || '';
+  const target = link ? resolveMd(rel, link) : null;
+  const meta = usePagesIndex((s) => (target ? s.pages[docAbs(target)] : null));
+  const inPage = link.startsWith('#');
+  let host = '';
+  try {
+    host = new URL(link, window.location.href).host;
+  } catch {
+    /* not a URL */
+  }
+  const Icon = target ? FileText : inPage ? Hash : Globe;
+  const missing = target && !meta;
+  return (
+    <FloatingCard anchor={anchor} open={open && !!anchor} onClose={() => setOpen(false)} placement="bottom-start" className="st-peek" width={300} interactive label="Link">
+      <div className="st-peek-row">
+        <span className="st-peek-icon" data-missing={missing || undefined}>
+          <Icon size={15} />
+        </span>
+        <div className="st-peek-main">
+          <div className="st-peek-title" data-missing={missing || undefined}>
+            {target ? meta?.title || 'This page doesn’t exist' : inPage ? 'A heading on this page' : host || link}
+          </div>
+          <div className="st-peek-sub">{target ? (meta?.description || target) : inPage ? link.slice(1) : link}</div>
+        </div>
+      </div>
+      {(meta || (!target && !inPage && link)) && (
+        <div className="st-card-foot">
+          {meta ? (
+            <Button size="sm" icon={ArrowRight} onClick={() => (setOpen(false), go('docs', target))}>
+              Go to page
+            </Button>
+          ) : (
+            <Button size="sm" icon={ExternalLink} onClick={() => (setOpen(false), window.open(link, '_blank', 'noopener'))}>
+              Open
+            </Button>
+          )}
+        </div>
+      )}
+    </FloatingCard>
   );
 }
 

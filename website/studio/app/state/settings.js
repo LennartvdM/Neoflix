@@ -8,6 +8,7 @@ const KEY = 'neoflix-studio-settings';
 
 export const DEFAULT_SETTINGS = {
   theme: 'system',            // 'system' | 'light' | 'dark'
+  effects: 'full',            // 'full' | 'calm' — blur and motion around overlays
   publishMode: 'change-requests', // 'change-requests' | 'direct'
   autosave: true,
   autosaveSeconds: null,      // null = backend default (local 4s, GitHub 30s)
@@ -51,6 +52,7 @@ export function applyTheme() {
   media = media || window.matchMedia('(prefers-color-scheme: dark)');
   const dark = pref === 'dark' || (pref === 'system' && media.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.effects = settings.get().effects === 'calm' ? 'calm' : 'full';
 }
 
 if (typeof window !== 'undefined') {

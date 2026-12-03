@@ -7,7 +7,7 @@ import { boot, useWs, refresh } from './state/workspace.js';
 import { useUi, toggleSidebar, openPalette, ui } from './state/ui.js';
 import { useSettings, setSetting } from './state/settings.js';
 import { useRoute } from './lib/router.js';
-import { DialogProvider, Toasts, Spinner, Button, useHotkey } from './components/ui.jsx';
+import { DialogProvider, Toasts, Spinner, Button, useHotkey, OverlayRoot, Presence } from './components/ui.jsx';
 import { PickerHost } from './components/pickers.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import SignIn from './components/SignIn.jsx';
@@ -36,6 +36,7 @@ export default function App() {
       {phase === 'ready' && <Frame />}
       <PickerHost />
       <Toasts />
+      <OverlayRoot />
     </DialogProvider>
   );
 }
@@ -132,8 +133,12 @@ function Frame() {
         </Suspense>
       </main>
       <Suspense fallback={null}>
-        {palette && <CommandPalette />}
-        {shortcuts && <Shortcuts />}
+        <Presence when={palette} ms={180}>
+          <CommandPalette />
+        </Presence>
+        <Presence when={shortcuts} ms={200}>
+          <Shortcuts />
+        </Presence>
       </Suspense>
     </div>
   );

@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../shared/fonts.css';
 import './studio.css';
+import './styles/overlays.css';
+import './styles/feel.css';
 import { applyTheme } from './state/settings.js';
 import { ws } from './state/workspace.js';
 import App from './App.jsx';

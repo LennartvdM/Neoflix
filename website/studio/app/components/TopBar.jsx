@@ -7,7 +7,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
-  Eye, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot,
+  Eye, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
 } from 'lucide-react';
 import {
   useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview,
@@ -17,7 +17,10 @@ import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
 import { useRoute, href, go } from '../lib/router.js';
 import { useSummary } from '../state/tree.js';
 import { STUDIO } from '../config.js';
-import { Button, IconButton, Menu, Dialog, Badge, Spinner, timeAgo, useTick, useHotkey, modKey, useAsk, toast } from './ui.jsx';
+import { Button, IconButton, Menu, Dialog, Badge, Spinner, timeAgo, useTick, useHotkey, modKey, useAsk, toast, HoverCard } from './ui.jsx';
+import { usePagesIndex } from '../state/pages.js';
+import { describePath } from '../lib/describePath.js';
+import { Term } from './glossary.jsx';
 
 export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0 }) {
   const sidebar = useUi((s) => s.sidebar);
@@ -69,9 +72,86 @@ function SaveState() {
   else body = null;
   if (!body) return null;
   return (
-    <span className="st-save-state st-hide-narrow" data-status={save_.status} title={save_.error || undefined}>
-      {body}
-    </span>
+    <HoverCard interactive placement="bottom" width={320} label="Saving" content={({ close }) => <SaveCard close={close} />}>
+      <span className="st-save-state st-hide-narrow" data-status={save_.status} tabIndex={0}>
+        {body}
+      </span>
+    </HoverCard>
+  );
+}
+
+/** What resting on the save state shows: which pages wait to be saved, or where it all went. */
+function SaveCard({ close }) {
+  const save_ = useWs((s) => s.save);
+  const drafts = useWs((s) => s.drafts);
+  const branch = useWs((s) => s.branch);
+  const live = useWs((s) => s.live);
+  const cr = useWs(currentCR);
+  const pages = usePagesIndex((s) => s.pages);
+  const autosave = useSettings((s) => s.autosave);
+  const list = Object.values(drafts)
+    .map((d) => ({ d, info: describePath(d.path, pages) }))
+    .sort((a, b) => a.info.label.localeCompare(b.info.label));
+  const where = branch === live ? 'Live' : cr?.title ? `“${cr.title}”` : branch;
+  const doSave = () => {
+    close();
+    save().catch(() => {});
+  };
+  return (
+    <div className="st-save-card">
+      {save_.status === 'error' && (
+        <>
+          <h4>
+            <CloudOff size={15} aria-hidden="true" style={{ color: 'var(--st-danger)' }} /> Not saved
+          </h4>
+          <p>{save_.error}</p>
+        </>
+      )}
+      {list.length > 0 ? (
+        <>
+          {save_.status !== 'error' && (
+            <h4>
+              <CircleDot size={15} aria-hidden="true" style={{ color: 'var(--st-warning)' }} /> {list.length} unsaved change{list.length > 1 ? 's' : ''}
+            </h4>
+          )}
+          <ul className="st-save-list">
+            {list.slice(0, 8).map(({ d, info }) => {
+              const Icon = info.kind === 'doc' ? FileText : info.kind === 'site' ? Globe : info.kind === 'file' ? ImageIcon : FileCode2;
+              const inner = (
+                <>
+                  <Icon size={14} aria-hidden="true" />
+                  <span className="st-save-list-label">{info.label}</span>
+                  <span className="st-save-list-sub">{d.delete ? 'deleted' : info.sub}</span>
+                </>
+              );
+              return <li key={d.path}>{info.href ? <a href={info.href} onClick={close}>{inner}</a> : <span>{inner}</span>}</li>;
+            })}
+            {list.length > 8 && <li className="st-muted st-small" style={{ padding: '2px 8px' }}>and {list.length - 8} more</li>}
+          </ul>
+          <p className="st-small st-muted" style={{ marginTop: 8 }}>
+            {autosave ? 'They save by themselves when you pause.' : 'Automatic saving is off.'} Until then they are kept in this browser, so nothing is lost if you close it. Saving goes to {where}.
+          </p>
+          <div className="st-card-foot">
+            <Button size="sm" variant="primary" icon={Save} onClick={doSave} loading={save_.status === 'saving'}>
+              {save_.status === 'error' ? 'Try again' : 'Save now'}
+            </Button>
+          </div>
+        </>
+      ) : save_.status === 'saving' ? (
+        <h4>
+          <Loader2 size={15} aria-hidden="true" style={{ animation: 'st-spin 0.8s linear infinite' }} /> Saving to {where}…
+        </h4>
+      ) : save_.at ? (
+        <>
+          <h4>
+            <Check size={15} aria-hidden="true" style={{ color: 'var(--st-success)' }} /> Everything is saved
+          </h4>
+          <p>
+            Last saved at {new Date(save_.at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}, to {where}.
+          </p>
+        </>
+      ) : null}
+    </div>
   );
 }
 
@@ -213,7 +293,7 @@ export function MergeDialog({ open, onClose, cr }) {
       footer={
         <>
           {cr.id != null && (
-            <Button variant="ghost" icon={RefreshCw} onClick={() => updateFromLive(cr).catch((e) => setError(e.message))} disabled={busy}>
+            <Button variant="ghost" icon={RefreshCw} onClick={() => updateFromLive(cr).catch((e) => setError(e.message))} disabled={busy} title="Copy what was published to Live since this change request began into it, so the merge is checked against the site as it is now">
               Bring in live changes
             </Button>
           )}
@@ -231,7 +311,7 @@ export function MergeDialog({ open, onClose, cr }) {
         <strong style={{ color: 'var(--st-text)' }}>{cr.title}</strong>
         {cr.id != null && <span className="st-muted"> · #{cr.id}</span>}
         <br />
-        Merging publishes these changes to the live {kind === 'github' ? 'site (Netlify rebuilds it in a minute or two)' : 'version on this computer'}.
+        <Term k="merge">Merging</Term> publishes these changes to the <Term k="live">live</Term> {kind === 'github' ? 'site (Netlify rebuilds it in a minute or two)' : 'version on this computer'}.
       </p>
       {unsaved > 0 && (
         <div className="st-banner" style={{ borderRadius: 8, border: 0, marginBottom: 12 }}>
@@ -353,13 +433,23 @@ export function ChangeRequestStrip() {
         <span className="st-muted">
           {' '}
           —{' '}
-          {cr.status === 'draft'
-            ? cr.saved
-              ? 'saved, but not open for review yet'
-              : 'a draft change request; it opens for review when you first save'
-            : cr.status === 'open'
-              ? `change request #${cr.number ?? cr.id}. Edits stay here until it is merged.`
-              : `change request #${cr.number ?? cr.id} was already ${cr.status}. Saving puts your edits in a new one.`}
+          {cr.status === 'draft' ? (
+            cr.saved ? (
+              <>
+                saved, but not <Term k="review">open for review</Term> yet
+              </>
+            ) : (
+              <>
+                a draft <Term k="change-request">change request</Term>; it <Term k="review">opens for review</Term> when you first save
+              </>
+            )
+          ) : cr.status === 'open' ? (
+            <>
+              <Term k="change-request">change request</Term> #{cr.number ?? cr.id}. Edits stay here until it is <Term k="merge">merged</Term>.
+            </>
+          ) : (
+            `change request #${cr.number ?? cr.id} was already ${cr.status}. Saving puts your edits in a new one.`
+          )}
         </span>
       </div>
       {cr.status === 'draft' && cr.saved ? (
@@ -396,7 +486,10 @@ export function MirrorBanner() {
     <div className="st-banner">
       <AlertTriangle size={15} color="var(--st-warning)" />
       <div className="st-banner-body">
-        <strong>The toolbox is still synced from GitBook.</strong> An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite
+        <strong>
+          The toolbox is still <Term k="gitbook-sync">synced from GitBook</Term>.
+        </strong>{' '}
+        An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite
         toolbox edits made here. Keep editing in one place until the sync is switched off — see “Retiring the GitBook mirror” in STUDIO.md.
       </div>
       <button

@@ -18,7 +18,7 @@ import { ui } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
 import { isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
-import { Avatar, Button, IconButton, Dialog, Segmented, Spinner, Badge, useAsk, toast, useTick } from './ui.jsx';
+import { Avatar, Button, IconButton, Dialog, Segmented, Spinner, Badge, useAsk, toast, useTick, Presence } from './ui.jsx';
 import Diff, { ContentView, DiffStat, isBinaryPath, isProsePath, useDiffModel } from './Diff.jsx';
 import '../styles/review.css';
 
@@ -416,7 +416,9 @@ export default function HistoryPanel({ path }) {
           Open full history <ArrowRight size={14} />
         </a>
       </div>
-      {open != null && items[open] && <VersionDialog path={path} items={items} index={open} setIndex={setOpen} />}
+      <Presence when={open != null && items[open]}>
+        {open != null && items[open] && <VersionDialog path={path} items={items} index={open} setIndex={setOpen} />}
+      </Presence>
     </aside>
   );
 }

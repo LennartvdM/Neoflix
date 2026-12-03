@@ -343,6 +343,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .st-save-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--st-muted); white-space: nowrap; }
 .st-save-state[data-status='error'], .st-save-state[data-status='conflict'] { color: var(--st-danger); }
+.st-save-state { padding: 4px 8px; margin: 0 -2px; border-radius: 999px; cursor: default; transition: background-color 0.15s, color 0.15s; }
+.st-save-state:hover, .st-save-state[data-card-open] { background: var(--st-bg-hover); color: var(--st-text-2); }
+.st-save-state:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1px; }
+
+/* the card behind it (TopBar.jsx SaveCard) */
+.st-save-list { list-style: none; margin: 4px -8px 0; padding: 0; display: grid; gap: 1px; }
+.st-save-list a, .st-save-list li > span { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--st-radius-sm); color: var(--st-text); text-decoration: none; transition: background-color 0.12s; }
+.st-save-list a:hover { background: var(--st-bg-hover); }
+.st-save-list svg { color: var(--st-muted); }
+.st-save-list-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.st-save-list-sub { font-size: 11px; color: var(--st-faint); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* -------------------------------------------------------------------------
  * Buttons & inputs
@@ -493,24 +504,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes st-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* -------------------------------------------------------------------------
- * Floating things: menus, popovers, dialogs, toasts
+ * Menu rows (the popovers, dialogs, tips and toasts around them:
+ * styles/overlays.css)
  * ---------------------------------------------------------------------- */
-
-.st-popover {
-  position: fixed;
-  z-index: 1000;
-  min-width: 180px;
-  max-width: min(420px, calc(100vw - 16px));
-  max-height: min(480px, calc(100vh - 32px));
-  overflow: auto;
-  padding: 6px;
-  background: var(--st-panel);
-  border: 1px solid var(--st-border);
-  border-radius: var(--st-radius-lg);
-  box-shadow: var(--st-shadow-lg);
-  animation: st-pop 0.12s ease-out;
-}
-@keyframes st-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 
 .st-menu-item {
   display: flex;
@@ -537,73 +533,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-menu-sep { height: 1px; background: var(--st-border); margin: 6px 4px; }
 .st-menu-heading { padding: 8px 8px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--st-faint); }
 
-.st-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  background: var(--st-bg-overlay);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 10vh 16px 16px;
-  animation: st-fade 0.15s ease-out;
-  overflow: auto;
-}
+/* kept for the few places that animate on their own (commands.css, library.css) */
+@keyframes st-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes st-fade { from { opacity: 0; } }
-
-.st-dialog {
-  width: min(560px, 100%);
-  background: var(--st-panel);
-  border: 1px solid var(--st-border);
-  border-radius: 14px;
-  box-shadow: var(--st-shadow-lg);
-  animation: st-pop 0.16s ease-out;
-  display: flex;
-  flex-direction: column;
-  max-height: 80vh;
-}
-.st-dialog[data-size='lg'] { width: min(880px, 100%); }
-.st-dialog[data-size='xl'] { width: min(1180px, 100%); max-height: 86vh; }
-.st-dialog-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 8px; }
-.st-dialog-title { font-size: 16px; font-weight: 600; flex: 1; margin: 0; }
-.st-dialog-body { padding: 8px 18px 16px; overflow: auto; }
-.st-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--st-border); }
-
-.st-toasts { position: fixed; z-index: 1100; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
-.st-toast {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: #1d2430;
-  color: #f2f5f7;
-  box-shadow: var(--st-shadow-lg);
-  font-size: 13px;
-  max-width: min(560px, calc(100vw - 32px));
-  animation: st-toast-in 0.2s ease-out;
-}
-:root[data-theme='dark'] .st-toast { background: #e9eef1; color: #10161a; }
-.st-toast[data-tone='error'] { background: var(--st-danger); color: #fff; }
-.st-toast[data-tone='success'] .st-toast-icon { color: #6bd69a; }
-@keyframes st-toast-in { from { opacity: 0; transform: translateY(8px); } }
-
-.st-tooltip {
-  position: fixed;
-  z-index: 1200;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #1d2430;
-  color: #f2f5f7;
-  font-size: 12px;
-  pointer-events: none;
-  white-space: nowrap;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.st-tooltip .st-kbd { background: transparent; color: inherit; border-color: rgba(255, 255, 255, 0.25); }
 
 /* -------------------------------------------------------------------------
  * Banners

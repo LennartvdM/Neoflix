@@ -180,7 +180,7 @@ function Stat({ icon: Icon, label, value, sub, to }) {
 
 function Quick({ icon: Icon, title, desc, to }) {
   return (
-    <a href={to} className="st-row" style={{ alignItems: 'flex-start', gap: 12, color: 'inherit', textDecoration: 'none', padding: 8, borderRadius: 10 }}>
+    <a href={to} className="st-row st-quick" style={{ alignItems: 'flex-start', gap: 12, color: 'inherit', textDecoration: 'none', padding: 8, borderRadius: 10 }}>
       <span className="st-card-block-icon">
         <Icon size={18} />
       </span>

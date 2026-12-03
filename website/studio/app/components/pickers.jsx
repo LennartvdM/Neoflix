@@ -15,7 +15,7 @@ import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetPath, displayUrl, uniqueAssetName, readFileAsBase64, formatBytes } from '../lib/assets.js';
-import { Dialog, Button, Empty, Segmented, toast } from './ui.jsx';
+import { Dialog, Button, Empty, Segmented, toast, Presence } from './ui.jsx';
 
 const pickers = createStore({ media: null, page: null });
 
@@ -32,6 +32,7 @@ export function PickerHost() {
   const page = useStore(pickers, (s) => s.page);
   return (
     <>
+      <Presence when={media}>
       {media && (
         <MediaDialog
           opts={media}
@@ -41,6 +42,8 @@ export function PickerHost() {
           }}
         />
       )}
+      </Presence>
+      <Presence when={page}>
       {page && (
         <PageDialog
           opts={page}
@@ -50,6 +53,7 @@ export function PickerHost() {
           }}
         />
       )}
+      </Presence>
     </>
   );
 }

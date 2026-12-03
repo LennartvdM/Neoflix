@@ -60,6 +60,10 @@ export default function Sidebar() {
   const [drop, setDrop] = useState(null);
   const [renaming, setRenaming] = useState(null);
   const [iconFor, setIconFor] = useState(null); // { rel, anchor }
+  // the picker keeps its page while it fades out
+  const iconLast = useRef(null);
+  if (iconFor) iconLast.current = iconFor;
+  const iconShown = iconFor || iconLast.current;
   const ask = useAsk();
   const currentRel = route.view === 'docs' ? route.rest : null;
 
@@ -183,13 +187,13 @@ export default function Sidebar() {
       </nav>
       <SidebarFoot />
       <Popover anchor={iconFor?.anchor} open={!!iconFor} onClose={() => setIconFor(null)} placement="right-start" label="Page icon">
-        {iconFor && (
+        {iconShown && (
           <EmojiPicker
             onPick={(e) => {
-              setPageIcon(iconFor.rel, e);
+              setPageIcon(iconShown.rel, e);
               setIconFor(null);
             }}
-            onRemove={pages[docAbs(iconFor.rel)]?.icon ? () => (setPageIcon(iconFor.rel, null), setIconFor(null)) : null}
+            onRemove={pages[docAbs(iconShown.rel)]?.icon ? () => (setPageIcon(iconShown.rel, null), setIconFor(null)) : null}
           />
         )}
       </Popover>

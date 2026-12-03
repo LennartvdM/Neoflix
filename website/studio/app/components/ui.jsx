@@ -4,12 +4,13 @@
  */
 import React, { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { computePosition, autoUpdate, flip, shift, offset, size } from '@floating-ui/dom';
 import { X, Check, AlertTriangle, Info, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../state/store.js';
-import { toasts, dismissToast } from './toast.js';
+import { toasts, dismissToast, pauseToasts, resumeToasts } from './toast.js';
+import { Tooltip, useFloating, usePresence, usePresenceState, useLayer, useSafeArea, useFlick, lastModality, lastPointerType, layersAbove as above } from './overlay.jsx';
 
 export { toast } from './toast.js';
+export { Tooltip, useFloating, HoverCard, Presence, OverlayRoot } from './overlay.jsx';
 
 // ---------------------------------------------------------------------------
 // Buttons
@@ -127,8 +128,38 @@ export function Toggle({ checked, onChange, label, ...rest }) {
 }
 
 export function Segmented({ value, onChange, options, label }) {
+  // one thumb that slides to the chosen option
+  const ref = useRef(null);
+  const thumb = useRef(null);
+  const placed = useRef(false);
+  const place = useCallback(() => {
+    const on = ref.current?.querySelector('button[aria-pressed="true"]');
+    const t = thumb.current;
+    if (!t) return;
+    if (!on || !on.offsetWidth) {
+      t.style.opacity = '0';
+      placed.current = false;
+      return;
+    }
+    if (!placed.current) t.style.transition = 'none';
+    Object.assign(t.style, { opacity: '1', width: `${on.offsetWidth}px`, transform: `translateX(${on.offsetLeft}px)` });
+    if (!placed.current) {
+      void t.offsetWidth;
+      t.style.transition = '';
+      placed.current = true;
+    }
+  }, []);
+  useLayoutEffect(place);
+  // fonts arriving, or a hidden panel opening, change the widths
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !ref.current) return undefined;
+    const ro = new ResizeObserver(() => place());
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, [place]);
   return (
-    <div className="st-segmented" role="group" aria-label={label}>
+    <div ref={ref} className="st-segmented" role="group" aria-label={label}>
+      <span ref={thumb} className="st-seg-thumb" aria-hidden="true" />
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)} title={o.title}>
           {o.icon && <o.icon size={14} />}
@@ -176,48 +207,30 @@ export const AutoTextarea = forwardRef(function AutoTextarea({ value, onChange, 
 });
 
 // ---------------------------------------------------------------------------
-// Floating: Popover, Menu, Tooltip
+// Floating: Popover, Menu (tooltips, hover cards: overlay.jsx)
 // ---------------------------------------------------------------------------
-
-/** Position `floating` against `anchor` (an element or a virtual {getBoundingClientRect}). */
-export function useFloating(anchor, floating, { placement = 'bottom-start', open = true, gap = 6, matchWidth = false } = {}) {
-  useLayoutEffect(() => {
-    if (!open || !anchor || !floating) return;
-    const update = () =>
-      computePosition(anchor, floating, {
-        placement,
-        strategy: 'fixed',
-        middleware: [
-          offset(gap),
-          flip({ padding: 8 }),
-          shift({ padding: 8 }),
-          size({
-            padding: 8,
-            apply({ availableHeight, rects, elements }) {
-              elements.floating.style.maxHeight = `${Math.max(160, Math.min(480, availableHeight))}px`;
-              if (matchWidth) elements.floating.style.minWidth = `${rects.reference.width}px`;
-            },
-          }),
-        ],
-      }).then(({ x, y }) => {
-        Object.assign(floating.style, { left: `${x}px`, top: `${y}px` });
-      });
-    if (anchor instanceof Element) return autoUpdate(anchor, floating, update);
-    update();
-    const id = setInterval(update, 200);
-    return () => clearInterval(id);
-  }, [anchor, floating, placement, open, gap, matchWidth]);
-}
 
 /**
  * <Popover anchor={el} open onClose>…</Popover>
- * Closes on Escape and outside click; focus moves in and back.
+ * Closes on Escape and outside press; focus moves in and back. Opened with
+ * the mouse, it also closes once the pointer wanders `margin` px away from
+ * it and its anchor (the safe area, overlay.jsx) — unless something was
+ * typed into it, or `dismissOnLeave` is false.
  */
-export function Popover({ anchor, open, onClose, placement, children, className = 'st-popover', role = 'dialog', label, autoFocus = true, matchWidth, style }) {
+export function Popover({ anchor, open, onClose, placement, children, className = 'st-popover', role = 'dialog', label, autoFocus = true, matchWidth, style, dismissOnLeave = true, margin = 40 }) {
   const [el, setEl] = useState(null);
-  useFloating(anchor, el, { placement, open, matchWidth });
+  const [byPointer, setByPointer] = useState(false);
+  const { mounted, state } = usePresence(open, 130);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useLayoutEffect(() => {
+    if (open) setByPointer(lastModality() === 'pointer' && lastPointerType() !== 'touch');
+  }, [open]);
+  useFloating(anchor, el, { placement, open: mounted, matchWidth });
+  useLayer(el, open);
+  useSafeArea({ active: open && dismissOnLeave && byPointer, trigger: anchor, floating: el, margin, grace: 220, onLeave: () => close.current?.() });
   useEffect(() => {
-    if (!open || !el) return;
+    if (!open || !el) return undefined;
     const prev = document.activeElement;
     if (autoFocus) {
       const first = el.querySelector('[data-autofocus], input, textarea, select, button, [tabindex]');
@@ -226,12 +239,13 @@ export function Popover({ anchor, open, onClose, placement, children, className 
     const onDown = (e) => {
       if (el.contains(e.target)) return;
       if (anchor instanceof Element && anchor.contains(e.target)) return;
-      onClose?.();
+      if (above(el).some((l) => l.contains(e.target))) return;
+      close.current?.();
     };
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onClose?.();
+        close.current?.();
       }
     };
     document.addEventListener('pointerdown', onDown, true);
@@ -241,27 +255,30 @@ export function Popover({ anchor, open, onClose, placement, children, className 
       el.removeEventListener('keydown', onKey);
       if (autoFocus && prev && document.contains(prev) && el.contains(document.activeElement)) prev.focus?.({ preventScroll: true });
     };
-  }, [open, el, anchor, onClose, autoFocus]);
-  if (!open) return null;
+  }, [open, el, anchor, autoFocus]);
+  if (!mounted) return null;
   return createPortal(
-    <div ref={setEl} className={className} role={role} aria-label={label} tabIndex={-1} style={{ left: -9999, top: -9999, ...style }}>
+    <div ref={setEl} className={className} role={role} aria-label={label} tabIndex={-1} data-state={state} style={{ left: -9999, top: -9999, ...style }}>
       {children}
     </div>,
     document.body,
   );
 }
 
-const MenuCtx = createContext(null);
-
 /**
  * <Menu trigger={(props) => <IconButton {...props} …/>} items={[…]} />
  * items: { label, icon, onSelect, tone, shortcut, desc, checked, disabled } | 'sep' | { heading }
+ *
+ * One highlight glides between the items (mouse or arrow keys); opened
+ * from the keyboard, the first item is highlighted straight away.
  */
 export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange, label = 'Menu' }) {
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState(null);
   const [active, setActive] = useState(-1);
-  const list = (typeof items === 'function' ? (open ? items() : []) : items).filter(Boolean);
+  const kept = useRef([]);
+  const list = open ? (typeof items === 'function' ? items() : items).filter(Boolean) : kept.current;
+  if (open) kept.current = list;
   const selectable = list.map((it, i) => (typeof it === 'object' && it.onSelect && !it.disabled ? i : -1)).filter((i) => i >= 0);
   const close = useCallback(() => {
     setOpen(false);
@@ -275,6 +292,11 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
     });
     setActive(-1);
   };
+  useEffect(() => {
+    if (open && lastModality() === 'keyboard') setActive(selectable[0] ?? -1);
+    // only when it opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   const onKeyDown = (e) => {
     if (!selectable.length) return;
     const pos = selectable.indexOf(active);
@@ -284,6 +306,9 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive(selectable[(pos - 1 + selectable.length) % selectable.length]);
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      setActive(selectable[e.key === 'Home' ? 0 : selectable.length - 1]);
     } else if (e.key === 'Enter' && active >= 0) {
       e.preventDefault();
       close();
@@ -294,7 +319,8 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
     <>
       {trigger({ ref: setAnchor, onClick: toggle, 'aria-haspopup': 'menu', 'aria-expanded': open })}
       <Popover anchor={anchor} open={open} onClose={close} placement={placement} role="menu" label={label}>
-        <div onKeyDown={onKeyDown} tabIndex={-1} data-autofocus style={{ outline: 'none' }}>
+        <div className="st-menu" onKeyDown={onKeyDown} onMouseLeave={() => setActive(-1)} tabIndex={-1} data-autofocus style={{ outline: 'none' }}>
+          <Glide active={active} />
           {list.map((it, i) => {
             if (it === 'sep') return <div key={i} className="st-menu-sep" />;
             if (it.heading) return <div key={i} className="st-menu-heading">{it.heading}</div>;
@@ -307,16 +333,16 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
                 role={it.checked != null ? 'menuitemcheckbox' : 'menuitem'}
                 aria-checked={it.checked != null ? !!it.checked : undefined}
                 className="st-menu-item"
+                data-index={i}
                 data-tone={it.tone}
                 data-active={active === i || undefined}
                 disabled={it.disabled}
-                onMouseEnter={() => setActive(i)}
+                onMouseEnter={() => setActive(it.disabled ? -1 : i)}
                 onClick={(e) => {
                   e.stopPropagation();
                   close();
                   it.onSelect?.();
                 }}
-                style={it.disabled ? { opacity: 0.45, cursor: 'default' } : undefined}
               >
                 <span className="st-menu-icon">{Icon ? <Icon size={16} /> : it.checked ? <Check size={16} /> : null}</span>
                 <span className="st-menu-label">
@@ -333,69 +359,74 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
   );
 }
 
-export function Tooltip({ label, shortcut, children, placement = 'bottom' }) {
-  const [anchor, setAnchor] = useState(null);
-  const [show, setShow] = useState(false);
-  const [el, setEl] = useState(null);
-  const timer = useRef(null);
-  useFloating(anchor, el, { placement, open: show, gap: 6 });
-  const child = React.Children.only(children);
-  const on = () => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setShow(true), 450);
-  };
-  const off = () => {
-    clearTimeout(timer.current);
-    setShow(false);
-  };
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const ref = (node) => {
-    setAnchor(node);
-    const r = child.ref;
-    if (typeof r === 'function') r(node);
-    else if (r) r.current = node;
-  };
-  return (
-    <>
-      {React.cloneElement(child, {
-        ref,
-        onMouseEnter: (e) => (on(), child.props.onMouseEnter?.(e)),
-        onMouseLeave: (e) => (off(), child.props.onMouseLeave?.(e)),
-        onFocus: (e) => (e.target.matches?.(':focus-visible') && on(), child.props.onFocus?.(e)),
-        onBlur: (e) => (off(), child.props.onBlur?.(e)),
-        onPointerDown: (e) => (off(), child.props.onPointerDown?.(e)),
-      })}
-      {show &&
-        createPortal(
-          <div ref={setEl} className="st-tooltip" role="tooltip" style={{ left: -9999, top: -9999 }}>
-            {label}
-            {shortcut && <Kbd>{shortcut}</Kbd>}
-          </div>,
-          document.body,
-        )}
-    </>
-  );
+/**
+ * The highlight behind a list's active row (`[data-index=active]` inside
+ * the same parent): it slides from row to row instead of blinking, and
+ * fades when the pointer leaves the list.
+ */
+export function Glide({ active }) {
+  const ref = useRef(null);
+  const shown = useRef(false);
+  useLayoutEffect(() => {
+    const g = ref.current;
+    const row = active >= 0 ? g?.parentElement?.querySelector(`:scope > [data-index="${active}"]`) : null;
+    if (!g) return;
+    if (!row) {
+      g.dataset.on = 'false';
+      shown.current = false;
+      return;
+    }
+    // first appearance: jump into place, then fade in; after that, slide
+    g.style.transition = shown.current ? '' : 'none';
+    g.style.transform = `translateY(${row.offsetTop}px)`;
+    g.style.height = `${row.offsetHeight}px`;
+    if (!shown.current) {
+      void g.offsetHeight;
+      g.style.transition = '';
+    }
+    g.dataset.on = 'true';
+    shown.current = true;
+  }, [active]);
+  return <span ref={ref} className="st-glide" data-on="false" aria-hidden="true" />;
 }
 
 // ---------------------------------------------------------------------------
 // Dialogs
 // ---------------------------------------------------------------------------
 
-export function Dialog({ open, onClose, title, children, footer, size, icon: Icon, labelledBy }) {
-  const ref = useRef(null);
+const narrowQuery = '(max-width: 600px)';
+
+/**
+ * <Dialog open onClose title>…</Dialog> — centred over a blurred, tinted
+ * backdrop; on a phone it is a sheet from the bottom that can be flicked
+ * down. Stacked dialogs blur the one underneath too. Leaves with an exit
+ * animation, also when rendered inside <Presence> and removed.
+ */
+export function Dialog({ open: openProp, onClose, title, children, footer, size, icon: Icon, labelledBy }) {
+  const presence = usePresenceState();
+  const open = !!openProp && presence !== 'closed';
+  const { mounted, state } = usePresence(open, 190);
+  const [panel, setPanel] = useState(null);
+  const [top, setTop] = useState(null);
   const id = useId();
+  const close = useRef(onClose);
+  close.current = onClose;
+  const downOnBackdrop = useRef(false);
+  const narrow = typeof window !== 'undefined' && window.matchMedia?.(narrowQuery).matches;
+  useLayer(panel, open);
+  useFlick(panel, () => close.current?.(), { handle: top, enabled: open && narrow });
   useEffect(() => {
-    if (!open) return;
+    if (!open || !panel) return undefined;
     const prev = document.activeElement;
-    const el = ref.current;
-    const first = el?.querySelector('[data-autofocus]') || el?.querySelector('input, textarea, select, button:not([data-close])');
-    (first || el)?.focus({ preventScroll: true });
+    const el = panel;
+    const first = el.querySelector('[data-autofocus]') || el.querySelector('input, textarea, select, button:not([data-close])');
+    (first || el).focus({ preventScroll: true });
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onClose?.();
+        close.current?.();
       }
-      if (e.key === 'Tab' && el) {
+      if (e.key === 'Tab') {
         const f = [...el.querySelectorAll('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])')].filter((n) => n.offsetParent !== null);
         if (!f.length) return;
         if (e.shiftKey && document.activeElement === f[0]) {
@@ -407,25 +438,40 @@ export function Dialog({ open, onClose, title, children, footer, size, icon: Ico
         }
       }
     };
-    el?.addEventListener('keydown', onKey);
+    el.addEventListener('keydown', onKey);
     return () => {
-      el?.removeEventListener('keydown', onKey);
+      el.removeEventListener('keydown', onKey);
       if (prev && document.contains(prev)) prev.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
-  if (!open) return null;
+  }, [open, panel]);
+  if (!mounted) return null;
   return createPortal(
-    <div className="st-overlay" onPointerDown={(e) => e.target === e.currentTarget && onClose?.()}>
-      <div ref={ref} className="st-dialog" data-size={size} role="dialog" aria-modal="true" aria-labelledby={labelledBy || id} tabIndex={-1}>
-        {title != null && (
-          <div className="st-dialog-head">
-            {Icon && <Icon size={18} />}
-            <h2 className="st-dialog-title" id={id}>
-              {title}
-            </h2>
-            <IconButton icon={X} label="Close" onClick={onClose} data-close />
-          </div>
-        )}
+    <div
+      className="st-overlay"
+      data-state={state}
+      // Close on a click that starts AND ends on the backdrop: selecting
+      // text in the dialog and letting go outside it is not a dismissal.
+      onPointerDown={(e) => (downOnBackdrop.current = e.target === e.currentTarget && !above(panel).length)}
+      onClick={(e) => {
+        if (downOnBackdrop.current && e.target === e.currentTarget) close.current?.();
+        downOnBackdrop.current = false;
+      }}
+    >
+      <div ref={setPanel} className="st-dialog" data-size={size} data-state={state} role="dialog" aria-modal="true" aria-labelledby={labelledBy || id} tabIndex={-1}>
+        <div ref={setTop} className="st-dialog-top">
+          <span className="st-grip-bar" aria-hidden="true">
+            <span />
+          </span>
+          {title != null && (
+            <div className="st-dialog-head">
+              {Icon && <Icon size={18} />}
+              <h2 className="st-dialog-title" id={id}>
+                {title}
+              </h2>
+              <IconButton icon={X} label="Close" onClick={() => close.current?.()} data-close />
+            </div>
+          )}
+        </div>
         <div className="st-dialog-body">{children}</div>
         {footer && <div className="st-dialog-foot">{footer}</div>}
       </div>
@@ -452,38 +498,42 @@ export function DialogProvider({ children }) {
     req?.resolve(v);
     setReq(null);
   };
+  // keep the last question on screen while its dialog animates out
+  const last = useRef(null);
+  if (req) last.current = req;
+  const shown = req || last.current;
   return (
     <DialogHost.Provider value={ask}>
       {children}
       <Dialog
         open={!!req}
-        onClose={() => done(req?.prompt ? null : false)}
-        title={req?.title}
-        icon={req?.tone === 'danger' ? AlertTriangle : undefined}
+        onClose={() => done(shown?.prompt ? null : false)}
+        title={shown?.title}
+        icon={shown?.tone === 'danger' ? AlertTriangle : undefined}
         footer={
           <>
-            <Button variant="ghost" onClick={() => done(req?.prompt ? null : false)}>
-              {req?.cancelLabel || 'Cancel'}
+            <Button variant="ghost" onClick={() => done(shown?.prompt ? null : false)}>
+              {shown?.cancelLabel || 'Cancel'}
             </Button>
             <Button
-              variant={req?.tone === 'danger' ? 'danger' : 'primary'}
-              onClick={() => done(req?.prompt ? value : true)}
-              disabled={req?.prompt && req?.required !== false && !String(value).trim()}
+              variant={shown?.tone === 'danger' ? 'danger' : 'primary'}
+              onClick={() => done(shown?.prompt ? value : true)}
+              disabled={shown?.prompt && shown?.required !== false && !String(value).trim()}
             >
-              {req?.confirmLabel || 'OK'}
+              {shown?.confirmLabel || 'OK'}
             </Button>
           </>
         }
       >
-        {req?.message && <div style={{ color: 'var(--st-text-2)', marginBottom: req?.prompt ? 12 : 0 }}>{req.message}</div>}
-        {req?.prompt && (
+        {shown?.message && <div style={{ color: 'var(--st-text-2)', marginBottom: shown?.prompt ? 12 : 0 }}>{shown.message}</div>}
+        {shown?.prompt && (
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (req.required === false || String(value).trim()) done(value);
+              if (shown.required === false || String(value).trim()) done(value);
             }}
           >
-            <input className="st-input" data-autofocus value={value} placeholder={req.placeholder} onChange={(e) => setValue(e.target.value)} />
+            <input className="st-input" data-autofocus value={value} placeholder={shown.placeholder} onChange={(e) => setValue(e.target.value)} />
           </form>
         )}
       </Dialog>
@@ -506,9 +556,9 @@ export function useAsk() {
 export function Toasts() {
   const list = useStore(toasts, (s) => s.list);
   return createPortal(
-    <div className="st-toasts" role="status" aria-live="polite">
+    <div className="st-toasts" role="status" aria-live="polite" onPointerEnter={pauseToasts} onPointerLeave={resumeToasts}>
       {list.map((t) => (
-        <div key={t.id} className="st-toast" data-tone={t.tone}>
+        <div key={t.id} className="st-toast" data-tone={t.tone} data-state={t.leaving ? 'closed' : 'open'}>
           <span className="st-toast-icon">{t.tone === 'error' ? <AlertTriangle size={16} /> : t.tone === 'success' ? <CheckCircle2 size={16} /> : <Info size={16} />}</span>
           <span style={{ flex: 1 }}>{t.message}</span>
           {t.action && (

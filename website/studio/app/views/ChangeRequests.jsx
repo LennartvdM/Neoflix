@@ -25,6 +25,7 @@ import { href, go } from '../lib/router.js';
 import { STUDIO, isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
 import TopBar, { MergeDialog, MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import { Term } from '../components/glossary.jsx';
 import { AutoTextarea, Avatar, Badge, Button, IconButton, Empty, Menu, Segmented, Spinner, useAsk, toast, timeAgo, useTick } from '../components/ui.jsx';
 import Diff, { ImageDiff, DiffStat, isImagePath, isBinaryPath, isProsePath, useDiffModel } from '../components/Diff.jsx';
 import '../styles/review.css';
@@ -143,7 +144,10 @@ function List() {
           <div className="st-panel-head">
             <div style={{ flex: 1, minWidth: 240 }}>
               <h1>Change requests</h1>
-              <p>Edits are grouped into change requests, so they can be checked first. Nothing goes live until one is merged.</p>
+              <p>
+                Edits are grouped into <Term k="change-request">change requests</Term>, so they can be checked first. Nothing goes <Term k="live">live</Term> until one is{' '}
+                <Term k="merge">merged</Term>.
+              </p>
             </div>
             <Button variant="primary" icon={Plus} onClick={newCR}>
               New change request
