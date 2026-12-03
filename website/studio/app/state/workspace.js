@@ -18,10 +18,14 @@
  * JS content files and uploaded images are all just paths with text or
  * bytes. Editors parse and serialise; the workspace stores and commits.
  *
- * Conflicts: a save carries the head it was based on. If someone else
- * committed meanwhile, the workspace checks the files it is saving: if
- * none of them changed upstream it simply retries on the new head; if one
- * did, the save stops and the UI asks whose version wins, per file.
+ * Conflicts: every draft remembers the version of its file it was edited
+ * from (`baseSha`: the blob sha, or null for "no file yet"). Right before
+ * each commit, the save compares those against the branch as it is at that
+ * moment — not against anything cached, which a tab switch, a reopened
+ * Studio or "Bring in live changes" may have moved on. If a file changed
+ * underneath a draft, the save stops and the UI asks whose version wins,
+ * per file. In local mode "the branch" is the working tree, so uncommitted
+ * hand edits count as someone else's change too.
  */
 import { createStore, useStore } from './store.js';
 import { settings } from './settings.js';
@@ -62,7 +66,16 @@ export const getBackend = () => backend;
 let cache = new Map();
 let inflight = new Map();
 
-const draftKey = (branch, path) => `draft:${branch}:${path}`;
+// Drafts and pending change requests are kept per backend, repository and
+// person: another account or repository in the same browser never sees,
+// let alone commits, someone else's unsaved work.
+const scope = () => {
+  const { kind, repo, user } = ws.get();
+  return `${kind}:${repo ? `${repo.owner}/${repo.name}` : '?'}:${user?.login || user?.name || '?'}`;
+};
+const draftPrefix = (branch) => `draft:${scope()}:${branch}:`;
+const draftKey = (branch, path) => `${draftPrefix(branch)}${path}`;
+const pendingKey = (branch) => `pendingcr:${scope()}:${branch}`;
 
 // ---------------------------------------------------------------------------
 // boot & sign-in
@@ -104,8 +117,9 @@ async function connect(b) {
   const { user, repo } = await b.init();
   backend = b;
   const remembered = sessionStorage.getItem('neoflix-studio-branch');
-  const pendingEntries = await idbEntries('pendingcr:');
-  ws.set({ kind: b.kind, user, repo, live: repo.defaultBranch, pending: Object.fromEntries(pendingEntries.map(([, v]) => [v.branch, v])) });
+  ws.set({ kind: b.kind, user, repo, live: repo.defaultBranch });
+  const pendingEntries = await idbEntries(`pendingcr:${scope()}:`);
+  ws.set({ pending: Object.fromEntries(pendingEntries.map(([, v]) => [v.branch, v])) });
   let branch = repo.defaultBranch;
   if (remembered && remembered !== branch) {
     try {
@@ -115,7 +129,7 @@ async function connect(b) {
       /* the CR was merged or deleted meanwhile */
     }
   }
-  await switchBranch(branch, { quiet: true });
+  await enterBranch(branch, { quiet: true });
   ws.set({ phase: 'ready' });
   refreshChangeRequests();
   refreshThreads();
@@ -125,13 +139,46 @@ async function connect(b) {
 // branches
 // ---------------------------------------------------------------------------
 
-export async function switchBranch(branch, { quiet = false } = {}) {
-  const head = await backend.head(branch);
+/**
+ * Edit another branch. Keystrokes an editor is still holding land on the
+ * branch they were typed on, and a save in flight finishes first — its
+ * results belong to the branch it started on.
+ */
+export async function switchBranch(branch, opts = {}) {
+  await flushEditors();
+  if (saving) await saving.catch(() => {});
+  await flushPersist();
+  return enterBranch(branch, opts);
+}
+
+// Set while drafts were just carried from one branch to another: an editor
+// whose write was already on its way still names the old branch.
+let carried = null;
+
+/**
+ * `carry`: take the current drafts along (in memory, so nothing typed
+ * while the network calls run is lost) instead of loading the branch's own.
+ */
+async function enterBranch(branch, { quiet = false, carry = false } = {}) {
+  const [head, files] = await Promise.all([backend.head(branch), backend.listTree(branch, STUDIO.docsRoot)]);
+  let drafts;
+  const from = ws.get().branch;
+  if (carry) {
+    drafts = { ...ws.get().drafts };
+    for (const d of Object.values(drafts)) {
+      clearTimeout(persistTimers.get(d.path));
+      persistTimers.delete(d.path);
+      idbSet(draftKey(branch, d.path), d).catch(() => {});
+      idbDel(draftKey(from, d.path)).catch(() => {});
+    }
+    carried = { from, to: branch };
+  } else {
+    const entries = await idbEntries(draftPrefix(branch));
+    drafts = Object.fromEntries(entries.map(([, d]) => [d.path, d]));
+    carried = null;
+  }
   cache = new Map();
   inflight = new Map();
-  const entries = await idbEntries(`draft:${branch}:`);
-  const drafts = Object.fromEntries(entries.map(([, d]) => [d.path, d]));
-  const files = await backend.listTree(branch, STUDIO.docsRoot);
   sessionStorage.setItem('neoflix-studio-branch', branch);
   ws.set((s) => ({ branch, head, files, drafts, rev: s.rev + 1, save: { status: Object.keys(drafts).length ? 'dirty' : 'idle', at: null, error: null, conflicts: null } }));
   if (!quiet && branch !== ws.get().live) {
@@ -142,12 +189,14 @@ export async function switchBranch(branch, { quiet = false } = {}) {
 
 /** Re-read the branch from the backend (someone else may have saved). */
 export async function refresh() {
+  if (saving) await saving.catch(() => {});
   const { branch, head } = ws.get();
   const now = await backend.head(branch);
   if (now !== head) {
+    const files = await backend.listTree(branch, STUDIO.docsRoot);
+    if (ws.get().branch !== branch || saving) return; // moved on meanwhile
     cache = new Map();
     inflight = new Map();
-    const files = await backend.listTree(branch, STUDIO.docsRoot);
     ws.set((s) => ({ head: now, files, rev: s.rev + 1 }));
   }
   refreshChangeRequests();
@@ -192,6 +241,18 @@ export async function readText(path) {
   const d = ws.get().drafts[path];
   if (d) return d.delete ? null : d.content ?? null;
   return readBase(path);
+}
+
+/**
+ * What the Studio shows, plus the version of the file it's based on —
+ * editors hand that back with their writes, so a draft always records the
+ * version its writer actually saw.
+ */
+export async function readVersion(path) {
+  const d = ws.get().drafts[path];
+  if (d) return { text: d.delete ? null : d.content ?? null, baseSha: d.baseSha ?? null };
+  const base = await loadBase(path);
+  return { text: base.content, baseSha: base.sha };
 }
 
 /** Synchronous peek (undefined = not loaded yet). */
@@ -275,18 +336,46 @@ function dropDraft(path) {
   });
 }
 
-/** Record new text for a file. Writing the branch's own text clears the draft. */
-export async function writeText(path, content) {
-  const loaded = await loadBase(path);
+/**
+ * Record new text for a file. Writing the branch's own text clears the draft.
+ *
+ *   branch   the branch the writer's text belongs to (an editor still
+ *            flushing after a switch); a write for another branch is kept
+ *            as that branch's draft and doesn't touch this one
+ *   baseSha  the version the writer's text was derived from; null = "this
+ *            is a new file" (so an existing one is a conflict, not
+ *            something to overwrite). Default: the branch's current copy.
+ */
+export async function writeText(path, content, { branch, baseSha } = {}) {
+  const target = () => (branch && carried && branch === carried.from && ws.get().branch === carried.to ? carried.to : branch);
+  if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
+  let loaded = null;
+  try {
+    loaded = await loadBase(path);
+  } catch (e) {
+    // offline or rate-limited: keep the words if we know what they're based on
+    if (baseSha === undefined && !ws.get().drafts[path]) throw e;
+  }
+  if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
   // Re-read after the await: a save that finished meanwhile moved the base.
   const base = cache.get(path) ?? loaded;
   const prev = ws.get().drafts[path];
-  if (base.content === content) {
+  // While a save of this file is in flight, its text is about to become the
+  // branch's: typing back to the old text (undo) is an edit, not a no-op.
+  if (base && base.content === content && !inSave?.has(path)) {
     if (prev) dropDraft(path);
     return;
   }
   if (prev && !prev.delete && prev.content === content) return;
-  putDraft({ path, content, baseSha: prev ? prev.baseSha : base.sha, updatedAt: Date.now() });
+  const from = prev ? prev.baseSha : baseSha !== undefined ? baseSha : base ? base.sha : null;
+  putDraft({ path, content, baseSha: from, updatedAt: Date.now() });
+}
+
+/** A write for a branch we've left: it becomes that branch's draft. */
+async function stash(branch, path, content, baseSha) {
+  const key = draftKey(branch, path);
+  const prev = await idbGet(key).catch(() => null);
+  await idbSet(key, { path, content, baseSha: prev ? prev.baseSha : baseSha ?? null, updatedAt: Date.now() });
 }
 
 /**
@@ -316,13 +405,27 @@ export async function deleteFile(path) {
 }
 
 export function discard(path) {
-  dropDraft(path);
+  undoDraft(path);
   ws.set((s) => ({ rev: s.rev + 1 }));
 }
 
 export function discardAll() {
-  for (const p of Object.keys(ws.get().drafts)) dropDraft(p);
-  ws.set((s) => ({ rev: s.rev + 1, save: { status: 'idle', at: null, error: null, conflicts: null } }));
+  for (const p of Object.keys(ws.get().drafts)) undoDraft(p);
+  ws.set((s) => ({ rev: s.rev + 1, save: Object.keys(s.drafts).length ? s.save : { status: 'idle', at: null, error: null, conflicts: null } }));
+}
+
+// Throwing a draft away while it is being saved can't stop the commit; it
+// becomes a new draft that puts the file back the way it was, which the
+// next save commits. (A binary has no text to put back: History can.)
+function undoDraft(path) {
+  const saved = inSave?.get(path);
+  if (!saved) return dropDraft(path);
+  const before = cache.get(path);
+  if (!before || (before.content == null && before.sha != null)) {
+    toast('That change was already being saved — use History to restore the earlier version.', { tone: 'error' });
+    return;
+  }
+  putDraft(before.content == null ? { path, delete: true, baseSha: saved.baseSha, updatedAt: Date.now() } : { path, content: before.content, baseSha: saved.baseSha, updatedAt: Date.now() });
 }
 
 export const isDirty = (path) => !!ws.get().drafts[path];
@@ -356,6 +459,7 @@ function describe(drafts) {
 }
 
 let saving = null;
+let inSave = null; // path → the draft being committed right now
 
 /**
  * Commit every draft on the current branch as one commit.
@@ -371,6 +475,9 @@ export function save(opts = {}) {
 }
 
 const beforeSave = new Set();
+const flushEditors = () => Promise.all([...beforeSave].map((fn) => Promise.resolve().then(fn).catch(() => {})));
+/** Let editors write what they're still holding (before editing the same file from elsewhere). */
+export const flushEdits = flushEditors;
 /**
  * Editors register a flush here, so a save includes keystrokes they are
  * still debouncing. The function may return a promise (a pending write).
@@ -382,16 +489,38 @@ export function onBeforeSave(fn) {
 
 async function doSave({ message, auto = false, crTitle } = {}) {
   clearTimeout(autosaveTimer);
-  await Promise.all([...beforeSave].map((fn) => Promise.resolve().then(fn).catch(() => {})));
+  await flushEditors();
   await flushPersist();
-  let { branch, live, drafts } = ws.get();
-  const list = Object.values(drafts);
+  let { branch, live } = ws.get();
+  let list = Object.values(ws.get().drafts);
   if (!list.length) return null;
+  const crMode = settings.get().publishMode === 'change-requests';
+  let opened = null; // a change request this save started
 
-  if (branch === live && settings.get().publishMode === 'change-requests') {
-    const title = crTitle || describe(list);
-    const cr = await openChangeRequest(title, { carryDrafts: true, fromSave: true });
-    branch = cr.branch;
+  // A change request someone already merged or closed takes no more edits:
+  // they'd sit on its branch and never reach the site.
+  if (branch !== live && !ws.get().pending[branch]) {
+    const crs = await backend.listChangeRequests().catch(() => null);
+    const cr = crs?.find((c) => c.branch === branch);
+    if (crs) ws.set({ crs });
+    if (cr && cr.status !== 'open') {
+      toast(`${quote(cr.title)} was already ${cr.status === 'merged' ? 'merged' : 'closed'} — ${crMode ? 'your edits go into a new change request' : 'saving your edits to live'}`);
+      if (crMode) {
+        opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+        branch = opened.branch;
+      }
+      else {
+        await enterBranch(live, { quiet: true, carry: true });
+        branch = live;
+      }
+      list = Object.values(ws.get().drafts); // carried in memory, with anything typed meanwhile
+    }
+  }
+
+  if (branch === live && crMode) {
+    opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+    branch = opened.branch;
+    list = Object.values(ws.get().drafts);
   }
 
   ws.set((s) => ({ save: { ...s.save, status: 'saving', error: null } }));
@@ -399,13 +528,18 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
   );
   const msg = message || describe(list);
+  inSave = new Map(list.map((d) => [d.path, d]));
   try {
     const res = await commitWithRebase(branch, msg, changes, list);
-    for (const d of list) {
-      let entry;
-      if (d.delete) entry = { content: null, sha: null };
-      else if (d.base64 != null) entry = { content: null, sha: await gitBlobSha(base64ToBytes(d.base64)) };
-      else entry = { content: d.content, sha: await gitBlobSha(d.content) };
+    const entries = await Promise.all(
+      list.map(async (d) => {
+        if (d.delete) return { content: null, sha: null };
+        if (d.base64 != null) return { content: null, sha: await gitBlobSha(base64ToBytes(d.base64)) };
+        return { content: d.content, sha: await gitBlobSha(d.content) };
+      }),
+    );
+    list.forEach((d, i) => {
+      const entry = entries[i];
       cache.set(d.path, entry);
       // Only clear drafts that weren't edited again while we were saving;
       // one that was is now an edit on top of what we just committed.
@@ -413,8 +547,16 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       if (cur && cur.updatedAt === d.updatedAt) dropDraft(d.path);
       else if (cur && !cur.delete && cur.content === entry.content) dropDraft(d.path);
       else if (cur && cur.baseSha !== entry.sha) putDraft({ ...cur, baseSha: entry.sha });
+    });
+    inSave = null;
+    if (ws.get().pending[branch]) {
+      // From here on its branch holds saved work: never just delete it.
+      const meta = { ...ws.get().pending[branch], saved: true };
+      await idbSet(pendingKey(branch), meta).catch(() => {});
+      ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
+      await promotePending(branch).catch((e) => toast(`Saved, but the change request couldn’t be opened for review (${e.message}). Your work is safe on its branch — use “Open for review” to try again.`, { tone: 'error' }));
     }
-    if (ws.get().pending[branch]) await promotePending(branch).catch((e) => toast(`Saved, but the change request couldn’t be opened: ${e.message}`, { tone: 'error' }));
+    if (opened) toast(`Saved as a new change request, ${quote(opened.title)} — nothing is live until it’s merged`);
     const files = await backend.listTree(branch, STUDIO.docsRoot).catch(() => ws.get().files);
     ws.set((s) => ({
       head: res.sha,
@@ -424,6 +566,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     if (Object.keys(ws.get().drafts).length) scheduleAutosave();
     return res;
   } catch (e) {
+    inSave = null;
     if (e.code === 'conflict' && e.detail?.conflicts) {
       ws.set({ save: { status: 'conflict', at: null, error: e.message, conflicts: e.detail.conflicts } });
     } else {
@@ -434,27 +577,52 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   }
 }
 
+/**
+ * Commit on the branch exactly as it is now. First: does every draft still
+ * sit on the version it was edited from? Then commit with that head as the
+ * expected parent, so nothing can land in between unchecked; if something
+ * did, check again on top of it.
+ */
 async function commitWithRebase(branch, message, changes, list) {
-  let expectedHead = ws.get().head;
   for (let attempt = 0; attempt < 3; attempt++) {
+    const head = await backend.head(branch);
+    const conflicts = await changedUnderneath(branch, list);
+    if (conflicts.length) {
+      throw new StudioError('conflict', `Someone else changed ${conflicts.length === 1 ? 'this file' : `${conflicts.length} of these files`} while you were editing.`, { conflicts, head });
+    }
     try {
-      return await backend.commit(branch, { message, changes, expectedHead });
+      const res = await backend.commit(branch, { message, changes, expectedHead: head });
+      ws.set({ head: res.sha });
+      return res;
     } catch (e) {
-      if (e.code !== 'conflict') throw e;
-      const now = await backend.head(branch);
-      // Which of OUR files did someone else change?
-      const conflicts = [];
-      for (const d of list) {
-        const theirs = await backend.readFile(branch, d.path).catch(() => null);
-        const theirSha = theirs?.sha ?? null;
-        if (theirSha !== (d.baseSha ?? null)) conflicts.push({ path: d.path, theirs: theirs?.content ?? null, theirSha });
-      }
-      if (conflicts.length) throw new StudioError('conflict', `Someone else changed ${conflicts.length === 1 ? 'this file' : `${conflicts.length} of these files`} while you were editing.`, { conflicts, head: now });
-      expectedHead = now; // they changed other files: just go again on top
-      ws.set({ head: now });
+      if (e.code !== 'conflict' || e.detail?.conflicts) throw e;
     }
   }
   throw new StudioError('conflict', 'The branch keeps moving — try again in a moment.');
+}
+
+/** Drafts whose file no longer is the version they were edited from. Read errors propagate. */
+async function changedUnderneath(branch, list) {
+  const dirs = list.map((d) => d.path.split('/').slice(0, -1));
+  let common = dirs[0] || [];
+  for (const d of dirs) {
+    let i = 0;
+    while (i < common.length && common[i] === d[i]) i++;
+    common = common.slice(0, i);
+  }
+  const now = new Map((await backend.listTree(branch, common.join('/'))).map((f) => [f.path, f.sha]));
+  const out = [];
+  for (const d of list) {
+    const theirSha = now.get(d.path) ?? null;
+    if (theirSha === (d.baseSha ?? null)) continue;
+    if (d.delete && theirSha == null) continue; // already gone
+    // Both sides arrived at the same text: nothing to decide.
+    if (!d.delete && d.base64 == null && theirSha && theirSha === (await gitBlobSha(d.content))) continue;
+    const binary = d.base64 != null || /\.(png|jpe?g|gif|webp|svg|mp4|webm|pdf|woff2?)$/i.test(d.path);
+    const theirs = theirSha && !binary ? ((await backend.readFile(branch, d.path))?.content ?? null) : null;
+    out.push({ path: d.path, theirs, theirSha, mine: d.delete || d.base64 != null ? null : d.content, binary, deleted: !!d.delete });
+  }
+  return out;
 }
 
 /** Resolve a save conflict for one file: keep 'mine' or take 'theirs'. */
@@ -505,21 +673,20 @@ export async function refreshChangeRequests() {
  * "pending" — it has a title and a branch, and shows as a draft.
  */
 export async function openChangeRequest(title, { description = '', carryDrafts = false, fromSave = false } = {}) {
-  const { live, drafts } = ws.get();
+  if (!fromSave) {
+    // (a save that opens one has already flushed, and is the save in flight)
+    await flushEditors();
+    if (saving) await saving.catch(() => {});
+  }
+  const { live } = ws.get();
   const name = branchForTitle(title);
   await backend.createBranch(name, live);
   const meta = { branch: name, title, description, createdAt: new Date().toISOString() };
-  await idbSet(`pendingcr:${name}`, meta);
-  if (carryDrafts) {
-    for (const d of Object.values(drafts)) {
-      await idbSet(draftKey(name, d.path), d);
-      await idbDel(draftKey(live, d.path));
-    }
-  }
+  await idbSet(pendingKey(name), meta);
   ws.set((s) => ({ pending: { ...s.pending, [name]: meta } }));
-  await switchBranch(name, { quiet: true });
-  if (fromSave) toast(`Saved as a new change request, ${quote(title)} — nothing is live until it’s merged`);
-  else toast(`Change request ${quote(title)} started — it opens for review when you first save`);
+  await enterBranch(name, { quiet: true, carry: carryDrafts });
+  // (a save that opens one says so itself, once the save has gone through)
+  if (!fromSave) toast(`Change request ${quote(title)} started — it opens for review when you first save`);
   return { ...meta, status: 'draft', id: null };
 }
 
@@ -528,7 +695,7 @@ async function promotePending(branch) {
   const meta = ws.get().pending[branch];
   if (!meta) return;
   const cr = await backend.createChangeRequest({ title: meta.title, description: meta.description, branch });
-  await idbDel(`pendingcr:${branch}`);
+  await idbDel(pendingKey(branch));
   ws.set((s) => {
     const pending = { ...s.pending };
     delete pending[branch];
@@ -536,16 +703,25 @@ async function promotePending(branch) {
   });
 }
 
+/** A saved change request whose pull request couldn't be opened: try again. */
+export async function openForReview(branch) {
+  await promotePending(branch);
+  toast('Opened for review', { tone: 'success' });
+}
+
 /** Throw away a change request that was never saved (its branch too). */
 export async function discardPending(branch) {
-  await idbDel(`pendingcr:${branch}`);
-  for (const [k] of await idbEntries(`draft:${branch}:`)) await idbDel(k);
+  if (ws.get().pending[branch]?.saved) {
+    throw new StudioError('invalid', 'This change request already has saved work on it, so it can’t just be thrown away. Open it for review, then close it there if you don’t want it.');
+  }
+  await idbDel(pendingKey(branch));
+  for (const [k] of await idbEntries(draftPrefix(branch))) await idbDel(k);
   ws.set((s) => {
     const pending = { ...s.pending };
     delete pending[branch];
     return { pending };
   });
-  if (ws.get().branch === branch) await switchBranch(ws.get().live, { quiet: true });
+  if (ws.get().branch === branch) await enterBranch(ws.get().live, { quiet: true });
   await backend.deleteBranch(branch).catch(() => {});
 }
 
@@ -554,7 +730,7 @@ export async function updateChangeRequest(id, patch) {
     // pending: just metadata for now
     const { branch } = ws.get();
     const meta = { ...ws.get().pending[branch], ...patch };
-    await idbSet(`pendingcr:${branch}`, meta);
+    await idbSet(pendingKey(branch), meta);
     ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
     return { ...meta, status: 'draft', id: null };
   }
@@ -564,8 +740,19 @@ export async function updateChangeRequest(id, patch) {
 }
 
 export async function mergeChangeRequest(cr) {
-  if (ws.get().branch === cr.branch && Object.keys(ws.get().drafts).length) await save();
-  const merged = await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})` });
+  const editing = ws.get().branch === cr.branch;
+  if (editing) {
+    await flushEditors();
+    if (Object.keys(ws.get().drafts).length) await save();
+  } else {
+    // Its unsaved edits would be stranded behind a merged change request.
+    const unsaved = (await idbEntries(draftPrefix(cr.branch))).length;
+    if (unsaved) throw new StudioError('invalid', `${quote(cr.title)} has ${unsaved === 1 ? 'an unsaved edit' : `${unsaved} unsaved edits`}. Open it to save or discard ${unsaved === 1 ? 'it' : 'them'} first.`);
+  }
+  // Publish exactly the version that was reviewed: if more was saved to it
+  // meanwhile, the merge is refused rather than publishing it unseen.
+  const sha = editing ? ws.get().head : cr.headSha;
+  const merged = await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})`, sha });
   ws.set((s) => ({ crs: s.crs.map((c) => (c.id === merged.id ? merged : c)) }));
   if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
   else if (ws.get().branch === ws.get().live) {

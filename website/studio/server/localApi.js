@@ -193,8 +193,15 @@ export function createLocalApi({ repoRoot }) {
       }
     }
     if (add.length) await git(['add', '--', ...add]);
-    if (del.length) await git(['rm', '--cached', '--quiet', '--ignore-unmatch', '--', ...del]);
-    const paths = [...add, ...del];
+    // A file git never tracked (a page created by hand, never committed) is
+    // just gone once removed; naming it to `git commit` would fail the whole
+    // commit, after the other files were already written.
+    const tracked = del.length ? (await git(['ls-files', '-z', '--', ...del])).stdout.split('\0').filter(Boolean) : [];
+    const headTracked = del.length ? (await git(['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', ...del], { okCodes: [0, 128] })).stdout.split('\0').filter(Boolean) : [];
+    const known = del.filter((p) => tracked.includes(p) || headTracked.includes(p));
+    if (known.length) await git(['rm', '--cached', '--quiet', '--ignore-unmatch', '--', ...known]);
+    const paths = [...add, ...known];
+    if (!paths.length) return { sha: await revParse(ref), unchanged: true };
     // Did anything actually change? (Saving an untouched page is a no-op.)
     const { stdout: diff } = await git(['diff', '--cached', '--name-only', 'HEAD', '--', ...paths]);
     if (!diff.trim()) return { sha: await revParse(ref), unchanged: true };
@@ -503,7 +510,12 @@ export function createLocalApi({ repoRoot }) {
       // A CR whose branch has vanished (deleted by hand) is closed.
       const { stdout } = await git(['for-each-ref', '--format=%(refname:lstrip=2)', `refs/heads/${CR_PREFIX}`]);
       const live = new Set(stdout.split('\n').filter(Boolean));
-      return crs.map((cr) => (cr.status === 'open' && !live.has(cr.branch) ? { ...cr, status: 'closed' } : cr)).sort((a, b) => b.number - a.number);
+      const out = [];
+      for (const cr of crs) {
+        if (cr.status === 'open' && !live.has(cr.branch)) out.push({ ...cr, status: 'closed' });
+        else out.push(cr.status === 'open' ? { ...cr, headSha: await revParse(cr.branch) } : cr);
+      }
+      return out.sort((a, b) => b.number - a.number);
     },
 
     createChangeRequest({ title, description = '', branch }) {
@@ -547,11 +559,14 @@ export function createLocalApi({ repoRoot }) {
       });
     },
 
-    async mergeChangeRequest(id, { message } = {}) {
+    async mergeChangeRequest(id, { message, sha } = {}) {
       const crs = await readState('change-requests.json', []);
       const cr = crs.find((c) => c.id === String(id));
       if (!cr) throw new StudioError('not-found', `No change request ${id}`);
       if (cr.status !== 'open') throw new StudioError('invalid', `Change request #${cr.number} is ${cr.status}.`);
+      if (sha && (await revParse(cr.branch)) !== sha) {
+        throw new StudioError('conflict', 'More was saved to this change request since you opened it. Look over the latest version, then merge again.', { moved: true });
+      }
       const base = await currentBranch();
       await api.mergeInto(cr.branch, base, { message: message || `Merge change request #${cr.number}: ${cr.title}` });
       return queue(async () => {

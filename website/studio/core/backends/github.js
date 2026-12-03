@@ -455,14 +455,18 @@ export class GitHubBackend {
     return this.#toCR(data);
   }
 
-  async mergeChangeRequest(id, { message } = {}) {
+  async mergeChangeRequest(id, { message, sha } = {}) {
     const n = prNumber(id);
     const body = { merge_method: 'squash' };
     if (message) body.commit_title = message; // otherwise GitHub uses "<title> (#n)"
+    if (sha) body.sha = sha; // only if the branch is still exactly what was reviewed
     try {
       await this.#request('PUT', this.#repoPath(`/pulls/${n}/merge`), { body });
     } catch (err) {
       // 405: not mergeable (conflict, closed, or blocked); 409: head moved under us.
+      if (err.detail?.status === 409 && sha) {
+        throw new StudioError('conflict', 'More was saved to this change request since you opened it. Look over the latest version, then merge again.', { ...err.detail, moved: true });
+      }
       if (err.detail?.status === 405 || err.code === 'conflict') {
         throw new StudioError('conflict', `This change request can't be published: ${err.detail?.github?.message || err.message}`, err.detail);
       }

@@ -25,7 +25,7 @@ careful person would have made by hand.
 | **Saving** | Edits are kept in your browser the moment you type (they survive a closed tab), and saved every few seconds — or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>S</kbd>. Every save is one entry in the page's history. |
 | **Merging** | **Merge** publishes a change request. Netlify rebuilds the site; it is live a minute or two later. |
 | **Preview** | Every change request gets a complete preview copy of the site from Netlify; **Open preview** appears on the change request when it is ready. Inside the editor, the eye button shows the page exactly as the toolbox renders it (the same components, not an imitation). |
-| **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it shows both versions and lets you choose. |
+| **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it stops, shows what keeping yours would change in theirs, and lets you choose — nothing of theirs is overwritten without that choice. In local mode an uncommitted edit to the file on disk counts too. |
 | **Undoing** | Every page has a history (clock icon). Pick any earlier version to see what changed and restore it. |
 
 To publish without review, switch **Settings → Saving & publishing** to
@@ -188,7 +188,8 @@ files.
 ```bash
 cd website
 npm run studio               # Studio on the dev server, editing THIS checkout
-npm run test:studio          # the Studio's unit tests (node --test)
+npm run test:studio          # the Studio's tests (node --test), a few seconds
+FUZZ_SEED=7 FUZZ_CASES=60 node --test studio/test/gitbook-fuzz.test.mjs   # dig deeper
 STUDIO_REPO_ROOT=/path/to/other/clone npm run studio   # edit a scratch clone
 ```
 
@@ -207,11 +208,18 @@ don't trust (`--host`).
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
 | `website/studio/server/` | The dev-server plugin and local git API |
-| `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends |
+| `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
 
 Traps:
 
+- **A draft remembers the version it was edited from** (`baseSha`; null for
+  a file that shouldn't exist yet), and every save checks those against the
+  branch right before committing (`workspace.js`, `changedUnderneath`).
+  Anything that writes a file must say what it's based on: editors pass
+  `readVersion()`'s sha back to `writeText`, page creation passes
+  `{ baseSha: null }`. Defaulting to "whatever the branch has now" is how a
+  stale tab silently overwrites a colleague.
 - **Never regenerate a file from an AST.** Both engines edit text by source
   range so diffs stay reviewable; their tests assert exact round trips.
 - **Homepage pairing is by identity**, not position: laptop headline

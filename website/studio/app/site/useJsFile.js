@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getField, setField, setFields, getItems, removeItem, insertItem, moveItem } from '../../core/jsfields.js';
-import { readText, writeText, useWs, onBeforeSave } from '../state/workspace.js';
+import { readVersion, writeText, useWs, onBeforeSave } from '../state/workspace.js';
 import { toast } from '../components/toast.js';
 
 const WRITE_DELAY = 250;
@@ -23,13 +23,15 @@ export function useJsFile(path) {
   const lastWritten = useRef(null);
   const timer = useRef(null);
   const pending = useRef(null);
+  // which branch and file version the text belongs to (see DocPage)
+  const version = useRef({ branch: undefined, baseSha: undefined });
 
   const flush = useCallback(() => {
     clearTimeout(timer.current);
     if (pending.current == null) return null;
     const next = pending.current;
     pending.current = null;
-    return writeText(path, next).catch((e) => toast(e.message, { tone: 'error' }));
+    return writeText(path, next, version.current).catch((e) => toast(e.message, { tone: 'error' }));
   }, [path]);
 
   // (Re)load when the version changes or the draft goes away (discard,
@@ -37,9 +39,10 @@ export function useJsFile(path) {
   // draft; recognise them and keep the text the user is typing into.
   useEffect(() => {
     let alive = true;
-    readText(path)
-      .then((t) => {
+    readVersion(path)
+      .then(({ text: t, baseSha }) => {
         if (!alive) return;
+        version.current = { branch, baseSha };
         if (t != null && (t === lastWritten.current || t === pending.current)) return;
         textRef.current = t;
         lastWritten.current = null;

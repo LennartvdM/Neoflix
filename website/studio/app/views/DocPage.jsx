@@ -16,7 +16,8 @@ import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
 import { editorExtensions, commentKey } from '../editor/extensions.jsx';
 import { FormattingToolbar, TableToolbar } from '../editor/Toolbars.jsx';
 import BlockHandle from '../editor/BlockHandle.jsx';
-import { ws, useWs, readText, writeText, discard, onBeforeSave } from '../state/workspace.js';
+import { ws, useWs, readVersion, writeText, discard, onBeforeSave } from '../state/workspace.js';
+import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
 import { setNavTitle } from '../state/tree.js';
@@ -38,6 +39,10 @@ export default function DocPage({ rel }) {
   const [loaded, setLoaded] = useState({ status: 'loading' });
   const [nonce, setNonce] = useState(0);
   const lastWritten = useRef(null);
+  // The branch and file version the editor's text belongs to, handed back
+  // with every write: a write still in flight after a switch belongs to the
+  // branch it was typed on, and a draft records the version its writer saw.
+  const version = useRef({ branch: undefined, baseSha: undefined });
   const rev = useWs((s) => s.rev);
   const branch = useWs((s) => s.branch);
   const draft = useWs((s) => s.drafts[path]);
@@ -49,9 +54,10 @@ export default function DocPage({ rel }) {
   useEffect(() => {
     let live = true;
     const of = `${path}@${branch}`;
-    readText(path)
-      .then((text) => {
+    readVersion(path)
+      .then(({ text, baseSha }) => {
         if (!live) return;
+        version.current = { branch, baseSha };
         if (text != null && text === lastWritten.current) return;
         lastWritten.current = text;
         // Tagged with its page and version: until the new text arrives, the
@@ -85,6 +91,7 @@ export default function DocPage({ rel }) {
           path={path}
           text={loaded.text}
           dirty={!!draft}
+          version={version}
           onWrite={(t) => {
             lastWritten.current = t;
           }}
@@ -112,7 +119,7 @@ function MissingPage({ rel }) {
       icon={FileQuestion}
       title="This page has no file"
       action={
-        <Button variant="primary" icon={FilePlus2} onClick={() => writeText(docAbs(rel), `# ${rel.split('/').pop().replace(/\.md$/, '').replace(/[-_]/g, ' ')}\n`)}>
+        <Button variant="primary" icon={FilePlus2} onClick={() => writeText(docAbs(rel), `# ${rel.split('/').pop().replace(/\.md$/, '').replace(/[-_]/g, ' ')}\n`, { baseSha: null }).catch((e) => toast(e.message, { tone: 'error' }))}>
           Create it
         </Button>
       }
@@ -122,7 +129,7 @@ function MissingPage({ rel }) {
   );
 }
 
-function Editor({ rel, path, text, dirty, onWrite }) {
+function Editor({ rel, path, text, dirty, version, onWrite }) {
   const page = useMemo(() => parsePage(text), [text]);
   const fm0 = page.frontmatter?.data || {};
   const [title, setTitle] = useState(page.title || '');
@@ -156,9 +163,11 @@ function Editor({ rel, path, text, dirty, onWrite }) {
       });
       onWrite(out);
       setPreviewText(out);
-      return writeText(path, out);
+      // A failed write (offline, say) must not pass silently: the words
+      // would be lost when the tab closes.
+      return writeText(path, out, version.current).catch((e) => toast(`Couldn’t keep your last edit: ${e.message}`, { tone: 'error' }));
     },
-    [page, path, onWrite],
+    [page, path, onWrite, version],
   );
 
   const editorRef = useRef(null);

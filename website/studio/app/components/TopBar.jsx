@@ -4,13 +4,13 @@
  * change-request strip, the merge dialog and the save-conflict dialog,
  * which all hang off the same state.
  */
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
   Eye, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot,
 } from 'lucide-react';
 import {
-  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending,
+  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview,
 } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
@@ -189,12 +189,17 @@ export function MergeDialog({ open, onClose, cr }) {
       // not be the one being edited (it can be opened from the list).
       const editing = ws.get().branch === cr.branch;
       if (editing && unsaved) await save();
-      const target = editing ? currentCR() : ws.get().crs.find((c) => c.id === cr.id) || cr;
+      let target = editing ? currentCR() : ws.get().crs.find((c) => c.id === cr.id) || cr;
+      if (!target?.id && ws.get().pending[cr.branch]?.saved) {
+        // saved, but opening it for review failed earlier: try that first
+        await openForReview(cr.branch);
+        target = ws.get().crs.find((c) => c.branch === cr.branch);
+      }
       if (!target?.id) throw new Error('Save at least one change before merging.');
       await mergeChangeRequest(target);
       onClose();
     } catch (e) {
-      setError(e.code === 'conflict' ? 'The live site changed the same lines since this change request started. Use “Bring in live changes” first, then check the result.' : e.message);
+      setError(e.code === 'conflict' && !e.detail?.moved ? 'The live site changed the same lines since this change request started. Use “Bring in live changes” first, then check the result.' : e.message);
     } finally {
       setBusy(false);
     }
@@ -274,30 +279,62 @@ export function MergeDialog({ open, onClose, cr }) {
   );
 }
 
+const Diff = lazy(() => import('./Diff.jsx'));
+
 function ConflictDialog() {
   const s = useWs((st) => st.save);
   const open = s.status === 'conflict' && s.conflicts?.length > 0;
   return (
     <Dialog open={open} onClose={() => ws.set((st) => ({ save: { ...st.save, status: 'dirty' } }))} title="Someone else saved too" icon={AlertTriangle} size="lg">
       <p style={{ marginTop: 0, color: 'var(--st-text-2)' }}>
-        While you were editing, another save changed {s.conflicts?.length === 1 ? 'this file' : 'these files'}. Choose which version to keep for each. Nothing is lost until you choose.
+        While you were editing, another save changed {s.conflicts?.length === 1 ? 'this file' : 'these files'}. Choose which version to keep for each. Nothing is lost until you choose; if you need parts of both, keep yours, then copy their wording in from History.
       </p>
-      <ul className="st-list st-card-panel">
+      <div style={{ display: 'grid', gap: 12 }}>
         {(s.conflicts || []).map((c) => (
-          <li key={c.path}>
-            <span className="st-mono st-truncate" style={{ flex: 1 }}>
-              {c.path}
-            </span>
-            <Button size="sm" onClick={() => resolveConflict(c.path, 'theirs')}>
-              Use theirs
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => resolveConflict(c.path, 'mine')}>
-              Keep mine
-            </Button>
-          </li>
+          <ConflictItem key={c.path} c={c} single={s.conflicts.length === 1} />
         ))}
-      </ul>
+      </div>
     </Dialog>
+  );
+}
+
+function ConflictItem({ c, single }) {
+  const [show, setShow] = useState(single);
+  const both = c.theirs != null && c.mine != null && !c.binary;
+  let note = null;
+  if (c.deleted) note = 'You deleted this file; they changed it.';
+  else if (c.theirSha == null) note = 'They deleted this file; you changed it.';
+  else if (c.binary) note = 'Both of you replaced this file.';
+  return (
+    <div className="st-card-panel" style={{ padding: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span className="st-mono st-truncate" style={{ flex: 1 }}>
+          {c.path}
+        </span>
+        {both && (
+          <Button size="sm" variant="ghost" onClick={() => setShow((v) => !v)}>
+            {show ? 'Hide differences' : 'Show differences'}
+          </Button>
+        )}
+        <Button size="sm" onClick={() => resolveConflict(c.path, 'theirs')}>
+          Use theirs
+        </Button>
+        <Button size="sm" variant="primary" onClick={() => resolveConflict(c.path, 'mine')}>
+          Keep mine
+        </Button>
+      </div>
+      {note && <p className="st-small st-muted" style={{ margin: '8px 0 0' }}>{note}</p>}
+      {both && show && (
+        <div style={{ marginTop: 10, maxHeight: 320, overflow: 'auto' }}>
+          <p className="st-small st-muted" style={{ margin: '0 0 6px' }}>
+            Their version, with what keeping yours would change in it:
+          </p>
+          <Suspense fallback={<Spinner />}>
+            <Diff before={c.theirs} after={c.mine} prose={/\.md$/.test(c.path)} />
+          </Suspense>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -315,20 +352,33 @@ export function ChangeRequestStrip() {
         <strong>{cr.title}</strong>
         <span className="st-muted">
           {' '}
-          — {cr.status === 'draft' ? 'a draft change request; it opens for review when you first save' : `change request #${cr.number ?? cr.id}. Edits stay here until it is merged.`}
+          —{' '}
+          {cr.status === 'draft'
+            ? cr.saved
+              ? 'saved, but not open for review yet'
+              : 'a draft change request; it opens for review when you first save'
+            : cr.status === 'open'
+              ? `change request #${cr.number ?? cr.id}. Edits stay here until it is merged.`
+              : `change request #${cr.number ?? cr.id} was already ${cr.status}. Saving puts your edits in a new one.`}
         </span>
       </div>
-      <a href={href('changes', cr.id ?? '')} className="st-small">
-        Review
-      </a>
-      {cr.status === 'draft' && (
+      {cr.status === 'draft' && cr.saved ? (
+        <Button size="sm" variant="primary" onClick={() => openForReview(branch).catch((e) => toast(e.message, { tone: 'error' }))}>
+          Open for review
+        </Button>
+      ) : (
+        <a href={href('changes', cr.id ?? '')} className="st-small">
+          Review
+        </a>
+      )}
+      {cr.status === 'draft' && !cr.saved && (
         <button
           type="button"
           className="st-icon-btn"
           data-size="sm"
           title="Discard this draft change request"
           onClick={async () => {
-            if (await ask.confirm({ title: 'Discard this change request?', message: 'Its unsaved edits are thrown away.', tone: 'danger', confirmLabel: 'Discard' })) discardPending(branch);
+            if (await ask.confirm({ title: 'Discard this change request?', message: 'Its unsaved edits are thrown away.', tone: 'danger', confirmLabel: 'Discard' })) discardPending(branch).catch((e) => toast(e.message, { tone: 'error' }));
           }}
         >
           <X size={14} />

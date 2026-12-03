@@ -8,7 +8,7 @@
  * lands in the same commit as the rest of the edits.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { ws, useWs, readText, writeText, deleteFile, listFiles } from './workspace.js';
+import { ws, useWs, readText, writeText, deleteFile, listFiles, flushEdits } from './workspace.js';
 import { STUDIO, docAbs, docRel } from '../config.js';
 import {
   parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
@@ -62,6 +62,8 @@ async function writeTree(tree) {
 
 /** Edit a page file's title/front matter without touching its body. */
 export async function editPageFile(path, fn) {
+  // the open editor may still hold a keystroke; it would land after (and over) this
+  await flushEdits();
   const raw = await readText(path);
   if (raw == null) return;
   const page = parsePage(raw);
@@ -75,7 +77,7 @@ export async function addPage({ where, title = 'Untitled' }) {
   const tree = await currentTree();
   const existing = listFiles().map((f) => docRel(f.path));
   const rel = pathForNewPage(tree, title, where, existing);
-  await writeText(docAbs(rel), `# ${title}\n`);
+  await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null }); // a new file: an existing one is a conflict
   await writeTree(insertNode(tree, newPageNode(title, rel), where));
   return rel;
 }
@@ -150,7 +152,7 @@ export async function duplicatePage(id) {
   const title = `${e.node.title} (copy)`;
   const existing = listFiles().map((f) => docRel(f.path));
   const rel = pathForNewPage(tree, title, { after: id }, existing);
-  await writeText(docAbs(rel), raw ?? `# ${title}\n`);
+  await writeText(docAbs(rel), raw ?? `# ${title}\n`, { baseSha: null });
   await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));
   await writeTree(insertNode(tree, newPageNode(title, rel), { after: id }));
   return rel;
