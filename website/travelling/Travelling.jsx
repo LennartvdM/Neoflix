@@ -21,6 +21,7 @@ import {
   satellites,
   walked,
   stepsBetween,
+  roundHub,
   cellOf,
   inWorld,
   isNeighbour,
@@ -129,18 +130,21 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  * high up. A new step during a hop starts the next hop from wherever the
  * camera is. `camRef` always holds where it is now.
  */
-function useCamera(worldRef, q, u, active, reduced, onLand) {
+function useCamera(worldRef, q, u, depth, active, reduced, onLand) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
-  const camRef = useRef(cameraAt(q, u));
+  const camRef = useRef(cameraAt(q, u, depth));
   const rafRef = useRef(0);
   const wasActive = useRef(false);
+  const placeRef = useRef(`${q}:${u}`);
   useLayoutEffect(() => {
     const el = worldRef.current;
-    const to = cameraAt(q, u);
+    const to = cameraAt(q, u, depth);
     // Arriving on the map is not a hop: the camera is simply there.
     const arriving = !wasActive.current;
     wasActive.current = active && !!el;
+    const stayed = placeRef.current === `${q}:${u}`;
+    placeRef.current = `${q}:${u}`;
     cancelAnimationFrame(rafRef.current);
     if (!el) {
       camRef.current = to;
@@ -148,12 +152,27 @@ function useCamera(worldRef, q, u, active, reduced, onLand) {
     }
     const from = { ...camRef.current };
     const far = Math.hypot(to.x - from.x, to.y - from.y);
-    if (!active || arriving || reduced || far < 1) {
+    if (!active || arriving || reduced || (far < 1 && Math.abs(to.s - from.s) < 0.001)) {
       camRef.current = to;
       el.style.transform = lens(to);
       el.classList.remove('is-hopping');
       landRef.current({ q, u });
       return undefined;
+    }
+    if (stayed && !el.classList.contains('is-hopping')) {
+      // Staying brought something up beside the station: the camera
+      // makes room for it. A glide, not a hop.
+      const t0 = performance.now();
+      const glide = (now) => {
+        const t = Math.min(1, (now - t0) / CAMERA.roomMs);
+        const e = easeInOut(t);
+        const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: from.s + (to.s - from.s) * e };
+        camRef.current = cam;
+        el.style.transform = lens(cam);
+        if (t < 1) rafRef.current = requestAnimationFrame(glide);
+      };
+      rafRef.current = requestAnimationFrame(glide);
+      return () => cancelAnimationFrame(rafRef.current);
     }
     const top = hopTop(from, to);
     const dip = Math.log(Math.min(from.s, to.s) / top);
@@ -177,7 +196,7 @@ function useCamera(worldRef, q, u, active, reduced, onLand) {
     };
     rafRef.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [q, u, active, reduced]);
+  }, [q, u, depth, active, reduced]);
   return camRef;
 }
 
@@ -202,8 +221,41 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
   // The one you are on turns dark when the camera has come down on it.
   const reach = here && lit ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
   const classes = ['trv-st', reach, !cell && 'none'].filter(Boolean).join(' ');
+  // The station you are on has a fixed size on the map and shows its
+  // whole answer, so the type steps down until the answer fits. Measured
+  // with the seams open (their widest), so staying never pushes a line
+  // out of the card.
+  const ref = useRef(null);
+  const dark = reach === 'here';
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    el.style.removeProperty('--fit');
+    if (!dark) return undefined;
+    const fit = () => {
+      el.classList.add('is-measured', 'is-still');
+      let scale = 1;
+      el.style.removeProperty('--fit');
+      while (el.scrollHeight > el.clientHeight + 1 && scale > 0.7) {
+        scale -= 0.03;
+        el.style.setProperty('--fit', scale.toFixed(2));
+      }
+      el.classList.remove('is-measured');
+      // Read once more before transitions are allowed again, so closing
+      // the seams after measuring is not itself animated.
+      void el.offsetHeight;
+      el.classList.remove('is-still');
+    };
+    fit();
+    let live = true;
+    document.fonts?.ready.then(() => live && fit());
+    return () => {
+      live = false;
+    };
+  }, [dark]);
   return (
     <button
+      ref={ref}
       type="button"
       className={classes}
       style={{
@@ -215,8 +267,11 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
         '--hs': `${cell?.parts ? Math.min(headlineSize(headline), 56) : headlineSize(headline)}px`,
         '--d': `${Math.min(d, 6) * 70}ms`,
       }}
-      tabIndex={reach === 'next' ? 0 : -1}
+      // Tab stops at the other answers round this hub: those are in the
+      // window. The next question is an arrow or a stop on the route away.
+      tabIndex={reach === 'next' && i === q ? 0 : -1}
       aria-current={here ? 'true' : undefined}
+      aria-disabled={here ? 'true' : undefined}
       aria-label={here ? undefined : `${question.short}, ${unit.name}: ${headline}`}
       data-goto={here ? undefined : `${i}:${j}`}
       onClick={here ? undefined : () => onGo(i, j)}
@@ -283,43 +338,52 @@ function Satellites({ q, u, depth }) {
   );
 }
 
+// The network's edges do not change: worked out once.
+const EDGES = tracks();
+
 /**
  * The tracks, and on them the way you came: every step you took drawn
  * again in blue. Arriving from the call, the tracks lay themselves out
  * from the station you land on (a mask drawn along each edge).
  */
-function Tracks({ q, u, depth, trail }) {
+function Tracks({ q, u, depth, trail, arriving }) {
   const at = satellites(q, u);
   const here = centreOf(q, u);
-  const edges = tracks();
+  const edges = EDGES;
+  const way = walked(trail);
   return (
     <svg className="trv-tracks" width={MAP.w} height={MAP.h} aria-hidden="true">
-      <mask id="trv-laid" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
-        {edges.map((t) => {
-          const { from } = t;
-          return (
-            <path
-              key={t.key}
-              d={t.d}
-              pathLength="1"
-              style={{ '--d': `${Math.min(900, Math.hypot(from.x - here.x, from.y - here.y) * 0.3)}ms` }}
-            />
-          );
-        })}
-      </mask>
-      <g className="trv-tracks__laid" mask="url(#trv-laid)">
+      {/* The mask is as large as the map, so it is only there while the
+          tracks are being laid; after that they are plain paths. */}
+      {arriving ? (
+        <mask id="trv-laid" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
+          {edges.map((t) => {
+            const { from } = t;
+            return (
+              <path
+                key={t.key}
+                d={t.d}
+                pathLength="1"
+                style={{ '--d': `${Math.min(900, Math.hypot(from.x - here.x, from.y - here.y) * 0.3)}ms` }}
+              />
+            );
+          })}
+        </mask>
+      ) : null}
+      <g className="trv-tracks__laid" mask={arriving ? 'url(#trv-laid)' : undefined}>
         {edges.map((t) => (
           <path key={t.key} className={t.kind} d={t.d} />
         ))}
-        {edges
-          .filter((t) => t.why)
-          .map((t) => (
-            <text key={`${t.key}-why`} className="trv-tracks__why" x={t.mid.x} y={t.mid.y}>
-              {t.why}
-            </text>
-          ))}
       </g>
-      <path className="walked" d={walked(trail)} />
+      {edges
+        .filter((t) => t.why)
+        .map((t) => (
+          <text key={`${t.key}-why`} className="trv-tracks__why" x={t.mid.x} y={t.mid.y}>
+            {t.why}
+          </text>
+        ))}
+      <path className="walked" d={way.tracks} />
+      <path className="walked flight" d={way.flights} />
       {depth >= 4 ? (
         <g key={`spur${q}:${u}`} className="spur">
           <path d={at.spur} />
@@ -389,7 +453,7 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
               style={{ left: j * CW, top: i * CH }}
               aria-label={`${question.question} ${unit.name}`}
               aria-current={here ? 'true' : undefined}
-              data-goto={`${i}:${j}`}
+              data-goto={here ? undefined : `${i}:${j}`}
               onClick={() => onGo(i, j)}
             />
           );
@@ -416,7 +480,13 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
   return (
     <section className={`trv-console${panel ? ' is-panel' : ''}`} aria-label={panel ? 'Controls' : 'Start'}>
       <h1 className="trv-console__brand">
-        <button type="button" onClick={panel ? onHome : undefined} tabIndex={panel ? 0 : -1} title={panel ? 'Back to the start' : undefined}>
+        <button
+          type="button"
+          onClick={panel ? onHome : undefined}
+          tabIndex={panel ? 0 : -1}
+          aria-disabled={panel ? undefined : 'true'}
+          title={panel ? 'Back to the start' : undefined}
+        >
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
             {[4, 16, 28, 40].map((cx, i) => (
               <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
@@ -444,7 +514,7 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
       <button type="button" className="trv-console__go call-only" onClick={onSetOff} tabIndex={panel ? -1 : 0}>
         Ask the four units
       </button>
-      <p className="trv-console__hint call-only">or scroll down · arrows and a trackpad work all the way</p>
+      <p className="trv-console__hint call-only">or scroll down · ↑ ↓ for another question</p>
 
       <p className="trv-console__note panel-only" style={{ '--d': '0.3s' }}>
         A design study. Answers are shortened from each unit’s own page; film lines are its subtitles.
@@ -457,7 +527,7 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
             className={question.cells[j] ? undefined : 'none'}
             aria-pressed={j === u}
             tabIndex={panel ? 0 : -1}
-            data-goto={`${q}:${j}`}
+            data-goto={j === u ? undefined : `${q}:${j}`}
             onClick={() => onGo(q, j)}
           >
             {unit.name}
@@ -514,7 +584,7 @@ function Route({ q, u, seen, shown, onGo }) {
             style={{ left: at(i) }}
             aria-current={i === q ? 'step' : undefined}
             tabIndex={shown ? 0 : -1}
-            data-goto={`${i}:${u}`}
+            data-goto={i === q ? undefined : `${i}:${u}`}
             onClick={() => onGo(i, u)}
           >
             <span className="trv-route__dot" />
@@ -573,7 +643,14 @@ function AsPublished({ question }) {
 }
 
 function useReducedMotion() {
-  const [reduced] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const [reduced, setReduced] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!query?.addEventListener) return undefined;
+    const onChange = () => setReduced(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
   return reduced;
 }
 
@@ -601,7 +678,9 @@ export default function Travelling() {
   const ph = flow ? 'here' : phase;
   const world = ph === 'here' || ph === 'returning';
   const [lit, setLit] = useState(true);
-  const camRef = useCamera(worldRef, q, u, world && !flow, reduced, (at) => setLit(!!at));
+  // "As published" takes the map away: the camera has nothing to drive,
+  // and is simply on the place when the map comes back.
+  const camRef = useCamera(worldRef, q, u, depth, world && !flow && !published, reduced, (at) => setLit(!!at));
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -614,7 +693,11 @@ export default function Travelling() {
   const idleRef = useRef(published || flow);
   idleRef.current = published || flow;
 
-  const go = (nq, nu) => dispatch({ type: 'go', q: nq, u: nu });
+  const go = (nq, nu) => {
+    // Moving on while the tracks are still being laid: they are simply there.
+    setArriving(false);
+    dispatch({ type: 'go', q: nq, u: nu });
+  };
   const setOff = () => {
     if (phaseRef.current === 'call') setPhase('leaving');
   };
@@ -643,20 +726,30 @@ export default function Travelling() {
 
   useEffect(() => {
     if (!arriving) return undefined;
-    const timer = setTimeout(() => setArriving(false), 1700);
+    // The last track starts .9 s in and takes .9 s.
+    const timer = setTimeout(() => setArriving(false), 1900);
     return () => clearTimeout(timer);
   }, [arriving]);
 
-  // Staying goes deeper. Every move starts the clock again.
+  // Staying goes deeper. The clock starts when the camera has come down,
+  // and every move starts it again.
   useEffect(() => {
-    if (held || published || ph !== 'here') return undefined;
+    if (held || published || ph !== 'here' || !lit) return undefined;
     const timers = DEPTHS.map((level, i) =>
       i === 0
         ? null
         : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise' }), level.after + (step ? 0 : 400))
     );
     return () => timers.forEach(clearTimeout);
-  }, [step, held, published, ph]);
+  }, [step, held, published, ph, lit]);
+
+  // Landing with the keyboard on a station you have just left: the focus
+  // comes along to the one you are on.
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (!lit || !focused?.classList?.contains('trv-st') || focused.classList.contains('here')) return;
+    worldRef.current?.querySelector('.trv-st.here')?.focus({ preventScroll: true });
+  }, [lit, q, u]);
 
   // A place has an address. It follows the reader without filling the
   // history: Back leaves the interface, the trail is the way back in it.
@@ -676,13 +769,17 @@ export default function Travelling() {
       const onButton = !!event.target.closest?.('button');
       const now = phaseRef.current;
       if (now === 'call') {
-        if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) setOff();
+        // The field's own arrows: another question. Setting off is the button.
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          const d = event.key === 'ArrowDown' ? 1 : -1;
+          setChoice((c) => Math.max(0, Math.min(QUESTIONS.length - 1, c + d)));
+        } else if (event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) setOff();
         else return;
       } else if (now !== 'here') {
         // Mid-move: keys wait.
         if (!event.key.startsWith('Arrow')) return;
-      } else if (event.key === 'ArrowRight') go(here.q, here.u + 1);
-      else if (event.key === 'ArrowLeft') go(here.q, here.u - 1);
+      } else if (event.key === 'ArrowRight') go(here.q, roundHub(here.u, 1));
+      else if (event.key === 'ArrowLeft') go(here.q, roundHub(here.u, -1));
       else if (event.key === 'ArrowDown') go(here.q + 1, here.u);
       else if (event.key === 'ArrowUp') {
         // Up from the first question is back to the start.
@@ -705,13 +802,19 @@ export default function Travelling() {
     let sum = [0, 0];
     let last = 0;
     let spent = false;
-    // The place under the pointer counts only once the pointer has moved
-    // since the last hop: a hop slides the map under a still pointer, and
-    // the next tick should not go wherever that happened to leave it.
+    // The place under the pointer counts only once the pointer has been
+    // moved since the last hop, and moved on purpose (`aim` px, not a
+    // tremor): a hop slides the map under a still pointer, and the next
+    // tick should not go wherever that happened to leave it.
     let aimed = false;
-    const onMove = () => {
-      aimed = true;
-      stage.classList.add('is-aimed');
+    let from = null;
+    const onMove = (event) => {
+      if (aimed) return;
+      if (!from) from = [event.clientX, event.clientY];
+      else if (Math.hypot(event.clientX - from[0], event.clientY - from[1]) >= WHEEL.aim) {
+        aimed = true;
+        stage.classList.add('is-aimed');
+      }
     };
     const onWheel = (event) => {
       if (idleRef.current) return;
@@ -725,8 +828,10 @@ export default function Travelling() {
       if (spent) return;
       const at = phaseRef.current;
       if (at === 'leaving' || at === 'returning') return;
-      sum[0] += event.deltaX;
-      sum[1] += event.deltaY;
+      // A mouse wheel may count in lines (Firefox) or pages, not pixels.
+      const unit = event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? window.innerHeight : 1;
+      sum[0] += event.deltaX * unit;
+      sum[1] += event.deltaY * unit;
       const ax = Math.abs(sum[0]);
       const ay = Math.abs(sum[1]);
       if (Math.max(ax, ay) < WHEEL.threshold) return;
@@ -742,13 +847,15 @@ export default function Travelling() {
       // Elsewhere it takes one step along the axis it turned on.
       const target = aimed && event.target.closest?.('[data-goto]');
       aimed = false;
+      // Aiming again is measured from where the pointer was at this tick.
+      from = [event.clientX, event.clientY];
       stage.classList.remove('is-aimed');
       if (target) {
         const [tq, tu] = target.dataset.goto.split(':').map(Number);
         go(tq, tu);
         return;
       }
-      if (ax > ay) go(here.q, here.u + (sum[0] > 0 ? 1 : -1));
+      if (ax > ay) go(here.q, roundHub(here.u, sum[0] > 0 ? 1 : -1));
       else if (sum[1] < 0 && here.q === 0) toCall();
       else go(here.q + (sum[1] > 0 ? 1 : -1), here.u);
     };
@@ -785,7 +892,7 @@ export default function Travelling() {
               style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}
             >
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                {flow ? null : <Tracks q={q} u={u} depth={depth} trail={trail} />}
+                {flow ? null : <Tracks q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
                 {flow ? null : <Hubs q={q} u={u} onGo={go} />}
                 {stations.map(([i, j]) => (
                   <Station key={`${i}:${j}`} i={i} j={j} q={q} u={u} lit={lit} depth={depth} onGo={go} />

@@ -91,7 +91,9 @@ working in; they're short, and GitHub renders them when browsing too.
   hubs along the story's spine, threads per unit, cross-links where two
   questions rest on the same source. It opens on one call to action that unfolds into a control
   panel; moving is a camera hop (out, over, in; one gesture, one
-  station), staying goes deeper. Ported from the owner's prototype (2026-11); the newest
+  station), staying goes deeper. The map is laid out by rules;
+  `scripts/travelling-check.mjs` (in `build.sh`) fails the build when
+  things on it overlap or fall outside the window. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers
   are shortened by Claude, not the researcher's wording, and it says so.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a

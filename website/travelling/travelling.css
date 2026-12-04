@@ -66,6 +66,7 @@
   transform-origin: 0 0;
   border-radius: 28px;
   overflow: hidden;
+  overflow: clip;
   background: radial-gradient(120% 90% at 70% 8%, var(--bg0) 0%, var(--bg1) 58%, var(--bg2) 100%);
 }
 
@@ -182,7 +183,10 @@
   position: absolute;
   left: 0;
   width: 1440px;
+  /* clip, not hidden: a hidden box still scrolls when focus lands on
+     something outside it, and the camera would be off for good. */
   overflow: hidden;
+  overflow: clip;
   z-index: 2;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
@@ -227,6 +231,9 @@
 .trv.arriving .trv-tracks mask path { animation: trv-lay 0.9s var(--d, 0s) cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes trv-lay { from { stroke-dashoffset: 1; } }
 .trv-tracks .walked { stroke: var(--accent); stroke-opacity: 0.5; stroke-linejoin: round; }
+/* A jump was a flight, not a walk along a track: thin and dotted. */
+.trv-tracks .walked.flight { stroke-width: 5; stroke-dasharray: 2 20; stroke-opacity: 0.45; }
+.trv.arriving .trv-tracks__why { animation: trv-appear 0.6s 1.1s ease-out both; }
 /* The story's spine is the broadest line; the threads that tie a unit's
    answers together are thinner; a cross-link carries its reason. */
 .trv-tracks__laid .spine { stroke-width: 16; stroke-dasharray: 26 26; stroke-opacity: 0.95; }
@@ -289,8 +296,10 @@
 /* the station you are on: the one dark object */
 .trv-st.here { background: var(--night); color: #e6ecfb; padding: 40px 46px; cursor: default; z-index: 4; box-shadow: 0 3px 8px rgba(12, 18, 34, 0.16), 0 30px 64px rgba(12, 18, 34, 0.3); }
 .trv-st.here .trv-st__tag { color: var(--mint); }
-.trv-st.here .trv-st__hd { color: #fff; font-size: var(--hs, 56px); line-height: 1.04; }
-.trv-st.here .trv-st__bd { color: var(--night-soft); font-size: 21px; line-height: 1.55; padding-left: 20px; border-left: 3px solid #6fc7cf; margin-top: 24px; -webkit-line-clamp: unset; }
+/* --fit is set by the station when its answer would not fit the card
+   (Travelling.jsx, Station): the type steps down together. */
+.trv-st.here .trv-st__hd { color: #fff; font-size: calc(var(--hs, 56px) * var(--fit, 1)); line-height: 1.04; }
+.trv-st.here .trv-st__bd { color: var(--night-soft); font-size: calc(21px * var(--fit, 1)); line-height: 1.55; padding-left: 20px; border-left: 3px solid #6fc7cf; margin-top: calc(24px * var(--fit, 1)); -webkit-line-clamp: unset; }
 .trv-st.here .trv-st__city { display: block; position: absolute; left: 34px; top: -6px; font: 600 168px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; pointer-events: none; }
 .trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 28px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
 
@@ -321,11 +330,15 @@
    every part stays fused beneath them, so the parts are teeth on one
    spine. Seams are for what is INSIDE a card; between cards the
    language is overlap (over, under, separate). */
-.trv-parts { --seam: 0px; --round: 0px; display: flex; flex-direction: column; margin-top: 24px; flex: none; }
-.trv-parts.apart { --seam: 10px; --round: 14px; }
+.trv-parts { --seam: 0px; --round: 0px; display: flex; flex-direction: column; margin-top: calc(24px * var(--fit, 1)); flex: none; }
+.trv-parts.apart,
+.trv-st.is-measured .trv-parts { --seam: 10px; --round: 14px; }
+.trv-st.is-still .trv-parts__row,
+.trv-st.is-still .trv-part,
+.trv-st.is-still .trv-parts__all { transition: none; }
 .trv-parts__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--seam); transition: gap 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
 .trv-part,
-.trv-parts__all { background: rgba(255, 255, 255, 0.075); color: var(--night-soft); font-size: 17px; line-height: 1.45; padding: 15px 17px; transition: border-radius 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.trv-parts__all { background: rgba(255, 255, 255, 0.075); color: var(--night-soft); font-size: calc(17px * var(--fit, 1)); line-height: 1.45; padding: calc(15px * var(--fit, 1)) calc(17px * var(--fit, 1)); transition: border-radius 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
 .trv-part { border-radius: var(--round) var(--round) 0 0; }
 .trv-part:first-child { border-top-left-radius: 14px; }
 .trv-part:last-child { border-top-right-radius: 14px; }
@@ -349,7 +362,9 @@
 .trv-sat__who { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(230, 236, 251, 0.6); margin-top: 10px; }
 .trv-sat__line { font-size: 17px; line-height: 1.45; color: #eef2fc; margin-top: 4px; }
 /* where it stops: words at the end of a spur, no card */
-.trv-sat.edge { z-index: 3; display: flex; flex-direction: column; animation: trv-appear 0.6s 0.3s ease-out both; }
+/* A patch of the page's own colour behind them, so a track that happens
+   to pass does not run through the words. */
+.trv-sat.edge { z-index: 3; display: flex; flex-direction: column; border-radius: 10px; background: rgba(228, 236, 247, 0.88); box-shadow: 0 0 0 12px rgba(228, 236, 247, 0.88); animation: trv-appear 0.6s 0.3s ease-out both; }
 .trv-sat.edge .trv-st__tag { color: var(--ink-mute); font-size: 12.5px; }
 .trv-sat.edge .trv-st__hd { font-size: 24px; line-height: 1.25; opacity: 0.85; margin-top: 8px; }
 
@@ -404,8 +419,22 @@
 .trv.flow .trv-docs nav { display: none; }
 .trv.flow .trv-docs__page { padding: 24px; }
 
+/* Nothing travels: the camera jumps (Travelling.jsx), and what would
+   slide, fold, rise or be drawn is simply there. */
 @media (prefers-reduced-motion: reduce) {
   .trv-st,
   .trv-sat,
-  .trv-tracks .spur { animation: none !important; transition: opacity 0.2s; }
+  .trv-hub,
+  .trv-tracks .spur,
+  .trv-tracks__why,
+  .trv-tracks mask path { animation: none !important; }
+  .trv-st,
+  .trv-sat { transition: opacity 0.2s; }
+  .trv-console,
+  .trv-console *,
+  .trv-route,
+  .trv-route *,
+  .trv-parts__row,
+  .trv-part,
+  .trv-parts__all { transition-duration: 0.01s !important; transition-delay: 0s !important; }
 }

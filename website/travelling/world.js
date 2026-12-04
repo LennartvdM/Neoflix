@@ -6,9 +6,10 @@
  * where a place is (its address). Travelling.jsx draws what this
  * returns. Node-safe.
  *
- * Two axes, one meaning each, so a neighbour's reason is always legible:
- *   left / right  the same question in another unit
- *   up / down     the same unit on another question
+ * Two kinds of step, one meaning each, so a neighbour's reason is always
+ * legible:
+ *   round the hub     the same question in another unit
+ *   along the thread  the same unit on the next (or the last) question
  */
 
 import { QUESTIONS, UNITS } from './places.js';
@@ -37,7 +38,9 @@ const SPOKE = { min: 600, max: 740 };
 // Edge lengths for the layout of the hubs, and how far apart any two
 // hubs must stay (a cluster reaches about 1050 from its hub).
 const LAYOUT = { spine: 2500, link: 3300, apart: 2300 };
-const MARGIN = 420;
+// Room round the outermost stations: for what comes up beside one (the
+// spur and its words reach about 540 past a station's edge).
+const MARGIN = 620;
 // Kept as a scale for the camera: about one step between stations.
 export const SPAN = { x: 860, y: 860 };
 
@@ -171,19 +174,50 @@ const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
  * it pulls out to at most `out` × that, further when the hop is long, so
  * both stations and the track between them are in view at the top of
  * the hop; then it comes down on the new one. `ms` is a one-step hop;
- * longer ones take longer, up to `maxMs`. Guesses, like the timings below.
+ * longer ones take longer, up to `maxMs`. `towardHub` is how far the
+ * resting camera leans from the station to its hub; `roomMs` is the glide
+ * when staying brings something up and the camera makes room for it.
+ * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, roomMs: 700 };
+
+// Room kept between what the camera frames and the window's edge, in map
+// units (the window fades out over its top and bottom 22 px).
+const FRAME = 48;
+const within = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
+
+/**
+ * What the camera has to keep in the window at this depth: the station,
+ * and whatever has come up round it.
+ */
+export function frameOf(q, u, depth = 1) {
+  const boxes = [stationAt(q, u), ...around(q, u, depth).map((a) => a.box)];
+  const x0 = Math.min(...boxes.map((b) => b.x));
+  const y0 = Math.min(...boxes.map((b) => b.y));
+  const x1 = Math.max(...boxes.map((b) => b.x + b.w));
+  const y1 = Math.max(...boxes.map((b) => b.y + b.h));
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
 
 /**
  * Where the camera rests to look at the station (q, u): on the station,
- * leaning a little toward its hub, so the question it answers (and the
- * spoke to it) is always in view.
+ * leaning toward its hub, so the question it answers (and the spoke to
+ * it) is in view; but never so far that the station, or anything that
+ * has come up round it while you stayed, leaves the window. Staying can
+ * therefore move the camera a little: it makes room.
  */
-export function cameraAt(q, u) {
+export function cameraAt(q, u, depth = 1) {
   const c = centreOf(q, u);
   const h = hubAt(q);
-  return { x: c.x + (h.x - c.x) * CAMERA.towardHub, y: c.y + (h.y - c.y) * CAMERA.towardHub, s: CAMERA.here };
+  const box = frameOf(q, u, depth);
+  const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
+  const s = Math.min(CAMERA.here, view.w / (box.w + 2 * FRAME), view.h / (box.h + 2 * FRAME));
+  const half = { w: view.w / 2 / s, h: view.h / 2 / s };
+  return {
+    x: within(c.x + (h.x - c.x) * CAMERA.towardHub, box.x + box.w - half.w + FRAME, box.x + half.w - FRAME),
+    y: within(c.y + (h.y - c.y) * CAMERA.towardHub, box.y + box.h - half.h + FRAME, box.y + half.h - FRAME),
+    s,
+  };
 }
 
 /** How far a hop from camera a to camera b pulls out, at its top. */
@@ -269,54 +303,116 @@ export function tracks() {
 }
 
 /**
- * The way you came, along the tracks: to another unit on the same
- * question in and out through the hub, to another question down (or up)
- * the unit's thread; a jump does the first, then the second.
+ * The way you came. A step along a track (round the hub, or down or up
+ * the unit's thread) is drawn on that track; a jump (a hub, a stop on
+ * the route, a dot in the matrix) is drawn as the flight it was, straight
+ * across, because nobody walked the stations in between. Every piece is
+ * drawn once, in the track's own direction, however often it was
+ * walked, so the dashes stay dashes and sit on the track's own.
  */
 export function walked(trail) {
-  const parts = [];
+  const onTracks = new Map();
+  const flights = new Map();
   for (let k = 1; k < trail.length; k += 1) {
-    let [q, u] = trail[k - 1];
+    const [q, u] = trail[k - 1];
     const [bq, bu] = trail[k];
-    const start = centreOf(q, u);
-    let d = `M${start.x} ${start.y}`;
-    if (u !== bu) {
-      d += curve(spoke(q, u), true) + curve(spoke(q, bu));
-      u = bu;
+    if (q === bq && u !== bu) {
+      onTracks.set(`spoke${q}:${u}`, line(spoke(q, u)));
+      onTracks.set(`spoke${q}:${bu}`, line(spoke(q, bu)));
+    } else if (u === bu && Math.abs(q - bq) === 1) {
+      const from = Math.min(q, bq);
+      onTracks.set(`thread${from}:${u}`, line(thread(from, u)));
+    } else if (q !== bq || u !== bu) {
+      const [A, B] = q < bq || (q === bq && u < bu) ? [[q, u], [bq, bu]] : [[bq, bu], [q, u]];
+      flights.set(`${A}>${B}`, line(edge(centreOf(...A), centreOf(...B), 0.06)));
     }
-    while (q !== bq) {
-      d += q < bq ? curve(thread(q, u)) : curve(thread(q - 1, u), true);
-      q += Math.sign(bq - q);
-    }
-    parts.push(d);
   }
-  return parts.join(' ');
+  return { tracks: [...onTracks.values()].join(' '), flights: [...flights.values()].join(' ') };
 }
 
 /**
  * What comes up around a station while you stay, in map coordinates:
  * the sources it rests on and the film moment tucked under its lower
- * edge (under = what it rests on), and where it stops: a spur running on
- * outward, away from the hub, and ending there.
+ * edge (under = what it rests on), and where it stops: a spur running
+ * out sideways and ending there, with the words nobody has said at its
+ * end.
+ *
+ * The spur leaves on the side away from the hub when that side is free,
+ * and always sideways: the window is wide and low, and under the station
+ * is where the sources are.
  */
-export function satellites(q, u) {
-  const { x, y, w, h } = stationAt(q, u);
+const WHERE_IT_STOPS = { w: 250, h: 190, reach: 500 };
+const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
+/** The room a hub takes: its node and the label under it. */
+export function hubBox(q) {
+  const h = hubAt(q);
+  const label = 40 + QUESTIONS[q].short.length * 17;
+  const half = Math.max(HUB.r + 12, label / 2);
+  return { x: h.x - half, y: h.y - HUB.r - 12, w: half * 2, h: HUB.r * 2 + 12 + 22 + 50 };
+}
+function stopOn(q, u, side) {
   const c = centreOf(q, u);
   const hub = hubAt(q);
   const len = Math.hypot(c.x - hub.x, c.y - hub.y) || 1;
-  const out = { x: (c.x - hub.x) / len, y: (c.y - hub.y) / len };
-  const end = { x: Math.round(c.x + out.x * 520), y: Math.round(c.y + out.y * 460) };
+  // Level with the station's upper half: under it is taken.
+  const end = { x: c.x + side * WHERE_IT_STOPS.reach, y: Math.round(c.y - 60 + within((c.y - hub.y) / len, -0.5, 0.5) * 160) };
   return {
-    slips: [0, 1].map((i) => ({ x: x + 36 + i * 164, y: y + h - 36, w: 152, h: 134 })),
+    end,
+    box: { x: side > 0 ? end.x + 26 : end.x - 26 - WHERE_IT_STOPS.w, y: end.y - 34, w: WHERE_IT_STOPS.w, h: WHERE_IT_STOPS.h },
+    spur: `M${c.x} ${c.y} C${c.x + side * 260} ${c.y} ${end.x - side * 150} ${end.y} ${end.x} ${end.y}`,
+  };
+}
+const STOPS = QUESTIONS.map((_, q) =>
+  UNITS.map((__, u) => {
+    const c = centreOf(q, u);
+    const hub = hubAt(q);
+    const first = c.x >= hub.x ? 1 : -1;
+    const free = (side) => {
+      const { box } = stopOn(q, u, side);
+      return (
+        QUESTIONS.every((___, i) => !overlap(box, hubBox(i), 30)) &&
+        QUESTIONS.every((___, i) => UNITS.every((____, j) => (i === q && j === u) || !overlap(box, stationAt(i, j), 30)))
+      );
+    };
+    return stopOn(q, u, free(first) || !free(-first) ? first : -first);
+  })
+);
+
+export function satellites(q, u) {
+  const { x, y, w, h } = stationAt(q, u);
+  const { end, box, spur } = STOPS[q][u];
+  return {
+    slips: [0, 1].map((i) => ({ x: x + 36 + i * 164, y: y + h - 36, w: 152, h: 152 })),
     film: { x: x + w - 120, y: y + h - 110, w: 270, h: 240 },
-    edge: { x: end.x + (out.x < 0 ? -244 : 24), y: end.y - 30, w: 220 },
-    spur: `M${c.x} ${c.y} C${c.x + out.x * 200 - out.y * 80} ${c.y + out.y * 200 + out.x * 80} ${end.x - out.x * 160} ${end.y - out.y * 160} ${end.x} ${end.y}`,
+    edge: box,
+    spur,
     end,
   };
 }
 
-/** Steps between two places along the tracks. */
-export const stepsBetween = (q, u, i, j) => Math.abs(q - i) + Math.abs(u - j);
+/**
+ * The same, as the list of what is actually there at this depth (a
+ * station without a film moment has none), each with the room it takes.
+ */
+export function around(q, u, depth) {
+  const at = satellites(q, u);
+  const out = [];
+  if (depth >= SEAMS_OPEN_AT) {
+    QUESTIONS[q].under.slice(0, at.slips.length).forEach((_, i) => out.push({ kind: 'slip', box: at.slips[i] }));
+    if (QUESTIONS[q].cells[u]?.film) out.push({ kind: 'film', box: at.film });
+  }
+  if (depth >= DEPTHS.length) out.push({ kind: 'edge', box: at.edge });
+  return out;
+}
+
+/**
+ * Steps between two places along the tracks. Round a hub every answer
+ * is one step from every other (in through the hub, out again); a
+ * question on is one step down the unit's own thread.
+ */
+export const stepsBetween = (q, u, i, j) => Math.abs(q - i) + (u === j ? 0 : 1);
+/** The next unit round the hub (d = 1 clockwise, -1 the other way); after the last comes the first. */
+export const roundHub = (u, d) => (u + d + UNITS.length) % UNITS.length;
 
 export const inWorld = (q, u) => q >= 0 && q < QUESTIONS.length && u >= 0 && u < UNITS.length;
 export const cellOf = (q, u) => QUESTIONS[q].cells[u];
@@ -325,10 +421,7 @@ export const cellOf = (q, u) => QUESTIONS[q].cells[u];
 export function isNeighbour(i, j, q, u, depth) {
   const dj = Math.abs(j - u);
   const di = Math.abs(i - q);
-  return (
-    (i === q && (dj === 1 || (dj === 2 && j > u && depth >= 2))) ||
-    (j === u && (di === 1 || (di === 2 && i > q && depth >= 2)))
-  );
+  return (i === q && dj > 0) || (j === u && (di === 1 || (di === 2 && i > q && depth >= 2)));
 }
 
 // ── addresses: a place can be linked to ─────────────────────────────
@@ -355,6 +448,9 @@ export const START = { q: 2, u: 0 };
  * One gesture is one step. Wheel and trackpad deltas are summed until
  * `threshold` px, then one step is taken on the dominant axis, and
  * nothing more until the wheel has been quiet for `gap` ms, so inertia
- * does not carry a reader two places. Guesses, like the timings above.
+ * does not carry a reader two places. A wheel that counts in lines
+ * counts `line` px for each. The place under the pointer is where a tick
+ * goes once the pointer has been moved `aim` px since the last one.
+ * Guesses, like the timings above.
  */
-export const WHEEL = { threshold: 40, gap: 160 };
+export const WHEEL = { threshold: 40, gap: 160, line: 16, aim: 8 };

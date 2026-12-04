@@ -21,6 +21,9 @@ node scripts/build-readings.mjs
 # The library's integrity: links, paths, addresses, layouts (fails fast,
 # naming what broke — e.g. a toolbox page renamed in GitBook)
 node scripts/system-check.mjs
+# The travelling map is laid out by rules: nothing on it may overlap, and
+# what comes up round a station must fit the window at every depth
+node scripts/travelling-check.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
 npx vite build --outDir "../$OUT"

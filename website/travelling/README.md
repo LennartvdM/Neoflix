@@ -17,9 +17,11 @@ this change.
    hub with its four answers clustered around it on spokes; the hubs
    follow the story along a spine; threads tie each unit's answers from
    one question to the next; and questions that rest on the same source
-   are cross-linked, the reason written on the link. The arrows keep
-   their meaning (← → another unit, ↑ ↓ another question), even though
-   "left" is no longer literally left.
+   are cross-linked, the reason written on the link. The steps are the
+   network's own: **round the hub** (← →, clockwise and back, and after
+   the last unit comes the first) or **along the unit's thread** to the
+   next or the last question (↓ ↑). "Right" is not literally right; it
+   is the next answer round the hub.
 2. **Moving is a hop.** The camera pulls out until the station you leave
    and the one you go to are both in view, crosses over, and comes down
    on the new one. A step next door pulls out to about three stations
@@ -32,12 +34,15 @@ this change.
    a scroll tick hops there, whichever way the wheel turned (anything
    with `data-goto="q:u"`). Over empty map, it takes one step along the
    axis the wheel turned on. The place under the pointer only counts
-   once the pointer has moved since the last tick: a hop slides the map
-   under a still pointer, and the next tick should not go wherever that
-   left it. (The cue on a station shows only then, too.)
-5. **A neighbour's reason is always legible.** Two axes, one meaning
-   each: the same question in another unit (left/right), the same unit on
-   another question (up/down).
+   once the pointer has been moved since the last tick, and on purpose
+   (`WHEEL.aim` px): a hop slides the map under a still pointer, and the
+   next tick should not go wherever that left it. (The cue on a station
+   shows only then, too.) The place you are already on is not somewhere
+   to go: over its own dot or unit a tick is a plain step.
+5. **A neighbour's reason is always legible.** Two kinds of step, one
+   meaning each: the same question in another unit (round the hub, every
+   answer one step from every other), the same unit on another question
+   (along its thread). `stepsBetween` counts them that way.
 6. **One dark object: where you are.** It turns dark when the camera
    comes down on it and light again when it takes off.
 
@@ -65,13 +70,14 @@ clears out of the way.
   question in a field (↑↓ chooses another), one button. Behind it the
   stage is empty. (A field of loose dashes that fell into line as the
   tracks was tried and dropped, 2026-12: "ditch the confetti".)
-- **Setting off** (the button, scroll down, ↓ → Enter or Space): the
+- **Setting off** (the button, scroll down, → Enter or Space): the
   console clears upward and unfolds into the **panel** across the top
   (the question row travels from the field to the panel's first line;
   units, view switch, depth and the small matrix unfold a beat later).
   Then the map comes: the stations rise around the one you land on and
   the tracks lay themselves out from it, each edge drawn along its
-  length (a mask in `Tracks`).
+  length (a mask in `Tracks`, there only while they are being laid: it
+  is as large as the map).
 - **The route** along the bottom is the story walked: the eight
   questions in the order a unit meets them, a dark marker with the unit
   you are in, what you have walked in blue. Every stop is a link.
@@ -104,15 +110,18 @@ seeds, so it is the same on every visit:
   chapter (`pages`). The units' own pages and the FAQ are under nearly
   every question, so they don't count.
 
-Change any of these and check nothing overlaps (a station, or a hub
-with its label, against every other); the layout is not checked by the
-build. What a station is to you is a class:
+Change any of these, or add questions, and the build tells you if it
+went wrong: `scripts/travelling-check.mjs` (in `build.sh`) walks all 32
+places at every depth and fails when two things overlap (stations, hubs
+with their labels, what comes up round a station) or when something
+that comes up would fall outside the window. What a station is to you is
+a class:
 
 | Class | Which station | Look |
 |---|---|---|
 | `here` | where you are, once the camera is down | dark, big headline, the unit's name huge and faint behind it |
-| `next` | one step away: the ways on | white; can be taken (click or Tab) |
-| `off` / `soon` | two steps away | half faded; brighter after 1.2 s of staying |
+| `next` | one step away: the other answers round the hub, and the unit's answer to the next and the last question | white; can be taken (click; Tab stops at the ones round the hub, which are in the window) |
+| `off` / `soon` | two steps away | half faded; brighter after 1.2 s of staying (out of the window at rest: see "Not yet verified") |
 | `far` | further | faint |
 | `none` | a place a unit has not answered | a ghost card, "Not said.", still a station you can go to |
 
@@ -126,21 +135,28 @@ feel even) while the point it looks at crosses with an ease-in-out, so
 most of the crossing happens high up. `hopTop` picks how far out: at
 least `out` × the resting zoom, further until both stations fit. A new
 step mid-hop starts the next hop from wherever the camera is. Arriving
-from the call, a deep link and reduced motion are not hops: the camera
-is simply there.
+from the call, a deep link, coming back from "As published" and reduced
+motion are not hops: the camera is simply there.
+
+Where it rests is `cameraAt(q, u, depth)`: on the station, leaning a
+third of the way toward its hub (`CAMERA.towardHub`) so the question it
+answers stays in view, but never so far that the station, or anything
+that has come up round it at this depth (`around`, `frameOf`), leaves
+the window. So staying can move the camera a little: it glides
+(`CAMERA.roomMs`) to make room for what came up.
 
 **The tracks** (`tracks` in `world.js`) are the network's edges, each a
 curve that bows by its own amount, under the nodes: spokes (hub to
 answer), the spine (hub to next hub, broadest), threads (a unit's answer
 to its next answer, thin) and cross-links (teal, dotted, with their
 reason). The way you came (`walked`) is drawn again in blue along the
-same curves: to another unit in and out through the hub, to another
-question along the unit's thread.
-
-The camera rests on the station, leaning a third of the way toward its
-hub (`CAMERA.towardHub`), so the question it answers stays in view. After the
-owner (2026-11): the dashed lines imply planning, coordination,
-protocol, and should form the graph you travel along.
+same curves: to another unit in and out through the hub, to the next
+question along the unit's thread. Each piece is drawn once however
+often it was walked, so the dashes stay dashes. A jump (a hub, a stop on
+the route, a dot in the matrix) is drawn as the flight it was, thin and
+dotted, straight across: nobody walked the stations in between.
+After the owner (2026-11): the dashed lines imply planning,
+coordination, protocol, and should form the graph you travel along.
 
 ### Seams: what is inside a card
 
@@ -158,11 +174,18 @@ open or fused). This is plain CSS, enough for a row on a spine; the
 hollow corners where a tooth meets the spine stay square, which the
 real engine would round.
 
-Depth by staying (`DEPTHS` in `world.js`): the ways on at once; the
-stations two steps away brighten after 1.2 s; after 3 s the sources the
-question rests on slide out from under the station's lower edge and a
-film moment (Leiden only) from under its lower right corner (under =
-rests on); after 5.2 s a spur runs into the gap at the upper right and
+The station you are on has a fixed size on the map and shows its whole
+answer, so it **fits its own text**: `Station` measures the card with
+the seams open and steps the type down (`--fit`) until nothing runs out
+of it. No answer is cut off silently, whatever is written in
+`places.js`.
+
+Depth by staying (`DEPTHS` in `world.js`), counted from the moment the
+camera has come down: the ways on at once; the stations two steps away
+brighten after 1.2 s; after 3 s the sources the question rests on slide
+out from under the station's lower edge and a film moment (Leiden only)
+from under its lower right corner (under = rests on); after 5.2 s a spur
+runs out sideways (on the side away from the hub when that is free) and
 stops there, at what nobody has said. Every move resets it. Space
 brings the next depth now; the four pills set it by hand (for
 presenting) and stop the clock until the next move.
@@ -189,6 +212,14 @@ follows the reader with `replaceState`, so Back leaves the interface.
   from `shared/fonts.css`.
 
 ## Not yet verified
+
+- **"Further on" shows nothing at rest.** Two steps away is outside the
+  window at the resting zoom, so the second depth lights its pill and
+  changes nothing you can see. It waits on the owner's answer to the
+  larger question: whether the map should show more of the network at
+  rest (smaller nodes that open when you land, or tighter clusters).
+- **The cross-links are drawn, not walked.** No key or tick follows
+  one; a hub or a stop on the route gets you there as a jump.
 
 - **The call's and the camera's timings are guesses too:** the fold
   (.85 s), the tracks laying themselves out (.9 s), the hop
