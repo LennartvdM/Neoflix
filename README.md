@@ -10,7 +10,7 @@ developed at the Department of Neonatology, Leiden University Medical Center.
 
 ## Changing something on the site
 
-**Neoflix Studio** — https://www.neoflix.care/studio/ — is the editor for
+**Neoflix Studio** — https://neoflix.care/studio/ — is the editor for
 the site: the toolbox, the homepage (laptop and phone together), the Neoflix
 and Publications pages, and how each page looks in Google and when shared.
 It works like GitBook: edit, and your changes wait in a *change request*

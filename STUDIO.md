@@ -4,7 +4,7 @@
 toolbox and the site's own pages, with a GitBook-style interface and
 nothing in between you and the published site.
 
-- **Online:** https://www.neoflix.care/studio/ — sign in with Google (no
+- **Online:** https://neoflix.care/studio/ — sign in with Google (no
   GitHub account needed) or with GitHub.
 - **On a computer with this repository:** `cd website && npm run studio`
   (no sign-in; saves go straight into your local copy).
@@ -141,16 +141,19 @@ Nothing to install: three free accounts' settings pages and a redeploy.
      *Testing*, only addresses listed as test users can sign in.
    - *Clients* → *Create client* → **Web application**, with the
      authorized redirect URI
-     `https://www.neoflix.care/studio-api/google/callback`
-     (add `https://neoflix.care/studio-api/google/callback` too if the
-     Studio is ever opened on the bare domain).
+     `https://neoflix.care/studio-api/google/callback`.
+     It must be the address the site is actually served from: `www.`
+     redirects to the bare domain before the Studio's server sees the
+     request, so a `www.` redirect URI is never used. A deploy preview
+     needs its own entry
+     (`https://deploy-preview-<n>--<site>.netlify.app/studio-api/google/callback`).
 
    Keep the **Client ID** and **Client secret**.
 2. **Something to do the GitHub work** — preferably a GitHub App:
    github.com → Settings → Developer settings → GitHub Apps → *New GitHub
    App*:
    - name *Neoflix Studio* (any free name), homepage
-     `https://www.neoflix.care/studio/`; untick **Webhook → Active**;
+     `https://neoflix.care/studio/`; untick **Webhook → Active**;
    - repository permissions: **Contents**, **Pull requests**, **Issues**:
      read and write; **Commit statuses** and **Checks**: read-only (for the
      preview link); installable *only on this account*.
@@ -178,7 +181,7 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    Then *Deploys → Trigger deploy*. Optional: `STUDIO_COMMIT_EMAIL` (the
    address on her commits, default `noreply@neoflix.care`),
    `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent).
-4. **Check**: `https://www.neoflix.care/studio-api/google/config` says
+4. **Check**: `https://neoflix.care/studio-api/google/config` says
    `"enabled": true`, or lists what is still missing. Then sign in at
    `/studio/`.
 
@@ -240,8 +243,8 @@ free GitHub account).
 1. **Create a GitHub OAuth App** — github.com → Settings → Developer
    settings → OAuth Apps → *New OAuth App*:
    - Application name: `Neoflix Studio`
-   - Homepage URL: `https://www.neoflix.care/studio/`
-   - Authorization callback URL: `https://www.neoflix.care/studio/`
+   - Homepage URL: `https://neoflix.care/studio/`
+   - Authorization callback URL: `https://neoflix.care/studio/`
      (required by the form; device sign-in doesn't use it)
    - Tick **Enable Device Flow**.
 
