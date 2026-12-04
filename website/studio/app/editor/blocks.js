@@ -6,7 +6,7 @@
 import {
   Type, Heading1, Heading2, Heading3, List, ListOrdered, ListChecks, Quote, Minus, Code2, Info, CheckCircle2, AlertTriangle,
   OctagonAlert, PanelTop, ChevronsDownUp, ListOrdered as Steps, Columns2, Columns3, Table2, LayoutGrid, Image, Paperclip, Globe2,
-  FileText, MousePointerClick, Map, Code,
+  FileText, MousePointerClick, Map, Code, ThumbsUp,
 } from 'lucide-react';
 import { pickMedia } from '../components/pickers.jsx';
 import { assetRef } from '../lib/assets.js';
@@ -68,10 +68,21 @@ export const BLOCKS = [
     },
   },
   {
-    id: 'cards', group: 'Blocks', title: 'Cards', desc: 'A grid of linked cards', icon: LayoutGrid, keys: 'cards card grid gallery',
+    id: 'cards', group: 'Blocks', title: 'Cards', desc: 'A grid of cards, linked or coloured', icon: LayoutGrid, keys: 'cards card grid gallery',
     run: insert({
       type: 'cards',
       content: [1, 2, 3].map((n) => ({ type: 'card', content: [{ type: 'cardCell', content: [{ type: 'paragraph', content: [{ type: 'text', text: `Card ${n}`, marks: [{ type: 'bold' }] }] }, p()] }] })),
+    }),
+  },
+
+  {
+    id: 'dos-donts', group: 'Blocks', title: 'Do / Don’t', desc: 'A green ✓ card beside a red ✗ card', icon: ThumbsUp, keys: 'do dont dos donts pros cons good bad right wrong yes no green red colour color',
+    run: insert({
+      type: 'cards',
+      content: [
+        { type: 'card', attrs: { color: 'green', mark: 'check' }, content: [{ type: 'cardCell', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Do', marks: [{ type: 'bold' }] }] }, p()] }] },
+        { type: 'card', attrs: { color: 'red', mark: 'cross' }, content: [{ type: 'cardCell', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Don’t', marks: [{ type: 'bold' }] }] }, p()] }] },
+      ],
     }),
   },
 

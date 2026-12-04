@@ -47,7 +47,8 @@ working in; they're short, and GitHub renders them when browsing too.
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only
-  imports. Same constraint for `pages/publications/records.js`.
+  imports. Same constraint for `pages/publications/records.js` and
+  `shared/cardTones.js` (the toolbox compiler reads it).
 
 ## Hard rules
 
@@ -55,6 +56,9 @@ working in; they're short, and GitHub renders them when browsing too.
    `LennartvdM/NFLX-nieuwe-structuur` overwrites it from GitBook. Edits made
    here can be silently reverted by the next mirror push. Edit docs in
    GitBook, or retire the chain first (decision documented in AUDIT.md §7.1).
+   Coloured cards (`<tr data-color="…" data-mark="…">`, STUDIO.md “Beyond
+   GitBook”) are syntax GitBook doesn't have: a mirror push writes the
+   page back without them.
 2. **`generated/` and `public/docs-assets/` are build output.** Never
    hand-edit; never commit files into them. Hand-placed images belong in
    `public/previews/` or another tracked directory.

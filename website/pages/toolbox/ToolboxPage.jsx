@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, us
 import { useLocation, useParams } from 'react-router-dom';
 import { breadcrumbFor, getPage, hasPage, loadPages, navSections, neighbors, pageMeta, pagesReady, resolveSlug } from './docsIndex';
 import DocsNode from './DocsNode';
+import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
 import DocsSidebar from './DocsSidebar';
 import DocsTocRail from './DocsTocRail';
@@ -81,6 +82,26 @@ export default function DocsPage() {
     transitionNavigate(link.getAttribute('href'));
   }, [transitionNavigate]);
 
+  // A printed page can't be clicked open: unfold every expandable for the
+  // print and fold back the ones the reader had closed.
+  useEffect(() => {
+    let opened = [];
+    const before = () => {
+      opened = [...(scrollRef.current?.querySelectorAll('details:not([open])') || [])];
+      opened.forEach((d) => { d.open = true; });
+    };
+    const after = () => {
+      opened.forEach((d) => { d.open = false; });
+      opened = [];
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+
   const { prev, next } = useMemo(() => neighbors(slug), [slug]);
   const trail = useMemo(() => breadcrumbFor(slug), [slug]);
   const sectionCrumb = trail[0]?.title || null;
@@ -127,9 +148,12 @@ export default function DocsPage() {
               <p className="docs-description">{description}</p>
             )}
 
-            <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
-              {page ? <DocsNode node={page.ast} /> : null}
-            </div>
+            <ChecklistProvider pageKey={slug} ast={page?.ast}>
+              <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
+                {page ? <DocsNode node={page.ast} /> : null}
+              </div>
+              <ChecklistBar />
+            </ChecklistProvider>
 
             <footer className="docs-footer">
               <div className="docs-prev-next">

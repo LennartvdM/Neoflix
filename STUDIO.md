@@ -72,7 +72,7 @@ to drag it, duplicate it or turn it into something else.
 | Slash menu, markdown shortcuts | ✓ `/`, `#`, `-`, `1.`, `>`, ```` ``` ````, `---` |
 | Hints (info, success, warning, danger) | ✓ |
 | Tabs, Expandable, Stepper | ✓ |
-| Columns, Cards (with covers and links) | ✓ |
+| Columns, Cards (with covers and links) | ✓ Plus colours and Do / Don’t — see *Beyond GitBook* |
 | Tables | ✓ Add/remove rows and columns, header row |
 | Code blocks with language and title | ✓ With syntax highlighting |
 | Images with captions, files, embeds | ✓ Upload or pick from the media library |
@@ -84,6 +84,33 @@ to drag it, duplicate it or turn it into something else.
 | Page history, restore | ✓ Every save, with a readable diff |
 | Search (<kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>K</kbd>) | ✓ Full-text, headings, and every action |
 | Dark mode | ✓ |
+
+### Beyond GitBook
+
+Three things the Studio and the toolbox do that GitBook does not:
+
+- **Coloured cards.** The dot in a card's corner gives it a meaning —
+  **Do** (green ✓), **Don’t** (red ✗), **Careful** (orange ⚠), **Note**
+  (blue ⓘ) — or just one of six colours (green, red, orange, yellow, blue,
+  purple). `/do` in the block menu inserts a Do card beside a Don’t card.
+  A meaning always carries its mark as well as its colour, so it also
+  reaches readers who can't tell red from green and survives a
+  black-and-white print. Text coloured green, red or blue with the inline
+  colour tool shows in the same palette.
+- **Checklists readers can tick.** A task list is a real checklist on the
+  site: readers tick it off as they go, the page counts how far they are,
+  and their ticks are still there next time on the same device (they are
+  kept in that browser and never sent anywhere — no account, no tracking).
+  *Start over* clears a page's ticks.
+- **Print as a handout.** *Print* under a checklist — or the browser's own
+  print on any toolbox page — gives a clean page: no navigation, no
+  backdrop, expandable sections opened, the checklist as it stands.
+
+Coloured cards are written into the page in a way GitBook does not know
+(`<tr data-color="green" data-mark="check">` on a card's row). GitBook
+ignores it, and **a sync from GitBook would write the page back without
+it** — one more reason to retire the mirror (below) once the Studio is
+where the toolbox is edited.
 
 ### The site's own pages
 
@@ -365,6 +392,8 @@ don't trust (`--host`).
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
+| `website/shared/cardTones.js` | The card palette and marks, and the four meanings that pair them — one list for the compiler, the Studio's reader/writer and the colour picker (Node-safe) |
+| `website/pages/toolbox/blocks/Checklist.jsx`, `checklistKeys.js` | Tickable task lists on the public toolbox: the provider, the checkbox, the progress bar; what a tick is remembered by |
 
 Traps:
 
@@ -432,6 +461,39 @@ Traps:
   `neoflix-studio-return` (the page to come back to) and
   `neoflix-studio-reauth` (so the return is greeted as a return);
   `neoflix-studio-stage` is only which backdrop loop this tab drew.
+- **A card's colour is a closed list.** `shared/cardTones.js` names the
+  colours and marks; the compiler and the Studio's reader both drop any
+  value not on it, `docs.css` (`--tone-*`) and `studio.css` (`--st-tone`)
+  paint them. A new colour is one entry there plus one line in each sheet,
+  and its ink must keep 4.5:1 on its tint. Don't offer a meaning without a
+  mark: colour alone is not allowed to carry it.
+- **Cards are read by their header.** The compiler takes the link from the
+  column marked `data-card-target` and the picture from `data-card-cover`,
+  and shows every other column. Tables without those marks (older GitBook
+  exports) fall back to “a last cell holding only a link is the target”.
+  The earlier rule — the last cell is always the link — emptied every card
+  whose words sat in the last column. `toolbox-cards.test.mjs` compiles
+  every card in the toolbox and fails on an empty one.
+- **Reader ticks live in `neoflix-toolbox-ticks`** (localStorage on the
+  public site): `{ pageSlug: [taskKey…] }`, written only when it differs
+  from what the page ticks by default, and never sent anywhere — which is
+  why it needs no consent and CLAUDE.md rule 8 stands. A task's key is a
+  hash of its own words (`checklistKeys.js`), not its position.
+- **Toolbox lists get their bullets from a class** (`docs-list`, set in
+  `DocsNode.jsx`), not from `.docs-body ul`: Tailwind's reset strips list
+  markers, and a bare-element rule to put them back would also reach the
+  lists inside the Framer world map (CLAUDE.md rule 10).
+- **The toolbox prints from `@media print` in `docs.css`**, which takes the
+  fixed stage apart (`:has(.docs-scroll)` keeps it off the other pages).
+  A new fixed or clipping ancestor of the article has to be released there
+  too, or the print is one screenful again.
+- **Props to `<DragHandle>` must keep their identity between renders.**
+  The library re-registers its plugin when `computePositionConfig` is a
+  new object, and re-registering any plugin rebuilds every plugin view —
+  which closed the “/” menu the moment it opened. Same family: anything
+  called while a transaction is applied (the placeholder text) sees
+  `editor.state` from *before* it, so positions from the new document
+  must not be resolved in it.
 - The save card names files with `lib/describePath.js`, which lists the
   site files the editors write; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

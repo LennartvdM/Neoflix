@@ -14,6 +14,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { Eye, X } from 'lucide-react';
 import { compilePage } from '../../../scripts/lib/compile-docs.mjs';
 import DocsNode from '../../../pages/toolbox/DocsNode.jsx';
+import { ChecklistProvider, ChecklistBar } from '../../../pages/toolbox/blocks/Checklist.jsx';
 import { TransitionProvider } from '../../../shared/motion/TransitionContext.jsx';
 import '../../../pages/toolbox/docs.css';
 import { useFiles, assetUrl } from '../state/workspace.js';
@@ -72,9 +73,13 @@ export default function Preview({ rel, text }) {
                 <>
                   <h1 className="docs-title">{compiled.title}</h1>
                   {compiled.frontmatter?.description && <p className="docs-description">{compiled.frontmatter.description}</p>}
-                  <div className="docs-body">
-                    <DocsNode node={compiled.ast} />
-                  </div>
+                  {/* The reader's checklists work here too, but nothing is remembered: this isn't her copy of the page. */}
+                  <ChecklistProvider pageKey="studio-preview" ast={compiled.ast} persist={false}>
+                    <div className="docs-body">
+                      <DocsNode node={compiled.ast} />
+                    </div>
+                    <ChecklistBar print={false} />
+                  </ChecklistProvider>
                 </>
               ) : (
                 <p style={{ color: '#cf3f3f' }}>This page doesn’t compile: {compiled.error}</p>

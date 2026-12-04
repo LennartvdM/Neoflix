@@ -16,6 +16,7 @@ import remarkGfm from 'remark-gfm';
 import { splitFrontmatter, parseFrontmatter } from './frontmatter.js';
 import { parseFragment, hastToInline, hastToBlocks, hastText, mergeText } from './html.js';
 import { canonString } from './canon.js';
+import { cardColor, cardMark } from '../../../shared/cardTones.js';
 
 const LIQUID_TAG = /\{%\s*(end)?([a-zA-Z][\w-]*)((?:\s+(?:[\w-]+\s*=\s*)?(?:"[^"]*"|'[^']*'|[^\s%"']+))*)\s*%\}/g;
 const LIQUID_AT = /^\{%\s*(end)?([a-zA-Z][\w-]*)((?:\s+(?:[\w-]+\s*=\s*)?(?:"[^"]*"|'[^']*'|[^\s%"']+))*)\s*%\}/;
@@ -419,7 +420,7 @@ function tableNode(html) {
   const cards = [];
   for (const tr of rows) {
     const tds = (tr.children || []).filter((c) => c.type === 'element' && c.tagName === 'td');
-    const attrs = { target: null, targetLabel: null, cover: null, coverLabel: null };
+    const attrs = { target: null, targetLabel: null, cover: null, coverLabel: null, color: cardColor(tr.properties?.dataColor), mark: cardMark(tr.properties?.dataMark) };
     const cells = [];
     for (let i = 0; i < columns.length; i++) {
       const td = tds[i];

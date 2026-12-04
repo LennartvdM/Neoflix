@@ -197,6 +197,11 @@
   }
 
   .docs-sidebar { display: none; }
+  /* The sidebar's active-row tab is portal'd out of the sidebar into the
+     route slide (CLAUDE.md rule 11), so hiding the sidebar doesn't hide
+     it: on phones it sat on top of the section pills, showing the page
+     title over them. */
+  [data-route-slide] > .docs-nav-row { display: none; }
 
   .docs-mobile-sections {
     position: sticky;
@@ -696,6 +701,15 @@
 .docs-body li { margin-bottom: 6px; }
 .docs-body li > p { margin: 0 0 6px; }
 .docs-body li > ul, .docs-body li > ol { margin-top: 6px; }
+/* Bullets and numbers. Tailwind's reset strips them from every list, and
+   for a long time the toolbox showed its lists as indented lines: a
+   numbered procedure had no numbers. By class, not by element — see the
+   note in DocsNode.jsx; card bodies are compiled HTML, hence the second
+   selector. */
+.docs-body ul.docs-list, .docs-card-body ul { list-style: disc; }
+.docs-body ol.docs-list, .docs-card-body ol { list-style: decimal; }
+.docs-body ul.docs-list ul.docs-list, .docs-card-body ul ul { list-style: circle; }
+.docs-body .docs-list > li::marker, .docs-card-body li::marker { color: var(--docs-teal-dark); }
 
 .docs-body blockquote {
   border-left: 3px solid var(--docs-teal);
@@ -750,6 +764,72 @@
 }
 .docs-body th { background: var(--docs-sand); font-weight: 600; color: var(--docs-navy); }
 .docs-body mark { background: transparent; color: inherit; }
+
+/* Checklists the reader can tick (blocks/Checklist.jsx). */
+.docs-body ul.docs-tasks, .docs-body ol.docs-tasks { list-style: none; padding-left: 0; }
+.docs-task { display: flex; align-items: flex-start; gap: 11px; padding: 6px 8px; margin: 0 -8px 2px; border-radius: 8px; transition: background-color 0.15s; }
+.docs-task:hover { background: rgba(var(--docs-teal-rgb), 0.07); }
+.docs-task-box {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  border: 1.5px solid var(--docs-border-strong, #b9c2cf);
+  border-radius: 6px;
+  background: #fff center / 14px 14px no-repeat;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.docs-task-box:hover { border-color: var(--docs-teal-dark); }
+.docs-task-box:active { transform: scale(0.92); }
+.docs-task-box:focus-visible { outline: 2px solid var(--docs-teal-dark); outline-offset: 2px; }
+.docs-task-box:checked {
+  border-color: var(--docs-teal-dark);
+  background-color: var(--docs-teal-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.docs-task-box:disabled { cursor: default; opacity: 0.7; }
+.docs-task-text { flex: 1; min-width: 0; cursor: pointer; }
+.docs-task-text > p:last-child { margin-bottom: 0; }
+.docs-task[data-done] > .docs-task-text { color: var(--docs-text-muted); }
+.docs-task[data-done] > .docs-task-text strong { color: inherit; }
+.docs-checklist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 28px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+  background: var(--docs-surface);
+  font-size: 13.5px;
+  color: var(--docs-text-light);
+}
+.docs-checklist-meter { flex: none; width: 72px; height: 6px; border-radius: 3px; background: rgba(var(--docs-navy-rgb), 0.1); overflow: hidden; }
+.docs-checklist-meter > span { display: block; height: 100%; border-radius: 3px; background: var(--docs-teal-dark); transition: width 0.3s ease; }
+.docs-checklist-count { font-weight: 600; color: var(--docs-navy); font-variant-numeric: tabular-nums; }
+.docs-checklist-note { flex: 1; min-width: 0; color: var(--docs-text-muted); font-size: 12.5px; }
+.docs-checklist-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--docs-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--docs-navy);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.docs-checklist-bar button:hover { border-color: var(--docs-teal-dark); color: var(--docs-teal-dark); }
+.docs-checklist-bar button:focus-visible { outline: 2px solid var(--docs-teal-dark); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .docs-task, .docs-task-box, .docs-checklist-meter > span { transition: none; }
+}
 
 /* Figure */
 .docs-figure { margin: 28px 0; text-align: center; }
@@ -810,6 +890,81 @@
 /* GitBook writes card titles as <mark style="color:blue">; the inline style
    would otherwise win and paint them browser-default #0000FF. */
 .docs-card-body mark { background: transparent !important; color: var(--docs-accent) !important; }
+
+/* A card without a target is a panel of content, not a link: it doesn't
+   lift on hover, and the links inside it look like links. */
+.docs-card-panel:hover { border-color: var(--docs-border); box-shadow: none; transform: none; }
+.docs-card-panel .docs-card-body a { color: var(--docs-accent); text-decoration: underline; text-underline-offset: 2px; }
+.docs-card-body > :last-child { margin-bottom: 0; }
+.docs-card-body ul, .docs-card-body ol { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--docs-text-light); line-height: 1.5; }
+.docs-card-body li + li { margin-top: 4px; }
+.docs-card-body h3, .docs-card-body h4 { margin: 0 0 6px; font-size: 15px; color: var(--docs-navy); }
+
+/* Card colours — the Studio's addition to GitBook's cards. Six swatches,
+   each a tint, an edge and an ink dark enough for text on the tint (all
+   ≥ 4.5:1). A coloured card can carry a mark (✓ ✗ ! i) so its meaning
+   doesn't rest on the colour. Names: shared/cardTones.js. */
+:root {
+  --tone-green-bg: #edf7f0;  --tone-green-edge: #9fd0b1;  --tone-green-ink: #1f6e45;
+  --tone-red-bg: #fcefee;    --tone-red-edge: #ecaaa5;    --tone-red-ink: #ab362f;
+  --tone-orange-bg: #fdf3e7; --tone-orange-edge: #f0c08a; --tone-orange-ink: #9a5210;
+  --tone-yellow-bg: #fdf8e3; --tone-yellow-edge: #e6cf7c; --tone-yellow-ink: #776000;
+  --tone-blue-bg: #ecf3fc;   --tone-blue-edge: #a9c7ee;   --tone-blue-ink: #20559a;
+  --tone-purple-bg: #f3effb; --tone-purple-edge: #c6b6ea; --tone-purple-ink: #5a3b9e;
+}
+.docs-card[data-color='green']  { --tone-bg: var(--tone-green-bg);  --tone-edge: var(--tone-green-edge);  --tone-ink: var(--tone-green-ink); }
+.docs-card[data-color='red']    { --tone-bg: var(--tone-red-bg);    --tone-edge: var(--tone-red-edge);    --tone-ink: var(--tone-red-ink); }
+.docs-card[data-color='orange'] { --tone-bg: var(--tone-orange-bg); --tone-edge: var(--tone-orange-edge); --tone-ink: var(--tone-orange-ink); }
+.docs-card[data-color='yellow'] { --tone-bg: var(--tone-yellow-bg); --tone-edge: var(--tone-yellow-edge); --tone-ink: var(--tone-yellow-ink); }
+.docs-card[data-color='blue']   { --tone-bg: var(--tone-blue-bg);   --tone-edge: var(--tone-blue-edge);   --tone-ink: var(--tone-blue-ink); }
+.docs-card[data-color='purple'] { --tone-bg: var(--tone-purple-bg); --tone-edge: var(--tone-purple-edge); --tone-ink: var(--tone-purple-ink); }
+.docs-card[data-color] {
+  background: var(--tone-bg);
+  border-color: var(--tone-edge);
+  box-shadow: inset 0 3px 0 var(--tone-ink);
+}
+.docs-card[data-color]:hover { border-color: var(--tone-ink); box-shadow: inset 0 3px 0 var(--tone-ink), 0 4px 16px rgba(var(--docs-navy-rgb), 0.08); }
+.docs-card-panel[data-color]:hover { border-color: var(--tone-edge); box-shadow: inset 0 3px 0 var(--tone-ink); }
+.docs-card[data-color] .docs-card-body p:first-child,
+.docs-card[data-color] .docs-card-body h3,
+.docs-card[data-color] .docs-card-body h4,
+.docs-card[data-color] .docs-card-body mark { color: var(--tone-ink) !important; }
+.docs-card[data-color] .docs-card-body li::marker { color: var(--tone-ink); }
+/* Read aloud, not shown. The toolbox's own class: the Studio previews these
+   components without Tailwind, where `sr-only` is just visible text. */
+.docs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.docs-card-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--tone-ink, var(--docs-navy));
+  color: #fff;
+}
+
+/* Text GitBook coloured by name (<mark style="color:red">) would show as
+   the browser's raw red, green and blue. Same names, the palette's inks.
+   (Only styled marks: a bare-element rule here could reach into the world
+   map — CLAUDE.md rule 10.) */
+.docs-body mark[style*='color:green'] { color: var(--tone-green-ink) !important; }
+.docs-body mark[style*='color:red'] { color: var(--tone-red-ink) !important; }
+.docs-body mark[style*='color:orange'] { color: var(--tone-orange-ink) !important; }
+.docs-body mark[style*='color:yellow'] { color: var(--tone-yellow-ink) !important; }
+.docs-body mark[style*='color:blue'] { color: var(--tone-blue-ink) !important; }
+.docs-body mark[style*='color:purple'] { color: var(--tone-purple-ink) !important; }
+.docs-body .docs-card:not([data-color]) .docs-card-body mark[style*='color:blue'] { color: var(--docs-accent) !important; }
 
 /* Hints */
 .docs-hint {
@@ -1070,4 +1225,103 @@
   color: var(--docs-cream);
   border-radius: 8px;
   text-decoration: none;
+}
+
+/* ----------------------------------------------------------------------
+   Print: a toolbox page as a handout.
+
+   On screen the site is a fixed, clipped stage with the page scrolling
+   inside it, so an unstyled print gives one screenful and nothing more.
+   Here the stage is taken apart: every ancestor of the article goes back
+   into normal flow, the chrome goes away, and what is left is the title,
+   the body and its checklist as they stand (ticks included).
+
+   Everything outside the toolbox is scoped with :has(.docs-scroll): this
+   sheet stays loaded after a visitor leaves /toolbox, and the other pages
+   must print as they always did.
+   ---------------------------------------------------------------------- */
+@media print {
+  @page { margin: 16mm 15mm 18mm; }
+
+  html:has(.docs-scroll),
+  html:has(.docs-scroll) body,
+  html:has(.docs-scroll) #root,
+  html:has(.docs-scroll) #root > div {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  html:has(.docs-scroll) [data-app-navbar],
+  html:has(.docs-scroll) .mobile-dock,
+  html:has(.docs-scroll) .skip-link,
+  #main-content:has(.docs-scroll) > .pointer-events-none,
+  [data-route-slide] > .docs-nav-row {
+    display: none !important;
+  }
+  /* The slide's wrappers are positioned inline (RouteSlider), hence !important. */
+  #main-content:has(.docs-scroll) > div,
+  [data-route-slide]:has(.docs-scroll),
+  .docs-scroll {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .docs-sidebar,
+  .docs-mobile-sections,
+  .docs-rail,
+  .docs-footer,
+  .docs-checklist-bar {
+    display: none !important;
+  }
+  .docs-shell,
+  .docs-main,
+  .docs-article {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .docs-article { font-size: 11pt; }
+  .docs-title { font-size: 24pt; margin-top: 0; }
+  /* Where it came from, for the copy that ends up on a ward wall. */
+  .docs-article::after {
+    content: 'From the Neoflix toolbox · neoflix.care/toolbox';
+    display: block;
+    margin-top: 18pt;
+    padding-top: 8pt;
+    border-top: 0.5pt solid #b9c2cf;
+    font-size: 8.5pt;
+    color: #5a6674;
+  }
+
+  .docs-body h1, .docs-body h2, .docs-body h3, .docs-body h4 { break-after: avoid; }
+  .docs-card, .docs-task, .docs-hint, .docs-figure, .docs-body tr, .docs-body pre { break-inside: avoid; }
+  .docs-body a { text-decoration: underline; }
+
+  /* Tints cost ink and vanish on most printers anyway: a card keeps its
+     coloured edge and its mark, which is what carries the meaning. */
+  .docs-card { box-shadow: none !important; background: #fff !important; }
+  .docs-card[data-color] { border-top: 3pt solid var(--tone-ink); }
+  .docs-card-mark,
+  .docs-task-box {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .docs-task { padding-top: 3px; padding-bottom: 3px; }
+  .docs-task:hover { background: none; }
+  .docs-task[data-done] > .docs-task-text { color: inherit; }
+  .docs-task-box { border-color: #444; }
+  .docs-task-box:checked { border-color: #222; background-color: #222; }
 }

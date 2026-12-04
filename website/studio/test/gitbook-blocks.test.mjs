@@ -73,6 +73,8 @@ const everything = {
         { type: 'cardCell', content: [p(t('Who is this for?', [{ type: 'gbColor', attrs: { color: 'blue' } }, { type: 'bold' }])), p(t('Find out.'))] },
       ] },
       { type: 'card', content: [{ type: 'cardCell', content: [p(t('No link'))] }] },
+      { type: 'card', attrs: { color: 'green', mark: 'check' }, content: [{ type: 'cardCell', content: [p(t('Do', [{ type: 'bold' }])), p(t('Ask before you record.'))] }] },
+      { type: 'card', attrs: { color: 'purple' }, content: [{ type: 'cardCell', content: [p(t('Just a colour'))] }] },
     ] },
     { type: 'htmlBlock', attrs: { html: '<div align="center">raw</div>' } },
     { type: 'liquidBlock', attrs: { source: '{% include "snippet.md" %}' } },

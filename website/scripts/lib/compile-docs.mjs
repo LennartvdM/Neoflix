@@ -8,6 +8,7 @@
  *
  * Keep it that way: anything that touches disk belongs in build-docs.mjs.
  */
+import { CARD_COLORS, CARD_MARKS } from "../../shared/cardTones.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -198,36 +199,68 @@ export function preprocessLiquid(src) {
     },
   );
 
-  // <table data-view="cards">... — GitBook cards. We extract each row's
-  // content-ref anchor href + the visible cell text into a typed cards node.
+  // <table data-view="cards">... — GitBook cards, one row per card. The
+  // header says which column is which: GitBook marks the link column
+  // (data-card-target) and the cover column (data-card-cover); the rest is
+  // what the card shows. A row may carry a colour and a mark
+  // (<tr data-color="green" data-mark="check">) — the Studio's own addition,
+  // see shared/cardTones.js.
   out = out.replace(
     /<table\s+data-view="cards"[^>]*>([\s\S]*?)<\/table>/g,
     (_, body) => {
+      const kinds = [];
+      const head = body.match(/<thead>([\s\S]*?)<\/thead>/);
+      if (head) {
+        const thRe = /<th([^>]*)>/g;
+        let th;
+        while ((th = thRe.exec(head[1]))) {
+          kinds.push(/data-card-target/.test(th[1]) ? "target" : /data-card-cover/.test(th[1]) ? "cover" : /data-hidden/.test(th[1]) ? "hidden" : "text");
+        }
+      }
+      const marked = kinds.includes("target") || kinds.includes("cover");
+      const hrefIn = (cell) => (cell.match(/<a[^>]*href="([^"]+)"/) || [])[1] || "";
       const cards = [];
-      const rowRe = /<tr>([\s\S]*?)<\/tr>/g;
+      const rowRe = /<tr([^>]*)>([\s\S]*?)<\/tr>/g;
       let rowMatch;
       while ((rowMatch = rowRe.exec(body))) {
-        const row = rowMatch[1];
+        const row = rowMatch[2];
         if (/<th/.test(row)) continue; // skip header row
+        const rowAttrs = parseAttrs(rowMatch[1]);
         const cells = [];
         const cellRe = /<td[^>]*>([\s\S]*?)<\/td>/g;
         let cellMatch;
         while ((cellMatch = cellRe.exec(row))) cells.push(cellMatch[1]);
-        // Last cell holds the content-ref <a href="...">label</a>; other
-        // cells hold the visible title + description markup (sometimes img).
-        const refCell = cells[cells.length - 1] || "";
-        const hrefMatch = refCell.match(/<a[^>]*href="([^"]+)"/);
-        const href = hrefMatch ? hrefMatch[1] : "";
-        // Body cells: extract an optional leading image + plain text blocks
-        const bodyHtml = cells.slice(0, -1).join("\n");
+        let href = "";
+        let cover = "";
+        let shown = [];
+        if (marked) {
+          cells.forEach((cell, i) => {
+            const kind = kinds[i] || "text";
+            if (kind === "target") href = hrefIn(cell);
+            else if (kind === "cover") cover = hrefIn(cell);
+            else if (kind === "text") shown.push(cell);
+          });
+        } else {
+          // An unmarked table (older exports): a last cell that is nothing
+          // but a link is the card's target; otherwise every cell is shown.
+          const last = cells[cells.length - 1] || "";
+          const lone = /^\s*<a\b[^>]*>[^<]*<\/a>\s*$/.test(last);
+          if (lone) href = hrefIn(last);
+          shown = lone || !last.trim() ? cells.slice(0, -1) : cells;
+        }
+        // An optional leading image + the text blocks
+        const bodyHtml = shown.filter((c) => c.trim()).join("\n");
         const imgMatch = bodyHtml.match(/<img\s+([^>]*?)\/?>/);
         const imgAttrs = imgMatch ? parseAttrs(imgMatch[1]) : {};
-        cards.push({
+        const card = {
           href,
-          src: imgAttrs.src || null,
+          src: cover || imgAttrs.src || null,
           alt: imgAttrs.alt || "",
           body: bodyHtml.replace(/<img\s+[^>]*>/, "").trim(),
-        });
+        };
+        if (CARD_COLORS.includes(rowAttrs.color)) card.color = rowAttrs.color;
+        if (CARD_MARKS.includes(rowAttrs.mark)) card.mark = rowAttrs.mark;
+        cards.push(card);
       }
       const payload = JSON.stringify(cards).replace(/"/g, "&quot;");
       return `\n<div data-gb="cards" data-cards="${payload}"></div>\n`;
@@ -581,7 +614,11 @@ export function convertHtml(node, ctx) {
         href: resolveCardHref(c.href || "", ctx),
         src: c.src ? (normalizeAssetUrl(c.src, ctx.assetMap, ctx) || c.src) : null,
         alt: c.alt || "",
-        body: c.body || "",
+        // Links inside a card are written like any other link in the page
+        // (relative, to a .md file): point them at the page they mean.
+        body: (c.body || "").replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g, (m, pre, href, post) => `${pre}${resolveCardHref(href, ctx)}${post}`),
+        ...(c.color ? { color: c.color } : {}),
+        ...(c.mark ? { mark: c.mark } : {}),
       }));
       return { type: "cards", cards: rewritten };
     }

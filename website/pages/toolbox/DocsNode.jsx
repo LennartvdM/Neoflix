@@ -12,6 +12,7 @@ import Stepper from './blocks/Stepper';
 import Columns from './blocks/Columns';
 import ContentRef from './blocks/ContentRef';
 import Button from './blocks/Button';
+import { TaskItem } from './blocks/Checklist';
 
 // Recursive AST renderer. Node shape matches build-docs.mjs output.
 export default function DocsNode({ node }) {
@@ -58,13 +59,20 @@ export default function DocsNode({ node }) {
     case 'image':
       return <img src={node.src} alt={node.alt || ''} title={node.title || undefined} loading="lazy" />;
 
-    case 'list':
+    case 'list': {
+      // A task list: its items are checkboxes the reader can tick.
+      // Any other list is a `docs-list`: the class is what gives it its
+      // bullets or numbers back (docs.css) — a bare `ul` rule would also
+      // reach the lists inside the Framer world map (CLAUDE.md rule 10).
+      const kind = (node.children || []).some((c) => c.checked != null) ? 'docs-tasks' : 'docs-list';
       return node.ordered ? (
-        <ol start={node.start || undefined}>{kids()}</ol>
+        <ol start={node.start || undefined} className={kind}>{kids()}</ol>
       ) : (
-        <ul>{kids()}</ul>
+        <ul className={kind}>{kids()}</ul>
       );
+    }
     case 'listItem':
+      if (node.checked != null) return <TaskItem node={node}>{kids()}</TaskItem>;
       return <li>{kids()}</li>;
 
     case 'blockquote':
