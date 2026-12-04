@@ -182,6 +182,19 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    `"enabled": true`, or lists what is still missing. Then sign in at
    `/studio/`.
 
+**When sign-in fails.** If Google or its answer lets the sign-in down, the
+door says so with Google's own error code in brackets, and the
+`studio-gate` function log on Netlify has one line naming the step, e.g.
+`[studio-gate] Google sign-in failed at the token exchange: invalid_client
+(HTTP 401, Unauthorized)`. The usual ones: `invalid_client` — the client
+secret on Netlify isn't the Google client's (copy it again, redeploy);
+`redirect_uri_mismatch` — the address being used isn't among the client's
+redirect URIs (each deploy preview has its own); `invalid_grant` — the
+attempt was already used or took too long (try again); `access_denied`
+style codes from Google's page — the account isn't a test user while the
+app is in *Testing*. The log never contains the one-time code, a token,
+the secret or anyone's address.
+
 **Who can sign in** is exactly `STUDIO_EDITORS`. Add or remove an address
 and **redeploy** (a function only sees new values after a deploy); someone
 removed is then refused on their next click. Changing

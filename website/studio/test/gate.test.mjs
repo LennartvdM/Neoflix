@@ -34,11 +34,11 @@ const claimsFor = (over = {}) => ({ iss: 'https://accounts.google.com', aud: ENV
 const rsa = () => generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs1', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
 
 /** A fetch playing Google's token endpoint; anything else goes to `next`. */
-function googleFetch({ claims = claimsFor(), status = 200, seen = [] } = {}, next = null) {
+function googleFetch({ claims = claimsFor(), status = 200, seen = [], says = { error: 'invalid_grant' } } = {}, next = null) {
   return async (url, init) => {
     if (String(url) === 'https://oauth2.googleapis.com/token') {
       seen.push(Object.fromEntries(new URLSearchParams(init.body)));
-      return new Response(JSON.stringify(status === 200 ? { id_token: idToken(claims), access_token: 'ya29' } : { error: 'invalid_grant' }), { status });
+      return new Response(JSON.stringify(status === 200 ? { id_token: idToken(claims), access_token: 'ya29' } : says), { status });
     }
     if (next) return next(url, init);
     throw new Error(`unexpected fetch ${url}`);
@@ -58,7 +58,7 @@ async function returnFromGoogle(gate, { code = 'code-1', tamper } = {}) {
   if (tamper) state = tamper(state);
   const cb = await get(gate, `/studio-api/google/callback?code=${code}&state=${encodeURIComponent(state)}`);
   assert.equal(cb.status, 302);
-  assert.ok(cb.headers.get('location').startsWith('/studio/#studio-signin='));
+  assert.match(cb.headers.get('location'), /^\/studio\/\?signin=(ok|error)#studio-signin=/);
   return hashOf(cb);
 }
 
@@ -79,8 +79,9 @@ function setup({ env = ENV, claims, upstream } = {}) {
     calls.push({ url: String(url), method: init.method, headers: init.headers, body: init.body });
     return upstream ? upstream(url, init) : new Response('{}', { status: 200, headers: { 'content-type': 'application/json', etag: 'W/"e1"', 'x-ratelimit-remaining': '4999', 'set-cookie': 'nope=1' } });
   };
-  const gate = createGate({ env, now: () => clock, fetch: googleFetch({ claims, seen }, fallback) });
-  return { gate, seen, calls, tick: (ms) => (clock += ms), now: () => clock };
+  const logged = [];
+  const gate = createGate({ env, now: () => clock, fetch: googleFetch({ claims, seen }, fallback), log: (line) => logged.push(line) });
+  return { gate, seen, calls, logged, tick: (ms) => (clock += ms), now: () => clock };
 }
 
 // =============================================================================
@@ -314,8 +315,52 @@ test('everyone else is turned away, with a reason the Studio can word', async ()
   // Google said no, or the token exchange failed
   const { gate } = setup();
   assert.equal(hashOf(await get(gate, `/studio-api/google/callback?error=access_denied&state=${encodeURIComponent(await stateOf(gate))}`)).reason, 'cancelled');
-  const failing = createGate({ env: ENV, now: () => T0, fetch: googleFetch({ status: 400 }) });
+  const failing = createGate({ env: ENV, now: () => T0, fetch: googleFetch({ status: 400 }), log: () => {} });
   assert.equal(hashOf(await get(failing, `/studio-api/google/callback?code=c&state=${encodeURIComponent(await stateOf(failing))}`)).reason, 'google');
+});
+
+test('when Google lets the sign-in down, the log and the door say at which step and why', async () => {
+  const SECRET_CODE = '4/0AbCdEf-the-one-time-code';
+  const attempt = async (google, query = `code=${encodeURIComponent(SECRET_CODE)}`) => {
+    const logged = [];
+    const gate = createGate({ env: ENV, now: () => T0, fetch: typeof google === 'function' ? google : googleFetch(google), log: (l) => logged.push(l) });
+    const res = await get(gate, `/studio-api/google/callback?${query}&state=${encodeURIComponent(await stateOf(gate))}`);
+    return { back: hashOf(res), logged, location: res.headers.get('location') };
+  };
+  const cases = [
+    [{ status: 401, says: { error: 'invalid_client', error_description: 'Unauthorized' } }, 'invalid_client', /at the token exchange: invalid_client \(HTTP 401, Unauthorized\)/],
+    [{ status: 400, says: { error: 'redirect_uri_mismatch', error_description: 'Bad Request' } }, 'redirect_uri_mismatch', /redirect_uri_mismatch \(HTTP 400, Bad Request\)/],
+    [{ status: 400, says: { error: 'invalid_grant', error_description: 'Malformed auth code.' } }, 'invalid_grant', /invalid_grant \(HTTP 400, Malformed auth code.\)/],
+    [{ status: 500, says: { error: '<b>Call 555 0100</b>' } }, 'other', /at the token exchange: other \(HTTP 500\)/],
+    [{ status: 200, claims: claimsFor({ aud: 'someone-elses-client' }) }, 'wrong_audience', /checking Google’s answer: wrong_audience/],
+    [{ status: 200, claims: claimsFor({ iss: 'https://evil.example' }) }, 'wrong_issuer', /wrong_issuer/],
+    [{ status: 200, claims: claimsFor({ exp: T0 / 1000 - 3600 }) }, 'stale_token', /stale_token/],
+    [async () => { throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, 'unreachable', /at the token exchange: unreachable \(ENOTFOUND\)/],
+    [async () => new Response('<html>502</html>', { status: 502 }), 'other', /other \(HTTP 502\)/],
+    [async () => new Response('{"access_token":"ya29"}', { status: 200 }), 'no_id_token', /no_id_token \(HTTP 200\)/],
+  ];
+  for (const [google, why, line] of cases) {
+    const { back, logged } = await attempt(google);
+    assert.deepEqual({ ...back }, { 'studio-signin': 'error', reason: 'google', why, c: CHALLENGE }, why);
+    assert.equal(logged.length, 1, why);
+    assert.match(logged[0], /^\[studio-gate\] Google sign-in failed at /);
+    assert.match(logged[0], line);
+    // never the one-time code, the secret, a token or an address
+    for (const secret of [SECRET_CODE, ENV.STUDIO_GOOGLE_CLIENT_SECRET, ENV.STUDIO_SESSION_SECRET, 'ya29', HER]) assert.ok(!logged[0].includes(secret), `${why}: leaked ${secret}`);
+  }
+  // Google's own error page sent her back (anything but "she cancelled")
+  const said = await attempt({}, 'error=org_internal&error_description=' + encodeURIComponent('Only <internal> users; token=abcdefghijklmnopqrstuvwxyz0123456789'));
+  assert.equal(said.back.why, 'org_internal');
+  assert.match(said.logged[0], /at Google’s sign-in page: org_internal \(Only internal users token\)/); // the long run of characters is dropped
+  // ...and what Google sent in the query is not carried into her address bar
+  assert.match(said.location, /^\/studio\/\?signin=error#/);
+  assert.ok(!said.location.includes('org_internal&error_description'));
+  // a normal refusal and a success are nobody's error: nothing is logged
+  for (const opts of [{ claims: claimsFor({ email: 'stranger@gmail.com' }) }, {}]) {
+    const t = setup(opts);
+    await returnFromGoogle(t.gate);
+    assert.deepEqual(t.logged, []);
+  }
 });
 
 test('the OAuth state cannot be forged, swapped or reused late', async () => {

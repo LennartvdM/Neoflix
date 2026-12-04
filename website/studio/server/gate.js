@@ -151,6 +151,17 @@ const ALWAYS = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow
 
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...ALWAYS, ...headers } });
 
+/** A short machine word from outside (Google's error code), or `fallback` if it isn't one. */
+const word = (s, fallback) => (/^[a-z0-9_]{1,40}$/.test(String(s ?? '')) ? String(s) : fallback);
+/** Someone else's sentence, made safe for a log line: plain characters, no long tokens, short. */
+const forLog = (s) =>
+  String(s ?? '')
+    .replace(/[^\w .,:'()-]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w && w.length <= 24)
+    .join(' ')
+    .slice(0, 120);
+
 const redirect = (location) => new Response(null, { status: 302, headers: { location, ...ALWAYS, 'referrer-policy': 'no-referrer' } });
 
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
@@ -229,7 +240,7 @@ const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')
 // the gate
 // =============================================================================
 
-export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes } = {}) {
+export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line) } = {}) {
   // Trimmed: a value pasted into Netlify easily picks up a trailing newline.
   const v = (k) => String(env[k] ?? '').trim();
   const cfg = {
@@ -377,7 +388,17 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   }
 
   async function callback(url) {
-    const back = (fields) => redirect(`/studio/#${new URLSearchParams({ 'studio-signin': fields.handoff ? 'ok' : 'error', ...fields })}`);
+    // The query of our own is deliberate: Netlify hands a function's
+    // query-less Location the query of the request it answers, which here
+    // is Google's — the one-time code would end up in her address bar.
+    const back = (fields) => redirect(`/studio/?signin=${fields.handoff ? 'ok' : 'error'}#${new URLSearchParams({ 'studio-signin': fields.handoff ? 'ok' : 'error', ...fields })}`);
+    // Google (or its answer) let us down. Say where and with which of
+    // Google's error codes: in the function log for the developer, and as
+    // `why` for the door. Never the code, a token, the secret or an address.
+    const failed = (c, step, why, detail = '') => {
+      log(`[studio-gate] Google sign-in failed at ${step}: ${why}${detail ? ` (${detail})` : ''}`);
+      return back({ reason: 'google', why, c });
+    };
     const rawState = url.searchParams.get('state') || '';
     const state = open(rawState, 'state');
     if (!state) {
@@ -388,27 +409,42 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     const c = state.c;
     if (!enabled) return back({ reason: 'not-configured', c });
     const err = url.searchParams.get('error');
-    if (err) return back({ reason: err === 'access_denied' ? 'cancelled' : 'google', c });
+    if (err === 'access_denied') return back({ reason: 'cancelled', c });
+    if (err) return failed(c, 'Google’s sign-in page', word(err, 'other'), forLog(url.searchParams.get('error_description')));
     const code = url.searchParams.get('code');
     if (!code) return back({ reason: 'invalid', c });
 
     // The ID token comes straight from Google's token endpoint over TLS, so
     // (OpenID Connect Core §3.1.3.7) its signature needn't be re-checked;
     // its claims still are.
-    let claims;
+    let res;
+    let data;
     try {
-      const res = await fetch(GOOGLE_TOKEN, {
+      res = await fetch(GOOGLE_TOKEN, {
         method: 'POST',
         headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
         body: new URLSearchParams({ code, client_id: cfg.googleId, client_secret: cfg.googleSecret, redirect_uri: `${url.origin}/studio-api/google/callback`, grant_type: 'authorization_code' }).toString(),
       });
-      const data = await res.json();
-      if (!res.ok || !data.id_token) throw new Error(data?.error || res.status);
+    } catch (e) {
+      return failed(c, 'the token exchange', 'unreachable', forLog(e?.cause?.code || e?.name));
+    }
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (!res.ok || !data?.id_token) {
+      return failed(c, 'the token exchange', word(data?.error, res.ok ? 'no_id_token' : 'other'), `HTTP ${res.status}${data?.error_description ? `, ${forLog(data.error_description)}` : ''}`);
+    }
+    let claims;
+    try {
       claims = JSON.parse(fromB64url(String(data.id_token).split('.')[1]));
     } catch {
-      return back({ reason: 'google', c });
+      return failed(c, 'reading Google’s answer', 'unreadable_token');
     }
-    if (!GOOGLE_ISSUERS.has(claims.iss) || claims.aud !== cfg.googleId || !(claims.exp > secs() - 60)) return back({ reason: 'google', c });
+    if (!GOOGLE_ISSUERS.has(claims.iss)) return failed(c, 'checking Google’s answer', 'wrong_issuer');
+    if (claims.aud !== cfg.googleId) return failed(c, 'checking Google’s answer', 'wrong_audience');
+    if (!(claims.exp > secs() - 60)) return failed(c, 'checking Google’s answer', 'stale_token', 'is this server’s clock right?');
     const email = String(claims.email || '').toLowerCase();
     if (!email || claims.email_verified !== true) return back({ reason: 'unverified', c });
     if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, c });

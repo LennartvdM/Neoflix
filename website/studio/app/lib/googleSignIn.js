@@ -110,11 +110,26 @@ const REASONS = {
   unverified: () => 'Google hasn’t verified that account’s email address yet.',
   expired: () => 'That sign-in took too long. Please try again.',
   invalid: () => 'That sign-in link wasn’t valid. Please try again.',
-  google: () => 'Google didn’t complete the sign-in. Please try again in a moment.',
+  google: (_email, why) => (why ? `${Object.hasOwn(WHY, why) ? WHY[why] : WHY.other} (Google sign-in: ${why})` : 'Google didn’t complete the sign-in. Please try again in a moment.'),
   'not-configured': () => 'Google sign-in isn’t set up on this site yet.',
   window: () => 'That sign-in was started in another window or tab. Please start it again here.',
 };
-const sentence = (reason, email) => (Object.hasOwn(REASONS, reason) ? REASONS[reason] : REASONS.google)(email);
+// What the server said went wrong between it and Google (gate.js `failed`).
+// Mostly setup trouble, so most of these are for whoever set the Studio up.
+const SETUP = 'That is a setup problem, not yours:';
+const WHY = {
+  other: `Google didn’t complete the sign-in. ${SETUP} the site’s developer will find the step that failed in the function log on Netlify.`,
+  invalid_client: `Google didn’t accept the Studio’s client secret. ${SETUP} the site’s developer needs to copy the secret into Netlify again and redeploy.`,
+  unauthorized_client: `Google doesn’t let the Studio’s client sign people in this way. ${SETUP} tell the site’s developer.`,
+  redirect_uri_mismatch: `This address isn’t among the Google client’s redirect URIs. ${SETUP} tell the site’s developer.`,
+  invalid_request: `Google found the Studio’s request incomplete. ${SETUP} tell the site’s developer.`,
+  invalid_grant: 'Google had already used or expired this attempt. Please try again; if it keeps happening, tell the site’s developer.',
+  unreachable: 'The Studio’s server couldn’t reach Google. Please try again in a moment.',
+  wrong_audience: `Google answered for a different client than the one the Studio is set up with. ${SETUP} tell the site’s developer.`,
+  stale_token: `Google’s answer had already expired when it arrived. ${SETUP} tell the site’s developer.`,
+};
+const WHY_RE = /^[a-z0-9_]{1,40}$/;
+const sentence = (reason, email, why) => (Object.hasOwn(REASONS, reason) ? REASONS[reason] : REASONS.google)(email, why);
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}$/;
 
 /**
@@ -137,15 +152,19 @@ export function takeGoogleRedirect(location = window.location) {
   } catch {
     /* unavailable */
   }
-  // The fragment is gone from the address bar; the page she left is back in it.
-  window.history.replaceState(null, '', location.pathname + location.search + (ROUTE_RE.test(route) ? route : ''));
+  // The fragment is gone from the address bar, and so is any query (the
+  // Studio has none of its own; see gate.js `back`): the page she left is
+  // back in it.
+  window.history.replaceState(null, '', location.pathname + (ROUTE_RE.test(route) ? route : ''));
   const ours = !!challenge && p.get('c') === challenge;
   if (p.get('studio-signin') === 'ok') {
     if (!ours || !verifier || !p.get('handoff')) return { error: REASONS.window() };
     return { handoff: p.get('handoff'), verifier };
   }
   const email = ours && EMAIL_RE.test(p.get('email') || '') ? p.get('email') : null;
-  return { error: sentence(p.get('reason'), email) };
+  // Like the address: the server's word for what went wrong is only shown to the tab that asked.
+  const why = ours && WHY_RE.test(p.get('why') || '') ? p.get('why') : null;
+  return { error: sentence(p.get('reason'), email, why) };
 }
 
 /** Trade the handoff for the session and keep it. → { ok: true, profile } or { error }. */
