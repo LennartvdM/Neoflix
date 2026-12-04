@@ -276,13 +276,36 @@ function rest(c, toward, lean, boxes) {
  * above it: the last card as a tab you can read (`tab` high), the two
  * before it as bare edges (`edge` each, `inset` narrower every time).
  * Deeper ones are in the pile but out of sight.
+ *
+ * What is in your hand is near, and near never goes behind far. A first
+ * version let the new station land on top of the card while it was
+ * still small and far off, and the owner saw at once what that does:
+ * "It breaks all z-dimension: what you think is close suddenly slides
+ * behind something that is far. The older card lands next to the new
+ * one and only slides under it after the landing." So the card in the
+ * hand is over everything on the map for as long as the map moves; it
+ * comes down beside the station (`gap` away, on the side you came from:
+ * `besideBox`), the two are side by side for `waitMs`, and then it goes
+ * under.
  */
-export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3 };
+export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 500 };
 /** How far a pile of `n` cards shows above the station it lies under. */
 export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
 /** The room it takes there, given the station's box. */
 export const pileBox = (box, n) => ({ x: box.x, y: box.y - pileRise(n), w: box.w, h: pileRise(n) });
 const under = (box, n) => (n > 0 ? [pileBox(box, n)] : []);
+/**
+ * Where the card in the hand comes down: beside the station at `box`,
+ * level with its top, on the side the reader came from (`from`, the
+ * middle of the place they left), so the card they were on is behind
+ * them and the way on is clear. The camera keeps that spot in the
+ * window for as long as there is a pile (`cameraAt`, `storyCamera`), so
+ * it does not have to move again when the card has gone under.
+ */
+export function besideBox(box, card, from) {
+  const left = from.x <= box.x + box.w / 2;
+  return { x: left ? box.x - PILE.gap - card.w : box.x + box.w + PILE.gap, y: box.y, w: card.w, h: card.h };
+}
 
 /**
  * Where the camera rests to look at the station (q, u): on the station,
@@ -291,9 +314,9 @@ const under = (box, n) => (n > 0 ? [pileBox(box, n)] : []);
  * has come up round it while you stayed, leaves the window. Staying can
  * therefore move the camera a little: it makes room.
  */
-export function cameraAt(q, u, depth = 1, pile = 0) {
+export function cameraAt(q, u, depth = 1, pile = 0, beside = null) {
   const box = stationAt(q, u);
-  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [box, ...under(box, pile), ...around(q, u, depth).map((a) => a.box)]);
+  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [box, ...under(box, pile), ...(beside ? [beside] : []), ...around(q, u, depth).map((a) => a.box)]);
 }
 
 /**
@@ -301,10 +324,10 @@ export function cameraAt(q, u, depth = 1, pile = 0) {
  * (after the last, toward the hub the way in leads to), so where the
  * track goes is in view.
  */
-export function storyCamera(k, pile = 0) {
+export function storyCamera(k, pile = 0, beside = null) {
   const next = k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q);
   const box = storyBox(k);
-  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...storyAround(k).map((a) => a.box)]);
+  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...(beside ? [beside] : []), ...storyAround(k).map((a) => a.box)]);
 }
 
 /** How far a hop from camera a to camera b pulls out, at its top. */
