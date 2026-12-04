@@ -517,7 +517,13 @@ export async function writeBinary(path, base64) {
 export async function deleteFile(path) {
   const sha = await baseShaOf(path);
   if (sha == null) {
-    if (ws.get().drafts[path]) dropDraft(path); // never saved: just forget it
+    // New, and being committed right now: dropping the draft wouldn't stop
+    // that commit, and the file would stay on the branch after she removed
+    // it. The removal waits as a draft on top of the save (which gives it
+    // the committed sha, or forgets it if the save fails).
+    const saving = inSave?.get(path);
+    if (saving && !saving.delete) putDraft({ path, delete: true, baseSha: null, updatedAt: Date.now() });
+    else if (ws.get().drafts[path]) dropDraft(path); // never saved: just forget it
     return;
   }
   putDraft({ path, delete: true, baseSha: sha, updatedAt: Date.now() });
@@ -670,6 +676,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       const cur = ws.get().drafts[d.path];
       if (cur && cur.updatedAt === d.updatedAt) dropDraft(d.path);
       else if (cur && !cur.delete && cur.content === entry.content) dropDraft(d.path);
+      else if (cur && cur.delete && entry.sha == null) dropDraft(d.path); // removing what is now gone
       else if (cur && cur.baseSha !== entry.sha) putDraft({ ...cur, baseSha: entry.sha });
     });
     inSave = null;
@@ -691,6 +698,11 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     return res;
   } catch (e) {
     inSave = null;
+    // A removal queued on top of a file this save was adding: nothing was added, so nothing to remove.
+    for (const d of list) {
+      const cur = ws.get().drafts[d.path];
+      if (cur?.delete && cur.baseSha == null) dropDraft(d.path);
+    }
     if (e.code === 'conflict' && e.detail?.conflicts) {
       ws.set({ save: { status: 'conflict', at: null, error: e.message, conflicts: e.detail.conflicts } });
     } else {

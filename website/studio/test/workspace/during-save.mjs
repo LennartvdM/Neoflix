@@ -32,6 +32,37 @@ assert.equal(await wsm.readText(P), ORIG);
 await wsm.save();
 assert.equal(text(gh, 'main', P), ORIG);
 
+// Removing a just-uploaded file during the save that adds it: the commit
+// can't be stopped, so the removal is the next save, not a forgotten draft.
+const IMG = 'docs-content/.gitbook/assets/new.png';
+await wsm.writeBinary(IMG, Buffer.from('not really a png').toString('base64'));
+h = hold(gh, /^PATCH .*\/git\/refs\/heads\/main$/);
+s = wsm.save();
+await h.reached;
+await wsm.deleteFile(IMG);
+h.release();
+await s;
+assert.notEqual(text(gh, 'main', IMG), null, 'the save in flight added it');
+assert.ok(ws.get().drafts[IMG]?.delete, 'and the removal waits as a draft');
+assert.equal(ws.get().save.status, 'dirty');
+await wsm.save();
+assert.equal(text(gh, 'main', IMG), null, 'the next save takes it off the branch');
+assert.equal(ws.get().drafts[IMG], undefined);
+
+// Removing a page twice during the save that removes it leaves nothing behind.
+const GONE = 'docs-content/gone.md';
+await wsm.writeText(GONE, '# Gone\n', { baseSha: null });
+await wsm.save();
+await wsm.deleteFile(GONE);
+h = hold(gh, /^PATCH .*\/git\/refs\/heads\/main$/);
+s = wsm.save();
+await h.reached;
+await wsm.deleteFile(GONE);
+h.release();
+await s;
+assert.equal(text(gh, 'main', GONE), null);
+assert.equal(ws.get().drafts[GONE], undefined, 'no removal of a file that is already gone');
+
 // Typing while the first save on live opens a change request.
 settings.set({ publishMode: 'change-requests' });
 await wsm.writeText(P, 'Start. First sentence.\n');
