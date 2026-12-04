@@ -1,0 +1,366 @@
+/*
+ * overlays.css — everything that floats: menus and popovers, hover cards,
+ * tooltips, dialogs and their backdrop, the spotlight, toasts.
+ * Behaviour lives in components/overlay.jsx; this is the look and motion.
+ *
+ * Motion rules: things come in fast with a long soft landing (expo-out)
+ * and leave quicker than they came. Every overlay enters from the side
+ * of its trigger (data-side, set when it is positioned). Calm mode —
+ * prefers-reduced-motion, or Settings → Effects → Calm — keeps only
+ * fades and drops the blur.
+ */
+
+/* The spotlight's hole is animatable only if the browser knows these are
+   lengths; without @property it simply jumps, which is fine. */
+@property --st-sx { syntax: '<length>'; inherits: false; initial-value: 50vw; }
+@property --st-sy { syntax: '<length>'; inherits: false; initial-value: 50vh; }
+@property --st-sox { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --st-soy { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --st-sstop { syntax: '<percentage>'; inherits: false; initial-value: 60%; }
+
+:root {
+  --st-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --st-ease-in: cubic-bezier(0.4, 0, 0.9, 0.6);
+  --st-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --st-blur: 10px;
+  --st-scrim: rgba(18, 28, 42, 0.2);
+  --st-glass: color-mix(in srgb, var(--st-panel) 80%, transparent);
+  --st-glass-edge: color-mix(in srgb, var(--st-border-strong) 75%, transparent);
+  --st-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --st-float-shadow: 0 16px 40px -8px rgba(16, 24, 40, 0.2), 0 4px 12px -2px rgba(16, 24, 40, 0.08);
+  --st-tip-bg: #1c2330;
+  --st-tip-text: #f2f5f7;
+  --st-veil: color-mix(in srgb, var(--st-bg) 22%, transparent);
+}
+
+:root[data-theme='dark'] {
+  --st-scrim: rgba(0, 0, 0, 0.42);
+  --st-glass: color-mix(in srgb, var(--st-panel) 78%, transparent);
+  --st-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --st-float-shadow: 0 18px 48px -6px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --st-tip-bg: #e6ebee;
+  --st-tip-text: #10161a;
+  --st-veil: color-mix(in srgb, var(--st-bg) 30%, transparent);
+}
+
+/* -------------------------------------------------------------------------
+ * Entrance direction, shared by everything positioned against a trigger
+ * ---------------------------------------------------------------------- */
+
+.st-popover, .st-hovercard, .st-tip { --st-dx: 0px; --st-dy: -6px; transform-origin: top center; }
+[data-side='top']:is(.st-popover, .st-hovercard, .st-tip) { --st-dx: 0px; --st-dy: 6px; transform-origin: bottom center; }
+[data-side='left']:is(.st-popover, .st-hovercard, .st-tip) { --st-dx: 6px; --st-dy: 0px; transform-origin: center right; }
+[data-side='right']:is(.st-popover, .st-hovercard, .st-tip) { --st-dx: -6px; --st-dy: 0px; transform-origin: center left; }
+
+@keyframes st-float-in { from { opacity: 0; transform: translate(var(--st-dx), var(--st-dy)) scale(0.96); } }
+@keyframes st-float-out { to { opacity: 0; transform: translate(calc(var(--st-dx) * 0.6), calc(var(--st-dy) * 0.6)) scale(0.98); } }
+@keyframes st-fade-in { from { opacity: 0; } }
+@keyframes st-fade-out { to { opacity: 0; } }
+
+/* -------------------------------------------------------------------------
+ * Menus and popovers: frosted glass
+ * ---------------------------------------------------------------------- */
+
+.st-popover {
+  position: fixed;
+  z-index: 1000;
+  min-width: 180px;
+  max-width: min(420px, calc(100vw - 16px));
+  max-height: min(480px, calc(100vh - 32px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--st-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+  border: 1px solid var(--st-glass-edge);
+  border-radius: var(--st-radius-lg);
+  box-shadow: var(--st-float-shadow), var(--st-glass-shine);
+  animation: st-float-in 0.2s var(--st-ease-out);
+}
+.st-popover[data-state='closed'],
+.st-hovercard[data-state='closed'] { animation: st-float-out 0.13s var(--st-ease-in) forwards; pointer-events: none; }
+
+/* Menu rows sit on one highlight that glides between them (ui.jsx <Glide>). */
+.st-menu { position: relative; }
+.st-glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  border-radius: var(--st-radius-sm);
+  background: var(--st-bg-active);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.18s var(--st-ease-out), height 0.18s var(--st-ease-out), opacity 0.12s ease, background-color 0.12s;
+}
+.st-glide[data-on='true'] { opacity: 1; }
+.st-menu > :not(.st-glide) { position: relative; z-index: 1; }
+.st-menu > .st-menu-item:hover, .st-menu > .st-menu-item[data-active] { background: transparent; }
+.st-menu:has(> .st-menu-item[data-active][data-tone='danger']) > .st-glide { background: var(--st-danger-soft); }
+.st-menu-item { transition: color 0.12s; }
+.st-menu-item:disabled { opacity: 0.45; cursor: default; }
+.st-menu-item .st-menu-icon { transition: color 0.12s, transform 0.18s var(--st-ease-spring); }
+.st-menu-item[data-active] .st-menu-icon { color: var(--st-text); transform: scale(1.08); }
+.st-menu-item[data-tone='danger'][data-active] .st-menu-icon { color: inherit; }
+
+/* -------------------------------------------------------------------------
+ * Arrows (hover cards and tips)
+ * ---------------------------------------------------------------------- */
+
+.st-float-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--st-panel);
+  border: 1px solid var(--st-glass-edge);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+[data-side='bottom'] > .st-float-arrow { top: -6px; border-right: 0; border-bottom: 0; border-top-left-radius: 2px; }
+[data-side='top'] > .st-float-arrow { bottom: -6px; border-left: 0; border-top: 0; border-bottom-right-radius: 2px; }
+[data-side='left'] > .st-float-arrow { right: -6px; border-left: 0; border-bottom: 0; border-top-right-radius: 2px; }
+[data-side='right'] > .st-float-arrow { left: -6px; border-right: 0; border-top: 0; border-bottom-left-radius: 2px; }
+
+/* -------------------------------------------------------------------------
+ * Hover cards
+ * ---------------------------------------------------------------------- */
+
+.st-hovercard {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 14px 16px;
+  background: var(--st-panel);
+  border: 1px solid var(--st-glass-edge);
+  border-radius: 14px;
+  box-shadow: var(--st-float-shadow);
+  color: var(--st-text);
+  font-size: 13px;
+  line-height: 1.6;
+  animation: st-float-in 0.22s var(--st-ease-out);
+}
+.st-hovercard[data-flung][data-state='closed'] { animation: none; }
+.st-hovercard h4 { margin: 0 0 6px; font-size: 14px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.st-hovercard p { margin: 0 0 8px; color: var(--st-text-2); }
+.st-hovercard p:last-child { margin-bottom: 0; }
+.st-hovercard .st-card-foot { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--st-border); }
+
+/* the link peek in the editor (Toolbars.jsx LinkPeek) */
+.st-peek { padding: 12px 14px; }
+.st-peek-row { display: flex; gap: 10px; align-items: flex-start; }
+.st-peek-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--st-accent-soft); color: var(--st-accent); }
+.st-peek-icon[data-missing] { background: var(--st-danger-soft); color: var(--st-danger); }
+.st-peek-main { min-width: 0; flex: 1; }
+.st-peek-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-peek-title[data-missing] { color: var(--st-danger); }
+.st-peek-sub { font-size: 12px; color: var(--st-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.st-peek .st-card-foot { margin-top: 10px; padding-top: 8px; }
+
+/* the grab bar: a swipe-down affordance, touch screens only */
+.st-grip-bar { display: none; justify-content: center; padding: 2px 0 10px; cursor: grab; }
+.st-grip-bar > span { width: 36px; height: 4px; border-radius: 2px; background: var(--st-border-strong); }
+@media (hover: none) {
+  .st-hovercard .st-grip-bar { display: flex; touch-action: none; margin-top: -6px; }
+}
+
+/* A term with an explanation behind it (glossary.jsx): dashed until you
+   rest on it, like the privacy panel's inline triggers. */
+.st-term {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline dashed;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 3px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-term:hover, .st-term[data-card-open] { text-decoration-style: solid; text-decoration-color: currentColor; }
+.st-term[data-card-open] { color: var(--st-accent); }
+.st-term:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; }
+
+/* -------------------------------------------------------------------------
+ * The spotlight: blur everything but the word being explained
+ * ---------------------------------------------------------------------- */
+
+.st-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  pointer-events: none;
+  background: var(--st-veil);
+  -webkit-backdrop-filter: blur(5px) saturate(0.85);
+  backdrop-filter: blur(5px) saturate(0.85);
+  -webkit-mask-image: radial-gradient(var(--st-sox) var(--st-soy) at var(--st-sx) var(--st-sy), transparent var(--st-sstop), #000 100%);
+  mask-image: radial-gradient(var(--st-sox) var(--st-soy) at var(--st-sx) var(--st-sy), transparent var(--st-sstop), #000 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.st-spotlight[data-on] { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+.st-spotlight[data-glide] {
+  transition: opacity 0.3s ease, --st-sx 0.32s var(--st-ease-out), --st-sy 0.32s var(--st-ease-out), --st-sox 0.32s var(--st-ease-out), --st-soy 0.32s var(--st-ease-out), --st-sstop 0.32s var(--st-ease-out);
+}
+
+/* -------------------------------------------------------------------------
+ * Tips (one element for the whole Studio, overlay.jsx)
+ * ---------------------------------------------------------------------- */
+
+.st-tip {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--st-tip-bg);
+  color: var(--st-tip-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+  box-shadow: 0 8px 24px -6px rgba(16, 24, 40, 0.28);
+  animation: st-float-in 0.15s var(--st-ease-out);
+}
+.st-tip .st-float-arrow { width: 8px; height: 8px; background: var(--st-tip-bg); border: 0; }
+.st-tip[data-side='bottom'] > .st-float-arrow { top: -4px; }
+.st-tip[data-side='top'] > .st-float-arrow { bottom: -4px; }
+.st-tip[data-side='left'] > .st-float-arrow { right: -4px; }
+.st-tip[data-side='right'] > .st-float-arrow { left: -4px; }
+.st-tip[data-state='closed'] { animation: st-fade-out 0.1s ease-in forwards; }
+/* warm: the tip slides to the next button instead of popping again */
+.st-tip[data-glide] { animation: none; transition: left 0.16s var(--st-ease-out), top 0.16s var(--st-ease-out); }
+.st-tip .st-kbd { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 30%, transparent); opacity: 0.85; }
+
+/* A cut-off label unfolding over itself, in its own font. */
+.st-tip.st-reveal {
+  gap: 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  translate: 0 -50%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--st-panel);
+  box-shadow: var(--st-float-shadow), 0 0 0 1px var(--st-border);
+  animation: st-fade-in 0.12s ease-out;
+}
+.st-reveal .st-tip-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* -------------------------------------------------------------------------
+ * Dialogs: a blurred, tinted backdrop; a sheet on phones
+ * ---------------------------------------------------------------------- */
+
+.st-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 16px;
+  overflow: auto;
+  background: var(--st-scrim);
+  -webkit-backdrop-filter: blur(var(--st-blur)) saturate(1.1);
+  backdrop-filter: blur(var(--st-blur)) saturate(1.1);
+  animation: st-fade-in 0.24s ease-out;
+}
+.st-overlay[data-state='closed'] { animation: st-fade-out 0.19s ease-in forwards; pointer-events: none; }
+
+.st-dialog {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  background: var(--st-panel);
+  border: 1px solid var(--st-border);
+  border-radius: 16px;
+  box-shadow: 0 28px 80px -12px rgba(16, 24, 40, 0.32), 0 6px 18px -4px rgba(16, 24, 40, 0.1);
+  animation: st-dialog-in 0.3s var(--st-ease-out);
+}
+@keyframes st-dialog-in { from { opacity: 0; transform: translateY(14px) scale(0.965); } }
+@keyframes st-dialog-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.st-dialog[data-state='closed'] { animation: st-dialog-out 0.19s var(--st-ease-in) forwards; }
+.st-dialog[data-flung][data-state='closed'] { animation: none; }
+.st-dialog[data-size='lg'] { width: min(880px, 100%); }
+.st-dialog[data-size='xl'] { width: min(1180px, 100%); max-height: 86vh; }
+.st-dialog-top { flex: none; }
+.st-dialog-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 8px; }
+.st-dialog-title { font-size: 16px; font-weight: 600; flex: 1; margin: 0; }
+.st-dialog-body { padding: 8px 18px 16px; overflow: auto; overscroll-behavior: contain; }
+.st-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--st-border); }
+
+/* the command palette rides the same backdrop */
+.st-overlay[data-state='closed'] .st-cmd { animation: st-dialog-out 0.17s var(--st-ease-in) forwards; }
+
+@media (max-width: 600px) {
+  .st-overlay:not(.st-cmd-overlay) { align-items: flex-end; padding: 24px 0 0; overflow: hidden; }
+  .st-dialog, .st-dialog[data-size] {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: st-sheet-in 0.34s var(--st-ease-out);
+  }
+  .st-dialog[data-state='closed'] { animation: st-sheet-out 0.22s var(--st-ease-in) forwards; }
+  .st-dialog[data-flung][data-state='closed'] { animation: none; }
+  .st-dialog-top { touch-action: none; }
+  .st-dialog .st-grip-bar { display: flex; padding: 8px 0 0; }
+  .st-dialog-head { padding-top: 8px; }
+}
+@keyframes st-sheet-in { from { transform: translateY(100%); } }
+@keyframes st-sheet-out { to { transform: translateY(100%); } }
+
+/* -------------------------------------------------------------------------
+ * Toasts
+ * ---------------------------------------------------------------------- */
+
+.st-toasts { position: fixed; z-index: 1100; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.st-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #1d2430;
+  color: #f2f5f7;
+  box-shadow: 0 16px 40px -8px rgba(16, 24, 40, 0.4);
+  font-size: 13px;
+  max-width: min(560px, calc(100vw - 32px));
+  animation: st-toast-in 0.32s var(--st-ease-out);
+}
+:root[data-theme='dark'] .st-toast { background: #e9eef1; color: #10161a; }
+.st-toast[data-tone='error'] { background: var(--st-danger); color: #fff; }
+.st-toast[data-tone='success'] .st-toast-icon { color: #6bd69a; }
+.st-toast[data-state='closed'] { animation: st-toast-out 0.18s var(--st-ease-in) forwards; pointer-events: none; }
+@keyframes st-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.95); } }
+@keyframes st-toast-out { to { opacity: 0; transform: translateY(6px) scale(0.97); } }
+
+/* -------------------------------------------------------------------------
+ * Calm: fades only, no blur
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .st-popover, .st-hovercard, .st-tip, .st-toast, .st-dialog, .st-cmd { animation-name: st-fade-in !important; }
+  :is(.st-popover, .st-hovercard, .st-tip, .st-toast, .st-dialog)[data-state='closed'], .st-overlay[data-state='closed'] .st-cmd { animation-name: st-fade-out !important; }
+  .st-glide, .st-tip[data-glide], .st-spotlight[data-glide] { transition-duration: 0s !important; }
+}
+
+:root[data-effects='calm'] :is(.st-popover, .st-hovercard, .st-tip, .st-toast, .st-dialog, .st-cmd) { animation-name: st-fade-in !important; animation-duration: 0.12s !important; }
+:root[data-effects='calm'] :is(.st-popover, .st-hovercard, .st-tip, .st-toast, .st-dialog)[data-state='closed'],
+:root[data-effects='calm'] .st-overlay[data-state='closed'] .st-cmd { animation-name: st-fade-out !important; }
+:root[data-effects='calm'] :is(.st-glide, .st-tip[data-glide]) { transition-duration: 0s !important; }
+:root[data-effects='calm'] :is(.st-overlay, .st-popover) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-effects='calm'] .st-overlay { background: var(--st-bg-overlay); }
+:root[data-effects='calm'] .st-popover { background: var(--st-panel); }
+:root[data-effects='calm'] .st-spotlight { display: none; }

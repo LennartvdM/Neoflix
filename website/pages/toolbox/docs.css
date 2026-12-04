@@ -807,7 +807,9 @@
   color: var(--docs-text-light);
   line-height: 1.5;
 }
-.docs-card-body mark { background: transparent; color: var(--docs-accent); }
+/* GitBook writes card titles as <mark style="color:blue">; the inline style
+   would otherwise win and paint them browser-default #0000FF. */
+.docs-card-body mark { background: transparent !important; color: var(--docs-accent) !important; }
 
 /* Hints */
 .docs-hint {
@@ -848,6 +850,126 @@
 
 /* File download */
 .docs-file { text-decoration: none; }
+
+/* Blocks the Studio can insert. Class selectors only — a bare element
+   rule under .docs-body can reach into the world map (CLAUDE.md rule 10). */
+
+/* Expandable (<details>) */
+.docs-expandable {
+  margin: 20px 0;
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  background: var(--docs-surface);
+  overflow: hidden;
+}
+.docs-expandable-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--docs-navy);
+  list-style: none;
+}
+.docs-expandable-summary::-webkit-details-marker { display: none; }
+.docs-expandable-chevron {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--docs-accent);
+  border-bottom: 2px solid var(--docs-accent);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.docs-expandable[open] > .docs-expandable-summary .docs-expandable-chevron { transform: rotate(45deg); }
+.docs-expandable-summary:hover { background: var(--docs-sand-light); }
+.docs-expandable-body { padding: 4px 20px 8px; border-top: 1px solid var(--docs-border); }
+
+/* Stepper */
+.docs-stepper { list-style: none; margin: 24px 0; padding: 0; counter-reset: none; }
+.docs-step { position: relative; display: flex; gap: 16px; padding-bottom: 8px; }
+.docs-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: 0;
+  width: 2px;
+  background: var(--docs-teal-light);
+}
+.docs-step-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--docs-accent);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.docs-step-body { flex: 1; min-width: 0; padding-top: 2px; }
+.docs-step-body > :first-child { margin-top: 0; }
+
+/* Columns */
+.docs-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--docs-columns, 2), minmax(0, 1fr));
+  gap: 24px;
+  margin: 20px 0;
+}
+.docs-column > :first-child { margin-top: 0; }
+@media (max-width: 720px) { .docs-columns { grid-template-columns: 1fr; } }
+
+/* Page link (content-ref) */
+.docs-contentref { margin: 16px 0; }
+.docs-contentref > a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  background: var(--docs-surface);
+  text-decoration: none !important;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.docs-contentref > a:hover { border-color: var(--docs-teal); box-shadow: 0 2px 8px rgba(var(--docs-navy-rgb), 0.06); }
+.docs-contentref-icon { color: var(--docs-accent); font-weight: 700; }
+.docs-contentref-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.docs-contentref-title { color: var(--docs-navy); font-weight: 600; }
+.docs-contentref-desc { color: var(--docs-text-muted); font-size: 13px; }
+
+/* Button */
+.docs-button-row { margin: 18px 0; }
+.docs-button > a {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none !important;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.docs-button-primary > a { background: var(--docs-accent); color: white !important; border: 1px solid var(--docs-accent); }
+.docs-button-primary > a:hover { background: var(--docs-accent-hover); }
+.docs-button-secondary > a { background: transparent; color: var(--docs-accent) !important; border: 1px solid var(--docs-border-strong); }
+.docs-button-secondary > a:hover { border-color: var(--docs-accent); }
+
+/* Code block with a title */
+.docs-code { margin: 20px 0; border: 1px solid var(--docs-border); border-radius: 10px; overflow: hidden; }
+.docs-code-title {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-family: var(--docs-font-mono);
+  color: var(--docs-text-light);
+  background: var(--docs-sand);
+  border-bottom: 1px solid var(--docs-border);
+}
+.docs-code > pre { margin: 0 !important; border-radius: 0 !important; }
 
 /* -------- Right rail (in-page TOC) ------------------------------------ */
 .docs-rail { min-width: 0; }

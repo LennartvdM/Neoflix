@@ -1,0 +1,192 @@
+/**
+ * tree.js — page-tree operations (GitBook's sidebar), as file edits.
+ *
+ * The tree IS docs-content/SUMMARY.md. Moving a page edits only that file
+ * (URLs come from file paths, so they never change). Creating, renaming,
+ * duplicating and deleting also touch the page files themselves. All of
+ * it goes through workspace drafts, so it is undoable until saved and
+ * lands in the same commit as the rest of the edits.
+ */
+import { useEffect, useMemo, useState } from 'react';
+import { ws, useWs, readText, writeText, deleteFile, listFiles, flushEdits } from './workspace.js';
+import { STUDIO, docAbs, docRel } from '../config.js';
+import {
+  parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
+  renameNode, newPageNode, newGroup, pathForNewPage,
+} from '../../core/summary.js';
+import { parsePage } from '../../core/gitbook/parse.js';
+import { serializePage } from '../../core/gitbook/serialize.js';
+
+let parsedFor = null;
+let parsed = null;
+
+/** The current tree (parsed SUMMARY.md, drafts included). */
+export function useSummary() {
+  const draft = useWs((s) => s.drafts[STUDIO.summaryPath]);
+  const rev = useWs((s) => s.rev);
+  const branch = useWs((s) => s.branch);
+  const [text, setText] = useState(null);
+  useEffect(() => {
+    let live = true;
+    readText(STUDIO.summaryPath).then((t) => live && setText(t ?? ''));
+    return () => {
+      live = false;
+    };
+  }, [draft, rev, branch]);
+  return useMemo(() => {
+    if (text == null) return null;
+    if (parsedFor !== text) {
+      parsed = parseSummary(text);
+      parsedFor = text;
+    }
+    return parsed;
+  }, [text]);
+}
+
+async function currentTree() {
+  const text = (await readText(STUDIO.summaryPath)) ?? '';
+  if (parsedFor !== text) {
+    parsed = parseSummary(text);
+    parsedFor = text;
+  }
+  return parsed;
+}
+
+async function writeTree(tree) {
+  const text = serializeSummary(tree);
+  // Keep node ids stable across our own write (the sidebar's expanded state uses them).
+  parsed = tree;
+  parsedFor = text;
+  await writeText(STUDIO.summaryPath, text);
+}
+
+/** Edit a page file's title/front matter without touching its body. */
+export async function editPageFile(path, fn) {
+  // the open editor may still hold a keystroke; it would land after (and over) this
+  await flushEdits();
+  const raw = await readText(path);
+  if (raw == null) return;
+  const page = parsePage(raw);
+  const cur = { title: page.title, titleAnchor: page.titleAnchor, frontmatter: { ...(page.frontmatter?.data || {}) }, doc: page.doc };
+  const next = fn(cur) || cur;
+  const out = serializePage(page, next);
+  await writeText(path, out);
+}
+
+export async function addPage({ where, title = 'Untitled' }) {
+  const tree = await currentTree();
+  const existing = listFiles().map((f) => docRel(f.path));
+  const rel = pathForNewPage(tree, title, where, existing);
+  await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null }); // a new file: an existing one is a conflict
+  await writeTree(insertNode(tree, newPageNode(title, rel), where));
+  return rel;
+}
+
+export async function addGroup(title) {
+  const tree = await currentTree();
+  const g = newGroup(title);
+  await writeTree({ ...structuredClone(tree), groups: [...tree.groups, g] });
+  return g;
+}
+
+export async function renameGroup(id, title) {
+  const tree = structuredClone(await currentTree());
+  const g = tree.groups.find((x) => x.id === id);
+  if (g) g.title = title;
+  await writeTree(tree);
+}
+
+export async function moveGroup(id, delta) {
+  const tree = structuredClone(await currentTree());
+  const i = tree.groups.findIndex((x) => x.id === id);
+  const j = i + delta;
+  if (i < 0 || j < 0 || j >= tree.groups.length) return;
+  [tree.groups[i], tree.groups[j]] = [tree.groups[j], tree.groups[i]];
+  await writeTree(tree);
+}
+
+export async function deleteGroup(id) {
+  const tree = structuredClone(await currentTree());
+  const g = tree.groups.find((x) => x.id === id);
+  if (!g) return;
+  const pages = [];
+  const walk = (items) => items.forEach((n) => (pages.push(n), walk(n.children)));
+  walk(g.items);
+  for (const p of pages) await deleteFile(docAbs(p.path));
+  tree.groups = tree.groups.filter((x) => x.id !== id);
+  await writeTree(tree);
+}
+
+/** Rename a page everywhere it is named: the sidebar entry and its H1. */
+export async function renamePage(rel, title) {
+  const tree = await currentTree();
+  let t = tree;
+  for (const e of flatten(tree)) if (e.node.path === rel) t = renameNode(t, e.node.id, title);
+  if (t !== tree) await writeTree(t);
+  await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));
+}
+
+/** Set the sidebar title only (called while typing in the editor's title). */
+export async function setNavTitle(rel, title) {
+  const tree = await currentTree();
+  let t = tree;
+  for (const e of flatten(tree)) if (e.node.path === rel && e.node.title !== title) t = renameNode(t, e.node.id, title);
+  if (t !== tree) await writeTree(t);
+}
+
+export async function setPageIcon(rel, icon) {
+  await editPageFile(docAbs(rel), (cur) => ({ ...cur, frontmatter: { ...cur.frontmatter, icon: icon || undefined } }));
+}
+
+export async function movePage(id, where) {
+  const tree = await currentTree();
+  const next = moveNode(tree, id, where);
+  if (next !== tree) await writeTree(next);
+}
+
+export async function duplicatePage(id) {
+  const tree = await currentTree();
+  const e = findById(tree, id);
+  if (!e) return null;
+  const raw = await readText(docAbs(e.node.path));
+  const title = `${e.node.title} (copy)`;
+  const existing = listFiles().map((f) => docRel(f.path));
+  const rel = pathForNewPage(tree, title, { after: id }, existing);
+  await writeText(docAbs(rel), raw ?? `# ${title}\n`, { baseSha: null });
+  await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));
+  await writeTree(insertNode(tree, newPageNode(title, rel), { after: id }));
+  return rel;
+}
+
+/** Remove a page and its sub-pages from the tree and delete their files. */
+export async function deletePage(id) {
+  const tree = await currentTree();
+  const [next, node] = removeNode(tree, id);
+  if (!node) return [];
+  const gone = [];
+  const walk = (n) => (gone.push(n.path), n.children.forEach(walk));
+  walk(node);
+  // A file can appear twice in SUMMARY (rare); only delete it if no entry remains.
+  const still = new Set(flatten(next).map((x) => x.node.path));
+  for (const rel of gone) if (!still.has(rel)) await deleteFile(docAbs(rel));
+  await writeTree(next);
+  return gone;
+}
+
+/** Pages on disk that the table of contents doesn't list (unreachable on the site). */
+export function orphanPages(tree, files = listFiles()) {
+  const listed = new Set(flatten(tree).map((e) => e.node.path));
+  return files
+    .map((f) => f.path)
+    .filter((p) => p.endsWith('.md') && p !== STUDIO.summaryPath && !p.includes('/.gitbook/'))
+    .map(docRel)
+    .filter((rel) => !listed.has(rel));
+}
+
+export async function addExistingToTree(rel, title) {
+  const tree = await currentTree();
+  const g = tree.groups[tree.groups.length - 1];
+  await writeTree(insertNode(tree, newPageNode(title, rel), { group: g.id }));
+}
+
+export { flatten, findById, findByPath };

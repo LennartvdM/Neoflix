@@ -1,0 +1,976 @@
+/**
+ * workspace.js — the Studio's working state, and every action that
+ * changes content.
+ *
+ * Mental model (GitBook's, on top of git):
+ *
+ *   live branch      what the site is built from (`main` on GitHub; locally
+ *                    whatever branch is checked out).
+ *   change request   a `studio/*` branch + PR. Edits land there, get a
+ *                    preview, get reviewed, then merge to live.
+ *   draft            an edit not yet saved to any branch. Every keystroke
+ *                    updates a draft (kept in IndexedDB, so a crash or a
+ *                    closed tab loses nothing); a save turns ALL of the
+ *                    current branch's drafts into ONE commit.
+ *
+ * A file's content as the Studio sees it = its draft if there is one, else
+ * the branch's copy. Nothing here knows about markdown — pages, SUMMARY.md,
+ * JS content files and uploaded images are all just paths with text or
+ * bytes. Editors parse and serialise; the workspace stores and commits.
+ *
+ * Conflicts: every draft remembers the version of its file it was edited
+ * from (`baseSha`: the blob sha, or null for "no file yet"). Right before
+ * each commit, the save compares those against the branch as it is at that
+ * moment — not against anything cached, which a tab switch, a reopened
+ * Studio or "Bring in live changes" may have moved on. If a file changed
+ * underneath a draft, the save stops and the UI asks whose version wins,
+ * per file. In local mode "the branch" is the working tree, so uncommitted
+ * hand edits count as someone else's change too.
+ */
+import { createStore, useStore } from './store.js';
+import { settings } from './settings.js';
+import { idbEntries, idbSet, idbDel, idbGet } from './idb.js';
+import { gitBlobSha, base64ToBytes, mimeFor } from '../lib/gitsha.js';
+import { STUDIO } from '../config.js';
+import { StudioError, branchForTitle } from '../../core/backends/contract.js';
+import { LocalBackend } from '../../core/backends/local.js';
+import { GitHubBackend } from '../../core/backends/github.js';
+import { loadToken, saveToken, clearToken, replaceToken, isRemembered } from '../../core/backends/githubAuth.js';
+import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startGoogleSignIn, sessionInfo } from '../lib/googleSignIn.js';
+import { loadProfile, callName } from '../lib/profile.js';
+import { toast, clearToasts } from '../components/toast.js';
+import { quote } from '../lib/quote.js';
+
+export const ws = createStore({
+  phase: 'boot', // 'boot' | 'signin' | 'ready' | 'fatal'
+  arrived: null, // when she walked in through the door this page load (ms), else null
+  error: null,
+  notice: null, // a calm word for the front door: 'signed-out' | 'expired'
+  // Coming back from Google: who is arriving and how far along we are
+  // ({ step: 'signin' | 'opening' | 'pages', name, picture }), shown on the
+  // door's stage instead of a bare spinner. null on an ordinary start.
+  arrival: null,
+  // Her sign-in stopped working while she was at work ({ message, snoozed }).
+  // Nothing is lost: drafts are on this device. See signInAgain().
+  reauth: null,
+  kind: null,
+  user: null,
+  repo: null,
+  live: null, // live branch name
+  branch: null, // branch being edited
+  head: null, // head of `branch` our cache is based on
+  files: [], // [{ path, sha, size }] under docsRoot on `branch`
+  drafts: {}, // path → Draft (current branch only)
+  save: { status: 'idle', at: null, error: null, conflicts: null },
+  crs: [],
+  pending: {}, // branch → { title, description } for change requests not yet saved
+  threads: [],
+  rev: 0, // bumps whenever cached file content changes (re-read signal)
+});
+
+export const useWs = (selector) => useStore(ws, selector);
+
+let backend = null;
+export const getBackend = () => backend;
+
+// path → { content?, base64?, sha } for the current branch (outside React state)
+let cache = new Map();
+let inflight = new Map();
+
+// Drafts and pending change requests are kept per backend, repository and
+// person: another account or repository in the same browser never sees,
+// let alone commits, someone else's unsaved work.
+const scope = () => {
+  const { kind, repo, user } = ws.get();
+  return `${kind}:${repo ? `${repo.owner}/${repo.name}` : '?'}:${user?.login || user?.name || '?'}`;
+};
+const draftPrefix = (branch) => `draft:${scope()}:${branch}:`;
+const draftKey = (branch, path) => `${draftPrefix(branch)}${path}`;
+const pendingKey = (branch) => `pendingcr:${scope()}:${branch}`;
+
+// ---------------------------------------------------------------------------
+// boot & sign-in
+// ---------------------------------------------------------------------------
+
+// Coming back from Google: read (and wipe) the address-bar fragment before
+// the router can treat it as a route. See lib/googleSignIn.js.
+let signInReturn = null;
+export function takeSignInReturn() {
+  signInReturn = takeGoogleRedirect();
+}
+
+/** A GitHub token talks to GitHub (via the proxy); a Google session talks to the gate. */
+function backendFor(token) {
+  const repo = { owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token, onUnauthorized: lostSignIn };
+  return isGateSession(token) ? new GitHubBackend({ ...repo, apiBase: GATE_API, onSession: replaceToken }) : new GitHubBackend(repo);
+}
+
+// Long enough to read "Welcome back, …" when everything else is instant.
+const ARRIVAL_MIN_MS = 900;
+let arrivedAt = 0;
+const REAUTH_KEY = 'neoflix-studio-reauth'; // set while away at Google from the "sign in again" prompt
+
+export async function boot() {
+  let returned = signInReturn;
+  signInReturn = null;
+  const known = returned?.handoff ? loadProfile() : null;
+  ws.set({ phase: 'boot', error: null, notice: null, reauth: null, arrival: returned?.handoff ? { step: 'signin', name: known?.name || null, picture: known?.picture || null, returning: !!known } : null });
+  try {
+    // Only `npm run studio` (the Vite dev server) serves the local API.
+    if (import.meta.env.DEV && (await LocalBackend.available())) {
+      return await connect(new LocalBackend());
+    }
+    // Back from Google: trade the handoff for the session (stored on success).
+    if (returned?.handoff) {
+      returned = await finishGoogleSignIn(returned);
+      if (returned.ok) {
+        arrivedAt = Date.now();
+        ws.set({ arrival: { step: 'opening', name: returned.profile?.name || known?.name || null, picture: returned.profile?.picture || null, returning: !!known } });
+      }
+    }
+    const token = loadToken();
+    if (!token) return ws.set({ phase: 'signin', kind: 'github', error: returned?.error || null, arrival: null });
+    // A session that has run out doesn't need a round trip to say so.
+    const info = sessionInfo(token);
+    if (info && info.exp * 1000 < Date.now()) {
+      clearToken();
+      return ws.set({ phase: 'signin', kind: 'github', notice: 'expired', arrival: null });
+    }
+    await connect(backendFor(token));
+  } catch (e) {
+    const gate = isGateSession(loadToken());
+    // Through the gate only a 401 is about HER sign-in; anything else is the
+    // server's own trouble with GitHub, which signing in again can't fix.
+    if (e?.code === 'auth' && (!gate || e.detail?.status === 401)) {
+      clearToken();
+      // The gate words its refusals for people ("Your sign-in has expired…").
+      const said = gate ? e.detail?.github?.message : null;
+      return ws.set({ phase: 'signin', kind: 'github', error: said || e.message, arrival: null });
+    }
+    ws.set({ phase: 'fatal', arrival: null, error: (gate && e?.detail?.github?.message) || e?.message || String(e) });
+  }
+}
+
+export async function signInWithToken(token, { remember = false } = {}) {
+  const b = backendFor(token);
+  await connect(b); // throws on a bad token, before we store it
+  saveToken(token, { remember });
+}
+
+/** Unsaved edits stay in this browser (IndexedDB) and come back with the next sign-in. */
+export async function signOut() {
+  if (backend) {
+    await flushEditors();
+    await flushPersist();
+  }
+  clearTimeout(autosaveTimer);
+  clearToasts();
+  clearToken();
+  backend = null;
+  cache = new Map();
+  ws.set({ phase: 'signin', notice: 'signed-out', error: null, reauth: null, arrival: null, user: null, repo: null, drafts: {}, crs: [], threads: [] });
+}
+
+/**
+ * A call came back 401 while she was working: the sign-in ran out, or was
+ * withdrawn. Nothing is thrown away — the Studio stays as it is, saving
+ * stops, and <Reauth> asks her to sign in again.
+ */
+function lostSignIn(message) {
+  const s = ws.get();
+  if (s.phase !== 'ready') return; // while starting up, boot() deals with it
+  clearTimeout(autosaveTimer);
+  if (!s.reauth) ws.set({ reauth: { message: message || null, snoozed: false } });
+}
+
+/** "Not now": keep reading; the top of the page keeps saying she is signed out. */
+export function snoozeReauth() {
+  if (ws.get().reauth) ws.set((s) => ({ reauth: { ...s.reauth, snoozed: true } }));
+}
+export function showReauth() {
+  if (ws.get().reauth) ws.set((s) => ({ reauth: { ...s.reauth, snoozed: false } }));
+}
+
+/**
+ * Sign in again without losing the page or the work: drafts are written
+ * to this device first, the route is remembered across the trip to Google
+ * (lib/googleSignIn.js), and the same account is asked for.
+ */
+export async function signInAgain() {
+  await flushEditors();
+  await flushPersist();
+  if (!isGateSession(loadToken())) return signOut(); // GitHub: back to the front door
+  try {
+    sessionStorage.setItem(REAUTH_KEY, '1');
+  } catch {
+    /* unavailable */
+  }
+  return startGoogleSignIn({ remember: isRemembered(), hint: loadProfile()?.hint || null });
+}
+
+async function connect(b) {
+  const init = await b.init();
+  const { repo } = init;
+  let { user } = init;
+  // Her Google picture never goes through GitHub: it is on this device (lib/profile.js).
+  if (user?.via === 'google') user = { ...user, avatarUrl: loadProfile()?.picture || null };
+  if (ws.get().arrival) ws.set((s) => ({ arrival: { ...s.arrival, step: 'pages', name: s.arrival.name || user?.name || null, picture: s.arrival.picture || user?.avatarUrl || null } }));
+  backend = b;
+  const remembered = sessionStorage.getItem('neoflix-studio-branch');
+  ws.set({ kind: b.kind, user, repo, live: repo.defaultBranch });
+  const pendingEntries = await idbEntries(`pendingcr:${scope()}:`);
+  ws.set({ pending: Object.fromEntries(pendingEntries.map(([, v]) => [v.branch, v])) });
+  let branch = repo.defaultBranch;
+  if (remembered && remembered !== branch) {
+    try {
+      await b.head(remembered);
+      branch = remembered;
+    } catch {
+      /* the CR was merged or deleted meanwhile */
+    }
+  }
+  await enterBranch(branch, { quiet: true });
+  const arriving = !!ws.get().arrival;
+  if (arriving) await new Promise((r) => setTimeout(r, Math.max(0, ARRIVAL_MIN_MS - (Date.now() - arrivedAt))));
+  ws.set({ phase: 'ready', arrival: null, arrived: arriving ? Date.now() : null });
+  if (arriving) greetBack(user);
+  refreshChangeRequests();
+  refreshThreads();
+}
+
+/** Back from signing in again mid-work: say that nothing was lost. */
+function greetBack(user) {
+  let again = false;
+  try {
+    again = sessionStorage.getItem(REAUTH_KEY) === '1';
+    sessionStorage.removeItem(REAUTH_KEY);
+  } catch {
+    /* unavailable */
+  }
+  const n = Object.keys(ws.get().drafts).length;
+  const who = callName(user?.name);
+  if (again) toast(n ? `You’re signed in again${who ? `, ${who}` : ''} — your ${n === 1 ? 'unsaved edit is' : `${n} unsaved edits are`} right where you left ${n === 1 ? 'it' : 'them'}.` : `You’re signed in again${who ? `, ${who}` : ''}. Nothing was lost.`, { tone: 'success', timeout: 6000 });
+  else if (n) toast(`Your ${n === 1 ? 'unsaved edit is' : `${n} unsaved edits are`} still here from last time.`, { timeout: 6000 });
+}
+
+// ---------------------------------------------------------------------------
+// branches
+// ---------------------------------------------------------------------------
+
+/**
+ * Edit another branch. Keystrokes an editor is still holding land on the
+ * branch they were typed on, and a save in flight finishes first — its
+ * results belong to the branch it started on.
+ */
+export async function switchBranch(branch, opts = {}) {
+  await flushEditors();
+  if (saving) await saving.catch(() => {});
+  await flushPersist();
+  return enterBranch(branch, opts);
+}
+
+// Set while drafts were just carried from one branch to another: an editor
+// whose write was already on its way still names the old branch.
+let carried = null;
+
+/**
+ * `carry`: take the current drafts along (in memory, so nothing typed
+ * while the network calls run is lost) instead of loading the branch's own.
+ */
+async function enterBranch(branch, { quiet = false, carry = false } = {}) {
+  const [head, files] = await Promise.all([backend.head(branch), backend.listTree(branch, STUDIO.docsRoot)]);
+  let drafts;
+  const from = ws.get().branch;
+  if (carry) {
+    drafts = { ...ws.get().drafts };
+    for (const d of Object.values(drafts)) {
+      clearTimeout(persistTimers.get(d.path));
+      persistTimers.delete(d.path);
+      idbSet(draftKey(branch, d.path), d).catch(() => {});
+      idbDel(draftKey(from, d.path)).catch(() => {});
+    }
+    carried = { from, to: branch };
+  } else {
+    const entries = await idbEntries(draftPrefix(branch));
+    drafts = Object.fromEntries(entries.map(([, d]) => [d.path, d]));
+    carried = null;
+  }
+  cache = new Map();
+  inflight = new Map();
+  sessionStorage.setItem('neoflix-studio-branch', branch);
+  ws.set((s) => ({ branch, head, files, drafts, rev: s.rev + 1, save: { status: Object.keys(drafts).length ? 'dirty' : 'idle', at: null, error: null, conflicts: null } }));
+  if (!quiet && branch !== ws.get().live) {
+    const cr = ws.get().crs.find((c) => c.branch === branch);
+    toast(`Now editing ${cr ? quote(cr.title) : branch}`);
+  }
+}
+
+/** Re-read the branch from the backend (someone else may have saved). */
+export async function refresh() {
+  if (ws.get().reauth) return; // signed out: every call would only say so again
+  if (saving) await saving.catch(() => {});
+  const { branch, head } = ws.get();
+  const now = await backend.head(branch);
+  if (now !== head) {
+    const files = await backend.listTree(branch, STUDIO.docsRoot);
+    if (ws.get().branch !== branch || saving) return; // moved on meanwhile
+    cache = new Map();
+    inflight = new Map();
+    ws.set((s) => ({ head: now, files, rev: s.rev + 1 }));
+  }
+  refreshChangeRequests();
+  refreshThreads();
+}
+
+// ---------------------------------------------------------------------------
+// reading
+// ---------------------------------------------------------------------------
+
+async function loadBase(path) {
+  if (cache.has(path)) return cache.get(path);
+  if (inflight.has(path)) return inflight.get(path);
+  const { branch } = ws.get();
+  const map = cache;
+  const p = backend
+    .readFile(branch, path)
+    .then((r) => {
+      const entry = r ? { content: r.content, sha: r.sha } : { content: null, sha: null };
+      inflight.delete(path);
+      // A save may have landed while this read was in flight: its entry is
+      // newer than what we just fetched, so never overwrite it.
+      if (map !== cache) return entry;
+      if (!cache.has(path)) cache.set(path, entry);
+      return cache.get(path);
+    })
+    .catch((e) => {
+      inflight.delete(path);
+      throw e;
+    });
+  inflight.set(path, p);
+  return p;
+}
+
+/** The branch's copy, ignoring drafts. null if the file doesn't exist. */
+export async function readBase(path) {
+  return (await loadBase(path)).content;
+}
+
+/** What the Studio shows: the draft if there is one, else the branch copy. */
+export async function readText(path) {
+  const d = ws.get().drafts[path];
+  if (d) return d.delete ? null : d.content ?? null;
+  return readBase(path);
+}
+
+/**
+ * What the Studio shows, plus the version of the file it's based on —
+ * editors hand that back with their writes, so a draft always records the
+ * version its writer actually saw.
+ */
+export async function readVersion(path) {
+  const d = ws.get().drafts[path];
+  if (d) return { text: d.delete ? null : d.content ?? null, baseSha: d.baseSha ?? null };
+  const base = await loadBase(path);
+  return { text: base.content, baseSha: base.sha };
+}
+
+/** Synchronous peek (undefined = not loaded yet). */
+export function peekText(path) {
+  const d = ws.get().drafts[path];
+  if (d) return d.delete ? null : d.content;
+  return cache.get(path)?.content;
+}
+
+/** Text of many files at once (search, health checks, media usage). */
+export async function readMany(paths, { concurrency = 8 } = {}) {
+  const out = {};
+  const queue = [...paths];
+  const worker = async () => {
+    while (queue.length) {
+      const p = queue.shift();
+      try {
+        out[p] = await readText(p);
+      } catch {
+        out[p] = null;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, queue.length || 1) }, worker));
+  return out;
+}
+
+/** Files under docsRoot as the Studio sees them (drafts overlaid). */
+export function listFiles(state = ws.get()) {
+  const byPath = new Map(state.files.map((f) => [f.path, { ...f }]));
+  for (const d of Object.values(state.drafts)) {
+    if (!d.path.startsWith(`${STUDIO.docsRoot}/`)) continue;
+    if (d.delete) byPath.delete(d.path);
+    else byPath.set(d.path, { path: d.path, sha: null, size: d.base64 ? Math.round((d.base64.length * 3) / 4) : (d.content || '').length, draft: true });
+  }
+  return [...byPath.values()].sort((a, b) => a.path.localeCompare(b.path));
+}
+
+export function useFiles() {
+  return useWs((s) => listFiles(s));
+}
+
+/** A URL an <img>/<video> can show — drafts become data: URLs (CSP-safe). */
+export function assetUrl(path) {
+  const d = ws.get().drafts[path];
+  if (d?.base64) return `data:${mimeFor(path)};base64,${d.base64}`;
+  return backend ? backend.rawUrl(ws.get().branch, path) : '';
+}
+
+// ---------------------------------------------------------------------------
+// drafts
+// ---------------------------------------------------------------------------
+
+let persistTimers = new Map();
+function persist(branch, draft) {
+  clearTimeout(persistTimers.get(draft.path));
+  persistTimers.set(
+    draft.path,
+    setTimeout(() => {
+      persistTimers.delete(draft.path);
+      idbSet(draftKey(branch, draft.path), draft).catch(() => {});
+    }, 250),
+  );
+}
+
+function putDraft(draft) {
+  const { branch } = ws.get();
+  ws.set((s) => ({ drafts: { ...s.drafts, [draft.path]: draft }, save: { ...s.save, status: 'dirty', error: null } }));
+  persist(branch, draft);
+  scheduleAutosave();
+}
+
+function dropDraft(path) {
+  const { branch } = ws.get();
+  clearTimeout(persistTimers.get(path));
+  idbDel(draftKey(branch, path)).catch(() => {});
+  ws.set((s) => {
+    const drafts = { ...s.drafts };
+    delete drafts[path];
+    return { drafts, save: { ...s.save, status: Object.keys(drafts).length ? s.save.status : 'idle' } };
+  });
+}
+
+/**
+ * Record new text for a file. Writing the branch's own text clears the draft.
+ *
+ *   branch   the branch the writer's text belongs to (an editor still
+ *            flushing after a switch); a write for another branch is kept
+ *            as that branch's draft and doesn't touch this one
+ *   baseSha  the version the writer's text was derived from; null = "this
+ *            is a new file" (so an existing one is a conflict, not
+ *            something to overwrite). Default: the branch's current copy.
+ */
+export async function writeText(path, content, { branch, baseSha } = {}) {
+  const target = () => (branch && carried && branch === carried.from && ws.get().branch === carried.to ? carried.to : branch);
+  if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
+  let loaded = null;
+  try {
+    loaded = await loadBase(path);
+  } catch (e) {
+    // offline or rate-limited: keep the words if we know what they're based on
+    if (baseSha === undefined && !ws.get().drafts[path]) throw e;
+  }
+  if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
+  // Re-read after the await: a save that finished meanwhile moved the base.
+  const base = cache.get(path) ?? loaded;
+  const prev = ws.get().drafts[path];
+  // While a save of this file is in flight, its text is about to become the
+  // branch's: typing back to the old text (undo) is an edit, not a no-op.
+  if (base && base.content === content && !inSave?.has(path)) {
+    if (prev) dropDraft(path);
+    return;
+  }
+  if (prev && !prev.delete && prev.content === content) return;
+  const from = prev ? prev.baseSha : baseSha !== undefined ? baseSha : base ? base.sha : null;
+  putDraft({ path, content, baseSha: from, updatedAt: Date.now() });
+}
+
+/** A write for a branch we've left: it becomes that branch's draft. */
+async function stash(branch, path, content, baseSha) {
+  const key = draftKey(branch, path);
+  const prev = await idbGet(key).catch(() => null);
+  await idbSet(key, { path, content, baseSha: prev ? prev.baseSha : baseSha ?? null, updatedAt: Date.now() });
+}
+
+/**
+ * The branch's blob sha for a file, without downloading it when the tree
+ * listing already knows it — a replaced or deleted video can be tens of MB.
+ * null when the file doesn't exist on the branch.
+ */
+async function baseShaOf(path) {
+  if (cache.has(path)) return cache.get(path).sha;
+  const listed = ws.get().files.find((f) => f.path === path);
+  if (listed) return listed.sha;
+  if (ws.get().files.length && path.startsWith(`${STUDIO.docsRoot}/`)) return null;
+  return (await loadBase(path).catch(() => ({ sha: null }))).sha;
+}
+
+export async function writeBinary(path, base64) {
+  putDraft({ path, base64, baseSha: await baseShaOf(path), updatedAt: Date.now() });
+}
+
+export async function deleteFile(path) {
+  const sha = await baseShaOf(path);
+  if (sha == null) {
+    // New, and being committed right now: dropping the draft wouldn't stop
+    // that commit, and the file would stay on the branch after she removed
+    // it. The removal waits as a draft on top of the save (which gives it
+    // the committed sha, or forgets it if the save fails).
+    const saving = inSave?.get(path);
+    if (saving && !saving.delete) putDraft({ path, delete: true, baseSha: null, updatedAt: Date.now() });
+    else if (ws.get().drafts[path]) dropDraft(path); // never saved: just forget it
+    return;
+  }
+  putDraft({ path, delete: true, baseSha: sha, updatedAt: Date.now() });
+}
+
+export function discard(path) {
+  undoDraft(path);
+  ws.set((s) => ({ rev: s.rev + 1 }));
+}
+
+export function discardAll() {
+  for (const p of Object.keys(ws.get().drafts)) undoDraft(p);
+  ws.set((s) => ({ rev: s.rev + 1, save: Object.keys(s.drafts).length ? s.save : { status: 'idle', at: null, error: null, conflicts: null } }));
+}
+
+// Throwing a draft away while it is being saved can't stop the commit; it
+// becomes a new draft that puts the file back the way it was, which the
+// next save commits. (A binary has no text to put back: History can.)
+function undoDraft(path) {
+  const saved = inSave?.get(path);
+  if (!saved) return dropDraft(path);
+  const before = cache.get(path);
+  if (!before || (before.content == null && before.sha != null)) {
+    toast('That change was already being saved — use History to restore the earlier version.', { tone: 'error' });
+    return;
+  }
+  putDraft(before.content == null ? { path, delete: true, baseSha: saved.baseSha, updatedAt: Date.now() } : { path, content: before.content, baseSha: saved.baseSha, updatedAt: Date.now() });
+}
+
+export const isDirty = (path) => !!ws.get().drafts[path];
+
+// ---------------------------------------------------------------------------
+// saving
+// ---------------------------------------------------------------------------
+
+let autosaveTimer = null;
+function scheduleAutosave() {
+  clearTimeout(autosaveTimer);
+  const st = settings.get();
+  if (!st.autosave || ws.get().reauth) return; // signed out: drafts wait on this device
+  const secs = st.autosaveSeconds ?? (ws.get().kind === 'local' ? 4 : 30);
+  autosaveTimer = setTimeout(() => save({ auto: true }).catch(() => {}), secs * 1000);
+}
+
+function describe(drafts) {
+  const pages = drafts.filter((d) => d.path.endsWith('.md') && d.path !== STUDIO.summaryPath);
+  const titleOf = (d) => (!d.delete && d.content?.match(/^#\s+(.+?)\s*$/m)?.[1]) || d.path.split('/').pop().replace(/\.md$/, '').replace(/[-_]/g, ' ');
+  const names = pages.map(titleOf);
+  const parts = [];
+  if (names.length === 1) parts.push(`${drafts.find((d) => d === pages[0])?.delete ? 'Delete' : 'Update'} “${names[0]}”`);
+  else if (names.length > 1) parts.push(`Update ${names.length} pages`);
+  if (drafts.some((d) => d.path === STUDIO.summaryPath)) parts.push(parts.length ? 'reorder table of contents' : 'Reorder table of contents');
+  const media = drafts.filter((d) => d.base64).length;
+  if (media) parts.push(`${parts.length ? 'add' : 'Add'} ${media} file${media > 1 ? 's' : ''}`);
+  const site = drafts.filter((d) => d.path.startsWith('website/')).length;
+  if (site) parts.push(`${parts.length ? 'edit' : 'Edit'} site copy`);
+  return parts.join(', ') || 'Studio edits';
+}
+
+let saving = null;
+let inSave = null; // path → the draft being committed right now
+
+/**
+ * Commit every draft on the current branch as one commit.
+ * On the live branch, in change-request mode, a change request is opened
+ * first (GitBook's flow: editing starts a change request).
+ */
+export function save(opts = {}) {
+  if (ws.get().reauth) {
+    // Signed out: the edits are safe on this device; saving needs her back.
+    if (!opts.auto) showReauth();
+    return Promise.reject(new StudioError('auth', 'Sign in again to save. Your edits are kept on this device.'));
+  }
+  if (saving) return saving.then(() => (Object.keys(ws.get().drafts).length ? save(opts) : null));
+  saving = doSave(opts).finally(() => {
+    saving = null;
+  });
+  return saving;
+}
+
+const beforeSave = new Set();
+const flushEditors = () => Promise.all([...beforeSave].map((fn) => Promise.resolve().then(fn).catch(() => {})));
+/** Let editors write what they're still holding (before editing the same file from elsewhere). */
+export const flushEdits = flushEditors;
+/**
+ * Editors register a flush here, so a save includes keystrokes they are
+ * still debouncing. The function may return a promise (a pending write).
+ */
+export function onBeforeSave(fn) {
+  beforeSave.add(fn);
+  return () => beforeSave.delete(fn);
+}
+
+async function doSave({ message, auto = false, crTitle } = {}) {
+  clearTimeout(autosaveTimer);
+  await flushEditors();
+  await flushPersist();
+  let { branch, live } = ws.get();
+  let list = Object.values(ws.get().drafts);
+  if (!list.length) return null;
+  const crMode = settings.get().publishMode === 'change-requests';
+  let opened = null; // a change request this save started
+
+  // A change request someone already merged or closed takes no more edits:
+  // they'd sit on its branch and never reach the site.
+  if (branch !== live && !ws.get().pending[branch]) {
+    const crs = await backend.listChangeRequests().catch(() => null);
+    const cr = crs?.find((c) => c.branch === branch);
+    if (crs) ws.set({ crs });
+    if (cr && cr.status !== 'open') {
+      toast(`${quote(cr.title)} was already ${cr.status === 'merged' ? 'merged' : 'closed'} — ${crMode ? 'your edits go into a new change request' : 'saving your edits to live'}`);
+      if (crMode) {
+        opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+        branch = opened.branch;
+      }
+      else {
+        await enterBranch(live, { quiet: true, carry: true });
+        branch = live;
+      }
+      list = Object.values(ws.get().drafts); // carried in memory, with anything typed meanwhile
+    }
+  }
+
+  if (branch === live && crMode) {
+    opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+    branch = opened.branch;
+    list = Object.values(ws.get().drafts);
+  }
+
+  ws.set((s) => ({ save: { ...s.save, status: 'saving', error: null } }));
+  const changes = list.map((d) =>
+    d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
+  );
+  const msg = message || describe(list);
+  inSave = new Map(list.map((d) => [d.path, d]));
+  try {
+    const res = await commitWithRebase(branch, msg, changes, list);
+    const entries = await Promise.all(
+      list.map(async (d) => {
+        if (d.delete) return { content: null, sha: null };
+        if (d.base64 != null) return { content: null, sha: await gitBlobSha(base64ToBytes(d.base64)) };
+        return { content: d.content, sha: await gitBlobSha(d.content) };
+      }),
+    );
+    list.forEach((d, i) => {
+      const entry = entries[i];
+      cache.set(d.path, entry);
+      // Only clear drafts that weren't edited again while we were saving;
+      // one that was is now an edit on top of what we just committed.
+      const cur = ws.get().drafts[d.path];
+      if (cur && cur.updatedAt === d.updatedAt) dropDraft(d.path);
+      else if (cur && !cur.delete && cur.content === entry.content) dropDraft(d.path);
+      else if (cur && cur.delete && entry.sha == null) dropDraft(d.path); // removing what is now gone
+      else if (cur && cur.baseSha !== entry.sha) putDraft({ ...cur, baseSha: entry.sha });
+    });
+    inSave = null;
+    if (ws.get().pending[branch]) {
+      // From here on its branch holds saved work: never just delete it.
+      const meta = { ...ws.get().pending[branch], saved: true };
+      await idbSet(pendingKey(branch), meta).catch(() => {});
+      ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
+      await promotePending(branch).catch((e) => toast(`Saved, but the change request couldn’t be opened for review (${e.message}). Your work is safe on its branch — use “Open for review” to try again.`, { tone: 'error' }));
+    }
+    if (opened) toast(`Saved as a new change request, ${quote(opened.title)} — nothing is live until it’s merged`);
+    const files = await backend.listTree(branch, STUDIO.docsRoot).catch(() => ws.get().files);
+    ws.set((s) => ({
+      head: res.sha,
+      files,
+      save: { status: Object.keys(s.drafts).length ? 'dirty' : 'saved', at: Date.now(), error: null, conflicts: null },
+    }));
+    if (Object.keys(ws.get().drafts).length) scheduleAutosave();
+    return res;
+  } catch (e) {
+    inSave = null;
+    // A removal queued on top of a file this save was adding: nothing was added, so nothing to remove.
+    for (const d of list) {
+      const cur = ws.get().drafts[d.path];
+      if (cur?.delete && cur.baseSha == null) dropDraft(d.path);
+    }
+    if (e.code === 'conflict' && e.detail?.conflicts) {
+      ws.set({ save: { status: 'conflict', at: null, error: e.message, conflicts: e.detail.conflicts } });
+    } else {
+      const signedOut = !!ws.get().reauth;
+      ws.set({ save: { status: signedOut ? 'dirty' : 'error', at: null, error: signedOut ? null : e.message, conflicts: null } });
+      if (!auto && !signedOut) toast(e.message, { tone: 'error' }); // (signed out: <Reauth> says it)
+    }
+    throw e;
+  }
+}
+
+/**
+ * Commit on the branch exactly as it is now. First: does every draft still
+ * sit on the version it was edited from? Then commit with that head as the
+ * expected parent, so nothing can land in between unchecked; if something
+ * did, check again on top of it.
+ */
+async function commitWithRebase(branch, message, changes, list) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const head = await backend.head(branch);
+    const conflicts = await changedUnderneath(branch, list);
+    if (conflicts.length) {
+      throw new StudioError('conflict', `Someone else changed ${conflicts.length === 1 ? 'this file' : `${conflicts.length} of these files`} while you were editing.`, { conflicts, head });
+    }
+    try {
+      const res = await backend.commit(branch, { message, changes, expectedHead: head });
+      ws.set({ head: res.sha });
+      return res;
+    } catch (e) {
+      if (e.code !== 'conflict' || e.detail?.conflicts) throw e;
+    }
+  }
+  throw new StudioError('conflict', 'The branch keeps moving — try again in a moment.');
+}
+
+/** Drafts whose file no longer is the version they were edited from. Read errors propagate. */
+async function changedUnderneath(branch, list) {
+  const dirs = list.map((d) => d.path.split('/').slice(0, -1));
+  let common = dirs[0] || [];
+  for (const d of dirs) {
+    let i = 0;
+    while (i < common.length && common[i] === d[i]) i++;
+    common = common.slice(0, i);
+  }
+  const now = new Map((await backend.listTree(branch, common.join('/'))).map((f) => [f.path, f.sha]));
+  const out = [];
+  for (const d of list) {
+    const theirSha = now.get(d.path) ?? null;
+    if (theirSha === (d.baseSha ?? null)) continue;
+    if (d.delete && theirSha == null) continue; // already gone
+    // Both sides arrived at the same text: nothing to decide.
+    if (!d.delete && d.base64 == null && theirSha && theirSha === (await gitBlobSha(d.content))) continue;
+    const binary = d.base64 != null || /\.(png|jpe?g|gif|webp|svg|mp4|webm|pdf|woff2?)$/i.test(d.path);
+    const theirs = theirSha && !binary ? ((await backend.readFile(branch, d.path))?.content ?? null) : null;
+    out.push({ path: d.path, theirs, theirSha, mine: d.delete || d.base64 != null ? null : d.content, binary, deleted: !!d.delete });
+  }
+  return out;
+}
+
+/** Resolve a save conflict for one file: keep 'mine' or take 'theirs'. */
+export async function resolveConflict(path, choice) {
+  const c = ws.get().save.conflicts?.find((x) => x.path === path);
+  if (!c) return;
+  cache.delete(path);
+  if (choice === 'theirs') dropDraft(path);
+  else {
+    const d = ws.get().drafts[path];
+    if (d) putDraft({ ...d, baseSha: c.theirSha });
+  }
+  const rest = ws.get().save.conflicts.filter((x) => x.path !== path);
+  ws.set((s) => ({ rev: s.rev + 1, save: { ...s.save, conflicts: rest.length ? rest : null, status: rest.length ? 'conflict' : 'dirty' } }));
+  if (!rest.length) {
+    ws.set({ head: await backend.head(ws.get().branch) });
+    await save().catch(() => {});
+  }
+}
+
+async function flushPersist() {
+  const { branch, drafts } = ws.get();
+  const pending = [...persistTimers.keys()];
+  for (const p of pending) {
+    clearTimeout(persistTimers.get(p));
+    persistTimers.delete(p);
+    if (drafts[p]) await idbSet(draftKey(branch, p), drafts[p]).catch(() => {});
+  }
+}
+
+// ---------------------------------------------------------------------------
+// change requests
+// ---------------------------------------------------------------------------
+
+export async function refreshChangeRequests() {
+  try {
+    ws.set({ crs: await backend.listChangeRequests() });
+  } catch (e) {
+    console.warn('[studio] change requests', e);
+  }
+}
+
+/**
+ * Start a change request from live. `carryDrafts`: move live's drafts into it.
+ *
+ * Only the branch is created here. The pull request itself is opened by the
+ * first save (GitHub refuses a PR with no commits); until then the CR is
+ * "pending" — it has a title and a branch, and shows as a draft.
+ */
+export async function openChangeRequest(title, { description = '', carryDrafts = false, fromSave = false } = {}) {
+  if (!fromSave) {
+    // (a save that opens one has already flushed, and is the save in flight)
+    await flushEditors();
+    if (saving) await saving.catch(() => {});
+  }
+  const { live } = ws.get();
+  const name = branchForTitle(title);
+  await backend.createBranch(name, live);
+  const meta = { branch: name, title, description, createdAt: new Date().toISOString() };
+  await idbSet(pendingKey(name), meta);
+  ws.set((s) => ({ pending: { ...s.pending, [name]: meta } }));
+  await enterBranch(name, { quiet: true, carry: carryDrafts });
+  // (a save that opens one says so itself, once the save has gone through)
+  if (!fromSave) toast(`Change request ${quote(title)} started — it opens for review when you first save`);
+  return { ...meta, status: 'draft', id: null };
+}
+
+/** After a save: a pending change request becomes a real one. */
+async function promotePending(branch) {
+  const meta = ws.get().pending[branch];
+  if (!meta) return;
+  const cr = await backend.createChangeRequest({ title: meta.title, description: meta.description, branch });
+  await idbDel(pendingKey(branch));
+  ws.set((s) => {
+    const pending = { ...s.pending };
+    delete pending[branch];
+    return { pending, crs: [cr, ...s.crs.filter((c) => c.id !== cr.id)] };
+  });
+}
+
+/** A saved change request whose pull request couldn't be opened: try again. */
+export async function openForReview(branch) {
+  await promotePending(branch);
+  toast('Opened for review', { tone: 'success' });
+}
+
+/** Throw away a change request that was never saved (its branch too). */
+export async function discardPending(branch) {
+  if (ws.get().pending[branch]?.saved) {
+    throw new StudioError('invalid', 'This change request already has saved work on it, so it can’t just be thrown away. Open it for review, then close it there if you don’t want it.');
+  }
+  await idbDel(pendingKey(branch));
+  for (const [k] of await idbEntries(draftPrefix(branch))) await idbDel(k);
+  ws.set((s) => {
+    const pending = { ...s.pending };
+    delete pending[branch];
+    return { pending };
+  });
+  if (ws.get().branch === branch) await enterBranch(ws.get().live, { quiet: true });
+  await backend.deleteBranch(branch).catch(() => {});
+}
+
+export async function updateChangeRequest(id, patch) {
+  if (id == null) {
+    // pending: just metadata for now
+    const { branch } = ws.get();
+    const meta = { ...ws.get().pending[branch], ...patch };
+    await idbSet(pendingKey(branch), meta);
+    ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
+    return { ...meta, status: 'draft', id: null };
+  }
+  const cr = await backend.updateChangeRequest(id, patch);
+  ws.set((s) => ({ crs: s.crs.map((c) => (c.id === cr.id ? cr : c)) }));
+  return cr;
+}
+
+export async function mergeChangeRequest(cr) {
+  const editing = ws.get().branch === cr.branch;
+  if (editing) {
+    await flushEditors();
+    if (Object.keys(ws.get().drafts).length) await save();
+  } else {
+    // Its unsaved edits would be stranded behind a merged change request.
+    const unsaved = (await idbEntries(draftPrefix(cr.branch))).length;
+    if (unsaved) throw new StudioError('invalid', `${quote(cr.title)} has ${unsaved === 1 ? 'an unsaved edit' : `${unsaved} unsaved edits`}. Open it to save or discard ${unsaved === 1 ? 'it' : 'them'} first.`);
+  }
+  // Publish exactly the version that was reviewed: if more was saved to it
+  // meanwhile, the merge is refused rather than publishing it unseen.
+  const sha = editing ? ws.get().head : cr.headSha;
+  const merged = await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})`, sha });
+  ws.set((s) => ({ crs: s.crs.map((c) => (c.id === merged.id ? merged : c)) }));
+  if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
+  else if (ws.get().branch === ws.get().live) {
+    cache = new Map();
+    await refresh();
+  }
+  toast(`Merged ${quote(cr.title)} — ${ws.get().kind === 'github' ? 'live on the site after the next deploy (a minute or two)' : 'it’s live'}`, { tone: 'success' });
+  return merged;
+}
+
+export async function closeChangeRequest(cr) {
+  const closed = await updateChangeRequest(cr.id, { status: 'closed' });
+  if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
+  return closed;
+}
+
+export async function updateFromLive(cr) {
+  await backend.updateFromBase(cr.branch, ws.get().live);
+  if (ws.get().branch === cr.branch) {
+    cache = new Map();
+    await refresh();
+    ws.set((s) => ({ rev: s.rev + 1 }));
+  }
+  toast('Brought in the latest live changes');
+}
+
+export const currentCR = (s = ws.get()) =>
+  s.crs.find((c) => c.branch === s.branch) || (s.pending[s.branch] ? { ...s.pending[s.branch], id: null, status: 'draft' } : null);
+
+// ---------------------------------------------------------------------------
+// comments
+// ---------------------------------------------------------------------------
+
+export async function refreshThreads() {
+  try {
+    ws.set({ threads: await backend.listThreads() });
+  } catch (e) {
+    console.warn('[studio] comments', e);
+  }
+}
+
+function upsertThread(t) {
+  ws.set((s) => ({ threads: s.threads.some((x) => x.id === t.id) ? s.threads.map((x) => (x.id === t.id ? t : x)) : [...s.threads, t] }));
+  return t;
+}
+
+export async function createThread(input) {
+  const cr = currentCR();
+  return upsertThread(await backend.createThread({ ...input, cr: input.cr ?? cr?.id ?? null }));
+}
+export async function replyThread(id, body) {
+  return upsertThread(await backend.reply(id, body));
+}
+export async function resolveThread(id, resolved = true) {
+  return upsertThread(await backend.setResolved(id, resolved));
+}
+
+// ---------------------------------------------------------------------------
+// misc
+// ---------------------------------------------------------------------------
+
+export async function history(path, opts) {
+  return backend.history(ws.get().branch, path, opts);
+}
+
+export async function readAt(sha, path) {
+  return (await backend.readFileAt(sha, path))?.content ?? null;
+}
+
+/** Remember small UI facts per repo (last page opened, etc.). */
+export const memo = {
+  get: (k) => idbGet(`memo:${k}`),
+  set: (k, v) => idbSet(`memo:${k}`, v),
+};
+
+// Warn before closing a tab with unsaved drafts that aren't in IndexedDB yet.
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', (e) => {
+    if (persistTimers.size || saving) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+}

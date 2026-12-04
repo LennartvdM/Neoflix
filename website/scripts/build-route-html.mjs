@@ -441,10 +441,11 @@ async function main() {
   // after downloading the file — so Google was pulling 24MB of papers,
   // seeing "noindex", discarding them, and coming back later. Disallow
   // stops the fetch instead of wasting it. Readers are unaffected;
-  // robots.txt binds crawlers, not browsers.
+  // robots.txt binds crawlers, not browsers. /studio/ is the site's
+  // editor (STUDIO.md) and its GitHub proxy: nothing there is content.
   await fs.writeFile(
     path.join(outDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\nDisallow: /papers/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nDisallow: /papers/\nDisallow: /studio/\nDisallow: /studio-api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
   );
 
   console.log(

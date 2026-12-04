@@ -1,0 +1,436 @@
+/**
+ * DocPage.jsx — one toolbox page in the editor: cover, icon, title and
+ * description on top (GitBook's page header), the block editor below,
+ * the outline on the right, and optional preview / comments / history.
+ *
+ * Saving model: every edit re-serialises the page (source-preserving, see
+ * core/gitbook/serialize.js) into a workspace draft a moment later. The
+ * workspace commits drafts; this component never talks to a backend.
+ */
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEditor, EditorContent } from '@tiptap/react';
+import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2 } from 'lucide-react';
+import { parsePage } from '../../core/gitbook/parse.js';
+import { serializePage } from '../../core/gitbook/serialize.js';
+import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
+import { editorExtensions, commentKey } from '../editor/extensions.jsx';
+import { FormattingToolbar, TableToolbar, LinkPeek } from '../editor/Toolbars.jsx';
+import BlockHandle from '../editor/BlockHandle.jsx';
+import { ws, useWs, readVersion, writeText, discard, onBeforeSave } from '../state/workspace.js';
+import { toast } from '../components/toast.js';
+import { useSettings } from '../state/settings.js';
+import { useUi, ui, setRightPanel } from '../state/ui.js';
+import { setNavTitle } from '../state/tree.js';
+import { liveUrlFor } from '../state/pages.js';
+import { docAbs } from '../config.js';
+import { displayUrl, assetRef } from '../lib/assets.js';
+import { pickMedia } from '../components/pickers.jsx';
+import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
+import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, useAsk, Field } from '../components/ui.jsx';
+import EmojiPicker from '../components/EmojiPicker.jsx';
+import CommentsPanel from '../components/CommentsPanel.jsx';
+import { addPage } from '../state/tree.js';
+
+const Preview = lazy(() => import('../components/Preview.jsx'));
+const HistoryPanel = lazy(() => import('../components/HistoryPanel.jsx'));
+
+export default function DocPage({ rel }) {
+  const path = docAbs(rel);
+  const [loaded, setLoaded] = useState({ status: 'loading' });
+  const [nonce, setNonce] = useState(0);
+  const lastWritten = useRef(null);
+  // The branch and file version the editor's text belongs to, handed back
+  // with every write: a write still in flight after a switch belongs to the
+  // branch it was typed on, and a draft records the version its writer saw.
+  const version = useRef({ branch: undefined, baseSha: undefined });
+  const rev = useWs((s) => s.rev);
+  const branch = useWs((s) => s.branch);
+  const draft = useWs((s) => s.drafts[path]);
+  const { crumbs, title: navTitle } = useDocCrumbs(rel);
+  const threads = useWs((s) => s.threads.filter((t) => t.path === path && !t.resolved).length);
+
+  // (Re)load when the page, branch or underlying file changes — but not
+  // when the change is the draft this editor just wrote.
+  useEffect(() => {
+    let live = true;
+    const of = `${path}@${branch}`;
+    readVersion(path)
+      .then(({ text, baseSha }) => {
+        if (!live) return;
+        version.current = { branch, baseSha };
+        if (text != null && text === lastWritten.current) return;
+        lastWritten.current = text;
+        // Tagged with its page and version: until the new text arrives, the
+        // previous one must never be mounted under the new path or branch.
+        setLoaded(text == null ? { status: 'missing', of } : { status: 'ready', text, of });
+        setNonce((n) => n + 1);
+      })
+      .catch((e) => live && setLoaded({ status: 'error', error: e.message, of }));
+    return () => {
+      live = false;
+    };
+  }, [path, rev, branch, draft?.updatedAt]);
+
+  useEffect(() => {
+    lastWritten.current = null;
+  }, [path, branch]);
+
+  const state = loaded.of === `${path}@${branch}` ? loaded.status : 'loading';
+  return (
+    <>
+      <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} />
+      <MirrorBanner />
+      <ChangeRequestStrip />
+      {state === 'loading' && <PageSkeleton />}
+      {state === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
+      {state === 'missing' && <MissingPage rel={rel} />}
+      {state === 'ready' && (
+        <Editor
+          key={`${path}@${branch}#${nonce}`}
+          rel={rel}
+          path={path}
+          text={loaded.text}
+          dirty={!!draft}
+          version={version}
+          onWrite={(t) => {
+            lastWritten.current = t;
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function PageSkeleton() {
+  return (
+    <div className="st-doc" style={{ display: 'grid', gap: 14 }}>
+      <div className="st-skeleton" style={{ height: 40, width: '60%' }} />
+      <div className="st-skeleton" style={{ height: 18, width: '85%' }} />
+      <div className="st-skeleton" style={{ height: 120 }} />
+      <div className="st-skeleton" style={{ height: 18, width: '70%' }} />
+      <div className="st-skeleton" style={{ height: 18, width: '78%' }} />
+    </div>
+  );
+}
+
+function MissingPage({ rel }) {
+  return (
+    <Empty
+      icon={FileQuestion}
+      title="This page has no file"
+      action={
+        <Button variant="primary" icon={FilePlus2} onClick={() => writeText(docAbs(rel), `# ${rel.split('/').pop().replace(/\.md$/, '').replace(/[-_]/g, ' ')}\n`, { baseSha: null }).catch((e) => toast(e.message, { tone: 'error' }))}>
+          Create it
+        </Button>
+      }
+    >
+      The table of contents lists <span className="st-mono">{rel}</span>, but there is no such file on this version.
+    </Empty>
+  );
+}
+
+function Editor({ rel, path, text, dirty, version, onWrite }) {
+  const page = useMemo(() => parsePage(text), [text]);
+  const fm0 = page.frontmatter?.data || {};
+  const [title, setTitle] = useState(page.title || '');
+  const [fm, setFm] = useState(fm0);
+  const [headings, setHeadings] = useState([]);
+  const [words, setWords] = useState(0);
+  const [iconAnchor, setIconAnchor] = useState(null);
+  const [iconOpen, setIconOpen] = useState(false);
+  const preview = useSettings((s) => s.preview);
+  const width = useSettings((s) => s.width);
+  const spellcheck = useSettings((s) => s.spellcheck);
+  const outlineOn = useSettings((s) => s.outline);
+  const rightPanel = useUi((s) => s.rightPanel);
+  const [previewText, setPreviewText] = useState(text);
+  const latest = useRef({ title, fm });
+  latest.current = { title, fm };
+  const timer = useRef(null);
+  const navTimer = useRef(null);
+  const ask = useAsk();
+
+  const flush = useCallback(
+    (editor) => {
+      clearTimeout(timer.current);
+      timer.current = null;
+      if (!editor || editor.isDestroyed) return;
+      const out = serializePage(page, {
+        doc: editor.getJSON(),
+        title: latest.current.title,
+        titleAnchor: page.titleAnchor,
+        frontmatter: latest.current.fm,
+      });
+      onWrite(out);
+      setPreviewText(out);
+      // A failed write (offline, say) must not pass silently: the words
+      // would be lost when the tab closes.
+      return writeText(path, out, version.current).catch((e) => toast(`Couldn’t keep your last edit: ${e.message}`, { tone: 'error' }));
+    },
+    [page, path, onWrite, version],
+  );
+
+  const editorRef = useRef(null);
+  const schedule = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => flush(editorRef.current), 350);
+  }, [flush]);
+
+  const editor = useEditor(
+    {
+      extensions: editorExtensions({ rel }),
+      content: page.doc,
+      editorProps: {
+        attributes: { class: 'st-prose', spellcheck: spellcheck ? 'true' : 'false', 'aria-label': 'Page content' },
+      },
+      onUpdate: ({ editor: e }) => {
+        schedule();
+        setHeadings(collectHeadings(e));
+        setWords(countWords(e));
+      },
+      onCreate: ({ editor: e }) => {
+        setHeadings(collectHeadings(e));
+        setWords(countWords(e));
+      },
+    },
+    [page, rel],
+  );
+  editorRef.current = editor;
+
+  // Flush pending edits when leaving the page, and before any save.
+  useEffect(() => () => timer.current && flush(editorRef.current), [flush]);
+  useEffect(() => onBeforeSave(() => (timer.current ? flush(editorRef.current) : null)), [flush]);
+
+  // Comment highlights for this page's open threads.
+  const threads = useWs((s) => s.threads);
+  const focusThread = useUi((s) => s.focusThread);
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    const mine = threads.filter((t) => t.path === path && !t.resolved);
+    editor.view.dispatch(editor.state.tr.setMeta(commentKey, { threads: mine, active: focusThread }));
+  }, [editor, threads, path, focusThread]);
+
+  useEffect(() => {
+    if (!editor) return;
+    const on = (e) => {
+      ui.set({ rightPanel: 'comments', focusThread: e.detail });
+    };
+    editor.view.dom.addEventListener('studio:thread', on);
+    return () => editor.view.dom.removeEventListener('studio:thread', on);
+  }, [editor]);
+
+  const changeTitle = (t) => {
+    setTitle(t);
+    schedule();
+    clearTimeout(navTimer.current);
+    navTimer.current = setTimeout(() => t.trim() && setNavTitle(rel, t.trim()), 600);
+  };
+  const changeFm = (patch) => {
+    setFm((f) => {
+      const next = { ...f, ...patch };
+      for (const k of Object.keys(patch)) if (patch[k] == null || patch[k] === '') delete next[k];
+      latest.current = { ...latest.current, fm: next };
+      return next;
+    });
+    schedule();
+  };
+
+  const cover = fm.cover ? displayUrl(fm.cover) : null;
+  const liveUrl = liveUrlFor(rel);
+
+  const startComment = (quote) => ui.set({ rightPanel: 'comments', focusThread: null, newThreadQuote: quote });
+
+  return (
+    <div className="st-scroll" id="st-doc-scroll">
+      <div className="st-doc-layout" data-preview={preview} data-rail={!outlineOn && !rightPanel ? 'off' : undefined}>
+        <div style={{ minWidth: 0 }}>
+          <article className="st-doc" data-width={width}>
+            {cover && (
+              <div className="st-cover" style={{ backgroundImage: `url("${cover}")` }}>
+                <div className="st-cover-actions">
+                  <Button
+                    size="sm"
+                    icon={Replace}
+                    onClick={async () => {
+                      const n = await pickMedia({ accept: 'image', title: 'Cover image' });
+                      if (n) changeFm({ cover: assetRef(rel, n) });
+                    }}
+                  >
+                    Change cover
+                  </Button>
+                  <Button size="sm" icon={Trash2} onClick={() => changeFm({ cover: null, coverY: null })}>
+                    Remove
+                  </Button>
+                </div>
+              </div>
+            )}
+            <header className="st-doc-head">
+              {fm.icon ? (
+                <button type="button" ref={setIconAnchor} className="st-page-icon" onClick={() => setIconOpen(true)} aria-label="Change page icon">
+                  {fm.icon}
+                </button>
+              ) : null}
+              <div className="st-page-meta-actions">
+                {!fm.icon && (
+                  <Button ref={setIconAnchor} size="sm" variant="ghost" icon={Smile} onClick={() => setIconOpen(true)}>
+                    Add icon
+                  </Button>
+                )}
+                {!fm.cover && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    icon={ImagePlus}
+                    onClick={async () => {
+                      const n = await pickMedia({ accept: 'image', title: 'Cover image' });
+                      if (n) changeFm({ cover: assetRef(rel, n) });
+                    }}
+                  >
+                    Add cover
+                  </Button>
+                )}
+                {dirty && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    icon={RotateCcw}
+                    onClick={async () => {
+                      if (await ask.confirm({ title: 'Discard your changes to this page?', message: 'The page goes back to its last saved version.', tone: 'danger', confirmLabel: 'Discard' })) discard(path);
+                    }}
+                  >
+                    Discard changes
+                  </Button>
+                )}
+              </div>
+              <Popover anchor={iconAnchor} open={iconOpen} onClose={() => setIconOpen(false)} label="Page icon">
+                <EmojiPicker
+                  onPick={(e) => {
+                    changeFm({ icon: e });
+                    setIconOpen(false);
+                  }}
+                  onRemove={fm.icon ? () => (changeFm({ icon: null }), setIconOpen(false)) : null}
+                />
+              </Popover>
+              <AutoTextarea
+                className="st-title-input"
+                value={title}
+                placeholder="Page title"
+                onChange={changeTitle}
+                onEnter={() => editor?.commands.focus('start')}
+                aria-label="Page title"
+                spellCheck={spellcheck}
+              />
+              <AutoTextarea
+                className="st-desc-input"
+                value={fm.description || ''}
+                placeholder="Add a description — it shows under the title and in search results"
+                onChange={(v) => changeFm({ description: v })}
+                onEnter={() => editor?.commands.focus('start')}
+                aria-label="Page description"
+                spellCheck={spellcheck}
+              />
+            </header>
+            {editor ? (
+              <div className="st-editor">
+                <EditorContent editor={editor} />
+                <FormattingToolbar editor={editor} onComment={startComment} />
+                <TableToolbar editor={editor} />
+                <LinkPeek editor={editor} />
+                <BlockHandle editor={editor} liveUrl={liveUrl} />
+              </div>
+            ) : (
+              <Spinner />
+            )}
+          </article>
+        </div>
+        {preview === 'split' ? (
+          <Suspense fallback={<div className="st-preview" />}>
+            <Preview rel={rel} text={previewText} />
+          </Suspense>
+        ) : rightPanel === 'comments' ? (
+          <CommentsPanel path={path} editor={editor} />
+        ) : rightPanel === 'history' ? (
+          <Suspense fallback={<aside className="st-rail" />}>
+            <HistoryPanel path={path} />
+          </Suspense>
+        ) : outlineOn ? (
+          <Outline headings={headings} words={words} />
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function collectHeadings(editor) {
+  const out = [];
+  editor.state.doc.descendants((node, pos) => {
+    if (node.type.name === 'heading') {
+      out.push({ level: node.attrs.level, text: node.textContent, pos, id: slugifyHeading(node.textContent) });
+      return false;
+    }
+    return true;
+  });
+  return out;
+}
+
+function countWords(editor) {
+  const { doc } = editor.state;
+  return (doc.textBetween(0, doc.content.size, ' ', ' ').match(/\S+/g) || []).length;
+}
+
+function Outline({ headings, words }) {
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    const root = document.getElementById('st-doc-scroll');
+    if (!root) return;
+    const on = () => {
+      const els = [...document.querySelectorAll('.st-editor .ProseMirror h1, .st-editor .ProseMirror h2, .st-editor .ProseMirror h3')];
+      let current = null;
+      for (const el of els) if (el.getBoundingClientRect().top < 140) current = el.textContent;
+      setActive(current);
+    };
+    root.addEventListener('scroll', on, { passive: true });
+    on();
+    return () => root.removeEventListener('scroll', on);
+  }, [headings]);
+  const visible = headings.filter((h) => h.level <= 3 && h.text.trim());
+  const min = Math.min(...visible.map((h) => h.level), 3);
+  return (
+    <aside className="st-rail" aria-label="On this page">
+      <div className="st-rail-title">
+        <Hash size={12} /> On this page
+      </div>
+      {visible.length ? (
+        <ul className="st-outline">
+          {visible.map((h, i) => (
+            <li key={i}>
+              <a
+                href={`#${h.id}`}
+                style={{ '--lvl': h.level - min }}
+                data-active={active === h.text || undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const els = [...document.querySelectorAll('.st-editor .ProseMirror h1, .st-editor .ProseMirror h2, .st-editor .ProseMirror h3, .st-editor .ProseMirror h4, .st-editor .ProseMirror h5, .st-editor .ProseMirror h6')];
+                  els.find((el) => el.textContent === h.text)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="st-small st-muted">Headings you add appear here.</p>
+      )}
+      <WordCount n={words} />
+    </aside>
+  );
+}
+
+function WordCount({ n }) {
+  return (
+    <p className="st-small st-muted" style={{ marginTop: 8 }}>
+      {n.toLocaleString()} words · {Math.max(1, Math.round(n / 220))} min read
+    </p>
+  );
+}

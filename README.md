@@ -10,7 +10,17 @@ developed at the Department of Neonatology, Leiden University Medical Center.
 
 ## Changing something on the site
 
-The site is maintained by asking an AI assistant, in plain language. You don't
+**Neoflix Studio** — https://www.neoflix.care/studio/ — is the editor for
+the site: the toolbox, the homepage (laptop and phone together), the Neoflix
+and Publications pages, and how each page looks in Google and when shared.
+It works like GitBook: edit, and your changes wait in a *change request*
+until you merge them. `STUDIO.md` explains it, including the one-time
+sign-in setup.
+
+Anything the Studio doesn't cover can still be changed by asking an AI
+assistant:
+
+It is maintained by asking in plain language. You don't
 need to know which file anything is in — describe what you can see on the page
 and what you want it to say instead:
 
@@ -29,6 +39,8 @@ Two things are worth knowing before you ask:
   `/toolbox` on the site comes from GitBook and is copied into this repository
   automatically. Editing it here doesn't work — the next copy overwrites it.
   Edit those pages in GitBook and they appear on the site by themselves.
+  (The Studio can edit the toolbox too, but only once that copying is
+  switched off — `STUDIO.md`, *The GitBook mirror*.)
 - **The homepage says everything twice.** Phones get a different layout from
   laptops, so a sentence on the homepage exists in two places. The assistant
   knows this (it's written down in `CLAUDE.md`), but if a change shows up on
@@ -52,7 +64,7 @@ request. Click it, look at the page, and merge when you're happy.
   the last deploy that was good, and choose **Publish deploy**. The site
   reverts immediately. Then fix it properly at your leisure.
 
-### The four files at the top of this repository
+### The five files at the top of this repository
 
 | File | Who it's for |
 |---|---|
@@ -60,6 +72,7 @@ request. Click it, look at the page, and merge when you're happy.
 | `CONTENT.md` | You — "I want to change X" → the file it's in |
 | `CLAUDE.md` | The AI assistant — the rules and traps it must respect |
 | `AUDIT.md` | Developers — the 2026-08 review of the codebase and what's still open |
+| `STUDIO.md` | Everyone — the Studio: using it, setting up sign-in, retiring the GitBook sync |
 
 ---
 
@@ -99,9 +112,10 @@ node website/scripts/smoke-check.mjs --out dist
 ```
 
 **Run `bash build.sh` before pushing anything non-trivial.** It compiles
-everything, regenerates the per-route HTML, and runs seven assertions that catch
+everything, regenerates the per-route HTML, and runs nine assertions that catch
 the structural breakage a compile can't see (missing share image, a route with
-no HTML file, an empty sitemap, a stray Google Fonts link).
+no HTML file, an empty sitemap, a stray Google Fonts link, the Studio missing
+or leaking into the public pages).
 
 ### Repo layout
 
@@ -116,6 +130,7 @@ shows it when you open the folder.
 | `website/lib/` | Hooks and small helpers |
 | `website/framer-map/` | The world map, exported from Framer. Vendored — patch via CSS, never edit the chunks. |
 | `website/scripts/` | The four build steps |
+| `website/studio/` | Neoflix Studio, the site's editor (`/studio/`) — see `STUDIO.md` |
 | `website/public/` | Media served as-is: videos, stills, paper PDFs, fonts, icons |
 | `docs-content/` | **Mirrored** GitBook markdown for `/toolbox`. Pushed here by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`. Never hand-edit. |
 | `netlify.toml` | Node version, security headers (strict CSP), caching. Deliberately no SPA rewrite — see below. |

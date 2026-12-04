@@ -1,0 +1,411 @@
+/*
+ * door.css — the way in and the way back: the stage behind the front door
+ * (one of the site's own blurred loops), the sign-in card, the welcome
+ * for someone returning from Google, the first-visit hello and tour, the
+ * "sign in again" prompt, and the person at the foot of the sidebar.
+ *
+ * The stage is always dark footage with white type on it, whatever the
+ * theme; the card on it is frosted glass in the theme's own colours.
+ * Everything here moves only for people who haven't asked for less
+ * motion, and not in Calm.
+ */
+
+.st-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* -------------------------------------------------------------------------
+ * The stage
+ * ---------------------------------------------------------------------- */
+
+.st-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 890; /* under dialogs (900), menus, toasts and tips */
+  overflow: auto;
+  isolation: isolate;
+  background: #0d1418;
+  color: #fff;
+}
+
+.st-stage-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.st-stage-still, .st-stage-loop {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  object-fit: cover;
+  animation: st-stage-drift 46s ease-in-out infinite alternate;
+}
+/* A 720px still shown this large would show its blocks; it is all blur anyway. */
+.st-stage-still { filter: blur(18px) saturate(1.12); }
+.st-stage-loop { opacity: 0; transition: opacity 1.8s ease; }
+.st-stage-loop[data-playing] { opacity: 1; }
+@keyframes st-stage-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1.5%, 1.2%, 0); }
+}
+/* Legibility for the type on the left, depth for the card on the right, and a breath of the site's teal. */
+.st-stage-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 80% at 0% 100%, rgba(20, 84, 80, 0.55), transparent 62%),
+    radial-gradient(70% 70% at 100% 0%, rgba(16, 30, 58, 0.5), transparent 60%),
+    linear-gradient(100deg, rgba(8, 14, 19, 0.78) 0%, rgba(8, 14, 19, 0.38) 48%, rgba(8, 14, 19, 0.6) 100%);
+}
+
+.st-stage-inner {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(24px, 4.4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 432px);
+  grid-template-rows: auto 1fr;
+  gap: 24px clamp(32px, 6vw, 96px);
+}
+
+.st-stage-brand { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; animation: st-rise 0.8s var(--st-ease-out) both; }
+.st-stage-brand .st-space-logo { width: 34px; height: 34px; border-radius: 9px; font-size: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 8px 20px -6px rgba(0, 0, 0, 0.5); }
+
+.st-stage-claim { grid-area: 2 / 1; align-self: end; max-width: 640px; animation: st-rise 0.9s var(--st-ease-out) 0.08s both; }
+.st-stage-tagline {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 3.7vw, 54px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.st-stage-site {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.25s;
+}
+.st-stage-site:hover { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.7); }
+.st-stage-site:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 4px; border-radius: 3px; }
+
+.st-stage-slot { grid-area: 1 / 2 / span 2; align-self: center; min-width: 0; }
+
+@media (max-width: 900px) {
+  .st-stage-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 22px; padding: 20px 16px 22px; }
+  .st-stage-slot { grid-area: 2 / 1; width: min(432px, 100%); justify-self: center; }
+  .st-stage-claim { grid-area: 3 / 1; justify-self: center; text-align: center; }
+  .st-stage-tagline { font-size: 19px; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 6px; font-weight: 500; }
+  .st-stage-site { font-size: 12px; }
+}
+
+/* Leaving: the stage dissolves while the Studio rises underneath (App.jsx STAGE_OUT_MS). */
+.st-stage[data-state='closed'] { pointer-events: none; animation: st-stage-out 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.st-stage[data-state='closed'] .st-door { animation: st-door-out 0.36s var(--st-ease-in) forwards; }
+.st-stage[data-state='closed'] :is(.st-stage-brand, .st-stage-claim) { animation: st-fade-out 0.3s ease forwards; }
+@keyframes st-stage-out { to { opacity: 0; transform: scale(1.035); } }
+@keyframes st-door-out { to { opacity: 0; transform: translateY(-10px) scale(0.97); } }
+.st-app[data-entering] { animation: st-app-in 0.72s var(--st-ease-out) backwards; }
+@keyframes st-app-in { from { opacity: 0; transform: scale(0.982); } }
+
+@keyframes st-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* -------------------------------------------------------------------------
+ * The door (the card on the stage)
+ * ---------------------------------------------------------------------- */
+
+.st-door {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 34px 32px 22px;
+  border-radius: 24px;
+  color: var(--st-text);
+  background: color-mix(in srgb, var(--st-panel) 90%, transparent);
+  -webkit-backdrop-filter: blur(36px) saturate(1.7);
+  backdrop-filter: blur(36px) saturate(1.7);
+  border: 1px solid color-mix(in srgb, #fff 34%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 48px 100px -28px rgba(0, 0, 0, 0.62), 0 18px 40px -20px rgba(0, 0, 0, 0.45);
+  animation: st-door-in 0.75s var(--st-ease-out) 0.05s both;
+}
+:root[data-theme='dark'] .st-door {
+  background: color-mix(in srgb, var(--st-panel) 82%, transparent);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 48px 100px -28px rgba(0, 0, 0, 0.8), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+@keyframes st-door-in { from { opacity: 0; transform: translateY(22px) scale(0.975); } }
+
+/* What is on the card arrives a beat after the card, top to bottom. */
+.st-door > * { animation: st-rise 0.6s var(--st-ease-out) both; }
+.st-door > :nth-child(1) { animation-delay: 0.14s; }
+.st-door > :nth-child(2) { animation-delay: 0.2s; }
+.st-door > :nth-child(3) { animation-delay: 0.26s; }
+.st-door > :nth-child(n + 4) { animation-delay: 0.32s; }
+
+.st-door-head { margin-bottom: 24px; }
+.st-door-head h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.15; font-weight: 650; letter-spacing: -0.028em; text-wrap: balance; }
+.st-door-head p { margin: 0; color: var(--st-muted); font-size: 14.5px; }
+.st-door-avatar { display: inline-block; margin-bottom: 18px; border-radius: 50%; animation: st-pop-in 0.6s var(--st-ease-spring) 0.2s both; }
+.st-door-avatar .st-avatar, .st-arrival-face .st-avatar, .st-reauth-face .st-avatar, .st-welcome-face .st-avatar {
+  box-shadow: 0 0 0 3px var(--st-panel), 0 0 0 4px color-mix(in srgb, var(--st-border-strong) 80%, transparent), 0 12px 26px -10px rgba(0, 0, 0, 0.45);
+}
+@keyframes st-pop-in { from { opacity: 0; transform: scale(0.6); } }
+
+.st-door-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -6px 0 20px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--st-accent-soft);
+  color: var(--st-text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.st-door-note svg { flex: none; margin-top: 2px; color: var(--st-accent); }
+.st-door-note[data-tone='danger'] { background: var(--st-danger-soft); color: var(--st-text); animation: st-rise 0.4s var(--st-ease-out) both, st-nudge 0.42s ease 0.1s; }
+.st-door-note[data-tone='danger'] svg { color: var(--st-danger); }
+@keyframes st-nudge { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
+
+/* Google's own button: white, their G, their greys (dark: their dark). */
+.st-google-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #747775;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 15px/1 var(--st-font);
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.2s, transform 0.12s var(--st-ease-out);
+}
+.st-google-btn:hover:not(:disabled) { background: #f6f9fe; box-shadow: 0 1px 2px rgba(60, 64, 67, 0.28), 0 6px 16px -4px rgba(60, 64, 67, 0.28); }
+.st-google-btn:active:not(:disabled) { transform: scale(0.985); transition-duration: 0.06s; }
+.st-google-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--st-focus); }
+.st-google-btn:disabled { cursor: default; }
+:root[data-theme='dark'] .st-google-btn { background: #131314; border-color: #8e918f; color: #e3e3e3; }
+:root[data-theme='dark'] .st-google-btn:hover:not(:disabled) { background: #1d1e20; box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.6); }
+.st-google-g { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; }
+.st-google-g .st-spinner { width: 16px; height: 16px; }
+.st-google-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.st-door-remember { display: flex; margin: 18px 0 2px; font-size: 13.5px; color: var(--st-text-2); }
+.st-door-body > .st-door-link { margin-top: 10px; }
+.st-door-body > .st-btn + .st-door-remember { margin-top: 16px; }
+.st-door-body > .st-door-remember + .st-btn { margin-top: 14px; }
+
+.st-door-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--st-accent);
+  font: 500 13px/1.4 var(--st-font);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.2s;
+}
+.st-door-link:hover { text-decoration-color: currentColor; }
+.st-door-link:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 3px; border-radius: 4px; }
+.st-door-link[data-quiet] { color: var(--st-muted); font-weight: 400; }
+.st-door-link[data-quiet]:hover { color: var(--st-text); }
+
+.st-door-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--st-border-strong) 70%, transparent); }
+.st-door-foot p { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; color: var(--st-muted); font-size: 12px; line-height: 1.55; }
+.st-door-foot p svg { flex: none; margin-top: 2px; }
+
+/* On her way to Google: everything but the button steps back. */
+.st-door[data-leaving] :is(.st-door-remember, .st-door-link, .st-door-foot) { opacity: 0.4; pointer-events: none; transition: opacity 0.25s; }
+
+/* -------------------------------------------------------------------------
+ * Arriving (back from Google)
+ * ---------------------------------------------------------------------- */
+
+.st-arrival { text-align: center; padding: 44px 32px 40px; }
+.st-arrival h1 { margin: 22px 0 6px; font-size: 26px; font-weight: 650; letter-spacing: -0.028em; text-wrap: balance; }
+.st-arrival-step { margin: 0; min-height: 22px; color: var(--st-muted); font-size: 14.5px; animation: st-rise 0.4s var(--st-ease-out) both; }
+.st-arrival-face { position: relative; display: inline-grid; place-items: center; width: 100px; height: 100px; --p: 12; }
+.st-arrival-face[data-step='opening'] { --p: 48; }
+.st-arrival-face[data-step='pages'] { --p: 82; }
+.st-arrival-face[data-step='done'] { --p: 100; }
+.st-arrival-face .st-avatar { box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.45); animation: st-pop-in 0.55s var(--st-ease-spring) both; }
+.st-arrival-face .st-space-logo { width: 64px; height: 64px; border-radius: 18px; font-size: 28px; }
+.st-arrival-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.st-arrival-ring circle { fill: none; stroke-width: 3; }
+.st-arrival-track { stroke: color-mix(in srgb, var(--st-border-strong) 70%, transparent); }
+.st-arrival-arc { stroke: var(--st-accent); stroke-linecap: round; stroke-dasharray: calc(var(--p) * 1px) 100px; transition: stroke-dasharray 0.7s var(--st-ease-out); }
+/* While waiting on the network the arc keeps turning, so it never looks stuck. */
+.st-arrival-face:not([data-step='done']) .st-arrival-ring { animation: st-ring-turn 2.4s linear infinite; }
+@keyframes st-ring-turn { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+
+/* The Studio's frame in grey (an ordinary start) */
+.st-shell-skeleton { cursor: progress; }
+.st-shell-skeleton .st-topbar { padding: 0 16px; }
+
+/* -------------------------------------------------------------------------
+ * Avatars: initials in one of a few soft tints
+ * ---------------------------------------------------------------------- */
+
+.st-avatar[data-tint='1'] { background: var(--st-info-soft); color: var(--st-info); }
+.st-avatar[data-tint='2'] { background: var(--st-purple-soft); color: var(--st-purple); }
+.st-avatar[data-tint='3'] { background: var(--st-warning-soft); color: var(--st-warning); }
+.st-avatar[data-tint='4'] { background: var(--st-success-soft); color: var(--st-success); }
+.st-avatar[data-tint='5'] { background: var(--st-danger-soft); color: var(--st-danger); }
+
+/* -------------------------------------------------------------------------
+ * The person at the foot of the sidebar
+ * ---------------------------------------------------------------------- */
+
+.st-account-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--st-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s, transform 0.12s var(--st-ease-out);
+}
+.st-account-chip:hover, .st-account-chip[aria-expanded='true'] { background: var(--st-bg-hover); }
+.st-account-chip:active { transform: scale(0.985); }
+.st-account-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--st-focus); }
+.st-account-who { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.st-account-who > :first-child { font-weight: 500; font-size: 13px; }
+.st-account-caret { flex: none; color: var(--st-faint); transition: color 0.14s; }
+.st-account-chip:hover .st-account-caret { color: var(--st-muted); }
+.st-account-card { display: flex; align-items: center; gap: 12px; min-width: 232px; max-width: 300px; padding: 8px 8px 10px; }
+.st-account-name { font-weight: 600; font-size: 14px; }
+
+/* -------------------------------------------------------------------------
+ * "Sign in again" (mid-work) and its strip
+ * ---------------------------------------------------------------------- */
+
+.st-reauth { padding: 26px 10px 8px; text-align: center; }
+.st-reauth h2 { margin: 18px 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.st-reauth > p { margin: 0 auto; max-width: 400px; color: var(--st-text-2); }
+.st-reauth-face { position: relative; display: inline-block; }
+.st-reauth-lock {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--st-panel);
+  color: var(--st-muted);
+  box-shadow: 0 0 0 1px var(--st-border-strong), var(--st-shadow-sm);
+}
+.st-reauth > .st-reauth-kept {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 18px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--st-success-soft);
+  color: var(--st-text);
+  font-size: 13px;
+  text-align: left;
+}
+.st-reauth-kept svg { flex: none; margin-top: 2px; color: var(--st-success); }
+.st-reauth > .st-reauth-kept[data-tone='danger'] { background: var(--st-danger-soft); }
+.st-reauth-actions { display: flex; flex-direction: column; gap: 6px; margin: 24px auto 0; max-width: 320px; }
+.st-signedout { align-items: center; }
+.st-signedout svg { margin-top: 0; }
+
+/* -------------------------------------------------------------------------
+ * The first-visit hello
+ * ---------------------------------------------------------------------- */
+
+.st-welcome { margin: -8px -18px -16px; }
+.st-welcome-banner { position: relative; height: 124px; overflow: hidden; border-radius: 15px 15px 0 0; background: #0d1418; }
+.st-welcome-banner img { position: absolute; inset: -20%; width: 140%; height: 140%; object-fit: cover; filter: blur(10px) saturate(1.15); animation: st-stage-drift 30s ease-in-out infinite alternate; }
+.st-welcome-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 19, 0.1), rgba(8, 14, 19, 0.45)); }
+.st-welcome-face { position: relative; display: block; width: 64px; margin: -34px 0 0 28px; border-radius: 50%; animation: st-pop-in 0.6s var(--st-ease-spring) 0.15s both; }
+.st-welcome h2 { margin: 16px 28px 6px; font-size: 22px; font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
+.st-welcome-lead { margin: 0 28px 18px; color: var(--st-muted); }
+.st-welcome-points { list-style: none; margin: 0; padding: 0 20px; display: grid; gap: 2px; }
+.st-welcome-points li { display: flex; gap: 14px; padding: 10px 8px; border-radius: 12px; animation: st-rise 0.5s var(--st-ease-out) both; }
+.st-welcome-points li:nth-child(1) { animation-delay: 0.18s; }
+.st-welcome-points li:nth-child(2) { animation-delay: 0.26s; }
+.st-welcome-points li:nth-child(3) { animation-delay: 0.34s; }
+.st-welcome-points strong { display: block; font-weight: 600; margin-bottom: 1px; }
+.st-welcome-points li > div > span { color: var(--st-text-2); font-size: 13px; line-height: 1.55; }
+.st-welcome-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--st-accent-soft); color: var(--st-accent); }
+.st-welcome-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 18px 28px 22px; }
+@media (max-width: 600px) {
+  .st-welcome-banner { height: 96px; border-radius: 0; }
+  .st-welcome-actions { flex-direction: column-reverse; }
+}
+
+/* -------------------------------------------------------------------------
+ * The tour
+ * ---------------------------------------------------------------------- */
+
+.st-tour-catch { position: fixed; inset: 0; z-index: 955; }
+.st-tour-spot {
+  position: fixed;
+  z-index: 956;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  /* the dimming IS the shadow: one element, so the lit part glides in one piece */
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, #0b1218 46%, transparent), 0 0 0 2px var(--st-accent), 0 0 0 6px color-mix(in srgb, var(--st-accent) 28%, transparent);
+  transition: left 0.42s var(--st-ease-out), top 0.42s var(--st-ease-out), width 0.42s var(--st-ease-out), height 0.42s var(--st-ease-out), opacity 0.3s ease;
+}
+.st-tour-spot[data-on] { opacity: 1; }
+.st-tour-card { z-index: 1000; width: 300px; padding: 16px 16px 12px; animation: st-float-in 0.26s var(--st-ease-out); }
+.st-tour-card[data-placed] { transition: left 0.42s var(--st-ease-out), top 0.42s var(--st-ease-out); }
+.st-tour-card[data-dock] { left: 12px; right: 12px; width: auto; max-width: none; transition: none; }
+.st-tour-card[data-dock='bottom'] { bottom: calc(12px + env(safe-area-inset-bottom)); }
+.st-tour-card[data-dock='top'] { top: calc(12px + env(safe-area-inset-top)); }
+.st-tour-close { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; }
+.st-tour-step { animation: st-rise 0.34s var(--st-ease-out) both; }
+.st-tour-count { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--st-accent); }
+.st-tour-card h3 { margin: 4px 24px 6px 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+.st-tour-card p { margin: 0; color: var(--st-text-2); line-height: 1.55; }
+.st-tour-foot { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.st-tour-dots { display: flex; gap: 5px; flex: 1; }
+.st-tour-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--st-border-strong); transition: width 0.3s var(--st-ease-out), background-color 0.2s; }
+.st-tour-dots i[data-seen] { background: color-mix(in srgb, var(--st-accent) 45%, var(--st-border-strong)); }
+.st-tour-dots i[data-on] { width: 18px; background: var(--st-accent); }
+
+/* -------------------------------------------------------------------------
+ * Less motion
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .st-stage-still, .st-stage-loop, .st-welcome-banner img, .st-arrival-ring { animation: none !important; }
+  .st-stage *, .st-stage, .st-app[data-entering], .st-welcome *, .st-tour-step, .st-tour-card { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+  .st-tour-spot, .st-tour-card[data-placed], .st-arrival-arc { transition-duration: 0s !important; }
+}
+:root[data-effects='calm'] :is(.st-stage-still, .st-stage-loop, .st-welcome-banner img, .st-arrival-ring) { animation: none !important; }
+:root[data-effects='calm'] :is(.st-stage, .st-stage *, .st-app[data-entering], .st-welcome *, .st-tour-step, .st-tour-card) { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+:root[data-effects='calm'] :is(.st-tour-spot, .st-tour-card[data-placed], .st-arrival-arc) { transition-duration: 0.05s !important; }
+:root[data-effects='calm'] .st-door { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--st-panel); }

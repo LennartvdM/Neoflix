@@ -7,6 +7,11 @@ import FileLink from './blocks/FileLink';
 import Figure from './blocks/Figure';
 import Cards from './blocks/Cards';
 import WorldMapEmbed from './blocks/WorldMapEmbed';
+import Expandable from './blocks/Expandable';
+import Stepper from './blocks/Stepper';
+import Columns from './blocks/Columns';
+import ContentRef from './blocks/ContentRef';
+import Button from './blocks/Button';
 
 // Recursive AST renderer. Node shape matches build-docs.mjs output.
 export default function DocsNode({ node }) {
@@ -65,10 +70,18 @@ export default function DocsNode({ node }) {
     case 'blockquote':
       return <blockquote>{kids()}</blockquote>;
 
-    case 'code':
-      return (
+    case 'code': {
+      const pre = (
         <pre><code className={node.lang ? `language-${node.lang}` : undefined}>{node.value}</code></pre>
       );
+      if (!node.title) return pre;
+      return (
+        <div className="docs-code">
+          <div className="docs-code-title">{node.title}</div>
+          {pre}
+        </div>
+      );
+    }
 
     case 'table':
       return <table>{kids()}</table>;
@@ -87,13 +100,27 @@ export default function DocsNode({ node }) {
     case 'embed':
       return <Embed url={node.url}>{kids()}</Embed>;
     case 'file':
-      return <FileLink src={node.src} name={node.name} />;
+      return <FileLink src={node.src} name={node.name} caption={node.caption} />;
     case 'figure':
       return <Figure src={node.src} alt={node.alt} caption={node.caption} />;
     case 'cards':
       return <Cards cards={node.cards} />;
     case 'worldmap':
       return <WorldMapEmbed city={node.city} />;
+    case 'details':
+      return <Expandable summary={node.summary} open={node.open}>{kids()}</Expandable>;
+    case 'stepper':
+      return <Stepper steps={node.children} />;
+    case 'columns':
+      return <Columns columns={node.children} />;
+    case 'step':
+    case 'column':
+      // Rendered by their parent; ignore if one leaks through
+      return <div>{kids()}</div>;
+    case 'contentRef':
+      return <ContentRef href={node.href} slug={node.slug} url={node.url} />;
+    case 'button':
+      return <Button href={node.href} internal={node.internal} kind={node.kind} label={node.label} />;
 
     case 'html':
       // Inline color markers etc. Safe to passthrough — content is trusted

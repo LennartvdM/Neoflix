@@ -1,0 +1,76 @@
+/*
+ * feel.css — how controls answer the pointer: hover, press, and the
+ * little movements that say "yes, that did something". Kept apart from
+ * the layout in studio.css so the whole layer can be read in one go.
+ *
+ * Presses sink a fraction (scale ~0.97); hovers lift colour, not size;
+ * nothing moves under prefers-reduced-motion or in Calm.
+ */
+
+/* buttons */
+.st-btn { transition: background-color 0.14s, border-color 0.14s, box-shadow 0.18s, color 0.14s, transform 0.12s var(--st-ease-out); }
+.st-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 0.06s; }
+.st-btn[data-variant='primary']:not(:disabled) { box-shadow: 0 1px 2px color-mix(in srgb, var(--st-accent) 30%, transparent); }
+.st-btn[data-variant='primary']:hover:not(:disabled) { box-shadow: 0 2px 4px color-mix(in srgb, var(--st-accent) 25%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--st-accent) 70%, transparent); }
+.st-btn > svg { transition: transform 0.2s var(--st-ease-spring); }
+.st-btn:hover:not(:disabled) > svg { transform: translateX(0.5px) scale(1.06); }
+
+.st-icon-btn { transition: background-color 0.14s, color 0.14s, transform 0.12s var(--st-ease-out); }
+.st-icon-btn:active:not(:disabled) { transform: scale(0.9); transition-duration: 0.06s; }
+.st-icon-btn[data-active] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-accent) 18%, transparent); }
+
+/* page tree */
+.st-nav-item { transition: background-color 0.14s, color 0.14s; }
+.st-nav-item:active { background: var(--st-bg-active); }
+.st-nav-item .st-dirty-dot { animation: st-dot-in 0.3s var(--st-ease-spring); }
+@keyframes st-dot-in { from { transform: scale(0); } }
+.st-chevron { transition: transform 0.2s var(--st-ease-out), background-color 0.12s, color 0.12s; }
+.st-search-trigger:active { transform: scale(0.99); }
+
+/* fields: a hint of the border on hover, so they read as editable */
+.st-input:hover:not(:focus):not(:disabled), .st-textarea:hover:not(:focus):not(:disabled), .st-select:hover:not(:focus):not(:disabled) { border-color: var(--st-border-strong); }
+
+/* segmented controls: one thumb slides to the choice (ui.jsx) */
+.st-segmented { position: relative; isolation: isolate; }
+.st-seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--st-bg);
+  box-shadow: var(--st-shadow-sm), 0 0 0 0.5px var(--st-border);
+  transition: transform 0.24s var(--st-ease-out), width 0.24s var(--st-ease-out), opacity 0.15s;
+}
+.st-segmented button { transition: color 0.15s; }
+.st-segmented button:hover { color: var(--st-text-2); }
+.st-segmented button[aria-pressed='true'] { background: transparent; box-shadow: none; }
+
+/* toggles: a springy thumb that stretches while pressed */
+.st-toggle-track { transition: background-color 0.2s; }
+.st-toggle-track::after { transition: transform 0.26s var(--st-ease-spring), width 0.18s var(--st-ease-out); }
+.st-toggle:active .st-toggle-track::after { width: 20px; }
+.st-toggle:active input:checked + .st-toggle-track::after { transform: translateX(10px); }
+
+/* things you can open: a small lift */
+.st-quick { transition: background-color 0.15s, transform 0.2s var(--st-ease-out); }
+.st-quick:hover { background: var(--st-bg-hover); }
+.st-quick .st-card-block-icon { transition: transform 0.25s var(--st-ease-spring); }
+.st-quick:hover .st-card-block-icon { transform: scale(1.08) rotate(-3deg); }
+.st-cr-list > li { transition: background-color 0.15s; }
+.st-card-block { transition: border-color 0.15s, box-shadow 0.2s, transform 0.2s var(--st-ease-out); }
+.st-card-block:hover { box-shadow: var(--st-shadow); }
+
+/* links in quiet places underline as you reach them */
+.st-crumbs a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.15s, text-decoration-color 0.2s; }
+.st-crumbs a:hover { text-decoration-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-btn, .st-icon-btn, .st-seg-thumb, .st-toggle-track::after, .st-quick, .st-quick .st-card-block-icon, .st-btn > svg { transition-duration: 0s !important; }
+  .st-btn:active, .st-icon-btn:active, .st-search-trigger:active { transform: none !important; }
+  .st-quick:hover .st-card-block-icon, .st-btn:hover > svg { transform: none !important; }
+}
+:root[data-effects='calm'] :is(.st-btn, .st-icon-btn, .st-search-trigger):active { transform: none; }
+:root[data-effects='calm'] :is(.st-quick:hover .st-card-block-icon, .st-btn:hover > svg) { transform: none; }
+:root[data-effects='calm'] .st-seg-thumb, :root[data-effects='calm'] .st-toggle-track::after { transition-duration: 0.05s; }

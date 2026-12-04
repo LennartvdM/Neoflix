@@ -10,6 +10,8 @@ and deploy. A full architecture/performance audit lives in `AUDIT.md`
 
 ```bash
 cd website && npm run dev     # dev server (builds docs first)
+cd website && npm run studio  # the Studio (the site's editor) on this checkout — STUDIO.md
+cd website && npm run test:studio   # Studio unit tests (round trips over real content)
 bash build.sh                      # full production build → dist/ + smoke checks
 node website/scripts/smoke-check.mjs --out dist   # assertions alone
 ```
@@ -35,6 +37,13 @@ working in; they're short, and GitHub renders them when browsing too.
   (persistent video backdrop), `ScrollSnap` + `SectionManager` +
   `ScrollSection` (desktop home), `TransitionContext` (shared direction
   state). It is deliberate and documented in-file; read before changing.
+- **The Studio** → `website/studio/`, served at `/studio/`: the GitBook-style
+  editor the owner's client uses (toolbox, homepage both surfaces, /neoflix,
+  /publications, SEO). `STUDIO.md` documents it; read rule 13 before
+  reshaping any content module. Its Google sign-in is the site's only
+  server-side code: `studio/server/gate.js`, a Netlify Function that does
+  the GitHub work for editors without a GitHub account and lets through
+  only the calls `github.js` makes (`ROUTES`; `gate.test.mjs` checks).
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only
@@ -163,9 +172,25 @@ working in; they're short, and GitHub renders them when browsing too.
     bundle loads — the nav, titles and neighbours come from the eager
     manifest, so only the article body waits.
 
+13. **The Studio edits content modules by path — keep their shapes.**
+    `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
+    (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
+    `MOBILE_PANELS[id=…|target=…]`, neoflix `sections[id=…]`, publications
+    `baseSections[id=…]` / `publicationPdfs` / `publicationRecords`,
+    `ROUTE_META`, `OG_IMAGE_ALT`. Homepage pairs are matched by identity:
+    a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
+    story's header ⟷ panel `moment`/`next`. Renaming or restructuring any
+    of these means updating `studio/app/site/` (and `homeModel.js`) in the
+    same change, then `npm run test:studio`. Edits go through
+    `studio/core/jsfields.js`, which rewrites only the edited value's
+    characters — never regenerate these files from an AST. Toolbox edits
+    from the Studio are subject to rule 1; it shows a banner saying so.
+
 ## Verifying changes
 
 - `bash build.sh` must pass (includes smoke checks).
+- Touched `website/studio/`, a content module, or `docs-content/` parsing?
+  `cd website && npm run test:studio` too.
 - For visual changes, screenshot with Playwright against a static server on
   `dist/` at 1440×900 and 390×844 — mobile and desktop are different trees;
   check the one you touched (or both when the change is shared).

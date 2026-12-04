@@ -83,6 +83,29 @@ await check('no unexpected HTML references Google Fonts', async () => {
   if (html.includes('fonts.googleapis.com')) throw new Error('index.html still hot-links Google Fonts');
 });
 
+await check('Studio emitted at /studio/, noindex, out of robots and sitemap', async () => {
+  const html = await fs.readFile(await mustExist('studio/index.html', 300), 'utf8');
+  if (!/<meta name="robots" content="noindex/.test(html)) throw new Error('studio/index.html lacks a noindex meta');
+  const robots = await fs.readFile(path.join(OUT, 'robots.txt'), 'utf8');
+  if (!robots.includes('Disallow: /studio/')) throw new Error('robots.txt does not disallow /studio/');
+  const xml = await fs.readFile(path.join(OUT, 'sitemap.xml'), 'utf8');
+  if (xml.includes('/studio')) throw new Error('sitemap lists the Studio');
+});
+
+// The Studio (editor, TipTap, git plumbing) is its own entry. If a shared
+// chunk ever pulls it into what the public pages load up front, every
+// visitor pays for an editor they can't use. 'Neoflix Studio' is the
+// Studio's name string in studio/app/config.js.
+await check("public pages don't load Studio code up front", async () => {
+  const html = await fs.readFile(path.join(OUT, 'index.html'), 'utf8');
+  const refs = [...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+  if (!refs.length) throw new Error('index.html references no scripts?');
+  for (const rel of refs) {
+    const js = await fs.readFile(path.join(OUT, rel), 'utf8');
+    if (js.includes('Neoflix Studio')) throw new Error(`${rel} contains Studio code`);
+  }
+});
+
 if (failures > 0) {
   console.error(`[smoke-check] ${failures} check(s) failed`);
   process.exit(1);
