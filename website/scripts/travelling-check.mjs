@@ -5,7 +5,7 @@
 // while you stay would fall outside the window.
 //
 //   node scripts/travelling-check.mjs
-import { QUESTIONS, UNITS } from '../travelling/places.js';
+import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { STAGE, VIEW, MAP, CAMERA, DEPTHS, stationAt, hubBox, around, cameraAt, satellites } from '../travelling/world.js';
 
 const problems = [];
@@ -63,6 +63,11 @@ places.forEach(([q, u]) => {
     if (overlap(at.edge, box, 10)) problems.push(`${name(q, u)}: where it stops runs into what it rests on`);
   });
 });
+
+// 3. The story's evidence is a film moment that exists.
+if (!QUESTIONS[STORY.proof.q]?.cells[STORY.proof.u]?.film) {
+  problems.push('the story points at a place without a film moment (STORY.proof in places.js)');
+}
 
 if (problems.length) {
   console.error(`travelling-check: ${problems.length} problem${problems.length === 1 ? '' : 's'} on the map`);

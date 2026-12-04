@@ -50,7 +50,8 @@ this change.
 
 | | |
 |---|---|
-| `places.js` | The words: units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
+| `places.js` | The words: the story, units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
+| `Story.jsx` | The story before the questions: three sentences and one dark box. |
 | `world.js` | The rules, no drawing: where stations stand, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the phases, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
@@ -59,6 +60,45 @@ It has its own chrome, so `App.jsx` renders it outside the navbar and
 the page slide, like the composition. Its address is in
 `shared/routeMeta.js` (canonical points at `/`, so it stays out of the
 sitemap).
+
+## The story: why, before how
+
+The owner, 2026-12: "We have an interface but no direction yet over how
+the visitor is taken along, because we have no real story yet. It has to
+start extremely simple." And: a story told from "we want to share" is
+arguing past the sale. The visitor is the one who is good at the work.
+He has to see that what he does stays out of sight of the people who
+learn from him, that it is in his black box, and that he gains from
+opening it.
+
+So it opens on four sentences, one per screen (`STORY` and `CALL` in
+`places.js`; Claude's words after the owner's outline, not the
+researcher's):
+
+1. What you do well, you do without thinking.
+2. Those beside you see that it goes well. Not how.
+3. On film, they see how. So do you.
+4. Four neonatal units film their care and watch it back together. Ask
+   them how. (This one is the call.)
+
+It has one object: **the dark card, the map's own sign for "where you
+are", shut**. The box is a compliment, not a reproach: it is shut
+because he is good. In the second sentence the people beside him come
+up round it, each looking along a track that stops at its wall in a dot
+(the map's sign for "nobody has said"). In the third the box comes apart
+along its seams (inside: his hands, his words, his way with a patient;
+the units stress it is every practical intervention, not hands alone),
+a film moment slides out from under it (under = what it rests on) and
+the tracks turn the blue of a way that was walked. So the story is also
+where the map's language is learned, and the map is the same thing many
+times over: every station is a box that opens when you stay.
+
+One gesture is one sentence (wheel, ↓ ↑, the button, the three dots);
+Esc or "Skip to the questions" goes straight to the call; scrolling up
+from the call is the last sentence again. A link to a place and a narrow
+screen have no story. The film moment is the one `STORY.proof` names
+(the build checks it exists), and it is found again in its own place on
+the map.
 
 ## The call, the panel and the route
 
@@ -85,8 +125,8 @@ clears out of the way.
   or the name in the panel. The map fades and the panel folds back into
   the call.
 
-The phases are `call → leaving → here → returning` (`data-phase` on the
-root). A link to a place arrives straight in `here`; so does a screen
+The phases are `story → call → leaving → here → returning` (`data-phase`
+on the root; coming back from the map ends on the call, not the story). A link to a place arrives straight in `here`; so does a screen
 under 900 px, which has no call (it shows the station you are on and its
 ways on as a stack). The map is seen through a window between panel and
 route (`VIEW` in `world.js`).
@@ -212,6 +252,15 @@ follows the reader with `replaceState`, so Back leaves the interface.
   from `shared/fonts.css`.
 
 ## Not yet verified
+
+- **The story's wording is a first draft** and makes a claim about
+  expertise (you do well what you no longer think about; those beside
+  you cannot see how) that the researcher has to stand behind or
+  rewrite. The film line under it is someone seeing something on film;
+  whether that speaker is the right example is the owner's call.
+- **Where the map starts** moved to the first question ("What do you
+  record?"), because the story ends in "ask them how". "What changed
+  because of it?" is then the end of the route, not the door.
 
 - **"Further on" shows nothing at rest.** Two steps away is outside the
   window at the resting zoom, so the second depth lights its pill and

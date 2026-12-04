@@ -89,7 +89,9 @@ working in; they're short, and GitHub renders them when browsing too.
   at `/travelling`. Four units' answers to the same questions as a
   network: each question a hub with its answers clustered round it,
   hubs along the story's spine, threads per unit, cross-links where two
-  questions rest on the same source. It opens on one call to action that unfolds into a control
+  questions rest on the same source. It opens on a story of three sentences
+  and one dark box (`Story.jsx`: why, said to the one who is good at the
+  work; the box is the map's own "where you are", shut, and it opens), then one call to action that unfolds into a control
   panel; moving is a camera hop (out, over, in; one gesture, one
   station), staying goes deeper. The map is laid out by rules;
   `scripts/travelling-check.mjs` (in `build.sh`) fails the build when

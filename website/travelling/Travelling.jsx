@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { QUESTIONS, UNITS, TOOLBOX_TREE } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, CALL } from './places.js';
 import {
   STAGE,
   HUB,
@@ -28,6 +28,7 @@ import {
   addressOf,
   placeAt,
 } from './world.js';
+import Story from './Story.jsx';
 import './travelling.css';
 
 /**
@@ -475,10 +476,14 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * line. Everything else either belongs to the call and folds away, or
  * belongs to the panel and unfolds, a beat after the move.
  */
-function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+function Console({ panel, waiting, q, u, onStep, onSetOff, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
   const question = QUESTIONS[q];
   return (
-    <section className={`trv-console${panel ? ' is-panel' : ''}`} aria-label={panel ? 'Controls' : 'Start'}>
+    <section
+      className={`trv-console${panel ? ' is-panel' : ''}${waiting ? ' is-waiting' : ''}`}
+      aria-label={panel ? 'Controls' : 'Start'}
+      inert={waiting ? '' : undefined}
+    >
       <h1 className="trv-console__brand">
         <button
           type="button"
@@ -496,7 +501,7 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
         </button>
       </h1>
       <p className="trv-console__lede call-only">
-        Four neonatal units film their care and review it together. Ask all four the same question.
+        {CALL.lede}
       </p>
       <div className="trv-console__field call-only" aria-hidden="true" />
       <div className="trv-console__ask">
@@ -512,7 +517,7 @@ function Console({ panel, q, u, onStep, onSetOff, onHome, onGo, depth, held, onD
         </span>
       </div>
       <button type="button" className="trv-console__go call-only" onClick={onSetOff} tabIndex={panel ? -1 : 0}>
-        Ask the four units
+        {CALL.go}
       </button>
       <p className="trv-console__hint call-only">or scroll down · ↑ ↓ for another question</p>
 
@@ -656,7 +661,9 @@ function useReducedMotion() {
 
 /**
  * The phases of a visit:
- *   call       the console is the page; the dashes are loose
+ *   story      why: three sentences and one dark box (Story.jsx)
+ *   call       the console is the page: the fourth sentence, one
+ *              question, one button
  *   leaving    the console clears upward; the dashes fall into line
  *   here       travelling: the panel on top, the map, the route below
  *   returning  the map goes, the line breaks up, the panel folds back
@@ -665,7 +672,8 @@ function useReducedMotion() {
 export default function Travelling() {
   const [linked] = useState(() => placeAt(window.location.search));
   const [state, dispatch] = useReducer(reducer, null, () => init(linked || START));
-  const [phase, setPhase] = useState(linked ? 'here' : 'call');
+  const [phase, setPhase] = useState(linked ? 'here' : 'story');
+  const [beat, setBeat] = useState(0);
   const [choice, setChoice] = useState((linked || START).q);
   const [arriving, setArriving] = useState(false);
   const [published, setPublished] = useState(false);
@@ -688,6 +696,8 @@ export default function Travelling() {
   phaseRef.current = ph;
   const choiceRef = useRef(choice);
   choiceRef.current = choice;
+  const beatRef = useRef(beat);
+  beatRef.current = beat;
   const flowRef = useRef(flow);
   flowRef.current = flow;
   const idleRef = useRef(published || flow);
@@ -700,6 +710,20 @@ export default function Travelling() {
   };
   const setOff = () => {
     if (phaseRef.current === 'call') setPhase('leaving');
+  };
+  // The story is walked a sentence at a time; after the last comes the
+  // call, and from the call a step back is the last sentence again.
+  const storyStep = (d) => {
+    if (phaseRef.current === 'call') {
+      if (d < 0) {
+        setBeat(STORY.beats.length - 1);
+        setPhase('story');
+      }
+      return;
+    }
+    const to = beatRef.current + d;
+    if (to >= STORY.beats.length) setPhase('call');
+    else if (to >= 0) setBeat(to);
   };
   const toCall = () => {
     if (phaseRef.current !== 'here' || flowRef.current) return;
@@ -768,7 +792,12 @@ export default function Travelling() {
       const here = stateRef.current;
       const onButton = !!event.target.closest?.('button');
       const now = phaseRef.current;
-      if (now === 'call') {
+      if (now === 'story') {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) storyStep(1);
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') storyStep(-1);
+        else if (event.key === 'Escape') setPhase('call');
+        else return;
+      } else if (now === 'call') {
         // The field's own arrows: another question. Setting off is the button.
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
           const d = event.key === 'ArrowDown' ? 1 : -1;
@@ -837,9 +866,14 @@ export default function Travelling() {
       if (Math.max(ax, ay) < WHEEL.threshold) return;
       spent = true;
       const here = stateRef.current;
+      if (at === 'story') {
+        if (ay >= ax) storyStep(sum[1] > 0 ? 1 : -1);
+        return;
+      }
       if (at === 'call') {
-        // Scrolling on is setting off.
+        // Scrolling on is setting off; scrolling back is the story again.
         if (ay >= ax && sum[1] > 0) setOff();
+        else if (ay >= ax) storyStep(-1);
         return;
       }
       // Over a place (a station, a stop on the route, a dot in the
@@ -868,7 +902,7 @@ export default function Travelling() {
   }, []);
 
   const panel = ph === 'leaving' || ph === 'here';
-  const shownQ = ph === 'call' || ph === 'leaving' ? choice : q;
+  const shownQ = ph === 'story' || ph === 'call' || ph === 'leaving' ? choice : q;
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
@@ -902,8 +936,13 @@ export default function Travelling() {
             </div>
           ) : null}
 
+          {!flow && (ph === 'story' || ph === 'call') ? (
+            <Story beat={beat} shown={ph === 'story'} onBeat={setBeat} onDone={() => setPhase('call')} />
+          ) : null}
+
           <Console
             panel={panel}
+            waiting={ph === 'story'}
             q={shownQ}
             u={u}
             onStep={(d) => (ph === 'here' ? go(q + d, u) : setChoice((c) => Math.max(0, Math.min(QUESTIONS.length - 1, c + d))))}
@@ -923,6 +962,7 @@ export default function Travelling() {
 
           <div className="trv-sr" aria-live="polite">
             {ph === 'here' ? `${unit.name}: ${cell ? `${cell.h} ${cell.b}` : 'Not said.'}` : ''}
+            {ph === 'story' ? `${STORY.beats[beat].line} ${STORY.beats[beat].turn || ''}` : ''}
           </div>
         </div>
       </div>

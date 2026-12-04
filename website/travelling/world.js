@@ -440,9 +440,10 @@ export function placeAt(search) {
   return { q: Math.max(q, 0), u: Math.max(u, 0) };
 }
 
-// Where a reader starts when the address names no place: a question all
-// four units answer, each differently.
-export const START = { q: 2, u: 0 };
+// Where a reader starts when the address names no place: the first
+// question a unit meets. The story ends in "ask them how", and this is
+// where how begins; all four units answer it, each differently.
+export const START = { q: 0, u: 0 };
 
 /**
  * One gesture is one step. Wheel and trackpad deltas are summed until

@@ -35,6 +35,47 @@
  * the toolbox pages each draws on) is in travelling/README.md.
  */
 
+/**
+ * THE STORY that comes before the questions: why anyone would want this
+ * at all. Three sentences, said to the one who is good at the work.
+ * The owner, 2026-12: the visitor is not someone who already wants to
+ * share; arguing from there is arguing past the sale. He has to see
+ * that what he does stays out of sight of the people who learn from
+ * him, that it is in his black box, and that he gains from opening it.
+ * The fourth sentence is the call itself (`CALL`).
+ *
+ * These are Claude's words after the owner's outline, NOT the
+ * researcher's. `box.inside` is what the box turns out to hold: every
+ * practical intervention, also how you are with a patient (the units'
+ * own emphasis, as the owner reports it). `proof` names the place whose
+ * film moment is shown as the evidence; its line is the film's own
+ * subtitle.
+ */
+export const STORY = {
+  beats: [
+    { id: "moment", tag: "In the moment", line: "What you do well, you do without thinking." },
+    { id: "beside", tag: "Beside you", line: "Those beside you see that it goes well.", turn: "Not how." },
+    { id: "film", tag: "On film", line: "On film, they see how.", turn: "So do you." },
+  ],
+  box: {
+    who: "You",
+    tag: "What you do well",
+    shut: "It goes well.",
+    open: "This is how.",
+    inside: ["Your hands.", "Your words.", "Your way with a patient."],
+  },
+  beside: [
+    { who: "A student", tie: "Learns from you" },
+    { who: "A resident", tie: "Learns from you" },
+    { who: "A colleague", tie: "Works with you" },
+  ],
+  proof: { q: 7, u: 0 },
+};
+export const CALL = {
+  lede: "Four neonatal units film their care and watch it back together. Ask them how.",
+  go: "Ask the four units",
+};
+
 export const UNITS = [
   { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands" },
   { id: "V", slug: "vienna", name: "Vienna", where: "Austria" },
