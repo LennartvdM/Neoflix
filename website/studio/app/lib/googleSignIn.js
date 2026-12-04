@@ -17,39 +17,89 @@
  * nothing to anyone but this tab: without the verifier the two-minute
  * handoff can't be cashed in, and a sign-in started elsewhere can't be
  * slipped into this browser. No cookies anywhere.
+ *
+ * Two things make the trip feel like no trip at all. The page she was on
+ * (the #/route) is remembered across it and put back, so signing in again
+ * mid-work lands her on the same page. And someone this device has seen
+ * before is named to Google (`hint`, lib/profile.js), which then skips its
+ * account chooser.
  */
 import { saveToken } from '../../core/backends/githubAuth.js';
+import { saveProfile } from './profile.js';
 
 const VERIFIER_KEY = 'neoflix-studio-google-verifier';
 const CHALLENGE_KEY = 'neoflix-studio-google-challenge';
+const RETURN_KEY = 'neoflix-studio-return';
+const AVAILABLE_KEY = 'neoflix-studio-google';
 export const GATE_API = '/studio-api/gate';
+const ROUTE_RE = /^#\/[^\s]{0,400}$/;
 
 /** A Studio session (from the gate) rather than a GitHub token. */
 export const isGateSession = (token) => typeof token === 'string' && token.startsWith('nfs1.');
 
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-/** Is Google sign-in set up on this deployment? (false in dev and on any error) */
-export async function googleAvailable() {
+/**
+ * What this session says about itself: { email, name, since, cap, iat, exp }
+ * (seconds), or null. Read without checking the signature (only the server
+ * can), so it is for showing — "signed in until…" — never for deciding.
+ */
+export function sessionInfo(token) {
+  if (!isGateSession(token)) return null;
   try {
-    const res = await fetch('/studio-api/google/config', { cache: 'no-store', headers: { accept: 'application/json' } });
-    if (!res.ok) return false;
-    return (await res.json())?.enabled === true;
+    const body = token.slice(5).split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(body), (c) => c.charCodeAt(0))));
+    return p && typeof p.exp === 'number' ? { email: p.email || null, name: p.name || null, since: p.since ?? null, cap: p.cap ?? null, iat: p.iat ?? null, exp: p.exp } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Was Google sign-in set up here the last time we asked? Lets the door draw itself at once. */
+export function googleLikely() {
+  try {
+    return localStorage.getItem(AVAILABLE_KEY) === '1';
   } catch {
     return false;
   }
 }
 
-export async function startGoogleSignIn({ remember = true } = {}) {
+/** Is Google sign-in set up on this deployment? (false in dev and on any error) */
+export async function googleAvailable() {
+  let ok = false;
+  try {
+    const res = await fetch('/studio-api/google/config', { cache: 'no-store', headers: { accept: 'application/json' } });
+    ok = res.ok && (await res.json())?.enabled === true;
+  } catch {
+    ok = false;
+  }
+  try {
+    if (ok) localStorage.setItem(AVAILABLE_KEY, '1');
+    else localStorage.removeItem(AVAILABLE_KEY);
+  } catch {
+    /* unavailable */
+  }
+  return ok;
+}
+
+/**
+ * Leave for Google. `hint`: the account this device knows (skips Google's
+ * chooser). `returnTo`: the #/route to come back to.
+ */
+export async function startGoogleSignIn({ remember = true, hint = null, returnTo = window.location.hash } = {}) {
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
   try {
     sessionStorage.setItem(VERIFIER_KEY, verifier);
     sessionStorage.setItem(CHALLENGE_KEY, challenge);
+    if (ROUTE_RE.test(returnTo || '')) sessionStorage.setItem(RETURN_KEY, returnTo);
+    else sessionStorage.removeItem(RETURN_KEY);
   } catch {
     throw new Error('This browser is blocking site storage, which signing in needs. Allow it for this site and try again.');
   }
-  window.location.assign(`/studio-api/google/start?c=${challenge}&r=${remember ? 1 : 0}`);
+  const q = new URLSearchParams({ c: challenge, r: remember ? '1' : '0' });
+  if (hint && /^\d{6,40}$/.test(hint)) q.set('h', hint);
+  window.location.assign(`/studio-api/google/start?${q}`);
 }
 
 // Fixed sentences only: nothing from the address bar is shown as-is, except
@@ -74,17 +124,21 @@ const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}$/;
 export function takeGoogleRedirect(location = window.location) {
   if (!location.hash.startsWith('#studio-signin=')) return null;
   const p = new URLSearchParams(location.hash.slice(1));
-  window.history.replaceState(null, '', location.pathname + location.search);
   let verifier = null;
   let challenge = null;
+  let route = '';
   try {
     verifier = sessionStorage.getItem(VERIFIER_KEY);
     challenge = sessionStorage.getItem(CHALLENGE_KEY);
+    route = sessionStorage.getItem(RETURN_KEY) || '';
     sessionStorage.removeItem(VERIFIER_KEY);
     sessionStorage.removeItem(CHALLENGE_KEY);
+    sessionStorage.removeItem(RETURN_KEY);
   } catch {
     /* unavailable */
   }
+  // The fragment is gone from the address bar; the page she left is back in it.
+  window.history.replaceState(null, '', location.pathname + location.search + (ROUTE_RE.test(route) ? route : ''));
   const ours = !!challenge && p.get('c') === challenge;
   if (p.get('studio-signin') === 'ok') {
     if (!ours || !verifier || !p.get('handoff')) return { error: REASONS.window() };
@@ -94,7 +148,7 @@ export function takeGoogleRedirect(location = window.location) {
   return { error: sentence(p.get('reason'), email) };
 }
 
-/** Trade the handoff for the session and keep it. → { ok: true } or { error }. */
+/** Trade the handoff for the session and keep it. → { ok: true, profile } or { error }. */
 export async function finishGoogleSignIn({ handoff, verifier }) {
   let res;
   let data = null;
@@ -113,5 +167,5 @@ export async function finishGoogleSignIn({ handoff, verifier }) {
   if (!saveToken(data.session, { remember: data.remember === true })) {
     return { error: 'This browser is blocking site storage, so the Studio can’t keep you signed in. Allow it for this site and try again.' };
   }
-  return { ok: true };
+  return { ok: true, profile: saveProfile(data.profile, { remember: data.remember === true }) };
 }

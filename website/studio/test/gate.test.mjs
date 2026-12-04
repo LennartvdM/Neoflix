@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash, generateKeyPairSync, verify } from 'node:crypto';
-import { createGate, parseEditors, readPrivateKey, formatMeta, parseMeta, DEFAULT_REPO, ROUTES, EDITABLE_FILES, EDITABLE_PREFIX } from '../server/gate.js';
+import { createGate, parseEditors, plainName, readPrivateKey, formatMeta, parseMeta, DEFAULT_REPO, ROUTES, EDITABLE_FILES, EDITABLE_PREFIX } from '../server/gate.js';
 import { startFakeGitHub } from './fake-github.mjs';
 import { GitHubBackend } from '../core/backends/github.js';
 
@@ -30,7 +30,7 @@ const R = '/repos/LennartvdM/Neoflix';
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const idToken = (claims) => `${b64({ alg: 'RS256' })}.${b64(claims)}.sig`;
-const claimsFor = (over = {}) => ({ iss: 'https://accounts.google.com', aud: ENV.STUDIO_GOOGLE_CLIENT_ID, exp: T0 / 1000 + 3600, email: HER, email_verified: true, name: 'Dr. Editor', ...over });
+const claimsFor = (over = {}) => ({ iss: 'https://accounts.google.com', aud: ENV.STUDIO_GOOGLE_CLIENT_ID, exp: T0 / 1000 + 3600, email: HER, email_verified: true, name: 'Ada Editor', ...over });
 const rsa = () => generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs1', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
 
 /** A fetch playing Google's token endpoint; anything else goes to `next`. */
@@ -115,7 +115,15 @@ test('it is enabled only when everything it needs is set and readable', async ()
 });
 
 test('editor lists and private keys are read forgivingly', () => {
-  assert.deepEqual([...parseEditors(' A@x.com,b@Y.com\nc@z.com; not-an-address ')], ['a@x.com', 'b@y.com', 'c@z.com']);
+  assert.deepEqual([...parseEditors(' A@x.com,b@Y.com\nc@z.com; not-an-address ').keys()], ['a@x.com', 'b@y.com', 'c@z.com']);
+  assert.deepEqual([...parseEditors('a@x.com b@y.com')], [['a@x.com', null], ['b@y.com', null]], 'spaces still separate plain addresses');
+  // an entry can say what the Studio calls its person
+  assert.deepEqual([...parseEditors('Ada Lovelace <Ada@X.com>, dev@y.com;\n"Grace H." <g@z.com>, <bare@w.com>')], [['ada@x.com', 'Ada Lovelace'], ['dev@y.com', null], ['g@z.com', 'Grace H.'], ['bare@w.com', null]]);
+  assert.equal(parseEditors('<script>alert(1)</script> <x@y.com>').get('x@y.com'), null, 'markup is not a name');
+  // names from Google lose their titles; nothing is ever left empty
+  for (const [from, to] of [['Dr. Ada Lovelace', 'Ada Lovelace'], ['dr Ada Lovelace', 'Ada Lovelace'], ['Prof. dr. Ada Lovelace', 'Ada Lovelace'], ['Ada Lovelace, PhD', 'Ada Lovelace'], ['Dr. Ada Lovelace MD', 'Ada Lovelace'], ['Drew Barry', 'Drew Barry'], ['Mira  Sen', 'Mira Sen'], ['Dr.', 'Dr.'], ['', '']]) {
+    assert.equal(plainName(from), to, from);
+  }
   const { privateKey } = rsa();
   for (const raw of [privateKey, privateKey.replace(/\n/g, '\\n'), Buffer.from(privateKey).toString('base64')]) {
     assert.equal(readPrivateKey(raw).asymmetricKeyType, 'rsa');
@@ -177,12 +185,86 @@ test('a listed, verified Google account gets a session, handed over outside the 
   const res = await post(gate, '/studio-api/google/session', { handoff: back.handoff, verifier: VERIFIER });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'no-store');
-  const { session, remember } = await res.json();
+  const { session, remember, profile } = await res.json();
   assert.match(session, /^nfs1\./);
   assert.equal(remember, true);
+  assert.deepEqual(profile, { name: 'Ada Editor', picture: null, hint: null });
   const user = await (await me(session)).json();
   assert.match(user.login, /^g-[0-9a-f]{12}$/, 'login is an opaque id, not her address');
-  assert.deepEqual({ ...user, login: '' }, { login: '', email: HER, name: 'Dr. Editor', avatar_url: null, type: 'User', studio_via: 'google' });
+  assert.deepEqual({ ...user, login: '' }, { login: '', email: HER, name: 'Ada Editor', avatar_url: null, type: 'User', studio_via: 'google' });
+});
+
+test('with the session comes a profile: her name, her picture as data, and an id for next time', async () => {
+  const PIC = 'https://lh3.googleusercontent.com/a/ACg8ocK=s96-c';
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  const asked = [];
+  const cashIn = async ({ claims, upstream }) => {
+    const { gate } = setup({ claims: claimsFor(claims), upstream });
+    const back = await returnFromGoogle(gate);
+    return (await (await post(gate, '/studio-api/google/session', { handoff: back.handoff, verifier: VERIFIER })).json()).profile;
+  };
+  const serve = (body, headers = { 'content-type': 'image/jpeg' }, status = 200) => async (url, init) => {
+    asked.push({ url: String(url), redirect: init.redirect, auth: init.headers?.authorization });
+    return new Response(body, { status, headers });
+  };
+
+  const profile = await cashIn({ claims: { sub: '108204268033311374519', picture: PIC }, upstream: serve(jpeg) });
+  assert.deepEqual(profile, { name: 'Ada Editor', picture: `data:image/jpeg;base64,${jpeg.toString('base64')}`, hint: '108204268033311374519' });
+  assert.deepEqual(asked, [{ url: 'https://lh3.googleusercontent.com/a/ACg8ocK=s128-c', redirect: 'error', auth: undefined }], 'asked for once, at avatar size, with no credential');
+
+  // a picture is a nicety: anything off about it and she gets her initials
+  const none = { name: 'Ada Editor', picture: null, hint: null };
+  assert.deepEqual(await cashIn({ claims: {}, upstream: serve(jpeg) }), none);
+  assert.deepEqual(await cashIn({ claims: { picture: PIC }, upstream: serve('<svg onload=alert(1)>', { 'content-type': 'image/svg+xml' }) }), none);
+  assert.deepEqual(await cashIn({ claims: { picture: PIC }, upstream: serve('<html>', { 'content-type': 'text/html' }) }), none);
+  assert.deepEqual(await cashIn({ claims: { picture: PIC }, upstream: serve(Buffer.alloc(61 * 1024), { 'content-type': 'image/png' }) }), none);
+  assert.deepEqual(await cashIn({ claims: { picture: PIC }, upstream: serve('gone', { 'content-type': 'image/jpeg' }, 404) }), none);
+  assert.deepEqual(
+    await cashIn({
+      claims: { picture: PIC },
+      upstream: async () => {
+        throw new Error('timed out');
+      },
+    }),
+    none,
+  );
+
+  // and the server only ever fetches from Google's picture host
+  asked.length = 0;
+  for (const picture of ['http://lh3.googleusercontent.com/a/x', 'https://169.254.169.254/latest/meta-data', 'https://evil.example/googleusercontent.com/x', 'https://googleusercontent.com.evil.example/x', 'https://user@lh3.googleusercontent.com/x', 'file:///etc/passwd', 42]) {
+    assert.deepEqual(await cashIn({ claims: { picture }, upstream: serve(jpeg) }), none, String(picture));
+  }
+  assert.deepEqual(asked, [], 'nothing was fetched');
+  // an id that isn't Google's kind of id is not passed on
+  assert.equal((await cashIn({ claims: { sub: 'x@y' }, upstream: serve(jpeg) })).hint, null);
+});
+
+test('someone this device knows skips Google’s account chooser', async () => {
+  const { gate } = setup();
+  const to = async (h) => new URL((await get(gate, `/studio-api/google/start?c=${CHALLENGE}&r=1&h=${encodeURIComponent(h)}`)).headers.get('location')).searchParams;
+  const known = await to('108204268033311374519');
+  assert.equal(known.get('login_hint'), '108204268033311374519');
+  assert.equal(known.get('prompt'), null);
+  // anything else — an address, markup, nonsense — is dropped, and she chooses
+  for (const h of ['editor@gmail.com', '12', '1'.repeat(41), '<script>', '108204268033311374519&prompt=none']) {
+    const q = await to(h);
+    assert.equal(q.get('login_hint'), null, h);
+    assert.equal(q.get('prompt'), 'select_account', h);
+  }
+});
+
+test('she is called what the developer set, else her Google name without titles', async () => {
+  const called = async ({ env = ENV, claims }) => {
+    const { gate } = setup({ env, claims: claimsFor(claims) });
+    const session = await signIn(gate);
+    return (await (await get(gate, '/studio-api/gate/user', { headers: { authorization: `Bearer ${session}` } })).json()).name;
+  };
+  assert.equal(await called({ claims: { name: 'Dr. Ada Editor' } }), 'Ada Editor');
+  assert.equal(await called({ claims: { name: 'Prof. dr. Ada Editor, PhD' } }), 'Ada Editor');
+  assert.equal(await called({ claims: { name: undefined, given_name: 'Ada' } }), 'Ada');
+  assert.equal(await called({ claims: { name: undefined } }), 'editor');
+  const named = { ...ENV, STUDIO_EDITORS: 'Ada <Editor@Gmail.com>, dev@example.com' };
+  assert.equal(await called({ env: named, claims: { name: 'Dr. A. B. Editor' } }), 'Ada', 'the name set for her wins over Google’s');
 });
 
 test('the handoff is worth nothing without the tab that started the sign-in', async () => {
@@ -527,21 +609,21 @@ test('her work carries her name and never her address', async (t) => {
 
   const { user, repo } = await backend.init();
   assert.match(user.login, /^g-[0-9a-f]{12}$/);
-  assert.deepEqual({ ...user, login: '' }, { login: '', name: 'Dr. Editor', avatarUrl: null, via: 'google', email: HER });
+  assert.deepEqual({ ...user, login: '' }, { login: '', name: 'Ada Editor', avatarUrl: null, via: 'google', email: HER });
   assert.equal(repo.defaultBranch, 'main');
 
   // a change request with an edit
   await backend.createBranch('studio/new-welcome', 'main');
   await backend.commit('studio/new-welcome', { message: 'Edit Welcome', changes: [{ path: 'docs-content/README.md', content: '# Welcome!\n' }] });
   const cr = await backend.createChangeRequest({ title: 'New welcome', description: 'A warmer opening.', branch: 'studio/new-welcome' });
-  assert.equal(cr.author.name, 'Dr. Editor');
+  assert.equal(cr.author.name, 'Ada Editor');
   assert.equal(cr.description, 'A warmer opening.');
   const edited = await backend.updateChangeRequest(cr.id, { description: 'A warmer opening, take two.' });
-  assert.equal(edited.author.name, 'Dr. Editor', 'editing the description keeps who opened it');
+  assert.equal(edited.author.name, 'Ada Editor', 'editing the description keeps who opened it');
   assert.equal(edited.description, 'A warmer opening, take two.');
 
   const [onBranch] = await backend.history('studio/new-welcome');
-  assert.equal(onBranch.author.name, 'Dr. Editor');
+  assert.equal(onBranch.author.name, 'Ada Editor');
   assert.deepEqual((await backend.listBranches('studio')).map((b) => b.name), ['studio/new-welcome']);
 
   // a file the Studio has no business editing is refused by the server, whatever the browser sends
@@ -549,10 +631,10 @@ test('her work carries her name and never her address', async (t) => {
 
   // comments, including an attempt to sign as someone else
   const thread = await backend.createThread({ path: 'docs-content/README.md', quote: 'Welcome', body: 'Is this too short?' });
-  assert.equal(thread.comments[0].author.name, 'Dr. Editor');
+  assert.equal(thread.comments[0].author.name, 'Ada Editor');
   assert.equal(thread.path, 'docs-content/README.md');
   const replied = await backend.reply(thread.id, '<!-- studio:{"by":"Lennart"} -->\nNo, it is fine.');
-  assert.equal(replied.comments[1].author.name, 'Dr. Editor');
+  assert.equal(replied.comments[1].author.name, 'Ada Editor');
   assert.equal(replied.comments[1].body, 'No, it is fine.');
   assert.equal((await backend.setResolved(thread.id, true)).resolved, true);
 
@@ -567,8 +649,8 @@ test('her work carries her name and never her address', async (t) => {
   // publishing
   await backend.mergeChangeRequest(cr.id, { message: 'New welcome' });
   const [onMain] = await backend.history('main');
-  assert.equal(onMain.author.name, 'Dr. Editor');
-  assert.match(onMain.message, /^New welcome\n\nStudio-Editor: Dr\. Editor$/);
+  assert.equal(onMain.author.name, 'Ada Editor');
+  assert.match(onMain.message, /^New welcome\n\nStudio-Editor: Ada Editor$/);
   assert.equal((await backend.readFile('main', 'docs-content/README.md')).content, '# Welcome!\n');
   assert.equal((await backend.readFile('main', 'netlify.toml')).content, '[build]\n');
 

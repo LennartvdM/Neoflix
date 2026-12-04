@@ -64,6 +64,7 @@ export class GitHubBackend {
   #repo;
   #token;
   #onSession;
+  #onUnauthorized;
   #apiBase;
   #rawBase;
   #fetch;
@@ -73,13 +74,17 @@ export class GitHubBackend {
   /**
    * `onSession(token)`: the gate renews a Google session now and then; the
    * new token is used from then on and handed here to be stored.
+   * `onUnauthorized(said)`: a call came back 401 — the sign-in has stopped
+   * working (expired, withdrawn, revoked). `said` is the server's own
+   * sentence when it has one. The call still throws as usual.
    */
-  constructor({ owner, repo, token, apiBase = '/studio-api/github', rawBase = '/studio-api/raw', fetch = globalThis.fetch.bind(globalThis), onSession = null } = {}) {
+  constructor({ owner, repo, token, apiBase = '/studio-api/github', rawBase = '/studio-api/raw', fetch = globalThis.fetch.bind(globalThis), onSession = null, onUnauthorized = null } = {}) {
     if (!owner || !repo) throw new StudioError('invalid', 'GitHubBackend needs an owner and a repo.');
     this.#owner = owner;
     this.#repo = repo;
     this.#token = token || null;
     this.#onSession = onSession;
+    this.#onUnauthorized = onUnauthorized;
     this.#apiBase = String(apiBase).replace(/\/+$/, '');
     this.#rawBase = String(rawBase).replace(/\/+$/, '');
     this.#fetch = fetch;
@@ -149,7 +154,11 @@ export class GitHubBackend {
     }
 
     const text = res.status === 204 || res.status === 304 ? '' : await res.text();
-    if (!res.ok) throw httpError(res, method, path, parseBody(text));
+    if (!res.ok) {
+      const said = parseBody(text);
+      if (res.status === 401) this.#onUnauthorized?.(typeof said?.message === 'string' ? said.message : null);
+      throw httpError(res, method, path, said);
+    }
 
     if (cacheKey) {
       const etag = res.headers.get('etag');

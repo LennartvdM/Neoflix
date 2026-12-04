@@ -7,19 +7,19 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  LogOut, Moon, Sun, Monitor, ArrowUp, ArrowDown, FolderPlus, FilePlus2, Laptop,
+  ArrowUp, ArrowDown, FolderPlus, FilePlus2, Laptop,
 } from 'lucide-react';
-import { useWs, ws, signOut, currentCR } from '../state/workspace.js';
+import { useWs, ws, currentCR } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
   useSummary, addPage, addGroup, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
 } from '../state/tree.js';
-import { useSettings, setSetting } from '../state/settings.js';
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
-import { IconButton, Menu, Popover, Kbd, Avatar, modKey, useAsk, toast, Badge } from './ui.jsx';
+import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
+import { AccountChip } from './account.jsx';
 
 const EXPANDED_KEY = 'neoflix-studio-expanded';
 
@@ -114,7 +114,7 @@ export default function Sidebar() {
   return (
     <aside className="st-sidebar" aria-label="Studio navigation">
       <SpaceHeader />
-      <button type="button" className="st-search-trigger" onClick={() => openPalette('search')}>
+      <button type="button" className="st-search-trigger" data-tour="search" onClick={() => openPalette('search')}>
         <Search size={15} />
         <span>Search</span>
         <Kbd>{modKey}</Kbd>
@@ -128,6 +128,7 @@ export default function Sidebar() {
           Change requests
         </NavLink>
 
+        <div data-tour="tree">
         <div className="st-nav-section">
           <span>{STUDIO.spaceName}</span>
           <span className="st-row" style={{ gap: 0 }}>
@@ -155,7 +156,9 @@ export default function Sidebar() {
             <Group key={g.id} group={g} first={gi === 0} last={gi === tree.groups.length - 1} ctx={ctx} />
           ))
         )}
+        </div>
 
+        <div data-tour="site">
         <div className="st-nav-section">
           <span>Site pages</span>
         </div>
@@ -171,6 +174,7 @@ export default function Sidebar() {
         <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'}>
           Search &amp; sharing
         </NavLink>
+        </div>
 
         <div className="st-nav-section">
           <span>Workspace</span>
@@ -215,6 +219,7 @@ function countNodes(n) {
 function SpaceHeader() {
   const kind = useWs((s) => s.kind);
   const repo = useWs((s) => s.repo);
+  const user = useWs((s) => s.user);
   return (
     <div className="st-space">
       <div className="st-space-logo" aria-hidden="true">
@@ -227,6 +232,9 @@ function SpaceHeader() {
             <>
               <Laptop size={11} style={{ verticalAlign: -1 }} /> This computer · {repo?.name}
             </>
+          ) : user?.via === 'google' ? (
+            // Someone who never needed GitHub has no use for the repository's name.
+            STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '')
           ) : (
             `${repo?.owner}/${repo?.name}`
           )}
@@ -509,24 +517,9 @@ function TreeSkeleton() {
 }
 
 function SidebarFoot() {
-  const user = useWs((s) => s.user);
-  const kind = useWs((s) => s.kind);
-  const theme = useSettings((s) => s.theme);
-  const next = { system: 'light', light: 'dark', dark: 'system' }[theme];
-  const ThemeIcon = { system: Monitor, light: Sun, dark: Moon }[theme];
   return (
     <div className="st-sidebar-foot">
-      <div className="st-row" style={{ padding: '4px 6px' }}>
-        <Avatar user={user} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="st-truncate" style={{ fontWeight: 500, fontSize: 13 }}>
-            {user?.name || user?.login}
-          </div>
-          <div className="st-small st-muted">{kind === 'local' ? 'Editing on this computer' : user?.via === 'google' ? 'Signed in with Google' : 'Signed in with GitHub'}</div>
-        </div>
-        <IconButton icon={ThemeIcon} label={`Theme: ${theme} (switch to ${next})`} onClick={() => setSetting('theme', next)} />
-        {kind === 'github' && <IconButton icon={LogOut} label="Sign out" onClick={signOut} />}
-      </div>
+      <AccountChip />
     </div>
   );
 }

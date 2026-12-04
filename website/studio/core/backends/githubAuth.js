@@ -200,6 +200,15 @@ export function saveToken(token, { remember = false } = {}) {
   }
 }
 
+/** Is the stored token a remembered one ("Stay signed in"), rather than this tab's? */
+export function isRemembered() {
+  try {
+    return !storage('sessionStorage')?.getItem(TOKEN_KEY) && !!storage('localStorage')?.getItem(TOKEN_KEY);
+  } catch {
+    return false;
+  }
+}
+
 /** The stored token (this tab's first, then a remembered one), or null. */
 export function loadToken() {
   for (const kind of ['sessionStorage', 'localStorage']) {

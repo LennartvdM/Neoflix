@@ -40,6 +40,17 @@ shows where it goes. Menus and explanations go away by themselves once the
 mouse moves well away from them. If the blur and movement are too much,
 **Settings → Appearance → Effects → Calm** keeps plain fades.
 
+**Signing in and out (with Google).** The front door is one button. Once
+you have signed in on a device it knows you: it says *Welcome back* with
+your name and picture, and *Continue as …* takes you in without Google
+asking which account. The first time, the Studio says hello and offers a
+one-minute tour; the tour is always under your name at the bottom left
+(*Show me around*), next to light/dark and signing out. If your sign-in
+runs out while you are writing, nothing reloads and nothing is lost: the
+Studio asks you to sign in again, your unsaved edits stay on the device,
+and you come back to the same page. Signing out with unsaved edits keeps
+them for the next time you sign in.
+
 ---
 
 ## What you can edit
@@ -158,7 +169,7 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    |---|---|
    | `STUDIO_GOOGLE_CLIENT_ID` | from step 1 |
    | `STUDIO_GOOGLE_CLIENT_SECRET` | from step 1 (secret) |
-   | `STUDIO_EDITORS` | the Google addresses allowed in, comma-separated |
+   | `STUDIO_EDITORS` | the Google addresses allowed in, comma-separated; optionally with the name to use: `Jane Smith <jane@example.com>` |
    | `STUDIO_SESSION_SECRET` | 32+ random characters, e.g. `openssl rand -base64 48` (secret) |
    | `STUDIO_GITHUB_APP_ID` | from step 2 |
    | `STUDIO_GITHUB_APP_PRIVATE_KEY` | the whole `.pem` file (secret) |
@@ -177,7 +188,14 @@ removed is then refused on their next click. Changing
 `STUDIO_SESSION_SECRET` (and redeploying) signs everyone out. A sign-in
 lasts 30 days from the last visit on that device when *Stay signed in* is
 ticked (the default), otherwise until the tab closes; either way she is
-asked to pick her Google account again 90 days after she last did.
+asked to pick her Google account again 90 days after she last did
+(Settings → Account shows the date).
+
+**What she is called.** By default her name is the one on her Google
+account with titles taken off (`Dr. Jane Smith, PhD` → `Jane Smith`); the
+Studio greets her by first name and signs her work with the full one. To
+decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
+`STUDIO_EDITORS` — that name is used exactly as written.
 
 **Treat that list like the repository's collaborator list.** Whoever can
 sign in can publish, and what the Studio publishes includes the site's JS
@@ -249,6 +267,15 @@ posts on each commit.
   Function) stores nothing; it lets through only the GitHub calls the
   Studio makes, on this repository, on the files the Studio edits, and
   never a forced overwrite of a branch.
+- With the session the server hands the browser a small profile: her
+  name, her Google picture and Google's opaque number for the account.
+  The picture is fetched once by the server and handed over as data, so
+  her browser never contacts Google's image hosts (the CSP stays
+  `'self'`). The profile lives only in that browser, where the session
+  lives, and outlives signing out — that is what makes coming back one
+  click (the number lets Google skip its account chooser). Her address is
+  not in it. *Not you? Use a different account* on the front door forgets
+  it; with *Stay signed in* off, closing the tab does.
 - The Studio reaches GitHub through same-origin paths
   (`/studio-api/…`, see `netlify.toml`), so the site's strict
   Content-Security-Policy is unchanged: no page may talk to any other host.
@@ -318,6 +345,7 @@ don't trust (`--host`).
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
 | `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`), and `gate.js`: Google sign-in and the GitHub gate, deployed as the Netlify Function in `server/functions/` — the site's only server-side code |
+| `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
@@ -367,6 +395,27 @@ Traps:
   `EDITABLE_FILES` in `gate.js` as well as `describePath.js`, or her save
   is refused. The gate also signs her work — keep the `studio:` header
   format in step with `github.js`.
+- **A refused session is not a sign-out.** A 401 from the gate goes to
+  `lostSignIn` (`workspace.js`): the Studio stays mounted, saving and
+  refreshing pause while `ws.reauth` is set, and `signInAgain` flushes
+  drafts and remembers the route before leaving for Google. Don't add a
+  code path that calls `signOut()` or reloads on an auth error — that is
+  how an editor loses the paragraph she was in.
+- **The tour finds its stops by `data-tour`** (`tree`, `search`, `site`,
+  `version`, `account`; `STOPS` in `Welcome.jsx`). A stop whose element
+  isn't on screen is skipped, silently — move or rename one and check the
+  tour still has five steps.
+- **Never show or store a title for an editor.** `plainName` in `gate.js`
+  strips them from Google's name and `callName` in `profile.js` never
+  greets with one; test fixtures are named accordingly.
+- **Browser storage the sign-in uses** (no cookies): `neoflix-studio-token`
+  (the session), `neoflix-studio-profile` (name, picture, Google's number),
+  `neoflix-studio-welcomed` (who has seen the welcome on this device),
+  `neoflix-studio-google` (whether the server offers Google, so the door
+  draws right on the first frame), and for the trip to Google and back
+  `neoflix-studio-return` (the page to come back to) and
+  `neoflix-studio-reauth` (so the return is greeted as a return);
+  `neoflix-studio-stage` is only which backdrop loop this tab drew.
 - The save card names files with `lib/describePath.js`, which lists the
   site files the editors write; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

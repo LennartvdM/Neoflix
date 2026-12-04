@@ -9,6 +9,7 @@ export const ui = createStore({
   sidebar: narrow() ? 'closed' : 'open',
   rightPanel: null, // null | 'comments' | 'history' | 'info'
   shortcuts: false,
+  tour: null, // null | the stop the tour is on (components/Welcome.jsx)
   focusThread: null,
 });
 

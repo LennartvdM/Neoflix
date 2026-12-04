@@ -17,7 +17,7 @@
  *   GET  /studio-api/google/config     → { enabled, missing[] }
  *   GET  /studio-api/google/start      → 302 to Google
  *   GET  /studio-api/google/callback   → 302 back to /studio/#studio-signin=…
- *   POST /studio-api/google/session    → { session } for a handoff + verifier
+ *   POST /studio-api/google/session    → { session, profile } for a handoff + verifier
  *   ANY  /studio-api/gate/<GitHub API path>
  *
  * The session never travels in a URL. The browser keeps a random verifier
@@ -25,6 +25,14 @@
  * callback returns a two-minute handoff bound to that challenge, and the
  * session is handed over, in a response body, only to whoever can show the
  * verifier. A copied or logged return address is worth nothing.
+ *
+ * With the session comes a small profile for the Studio to greet her with:
+ * her name, her Google picture (fetched here once and passed on as a data:
+ * URL, so her browser never loads anything from Google and the site's CSP
+ * stays as strict as it is), and Google's opaque id for her account. The
+ * Studio keeps that id on her device and sends it along the next time
+ * (`h=`), which lets Google skip its account chooser: one click and she is
+ * back in. None of it is stored here or written to the repository.
  *
  * What the gate lets through is the short list of endpoints github.js
  * calls, on this one repository, narrowed to what the Studio does: files
@@ -44,7 +52,8 @@
  * Settings, all Netlify environment variables (STUDIO.md, "Sign in with
  * Google"):
  *   STUDIO_GOOGLE_CLIENT_ID, STUDIO_GOOGLE_CLIENT_SECRET   Google OAuth client
- *   STUDIO_EDITORS             addresses allowed in (comma/space separated)
+ *   STUDIO_EDITORS             addresses allowed in (comma/space separated); an entry
+ *                              may name its person: Ada Lovelace <ada@example.com>
  *   STUDIO_SESSION_SECRET      ≥ 32 random characters; changing it signs everyone out
  *   STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY   a GitHub App …
  *     (STUDIO_GITHUB_APP_INSTALLATION_ID optional; looked up otherwise)
@@ -67,6 +76,10 @@ export const SESSION_MAX_DAYS = 90; // …but never longer than this after the G
 const STATE_SECONDS = 10 * 60; // time allowed on Google's pages
 const HANDOFF_SECONDS = 120; // time allowed between Google's return and the Studio asking for its session
 const SESSION_PREFIX = 'nfs1.';
+const PICTURE_HOST = /(^|\.)googleusercontent\.com$/; // where Google serves profile pictures from
+const PICTURE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const PICTURE_MAX = 60 * 1024; // bytes; a 128px avatar is a tenth of that
+const PICTURE_MS = 2500; // signing in never waits longer than this for a picture
 
 const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
 const SHA = '[0-9a-f]{40}';
@@ -142,14 +155,44 @@ const redirect = (location) => new Response(null, { status: 302, headers: { loca
 
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
-/** "a@x.com, B@y.com\nc@z.com" → Set of lower-case addresses */
+/**
+ * Who may sign in: "a@x.com, B@y.com" (commas, semicolons, spaces or new
+ * lines between them) → Map of lower-case address → null.
+ *
+ * An entry may also say what the Studio calls that person, in the form
+ * mail programs use: "Ada Lovelace <ada@x.com>" → 'ada@x.com' → 'Ada
+ * Lovelace'. That name is then used as written — on her commits, comments
+ * and in every greeting — whatever her Google account says.
+ */
 export function parseEditors(s) {
-  return new Set(
-    String(s || '')
-      .split(/[\s,;]+/)
-      .map((e) => e.trim().toLowerCase())
-      .filter((e) => e.includes('@')),
-  );
+  const out = new Map();
+  for (const piece of String(s || '').split(/[,;\n]+/)) {
+    const named = /^\s*([^<>]*?)\s*<\s*([^<>\s]+@[^<>\s]+)\s*>\s*$/.exec(piece);
+    if (named) out.set(named[2].toLowerCase(), named[1].replace(/^["']|["']$/g, '').trim().slice(0, 80) || null);
+    else {
+      // plain addresses; anything else in the piece (a mangled name) is ignored, the address kept
+      for (const word of piece.split(/\s+/)) {
+        const e = word.replace(/^<|>$/g, '').toLowerCase();
+        if (/^[^\s<>@]+@[^\s<>@]+$/.test(e)) out.set(e, out.get(e) ?? null);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * A name from a Google account, without titles: "Dr. Ada Lovelace, PhD" →
+ * "Ada Lovelace". The Studio is on first-name terms, and a title someone
+ * once typed into their account is not for the Studio to repeat on every
+ * commit and greeting. (A name set in STUDIO_EDITORS is used as written.)
+ */
+export function plainName(name) {
+  const full = String(name || '').replace(/\s+/g, ' ').trim();
+  const bare = full
+    .replace(/^(?:(?:prof|dr|drs|ir|mr|mrs|ms|mx|mevr|mw|dhr)\.?\s+)+/i, '')
+    .replace(/(?:,?\s+(?:md|phd|msc|bsc|ma|mba|ph\.d\.|m\.d\.))+$/i, '')
+    .trim();
+  return bare || full;
 }
 
 /** The private key as Netlify may hand it over: real newlines, literal \n, or base64 of the PEM. */
@@ -249,7 +292,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   // `since` is the Google sign-in itself; renewals keep it, so a session
   // (stolen ones included) ends SESSION_MAX_DAYS after that at the latest.
   const newSession = ({ email, name, since = secs() }) =>
-    SESSION_PREFIX + seal({ typ: 'session', email, name, since, iat: secs(), exp: Math.min(secs() + SESSION_DAYS * DAY, since + SESSION_MAX_DAYS * DAY) });
+    SESSION_PREFIX + seal({ typ: 'session', email, name, since, cap: since + SESSION_MAX_DAYS * DAY, iat: secs(), exp: Math.min(secs() + SESSION_DAYS * DAY, since + SESSION_MAX_DAYS * DAY) });
   const readSession = (req) => {
     const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
     if (!m || !m[1].startsWith(SESSION_PREFIX)) return null;
@@ -321,10 +364,15 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       response_type: 'code',
       scope: 'openid email profile',
       state,
-      prompt: 'select_account',
       access_type: 'online',
       include_granted_scopes: 'false',
     });
+    // Someone this device has seen before: name the account (Google's own
+    // opaque id for it, never her address) and Google passes her straight
+    // through if she is signed in there. Otherwise, let her choose.
+    const hint = url.searchParams.get('h') || '';
+    if (/^\d{6,40}$/.test(hint)) q.set('login_hint', hint);
+    else q.set('prompt', 'select_account');
     return redirect(`${GOOGLE_AUTH}?${q}`);
   }
 
@@ -364,12 +412,50 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     const email = String(claims.email || '').toLowerCase();
     if (!email || claims.email_verified !== true) return back({ reason: 'unverified', c });
     if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, c });
-    const name = String(claims.name || claims.given_name || email.split('@')[0]).slice(0, 80);
+    // What she is called everywhere: the name set for her in STUDIO_EDITORS,
+    // else her Google name without titles.
+    const name = (cfg.editors.get(email) || plainName(claims.name || claims.given_name) || email.split('@')[0]).slice(0, 80);
+    const extra = {};
+    if (/^\d{6,40}$/.test(String(claims.sub || ''))) extra.sub = String(claims.sub);
+    if (pictureUrl(claims.picture)) extra.pic = String(claims.picture);
     // Not the session: a short-lived ticket that only the tab holding the verifier can cash in.
-    return back({ handoff: seal({ typ: 'handoff', c, email, name, r: state.r, exp: secs() + HANDOFF_SECONDS }), c });
+    return back({ handoff: seal({ typ: 'handoff', c, email, name, ...extra, r: state.r, exp: secs() + HANDOFF_SECONDS }), c });
   }
 
-  /** POST { handoff, verifier } → { session, remember }. The one place a session is issued. */
+  /** Google's picture URL as we would fetch it (128px, square), or null if it isn't one of theirs. */
+  function pictureUrl(raw) {
+    if (typeof raw !== 'string' || raw.length > 400) return null;
+    let u;
+    try {
+      u = new URL(raw);
+    } catch {
+      return null;
+    }
+    if (u.protocol !== 'https:' || u.username || u.port || !PICTURE_HOST.test(u.hostname)) return null;
+    return u.href.replace(/=s\d+(-c)?$/, '=s128-c');
+  }
+
+  /**
+   * Her Google picture as a data: URL, or null. Fetched here so her browser
+   * never talks to Google for it (the CSP wouldn't let it anyway). It is a
+   * nicety: any trouble, or a slow answer, and she simply gets her initials.
+   */
+  async function picture(raw) {
+    const href = pictureUrl(raw);
+    if (!href) return null;
+    try {
+      const res = await fetch(href, { redirect: 'error', signal: AbortSignal.timeout(PICTURE_MS), headers: { accept: 'image/webp,image/jpeg,image/png' } });
+      const type = String(res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (!res.ok || !PICTURE_TYPES.has(type) || Number(res.headers.get('content-length') || 0) > PICTURE_MAX) return null;
+      const bytes = Buffer.from(await res.arrayBuffer());
+      if (!bytes.length || bytes.length > PICTURE_MAX) return null;
+      return `data:${type};base64,${bytes.toString('base64')}`;
+    } catch {
+      return null;
+    }
+  }
+
+  /** POST { handoff, verifier } → { session, remember, profile }. The one place a session is issued. */
   async function session(req) {
     let body;
     try {
@@ -384,7 +470,8 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (want.length !== got.length || !timingSafeEqual(want, got)) return json(400, { reason: 'window' });
     if (!enabled) return json(400, { reason: 'not-configured' });
     if (!cfg.editors.has(h.email)) return json(400, { reason: 'not-allowed' });
-    return json(200, { session: newSession({ email: h.email, name: h.name }), remember: h.r === 1 });
+    const profile = { name: h.name, picture: await picture(h.pic), hint: h.sub || null };
+    return json(200, { session: newSession({ email: h.email, name: h.name }), remember: h.r === 1, profile });
   }
 
   async function gate(req, url, rest) {

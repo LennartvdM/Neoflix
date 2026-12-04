@@ -1,21 +1,33 @@
 /**
- * SignIn.jsx — the hosted Studio's front door. Google, when the site's
- * server is set up for it (no GitHub account needed; server/gate.js), else
- * GitHub device sign-in (no secret, no callback), or a personal access
- * token as the last fallback.
+ * SignIn.jsx — the hosted Studio's front door, and the card that greets
+ * someone coming back through it (Arrival). Both stand on <Stage>.
+ *
+ * Google, when the site's server is set up for it (no GitHub account
+ * needed; server/gate.js). Someone this device has seen before is greeted
+ * by name and is one click away: "Continue as …" names the account to
+ * Google, which skips its chooser (lib/profile.js). GitHub — device
+ * sign-in, or an access token — is still there under "Other ways to sign
+ * in", and is the whole door when Google isn't set up.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Copy, ExternalLink, KeyRound, ArrowLeft, Check, ShieldCheck } from 'lucide-react';
+import { Github, Copy, ExternalLink, KeyRound, ArrowLeft, Check, ShieldCheck, AlertCircle, Info } from 'lucide-react';
 import { startDeviceFlow, pollDeviceFlow } from '../../core/backends/githubAuth.js';
-import { googleAvailable, startGoogleSignIn } from '../lib/googleSignIn.js';
+import { googleAvailable, googleLikely, startGoogleSignIn } from '../lib/googleSignIn.js';
+import { loadProfile, forgetProfile, callName, greeting } from '../lib/profile.js';
 import { signInWithToken, useWs } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
-import { Button, Spinner, Toggle, Field } from './ui.jsx';
+import { Button, Spinner, Toggle, Field, Avatar } from './ui.jsx';
 
 const githubMode = () => (STUDIO.github.clientId ? 'start' : 'token');
+const SITE = STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '');
+
+const NOTICES = {
+  'signed-out': 'You’re signed out. Anything you hadn’t saved stays on this device and comes back when you sign in.',
+  expired: 'It’s been a while, so we’re checking it’s still you. Anything you hadn’t saved is still here.',
+};
 
 /** Google's "G", as its sign-in buttons show it. */
-function GoogleG({ size = 16 }) {
+function GoogleG({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style={{ flex: 'none' }}>
       <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z" />
@@ -28,8 +40,11 @@ function GoogleG({ size = 16 }) {
 
 export default function SignIn() {
   const bootError = useWs((s) => s.error);
-  const [mode, setMode] = useState(null); // null while asking the server whether Google is set up
-  const [google, setGoogle] = useState(false);
+  const notice = useWs((s) => s.notice);
+  const [known, setKnown] = useState(loadProfile); // who this device has seen before
+  // Drawn at once when we already know Google is set up here; checked either way.
+  const [mode, setMode] = useState(() => (known || googleLikely() ? 'google' : null));
+  const [google, setGoogle] = useState(mode === 'google');
   const [flow, setFlow] = useState(null);
   const [error, setError] = useState(bootError);
   const [remember, setRemember] = useState(true);
@@ -39,12 +54,15 @@ export default function SignIn() {
   const abort = useRef(null);
 
   useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => setError(bootError), [bootError]);
   useEffect(() => {
     let live = true;
     googleAvailable().then((ok) => {
       if (!live) return;
       setGoogle(ok);
-      setMode((m) => m ?? (ok ? 'google' : githubMode()));
+      // Only the Google card (or no card yet) follows the answer; someone
+      // already typing a token is left alone.
+      setMode((m) => (m === null || m === 'google' ? (ok ? 'google' : githubMode()) : m));
     });
     return () => {
       live = false;
@@ -63,7 +81,7 @@ export default function SignIn() {
     setError(null);
     setBusy(true);
     try {
-      await startGoogleSignIn({ remember }); // leaves the page
+      await startGoogleSignIn({ remember, hint: known?.hint || null }); // leaves the page
     } catch (e) {
       setError(e.message);
       setBusy(false);
@@ -103,143 +121,229 @@ export default function SignIn() {
     }
   };
 
+  const first = callName(known?.name);
+  const byName = mode === 'google' && !!known;
+  const leaving = mode === 'google' && busy;
+
   return (
-    <div className="st-center">
-      <div className="st-signin">
-        <div className="st-space-logo" style={{ width: 44, height: 44, fontSize: 20, borderRadius: 12 }}>
-          N
+    <div className="st-door" data-leaving={leaving || undefined} data-mode={mode || 'checking'}>
+      <header className="st-door-head">
+        {byName ? (
+          <>
+            <span className="st-door-avatar">
+              <Avatar user={{ name: known.name, avatarUrl: known.picture }} size={64} />
+            </span>
+            <h1>Welcome back{first ? `, ${first}` : ''}</h1>
+            <p>Pick up where you left off.</p>
+          </>
+        ) : mode === 'google' || mode === null ? (
+          <>
+            <h1>{greeting()}</h1>
+            <p>Sign in to write and publish {SITE}.</p>
+          </>
+        ) : (
+          <>
+            <h1>Sign in with GitHub</h1>
+            <p>Edits go to the site’s GitHub repository; nothing else stores your work.</p>
+          </>
+        )}
+      </header>
+
+      {notice && !error && NOTICES[notice] && (
+        <div className="st-door-note" role="status">
+          <Info size={15} />
+          <span>{NOTICES[notice]}</span>
         </div>
-        <h1>{STUDIO.name}</h1>
-        <p className="st-muted" style={{ marginTop: 0 }}>
-          {mode === 'google'
-            ? `Write and publish ${STUDIO.siteUrl.replace(/^https?:\/\//, '')}.`
-            : `Write and publish ${STUDIO.siteUrl.replace(/^https?:\/\//, '')}. Edits go to the site’s GitHub repository; nothing else stores your work.`}
-        </p>
+      )}
+      {error && (
+        <div className="st-door-note" data-tone="danger" role="alert">
+          <AlertCircle size={15} />
+          <span>{error}</span>
+        </div>
+      )}
 
-        {mode === null && (
-          <div className="st-row" style={{ justifyContent: 'center', minHeight: 96 }}>
-            <Spinner />
+      {mode === null && (
+        <div className="st-door-body" aria-busy="true">
+          <div className="st-skeleton" style={{ height: 46, borderRadius: 12 }} />
+          <div className="st-skeleton" style={{ height: 18, width: '62%', margin: '18px 0 4px' }} />
+        </div>
+      )}
+
+      {mode === 'google' && (
+        <div className="st-door-body">
+          <button type="button" className="st-google-btn" onClick={goGoogle} disabled={busy} aria-busy={busy || undefined}>
+            <span className="st-google-g">{busy ? <Spinner /> : <GoogleG />}</span>
+            <span className="st-google-label">{busy ? 'Opening Google…' : byName ? `Continue as ${first || known.name}` : 'Continue with Google'}</span>
+          </button>
+          <div className="st-door-remember" title="For a month after your last visit on this device. Switch it off on a computer you share.">
+            <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
           </div>
-        )}
-
-        {mode === 'google' && (
-          <>
-            <Button variant="primary" size="lg" block onClick={goGoogle} loading={busy}>
-              <span className="st-google-g">
-                <GoogleG size={14} />
-              </span>
-              Continue with Google
-            </Button>
-            <div style={{ margin: '14px 0' }}>
-              <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
-            </div>
-            <button type="button" className="st-btn" data-variant="ghost" data-size="sm" onClick={() => setMode(githubMode())}>
-              <Github size={13} /> Use a GitHub account instead
-            </button>
-          </>
-        )}
-
-        {mode === 'start' && (
-          <>
-            <Button variant="primary" size="lg" block icon={Github} onClick={startDevice} loading={busy}>
-              Sign in with GitHub
-            </Button>
-            <div style={{ margin: '14px 0' }}>
-              <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
-            </div>
-            <button type="button" className="st-btn" data-variant="ghost" data-size="sm" onClick={() => setMode('token')}>
-              <KeyRound size={13} /> Use an access token instead
-            </button>
-            {google && (
-              <button type="button" className="st-btn" data-variant="ghost" data-size="sm" onClick={() => setMode('google')}>
-                <ArrowLeft size={13} /> Back to Google sign-in
-              </button>
-            )}
-          </>
-        )}
-
-        {mode === 'device' && flow && (
-          <>
-            <p style={{ marginBottom: 0 }}>Enter this code on GitHub to finish signing in:</p>
-            <div className="st-device-code" aria-live="polite">
-              {flow.userCode}
-            </div>
-            <div className="st-row">
-              <Button
-                icon={copied ? Check : Copy}
-                onClick={() =>
-                  navigator.clipboard.writeText(flow.userCode).then(() => {
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1500);
-                  })
-                }
-              >
-                {copied ? 'Copied' : 'Copy code'}
-              </Button>
-              <a className="st-btn" data-variant="primary" href={flow.verificationUri} target="_blank" rel="noopener noreferrer" style={{ flex: 1, textDecoration: 'none' }}>
-                <ExternalLink size={15} /> Open github.com/login/device
-              </a>
-            </div>
-            <p className="st-row st-small st-muted" style={{ marginTop: 16 }}>
-              <Spinner /> Waiting for you to approve on GitHub…
-            </p>
+          {byName && (
             <button
               type="button"
-              className="st-btn"
-              data-variant="ghost"
-              data-size="sm"
+              className="st-door-link"
               onClick={() => {
-                abort.current?.abort();
-                setMode('start');
+                forgetProfile();
+                setKnown(null);
+                setError(null);
               }}
             >
-              <ArrowLeft size={13} /> Cancel
+              Not {first || 'you'}? Use a different account
             </button>
-          </>
-        )}
+          )}
+        </div>
+      )}
 
-        {mode === 'token' && (
-          <form onSubmit={useToken}>
-            <Field label="GitHub access token" hint={`A fine-grained token for ${STUDIO.repo.owner}/${STUDIO.repo.name} with read & write access to Contents, Pull requests and Issues.`}>
-              <input className="st-input st-mono" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" autoFocus />
-            </Field>
-            <a
-              className="st-small"
-              href={`https://github.com/settings/personal-access-tokens/new?name=Neoflix%20Studio&description=Edit%20neoflix.care&target_name=${encodeURIComponent(STUDIO.repo.owner)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--st-accent)' }}
-            >
-              Create a token on GitHub ↗
-            </a>
-            <div style={{ margin: '14px 0' }}>
-              <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
-            </div>
-            <Button variant="primary" size="lg" block type="submit" loading={busy} disabled={!token.trim()} onClick={useToken}>
-              Sign in
-            </Button>
-            {(STUDIO.github.clientId || google) && (
-              <button type="button" className="st-btn" data-variant="ghost" data-size="sm" style={{ marginTop: 10 }} onClick={() => setMode(STUDIO.github.clientId ? 'start' : 'google')}>
-                <ArrowLeft size={13} /> Back
-              </button>
-            )}
-          </form>
-        )}
-
-        {error && (
-          <div className="st-banner" style={{ marginTop: 16, borderRadius: 8, border: 0, background: 'var(--st-danger-soft)' }}>
-            <div className="st-banner-body">{error}</div>
+      {mode === 'start' && (
+        <div className="st-door-body">
+          <Button variant="primary" size="lg" block icon={Github} onClick={startDevice} loading={busy}>
+            Sign in with GitHub
+          </Button>
+          <div className="st-door-remember">
+            <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
           </div>
-        )}
-        {mode !== null && (
-          <p className="st-row st-small st-muted" style={{ marginTop: 20, gap: 6, alignItems: 'flex-start' }}>
-            <ShieldCheck size={14} style={{ flex: 'none', marginTop: 2 }} />
-            {mode === 'google'
-              ? 'No GitHub account needed. Your work is published under your name; your email address is never shown on the site or in its history. No cookies.'
-              : 'Your token stays in this browser and is only ever sent to GitHub.'}
+          <button type="button" className="st-door-link" onClick={() => setMode('token')}>
+            <KeyRound size={13} /> Use an access token instead
+          </button>
+        </div>
+      )}
+
+      {mode === 'device' && flow && (
+        <div className="st-door-body">
+          <p style={{ margin: 0 }}>Enter this code on GitHub to finish signing in:</p>
+          <div className="st-device-code" aria-live="polite">
+            {flow.userCode}
+          </div>
+          <div className="st-row">
+            <Button
+              icon={copied ? Check : Copy}
+              onClick={() =>
+                navigator.clipboard.writeText(flow.userCode).then(() => {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                })
+              }
+            >
+              {copied ? 'Copied' : 'Copy code'}
+            </Button>
+            <a className="st-btn" data-variant="primary" href={flow.verificationUri} target="_blank" rel="noopener noreferrer" style={{ flex: 1, textDecoration: 'none' }}>
+              <ExternalLink size={15} /> Open github.com/login/device
+            </a>
+          </div>
+          <p className="st-row st-small st-muted" style={{ marginTop: 16 }}>
+            <Spinner /> Waiting for you to approve on GitHub…
           </p>
+          <button
+            type="button"
+            className="st-door-link"
+            onClick={() => {
+              abort.current?.abort();
+              setMode('start');
+            }}
+          >
+            <ArrowLeft size={13} /> Cancel
+          </button>
+        </div>
+      )}
+
+      {mode === 'token' && (
+        <form className="st-door-body" onSubmit={useToken}>
+          <Field label="GitHub access token" hint={`A fine-grained token for ${STUDIO.repo.owner}/${STUDIO.repo.name} with read & write access to Contents, Pull requests and Issues.`}>
+            <input className="st-input st-mono" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" autoFocus />
+          </Field>
+          <a
+            className="st-small"
+            href={`https://github.com/settings/personal-access-tokens/new?name=Neoflix%20Studio&description=Edit%20neoflix.care&target_name=${encodeURIComponent(STUDIO.repo.owner)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--st-accent)' }}
+          >
+            Create a token on GitHub ↗
+          </a>
+          <div className="st-door-remember">
+            <Toggle checked={remember} onChange={setRemember} label="Stay signed in on this device" />
+          </div>
+          <Button variant="primary" size="lg" block type="submit" loading={busy} disabled={!token.trim()} onClick={useToken}>
+            Sign in
+          </Button>
+          {STUDIO.github.clientId && (
+            <button type="button" className="st-door-link" onClick={() => setMode('start')}>
+              <ArrowLeft size={13} /> Back
+            </button>
+          )}
+        </form>
+      )}
+
+      {mode !== null && (
+        <footer className="st-door-foot">
+          <p>
+            <ShieldCheck size={14} />
+            <span>
+              {mode === 'google'
+                ? 'Your work is published under your name. Your email address is never shown on the site or in its history, and the Studio sets no cookies.'
+                : 'Your token stays in this browser and is only ever sent to GitHub.'}
+            </span>
+          </p>
+          {mode === 'google' ? (
+            <button type="button" className="st-door-link" data-quiet onClick={() => setMode(githubMode())}>
+              <Github size={13} /> Other ways to sign in
+            </button>
+          ) : (
+            google &&
+            mode !== 'device' && (
+              <button type="button" className="st-door-link" data-quiet onClick={() => setMode('google')}>
+                <ArrowLeft size={13} /> Back to Google sign-in
+              </button>
+            )
+          )}
+        </footer>
+      )}
+    </div>
+  );
+}
+
+const STEPS = {
+  signin: 'Checking with Google…',
+  opening: 'Opening your workspace…',
+  pages: 'Fetching the latest pages…',
+};
+const ORDER = ['signin', 'opening', 'pages'];
+
+/**
+ * Back from Google: instead of a spinner on a blank page, the same stage,
+ * her face, her name, and what is happening. App.jsx keeps this on screen
+ * while the stage dissolves into the Studio, so `arrival` may already be
+ * gone: the last one is kept.
+ */
+export function Arrival() {
+  const now = useWs((s) => s.arrival);
+  const last = useRef(now);
+  if (now) last.current = now;
+  const a = last.current || { step: 'pages', name: null, picture: null };
+  const first = callName(a.name);
+  const done = !now;
+  return (
+    <div className="st-door st-arrival" role="status" aria-live="polite" data-done={done || undefined}>
+      <span className="st-arrival-face" data-step={done ? 'done' : a.step}>
+        <svg className="st-arrival-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="st-arrival-track" cx="50" cy="50" r="46" />
+          <circle className="st-arrival-arc" cx="50" cy="50" r="46" pathLength="100" />
+        </svg>
+        {a.name ? (
+          <Avatar user={{ name: a.name, avatarUrl: a.picture }} size={76} />
+        ) : (
+          <span className="st-space-logo" aria-hidden="true">
+            N
+          </span>
         )}
-      </div>
+      </span>
+      <h1>{first ? `${a.returning ? 'Welcome back' : 'Welcome'}, ${first}` : 'Signing you in'}</h1>
+      <p className="st-arrival-step" key={done ? 'done' : a.step}>
+        {done ? 'Here we go.' : STEPS[a.step]}
+      </p>
+      <span className="st-sr-only">
+        Step {Math.min(ORDER.indexOf(a.step) + 1, 3)} of 3
+      </span>
     </div>
   );
 }

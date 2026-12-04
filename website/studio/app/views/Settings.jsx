@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import TopBar from '../components/TopBar.jsx';
 import { useSettings, setSetting, settings, applyTheme, DEFAULT_SETTINGS } from '../state/settings.js';
-import { useWs, signOut } from '../state/workspace.js';
+import { useWs } from '../state/workspace.js';
+import { useSignOut, useSessionFacts } from '../components/account.jsx';
 import { ui } from '../state/ui.js';
 import { STUDIO } from '../config.js';
 import { Segmented, Toggle, Avatar, Button, Badge, Kbd, modKey, isMac, useAsk, toast } from '../components/ui.jsx';
@@ -276,7 +277,8 @@ function Account() {
   const kind = useWs((st) => st.kind);
   const repo = useWs((st) => st.repo);
   const live = useWs((st) => st.live);
-  const ask = useAsk();
+  const out = useSignOut();
+  const facts = useSessionFacts();
   const github = kind === 'github';
   const viaGoogle = github && user?.via === 'google';
   const repoName = repo ? (repo.owner && repo.owner !== 'local' ? `${repo.owner}/${repo.name}` : repo.name) : '—';
@@ -292,17 +294,7 @@ function Account() {
         </div>
         {github && (
           <div className="st-set-control">
-            <Button
-              icon={LogOut}
-              onClick={async () => {
-                const ok = await ask.confirm({
-                  title: 'Sign out of the Studio?',
-                  message: 'Unsaved edits stay in this browser and come back when you sign in again.',
-                  confirmLabel: 'Sign out',
-                });
-                if (ok) signOut();
-              }}
-            >
+            <Button icon={LogOut} onClick={out}>
               Sign out
             </Button>
           </div>
@@ -327,6 +319,14 @@ function Account() {
               </>
             )}
           </dd>
+          {facts && (
+            <>
+              <dt>Signed in</dt>
+              <dd>
+                Since {facts.since}. <span className="st-muted">You stay signed in on this device while you keep coming back{facts.cap ? `; on ${facts.cap} Google is asked once more that it’s you` : ''}.</span>
+              </dd>
+            </>
+          )}
           <dt>Repository</dt>
           <dd>
             {repo?.htmlUrl ? (

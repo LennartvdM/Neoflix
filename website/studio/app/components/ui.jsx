@@ -6,6 +6,7 @@ import React, { createContext, forwardRef, useCallback, useContext, useEffect, u
 import { createPortal } from 'react-dom';
 import { X, Check, AlertTriangle, Info, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../state/store.js';
+import { useWs } from '../state/workspace.js';
 import { toasts, dismissToast, pauseToasts, resumeToasts } from './toast.js';
 import { Tooltip, useFloating, usePresence, usePresenceState, useLayer, useSafeArea, useFlick, lastModality, lastPointerType, layersAbove as above } from './overlay.jsx';
 
@@ -57,6 +58,8 @@ export function Spinner() {
 // /studio-api/avatars/*): the CSP only allows images from 'self', and any
 // other host would be blocked anyway, so those fall back to initials.
 function avatarSrc(url) {
+  // A Google picture arrives as data (server/gate.js fetched it once).
+  if (typeof url === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,/.test(url)) return url;
   try {
     const u = new URL(url, window.location.origin);
     if (u.origin === window.location.origin) return u.href;
@@ -67,18 +70,34 @@ function avatarSrc(url) {
   return null;
 }
 
+// Initials get one of a few soft tints, by name: in a list of people, the
+// same person is the same colour everywhere.
+const TINTS = 6;
+const tintOf = (s) => {
+  let h = 0;
+  for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return h % TINTS;
+};
+
 export function Avatar({ user, size = 24 }) {
   const [failed, setFailed] = useState(false);
-  const initials = (user?.name || user?.login || '?')
+  // Work signed through the gate carries a name only (github.js authorOf):
+  // where that name is the person signed in, it wears her own picture.
+  const me = useWs((s) => s.user);
+  const mine = !user?.avatarUrl && !user?.login && !!user?.name && me?.via === 'google' && user.name === me.name;
+  const who = user?.name || user?.login || '?';
+  const initials = who
     .split(/\s+/)
-    .map((w) => w[0])
+    .filter((w) => /^[\p{L}\p{N}]/u.test(w))
+    .map((w) => [...w][0])
     .slice(0, 2)
     .join('')
     .toUpperCase();
-  const src = !failed && user?.avatarUrl ? avatarSrc(user.avatarUrl) : null;
+  const url = mine ? me.avatarUrl : user?.avatarUrl;
+  const src = !failed && url ? avatarSrc(url) : null;
   return (
-    <span className="st-avatar" style={{ width: size, height: size, fontSize: size * 0.42 }} title={user?.name || user?.login}>
-      {src ? <img src={src} alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : initials}
+    <span className="st-avatar" data-tint={src ? undefined : tintOf(who)} style={{ width: size, height: size, fontSize: size * 0.42 }} title={user?.name || user?.login}>
+      {src ? <img src={src} alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : initials || '?'}
     </span>
   );
 }

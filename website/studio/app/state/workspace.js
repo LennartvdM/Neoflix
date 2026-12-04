@@ -35,14 +35,24 @@ import { STUDIO } from '../config.js';
 import { StudioError, branchForTitle } from '../../core/backends/contract.js';
 import { LocalBackend } from '../../core/backends/local.js';
 import { GitHubBackend } from '../../core/backends/github.js';
-import { loadToken, saveToken, clearToken, replaceToken } from '../../core/backends/githubAuth.js';
-import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn } from '../lib/googleSignIn.js';
-import { toast } from '../components/toast.js';
+import { loadToken, saveToken, clearToken, replaceToken, isRemembered } from '../../core/backends/githubAuth.js';
+import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startGoogleSignIn, sessionInfo } from '../lib/googleSignIn.js';
+import { loadProfile, callName } from '../lib/profile.js';
+import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
 
 export const ws = createStore({
   phase: 'boot', // 'boot' | 'signin' | 'ready' | 'fatal'
+  arrived: null, // when she walked in through the door this page load (ms), else null
   error: null,
+  notice: null, // a calm word for the front door: 'signed-out' | 'expired'
+  // Coming back from Google: who is arriving and how far along we are
+  // ({ step: 'signin' | 'opening' | 'pages', name, picture }), shown on the
+  // door's stage instead of a bare spinner. null on an ordinary start.
+  arrival: null,
+  // Her sign-in stopped working while she was at work ({ message, snoozed }).
+  // Nothing is lost: drafts are on this device. See signInAgain().
+  reauth: null,
   kind: null,
   user: null,
   repo: null,
@@ -91,23 +101,41 @@ export function takeSignInReturn() {
 
 /** A GitHub token talks to GitHub (via the proxy); a Google session talks to the gate. */
 function backendFor(token) {
-  const repo = { owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token };
+  const repo = { owner: STUDIO.repo.owner, repo: STUDIO.repo.name, token, onUnauthorized: lostSignIn };
   return isGateSession(token) ? new GitHubBackend({ ...repo, apiBase: GATE_API, onSession: replaceToken }) : new GitHubBackend(repo);
 }
 
+// Long enough to read "Welcome back, …" when everything else is instant.
+const ARRIVAL_MIN_MS = 900;
+let arrivedAt = 0;
+const REAUTH_KEY = 'neoflix-studio-reauth'; // set while away at Google from the "sign in again" prompt
+
 export async function boot() {
-  ws.set({ phase: 'boot', error: null });
   let returned = signInReturn;
   signInReturn = null;
+  const known = returned?.handoff ? loadProfile() : null;
+  ws.set({ phase: 'boot', error: null, notice: null, reauth: null, arrival: returned?.handoff ? { step: 'signin', name: known?.name || null, picture: known?.picture || null, returning: !!known } : null });
   try {
     // Only `npm run studio` (the Vite dev server) serves the local API.
     if (import.meta.env.DEV && (await LocalBackend.available())) {
       return await connect(new LocalBackend());
     }
     // Back from Google: trade the handoff for the session (stored on success).
-    if (returned?.handoff) returned = await finishGoogleSignIn(returned);
+    if (returned?.handoff) {
+      returned = await finishGoogleSignIn(returned);
+      if (returned.ok) {
+        arrivedAt = Date.now();
+        ws.set({ arrival: { step: 'opening', name: returned.profile?.name || known?.name || null, picture: returned.profile?.picture || null, returning: !!known } });
+      }
+    }
     const token = loadToken();
-    if (!token) return ws.set({ phase: 'signin', kind: 'github', error: returned?.error || null });
+    if (!token) return ws.set({ phase: 'signin', kind: 'github', error: returned?.error || null, arrival: null });
+    // A session that has run out doesn't need a round trip to say so.
+    const info = sessionInfo(token);
+    if (info && info.exp * 1000 < Date.now()) {
+      clearToken();
+      return ws.set({ phase: 'signin', kind: 'github', notice: 'expired', arrival: null });
+    }
     await connect(backendFor(token));
   } catch (e) {
     const gate = isGateSession(loadToken());
@@ -117,9 +145,9 @@ export async function boot() {
       clearToken();
       // The gate words its refusals for people ("Your sign-in has expired…").
       const said = gate ? e.detail?.github?.message : null;
-      return ws.set({ phase: 'signin', kind: 'github', error: said || e.message });
+      return ws.set({ phase: 'signin', kind: 'github', error: said || e.message, arrival: null });
     }
-    ws.set({ phase: 'fatal', error: (gate && e?.detail?.github?.message) || e?.message || String(e) });
+    ws.set({ phase: 'fatal', arrival: null, error: (gate && e?.detail?.github?.message) || e?.message || String(e) });
   }
 }
 
@@ -129,15 +157,64 @@ export async function signInWithToken(token, { remember = false } = {}) {
   saveToken(token, { remember });
 }
 
-export function signOut() {
+/** Unsaved edits stay in this browser (IndexedDB) and come back with the next sign-in. */
+export async function signOut() {
+  if (backend) {
+    await flushEditors();
+    await flushPersist();
+  }
+  clearTimeout(autosaveTimer);
+  clearToasts();
   clearToken();
   backend = null;
   cache = new Map();
-  ws.set({ phase: 'signin', user: null, repo: null, drafts: {}, crs: [], threads: [] });
+  ws.set({ phase: 'signin', notice: 'signed-out', error: null, reauth: null, arrival: null, user: null, repo: null, drafts: {}, crs: [], threads: [] });
+}
+
+/**
+ * A call came back 401 while she was working: the sign-in ran out, or was
+ * withdrawn. Nothing is thrown away — the Studio stays as it is, saving
+ * stops, and <Reauth> asks her to sign in again.
+ */
+function lostSignIn(message) {
+  const s = ws.get();
+  if (s.phase !== 'ready') return; // while starting up, boot() deals with it
+  clearTimeout(autosaveTimer);
+  if (!s.reauth) ws.set({ reauth: { message: message || null, snoozed: false } });
+}
+
+/** "Not now": keep reading; the top of the page keeps saying she is signed out. */
+export function snoozeReauth() {
+  if (ws.get().reauth) ws.set((s) => ({ reauth: { ...s.reauth, snoozed: true } }));
+}
+export function showReauth() {
+  if (ws.get().reauth) ws.set((s) => ({ reauth: { ...s.reauth, snoozed: false } }));
+}
+
+/**
+ * Sign in again without losing the page or the work: drafts are written
+ * to this device first, the route is remembered across the trip to Google
+ * (lib/googleSignIn.js), and the same account is asked for.
+ */
+export async function signInAgain() {
+  await flushEditors();
+  await flushPersist();
+  if (!isGateSession(loadToken())) return signOut(); // GitHub: back to the front door
+  try {
+    sessionStorage.setItem(REAUTH_KEY, '1');
+  } catch {
+    /* unavailable */
+  }
+  return startGoogleSignIn({ remember: isRemembered(), hint: loadProfile()?.hint || null });
 }
 
 async function connect(b) {
-  const { user, repo } = await b.init();
+  const init = await b.init();
+  const { repo } = init;
+  let { user } = init;
+  // Her Google picture never goes through GitHub: it is on this device (lib/profile.js).
+  if (user?.via === 'google') user = { ...user, avatarUrl: loadProfile()?.picture || null };
+  if (ws.get().arrival) ws.set((s) => ({ arrival: { ...s.arrival, step: 'pages', name: s.arrival.name || user?.name || null, picture: s.arrival.picture || user?.avatarUrl || null } }));
   backend = b;
   const remembered = sessionStorage.getItem('neoflix-studio-branch');
   ws.set({ kind: b.kind, user, repo, live: repo.defaultBranch });
@@ -153,9 +230,27 @@ async function connect(b) {
     }
   }
   await enterBranch(branch, { quiet: true });
-  ws.set({ phase: 'ready' });
+  const arriving = !!ws.get().arrival;
+  if (arriving) await new Promise((r) => setTimeout(r, Math.max(0, ARRIVAL_MIN_MS - (Date.now() - arrivedAt))));
+  ws.set({ phase: 'ready', arrival: null, arrived: arriving ? Date.now() : null });
+  if (arriving) greetBack(user);
   refreshChangeRequests();
   refreshThreads();
+}
+
+/** Back from signing in again mid-work: say that nothing was lost. */
+function greetBack(user) {
+  let again = false;
+  try {
+    again = sessionStorage.getItem(REAUTH_KEY) === '1';
+    sessionStorage.removeItem(REAUTH_KEY);
+  } catch {
+    /* unavailable */
+  }
+  const n = Object.keys(ws.get().drafts).length;
+  const who = callName(user?.name);
+  if (again) toast(n ? `You’re signed in again${who ? `, ${who}` : ''} — your ${n === 1 ? 'unsaved edit is' : `${n} unsaved edits are`} right where you left ${n === 1 ? 'it' : 'them'}.` : `You’re signed in again${who ? `, ${who}` : ''}. Nothing was lost.`, { tone: 'success', timeout: 6000 });
+  else if (n) toast(`Your ${n === 1 ? 'unsaved edit is' : `${n} unsaved edits are`} still here from last time.`, { timeout: 6000 });
 }
 
 // ---------------------------------------------------------------------------
@@ -212,6 +307,7 @@ async function enterBranch(branch, { quiet = false, carry = false } = {}) {
 
 /** Re-read the branch from the backend (someone else may have saved). */
 export async function refresh() {
+  if (ws.get().reauth) return; // signed out: every call would only say so again
   if (saving) await saving.catch(() => {});
   const { branch, head } = ws.get();
   const now = await backend.head(branch);
@@ -461,7 +557,7 @@ let autosaveTimer = null;
 function scheduleAutosave() {
   clearTimeout(autosaveTimer);
   const st = settings.get();
-  if (!st.autosave) return;
+  if (!st.autosave || ws.get().reauth) return; // signed out: drafts wait on this device
   const secs = st.autosaveSeconds ?? (ws.get().kind === 'local' ? 4 : 30);
   autosaveTimer = setTimeout(() => save({ auto: true }).catch(() => {}), secs * 1000);
 }
@@ -490,6 +586,11 @@ let inSave = null; // path → the draft being committed right now
  * first (GitBook's flow: editing starts a change request).
  */
 export function save(opts = {}) {
+  if (ws.get().reauth) {
+    // Signed out: the edits are safe on this device; saving needs her back.
+    if (!opts.auto) showReauth();
+    return Promise.reject(new StudioError('auth', 'Sign in again to save. Your edits are kept on this device.'));
+  }
   if (saving) return saving.then(() => (Object.keys(ws.get().drafts).length ? save(opts) : null));
   saving = doSave(opts).finally(() => {
     saving = null;
@@ -593,8 +694,9 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     if (e.code === 'conflict' && e.detail?.conflicts) {
       ws.set({ save: { status: 'conflict', at: null, error: e.message, conflicts: e.detail.conflicts } });
     } else {
-      ws.set({ save: { status: 'error', at: null, error: e.message, conflicts: null } });
-      if (!auto) toast(e.message, { tone: 'error' });
+      const signedOut = !!ws.get().reauth;
+      ws.set({ save: { status: signedOut ? 'dirty' : 'error', at: null, error: signedOut ? null : e.message, conflicts: null } });
+      if (!auto && !signedOut) toast(e.message, { tone: 'error' }); // (signed out: <Reauth> says it)
     }
     throw e;
   }

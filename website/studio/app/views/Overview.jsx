@@ -11,6 +11,7 @@ import { href, go } from '../lib/router.js';
 import { STUDIO, docRel } from '../config.js';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Badge, Button, Avatar, timeAgo, useTick, modKey, Kbd } from '../components/ui.jsx';
+import { callName, greeting as greet } from '../lib/profile.js';
 
 export default function Overview() {
   useTick(30000);
@@ -36,8 +37,7 @@ export default function Overview() {
       noDesc: list.filter((p) => !p.description).length,
     };
   }, [pages]);
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const greeting = greet();
   const firstName = callName(user?.name || user?.login || '');
 
   return (
@@ -148,7 +148,12 @@ export default function Overview() {
           </div>
 
           <p className="st-small st-muted" style={{ marginTop: 24 }}>
-            {kind === 'local' ? 'You are editing the files on this computer. Saves are git commits on your current branch.' : 'Signed in with GitHub. Saves are commits; change requests are pull requests with a Netlify preview.'} Press <Kbd>{modKey}</Kbd>
+            {kind === 'local'
+              ? 'You are editing the files on this computer. Saves are git commits on your current branch.'
+              : user?.via === 'google'
+                ? 'Your work saves itself as you go, and nothing reaches the site until you merge a change request.'
+                : 'Signed in with GitHub. Saves are commits; change requests are pull requests with a Netlify preview.'}{' '}
+            Press <Kbd>{modKey}</Kbd>
             <Kbd>/</Kbd> for keyboard shortcuts.
           </p>
         </div>
@@ -193,17 +198,4 @@ function Quick({ icon: Icon, title, desc, to }) {
       <ArrowRight size={15} color="var(--st-faint)" style={{ marginTop: 4 }} />
     </a>
   );
-}
-
-/**
- * What to call someone in the greeting: their first name, skipping a title
- * ("Dr. Jane Smith" → "Jane"). With only a title and a surname, keep both
- * ("Dr. Smith"), rather than greeting them as "Dr.".
- */
-function callName(name) {
-  const words = String(name).trim().split(/\s+/).filter(Boolean);
-  const isTitle = (w) => /^(dr|drs|prof|ir|mr|mrs|ms|mx|mevr|dhr)\.?$/i.test(w);
-  const rest = words.filter((w, i) => !(i === 0 && isTitle(w)));
-  if (!rest.length) return '';
-  return rest.length === 1 && rest.length < words.length ? words.join(' ') : rest[0];
 }

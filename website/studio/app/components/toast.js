@@ -34,6 +34,13 @@ export function dismissToast(id) {
   setTimeout(() => toasts.set((s) => ({ list: s.list.filter((t) => t.id !== id) })), 180);
 }
 
+/** Take every notice down at once (signing out: they were about a Studio that is no longer on screen). */
+export function clearToasts() {
+  for (const entry of timers.values()) clearTimeout(entry.t);
+  timers.clear();
+  toasts.set({ list: [] });
+}
+
 export function pauseToasts() {
   if (paused) return;
   paused = true;

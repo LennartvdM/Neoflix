@@ -1,16 +1,20 @@
 /**
  * App.jsx — boot, sign-in, and the frame every view sits in.
  */
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { boot, useWs, refresh } from './state/workspace.js';
 import { useUi, toggleSidebar, openPalette, ui } from './state/ui.js';
 import { useSettings, setSetting } from './state/settings.js';
 import { useRoute } from './lib/router.js';
 import { DialogProvider, Toasts, Spinner, Button, useHotkey, OverlayRoot, Presence } from './components/ui.jsx';
+import { usePresence } from './components/overlay.jsx';
+import Stage, { ShellSkeleton } from './components/Stage.jsx';
+import Reauth, { SignedOutBanner } from './components/Reauth.jsx';
+import Welcome from './components/Welcome.jsx';
 import { PickerHost } from './components/pickers.jsx';
 import Sidebar from './components/Sidebar.jsx';
-import SignIn from './components/SignIn.jsx';
+import SignIn, { Arrival } from './components/SignIn.jsx';
 import DocPage from './views/DocPage.jsx';
 import Overview from './views/Overview.jsx';
 
@@ -23,31 +27,29 @@ const HistoryView = lazy(() => import('./views/HistoryView.jsx'));
 const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'));
 const Shortcuts = lazy(() => import('./components/Shortcuts.jsx'));
 
+// How long the stage takes to dissolve into the Studio (door.css: st-stage-out).
+const STAGE_OUT_MS = 620;
+
 export default function App() {
   const phase = useWs((s) => s.phase);
-  useEffect(() => {
-    boot();
-  }, []);
+  const arriving = useWs((s) => !!s.arrival);
+  // The stage holds the front door, and the welcome for someone coming back
+  // from Google. It stays mounted while it dissolves, with the Studio
+  // already coming up underneath. (boot() is called from main.jsx.)
+  const onStage = phase === 'signin' || (phase === 'boot' && arriving);
+  const { mounted: stage, state } = usePresence(onStage, STAGE_OUT_MS);
+  const card = useRef('door');
+  if (onStage) card.current = phase === 'signin' ? 'door' : 'arrival';
   return (
     <DialogProvider>
-      {phase === 'boot' && <Booting />}
-      {phase === 'signin' && <SignIn />}
+      {phase === 'boot' && !arriving && <ShellSkeleton />}
       {phase === 'fatal' && <Fatal />}
-      {phase === 'ready' && <Frame />}
+      {phase === 'ready' && <Frame viaStage={stage} />}
+      {stage && <Stage state={state}>{card.current === 'door' ? <SignIn /> : <Arrival />}</Stage>}
       <PickerHost />
       <Toasts />
       <OverlayRoot />
     </DialogProvider>
-  );
-}
-
-function Booting() {
-  return (
-    <div className="st-center">
-      <div className="st-row st-muted">
-        <Spinner /> Opening the Studio…
-      </div>
-    </div>
   );
 }
 
@@ -67,8 +69,9 @@ function Fatal() {
   );
 }
 
-function Frame() {
+function Frame({ viaStage }) {
   const route = useRoute();
+  const [entering] = useState(!!viaStage); // came in through the door: rise into place as the stage clears
   const sidebar = useUi((s) => s.sidebar);
   const palette = useUi((s) => s.palette);
   const shortcuts = useUi((s) => s.shortcuts);
@@ -81,6 +84,7 @@ function Frame() {
   useHotkey('mod+/', () => ui.set({ shortcuts: true }));
 
   // Pick up other people's saves when the tab comes back into view.
+  // (refresh() does nothing while she is signed out.)
   useEffect(() => {
     const on = () => document.visibilityState === 'visible' && refresh().catch(() => {});
     document.addEventListener('visibilitychange', on);
@@ -119,9 +123,10 @@ function Frame() {
   }
 
   return (
-    <div className="st-app" data-sidebar={sidebar} onClick={(e) => sidebar === 'open' && window.innerWidth <= 860 && e.target === e.currentTarget && toggleSidebar()}>
+    <div className="st-app" data-sidebar={sidebar} data-entering={entering || undefined} onClick={(e) => sidebar === 'open' && window.innerWidth <= 860 && e.target === e.currentTarget && toggleSidebar()}>
       <Sidebar />
       <main className="st-main">
+        <SignedOutBanner />
         <Suspense
           fallback={
             <div className="st-center" style={{ minHeight: 200 }}>
@@ -140,6 +145,8 @@ function Frame() {
           <Shortcuts />
         </Presence>
       </Suspense>
+      <Reauth />
+      <Welcome />
     </div>
   );
 }

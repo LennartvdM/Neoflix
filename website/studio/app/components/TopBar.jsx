@@ -170,7 +170,7 @@ function BranchPill() {
       placement="bottom-end"
       label="Switch version"
       trigger={(p) => (
-        <button {...p} type="button" className="st-branch-pill" data-live={isLive || undefined} title={isLive ? 'You are looking at the live site' : `Change request: ${cr?.title || branch}`}>
+        <button {...p} type="button" className="st-branch-pill" data-tour="version" data-live={isLive || undefined} title={isLive ? 'You are looking at the live site' : `Change request: ${cr?.title || branch}`}>
           <span className="st-dot" />
           <span className="st-branch-name">{isLive ? 'Live' : cr?.title || branch}</span>
           {!isLive && cr?.number && <span className="st-muted">#{cr.number}</span>}
@@ -481,6 +481,7 @@ export function ChangeRequestStrip() {
 /** The GitBook-mirror warning (CLAUDE.md rule 1), shown on toolbox pages. */
 export function MirrorBanner() {
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('neoflix-studio-mirror-ack') === '1');
+  const editor = useWs((s) => s.user?.via === 'google'); // someone who writes, not someone who runs the repository
   if (!STUDIO.mirror.active || hidden) return null;
   return (
     <div className="st-banner">
@@ -489,8 +490,13 @@ export function MirrorBanner() {
         <strong>
           The toolbox is still <Term k="gitbook-sync">synced from GitBook</Term>.
         </strong>{' '}
-        An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite
-        toolbox edits made here. Keep editing in one place until the sync is switched off — see “Retiring the GitBook mirror” in STUDIO.md.
+        {editor ? (
+          <>Until that sync is switched off, GitBook’s copy wins: a toolbox page edited here can be overwritten the next time it runs. The site pages (Home, Neoflix, Publications) are not affected.</>
+        ) : (
+          <>
+            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “Retiring the GitBook mirror” in STUDIO.md.
+          </>
+        )}
       </div>
       <button
         type="button"
