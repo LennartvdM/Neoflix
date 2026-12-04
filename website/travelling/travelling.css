@@ -70,84 +70,59 @@
   background: radial-gradient(120% 90% at 70% 8%, var(--bg0) 0%, var(--bg1) 58%, var(--bg2) 100%);
 }
 
-/* ── the console: the call that becomes the control panel ─────────── */
-/* On arrival the console is the page: centred, no card. When you set
-   off it clears upward and unfolds into the panel across the top. Its
-   children are placed for both states; the question row travels from
-   the field to the panel's first line. `call-only` children fold away,
-   `panel-only` ones unfold a beat later (each its own --d). */
+/* ── the panel ────────────────────────────────────────────────────── */
+/* Across the top: the question you are on and the controls. It belongs
+   to the questions, so on the way in it is away, above the stage, and
+   comes down when the reader reaches the first one. */
 .trv-console {
   --fold: cubic-bezier(0.65, 0, 0.2, 1);
   position: absolute;
-  left: 360px;
-  top: 232px;
-  width: 720px;
-  height: 400px;
-  z-index: 20;
-  border-radius: 28px;
-  background: rgba(248, 251, 255, 0);
-  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
-  transition:
-    left 0.85s var(--fold), top 0.85s var(--fold), width 0.85s var(--fold), height 0.85s var(--fold),
-    border-radius 0.85s var(--fold), background-color 0.45s, box-shadow 0.45s, -webkit-backdrop-filter 0.45s, backdrop-filter 0.45s,
-    opacity 0.5s, transform 0.7s var(--fold);
-}
-/* While the story is told the call waits, just under where it will stand. */
-.trv-console.is-waiting { opacity: 0; transform: translateY(30px); pointer-events: none; }
-.trv-console.is-panel {
   left: 14px;
   top: 14px;
   width: 1412px;
   height: 104px;
+  z-index: 20;
   border-radius: 22px;
   background: rgba(248, 251, 255, 0.8);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35), var(--shadow);
-  /* The glass comes as it lands, not as an empty frame on the way. */
-  transition-delay: 0s, 0s, 0s, 0s, 0s, 0.45s, 0.45s, 0.45s, 0.45s;
+  transition: opacity 0.5s, transform 0.8s var(--fold);
 }
-.trv-console > * {
-  position: absolute;
-  margin: 0;
-  transition-property: left, top, transform, font-size, width, height, opacity, visibility;
-  transition-duration: 0.85s, 0.85s, 0.85s, 0.85s, 0.85s, 0.85s, 0.35s, 0s;
-  transition-timing-function: var(--fold);
-  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, var(--d, 0s), var(--d, 0s);
-}
-.trv-console .call-only { --d: 0.35s; }
-.trv-console.is-panel .call-only,
-.trv-console:not(.is-panel) .panel-only {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0s, 0.35s;
-}
-.trv-console.is-panel .call-only { transition-duration: 0.85s, 0.85s, 0.85s, 0.85s, 0.85s, 0.85s, 0.2s, 0s; }
+.trv-console.is-away { opacity: 0; transform: translateY(-140px); pointer-events: none; }
+.trv-console > * { position: absolute; margin: 0; }
 
-.trv-console__brand { left: 50%; top: 30px; transform: translateX(-50%); font: 500 46px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); white-space: nowrap; }
-.trv-console__brand button { display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: default; }
-.trv-console.is-panel .trv-console__brand { left: 24px; top: 20px; transform: none; font-size: 22px; }
-.trv-console.is-panel .trv-console__brand button { cursor: pointer; }
+.trv-console__brand { left: 24px; top: 20px; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); white-space: nowrap; }
+.trv-console__brand button { display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
 .trv-console__mark { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
 
-.trv-console__lede { left: 50%; top: 102px; width: 500px; transform: translateX(-50%); text-align: center; font-size: 16px; line-height: 1.55; color: var(--ink-soft); text-wrap: balance; }
-/* The function: one question, in a field, as on a sign-in page. */
-.trv-console__field { left: 64px; top: 172px; width: 592px; height: 84px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(28, 28, 110, 0.08), 0 2px 10px rgba(20, 20, 58, 0.06); }
-.trv-console__ask { left: 88px; top: 194px; width: 544px; height: 40px; display: flex; align-items: center; gap: 12px; }
-.trv-console.is-panel .trv-console__ask { left: 250px; top: 16px; width: 620px; }
+.trv-console__ask { left: 250px; top: 16px; width: 620px; height: 40px; display: flex; align-items: center; gap: 12px; }
 .trv-console__ask b { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--brand); color: #fff; font: 600 12px var(--text); font-variant-numeric: tabular-nums; }
-.trv-console__ask h2 { flex: 1; min-width: 0; margin: 0; font: 500 22px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-size 0.85s var(--fold); }
-.trv-console.is-panel .trv-console__ask h2 { font-size: 24px; }
+.trv-console__ask h2 { flex: 1; min-width: 0; margin: 0; font: 500 24px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trv-console__steps { flex: none; display: flex; gap: 4px; }
 .trv-console__steps button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(28, 28, 110, 0.06); color: var(--brand); font-size: 15px; cursor: pointer; transition: background-color 0.2s; }
 .trv-console__steps button:hover:not(:disabled) { background: rgba(59, 91, 219, 0.14); }
 .trv-console__steps button:disabled { opacity: 0.3; cursor: default; }
-.trv-console__go { left: 50%; top: 290px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 14px 30px; background: var(--night); color: #fff; font: 600 15px var(--text); cursor: pointer; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); white-space: nowrap; }
-.trv-console__go:hover { background: var(--brand); }
-.trv-console__hint { left: 50%; top: 352px; transform: translateX(-50%); font-size: 12px; color: var(--ink-mute); white-space: nowrap; }
+
+/* ── the way in: the stage without controls ───────────────────────── */
+/* While the story is walked there is a name, a way past it, and one
+   button that says how to move. The name stands where the panel's will. */
+.trv-wayin { position: absolute; inset: 0; z-index: 19; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+.trv-wayin.shown { opacity: 1; transition-delay: 0.3s; }
+.trv-wayin.shown button { pointer-events: auto; }
+.trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); }
+.trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
+.trv-wayin__skip { position: absolute; right: 34px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: var(--ink-mute); font: 600 13px var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
+.trv-wayin__on { position: absolute; left: 50%; top: 812px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+.trv-wayin__on:hover { background: #fff; }
+.trv-wayin__on i { font-style: normal; opacity: 0.7; }
+/* Before the first step it is the one dark thing besides the station. */
+.trv-wayin__on.first { background: var(--night); color: #fff; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); }
+.trv-wayin__on.first:hover { background: var(--brand); }
+.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
+@keyframes trv-nudge { 50% { transform: translateY(4px); } }
+.trv-wayin button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .trv-console__note { left: 24px; top: 52px; width: 206px; font-size: 10.5px; line-height: 1.45; color: var(--ink-mute); }
 .trv-console__units { left: 250px; top: 62px; display: flex; gap: 4px; }
@@ -217,78 +192,6 @@
 .trv-route__here { position: absolute; top: 22px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.92), 0 8px 20px rgba(12, 18, 34, 0.3); pointer-events: none; transition: left 1s cubic-bezier(0.65, 0, 0.35, 1); }
 .trv-route__here i { position: absolute; bottom: calc(100% + 11px); left: 50%; transform: translateX(-50%); font: 600 10.5px var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); white-space: nowrap; font-style: normal; }
 
-/* ── the story: three sentences and one dark box ──────────────────── */
-/* Before the questions (Story.jsx). The box is the map's own dark
-   object, "where you are", shut; the people beside it look at it along
-   tracks that stop at its wall; on film it comes apart along its seams
-   and the evidence slides out from under it. Stage coordinates. */
-.trv-story { position: absolute; inset: 0; z-index: 12; transform-origin: 980px 410px; transition: opacity 0.45s, transform 0.7s cubic-bezier(0.65, 0, 0.2, 1); }
-/* Going on to the call, the scene steps back. */
-.trv-story.is-over { opacity: 0; transform: scale(0.88); pointer-events: none; }
-
-.trv-story__brand { position: absolute; left: 96px; top: 54px; display: flex; align-items: center; gap: 0.32em; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); }
-.trv-story__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
-.trv-story__skip { position: absolute; right: 96px; top: 50px; border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: var(--ink-mute); font: 600 13px var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
-.trv-story__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
-.trv-story button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.trv-story__tag { display: block; font: 600 13px/1.2 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
-
-/* The sentences stand in one place; the one being said is there, the
-   one before it has gone up, the next waits below. */
-.trv-story__lines { position: absolute; left: 96px; top: 270px; width: 520px; height: 380px; }
-.trv-story__line { position: absolute; left: 0; top: 0; width: 100%; font: 500 58px/1.05 var(--display); letter-spacing: -0.022em; color: var(--brand); text-wrap: balance; opacity: 0; transform: translateY(22px); pointer-events: none; transition: opacity 0.4s, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.trv-story__line.was { transform: translateY(-22px); }
-.trv-story__line.on { opacity: 1; transform: none; transition-delay: 0.18s; }
-.trv-story__line .trv-story__tag { margin-bottom: 24px; }
-/* The turn of the sentence: its own line, the one accent. */
-.trv-story__line em { display: block; margin-top: 0.14em; font-style: normal; color: var(--accent); }
-
-/* The box: what you do well, shut. */
-.trv-story__box { position: absolute; z-index: 3; border-radius: 34px; background: var(--night); color: #e6ecfb; padding: 40px 46px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 3px 8px rgba(12, 18, 34, 0.16), 0 30px 64px rgba(12, 18, 34, 0.3); animation: trv-rise 0.8s 0.1s ease-out both; }
-.trv-story__who { position: absolute; left: 34px; top: -12px; font: 600 190px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); pointer-events: none; }
-.trv-story__box .trv-story__tag { position: relative; color: var(--mint); }
-.trv-story__hd { position: relative; margin-top: 12px; font: 500 64px/1.04 var(--display); letter-spacing: -0.02em; color: #fff; animation: trv-appear 0.6s ease-out both; }
-.trv-story[data-beat='2'] .trv-story__hd { font-size: 46px; }
-/* Shut, it holds nothing you can see. Open, its seams part: inside is
-   what it is made of. */
-.trv-story__inside { position: relative; display: grid; grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), margin-top 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.trv-story[data-beat='2'] .trv-story__inside { grid-template-rows: 1fr; margin-top: 24px; }
-.trv-story__parts { min-height: 0; overflow: hidden; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; opacity: 0; transition: gap 0.7s 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s; }
-.trv-story[data-beat='2'] .trv-story__parts { gap: 10px; opacity: 1; transition-delay: 0.55s, 0.2s; }
-.trv-story__parts > span { background: rgba(255, 255, 255, 0.075); color: var(--night-soft); font-size: 17px; line-height: 1.4; padding: 15px 17px; border-radius: 0; transition: border-radius 0.7s 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.trv-story__parts > span:first-child { border-radius: 14px 0 0 14px; }
-.trv-story__parts > span:last-child { border-radius: 0 14px 14px 0; }
-.trv-story[data-beat='2'] .trv-story__parts > span { border-radius: 14px; }
-
-/* Those beside you, and how far they see: to the wall. */
-.trv-story__beside { position: absolute; z-index: 2; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); padding: 0 24px; display: flex; flex-direction: column; justify-content: center; gap: 6px; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s; }
-.trv-story__beside b { font: 500 26px/1.1 var(--display); color: var(--brand); }
-.trv-story__beside .trv-story__tag { font-size: 11.5px; }
-.trv-story:not([data-beat='0']) .trv-story__beside { opacity: 1; transform: none; transition: opacity 0.5s var(--d, 0s), transform 0.7s var(--d, 0s) var(--ease); }
-.trv-story__sights { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
-.trv-story__sights g { opacity: 0; transition: opacity 0.3s; }
-.trv-story:not([data-beat='0']) .trv-story__sights g { opacity: 1; transition: opacity 0.6s var(--d, 0s); }
-.trv-story__sights path { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 16 20; transition: stroke 0.6s 0.3s, stroke-opacity 0.6s 0.3s; }
-.trv-story__sights circle { fill: #fff; transition: opacity 0.4s; }
-.trv-story__sights path.through { opacity: 0; transition: opacity 0.5s 0.3s, stroke 0.6s 0.3s; }
-.trv-story[data-beat='2'] .trv-story__sights path.through { opacity: 1; }
-/* On film the line of sight gets through: the blue of a way walked. */
-.trv-story[data-beat='2'] .trv-story__sights path { stroke: var(--accent); stroke-opacity: 0.6; }
-.trv-story[data-beat='2'] .trv-story__sights circle { opacity: 0; }
-/* Under = what it rests on: the moment itself, from under the box. */
-.trv-story__film { z-index: 2; animation-delay: 0.6s; }
-
-/* Going on. */
-.trv-story__on { position: absolute; left: 96px; top: 706px; display: flex; align-items: center; gap: 18px; }
-.trv-story__dots { display: flex; align-items: center; gap: 7px; }
-.trv-story__dots button { width: 9px; height: 9px; border: 0; border-radius: 999px; padding: 0; background: rgba(28, 28, 110, 0.2); cursor: pointer; transition: width 0.4s, background-color 0.3s; }
-.trv-story__dots button.on { width: 30px; background: var(--accent); }
-.trv-story__next { border: 0; border-radius: 999px; padding: 13px 20px 13px 26px; background: var(--night); color: #fff; font: 600 15px var(--text); cursor: pointer; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); white-space: nowrap; transition: background-color 0.2s; }
-.trv-story__next:hover { background: var(--brand); }
-.trv-story__next i { display: inline-block; margin-left: 12px; font-style: normal; opacity: 0.7; }
-.trv-story__hint { font-size: 12px; color: var(--ink-mute); }
-
 /* ── the map ──────────────────────────────────────────────────────── */
 /* Everything below is in map units (world.js: STATION, SPAN); the
    camera scales the whole map, about 0.7 at rest, less on a hop. */
@@ -300,7 +203,7 @@
 .trv-tracks__laid path,
 .trv-tracks .walked,
 .trv-tracks .spur path { fill: none; stroke: #fff; stroke-opacity: 0.85; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 20 24; }
-/* Arriving from the call, each edge is drawn along its length, the ones
+/* When the page opens, each edge is drawn along its length, the ones
    nearest the station you land on first. */
 .trv-tracks mask path { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .trv.arriving .trv-tracks mask path { animation: trv-lay 0.9s var(--d, 0s) cubic-bezier(0.3, 0, 0.2, 1) both; }
@@ -311,7 +214,11 @@
 .trv.arriving .trv-tracks__why { animation: trv-appear 0.6s 1.1s ease-out both; }
 /* The story's spine is the broadest line; the threads that tie a unit's
    answers together are thinner; a cross-link carries its reason. */
-.trv-tracks__laid .spine { stroke-width: 16; stroke-dasharray: 26 26; stroke-opacity: 0.95; }
+.trv-tracks__laid .spine,
+.trv-tracks__laid .lead { stroke-width: 16; stroke-dasharray: 26 26; stroke-opacity: 0.95; }
+/* How far the people beside a sentence see: to its wall, and a dot. */
+.trv-tracks .sight path { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 16 20; }
+.trv.arriving .trv-tracks .sight { animation: trv-appear 0.6s 0.9s ease-out both; }
 .trv-tracks__laid .thread { stroke-width: 7; stroke-opacity: 0.5; }
 .trv-tracks__laid .link { stroke: var(--teal); stroke-opacity: 0.4; stroke-width: 8; stroke-dasharray: 6 22; }
 .trv-tracks__why { font: 500 34px var(--text); fill: var(--teal); fill-opacity: 0.75; text-anchor: middle; paint-order: stroke; stroke: rgba(233, 240, 249, 0.9); stroke-width: 10px; }
@@ -378,6 +285,17 @@
 .trv-st.here .trv-st__city { display: block; position: absolute; left: 34px; top: -6px; font: 600 168px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; pointer-events: none; }
 .trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 28px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
 
+/* A sentence of the story: a station that says one thing. Its turn is
+   the accent, on its own line. */
+.trv-st.story .trv-st__hd { font-size: 33px; line-height: 1.12; }
+.trv-st.story .trv-st__hd em { display: block; margin-top: 0.14em; font-style: normal; color: var(--accent); }
+.trv-st.story.here .trv-st__hd { font-size: calc(var(--hs, 46px) * var(--fit, 1)); line-height: 1.06; }
+.trv-st.story.here .trv-st__hd em { color: var(--mint); }
+/* The people beside you: small nodes round their station. */
+.trv-beside { position: absolute; z-index: 2; border-radius: 26px; background: var(--card); box-shadow: var(--shadow); padding: 0 30px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.trv-beside b { font: 500 32px/1.1 var(--display); color: var(--brand); }
+.trv.arriving .trv-beside { animation: trv-rise 0.6s var(--d, 0s) ease-out both; }
+
 /* a place nobody has filled */
 .trv-st.none { background: rgba(255, 255, 255, 0.3); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75); padding: 24px 28px; }
 .trv-st.none:not(.here) .trv-st__hd { font-size: 32px; }
@@ -394,7 +312,7 @@
 .trv-st.here.none .trv-st__tag { color: var(--teal); }
 .trv-st.here.none .trv-st__src { color: var(--ink-mute); }
 
-/* Arriving from the call: the stations rise around the one you land on. */
+/* When the page opens: the stations rise around the one you are on. */
 .trv.arriving .trv-st,
 .trv.arriving .trv-hub { animation: trv-rise 0.6s var(--d, 0s) ease-out both; }
 @keyframes trv-rise { from { opacity: 0; transform: translateY(18px); } }
@@ -465,10 +383,8 @@
 .trv.flow .trv-stage { position: static; width: auto; height: auto; min-height: 100%; transform: none; overflow: visible; border-radius: 0; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
 .trv.flow .trv-console { position: static; width: auto; height: auto; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(248, 251, 255, 0.8); border-radius: 22px; }
 .trv.flow .trv-console > * { position: static; transform: none; }
-.trv.flow .trv-console .call-only,
 .trv.flow .trv-mini,
 .trv.flow .trv-route { display: none; }
-.trv.flow .trv-console .panel-only { opacity: 1; visibility: visible; pointer-events: auto; }
 .trv.flow .trv-console__brand { font-size: 22px; width: 100%; }
 .trv.flow .trv-console__ask { width: 100%; height: auto; }
 .trv.flow .trv-console__ask h2 { white-space: normal; font-size: 22px; }
@@ -499,16 +415,17 @@
 @media (prefers-reduced-motion: reduce) {
   .trv-st,
   .trv-sat,
+  .trv-beside,
+  .trv-tracks .sight,
+  .trv-wayin__on i,
   .trv-hub,
   .trv-tracks .spur,
   .trv-tracks__why,
   .trv-tracks mask path { animation: none !important; }
   .trv-st,
   .trv-sat { transition: opacity 0.2s; }
-  .trv-story__box,
-  .trv-story__hd { animation: none !important; }
-  .trv-story,
-  .trv-story *,
+  .trv-wayin,
+  .trv-wayin *,
   .trv-console,
   .trv-console *,
   .trv-route,

@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, CALL } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY } from './places.js';
 import {
   STAGE,
   HUB,
@@ -22,13 +22,19 @@ import {
   walked,
   stepsBetween,
   roundHub,
+  storyAt,
+  storyBox,
+  storyAround,
+  storyCamera,
+  ledWay,
+  stepsToStory,
+  stepsFromStory,
   cellOf,
   inWorld,
   isNeighbour,
   addressOf,
   placeAt,
 } from './world.js';
-import Story from './Story.jsx';
 import './travelling.css';
 
 /**
@@ -43,6 +49,9 @@ import './travelling.css';
  *   - Staying goes deeper. What lies further on, what the place rests
  *     on and where it stops come up around the station while you stay.
  *   - One gesture is one step.
+ *   - It begins on the path. The story (why anyone would want this) is
+ *     the first four stations, walked like all the others; the panel
+ *     and the route come when the reader reaches the questions.
  *
  * The rules (where stations stand, how the camera hops, what comes up
  * when) are world.js; the words are places.js; this file draws them and
@@ -50,15 +59,20 @@ import './travelling.css';
  * transform on one element, the map itself never re-renders for it.
  */
 
-function init(start) {
+// `s` is the sentence of the story the reader is on, or null once they
+// are among the questions, at (q, u). `led` is how much of the way in
+// they walked.
+function init(start, onStory) {
   return {
+    s: onStory ? 0 : null,
+    led: 0,
     q: start.q,
     u: start.u,
     depth: 1,
     held: false, // the reader set the depth by hand; staying no longer raises it
     step: 0,
-    trail: [[start.q, start.u]],
-    seen: { [`${start.q}:${start.u}`]: true },
+    trail: onStory ? [] : [[start.q, start.u]],
+    seen: onStory ? {} : { [`${start.q}:${start.u}`]: true },
   };
 }
 
@@ -66,9 +80,12 @@ function reducer(state, action) {
   switch (action.type) {
     case 'go': {
       const { q, u } = action;
-      if (!inWorld(q, u) || (q === state.q && u === state.u)) return state;
+      if (!inWorld(q, u) || (state.s == null && q === state.q && u === state.u)) return state;
       return {
         ...state,
+        s: null,
+        // Walked to its end, the way in is walked whole; skipped, it is not.
+        led: state.s === STORY.length - 1 ? STORY.length : state.led,
         q,
         u,
         depth: 1,
@@ -78,27 +95,18 @@ function reducer(state, action) {
         seen: { ...state.seen, [`${q}:${u}`]: true },
       };
     }
+    case 'story': {
+      // Onto a sentence of the story (from another, or back from the questions).
+      const s = Math.max(0, Math.min(STORY.length - 1, action.s));
+      if (s === state.s) return state;
+      return { ...state, s, led: Math.max(state.led, s), depth: 1, held: false, step: state.step + 1 };
+    }
     case 'depth': {
       // `only: 'raise'` is staying (never takes anything away again).
       if (action.only === 'raise' && state.depth >= action.depth) return state;
       const depth = Math.max(1, Math.min(DEPTHS.length, action.depth));
       if (depth === state.depth && !action.hold) return state;
       return { ...state, depth, held: state.held || !!action.hold };
-    }
-    case 'arrive': {
-      // Setting off from the call, on the chosen question.
-      const { q } = action;
-      const { u } = state;
-      const first = state.step === 0;
-      return {
-        ...state,
-        q,
-        depth: 1,
-        held: false,
-        step: state.step + 1,
-        trail: first ? [[q, u]] : q === state.q ? state.trail : [...state.trail, [q, u]],
-        seen: { ...(first ? {} : state.seen), [`${q}:${u}`]: true },
-      };
     }
     default:
       return state;
@@ -125,27 +133,28 @@ function useFit() {
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
- * The camera. Rests on the station (q, u); when that changes it hops:
+ * The camera. Rests where it is told to (`rest`, for the place named
+ * `place`); when the place changes it hops:
  * the zoom dips (in log space, so the pull-out feels even) while the
  * point it looks at crosses over, eased so most of the crossing happens
  * high up. A new step during a hop starts the next hop from wherever the
  * camera is. `camRef` always holds where it is now.
  */
-function useCamera(worldRef, q, u, depth, active, reduced, onLand) {
+function useCamera(worldRef, place, rest, active, reduced, onLand) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
-  const camRef = useRef(cameraAt(q, u, depth));
+  const camRef = useRef(rest);
   const rafRef = useRef(0);
   const wasActive = useRef(false);
-  const placeRef = useRef(`${q}:${u}`);
+  const placeRef = useRef(place);
   useLayoutEffect(() => {
     const el = worldRef.current;
-    const to = cameraAt(q, u, depth);
+    const to = rest;
     // Arriving on the map is not a hop: the camera is simply there.
     const arriving = !wasActive.current;
     wasActive.current = active && !!el;
-    const stayed = placeRef.current === `${q}:${u}`;
-    placeRef.current = `${q}:${u}`;
+    const stayed = placeRef.current === place;
+    placeRef.current = place;
     cancelAnimationFrame(rafRef.current);
     if (!el) {
       camRef.current = to;
@@ -157,7 +166,7 @@ function useCamera(worldRef, q, u, depth, active, reduced, onLand) {
       camRef.current = to;
       el.style.transform = lens(to);
       el.classList.remove('is-hopping');
-      landRef.current({ q, u });
+      landRef.current(true);
       return undefined;
     }
     if (stayed && !el.classList.contains('is-hopping')) {
@@ -181,7 +190,7 @@ function useCamera(worldRef, q, u, depth, active, reduced, onLand) {
     const t0 = performance.now();
     el.classList.add('is-hopping');
     // Taking off: no station is lit until the camera comes down.
-    landRef.current(null);
+    landRef.current(false);
     const frame = (now) => {
       const t = Math.min(1, (now - t0) / ms);
       const e = easeInOut(t);
@@ -192,42 +201,23 @@ function useCamera(worldRef, q, u, depth, active, reduced, onLand) {
       if (t < 1) rafRef.current = requestAnimationFrame(frame);
       else {
         el.classList.remove('is-hopping');
-        landRef.current({ q, u });
+        landRef.current(true);
       }
     };
     rafRef.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [q, u, depth, active, reduced]);
+  }, [place, rest.x, rest.y, rest.s, active, reduced]);
   return camRef;
 }
 
-// The answer's size follows its length: a two-word answer fills the card.
-const headlineSize = (text) => (text.length <= 12 ? 80 : text.length <= 20 ? 62 : text.length <= 27 ? 50 : 42);
-
 /**
- * One station: one place on the map. The one you are on is the one dark
- * object; the ways on (a step away) are white and can be taken; further
- * off they fade with the distance, until you stay or hop, when the map
- * is legible everywhere.
+ * The station you are on has a fixed size on the map and shows all of
+ * what it says, so the type steps down until it fits. Measured with the
+ * seams open (their widest), so staying never pushes a line out of the
+ * card. Returns the ref to put on the station.
  */
-function Station({ i, j, q, u, lit, depth, onGo }) {
-  const question = QUESTIONS[i];
-  const unit = UNITS[j];
-  const cell = cellOf(i, j);
-  const here = i === q && j === u;
-  const d = stepsBetween(i, j, q, u);
-  const at = stationAt(i, j);
-  const headline = cell ? cell.h : 'Not said.';
-  const body = cell ? cell.b : `${unit.name}’s page does not say.`;
-  // The one you are on turns dark when the camera has come down on it.
-  const reach = here && lit ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
-  const classes = ['trv-st', reach, !cell && 'none'].filter(Boolean).join(' ');
-  // The station you are on has a fixed size on the map and shows its
-  // whole answer, so the type steps down until the answer fits. Measured
-  // with the seams open (their widest), so staying never pushes a line
-  // out of the card.
+function useFitText(dark) {
   const ref = useRef(null);
-  const dark = reach === 'here';
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -254,6 +244,31 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
       live = false;
     };
   }, [dark]);
+  return ref;
+}
+
+// The answer's size follows its length: a two-word answer fills the card.
+const headlineSize = (text) => (text.length <= 12 ? 80 : text.length <= 20 ? 62 : text.length <= 27 ? 50 : 42);
+
+/**
+ * One station: one place on the map. The one you are on is the one dark
+ * object; the ways on (a step away) are white and can be taken; further
+ * off they fade with the distance, until you stay or hop, when the map
+ * is legible everywhere.
+ */
+function Station({ i, j, s, q, u, lit, depth, onGo }) {
+  const question = QUESTIONS[i];
+  const unit = UNITS[j];
+  const cell = cellOf(i, j);
+  const here = s == null && i === q && j === u;
+  const d = s == null ? stepsBetween(i, j, q, u) : stepsFromStory(s, i, j);
+  const at = stationAt(i, j);
+  const headline = cell ? cell.h : 'Not said.';
+  const body = cell ? cell.b : `${unit.name}’s page does not say.`;
+  // The one you are on turns dark when the camera has come down on it.
+  const reach = here && lit ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
+  const classes = ['trv-st', reach, !cell && 'none'].filter(Boolean).join(' ');
+  const ref = useFitText(reach === 'here');
   return (
     <button
       ref={ref}
@@ -270,7 +285,7 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
       }}
       // Tab stops at the other answers round this hub: those are in the
       // window. The next question is an arrow or a stop on the route away.
-      tabIndex={reach === 'next' && i === q ? 0 : -1}
+      tabIndex={reach === 'next' && (i === q || s != null) ? 0 : -1}
       aria-current={here ? 'true' : undefined}
       aria-disabled={here ? 'true' : undefined}
       aria-label={here ? undefined : `${question.short}, ${unit.name}: ${headline}`}
@@ -300,6 +315,83 @@ function Station({ i, j, q, u, lit, depth, onGo }) {
         <span className="trv-st__bd">{body}</span>
       )}
     </button>
+  );
+}
+
+/**
+ * A sentence of the story: a station like any other, on the way in. It
+ * says one thing; its turn (the short second half) is the accent.
+ */
+function StoryStation({ k, s, q, u, lit, depth, onStory }) {
+  const beat = STORY[k];
+  const here = s === k;
+  const d = stepsToStory(k, s, q, u);
+  const at = storyBox(k);
+  const reach = here && lit ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
+  const ref = useFitText(reach === 'here');
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={`trv-st story ${reach}`}
+      style={{ left: at.x, top: at.y, width: at.w, height: at.h, '--hs': '46px', '--d': `${Math.min(d, 6) * 70}ms` }}
+      tabIndex={reach === 'next' ? 0 : -1}
+      aria-current={here ? 'true' : undefined}
+      aria-disabled={here ? 'true' : undefined}
+      data-goto={here ? undefined : `s:${k}`}
+      onClick={here ? undefined : () => onStory(k)}
+    >
+      <span className="trv-st__city">{beat.mark}</span>
+      <span className="trv-st__tag">{beat.tag}</span>
+      <span className="trv-st__hd">
+        {beat.h}
+        {beat.turn ? <em>{beat.turn}</em> : null}
+      </span>
+      {here && lit && beat.parts ? (
+        <span className={`trv-parts${depth >= SEAMS_OPEN_AT ? ' apart' : ''}`}>
+          <span className="trv-parts__row">
+            {beat.parts.map((part) => (
+              <span key={part} className="trv-part">
+                {part}
+              </span>
+            ))}
+          </span>
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+/**
+ * What stands round the story's stations: the people beside you (always
+ * there, they are part of the map) and, under the station you are on,
+ * the film moment it points at.
+ */
+function StoryAround({ s, lit }) {
+  return STORY.map((beat, k) =>
+    storyAround(k).map((a, i) => {
+      const box = { left: a.box.x, top: a.box.y, width: a.box.w, height: a.box.h };
+      if (a.kind === 'beside') {
+        return (
+          <div key={`${beat.id}-${a.person.who}`} className="trv-beside" style={{ ...box, '--d': `${i * 90}ms` }}>
+            <span className="trv-st__tag">{a.person.tie}</span>
+            <b>{a.person.who}</b>
+          </div>
+        );
+      }
+      const cell = { film: a.film };
+      return s === k && lit ? (
+        <div
+          key={`${beat.id}-film`}
+          className="trv-sat film"
+          style={{ ...box, backgroundImage: `url(${import.meta.env.BASE_URL}videos/session/${cell.film.frame}.webp)` }}
+        >
+          <span className="trv-st__tag">On film · {cell.film.at}</span>
+          <span className="trv-sat__who">{cell.film.who}</span>
+          <span className="trv-sat__line">{cell.film.line}</span>
+        </div>
+      ) : null;
+    })
   );
 }
 
@@ -339,17 +431,19 @@ function Satellites({ q, u, depth }) {
   );
 }
 
-// The network's edges do not change: worked out once.
+// The network's edges do not change: worked out once. So are the lines
+// along which the people beside a sentence look at it.
 const EDGES = tracks();
+const SIGHTS = STORY.flatMap((_, k) => storyAround(k).filter((a) => a.kind === 'beside'));
 
 /**
  * The tracks, and on them the way you came: every step you took drawn
- * again in blue. Arriving from the call, the tracks lay themselves out
+ * again in blue. When the page opens, the tracks lay themselves out
  * from the station you land on (a mask drawn along each edge).
  */
-function Tracks({ q, u, depth, trail, arriving }) {
+function Tracks({ s, led, q, u, depth, trail, arriving }) {
   const at = satellites(q, u);
-  const here = centreOf(q, u);
+  const here = s == null ? centreOf(q, u) : storyAt(s);
   const edges = EDGES;
   const way = walked(trail);
   return (
@@ -383,9 +477,15 @@ function Tracks({ q, u, depth, trail, arriving }) {
             {t.why}
           </text>
         ))}
-      <path className="walked" d={way.tracks} />
+      {SIGHTS.map((a) => (
+        <g key={a.sight} className="sight">
+          <path d={a.sight} />
+          <circle cx={a.end.x} cy={a.end.y} r="10" />
+        </g>
+      ))}
+      <path className="walked" d={`${ledWay(led)} ${way.tracks}`} />
       <path className="walked flight" d={way.flights} />
-      {depth >= 4 ? (
+      {s == null && depth >= 4 ? (
         <g key={`spur${q}:${u}`} className="spur">
           <path d={at.spur} />
           <circle cx={at.end.x} cy={at.end.y} r="10" />
@@ -399,10 +499,10 @@ function Tracks({ q, u, depth, trail, arriving }) {
  * The hubs: each question as a node of its own, its answers on spokes
  * around it. Taking a hub goes to that question in the unit you are in.
  */
-function Hubs({ q, u, onGo }) {
+function Hubs({ s, q, u, onGo }) {
   return QUESTIONS.map((question, i) => {
     const at = hubAt(i);
-    const here = i === q;
+    const here = s == null && i === q;
     return (
       <button
         key={question.slug}
@@ -430,7 +530,7 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
     .map(([i, j]) => `${j * CW + CW / 2},${i * CH + CH / 2}`)
     .join(' ');
   return (
-    <div className="trv-mini panel-only" style={{ '--d': '0.5s' }} role="group" aria-label="Every place">
+    <div className="trv-mini" role="group" aria-label="Every place">
       <svg width={UNITS.length * CW} height={QUESTIONS.length * CH} aria-hidden="true">
         <polyline points={points} />
       </svg>
@@ -467,31 +567,18 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
 const number = (i) => String(i + 1).padStart(2, '0');
 
 /**
- * The console. On arrival it is the whole page: a name, one sentence, one
- * question in a field and one button (after the owner's look at Google's
- * Antigravity sign-in, 2026-12: a page that opens with a simple call to
- * action and a function). When you set off it clears out of the way,
- * upward, and unfolds into the control panel. The question itself
- * travels: the same element goes from the field to the panel's first
- * line. Everything else either belongs to the call and folds away, or
- * belongs to the panel and unfolds, a beat after the move.
+ * The panel across the top: the question you are on, the units, the
+ * view, the depth, the whole in small. It belongs to the questions, so
+ * on the way in (the story) it is away, above the stage, and comes down
+ * when the reader reaches the first one.
  */
-function Console({ panel, waiting, q, u, onStep, onSetOff, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+function Console({ away, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
   const question = QUESTIONS[q];
+  const tab = away ? -1 : 0;
   return (
-    <section
-      className={`trv-console${panel ? ' is-panel' : ''}${waiting ? ' is-waiting' : ''}`}
-      aria-label={panel ? 'Controls' : 'Start'}
-      inert={waiting ? '' : undefined}
-    >
+    <section className={`trv-console is-panel${away ? ' is-away' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
-        <button
-          type="button"
-          onClick={panel ? onHome : undefined}
-          tabIndex={panel ? 0 : -1}
-          aria-disabled={panel ? undefined : 'true'}
-          title={panel ? 'Back to the start' : undefined}
-        >
+        <button type="button" onClick={onHome} tabIndex={tab} title="Back to the start of the path">
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
             {[4, 16, 28, 40].map((cx, i) => (
               <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
@@ -500,38 +587,35 @@ function Console({ panel, waiting, q, u, onStep, onSetOff, onHome, onGo, depth, 
           Neoflix
         </button>
       </h1>
-      <p className="trv-console__lede call-only">
-        {CALL.lede}
-      </p>
-      <div className="trv-console__field call-only" aria-hidden="true" />
       <div className="trv-console__ask">
         <b>{number(q)}</b>
         <h2>{question.question}</h2>
         <span className="trv-console__steps">
-          <button type="button" aria-label="Previous question" disabled={q === 0} onClick={() => onStep(-1)}>
+          <button type="button" aria-label="Previous question" disabled={q === 0} tabIndex={tab} onClick={() => onStep(-1)}>
             ↑
           </button>
-          <button type="button" aria-label="Next question" disabled={q === QUESTIONS.length - 1} onClick={() => onStep(1)}>
+          <button
+            type="button"
+            aria-label="Next question"
+            disabled={q === QUESTIONS.length - 1}
+            tabIndex={tab}
+            onClick={() => onStep(1)}
+          >
             ↓
           </button>
         </span>
       </div>
-      <button type="button" className="trv-console__go call-only" onClick={onSetOff} tabIndex={panel ? -1 : 0}>
-        {CALL.go}
-      </button>
-      <p className="trv-console__hint call-only">or scroll down · ↑ ↓ for another question</p>
-
-      <p className="trv-console__note panel-only" style={{ '--d': '0.3s' }}>
+      <p className="trv-console__note">
         A design study. Answers are shortened from each unit’s own page; film lines are its subtitles.
       </p>
-      <div className="trv-console__units panel-only" style={{ '--d': '0.36s' }} role="group" aria-label="Unit">
+      <div className="trv-console__units" role="group" aria-label="Unit">
         {UNITS.map((unit, j) => (
           <button
             key={unit.id}
             type="button"
             className={question.cells[j] ? undefined : 'none'}
             aria-pressed={j === u}
-            tabIndex={panel ? 0 : -1}
+            tabIndex={tab}
             data-goto={j === u ? undefined : `${q}:${j}`}
             onClick={() => onGo(q, j)}
           >
@@ -539,15 +623,15 @@ function Console({ panel, waiting, q, u, onStep, onSetOff, onHome, onGo, depth, 
           </button>
         ))}
       </div>
-      <div className="trv-console__switch panel-only" style={{ '--d': '0.42s' }} role="group" aria-label="View">
-        <button type="button" aria-pressed={!published} tabIndex={panel ? 0 : -1} onClick={() => onPublished(false)}>
+      <div className="trv-console__switch" role="group" aria-label="View">
+        <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
-        <button type="button" aria-pressed={published} tabIndex={panel ? 0 : -1} onClick={() => onPublished(true)}>
+        <button type="button" aria-pressed={published} tabIndex={tab} onClick={() => onPublished(true)}>
           As published
         </button>
       </div>
-      <div className="trv-console__depth panel-only" style={{ '--d': '0.48s' }} role="group" aria-label="Depth">
+      <div className="trv-console__depth" role="group" aria-label="Depth">
         <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
         {DEPTHS.map((level, i) => (
           <button
@@ -555,7 +639,7 @@ function Console({ panel, waiting, q, u, onStep, onSetOff, onHome, onGo, depth, 
             type="button"
             className={i + 1 <= depth ? 'on' : undefined}
             aria-pressed={i + 1 <= depth}
-            tabIndex={panel ? 0 : -1}
+            tabIndex={tab}
             onClick={() => onDepth(i + 1)}
           >
             {level.name}
@@ -660,46 +744,33 @@ function useReducedMotion() {
 }
 
 /**
- * The phases of a visit:
- *   story      why: three sentences and one dark box (Story.jsx)
- *   call       the console is the page: the fourth sentence, one
- *              question, one button
- *   leaving    the console clears upward; the dashes fall into line
- *   here       travelling: the panel on top, the map, the route below
- *   returning  the map goes, the line breaks up, the panel folds back
- * A link to a place (?q=…&unit=…) arrives straight in `here`.
+ * A visit is one path. It starts on the first sentence of the story,
+ * at the far end of the way in, and is walked from there: sentence to
+ * sentence, into the first question, and on through the network. There
+ * is no screen before the map. A link to a place (?q=…&unit=…) starts
+ * at that place; so does a narrow screen, which shows a stack.
  */
 export default function Travelling() {
   const [linked] = useState(() => placeAt(window.location.search));
-  const [state, dispatch] = useReducer(reducer, null, () => init(linked || START));
-  const [phase, setPhase] = useState(linked ? 'here' : 'story');
-  const [beat, setBeat] = useState(0);
-  const [choice, setChoice] = useState((linked || START).q);
-  const [arriving, setArriving] = useState(false);
+  const [state, dispatch] = useReducer(reducer, null, () => init(linked || START, !linked && window.innerWidth - 32 >= 900));
+  // Arriving: the stations rise round the one you start on and the
+  // tracks lay themselves out from it.
+  const [arriving, setArriving] = useState(true);
   const [published, setPublished] = useState(false);
   const { scale, flow } = useFit();
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
-  const { q, u, depth, held, step, trail, seen } = state;
-  // On a narrow screen there is no call: it opens on the stack.
-  const ph = flow ? 'here' : phase;
-  const world = ph === 'here' || ph === 'returning';
+  const { s, led, q, u, depth, held, step, trail, seen } = state;
+  const onStory = s != null;
   const [lit, setLit] = useState(true);
   // "As published" takes the map away: the camera has nothing to drive,
   // and is simply on the place when the map comes back.
-  const camRef = useCamera(worldRef, q, u, depth, world && !flow && !published, reduced, (at) => setLit(!!at));
+  const rest = onStory ? storyCamera(s) : cameraAt(q, u, depth);
+  const camRef = useCamera(worldRef, onStory ? `s:${s}` : `${q}:${u}`, rest, !flow && !published, reduced, setLit);
 
   const stateRef = useRef(state);
   stateRef.current = state;
-  const phaseRef = useRef(ph);
-  phaseRef.current = ph;
-  const choiceRef = useRef(choice);
-  choiceRef.current = choice;
-  const beatRef = useRef(beat);
-  beatRef.current = beat;
-  const flowRef = useRef(flow);
-  flowRef.current = flow;
   const idleRef = useRef(published || flow);
   idleRef.current = published || flow;
 
@@ -708,45 +779,23 @@ export default function Travelling() {
     setArriving(false);
     dispatch({ type: 'go', q: nq, u: nu });
   };
-  const setOff = () => {
-    if (phaseRef.current === 'call') setPhase('leaving');
-  };
-  // The story is walked a sentence at a time; after the last comes the
-  // call, and from the call a step back is the last sentence again.
-  const storyStep = (d) => {
-    if (phaseRef.current === 'call') {
-      if (d < 0) {
-        setBeat(STORY.beats.length - 1);
-        setPhase('story');
-      }
-      return;
-    }
-    const to = beatRef.current + d;
-    if (to >= STORY.beats.length) setPhase('call');
-    else if (to >= 0) setBeat(to);
-  };
-  const toCall = () => {
-    if (phaseRef.current !== 'here' || flowRef.current) return;
-    setChoice(stateRef.current.q);
+  const toStory = (k) => {
+    setArriving(false);
     setPublished(false);
-    setPhase('returning');
+    dispatch({ type: 'story', s: k });
   };
-  // The console's fold takes .85 s; the map comes when it has cleared.
-  useEffect(() => {
-    if (phase === 'leaving') {
-      const timer = setTimeout(() => {
-        dispatch({ type: 'arrive', q: choiceRef.current });
-        setPhase('here');
-        setArriving(true);
-      }, reduced ? 0 : 700);
-      return () => clearTimeout(timer);
-    }
-    if (phase === 'returning') {
-      const timer = setTimeout(() => setPhase('call'), reduced ? 0 : 450);
-      return () => clearTimeout(timer);
-    }
-    return undefined;
-  }, [phase, reduced]);
+  // One step along the path, from wherever the reader is. On the way in
+  // there is only on and back; the last sentence leads into the first
+  // question, and up from the first question is the last sentence again.
+  const step1 = (axis, d) => {
+    const here = stateRef.current;
+    if (here.s != null) {
+      if (here.s + d >= STORY.length) go(START.q, START.u);
+      else toStory(here.s + d);
+    } else if (axis === 'round') go(here.q, roundHub(here.u, d));
+    else if (d < 0 && here.q === 0) toStory(STORY.length - 1);
+    else go(here.q + d, here.u);
+  };
 
   useEffect(() => {
     if (!arriving) return undefined;
@@ -758,14 +807,14 @@ export default function Travelling() {
   // Staying goes deeper. The clock starts when the camera has come down,
   // and every move starts it again.
   useEffect(() => {
-    if (held || published || ph !== 'here' || !lit) return undefined;
+    if (held || published || !lit) return undefined;
     const timers = DEPTHS.map((level, i) =>
       i === 0
         ? null
         : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise' }), level.after + (step ? 0 : 400))
     );
     return () => timers.forEach(clearTimeout);
-  }, [step, held, published, ph, lit]);
+  }, [step, held, published, lit]);
 
   // Landing with the keyboard on a station you have just left: the focus
   // comes along to the one you are on.
@@ -773,48 +822,33 @@ export default function Travelling() {
     const focused = document.activeElement;
     if (!lit || !focused?.classList?.contains('trv-st') || focused.classList.contains('here')) return;
     worldRef.current?.querySelector('.trv-st.here')?.focus({ preventScroll: true });
-  }, [lit, q, u]);
+  }, [lit, s, q, u]);
 
   // A place has an address. It follows the reader without filling the
   // history: Back leaves the interface, the trail is the way back in it.
+  // The way in has none: it is where everyone without a link starts.
   useEffect(() => {
-    if (step === 0 || ph !== 'here') return;
+    if (step === 0 || onStory) return;
     try {
       window.history.replaceState(window.history.state, '', window.location.pathname + addressOf(q, u));
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
     }
-  }, [step, q, u, ph]);
+  }, [step, q, u, onStory]);
 
   useEffect(() => {
     const onKey = (event) => {
       if (event.target.closest?.('textarea,input') || event.metaKey || event.ctrlKey || event.altKey) return;
+      // "As published" is a page to read: the map under it stays where it is.
+      if (idleRef.current) return;
       const here = stateRef.current;
       const onButton = !!event.target.closest?.('button');
-      const now = phaseRef.current;
-      if (now === 'story') {
-        if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) storyStep(1);
-        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') storyStep(-1);
-        else if (event.key === 'Escape') setPhase('call');
-        else return;
-      } else if (now === 'call') {
-        // The field's own arrows: another question. Setting off is the button.
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-          const d = event.key === 'ArrowDown' ? 1 : -1;
-          setChoice((c) => Math.max(0, Math.min(QUESTIONS.length - 1, c + d)));
-        } else if (event.key === 'ArrowRight' || ((event.key === 'Enter' || event.key === ' ') && !onButton)) setOff();
-        else return;
-      } else if (now !== 'here') {
-        // Mid-move: keys wait.
-        if (!event.key.startsWith('Arrow')) return;
-      } else if (event.key === 'ArrowRight') go(here.q, roundHub(here.u, 1));
-      else if (event.key === 'ArrowLeft') go(here.q, roundHub(here.u, -1));
-      else if (event.key === 'ArrowDown') go(here.q + 1, here.u);
-      else if (event.key === 'ArrowUp') {
-        // Up from the first question is back to the start.
-        if (here.q === 0) toCall();
-        else go(here.q - 1, here.u);
-      } else if (event.key === ' ' && !onButton) {
+      if (event.key === 'ArrowRight') step1('round', 1);
+      else if (event.key === 'ArrowLeft') step1('round', -1);
+      else if (event.key === 'ArrowDown') step1('along', 1);
+      else if (event.key === 'ArrowUp') step1('along', -1);
+      else if (event.key === 'Escape' && here.s != null) go(START.q, START.u);
+      else if (event.key === ' ' && !onButton) {
         // Space brings the next depth now.
         dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
       } else return;
@@ -846,7 +880,8 @@ export default function Travelling() {
       }
     };
     const onWheel = (event) => {
-      if (idleRef.current) return;
+      // A pinch is a zoom, not a step; "As published" scrolls by itself.
+      if (idleRef.current || event.ctrlKey) return;
       event.preventDefault();
       const now = Date.now();
       if (now - last > WHEEL.gap) {
@@ -855,8 +890,6 @@ export default function Travelling() {
       }
       last = now;
       if (spent) return;
-      const at = phaseRef.current;
-      if (at === 'leaving' || at === 'returning') return;
       // A mouse wheel may count in lines (Firefox) or pages, not pixels.
       const unit = event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? window.innerHeight : 1;
       sum[0] += event.deltaX * unit;
@@ -865,17 +898,6 @@ export default function Travelling() {
       const ay = Math.abs(sum[1]);
       if (Math.max(ax, ay) < WHEEL.threshold) return;
       spent = true;
-      const here = stateRef.current;
-      if (at === 'story') {
-        if (ay >= ax) storyStep(sum[1] > 0 ? 1 : -1);
-        return;
-      }
-      if (at === 'call') {
-        // Scrolling on is setting off; scrolling back is the story again.
-        if (ay >= ax && sum[1] > 0) setOff();
-        else if (ay >= ax) storyStep(-1);
-        return;
-      }
       // Over a place (a station, a stop on the route, a dot in the
       // matrix, a unit), the tick goes there, whichever way it turned.
       // Elsewhere it takes one step along the axis it turned on.
@@ -885,13 +907,13 @@ export default function Travelling() {
       from = [event.clientX, event.clientY];
       stage.classList.remove('is-aimed');
       if (target) {
-        const [tq, tu] = target.dataset.goto.split(':').map(Number);
-        go(tq, tu);
+        const [a, b] = target.dataset.goto.split(':');
+        if (a === 's') toStory(Number(b));
+        else go(Number(a), Number(b));
         return;
       }
-      if (ax > ay) go(here.q, roundHub(here.u, sum[0] > 0 ? 1 : -1));
-      else if (sum[1] < 0 && here.q === 0) toCall();
-      else go(here.q + (sum[1] > 0 ? 1 : -1), here.u);
+      if (ax > ay) step1('round', sum[0] > 0 ? 1 : -1);
+      else step1('along', sum[1] > 0 ? 1 : -1);
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('pointermove', onMove);
@@ -901,8 +923,6 @@ export default function Travelling() {
     };
   }, []);
 
-  const panel = ph === 'leaving' || ph === 'here';
-  const shownQ = ph === 'story' || ph === 'call' || ph === 'leaving' ? choice : q;
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
@@ -916,38 +936,56 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}`} data-phase={ph} style={{ '--s': scale }}>
+    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
-          {world && published ? <AsPublished question={question} /> : null}
-          {world && !published ? (
-            <div
-              className={`trv-view${ph === 'returning' ? ' is-going' : ''}`}
-              style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}
-            >
+          {published ? <AsPublished question={question} /> : null}
+          {!published ? (
+            <div className="trv-view" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                {flow ? null : <Tracks q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
-                {flow ? null : <Hubs q={q} u={u} onGo={go} />}
+                {flow ? null : <Tracks s={s} led={led} q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
+                {flow ? null : <Hubs s={s} q={q} u={u} onGo={go} />}
+                {flow ? null : <StoryAround s={s} lit={lit} />}
+                {flow
+                  ? null
+                  : STORY.map((beat, k) => (
+                      <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} depth={depth} onStory={toStory} />
+                    ))}
                 {stations.map(([i, j]) => (
-                  <Station key={`${i}:${j}`} i={i} j={j} q={q} u={u} lit={lit} depth={depth} onGo={go} />
+                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} depth={depth} onGo={go} />
                 ))}
-                {lit ? <Satellites q={q} u={u} depth={depth} /> : null}
+                {lit && !onStory ? <Satellites q={q} u={u} depth={depth} /> : null}
               </div>
             </div>
           ) : null}
 
-          {!flow && (ph === 'story' || ph === 'call') ? (
-            <Story beat={beat} shown={ph === 'story'} onBeat={setBeat} onDone={() => setPhase('call')} />
-          ) : null}
+          {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
+          {flow ? null : (
+            <div className={`trv-wayin${onStory ? ' shown' : ''}`} inert={onStory ? undefined : ''}>
+              <p className="trv-wayin__brand">
+                <svg viewBox="0 0 44 8" aria-hidden="true">
+                  {[4, 16, 28, 40].map((cx, i) => (
+                    <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
+                  ))}
+                </svg>
+                Neoflix
+              </p>
+              <button type="button" className="trv-wayin__skip" onClick={() => go(START.q, START.u)}>
+                Skip to the questions
+              </button>
+              <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} onClick={() => step1('along', 1)}>
+                <span>{step === 0 ? 'Scroll to walk on' : 'On'}</span>
+                <i aria-hidden="true">↓</i>
+              </button>
+            </div>
+          )}
 
           <Console
-            panel={panel}
-            waiting={ph === 'story'}
-            q={shownQ}
+            away={onStory && !flow}
+            q={q}
             u={u}
-            onStep={(d) => (ph === 'here' ? go(q + d, u) : setChoice((c) => Math.max(0, Math.min(QUESTIONS.length - 1, c + d))))}
-            onSetOff={setOff}
-            onHome={toCall}
+            onStep={(d) => go(q + d, u)}
+            onHome={() => toStory(0)}
             onGo={go}
             depth={depth}
             held={held}
@@ -958,11 +996,10 @@ export default function Travelling() {
             <Mini q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
           </Console>
 
-          <Route q={q} u={u} seen={seen} shown={ph === 'here'} onGo={go} />
+          <Route q={q} u={u} seen={seen} shown={!onStory} onGo={go} />
 
           <div className="trv-sr" aria-live="polite">
-            {ph === 'here' ? `${unit.name}: ${cell ? `${cell.h} ${cell.b}` : 'Not said.'}` : ''}
-            {ph === 'story' ? `${STORY.beats[beat].line} ${STORY.beats[beat].turn || ''}` : ''}
+            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${cell ? `${cell.h} ${cell.b}` : 'Not said.'}`}
           </div>
         </div>
       </div>

@@ -50,10 +50,9 @@ this change.
 
 | | |
 |---|---|
-| `places.js` | The words: the story, units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
-| `Story.jsx` | The story before the questions: three sentences and one dark box. |
-| `world.js` | The rules, no drawing: where stations stand, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
-| `Travelling.jsx` | Draws it and listens: the phases, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
+| `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
+| `Travelling.jsx` | Draws it and listens: the way in, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 
 It has its own chrome, so `App.jsx` renders it outside the navbar and
@@ -61,7 +60,7 @@ the page slide, like the composition. Its address is in
 `shared/routeMeta.js` (canonical points at `/`, so it stays out of the
 sitemap).
 
-## The story: why, before how
+## The way in: the story is the first stretch of the path
 
 The owner, 2026-12: "We have an interface but no direction yet over how
 the visitor is taken along, because we have no real story yet. It has to
@@ -71,65 +70,72 @@ He has to see that what he does stays out of sight of the people who
 learn from him, that it is in his black box, and that he gains from
 opening it.
 
-So it opens on four sentences, one per screen (`STORY` and `CALL` in
-`places.js`; Claude's words after the owner's outline, not the
-researcher's):
+A version with the story as its own screens before the map (three
+sentences, then a call to action) was built and dropped the same week.
+The owner: "The intro is a cop-out. It has to begin with walking a path
+straight away, so the visitor gets used to it." So there is no intro and
+no call: **the visit opens on a station**, on the map, with the track
+running on and the next station at the window's edge. The first scroll
+is already a hop. By the time the questions come, the reader has hopped
+four times.
+
+The story is four stations on one track that leads to the first
+question's hub (`STORY` in `places.js`; Claude's words after the owner's
+outline, not the researcher's; `WAY_IN` in `world.js` lays them out on
+the side of the network with the most room):
 
 1. What you do well, you do without thinking.
 2. Those beside you see that it goes well. Not how.
 3. On film, they see how. So do you.
 4. Four neonatal units film their care and watch it back together. Ask
-   them how. (This one is the call.)
+   them how.
 
-It has one object: **the dark card, the map's own sign for "where you
-are", shut**. The box is a compliment, not a reproach: it is shut
-because he is good. In the second sentence the people beside him come
-up round it, each looking along a track that stops at its wall in a dot
-(the map's sign for "nobody has said"). In the third the box comes apart
-along its seams (inside: his hands, his words, his way with a patient;
-the units stress it is every practical intervention, not hands alone),
-a film moment slides out from under it (under = what it rests on) and
-the tracks turn the blue of a way that was walked. So the story is also
-where the map's language is learned, and the map is the same thing many
-times over: every station is a box that opens when you stay.
+They are stations like any other: dark when you are on them, a camera
+that leans toward where the track goes (`storyCamera`), one gesture one
+step, the same keys and wheel, the hover that aims (`data-goto="s:k"`).
+What stands round them is the map's own language, met here first:
 
-One gesture is one sentence (wheel, ↓ ↑, the button, the three dots);
-Esc or "Skip to the questions" goes straight to the call; scrolling up
-from the call is the last sentence again. A link to a place and a narrow
-screen have no story. The film moment is the one `STORY.proof` names
-(the build checks it exists), and it is found again in its own place on
-the map.
+- **Beside the second** stand a student, a resident and a colleague,
+  small nodes, each looking at the station along a track that stops at
+  its wall in a dot (the map's sign for "nobody has said"). They take
+  the places clear of the track in and the track on (`standing`).
+- **Under the third** a film moment is tucked (under = what it rests
+  on), and the station comes apart along its seams: your hands, your
+  words, your way with a patient (the units stress it is every practical
+  intervention, not hands alone). The moment is the one `STORY.proof`
+  names (the build checks it exists), and it is found again in its own
+  place on the map.
+- **From the fourth** the track runs to hub 01, and one more step lands
+  on the first unit's answer to "What do you record?".
 
-## The call, the panel and the route
+What was walked of the way in is drawn in the blue of a walked way
+(`ledWay`), like every other track.
 
-After the owner's look at Google's Antigravity sign-in (2026-12): a page
-that opens with one call to action and one function, and on a scroll
-clears out of the way.
+## The panel and the route
 
-- **The call.** The console is the page: the name, one sentence, one
-  question in a field (↑↓ chooses another), one button. Behind it the
-  stage is empty. (A field of loose dashes that fell into line as the
-  tracks was tried and dropped, 2026-12: "ditch the confetti".)
-- **Setting off** (the button, scroll down, → Enter or Space): the
-  console clears upward and unfolds into the **panel** across the top
-  (the question row travels from the field to the panel's first line;
-  units, view switch, depth and the small matrix unfold a beat later).
-  Then the map comes: the stations rise around the one you land on and
-  the tracks lay themselves out from it, each edge drawn along its
-  length (a mask in `Tracks`, there only while they are being laid: it
-  is as large as the map).
-- **The route** along the bottom is the story walked: the eight
-  questions in the order a unit meets them, a dark marker with the unit
-  you are in, what you have walked in blue. Every stop is a link.
-- **Back to the call:** up from the first question (↑ or a scroll up),
-  or the name in the panel. The map fades and the panel folds back into
-  the call.
+- **On the way in there is almost no chrome**: the name, "Skip to the
+  questions" (Esc does the same), and one button that says what to do
+  ("Scroll to walk on", then "On"). The panel is there but away, above
+  the stage, and inert.
+- **At the first question the panel comes down** across the top (the
+  question, the units, the view switch, depth, the small matrix) and
+  **the route comes up** along the bottom: the eight questions in the
+  order a unit meets them, a dark marker with the unit you are in, what
+  you have walked in blue. Every stop is a link. They arrive with the
+  thing they control, not before it.
+- **Back onto the way in:** up from the first question (↑ or a scroll
+  up) is the last sentence again, and the panel goes away; the name in
+  the panel goes to the first sentence.
 
-The phases are `story → call → leaving → here → returning` (`data-phase`
-on the root; coming back from the map ends on the call, not the story). A link to a place arrives straight in `here`; so does a screen
-under 900 px, which has no call (it shows the station you are on and its
-ways on as a stack). The map is seen through a window between panel and
-route (`VIEW` in `world.js`).
+There are no phases. The state is where you are: on sentence `s` of the
+way in, or among the questions at (`q`, `u`) with `s` null. A link to a
+place starts among the questions; so does a screen under 900 px, which
+has no way in (it shows the station you are on and its ways on as a
+stack). When the page opens, the stations rise and the tracks lay
+themselves out from where you stand, each edge drawn along its length (a
+mask in `Tracks`, there only while they are being laid: it is as large
+as the map). The map is seen through a window between panel and route
+(`VIEW` in `world.js`).
 
 ## Stations, the camera, the tracks
 
@@ -152,7 +158,7 @@ seeds, so it is the same on every visit:
 
 Change any of these, or add questions, and the build tells you if it
 went wrong: `scripts/travelling-check.mjs` (in `build.sh`) walks all 32
-places at every depth and fails when two things overlap (stations, hubs
+places at every depth, and the way in, and fails when two things overlap (stations, hubs
 with their labels, what comes up round a station) or when something
 that comes up would fall outside the window. What a station is to you is
 a class:
@@ -174,14 +180,14 @@ React. A hop dips the zoom in log space (so pulling out and coming down
 feel even) while the point it looks at crosses with an ease-in-out, so
 most of the crossing happens high up. `hopTop` picks how far out: at
 least `out` × the resting zoom, further until both stations fit. A new
-step mid-hop starts the next hop from wherever the camera is. Arriving
-from the call, a deep link, coming back from "As published" and reduced
+step mid-hop starts the next hop from wherever the camera is. Opening
+the page, a deep link, coming back from "As published" and reduced
 motion are not hops: the camera is simply there.
 
 Where it rests is `cameraAt(q, u, depth)`: on the station, leaning a
 third of the way toward its hub (`CAMERA.towardHub`) so the question it
 answers stays in view, but never so far that the station, or anything
-that has come up round it at this depth (`around`, `frameOf`), leaves
+that has come up round it at this depth (`around`), leaves
 the window. So staying can move the camera a little: it glides
 (`CAMERA.roomMs`) to make room for what came up.
 
@@ -253,7 +259,7 @@ follows the reader with `replaceState`, so Back leaves the interface.
 
 ## Not yet verified
 
-- **The story's wording is a first draft** and makes a claim about
+- **The way in's wording is a first draft** and makes a claim about
   expertise (you do well what you no longer think about; those beside
   you cannot see how) that the researcher has to stand behind or
   rewrite. The film line under it is someone seeing something on film;
@@ -270,9 +276,9 @@ follows the reader with `replaceState`, so Back leaves the interface.
 - **The cross-links are drawn, not walked.** No key or tick follows
   one; a hub or a stop on the route gets you there as a jump.
 
-- **The call's and the camera's timings are guesses too:** the fold
-  (.85 s), the tracks laying themselves out (.9 s), the hop
-  (`CAMERA` in `world.js`). The tracks on the light stage
+- **The camera's timings are guesses too:** the tracks laying
+  themselves out (.9 s), the hop (`CAMERA` in `world.js`), how far the
+  way in's stations stand apart (`STRIDE`). The tracks on the light stage
   are faint once the cards are in; maybe they want more contrast.
 - **Never felt on a real trackpad or mouse.** The wheel threshold and
   gap (`WHEEL`) and the dwell timings (`DEPTHS`) are guesses.

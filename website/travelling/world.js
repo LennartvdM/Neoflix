@@ -12,7 +12,7 @@
  *   along the thread  the same unit on the next (or the last) question
  */
 
-import { QUESTIONS, UNITS } from './places.js';
+import { QUESTIONS, UNITS, STORY } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
 export const STAGE = { w: 1440, h: 900 };
@@ -130,6 +130,54 @@ const RAW = QUESTIONS.map((_, q) => {
   });
 });
 
+// Where the questions begin: the first one a unit meets. The story
+// ends in "ask them how", and this is where how begins; all four units
+// answer it, each differently.
+export const START = { q: 0, u: 0 };
+
+/**
+ * THE WAY IN. The story's sentences are stations too, strung along one
+ * track that comes in from outside the network and ends at the first
+ * question's hub. A reader starts at its far end and walks it, so the
+ * first thing they do is what the whole interface asks of them: one
+ * gesture, one hop, along a track.
+ *
+ * It runs mostly sideways, because the window is wide and low: from each
+ * station the next one shows at the window's edge, with the track to it.
+ * The side is whichever has most room clear of the network.
+ */
+const STRIDE = 1250; // station to station
+const APPROACH = 1750; // the last station to the hub it leads to
+const BENDS = [0.5, -0.38, 0.3, -0.45]; // each stride turns a little, its own way
+const WAY_IN = (() => {
+  const hub = HUBS[START.q];
+  const others = [...RAW.flat(), ...HUBS.filter((_, q) => q !== START.q)];
+  const along = (a) => {
+    let p = { x: hub.x + Math.cos(a) * APPROACH, y: hub.y + Math.sin(a) * APPROACH };
+    const points = [p];
+    for (let k = 1; k < STORY.length; k += 1) {
+      const b = a + BENDS[(k - 1) % BENDS.length];
+      p = { x: p.x + Math.cos(b) * STRIDE, y: p.y + Math.sin(b) * STRIDE };
+      points.push(p);
+    }
+    return points.reverse(); // first sentence first: the far end
+  };
+  const room = (points) => {
+    const last = points[points.length - 1];
+    const probes = [...points, { x: (last.x + hub.x) / 2, y: (last.y + hub.y) / 2 }];
+    return Math.min(...probes.flatMap((p) => others.map((o) => Math.hypot(p.x - o.x, p.y - o.y))));
+  };
+  let best = null;
+  for (const side of [0, Math.PI]) {
+    for (let tilt = -0.35; tilt <= 0.351; tilt += 0.05) {
+      const points = along(side + tilt);
+      const r = room(points);
+      if (!best || r > best.r) best = { r, points };
+    }
+  }
+  return best.points;
+})();
+
 // Everything shifted so the map starts at (MARGIN, MARGIN).
 const BOUNDS = (() => {
   let x0 = Infinity;
@@ -145,6 +193,12 @@ const BOUNDS = (() => {
       y1 = Math.max(y1, c.y + h / 2);
     })
   );
+  WAY_IN.forEach((c) => {
+    x0 = Math.min(x0, c.x - STATION.w / 2);
+    y0 = Math.min(y0, c.y - STATION.h / 2);
+    x1 = Math.max(x1, c.x + STATION.w / 2);
+    y1 = Math.max(y1, c.y + STATION.h / 2);
+  });
   return { x0, y0, x1, y1 };
 })();
 const shift = (p) => ({ x: Math.round(p.x - BOUNDS.x0 + MARGIN), y: Math.round(p.y - BOUNDS.y0 + MARGIN) });
@@ -155,6 +209,12 @@ export const stationAt = (q, u) => {
   const c = centreOf(q, u);
   const { w, h } = sizeOf(q, u);
   return { x: c.x - w / 2, y: c.y - h / 2, w, h };
+};
+// The story's stations: centre and box.
+export const storyAt = (k) => shift(WAY_IN[k]);
+export const storyBox = (k) => {
+  const c = storyAt(k);
+  return { x: c.x - STATION.w / 2, y: c.y - STATION.h / 2, w: STATION.w, h: STATION.h };
 };
 // The whole map, in its own units.
 export const MAP = {
@@ -175,28 +235,34 @@ const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
  * both stations and the track between them are in view at the top of
  * the hop; then it comes down on the new one. `ms` is a one-step hop;
  * longer ones take longer, up to `maxMs`. `towardHub` is how far the
- * resting camera leans from the station to its hub; `roomMs` is the glide
+ * resting camera leans from the station to its hub (`towardNext`: from a
+ * sentence of the story to the next); `roomMs` is the glide
  * when staying brings something up and the camera makes room for it.
  * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, roomMs: 700 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, towardNext: 0.3, roomMs: 700 };
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).
 const FRAME = 48;
 const within = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
 
-/**
- * What the camera has to keep in the window at this depth: the station,
- * and whatever has come up round it.
- */
-export function frameOf(q, u, depth = 1) {
-  const boxes = [stationAt(q, u), ...around(q, u, depth).map((a) => a.box)];
+// The camera's resting point: on a station at `c`, leaning `lean` of the
+// way toward `toward`, but never so far that any of `boxes` leaves the
+// window; pulled out only if they would not fit at the reading zoom.
+function rest(c, toward, lean, boxes) {
   const x0 = Math.min(...boxes.map((b) => b.x));
   const y0 = Math.min(...boxes.map((b) => b.y));
   const x1 = Math.max(...boxes.map((b) => b.x + b.w));
   const y1 = Math.max(...boxes.map((b) => b.y + b.h));
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
+  const s = Math.min(CAMERA.here, view.w / (x1 - x0 + 2 * FRAME), view.h / (y1 - y0 + 2 * FRAME));
+  const half = { w: view.w / 2 / s, h: view.h / 2 / s };
+  return {
+    x: within(c.x + (toward.x - c.x) * lean, x1 - half.w + FRAME, x0 + half.w - FRAME),
+    y: within(c.y + (toward.y - c.y) * lean, y1 - half.h + FRAME, y0 + half.h - FRAME),
+    s,
+  };
 }
 
 /**
@@ -207,17 +273,17 @@ export function frameOf(q, u, depth = 1) {
  * therefore move the camera a little: it makes room.
  */
 export function cameraAt(q, u, depth = 1) {
-  const c = centreOf(q, u);
-  const h = hubAt(q);
-  const box = frameOf(q, u, depth);
-  const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
-  const s = Math.min(CAMERA.here, view.w / (box.w + 2 * FRAME), view.h / (box.h + 2 * FRAME));
-  const half = { w: view.w / 2 / s, h: view.h / 2 / s };
-  return {
-    x: within(c.x + (h.x - c.x) * CAMERA.towardHub, box.x + box.w - half.w + FRAME, box.x + half.w - FRAME),
-    y: within(c.y + (h.y - c.y) * CAMERA.towardHub, box.y + box.h - half.h + FRAME, box.y + half.h - FRAME),
-    s,
-  };
+  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [stationAt(q, u), ...around(q, u, depth).map((a) => a.box)]);
+}
+
+/**
+ * The same on the way in: on the sentence, leaning toward the next one
+ * (after the last, toward the hub the way in leads to), so where the
+ * track goes is in view.
+ */
+export function storyCamera(k) {
+  const next = k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q);
+  return rest(storyAt(k), next, CAMERA.towardNext, [storyBox(k), ...storyAround(k).map((a) => a.box)]);
 }
 
 /** How far a hop from camera a to camera b pulls out, at its top. */
@@ -257,6 +323,8 @@ export const SEAMS_OPEN_AT = 3;
  *   spine   hub to the next hub: the story
  *   thread  a unit's answer to the next question's answer of the same unit
  *   link    hub to a hub further on that rests on the same source (LINKS)
+ *   lead    the way in: one sentence of the story to the next, and the
+ *           last one to the first question's hub
  */
 function edge(A, B, bow) {
   const dx = B.x - A.x;
@@ -282,8 +350,12 @@ const thread = (q, u) => edge(centreOf(q, u), centreOf(q + 1, u), 0.24 * noise(q
 
 const link = (l) => edge(hubAt(l.a), hubAt(l.b), 0.18 * noise(l.a, l.b, 11));
 
+const lead = (k) =>
+  edge(storyAt(k), k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q), 0.1 * (k % 2 ? -1 : 1));
+
 export function tracks() {
   const out = [];
+  STORY.forEach((_, k) => out.push({ key: `lead${k}`, kind: 'lead', from: storyAt(k), d: line(lead(k)) }));
   LINKS.forEach((l) => {
     const e = link(l);
     // Where the reason is written: the curve's middle.
@@ -329,6 +401,77 @@ export function walked(trail) {
   }
   return { tracks: [...onTracks.values()].join(' '), flights: [...flights.values()].join(' ') };
 }
+
+/**
+ * How much of the way in was walked: the first `led` stretches of it,
+ * and, once it was walked to its end, the spoke out to the first answer.
+ */
+export function ledWay(led) {
+  const parts = STORY.slice(0, led).map((_, k) => line(lead(k)));
+  if (led >= STORY.length) parts.push(line(spoke(START.q, START.u)));
+  return parts.join(' ');
+}
+
+/**
+ * What stands round a sentence of the story, in map coordinates. The
+ * people beside you (`beside` in places.js) are small nodes round their
+ * station, each looking at it along a track that stops at its wall in a
+ * dot: the map's sign for "nobody has said". The film moment (`proof`)
+ * is tucked under the lower right corner, like every film moment.
+ */
+// The places a person can stand, round the station; each takes the ones
+// furthest from the track in and the track on, so nobody stands on the way.
+const BESIDE = { w: 250, h: 110, at: [[-490, -290], [470, -300], [510, 175], [-500, 190], [0, -330], [0, 330]] };
+const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+function standing(k, n) {
+  const c = storyAt(k);
+  const ends = [k > 0 ? storyAt(k - 1) : null, k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q)].filter(Boolean);
+  const ways = ends.map((e) => Math.atan2(e.y - c.y, e.x - c.x));
+  return BESIDE.at
+    .map((at, i) => ({ at, i, clear: Math.min(...ways.map((w) => apart(Math.atan2(at[1], at[0]), w))) }))
+    .sort((a, b) => b.clear - a.clear)
+    .slice(0, n)
+    .sort((a, b) => a.i - b.i)
+    .map((slot) => slot.at);
+}
+export function storyAround(k) {
+  const beat = STORY[k];
+  const c = storyAt(k);
+  const box = storyBox(k);
+  const out = [];
+  const slots = standing(k, (beat.beside || []).length);
+  (beat.beside || []).forEach((person, i) => {
+    const [dx, dy] = slots[i];
+    const from = { x: c.x + dx, y: c.y + dy };
+    const len = Math.hypot(dx, dy);
+    // Where the line from them to the station's middle meets its wall,
+    // less a little so the dot sits just off it.
+    const wall = 1 - Math.min(dx ? box.w / 2 / Math.abs(dx) : Infinity, dy ? box.h / 2 / Math.abs(dy) : Infinity) - 18 / len;
+    const end = { x: Math.round(from.x - dx * wall), y: Math.round(from.y - dy * wall) };
+    const bow = (i % 2 ? -1 : 1) * 0.14;
+    const mid = { x: (from.x + end.x) / 2 - (end.y - from.y) * bow, y: (from.y + end.y) / 2 + (end.x - from.x) * bow };
+    out.push({
+      kind: 'beside',
+      person,
+      box: { x: from.x - BESIDE.w / 2, y: from.y - BESIDE.h / 2, w: BESIDE.w, h: BESIDE.h },
+      sight: `M${from.x} ${from.y} Q${mid.x} ${mid.y} ${end.x} ${end.y}`,
+      end,
+    });
+  });
+  const film = beat.proof && QUESTIONS[beat.proof.q].cells[beat.proof.u]?.film;
+  if (film) out.push({ kind: 'film', film, box: { x: box.x + box.w - 120, y: box.y + box.h - 110, w: 270, h: 240 } });
+  return out;
+}
+
+/**
+ * Steps along the way in, counted like steps on the network. `s` is the
+ * sentence the reader is on, or null when they are among the questions
+ * at (q, u). From the last sentence it is one step to the first answer.
+ */
+export function stepsToStory(k, s, q, u) {
+  return s == null ? STORY.length - k + stepsBetween(q, u, START.q, START.u) : Math.abs(k - s);
+}
+export const stepsFromStory = (s, i, j) => STORY.length - s + stepsBetween(i, j, START.q, START.u);
 
 /**
  * What comes up around a station while you stay, in map coordinates:
@@ -440,10 +583,6 @@ export function placeAt(search) {
   return { q: Math.max(q, 0), u: Math.max(u, 0) };
 }
 
-// Where a reader starts when the address names no place: the first
-// question a unit meets. The story ends in "ask them how", and this is
-// where how begins; all four units answer it, each differently.
-export const START = { q: 0, u: 0 };
 
 /**
  * One gesture is one step. Wheel and trackpad deltas are summed until
