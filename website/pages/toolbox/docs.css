@@ -191,7 +191,12 @@
   }
 
   .docs-shell {
-    grid-template-columns: 1fr;
+    /* minmax(0, …), not a bare 1fr: 1fr means "at least as wide as the
+       widest thing inside", and a tab strip's unwrapped buttons are
+       wider than a phone. The two pages with tabs came out twice the
+       screen's width and — the scroller clips sideways — every line on
+       them was cut off mid-sentence with no way to reach the rest. */
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     min-height: 100%;
   }
