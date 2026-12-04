@@ -51,9 +51,23 @@ export default function SignIn() {
     };
   }, []);
 
-  const goGoogle = () => {
+  // Coming Back from Google's page, the browser may restore this screen as
+  // it was left: mid-click, spinner turning.
+  useEffect(() => {
+    const restored = (e) => e.persisted && setBusy(false);
+    window.addEventListener('pageshow', restored);
+    return () => window.removeEventListener('pageshow', restored);
+  }, []);
+
+  const goGoogle = async () => {
+    setError(null);
     setBusy(true);
-    startGoogleSignIn({ remember });
+    try {
+      await startGoogleSignIn({ remember }); // leaves the page
+    } catch (e) {
+      setError(e.message);
+      setBusy(false);
+    }
   };
 
   const startDevice = async () => {

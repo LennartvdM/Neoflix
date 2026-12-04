@@ -172,10 +172,20 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    `/studio/`.
 
 **Who can sign in** is exactly `STUDIO_EDITORS`. Add or remove an address
-and redeploy; someone removed is refused on their next click. Changing
-`STUDIO_SESSION_SECRET` signs everyone out. A sign-in lasts 30 days from
-the last visit on that device when *Stay signed in* is ticked (the default),
-otherwise until the tab closes.
+and **redeploy** (a function only sees new values after a deploy); someone
+removed is then refused on their next click. Changing
+`STUDIO_SESSION_SECRET` (and redeploying) signs everyone out. A sign-in
+lasts 30 days from the last visit on that device when *Stay signed in* is
+ticked (the default), otherwise until the tab closes; either way she is
+asked to pick her Google account again 90 days after she last did.
+
+**Treat that list like the repository's collaborator list.** Whoever can
+sign in can publish, and what the Studio publishes includes the site's JS
+content modules, which the build and every visitor's browser run. The
+server narrows a session to what the Studio does (files under
+`docs-content/` and those content modules, branches under `studio/`, no
+forced overwrites), which limits accidents and casual misuse; it cannot
+make a stolen session harmless.
 
 **What GitHub sees.** Her saves are commits with her name as author and
 `STUDIO_COMMIT_EMAIL` as the address; her change requests, comments and
@@ -232,10 +242,13 @@ posts on each commit.
 - The GitHub token stays in the browser that signed in (for the tab only,
   unless “Stay signed in” is ticked) and is only ever sent to GitHub.
 - Google sign-in uses no cookies either: the session is a signed token kept
-  the same way, sent only to the site's own `/studio-api/gate`. The one
-  server-side piece (`website/studio/server/gate.js`, a Netlify Function)
-  stores nothing; it lets through only the GitHub calls the Studio makes,
-  on this repository, and never a forced overwrite of a branch.
+  the same way, sent only to the site's own `/studio-api/gate`. It never
+  appears in an address: the return trip from Google carries a two-minute
+  ticket that only the tab that started the sign-in can exchange for it.
+  The one server-side piece (`website/studio/server/gate.js`, a Netlify
+  Function) stores nothing; it lets through only the GitHub calls the
+  Studio makes, on this repository, on the files the Studio edits, and
+  never a forced overwrite of a branch.
 - The Studio reaches GitHub through same-origin paths
   (`/studio-api/…`, see `netlify.toml`), so the site's strict
   Content-Security-Policy is unchanged: no page may talk to any other host.
@@ -349,8 +362,11 @@ Traps:
   GitHub only through `server/gate.js`, which refuses any endpoint not in
   its `ROUTES`; GitHub-signed-in editors don't pass through it, so the
   breakage would only show for her. `gate.test.mjs` fails when `github.js`
-  calls something the gate doesn't list. The gate also signs her work —
-  keep the `studio:` header format in step with `github.js`.
+  calls something the gate doesn't list (so give `#repoPath()` a literal
+  path). The same goes for **a new file a site editor writes**: add it to
+  `EDITABLE_FILES` in `gate.js` as well as `describePath.js`, or her save
+  is refused. The gate also signs her work — keep the `studio:` header
+  format in step with `github.js`.
 - The save card names files with `lib/describePath.js`, which lists the
   site files the editors write; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

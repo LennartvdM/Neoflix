@@ -36,7 +36,7 @@ import { StudioError, branchForTitle } from '../../core/backends/contract.js';
 import { LocalBackend } from '../../core/backends/local.js';
 import { GitHubBackend } from '../../core/backends/github.js';
 import { loadToken, saveToken, clearToken, replaceToken } from '../../core/backends/githubAuth.js';
-import { isGateSession, GATE_API, takeGoogleRedirect } from '../lib/googleSignIn.js';
+import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn } from '../lib/googleSignIn.js';
 import { toast } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
 
@@ -97,25 +97,29 @@ function backendFor(token) {
 
 export async function boot() {
   ws.set({ phase: 'boot', error: null });
-  const returned = signInReturn;
+  let returned = signInReturn;
   signInReturn = null;
   try {
     // Only `npm run studio` (the Vite dev server) serves the local API.
     if (import.meta.env.DEV && (await LocalBackend.available())) {
       return await connect(new LocalBackend());
     }
+    // Back from Google: trade the handoff for the session (stored on success).
+    if (returned?.handoff) returned = await finishGoogleSignIn(returned);
     const token = loadToken();
     if (!token) return ws.set({ phase: 'signin', kind: 'github', error: returned?.error || null });
     await connect(backendFor(token));
   } catch (e) {
-    if (e?.code === 'auth') {
-      const token = loadToken();
+    const gate = isGateSession(loadToken());
+    // Through the gate only a 401 is about HER sign-in; anything else is the
+    // server's own trouble with GitHub, which signing in again can't fix.
+    if (e?.code === 'auth' && (!gate || e.detail?.status === 401)) {
       clearToken();
       // The gate words its refusals for people ("Your sign-in has expired…").
-      const said = isGateSession(token) ? e.detail?.github?.message : null;
+      const said = gate ? e.detail?.github?.message : null;
       return ws.set({ phase: 'signin', kind: 'github', error: said || e.message });
     }
-    ws.set({ phase: 'fatal', error: e?.message || String(e) });
+    ws.set({ phase: 'fatal', error: (gate && e?.detail?.github?.message) || e?.message || String(e) });
   }
 }
 

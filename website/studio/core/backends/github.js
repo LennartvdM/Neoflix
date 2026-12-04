@@ -68,7 +68,7 @@ export class GitHubBackend {
   #rawBase;
   #fetch;
   #defaultBranch = null;
-  #etags = new Map(); // `${token}\n${url}` → { etag, text }
+  #etags = new Map(); // url → { etag, text }
 
   /**
    * `onSession(token)`: the gate renews a Google session now and then; the
@@ -115,7 +115,9 @@ export class GitHubBackend {
     if (this.#token) headers.Authorization = `Bearer ${this.#token}`;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-    const cacheKey = method === 'GET' ? `${this.#token}\n${url}` : null;
+    // Keyed by URL alone: a backend serves one person, and her gate session
+    // is renewed (a new token) every day.
+    const cacheKey = method === 'GET' ? url : null;
     const cached = cacheKey ? this.#etags.get(cacheKey) : null;
     if (cached) headers['If-None-Match'] = cached.etag;
 
@@ -205,7 +207,9 @@ export class GitHubBackend {
     const [u, r] = await Promise.all([this.#get('/user'), this.#get(this.#repoPath())]);
     this.#defaultBranch = r.default_branch;
     return {
-      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github' },
+      // Through the gate, `login` is an opaque id and the address comes
+      // separately: it is for showing her, never for anything sent to GitHub.
+      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github', ...(u.studio_via ? { email: u.email || null } : {}) },
       repo: { owner: r.owner?.login || this.#owner, name: r.name, defaultBranch: r.default_branch, htmlUrl: r.html_url },
     };
   }
@@ -319,8 +323,7 @@ export class GitHubBackend {
   // ===========================================================================
 
   async listBranches(prefix = '') {
-    const path = prefix ? `/git/matching-refs/heads/${encodePath(prefix)}` : '/git/matching-refs/heads';
-    const refs = await this.#get(this.#repoPath(path));
+    const refs = await this.#get(prefix ? this.#repoPath(`/git/matching-refs/heads/${encodePath(prefix)}`) : this.#repoPath('/git/matching-refs/heads'));
     return refs.map((r) => ({ name: r.ref.replace(/^refs\/heads\//, ''), sha: r.object.sha }));
   }
 

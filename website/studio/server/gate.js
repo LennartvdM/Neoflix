@@ -17,15 +17,29 @@
  *   GET  /studio-api/google/config     → { enabled, missing[] }
  *   GET  /studio-api/google/start      → 302 to Google
  *   GET  /studio-api/google/callback   → 302 back to /studio/#studio-signin=…
+ *   POST /studio-api/google/session    → { session } for a handoff + verifier
  *   ANY  /studio-api/gate/<GitHub API path>
  *
+ * The session never travels in a URL. The browser keeps a random verifier
+ * and sends only its SHA-256 (the challenge) along to Google and back; the
+ * callback returns a two-minute handoff bound to that challenge, and the
+ * session is handed over, in a response body, only to whoever can show the
+ * verifier. A copied or logged return address is worth nothing.
+ *
  * What the gate lets through is the short list of endpoints github.js
- * calls, on this one repository, with a few writes narrowed further (no
- * forced ref updates, branch deletes only under studio/). It also signs the
- * work with the editor's name: commits get her as author, comments and
- * change requests carry her name in their invisible studio: header, and
- * publishing adds a `Studio-Editor: <name>` line. Her Google address is never
- * written into the (public) repository.
+ * calls, on this one repository, narrowed to what the Studio does: files
+ * under docs-content/ and the site's content modules, branches under
+ * studio/, no forced ref updates. It also signs the work with the editor's
+ * name: commits get her as author, comments and change requests carry her
+ * name in their invisible studio: header, and publishing adds a
+ * `Studio-Editor: <name>` line. Her Google address is never written into the
+ * (public) repository.
+ *
+ * What this does NOT make safe: whoever holds a session can publish, and
+ * what the Studio publishes includes JS content modules that the build and
+ * every visitor's browser run. The list of editors is the trust boundary,
+ * exactly as GitHub write access is; the narrowing above limits accidents
+ * and casual misuse, not a determined holder of a stolen session.
  *
  * Settings, all Netlify environment variables (STUDIO.md, "Sign in with
  * Google"):
@@ -38,7 +52,7 @@
  *   STUDIO_REPO                owner/name, default LennartvdM/Neoflix
  *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@neoflix.care
  */
-import { createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_REPO = 'LennartvdM/Neoflix';
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -48,12 +62,34 @@ const GITHUB_API = 'https://api.github.com';
 
 const DAY = 86400;
 export const SESSION_DAYS = 30; // signed in for a month after the last visit…
-const RENEW_AFTER = DAY; // …because any call more than a day after issue gets a fresh token
+const RENEW_AFTER = DAY; // …because any call more than a day after issue gets a fresh token…
+export const SESSION_MAX_DAYS = 90; // …but never longer than this after the Google sign-in itself
 const STATE_SECONDS = 10 * 60; // time allowed on Google's pages
+const HANDOFF_SECONDS = 120; // time allowed between Google's return and the Studio asking for its session
 const SESSION_PREFIX = 'nfs1.';
 
 const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
 const SHA = '[0-9a-f]{40}';
+
+// The files the Studio writes: the toolbox, and the site's content modules
+// (the paths the editors in app/site/ declare; gate.test.mjs keeps the two
+// lists in step).
+export const EDITABLE_PREFIX = 'docs-content/';
+export const EDITABLE_FILES = [
+  'website/pages/home/story/story.data.js',
+  'website/pages/home/HomePhone.jsx',
+  'website/pages/home/content.js',
+  'website/pages/home/intro/RecordReflectRefine.jsx',
+  'website/pages/neoflix/content.js',
+  'website/pages/publications/content.js',
+  'website/pages/publications/records.js',
+  'website/shared/routeMeta.js',
+];
+const editable = (path) =>
+  typeof path === 'string' &&
+  !/[\\\0]/.test(path) &&
+  !path.split('/').some((seg) => seg === '' || seg === '.' || seg === '..') &&
+  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path));
 
 // What github.js calls, relative to /repos/{owner}/{repo}. Anything else is refused.
 export const ROUTES = [
@@ -69,6 +105,7 @@ export const ROUTES = [
   ['POST', /^\/git\/commits$/],
   ['GET', new RegExp(`^/git/commits/${SHA}$`)],
   ['GET', /^\/git\/ref\/heads\/.+$/],
+  ['GET', /^\/git\/matching-refs\/heads(\/.*)?$/],
   ['POST', /^\/git\/refs$/],
   ['PATCH', /^\/git\/refs\/heads\/.+$/],
   ['DELETE', /^\/git\/refs\/heads\/.+$/],
@@ -96,10 +133,14 @@ const PASS_HEADERS = ['content-type', 'etag', 'last-modified', 'retry-after', 'x
 const b64url = (v) => Buffer.from(v).toString('base64url');
 const fromB64url = (s) => Buffer.from(String(s), 'base64url').toString('utf8');
 
-const json = (status, body, headers = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+// netlify.toml's [[headers]] don't reach a function's responses, so every one carries these itself.
+const ALWAYS = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'x-content-type-options': 'nosniff' };
 
-const redirect = (location) => new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...ALWAYS, ...headers } });
+
+const redirect = (location) => new Response(null, { status: 302, headers: { location, ...ALWAYS, 'referrer-policy': 'no-referrer' } });
+
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
 /** "a@x.com, B@y.com\nc@z.com" → Set of lower-case addresses */
 export function parseEditors(s) {
@@ -146,17 +187,19 @@ const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')
 // =============================================================================
 
 export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes } = {}) {
+  // Trimmed: a value pasted into Netlify easily picks up a trailing newline.
+  const v = (k) => String(env[k] ?? '').trim();
   const cfg = {
-    googleId: env.STUDIO_GOOGLE_CLIENT_ID || '',
-    googleSecret: env.STUDIO_GOOGLE_CLIENT_SECRET || '',
+    googleId: v('STUDIO_GOOGLE_CLIENT_ID'),
+    googleSecret: v('STUDIO_GOOGLE_CLIENT_SECRET'),
     editors: parseEditors(env.STUDIO_EDITORS),
-    secret: env.STUDIO_SESSION_SECRET || '',
-    appId: env.STUDIO_GITHUB_APP_ID || '',
-    appKey: env.STUDIO_GITHUB_APP_PRIVATE_KEY || '',
-    installationId: env.STUDIO_GITHUB_APP_INSTALLATION_ID || '',
-    token: env.STUDIO_GITHUB_TOKEN || '',
-    repo: (env.STUDIO_REPO || DEFAULT_REPO).trim(),
-    email: env.STUDIO_COMMIT_EMAIL || 'noreply@neoflix.care',
+    secret: v('STUDIO_SESSION_SECRET'),
+    appId: v('STUDIO_GITHUB_APP_ID'),
+    appKey: v('STUDIO_GITHUB_APP_PRIVATE_KEY'),
+    installationId: v('STUDIO_GITHUB_APP_INSTALLATION_ID'),
+    token: v('STUDIO_GITHUB_TOKEN'),
+    repo: v('STUDIO_REPO') || DEFAULT_REPO,
+    email: v('STUDIO_COMMIT_EMAIL') || 'noreply@neoflix.care',
   };
   const [owner, repoName] = cfg.repo.split('/');
   const repoPrefix = `/repos/${owner}/${repoName}`.toLowerCase();
@@ -167,6 +210,15 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   if (!cfg.editors.size) missing.push('STUDIO_EDITORS');
   if (cfg.secret.length < 32) missing.push('STUDIO_SESSION_SECRET');
   if (!cfg.token && !(cfg.appId && cfg.appKey)) missing.push('STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY (or STUDIO_GITHUB_TOKEN)');
+  // A mangled key must show up here, not as a failure after she has signed in.
+  let key = null;
+  if (!cfg.token && cfg.appId && cfg.appKey) {
+    try {
+      key = readPrivateKey(cfg.appKey);
+    } catch {
+      missing.push('STUDIO_GITHUB_APP_PRIVATE_KEY (set, but not a readable private key)');
+    }
+  }
   const enabled = missing.length === 0;
   const secs = () => Math.floor(now() / 1000);
 
@@ -194,21 +246,26 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     const p = signed(token);
     return p && p.typ === typ && p.exp > secs() ? p : null;
   };
-  const newSession = ({ email, name }) => SESSION_PREFIX + seal({ typ: 'session', email, name, iat: secs(), exp: secs() + SESSION_DAYS * DAY });
+  // `since` is the Google sign-in itself; renewals keep it, so a session
+  // (stolen ones included) ends SESSION_MAX_DAYS after that at the latest.
+  const newSession = ({ email, name, since = secs() }) =>
+    SESSION_PREFIX + seal({ typ: 'session', email, name, since, iat: secs(), exp: Math.min(secs() + SESSION_DAYS * DAY, since + SESSION_MAX_DAYS * DAY) });
   const readSession = (req) => {
     const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
     if (!m || !m[1].startsWith(SESSION_PREFIX)) return null;
     const p = open(m[1].slice(SESSION_PREFIX.length), 'session');
-    return p && typeof p.email === 'string' && typeof p.iat === 'number' ? p : null;
+    return p && typeof p.email === 'string' && typeof p.iat === 'number' && typeof p.since === 'number' ? p : null;
   };
+  const challengeOf = (verifier) => createHash('sha256').update(String(verifier)).digest('base64url');
+  // Not her address (it must never reach the repository, and `login` is the
+  // field code is most likely to interpolate somewhere); stable across secret changes.
+  const loginOf = (email) => `g-${createHash('sha256').update(`neoflix-studio:${email}`).digest('hex').slice(0, 12)}`;
 
   // --- GitHub credential ----------------------------------------------------
   let appToken = null; // { token, until (ms) }
   let installation = cfg.installationId || null;
-  let key = null;
 
   const appJwt = () => {
-    key ||= readPrivateKey(cfg.appKey);
     const t = secs();
     const head = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
     const body = b64url(JSON.stringify({ iat: t - 60, exp: t + 9 * 60, iss: String(cfg.appId) }));
@@ -254,10 +311,10 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   // --- routes -----------------------------------------------------------------
 
   async function start(url) {
-    const n = url.searchParams.get('n') || '';
+    const c = url.searchParams.get('c') || '';
     if (!enabled) return redirect(`/studio/#studio-signin=error&reason=not-configured`);
-    if (!/^[A-Za-z0-9_-]{16,64}$/.test(n)) return redirect(`/studio/#studio-signin=error&reason=invalid`);
-    const state = seal({ typ: 'state', n, r: url.searchParams.get('r') === '1' ? 1 : 0, exp: secs() + STATE_SECONDS, j: b64url(randomBytes(8)) });
+    if (!/^[A-Za-z0-9_-]{43}$/.test(c)) return redirect(`/studio/#studio-signin=error&reason=invalid`); // base64url SHA-256
+    const state = seal({ typ: 'state', c, r: url.searchParams.get('r') === '1' ? 1 : 0, exp: secs() + STATE_SECONDS, j: b64url(randomBytes(8)) });
     const q = new URLSearchParams({
       client_id: cfg.googleId,
       redirect_uri: `${url.origin}/studio-api/google/callback`,
@@ -272,7 +329,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   }
 
   async function callback(url) {
-    const back = (fields) => redirect(`/studio/#${new URLSearchParams({ 'studio-signin': fields.session ? 'ok' : 'error', ...fields })}`);
+    const back = (fields) => redirect(`/studio/#${new URLSearchParams({ 'studio-signin': fields.handoff ? 'ok' : 'error', ...fields })}`);
     const rawState = url.searchParams.get('state') || '';
     const state = open(rawState, 'state');
     if (!state) {
@@ -280,12 +337,12 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       const old = signed(rawState);
       return back({ reason: old?.typ === 'state' ? 'expired' : 'invalid' });
     }
-    const n = state.n;
-    if (!enabled) return back({ reason: 'not-configured', n });
+    const c = state.c;
+    if (!enabled) return back({ reason: 'not-configured', c });
     const err = url.searchParams.get('error');
-    if (err) return back({ reason: err === 'access_denied' ? 'cancelled' : 'google', n });
+    if (err) return back({ reason: err === 'access_denied' ? 'cancelled' : 'google', c });
     const code = url.searchParams.get('code');
-    if (!code) return back({ reason: 'invalid', n });
+    if (!code) return back({ reason: 'invalid', c });
 
     // The ID token comes straight from Google's token endpoint over TLS, so
     // (OpenID Connect Core §3.1.3.7) its signature needn't be re-checked;
@@ -301,14 +358,33 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (!res.ok || !data.id_token) throw new Error(data?.error || res.status);
       claims = JSON.parse(fromB64url(String(data.id_token).split('.')[1]));
     } catch {
-      return back({ reason: 'google', n });
+      return back({ reason: 'google', c });
     }
-    if (!GOOGLE_ISSUERS.has(claims.iss) || claims.aud !== cfg.googleId || !(claims.exp > secs() - 60)) return back({ reason: 'google', n });
+    if (!GOOGLE_ISSUERS.has(claims.iss) || claims.aud !== cfg.googleId || !(claims.exp > secs() - 60)) return back({ reason: 'google', c });
     const email = String(claims.email || '').toLowerCase();
-    if (!email || claims.email_verified === false || claims.email_verified === 'false') return back({ reason: 'unverified', n });
-    if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, n });
+    if (!email || claims.email_verified !== true) return back({ reason: 'unverified', c });
+    if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, c });
     const name = String(claims.name || claims.given_name || email.split('@')[0]).slice(0, 80);
-    return back({ session: newSession({ email, name }), n, r: String(state.r) });
+    // Not the session: a short-lived ticket that only the tab holding the verifier can cash in.
+    return back({ handoff: seal({ typ: 'handoff', c, email, name, r: state.r, exp: secs() + HANDOFF_SECONDS }), c });
+  }
+
+  /** POST { handoff, verifier } → { session, remember }. The one place a session is issued. */
+  async function session(req) {
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      body = null;
+    }
+    const h = open(body?.handoff, 'handoff');
+    if (!h) return json(400, { reason: signed(body?.handoff)?.typ === 'handoff' ? 'expired' : 'invalid' });
+    const want = Buffer.from(String(h.c));
+    const got = Buffer.from(challengeOf(body.verifier ?? ''));
+    if (want.length !== got.length || !timingSafeEqual(want, got)) return json(400, { reason: 'window' });
+    if (!enabled) return json(400, { reason: 'not-configured' });
+    if (!cfg.editors.has(h.email)) return json(400, { reason: 'not-allowed' });
+    return json(200, { session: newSession({ email: h.email, name: h.name }), remember: h.r === 1 });
   }
 
   async function gate(req, url, rest) {
@@ -320,17 +396,22 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
 
     const method = req.method.toUpperCase();
     if (method === 'GET' && rest === '/user') {
-      return json(200, { login: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google' }, renewed);
+      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google' }, renewed);
     }
 
     // /repos/{owner}/{repo}… on this repository only, one of the routes above.
+    // The URL parser has already resolved ./.. (also written %2e); an encoded
+    // slash or backslash is something github.js never sends, so it never passes.
+    if (/%2f|%5c|%00|\\/i.test(rest)) return json(403, { message: 'Not a path the Studio uses.' });
     const lower = rest.toLowerCase();
     if (!(lower === repoPrefix || lower.startsWith(`${repoPrefix}/`))) return json(403, { message: 'The Studio only works on its own repository.' });
     const sub = rest.slice(repoPrefix.length);
     if (!ROUTES.some(([m, re]) => m === method && re.test(sub))) return json(403, { message: `The Studio doesn't use ${method} ${sub || '/'}.` });
 
+    // File contents (up to megabytes of base64) go through untouched and unparsed.
+    const raw = method === 'POST' && sub === '/git/blobs' ? await req.arrayBuffer() : null;
     let body = null;
-    if (!['GET', 'HEAD', 'DELETE'].includes(method)) {
+    if (!raw && !['GET', 'HEAD', 'DELETE'].includes(method)) {
       const text = await req.text();
       try {
         body = text ? JSON.parse(text) : {};
@@ -340,10 +421,20 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { message: 'Expected a JSON object.' });
     }
 
-    // Narrower than GitHub would be, for the writes that could lose work.
+    // Narrower than GitHub would be: only what the Studio itself does.
     if (method === 'PATCH' && sub.startsWith('/git/refs/') && body.force) return json(403, { message: 'The Studio never force-moves a branch.' });
     if (method === 'DELETE' && !sub.startsWith('/git/refs/heads/studio/')) return json(403, { message: 'The Studio only deletes its own change-request branches.' });
-    if (method === 'POST' && sub === '/git/refs' && !String(body.ref || '').startsWith('refs/heads/')) return json(403, { message: 'The Studio only creates branches.' });
+    if (method === 'POST' && sub === '/git/refs' && !String(body.ref || '').startsWith('refs/heads/studio/')) return json(403, { message: 'The Studio only creates change-request branches.' });
+    if (method === 'POST' && sub === '/pulls' && !String(body.head || '').startsWith('studio/')) return json(403, { message: 'A change request comes from a change-request branch.' });
+    if (method === 'POST' && sub === '/merges' && !String(body.base || '').startsWith('studio/')) return json(403, { message: 'The Studio only brings live changes into a change request this way.' });
+    if (method === 'POST' && sub === '/git/trees') {
+      // On top of an existing tree, and only files the Studio edits.
+      if (!/^[0-9a-f]{40}$/.test(String(body.base_tree || '')) || !Array.isArray(body.tree)) return json(403, { message: 'The Studio only saves changes on top of the current files.' });
+      const stray = body.tree.find((e) => !editable(e?.path));
+      if (stray) return json(403, { message: `The Studio doesn't edit ${String(stray?.path).slice(0, 120)}.` });
+    }
+    if (method === 'PATCH' && /^\/issues\/\d+$/.test(sub)) body = pick(body, ['state', 'state_reason']); // resolve / reopen, nothing else
+    if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub)) body = pick(body, ['title', 'body', 'state']);
 
     // Her name on the work.
     const by = s.name;
@@ -354,11 +445,12 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       const { meta, text } = parseMeta(body.body);
       body.body = formatMeta({ ...meta, by }, text);
     } else if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub) && typeof body.body === 'string') {
-      // Editing a description keeps whoever opened the change request.
+      // Editing a description keeps whoever opened the change request — and
+      // doesn't put her name on one a GitHub-signed-in colleague opened.
       const cur = await github('GET', `/repos/${owner}/${repoName}${sub}`);
       const was = cur.ok ? parseMeta((await cur.json()).body).meta : {};
-      const { meta, text } = parseMeta(body.body);
-      body.body = formatMeta({ ...meta, by: was.by || by }, text);
+      const { text } = parseMeta(body.body);
+      body.body = typeof was.by === 'string' && was.by ? formatMeta({ by: was.by }, text) : text;
     } else if ((method === 'PUT' && /\/merge$/.test(sub)) || (method === 'POST' && sub === '/merges')) {
       const t = trailer(by);
       body.commit_message = body.commit_message ? `${body.commit_message}\n\n${t}` : t;
@@ -369,19 +461,36 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       const v = req.headers.get(h);
       if (v) headers[h] = v;
     }
-    if (body) headers['content-type'] = 'application/json';
+    if (body || raw) headers['content-type'] = 'application/json';
     let res;
     try {
-      res = await github(method, `/repos/${owner}/${repoName}${sub}${url.search}`, { headers, body: body ? JSON.stringify(body) : undefined });
+      res = await github(method, `/repos/${owner}/${repoName}${sub}${url.search}`, { headers, body: raw ?? (body ? JSON.stringify(body) : undefined) });
     } catch (e) {
-      return json(502, { message: `The Studio's server couldn't reach GitHub: ${e.message}` });
+      return json(502, { message: `The Studio's server couldn't reach GitHub: ${e.message}` }, renewed);
     }
-    const out = { 'cache-control': 'no-store', ...renewed };
+    const out = { ...ALWAYS, ...renewed };
     for (const h of PASS_HEADERS) {
-      const v = res.headers.get(h);
-      if (v) out[h] = v;
+      const val = res.headers.get(h);
+      if (val) out[h] = val;
     }
     const data = res.status === 204 || res.status === 304 ? null : await res.arrayBuffer();
+
+    // GitHub refusing the SERVER's credential must not look like HER sign-in
+    // failing (the Studio would sign her out, she would sign in, and so on).
+    // Rate limits are the one 403 that is about the moment, not the credential.
+    if (res.status === 401 || res.status === 403) {
+      let said = '';
+      try {
+        said = JSON.parse(Buffer.from(data).toString('utf8')).message || '';
+      } catch {
+        /* not JSON */
+      }
+      const limited = res.status === 403 && (res.headers.get('x-ratelimit-remaining') === '0' || res.headers.get('retry-after') || /rate limit/i.test(said));
+      if (!limited) {
+        const what = res.status === 401 ? 'GitHub didn’t accept the credential the Studio’s server uses' : 'GitHub wouldn’t let the Studio’s server do this';
+        return json(500, { message: `${what}${said ? ` (“${said}”)` : ''}. This isn’t about your sign-in: ask the site’s developer to check the GitHub App or token.` }, renewed);
+      }
+    }
     return new Response(data, { status: res.status, headers: out });
   }
 
@@ -392,6 +501,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p === '/studio-api/google/config') return json(200, { enabled, missing });
       if (p === '/studio-api/google/start' && req.method === 'GET') return await start(url);
       if (p === '/studio-api/google/callback' && req.method === 'GET') return await callback(url);
+      if (p === '/studio-api/google/session' && req.method === 'POST') return await session(req);
       if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
       return json(404, { message: 'Not found.' });
     } catch (e) {

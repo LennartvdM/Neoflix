@@ -2,22 +2,32 @@
  * googleSignIn.js — the browser half of "Sign in with Google" (the server
  * half, and the why, is server/gate.js; setup is in STUDIO.md).
  *
- * The round trip: startGoogleSignIn() remembers a random nonce in this
- * tab's sessionStorage and leaves for /studio-api/google/start → Google →
- * /studio-api/google/callback, which sends the tab back to
- *   /studio/#studio-signin=ok&session=…&n=<nonce>&r=1
- * (or =error&reason=…). takeGoogleRedirect() reads that fragment before the
- * router sees it, wipes it from the address bar and history, and stores the
- * session only if the nonce is the one this tab sent: a sign-in started
- * somewhere else can't be slipped into this browser. No cookies anywhere.
+ * The round trip:
+ *   1. startGoogleSignIn() makes a random verifier, keeps it in this tab's
+ *      sessionStorage, and leaves for /studio-api/google/start carrying only
+ *      its SHA-256 (the challenge) → Google → /studio-api/google/callback.
+ *   2. The callback sends the tab back to
+ *        /studio/#studio-signin=ok&handoff=…&c=<challenge>
+ *      (or =error&reason=…). takeGoogleRedirect() reads that fragment
+ *      before the router sees it and wipes it from the address bar.
+ *   3. finishGoogleSignIn() posts the handoff with the verifier to
+ *      /studio-api/google/session and gets the session back in the reply.
+ *
+ * So the session itself is never in a URL, and the return address is worth
+ * nothing to anyone but this tab: without the verifier the two-minute
+ * handoff can't be cashed in, and a sign-in started elsewhere can't be
+ * slipped into this browser. No cookies anywhere.
  */
 import { saveToken } from '../../core/backends/githubAuth.js';
 
-const NONCE_KEY = 'neoflix-studio-google-nonce';
+const VERIFIER_KEY = 'neoflix-studio-google-verifier';
+const CHALLENGE_KEY = 'neoflix-studio-google-challenge';
 export const GATE_API = '/studio-api/gate';
 
 /** A Studio session (from the gate) rather than a GitHub token. */
 export const isGateSession = (token) => typeof token === 'string' && token.startsWith('nfs1.');
+
+const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 /** Is Google sign-in set up on this deployment? (false in dev and on any error) */
 export async function googleAvailable() {
@@ -30,17 +40,20 @@ export async function googleAvailable() {
   }
 }
 
-export function startGoogleSignIn({ remember = true } = {}) {
-  const bytes = crypto.getRandomValues(new Uint8Array(18));
-  const nonce = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export async function startGoogleSignIn({ remember = true } = {}) {
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
   try {
-    sessionStorage.setItem(NONCE_KEY, nonce);
+    sessionStorage.setItem(VERIFIER_KEY, verifier);
+    sessionStorage.setItem(CHALLENGE_KEY, challenge);
   } catch {
-    /* storage blocked: the return trip will say so */
+    throw new Error('This browser is blocking site storage, which signing in needs. Allow it for this site and try again.');
   }
-  window.location.assign(`/studio-api/google/start?n=${nonce}&r=${remember ? 1 : 0}`);
+  window.location.assign(`/studio-api/google/start?c=${challenge}&r=${remember ? 1 : 0}`);
 }
 
+// Fixed sentences only: nothing from the address bar is shown as-is, except
+// an address the server named for a sign-in this very tab started.
 const REASONS = {
   cancelled: () => 'Sign-in was cancelled on Google’s page.',
   'not-allowed': (email) => `${email || 'That Google account'} isn’t on the list of Studio editors. Ask the site’s developer to add it, or choose another account.`,
@@ -51,28 +64,54 @@ const REASONS = {
   'not-configured': () => 'Google sign-in isn’t set up on this site yet.',
   window: () => 'That sign-in was started in another window or tab. Please start it again here.',
 };
+const sentence = (reason, email) => (Object.hasOwn(REASONS, reason) ? REASONS[reason] : REASONS.google)(email);
+const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}$/;
 
 /**
  * Call once, before the app renders. → null (not a sign-in return),
- * { ok: true }, or { error: 'what to tell her' }.
+ * { error } to show, or { handoff, verifier } for finishGoogleSignIn().
  */
 export function takeGoogleRedirect(location = window.location) {
   if (!location.hash.startsWith('#studio-signin=')) return null;
   const p = new URLSearchParams(location.hash.slice(1));
-  // Out of the address bar and the history entry: the session is a credential.
   window.history.replaceState(null, '', location.pathname + location.search);
-  let expected = null;
+  let verifier = null;
+  let challenge = null;
   try {
-    expected = sessionStorage.getItem(NONCE_KEY);
-    sessionStorage.removeItem(NONCE_KEY);
+    verifier = sessionStorage.getItem(VERIFIER_KEY);
+    challenge = sessionStorage.getItem(CHALLENGE_KEY);
+    sessionStorage.removeItem(VERIFIER_KEY);
+    sessionStorage.removeItem(CHALLENGE_KEY);
   } catch {
     /* unavailable */
   }
+  const ours = !!challenge && p.get('c') === challenge;
   if (p.get('studio-signin') === 'ok') {
-    const session = p.get('session');
-    if (!expected || p.get('n') !== expected || !isGateSession(session)) return { error: REASONS.window() };
-    if (!saveToken(session, { remember: p.get('r') === '1' })) return { error: 'This browser is blocking site storage, so the Studio can’t keep you signed in. Allow it for this site and try again.' };
-    return { ok: true };
+    if (!ours || !verifier || !p.get('handoff')) return { error: REASONS.window() };
+    return { handoff: p.get('handoff'), verifier };
   }
-  return { error: (REASONS[p.get('reason')] || REASONS.google)(p.get('email')) };
+  const email = ours && EMAIL_RE.test(p.get('email') || '') ? p.get('email') : null;
+  return { error: sentence(p.get('reason'), email) };
+}
+
+/** Trade the handoff for the session and keep it. → { ok: true } or { error }. */
+export async function finishGoogleSignIn({ handoff, verifier }) {
+  let res;
+  let data = null;
+  try {
+    res = await fetch('/studio-api/google/session', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ handoff, verifier }),
+    });
+    data = await res.json();
+  } catch {
+    return { error: 'The Studio couldn’t finish signing you in (no answer from the site). Please try again.' };
+  }
+  if (!res.ok || !isGateSession(data?.session)) return { error: sentence(data?.reason) };
+  if (!saveToken(data.session, { remember: data.remember === true })) {
+    return { error: 'This browser is blocking site storage, so the Studio can’t keep you signed in. Allow it for this site and try again.' };
+  }
+  return { ok: true };
 }

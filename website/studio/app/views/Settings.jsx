@@ -287,7 +287,7 @@ function Account() {
           <Avatar user={user} size={44} />
           <div style={{ minWidth: 0 }}>
             <div className="st-set-account-name st-truncate">{user?.name || user?.login || 'Unknown'}</div>
-            <div className="st-small st-muted st-truncate">{!github ? 'Editing on this computer' : viaGoogle ? user?.login : `@${user?.login}`}</div>
+            <div className="st-small st-muted st-truncate">{!github ? 'Editing on this computer' : viaGoogle ? user?.email : `@${user?.login}`}</div>
           </div>
         </div>
         {github && (
@@ -314,7 +314,7 @@ function Account() {
           <dd>
             {viaGoogle ? (
               <>
-                <Mail size={14} aria-hidden="true" /> Google as <strong>{user?.login}</strong>{' '}
+                <Mail size={14} aria-hidden="true" /> Google as <strong>{user?.email}</strong>{' '}
                 <span className="st-muted">— the site’s server does the GitHub work for you</span>
               </>
             ) : github ? (
