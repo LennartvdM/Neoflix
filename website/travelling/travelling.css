@@ -285,6 +285,60 @@
 .trv-st.here .trv-st__city { display: block; position: absolute; left: 34px; top: -6px; font: 600 168px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; pointer-events: none; }
 .trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 28px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
 
+/* THE PILE: the cards you carry, under the station you are on (under =
+   what it rests on). The camera holds the whole pile still in the window
+   during a hop (Travelling.jsx, useCamera); here is only how a card lies
+   in it. Level 0 is the card in your hand: the station as you left it.
+   Landing puts every card one level deeper: 1 shows its top as a tab,
+   2 and 3 an edge each, narrower every time; deeper is out of sight. */
+.trv-pile { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; z-index: 3; }
+/* The station you come down on lands on top of the card in your hand,
+   and covers it. */
+.trv-st.landing,
+.trv-world.is-hopping .trv-st.landing { z-index: 4; opacity: 1; }
+.trv-pile__card { position: absolute; left: 0; top: 0; z-index: calc(8 - var(--n, 0)); transition: transform 0.6s var(--ease), opacity 0.4s; }
+.trv-pile__card.level-0 { z-index: 9; }
+.trv-pile__card.level-1 { transform: translateY(calc(-1 * var(--tab))); }
+.trv-pile__card.level-2 { transform: translateY(calc(-1 * (var(--tab) + var(--edge)))); }
+.trv-pile__card.level-3,
+.trv-pile__card.level-4 { transform: translateY(calc(-1 * (var(--tab) + 2 * var(--edge)))); }
+.trv-pile__card.level-4 { opacity: 0; pointer-events: none; }
+.trv-pile__face { position: absolute; left: 0; top: 0; z-index: 1; transition: opacity 0.4s 0.1s; }
+.trv-pile__card.level-1 .trv-pile__face { opacity: 0; pointer-events: none; }
+/* The card in your hand is not part of the map: a hop does not thin it. */
+.trv-st.carried,
+.trv-world.is-hopping .trv-st.carried { cursor: default; opacity: 1; }
+.trv-pile__tab {
+  position: absolute;
+  left: calc(var(--n, 0) * var(--inset));
+  top: 0;
+  width: calc(var(--w) - 2 * var(--n, 0) * var(--inset));
+  /* The tab, and enough card below it to reach under the station's rounded corners. */
+  height: calc(var(--tab) + 64px);
+  border: 0;
+  margin: 0;
+  padding: 21px 34px 0;
+  border-radius: 30px 30px 0 0;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: width 0.5s var(--ease), left 0.5s var(--ease), background-color 0.4s, box-shadow 0.25s, transform 0.25s;
+}
+.trv-pile__tab > * { transition: opacity 0.3s; }
+.trv-pile__hd { font: 500 25px/1.16 var(--display); color: var(--brand); margin-top: 7px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.trv-pile__card.level-2 .trv-pile__tab { background: #f3f6fb; }
+.trv-pile__card.level-3 .trv-pile__tab,
+.trv-pile__card.level-4 .trv-pile__tab { background: #e8eef7; }
+.trv-pile__card:not(.level-0):not(.level-1) .trv-pile__tab { cursor: default; pointer-events: none; }
+.trv-pile__card:not(.level-0):not(.level-1) .trv-pile__tab > * { opacity: 0; }
+/* The last card can be taken out again: it comes up a little under the pointer. */
+.trv-pile__card.level-1 .trv-pile__tab:hover { transform: translateY(-8px); box-shadow: var(--shadow-hi); }
+.trv-stage.is-aimed .trv-pile__card.level-1 .trv-pile__tab:hover { box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
+.trv-pile__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 /* A sentence of the story: a station that says one thing. Its turn is
    the accent, on its own line. */
 .trv-st.story .trv-st__hd { font-size: 33px; line-height: 1.12; }
@@ -424,6 +478,9 @@
   .trv-tracks mask path { animation: none !important; }
   .trv-st,
   .trv-sat { transition: opacity 0.2s; }
+  .trv-pile__card,
+  .trv-pile__face,
+  .trv-pile__tab { transition: none; }
   .trv-wayin,
   .trv-wayin *,
   .trv-console,

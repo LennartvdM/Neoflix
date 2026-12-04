@@ -8,7 +8,7 @@ framework — so any of them can be run on its own while debugging.
 | `build-docs.mjs` | Turns the mirrored GitBook markdown in `docs-content/` into the Toolbox's compiled pages, and copies across **only the images and attachments a page actually links to** |
 | `build-publications-zip.mjs` | Bundles the paper PDFs into the single archive the Publications page offers |
 | `build-route-html.mjs` | Gives every route its own HTML file with the right title, description and link-preview tags, then writes the sitemap, `robots.txt`, `404.html` and the redirects for old URLs. Driven by `shared/routeMeta.js`. |
-| `travelling-check.mjs` | Walks all 32 places of the travelling map at every depth, and the way in (the story's four stations): nothing may overlap, and what comes up round a station must fit the window where the camera rests. The map is laid out by rules, so nobody sees every place by hand. |
+| `travelling-check.mjs` | Walks all 32 places of the travelling map at every depth, and the way in (the story's four stations): nothing may overlap, and what comes up round a station, with a full pile of carried cards above it, must fit the window where the camera rests. The map is laid out by rules, so nobody sees every place by hand. |
 | `smoke-check.mjs` | Seven assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |
 
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML

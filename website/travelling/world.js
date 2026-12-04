@@ -266,14 +266,34 @@ function rest(c, toward, lean, boxes) {
 }
 
 /**
+ * THE PILE (the owner, 2026-12: "The hopping means you lose your old
+ * card. For a brief moment you're untethered and then you're onto a new
+ * card without the context of the last one. So we're going to stack the
+ * cards. The card travels with the user and slides under the new one.")
+ *
+ * The card you leave comes along in your hand, and where you land it
+ * goes under the new one (under = what it rests on), its top showing
+ * above it: the last card as a tab you can read (`tab` high), the two
+ * before it as bare edges (`edge` each, `inset` narrower every time).
+ * Deeper ones are in the pile but out of sight.
+ */
+export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3 };
+/** How far a pile of `n` cards shows above the station it lies under. */
+export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
+/** The room it takes there, given the station's box. */
+export const pileBox = (box, n) => ({ x: box.x, y: box.y - pileRise(n), w: box.w, h: pileRise(n) });
+const under = (box, n) => (n > 0 ? [pileBox(box, n)] : []);
+
+/**
  * Where the camera rests to look at the station (q, u): on the station,
  * leaning toward its hub, so the question it answers (and the spoke to
  * it) is in view; but never so far that the station, or anything that
  * has come up round it while you stayed, leaves the window. Staying can
  * therefore move the camera a little: it makes room.
  */
-export function cameraAt(q, u, depth = 1) {
-  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [stationAt(q, u), ...around(q, u, depth).map((a) => a.box)]);
+export function cameraAt(q, u, depth = 1, pile = 0) {
+  const box = stationAt(q, u);
+  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [box, ...under(box, pile), ...around(q, u, depth).map((a) => a.box)]);
 }
 
 /**
@@ -281,9 +301,10 @@ export function cameraAt(q, u, depth = 1) {
  * (after the last, toward the hub the way in leads to), so where the
  * track goes is in view.
  */
-export function storyCamera(k) {
+export function storyCamera(k, pile = 0) {
   const next = k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q);
-  return rest(storyAt(k), next, CAMERA.towardNext, [storyBox(k), ...storyAround(k).map((a) => a.box)]);
+  const box = storyBox(k);
+  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...storyAround(k).map((a) => a.box)]);
 }
 
 /** How far a hop from camera a to camera b pulls out, at its top. */
@@ -293,6 +314,17 @@ export function hopTop(a, b) {
   const fit = Math.min(STAGE.w / w, (VIEW.bottom - VIEW.top) / h);
   return Math.min(fit, Math.min(a.s, b.s) * CAMERA.out);
 }
+
+/**
+ * Where a point of the map is in the window, seen through the camera
+ * (`k` is the scale it is seen at), and the other way round: where in
+ * the map, and how large, something has to be to be seen at `at` in the
+ * window whatever the camera does (`laid` is that as a transform). That
+ * is how a card is held in the hand while the map moves under it.
+ */
+export const inWindow = (cam, p) => ({ x: (p.x - cam.x) * cam.s + VIEW_MID.x, y: (p.y - cam.y) * cam.s + VIEW_MID.y, k: cam.s });
+export const heldAt = (cam, at) => ({ x: cam.x + (at.x - VIEW_MID.x) / cam.s, y: cam.y + (at.y - VIEW_MID.y) / cam.s, k: at.k / cam.s });
+export const laid = (h) => `translate(${h.x}px, ${h.y}px) scale(${h.k})`;
 
 /** The transform that puts the camera's point in the middle of the window. */
 export const lens = (cam) => `translate(${VIEW_MID.x - cam.x * cam.s}px, ${VIEW_MID.y - cam.y * cam.s}px) scale(${cam.s})`;
@@ -419,9 +451,10 @@ export function ledWay(led) {
  * dot: the map's sign for "nobody has said". The film moment (`proof`)
  * is tucked under the lower right corner, like every film moment.
  */
-// The places a person can stand, round the station; each takes the ones
-// furthest from the track in and the track on, so nobody stands on the way.
-const BESIDE = { w: 250, h: 110, at: [[-490, -290], [470, -300], [510, 175], [-500, 190], [0, -330], [0, 330]] };
+// The places a person can stand, round the station (none above it: that
+// is where the pile shows); each takes the ones furthest from the track
+// in and the track on, so nobody stands on the way.
+const BESIDE = { w: 250, h: 110, at: [[-490, -290], [470, -300], [510, 175], [-500, 190], [0, 330]] };
 const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 function standing(k, n) {
   const c = storyAt(k);

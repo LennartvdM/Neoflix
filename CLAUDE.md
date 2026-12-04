@@ -94,7 +94,9 @@ working in; they're short, and GitHub renders them when browsing too.
   work) is the first four stations of the path, on a track that leads to
   the first question; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
-  one station), staying goes deeper. The map is laid out by rules;
+  one station), staying goes deeper. The card you leave comes along: it
+  stays in view through the hop and slides under the new one, so the
+  cards pile up and the last one's top stays readable. The map is laid out by rules;
   `scripts/travelling-check.mjs` (in `build.sh`) fails the build when
   things on it overlap or fall outside the window. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers

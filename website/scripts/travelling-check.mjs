@@ -2,11 +2,12 @@
 // comes up round a station), not by hand, so nobody looks at all 32
 // places at every depth. This does: it fails the build when two things
 // on the map sit on top of each other, or when something that comes up
-// while you stay would fall outside the window.
+// while you stay (or the pile of cards you carry) would fall outside the
+// window.
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, VIEW, MAP, CAMERA, DEPTHS, stationAt, hubBox, around, cameraAt, satellites, storyBox, storyAround, storyCamera } from '../travelling/world.js';
+import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, stationAt, hubBox, around, cameraAt, satellites, pileBox, storyBox, storyAround, storyCamera } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -97,9 +98,41 @@ STORY.forEach((beat, k) => {
   }
 });
 
+// 4. The pile: the cards you carry lie under the station you are on and
+//    show above it. At its fullest that must be clear of every other
+//    station, every hub and whatever comes up round the station, and
+//    still inside the window, with everything else that is.
+places.forEach(([q, u]) => {
+  const pile = pileBox(stationAt(q, u), PILE.shown);
+  if (!inMap(pile)) problems.push(`${name(q, u)}: the pile is off the map`);
+  places.forEach(([i, j]) => {
+    if ((i !== q || j !== u) && overlap(pile, stationAt(i, j), 20)) problems.push(`${name(q, u)}: the pile runs into ${name(i, j)}`);
+  });
+  QUESTIONS.forEach((question, i) => {
+    if (overlap(pile, hubBox(i), 20)) problems.push(`${name(q, u)}: the pile runs into the hub of "${question.short}"`);
+  });
+  DEPTHS.forEach((_, d) => {
+    const cam = cameraAt(q, u, d + 1, PILE.shown);
+    if (cam.s < CAMERA.here * 0.85) problems.push(`${name(q, u)}, depth ${d + 1}: with a pile the camera has to pull out to ${cam.s.toFixed(2)}`);
+    [{ kind: 'pile', box: pile }, { kind: 'station', box: stationAt(q, u) }, ...around(q, u, d + 1)].forEach(({ kind, box }) => {
+      if (!within(cam, box)) problems.push(`${name(q, u)}, depth ${d + 1}: with a pile the ${kind} is outside the window`);
+      if (kind !== 'pile' && kind !== 'station' && overlap(pile, box, 10)) problems.push(`${name(q, u)}, depth ${d + 1}: the pile runs into the ${kind}`);
+    });
+  });
+});
+STORY.forEach((beat, k) => {
+  const pile = pileBox(storyBox(k), PILE.shown);
+  const cam = storyCamera(k, PILE.shown);
+  if (cam.s < CAMERA.here * 0.85) problems.push(`the sentence "${beat.tag}": with a pile the camera has to pull out to fit it`);
+  [{ kind: 'pile', box: pile }, { kind: 'sentence', box: storyBox(k) }, ...storyAround(k)].forEach(({ kind, box }) => {
+    if (!within(cam, box)) problems.push(`the sentence "${beat.tag}": with a pile the ${kind} is outside the window`);
+    if (kind !== 'pile' && kind !== 'sentence' && overlap(pile, box, 20)) problems.push(`the sentence "${beat.tag}": the pile runs into the ${kind}`);
+  });
+});
+
 if (problems.length) {
   console.error(`travelling-check: ${problems.length} problem${problems.length === 1 ? '' : 's'} on the map`);
   problems.forEach((p) => console.error(`  ✗ ${p}`));
   process.exit(1);
 }
-console.log(`travelling-check: ${STORY.length} sentences on the way in, ${places.length} places × ${DEPTHS.length} depths; nothing overlaps, everything that comes up is inside the window`);
+console.log(`travelling-check: ${STORY.length} sentences on the way in, ${places.length} places × ${DEPTHS.length} depths; nothing overlaps, everything that comes up is inside the window, with a full pile too`);

@@ -45,6 +45,8 @@ this change.
    (along its thread). `stepsBetween` counts them that way.
 6. **One dark object: where you are.** It turns dark when the camera
    comes down on it and light again when it takes off.
+7. **The card you leave comes along** (the owner, 2026-12). It stays in
+   view through the hop and goes under the new one: see "The pile".
 
 ## The pieces
 
@@ -52,7 +54,7 @@ this change.
 |---|---|
 | `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
-| `Travelling.jsx` | Draws it and listens: the way in, the camera, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 
 It has its own chrome, so `App.jsx` renders it outside the navbar and
@@ -136,6 +138,41 @@ themselves out from where you stand, each edge drawn along its length (a
 mask in `Tracks`, there only while they are being laid: it is as large
 as the map). The map is seen through a window between panel and route
 (`VIEW` in `world.js`).
+
+## The pile: the card you leave comes along
+
+The owner, 2026-12: "The hopping means you lose your old card. Which
+feels disorientating, because what if you hadn't read it properly? For a
+brief moment you're untethered and then you're onto a new card without
+the context of the last one. So to avoid that vertigo, we're going to
+stack the cards. The card travels with the user and slides under the new
+one."
+
+- **In the hand.** When you move on, the card you were on does not go
+  with the map. It stays where it is in the window, dark and whole, at
+  reading size, while the map pulls out and crosses under it (the
+  station itself stays on the map, light again: a place is a place, the
+  card is what you take from it). `useCamera` holds it: the pile is an
+  element in the map whose transform is worked out every frame so that
+  it is seen where it should be (`inWindow`, `heldAt` in `world.js`),
+  eased from where it was to where the next station will be.
+- **Under the new one.** The station you come down on lands on top of
+  it. Then the card slides up from under it and shows its top as a
+  **tab**: where it was and what it said. Under = what it rests on; what
+  you read rests on what you read before.
+- **A pile.** Every card below goes one deeper: the two before the last
+  show an edge each, narrower every time; older ones are in the pile but
+  out of sight (`PILE` in `world.js`). The pile travels as a whole.
+- **Back.** The tab is a button (and a place the wheel can aim at): it
+  takes you back to that card. One rule for every move, back included:
+  the card you leave goes on top, and a card is in one place only, so
+  the one you go to leaves the pile. A place you passed over without
+  landing leaves no card.
+
+The camera makes room for the pile like for anything else that comes up
+(`cameraAt(q, u, depth, pile)`), nobody on the way in stands above a
+station, and the build checks that a full pile is clear of everything
+and inside the window at every place and depth.
 
 ## Stations, the camera, the tracks
 
@@ -245,6 +282,15 @@ follows the reader with `replaceState`, so Back leaves the interface.
   to the window as one piece (console, route). The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
+- **`.trv-st.here` can be two elements.** The card in the hand is drawn
+  by the same components as a station (`carried`), so it carries the
+  same classes, plus `carried`. Anything that looks for the station you
+  are on has to say `:not(.carried)`.
+- **A hop starts on the render the reader moves**, not a frame later:
+  `lit` is "the camera has come down on *this* place" (`landed` in
+  `Travelling`), so the card is in the hand from its first frame. A
+  plain boolean set from the camera's effect let the card be drawn once
+  as a tab first, and it slid.
 - **Don't put the camera's transform in React state.** It changes every
   frame of a hop; `useCamera` writes it straight to the element. The
   inline `transform` React renders is only where the camera is now. Below 900 px
@@ -280,6 +326,10 @@ follows the reader with `replaceState`, so Back leaves the interface.
   themselves out (.9 s), the hop (`CAMERA` in `world.js`), how far the
   way in's stations stand apart (`STRIDE`). The tracks on the light stage
   are faint once the cards are in; maybe they want more contrast.
+- **The pile has not been felt either.** The card in the hand covers
+  the middle of the pulled-out map during a hop; whether that costs the
+  hop its overview, how much of the last card the tab should show, and
+  whether the pile should ever be emptied are open.
 - **Never felt on a real trackpad or mouse.** The wheel threshold and
   gap (`WHEEL`) and the dwell timings (`DEPTHS`) are guesses.
 - The stations above and below show only as a white edge at rest; the
