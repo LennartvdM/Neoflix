@@ -6,7 +6,7 @@ description: Neoflix approach
 
 Adding video review to healthcare workflows can create long-term efficiencies despite initial time investments. Although it may seem counterintuitive to add tasks to already busy schedules, properly implemented video review programs can possibly streamline processes and create valuable opportunities for improvement.
 
-### [Fundamentals](broken-reference/)
+### [Fundamentals](../../fundamentals/README.md)
 
 Successful implementation starts with assembling a dedicated team and designing a process that is safe, straightforward, and initially limited in scope. Begin by identifying key stakeholders across different disciplines who can champion the initiative and provide diverse perspectives.
 
@@ -14,7 +14,7 @@ Careful planning is essential to address privacy concerns and time constraints. 
 
 Consider the existing workflow and look for natural points where video recording can be integrated with minimal disruption. Engage staff early in the planning process to address concerns and gather input on practical implementation strategies.
 
-### [<mark style="color:blue;">**Record**</mark>](../../level-2-in-action/record.md)
+### [<mark style="color:blue;">**Record**</mark>](../../in-action/record/README.md)
 
 Modern technology has significantly simplified the recording process in medical settings. Options include smartphones, specialized glasses, or fixed cameras, each with its own advantages depending on the specific procedure and environment.
 
@@ -22,7 +22,7 @@ With proper setup and staff engagement, recording can become a routine part of p
 
 Establish clear guidelines for when and how to record, including any pre-procedure checklists or post-procedure tagging systems to organize the collected video data effectively.
 
-### [<mark style="color:blue;">**Reflect**</mark>](../../level-2-in-action/reflect.md)
+### [<mark style="color:blue;">**Reflect**</mark>](../../in-action/reflect/README.md)
 
 Video review facilitates knowledge sharing among colleagues in a way that verbal descriptions or written notes cannot match. By examining recorded procedures together, teams can identify best practices and areas for improvement with a level of detail and objectivity that was previously difficult to achieve.
 
@@ -30,7 +30,7 @@ Set up regular review sessions where team members can discuss recorded procedure
 
 Consider developing a structured format for these review sessions to ensure they remain focused and productive. This might include specific criteria for evaluation or a system for categorizing observations and recommendations.
 
-### [<mark style="color:blue;">**Refine**</mark>](../../level-2-in-action/refine.md)
+### [<mark style="color:blue;">**Refine**</mark>](../../in-action/refine/README.md)
 
 Team-wide video analysis allows for the combination of diverse perspectives and expertise. Providers can pinpoint specific areas for improvement in their practices, from technical skills to communication and teamwork dynamics.
 
@@ -44,4 +44,4 @@ The Neoflix 'Record, Reflect, Refine' framework provides a structured approach t
 
 Remember that implementing such a program is an iterative process. Regularly solicit feedback from participants and be prepared to adjust your approach as you learn what works best for your organization. With patience and persistence, video review can become a valuable tool for continuous improvement in healthcare delivery.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td>LEVEL 1: Fundamentals</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr><tr><td></td><td>LEVEL 2: In action</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr><tr><td></td><td>LEVEL 3: Growth</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td>Level 1: Fundamentals</td><td></td><td><a href="../../fundamentals/README.md">README.md</a></td></tr><tr><td></td><td>Level 2: In Action</td><td></td><td><a href="../../in-action/README.md">README.md</a></td></tr><tr><td></td><td>Level 3: Growth</td><td></td><td><a href="../../growth/README.md">README.md</a></td></tr></tbody></table>

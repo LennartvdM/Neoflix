@@ -31,12 +31,14 @@ export const STUDIO = {
     scope: 'public_repo',
   },
 
-  // docs-content/ is overwritten from GitBook by a GitHub Action in another
-  // repository (CLAUDE.md rule 1). While that chain is live, Studio edits
-  // to the toolbox can be undone by the next sync. Flip this to false the
-  // day the Action is retired (see STUDIO.md, "Retiring the GitBook mirror").
+  // docs-content/ used to be overwritten from GitBook by a GitHub Action
+  // in another repository. That Action was switched off on 2026-12-05
+  // (CLAUDE.md rule 1; STUDIO.md, "GitBook is retired"), so this is false
+  // and the Studio shows no warning. It goes back to true only if the
+  // Action is ever switched on again — which would also undo the
+  // toolbox's structure and addresses, so don't.
   mirror: {
-    active: true,
+    active: false,
     source: 'LennartvdM/NFLX-nieuwe-structuur',
   },
 };

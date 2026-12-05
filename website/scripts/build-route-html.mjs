@@ -48,6 +48,7 @@ import {
   doiUrl,
 } from '../pages/publications/records.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
+import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -357,25 +358,53 @@ function notFoundHtml(template) {
   return html.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
 }
 
-/* ── Legacy redirects ───────────────────────────────────────────────
-   Two generations of old toolbox URLs survive in the wild (LinkedIn
-   posts, printed QR codes): /toolbox/PascalDashCase from the iframe
-   era and /Toolbox-PascalDashCase from the Framer era. legacySlugMap
-   already knows the mapping for client-side resolution; emitting the
-   same table as Netlify 301s means old links land on the canonical
-   URL with a real redirect instead of a 404 shell. Netlify matches
-   redirect paths case-insensitively, so the map's lowercase aliases
-   are skipped. */
-function legacyRedirects() {
-  const seen = new Set();
+/* ── Redirects ──────────────────────────────────────────────────────
+   Three generations of toolbox addresses are out in the world
+   (LinkedIn posts, printed QR codes, bookmarks, search results):
+
+     /Toolbox-PascalDashCase          the Framer era
+     /toolbox/PascalDashCase          the iframe era
+     /toolbox/level-2-in-action/6.-…  GitBook's numbered paths, until
+                                      the files were moved (movedPages.js)
+
+   resolveSlug() already knows all three for links followed inside the
+   app; emitting the same tables as Netlify 301s means an old link
+   lands on the canonical URL with a real redirect instead of a 404
+   shell. Every rule goes straight to today's address — nothing hops
+   twice.
+
+   Netlify matches redirect paths case-insensitively, so the legacy
+   map's lowercase aliases are skipped — and it never lets a redirect
+   shadow a file that exists, so a rule whose source is a live page
+   would silently do nothing. Both mistakes, and a rule pointing at a
+   page that isn't there, stop the build rather than ship. */
+function redirects(pages) {
+  const live = new Set(Object.keys(pages).map((slug) => slug.toLowerCase()));
+  const seen = new Map();
   const lines = [];
+  const problems = [];
+
+  const rule = (from, target) => {
+    if (target !== '' && !pages[target]) problems.push(`${from} → /toolbox/${target}: no such page`);
+    const key = from.toLowerCase();
+    if (seen.has(key)) {
+      if (seen.get(key) !== target) problems.push(`${from}: two different destinations`);
+      return;
+    }
+    seen.set(key, target);
+    const slug = key.startsWith('/toolbox/') ? key.slice('/toolbox/'.length) : null;
+    if (slug !== null && live.has(slug)) problems.push(`${from}: a page lives at this address`);
+    lines.push(`${from} ${target ? `/toolbox/${target}` : '/toolbox'} 301`);
+  };
+
+  for (const [from, to] of Object.entries(MOVED_PAGES)) rule(`/toolbox/${from}`, to);
   for (const [key, target] of Object.entries(legacySlugMap)) {
-    const lower = key.toLowerCase();
-    if (seen.has(lower)) continue;
-    seen.add(lower);
-    const to = target ? `/toolbox/${target}` : '/toolbox';
-    lines.push(`/toolbox/${key} ${to} 301`);
-    lines.push(`/Toolbox-${key} ${to} 301`);
+    rule(`/toolbox/${key}`, target);
+    rule(`/Toolbox-${key}`, target);
+  }
+
+  if (problems.length) {
+    throw new Error(`[build-route-html] redirects that cannot work:\n  ${problems.join('\n  ')}`);
   }
   return lines.join('\n') + '\n';
 }
@@ -431,7 +460,7 @@ async function main() {
   }
 
   await fs.writeFile(path.join(outDir, '404.html'), notFoundHtml(template));
-  await fs.writeFile(path.join(outDir, '_redirects'), legacyRedirects());
+  await fs.writeFile(path.join(outDir, '_redirects'), redirects(pages));
 
   await fs.writeFile(path.join(outDir, 'llms.txt'), llmsTxt());
 

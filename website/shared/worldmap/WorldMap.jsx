@@ -29,13 +29,13 @@ import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 
 export const CITY_SLUGS = {
   Leiden:
-    'level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands',
+    'fundamentals/learning-from-success-stories/nicu-in-leiden-the-netherlands',
   Philadelphia:
-    'level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa',
+    'fundamentals/learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa',
   Vienna:
-    'level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria',
+    'fundamentals/learning-from-success-stories/nicu-in-vienna-austria',
   Melbourne:
-    'level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia',
+    'fundamentals/learning-from-success-stories/nicu-in-melbourne-australia',
 };
 
 // Framer variant IDs for the world-view focused on each city. These are

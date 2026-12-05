@@ -10,6 +10,14 @@ import { Menu } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
 
+// One object for the life of the page, NOT a literal in the JSX below. The
+// library's effect lists this prop among its dependencies: a new object on
+// every render made it unregister and re-register its plugin on every
+// render, and re-registering a plugin rebuilds every plugin view in the
+// editor — which closed the "/" menu the moment the first keystroke
+// re-rendered the page (the menu flashed and was gone).
+const HANDLE_POSITION = { placement: 'left-start', strategy: 'absolute' };
+
 export default function BlockHandle({ editor, liveUrl }) {
   const current = useRef({ node: null, pos: -1 });
   const [, force] = useState(0);
@@ -100,7 +108,7 @@ export default function BlockHandle({ editor, liveUrl }) {
         current.current = { node: n, pos: p };
         force((x) => x + 1);
       }}
-      computePositionConfig={{ placement: 'left-start', strategy: 'absolute' }}
+      computePositionConfig={HANDLE_POSITION}
     >
       <div className="st-drag-handle">
         <button type="button" onClick={insertBelow} aria-label="Insert a block below" title="Insert below">

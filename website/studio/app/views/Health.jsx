@@ -19,7 +19,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, Copy as CopyIcon, FileText,
   FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus,
-  Image as ImageIcon, Film, File as FileIcon,
+  Image as ImageIcon, Film, File as FileIcon, Hash,
 } from 'lucide-react';
 import { useFiles, readMany, refresh } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -112,6 +112,13 @@ export const CHECKS = [
     title: 'Duplicate page titles',
     blurb: 'Pages with the same title are hard to tell apart in search results and browser tabs.',
     clear: 'Every page title is unique.',
+  },
+  {
+    id: 'typed-numbers',
+    severity: 'warning',
+    title: 'Numbers typed into titles',
+    blurb: 'Levels, chapters and pages are numbered for you, from the order they stand in. A number typed into a title shows up twice, and goes stale the moment a page moves.',
+    clear: 'No title carries a typed number.',
   },
   {
     id: 'thin',
@@ -495,6 +502,17 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
       items.formatting.push({ ...page, key: `${r.rel}#f${i}`, kind: `${s.label} · ${WHERE_LABEL[s.where] || 'Text'}`, quote: s.quote, detail: s.why, bold: /mid-word/.test(s.label) });
     });
 
+    const typed = /^\s*(?:level\s+\d+\s*[:.–-]|\d+(?:\.\d+)*\.?(?=\s+\S))/i.exec(r.title || '');
+    if (typed) {
+      items['typed-numbers'].push({
+        ...page,
+        key: r.rel,
+        kind: 'Title',
+        quote: { text: r.title, start: 0, end: typed[0].length, plain: true },
+        detail: 'Remove the number from the title: the toolbox adds the right one.',
+      });
+    }
+
     if (!r.words && !r.media) items.thin.push({ ...page, key: r.rel, kind: 'Empty', detail: 'This page has no content yet.' });
     else if (r.words < SHORT_PAGE_WORDS && !r.media) items.thin.push({ ...page, key: r.rel, kind: 'Very short', detail: `Only ${r.words} word${r.words === 1 ? '' : 's'}.` });
   }
@@ -586,6 +604,7 @@ const GROUP_ICON = {
   formatting: Highlighter,
   'insecure-links': ShieldAlert,
   'duplicate-titles': CopyIcon,
+  'typed-numbers': Hash,
   thin: ScanText,
   'external-images': Globe,
   'unused-files': Archive,

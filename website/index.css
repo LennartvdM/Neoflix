@@ -12,14 +12,21 @@
   --cool-subtle: #edf2f8; /* subtle fills: code, chips, tabs, hovers */
   --cool-sunken: #e2e9f3; /* wells, table headers, deeper fills     */
 
-  /* The one warm paper — kept warm on purpose (warm paper, cool ink),
-     shared by the blog drawer and the toolbox reading surface. */
-  --cream: #f8f5f2;
+  /* The paper: the toolbox's reading surface, and the Studio's previews
+     of it. A pale, cool grey — this is read in hospitals, and there the
+     clean colour is the cool one.
+
+     It was warm twice and wrong twice. #f8f5f2, a cream with almost no
+     colour in it, read beside the white navbar as a white gone grey:
+     unwashed. #fef9f2, a brighter and properly warm white, read as beige.
+     Don't try a third warm one. It is a grey rather than --cool-page
+     because that one, at this size, is plainly pale blue. Judge any
+     change against the white navbar and a white card, not on its own. */
+  --paper: #f4f6f8;
 
   /* Outline hierarchy — fill ⇒ a full 1px outline, weighted by containment
      tier so the nesting reads: T1 outer panels ▸ T2 cards ▸ T3 controls.
-     Cool (navy) on cool surfaces; the *-d variants are for dark / over-video;
-     the warm blog uses its own --sb-muted family at matching weights. */
+     Cool (navy) everywhere; the *-d variants are for dark / over-video. */
   --edge-1:  rgba(28, 54, 100, 0.20);  /* T1 panels / top-level containers */
   --edge-2:  rgba(28, 54, 100, 0.12);  /* T2 cards / blocks                */
   --edge-3:  rgba(28, 54, 100, 0.09);  /* T3 controls / chips / pills      */

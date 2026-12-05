@@ -9,7 +9,7 @@ phone version, its words and its styles, side by side.
 | `pages/home/` | The homepage |
 | `pages/neoflix/` | `/neoflix` — also serves `/contact` |
 | `pages/publications/` | `/publications` and the individual paper pages |
-| `pages/toolbox/` | `/toolbox` — the reader for the GitBook pages |
+| `pages/toolbox/` | `/toolbox` — the reader for the pages in `docs-content/` |
 | `pages/not-found/` | The 404 page |
 | `shared/` | Used by every page: navbar, footer, the video backdrop, the motion system, per-page titles |
 | `lib/` | Hooks and small helpers. Nothing here is page-specific. |

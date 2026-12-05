@@ -15,6 +15,7 @@ it goes in that page's folder instead.
 | `backdrop/` | The video playing behind every route |
 | `worldmap/` | The world map, used by the homepage and inside Toolbox pages |
 | `fonts.css` | The self-hosted webfonts |
+| `cardTones.js` | The colours and marks a Toolbox card may carry. Read by the toolbox compiler (plain Node), the reader and the Studio — so Node-safe, like `routeMeta.js` |
 
 `routeMeta.js` is also read by a build script running in plain Node, so it must
 not use any Vite-only syntax.

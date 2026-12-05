@@ -7,7 +7,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
-  Eye, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
+  Eye, AppWindow, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
 } from 'lucide-react';
 import {
   useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview,
@@ -15,6 +15,7 @@ import {
 import { useSettings, setSetting } from '../state/settings.js';
 import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
 import { useRoute, href, go } from '../lib/router.js';
+import { openTabPreview } from '../lib/tabPreview.js';
 import { useSummary } from '../state/tree.js';
 import { STUDIO } from '../config.js';
 import { Button, IconButton, Menu, Dialog, Badge, Spinner, timeAgo, useTick, useHotkey, modKey, useAsk, toast, HoverCard } from './ui.jsx';
@@ -22,7 +23,7 @@ import { usePagesIndex } from '../state/pages.js';
 import { describePath } from '../lib/describePath.js';
 import { Term } from './glossary.jsx';
 
-export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0 }) {
+export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null }) {
   const sidebar = useUi((s) => s.sidebar);
   const rightPanel = useUi((s) => s.rightPanel);
   const preview = useSettings((s) => s.preview);
@@ -42,7 +43,8 @@ export default function TopBar({ title, crumbs = [], pageTools = false, threadCo
       <BranchPill />
       {pageTools && (
         <>
-          <IconButton icon={Eye} label="Preview as on the site" active={preview === 'split'} onClick={() => setSetting('preview', preview === 'split' ? 'off' : 'split')} shortcut={`${modKey} ⇧ P`} />
+          <IconButton icon={Eye} label="Preview beside the editor" active={preview === 'split'} onClick={() => setSetting('preview', preview === 'split' ? 'off' : 'split')} shortcut={`${modKey} ⇧ P`} />
+          <IconButton icon={AppWindow} label="Preview on the site, in a browser tab" onClick={() => openTabPreview(rel || '')} />
           <span style={{ position: 'relative' }}>
             <IconButton icon={MessageSquare} label="Comments" active={rightPanel === 'comments'} onClick={() => setRightPanel('comments')} />
             {threadCount > 0 && (
@@ -494,7 +496,7 @@ export function MirrorBanner() {
           <>Until that sync is switched off, GitBook’s copy wins: a toolbox page edited here can be overwritten the next time it runs. The site pages (Home, Neoflix, Publications) are not affected.</>
         ) : (
           <>
-            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “Retiring the GitBook mirror” in STUDIO.md.
+            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “GitBook is retired” in STUDIO.md.
           </>
         )}
       </div>

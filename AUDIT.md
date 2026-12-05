@@ -41,6 +41,13 @@ component header).
 prefers editing in GitBook. `docs-content/` remains a mirror; CLAUDE.md's
 hard rule 1 stands. Revisit only if she later moves her editing to AI.
 
+**Reversed 2026-12-05:** she edits in the Studio now (GitBook's last edit
+was January 2025; the mirror had run only on the day it was set up). The
+mirror workflow in `NFLX-nieuwe-structuur` is disabled, `docs-content/`
+is canonical, and CLAUDE.md rule 1 says so. The toolbox has since been
+restructured in ways GitBook cannot hold, so this is not meant to be
+undone — STUDIO.md, *GitBook is retired*.
+
 **Third pass (2026-08-19/20), from owner review of the deploy previews:**
 
 - *Media, reversed then redone properly.* The Phase-1 re-encodes were

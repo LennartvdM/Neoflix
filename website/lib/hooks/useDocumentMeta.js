@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
-import { pageMeta, resolveSlug, getPage, loadPage, hasPage } from '../../pages/toolbox/docsIndex';
+import { pageMeta, resolveSlug, getPage, loadPage, hasPage, watchToolbox, toolboxVersion } from '../../pages/toolbox/docsIndex';
 import { resolveRouteMeta } from '../../shared/routeMeta';
 import { recordForSlug } from '../../pages/publications/records';
 
@@ -19,6 +19,8 @@ import { recordForSlug } from '../../pages/publications/records';
  */
 export default function useDocumentMeta() {
   const { pathname } = useLocation();
+  // Only ever changes in the editor's preview tab (docsIndex.js, showDraft).
+  const toolbox = useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,7 +70,7 @@ export default function useDocumentMeta() {
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, toolbox]);
 }
 
 /**

@@ -12,6 +12,7 @@ import Stepper from './blocks/Stepper';
 import Columns from './blocks/Columns';
 import ContentRef from './blocks/ContentRef';
 import Button from './blocks/Button';
+import { TaskItem } from './blocks/Checklist';
 
 // Recursive AST renderer. Node shape matches build-docs.mjs output.
 export default function DocsNode({ node }) {
@@ -58,13 +59,20 @@ export default function DocsNode({ node }) {
     case 'image':
       return <img src={node.src} alt={node.alt || ''} title={node.title || undefined} loading="lazy" />;
 
-    case 'list':
+    case 'list': {
+      // A task list: its items are checkboxes the reader can tick.
+      // Any other list is a `docs-list`: the class is what gives it its
+      // bullets or numbers back (docs.css) — a bare `ul` rule would also
+      // reach the lists inside the Framer world map (CLAUDE.md rule 10).
+      const kind = (node.children || []).some((c) => c.checked != null) ? 'docs-tasks' : 'docs-list';
       return node.ordered ? (
-        <ol start={node.start || undefined}>{kids()}</ol>
+        <ol start={node.start || undefined} className={kind}>{kids()}</ol>
       ) : (
-        <ul>{kids()}</ul>
+        <ul className={kind}>{kids()}</ul>
       );
+    }
     case 'listItem':
+      if (node.checked != null) return <TaskItem node={node}>{kids()}</TaskItem>;
       return <li>{kids()}</li>;
 
     case 'blockquote':
@@ -83,8 +91,26 @@ export default function DocsNode({ node }) {
       );
     }
 
-    case 'table':
-      return <table>{kids()}</table>;
+    case 'table': {
+      // Markdown's first row is the header — except in the one-column
+      // tables GitBook writes for a boxed list, where it is just the first
+      // row. The wrapper is what scrolls when a table is wider than a phone.
+      const all = node.children || [];
+      const headed = all.some((r) => (r.children || []).length > 1);
+      const [head, rows] = headed ? [all[0], all.slice(1)] : [null, all];
+      return (
+        <div className="docs-table-wrap">
+          <table className="docs-table">
+            {head && (
+              <thead>
+                <tr>{(head.children || []).map((c, i) => <th key={i} scope="col"><DocsNode node={c.children || []} /></th>)}</tr>
+              </thead>
+            )}
+            <tbody>{rows.map((r, i) => <DocsNode key={i} node={r} />)}</tbody>
+          </table>
+        </div>
+      );
+    }
     case 'tableRow':
       return <tr>{kids()}</tr>;
     case 'tableCell':
@@ -104,9 +130,9 @@ export default function DocsNode({ node }) {
     case 'figure':
       return <Figure src={node.src} alt={node.alt} caption={node.caption} />;
     case 'cards':
-      return <Cards cards={node.cards} />;
+      return <Cards cards={node.cards} size={node.size} />;
     case 'worldmap':
-      return <WorldMapEmbed city={node.city} />;
+      return <WorldMapEmbed city={node.city} still={node.still} />;
     case 'details':
       return <Expandable summary={node.summary} open={node.open}>{kids()}</Expandable>;
     case 'stepper':
@@ -123,6 +149,10 @@ export default function DocsNode({ node }) {
       return <Button href={node.href} internal={node.internal} kind={node.kind} label={node.label} />;
 
     case 'html':
+      // A list tag on its own (GitBook wraps a table cell's text in
+      // <ul><li>…</li></ul>, and markdown hands over each tag separately)
+      // would render as an empty list beside its own words.
+      if (/^\s*<\/?(ul|ol|li)\s*>\s*$/i.test(node.value || '')) return null;
       // Inline color markers etc. Safe to passthrough — content is trusted
       // (comes from our own docs repo via build-time transform).
       return <span dangerouslySetInnerHTML={{ __html: node.value }} />;

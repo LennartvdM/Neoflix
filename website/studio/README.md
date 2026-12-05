@@ -23,7 +23,10 @@ Traps:
   addresses values by name, and pairs homepage sentences laptop ⟷ phone by
   `sectionTarget` ⟷ `target`.
 - **Nothing here may reach the public pages' bundle.** `smoke-check.mjs`
-  fails the build if the site's entry chunks contain Studio code.
+  fails the build if the site's entry chunks contain Studio code. The
+  other direction is fine and intended: the Studio imports the site's
+  toolbox components (`pages/toolbox/`) for its previews and thumbnails,
+  so what she sees is drawn by the code a reader gets.
 - The Studio only ever talks to its own origin (`/__studio/*` in dev,
   `/studio-api/*` → GitHub in production, see `netlify.toml`), so the
   site-wide CSP stays `connect-src 'self'`.

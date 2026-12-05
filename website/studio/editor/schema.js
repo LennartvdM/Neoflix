@@ -117,7 +117,8 @@ export const LiquidInline = atom('liquidInline', { source: '' }, { group: 'inlin
 // Cards: GitBook's "cards" table view. One row per card, one cell per
 // visible column; the hidden target/cover columns become card attrs.
 export const Cards = container('cards', { content: 'card+', attrs: { tableAttrs: '', columns: null } });
-export const Card = container('card', { group: '', content: 'cardCell+', attrs: { target: null, targetLabel: null, cover: null, coverLabel: null } });
+// A card may also carry a colour and a mark — beyond GitBook; shared/cardTones.js.
+export const Card = container('card', { group: '', content: 'cardCell+', attrs: { target: null, targetLabel: null, cover: null, coverLabel: null, color: null, mark: null } });
 export const CardCell = container('cardCell', { group: '', content: 'block+' });
 
 // --- marks ------------------------------------------------------------------

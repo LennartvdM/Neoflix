@@ -8,6 +8,7 @@
  *
  * Keep it that way: anything that touches disk belongs in build-docs.mjs.
  */
+import { CARD_COLORS, CARD_MARKS } from "../../shared/cardTones.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -198,43 +199,112 @@ export function preprocessLiquid(src) {
     },
   );
 
-  // <table data-view="cards">... — GitBook cards. We extract each row's
-  // content-ref anchor href + the visible cell text into a typed cards node.
+  // <table data-view="cards">... — GitBook cards, one row per card. The
+  // header says which column is which: GitBook marks the link column
+  // (data-card-target) and the cover column (data-card-cover); the rest is
+  // what the card shows. A row may carry a colour and a mark
+  // (<tr data-color="green" data-mark="check">) — the Studio's own addition,
+  // see shared/cardTones.js.
+  //
+  // Match on the attribute wherever it stands: GitBook writes large cards
+  // as <table data-card-size="large" data-view="cards">, and a pattern that
+  // wanted data-view first let 13 of the toolbox's 23 card blocks through
+  // as raw HTML tables (an empty header band, empty columns, the text
+  // squeezed into a strip).
   out = out.replace(
-    /<table\s+data-view="cards"[^>]*>([\s\S]*?)<\/table>/g,
-    (_, body) => {
+    /<table\b([^>]*\bdata-view="cards"[^>]*)>([\s\S]*?)<\/table>/g,
+    (_, tableAttrs, body) => {
+      const large = /data-card-size="large"/.test(tableAttrs);
+      const kinds = [];
+      const head = body.match(/<thead>([\s\S]*?)<\/thead>/);
+      if (head) {
+        const thRe = /<th([^>]*)>/g;
+        let th;
+        while ((th = thRe.exec(head[1]))) {
+          kinds.push(/data-card-target/.test(th[1]) ? "target" : /data-card-cover/.test(th[1]) ? "cover" : /data-hidden/.test(th[1]) ? "hidden" : "text");
+        }
+      }
+      const marked = kinds.includes("target") || kinds.includes("cover");
+      const hrefIn = (cell) => (cell.match(/<a[^>]*href="([^"]+)"/) || [])[1] || "";
       const cards = [];
-      const rowRe = /<tr>([\s\S]*?)<\/tr>/g;
+      const rowRe = /<tr([^>]*)>([\s\S]*?)<\/tr>/g;
       let rowMatch;
       while ((rowMatch = rowRe.exec(body))) {
-        const row = rowMatch[1];
+        const row = rowMatch[2];
         if (/<th/.test(row)) continue; // skip header row
+        const rowAttrs = parseAttrs(rowMatch[1]);
         const cells = [];
         const cellRe = /<td[^>]*>([\s\S]*?)<\/td>/g;
         let cellMatch;
         while ((cellMatch = cellRe.exec(row))) cells.push(cellMatch[1]);
-        // Last cell holds the content-ref <a href="...">label</a>; other
-        // cells hold the visible title + description markup (sometimes img).
-        const refCell = cells[cells.length - 1] || "";
-        const hrefMatch = refCell.match(/<a[^>]*href="([^"]+)"/);
-        const href = hrefMatch ? hrefMatch[1] : "";
-        // Body cells: extract an optional leading image + plain text blocks
-        const bodyHtml = cells.slice(0, -1).join("\n");
+        let href = "";
+        let cover = "";
+        let shown = [];
+        if (marked) {
+          cells.forEach((cell, i) => {
+            const kind = kinds[i] || "text";
+            if (kind === "target") href = hrefIn(cell);
+            else if (kind === "cover") cover = hrefIn(cell);
+            else if (kind === "text") shown.push(cell);
+          });
+        } else {
+          // An unmarked table (older exports): a last cell that is nothing
+          // but a link is the card's target; otherwise every cell is shown.
+          const last = cells[cells.length - 1] || "";
+          const lone = /^\s*<a\b[^>]*>[^<]*<\/a>\s*$/.test(last);
+          if (lone) href = hrefIn(last);
+          shown = lone || !last.trim() ? cells.slice(0, -1) : cells;
+        }
+        // An optional leading image + the text blocks
+        const bodyHtml = shown.filter((c) => c.trim()).join("\n");
         const imgMatch = bodyHtml.match(/<img\s+([^>]*?)\/?>/);
         const imgAttrs = imgMatch ? parseAttrs(imgMatch[1]) : {};
-        cards.push({
+        const card = {
           href,
-          src: imgAttrs.src || null,
+          src: cover || imgAttrs.src || null,
           alt: imgAttrs.alt || "",
           body: bodyHtml.replace(/<img\s+[^>]*>/, "").trim(),
-        });
+        };
+        if (CARD_COLORS.includes(rowAttrs.color)) card.color = rowAttrs.color;
+        if (CARD_MARKS.includes(rowAttrs.mark)) card.mark = rowAttrs.mark;
+        // A card written before cards could be coloured: every word of it
+        // set in one text colour ("By doing this…" all green, "Without
+        // doing this…" all red). That is a coloured card in all but
+        // syntax, so show it as one. Green and red get their mark too —
+        // the meaning must not rest on the colour alone.
+        if (!card.color) {
+          const tone = wholeCardColor(card.body);
+          if (tone) {
+            card.color = tone;
+            if (!card.mark && tone === "green") card.mark = "check";
+            if (!card.mark && tone === "red") card.mark = "cross";
+          }
+        }
+        cards.push(card);
       }
       const payload = JSON.stringify(cards).replace(/"/g, "&quot;");
-      return `\n<div data-gb="cards" data-cards="${payload}"></div>\n`;
+      return `\n<div data-gb="cards"${large ? ' data-size="large"' : ""} data-cards="${payload}"></div>\n`;
     },
   );
 
   return out;
+}
+
+/**
+ * The one palette colour ALL of a card's text is set in, or null. Text
+ * outside a <mark style="color:…"> (other than whitespace) means the
+ * colour is an accent on part of the card, not the card's colour.
+ */
+export function wholeCardColor(html) {
+  const colors = new Set();
+  const rest = String(html || "").replace(/<mark\b[^>]*style="[^"]*color:\s*([a-z]+)[^"]*"[^>]*>([\s\S]*?)<\/mark>/gi, (_, c) => {
+    colors.add(c.toLowerCase());
+    return "";
+  });
+  if (colors.size !== 1) return null;
+  if (rest.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim()) return null;
+  const [c] = colors;
+  return CARD_COLORS.includes(c) ? c : null;
 }
 
 function liquidAttrsOf(str) {
@@ -581,9 +651,13 @@ export function convertHtml(node, ctx) {
         href: resolveCardHref(c.href || "", ctx),
         src: c.src ? (normalizeAssetUrl(c.src, ctx.assetMap, ctx) || c.src) : null,
         alt: c.alt || "",
-        body: c.body || "",
+        // Links inside a card are written like any other link in the page
+        // (relative, to a .md file): point them at the page they mean.
+        body: (c.body || "").replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g, (m, pre, href, post) => `${pre}${resolveCardHref(href, ctx)}${post}`),
+        ...(c.color ? { color: c.color } : {}),
+        ...(c.mark ? { mark: c.mark } : {}),
       }));
-      return { type: "cards", cards: rewritten };
+      return { type: "cards", cards: rewritten, ...(attrs.size === "large" ? { size: "large" } : {}) };
     }
     // A sentinel closed on its own line (`<div data-gb="embed" …></div>`)
     // is complete: it has no children. Treating it as an opener made a
@@ -684,40 +758,52 @@ export function finalizeGbFrame(frame) {
 // SUMMARY.md → nav tree
 // ---------------------------------------------------------------------------
 
+/**
+ * docs-content/SUMMARY.md → the table of contents the site draws.
+ *
+ * The file is one nested list of pages; nesting is containment. Two words
+ * in front of a link say what a list can't: `Level:` (a numbered level of
+ * the course) and `Phase:` (a stretch of a level, such as Record). See
+ * pages/toolbox/topology.js, which turns this into levels, phases and
+ * numbered chapters.
+ *
+ * Returns sections: [{ title, items: [{ title, slug, kind?, children }] }].
+ * The list itself is one section with `title: null`. A `## Heading` — how
+ * GitBook grouped pages — still opens a titled section, shown as a plain
+ * group of pages.
+ */
 export function parseSummary(src, pageSlugs) {
   const lines = src.split(/\r?\n/);
   const sections = [];
   let currentSection = null;
   // Stack holds nodes at each indent depth
   let itemStack = [];
+  const open = (title) => {
+    currentSection = { title, items: [] };
+    sections.push(currentSection);
+    itemStack = [{ depth: -1, items: currentSection.items }];
+  };
 
   for (const line of lines) {
-    const h1 = line.match(/^#\s+(.*)$/);
+    if (/^#\s+/.test(line)) continue; // "Table of contents"
     const h2 = line.match(/^##\s+(.*)$/);
-    if (h1) continue; // "Table of contents"
     if (h2) {
-      currentSection = { title: h2[1].trim(), items: [] };
-      sections.push(currentSection);
-      itemStack = [{ depth: -1, items: currentSection.items }];
+      open(h2[1].trim());
       continue;
     }
-    const item = line.match(/^(\s*)\*\s+\[([^\]]+)\]\(([^)]+)\)/);
-    if (!item || !currentSection) continue;
-    const indent = item[1].length;
-    const depth = Math.floor(indent / 2);
-    const title = item[2].trim();
-    const href = item[3].trim();
-    const slug = pageSlugFromRelPath(href);
-    const node = { title, slug, children: [] };
+    const item = line.match(/^(\s*)[*-]\s+(?:(Level|Phase):\s+)?\[([^\]]+)\]\(([^)]+)\)/);
+    if (!item) continue;
+    if (!currentSection) open(null);
+    const depth = Math.floor(item[1].length / 2);
+    const href = item[4].trim().replace(/^<(.*)>$/, "$1");
+    const node = { title: item[3].trim(), slug: pageSlugFromRelPath(href), children: [] };
+    if (item[2]) node.kind = item[2].toLowerCase();
     // Pop until we find a parent one level up
     while (itemStack.length > 1 && itemStack[itemStack.length - 1].depth >= depth) {
       itemStack.pop();
     }
     itemStack[itemStack.length - 1].items.push(node);
     itemStack.push({ depth, items: node.children });
-    if (!pageSlugs.has(slug)) {
-      // Still include; slug lookup at render time will fall back to a 404-ish state.
-    }
   }
   return sections;
 }

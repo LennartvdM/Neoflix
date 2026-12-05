@@ -109,6 +109,21 @@ test('descriptions, duplicate titles, http links', () => {
   assert.deepEqual(group(res, 'insecure-links').items.map((i) => i.target), ['http://example.com/a']);
 });
 
+test('a number typed into a title is flagged: the toolbox counts them itself', () => {
+  const res = run({
+    'a.md': page('5. Preparation and Consent', filler, 'description: A'),
+    'b.md': page('5.1 Obtain Consent', filler, 'description: B'),
+    'c.md': page('LEVEL 2: In action', filler, 'description: C'),
+    'd.md': page('Preparation and Consent', filler, 'description: D'),
+    'e.md': page('3D printing', filler, 'description: E'),
+    'f.md': page('24/7 recording', filler, 'description: F'),
+    'g.md': page('Levelling up', filler, 'description: G'),
+  });
+  assert.deepEqual(ids(res, 'typed-numbers'), ['a.md', 'b.md', 'c.md']);
+  const quoted = group(res, 'typed-numbers').items.map((i) => i.quote.text.slice(i.quote.start, i.quote.end));
+  assert.deepEqual(quoted, ['5.', '5.1', 'LEVEL 2:']);
+});
+
 test('heading levels: a skip is flagged, stepping back up is fine', () => {
   const res = run({
     'a.md': page('A', `## Two\n\n${filler}\n\n#### Four\n\ntext\n\n## Two again\n\n### Three`, 'description: A'),

@@ -30,7 +30,7 @@ working in; they're short, and GitHub renders them when browsing too.
   surface, phone surface, that page's words and its styles, together.
   `shared/` holds what every page shares (navbar, footer, the backdrop,
   the motion system); `lib/` holds hooks and helpers. See `CONTENT.md`
-  for the per-page table. Toolbox content → `docs-content/` markdown (but see the mirror rule).
+  for the per-page table. Toolbox content → `docs-content/` markdown (rule 1).
 - **Two surfaces** → each of Home/Neoflix/Publications renders a
   desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
 - **Motion system** → `RouteSlider` (page slide), `BackdropProvider`
@@ -47,14 +47,26 @@ working in; they're short, and GitHub renders them when browsing too.
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only
-  imports. Same constraint for `pages/publications/records.js`.
+  imports. Same constraint for `pages/publications/records.js` and
+  `shared/cardTones.js` (the toolbox compiler reads it).
 
 ## Hard rules
 
-1. **`docs-content/` is a mirror.** A GitHub Action in
-   `LennartvdM/NFLX-nieuwe-structuur` overwrites it from GitBook. Edits made
-   here can be silently reverted by the next mirror push. Edit docs in
-   GitBook, or retire the chain first (decision documented in AUDIT.md §7.1).
+1. **`docs-content/` is the toolbox, and it is edited here.** Through
+   the Studio (the editor's way) or by hand; it is canonical. Until
+   2026-12-05 it was a mirror: a GitHub Action in
+   `LennartvdM/NFLX-nieuwe-structuur` overwrote it from GitBook on every
+   GitBook edit. That workflow is **disabled** (not deleted) and
+   `mirror.active` in `studio/app/config.js` is `false`. **Never
+   re-enable it**: it replaces the whole folder (`rsync --delete`) with
+   GitBook's copy from January 2025 — no levels or phases, typed
+   numbers, the old numbered file paths, no coloured cards — and the
+   build then refuses to deploy, because every redirect in
+   `movedPages.js` would point at a page that is gone. GitBook's space
+   and that repository are an archive of the pre-Studio text, nothing
+   more. The files still use GitBook's markdown dialect (`{% hint %}`,
+   card tables, `.gitbook/assets/`): that is the format the compiler and
+   the Studio read and write, not a sign that GitBook is involved.
 2. **`generated/` and `public/docs-assets/` are build output.** Never
    hand-edit; never commit files into them. Hand-placed images belong in
    `public/previews/` or another tracked directory.
@@ -141,27 +153,35 @@ working in; they're short, and GitHub renders them when browsing too.
 10. **Docs typography must not reach into the world map.** The map under
     `framer-map/` is compiled Framer code that injects its own `<style>`
     at runtime, and its rules (`h2.framer-text`) tie on specificity with
-    `docs.css`'s (`.docs-body h2`). Whichever the browser injected last
+    a rule like `.docs-body h2`. Whichever the browser injected last
     wins, so the map's appearance depended on how the visitor arrived —
     deep-link the toolbox and Framer won, arrive via the home slide (which
     mounts the same map) and the docs headings hijacked the map's labels.
-    `index.css` now restates the component's own declarations, scoped
-    to `.worldmap-mount`, one notch more specific than either sheet.
-    **Any new bare-element rule under `.docs-body` (`p`, `a`, `ul`, `li`,
-    `img`…) can re-open this**: check it doesn't also match Framer markup,
-    and extend that block rather than raising `.docs-body`'s specificity.
+    Two things keep it shut. `docs.css` writes **every** rule that names a
+    bare element as `.docs-body :where(h2:not(.docs-worldmap-embed *))` —
+    `:not(…)` keeps it out of the map, `:where(…)` keeps it at one class's
+    weight so component classes override the prose without `!important`.
+    **A new bare-element rule must have that shape**;
+    `studio/test/toolbox-css.test.mjs` reads the stylesheet and fails on
+    one that doesn't. And `index.css` restates the map component's own
+    declarations, scoped to `.worldmap-mount`, one notch more specific
+    than either sheet — leave that block in place.
     Never edit the `framer-map/` chunks — patch from `index.css`.
 
-11. **Page-level overlays portal into the route slide, not `document.body`.**
+11. **Page-level overlays live inside the route slide, not on `document.body`.**
     `RouteSlider`'s animated wrapper carries `data-route-slide` for this.
-    The docs sidebar's active-row tab is portal'd out of the sidebar to
-    escape its stacking context; parked on `<body>` it ignored the page
-    transition and hung over the incoming page after the sidebar had slid
-    away. Anchored in the wrapper it rides the same transform and is
-    clipped with the page. Position such overlays from offsets **relative
-    to the host**, never viewport coordinates — inside a transformed
-    ancestor the two stack and the overlay lands at double the slide
-    offset.
+    The toolbox's phone menu (`.docs-sheet`) is rendered as a sibling of
+    the page's scroller for that reason: it rides the page transition and
+    is clipped with the page. An earlier toolbox portal'd its active-row
+    tab onto `<body>`, where it ignored the transition and hung over the
+    incoming page. Position anything layered over a page from offsets
+    **relative to its host**, never viewport coordinates — inside a
+    transformed ancestor the two stack and the overlay lands at double
+    the slide offset. (The toolbox's tab, `.docs-nav-tab`, is placed from
+    its row's offset within the tree: `ToolboxNav.jsx`. The thumbnail of
+    a page that appears on hover, `PagePeek.jsx`, draws in a layer that
+    is a sibling of the page's scroller and subtracts that layer's own
+    rectangle from everything it measures.)
 
 12. **The toolbox loads as ONE bundle.** `docsIndex.js` lazily imports a
     single `docs-pages.json` when a visitor enters `/toolbox`; after that
@@ -170,7 +190,24 @@ working in; they're short, and GitHub renders them when browsing too.
     eager-importing it puts all 74 pages in the main chunk for every
     visitor on every route. `ToolboxPage` must also never unmount while that
     bundle loads — the nav, titles and neighbours come from the eager
-    manifest, so only the article body waits.
+    manifest, so only the article body waits. The bundle can also land
+    between the first render and its effect — the page checks for that
+    and redraws; without it the body stayed empty until the next click.
+
+    The toolbox a visitor reads never changes under them, with one
+    exception: **the editor's preview tab**. The Studio opens `/toolbox`
+    in a tab with a known name (`previewChannel.js`); `main.jsx` sees the
+    name and only then imports `draftPreview.js`, which is handed her
+    working toolbox over a same-origin `BroadcastChannel` and passes it
+    to `showDraft` in `docsIndex.js`. That is why `navSections`,
+    `pageMeta`, `orderedSlugs` and `topology` are `let` exports (live
+    bindings) and why anything that draws from them subscribes with
+    `useSyncExternalStore(watchToolbox, toolboxVersion)`: **read them
+    when you render, never copy them into a module-level constant**, and
+    keep `draftPreview.js` behind its dynamic import. The toolbox itself
+    is assembled by one pure function, `scripts/lib/assemble-toolbox.mjs`,
+    for the build and for that tab alike — like `compile-docs.mjs` it
+    must stay free of Node built-ins.
 
 13. **The Studio edits content modules by path — keep their shapes.**
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
@@ -183,8 +220,43 @@ working in; they're short, and GitHub renders them when browsing too.
     of these means updating `studio/app/site/` (and `homeModel.js`) in the
     same change, then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
-    characters — never regenerate these files from an AST. Toolbox edits
-    from the Studio are subject to rule 1; it shows a banner saying so.
+    characters — never regenerate these files from an AST.
+
+14. **The toolbox's structure is written down once, and nobody types a
+    number.** `docs-content/SUMMARY.md` is one nested list: nesting is
+    containment, `* Level: [In Action](…)` marks a level and
+    `* Phase: [Record](…)` a phase of one. `pages/toolbox/topology.js`
+    counts from where things stand — levels 1, 2, 3; chapters straight
+    through the levels (Level 2 opens with chapter 5); pages 5.1, 5.2 —
+    for the site's navigation, the article's heading, search,
+    previous/next, and the Studio's page tree alike. So: **never put a
+    number in a title, a heading or a link's text** ("Preparation and
+    Consent", not "5. Preparation and Consent"; the Studio's Site health
+    flags one), and never infer structure from a name — if the tree
+    should say something new, give it a word, as `Level:` and `Phase:`
+    are. A page's title in the tree and its `# Heading` are the same
+    words (the Studio renames both together; a test compares them).
+    This replaced GitBook's workarounds — a group plus a first page
+    repeating its name, pages titled in capitals as dividers, numbers
+    typed into titles — which had left 26 headings with stale numbers.
+    **A page's address is its file path**
+    (`in-action/record/preparation-and-consent/obtain-consent.md` →
+    `/toolbox/in-action/record/preparation-and-consent/obtain-consent`),
+    so the same goes for file and folder names: no numbers, and a page
+    that fronts a folder is that folder's `README.md`. The Studio files a
+    new page under the page it is made in. Addresses are public — on
+    printed QR codes among other places — so **a file never moves
+    without a row in `pages/toolbox/movedPages.js`** (old slug → new
+    slug). The build turns that table into 301s, `resolveSlug` follows
+    it inside the app, and the build fails on a redirect that points at
+    nothing or sits on a live page. Rows are never removed, and every
+    row points straight at today's address (retarget the older rows,
+    and `legacySlugMap.js`, when a page moves again). Reordering in the
+    tree renumbers a page but does not move its file: don't chase the
+    tree with renames, move a file only when its address is wrong.
+    The first such move (2026-12) retired GitBook's numbered paths
+    (`level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent`);
+    all 66 are in the table.
 
 ## Verifying changes
 

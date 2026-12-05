@@ -10,7 +10,7 @@ Define specific goals for your video review process, such as skill improvement o
 
 * [ ] **Set Goals:** Determine what you want to achieve with video review (e.g., skill improvement, process efficiency).
 * [ ] **Secure Support:** Explain the benefits to colleagues and management to gain their buy-in. Make sure the team is prepared and have multiple meetings to explain the goal of video review to all involved providers. Make sure to inform management staff and obtain permission.
-* [ ] **Address Privacy:** Draft a clear policy on consent, video storage, and access. Click [here ](../../level-1-fundamentals/3.-safe-simple-and-small)for more information.
+* [ ] **Address Privacy:** Draft a clear policy on consent, video storage, and access. Click [here ](../../fundamentals/safe-simple-and-small/README.md)for more information.
 
 <table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th></th></tr></thead><tbody><tr><td></td><td><mark style="color:green;">By doing this, you will gain your team's trust and be able to answer all their questions.</mark></td><td></td></tr><tr><td></td><td><mark style="color:red;">Without doing this, your team may lose trust in you and question the project's purpose. Additionally, you might not receive the necessary support from management.</mark></td><td></td></tr></tbody></table>
 
@@ -18,7 +18,7 @@ Define specific goals for your video review process, such as skill improvement o
 
 Form a pilot team of providers willing to participate in the first recordings. Select a routine, low-risk task for the initial recording to minimize pressure. Use readily available equipment like smartphones for recording, seeking technical assistance if needed.
 
-* [ ] **Form your** [**pioneer team**](../../level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team.md)**.** These are providers who are involved in the video review program, willing to be the first to be recorded and who can convey the message of video review to the team.
+* [ ] **Form your** [**pioneer team**](../../fundamentals/planning-your-initiative/pioneer-team.md)**.** These are providers who are involved in the video review program, willing to be the first to be recorded and who can convey the message of video review to the team.
 * [ ] **Choose a Low-Stakes Task:** Start with a familiar, routine procedure for your first recording.
 * [ ] **Keep Setup Simple:** Use a smartphone or enlist tech help if needed.
 * [ ] **Watch and Learn:** Review the video with those involved, focus on positives, and identify areas for growth.
@@ -59,7 +59,7 @@ Focus on identifying and reinforcing positive aspects of performance. While addr
 
 #### **Creating an analytical environment**
 
-Establish a framework that encourages open discussion and reflection. Implement specific [feedback protocols](../../level-2-in-action/11.-lets-neoflix/11.3-tasks-of-the-chair.md) to ensure all participants feel comfortable sharing insights and receiving critiques.
+Establish a framework that encourages open discussion and reflection. Implement specific [feedback protocols](../../in-action/reflect/lets-neoflix/tasks-of-the-chair.md) to ensure all participants feel comfortable sharing insights and receiving critiques.
 
 Developing participants' understanding of video review practices is crucial. The provided [FAQs](faqs.md) serve as a valuable resource for this purpose. Reviewers and subjects alike should familiarize themselves with these materials to enhance the effectiveness of the review process.
 
@@ -67,6 +67,6 @@ As the review program progresses, consider gradually increasing the complexity a
 
 See also [How it works](../neoflix/how-it-works.md):
 
-* [LEVEL 1: Fundamentals](broken-reference/)
-* [LEVEL 2: In action](broken-reference/)
-* [LEVEL 3: Growth](broken-reference/)
+* [Level 1: Fundamentals](../../fundamentals/README.md)
+* [Level 2: In Action](../../in-action/README.md)
+* [Level 3: Growth](../../growth/README.md)

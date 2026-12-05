@@ -169,6 +169,7 @@ function Appearance({ s }) {
       />
       <Row inline label="Check spelling" desc="Underline misspelled words as you type, using your browser’s dictionary." render={(a) => <Toggle checked={s.spellcheck} onChange={(v) => setSetting('spellcheck', v)} {...a} />} />
       <Row inline label="Page outline" desc="Show “On this page” — the list of a page’s headings — beside the text." render={(a) => <Toggle checked={s.outline} onChange={(v) => setSetting('outline', v)} {...a} />} />
+      <Row inline label="Page thumbnails" desc="Rest the mouse on a page in the sidebar to see it, small, as the toolbox shows it. Click the thumbnail to open the page." render={(a) => <Toggle checked={s.peeks} onChange={(v) => setSetting('peeks', v)} {...a} />} />
     </Panel>
   );
 }
@@ -366,7 +367,7 @@ function MirrorInfo() {
               <li>Until then, edit each toolbox page in one place only: here or in GitBook, not both.</li>
               <li>The Home, Neoflix and Publications pages, and search &amp; sharing, are not affected — they only live here.</li>
               <li>
-                How to switch it off is described under “Retiring the GitBook mirror” in <span className="st-mono">STUDIO.md</span>. Once it is retired, the warnings in the Studio go
+                How to switch it off is described under “GitBook is retired” in <span className="st-mono">STUDIO.md</span>. Once it is retired, the warnings in the Studio go
                 away.
               </li>
             </ul>

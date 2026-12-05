@@ -4,7 +4,7 @@
 toolbox and the site's own pages, with a GitBook-style interface and
 nothing in between you and the published site.
 
-- **Online:** https://www.neoflix.care/studio/ — sign in with Google (no
+- **Online:** https://neoflix.care/studio/ — sign in with Google (no
   GitHub account needed) or with GitHub.
 - **On a computer with this repository:** `cd website && npm run studio`
   (no sign-in; saves go straight into your local copy).
@@ -25,7 +25,8 @@ careful person would have made by hand.
 | **Change request** | A set of edits waiting for review. Start editing anything while on Live and the first save opens one automatically (you can also start one from the pill). Nothing in a change request is public until it is merged. |
 | **Saving** | Edits are kept in your browser the moment you type (they survive a closed tab), and saved every few seconds — or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>S</kbd>. Every save is one entry in the page's history. |
 | **Merging** | **Merge** publishes a change request. Netlify rebuilds the site; it is live a minute or two later. |
-| **Preview** | Every change request gets a complete preview copy of the site from Netlify; **Open preview** appears on the change request when it is ready. Inside the editor, the eye button shows the page exactly as the toolbox renders it (the same components, not an imitation). |
+| **Preview** | Three, from quickest to most complete. The **eye** button shows the article beside the editor, exactly as the toolbox renders it (the same components, not an imitation). The **window** button next to it opens the page **on the site itself, in a browser tab**: the real address, the navbar, the navigation, search, previous/next — and the phone layout if you narrow the window. That tab shows your working version, unsaved edits included, and follows you: type and it changes, open another page in the Studio and it turns to it. Nothing is published by it — a badge in its corner says so — and it only works in the browser the Studio is open in. And every change request gets a complete preview copy of the site from Netlify, which is the one to send to someone else; **Open preview** appears on the change request when it is ready. |
+| **Page thumbnails** | Rest the mouse on a page in the sidebar and a small copy of it appears beside the pointer, drawn the way the toolbox draws it (your working version). Click the thumbnail to open the page. The toolbox does the same for its readers. Switch it off under **Settings → Editor → Page thumbnails**. |
 | **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it stops, shows what keeping yours would change in theirs, and lets you choose — nothing of theirs is overwritten without that choice. In local mode an uncommitted edit to the file on disk counts too. |
 | **Undoing** | Every page has a history (clock icon). Pick any earlier version to see what changed and restore it. |
 
@@ -57,9 +58,27 @@ them for the next time you sign in.
 
 ### The toolbox (`/toolbox`)
 
-The page tree on the left is the toolbox's table of contents. Drag pages to
-reorder or nest them; hover for **+** (add a sub-page) and **⋯** (rename,
-icon, duplicate, copy link, open on the site, history, delete).
+The page tree on the left is the toolbox's table of contents, and it is the
+course itself: **levels**, the **phases** of a level, chapters, pages.
+Drag pages to reorder or nest them; hover for **+** (add a sub-page) and
+**⋯** (rename, icon, duplicate, make it a level or a phase, copy link,
+open on the site, history, delete).
+
+**Numbers are counted, never typed.** The tree shows each page's number
+beside its title — Level 2, chapter 5, page 5.1 — and the site shows the
+same ones. Move a chapter and every number after it follows; add a level
+(**+** → *New level*) and it is numbered. Write titles without a number
+(“Preparation and Consent”); Site health points out one that has slipped
+in.
+
+**A page's web address** comes from where its file sits, and that follows
+the course too: `/toolbox/in-action/record/recording-equipment/mobile-cameras`,
+no numbers. A new page is filed under the page it is made in, named after
+its title. After that the address stays put: renaming a page or dragging
+it elsewhere changes its title and its number, never its link, so nothing
+anyone has printed or shared breaks. (The addresses GitBook gave the
+pages — `/toolbox/level-2-in-action/6.-recording-equipment/6.2-mobile-cameras`
+— all redirect to the new ones; `pages/toolbox/movedPages.js`.)
 
 Pages are edited as blocks. Type <kbd>/</kbd> for the block menu, select
 text for formatting and links, and use the handle at the left of any block
@@ -67,12 +86,12 @@ to drag it, duplicate it or turn it into something else.
 
 | GitBook | In the Studio |
 |---|---|
-| Page tree, groups, drag & drop | ✓ Same, including nesting and group headings |
+| Page tree, groups, drag & drop | ✓ Nesting and drag & drop; groups became real levels and phases — see *Beyond GitBook* |
 | Page icon, cover image, description | ✓ Above the title |
 | Slash menu, markdown shortcuts | ✓ `/`, `#`, `-`, `1.`, `>`, ```` ``` ````, `---` |
 | Hints (info, success, warning, danger) | ✓ |
 | Tabs, Expandable, Stepper | ✓ |
-| Columns, Cards (with covers and links) | ✓ |
+| Columns, Cards (with covers and links) | ✓ Plus colours and Do / Don’t — see *Beyond GitBook* |
 | Tables | ✓ Add/remove rows and columns, header row |
 | Code blocks with language and title | ✓ With syntax highlighting |
 | Images with captions, files, embeds | ✓ Upload or pick from the media library |
@@ -85,9 +104,48 @@ to drag it, duplicate it or turn it into something else.
 | Search (<kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>K</kbd>) | ✓ Full-text, headings, and every action |
 | Dark mode | ✓ |
 
+### Beyond GitBook
+
+Four things the Studio and the toolbox do that GitBook does not:
+
+- **A course, not a list.** GitBook's table of contents knew groups and
+  pages, so a level was a group plus a first page repeating its name, a
+  phase was a page titled in capitals, and every number was typed by hand
+  (26 page headings carried a number from an older order). Here a level
+  *is* its page, a phase *is* its page, chapters sit inside them, and the
+  numbering is done for you.
+
+- **Coloured cards.** The dot in a card's corner gives it a meaning —
+  **Do** (green ✓), **Don’t** (red ✗), **Careful** (orange ⚠), **Note**
+  (blue ⓘ) — or just one of six colours (green, red, orange, yellow, blue,
+  purple). `/do` in the block menu inserts a Do card beside a Don’t card.
+  A meaning always carries its mark as well as its colour, so it also
+  reaches readers who can't tell red from green and survives a
+  black-and-white print. Text coloured green, red or blue with the inline
+  colour tool shows in the same palette.
+- **Checklists readers can tick.** A task list is a real checklist on the
+  site: readers tick it off as they go, the page counts how far they are,
+  and their ticks are still there next time on the same device (they are
+  kept in that browser and never sent anywhere — no account, no tracking).
+  *Start over* clears a page's ticks.
+- **Print as a handout.** *Print* under a checklist — or the browser's own
+  print on any toolbox page — gives a clean page: no navigation, no
+  backdrop, expandable sections opened, the checklist as it stands.
+
+The course is written in `docs-content/SUMMARY.md` as one nested list,
+with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's
+own table of contents has neither, nor titles without numbers. That is one
+reason the sync from GitBook is off for good (*GitBook is retired*, below).
+
+Coloured cards are written into the page in a way GitBook does not know
+(`<tr data-color="green" data-mark="check">` on a card's row). GitBook
+ignores it, and a sync from GitBook would write the page back without it
+— another.
+
 ### The site's own pages
 
-Under **Site pages** in the sidebar:
+Under **Site pages**, at the top of the sidebar (the toolbox's page tree is
+below it):
 
 - **Homepage** — every sentence once, with a laptop and a phone mock-up
   side by side. The laptop and phone versions are separate in the site's
@@ -141,16 +199,19 @@ Nothing to install: three free accounts' settings pages and a redeploy.
      *Testing*, only addresses listed as test users can sign in.
    - *Clients* → *Create client* → **Web application**, with the
      authorized redirect URI
-     `https://www.neoflix.care/studio-api/google/callback`
-     (add `https://neoflix.care/studio-api/google/callback` too if the
-     Studio is ever opened on the bare domain).
+     `https://neoflix.care/studio-api/google/callback`.
+     It must be the address the site is actually served from: `www.`
+     redirects to the bare domain before the Studio's server sees the
+     request, so a `www.` redirect URI is never used. A deploy preview
+     needs its own entry
+     (`https://deploy-preview-<n>--<site>.netlify.app/studio-api/google/callback`).
 
    Keep the **Client ID** and **Client secret**.
 2. **Something to do the GitHub work** — preferably a GitHub App:
    github.com → Settings → Developer settings → GitHub Apps → *New GitHub
    App*:
    - name *Neoflix Studio* (any free name), homepage
-     `https://www.neoflix.care/studio/`; untick **Webhook → Active**;
+     `https://neoflix.care/studio/`; untick **Webhook → Active**;
    - repository permissions: **Contents**, **Pull requests**, **Issues**:
      read and write; **Commit statuses** and **Checks**: read-only (for the
      preview link); installable *only on this account*.
@@ -178,7 +239,7 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    Then *Deploys → Trigger deploy*. Optional: `STUDIO_COMMIT_EMAIL` (the
    address on her commits, default `noreply@neoflix.care`),
    `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent).
-4. **Check**: `https://www.neoflix.care/studio-api/google/config` says
+4. **Check**: `https://neoflix.care/studio-api/google/config` says
    `"enabled": true`, or lists what is still missing. Then sign in at
    `/studio/`.
 
@@ -240,8 +301,8 @@ free GitHub account).
 1. **Create a GitHub OAuth App** — github.com → Settings → Developer
    settings → OAuth Apps → *New OAuth App*:
    - Application name: `Neoflix Studio`
-   - Homepage URL: `https://www.neoflix.care/studio/`
-   - Authorization callback URL: `https://www.neoflix.care/studio/`
+   - Homepage URL: `https://neoflix.care/studio/`
+   - Authorization callback URL: `https://neoflix.care/studio/`
      (required by the form; device sign-in doesn't use it)
    - Tick **Enable Device Flow**.
 
@@ -300,36 +361,54 @@ posts on each commit.
 
 ---
 
-## The GitBook mirror
+## GitBook is retired
 
-`docs-content/` is still **copied in from GitBook** by a GitHub Action in
-`LennartvdM/NFLX-nieuwe-structuur`. Until that copy is switched off, toolbox
-edits made in the Studio can be overwritten by the next GitBook sync — the
-Studio says so in a banner on every toolbox page. The site's own pages
-(homepage, Neoflix, Publications, Search & sharing) are not affected.
+The toolbox used to be written in GitBook and copied into `docs-content/`
+by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`, which replaced
+the whole folder every time someone edited in GitBook. Since
+**5 December 2026** the Studio is the only place the toolbox is edited and
+`docs-content/` is the only copy that counts.
 
-Keep editing the toolbox in **one** place. AUDIT.md §7.1 records the
-current decision (keep GitBook); if that changes, retire the mirror:
+What was done:
 
-### Retiring the GitBook mirror
+- The mirror workflow in `NFLX-nieuwe-structuur` is **disabled** (Actions →
+  *Mirror to frmrduplicate/docs-content* shows “This workflow was disabled
+  manually”). Its file and its token are still there.
+- `mirror.active` is `false` in `website/studio/app/config.js`, so the
+  Studio no longer warns about it; *Settings* says the sync is off.
+- CLAUDE.md rule 1 now reads “`docs-content/` is the toolbox, and it is
+  edited here”.
 
-1. **Make sure GitBook and this repository agree.** Check that the last
-   mirror run succeeded (`NFLX-nieuwe-structuur` → Actions) and that
-   `docs-content/` on `main` matches what GitBook shows.
-2. **Switch the sync off.** In `NFLX-nieuwe-structuur`, disable the mirror
-   workflow (Actions → the mirror workflow → ⋯ → *Disable workflow*), or
-   delete `.github/workflows/mirror.yml`. Also disconnect GitBook's GitHub
-   sync for that space so GitBook stops writing to the mirror repository.
-3. **Tell the Studio.** Set `mirror.active` to `false` in
-   `website/studio/app/config.js`; the warning banner disappears.
-4. **Update the rulebook.** In `CLAUDE.md`, replace hard rule 1 with
-   “`docs-content/` is canonical: edit it here (or in the Studio)”, update
-   the `docs-content/` rows in `README.md` and `CONTENT.md`, and record the
-   decision under AUDIT.md §7.1.
-5. Optionally archive the GitBook space (read-only) as a fallback.
+Nothing was deleted, so nothing is lost: the GitBook space and that
+repository still hold the toolbox as it stood at GitBook's last edit
+(January 2025). They are an archive.
 
-Nothing in the build changes: it already treats `docs-content/` as plain
-files.
+**It is a one-way door all the same.** The toolbox here has since gained
+things GitBook cannot hold — levels and phases, counted numbers, clean
+addresses with redirects, coloured cards — and the workflow copies with
+`rsync --delete`. Switching it back on and editing one word in GitBook
+would replace all of `docs-content/` with the January 2025 version. The
+build would then refuse to deploy (every redirect would point at a page
+that is gone), so the live site would stay as it was, but `main` would
+need the mirror's commit reverted. To take something from GitBook, copy
+the words across by hand.
+
+To make reopening it harder than one click, the owner can also (none of
+this is needed for the site to work):
+
+1. In GitBook, disconnect the space's **Git Sync** (space → *Configure* →
+   *Git Sync*), so GitBook stops writing to `NFLX-nieuwe-structuur`; or
+   make the space read-only, or archive it.
+2. In `NFLX-nieuwe-structuur` → *Settings* → *Secrets and variables* →
+   *Actions*, delete the secret the workflow pushes with, and revoke that
+   token under GitHub → *Settings* → *Developer settings*. Without it the
+   workflow cannot write here even if re-enabled.
+3. Archive `NFLX-nieuwe-structuur` (*Settings* → *Archive this
+   repository*): read-only, workflows cannot run.
+
+The pages still use GitBook's markdown dialect (`{% hint %}`, card tables,
+`.gitbook/assets/`). That is simply the file format; nothing in the build
+talks to GitBook.
 
 ---
 
@@ -361,7 +440,12 @@ don't trust (`--host`).
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
-| `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
+| `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's previews |
+| `website/scripts/lib/assemble-toolbox.mjs` | The whole toolbox from a folder of markdown (manifest + every compiled page). The build writes its result to `generated/`; the Studio runs the same function in the browser for the preview tab |
+| `website/studio/app/lib/tabPreview.js` | The Studio's half of the browser-tab preview: opens the tab, compiles the working toolbox, sends what changed. The site's half is `pages/toolbox/draftPreview.js`; the messages are written down in `pages/toolbox/previewChannel.js` |
+| `website/studio/app/components/TreePeek.jsx` | The thumbnail of a page in the tree: her working copy, compiled on the spot, handed to the site's own `pages/toolbox/PagePeek.jsx` |
+| `website/shared/cardTones.js` | The card palette and marks, and the four meanings that pair them — one list for the compiler, the Studio's reader/writer and the colour picker (Node-safe) |
+| `website/pages/toolbox/blocks/Checklist.jsx`, `checklistKeys.js` | Tickable task lists on the public toolbox: the provider, the checkbox, the progress bar; what a tick is remembered by |
 
 Traps:
 
@@ -429,6 +513,65 @@ Traps:
   `neoflix-studio-return` (the page to come back to) and
   `neoflix-studio-reauth` (so the return is greeted as a return);
   `neoflix-studio-stage` is only which backdrop loop this tab drew.
+- **A card's colour is a closed list.** `shared/cardTones.js` names the
+  colours and marks; the compiler and the Studio's reader both drop any
+  value not on it, `docs.css` (`--tone-*`) and `studio.css` (`--st-tone`)
+  paint them. A new colour is one entry there plus one line in each sheet,
+  and its ink must keep 4.5:1 on its tint. Don't offer a meaning without a
+  mark: colour alone is not allowed to carry it.
+- **Cards are read by their header.** The compiler takes the link from the
+  column marked `data-card-target` and the picture from `data-card-cover`,
+  and shows every other column. Tables without those marks (older GitBook
+  exports) fall back to “a last cell holding only a link is the target”.
+  The earlier rule — the last cell is always the link — emptied every card
+  whose words sat in the last column. `toolbox-cards.test.mjs` compiles
+  every card in the toolbox and fails on an empty one.
+- **GitBook writes a card table's attributes in either order.** Thirteen
+  of the toolbox's twenty-three were `<table data-card-size="large"
+  data-view="cards">`; the compiler only knew the other order, so they
+  reached readers as bare tables. It takes both now, large cards sit two
+  to a row, and a card written entirely in green or red text (how the
+  Do/Don't pairs were made before cards had colours) is shown as a green ✓
+  or red ✗ card — unless she gave it a colour herself, which always wins.
+  Tested in `toolbox-cards.test.mjs`.
+- **The preview tab is the site, told what to draw.** The Studio opens
+  `/toolbox/…` in a tab named `neoflix-studio-preview`; the site's
+  `main.jsx` sees that name and only then loads `draftPreview.js`, which
+  asks for the toolbox over a `BroadcastChannel`. The Studio answers with
+  what `assembleToolbox` makes of her working files, and `docsIndex.js`
+  swaps it in (`showDraft`). A channel reaches same-origin tabs of the same
+  browser and nothing else, so no visitor can be shown a draft and nothing
+  is uploaded; pictures come through the Studio's own proxy or as `data:`
+  URLs, which is what the site's CSP allows. An ordinary tab never loads
+  any of it. Checked by hand with two tabs: the edit arrives in about half
+  a second, the tab follows the Studio from page to page without
+  reloading, a reload asks again, and closing the Studio says so in the
+  badge.
+- **The preview is the site's article, not a copy of it.** It imports
+  `pages/toolbox/docs.css`; the site tokens that sheet needs (`--paper`,
+  `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't style
+  `.docs-*` classes from `studio.css` — a stale rule there once put the
+  body in a second card inside the first.
+- **Reader ticks live in `neoflix-toolbox-ticks`** (localStorage on the
+  public site): `{ pageSlug: [taskKey…] }`, written only when it differs
+  from what the page ticks by default, and never sent anywhere — which is
+  why it needs no consent and CLAUDE.md rule 8 stands. A task's key is a
+  hash of its own words (`checklistKeys.js`), not its position.
+- **Toolbox lists get their bullets from a class** (`docs-list`, set in
+  `DocsNode.jsx`), not from `.docs-body ul`: Tailwind's reset strips list
+  markers, and a bare-element rule to put them back would also reach the
+  lists inside the Framer world map (CLAUDE.md rule 10).
+- **The toolbox prints from `@media print` in `docs.css`**, which takes the
+  fixed stage apart (`:has(.docs-scroll)` keeps it off the other pages).
+  A new fixed or clipping ancestor of the article has to be released there
+  too, or the print is one screenful again.
+- **Props to `<DragHandle>` must keep their identity between renders.**
+  The library re-registers its plugin when `computePositionConfig` is a
+  new object, and re-registering any plugin rebuilds every plugin view —
+  which closed the “/” menu the moment it opened. Same family: anything
+  called while a transaction is applied (the placeholder text) sees
+  `editor.state` from *before* it, so positions from the new document
+  must not be resolved in it.
 - The save card names files with `lib/describePath.js`, which lists the
   site files the editors write; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

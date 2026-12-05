@@ -4,9 +4,35 @@
 // compatibility for PascalDashCase slugs from legacy content links.
 import manifest from '../../generated/docs-manifest.json';
 import legacySlugMap from './legacySlugMap';
+import { MOVED_PAGES } from './movedPages';
+import { buildTopology, nameOf } from './topology';
 
-export const navSections = manifest.sections || [];
-export const pageMeta = manifest.pages || {};
+// What the toolbox is made of. For every visitor these are set once, from
+// the build's manifest, and never change. They are `let` for one reader
+// only: the editor, whose preview tab is handed her working version by
+// the Studio (showDraft, below) — the importers' bindings follow.
+export let navSections; //  the table of contents, as SUMMARY.md has it
+export let pageMeta; //     slug → { title, label?, description, file, source }
+export let orderedSlugs; // every page in reading order: previous/next, search
+export let topology; //     the toolbox as a course — levels, phases, chapters (topology.js)
+let navTitles;
+
+function adopt(from) {
+  navSections = from.sections || [];
+  pageMeta = from.pages || {};
+  const order = [];
+  const walk = (items) => {
+    for (const item of items || []) {
+      if (item.slug != null) order.push(item.slug);
+      if (item.children && item.children.length) walk(item.children);
+    }
+  };
+  for (const section of navSections) walk(section.items);
+  orderedSlugs = order;
+  topology = buildTopology(navSections);
+  navTitles = new Map(order.map((slug) => [slug, nameOf(topology, slug)]));
+}
+adopt(manifest);
 
 // The compiled page ASTs, as ONE lazily-imported bundle (built by
 // scripts/build-docs.mjs). Two failure modes to avoid, and this sits
@@ -64,10 +90,13 @@ export function hasPage(slug) {
 
 export function resolveSlug(input) {
   if (!input) return '';
-  // Accept leading/trailing slashes, URL-encoded, and legacy PascalDash slugs.
+  // Accept leading/trailing slashes, URL-encoded, addresses a page has
+  // moved away from, and legacy PascalDash slugs.
   let s = decodeURIComponent(input).trim().replace(/^\/+|\/+$/g, '');
   if (s === '') return '';
   if (pageMeta[s]) return s;
+  const moved = MOVED_PAGES[s] ?? MOVED_PAGES[s.toLowerCase()];
+  if (moved != null) return moved;
   const legacy = legacySlugMap[s] ?? legacySlugMap[s.toLowerCase()];
   if (legacy != null) return legacy;
   // Case-insensitive full-path match (handles /Toolbox/welcome vs /toolbox/welcome)
@@ -82,18 +111,13 @@ export function normalizeSlug(slug) {
   return String(slug).replace(/^\/+|\/+$/g, '');
 }
 
-// Flat ordered list of slugs from nav, used for prev/next and breadcrumbs.
-export const orderedSlugs = (() => {
-  const out = [];
-  const walk = (items) => {
-    for (const item of items || []) {
-      if (item.slug != null) out.push(item.slug);
-      if (item.children && item.children.length) walk(item.children);
-    }
-  };
-  for (const section of navSections) walk(section.items);
-  return out;
-})();
+// What the toolbox calls each page: its counted number and its title
+// ("5.1 Obtain Consent", "Level 2 · In Action"). Anything that points AT
+// a page — search, previous/next, page links — uses this name, so it can
+// be found in the navigation under the same words.
+export function navTitle(slug) {
+  return navTitles.get(slug) ?? pageMeta[slug]?.title ?? '';
+}
 
 export function neighbors(slug) {
   const i = orderedSlugs.indexOf(slug);
@@ -104,23 +128,33 @@ export function neighbors(slug) {
   };
 }
 
-export function breadcrumbFor(slug) {
-  // Walk the nav tree DFS and capture the title chain for the match.
-  for (const section of navSections) {
-    const path = findInTree(section.items, slug);
-    if (path) return [{ title: section.title, slug: null }, ...path];
-  }
-  return [];
+// ---------------------------------------------------------------------------
+// The Studio's tab preview
+//
+// The editor can open the real site in a browser tab and see her working
+// version in it (pages/toolbox/draftPreview.js listens for it; nothing
+// here runs for a visitor). showDraft swaps the toolbox for the version
+// she is editing; components that hold on to something derived from it
+// re-read when toolboxVersion changes:
+//
+//   const version = useSyncExternalStore(watchToolbox, toolboxVersion);
+// ---------------------------------------------------------------------------
+
+let version = 0;
+const watchers = new Set();
+
+export function watchToolbox(fn) {
+  watchers.add(fn);
+  return () => watchers.delete(fn);
 }
 
-function findInTree(items, slug, trail = []) {
-  for (const item of items || []) {
-    const here = [...trail, { title: item.title, slug: item.slug }];
-    if (item.slug === slug) return here;
-    if (item.children && item.children.length) {
-      const hit = findInTree(item.children, slug, here);
-      if (hit) return hit;
-    }
-  }
-  return null;
+export const toolboxVersion = () => version;
+
+/** Replace the toolbox with `manifest` and `pages`, shaped as the build writes them. */
+export function showDraft({ manifest: draft, pages }) {
+  adopt(draft);
+  pagesByFile = pages;
+  pagesPromise = Promise.resolve(pages);
+  version += 1;
+  for (const fn of [...watchers]) fn();
 }

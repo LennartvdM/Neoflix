@@ -11,27 +11,22 @@
  */
 import React, { useMemo } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { Eye, X } from 'lucide-react';
+import { AppWindow, Eye, X } from 'lucide-react';
 import { compilePage } from '../../../scripts/lib/compile-docs.mjs';
 import DocsNode from '../../../pages/toolbox/DocsNode.jsx';
+import { ChecklistProvider, ChecklistBar } from '../../../pages/toolbox/blocks/Checklist.jsx';
 import { TransitionProvider } from '../../../shared/motion/TransitionContext.jsx';
 import '../../../pages/toolbox/docs.css';
-import { useFiles, assetUrl } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
 import { setSetting } from '../state/settings.js';
 import { go } from '../lib/router.js';
-import { STUDIO } from '../config.js';
 import { IconButton } from './ui.jsx';
+import { openTabPreview } from '../lib/tabPreview.js';
+import { useCompileCtx } from '../lib/compileCtx.js';
 
 export default function Preview({ rel, text }) {
-  const files = useFiles();
   const pages = usePagesIndex((s) => s.pages);
-  const ctx = useMemo(() => {
-    const prefix = `${STUDIO.assetsDir}/`;
-    const assetMap = new Map(files.filter((f) => f.path.startsWith(prefix)).map((f) => [f.path.slice(prefix.length), f.path.slice(prefix.length)]));
-    const pageSlugs = new Set(Object.values(pages).map((p) => p.slug));
-    return { assetMap, pageSlugs, assetUrl: (name) => assetUrl(prefix + name) };
-  }, [files, pages]);
+  const ctx = useCompileCtx();
 
   const compiled = useMemo(() => {
     try {
@@ -60,21 +55,27 @@ export default function Preview({ rel, text }) {
   return (
     <section className="st-preview" aria-label="Preview">
       <div className="st-preview-bar">
-        <Eye size={13} /> Preview — rendered by the live toolbox’s own components
+        <Eye size={13} /> Preview — the article, as the toolbox draws it
         <span className="st-spacer" />
+        <IconButton icon={AppWindow} size="sm" label="See it on the site itself, in a browser tab" onClick={() => openTabPreview(rel)} />
         <IconButton icon={X} size="sm" label="Close preview" onClick={() => setSetting('preview', 'off')} />
       </div>
       <div className="st-preview-frame st-preview-site" onClickCapture={onClickCapture}>
         <MemoryRouter initialEntries={[`/toolbox/${compiled.slug || ''}`]}>
           <TransitionProvider>
-            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: '#fff', borderRadius: 14, padding: '28px 32px', boxShadow: 'var(--st-shadow-sm)' }}>
+            {/* The site's paper, at the site's reading width: what she sees here is what a reader gets. */}
+            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: 'var(--docs-sheet)', borderRadius: 22, padding: '36px 40px 40px', boxShadow: 'var(--st-shadow-sm)' }}>
               {compiled.ok ? (
                 <>
                   <h1 className="docs-title">{compiled.title}</h1>
                   {compiled.frontmatter?.description && <p className="docs-description">{compiled.frontmatter.description}</p>}
-                  <div className="docs-body">
-                    <DocsNode node={compiled.ast} />
-                  </div>
+                  {/* The reader's checklists work here too, but nothing is remembered: this isn't her copy of the page. */}
+                  <ChecklistProvider pageKey="studio-preview" ast={compiled.ast} persist={false}>
+                    <div className="docs-body">
+                      <DocsNode node={compiled.ast} />
+                    </div>
+                    <ChecklistBar print={false} />
+                  </ChecklistProvider>
                 </>
               ) : (
                 <p style={{ color: '#cf3f3f' }}>This page doesn’t compile: {compiled.error}</p>

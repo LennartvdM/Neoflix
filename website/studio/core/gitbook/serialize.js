@@ -13,6 +13,7 @@
 import { canonString } from './canon.js';
 import { escapeAttr, escapeHtml, inlineToHtml, blocksToHtml } from './html.js';
 import { writeFrontmatter, parseFrontmatter } from './frontmatter.js';
+import { cardColor, cardMark } from '../../../shared/cardTones.js';
 
 /**
  * page:    what parsePage returned (may be null for a brand-new page)
@@ -328,7 +329,9 @@ function cardsTable(node) {
         const cell = (card.content || [])[ti++];
         return `<td>${cell ? blocksToHtml(cell.content || []) : ''}</td>`;
       });
-      return `<tr>${tds.join('')}</tr>`;
+      // Colour and mark: the Studio's addition to GitBook's cards (shared/cardTones.js).
+      const tone = `${cardColor(ca.color) ? ` data-color="${ca.color}"` : ''}${cardMark(ca.mark) ? ` data-mark="${ca.mark}"` : ''}`;
+      return `<tr${tone}>${tds.join('')}</tr>`;
     })
     .join('');
   return `<table${tableAttrs}><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;

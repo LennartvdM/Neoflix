@@ -1,10 +1,17 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import { ArrowLeft, ArrowRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
-import { breadcrumbFor, getPage, hasPage, loadPages, navSections, neighbors, pageMeta, pagesReady, resolveSlug } from './docsIndex';
+import { getPage, hasPage, loadPages, navTitle, neighbors, pageMeta, pagesReady, resolveSlug, toolboxVersion, topology, watchToolbox } from './docsIndex';
+import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
+import ArticleHead from './ArticleHead';
+import PagePeek from './PagePeek';
+import PeekSheet from './PeekSheet';
+import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
-import DocsSidebar from './DocsSidebar';
+import ToolboxNav from './ToolboxNav';
 import DocsTocRail from './DocsTocRail';
+import useSheetTone from './useSheetTone';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useTabletLayout } from '../../lib/hooks/useTabletLayout';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
@@ -15,6 +22,10 @@ export default function DocsPage() {
   const params = useParams();
   const location = useLocation();
   const raw = params['*'] ?? params.slug ?? '';
+  // The toolbox a visitor reads never changes under them. The editor's
+  // preview tab is the exception: the Studio hands it her working version
+  // as she types (docsIndex.js, showDraft), and this redraws the page.
+  const version = useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
   const slug = resolveSlug(raw);
   // The compiled pages arrive as one bundle, fetched once when a visitor
   // enters the toolbox (see docsIndex.js). After that getPage is
@@ -23,13 +34,21 @@ export default function DocsPage() {
   const known = hasPage(slug);
   const meta = pageMeta[slug];
   const [, rerender] = useReducer((n) => n + 1, 0);
+  const hadPages = pagesReady();
   useEffect(() => {
-    if (pagesReady()) return undefined;
+    if (pagesReady()) {
+      // The bundle can land between this render and this effect (it is
+      // requested before the page mounts). Then the render above drew an
+      // empty body and nothing else is coming to redraw it.
+      if (!hadPages) rerender();
+      return undefined;
+    }
     let live = true;
     loadPages()
       .then(() => { if (live) rerender(); })
       .catch(() => { /* the shell still renders from the manifest */ });
     return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
 
   const scrollRef = useRef(null);
@@ -81,9 +100,96 @@ export default function DocsPage() {
     transitionNavigate(link.getAttribute('href'));
   }, [transitionNavigate]);
 
-  const { prev, next } = useMemo(() => neighbors(slug), [slug]);
-  const trail = useMemo(() => breadcrumbFor(slug), [slug]);
-  const sectionCrumb = trail[0]?.title || null;
+  // A printed page can't be clicked open: unfold every expandable for the
+  // print and fold back the ones the reader had closed.
+  useEffect(() => {
+    let opened = [];
+    const before = () => {
+      opened = [...(scrollRef.current?.querySelectorAll('details:not([open])') || [])];
+      opened.forEach((d) => { d.open = true; });
+    };
+    const after = () => {
+      opened.forEach((d) => { d.open = false; });
+      opened = [];
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+
+  const { prev, next } = useMemo(() => neighbors(slug), [slug, version]);
+  const crumbs = useMemo(() => crumbsFor(slug), [slug, version]);
+  // "Level 2", "6" or "6.3": counted from where the page stands (topology.js),
+  // never typed into its title.
+  const number = useMemo(() => numberOf(topology, slug), [slug, version]);
+
+  // Phones get the same navigation as a sheet, opened from a bar that
+  // rides at the top of the page. `sheet` is what it was opened for.
+  const compact = useMedia('(max-width: 768px)');
+  // The sheet is a gradient; the tab and the phone's bar take its shade where they meet it.
+  useSheetTone(scrollRef, slug, compact);
+  const [sheet, setSheet] = useState(null); // null | 'menu' | 'search'
+  const menuButton = useRef(null);
+  const sheetRef = useRef(null);
+  const closeSheet = useCallback(() => {
+    setSheet(null);
+    menuButton.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => setSheet(null), [slug, compact]);
+  useEffect(() => {
+    if (!sheet) return undefined;
+    // Opened for searching, the search field takes the focus (ToolboxNav);
+    // opened as a menu, the sheet itself does, so reading starts inside it.
+    if (sheet === 'menu') sheetRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeSheet();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheet, closeSheet]);
+
+  // Rest the mouse on a page in the navigation and a small copy of it
+  // appears (PagePeek.jsx). The pages are in memory already, so there is
+  // nothing to fetch. Laptops only: the phone's menu is a sheet you tap.
+  const [side, setSide] = useState(null);
+  const peekPage = useCallback(
+    (s) => {
+      if (!hasPage(s)) return null;
+      const p = getPage(s);
+      const m = pageMeta[s];
+      return {
+        crumbs: crumbsFor(s),
+        number: numberOf(topology, s),
+        title: p?.title ?? m?.title ?? '',
+        description: p?.frontmatter?.description ?? m?.description ?? null,
+        ast: p?.ast ?? null,
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the toolbox itself changes only in the preview tab
+    [version],
+  );
+  // The paper as it lies when a page opens: scrolled to its top. A clicked
+  // peek grows into exactly that, so its words land on the page's words.
+  const peekMeasure = useCallback(() => {
+    const scroller = scrollRef.current;
+    const main = scroller?.querySelector('.docs-main');
+    const article = main?.querySelector('.docs-article');
+    if (!main || !article) return null;
+    const cs = getComputedStyle(main);
+    const px = (v) => parseFloat(v) || 0;
+    const r = main.getBoundingClientRect();
+    return {
+      article: article.clientWidth,
+      width: article.clientWidth + px(cs.paddingLeft) + px(cs.paddingRight),
+      pad: `${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft}`,
+      landing: { left: r.left, top: r.top + scroller.scrollTop, width: r.width, height: px(cs.minHeight) || r.height, radius: px(cs.borderTopLeftRadius) },
+    };
+  }, []);
+  const openPeeked = useCallback((s) => transitionNavigate(hrefOf(s)), [transitionNavigate]);
+  const drawPeek = useCallback((p, paper) => <PeekSheet {...p} width={paper.article} />, []);
 
   if (!known) return <NotFound slug={raw} />;
 
@@ -94,84 +200,107 @@ export default function DocsPage() {
   // toolbox disappear and re-appear on every click.
   const title = page?.title ?? meta?.title ?? '';
   const description = page?.frontmatter?.description ?? meta?.description ?? null;
-  const sourcePath = meta?.source;
-  const hrefForSection = (section) => {
-    const slug = section.items?.[0]?.slug;
-    return slug ? `/toolbox/${slug}` : '/toolbox';
-  };
 
   return (
-    <div ref={scrollRef} className="docs-scroll">
-      <div className="docs-shell">
-        <DocsSidebar sections={navSections} activeSlug={slug} />
+    <>
+      <div ref={scrollRef} className="docs-scroll" inert={sheet ? '' : undefined}>
+        <div className="docs-shell">
+          {compact ? (
+            <header className="docs-bar" data-sheet-tone="">
+              <button ref={menuButton} type="button" className="docs-bar-menu" aria-haspopup="dialog" aria-expanded={sheet === 'menu'} onClick={() => setSheet('menu')}>
+                <Menu size={18} aria-hidden="true" />
+                <span className="docs-bar-where">
+                  <span className="docs-bar-label">{crumbs.length ? crumbs[crumbs.length - 1].title : number || 'Toolbox'}</span>
+                  <span className="docs-bar-here">{title}</span>
+                </span>
+              </button>
+              <button type="button" className="docs-bar-search" aria-label="Search the toolbox" onClick={() => setSheet('search')}>
+                <Search size={18} aria-hidden="true" />
+              </button>
+            </header>
+          ) : (
+            <aside className="docs-side" ref={setSide}>
+              <div className="docs-side-glass" data-peek-edge="" aria-hidden="true" />
+              <ToolboxNav topology={topology} activeSlug={slug} variant="panel" />
+            </aside>
+          )}
 
-        <nav className="docs-mobile-sections" aria-label="Toolbox sections">
-          {navSections.map((section) => (
-            <DocsLink key={section.title} href={hrefForSection(section)} internal>
-              <span
-                className={section.title === sectionCrumb ? 'is-active' : undefined}
-              >
-                {section.title}
-              </span>
-            </DocsLink>
-          ))}
-        </nav>
+          <main className="docs-main">
+            {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
+            <article className="docs-article" key={slug}>
+              <ArticleHead crumbs={crumbs} number={number} title={title} description={description} />
 
-        <main className="docs-main">
-          <article className="docs-article">
-            {sectionCrumb && (
-              <div className="docs-section-crumb">{sectionCrumb.toUpperCase()}</div>
-            )}
-            <h1 className="docs-title">{title}</h1>
-            {description && (
-              <p className="docs-description">{description}</p>
-            )}
-
-            <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
-              {page ? <DocsNode node={page.ast} /> : null}
-            </div>
-
-            <footer className="docs-footer">
-              <div className="docs-prev-next">
-                <div>
-                  {prev != null && (
-                    <DocsLink href={`/toolbox/${prev}`} internal>
-                      <span className="docs-pn-arrow">←</span>
-                      <span className="docs-pn-label">Previous</span>
-                      <span className="docs-pn-title">{pageMeta[prev]?.title || ''}</span>
-                    </DocsLink>
-                  )}
+              <ChecklistProvider pageKey={slug} ast={page?.ast}>
+                <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
+                  {page ? <DocsNode node={page.ast} /> : null}
                 </div>
-                <div className="docs-pn-right">
-                  {next != null && (
-                    <DocsLink href={`/toolbox/${next}`} internal>
-                      <span className="docs-pn-arrow">→</span>
-                      <span className="docs-pn-label">Next</span>
-                      <span className="docs-pn-title">{pageMeta[next]?.title || ''}</span>
-                    </DocsLink>
-                  )}
-                </div>
-              </div>
-              {sourcePath && (
-                <div className="docs-edit-link">
-                  <a
-                    href={`https://github.com/LennartvdM/NFLX-nieuwe-structuur/blob/main/${sourcePath}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Edit this page on GitHub
-                  </a>
-                </div>
-              )}
-            </footer>
-          </article>
+                <ChecklistBar />
+              </ChecklistProvider>
 
-          <aside className="docs-rail">
+              <footer className="docs-footer">
+                {prev != null && (
+                  <DocsLink href={prev ? `/toolbox/${prev}` : '/toolbox'} internal>
+                    <span className="docs-pn docs-pn-prev">
+                      <ArrowLeft size={16} aria-hidden="true" />
+                      <span className="docs-pn-text">
+                        <span className="docs-pn-label">Previous</span>
+                        <span className="docs-pn-title">{navTitle(prev)}</span>
+                      </span>
+                    </span>
+                  </DocsLink>
+                )}
+                {next != null && (
+                  <DocsLink href={`/toolbox/${next}`} internal>
+                    <span className="docs-pn docs-pn-next">
+                      <span className="docs-pn-text">
+                        <span className="docs-pn-label">Next</span>
+                        <span className="docs-pn-title">{navTitle(next)}</span>
+                      </span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </DocsLink>
+                )}
+              </footer>
+            </article>
+
             {page ? <DocsTocRail ast={page.ast} scrollContainerRef={scrollRef} /> : null}
-          </aside>
-        </main>
+          </main>
+        </div>
       </div>
-    </div>
+
+      {/* The phone's menu. A sibling of the scroller inside the route slide
+          (CLAUDE.md rule 11), so it rides the page transition and is
+          clipped with the page. */}
+      {!compact && <PagePeek zone={side} resolve={peekPage} render={drawPeek} measure={peekMeasure} onOpen={openPeeked} />}
+
+      {compact && sheet && (
+        <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">
+          <ToolboxNav topology={topology} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * The way down to a page, without the page itself: its level, its phase,
+ * the chapter it is in (topology.js). Each step links to its page when it
+ * has one; a level's own page has nothing above it to show.
+ */
+function crumbsFor(slug) {
+  return trailOf(topology, slug).map((t) => ({ title: t.title, href: t.slug != null ? hrefOf(t.slug) : null }));
+}
+const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
+
+function useMedia(query) {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', notify);
+      return () => mq.removeEventListener('change', notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
   );
 }
 

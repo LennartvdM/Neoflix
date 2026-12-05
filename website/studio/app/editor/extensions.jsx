@@ -327,9 +327,17 @@ export function editorExtensions({ rel, placeholder = 'Type “/” for blocks, 
         if (node.type.name === 'heading') return `Heading ${node.attrs.level}`;
         if (node.type.name === 'detailsSummary') return 'Summary — what readers click to expand';
         if (node.type.name === 'paragraph') {
-          const $p = editor.state.doc.resolve(pos);
-          if ($p.depth === 0) return placeholder;
-          return 'Type “/” for blocks';
+          // This runs while a transaction is being applied, when
+          // `editor.state` is still the document from BEFORE it: `pos`
+          // belongs to the new one. Resolving it in the old one gave the
+          // wrong depth at best and, when a block was inserted at the end
+          // of a page, a position past the old end — a RangeError that
+          // threw the whole insert away ("/hint" on the last line did
+          // nothing). So only trust the old document where it still holds
+          // this very node; the next selection change settles the rest.
+          const doc = editor.state.doc;
+          const same = pos < doc.content.size && doc.nodeAt(pos) === node;
+          return same && doc.resolve(pos).depth === 0 ? placeholder : 'Type “/” for blocks';
         }
         return '';
       },

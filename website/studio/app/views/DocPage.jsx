@@ -78,7 +78,7 @@ export default function DocPage({ rel }) {
   const state = loaded.of === `${path}@${branch}` ? loaded.status : 'loading';
   return (
     <>
-      <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} />
+      <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} rel={rel} />
       <MirrorBanner />
       <ChangeRequestStrip />
       {state === 'loading' && <PageSkeleton />}

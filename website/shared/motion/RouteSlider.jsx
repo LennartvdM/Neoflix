@@ -108,11 +108,11 @@ export default function RouteSlider({ children }) {
       >
         <motion.div
           key={slotKey}
-          // Portal target for page-level overlays that must escape a
-          // subtree's stacking context but still belong to the page —
-          // the docs sidebar's active-row tab uses this. Anchoring them
-          // here means they slide out with the page instead of hanging
-          // over the incoming one (see DocsSidebar.jsx).
+          // The home of page-level overlays: anything layered over a
+          // page but belonging to it (the toolbox's phone menu, for one)
+          // is rendered or portal'd in here, so it slides out with the
+          // page instead of hanging over the incoming one (CLAUDE.md
+          // rule 11).
           data-route-slide=""
           custom={directionAtStart.current}
           variants={variants}

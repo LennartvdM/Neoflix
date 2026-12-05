@@ -3,12 +3,13 @@
  */
 import React, { useEffect, useState } from 'react';
 import { NodeViewWrapper, NodeViewContent } from '@tiptap/react';
-import { FileText, ArrowRight, Pencil, Link2, Image as ImageIcon, Plus, Trash2, X, MousePointerClick, LayoutGrid } from 'lucide-react';
+import { FileText, ArrowRight, Pencil, Link2, Image as ImageIcon, Plus, Trash2, X, MousePointerClick, LayoutGrid, Check, TriangleAlert, Info, Ban } from 'lucide-react';
+import { CARD_COLORS, CARD_MEANINGS } from '../../../../shared/cardTones.js';
 import { pickPage, pickMedia, relativeMd, resolveMd } from '../../components/pickers.jsx';
 import { usePagesIndex } from '../../state/pages.js';
 import { displayUrl, assetRef, assetName } from '../../lib/assets.js';
 import { docAbs } from '../../config.js';
-import { IconButton, Field, Segmented, Menu } from '../../components/ui.jsx';
+import { IconButton, Field, Segmented, Menu, Popover } from '../../components/ui.jsx';
 
 const pageRel = (editor) => editor.storage.studioMeta?.rel || '';
 
@@ -114,7 +115,7 @@ export function CardsView({ node, editor, getPos }) {
       {editor.isEditable && (
         <div className="st-block-chrome" contentEditable={false} style={{ marginBottom: 6 }}>
           <LayoutGrid size={13} /> Cards · {node.childCount}
-          <span className="st-muted">— coloured text shows on the site inside cards only</span>
+          <span className="st-muted">— give a card a colour with the dot in its corner</span>
         </div>
       )}
       <div style={{ position: 'relative' }}>
@@ -149,8 +150,9 @@ export function CardView({ node, updateAttributes, editor, getPos }) {
     if (parent.childCount <= 1) return;
     editor.view.dispatch(editor.state.tr.delete(getPos(), getPos() + node.nodeSize));
   };
+  const MarkIcon = MARK_ICONS[node.attrs.mark];
   return (
-    <NodeViewWrapper className="st-card">
+    <NodeViewWrapper className="st-card" data-color={node.attrs.color || undefined} data-mark={node.attrs.mark || undefined}>
       {(cover || editable) && (
         <div className="st-card-cover" style={cover ? { backgroundImage: `url("${cover}")` } : { height: cover ? 110 : 36 }} contentEditable={false}>
           {editable && (
@@ -163,11 +165,17 @@ export function CardView({ node, updateAttributes, editor, getPos }) {
           )}
         </div>
       )}
+      {MarkIcon && (
+        <span className="st-card-mark" contentEditable={false} aria-hidden="true">
+          <MarkIcon size={13} strokeWidth={3} />
+        </span>
+      )}
       <NodeViewContent className="st-card-body" />
       {editable && (
         <div className="st-card-foot" contentEditable={false}>
           <Link2 size={12} />
           <span title={node.attrs.target || ''}>{meta?.title || (node.attrs.target ? node.attrs.target : 'No link')}</span>
+          <CardTone color={node.attrs.color} mark={node.attrs.mark} onChange={updateAttributes} />
           <Menu
             placement="bottom-end"
             label="Card options"
@@ -182,6 +190,67 @@ export function CardView({ node, updateAttributes, editor, getPos }) {
         </div>
       )}
     </NodeViewWrapper>
+  );
+}
+
+const MARK_ICONS = { check: Check, cross: X, warning: TriangleAlert, info: Info };
+const COLOR_NAMES = { green: 'Green', red: 'Red', orange: 'Orange', yellow: 'Yellow', blue: 'Blue', purple: 'Purple' };
+
+/**
+ * A card's colour — what GitBook's cards can't have. Two ways in: by what
+ * the card means (Do, Don't…: a colour with a mark, so the meaning doesn't
+ * rest on colour alone) or by colour only.
+ */
+function CardTone({ color, mark, onChange }) {
+  const [anchor, setAnchor] = useState(null);
+  const [open, setOpen] = useState(false);
+  const set = (attrs) => {
+    onChange(attrs);
+    setOpen(false);
+  };
+  const meaning = CARD_MEANINGS.find((m) => m.color === color && m.mark === mark);
+  return (
+    <>
+      <button
+        ref={setAnchor}
+        type="button"
+        className="st-tone-dot"
+        data-color={color || undefined}
+        aria-label={`Card colour: ${meaning ? meaning.label : color ? COLOR_NAMES[color] : 'none'}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        title="Card colour"
+        onClick={() => setOpen((v) => !v)}
+      />
+      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} placement="top-end" label="Card colour">
+        <div className="st-tone-pop">
+          <div className="st-tone-label">What it says</div>
+          <div className="st-tone-meanings">
+            {CARD_MEANINGS.map((m) => {
+              const Icon = MARK_ICONS[m.mark];
+              return (
+                <button key={m.id} type="button" className="st-tone-meaning" data-color={m.color} aria-pressed={meaning === m} onClick={() => set({ color: m.color, mark: m.mark })}>
+                  <span className="st-card-mark">
+                    <Icon size={12} strokeWidth={3} />
+                  </span>
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="st-tone-label">Just a colour</div>
+          <div className="st-tone-swatches">
+            {CARD_COLORS.map((c) => (
+              <button key={c} type="button" className="st-tone-dot" data-color={c} aria-label={COLOR_NAMES[c]} title={COLOR_NAMES[c]} aria-pressed={color === c && !mark} onClick={() => set({ color: c, mark: null })} />
+            ))}
+            <button type="button" className="st-tone-none" aria-pressed={!color} onClick={() => set({ color: null, mark: null })}>
+              <Ban size={13} /> None
+            </button>
+          </div>
+          <p className="st-tone-why">A ✓ or ✗ travels with the colour, so the meaning also reaches readers who can’t tell red from green, and survives a black-and-white print.</p>
+        </div>
+      </Popover>
+    </>
   );
 }
 
