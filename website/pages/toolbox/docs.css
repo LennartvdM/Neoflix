@@ -40,7 +40,11 @@
   /* Paper and ink */
   --docs-cream: var(--cream);
   --docs-surface: var(--cool-card);
-  --docs-fill: rgba(var(--docs-navy-rgb), 0.05);
+  /* Fills on the paper (inline code, a table's head, the tab bar, a row
+     under the pointer) are a deeper shade of the paper itself. A tint of
+     the ink — navy at 5% — is a grey once it lies on a warm white, and
+     grey on cream is what makes paper look dirty. */
+  --docs-fill: rgba(196, 130, 50, 0.08);
   --docs-text: #1d1d30;
   --docs-text-light: #3c3c5d;
   --docs-text-muted: #62627c; /* 5.4:1 on the paper */
