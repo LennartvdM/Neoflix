@@ -1,4 +1,4 @@
-# 1. Preproduction
+# Preproduction
 
 Neoflix supports medical teams with implementation guidance, helping introduce video review strategies and integrate them into existing workflows. The platform facilitates sharing experiences and best practices while maintaining privacy and respect. Additionally, Neoflix provides tools for connecting to a global learning community, fostering collaboration among medical professionals.
 

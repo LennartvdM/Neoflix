@@ -1,4 +1,4 @@
-# 10. Previewing
+# Previewing
 
 Previewing recorded procedures with the providers who were recorded, before in-depth plenary review during _Neoflix,_ maximizes learning potential and is essential for the safe learning environment. Here's how to strategically pre-screen medical videos.
 

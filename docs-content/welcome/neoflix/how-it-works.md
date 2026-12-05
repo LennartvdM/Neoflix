@@ -6,7 +6,7 @@ description: Neoflix approach
 
 Adding video review to healthcare workflows can create long-term efficiencies despite initial time investments. Although it may seem counterintuitive to add tasks to already busy schedules, properly implemented video review programs can possibly streamline processes and create valuable opportunities for improvement.
 
-### [Fundamentals](broken-reference/)
+### [Fundamentals](../../level-1-fundamentals/level-1-fundamentals.md)
 
 Successful implementation starts with assembling a dedicated team and designing a process that is safe, straightforward, and initially limited in scope. Begin by identifying key stakeholders across different disciplines who can champion the initiative and provide diverse perspectives.
 
@@ -44,4 +44,4 @@ The Neoflix 'Record, Reflect, Refine' framework provides a structured approach t
 
 Remember that implementing such a program is an iterative process. Regularly solicit feedback from participants and be prepared to adjust your approach as you learn what works best for your organization. With patience and persistence, video review can become a valuable tool for continuous improvement in healthcare delivery.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td>LEVEL 1: Fundamentals</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr><tr><td></td><td>LEVEL 2: In action</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr><tr><td></td><td>LEVEL 3: Growth</td><td></td><td><a href="broken-reference/">broken-reference</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td>Level 1: Fundamentals</td><td></td><td><a href="../../level-1-fundamentals/level-1-fundamentals.md">level-1-fundamentals.md</a></td></tr><tr><td></td><td>Level 2: In Action</td><td></td><td><a href="../../level-2-in-action/level-2-in-action.md">level-2-in-action.md</a></td></tr><tr><td></td><td>Level 3: Growth</td><td></td><td><a href="../../level-3-growth/level-3-growth.md">level-3-growth.md</a></td></tr></tbody></table>

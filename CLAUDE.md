@@ -58,7 +58,9 @@ working in; they're short, and GitHub renders them when browsing too.
    GitBook, or retire the chain first (decision documented in AUDIT.md §7.1).
    Coloured cards (`<tr data-color="…" data-mark="…">`, STUDIO.md “Beyond
    GitBook”) are syntax GitBook doesn't have: a mirror push writes the
-   page back without them.
+   page back without them. The same goes for the toolbox's structure
+   (rule 14): a mirror push would put back GitBook's groups, the typed
+   numbers and the stale headings.
 2. **`generated/` and `public/docs-assets/` are build output.** Never
    hand-edit; never commit files into them. Hand-placed images belong in
    `public/previews/` or another tracked directory.
@@ -196,6 +198,28 @@ working in; they're short, and GitHub renders them when browsing too.
     `studio/core/jsfields.js`, which rewrites only the edited value's
     characters — never regenerate these files from an AST. Toolbox edits
     from the Studio are subject to rule 1; it shows a banner saying so.
+
+14. **The toolbox's structure is written down once, and nobody types a
+    number.** `docs-content/SUMMARY.md` is one nested list: nesting is
+    containment, `* Level: [In Action](…)` marks a level and
+    `* Phase: [Record](…)` a phase of one. `pages/toolbox/topology.js`
+    counts from where things stand — levels 1, 2, 3; chapters straight
+    through the levels (Level 2 opens with chapter 5); pages 5.1, 5.2 —
+    for the site's navigation, the article's heading, search,
+    previous/next, and the Studio's page tree alike. So: **never put a
+    number in a title, a heading or a link's text** ("Preparation and
+    Consent", not "5. Preparation and Consent"; the Studio's Site health
+    flags one), and never infer structure from a name — if the tree
+    should say something new, give it a word, as `Level:` and `Phase:`
+    are. A page's title in the tree and its `# Heading` are the same
+    words (the Studio renames both together; a test compares them).
+    This replaced GitBook's workarounds — a group plus a first page
+    repeating its name, pages titled in capitals as dividers, numbers
+    typed into titles — which had left 26 headings with stale numbers.
+    The **file paths still carry the old numbers**
+    (`level-2-in-action/5.-preparation-and-consent/`): those are public
+    URLs, on printed QR codes among other places. Don't rename files to
+    match; a reordered chapter keeps its address.
 
 ## Verifying changes
 

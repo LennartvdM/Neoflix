@@ -117,7 +117,7 @@ const STOPS = [
     side: 'right-start',
     sidebar: true,
     title: 'Your toolbox, page by page',
-    body: 'Click a page to open it. Drag pages to reorder them, and use + to add a page or a group.',
+    body: 'Click a page to open it. Drag pages to reorder them, and use + to add a page or a level. Chapters and pages are numbered for you.',
   },
   {
     target: 'search',

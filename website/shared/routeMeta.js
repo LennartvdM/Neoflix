@@ -82,7 +82,7 @@ export function clampDescription(text, limit = DESCRIPTION_LIMIT) {
 /**
  * Meta for one toolbox page.
  *
- * `page` is an entry from the docs manifest ({ title, description }).
+ * `page` is an entry from the docs manifest ({ title, label?, description }).
  * Only 14 of the 74 pages carry a description of their own, so the rest
  * fall back to their opening paragraph — passed in as `leadText` by
  * whichever caller has the compiled page to hand. A page with neither
@@ -90,7 +90,8 @@ export function clampDescription(text, limit = DESCRIPTION_LIMIT) {
  * because 60 identical descriptions is its own SEO problem.
  */
 export function toolboxRouteMeta(slug, page, leadText) {
-  const title = page?.title || 'Toolbox';
+  // `label` is a level's page: "Level 2: In Action" (build-docs.mjs).
+  const title = page?.label || page?.title || 'Toolbox';
   const authored = String(page?.description || '').trim();
   const lead = String(leadText || '').trim();
 

@@ -1,4 +1,4 @@
-# 3. Safe, Simple & Small
+# Safe, Simple & Small
 
 ## Starting your video review project: safe, simple, small
 

@@ -1,22 +1,27 @@
 /**
- * Sidebar.jsx — GitBook's left column: the space, search, and the page
- * tree (drag to reorder or nest, hover for + and ⋯), then the site's own
- * pages and the workspace tools.
+ * Sidebar.jsx — the left column: the space, search, and the page tree
+ * (drag to reorder or nest, hover for + and ⋯), then the site's own pages
+ * and the workspace tools.
+ *
+ * The tree is the toolbox's course: levels, their phases, chapters, pages.
+ * Numbers are shown, never typed — they are counted from where a page
+ * stands (core/summary.js `outline`, the same counting the site does).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FolderPlus, FilePlus2, Laptop,
+  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
-  useSummary, addPage, addGroup, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
+  useSummary, addPage, addLevel, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
 } from '../state/tree.js';
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
+import { outline } from '../../core/summary.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
@@ -87,7 +92,11 @@ export default function Sidebar() {
     for (const g of tree.groups) walk(g.items, []);
   }, [tree, currentRel, toggleExpanded]);
 
+  // What each page is in the course, and its number (never typed: counted).
+  const course = useMemo(() => (tree ? outline(tree) : new Map()), [tree]);
+
   const ctx = {
+    course,
     currentRel, expanded, toggleExpanded, drag, setDrag, drop, setDrop, renaming, setRenaming, pages, drafts,
     openIcon: (rel, anchor) => setIconFor({ rel, anchor }),
     async onAdd(where) {
@@ -138,11 +147,18 @@ export default function Sidebar() {
               items={[
                 { label: 'New page', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: tree.groups[tree.groups.length - 1].id }) },
                 {
-                  label: 'New group',
-                  icon: FolderPlus,
+                  label: 'New level',
+                  icon: Layers,
                   onSelect: async () => {
-                    const title = await ask.prompt({ title: 'New group', placeholder: 'e.g. Level 4: Mastery', confirmLabel: 'Create' });
-                    if (title) addGroup(title.trim());
+                    const title = await ask.prompt({
+                      title: 'New level',
+                      message: 'Only its name: the level’s number, and its chapters’ numbers, are counted for you.',
+                      placeholder: 'e.g. Mastery',
+                      confirmLabel: 'Create',
+                    });
+                    if (!title?.trim()) return;
+                    const rel = await addLevel(title.trim());
+                    go('docs', rel);
                   },
                 },
               ]}
@@ -337,6 +353,8 @@ function TreeItem({ node, depth, ctx }) {
   const active = ctx.currentRel === node.path;
   const meta = ctx.pages[docAbs(node.path)];
   const dirty = !!ctx.drafts[docAbs(node.path)];
+  const info = ctx.course.get(node.path);
+  const KindIcon = info?.role === 'level' ? Layers : info?.role === 'phase' ? Milestone : FileText;
   const [menuOpen, setMenuOpen] = useState(false);
   const drop = ctx.drop?.id === node.id ? ctx.drop.zone : undefined;
 
@@ -421,7 +439,7 @@ function TreeItem({ node, depth, ctx }) {
           <span className="st-chevron-spacer" />
         )}
         <span className="st-nav-emoji" aria-hidden="true">
-          {meta?.icon || <FileText size={14} color="var(--st-faint)" />}
+          {meta?.icon || <KindIcon size={14} color={KindIcon === FileText ? 'var(--st-faint)' : 'var(--st-accent)'} />}
         </span>
         {ctx.renaming === node.id ? (
           <RenameInput
@@ -432,7 +450,17 @@ function TreeItem({ node, depth, ctx }) {
             }}
           />
         ) : (
-          <span className="st-nav-label" title={node.title}>
+          <span className="st-nav-label" title={info?.number ? `${info.number} · ${node.title}` : node.title}>
+            {info?.number && (
+              <span className="st-nav-num" data-role={info.role}>
+                {info.number}
+              </span>
+            )}
+            {info?.role === 'phase' && (
+              <span className="st-nav-num" data-role="phase">
+                Phase
+              </span>
+            )}
             {node.title}
           </span>
         )}
@@ -461,6 +489,22 @@ function TreeItem({ node, depth, ctx }) {
                   if (rel) go('docs', rel);
                 },
               },
+              ...(info?.canBeLevel
+                ? [
+                    'sep',
+                    info.role === 'level'
+                      ? { label: 'Make it an ordinary page', icon: FileText, onSelect: () => setPageKind(node.id, null) }
+                      : { label: 'Make it a level', icon: Layers, onSelect: () => setPageKind(node.id, 'level') },
+                  ]
+                : []),
+              ...(info?.canBePhase
+                ? [
+                    'sep',
+                    info.role === 'phase'
+                      ? { label: 'Make it an ordinary page', icon: FileText, onSelect: () => setPageKind(node.id, null) }
+                      : { label: 'Make it a phase', icon: Milestone, onSelect: () => setPageKind(node.id, 'phase') },
+                  ]
+                : []),
               'sep',
               {
                 label: 'Copy link to live page',

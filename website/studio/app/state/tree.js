@@ -1,7 +1,8 @@
 /**
- * tree.js — page-tree operations (GitBook's sidebar), as file edits.
+ * tree.js — page-tree operations, as file edits.
  *
- * The tree IS docs-content/SUMMARY.md. Moving a page edits only that file
+ * The tree IS docs-content/SUMMARY.md (core/summary.js says how it is
+ * written, levels and phases included). Moving a page edits only that file
  * (URLs come from file paths, so they never change). Creating, renaming,
  * duplicating and deleting also touch the page files themselves. All of
  * it goes through workspace drafts, so it is undoable until saved and
@@ -12,7 +13,7 @@ import { ws, useWs, readText, writeText, deleteFile, listFiles, flushEdits } fro
 import { STUDIO, docAbs, docRel } from '../config.js';
 import {
   parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
-  renameNode, newPageNode, newGroup, pathForNewPage,
+  renameNode, newPageNode, newGroup, pathForNewPage, setKind,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
@@ -82,11 +83,25 @@ export async function addPage({ where, title = 'Untitled' }) {
   return rel;
 }
 
-export async function addGroup(title) {
+/** Make a page a level or a phase, or (kind: null) an ordinary page again. Numbers follow by themselves. */
+export async function setPageKind(id, kind) {
   const tree = await currentTree();
-  const g = newGroup(title);
-  await writeTree({ ...structuredClone(tree), groups: [...tree.groups, g] });
-  return g;
+  await writeTree(setKind(tree, id, kind));
+}
+
+/** A new level at the end of the course: a page of its own, and room for chapters under it. */
+export async function addLevel(title) {
+  let tree = await currentTree();
+  let list = tree.groups.find((g) => g.title == null);
+  if (!list) {
+    list = newGroup(null);
+    tree = { ...structuredClone(tree), groups: [list, ...tree.groups] };
+  }
+  const existing = listFiles().map((f) => docRel(f.path));
+  const rel = pathForNewPage(tree, title, { group: list.id }, existing);
+  await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null });
+  await writeTree(insertNode(tree, { ...newPageNode(title, rel), kind: 'level' }, { group: list.id }));
+  return rel;
 }
 
 export async function renameGroup(id, title) {

@@ -56,6 +56,13 @@ repository root — **but that directory is mirrored from GitBook** (repo
 first (AUDIT.md §7.1). Only images and files actually linked from a page are
 published.
 
+**The toolbox's structure** — which pages are levels, which are phases,
+what order the chapters come in — is `docs-content/SUMMARY.md`: one nested
+list, with `Level:` or `Phase:` in front of the pages that are one. Numbers
+are counted from it, never typed (CLAUDE.md rule 14): to renumber, move
+the line. A page's title is the link text there *and* the `# Heading` of
+its file — change both (the Studio does).
+
 `pages/toolbox/` is the *reader* — the sidebar, the page layout, and the
 blocks that render GitBook's callouts, tabs, cards and file links. Change
 things here to alter how Toolbox pages look, not what they say.

@@ -1,15 +1,29 @@
 /**
  * summary.js — docs-content/SUMMARY.md as an editable tree.
  *
- * SUMMARY.md is GitBook's table of contents: `## Group` headings, then
- * nested `* [Title](path.md)` bullets. The toolbox sidebar is built from
- * it, so reordering pages in the Studio is an edit to this file only —
- * page files stay where they are, which keeps every URL stable.
+ * SUMMARY.md is the toolbox's table of contents: one nested list of
+ * `* [Title](path.md)` bullets, where nesting is containment. Two words in
+ * front of a link say what a list can't: `* Level: [In Action](…)` is a
+ * numbered level of the course, `* Phase: [Record](…)` a stretch of a
+ * level. Nobody types a number — pages/toolbox/topology.js counts levels,
+ * chapters and pages from where they stand, for the site and (through
+ * `outline` below) for the Studio's tree.
+ *
+ * The toolbox sidebar is built from this file, so reordering pages in the
+ * Studio is an edit to it only — page files stay where they are, which
+ * keeps every URL stable.
+ *
+ * (GitBook wrote this file as `## Group` headings over flat lists. That
+ * still parses — a heading opens a titled group — and is still written
+ * back as it was read.)
  *
  * Tree shape:
  *   { heading: '# Table of contents', groups: [
- *       { id, title, items: [ { id, title, path, children: [...] } ] } ] }
+ *       { id, title, items: [ { id, title, path, kind?, children: [...] } ] } ] }
+ * The list itself is one group with `title: null`; `kind` is 'level' or
+ * 'phase'.
  */
+import { buildTopology, locate, numberOf } from '../../pages/toolbox/topology.js';
 
 let seq = 0;
 const nid = (p) => `${p}${(seq++).toString(36)}`;
@@ -32,7 +46,7 @@ export function parseSummary(src) {
       stack = [{ depth: -1, items: group.items }];
       continue;
     }
-    const m = line.match(/^(\s*)[*-]\s+\[(.*)\]\((.*)\)\s*$/);
+    const m = line.match(/^(\s*)[*-]\s+(?:(Level|Phase):\s+)?\[(.*)\]\((.*)\)\s*$/);
     if (!m) continue;
     if (!group) {
       group = { id: nid('g'), title: null, items: [] };
@@ -40,9 +54,10 @@ export function parseSummary(src) {
       stack = [{ depth: -1, items: group.items }];
     }
     const depth = Math.floor(m[1].length / 2);
-    let path = m[3].trim();
+    let path = m[4].trim();
     if (path.startsWith('<') && path.endsWith('>')) path = path.slice(1, -1);
-    const node = { id: nid('p'), title: m[2], path, children: [] };
+    const node = { id: nid('p'), title: m[3], path, children: [] };
+    if (m[2]) node.kind = m[2].toLowerCase();
     while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop();
     stack[stack.length - 1].items.push(node);
     stack.push({ depth, items: node.children });
@@ -55,7 +70,8 @@ export function serializeSummary(tree) {
   const walk = (items, depth) => {
     for (const it of items) {
       const dest = /[\s()<>]/.test(it.path) ? `<${it.path}>` : it.path;
-      out += `${'  '.repeat(depth)}* [${it.title}](${dest})\n`;
+      const kind = it.kind === 'level' ? 'Level: ' : it.kind === 'phase' ? 'Phase: ' : '';
+      out += `${'  '.repeat(depth)}* ${kind}[${it.title}](${dest})\n`;
       walk(it.children || [], depth + 1);
     }
   };
@@ -150,6 +166,46 @@ export function renameNode(tree, id, title) {
   return t;
 }
 
+/** Mark a page as a level or a phase, or (kind: null) as an ordinary page again. */
+export function setKind(tree, id, kind) {
+  const t = clone(tree);
+  const e = findById(t, id);
+  if (!e) return t;
+  if (kind) e.node.kind = kind;
+  else delete e.node.kind;
+  return t;
+}
+
+/**
+ * What each page of the tree is in the course, as the site will draw it:
+ *   Map(path → { role, number })
+ * role: 'level' | 'block' (a top-level page that is not a level, such as
+ * the welcome) | 'phase' | 'chapter' (numbered, directly in a level or a
+ * phase) | 'page'; number: "Level 2", "5", "5.1" or ''.
+ * Also says what a page could become where it stands: `canBeLevel` (it is
+ * at the top of the list), `canBePhase` (it is directly inside a
+ * top-level page).
+ */
+export function outline(tree) {
+  const toItem = (n) => ({ title: n.title, slug: n.path, kind: n.kind, children: n.children.map(toItem) });
+  const topology = buildTopology(tree.groups.map((g) => ({ title: g.title, items: g.items.map(toItem) })));
+  const out = new Map();
+  for (const e of flatten(tree)) {
+    const at = locate(topology, e.node.path);
+    const inList = e.group.title == null;
+    let role = 'page';
+    if (at && !at.chain.length) role = at.group ? 'phase' : at.block.kind === 'level' ? 'level' : 'block';
+    else if (at && at.chain.length === 1 && at.block.kind === 'level') role = 'chapter';
+    out.set(e.node.path, {
+      role,
+      number: numberOf(topology, e.node.path),
+      canBeLevel: inList && e.depth === 0,
+      canBePhase: inList && e.depth === 1,
+    });
+  }
+  return out;
+}
+
 export function newPageNode(title, path) {
   return { id: nid('p'), title, path, children: [] };
 }
@@ -171,7 +227,8 @@ export function slugify(title) {
 
 /**
  * Where a new page's file goes. Under a parent that is a folder's
- * README it lands in that folder; under a leaf page it lands in a folder
+ * README (or is named after its folder) it lands in that folder; under a
+ * leaf page it lands in a folder
  * named after the leaf (the leaf's own URL doesn't change); at the top of
  * a group it lands next to the group's first page.
  */
@@ -181,7 +238,10 @@ export function pathForNewPage(tree, title, where, existing) {
   const ref = where.inside ? findById(tree, where.inside) : where.before || where.after ? findById(tree, where.before || where.after) : null;
   if (where.inside && ref) {
     const p = ref.node.path;
-    dir = /(^|\/)README\.md$/i.test(p) ? p.replace(/(^|\/)README\.md$/i, '') : p.replace(/\.md$/i, '');
+    // A page named after its own folder (level-3-growth/level-3-growth.md,
+    // as the levels are) is that folder's front page, like a README.
+    const own = /^(.*\/)?([^/]+)\/\2\.md$/i.exec(p);
+    dir = own ? `${own[1] || ''}${own[2]}` : /(^|\/)README\.md$/i.test(p) ? p.replace(/(^|\/)README\.md$/i, '') : p.replace(/\.md$/i, '');
   } else if (ref) {
     const p = ref.node.path;
     const parentDir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';

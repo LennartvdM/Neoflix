@@ -2,7 +2,7 @@
 description: Practical guidance
 ---
 
-# 4. Learning from success stories
+# Learning from success stories
 
 As video review programs become more widespread in healthcare institutions globally, hospitals are sharing their experiences and best practices. These insights offer valuable guidance for organizations looking to implement or enhance their own initiatives. The experiences of pioneering hospitals provide a roadmap for navigating the ethical, legal, and practical challenges associated with video review in medical settings.
 

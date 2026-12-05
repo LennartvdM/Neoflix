@@ -10,7 +10,8 @@ here shows up there too.
 | | |
 |---|---|
 | `ToolboxPage.jsx` | The page: navigation, article, "on this page" rail; on a phone, the bar at the top and the menu it opens |
-| `ToolboxNav.jsx` | The navigation: search over the page tree, and the tab that marks the page you are on. One component for the laptop's glass panel and the phone's sheet |
+| `topology.js` | The toolbox as a course: levels, phases, numbered chapters, pages — read from `docs-content/SUMMARY.md`, with every number counted from position. The navigation, the article's heading, search, previous/next and the Studio's page tree all ask it |
+| `ToolboxNav.jsx` | The navigation: search over the course, and the tab that marks the page you are on. One component for the laptop's glass panel and the phone's sheet |
 | `searchIndex.js` | The search itself — built in the browser from the pages already loaded; no server, nothing sent anywhere |
 | `DocsTocRail.jsx` | "On this page" (only on pages with two headings or more) |
 | `DocsNode.jsx` | Turns the compiled markdown into React |
@@ -25,6 +26,10 @@ Three things on the site's video backdrop: the navigation is one pane of
 dark glass; the page is a sheet of the site's warm paper; and the page you
 are on is a **tab** in that same paper, lying across the glass and reaching
 over the gap to join the page — it glides to the next row when you move.
+The glass shows the course as it is built: a block per level with its
+number on a tile, one open at a time; a rail hanging from the open one,
+with Level 2's phases as stations on it; chapters and pages beside the
+rail, numbers in a column of their own.
 On a phone the paper fills the screen and the glass is a bar and a
 full-screen menu. `docs.css` opens with the scale everything is built on
 (type 12·13·14·16·18·21·26·30·40, corners 8·14·22, the colour tokens);
@@ -44,10 +49,20 @@ a new rule should use those rather than a new number.
   open and close. The navigation's scroller is one gap wider than the glass
   so the tab can cross to the paper; that is also why it shows no
   scrollbar.
-- **A page has two names.** The tree's (from `SUMMARY.md`) and its own
-  heading; in 26 pages they differ, mostly by an older number. Anything
-  that points at a page — search, previous/next, page links — uses the
-  tree's (`navTitle` in `docsIndex.js`).
+- **Nobody types a number** (`CLAUDE.md` rule 14). A title is words only;
+  `topology.js` counts. What is drawn apart from the title asks
+  `numberOf` (the heading's teal number, the navigation's column); what
+  names a page in a sentence asks `navTitle` in `docsIndex.js` ("5.
+  Preparation and Consent", "Level 2 · In Action") — search, previous/next,
+  page links. Don't rebuild either from a title.
+- **The navigation's number column is sized in characters** (`--num` on
+  `.docs-nav-num`, from the longest number in the block), and a row under
+  a chapter repeats the chapter's column as empty space so its own number
+  starts under the chapter's title. One column per block, not per phase,
+  or Record's "5" and Reflect's "10" stop lining up.
+- **A block's header must sit directly before its fold** (`.docs-nav-sub`):
+  when a fold is shut over the page you are on, the tab rests on the
+  element before it.
 - **Card tables come in two spellings** — `<table data-view="cards" …>`
   and `<table data-card-size="large" data-view="cards">`. The compiler
   takes both; a card written entirely in green or red text becomes a

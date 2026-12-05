@@ -4,6 +4,7 @@
 // compatibility for PascalDashCase slugs from legacy content links.
 import manifest from '../../generated/docs-manifest.json';
 import legacySlugMap from './legacySlugMap';
+import { buildTopology, nameOf } from './topology';
 
 export const navSections = manifest.sections || [];
 export const pageMeta = manifest.pages || {};
@@ -82,7 +83,7 @@ export function normalizeSlug(slug) {
   return String(slug).replace(/^\/+|\/+$/g, '');
 }
 
-// Flat ordered list of slugs from nav, used for prev/next and breadcrumbs.
+// Flat ordered list of slugs from nav, used for prev/next and search order.
 export const orderedSlugs = (() => {
   const out = [];
   const walk = (items) => {
@@ -95,22 +96,17 @@ export const orderedSlugs = (() => {
   return out;
 })();
 
-// What the tree calls each page. Not always the page's own heading: 26 of
-// the 74 pages carry an older number in their H1 than in the tree ("2.
-// Preparation and Consent" under "5. Preparation and Consent"). Anything
-// that points AT a page — search, previous/next, page links — uses this
-// name, so it can be found in the tree under the same words.
-const navTitles = (() => {
-  const out = new Map();
-  const walk = (items) => {
-    for (const item of items || []) {
-      if (item.slug != null && !out.has(item.slug)) out.set(item.slug, item.title);
-      walk(item.children);
-    }
-  };
-  for (const section of navSections) walk(section.items);
-  return out;
-})();
+// The toolbox as a course — levels, phases, chapters — read back out of the
+// flat table of contents (topology.js).
+export const topology = buildTopology(navSections);
+
+// What the toolbox calls each page. Not always the page's own heading: 26
+// of the 74 pages carry an older number in their H1 than in the tree ("2.
+// Preparation and Consent" under "5. Preparation and Consent"), and a
+// level's or a phase's page is headed in capitals. Anything that points AT
+// a page — search, previous/next, page links — uses this name, so it can
+// be found in the navigation under the same words.
+const navTitles = new Map(orderedSlugs.map((slug) => [slug, nameOf(topology, slug)]));
 export function navTitle(slug) {
   return navTitles.get(slug) ?? pageMeta[slug]?.title ?? '';
 }
@@ -122,25 +118,4 @@ export function neighbors(slug) {
     prev: i > 0 ? orderedSlugs[i - 1] : null,
     next: i < orderedSlugs.length - 1 ? orderedSlugs[i + 1] : null,
   };
-}
-
-export function breadcrumbFor(slug) {
-  // Walk the nav tree DFS and capture the title chain for the match.
-  for (const section of navSections) {
-    const path = findInTree(section.items, slug);
-    if (path) return [{ title: section.title, slug: null }, ...path];
-  }
-  return [];
-}
-
-function findInTree(items, slug, trail = []) {
-  for (const item of items || []) {
-    const here = [...trail, { title: item.title, slug: item.slug }];
-    if (item.slug === slug) return here;
-    if (item.children && item.children.length) {
-      const hit = findInTree(item.children, slug, here);
-      if (hit) return hit;
-    }
-  }
-  return null;
 }

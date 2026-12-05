@@ -1,4 +1,4 @@
-# 6. Recording equipment
+# Recording equipment
 
 Emergency and intensive care environments are dynamic and unpredictable. While specialized recording equipment can be ideal, the ability to capture critical moments for review often depends on adaptability and accessibility. Prioritizing device flexibility allows for timely recording, maximizing learning opportunities:
 

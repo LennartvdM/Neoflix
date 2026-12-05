@@ -1,4 +1,4 @@
-# 2. Planning your initiative
+# Planning your initiative
 
 To successfully integrate video review into your practice, consider the following key areas:
 

@@ -1,4 +1,4 @@
-# REFINE
+# Refine
 
 **Ready to transform learning into action?** Now that your video review session is complete, it's time to harness its power for real-world improvement. This section dives into practical ways to use your video insights to elevate patient care.
 

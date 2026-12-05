@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight, ChevronRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
-import { breadcrumbFor, getPage, hasPage, loadPages, navSections, navTitle, neighbors, pageMeta, pagesReady, resolveSlug } from './docsIndex';
+import { getPage, hasPage, loadPages, navTitle, neighbors, pageMeta, pagesReady, resolveSlug, topology } from './docsIndex';
+import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
 import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
@@ -113,6 +114,10 @@ export default function DocsPage() {
 
   const { prev, next } = useMemo(() => neighbors(slug), [slug]);
   const crumbs = useMemo(() => crumbsFor(slug), [slug]);
+  // "Level 2", "6" or "6.3": counted from where the page stands (topology.js),
+  // never typed into its title.
+  const number = useMemo(() => numberOf(topology, slug), [slug]);
+  const counted = /^\d/.test(number);
 
   // Phones get the same navigation as a sheet, opened from a bar that
   // rides at the top of the page. `sheet` is what it was opened for.
@@ -156,7 +161,7 @@ export default function DocsPage() {
               <button ref={menuButton} type="button" className="docs-bar-menu" aria-haspopup="dialog" aria-expanded={sheet === 'menu'} onClick={() => setSheet('menu')}>
                 <Menu size={18} aria-hidden="true" />
                 <span className="docs-bar-where">
-                  <span className="docs-bar-label">{crumbs.length ? crumbs[crumbs.length - 1].title : 'Toolbox'}</span>
+                  <span className="docs-bar-label">{crumbs.length ? crumbs[crumbs.length - 1].title : number || 'Toolbox'}</span>
                   <span className="docs-bar-here">{title}</span>
                 </span>
               </button>
@@ -167,7 +172,7 @@ export default function DocsPage() {
           ) : (
             <aside className="docs-side">
               <div className="docs-side-glass" aria-hidden="true" />
-              <ToolboxNav sections={navSections} activeSlug={slug} variant="panel" />
+              <ToolboxNav topology={topology} activeSlug={slug} variant="panel" />
             </aside>
           )}
 
@@ -184,7 +189,11 @@ export default function DocsPage() {
                   ))}
                 </nav>
               )}
-              <h1 className="docs-title">{title}</h1>
+              {!counted && number && <p className="docs-crumbs">{number}</p>}
+              <h1 className="docs-title">
+                {counted && <span className="docs-title-num">{number}</span>}
+                {title}
+              </h1>
               {description && <p className="docs-description">{description}</p>}
 
               <ChecklistProvider pageKey={slug} ast={page?.ast}>
@@ -230,7 +239,7 @@ export default function DocsPage() {
           clipped with the page. */}
       {compact && sheet && (
         <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">
-          <ToolboxNav sections={navSections} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
+          <ToolboxNav topology={topology} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
         </div>
       )}
     </>
@@ -238,20 +247,12 @@ export default function DocsPage() {
 }
 
 /**
- * The way down to a page, without the page itself: its section, then the
- * pages it sits under. A section whose first page carries its name links
- * to that page; on that page itself there is nothing above to show.
+ * The way down to a page, without the page itself: its level, its phase,
+ * the chapter it is in (topology.js). Each step links to its page when it
+ * has one; a level's own page has nothing above it to show.
  */
 function crumbsFor(slug) {
-  const trail = breadcrumbFor(slug);
-  if (!trail.length) return [];
-  const [section, ...pages] = trail;
-  const first = navSections.find((s) => s.title === section.title)?.items[0];
-  const named = first && first.title.trim().toLowerCase() === section.title.trim().toLowerCase();
-  if (named && first.slug === slug) return [];
-  const out = [{ title: section.title, href: named ? hrefOf(first.slug) : null }];
-  for (const p of pages.slice(0, -1)) out.push({ title: p.title, href: hrefOf(p.slug) });
-  return out;
+  return trailOf(topology, slug).map((t) => ({ title: t.title, href: t.slug != null ? hrefOf(t.slug) : null }));
 }
 const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
 

@@ -27,6 +27,7 @@ import {
   pageFileName,
   parseSummary,
 } from "./lib/compile-docs.mjs";
+import { buildTopology } from "../pages/toolbox/topology.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, "..");
@@ -135,6 +136,12 @@ async function main() {
     navSections = parseSummary(summary, pageSlugs);
   } catch (err) {
     console.warn(`[build-docs] no SUMMARY.md (${err.message})`);
+  }
+
+  // A level's page is headed with its name alone ("In Action"); out of
+  // context — a browser tab, a search result — it needs its number too.
+  for (const block of buildTopology(navSections)) {
+    if (block.kind === "level" && pageMeta[block.slug]) pageMeta[block.slug].label = `Level ${block.number}: ${block.title}`;
   }
 
   // 6. Emit manifest + the single client-side page bundle

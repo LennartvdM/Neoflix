@@ -1,4 +1,4 @@
-# 18. Expanding Your Video Program
+# Expanding Your Video Program
 
 ## **Unlock the Power of Shared Insights**
 

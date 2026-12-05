@@ -758,40 +758,52 @@ export function finalizeGbFrame(frame) {
 // SUMMARY.md → nav tree
 // ---------------------------------------------------------------------------
 
+/**
+ * docs-content/SUMMARY.md → the table of contents the site draws.
+ *
+ * The file is one nested list of pages; nesting is containment. Two words
+ * in front of a link say what a list can't: `Level:` (a numbered level of
+ * the course) and `Phase:` (a stretch of a level, such as Record). See
+ * pages/toolbox/topology.js, which turns this into levels, phases and
+ * numbered chapters.
+ *
+ * Returns sections: [{ title, items: [{ title, slug, kind?, children }] }].
+ * The list itself is one section with `title: null`. A `## Heading` — how
+ * GitBook grouped pages — still opens a titled section, shown as a plain
+ * group of pages.
+ */
 export function parseSummary(src, pageSlugs) {
   const lines = src.split(/\r?\n/);
   const sections = [];
   let currentSection = null;
   // Stack holds nodes at each indent depth
   let itemStack = [];
+  const open = (title) => {
+    currentSection = { title, items: [] };
+    sections.push(currentSection);
+    itemStack = [{ depth: -1, items: currentSection.items }];
+  };
 
   for (const line of lines) {
-    const h1 = line.match(/^#\s+(.*)$/);
+    if (/^#\s+/.test(line)) continue; // "Table of contents"
     const h2 = line.match(/^##\s+(.*)$/);
-    if (h1) continue; // "Table of contents"
     if (h2) {
-      currentSection = { title: h2[1].trim(), items: [] };
-      sections.push(currentSection);
-      itemStack = [{ depth: -1, items: currentSection.items }];
+      open(h2[1].trim());
       continue;
     }
-    const item = line.match(/^(\s*)\*\s+\[([^\]]+)\]\(([^)]+)\)/);
-    if (!item || !currentSection) continue;
-    const indent = item[1].length;
-    const depth = Math.floor(indent / 2);
-    const title = item[2].trim();
-    const href = item[3].trim();
-    const slug = pageSlugFromRelPath(href);
-    const node = { title, slug, children: [] };
+    const item = line.match(/^(\s*)[*-]\s+(?:(Level|Phase):\s+)?\[([^\]]+)\]\(([^)]+)\)/);
+    if (!item) continue;
+    if (!currentSection) open(null);
+    const depth = Math.floor(item[1].length / 2);
+    const href = item[4].trim().replace(/^<(.*)>$/, "$1");
+    const node = { title: item[3].trim(), slug: pageSlugFromRelPath(href), children: [] };
+    if (item[2]) node.kind = item[2].toLowerCase();
     // Pop until we find a parent one level up
     while (itemStack.length > 1 && itemStack[itemStack.length - 1].depth >= depth) {
       itemStack.pop();
     }
     itemStack[itemStack.length - 1].items.push(node);
     itemStack.push({ depth, items: node.children });
-    if (!pageSlugs.has(slug)) {
-      // Still include; slug lookup at render time will fall back to a 404-ish state.
-    }
   }
   return sections;
 }

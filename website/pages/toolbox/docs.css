@@ -54,6 +54,8 @@
   --docs-on-glass: rgba(255, 255, 255, 0.84);
   --docs-on-glass-quiet: rgba(255, 255, 255, 0.62);
   --docs-glass-focus: #9ad8d2;
+  --docs-on-glass-teal: #86cdc6; /* teal as light: where you are, on the glass */
+  --docs-glass-solid: #16263f; /* the glass's colour, opaque: for a dot that must hide the rail behind it */
 
   /* Type */
   --docs-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -76,7 +78,7 @@
   /* Layout */
   --docs-top-offset: 64px; /* the site's navbar */
   --docs-gap: 20px; /* page edge, and the gap between glass and paper */
-  --docs-nav-width: 300px;
+  --docs-nav-width: 320px;
   --docs-rail-width: 200px;
   --docs-measure: 720px;
 
@@ -248,53 +250,76 @@
 }
 .docs-nav-scroll::-webkit-scrollbar { display: none; }
 
-.docs-tree { position: relative; padding-top: 6px; }
-.docs-nav-section { position: relative; z-index: 1; }
-.docs-nav-section + .docs-nav-section { margin-top: 18px; }
+.docs-tree { position: relative; padding-top: 4px; }
 
-.docs-nav-label {
-  margin: 0 var(--docs-nav-out) 2px 10px;
-  border-radius: var(--docs-r-s);
-  color: var(--docs-on-glass-quiet);
-  font-size: var(--docs-12);
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-  transition: color 0.2s;
+/* The tree draws the course: blocks (the welcome, the levels), a rail
+   hanging from the open block's tile, phases as stations on the rail,
+   chapters and pages beside it. Its geometry, from the left:
+     --nav-in    where a block's header starts
+     --nav-rail  the rail: under the middle of the tile
+     --nav-body  where rows inside a block start — so that a row's text
+                 stands exactly under the block's name */
+.docs-nav {
+  --nav-in: 10px;
+  --nav-tile: 30px;
+  --nav-rail: calc(var(--nav-in) + 6px + var(--nav-tile) / 2);
+  --nav-body: calc(var(--nav-in) + 6px + var(--nav-tile));
+  --nav-num-size: var(--docs-13);
 }
-.docs-nav-label:not(:has(a)),
-.docs-nav-label a { display: block; padding: 8px 12px; }
-.docs-nav-label a { border-radius: inherit; color: inherit; text-decoration: none; }
-.docs-nav-label:not([data-tabbed]):has(a:hover) { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
-.docs-nav-list { margin: 0; padding: 0; list-style: none; }
-/* Pages under a page: indented, hanging from a hairline. */
-.docs-nav-sub .docs-nav-list {
-  margin: 2px 0 4px 22px;
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
-}
-.docs-nav-sub .docs-nav-row { margin-left: 6px; }
-
+/* --- rows: everything you can go to is one --- */
 .docs-nav-row {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 36px;
-  margin: 1px var(--docs-nav-out) 1px 10px;
+  margin: 1px var(--docs-nav-out) 1px var(--nav-body);
   border-radius: var(--docs-r-s);
   transition: background-color 0.15s, color 0.2s;
 }
-.docs-nav-row a {
+.docs-nav-row > a,
+.docs-nav-row > button:first-child {
   flex: 1;
   min-width: 0;
-  padding: 8px 4px 8px 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 4px 8px 10px;
+  border: 0;
   border-radius: inherit;
+  background: none;
   color: inherit;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 .docs-nav-row:not([data-tabbed]):hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .docs-nav-row[data-on-path] { color: #fff; font-weight: 550; }
+.docs-nav-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* A number has a column of its own, as wide as the longest number in its
+   list (--num: how many characters), so the titles beside it line up.
+   A row under a chapter repeats the chapter's column as empty space: its
+   own number then starts exactly under the chapter's title. */
+.docs-nav-num {
+  flex: none;
+  width: calc(var(--num, 1) * 1ch + 1px);
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--nav-num-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.docs-nav-row[data-on-path] .docs-nav-num { color: var(--docs-on-glass-teal); }
+
+.docs-nav-list { margin: 0; padding: 0; list-style: none; }
+/* Pages under a chapter: a size down. */
+.docs-nav-list:not([data-depth='0']) .docs-nav-row { min-height: 32px; font-size: var(--docs-13); }
+.docs-nav-list:not([data-depth='0']) .docs-nav-row > a { padding-top: 6px; padding-bottom: 6px; }
+.docs-nav-list:not([data-depth='0']) { padding-bottom: 4px; }
 
 .docs-nav-fold {
   flex: none;
@@ -323,6 +348,109 @@
 }
 .docs-nav-sub[data-open] { grid-template-rows: 1fr; }
 .docs-nav-sub > div { min-height: 0; overflow: hidden; }
+
+/* --- blocks: the welcome, the levels --- */
+.docs-nav-block { position: relative; z-index: 1; }
+.docs-nav-block + .docs-nav-block { margin-top: 5px; padding-top: 5px; }
+.docs-nav-block + .docs-nav-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--docs-nav-out);
+  left: var(--nav-in);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.docs-nav-blockhead { min-height: 54px; margin-left: var(--nav-in); }
+.docs-nav-blockhead > a,
+.docs-nav-blockhead > button:first-child { align-items: center; padding: 8px 4px 8px 6px; }
+/* The tile: the level's number, the way a spine carries a volume's. */
+.docs-nav-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--nav-tile);
+  height: var(--nav-tile);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--docs-r-s);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: var(--docs-16);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.docs-nav-block[data-here] .docs-nav-tile { border-color: transparent; background: var(--docs-teal-dark); }
+.docs-nav-blocktext { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.docs-nav-blockname { color: #fff; font-size: var(--docs-16); font-weight: 650; line-height: 1.2; letter-spacing: -0.005em; overflow-wrap: anywhere; transition: color 0.2s; }
+.docs-nav-blockmeta { color: var(--docs-on-glass-quiet); font-size: var(--docs-12); line-height: 1.3; transition: color 0.2s; }
+/* Under an open block's tile the rail sets off. */
+.docs-nav-blockhead::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + var(--nav-tile) / 2 + 4px);
+  bottom: -2px;
+  left: calc(var(--nav-rail) - var(--nav-in));
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--nav-rail-ink, rgba(255, 255, 255, 0.18));
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+.docs-nav-block[data-open] > .docs-nav-blockhead::after { opacity: 1; }
+
+/* --- the rail, and the phases on it --- */
+.docs-nav-body { padding-bottom: 6px; }
+.docs-nav-group { position: relative; }
+.docs-nav-group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--nav-rail);
+  width: 1px;
+  margin-left: -0.5px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s;
+}
+.docs-nav-group:last-child::before { bottom: 14px; }
+/* The stretch you are on is lit. */
+.docs-nav-group[data-here]::before { background: var(--docs-on-glass-teal); }
+
+.docs-nav-phase {
+  min-height: 32px;
+  margin-top: 8px;
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--docs-12);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.docs-nav-group:first-child > .docs-nav-phase { margin-top: 2px; }
+.docs-nav-phase > a { padding-top: 6px; padding-bottom: 6px; }
+/* A station: a ring on the rail, to the left of its row. */
+.docs-nav-phase::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--nav-rail) - var(--nav-body) - 5px);
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: 1.5px solid var(--docs-on-glass-quiet);
+  border-radius: 50%;
+  background: var(--docs-glass-solid);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.docs-nav-group[data-here] > .docs-nav-phase { color: #fff; }
+.docs-nav-group[data-here] > .docs-nav-phase::before {
+  border-color: var(--docs-on-glass-teal);
+  background: var(--docs-on-glass-teal);
+  box-shadow: 0 0 0 3px rgba(134, 205, 198, 0.2);
+}
 
 /* --- the tab --- */
 /* Placed by ToolboxNav from the active row's offset in the tree; this is
@@ -357,10 +485,15 @@
 .docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-cream) 10px); }
 .docs-nav-tab[hidden] { display: none; }
 
-.docs-nav-row[data-tabbed],
-.docs-nav-label[data-tabbed] { color: var(--docs-navy); }
-.docs-nav-row[data-tabbed] { font-weight: 650; }
+.docs-nav-row[data-tabbed] { color: var(--docs-navy); font-weight: 650; }
+.docs-nav-row[data-tabbed] .docs-nav-num { color: var(--docs-teal-dark); }
 .docs-nav-row[data-tabbed] .docs-nav-fold:hover { background: rgba(var(--docs-navy-rgb), 0.1); }
+.docs-nav-blockhead[data-tabbed] { font-weight: inherit; }
+.docs-nav-blockhead[data-tabbed] .docs-nav-blockname { color: var(--docs-navy); }
+.docs-nav-blockhead[data-tabbed] .docs-nav-blockmeta { color: var(--docs-text-muted); }
+.docs-nav-blockhead[data-tabbed] .docs-nav-tile { border-color: transparent; background: var(--docs-navy); color: var(--docs-cream); }
+.docs-nav-blockhead[data-tabbed] { --nav-rail-ink: rgba(var(--docs-navy-rgb), 0.22); }
+.docs-nav-phase[data-tabbed] { color: var(--docs-navy); }
 .docs-nav [data-tabbed] :focus-visible { outline-color: var(--docs-teal-dark); }
 
 /* --- search results --- */
@@ -453,6 +586,8 @@
   line-height: 1.4;
 }
 .docs-crumbs a { color: var(--docs-teal-dark); font-weight: 600; text-decoration: none; }
+/* On a level's own page there is no way down to show: the line says which level it is. */
+p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 .docs-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .docs-crumbs svg { flex: none; opacity: 0.6; }
 
@@ -464,6 +599,15 @@
   letter-spacing: -0.022em;
   line-height: 1.12;
   text-wrap: balance;
+}
+/* A chapter's number, counted for it: the same teal column the
+   navigation gives it. */
+.docs-title-num {
+  margin-right: 0.36em;
+  color: var(--docs-teal-dark);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 .docs-description {
   margin: 14px 0 0;
@@ -1092,7 +1236,8 @@
 }
 
 @media (max-width: 1000px) {
-  :root { --docs-nav-width: 252px; --docs-gap: 14px; }
+  :root { --docs-nav-width: 268px; --docs-gap: 14px; }
+  .docs-nav { --nav-in: 8px; --nav-tile: 28px; }
   .docs-main { padding: 32px 28px 36px; }
   .docs-title { font-size: 34px; }
 }
@@ -1185,7 +1330,13 @@
   .docs-nav[data-variant='sheet'] .docs-search { height: 50px; }
   .docs-nav-close { width: 50px; height: 50px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--docs-r-m); background: rgba(255, 255, 255, 0.09); }
   .docs-nav[data-variant='sheet'] .docs-nav-scroll { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .docs-nav[data-variant='sheet'] { --nav-in: 10px; --nav-tile: 36px; --nav-num-size: var(--docs-14); }
   .docs-nav[data-variant='sheet'] .docs-nav-row { min-height: 46px; }
+  .docs-nav[data-variant='sheet'] .docs-nav-list:not([data-depth='0']) .docs-nav-row { min-height: 42px; font-size: var(--docs-14); }
+  .docs-nav[data-variant='sheet'] .docs-nav-blockhead { min-height: 62px; }
+  .docs-nav[data-variant='sheet'] .docs-nav-blockname { font-size: var(--docs-18); }
+  .docs-nav[data-variant='sheet'] .docs-nav-blockmeta { font-size: var(--docs-13); }
+  .docs-nav[data-variant='sheet'] .docs-nav-phase { min-height: 40px; font-size: var(--docs-13); }
   .docs-nav[data-variant='sheet'] .docs-nav-fold { width: 40px; height: 40px; }
   .docs-nav[data-variant='sheet'] .docs-result > .docs-result-snippet { font-size: var(--docs-14); }
   /* In the sheet there is no paper beside the tab to join: it is a whole
@@ -1204,6 +1355,8 @@
   .docs-nav-tab,
   .docs-nav-sub,
   .docs-nav-fold svg,
+  .docs-nav-tile,
+  .docs-nav-blockhead::after,
   .docs-expandable-chevron,
   .docs-task,
   .docs-task-box,

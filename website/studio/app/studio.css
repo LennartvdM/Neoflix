@@ -243,6 +243,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-nav-item[aria-current='page'] { background: var(--st-accent-soft); color: var(--st-accent); font-weight: 500; }
 .st-nav-item .st-nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-nav-item .st-nav-emoji { width: 18px; text-align: center; flex: none; font-size: 14px; }
+/* A page's number in the course (counted, never typed), and what kind of page it is. */
+.st-nav-num { margin-right: 6px; color: var(--st-faint); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.st-nav-num[data-role='level'],
+.st-nav-num[data-role='phase'] { padding: 1px 5px; border-radius: 4px; background: var(--st-accent-soft); color: var(--st-accent); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
 .st-nav-item .st-nav-actions { display: none; gap: 2px; }
 .st-nav-item:hover .st-nav-actions, .st-nav-item:focus-within .st-nav-actions, .st-nav-item[data-menu-open] .st-nav-actions { display: flex; }
 .st-nav-item .st-dirty-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--st-warning); flex: none; }

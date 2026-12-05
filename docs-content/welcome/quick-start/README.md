@@ -67,6 +67,6 @@ As the review program progresses, consider gradually increasing the complexity a
 
 See also [How it works](../neoflix/how-it-works.md):
 
-* [LEVEL 1: Fundamentals](broken-reference/)
-* [LEVEL 2: In action](broken-reference/)
-* [LEVEL 3: Growth](broken-reference/)
+* [Level 1: Fundamentals](../../level-1-fundamentals/level-1-fundamentals.md)
+* [Level 2: In Action](../../level-2-in-action/level-2-in-action.md)
+* [Level 3: Growth](../../level-3-growth/level-3-growth.md)

@@ -1,22 +1,28 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, Search, X } from 'lucide-react';
+import { BookOpen, ChevronRight, Compass, Search, X } from 'lucide-react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
-import { breadcrumbFor, getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady } from './docsIndex';
+import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady } from './docsIndex';
 import { buildIndex, highlight, search } from './searchIndex';
+import { blockLabel, locate, openFor, trailOf } from './topology';
 
 /**
- * ToolboxNav — the toolbox's navigation: a search field over the page tree.
+ * ToolboxNav — the toolbox's navigation: a search field over the course.
  *
  * One component, two homes: the glass panel beside the article on a
  * laptop (`variant="panel"`) and the sheet a phone opens from its top bar
  * (`variant="sheet"`). Same tree, same search, same behaviour.
  *
- * The tree
- *   - Sections are labels; a section whose first page carries its name
- *     makes the label that page's link.
- *   - A page with pages under it folds. It opens when you are on it or
- *     anywhere beneath it, and its siblings close (an accordion), so the
- *     tree always shows where you are and little else.
+ * The tree draws the toolbox as what it is (topology.js reads that out of
+ * the table of contents):
+ *   - BLOCKS — the welcome and the three levels. Each has a tile (its
+ *     number), its name, and what it holds. One is open at a time: the
+ *     one you are in, or the one you opened to look.
+ *   - A RAIL hangs from the open block's tile. Level 2's three PHASES
+ *     (Record, Reflect, Refine) are stations on it; the stretch you are
+ *     on is lit.
+ *   - CHAPTERS and their pages stand beside the rail, numbers in a column
+ *     of their own so the titles line up. A chapter with pages under it
+ *     folds; it opens when you are in it, and the others close.
  *   - The page you are on is marked by THE TAB: one cream slab, the same
  *     paper as the article, that reaches across the gap and joins the
  *     article's edge — and glides to the next row when you move. It is a
@@ -25,86 +31,26 @@ import { buildIndex, highlight, search } from './searchIndex';
  *     with the tree, follows a fold as it opens, and needs no portal.
  */
 
-/**
- * Level 2 lists its three phases (RECORD, REFLECT, REFINE) as pages among
- * the numbered modules. They are siblings in the data, but they are meant
- * to hold the modules that follow them, the way "3. Safe, Simple & Small"
- * holds its sub-pages.
- */
-const PHASE_MARKER_RE = /\/(record|reflect|refine)$/i;
-
-export function regroupPhaseMarkers(items) {
-  const out = [];
-  let bucket = null;
-  for (const item of items) {
-    if (PHASE_MARKER_RE.test(item.slug || '')) {
-      bucket = { ...item, children: [...(item.children || [])] };
-      out.push(bucket);
-    } else if (bucket) {
-      bucket.children.push(item);
-    } else {
-      out.push(item);
-    }
-  }
-  return out;
-}
-
-/** Sections as the tree draws them: { title, heading (a page or null), items }. */
-function shape(sections) {
-  return sections.map((section) => {
-    const first = section.items[0];
-    const named = first && first.title.trim().toLowerCase() === section.title.trim().toLowerCase();
-    return {
-      title: section.title,
-      heading: named ? first : null,
-      items: regroupPhaseMarkers(named ? section.items.slice(1) : section.items),
-    };
-  });
-}
-
-/** Every folding page on the way down to `activeSlug`, itself included. */
-function pathTo(tree, activeSlug) {
-  const walk = (items, trail) => {
-    for (const item of items) {
-      const kids = item.children || [];
-      if (item.slug === activeSlug) return kids.length ? [...trail, item.slug] : trail;
-      if (kids.length) {
-        const hit = walk(kids, [...trail, item.slug]);
-        if (hit) return hit;
-      }
-    }
-    return null;
-  };
-  for (const section of tree) {
-    const hit = walk(section.items, []);
-    if (hit) return hit;
-  }
-  return [];
-}
-
 const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
 
 // ---------------------------------------------------------------------------
 // Search
 // ---------------------------------------------------------------------------
 
-const trailOf = (slug) =>
-  breadcrumbFor(slug)
-    .slice(0, -1)
-    .map((t) => t.title)
-    .join(' › ');
 /** Titles at once (they ship with the page); full text when the pages arrive. */
-function useSearchIndex() {
+function useSearchIndex(topology) {
   const pages = useCallback(
     (withText) =>
       orderedSlugs.map((slug) => ({
         slug,
         title: navTitle(slug),
         description: pageMeta[slug]?.description || '',
-        trail: trailOf(slug),
+        trail: trailOf(topology, slug)
+          .map((t) => t.title)
+          .join(' › '),
         ast: withText ? getPage(slug)?.ast : null,
       })),
-    [],
+    [topology],
   );
   const [index, setIndex] = useState(() => buildIndex(pages(pagesReady())));
   const [full, setFull] = useState(pagesReady());
@@ -133,23 +79,27 @@ function Marked({ text, query }) {
 
 // ---------------------------------------------------------------------------
 
-export default function ToolboxNav({ sections, activeSlug, variant = 'panel', onNavigate, onClose, focusSearch = false }) {
+export default function ToolboxNav({ topology, activeSlug, variant = 'panel', onNavigate, onClose, focusSearch = false }) {
   const transitionNavigate = useTransitionNavigate();
-  const tree = useMemo(() => shape(sections), [sections]);
-  const activePath = useMemo(() => pathTo(tree, activeSlug), [tree, activeSlug]);
+  const at = useMemo(() => locate(topology, activeSlug), [topology, activeSlug]);
+  const way = useMemo(() => openFor(topology, activeSlug), [topology, activeSlug]);
+  const blockKeys = useMemo(() => topology.map((b) => b.key), [topology]);
 
-  // Which folds are open. Arriving on a page opens the way down to it and
-  // nothing else — the tree looks the same however you got there.
-  const [open, setOpen] = useState(() => new Set(activePath));
-  useEffect(() => setOpen(new Set(activePath)), [activePath]);
+  // What is open: blocks (by key) and folding chapters (by slug), in one
+  // set. Arriving on a page opens the way down to it and nothing else —
+  // the tree looks the same however you got there.
+  const [open, setOpen] = useState(() => new Set(way));
+  useEffect(() => setOpen(new Set(way)), [way]);
 
-  const toggle = useCallback((slug, siblings) => {
+  // Opening one closes its rivals: the other blocks, or the other chapters
+  // of the block.
+  const toggle = useCallback((key, rivals) => {
     setOpen((prev) => {
       const next = new Set(prev);
-      if (next.has(slug)) next.delete(slug);
+      if (next.has(key)) next.delete(key);
       else {
-        for (const s of siblings) next.delete(s);
-        next.add(slug);
+        for (const r of rivals) next.delete(r);
+        next.add(key);
       }
       return next;
     });
@@ -164,7 +114,7 @@ export default function ToolboxNav({ sections, activeSlug, variant = 'panel', on
   );
 
   // --- search ---------------------------------------------------------------
-  const index = useSearchIndex();
+  const index = useSearchIndex(topology);
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState(0);
   const results = useMemo(() => (query.trim() ? search(index, query, 10) : []), [index, query]);
@@ -240,7 +190,8 @@ export default function ToolboxNav({ sections, activeSlug, variant = 'panel', on
     }
     const place = () => {
       let row = host.querySelector('[data-active]');
-      // Folded away by hand? Then the tab marks the fold that holds it.
+      // Folded away by hand? Then the tab marks what holds it: the chapter,
+      // or the block.
       for (let shut = row?.closest('.docs-nav-sub:not([data-open])'); shut; shut = row?.closest('.docs-nav-sub:not([data-open])')) {
         row = shut.previousElementSibling;
       }
@@ -276,7 +227,7 @@ export default function ToolboxNav({ sections, activeSlug, variant = 'panel', on
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [activeSlug, searching, tree, open]);
+  }, [activeSlug, searching, topology, open]);
 
   // Keep the page you are on in view in the tree (the tree's own scroller
   // only — scrollIntoView would also move the article behind it).
@@ -371,27 +322,8 @@ export default function ToolboxNav({ sections, activeSlug, variant = 'panel', on
         ) : (
           <nav className="docs-tree" ref={treeRef} aria-label="Toolbox pages">
             <div className="docs-nav-tab" ref={tabRef} hidden aria-hidden="true" />
-            {tree.map((section) => (
-              <section key={section.title} className="docs-nav-section" aria-label={section.title}>
-                <div className="docs-nav-label" data-active={section.heading && section.heading.slug === activeSlug ? '' : undefined}>
-                  {section.heading ? (
-                    <a
-                      href={hrefOf(section.heading.slug)}
-                      aria-current={section.heading.slug === activeSlug ? 'page' : undefined}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                        e.preventDefault();
-                        go(hrefOf(section.heading.slug));
-                      }}
-                    >
-                      {section.title}
-                    </a>
-                  ) : (
-                    section.title
-                  )}
-                </div>
-                <NavList items={section.items} depth={0} activeSlug={activeSlug} activePath={activePath} open={open} toggle={toggle} go={go} />
-              </section>
+            {topology.map((block, i) => (
+              <Block key={block.key} block={block} first={i === 0} at={at} way={way} activeSlug={activeSlug} open={open} toggle={toggle} rivals={blockKeys} go={go} />
             ))}
           </nav>
         )}
@@ -400,36 +332,153 @@ export default function ToolboxNav({ sections, activeSlug, variant = 'panel', on
   );
 }
 
-function NavList({ items, depth, activeSlug, activePath, open, toggle, go }) {
-  const folding = useMemo(() => items.filter((it) => it.children?.length).map((it) => it.slug), [items]);
+const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+
+/** What a block holds, in a few words under its name. */
+function metaOf(block, first, count) {
+  if (block.kind === 'level') {
+    const c = block.chapters;
+    if (!c) return `Level ${block.number}`;
+    return `Level ${block.number} · ${c.from === c.to ? `chapter ${c.from}` : `chapters ${c.from}–${c.to}`}`;
+  }
+  if (first) return 'Start here';
+  return count === 1 ? '1 page' : `${count} pages`;
+}
+
+/** A level, or the welcome: its header, and under it the rail with its chapters. */
+function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) {
+  const chapters = useMemo(() => block.groups.flatMap((g) => g.pages), [block]);
+  const folding = useMemo(() => chapters.filter((p) => p.children.length).map((p) => p.slug), [chapters]);
+  // One number column for the whole block, so the titles of every phase line up.
+  const numWidth = useMemo(() => Math.max(0, ...chapters.map((p) => p.num.length)), [chapters]);
+  const hasBody = chapters.length > 0 || block.groups.some((g) => g.title);
+  const isOpen = hasBody && open.has(block.key);
+  const here = at?.block === block;
+  const isActive = block.slug != null && block.slug === activeSlug;
+  const label = blockLabel(block);
+  const Icon = first ? Compass : BookOpen;
+  const flip = () => toggle(block.key, rivals);
+
+  const face = (
+    <>
+      <span className="docs-nav-tile" aria-hidden="true">
+        {block.kind === 'level' ? block.number : <Icon size={16} />}
+      </span>
+      <span className="docs-nav-blocktext">
+        <span className="docs-nav-blockname">{block.title}</span>
+        <span className="docs-nav-blockmeta">{metaOf(block, first, chapters.length)}</span>
+      </span>
+    </>
+  );
+
   return (
-    <ul className="docs-nav-list" style={{ '--depth': depth }}>
-      {items.map((item) => {
-        const kids = item.children || [];
-        const isActive = item.slug === activeSlug;
-        const isOpen = kids.length > 0 && open.has(item.slug);
-        const onPath = !isActive && activePath.includes(item.slug);
+    <section className="docs-nav-block" data-kind={block.kind} data-here={here ? '' : undefined} data-open={isOpen ? '' : undefined} aria-label={label}>
+      <div className="docs-nav-row docs-nav-blockhead" data-active={isActive ? '' : undefined}>
+        {block.slug != null ? (
+          <a
+            href={hrefOf(block.slug)}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={(e) => {
+              if (!plainClick(e)) return;
+              e.preventDefault();
+              go(hrefOf(block.slug));
+            }}
+          >
+            {face}
+          </a>
+        ) : (
+          // No page of its own: the header can only open and close.
+          <button type="button" aria-expanded={isOpen} onClick={flip}>
+            {face}
+          </button>
+        )}
+        {hasBody && block.slug != null && (
+          <button type="button" className="docs-nav-fold" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} what is in ${label}`} onClick={flip}>
+            <ChevronRight size={15} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {hasBody && (
+        <div className="docs-nav-sub" data-open={isOpen ? '' : undefined} inert={isOpen ? undefined : ''}>
+          <div>
+            <div className="docs-nav-body">
+              {block.groups.map((group) => {
+                const phaseActive = group.slug != null && group.slug === activeSlug;
+                return (
+                  <div key={group.key} className="docs-nav-group" data-here={here && at.group === group ? '' : undefined}>
+                    {group.title && (
+                      <div className="docs-nav-row docs-nav-phase" data-active={phaseActive ? '' : undefined}>
+                        <a
+                          href={hrefOf(group.slug)}
+                          aria-current={phaseActive ? 'page' : undefined}
+                          onClick={(e) => {
+                            if (!plainClick(e)) return;
+                            e.preventDefault();
+                            go(hrefOf(group.slug));
+                          }}
+                        >
+                          {group.title}
+                        </a>
+                      </div>
+                    )}
+                    <PageList pages={group.pages} depth={0} numWidth={numWidth} indents={NO_INDENTS} rivals={folding} way={way} activeSlug={activeSlug} open={open} toggle={toggle} go={go} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+const NO_INDENTS = [];
+
+/**
+ * Chapters, or the pages of one. `numWidth` is how many characters the
+ * widest number in the list has (0: nobody here is numbered); `indents`
+ * are the number columns of the lists above, which a row repeats as empty
+ * space — so a page's number starts exactly under its chapter's title.
+ */
+function PageList({ pages, depth, numWidth, indents, rivals, way, activeSlug, open, toggle, go }) {
+  if (!pages.length) return null;
+  return (
+    <ul className="docs-nav-list" data-depth={depth}>
+      {pages.map((page) => {
+        const kids = page.children;
+        const isActive = page.slug === activeSlug;
+        const isOpen = kids.length > 0 && open.has(page.slug);
+        const onPath = !isActive && way.includes(page.slug);
         return (
-          <li key={item.slug}>
+          <li key={page.slug}>
             <div className="docs-nav-row" data-active={isActive ? '' : undefined} data-on-path={onPath ? '' : undefined}>
               <a
-                href={hrefOf(item.slug)}
+                href={hrefOf(page.slug)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  if (!plainClick(e)) return;
                   e.preventDefault();
-                  go(hrefOf(item.slug));
+                  go(hrefOf(page.slug));
                 }}
               >
-                {item.title}
+                {indents.map((w, i) => (
+                  <span key={i} className="docs-nav-num" style={{ '--num': Math.max(1, w) }} aria-hidden="true" />
+                ))}
+                {numWidth > 0 && (
+                  <span className="docs-nav-num" style={{ '--num': numWidth }}>
+                    {page.num}
+                  </span>
+                )}
+                <span className="docs-nav-text">{page.title}</span>
               </a>
               {kids.length > 0 && (
                 <button
                   type="button"
                   className="docs-nav-fold"
                   aria-expanded={isOpen}
-                  aria-label={`${isOpen ? 'Hide' : 'Show'} the pages under ${item.title}`}
-                  onClick={() => toggle(item.slug, folding)}
+                  aria-label={`${isOpen ? 'Hide' : 'Show'} the pages under ${page.name}`}
+                  onClick={() => toggle(page.slug, rivals)}
                 >
                   <ChevronRight size={15} aria-hidden="true" />
                 </button>
@@ -438,7 +487,18 @@ function NavList({ items, depth, activeSlug, activePath, open, toggle, go }) {
             {kids.length > 0 && (
               <div className="docs-nav-sub" data-open={isOpen ? '' : undefined} inert={isOpen ? undefined : ''}>
                 <div>
-                  <NavList items={kids} depth={depth + 1} activeSlug={activeSlug} activePath={activePath} open={open} toggle={toggle} go={go} />
+                  <PageList
+                    pages={kids}
+                    depth={depth + 1}
+                    numWidth={Math.max(0, ...kids.map((k) => k.num.length))}
+                    indents={[...indents, numWidth]}
+                    rivals={kids.filter((k) => k.children.length).map((k) => k.slug)}
+                    way={way}
+                    activeSlug={activeSlug}
+                    open={open}
+                    toggle={toggle}
+                    go={go}
+                  />
                 </div>
               </div>
             )}

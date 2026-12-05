@@ -57,9 +57,18 @@ them for the next time you sign in.
 
 ### The toolbox (`/toolbox`)
 
-The page tree on the left is the toolbox's table of contents. Drag pages to
-reorder or nest them; hover for **+** (add a sub-page) and **⋯** (rename,
-icon, duplicate, copy link, open on the site, history, delete).
+The page tree on the left is the toolbox's table of contents, and it is the
+course itself: **levels**, the **phases** of a level, chapters, pages.
+Drag pages to reorder or nest them; hover for **+** (add a sub-page) and
+**⋯** (rename, icon, duplicate, make it a level or a phase, copy link,
+open on the site, history, delete).
+
+**Numbers are counted, never typed.** The tree shows each page's number
+beside its title — Level 2, chapter 5, page 5.1 — and the site shows the
+same ones. Move a chapter and every number after it follows; add a level
+(**+** → *New level*) and it is numbered. Write titles without a number
+(“Preparation and Consent”); Site health points out one that has slipped
+in.
 
 Pages are edited as blocks. Type <kbd>/</kbd> for the block menu, select
 text for formatting and links, and use the handle at the left of any block
@@ -67,7 +76,7 @@ to drag it, duplicate it or turn it into something else.
 
 | GitBook | In the Studio |
 |---|---|
-| Page tree, groups, drag & drop | ✓ Same, including nesting and group headings |
+| Page tree, groups, drag & drop | ✓ Nesting and drag & drop; groups became real levels and phases — see *Beyond GitBook* |
 | Page icon, cover image, description | ✓ Above the title |
 | Slash menu, markdown shortcuts | ✓ `/`, `#`, `-`, `1.`, `>`, ```` ``` ````, `---` |
 | Hints (info, success, warning, danger) | ✓ |
@@ -87,7 +96,14 @@ to drag it, duplicate it or turn it into something else.
 
 ### Beyond GitBook
 
-Three things the Studio and the toolbox do that GitBook does not:
+Four things the Studio and the toolbox do that GitBook does not:
+
+- **A course, not a list.** GitBook's table of contents knew groups and
+  pages, so a level was a group plus a first page repeating its name, a
+  phase was a page titled in capitals, and every number was typed by hand
+  (26 page headings carried a number from an older order). Here a level
+  *is* its page, a phase *is* its page, chapters sit inside them, and the
+  numbering is done for you.
 
 - **Coloured cards.** The dot in a card's corner gives it a meaning —
   **Do** (green ✓), **Don’t** (red ✗), **Careful** (orange ⚠), **Note**
@@ -105,6 +121,11 @@ Three things the Studio and the toolbox do that GitBook does not:
 - **Print as a handout.** *Print* under a checklist — or the browser's own
   print on any toolbox page — gives a clean page: no navigation, no
   backdrop, expandable sections opened, the checklist as it stands.
+
+The course is written in `docs-content/SUMMARY.md` as one nested list,
+with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's
+own table of contents has neither, nor titles without numbers, so **a sync
+from GitBook would put the old structure back**.
 
 Coloured cards are written into the page in a way GitBook does not know
 (`<tr data-color="green" data-mark="check">` on a card's row). GitBook
@@ -343,9 +364,12 @@ current decision (keep GitBook); if that changes, retire the mirror:
 
 ### Retiring the GitBook mirror
 
-1. **Make sure GitBook and this repository agree.** Check that the last
-   mirror run succeeded (`NFLX-nieuwe-structuur` → Actions) and that
-   `docs-content/` on `main` matches what GitBook shows.
+1. **Know which copy is ahead.** Since the toolbox's structure moved into
+   this repository (levels, phases, counted numbers — *Beyond GitBook*),
+   `docs-content/` on `main` is the newer copy and GitBook the older one:
+   they no longer match, and must not be made to by a sync. If anything
+   was still edited in GitBook after that, carry those words over by hand
+   first.
 2. **Switch the sync off.** In `NFLX-nieuwe-structuur`, disable the mirror
    workflow (Actions → the mirror workflow → ⋯ → *Disable workflow*), or
    delete `.github/workflows/mirror.yml`. Also disconnect GitBook's GitHub

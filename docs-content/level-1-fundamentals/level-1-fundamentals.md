@@ -1,4 +1,4 @@
-# LEVEL 1: FUNDAMENTALS
+# Fundamentals
 
 This section introduces the core concepts of video review and its implementation in organizational settings. We explore the applications of video review and key considerations for planning an effective program. The discussion also covers strategies for gaining team support and engagement.
 

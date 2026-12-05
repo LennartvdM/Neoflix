@@ -2,7 +2,7 @@
 description: NICU LUMC
 ---
 
-# 13.1 The Neoflix approach
+# The Neoflix approach
 
 Based on video review, the _Neoflix_ team in the LUMC's NICU identified three core components that contributed to improving neonatal procedures:
 

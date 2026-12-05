@@ -2,7 +2,7 @@
 description: Illustrative case
 ---
 
-# 2. Preparation and Consent
+# Preparation and Consent
 
 #### Preparing for video review and obtaining provider consent are essential. But how do you actually implement these principles on a day-to-day basis?
 
