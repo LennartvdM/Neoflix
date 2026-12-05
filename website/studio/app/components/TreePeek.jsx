@@ -20,9 +20,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { compilePage } from '../../../scripts/lib/compile-docs.mjs';
 import PagePeek from '../../../pages/toolbox/PagePeek.jsx';
 import PeekSheet from '../../../pages/toolbox/PeekSheet.jsx';
+import PeekFoot from '../../../pages/toolbox/PeekFoot.jsx';
 import { TransitionProvider } from '../../../shared/motion/TransitionContext.jsx';
 import '../../../pages/toolbox/docs.css';
-import { peekText, readText } from '../state/workspace.js';
+import { peekText, readText, useWs } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
 import { useCompileCtx } from '../lib/compileCtx.js';
 import { docAbs } from '../config.js';
@@ -54,6 +55,7 @@ function measure() {
 export default function TreePeek({ zone, course }) {
   const pages = usePagesIndex((s) => s.pages);
   const ctx = useCompileCtx();
+  const drafts = useWs((s) => s.drafts);
   const compiled = useRef(new Map()); // rel → { text, ctx, out }
   const asked = useRef(new Set()); // texts already sent for
   const [, redraw] = useReducer((n) => n + 1, 0);
@@ -91,13 +93,15 @@ export default function TreePeek({ zone, course }) {
   );
 
   const render = useCallback((page, paper) => <PeekSheet {...page} width={paper.article} />, []);
+  // Under the picture: its sections and length — and whether it holds changes she hasn't saved.
+  const foot = useCallback((page, rel) => (page.ast ? <PeekFoot ast={page.ast} note={drafts[docAbs(rel)] ? 'Unsaved changes' : null} /> : null), [drafts]);
   const open = useCallback((rel) => go('docs', rel), []);
 
   return createPortal(
     <MemoryRouter>
       <TransitionProvider>
         {/* The row's own tooltip would only repeat the title the peek already shows. */}
-        <PagePeek zone={zone} resolve={resolve} render={render} measure={measure} onOpen={open} onPeek={(key) => key != null && releaseTip()} rest={REST_MS} fixed />
+        <PagePeek zone={zone} resolve={resolve} render={render} foot={foot} measure={measure} onOpen={open} onPeek={(key) => key != null && releaseTip()} rest={REST_MS} fixed />
       </TransitionProvider>
     </MemoryRouter>,
     document.body,
