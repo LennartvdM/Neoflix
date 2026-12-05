@@ -64,7 +64,7 @@ export default function Preview({ rel, text }) {
         <MemoryRouter initialEntries={[`/toolbox/${compiled.slug || ''}`]}>
           <TransitionProvider>
             {/* The site's paper, at the site's reading width: what she sees here is what a reader gets. */}
-            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: 'var(--paper)', borderRadius: 22, padding: '36px 40px 40px', boxShadow: 'var(--st-shadow-sm)' }}>
+            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: 'var(--docs-sheet)', borderRadius: 22, padding: '36px 40px 40px', boxShadow: 'var(--st-shadow-sm)' }}>
               {compiled.ok ? (
                 <>
                   <h1 className="docs-title">{compiled.title}</h1>

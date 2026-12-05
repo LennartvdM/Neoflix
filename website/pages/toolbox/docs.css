@@ -39,6 +39,14 @@
 
   /* Paper and ink */
   --docs-paper: var(--paper);
+  /* The sheet the article lies on is not quite flat: a little light falls
+     on its head, from above the text's right-hand side, and is gone
+     within a screen. Very faint — the lightest point is eight steps from
+     the paper — and shaped so that the sheet's whole left edge stays the
+     plain paper colour: that is where the navigation's tab joins it, and
+     the tab is plain paper. (The ellipse is as wide as its centre is far
+     from that edge. Keep those two numbers equal.) */
+  --docs-sheet: radial-gradient(ellipse 70% 820px at 70% 0, #fcfdfe 0%, var(--docs-paper) 100%), var(--docs-paper);
   --docs-surface: var(--cool-card);
   /* Fills on the paper (inline code, a table's head, the tab bar, a row
      under the pointer): a tint of the ink, so they are the paper's own
@@ -561,7 +569,7 @@
   margin-left: -1px; /* no hairline of backdrop between tab and paper at half-pixel widths */
   padding: 44px 48px 48px 56px;
   border-radius: var(--docs-r-l);
-  background: var(--docs-paper);
+  background: var(--docs-sheet);
   box-shadow: 0 24px 48px -24px rgba(6, 14, 28, 0.5);
 }
 
@@ -1288,8 +1296,9 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   transition: opacity 0.08s ease;
 }
 .docs-peek-page[data-fading] { opacity: 0; }
-/* The paper's margins: .docs-main's, which the owner measures and passes in. */
-.docs-peek-paper { padding: 44px 48px 48px 56px; }
+/* The paper's margins: .docs-main's, which the owner measures and passes in.
+   Its light too, so a clicked peek lands on the page without a flicker. */
+.docs-peek-paper { padding: 44px 48px 48px 56px; background: var(--docs-sheet); }
 .docs-peek-paper .docs-article { animation: none; }
 
 /* It runs off the right and the bottom rather than being cut. */
@@ -1352,6 +1361,9 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
     /* The bottom clears the site's floating dock. */
     padding: 20px 20px calc(112px + env(safe-area-inset-bottom));
     border-radius: 0;
+    /* Flat here: the bar above fades out in the plain paper colour, and
+       the sheet's light would show as a step where the two meet. */
+    background: var(--docs-paper);
     box-shadow: none;
   }
   .docs-title { font-size: 32px; }
