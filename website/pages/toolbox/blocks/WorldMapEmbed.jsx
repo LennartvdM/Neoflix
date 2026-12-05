@@ -35,11 +35,16 @@ const CITY_VARIANTS = {
 // (paused on Vienna; first click anywhere in the embed starts the
 // autocycle). Bounded box so the Framer MapComponent gets explicit
 // dimensions.
-export default function WorldMapEmbed({ city: cityKey }) {
+//
+// `still`: the frame alone, the map never loaded — for the thumbnail of a
+// page (PeekSheet.jsx), which must not fetch the Framer chunks.
+export default function WorldMapEmbed({ city: cityKey, still = false }) {
   const city = cityKey ? CITY_BY_KEY[String(cityKey).toLowerCase()] || null : null;
   const variant = city ? CITY_VARIANTS[city] : undefined;
   const [paused, setPaused] = useState(Boolean(city));
   const handleActivate = useCallback(() => setPaused(false), []);
+
+  if (still) return <div className="docs-worldmap-embed" style={wrapperStyle} />;
 
   return (
     <div className="docs-worldmap-embed" data-paused={paused || undefined} style={wrapperStyle}>

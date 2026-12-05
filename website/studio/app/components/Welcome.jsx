@@ -113,13 +113,6 @@ export default function Welcome() {
 
 const STOPS = [
   {
-    target: 'tree',
-    side: 'right-start',
-    sidebar: true,
-    title: 'Your toolbox, page by page',
-    body: 'Click a page to open it. Drag pages to reorder them, and use + to add a page or a level. Chapters and pages are numbered for you.',
-  },
-  {
     target: 'search',
     side: 'right',
     sidebar: true,
@@ -134,8 +127,15 @@ const STOPS = [
     target: 'site',
     side: 'right',
     sidebar: true,
-    title: 'The rest of the site',
+    title: 'The site’s own pages',
     body: 'The homepage, the Neoflix and Publications pages, and how the site looks in search results and when it’s shared.',
+  },
+  {
+    target: 'tree',
+    side: 'right-start',
+    sidebar: true,
+    title: 'The toolbox, page by page',
+    body: 'Click a page to open it. Drag pages to reorder them, and use + to add a page or a level. Chapters and pages are numbered for you.',
   },
   {
     target: 'version',

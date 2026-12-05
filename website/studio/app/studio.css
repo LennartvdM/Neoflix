@@ -238,7 +238,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   user-select: none;
   outline: none;
 }
-.st-nav-item:hover { background: var(--st-bg-hover); }
+.st-nav-item:hover,
+.st-nav-item[data-peeking] { background: var(--st-bg-hover); } /* data-peeking: its small copy is showing (TreePeek.jsx) */
 .st-nav-item:focus-visible { box-shadow: inset 0 0 0 2px var(--st-focus); }
 .st-nav-item[aria-current='page'] { background: var(--st-accent-soft); color: var(--st-accent); font-weight: 500; }
 .st-nav-item .st-nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

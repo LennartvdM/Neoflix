@@ -23,7 +23,7 @@ import MiniSearch from 'minisearch';
 import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, Settings as SettingsIcon, Keyboard, LayoutDashboard, Radio, ExternalLink,
-  CornerDownLeft, Clock, Zap,
+  CornerDownLeft, Clock, Zap, AppWindow,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
@@ -31,6 +31,7 @@ import { useWs, save, switchBranch, openChangeRequest } from '../state/workspace
 import { useSettings, setSetting } from '../state/settings.js';
 import { useSummary, addPage, findByPath } from '../state/tree.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
+import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
 import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
@@ -356,6 +357,14 @@ export default function CommandPalette() {
         keys: 'preview toggle split view site',
         shortcut: [[modKey, SHIFT, 'P']],
         run: () => setSetting('preview', preview === 'split' ? 'off' : 'split'),
+      },
+      {
+        key: 'a:tab-preview',
+        icon: AppWindow,
+        title: 'Preview on the site, in a browser tab',
+        desc: 'The real site with your working version of the toolbox; it follows as you type',
+        keys: 'preview tab browser window site real live phone mobile toolbox',
+        run: () => openTabPreview(currentRel || ''),
       },
       {
         key: 'a:theme',

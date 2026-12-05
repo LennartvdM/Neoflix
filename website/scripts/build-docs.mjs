@@ -2,32 +2,27 @@
 /**
  * build-docs.mjs
  *
- * Transforms the `docs-content/` GitBook mirror into a set of JSON files that
- * the app can render natively, replacing the old iframe approach.
+ * Transforms the toolbox's markdown in `docs-content/` (GitBook's dialect)
+ * into JSON the app renders natively.
  *
  * Outputs:
  *   generated/docs-manifest.json     nav tree + slug metadata
- *   generated/docs/<slug>.json       compiled AST per page
+ *   generated/docs-pages.json        every compiled page, one bundle (CLAUDE.md rule 12)
  *   public/docs-assets/<name>            copied binary assets
  *
  * The script is run by `npm run prebuild` (and the top-level build.sh) so the
  * compiled output is always fresh on every deploy.
  *
- * This file is the filesystem half. The markdown → AST compiler itself
- * lives in lib/compile-docs.mjs, because the Studio runs the very same
- * code in the browser for its live preview.
+ * This file is the filesystem half. The markdown → AST compiler
+ * (lib/compile-docs.mjs) and the step that turns a folder of pages into
+ * the toolbox (lib/assemble-toolbox.mjs) are pure, because the Studio
+ * runs the very same code in the browser for its previews.
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  slugifyAssetName,
-  pageSlugFromRelPath,
-  compilePage,
-  pageFileName,
-  parseSummary,
-} from "./lib/compile-docs.mjs";
-import { buildTopology } from "../pages/toolbox/topology.js";
+import { slugifyAssetName } from "./lib/compile-docs.mjs";
+import { assembleToolbox } from "./lib/assemble-toolbox.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, "..");
@@ -85,69 +80,34 @@ async function main() {
     console.warn(`[build-docs] no .gitbook/assets dir (${err.message})`);
   }
 
-  // 2. Walk markdown files, collect slug universe
+  // 2. Read every markdown file
   const mdFiles = (await walk(DOCS_SRC)).filter((f) => !f.startsWith(".gitbook/"));
-  const pageSlugs = new Set(
-    mdFiles.filter((f) => f.toLowerCase() !== "summary.md").map(pageSlugFromRelPath),
-  );
+  const files = new Map();
+  for (const relPath of mdFiles) files.set(relPath, await fs.readFile(path.join(DOCS_SRC, relPath), "utf8"));
 
-  // 3. Clear previous page output
+  // 3. Compile them and read the course out of SUMMARY.md — the same
+  // function the Studio runs in the browser for its tab preview
+  // (lib/assemble-toolbox.mjs), so the two cannot disagree. usedAssets:
+  // the .gitbook/assets files some page actually references.
+  const { manifest, pages: allPages, usedAssets: usedAssetNames, hasSummary } = assembleToolbox({ files, assetMap });
+  const navSections = manifest.sections;
+  if (!hasSummary) console.warn("[build-docs] no SUMMARY.md");
+
+  // 4. Per-page files: read at build time by build-route-html.mjs for
+  // each route's meta description. (The CLIENT loads the single bundle
+  // written below: one request when a visitor enters /toolbox, then every
+  // page is in memory, so moving between pages never waits on the
+  // network. Splitting it per page meant each click paid a round trip.)
   await fs.rm(PAGES_OUT, { recursive: true, force: true });
   await fs.mkdir(PAGES_OUT, { recursive: true });
-
-  // 4. Compile each page
-  const pageMeta = {};
-  const allPages = {};
-  // Names of the .gitbook/assets files some page actually references.
-  const usedAssetNames = new Set();
-  for (const relPath of mdFiles) {
-    if (relPath.toLowerCase() === "summary.md") continue;
-    const abs = path.join(DOCS_SRC, relPath);
-    const raw = await fs.readFile(abs, "utf8");
-    const { slug, title, frontmatter, ast } = compilePage(raw, relPath, {
-      assetMap,
-      pageSlugs,
-      usedAssets: usedAssetNames,
-    });
-
-    const outFile = pageFileName(slug);
-    const compiled = { slug, title, frontmatter, ast };
-    // Per-page file: read at build time by build-route-html.mjs for each
-    // route's meta description.
+  for (const [outFile, compiled] of Object.entries(allPages)) {
     await fs.writeFile(path.join(PAGES_OUT, outFile), JSON.stringify(compiled));
-    // ...and into the single bundle the CLIENT loads. One request when a
-    // visitor enters /toolbox, then every page is in memory, so moving
-    // between pages never waits on the network. Splitting this per page
-    // meant each click paid a round trip.
-    allPages[outFile] = compiled;
-
-    pageMeta[slug] = {
-      title,
-      description: frontmatter.description || null,
-      file: outFile,
-      source: relPath,
-    };
-  }
-
-  // 5. Parse SUMMARY.md for nav structure
-  let navSections = [];
-  try {
-    const summary = await fs.readFile(path.join(DOCS_SRC, "SUMMARY.md"), "utf8");
-    navSections = parseSummary(summary, pageSlugs);
-  } catch (err) {
-    console.warn(`[build-docs] no SUMMARY.md (${err.message})`);
-  }
-
-  // A level's page is headed with its name alone ("In Action"); out of
-  // context — a browser tab, a search result — it needs its number too.
-  for (const block of buildTopology(navSections)) {
-    if (block.kind === "level" && pageMeta[block.slug]) pageMeta[block.slug].label = `Level ${block.number}: ${block.title}`;
   }
 
   // 6. Emit manifest + the single client-side page bundle
   await fs.writeFile(
     path.join(GENERATED_DIR, "docs-manifest.json"),
-    JSON.stringify({ sections: navSections, pages: pageMeta }, null, 2),
+    JSON.stringify(manifest, null, 2),
   );
   await fs.writeFile(
     path.join(GENERATED_DIR, "docs-pages.json"),

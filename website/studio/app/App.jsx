@@ -7,6 +7,7 @@ import { boot, useWs, refresh } from './state/workspace.js';
 import { useUi, toggleSidebar, openPalette, ui } from './state/ui.js';
 import { useSettings, setSetting } from './state/settings.js';
 import { useRoute } from './lib/router.js';
+import { startTabPreview } from './lib/tabPreview.js';
 import { DialogProvider, Toasts, Spinner, Button, useHotkey, OverlayRoot, Presence } from './components/ui.jsx';
 import { usePresence } from './components/overlay.jsx';
 import Stage, { ShellSkeleton } from './components/Stage.jsx';
@@ -82,6 +83,9 @@ function Frame({ viaStage }) {
   useHotkey('mod+shift+p', () => setSetting('preview', preview === 'split' ? 'off' : 'split'));
   useHotkey('mod+\\', toggleSidebar);
   useHotkey('mod+/', () => ui.set({ shortcuts: true }));
+
+  // A preview tab left open from an earlier visit picks up where it was.
+  useEffect(() => startTabPreview(), []);
 
   // Pick up other people's saves when the tab comes back into view.
   // (refresh() does nothing while she is signed out.)

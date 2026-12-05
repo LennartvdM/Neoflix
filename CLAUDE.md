@@ -178,7 +178,10 @@ working in; they're short, and GitHub renders them when browsing too.
     **relative to its host**, never viewport coordinates — inside a
     transformed ancestor the two stack and the overlay lands at double
     the slide offset. (The toolbox's tab, `.docs-nav-tab`, is placed from
-    its row's offset within the tree: `ToolboxNav.jsx`.)
+    its row's offset within the tree: `ToolboxNav.jsx`. The thumbnail of
+    a page that appears on hover, `PagePeek.jsx`, draws in a layer that
+    is a sibling of the page's scroller and subtracts that layer's own
+    rectangle from everything it measures.)
 
 12. **The toolbox loads as ONE bundle.** `docsIndex.js` lazily imports a
     single `docs-pages.json` when a visitor enters `/toolbox`; after that
@@ -190,6 +193,21 @@ working in; they're short, and GitHub renders them when browsing too.
     manifest, so only the article body waits. The bundle can also land
     between the first render and its effect — the page checks for that
     and redraws; without it the body stayed empty until the next click.
+
+    The toolbox a visitor reads never changes under them, with one
+    exception: **the editor's preview tab**. The Studio opens `/toolbox`
+    in a tab with a known name (`previewChannel.js`); `main.jsx` sees the
+    name and only then imports `draftPreview.js`, which is handed her
+    working toolbox over a same-origin `BroadcastChannel` and passes it
+    to `showDraft` in `docsIndex.js`. That is why `navSections`,
+    `pageMeta`, `orderedSlugs` and `topology` are `let` exports (live
+    bindings) and why anything that draws from them subscribes with
+    `useSyncExternalStore(watchToolbox, toolboxVersion)`: **read them
+    when you render, never copy them into a module-level constant**, and
+    keep `draftPreview.js` behind its dynamic import. The toolbox itself
+    is assembled by one pure function, `scripts/lib/assemble-toolbox.mjs`,
+    for the build and for that tab alike — like `compile-docs.mjs` it
+    must stay free of Node built-ins.
 
 13. **The Studio edits content modules by path — keep their shapes.**
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`

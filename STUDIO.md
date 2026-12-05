@@ -25,7 +25,8 @@ careful person would have made by hand.
 | **Change request** | A set of edits waiting for review. Start editing anything while on Live and the first save opens one automatically (you can also start one from the pill). Nothing in a change request is public until it is merged. |
 | **Saving** | Edits are kept in your browser the moment you type (they survive a closed tab), and saved every few seconds — or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>S</kbd>. Every save is one entry in the page's history. |
 | **Merging** | **Merge** publishes a change request. Netlify rebuilds the site; it is live a minute or two later. |
-| **Preview** | Every change request gets a complete preview copy of the site from Netlify; **Open preview** appears on the change request when it is ready. Inside the editor, the eye button shows the page exactly as the toolbox renders it (the same components, not an imitation). |
+| **Preview** | Three, from quickest to most complete. The **eye** button shows the article beside the editor, exactly as the toolbox renders it (the same components, not an imitation). The **window** button next to it opens the page **on the site itself, in a browser tab**: the real address, the navbar, the navigation, search, previous/next — and the phone layout if you narrow the window. That tab shows your working version, unsaved edits included, and follows you: type and it changes, open another page in the Studio and it turns to it. Nothing is published by it — a badge in its corner says so — and it only works in the browser the Studio is open in. And every change request gets a complete preview copy of the site from Netlify, which is the one to send to someone else; **Open preview** appears on the change request when it is ready. |
+| **Page thumbnails** | Rest the mouse on a page in the sidebar and a small copy of it appears beside the pointer, drawn the way the toolbox draws it (your working version). Click the thumbnail to open the page. The toolbox does the same for its readers. Switch it off under **Settings → Editor → Page thumbnails**. |
 | **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it stops, shows what keeping yours would change in theirs, and lets you choose — nothing of theirs is overwritten without that choice. In local mode an uncommitted edit to the file on disk counts too. |
 | **Undoing** | Every page has a history (clock icon). Pick any earlier version to see what changed and restore it. |
 
@@ -143,7 +144,8 @@ ignores it, and a sync from GitBook would write the page back without it
 
 ### The site's own pages
 
-Under **Site pages** in the sidebar:
+Under **Site pages**, at the top of the sidebar (the toolbox's page tree is
+below it):
 
 - **Homepage** — every sentence once, with a laptop and a phone mock-up
   side by side. The laptop and phone versions are separate in the site's
@@ -438,7 +440,10 @@ don't trust (`--host`).
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
-| `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's preview |
+| `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's previews |
+| `website/scripts/lib/assemble-toolbox.mjs` | The whole toolbox from a folder of markdown (manifest + every compiled page). The build writes its result to `generated/`; the Studio runs the same function in the browser for the preview tab |
+| `website/studio/app/lib/tabPreview.js` | The Studio's half of the browser-tab preview: opens the tab, compiles the working toolbox, sends what changed. The site's half is `pages/toolbox/draftPreview.js`; the messages are written down in `pages/toolbox/previewChannel.js` |
+| `website/studio/app/components/TreePeek.jsx` | The thumbnail of a page in the tree: her working copy, compiled on the spot, handed to the site's own `pages/toolbox/PagePeek.jsx` |
 | `website/shared/cardTones.js` | The card palette and marks, and the four meanings that pair them — one list for the compiler, the Studio's reader/writer and the colour picker (Node-safe) |
 | `website/pages/toolbox/blocks/Checklist.jsx`, `checklistKeys.js` | Tickable task lists on the public toolbox: the provider, the checkbox, the progress bar; what a tick is remembered by |
 
@@ -529,6 +534,19 @@ Traps:
   Do/Don't pairs were made before cards had colours) is shown as a green ✓
   or red ✗ card — unless she gave it a colour herself, which always wins.
   Tested in `toolbox-cards.test.mjs`.
+- **The preview tab is the site, told what to draw.** The Studio opens
+  `/toolbox/…` in a tab named `neoflix-studio-preview`; the site's
+  `main.jsx` sees that name and only then loads `draftPreview.js`, which
+  asks for the toolbox over a `BroadcastChannel`. The Studio answers with
+  what `assembleToolbox` makes of her working files, and `docsIndex.js`
+  swaps it in (`showDraft`). A channel reaches same-origin tabs of the same
+  browser and nothing else, so no visitor can be shown a draft and nothing
+  is uploaded; pictures come through the Studio's own proxy or as `data:`
+  URLs, which is what the site's CSP allows. An ordinary tab never loads
+  any of it. Checked by hand with two tabs: the edit arrives in about half
+  a second, the tab follows the Studio from page to page without
+  reloading, a reload asks again, and closing the Studio says so in the
+  badge.
 - **The preview is the site's article, not a copy of it.** It imports
   `pages/toolbox/docs.css`; the site tokens that sheet needs (`--cream`,
   `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't style

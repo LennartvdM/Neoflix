@@ -294,7 +294,8 @@
   text-decoration: none;
   cursor: pointer;
 }
-.docs-nav-row:not([data-tabbed]):hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.docs-nav-row:not([data-tabbed]):hover,
+.docs-nav-row[data-peeking]:not([data-tabbed]) { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .docs-nav-row[data-on-path] { color: #fff; font-weight: 550; }
 .docs-nav-text { min-width: 0; overflow-wrap: anywhere; }
 
@@ -1226,6 +1227,91 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 }
 
 /* ======================================================================
+   The peek — a page, small, beside the pointer (PagePeek.jsx)
+
+   Rest the mouse on a page in the navigation and this shows it: the real
+   article, drawn at its real width and shrunk. Click it and it grows into
+   the page. The layer is a sibling of the page's scroller inside the
+   route slide (CLAUDE.md rule 11); everything in it is placed from
+   offsets within the layer. The Studio uses the same thing beside its
+   page tree, pinned to the window (`data-fixed`).
+   ====================================================================== */
+
+.docs-peek-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.docs-peek-layer[data-fixed] { position: fixed; z-index: 880; }
+
+.docs-peek {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.docs-peek[data-on] { pointer-events: auto; cursor: pointer; }
+.docs-peek-card {
+  overflow: hidden;
+  border-radius: var(--docs-r-m);
+  background: var(--docs-cream);
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.15s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.15s ease;
+}
+.docs-peek[data-on] .docs-peek-card {
+  opacity: 1;
+  transform: none;
+  box-shadow:
+    0 24px 64px rgba(14, 28, 49, 0.24),
+    0 2px 6px rgba(14, 28, 49, 0.1),
+    0 0 0 1px rgba(14, 28, 49, 0.08);
+}
+.docs-peek-view { position: relative; overflow: hidden; }
+
+/* The page at full size, shrunk from its top left corner. Paler than the
+   real thing: it is a glimpse, and it must not pass for the page. */
+.docs-peek-page {
+  transform-origin: 0 0;
+  opacity: 0.68;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.08s ease;
+}
+.docs-peek-page[data-fading] { opacity: 0; }
+/* The paper's margins: .docs-main's, which the owner measures and passes in. */
+.docs-peek-paper { padding: 44px 48px 48px 56px; }
+.docs-peek-paper .docs-article { animation: none; }
+
+/* It runs off the right and the bottom rather than being cut. */
+.docs-peek-fade-r,
+.docs-peek-fade-b {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.docs-peek-fade-r { top: 0; right: 0; bottom: 0; width: 40px; background: linear-gradient(to right, transparent, var(--docs-cream)); }
+.docs-peek-fade-b { right: 0; bottom: 0; left: 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--docs-cream)); }
+
+/* A clicked peek on its way to being the page (sized and placed frame by
+   frame from PagePeek.jsx). */
+.docs-peek-grow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: var(--docs-r-m);
+  background: var(--docs-cream);
+  will-change: transform, width, height;
+}
+
+/* ======================================================================
    Narrower screens
    ====================================================================== */
 
@@ -1352,6 +1438,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .docs-article,
   .docs-sheet { animation: none; }
+  .docs-peek-card { transform: none; transition: opacity 0.1s ease; }
   .docs-nav-tab,
   .docs-nav-sub,
   .docs-nav-fold svg,

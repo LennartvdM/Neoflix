@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS = {
   width: 'normal',            // 'normal' | 'wide'
   spellcheck: true,
   outline: true,
+  peeks: true,                // a small copy of a page when the mouse rests on it in the tree
 };
 
 function load() {

@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BookOpen, ChevronRight, Compass, Search, X } from 'lucide-react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
-import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady } from './docsIndex';
+import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady, toolboxVersion, watchToolbox } from './docsIndex';
 import { buildIndex, highlight, search } from './searchIndex';
 import { blockLabel, locate, openFor, trailOf } from './topology';
 
@@ -52,16 +52,20 @@ function useSearchIndex(topology) {
       })),
     [topology],
   );
-  const [index, setIndex] = useState(() => buildIndex(pages(pagesReady())));
-  const [full, setFull] = useState(pagesReady());
+  // Changes only in the editor's preview tab, when the Studio sends her
+  // working version (docsIndex.js): then the index is rebuilt from it.
+  const version = useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
+  const [built, setBuilt] = useState(() => ({ version, full: pagesReady(), index: buildIndex(pages(pagesReady())) }));
   useEffect(() => {
-    if (full) return undefined;
+    if (built.version === version && built.full) return undefined;
+    if (pagesReady()) {
+      setBuilt({ version, full: true, index: buildIndex(pages(true)) });
+      return undefined;
+    }
     let live = true;
     loadPages()
       .then(() => {
-        if (!live) return;
-        setIndex(buildIndex(pages(true)));
-        setFull(true);
+        if (live) setBuilt({ version, full: true, index: buildIndex(pages(true)) });
       })
       .catch(() => {
         /* titles still search */
@@ -69,8 +73,8 @@ function useSearchIndex(topology) {
     return () => {
       live = false;
     };
-  }, [full, pages]);
-  return index;
+  }, [built, version, pages]);
+  return built.index;
 }
 
 function Marked({ text, query }) {
@@ -334,6 +338,13 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
 
 const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
 
+/**
+ * What a row tells PagePeek (ToolboxPage.jsx mounts it): which page to show
+ * when the mouse rests here — or, on the page you are already reading and
+ * on a header that has no page, to show nothing.
+ */
+const peekOf = (slug, isActive) => (slug == null || isActive ? { 'data-peek-quiet': '' } : { 'data-peek': slug });
+
 /** What a block holds, in a few words under its name. */
 function metaOf(block, first, count) {
   if (block.kind === 'level') {
@@ -373,7 +384,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
 
   return (
     <section className="docs-nav-block" data-kind={block.kind} data-here={here ? '' : undefined} data-open={isOpen ? '' : undefined} aria-label={label}>
-      <div className="docs-nav-row docs-nav-blockhead" data-active={isActive ? '' : undefined}>
+      <div className="docs-nav-row docs-nav-blockhead" data-active={isActive ? '' : undefined} {...peekOf(block.slug, isActive)}>
         {block.slug != null ? (
           <a
             href={hrefOf(block.slug)}
@@ -393,7 +404,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
           </button>
         )}
         {hasBody && block.slug != null && (
-          <button type="button" className="docs-nav-fold" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} what is in ${label}`} onClick={flip}>
+          <button type="button" className="docs-nav-fold" data-peek-quiet="" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} what is in ${label}`} onClick={flip}>
             <ChevronRight size={15} aria-hidden="true" />
           </button>
         )}
@@ -407,7 +418,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
                 return (
                   <div key={group.key} className="docs-nav-group" data-here={here && at.group === group ? '' : undefined}>
                     {group.title && (
-                      <div className="docs-nav-row docs-nav-phase" data-active={phaseActive ? '' : undefined}>
+                      <div className="docs-nav-row docs-nav-phase" data-active={phaseActive ? '' : undefined} {...peekOf(group.slug, phaseActive)}>
                         <a
                           href={hrefOf(group.slug)}
                           aria-current={phaseActive ? 'page' : undefined}
@@ -452,7 +463,7 @@ function PageList({ pages, depth, numWidth, indents, rivals, way, activeSlug, op
         const onPath = !isActive && way.includes(page.slug);
         return (
           <li key={page.slug}>
-            <div className="docs-nav-row" data-active={isActive ? '' : undefined} data-on-path={onPath ? '' : undefined}>
+            <div className="docs-nav-row" data-active={isActive ? '' : undefined} data-on-path={onPath ? '' : undefined} {...peekOf(page.slug, isActive)}>
               <a
                 href={hrefOf(page.slug)}
                 aria-current={isActive ? 'page' : undefined}
@@ -476,6 +487,7 @@ function PageList({ pages, depth, numWidth, indents, rivals, way, activeSlug, op
                 <button
                   type="button"
                   className="docs-nav-fold"
+                  data-peek-quiet=""
                   aria-expanded={isOpen}
                   aria-label={`${isOpen ? 'Hide' : 'Show'} the pages under ${page.name}`}
                   onClick={() => toggle(page.slug, rivals)}

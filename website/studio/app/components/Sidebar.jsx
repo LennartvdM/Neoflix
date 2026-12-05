@@ -7,7 +7,7 @@
  * Numbers are shown, never typed — they are counted from where a page
  * stands (core/summary.js `outline`, the same counting the site does).
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
@@ -19,12 +19,17 @@ import {
   useSummary, addPage, addLevel, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
 } from '../state/tree.js';
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
+import { useSettings } from '../state/settings.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { outline } from '../../core/summary.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
+
+// The small copy of a page that appears when the mouse rests on it in the
+// tree. Its own chunk, fetched once the Studio has settled (below).
+const TreePeek = lazy(() => import('./TreePeek.jsx'));
 
 const EXPANDED_KEY = 'neoflix-studio-expanded';
 
@@ -95,6 +100,16 @@ export default function Sidebar() {
   // What each page is in the course, and its number (never typed: counted).
   const course = useMemo(() => (tree ? outline(tree) : new Map()), [tree]);
 
+  // Peeks: on a laptop with a mouse, a moment after the Studio is up.
+  const [treeEl, setTreeEl] = useState(null);
+  const [peeks, setPeeks] = useState(false);
+  const wantsPeeks = useSettings((x) => x.peeks);
+  useEffect(() => {
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine) and (min-width: 861px)').matches) return undefined;
+    const t = setTimeout(() => setPeeks(true), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   const ctx = {
     course,
     currentRel, expanded, toggleExpanded, drag, setDrag, drop, setDrop, renaming, setRenaming, pages, drafts,
@@ -129,7 +144,7 @@ export default function Sidebar() {
         <Kbd>{modKey}</Kbd>
         <Kbd>K</Kbd>
       </button>
-      <nav className="st-nav" onClick={(e) => e.target.closest('a[href]') && closeSidebarOnNarrow()}>
+      <nav className="st-nav" data-peek-edge="" onClick={(e) => e.target.closest('a[href]') && closeSidebarOnNarrow()}>
         <NavLink icon={Home} to={href('home')} active={route.view === 'home'}>
           Overview
         </NavLink>
@@ -137,7 +152,25 @@ export default function Sidebar() {
           Change requests
         </NavLink>
 
-        <div data-tour="tree">
+        <div data-tour="site">
+        <div className="st-nav-section">
+          <span>Site pages</span>
+        </div>
+        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'}>
+          Home
+        </NavLink>
+        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'}>
+          Neoflix
+        </NavLink>
+        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'}>
+          Publications
+        </NavLink>
+        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'}>
+          Search &amp; sharing
+        </NavLink>
+        </div>
+
+        <div data-tour="tree" ref={setTreeEl}>
         <div className="st-nav-section">
           <span>{STUDIO.spaceName}</span>
           <span className="st-row" style={{ gap: 0 }}>
@@ -174,24 +207,6 @@ export default function Sidebar() {
         )}
         </div>
 
-        <div data-tour="site">
-        <div className="st-nav-section">
-          <span>Site pages</span>
-        </div>
-        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'}>
-          Home
-        </NavLink>
-        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'}>
-          Neoflix
-        </NavLink>
-        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'}>
-          Publications
-        </NavLink>
-        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'}>
-          Search &amp; sharing
-        </NavLink>
-        </div>
-
         <div className="st-nav-section">
           <span>Workspace</span>
         </div>
@@ -206,6 +221,11 @@ export default function Sidebar() {
         </NavLink>
       </nav>
       <SidebarFoot />
+      {peeks && wantsPeeks && treeEl && !drag && (
+        <Suspense fallback={null}>
+          <TreePeek zone={treeEl} course={course} />
+        </Suspense>
+      )}
       <Popover anchor={iconFor?.anchor} open={!!iconFor} onClose={() => setIconFor(null)} placement="right-start" label="Page icon">
         {iconShown && (
           <EmojiPicker
@@ -391,6 +411,8 @@ function TreeItem({ node, depth, ctx }) {
         data-dragging={ctx.drag === node.id || undefined}
         data-drop={drop}
         data-menu-open={menuOpen || undefined}
+        // Which page to show small when the mouse rests here (TreePeek.jsx) — not the one she has open.
+        {...(active || menuOpen || ctx.renaming === node.id ? { 'data-peek-quiet': '' } : { 'data-peek': node.path })}
         onDragStart={(e) => {
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain', node.title);
@@ -467,6 +489,7 @@ function TreeItem({ node, depth, ctx }) {
         {dirty && <span className="st-dirty-dot" title="Unsaved changes" />}
         <span
           className="st-nav-actions"
+          data-peek-quiet=""
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();

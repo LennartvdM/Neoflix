@@ -132,7 +132,7 @@ export default function DocsNode({ node }) {
     case 'cards':
       return <Cards cards={node.cards} size={node.size} />;
     case 'worldmap':
-      return <WorldMapEmbed city={node.city} />;
+      return <WorldMapEmbed city={node.city} still={node.still} />;
     case 'details':
       return <Expandable summary={node.summary} open={node.open}>{kids()}</Expandable>;
     case 'stepper':

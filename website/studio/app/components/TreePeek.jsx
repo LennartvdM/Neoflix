@@ -1,0 +1,105 @@
+/**
+ * TreePeek.jsx — rest the mouse on a page in the tree and see it, small,
+ * the way the toolbox draws it. Click the small one and the page opens.
+ *
+ * The same thing the toolbox's own navigation does for a reader
+ * (pages/toolbox/PagePeek.jsx — the hovering, the following, the growing
+ * all live there). What differs is where the page comes from: here it is
+ * her working copy, drafts included, compiled on the spot by the build's
+ * compiler — so the thumbnail of a page she changed a minute ago shows the
+ * change. A page whose text hasn't been read yet shows its title first and
+ * fills in.
+ *
+ * A chunk of its own (Sidebar.jsx loads it once the Studio has settled):
+ * the compiler and the article's components are too much to put in front
+ * of the Studio opening.
+ */
+import React, { useCallback, useReducer, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { MemoryRouter } from 'react-router-dom';
+import { compilePage } from '../../../scripts/lib/compile-docs.mjs';
+import PagePeek from '../../../pages/toolbox/PagePeek.jsx';
+import PeekSheet from '../../../pages/toolbox/PeekSheet.jsx';
+import { TransitionProvider } from '../../../shared/motion/TransitionContext.jsx';
+import '../../../pages/toolbox/docs.css';
+import { peekText, readText } from '../state/workspace.js';
+import { usePagesIndex } from '../state/pages.js';
+import { useCompileCtx } from '../lib/compileCtx.js';
+import { docAbs } from '../config.js';
+import { go } from '../lib/router.js';
+import { releaseTip } from './overlay.jsx';
+
+// The editor's column has 48px of margin either side; the toolbox's paper
+// has a little more on the left. Drawn with the editor's, a clicked peek
+// grows onto the column with its title where the editor's title is.
+const PAD = '40px 48px 48px';
+const MARGINS = 96;
+// The tree is where she works, and the pointer crosses it all day: a peek
+// here waits a little longer than the reader's before it shows.
+const REST_MS = 300;
+
+function measure() {
+  const main = document.querySelector('.st-main');
+  if (!main) return null;
+  const m = main.getBoundingClientRect();
+  const view = (main.querySelector('.st-scroll') || main).getBoundingClientRect();
+  const doc = main.querySelector('article.st-doc')?.getBoundingClientRect();
+  // No page open (the overview, a site page): the column a page would take.
+  const width = doc ? doc.width : Math.min(m.width, 856);
+  const left = doc ? doc.left : m.left + (m.width - width) / 2;
+  const article = Math.min(Math.max(width - MARGINS, 420), 760);
+  return { article, width: article + MARGINS, pad: PAD, landing: { left, top: view.top, width, height: view.height, radius: 0 } };
+}
+
+export default function TreePeek({ zone, course }) {
+  const pages = usePagesIndex((s) => s.pages);
+  const ctx = useCompileCtx();
+  const compiled = useRef(new Map()); // rel → { text, ctx, out }
+  const asked = useRef(new Set()); // texts already sent for
+  const [, redraw] = useReducer((n) => n + 1, 0);
+
+  const resolve = useCallback(
+    (rel) => {
+      const path = docAbs(rel);
+      const text = peekText(path);
+      if (text === undefined && !asked.current.has(path)) {
+        asked.current.add(path);
+        readText(path).then(redraw, () => {});
+      }
+      let out = null;
+      if (text != null) {
+        const hit = compiled.current.get(rel);
+        if (hit && hit.text === text && hit.ctx === ctx) out = hit.out;
+        else {
+          try {
+            out = compilePage(text, rel, ctx);
+          } catch {
+            out = null; // a page that doesn't compile shows its title and nothing under it
+          }
+          compiled.current.set(rel, { text, ctx, out });
+        }
+      }
+      const known = pages[path];
+      return {
+        number: course.get(rel)?.number || '',
+        title: out?.title ?? known?.title ?? '',
+        description: out?.frontmatter?.description ?? known?.description ?? null,
+        ast: out?.ast ?? null,
+      };
+    },
+    [ctx, pages, course],
+  );
+
+  const render = useCallback((page, paper) => <PeekSheet {...page} width={paper.article} />, []);
+  const open = useCallback((rel) => go('docs', rel), []);
+
+  return createPortal(
+    <MemoryRouter>
+      <TransitionProvider>
+        {/* The row's own tooltip would only repeat the title the peek already shows. */}
+        <PagePeek zone={zone} resolve={resolve} render={render} measure={measure} onOpen={open} onPeek={(key) => key != null && releaseTip()} rest={REST_MS} fixed />
+      </TransitionProvider>
+    </MemoryRouter>,
+    document.body,
+  );
+}

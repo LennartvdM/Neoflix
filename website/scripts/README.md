@@ -9,7 +9,8 @@ framework — so any of them can be run on its own while debugging.
 | `build-publications-zip.mjs` | Bundles the paper PDFs into the single archive the Publications page offers |
 | `build-route-html.mjs` | Gives every route its own HTML file with the right title, description and link-preview tags, then writes the sitemap, `robots.txt`, `404.html` and the redirects for old URLs. Driven by `shared/routeMeta.js`. |
 | `smoke-check.mjs` | Nine assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |
-| `lib/compile-docs.mjs` | The GitBook-markdown compiler itself (`compilePage`), used by `build-docs.mjs` **and** by the Studio's live preview, so the preview is the build. Pure: no filesystem access, safe in the browser. |
+| `lib/compile-docs.mjs` | The GitBook-markdown compiler itself (`compilePage`), used by `build-docs.mjs` **and** by the Studio's previews, so the preview is the build. Pure: no filesystem access, safe in the browser. |
+| `lib/assemble-toolbox.mjs` | Every file of `docs-content/` in, the whole toolbox out (`assembleToolbox`): the manifest and all compiled pages. `build-docs.mjs` reads the files, calls it and writes the result; the Studio calls it in the browser on every edit, for the preview tab, with a cache so only the changed page is compiled again. Pure, like the compiler. |
 
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML
 Vite emits.

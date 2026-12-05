@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowLeft, ArrowRight, ChevronRight, Menu, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
-import { getPage, hasPage, loadPages, navTitle, neighbors, pageMeta, pagesReady, resolveSlug, topology } from './docsIndex';
+import { getPage, hasPage, loadPages, navTitle, neighbors, pageMeta, pagesReady, resolveSlug, toolboxVersion, topology, watchToolbox } from './docsIndex';
 import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
+import ArticleHead from './ArticleHead';
+import PagePeek from './PagePeek';
+import PeekSheet from './PeekSheet';
 import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
 import ToolboxNav from './ToolboxNav';
@@ -18,6 +21,10 @@ export default function DocsPage() {
   const params = useParams();
   const location = useLocation();
   const raw = params['*'] ?? params.slug ?? '';
+  // The toolbox a visitor reads never changes under them. The editor's
+  // preview tab is the exception: the Studio hands it her working version
+  // as she types (docsIndex.js, showDraft), and this redraws the page.
+  const version = useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
   const slug = resolveSlug(raw);
   // The compiled pages arrive as one bundle, fetched once when a visitor
   // enters the toolbox (see docsIndex.js). After that getPage is
@@ -112,12 +119,11 @@ export default function DocsPage() {
     };
   }, []);
 
-  const { prev, next } = useMemo(() => neighbors(slug), [slug]);
-  const crumbs = useMemo(() => crumbsFor(slug), [slug]);
+  const { prev, next } = useMemo(() => neighbors(slug), [slug, version]);
+  const crumbs = useMemo(() => crumbsFor(slug), [slug, version]);
   // "Level 2", "6" or "6.3": counted from where the page stands (topology.js),
   // never typed into its title.
-  const number = useMemo(() => numberOf(topology, slug), [slug]);
-  const counted = /^\d/.test(number);
+  const number = useMemo(() => numberOf(topology, slug), [slug, version]);
 
   // Phones get the same navigation as a sheet, opened from a bar that
   // rides at the top of the page. `sheet` is what it was opened for.
@@ -141,6 +147,46 @@ export default function DocsPage() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [sheet, closeSheet]);
+
+  // Rest the mouse on a page in the navigation and a small copy of it
+  // appears (PagePeek.jsx). The pages are in memory already, so there is
+  // nothing to fetch. Laptops only: the phone's menu is a sheet you tap.
+  const [side, setSide] = useState(null);
+  const peekPage = useCallback(
+    (s) => {
+      if (!hasPage(s)) return null;
+      const p = getPage(s);
+      const m = pageMeta[s];
+      return {
+        crumbs: crumbsFor(s),
+        number: numberOf(topology, s),
+        title: p?.title ?? m?.title ?? '',
+        description: p?.frontmatter?.description ?? m?.description ?? null,
+        ast: p?.ast ?? null,
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the toolbox itself changes only in the preview tab
+    [version],
+  );
+  // The paper as it lies when a page opens: scrolled to its top. A clicked
+  // peek grows into exactly that, so its words land on the page's words.
+  const peekMeasure = useCallback(() => {
+    const scroller = scrollRef.current;
+    const main = scroller?.querySelector('.docs-main');
+    const article = main?.querySelector('.docs-article');
+    if (!main || !article) return null;
+    const cs = getComputedStyle(main);
+    const px = (v) => parseFloat(v) || 0;
+    const r = main.getBoundingClientRect();
+    return {
+      article: article.clientWidth,
+      width: article.clientWidth + px(cs.paddingLeft) + px(cs.paddingRight),
+      pad: `${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft}`,
+      landing: { left: r.left, top: r.top + scroller.scrollTop, width: r.width, height: px(cs.minHeight) || r.height, radius: px(cs.borderTopLeftRadius) },
+    };
+  }, []);
+  const openPeeked = useCallback((s) => transitionNavigate(hrefOf(s)), [transitionNavigate]);
+  const drawPeek = useCallback((p, paper) => <PeekSheet {...p} width={paper.article} />, []);
 
   if (!known) return <NotFound slug={raw} />;
 
@@ -170,8 +216,8 @@ export default function DocsPage() {
               </button>
             </header>
           ) : (
-            <aside className="docs-side">
-              <div className="docs-side-glass" aria-hidden="true" />
+            <aside className="docs-side" ref={setSide}>
+              <div className="docs-side-glass" data-peek-edge="" aria-hidden="true" />
               <ToolboxNav topology={topology} activeSlug={slug} variant="panel" />
             </aside>
           )}
@@ -179,22 +225,7 @@ export default function DocsPage() {
           <main className="docs-main">
             {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
             <article className="docs-article" key={slug}>
-              {crumbs.length > 0 && (
-                <nav className="docs-crumbs" aria-label="You are here">
-                  {crumbs.map((c, i) => (
-                    <React.Fragment key={i}>
-                      {i > 0 && <ChevronRight size={12} aria-hidden="true" />}
-                      {c.href ? <DocsLink href={c.href} internal>{c.title}</DocsLink> : <span>{c.title}</span>}
-                    </React.Fragment>
-                  ))}
-                </nav>
-              )}
-              {!counted && number && <p className="docs-crumbs">{number}</p>}
-              <h1 className="docs-title">
-                {counted && <span className="docs-title-num">{number}</span>}
-                {title}
-              </h1>
-              {description && <p className="docs-description">{description}</p>}
+              <ArticleHead crumbs={crumbs} number={number} title={title} description={description} />
 
               <ChecklistProvider pageKey={slug} ast={page?.ast}>
                 <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
@@ -237,6 +268,8 @@ export default function DocsPage() {
       {/* The phone's menu. A sibling of the scroller inside the route slide
           (CLAUDE.md rule 11), so it rides the page transition and is
           clipped with the page. */}
+      {!compact && <PagePeek zone={side} resolve={peekPage} render={drawPeek} measure={peekMeasure} onOpen={openPeeked} />}
+
       {compact && sheet && (
         <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">
           <ToolboxNav topology={topology} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
