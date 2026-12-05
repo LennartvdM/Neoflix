@@ -3,7 +3,7 @@
 
    Three things on the site's video backdrop:
      · the navigation — one pane of dark glass, the page tree inside it;
-     · the page — a sheet of the site's warm paper;
+     · the page — a sheet of the site's paper, a pale cool grey;
      · the tab — the page you are on, drawn in the page's own paper, lying
        across the glass and reaching over the gap to join the page.
    On a phone the glass becomes a bar at the top of the page and a sheet
@@ -38,13 +38,12 @@
   --docs-navy-rgb: 28, 54, 100;
 
   /* Paper and ink */
-  --docs-cream: var(--cream);
+  --docs-paper: var(--paper);
   --docs-surface: var(--cool-card);
   /* Fills on the paper (inline code, a table's head, the tab bar, a row
-     under the pointer) are a deeper shade of the paper itself. A tint of
-     the ink — navy at 5% — is a grey once it lies on a warm white, and
-     grey on cream is what makes paper look dirty. */
-  --docs-fill: rgba(196, 130, 50, 0.08);
+     under the pointer): a tint of the ink, so they are the paper's own
+     grey, one step deeper. */
+  --docs-fill: rgba(var(--docs-navy-rgb), 0.05);
   --docs-text: #1d1d30;
   --docs-text-light: #3c3c5d;
   --docs-text-muted: #62627c; /* 5.4:1 on the paper */
@@ -468,7 +467,7 @@
   left: var(--tab-x, 10px);
   height: var(--tab-h, 36px);
   border-radius: var(--docs-r-s) 0 0 var(--docs-r-s);
-  background: var(--docs-cream);
+  background: var(--docs-paper);
   transform: translateY(var(--tab-y, 0));
   transition:
     transform 0.28s var(--docs-ease),
@@ -486,8 +485,8 @@
   width: 10px;
   height: 10px;
 }
-.docs-nav-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--docs-cream) 10px); }
-.docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-cream) 10px); }
+.docs-nav-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--docs-paper) 10px); }
+.docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-paper) 10px); }
 .docs-nav-tab[hidden] { display: none; }
 
 .docs-nav-row[data-tabbed] { color: var(--docs-navy); font-weight: 650; }
@@ -496,7 +495,7 @@
 .docs-nav-blockhead[data-tabbed] { font-weight: inherit; }
 .docs-nav-blockhead[data-tabbed] .docs-nav-blockname { color: var(--docs-navy); }
 .docs-nav-blockhead[data-tabbed] .docs-nav-blockmeta { color: var(--docs-text-muted); }
-.docs-nav-blockhead[data-tabbed] .docs-nav-tile { border-color: transparent; background: var(--docs-navy); color: var(--docs-cream); }
+.docs-nav-blockhead[data-tabbed] .docs-nav-tile { border-color: transparent; background: var(--docs-navy); color: var(--docs-paper); }
 .docs-nav-blockhead[data-tabbed] { --nav-rail-ink: rgba(var(--docs-navy-rgb), 0.22); }
 .docs-nav-phase[data-tabbed] { color: var(--docs-navy); }
 .docs-nav [data-tabbed] :focus-visible { outline-color: var(--docs-teal-dark); }
@@ -562,7 +561,7 @@
   margin-left: -1px; /* no hairline of backdrop between tab and paper at half-pixel widths */
   padding: 44px 48px 48px 56px;
   border-radius: var(--docs-r-l);
-  background: var(--docs-cream);
+  background: var(--docs-paper);
   box-shadow: 0 24px 48px -24px rgba(6, 14, 28, 0.5);
 }
 
@@ -1213,7 +1212,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   align-items: center;
   justify-content: center;
   padding: 32px;
-  background: var(--docs-cream);
+  background: var(--docs-paper);
   color: var(--docs-text);
   font-family: var(--docs-font-sans);
   text-align: center;
@@ -1260,7 +1259,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 .docs-peek-card {
   overflow: hidden;
   border-radius: var(--docs-r-m);
-  background: var(--docs-cream);
+  background: var(--docs-paper);
   opacity: 0;
   transform: scale(0.95);
   transition:
@@ -1300,8 +1299,8 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   z-index: 1;
   pointer-events: none;
 }
-.docs-peek-fade-r { top: 0; right: 0; bottom: 0; width: 40px; background: linear-gradient(to right, transparent, var(--docs-cream)); }
-.docs-peek-fade-b { right: 0; bottom: 0; left: 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--docs-cream)); }
+.docs-peek-fade-r { top: 0; right: 0; bottom: 0; width: 40px; background: linear-gradient(to right, transparent, var(--docs-paper)); }
+.docs-peek-fade-b { right: 0; bottom: 0; left: 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--docs-paper)); }
 
 /* A clicked peek on its way to being the page (sized and placed frame by
    frame from PagePeek.jsx). */
@@ -1311,7 +1310,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   left: 0;
   overflow: hidden;
   border-radius: var(--docs-r-m);
-  background: var(--docs-cream);
+  background: var(--docs-paper);
   will-change: transform, width, height;
 }
 
@@ -1338,7 +1337,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 
 /* Phones: the paper is the page; the glass is a bar and a sheet. */
 @media (max-width: 768px) {
-  .docs-scroll { background: var(--docs-cream); }
+  .docs-scroll { background: var(--docs-paper); }
   .docs-shell {
     /* minmax(0, …), not a bare 1fr: 1fr means "at least as wide as the
        widest thing inside", and one unbreakable thing in a page then
@@ -1377,7 +1376,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
     padding: max(8px, env(safe-area-inset-top)) 10px 8px;
     /* The paper, fading out under the bar, so text scrolls away beneath
        it instead of colliding with it. */
-    background: linear-gradient(to bottom, var(--docs-cream) 62%, transparent);
+    background: linear-gradient(to bottom, var(--docs-paper) 62%, transparent);
   }
   .docs-bar-menu,
   .docs-bar-search {

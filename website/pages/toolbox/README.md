@@ -26,7 +26,7 @@ here shows up there too.
 ## The look, in one paragraph
 
 Three things on the site's video backdrop: the navigation is one pane of
-dark glass; the page is a sheet of the site's warm paper; and the page you
+dark glass; the page is a sheet of the site's paper, a pale cool grey; and the page you
 are on is a **tab** in that same paper, lying across the glass and reaching
 over the gap to join the page — it glides to the next row when you move.
 The glass shows the course as it is built: a block per level with its

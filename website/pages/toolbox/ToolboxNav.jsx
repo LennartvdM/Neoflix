@@ -23,8 +23,8 @@ import { blockLabel, locate, openFor, trailOf } from './topology';
  *   - CHAPTERS and their pages stand beside the rail, numbers in a column
  *     of their own so the titles line up. A chapter with pages under it
  *     folds; it opens when you are in it, and the others close.
- *   - The page you are on is marked by THE TAB: one cream slab, the same
- *     paper as the article, that reaches across the gap and joins the
+ *   - The page you are on is marked by THE TAB: one slab of the article's
+ *     own paper, that reaches across the gap and joins the
  *     article's edge — and glides to the next row when you move. It is a
  *     single element positioned from the active row's offset inside the
  *     tree (never viewport coordinates: CLAUDE.md rule 11), so it scrolls

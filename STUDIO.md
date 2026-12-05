@@ -548,7 +548,7 @@ Traps:
   reloading, a reload asks again, and closing the Studio says so in the
   badge.
 - **The preview is the site's article, not a copy of it.** It imports
-  `pages/toolbox/docs.css`; the site tokens that sheet needs (`--cream`,
+  `pages/toolbox/docs.css`; the site tokens that sheet needs (`--paper`,
   `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't style
   `.docs-*` classes from `studio.css` — a stale rule there once put the
   body in a second card inside the first.
