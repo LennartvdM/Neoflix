@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compilePage } from '../../scripts/lib/compile-docs.mjs';
+import { compilePage, wholeCardColor } from '../../scripts/lib/compile-docs.mjs';
 import { tasksIn } from '../../pages/toolbox/blocks/checklistKeys.js';
 import { CARD_COLORS, CARD_MARKS, CARD_MEANINGS } from '../../shared/cardTones.js';
 
@@ -70,6 +70,54 @@ test('a card whose words sit in the last column is not mistaken for an empty one
   assert.match(cons.body, /consent is challenging/);
   assert.ok(!cons.href, 'and it is a panel, not a link to nowhere');
   assert.ok(all.every((c) => c.body.replace(/<[^>]+>/g, '').trim()), 'no card on the page is empty');
+});
+
+test('large cards are cards whichever way round GitBook wrote the attributes', () => {
+  const row = '<thead><tr><th></th></tr></thead><tbody><tr><td>One</td></tr></tbody></table>';
+  const nodes = (md) => find(compilePage(md, 'a/b.md', ctx()).ast, 'cards');
+  const [a] = nodes(`<table data-view="cards" data-card-size="large">${row}`);
+  const [b] = nodes(`<table data-card-size="large" data-view="cards">${row}`);
+  const [c] = nodes(`<table data-view="cards">${row}`);
+  assert.equal(a.size, 'large');
+  assert.equal(b?.size, 'large', 'size before view: this order fell through as a raw table');
+  assert.equal(c.size, undefined);
+});
+
+test('a card written entirely in green or red is a Do or a Don’t; a coloured word is not', () => {
+  const mark = (c, t) => `<mark style="color:${c};">${t}</mark>`;
+  assert.equal(wholeCardColor(mark('green', 'All of it')), 'green');
+  assert.equal(wholeCardColor(`<p>${mark('red', 'One')}</p><p>${mark('red', 'Two')}</p>`), 'red');
+  assert.equal(wholeCardColor(`${mark('green', 'Part')} and the rest`), null, 'only part of the card is coloured');
+  assert.equal(wholeCardColor(`${mark('green', 'Yes')} ${mark('red', 'No')}`), null, 'two colours');
+  assert.equal(wholeCardColor(mark('hotpink', 'Not ours')), null);
+  assert.equal(wholeCardColor('Plain'), null);
+
+  const [cards] = cardsOf(
+    '<table data-card-size="large" data-view="cards"><thead><tr><th></th></tr></thead><tbody>' +
+      `<tr><td>${mark('green', 'Do this')}</td></tr><tr><td>${mark('red', 'Not this')}</td></tr>` +
+      `<tr><td>${mark('blue', 'A title')} and words</td></tr>` +
+      `<tr data-color="orange"><td>${mark('green', 'She chose orange')}</td></tr>` +
+      '</tbody></table>',
+  );
+  assert.deepEqual(
+    cards.map((c) => [c.color ?? null, c.mark ?? null]),
+    [['green', 'check'], ['red', 'cross'], [null, null], ['orange', null]],
+    'a colour she picked herself is never overruled by the colour of the text',
+  );
+});
+
+test('no card table in the toolbox is left as a raw table', () => {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.md') ? [path.join(dir, e.name)] : []));
+  let tables = 0;
+  for (const file of walk(DOCS)) {
+    const raw = fs.readFileSync(file, 'utf8');
+    const written = (raw.match(/<table\b[^>]*data-view="cards"/g) || []).length;
+    if (!written) continue;
+    const compiled = find(compilePage(raw, path.relative(DOCS, file), ctx()).ast, 'cards').length;
+    assert.equal(compiled, written, path.relative(DOCS, file));
+    tables += written;
+  }
+  assert.ok(tables > 10, `expected the toolbox's card tables, found ${tables}`);
 });
 
 test('no card anywhere in the toolbox compiles to nothing', () => {

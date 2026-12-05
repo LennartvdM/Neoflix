@@ -474,6 +474,19 @@ Traps:
   The earlier rule — the last cell is always the link — emptied every card
   whose words sat in the last column. `toolbox-cards.test.mjs` compiles
   every card in the toolbox and fails on an empty one.
+- **GitBook writes a card table's attributes in either order.** Thirteen
+  of the toolbox's twenty-three were `<table data-card-size="large"
+  data-view="cards">`; the compiler only knew the other order, so they
+  reached readers as bare tables. It takes both now, large cards sit two
+  to a row, and a card written entirely in green or red text (how the
+  Do/Don't pairs were made before cards had colours) is shown as a green ✓
+  or red ✗ card — unless she gave it a colour herself, which always wins.
+  Tested in `toolbox-cards.test.mjs`.
+- **The preview is the site's article, not a copy of it.** It imports
+  `pages/toolbox/docs.css`; the site tokens that sheet needs (`--cream`,
+  `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't style
+  `.docs-*` classes from `studio.css` — a stale rule there once put the
+  body in a second card inside the first.
 - **Reader ticks live in `neoflix-toolbox-ticks`** (localStorage on the
   public site): `{ pageSlug: [taskKey…] }`, written only when it differs
   from what the page ticks by default, and never sent anywhere — which is

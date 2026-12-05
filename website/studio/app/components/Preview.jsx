@@ -68,7 +68,8 @@ export default function Preview({ rel, text }) {
       <div className="st-preview-frame st-preview-site" onClickCapture={onClickCapture}>
         <MemoryRouter initialEntries={[`/toolbox/${compiled.slug || ''}`]}>
           <TransitionProvider>
-            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: '#fff', borderRadius: 14, padding: '28px 32px', boxShadow: 'var(--st-shadow-sm)' }}>
+            {/* The site's paper, at the site's reading width: what she sees here is what a reader gets. */}
+            <article className="docs-article" style={{ maxWidth: 760, margin: '0 auto', background: 'var(--cream)', borderRadius: 22, padding: '36px 40px 40px', boxShadow: 'var(--st-shadow-sm)' }}>
               {compiled.ok ? (
                 <>
                   <h1 className="docs-title">{compiled.title}</h1>

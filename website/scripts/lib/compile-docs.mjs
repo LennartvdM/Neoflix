@@ -205,9 +205,16 @@ export function preprocessLiquid(src) {
   // what the card shows. A row may carry a colour and a mark
   // (<tr data-color="green" data-mark="check">) — the Studio's own addition,
   // see shared/cardTones.js.
+  //
+  // Match on the attribute wherever it stands: GitBook writes large cards
+  // as <table data-card-size="large" data-view="cards">, and a pattern that
+  // wanted data-view first let 13 of the toolbox's 23 card blocks through
+  // as raw HTML tables (an empty header band, empty columns, the text
+  // squeezed into a strip).
   out = out.replace(
-    /<table\s+data-view="cards"[^>]*>([\s\S]*?)<\/table>/g,
-    (_, body) => {
+    /<table\b([^>]*\bdata-view="cards"[^>]*)>([\s\S]*?)<\/table>/g,
+    (_, tableAttrs, body) => {
+      const large = /data-card-size="large"/.test(tableAttrs);
       const kinds = [];
       const head = body.match(/<thead>([\s\S]*?)<\/thead>/);
       if (head) {
@@ -260,14 +267,44 @@ export function preprocessLiquid(src) {
         };
         if (CARD_COLORS.includes(rowAttrs.color)) card.color = rowAttrs.color;
         if (CARD_MARKS.includes(rowAttrs.mark)) card.mark = rowAttrs.mark;
+        // A card written before cards could be coloured: every word of it
+        // set in one text colour ("By doing this…" all green, "Without
+        // doing this…" all red). That is a coloured card in all but
+        // syntax, so show it as one. Green and red get their mark too —
+        // the meaning must not rest on the colour alone.
+        if (!card.color) {
+          const tone = wholeCardColor(card.body);
+          if (tone) {
+            card.color = tone;
+            if (!card.mark && tone === "green") card.mark = "check";
+            if (!card.mark && tone === "red") card.mark = "cross";
+          }
+        }
         cards.push(card);
       }
       const payload = JSON.stringify(cards).replace(/"/g, "&quot;");
-      return `\n<div data-gb="cards" data-cards="${payload}"></div>\n`;
+      return `\n<div data-gb="cards"${large ? ' data-size="large"' : ""} data-cards="${payload}"></div>\n`;
     },
   );
 
   return out;
+}
+
+/**
+ * The one palette colour ALL of a card's text is set in, or null. Text
+ * outside a <mark style="color:…"> (other than whitespace) means the
+ * colour is an accent on part of the card, not the card's colour.
+ */
+export function wholeCardColor(html) {
+  const colors = new Set();
+  const rest = String(html || "").replace(/<mark\b[^>]*style="[^"]*color:\s*([a-z]+)[^"]*"[^>]*>([\s\S]*?)<\/mark>/gi, (_, c) => {
+    colors.add(c.toLowerCase());
+    return "";
+  });
+  if (colors.size !== 1) return null;
+  if (rest.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim()) return null;
+  const [c] = colors;
+  return CARD_COLORS.includes(c) ? c : null;
 }
 
 function liquidAttrsOf(str) {
@@ -620,7 +657,7 @@ export function convertHtml(node, ctx) {
         ...(c.color ? { color: c.color } : {}),
         ...(c.mark ? { mark: c.mark } : {}),
       }));
-      return { type: "cards", cards: rewritten };
+      return { type: "cards", cards: rewritten, ...(attrs.size === "large" ? { size: "large" } : {}) };
     }
     // A sentinel closed on its own line (`<div data-gb="embed" …></div>`)
     // is complete: it has no children. Treating it as an opener made a

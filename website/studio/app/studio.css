@@ -933,7 +933,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-preview { border-left: 1px solid var(--st-border); background: var(--st-bg-subtle); min-width: 0; }
 .st-preview-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--st-bg-subtle); border-bottom: 1px solid var(--st-border); font-size: 12px; color: var(--st-muted); }
 .st-preview-frame { padding: 28px 32px 120px; }
-.st-preview-frame .docs-body { max-width: 760px; margin: 0 auto; background: #fff; color: #1d1d30; border-radius: 14px; padding: 28px 32px; box-shadow: var(--st-shadow-sm); }
 
 /* -------------------------------------------------------------------------
  * Responsive: phones and narrow windows

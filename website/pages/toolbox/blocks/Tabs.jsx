@@ -1,53 +1,52 @@
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import DocsNode from '../DocsNode';
 
+// GitBook's tabs. A strip of tabs over one panel: arrow keys move along the
+// strip (Home/End jump to its ends), and a strip too long for its column
+// wraps onto a second row rather than hiding its last tabs.
 export default function Tabs({ children }) {
   // children is the raw AST children array of the tabs node. Each item should
-  // be a `tab` node; anything else is rendered between tabs (rare).
+  // be a `tab` node; anything else is ignored.
   const tabs = (children || []).filter((c) => c && c.type === 'tab');
   const [active, setActive] = useState(0);
+  const strip = useRef(null);
+  const id = useId();
   if (tabs.length === 0) return null;
+  const current = Math.min(active, tabs.length - 1);
+
+  const select = (i) => {
+    setActive(i);
+    strip.current?.children[i]?.focus();
+  };
+  const onKeyDown = (e) => {
+    const last = tabs.length - 1;
+    const to = { ArrowRight: current === last ? 0 : current + 1, ArrowLeft: current === 0 ? last : current - 1, Home: 0, End: last }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    select(to);
+  };
 
   return (
-    <div className="docs-tabs" style={{ margin: '20px 0', border: '1px solid rgba(28, 54, 100, 0.08)', borderRadius: 10, overflow: 'hidden' }}>
-      <div
-        role="tablist"
-        style={{
-          display: 'flex',
-          gap: 0,
-          borderBottom: '1px solid rgba(28, 54, 100, 0.08)',
-          background: 'var(--cool-subtle)',
-          overflowX: 'auto',
-        }}
-      >
-        {tabs.map((tab, i) => {
-          const isActive = i === active;
-          return (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActive(i)}
-              style={{
-                padding: '10px 16px',
-                fontSize: 14,
-                fontWeight: isActive ? 600 : 500,
-                color: isActive ? '#0e1c31' : '#5a6674',
-                background: isActive ? 'white' : 'transparent',
-                border: 'none',
-                borderBottom: isActive ? '2px solid #0e1c31' : '2px solid transparent',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {tab.title || `Tab ${i + 1}`}
-            </button>
-          );
-        })}
+    <div className="docs-tabs">
+      <div className="docs-tabs-strip" role="tablist" ref={strip} onKeyDown={onKeyDown}>
+        {tabs.map((tab, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-selected={i === current}
+            aria-controls={`${id}-panel`}
+            tabIndex={i === current ? 0 : -1}
+            className="docs-tab"
+            onClick={() => setActive(i)}
+          >
+            {tab.title || `Tab ${i + 1}`}
+          </button>
+        ))}
       </div>
-      <div role="tabpanel" style={{ padding: '18px 22px' }}>
-        {(tabs[active].children || []).map((c, i) => (
+      <div className="docs-tabs-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`} tabIndex={0}>
+        {(tabs[current].children || []).map((c, i) => (
           <DocsNode key={i} node={c} />
         ))}
       </div>

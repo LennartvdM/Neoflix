@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-// In-page TOC rail. Walks the page AST, collects H2 + H3 headings, and
-// tracks the active one via IntersectionObserver on the rendered headings.
+// "On this page": the page's H2 + H3 headings, the one being read marked
+// (IntersectionObserver on the rendered headings). A page with fewer than
+// two headings has nothing to choose between, so it gets no rail at all.
 export default function DocsTocRail({ ast, scrollContainerRef }) {
   const headings = useMemo(() => collectHeadings(ast, 2, 3), [ast]);
   const [active, setActive] = useState(headings[0]?.id || null);
@@ -44,7 +45,7 @@ export default function DocsTocRail({ ast, scrollContainerRef }) {
     return () => io.disconnect();
   }, [headings, scrollContainerRef]);
 
-  if (!headings.length) return null;
+  if (headings.length < 2) return null;
 
   const handleClick = (e, id) => {
     e.preventDefault();
@@ -61,10 +62,11 @@ export default function DocsTocRail({ ast, scrollContainerRef }) {
 
   return (
     <nav className="docs-toc" aria-label="On this page">
+      <p className="docs-toc-label">On this page</p>
       <ul>
         {headings.map((h) => (
-          <li key={h.id} className={`docs-toc-d${h.depth} ${active === h.id ? 'is-active' : ''}`}>
-            <a href={`#${h.id}`} onClick={(e) => handleClick(e, h.id)}>
+          <li key={h.id} data-depth={h.depth} data-active={active === h.id ? '' : undefined}>
+            <a href={`#${h.id}`} aria-current={active === h.id ? 'location' : undefined} onClick={(e) => handleClick(e, h.id)}>
               {h.text}
             </a>
           </li>

@@ -17,10 +17,11 @@ const MARKS = {
 // Studio's addition; the palette is in docs.css, the names in
 // shared/cardTones.js). A card with a target is one big link; a
 // card without one is a panel of content whose own links work.
-export default function Cards({ cards }) {
+// `size="large"` is GitBook's large card: two to a row, room to read.
+export default function Cards({ cards, size }) {
   if (!cards || !cards.length) return null;
   return (
-    <div className="docs-cards">
+    <div className="docs-cards" data-size={size === 'large' ? 'large' : undefined}>
       {cards.map((card, i) => (
         <Card key={i} card={card} />
       ))}

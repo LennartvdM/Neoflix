@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import { ArrowLeft, ArrowRight, ChevronRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
-import { breadcrumbFor, getPage, hasPage, loadPages, navSections, neighbors, pageMeta, pagesReady, resolveSlug } from './docsIndex';
+import { breadcrumbFor, getPage, hasPage, loadPages, navSections, navTitle, neighbors, pageMeta, pagesReady, resolveSlug } from './docsIndex';
 import DocsNode from './DocsNode';
 import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
-import DocsSidebar from './DocsSidebar';
+import ToolboxNav from './ToolboxNav';
 import DocsTocRail from './DocsTocRail';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useTabletLayout } from '../../lib/hooks/useTabletLayout';
@@ -24,13 +25,21 @@ export default function DocsPage() {
   const known = hasPage(slug);
   const meta = pageMeta[slug];
   const [, rerender] = useReducer((n) => n + 1, 0);
+  const hadPages = pagesReady();
   useEffect(() => {
-    if (pagesReady()) return undefined;
+    if (pagesReady()) {
+      // The bundle can land between this render and this effect (it is
+      // requested before the page mounts). Then the render above drew an
+      // empty body and nothing else is coming to redraw it.
+      if (!hadPages) rerender();
+      return undefined;
+    }
     let live = true;
     loadPages()
       .then(() => { if (live) rerender(); })
       .catch(() => { /* the shell still renders from the manifest */ });
     return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
 
   const scrollRef = useRef(null);
@@ -103,8 +112,30 @@ export default function DocsPage() {
   }, []);
 
   const { prev, next } = useMemo(() => neighbors(slug), [slug]);
-  const trail = useMemo(() => breadcrumbFor(slug), [slug]);
-  const sectionCrumb = trail[0]?.title || null;
+  const crumbs = useMemo(() => crumbsFor(slug), [slug]);
+
+  // Phones get the same navigation as a sheet, opened from a bar that
+  // rides at the top of the page. `sheet` is what it was opened for.
+  const compact = useMedia('(max-width: 768px)');
+  const [sheet, setSheet] = useState(null); // null | 'menu' | 'search'
+  const menuButton = useRef(null);
+  const sheetRef = useRef(null);
+  const closeSheet = useCallback(() => {
+    setSheet(null);
+    menuButton.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => setSheet(null), [slug, compact]);
+  useEffect(() => {
+    if (!sheet) return undefined;
+    // Opened for searching, the search field takes the focus (ToolboxNav);
+    // opened as a menu, the sheet itself does, so reading starts inside it.
+    if (sheet === 'menu') sheetRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeSheet();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheet, closeSheet]);
 
   if (!known) return <NotFound slug={raw} />;
 
@@ -115,87 +146,124 @@ export default function DocsPage() {
   // toolbox disappear and re-appear on every click.
   const title = page?.title ?? meta?.title ?? '';
   const description = page?.frontmatter?.description ?? meta?.description ?? null;
-  const sourcePath = meta?.source;
-  const hrefForSection = (section) => {
-    const slug = section.items?.[0]?.slug;
-    return slug ? `/toolbox/${slug}` : '/toolbox';
-  };
 
   return (
-    <div ref={scrollRef} className="docs-scroll">
-      <div className="docs-shell">
-        <DocsSidebar sections={navSections} activeSlug={slug} />
+    <>
+      <div ref={scrollRef} className="docs-scroll" inert={sheet ? '' : undefined}>
+        <div className="docs-shell">
+          {compact ? (
+            <header className="docs-bar">
+              <button ref={menuButton} type="button" className="docs-bar-menu" aria-haspopup="dialog" aria-expanded={sheet === 'menu'} onClick={() => setSheet('menu')}>
+                <Menu size={18} aria-hidden="true" />
+                <span className="docs-bar-where">
+                  <span className="docs-bar-label">{crumbs.length ? crumbs[crumbs.length - 1].title : 'Toolbox'}</span>
+                  <span className="docs-bar-here">{title}</span>
+                </span>
+              </button>
+              <button type="button" className="docs-bar-search" aria-label="Search the toolbox" onClick={() => setSheet('search')}>
+                <Search size={18} aria-hidden="true" />
+              </button>
+            </header>
+          ) : (
+            <aside className="docs-side">
+              <div className="docs-side-glass" aria-hidden="true" />
+              <ToolboxNav sections={navSections} activeSlug={slug} variant="panel" />
+            </aside>
+          )}
 
-        <nav className="docs-mobile-sections" aria-label="Toolbox sections">
-          {navSections.map((section) => (
-            <DocsLink key={section.title} href={hrefForSection(section)} internal>
-              <span
-                className={section.title === sectionCrumb ? 'is-active' : undefined}
-              >
-                {section.title}
-              </span>
-            </DocsLink>
-          ))}
-        </nav>
-
-        <main className="docs-main">
-          <article className="docs-article">
-            {sectionCrumb && (
-              <div className="docs-section-crumb">{sectionCrumb.toUpperCase()}</div>
-            )}
-            <h1 className="docs-title">{title}</h1>
-            {description && (
-              <p className="docs-description">{description}</p>
-            )}
-
-            <ChecklistProvider pageKey={slug} ast={page?.ast}>
-              <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
-                {page ? <DocsNode node={page.ast} /> : null}
-              </div>
-              <ChecklistBar />
-            </ChecklistProvider>
-
-            <footer className="docs-footer">
-              <div className="docs-prev-next">
-                <div>
-                  {prev != null && (
-                    <DocsLink href={`/toolbox/${prev}`} internal>
-                      <span className="docs-pn-arrow">←</span>
-                      <span className="docs-pn-label">Previous</span>
-                      <span className="docs-pn-title">{pageMeta[prev]?.title || ''}</span>
-                    </DocsLink>
-                  )}
-                </div>
-                <div className="docs-pn-right">
-                  {next != null && (
-                    <DocsLink href={`/toolbox/${next}`} internal>
-                      <span className="docs-pn-arrow">→</span>
-                      <span className="docs-pn-label">Next</span>
-                      <span className="docs-pn-title">{pageMeta[next]?.title || ''}</span>
-                    </DocsLink>
-                  )}
-                </div>
-              </div>
-              {sourcePath && (
-                <div className="docs-edit-link">
-                  <a
-                    href={`https://github.com/LennartvdM/NFLX-nieuwe-structuur/blob/main/${sourcePath}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Edit this page on GitHub
-                  </a>
-                </div>
+          <main className="docs-main">
+            {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
+            <article className="docs-article" key={slug}>
+              {crumbs.length > 0 && (
+                <nav className="docs-crumbs" aria-label="You are here">
+                  {crumbs.map((c, i) => (
+                    <React.Fragment key={i}>
+                      {i > 0 && <ChevronRight size={12} aria-hidden="true" />}
+                      {c.href ? <DocsLink href={c.href} internal>{c.title}</DocsLink> : <span>{c.title}</span>}
+                    </React.Fragment>
+                  ))}
+                </nav>
               )}
-            </footer>
-          </article>
+              <h1 className="docs-title">{title}</h1>
+              {description && <p className="docs-description">{description}</p>}
 
-          <aside className="docs-rail">
+              <ChecklistProvider pageKey={slug} ast={page?.ast}>
+                <div className="docs-body" onClick={handleBodyClick} aria-busy={page ? undefined : 'true'}>
+                  {page ? <DocsNode node={page.ast} /> : null}
+                </div>
+                <ChecklistBar />
+              </ChecklistProvider>
+
+              <footer className="docs-footer">
+                {prev != null && (
+                  <DocsLink href={prev ? `/toolbox/${prev}` : '/toolbox'} internal>
+                    <span className="docs-pn docs-pn-prev">
+                      <ArrowLeft size={16} aria-hidden="true" />
+                      <span className="docs-pn-text">
+                        <span className="docs-pn-label">Previous</span>
+                        <span className="docs-pn-title">{navTitle(prev)}</span>
+                      </span>
+                    </span>
+                  </DocsLink>
+                )}
+                {next != null && (
+                  <DocsLink href={`/toolbox/${next}`} internal>
+                    <span className="docs-pn docs-pn-next">
+                      <span className="docs-pn-text">
+                        <span className="docs-pn-label">Next</span>
+                        <span className="docs-pn-title">{navTitle(next)}</span>
+                      </span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </DocsLink>
+                )}
+              </footer>
+            </article>
+
             {page ? <DocsTocRail ast={page.ast} scrollContainerRef={scrollRef} /> : null}
-          </aside>
-        </main>
+          </main>
+        </div>
       </div>
-    </div>
+
+      {/* The phone's menu. A sibling of the scroller inside the route slide
+          (CLAUDE.md rule 11), so it rides the page transition and is
+          clipped with the page. */}
+      {compact && sheet && (
+        <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">
+          <ToolboxNav sections={navSections} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * The way down to a page, without the page itself: its section, then the
+ * pages it sits under. A section whose first page carries its name links
+ * to that page; on that page itself there is nothing above to show.
+ */
+function crumbsFor(slug) {
+  const trail = breadcrumbFor(slug);
+  if (!trail.length) return [];
+  const [section, ...pages] = trail;
+  const first = navSections.find((s) => s.title === section.title)?.items[0];
+  const named = first && first.title.trim().toLowerCase() === section.title.trim().toLowerCase();
+  if (named && first.slug === slug) return [];
+  const out = [{ title: section.title, href: named ? hrefOf(first.slug) : null }];
+  for (const p of pages.slice(0, -1)) out.push({ title: p.title, href: hrefOf(p.slug) });
+  return out;
+}
+const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
+
+function useMedia(query) {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', notify);
+      return () => mq.removeEventListener('change', notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
   );
 }
 

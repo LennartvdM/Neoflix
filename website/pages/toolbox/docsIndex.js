@@ -95,6 +95,26 @@ export const orderedSlugs = (() => {
   return out;
 })();
 
+// What the tree calls each page. Not always the page's own heading: 26 of
+// the 74 pages carry an older number in their H1 than in the tree ("2.
+// Preparation and Consent" under "5. Preparation and Consent"). Anything
+// that points AT a page — search, previous/next, page links — uses this
+// name, so it can be found in the tree under the same words.
+const navTitles = (() => {
+  const out = new Map();
+  const walk = (items) => {
+    for (const item of items || []) {
+      if (item.slug != null && !out.has(item.slug)) out.set(item.slug, item.title);
+      walk(item.children);
+    }
+  };
+  for (const section of navSections) walk(section.items);
+  return out;
+})();
+export function navTitle(slug) {
+  return navTitles.get(slug) ?? pageMeta[slug]?.title ?? '';
+}
+
 export function neighbors(slug) {
   const i = orderedSlugs.indexOf(slug);
   if (i === -1) return { prev: null, next: null };

@@ -1,915 +1,89 @@
 /* ----------------------------------------------------------------------
-   Docs (native GitBook replacement) — Vragenlijst-styled visual shell.
-   Background is the site-wide videodeck; docs chrome sits as a card
-   (cream surface + 6px outer stroke, like .login-card / .container in
-   the questionnaire) on top of it.
-   Imported from pages/DocsPage.jsx so it only loads on /toolbox routes.
+   The toolbox.
+
+   Three things on the site's video backdrop:
+     · the navigation — one pane of dark glass, the page tree inside it;
+     · the page — a sheet of the site's warm paper;
+     · the tab — the page you are on, drawn in the page's own paper, lying
+       across the glass and reaching over the gap to join the page.
+   On a phone the glass becomes a bar at the top of the page and a sheet
+   that opens from it; the page fills the screen.
+
+   One scale. Type is 12 · 13 · 14 · 16 · 18 · 21 · 26 · 30 · 40, corners
+   are 8 · 14 · 22 (or a full pill), and colour comes from the tokens
+   below. If a new rule needs a number that isn't one of those, it
+   probably wants one that is.
+
+   Imported from ToolboxPage.jsx, so it loads with /toolbox — and by the
+   Studio, whose preview draws the article with these same rules.
+
+   BEFORE ADDING A RULE THAT NAMES A BARE ELEMENT (CLAUDE.md rule 10)
+   The world map inside some pages is compiled Framer markup: plain <p>,
+   <h2>, <ul>, <a>… that this sheet must not restyle. So every such rule
+   is written
+       .docs-body :where(p:not(.docs-worldmap-embed *))
+   — `:not(…)` keeps it out of the map, and `:where(…)` keeps the rule at
+   the weight of one class, so any component class further down overrides
+   the prose without `!important`. They are grouped under "prose"; keep
+   new ones there and in that shape.
    ---------------------------------------------------------------------- */
 
-/* Palette — the toolbox's own design tokens (originally ported from the
-   vragenlijst project). Accent is the brand teal (--docs-teal: #529c9c,
-   deepened to #2c7d74 for legible text); navy is the wordmark navy #1c3664.
-   No GitBook blue or indigo. */
 :root {
+  /* Brand */
   --docs-teal: #529c9c;
-  --docs-teal-light: #cfe6e4;
-  --docs-teal-dark: #2c7d74;
-  --docs-teal-rgb: 82, 156, 156;
-
+  --docs-teal-dark: #27756c; /* teal as ink: 5.0:1 on the paper */
+  --docs-teal-soft: #e7f1f0;
   --docs-navy: #1c3664;
   --docs-navy-dark: #0e1c31;
   --docs-navy-rgb: 28, 54, 100;
 
-  --docs-sand: var(--cool-sunken);
-  --docs-sand-light: var(--cool-subtle);
+  /* Paper and ink */
   --docs-cream: var(--cream);
   --docs-surface: var(--cool-card);
-
+  --docs-fill: rgba(var(--docs-navy-rgb), 0.05);
   --docs-text: #1d1d30;
   --docs-text-light: #3c3c5d;
-  --docs-text-muted: #7a7a96;
-
-  --docs-accent: var(--docs-teal-dark);
-  --docs-accent-hover: #1f5f58;
-  --docs-accent-soft: #e6f2f1;
-
-  --docs-terracotta: #d27b4b;
-
-  --docs-error: #d64545;
-  --docs-success: #2d8a4e;
-  --docs-warning: #f59e0b;
-
+  --docs-text-muted: #62627c; /* 5.4:1 on the paper */
   --docs-border: var(--edge-2);
   --docs-border-strong: var(--edge-1);
+  --docs-accent: var(--docs-teal-dark);
 
-  --docs-code-bg: var(--docs-sand-light);
+  /* Glass */
+  --docs-glass: rgba(14, 28, 49, 0.6);
+  --docs-glass-edge: rgba(255, 255, 255, 0.16);
+  --docs-on-glass: rgba(255, 255, 255, 0.84);
+  --docs-on-glass-quiet: rgba(255, 255, 255, 0.62);
+  --docs-glass-focus: #9ad8d2;
 
+  /* Type */
   --docs-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --docs-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --docs-12: 12px;
+  --docs-13: 13px;
+  --docs-14: 14px;
+  --docs-16: 16px;
+  --docs-18: 18px;
+  --docs-21: 21px;
+  --docs-26: 26px;
+  --docs-30: 30px;
+  --docs-40: 40px;
 
-  --docs-nav-width: 288px;
-  --docs-rail-width: 220px;
-  --docs-top-offset: 64px;
+  /* Corners */
+  --docs-r-s: 8px;
+  --docs-r-m: 14px;
+  --docs-r-l: 22px;
 
-  /* Outer stroke thickness — matches --outline-width in vragenlijst. */
-  --docs-outline-width: 6px;
-  --docs-radius: 16px;
+  /* Layout */
+  --docs-top-offset: 64px; /* the site's navbar */
+  --docs-gap: 20px; /* page edge, and the gap between glass and paper */
+  --docs-nav-width: 300px;
+  --docs-rail-width: 200px;
+  --docs-measure: 720px;
 
-  /* Transparent gutter between sidebar and main. Nothing pokes into
-     it — section cards stop at the sidebar column's right edge. */
-  --docs-moat-width: 32px;
-}
+  --docs-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
 
-/* -------- Outer shell -------------------------------------------------- */
-/* Transparent so the site-wide videodeck (BackdropProvider) shows through
-   the gutters; the card below provides the reading surface. */
-.docs-scroll {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background: transparent;
-  color: var(--docs-text);
-  font-family: var(--docs-font-sans);
-  font-size: 15px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* The shell is the "card". Interior is split into three strips: a
-   translucent wash under the sidebar (videodeck shows through — the
-   windowpane), a fully transparent moat (video reads at full
-   intensity between the two panels), and a solid cream reading
-   surface under the main column. The outer frame is drawn as a
-   solid box-shadow ring so it stays opaque over video even though
-   the sidebar + moat areas behind it are see-through. */
-/* The outer shell is now a transparent layout container. The cream
-   card has moved onto .docs-main so the sidebar half is just a
-   column of freestanding section cards floating on the camo, with
-   nothing wrapping them. */
-.docs-shell {
-  position: relative;
-  display: grid;
-  /* Two columns with a transparent gap between them. Using column-gap
-     (instead of a third grid track) keeps the child order aligned:
-     <DocsSidebar/> maps to column 1, <main/> maps to column 2 without
-     needing explicit grid-column placement on either. */
-  grid-template-columns: var(--docs-nav-width) minmax(0, 1fr);
-  column-gap: var(--docs-moat-width);
-  max-width: 1280px;
-  margin: calc(var(--docs-top-offset) + 32px) auto 64px;
-  isolation: isolate;
-}
-
-.docs-mobile-sections {
-  display: none;
-}
-
-.docs-main {
-  position: relative;
-  /* Article card sits on top of the sidebar in the stacking order so
-     its cream surface masks any sidebar paint that overlaps it. The
-     sidebar's section outlines can extend slightly past the section
-     box (tuck-overhang on first / last cards, outward bumps on
-     middle cards) without us having to precisely trace the article's
-     rounded corner — wherever they overlap the article they're
-     simply covered. */
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--docs-rail-width);
-  gap: 48px;
-  padding: 32px 48px 80px;
-  border-radius: var(--card-r);
-  min-height: calc(100vh - var(--docs-top-offset) - 96px);
-  /* Card radius (overridden on mobile) and the geometry of the edge
-     marker, all in one place. --docs-edge-dot-inset is the divider's
-     distance from the card's right edge: right padding (48) + rail
-     column width. */
-  --card-r: var(--docs-radius);
-  --docs-edge-dot-r: 13px;
-  --docs-edge-dot-inset: calc(var(--docs-rail-width) + 48px);
-  /* Fraction of the circle's diameter that sits below the top edge —
-     the knob for "buried this much". */
-  --docs-edge-dot-sink: 0.333;
-  /* Marker centre, in the ::before box (which sits --docs-outline-width
-     beyond the card on every side). x: on the divider. y: positioned so
-     --docs-edge-dot-sink of the diameter pokes below the *visible* top
-     edge. That visible edge is the outer edge of the 6px cream stroke,
-     which is exactly the ::before box top = the mask's origin — so y is
-     measured straight from there with no outline term. (Adding one would
-     sink the circle a stroke-width deeper than it looks, since the mask
-     bites through both the surface and the stroke above it.) */
-  --docs-edge-dot-cx: calc(var(--docs-edge-dot-inset) + var(--docs-outline-width));
-  --docs-edge-dot-cy: calc(var(--docs-edge-dot-r) * (2 * var(--docs-edge-dot-sink) - 1));
-  /* The cream surface + its former 6px cream ring now live on ::before
-     so a circular mask can punch a hole through them (revealing the
-     videodeck) without clipping the card's shadow. Only the soft drop
-     shadow stays here; its casting box is 6px inside the visible cream
-     edge — imperceptible under a 32px blur. */
-  box-shadow:
-    0 8px 32px rgba(var(--docs-navy-rgb), 0.18),
-    0 2px 8px rgba(var(--docs-navy-rgb), 0.12);
-}
-/* Cream reading surface as a maskable layer. inset:-6px reproduces the
-   former `0 0 0 6px cream` ring (same crisp cream extension, corner
-   radius = card radius + 6). The radial-gradient mask carves a circular
-   hole at the top edge, centred on the content/index divider (the rail
-   column's left border) and buried ~1/3 of its diameter into the card,
-   so it reads as a notch marking where content ends and the index
-   begins. */
-.docs-main::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--docs-outline-width));
-  border-radius: calc(var(--card-r) + var(--docs-outline-width));
-  background: var(--docs-cream);
-  z-index: -1;
-  pointer-events: none;
-  -webkit-mask: radial-gradient(
-    circle var(--docs-edge-dot-r) at right var(--docs-edge-dot-cx) top var(--docs-edge-dot-cy),
-    transparent calc(var(--docs-edge-dot-r) - 0.75px),
-    #000 var(--docs-edge-dot-r));
-  mask: radial-gradient(
-    circle var(--docs-edge-dot-r) at right var(--docs-edge-dot-cx) top var(--docs-edge-dot-cy),
-    transparent calc(var(--docs-edge-dot-r) - 0.75px),
-    #000 var(--docs-edge-dot-r));
-}
-/* A page with no H2/H3 renders an empty rail (no divider line). Drop the
-   marker there so it doesn't float without a divider to anchor it. */
-.docs-main:has(.docs-rail:empty)::before { -webkit-mask: none; mask: none; }
-@media (max-width: 1100px) {
-  .docs-main { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .docs-rail { display: none; }
-  /* No index column → no divider to mark; keep the card a solid fill. */
-  .docs-main::before { -webkit-mask: none; mask: none; }
-}
-@media (max-width: 768px) {
-  .docs-scroll {
-    background: #f7f5f1;
-    font-size: 16px;
-    line-height: 1.66;
-  }
-
-  .docs-shell {
-    /* minmax(0, …), not a bare 1fr: 1fr means "at least as wide as the
-       widest thing inside", and a tab strip's unwrapped buttons are
-       wider than a phone. The two pages with tabs came out twice the
-       screen's width and — the scroller clips sideways — every line on
-       them was cut off mid-sentence with no way to reach the rest. */
-    grid-template-columns: minmax(0, 1fr);
-    margin: 0;
-    min-height: 100%;
-  }
-
-  .docs-sidebar { display: none; }
-  /* The sidebar's active-row tab is portal'd out of the sidebar into the
-     route slide (CLAUDE.md rule 11), so hiding the sidebar doesn't hide
-     it: on phones it sat on top of the section pills, showing the page
-     title over them. */
-  [data-route-slide] > .docs-nav-row { display: none; }
-
-  .docs-mobile-sections {
-    position: sticky;
-    top: 0;
-    z-index: 6;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 10px 14px;
-    background: rgba(247, 245, 241, 0.9);
-    box-shadow: 0 1px 0 rgba(var(--docs-navy-rgb), 0.1);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    scroll-padding-inline: 14px;
-  }
-
-  .docs-mobile-sections a {
-    flex: 0 0 auto;
-    min-height: 42px;
-    max-width: 170px;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .docs-mobile-sections span {
-    display: flex;
-    align-items: center;
-    min-height: 42px;
-    padding: 0 13px;
-    border: 1px solid rgba(var(--docs-navy-rgb), 0.11);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.64);
-    color: rgba(var(--docs-navy-rgb), 0.72);
-    font-size: 12px;
-    font-weight: 760;
-    line-height: 1.15;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .docs-mobile-sections span.is-active {
-    border-color: rgba(var(--docs-teal-rgb), 0.52);
-    background: rgba(var(--docs-teal-rgb), 0.16);
-    color: var(--docs-navy);
-  }
-
-  .docs-main {
-    display: block;
-    min-height: auto;
-    padding: 28px 20px calc(128px + env(safe-area-inset-bottom));
-    border-radius: 0;
-    box-shadow: none;
-    --card-r: 0;
-  }
-
-  .docs-main::before {
-    inset: 0;
-    border-radius: 0;
-    -webkit-mask: none;
-    mask: none;
-  }
-
-  .docs-article {
-    max-width: none;
-  }
-
-  .docs-section-crumb {
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-
-  .docs-title {
-    font-size: 34px;
-    line-height: 1.04;
-    letter-spacing: 0;
-    margin-bottom: 14px;
-  }
-
-  .docs-description {
-    font-size: 16px;
-    line-height: 1.55;
-    margin-bottom: 26px;
-  }
-
-  .docs-body h1 {
-    font-size: 27px;
-    line-height: 1.14;
-    letter-spacing: 0;
-    margin: 38px 0 14px;
-  }
-
-  .docs-body h2 {
-    font-size: 23px;
-    line-height: 1.18;
-    letter-spacing: 0;
-    margin: 34px 0 12px;
-  }
-
-  .docs-body h3 {
-    font-size: 19px;
-    margin: 28px 0 10px;
-  }
-
-  .docs-body p,
-  .docs-body li {
-    font-size: 16px;
-  }
-
-  .docs-body ul,
-  .docs-body ol {
-    padding-left: 20px;
-  }
-
-  .docs-cards {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .docs-card {
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .docs-body table {
-    display: block;
-    overflow-x: auto;
-    border-radius: 10px;
-  }
-
-  .docs-footer {
-    margin-top: 44px;
-    padding-top: 24px;
-  }
-
-  .docs-prev-next {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .docs-prev-next > div {
-    min-width: 0;
-  }
-
-  .docs-prev-next .docs-pn-right {
-    text-align: left;
-  }
-}
-
-/* -------- Sidebar ------------------------------------------------------ */
-/* Sticky column hosting a vertical stack of glassy section cards. The
-   inner scroll viewport keeps the bottom cards reachable when the
-   stack is taller than the viewport — without showing a scrollbar
-   inside the moat. Cards are box-shadowed, so the scroll container
-   gets vertical padding to keep the shadows from getting clipped. */
-.docs-sidebar {
-  position: sticky;
-  top: calc(var(--docs-top-offset) + 16px);
-  align-self: start;
-  height: calc(100vh - var(--docs-top-offset) - 32px);
-  font-size: 14px;
-  color: var(--docs-text-light);
-  /* The article card has a 6 px cream box-shadow ring extending
-     above (and around) its box, so its *visible* top is 6 px above
-     its grid-cell top. Without this margin compensation, the sidebar
-     starts at its grid-cell top — exactly the article's box top —
-     leaving the first section 6 px below the article's visible top.
-     Lifting by --docs-outline-width brings the sidebar's top to the
-     article's visible top, satisfying the "flush" precondition the
-     first section's skipTopOuter logic was built around. */
-  margin-top: calc(-1 * var(--docs-outline-width));
-  /* Sidebar sits BEHIND .docs-main so the article's cream surface
-     masks any sidebar paint that runs past the section box (the
-     focus card's tuck-overhang on its right edge for first / last
-     sections, the bumps on middle sections). We don't have to
-     trace the article's rounded corner — the article paints over
-     anything that intrudes. */
-  z-index: 0;
-}
-/* The scroll container's clip box extends 32px past its visual right
-   edge into the moat. CSS spec forces overflow-x to clip whenever
-   overflow-y is auto/scroll, so we can't simply allow horizontal
-   overflow — instead we make the *clip region itself* wider via a
-   matching negative right-margin + right-padding. Sections inside
-   sit on the left side (their natural width) and pseudo-element
-   strokes that extend across the moat now render inside the clip. */
-.docs-sidebar-scroll {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  /* Padding/margin pairs extend the scroll's clip box on every side
-     past the sidebar column without shifting the visual position of
-     the children inside.
-     Top: padding-top 18 + margin-top -18 gives the SVG outline 18 px
-     of room above the first section so its top half (the focus
-     state's outward bumps for middle/last sections, plus the
-     center-aligned stroke's outer 1 px halo for every section) can
-     render without being clipped by the scroll's overflow.
-     Right: padding-right 54 + margin-right -54 gives the SVG room
-     for the first/last section's "into the corner" extension stroke
-     (22 px past the section) plus space for the focus card's outward
-     right corners (32 px = moat width).
-     The first section's top still lands at the sidebar's outer top
-     because the negative top margin cancels the positive padding. */
-  padding: 18px calc(var(--docs-moat-width) + var(--docs-radius) + var(--docs-outline-width)) 56px 4px;
-  margin-top: -18px;
-  margin-right: calc(-1 * (var(--docs-moat-width) + var(--docs-radius) + var(--docs-outline-width)));
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.docs-sidebar-scroll::-webkit-scrollbar { display: none; }
-
-/* The section is a transparent positional wrapper. The entire
-   visible card — fill, stroke, drop shadow — is painted by a single
-   SVG (`SectionOutline` in `DocsSidebar.jsx`) so the fill geometry
-   and outline geometry are guaranteed to match: they come from the
-   same path. No CSS background, border, border-radius, or
-   box-shadow on the section itself — those would each be a separate
-   shape source competing with the SVG and re-introducing the
-   compound-fill artefacts.
-   z-index: 0 establishes a stacking context so the SVG can sit at
-   z-index: -1 (behind the heading + nav rows) without slipping
-   behind the section's own siblings. */
-.docs-sidebar-section {
-  position: relative;
-  z-index: 0;
-  padding: 6px 8px 10px;
-}
-/* Whole-card hitbox cursor (the click handler is in JSX). */
-.docs-sidebar-section.is-clickable {
-  cursor: pointer;
-}
-
-/* SectionOutline covers the section's box plus RADIUS px above and
-   below for the focus state's outward bumps, plus 22 px on the
-   right for the first / last section's extension stroke into the
-   article corner. Two SVGs render per card; CSS picks which is
-   visible based on focus-group state. */
-.docs-section-outline {
-  position: absolute;
-  top: -18px;
-  left: 0;
-  pointer-events: none;
-  overflow: visible;
-  z-index: -1;
-}
-.docs-section-outline-focus {
-  display: none;
-}
-.docs-sidebar-section:has(.docs-nav-row.is-active) > .docs-section-outline-inactive,
-.docs-sidebar-section:has(.docs-sidebar-heading.is-link.is-active) > .docs-section-outline-inactive {
-  display: none;
-}
-.docs-sidebar-section:has(.docs-nav-row.is-active) > .docs-section-outline-focus,
-.docs-sidebar-section:has(.docs-sidebar-heading.is-link.is-active) > .docs-section-outline-focus {
-  display: block;
-}
-
-/* Focus group — the section containing the active page extends
-   into the moat so the SVG outline can land at the article card's
-   visible left edge. The padding-right grows by the same amount so
-   the rows don't shift when the section widens. */
-.docs-sidebar-section:has(.docs-nav-row.is-active),
-.docs-sidebar-section:has(.docs-sidebar-heading.is-link.is-active) {
-  width: calc(100% + var(--docs-moat-width) - var(--docs-outline-width));
-  padding-right: calc(8px + var(--docs-moat-width) - var(--docs-outline-width));
-}
-
-
-/* Section heading lives at the top of the card. Two variants:
-   - plain label (static)            → `.docs-sidebar-heading`
-   - link to the section index page  → adds `.is-link` (and `.is-active`
-     when that index page is the current route).
-   Both share the uppercase, letter-spaced, white-on-glass look. */
-.docs-sidebar-heading {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  padding: 12px 14px 10px;
-  line-height: 1.4;
-}
-.docs-sidebar-heading.is-link a {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  text-shadow: inherit;
-  transition: transform 0.15s ease-out, color 0.15s ease;
-}
-.docs-sidebar-heading.is-link:not(.is-active):hover a {
-  color: #ffffff;
-  transform: translateX(2px);
-}
-.docs-sidebar-heading.is-link.is-active a {
-  color: #ffffff;
-  font-weight: 700;
-}
-.docs-sidebar-section:has(.docs-nav-row.is-active) > .docs-sidebar-heading,
-.docs-sidebar-section:has(.docs-sidebar-heading.is-link.is-active) > .docs-sidebar-heading {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-.docs-nav-list { list-style: none; padding: 0; margin: 0; position: relative; }
-.docs-nav-depth-1,
-.docs-nav-depth-2,
-.docs-nav-depth-3 {
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-}
-
-/* Nav row is a self-contained tile inside the section card. Symmetric
-   corner radius — both ends sit inside the card's padding, so there's
-   no "outcrop cap" to suggest at the right. Per-depth backgrounds give
-   nesting a quiet alpha cue (deeper = lighter wash) without changing
-   shape. */
-.docs-nav-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  position: relative;
-  margin-bottom: 2px;
-  border-radius: 10px;
-  /* The row states its own type size rather than inheriting the 14px
-     from `.docs-sidebar`. The active row is re-rendered as a tab outside
-     the sidebar (portal'd into the route-slide wrapper, see
-     DocsSidebar.jsx), where that inheritance doesn't reach — it was
-     landing on the page's 16px, so the tab's label ran a size larger
-     than every other row and its text needed 60.8px of height inside a
-     55.2px box. Stated here, the copy matches the row it stands for. */
-  font-size: 14px;
-}
-
-/* The active row is drawn as a raised tab (portal'd out of the sidebar
-   in DocsSidebar.jsx). Sized to its own label it flipped between a thin
-   one-line pill and a broad two-line one depending on where the title
-   happened to break, so the row reserves two lines' worth of height even
-   when its label only needs one.
-
-   Held here as real layout rather than by growing the tab in JS: the
-   rows below shift down to make room instead of being overlapped by it.
-   Scoped to the sidebar so it reserves space in the list only — the tab
-   itself is sized from the row it measures, so the two always agree.
-   min-height is a floor, not a clamp — a title long enough to need three
-   lines still grows past it. The row (not the link) carries the height
-   so the link stays centred in the reserved space; 16px is the link's
-   vertical padding and 1.4em its line-height, both from the rule below. */
-.docs-sidebar .docs-nav-row.is-active {
-  min-height: calc(16px + (1.4em * 2));
-}
-.docs-nav-depth-0 > .docs-nav-item > .docs-nav-row {
-  background: rgba(250, 251, 252, 0.92);
-}
-.docs-nav-depth-1 > .docs-nav-item > .docs-nav-row {
-  background: rgba(250, 251, 252, 0.7);
-}
-.docs-nav-depth-2 > .docs-nav-item > .docs-nav-row,
-.docs-nav-depth-3 > .docs-nav-item > .docs-nav-row {
-  background: rgba(250, 251, 252, 0.55);
-}
-.docs-nav-row a {
-  flex: 1;
-  display: block;
-  padding: 8px 20px;
-  color: var(--docs-text-light);
-  text-decoration: none;
-  font-weight: 400;
-  line-height: 1.4;
-  transition: transform 0.6s ease-out, color 0.2s ease;
-}
-
-/* Depth indent — padding-left on the link only, so the row's cream
-   wash still spans full width and the chevron stays pinned to the
-   right edge. Read as text-ladder while row backgrounds stay flush. */
-.docs-nav-depth-1 > .docs-nav-item > .docs-nav-row a { padding-left: 32px; }
-.docs-nav-depth-2 > .docs-nav-item > .docs-nav-row a { padding-left: 44px; }
-.docs-nav-depth-3 > .docs-nav-item > .docs-nav-row a { padding-left: 56px; }
-
-/* Gentle nudge on hover for non-active rows, matching vragenlijst's
-   `.index-item:not(.active):hover .label` treatment. */
-.docs-nav-row:not(.is-active):hover a {
-  color: var(--docs-navy);
-  transform: translateX(3px);
-  transition: transform 0.15s ease-out, color 0.15s ease;
-}
-
-/* Focus index item — active row. Solid white tile that visibly lifts
-   off the focus group card, with a navy-tinted shadow so the
-   elevation reads against the warm cream-on-glass surface behind it.
-   Depth-scoped overrides keep this winning specificity over the
-   per-depth tile alphas. */
-.docs-nav-row.is-active,
-.docs-nav-depth-0 > .docs-nav-item > .docs-nav-row.is-active,
-.docs-nav-depth-1 > .docs-nav-item > .docs-nav-row.is-active,
-.docs-nav-depth-2 > .docs-nav-item > .docs-nav-row.is-active,
-.docs-nav-depth-3 > .docs-nav-item > .docs-nav-row.is-active {
-  background: #ffffff;
-  box-shadow:
-    0 6px 18px rgba(var(--docs-navy-rgb), 0.24),
-    0 1px 3px rgba(var(--docs-navy-rgb), 0.14),
-    0 0 0 1px rgba(255, 255, 255, 0.6);
-  z-index: 1;
-}
-.docs-nav-row.is-active a {
-  color: var(--docs-navy);
-  font-weight: 600;
-}
-.docs-nav-row.is-active:hover a {
-  transform: translateX(-2px);
-  transition: transform 0.15s ease-out;
-}
-
-/* Tighten vertical rhythm under an active foldout so the children sit
-   as a compact group inside the section card. */
-.docs-nav-item:has(> .docs-nav-row.is-foldout):has(.docs-nav-row.is-active) .docs-nav-list .docs-nav-row {
-  margin-bottom: 2px;
-}
-
-
-.docs-nav-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-right: 6px;
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  color: var(--docs-text-muted);
-  cursor: pointer;
-  transition: transform 0.15s, background-color 0.15s, color 0.15s;
-  position: relative;
-  z-index: 2;
-}
-.docs-nav-chevron:hover { background: rgba(var(--docs-navy-rgb), 0.06); color: var(--docs-navy); }
-.docs-nav-chevron.is-open { transform: rotate(90deg); }
-
-/* -------- Main content ------------------------------------------------- */
-.docs-article { min-width: 0; max-width: 760px; }
-.docs-section-crumb {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--docs-accent);
-  margin-bottom: 10px;
-}
-.docs-title {
-  font-family: var(--docs-font-sans);
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: -0.6px;
-  line-height: 1.15;
-  color: var(--docs-navy);
-  margin: 0 0 16px;
-}
-.docs-description {
-  font-size: 17px;
-  color: var(--docs-text-light);
-  line-height: 1.6;
-  margin: 0 0 32px;
-}
-
-/* -------- Body typography --------------------------------------------- */
-.docs-body { color: var(--docs-text); }
-.docs-body p { margin: 0 0 18px; }
-.docs-body h1, .docs-body h2, .docs-body h3, .docs-body h4, .docs-body h5, .docs-body h6 {
-  font-family: var(--docs-font-sans);
-  font-weight: 700;
-  color: var(--docs-navy);
-  line-height: 1.3;
-  scroll-margin-top: 100px;
-}
-.docs-body h1 { font-size: 30px; margin: 48px 0 16px; letter-spacing: -0.4px; }
-.docs-body h2 { font-size: 24px; margin: 44px 0 14px; letter-spacing: -0.2px; }
-.docs-body h3 { font-size: 19px; margin: 32px 0 12px; }
-.docs-body h4 { font-size: 16px; margin: 26px 0 10px; }
-.docs-body h5, .docs-body h6 { font-size: 15px; margin: 22px 0 8px; color: var(--docs-text-light); }
-.docs-body > *:first-child { margin-top: 0; }
-
-.docs-body a {
-  color: var(--docs-accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.15s, color 0.15s;
-}
-.docs-body a:hover { border-bottom-color: var(--docs-accent); color: var(--docs-accent-hover); }
-
-.docs-body ul, .docs-body ol { margin: 0 0 18px; padding-left: 24px; }
-.docs-body li { margin-bottom: 6px; }
-.docs-body li > p { margin: 0 0 6px; }
-.docs-body li > ul, .docs-body li > ol { margin-top: 6px; }
-/* Bullets and numbers. Tailwind's reset strips them from every list, and
-   for a long time the toolbox showed its lists as indented lines: a
-   numbered procedure had no numbers. By class, not by element — see the
-   note in DocsNode.jsx; card bodies are compiled HTML, hence the second
-   selector. */
-.docs-body ul.docs-list, .docs-card-body ul { list-style: disc; }
-.docs-body ol.docs-list, .docs-card-body ol { list-style: decimal; }
-.docs-body ul.docs-list ul.docs-list, .docs-card-body ul ul { list-style: circle; }
-.docs-body .docs-list > li::marker, .docs-card-body li::marker { color: var(--docs-teal-dark); }
-
-.docs-body blockquote {
-  border-left: 3px solid var(--docs-teal);
-  background: var(--docs-sand-light);
-  margin: 20px 0;
-  padding: 12px 18px;
-  color: var(--docs-text);
-  border-radius: 0 8px 8px 0;
-}
-.docs-body code {
-  font-family: var(--docs-font-mono);
-  background: var(--docs-sand-light);
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 0.88em;
-  border: 1px solid var(--docs-border);
-  color: var(--docs-navy);
-}
-.docs-body pre {
-  background: var(--docs-navy-dark);
-  color: #eaecee;
-  padding: 16px 18px;
-  border-radius: 10px;
-  overflow-x: auto;
-  margin: 20px 0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.docs-body pre code {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-}
-.docs-body hr { border: none; border-top: 1px solid var(--docs-border); margin: 32px 0; }
-
-.docs-body table {
-  border-collapse: collapse;
-  margin: 20px 0;
-  width: 100%;
-  font-size: 14px;
-  background: var(--docs-surface);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.docs-body th, .docs-body td {
-  border: 1px solid var(--docs-border);
-  padding: 10px 14px;
-  text-align: left;
-  vertical-align: top;
-}
-.docs-body th { background: var(--docs-sand); font-weight: 600; color: var(--docs-navy); }
-.docs-body mark { background: transparent; color: inherit; }
-
-/* Checklists the reader can tick (blocks/Checklist.jsx). */
-.docs-body ul.docs-tasks, .docs-body ol.docs-tasks { list-style: none; padding-left: 0; }
-.docs-task { display: flex; align-items: flex-start; gap: 11px; padding: 6px 8px; margin: 0 -8px 2px; border-radius: 8px; transition: background-color 0.15s; }
-.docs-task:hover { background: rgba(var(--docs-teal-rgb), 0.07); }
-.docs-task-box {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 3px 0 0;
-  border: 1.5px solid var(--docs-border-strong, #b9c2cf);
-  border-radius: 6px;
-  background: #fff center / 14px 14px no-repeat;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
-}
-.docs-task-box:hover { border-color: var(--docs-teal-dark); }
-.docs-task-box:active { transform: scale(0.92); }
-.docs-task-box:focus-visible { outline: 2px solid var(--docs-teal-dark); outline-offset: 2px; }
-.docs-task-box:checked {
-  border-color: var(--docs-teal-dark);
-  background-color: var(--docs-teal-dark);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-}
-.docs-task-box:disabled { cursor: default; opacity: 0.7; }
-.docs-task-text { flex: 1; min-width: 0; cursor: pointer; }
-.docs-task-text > p:last-child { margin-bottom: 0; }
-.docs-task[data-done] > .docs-task-text { color: var(--docs-text-muted); }
-.docs-task[data-done] > .docs-task-text strong { color: inherit; }
-.docs-checklist-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 28px 0 0;
-  padding: 12px 14px;
-  border: 1px solid var(--docs-border);
-  border-radius: 12px;
-  background: var(--docs-surface);
-  font-size: 13.5px;
-  color: var(--docs-text-light);
-}
-.docs-checklist-meter { flex: none; width: 72px; height: 6px; border-radius: 3px; background: rgba(var(--docs-navy-rgb), 0.1); overflow: hidden; }
-.docs-checklist-meter > span { display: block; height: 100%; border-radius: 3px; background: var(--docs-teal-dark); transition: width 0.3s ease; }
-.docs-checklist-count { font-weight: 600; color: var(--docs-navy); font-variant-numeric: tabular-nums; }
-.docs-checklist-note { flex: 1; min-width: 0; color: var(--docs-text-muted); font-size: 12.5px; }
-.docs-checklist-bar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border: 1px solid var(--docs-border);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--docs-navy);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.docs-checklist-bar button:hover { border-color: var(--docs-teal-dark); color: var(--docs-teal-dark); }
-.docs-checklist-bar button:focus-visible { outline: 2px solid var(--docs-teal-dark); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .docs-task, .docs-task-box, .docs-checklist-meter > span { transition: none; }
-}
-
-/* Figure */
-.docs-figure { margin: 28px 0; text-align: center; }
-.docs-figure img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(var(--docs-navy-rgb), 0.1);
-}
-.docs-figure figcaption {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--docs-text-muted);
-  font-style: italic;
-}
-
-/* Cards */
-.docs-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 24px 0;
-}
-.docs-card {
-  display: block;
-  padding: 20px;
-  border: 1px solid var(--docs-border);
-  border-radius: 12px;
-  background: var(--docs-surface);
-  color: inherit;
-  text-decoration: none !important;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-.docs-card:hover {
-  border-color: var(--docs-teal);
-  box-shadow: 0 4px 16px rgba(var(--docs-navy-rgb), 0.08);
-  transform: translateY(-1px);
-}
-.docs-card-img {
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 12px;
-}
-.docs-card-body p:first-child {
-  margin: 0 0 6px;
-  color: var(--docs-navy);
-  font-weight: 600;
-  font-size: 15px;
-}
-.docs-card-body p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--docs-text-light);
-  line-height: 1.5;
-}
-/* GitBook writes card titles as <mark style="color:blue">; the inline style
-   would otherwise win and paint them browser-default #0000FF. */
-.docs-card-body mark { background: transparent !important; color: var(--docs-accent) !important; }
-
-/* A card without a target is a panel of content, not a link: it doesn't
-   lift on hover, and the links inside it look like links. */
-.docs-card-panel:hover { border-color: var(--docs-border); box-shadow: none; transform: none; }
-.docs-card-panel .docs-card-body a { color: var(--docs-accent); text-decoration: underline; text-underline-offset: 2px; }
-.docs-card-body > :last-child { margin-bottom: 0; }
-.docs-card-body ul, .docs-card-body ol { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--docs-text-light); line-height: 1.5; }
-.docs-card-body li + li { margin-top: 4px; }
-.docs-card-body h3, .docs-card-body h4 { margin: 0 0 6px; font-size: 15px; color: var(--docs-navy); }
-
-/* Card colours — the Studio's addition to GitBook's cards. Six swatches,
-   each a tint, an edge and an ink dark enough for text on the tint (all
-   ≥ 4.5:1). A coloured card can carry a mark (✓ ✗ ! i) so its meaning
-   doesn't rest on the colour. Names: shared/cardTones.js. */
-:root {
+  /* Tones — cards and hints. Each a tint, an edge and an ink dark enough
+     for text on the tint (all ≥ 4.5:1). Names: shared/cardTones.js. */
   --tone-green-bg: #edf7f0;  --tone-green-edge: #9fd0b1;  --tone-green-ink: #1f6e45;
   --tone-red-bg: #fcefee;    --tone-red-edge: #ecaaa5;    --tone-red-ink: #ab362f;
   --tone-orange-bg: #fdf3e7; --tone-orange-edge: #f0c08a; --tone-orange-ink: #9a5210;
@@ -917,24 +91,487 @@
   --tone-blue-bg: #ecf3fc;   --tone-blue-edge: #a9c7ee;   --tone-blue-ink: #20559a;
   --tone-purple-bg: #f3effb; --tone-purple-edge: #c6b6ea; --tone-purple-ink: #5a3b9e;
 }
-.docs-card[data-color='green']  { --tone-bg: var(--tone-green-bg);  --tone-edge: var(--tone-green-edge);  --tone-ink: var(--tone-green-ink); }
-.docs-card[data-color='red']    { --tone-bg: var(--tone-red-bg);    --tone-edge: var(--tone-red-edge);    --tone-ink: var(--tone-red-ink); }
-.docs-card[data-color='orange'] { --tone-bg: var(--tone-orange-bg); --tone-edge: var(--tone-orange-edge); --tone-ink: var(--tone-orange-ink); }
-.docs-card[data-color='yellow'] { --tone-bg: var(--tone-yellow-bg); --tone-edge: var(--tone-yellow-edge); --tone-ink: var(--tone-yellow-ink); }
-.docs-card[data-color='blue']   { --tone-bg: var(--tone-blue-bg);   --tone-edge: var(--tone-blue-edge);   --tone-ink: var(--tone-blue-ink); }
-.docs-card[data-color='purple'] { --tone-bg: var(--tone-purple-bg); --tone-edge: var(--tone-purple-edge); --tone-ink: var(--tone-purple-ink); }
-.docs-card[data-color] {
-  background: var(--tone-bg);
-  border-color: var(--tone-edge);
-  box-shadow: inset 0 3px 0 var(--tone-ink);
+
+/* ======================================================================
+   The stage
+   ====================================================================== */
+
+/* The page's scroller. Transparent: the site-wide video backdrop shows
+   around the glass and the paper. */
+.docs-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--docs-text);
+  font-family: var(--docs-font-sans);
+  font-size: var(--docs-16);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
-.docs-card[data-color]:hover { border-color: var(--tone-ink); box-shadow: inset 0 3px 0 var(--tone-ink), 0 4px 16px rgba(var(--docs-navy-rgb), 0.08); }
-.docs-card-panel[data-color]:hover { border-color: var(--tone-edge); box-shadow: inset 0 3px 0 var(--tone-ink); }
-.docs-card[data-color] .docs-card-body p:first-child,
-.docs-card[data-color] .docs-card-body h3,
-.docs-card[data-color] .docs-card-body h4,
-.docs-card[data-color] .docs-card-body mark { color: var(--tone-ink) !important; }
-.docs-card[data-color] .docs-card-body li::marker { color: var(--tone-ink); }
+
+.docs-shell {
+  display: grid;
+  /* The first column is the glass AND the gap: the tab has to cross the
+     gap, and it lives inside the navigation's scroller. */
+  grid-template-columns: calc(var(--docs-nav-width) + var(--docs-gap)) minmax(0, 1fr);
+  align-items: start;
+  max-width: 1400px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--docs-top-offset) + var(--docs-gap)) var(--docs-gap) var(--docs-gap);
+}
+
+/* ======================================================================
+   Navigation — the glass
+   ====================================================================== */
+
+.docs-side {
+  position: sticky;
+  top: calc(var(--docs-top-offset) + var(--docs-gap));
+  height: calc(100vh - var(--docs-top-offset) - 2 * var(--docs-gap));
+  height: calc(100dvh - var(--docs-top-offset) - 2 * var(--docs-gap));
+}
+/* The pane itself. A layer of its own, because the scroller on top of it
+   is wider than it: it also covers the gap. */
+.docs-side-glass {
+  position: absolute;
+  inset: 0 var(--docs-gap) 0 0;
+  border: 1px solid var(--docs-glass-edge);
+  border-radius: var(--docs-r-l);
+  background: var(--docs-glass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -24px rgba(6, 14, 28, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+}
+
+.docs-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--docs-on-glass);
+  font-size: var(--docs-14);
+  line-height: 1.35;
+  /* How far the rows stop short of the navigation's right edge. In the
+     panel that edge is the paper's, one gap beyond the glass. */
+  --docs-nav-out: calc(var(--docs-gap) + 10px);
+}
+.docs-nav :focus-visible {
+  outline: 2px solid var(--docs-glass-focus);
+  outline-offset: 1px;
+}
+
+.docs-nav-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: var(--docs-gap);
+  padding: 12px 12px 8px;
+}
+
+/* --- search --- */
+.docs-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--docs-r-m);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--docs-on-glass-quiet);
+  cursor: text;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.docs-search:focus-within {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.docs-search > svg { flex: none; }
+.docs-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.docs-search input:focus-visible { outline: 0; } /* the field around it lights up instead */
+.docs-search input::placeholder { color: var(--docs-on-glass-quiet); opacity: 1; }
+.docs-search input::-webkit-search-cancel-button { display: none; }
+.docs-search kbd {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  color: var(--docs-on-glass-quiet);
+  font: 600 var(--docs-12) / 1 var(--docs-font-sans);
+}
+.docs-search-clear,
+.docs-nav-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--docs-on-glass);
+  cursor: pointer;
+}
+.docs-search-clear { width: 24px; height: 24px; border-radius: 50%; }
+.docs-search-clear:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+/* --- the tree --- */
+.docs-nav-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* No scrollbar: it would stand in the gap, between the tab and the
+     paper it is reaching for. The fade at either end says there is more. */
+  scrollbar-width: none;
+  padding: 4px 0 32px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 32px), transparent);
+}
+.docs-nav-scroll::-webkit-scrollbar { display: none; }
+
+.docs-tree { position: relative; padding-top: 6px; }
+.docs-nav-section { position: relative; z-index: 1; }
+.docs-nav-section + .docs-nav-section { margin-top: 18px; }
+
+.docs-nav-label {
+  margin: 0 var(--docs-nav-out) 2px 10px;
+  border-radius: var(--docs-r-s);
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--docs-12);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.docs-nav-label:not(:has(a)),
+.docs-nav-label a { display: block; padding: 8px 12px; }
+.docs-nav-label a { border-radius: inherit; color: inherit; text-decoration: none; }
+.docs-nav-label:not([data-tabbed]):has(a:hover) { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+.docs-nav-list { margin: 0; padding: 0; list-style: none; }
+/* Pages under a page: indented, hanging from a hairline. */
+.docs-nav-sub .docs-nav-list {
+  margin: 2px 0 4px 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.docs-nav-sub .docs-nav-row { margin-left: 6px; }
+
+.docs-nav-row {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 1px var(--docs-nav-out) 1px 10px;
+  border-radius: var(--docs-r-s);
+  transition: background-color 0.15s, color 0.2s;
+}
+.docs-nav-row a {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px 8px 12px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.docs-nav-row:not([data-tabbed]):hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.docs-nav-row[data-on-path] { color: #fff; font-weight: 550; }
+
+.docs-nav-fold {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+.docs-nav-fold:hover { background: rgba(255, 255, 255, 0.14); opacity: 1; }
+.docs-nav-fold svg { transition: transform 0.24s var(--docs-ease); }
+.docs-nav-fold[aria-expanded='true'] svg { transform: rotate(90deg); }
+
+/* A fold opens by growing its one grid row from nothing to its content. */
+.docs-nav-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s var(--docs-ease);
+}
+.docs-nav-sub[data-open] { grid-template-rows: 1fr; }
+.docs-nav-sub > div { min-height: 0; overflow: hidden; }
+
+/* --- the tab --- */
+/* Placed by ToolboxNav from the active row's offset in the tree; this is
+   only what it looks like and how it moves. */
+.docs-nav-tab {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: var(--tab-x, 10px);
+  height: var(--tab-h, 36px);
+  border-radius: var(--docs-r-s) 0 0 var(--docs-r-s);
+  background: var(--docs-cream);
+  transform: translateY(var(--tab-y, 0));
+  transition:
+    transform 0.28s var(--docs-ease),
+    left 0.28s var(--docs-ease),
+    height 0.2s var(--docs-ease);
+  pointer-events: none;
+}
+/* Where the tab meets the paper, the corner is filled in: a quarter-circle
+   cut out of a square of paper, above and below. */
+.docs-nav-tab::before,
+.docs-nav-tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 10px;
+  height: 10px;
+}
+.docs-nav-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--docs-cream) 10px); }
+.docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-cream) 10px); }
+.docs-nav-tab[hidden] { display: none; }
+
+.docs-nav-row[data-tabbed],
+.docs-nav-label[data-tabbed] { color: var(--docs-navy); }
+.docs-nav-row[data-tabbed] { font-weight: 650; }
+.docs-nav-row[data-tabbed] .docs-nav-fold:hover { background: rgba(var(--docs-navy-rgb), 0.1); }
+.docs-nav [data-tabbed] :focus-visible { outline-color: var(--docs-teal-dark); }
+
+/* --- search results --- */
+.docs-results { padding-top: 6px; }
+.docs-results-none {
+  margin: 10px var(--docs-nav-out) 0 10px;
+  padding: 0 12px;
+  color: var(--docs-on-glass-quiet);
+}
+.docs-result {
+  display: block;
+  margin: 2px var(--docs-nav-out) 2px 10px;
+  padding: 9px 12px;
+  border-radius: var(--docs-r-s);
+  color: var(--docs-on-glass);
+  text-decoration: none;
+}
+.docs-result[data-cursor] { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.docs-result > span { display: block; }
+.docs-result-trail {
+  margin-bottom: 2px;
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--docs-12);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docs-result-title { color: #fff; font-weight: 600; }
+.docs-result-heading { font-weight: 400; color: var(--docs-on-glass); }
+.docs-result > .docs-result-snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--docs-13);
+  line-height: 1.45;
+}
+.docs-result mark {
+  border-radius: 3px;
+  background: rgba(125, 211, 203, 0.3);
+  color: #fff;
+}
+
+/* ======================================================================
+   The page — the paper
+   ====================================================================== */
+
+.docs-main {
+  position: relative;
+  z-index: 1; /* over the navigation's column: the tab tucks under the paper's edge */
+  display: grid;
+  grid-template-columns: minmax(0, var(--docs-measure)) var(--docs-rail-width);
+  justify-content: space-between;
+  column-gap: 48px;
+  align-items: start;
+  /* As tall as the glass at least, so the tab always has paper to join. */
+  min-height: calc(100vh - var(--docs-top-offset) - 2 * var(--docs-gap));
+  min-height: calc(100dvh - var(--docs-top-offset) - 2 * var(--docs-gap));
+  margin-left: -1px; /* no hairline of backdrop between tab and paper at half-pixel widths */
+  padding: 44px 48px 48px 56px;
+  border-radius: var(--docs-r-l);
+  background: var(--docs-cream);
+  box-shadow: 0 24px 48px -24px rgba(6, 14, 28, 0.5);
+}
+
+.docs-article {
+  min-width: 0;
+  /* Restated from .docs-scroll: the Studio's preview draws an article
+     without the scroller around it. */
+  color: var(--docs-text);
+  font-family: var(--docs-font-sans);
+  font-size: var(--docs-16);
+  line-height: 1.7;
+  animation: docs-arrive 0.32s var(--docs-ease) both;
+}
+@keyframes docs-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.docs-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-bottom: 14px;
+  color: var(--docs-text-muted);
+  font-size: var(--docs-13);
+  line-height: 1.4;
+}
+.docs-crumbs a { color: var(--docs-teal-dark); font-weight: 600; text-decoration: none; }
+.docs-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.docs-crumbs svg { flex: none; opacity: 0.6; }
+
+.docs-title {
+  margin: 0;
+  color: var(--docs-navy);
+  font-size: var(--docs-40);
+  font-weight: 750;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.docs-description {
+  margin: 14px 0 0;
+  color: var(--docs-text-light);
+  font-size: var(--docs-18);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.docs-body { margin-top: 32px; }
+.docs-body[aria-busy='true'] { min-height: 40vh; }
+
+/* --- prose (see the note at the top about :where and the world map) --- */
+.docs-body :where(p:not(.docs-worldmap-embed *)) { margin: 0 0 18px; }
+.docs-body :where(:is(h1, h2, h3, h4, h5, h6):not(.docs-worldmap-embed *)) {
+  color: var(--docs-navy);
+  font-weight: 700;
+  line-height: 1.25;
+  scroll-margin-top: 100px;
+  text-wrap: balance;
+}
+.docs-body :where(h1:not(.docs-worldmap-embed *)) { margin: 52px 0 16px; font-size: var(--docs-30); letter-spacing: -0.018em; }
+.docs-body :where(h2:not(.docs-worldmap-embed *)) { margin: 48px 0 14px; font-size: var(--docs-26); letter-spacing: -0.014em; }
+.docs-body :where(h3:not(.docs-worldmap-embed *)) { margin: 36px 0 10px; font-size: var(--docs-21); letter-spacing: -0.008em; }
+.docs-body :where(h4:not(.docs-worldmap-embed *)) { margin: 28px 0 8px; font-size: var(--docs-16); }
+.docs-body :where(:is(h5, h6):not(.docs-worldmap-embed *)) { margin: 24px 0 8px; color: var(--docs-text-light); font-size: var(--docs-14); }
+.docs-body > :first-child { margin-top: 0; }
+.docs-body > :last-child { margin-bottom: 0; }
+
+.docs-body :where(a:not(.docs-worldmap-embed *)) {
+  color: var(--docs-teal-dark);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--docs-teal-dark) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+.docs-body :where(a:not(.docs-worldmap-embed *)):hover { text-decoration-color: currentColor; }
+.docs-article :focus-visible {
+  outline: 2px solid var(--docs-teal-dark);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.docs-body :where(:is(ul, ol):not(.docs-worldmap-embed *)) { margin: 0 0 18px; padding-left: 24px; }
+.docs-body :where(li:not(.docs-worldmap-embed *)) { margin-bottom: 6px; }
+.docs-body :where(li:not(.docs-worldmap-embed *)) > :where(p) { margin: 0 0 6px; }
+.docs-body :where(li:not(.docs-worldmap-embed *)) > :where(ul, ol) { margin: 6px 0 0; }
+/* Bullets and numbers. Tailwind's reset strips them from every list, so
+   they are given back by class (DocsNode sets it; card bodies are compiled
+   HTML, hence the second selector). */
+.docs-body ul.docs-list, .docs-card-body ul { list-style: disc; }
+.docs-body ol.docs-list, .docs-card-body ol { list-style: decimal; }
+.docs-body ul.docs-list ul.docs-list, .docs-card-body ul ul { list-style: circle; }
+.docs-body .docs-list > li::marker, .docs-card-body li::marker { color: var(--docs-teal-dark); font-weight: 600; }
+
+.docs-body :where(blockquote:not(.docs-worldmap-embed *)) {
+  margin: 24px 0;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--docs-teal);
+  color: var(--docs-text-light);
+  font-size: var(--docs-18);
+  line-height: 1.55;
+}
+.docs-body :where(blockquote:not(.docs-worldmap-embed *)) > :where(:last-child) { margin-bottom: 0; }
+.docs-body :where(hr:not(.docs-worldmap-embed *)) { margin: 40px 0; border: 0; border-top: 1px solid var(--docs-border); }
+.docs-body :where(img:not(.docs-worldmap-embed *)) { max-width: 100%; height: auto; border-radius: var(--docs-r-s); }
+
+.docs-body :where(code:not(.docs-worldmap-embed *)) {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--docs-fill);
+  color: var(--docs-navy);
+  font-family: var(--docs-font-mono);
+  font-size: 0.875em;
+}
+.docs-body :where(pre:not(.docs-worldmap-embed *)) {
+  margin: 24px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: var(--docs-r-m);
+  background: var(--docs-navy-dark);
+  color: #e8ecf2;
+  font-size: var(--docs-13);
+  line-height: 1.6;
+}
+.docs-body :where(pre:not(.docs-worldmap-embed *)) > :where(code) { padding: 0; background: none; color: inherit; font-size: inherit; }
+.docs-code { margin: 24px 0; }
+.docs-code > pre { margin: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.docs-code-title {
+  padding: 8px 18px;
+  border-radius: var(--docs-r-m) var(--docs-r-m) 0 0;
+  background: #17294a;
+  color: rgba(255, 255, 255, 0.8);
+  font: 600 var(--docs-12) / 1.4 var(--docs-font-mono);
+}
+
+/* Text GitBook coloured by name (<mark style="color:red">) would show as
+   the browser's raw red, green and blue, on its yellow highlighter. Same
+   names, the palette's inks. The colour is an inline style, which is the
+   one thing here only `!important` can outrank. */
+.docs-body :where(mark:not(.docs-worldmap-embed *)) { background: none; color: inherit; }
+.docs-body mark[style*='color:green'] { color: var(--tone-green-ink) !important; }
+.docs-body mark[style*='color:red'] { color: var(--tone-red-ink) !important; }
+.docs-body mark[style*='color:orange'] { color: var(--tone-orange-ink) !important; }
+.docs-body mark[style*='color:yellow'] { color: var(--tone-yellow-ink) !important; }
+.docs-body mark[style*='color:blue'] { color: var(--tone-blue-ink) !important; }
+.docs-body mark[style*='color:purple'] { color: var(--tone-purple-ink) !important; }
+
 /* Read aloud, not shown. The toolbox's own class: the Studio previews these
    components without Tailwind, where `sr-only` is just visible text. */
 .docs-sr {
@@ -948,269 +585,477 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* ======================================================================
+   Blocks
+   ====================================================================== */
+
+/* --- table --- */
+.docs-table-wrap {
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-r-m);
+  background: var(--docs-surface);
+}
+.docs-table { width: 100%; border-collapse: collapse; font-size: var(--docs-14); line-height: 1.55; }
+.docs-table th,
+.docs-table td { padding: 11px 16px; text-align: left; vertical-align: top; }
+.docs-table th {
+  border-bottom: 1px solid var(--docs-border);
+  background: var(--docs-fill);
+  color: var(--docs-navy);
+  font-size: var(--docs-13);
+  font-weight: 650;
+}
+.docs-table tr + tr > td { border-top: 1px solid var(--docs-border); }
+
+/* --- figure --- */
+.docs-figure { margin: 32px 0; }
+.docs-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-r-m);
+}
+.docs-figure figcaption {
+  margin-top: 10px;
+  color: var(--docs-text-muted);
+  font-size: var(--docs-13);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* --- hint --- */
+.docs-hint {
+  --tone-bg: var(--docs-teal-soft);
+  --tone-edge: #b4d6d2;
+  --tone-ink: var(--docs-teal-dark);
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 14px 18px 14px 16px;
+  border: 1px solid var(--tone-edge);
+  border-radius: var(--docs-r-m);
+  background: var(--tone-bg);
+}
+.docs-hint[data-kind='success'] { --tone-bg: var(--tone-green-bg); --tone-edge: var(--tone-green-edge); --tone-ink: var(--tone-green-ink); }
+.docs-hint[data-kind='warning'] { --tone-bg: var(--tone-orange-bg); --tone-edge: var(--tone-orange-edge); --tone-ink: var(--tone-orange-ink); }
+.docs-hint[data-kind='danger'] { --tone-bg: var(--tone-red-bg); --tone-edge: var(--tone-red-edge); --tone-ink: var(--tone-red-ink); }
+.docs-hint-icon { flex: none; display: flex; align-items: center; height: 1.7em; color: var(--tone-ink); }
+.docs-hint-body { flex: 1; min-width: 0; }
+.docs-hint-body > :last-child { margin-bottom: 0; }
+
+/* --- cards --- */
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+/* GitBook's large cards: two to a row. */
+.docs-cards[data-size='large'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.docs-card {
+  display: block;
+  padding: 18px;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-r-m);
+  background: var(--docs-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.docs-card:hover {
+  border-color: var(--docs-teal);
+  box-shadow: 0 6px 18px -8px rgba(var(--docs-navy-rgb), 0.28);
+  transform: translateY(-1px);
+}
+.docs-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  object-fit: cover;
+  border-radius: var(--docs-r-s);
+}
+.docs-card-body { font-size: var(--docs-14); line-height: 1.55; color: var(--docs-text-light); overflow-wrap: break-word; }
+.docs-card-body p { margin: 0 0 6px; }
+.docs-card-body p:first-child,
+.docs-card-body h3,
+.docs-card-body h4 { margin: 0 0 6px; color: var(--docs-navy); font-size: var(--docs-16); font-weight: 650; line-height: 1.35; }
+.docs-card-body > :last-child { margin-bottom: 0; }
+.docs-card-body ul,
+.docs-card-body ol { margin: 6px 0 0; padding-left: 18px; }
+.docs-card-body li + li { margin-top: 4px; }
+/* GitBook writes card titles as <mark style="color:blue">. */
+.docs-body .docs-card:not([data-color]) .docs-card-body mark { color: var(--docs-teal-dark) !important; }
+
+/* A card without a target is a panel of content, not a link: it doesn't
+   lift on hover, and the links inside it look like links. */
+.docs-card-panel:hover { border-color: var(--docs-border); box-shadow: none; transform: none; }
+.docs-card-panel .docs-card-body a { color: var(--docs-teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Card colours — the Studio's addition to GitBook's cards (and what a
+   card written entirely in green or red text becomes). A coloured card
+   can carry a mark (✓ ✗ ! i) so its meaning doesn't rest on the colour. */
+.docs-card[data-color='green']  { --tone-bg: var(--tone-green-bg);  --tone-edge: var(--tone-green-edge);  --tone-ink: var(--tone-green-ink); }
+.docs-card[data-color='red']    { --tone-bg: var(--tone-red-bg);    --tone-edge: var(--tone-red-edge);    --tone-ink: var(--tone-red-ink); }
+.docs-card[data-color='orange'] { --tone-bg: var(--tone-orange-bg); --tone-edge: var(--tone-orange-edge); --tone-ink: var(--tone-orange-ink); }
+.docs-card[data-color='yellow'] { --tone-bg: var(--tone-yellow-bg); --tone-edge: var(--tone-yellow-edge); --tone-ink: var(--tone-yellow-ink); }
+.docs-card[data-color='blue']   { --tone-bg: var(--tone-blue-bg);   --tone-edge: var(--tone-blue-edge);   --tone-ink: var(--tone-blue-ink); }
+.docs-card[data-color='purple'] { --tone-bg: var(--tone-purple-bg); --tone-edge: var(--tone-purple-edge); --tone-ink: var(--tone-purple-ink); }
+.docs-card[data-color] { border-color: var(--tone-edge); background: var(--tone-bg); }
+.docs-card[data-color]:hover { border-color: var(--tone-ink); }
+.docs-card-panel[data-color]:hover { border-color: var(--tone-edge); }
+.docs-card[data-color] .docs-card-body p:first-child,
+.docs-card[data-color] .docs-card-body h3,
+.docs-card[data-color] .docs-card-body h4 { color: var(--tone-ink); }
+.docs-body .docs-card[data-color] .docs-card-body mark { color: var(--tone-ink) !important; }
+.docs-card[data-color] .docs-card-body li::marker { color: var(--tone-ink); }
+/* A card with a mark: the mark sits beside the words, like a hint's icon. */
+.docs-card[data-mark] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.docs-card[data-mark] > .docs-card-img { grid-column: 1 / -1; }
 .docs-card-mark {
-  display: inline-grid;
+  display: grid;
   place-items: center;
   width: 24px;
   height: 24px;
-  margin-bottom: 10px;
   border-radius: 50%;
   background: var(--tone-ink, var(--docs-navy));
   color: #fff;
 }
 
-/* Text GitBook coloured by name (<mark style="color:red">) would show as
-   the browser's raw red, green and blue. Same names, the palette's inks.
-   (Only styled marks: a bare-element rule here could reach into the world
-   map — CLAUDE.md rule 10.) */
-.docs-body mark[style*='color:green'] { color: var(--tone-green-ink) !important; }
-.docs-body mark[style*='color:red'] { color: var(--tone-red-ink) !important; }
-.docs-body mark[style*='color:orange'] { color: var(--tone-orange-ink) !important; }
-.docs-body mark[style*='color:yellow'] { color: var(--tone-yellow-ink) !important; }
-.docs-body mark[style*='color:blue'] { color: var(--tone-blue-ink) !important; }
-.docs-body mark[style*='color:purple'] { color: var(--tone-purple-ink) !important; }
-.docs-body .docs-card:not([data-color]) .docs-card-body mark[style*='color:blue'] { color: var(--docs-accent) !important; }
-
-/* Hints */
-.docs-hint {
+/* --- tabs --- */
+.docs-tabs { margin: 24px 0; }
+.docs-tabs-strip {
   display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  margin: 20px 0;
-  border-radius: 10px;
-  border-left: 3px solid var(--docs-accent);
-  background: var(--docs-accent-soft);
-  color: var(--docs-text);
-}
-.docs-hint-success {
-  border-left-color: var(--docs-success);
-  background: rgba(45, 138, 78, 0.08);
-}
-.docs-hint-warning {
-  border-left-color: var(--docs-warning);
-  background: rgba(245, 158, 11, 0.1);
-}
-.docs-hint-danger {
-  border-left-color: var(--docs-error);
-  background: rgba(214, 69, 69, 0.08);
-}
-.docs-hint p:last-child { margin-bottom: 0; }
-
-/* Tabs */
-.docs-tabs {
-  margin: 20px 0;
+  /* Wraps rather than scrolls: a tab that has scrolled out of sight is a
+     tab nobody knows is there. */
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--docs-r-m) var(--docs-r-m) 0 0;
   border: 1px solid var(--docs-border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--docs-surface);
+  border-bottom: 0;
+  background: var(--docs-fill);
 }
-
-/* Embed (link-preview card) */
-.docs-embed { display: block; text-decoration: none; }
-
-/* File download */
-.docs-file { text-decoration: none; }
-
-/* Blocks the Studio can insert. Class selectors only — a bare element
-   rule under .docs-body can reach into the world map (CLAUDE.md rule 10). */
-
-/* Expandable (<details>) */
-.docs-expandable {
-  margin: 20px 0;
-  border: 1px solid var(--docs-border);
+.docs-tab {
+  flex: none;
+  padding: 8px 14px;
+  border: 0;
   border-radius: 10px;
-  background: var(--docs-surface);
-  overflow: hidden;
-}
-.docs-expandable-summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  background: none;
+  color: var(--docs-text-light);
+  font: 550 var(--docs-14) / 1.3 var(--docs-font-sans);
+  text-align: left;
   cursor: pointer;
-  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
+}
+.docs-tab:hover { background: rgba(var(--docs-navy-rgb), 0.07); color: var(--docs-navy); }
+.docs-tab[aria-selected='true'] {
+  background: var(--docs-surface);
+  box-shadow: 0 1px 2px rgba(var(--docs-navy-rgb), 0.16), 0 0 0 1px var(--docs-border);
   color: var(--docs-navy);
-  list-style: none;
+  font-weight: 650;
 }
-.docs-expandable-summary::-webkit-details-marker { display: none; }
-.docs-expandable-chevron {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-right: 2px solid var(--docs-accent);
-  border-bottom: 2px solid var(--docs-accent);
-  transform: rotate(-45deg);
-  transition: transform 0.15s;
+.docs-tabs-panel {
+  padding: 20px 22px;
+  border: 1px solid var(--docs-border);
+  border-radius: 0 0 var(--docs-r-m) var(--docs-r-m);
+  background: var(--docs-surface);
 }
-.docs-expandable[open] > .docs-expandable-summary .docs-expandable-chevron { transform: rotate(45deg); }
-.docs-expandable-summary:hover { background: var(--docs-sand-light); }
-.docs-expandable-body { padding: 4px 20px 8px; border-top: 1px solid var(--docs-border); }
+.docs-tabs-panel > :first-child { margin-top: 0; }
+.docs-tabs-panel > :last-child { margin-bottom: 0; }
 
-/* Stepper */
-.docs-stepper { list-style: none; margin: 24px 0; padding: 0; counter-reset: none; }
-.docs-step { position: relative; display: flex; gap: 16px; padding-bottom: 8px; }
-.docs-step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 13px;
-  top: 30px;
-  bottom: 0;
-  width: 2px;
-  background: var(--docs-teal-light);
-}
-.docs-step-num {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--docs-accent);
-  color: white;
-  font-weight: 700;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.docs-step-body { flex: 1; min-width: 0; padding-top: 2px; }
-.docs-step-body > :first-child { margin-top: 0; }
-
-/* Columns */
-.docs-columns {
-  display: grid;
-  grid-template-columns: repeat(var(--docs-columns, 2), minmax(0, 1fr));
-  gap: 24px;
-  margin: 20px 0;
-}
-.docs-column > :first-child { margin-top: 0; }
-@media (max-width: 720px) { .docs-columns { grid-template-columns: 1fr; } }
-
-/* Page link (content-ref) */
-.docs-contentref { margin: 16px 0; }
-.docs-contentref > a {
+/* --- link cards: an article reference, a file, another page --- */
+.docs-link-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  margin: 12px 0;
+  padding: 13px 16px;
   border: 1px solid var(--docs-border);
-  border-radius: 10px;
+  border-radius: var(--docs-r-m);
   background: var(--docs-surface);
-  text-decoration: none !important;
+  color: inherit;
+  text-decoration: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.docs-contentref > a:hover { border-color: var(--docs-teal); box-shadow: 0 2px 8px rgba(var(--docs-navy-rgb), 0.06); }
-.docs-contentref-icon { color: var(--docs-accent); font-weight: 700; }
-.docs-contentref-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.docs-contentref-title { color: var(--docs-navy); font-weight: 600; }
-.docs-contentref-desc { color: var(--docs-text-muted); font-size: 13px; }
+.docs-link-card:hover { border-color: var(--docs-teal); box-shadow: 0 6px 18px -10px rgba(var(--docs-navy-rgb), 0.3); }
+.docs-link-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.docs-link-card-title { color: var(--docs-navy); font-size: var(--docs-14); font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.docs-link-card-title > p { margin: 0; }
+.docs-link-card-meta { color: var(--docs-text-muted); font-size: var(--docs-13); line-height: 1.4; overflow-wrap: anywhere; }
+.docs-link-card-go { flex: none; color: var(--docs-teal-dark); transition: transform 0.15s; }
+.docs-link-card:hover .docs-link-card-go { transform: translate(2px, 0); }
+.docs-embed:hover .docs-link-card-go { transform: translate(2px, -2px); }
+.docs-file:hover .docs-link-card-go { transform: translate(0, 2px); }
+.docs-file-ext {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: var(--docs-r-s);
+  background: var(--docs-teal-soft);
+  color: var(--docs-teal-dark);
+  font-size: var(--docs-12);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 
-/* Button */
-.docs-button-row { margin: 18px 0; }
-.docs-button > a {
-  display: inline-block;
-  padding: 9px 18px;
+/* --- expandable --- */
+.docs-expandable {
+  margin: 12px 0;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-r-m);
+  background: var(--docs-surface);
+}
+/* Several in a row read as one list (a FAQ), not a stack of boxes. */
+.docs-expandable + .docs-expandable { margin-top: -13px; border-top-left-radius: 0; border-top-right-radius: 0; }
+.docs-expandable:has(+ .docs-expandable) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.docs-expandable-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: inherit;
+  color: var(--docs-navy);
+  font-weight: 650;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+.docs-expandable-summary::-webkit-details-marker { display: none; }
+.docs-expandable-summary:hover { background: var(--docs-fill); }
+.docs-expandable-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 7px 3px 0 2px;
+  border: solid var(--docs-teal-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.2s var(--docs-ease);
+}
+.docs-expandable[open] > .docs-expandable-summary .docs-expandable-chevron { transform: translateY(-2px) rotate(45deg); }
+.docs-expandable-body { padding: 4px 16px 16px 41px; }
+.docs-expandable-body > :last-child { margin-bottom: 0; }
+
+/* --- stepper --- */
+.docs-body .docs-stepper { margin: 24px 0; padding: 0; list-style: none; }
+.docs-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 16px;
+  margin: 0;
+  padding-bottom: 20px;
+}
+.docs-step:last-child { padding-bottom: 0; }
+.docs-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 6px;
+  left: 15px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--docs-border);
+}
+.docs-step-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--docs-navy);
+  color: #fff;
+  font-size: var(--docs-14);
+  font-weight: 650;
+  line-height: 1;
+}
+.docs-step-body { min-width: 0; padding-top: 2px; }
+.docs-step-body > :first-child { margin-top: 0; }
+.docs-step-body > :last-child { margin-bottom: 0; }
+
+/* --- columns --- */
+.docs-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--docs-columns, 2), minmax(0, 1fr));
+  gap: 28px;
+  margin: 24px 0;
+}
+.docs-column > :first-child { margin-top: 0; }
+.docs-column > :last-child { margin-bottom: 0; }
+
+/* --- button --- */
+.docs-body .docs-button-row { margin: 20px 0; }
+.docs-button a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid var(--docs-navy);
   border-radius: 999px;
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none !important;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  font-size: var(--docs-14);
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.docs-button-primary > a { background: var(--docs-accent); color: white !important; border: 1px solid var(--docs-accent); }
-.docs-button-primary > a:hover { background: var(--docs-accent-hover); }
-.docs-button-secondary > a { background: transparent; color: var(--docs-accent) !important; border: 1px solid var(--docs-border-strong); }
-.docs-button-secondary > a:hover { border-color: var(--docs-accent); }
+.docs-button-primary a { background: var(--docs-navy); color: #fff; }
+.docs-button-primary a:hover { border-color: var(--docs-navy-dark); background: var(--docs-navy-dark); }
+.docs-button-secondary a { border-color: var(--docs-border-strong); color: var(--docs-navy); }
+.docs-button-secondary a:hover { border-color: var(--docs-navy); }
 
-/* Code block with a title */
-.docs-code { margin: 20px 0; border: 1px solid var(--docs-border); border-radius: 10px; overflow: hidden; }
-.docs-code-title {
-  padding: 8px 14px;
-  font-size: 12.5px;
-  font-family: var(--docs-font-mono);
+/* --- checklists the reader can tick (blocks/Checklist.jsx) --- */
+.docs-body ul.docs-tasks,
+.docs-body ol.docs-tasks { padding-left: 0; list-style: none; }
+.docs-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 -8px 2px;
+  padding: 6px 8px;
+  border-radius: var(--docs-r-s);
+  transition: background-color 0.15s;
+}
+.docs-task:hover { background: var(--docs-fill); }
+.docs-task-box {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 4px 0 0;
+  border: 1.5px solid rgba(var(--docs-navy-rgb), 0.38);
+  border-radius: 6px;
+  background: var(--docs-surface) center / 14px 14px no-repeat;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.docs-task-box:hover { border-color: var(--docs-teal-dark); }
+.docs-task-box:active { transform: scale(0.92); }
+.docs-task-box:checked {
+  border-color: var(--docs-teal-dark);
+  background-color: var(--docs-teal-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.docs-task-box:disabled { cursor: default; opacity: 0.7; }
+.docs-task-text { flex: 1; min-width: 0; cursor: pointer; }
+.docs-task-text > p:last-child { margin-bottom: 0; }
+.docs-task[data-done] > .docs-task-text { color: var(--docs-text-muted); }
+.docs-task[data-done] > .docs-task-text strong { color: inherit; }
+
+.docs-checklist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 32px 0 0;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-r-m);
+  background: var(--docs-surface);
   color: var(--docs-text-light);
-  background: var(--docs-sand);
-  border-bottom: 1px solid var(--docs-border);
+  font-size: var(--docs-14);
+  line-height: 1.4;
 }
-.docs-code > pre { margin: 0 !important; border-radius: 0 !important; }
+.docs-checklist-meter { flex: none; width: 72px; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(var(--docs-navy-rgb), 0.12); }
+.docs-checklist-meter > span { display: block; height: 100%; border-radius: 3px; background: var(--docs-teal-dark); transition: width 0.3s ease; }
+.docs-checklist-count { color: var(--docs-navy); font-weight: 650; font-variant-numeric: tabular-nums; }
+.docs-checklist-note { flex: 1; min-width: 0; color: var(--docs-text-muted); font-size: var(--docs-13); }
+.docs-checklist-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--docs-border-strong);
+  border-radius: 999px;
+  background: var(--docs-surface);
+  color: var(--docs-navy);
+  font: 550 var(--docs-13) / 1.3 var(--docs-font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.docs-checklist-bar button:hover { border-color: var(--docs-teal-dark); color: var(--docs-teal-dark); }
 
-/* -------- Right rail (in-page TOC) ------------------------------------ */
-.docs-rail { min-width: 0; }
+/* --- world map --- */
+.docs-worldmap-embed { border-radius: var(--docs-r-m) !important; } /* its box is styled inline (WorldMapEmbed.jsx) */
+
+/* ======================================================================
+   Around the article
+   ====================================================================== */
+
+/* --- on this page --- */
 .docs-toc {
   position: sticky;
-  top: calc(var(--docs-top-offset) + 32px);
-  max-height: calc(100vh - var(--docs-top-offset) - 64px);
+  top: calc(var(--docs-top-offset) + var(--docs-gap) + 44px);
+  max-height: calc(100vh - var(--docs-top-offset) - 2 * var(--docs-gap) - 88px);
   overflow-y: auto;
-  font-size: 13px;
-  padding: 8px 0 8px 16px;
-  border-left: 1px solid var(--docs-border);
+  scrollbar-width: thin;
+  font-size: var(--docs-13);
+  line-height: 1.4;
 }
-.docs-toc ul { list-style: none; padding: 0; margin: 0; }
-.docs-toc li { margin: 0; padding: 2px 0; }
+.docs-toc-label {
+  margin: 0 0 10px;
+  color: var(--docs-text-muted);
+  font-size: var(--docs-12);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.docs-toc ul { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--docs-border); }
 .docs-toc a {
   display: block;
-  padding: 5px 10px;
+  margin-left: -1px;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid transparent;
   color: var(--docs-text-muted);
   text-decoration: none;
-  border-radius: 4px;
-  line-height: 1.4;
-  transition: color 0.15s, background-color 0.15s;
+  transition: color 0.15s, border-color 0.15s;
 }
-.docs-toc a:hover { color: var(--docs-navy); background: var(--docs-sand-light); }
-.docs-toc li.is-active > a { color: var(--docs-accent); font-weight: 600; }
-.docs-toc-d3 a { padding-left: 22px; font-size: 12.5px; }
+.docs-toc li[data-depth='3'] a { padding-left: 26px; }
+.docs-toc a:hover { color: var(--docs-navy); }
+.docs-toc li[data-active] a { border-left-color: var(--docs-teal-dark); color: var(--docs-navy); font-weight: 650; }
 
-/* -------- Footer prev/next -------------------------------------------- */
+/* --- previous / next --- */
 .docs-footer {
-  margin-top: 64px;
-  padding-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 56px;
+  padding-top: 28px;
   border-top: 1px solid var(--docs-border);
 }
-.docs-prev-next {
+.docs-footer > a { color: inherit; text-decoration: none; border-radius: var(--docs-r-m); }
+.docs-footer > a:has(.docs-pn-next) { grid-column: 2; }
+.docs-pn {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.docs-prev-next > div { flex: 1 1 40%; min-width: 200px; }
-.docs-prev-next .docs-pn-right { text-align: right; }
-.docs-prev-next a {
-  display: block;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
   padding: 14px 18px;
   border: 1px solid var(--docs-border);
-  border-radius: 12px;
+  border-radius: var(--docs-r-m);
   background: var(--docs-surface);
-  text-decoration: none;
-  color: var(--docs-text);
-  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  color: var(--docs-teal-dark);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.docs-prev-next a:hover {
-  border-color: var(--docs-teal);
-  background: var(--docs-accent-soft);
-  transform: translateY(-1px);
-}
-.docs-pn-arrow { display: inline-block; font-size: 14px; color: var(--docs-text-muted); }
-.docs-pn-label {
-  display: block;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--docs-text-muted);
-  margin-top: 2px;
-}
-.docs-pn-title {
-  display: block;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--docs-navy);
-  margin-top: 2px;
-}
-.docs-edit-link { margin-top: 28px; text-align: center; font-size: 13px; }
-.docs-edit-link a {
-  color: var(--docs-text-muted);
-  text-decoration: none;
-  border-bottom: 1px dotted var(--docs-border-strong);
-}
-.docs-edit-link a:hover { color: var(--docs-navy); border-bottom-color: var(--docs-text-light); }
+.docs-pn-next { justify-content: flex-end; text-align: right; }
+.docs-footer > a:hover .docs-pn { border-color: var(--docs-teal); box-shadow: 0 6px 18px -10px rgba(var(--docs-navy-rgb), 0.3); }
+.docs-pn svg { flex: none; transition: transform 0.15s; }
+.docs-footer > a:hover .docs-pn-prev svg { transform: translateX(-3px); }
+.docs-footer > a:hover .docs-pn-next svg { transform: translateX(3px); }
+.docs-pn-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.docs-pn-label { color: var(--docs-text-muted); font-size: var(--docs-12); line-height: 1.4; }
+.docs-pn-title { color: var(--docs-navy); font-size: var(--docs-14); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
 
-/* -------- Not found --------------------------------------------------- */
+/* --- not found --- */
 .docs-not-found {
   position: absolute;
   inset: 0;
@@ -1218,18 +1063,154 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--docs-cream);
-  text-align: center;
   padding: 32px;
+  background: var(--docs-cream);
+  color: var(--docs-text);
+  font-family: var(--docs-font-sans);
+  text-align: center;
 }
-.docs-not-found h1 { font-size: 28px; color: var(--docs-navy); margin: 0 0 10px; }
-.docs-not-found p { color: var(--docs-text-light); margin: 0 0 20px; }
+.docs-not-found h1 { margin: 0 0 10px; color: var(--docs-navy); font-size: var(--docs-30); font-weight: 750; letter-spacing: -0.018em; }
+.docs-not-found p { margin: 0 0 24px; color: var(--docs-text-light); }
 .docs-not-found a {
-  padding: 10px 18px;
+  padding: 10px 20px;
+  border-radius: 999px;
   background: var(--docs-navy);
-  color: var(--docs-cream);
-  border-radius: 8px;
+  color: #fff;
+  font-size: var(--docs-14);
+  font-weight: 650;
   text-decoration: none;
+}
+
+/* ======================================================================
+   Narrower screens
+   ====================================================================== */
+
+/* No room for "on this page": the article takes the paper. */
+@media (max-width: 1180px) {
+  .docs-main { grid-template-columns: minmax(0, var(--docs-measure)); justify-content: center; padding: 40px 40px 44px; }
+  .docs-toc { display: none; }
+}
+
+@media (max-width: 1000px) {
+  :root { --docs-nav-width: 252px; --docs-gap: 14px; }
+  .docs-main { padding: 32px 28px 36px; }
+  .docs-title { font-size: 34px; }
+}
+
+@media (max-width: 720px) {
+  .docs-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones: the paper is the page; the glass is a bar and a sheet. */
+@media (max-width: 768px) {
+  .docs-scroll { background: var(--docs-cream); }
+  .docs-shell {
+    /* minmax(0, …), not a bare 1fr: 1fr means "at least as wide as the
+       widest thing inside", and one unbreakable thing in a page then
+       makes the whole page wider than the phone. */
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .docs-main {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    /* The bottom clears the site's floating dock. */
+    padding: 20px 20px calc(112px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .docs-title { font-size: 32px; }
+  .docs-description { font-size: var(--docs-16); }
+  .docs-body { margin-top: 26px; }
+  .docs-body :where(h1:not(.docs-worldmap-embed *)) { font-size: var(--docs-26); }
+  .docs-body :where(h2:not(.docs-worldmap-embed *)) { margin-top: 40px; font-size: 23px; }
+  .docs-body :where(h3:not(.docs-worldmap-embed *)) { font-size: 19px; }
+  .docs-cards,
+  .docs-cards[data-size='large'] { grid-template-columns: minmax(0, 1fr); }
+  .docs-tabs-panel { padding: 16px; }
+  .docs-expandable-body { padding-left: 16px; }
+  .docs-footer { margin-top: 44px; }
+  .docs-pn { padding: 12px 14px; gap: 10px; }
+
+  .docs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    /* The paper, fading out under the bar, so text scrolls away beneath
+       it instead of colliding with it. */
+    background: linear-gradient(to bottom, var(--docs-cream) 62%, transparent);
+  }
+  .docs-bar-menu,
+  .docs-bar-search {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border: 1px solid var(--docs-glass-edge);
+    border-radius: var(--docs-r-m);
+    background: rgba(18, 36, 64, 0.9);
+    box-shadow: 0 10px 24px -12px rgba(6, 14, 28, 0.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  .docs-bar-menu { flex: 1; min-width: 0; gap: 12px; padding: 0 14px; text-align: left; }
+  .docs-bar-menu > svg { flex: none; }
+  .docs-bar-search { flex: none; justify-content: center; width: 50px; }
+  .docs-bar :focus-visible { outline: 2px solid var(--docs-teal-dark); outline-offset: 2px; }
+  .docs-bar-where { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .docs-bar-label,
+  .docs-bar-here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .docs-bar-label { color: var(--docs-on-glass-quiet); font-size: var(--docs-12); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+  .docs-bar-here { font-size: var(--docs-14); font-weight: 650; }
+
+  .docs-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(13, 26, 47, 0.93);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    backdrop-filter: blur(22px) saturate(1.4);
+    font-family: var(--docs-font-sans);
+    animation: docs-sheet-in 0.24s var(--docs-ease) both;
+  }
+  .docs-sheet:focus { outline: none; }
+  .docs-nav[data-variant='sheet'] { --docs-nav-out: 10px; font-size: var(--docs-16); }
+  .docs-nav[data-variant='sheet'] .docs-nav-head { margin-right: 0; padding: max(10px, env(safe-area-inset-top)) 10px 8px; }
+  .docs-nav[data-variant='sheet'] .docs-search { height: 50px; }
+  .docs-nav-close { width: 50px; height: 50px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--docs-r-m); background: rgba(255, 255, 255, 0.09); }
+  .docs-nav[data-variant='sheet'] .docs-nav-scroll { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .docs-nav[data-variant='sheet'] .docs-nav-row { min-height: 46px; }
+  .docs-nav[data-variant='sheet'] .docs-nav-fold { width: 40px; height: 40px; }
+  .docs-nav[data-variant='sheet'] .docs-result > .docs-result-snippet { font-size: var(--docs-14); }
+  /* In the sheet there is no paper beside the tab to join: it is a whole
+     slab, a row of paper in the glass. */
+  .docs-nav[data-variant='sheet'] .docs-nav-tab { right: 10px; border-radius: var(--docs-r-s); }
+  .docs-nav[data-variant='sheet'] .docs-nav-tab::before,
+  .docs-nav[data-variant='sheet'] .docs-nav-tab::after { content: none; }
+}
+@keyframes docs-sheet-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-article,
+  .docs-sheet { animation: none; }
+  .docs-nav-tab,
+  .docs-nav-sub,
+  .docs-nav-fold svg,
+  .docs-expandable-chevron,
+  .docs-task,
+  .docs-task-box,
+  .docs-checklist-meter > span,
+  .docs-card,
+  .docs-link-card-go,
+  .docs-pn svg { transition: none; }
 }
 
 /* ----------------------------------------------------------------------
@@ -1260,8 +1241,7 @@
   html:has(.docs-scroll) [data-app-navbar],
   html:has(.docs-scroll) .mobile-dock,
   html:has(.docs-scroll) .skip-link,
-  #main-content:has(.docs-scroll) > .pointer-events-none,
-  [data-route-slide] > .docs-nav-row {
+  #main-content:has(.docs-scroll) > .pointer-events-none {
     display: none !important;
   }
   /* The slide's wrappers are positioned inline (RouteSlider), hence !important. */
@@ -1277,9 +1257,11 @@
     opacity: 1 !important;
   }
 
-  .docs-sidebar,
-  .docs-mobile-sections,
-  .docs-rail,
+  .docs-side,
+  .docs-bar,
+  .docs-sheet,
+  .docs-toc,
+  .docs-crumbs,
   .docs-footer,
   .docs-checklist-bar {
     display: none !important;
@@ -1297,6 +1279,7 @@
     border-radius: 0 !important;
     background: none !important;
     box-shadow: none !important;
+    animation: none !important;
   }
   .docs-article { font-size: 11pt; }
   .docs-title { font-size: 24pt; margin-top: 0; }
@@ -1311,13 +1294,15 @@
     color: #5a6674;
   }
 
-  .docs-body h1, .docs-body h2, .docs-body h3, .docs-body h4 { break-after: avoid; }
-  .docs-card, .docs-task, .docs-hint, .docs-figure, .docs-body tr, .docs-body pre { break-inside: avoid; }
-  .docs-body a { text-decoration: underline; }
+  .docs-body :where(:is(h1, h2, h3, h4):not(.docs-worldmap-embed *)) { break-after: avoid; }
+  .docs-card, .docs-task, .docs-hint, .docs-figure, .docs-link-card, .docs-step, .docs-table tr, .docs-code { break-inside: avoid; }
+  .docs-body :where(pre:not(.docs-worldmap-embed *)) { break-inside: avoid; }
+  /* One panel is all a page can show of a set of tabs; name the one it is. */
+  .docs-tab:not([aria-selected='true']) { display: none; }
 
   /* Tints cost ink and vanish on most printers anyway: a card keeps its
      coloured edge and its mark, which is what carries the meaning. */
-  .docs-card { box-shadow: none !important; background: #fff !important; }
+  .docs-card, .docs-hint { box-shadow: none !important; background: #fff !important; }
   .docs-card[data-color] { border-top: 3pt solid var(--tone-ink); }
   .docs-card-mark,
   .docs-task-box {

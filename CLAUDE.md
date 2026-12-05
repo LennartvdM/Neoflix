@@ -145,27 +145,32 @@ working in; they're short, and GitHub renders them when browsing too.
 10. **Docs typography must not reach into the world map.** The map under
     `framer-map/` is compiled Framer code that injects its own `<style>`
     at runtime, and its rules (`h2.framer-text`) tie on specificity with
-    `docs.css`'s (`.docs-body h2`). Whichever the browser injected last
+    a rule like `.docs-body h2`. Whichever the browser injected last
     wins, so the map's appearance depended on how the visitor arrived —
     deep-link the toolbox and Framer won, arrive via the home slide (which
     mounts the same map) and the docs headings hijacked the map's labels.
-    `index.css` now restates the component's own declarations, scoped
-    to `.worldmap-mount`, one notch more specific than either sheet.
-    **Any new bare-element rule under `.docs-body` (`p`, `a`, `ul`, `li`,
-    `img`…) can re-open this**: check it doesn't also match Framer markup,
-    and extend that block rather than raising `.docs-body`'s specificity.
+    Two things keep it shut. `docs.css` writes **every** rule that names a
+    bare element as `.docs-body :where(h2:not(.docs-worldmap-embed *))` —
+    `:not(…)` keeps it out of the map, `:where(…)` keeps it at one class's
+    weight so component classes override the prose without `!important`.
+    **A new bare-element rule must have that shape**;
+    `studio/test/toolbox-css.test.mjs` reads the stylesheet and fails on
+    one that doesn't. And `index.css` restates the map component's own
+    declarations, scoped to `.worldmap-mount`, one notch more specific
+    than either sheet — leave that block in place.
     Never edit the `framer-map/` chunks — patch from `index.css`.
 
-11. **Page-level overlays portal into the route slide, not `document.body`.**
+11. **Page-level overlays live inside the route slide, not on `document.body`.**
     `RouteSlider`'s animated wrapper carries `data-route-slide` for this.
-    The docs sidebar's active-row tab is portal'd out of the sidebar to
-    escape its stacking context; parked on `<body>` it ignored the page
-    transition and hung over the incoming page after the sidebar had slid
-    away. Anchored in the wrapper it rides the same transform and is
-    clipped with the page. Position such overlays from offsets **relative
-    to the host**, never viewport coordinates — inside a transformed
-    ancestor the two stack and the overlay lands at double the slide
-    offset.
+    The toolbox's phone menu (`.docs-sheet`) is rendered as a sibling of
+    the page's scroller for that reason: it rides the page transition and
+    is clipped with the page. An earlier toolbox portal'd its active-row
+    tab onto `<body>`, where it ignored the transition and hung over the
+    incoming page. Position anything layered over a page from offsets
+    **relative to its host**, never viewport coordinates — inside a
+    transformed ancestor the two stack and the overlay lands at double
+    the slide offset. (The toolbox's tab, `.docs-nav-tab`, is placed from
+    its row's offset within the tree: `ToolboxNav.jsx`.)
 
 12. **The toolbox loads as ONE bundle.** `docsIndex.js` lazily imports a
     single `docs-pages.json` when a visitor enters `/toolbox`; after that
@@ -174,7 +179,9 @@ working in; they're short, and GitHub renders them when browsing too.
     eager-importing it puts all 74 pages in the main chunk for every
     visitor on every route. `ToolboxPage` must also never unmount while that
     bundle loads — the nav, titles and neighbours come from the eager
-    manifest, so only the article body waits.
+    manifest, so only the article body waits. The bundle can also land
+    between the first render and its effect — the page checks for that
+    and redraws; without it the body stayed empty until the next click.
 
 13. **The Studio edits content modules by path — keep their shapes.**
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
