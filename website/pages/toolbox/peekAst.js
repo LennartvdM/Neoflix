@@ -42,3 +42,35 @@ export function peekAst(ast) {
   }
   return out;
 }
+
+const textOf = (node, sep = '') => (node.type === 'text' || node.type === 'inlineCode' ? node.value || '' : (node.children || []).map((c) => textOf(c, sep)).join(sep));
+const outlines = new WeakMap();
+
+/**
+ * What stands under a thumbnail (PeekFoot.jsx): the page's sections — its
+ * headings of the highest rank it uses, the ones "On this page" lists
+ * first — and how many words it has. Of the WHOLE page, not the part the
+ * thumbnail draws.
+ */
+export function pageOutline(ast) {
+  if (!ast) return { sections: [], words: 0 };
+  let out = outlines.get(ast);
+  if (!out) {
+    const heads = [];
+    const walk = (n) => {
+      if (!n || typeof n !== 'object') return;
+      if (n.type === 'heading') {
+        const title = textOf(n).replace(/\s+/g, ' ').replace(/[:：]\s*$/, '').trim(); // "Options:" is a heading; in a list of them the colon is noise
+        if (title) heads.push({ depth: n.depth, title });
+        return;
+      }
+      (n.children || []).forEach(walk);
+    };
+    walk(ast);
+    const top = Math.min(...heads.map((h) => h.depth));
+    const words = textOf(ast, ' ').split(/\s+/).filter(Boolean).length;
+    out = { sections: heads.filter((h) => h.depth === top).map((h) => h.title), words };
+    outlines.set(ast, out);
+  }
+  return out;
+}
