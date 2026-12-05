@@ -35,3 +35,22 @@ export function tasksIn(ast) {
   walk(ast);
   return out;
 }
+
+/**
+ * Ticks are filed under the page's address, and pages move
+ * (movedPages.js). Someone halfway through a checklist must find it as
+ * they left it, so ticks filed under an old address are read as the
+ * page's own; the next tick writes them back under the new one.
+ * `all` is the whole store ({ [address]: keys }), `moved` the table.
+ */
+export function followMoves(all, moved) {
+  let out = all;
+  for (const key of Object.keys(all)) {
+    const now = moved[key];
+    if (now == null) continue;
+    if (out === all) out = { ...all };
+    if (!(now in out)) out[now] = all[key];
+    delete out[key];
+  }
+  return out;
+}

@@ -68,6 +68,23 @@ await check('404.html and _redirects emitted', async () => {
   if (!txt.includes('301')) throw new Error('no 301 rules in _redirects');
 });
 
+// Old toolbox addresses are on printed QR codes. A redirect is only as
+// good as the file it lands on — and Netlify never lets one shadow a
+// file that exists, so a rule sitting on a live page does nothing.
+await check('every redirect lands on a page that was built, and none sits on one', async () => {
+  const txt = await fs.readFile(path.join(OUT, '_redirects'), 'utf8');
+  const rules = txt.split('\n').filter(Boolean).map((line) => line.split(/\s+/));
+  const built = (route) =>
+    fs.stat(path.join(OUT, decodeURI(route).replace(/^\//, ''), 'index.html')).then(() => true, () => false);
+  for (const [from, to, status] of rules) {
+    if (status !== '301') throw new Error(`${from}: expected a 301, found "${status}"`);
+    if (!(await built(to))) throw new Error(`${from} → ${to}: nothing was built there`);
+    if (await built(from)) throw new Error(`${from}: a page was built at the address being redirected`);
+  }
+  const numbered = rules.filter(([from]) => /^\/toolbox\/level-\d/.test(from)).length;
+  if (numbered < 66) throw new Error(`only ${numbered} of the 66 numbered GitBook addresses are redirected`);
+});
+
 await check('robots.txt and llms.txt emitted', async () => {
   await mustExist('robots.txt', 20);
   await mustExist('llms.txt', 200);

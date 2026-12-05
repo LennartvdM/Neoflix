@@ -226,11 +226,16 @@ export function slugify(title) {
 }
 
 /**
- * Where a new page's file goes. Under a parent that is a folder's
- * README (or is named after its folder) it lands in that folder; under a
- * leaf page it lands in a folder
- * named after the leaf (the leaf's own URL doesn't change); at the top of
- * a group it lands next to the group's first page.
+ * Where a new page's file goes — which is also its address on the site,
+ * so it follows the course: under a page that fronts a folder (a
+ * README, as every level, phase and chapter with pages is) it lands in
+ * that folder; under a leaf page it lands in a folder named after the
+ * leaf (the leaf's own URL doesn't change); at the top of a group it
+ * lands next to the group's first page. `existing` is every path that
+ * is taken: the files there are, and the addresses that redirect
+ * (state/tree.js adds those). Moving a page in the tree later does not
+ * move its file: an address, once public, stays put
+ * (pages/toolbox/movedPages.js is where a deliberate move is recorded).
  */
 export function pathForNewPage(tree, title, where, existing) {
   const slug = slugify(title);
@@ -238,10 +243,9 @@ export function pathForNewPage(tree, title, where, existing) {
   const ref = where.inside ? findById(tree, where.inside) : where.before || where.after ? findById(tree, where.before || where.after) : null;
   if (where.inside && ref) {
     const p = ref.node.path;
-    // A page named after its own folder (level-3-growth/level-3-growth.md,
-    // as the levels are) is that folder's front page, like a README.
-    const own = /^(.*\/)?([^/]+)\/\2\.md$/i.exec(p);
-    dir = own ? `${own[1] || ''}${own[2]}` : /(^|\/)README\.md$/i.test(p) ? p.replace(/(^|\/)README\.md$/i, '') : p.replace(/\.md$/i, '');
+    // The front page's file (README.md) doesn't say its name, so its
+    // pages go in a folder named after its title: welcome/.
+    dir = /^README\.md$/i.test(p) ? slugify(ref.node.title) : /\/README\.md$/i.test(p) ? p.replace(/\/README\.md$/i, '') : p.replace(/\.md$/i, '');
   } else if (ref) {
     const p = ref.node.path;
     const parentDir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';

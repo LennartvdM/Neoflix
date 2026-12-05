@@ -63,6 +63,11 @@ are counted from it, never typed (CLAUDE.md rule 14): to renumber, move
 the line. A page's title is the link text there *and* the `# Heading` of
 its file — change both (the Studio does).
 
+**A page's address** is its file path: `docs-content/in-action/record/creating-footage/lighting.md`
+is `/toolbox/in-action/record/creating-footage/lighting`. To change an
+address, move the file *and* add the old → new pair to
+`pages/toolbox/movedPages.js`, so the old link redirects (CLAUDE.md rule 14).
+
 `pages/toolbox/` is the *reader* — the sidebar, the page layout, and the
 blocks that render GitBook's callouts, tabs, cards and file links. Change
 things here to alter how Toolbox pages look, not what they say.

@@ -60,7 +60,9 @@ working in; they're short, and GitHub renders them when browsing too.
    GitBook”) are syntax GitBook doesn't have: a mirror push writes the
    page back without them. The same goes for the toolbox's structure
    (rule 14): a mirror push would put back GitBook's groups, the typed
-   numbers and the stale headings.
+   numbers and the stale headings — and GitBook's numbered files beside
+   the moved ones, which stops the build (an old address would be both a
+   page and a redirect).
 2. **`generated/` and `public/docs-assets/` are build output.** Never
    hand-edit; never commit files into them. Hand-placed images belong in
    `public/previews/` or another tracked directory.
@@ -216,10 +218,24 @@ working in; they're short, and GitHub renders them when browsing too.
     This replaced GitBook's workarounds — a group plus a first page
     repeating its name, pages titled in capitals as dividers, numbers
     typed into titles — which had left 26 headings with stale numbers.
-    The **file paths still carry the old numbers**
-    (`level-2-in-action/5.-preparation-and-consent/`): those are public
-    URLs, on printed QR codes among other places. Don't rename files to
-    match; a reordered chapter keeps its address.
+    **A page's address is its file path**
+    (`in-action/record/preparation-and-consent/obtain-consent.md` →
+    `/toolbox/in-action/record/preparation-and-consent/obtain-consent`),
+    so the same goes for file and folder names: no numbers, and a page
+    that fronts a folder is that folder's `README.md`. The Studio files a
+    new page under the page it is made in. Addresses are public — on
+    printed QR codes among other places — so **a file never moves
+    without a row in `pages/toolbox/movedPages.js`** (old slug → new
+    slug). The build turns that table into 301s, `resolveSlug` follows
+    it inside the app, and the build fails on a redirect that points at
+    nothing or sits on a live page. Rows are never removed, and every
+    row points straight at today's address (retarget the older rows,
+    and `legacySlugMap.js`, when a page moves again). Reordering in the
+    tree renumbers a page but does not move its file: don't chase the
+    tree with renames, move a file only when its address is wrong.
+    The first such move (2026-12) retired GitBook's numbered paths
+    (`level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent`);
+    all 66 are in the table.
 
 ## Verifying changes
 

@@ -4,6 +4,7 @@
 // compatibility for PascalDashCase slugs from legacy content links.
 import manifest from '../../generated/docs-manifest.json';
 import legacySlugMap from './legacySlugMap';
+import { MOVED_PAGES } from './movedPages';
 import { buildTopology, nameOf } from './topology';
 
 export const navSections = manifest.sections || [];
@@ -65,10 +66,13 @@ export function hasPage(slug) {
 
 export function resolveSlug(input) {
   if (!input) return '';
-  // Accept leading/trailing slashes, URL-encoded, and legacy PascalDash slugs.
+  // Accept leading/trailing slashes, URL-encoded, addresses a page has
+  // moved away from, and legacy PascalDash slugs.
   let s = decodeURIComponent(input).trim().replace(/^\/+|\/+$/g, '');
   if (s === '') return '';
   if (pageMeta[s]) return s;
+  const moved = MOVED_PAGES[s] ?? MOVED_PAGES[s.toLowerCase()];
+  if (moved != null) return moved;
   const legacy = legacySlugMap[s] ?? legacySlugMap[s.toLowerCase()];
   if (legacy != null) return legacy;
   // Case-insensitive full-path match (handles /Toolbox/welcome vs /toolbox/welcome)

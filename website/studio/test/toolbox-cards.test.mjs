@@ -62,7 +62,7 @@ test('the header says which column is the link and which the cover; the rest is 
 test('a card whose words sit in the last column is not mistaken for an empty one', () => {
   // The real page: "Cons" lives in the third cell. The old rule ("the last
   // cell is the link") compiled it to a card with nothing in it.
-  const rel = 'level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria.md';
+  const rel = 'fundamentals/learning-from-success-stories/nicu-in-vienna-austria.md';
   const groups = cardsOf(fs.readFileSync(path.join(DOCS, rel), 'utf8'), rel);
   const all = groups.flat();
   const cons = all.find((c) => /Cons/.test(c.body));

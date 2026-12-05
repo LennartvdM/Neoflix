@@ -168,8 +168,10 @@ canonical and OG tags (`scripts/build-route-html.mjs`, driven by
 `shared/routeMeta.js`). Adding a route to `routeMeta.js` is what makes the
 build emit its HTML and its sitemap entry.
 
-Legacy toolbox URLs 301 via the generated `_redirects` (two generations of
-them). Anything else falls through to `404.html` — which is the app shell, so
+Old toolbox URLs 301 via the generated `_redirects` — three generations of
+them: the Framer and iframe eras (`pages/toolbox/legacySlugMap.js`) and
+GitBook's numbered paths (`pages/toolbox/movedPages.js`, where any later
+move of a page's file is recorded too). Anything else falls through to `404.html` — which is the app shell, so
 visitors see the styled not-found page while crawlers get a genuine 404 status.
 That only works because there is **no `/* → /index.html` rewrite** in
 `netlify.toml`; don't add one.

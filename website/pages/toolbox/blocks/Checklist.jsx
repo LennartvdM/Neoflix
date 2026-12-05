@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useState } from 'react';
 import { Printer, RotateCcw } from 'lucide-react';
-import { tasksIn } from './checklistKeys.js';
+import { followMoves, tasksIn } from './checklistKeys.js';
+import { MOVED_PAGES } from '../movedPages.js';
 
 /**
  * Checklists a reader can use. GitBook shows a task list as a picture of
@@ -19,7 +20,7 @@ const Ctx = createContext(null);
 function readStore() {
   try {
     const v = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}');
-    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    return v && typeof v === 'object' && !Array.isArray(v) ? followMoves(v, MOVED_PAGES) : {};
   } catch {
     return {};
   }

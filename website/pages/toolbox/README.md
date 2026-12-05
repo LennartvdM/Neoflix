@@ -18,7 +18,8 @@ here shows up there too.
 | `blocks/` | GitBook's own block types: callouts, tabs, expandables, steppers, columns, cards, buttons, page links, file downloads, article references (`Embed.jsx`; `linkTitle.js` names the ones without a caption), the world map embed — and two things GitBook doesn't do: cards with a colour and a mark (`Cards.jsx`; palette in `shared/cardTones.js` and `--tone-*` in `docs.css`), and task lists a reader can tick (`Checklist.jsx`, `checklistKeys.js`) |
 | `docsIndex.js` | The navigation tree and the page loader |
 | `docs.css` | Everything the reader looks like |
-| `legacySlugMap.js`, `legacyGitbookUrls.js` | Redirects from two earlier generations of Toolbox URLs, so old links still work. Not content — don't add rows. |
+| `movedPages.js` | Where a page used to live → where it lives now. A page's address is its file path, so **moving or renaming a file in `docs-content/` means adding a row here**; the build writes the table out as 301s and refuses a row that leads nowhere. All 66 of GitBook's numbered addresses are in it |
+| `legacySlugMap.js`, `legacyGitbookUrls.js` | The two generations of Toolbox URLs before that (Framer, the iframe), so those links still work too. No new rows — but when a page moves, the row that points at it moves with it, so no link is redirected twice |
 
 ## The look, in one paragraph
 

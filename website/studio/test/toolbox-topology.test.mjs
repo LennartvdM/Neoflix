@@ -16,7 +16,7 @@ const SUMMARY = fs.readFileSync(path.join(DOCS, 'SUMMARY.md'), 'utf8');
 const REAL = buildTopology(parseSummary(SUMMARY, new Set()));
 const toc = (md) => buildTopology(parseSummary(md, new Set()));
 
-const L2 = 'level-2-in-action';
+const L2 = 'in-action';
 
 test('the real toolbox: a welcome and three levels, each with a page of its own', () => {
   assert.deepEqual(REAL.map((b) => [b.kind, blockLabel(b)]), [
@@ -25,7 +25,7 @@ test('the real toolbox: a welcome and three levels, each with a page of its own'
     ['level', 'Level 2 · In Action'],
     ['level', 'Level 3 · Growth'],
   ]);
-  assert.deepEqual(REAL.map((b) => b.slug), ['', 'level-1-fundamentals/level-1-fundamentals', `${L2}/${L2}`, 'level-3-growth/level-3-growth']);
+  assert.deepEqual(REAL.map((b) => b.slug), ['', 'fundamentals', L2, 'growth']);
   assert.deepEqual(REAL.map((b) => b.chapters), [null, { from: 1, to: 4 }, { from: 5, to: 16 }, { from: 17, to: 18 }]);
 });
 
@@ -73,18 +73,18 @@ test('the real toolbox: every page has a place, a name and a way to it', () => {
 
 test('names and numbers: a level, a phase, a chapter, a page', () => {
   assert.equal(nameOf(REAL, ''), 'Welcome');
-  assert.equal(nameOf(REAL, `${L2}/${L2}`), 'Level 2 · In Action');
+  assert.equal(nameOf(REAL, L2), 'Level 2 · In Action');
   assert.equal(nameOf(REAL, `${L2}/record`), 'Record');
-  assert.equal(nameOf(REAL, `${L2}/5.-preparation-and-consent`), '5. Preparation and Consent');
-  assert.equal(nameOf(REAL, `${L2}/5.-preparation-and-consent/5.1-obtain-consent`), '5.1 Obtain Consent');
-  assert.equal(nameOf(REAL, `${L2}/13.1-the-neoflix-approach`), '13. The Neoflix approach');
+  assert.equal(nameOf(REAL, `${L2}/record/preparation-and-consent`), '5. Preparation and Consent');
+  assert.equal(nameOf(REAL, `${L2}/record/preparation-and-consent/obtain-consent`), '5.1 Obtain Consent');
+  assert.equal(nameOf(REAL, `${L2}/refine/the-neoflix-approach`), '13. The Neoflix approach');
   assert.equal(nameOf(REAL, 'welcome/quick-start/faqs'), "FAQ's");
   assert.equal(nameOf(REAL, 'nowhere'), null);
 
-  assert.equal(numberOf(REAL, `${L2}/${L2}`), 'Level 2');
+  assert.equal(numberOf(REAL, L2), 'Level 2');
   assert.equal(numberOf(REAL, `${L2}/record`), '');
-  assert.equal(numberOf(REAL, `${L2}/6.-recording-equipment`), '6');
-  assert.equal(numberOf(REAL, `${L2}/6.-recording-equipment/6.3-wearable-cameras`), '6.3');
+  assert.equal(numberOf(REAL, `${L2}/record/recording-equipment`), '6');
+  assert.equal(numberOf(REAL, `${L2}/record/recording-equipment/wearable-cameras`), '6.3');
   assert.equal(numberOf(REAL, ''), '');
   assert.equal(numberOf(REAL, 'welcome/who-is-this-for'), '');
   assert.equal(numberOf(REAL, 'nowhere'), '');
@@ -92,24 +92,24 @@ test('names and numbers: a level, a phase, a chapter, a page', () => {
 
 test('the way to a page: level, phase, chapter — without the page itself', () => {
   const titles = (slug) => trailOf(REAL, slug).map((t) => t.title);
-  assert.deepEqual(titles(`${L2}/6.-recording-equipment/6.1-fixed-cameras`), ['Level 2 · In Action', 'Record', '6. Recording equipment']);
-  assert.deepEqual(titles(`${L2}/10.-previewing`), ['Level 2 · In Action', 'Reflect']);
+  assert.deepEqual(titles(`${L2}/record/recording-equipment/fixed-cameras`), ['Level 2 · In Action', 'Record', '6. Recording equipment']);
+  assert.deepEqual(titles(`${L2}/reflect/previewing`), ['Level 2 · In Action', 'Reflect']);
   assert.deepEqual(titles(`${L2}/reflect`), ['Level 2 · In Action']);
-  assert.deepEqual(titles(`${L2}/${L2}`), []);
-  assert.deepEqual(titles('level-1-fundamentals/1.-preproduction/1.2-use-cases'), ['Level 1 · Fundamentals', '1. Preproduction']);
+  assert.deepEqual(titles(L2), []);
+  assert.deepEqual(titles('fundamentals/preproduction/use-cases'), ['Level 1 · Fundamentals', '1. Preproduction']);
   assert.deepEqual(titles('welcome/quick-start/faqs'), ['Welcome', 'Quick-start']);
   assert.deepEqual(titles(''), []);
   assert.deepEqual(titles('nowhere'), []);
   // Every step can be gone to.
-  for (const t of trailOf(REAL, `${L2}/6.-recording-equipment/6.1-fixed-cameras`)) assert.ok(locate(REAL, t.slug), t.title);
+  for (const t of trailOf(REAL, `${L2}/record/recording-equipment/fixed-cameras`)) assert.ok(locate(REAL, t.slug), t.title);
 });
 
 test('what has to be open for a page to show', () => {
-  const block = `block:${L2}/${L2}`;
-  assert.deepEqual(openFor(REAL, `${L2}/6.-recording-equipment/6.1-fixed-cameras`), [block, `${L2}/6.-recording-equipment`]);
+  const block = `block:${L2}`;
+  assert.deepEqual(openFor(REAL, `${L2}/record/recording-equipment/fixed-cameras`), [block, `${L2}/record/recording-equipment`]);
   // A chapter with pages under it opens itself; one without has nothing to open.
-  assert.deepEqual(openFor(REAL, `${L2}/6.-recording-equipment`), [block, `${L2}/6.-recording-equipment`]);
-  assert.deepEqual(openFor(REAL, `${L2}/14.-education-and-training`), [block]);
+  assert.deepEqual(openFor(REAL, `${L2}/record/recording-equipment`), [block, `${L2}/record/recording-equipment`]);
+  assert.deepEqual(openFor(REAL, `${L2}/refine/education-and-training`), [block]);
   assert.deepEqual(openFor(REAL, `${L2}/record`), [block]);
   assert.deepEqual(openFor(REAL, ''), ['block:']);
   assert.deepEqual(openFor(REAL, 'nowhere'), []);

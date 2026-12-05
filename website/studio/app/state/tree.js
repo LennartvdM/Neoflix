@@ -16,6 +16,8 @@ import {
   renameNode, newPageNode, newGroup, pathForNewPage, setKind,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
+import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
+import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 
 let parsedFor = null;
@@ -74,9 +76,21 @@ export async function editPageFile(path, fn) {
   await writeText(path, out);
 }
 
+/**
+ * Paths a new page may not take: the files there are, and every address
+ * that redirects somewhere (a page that moved, or one of the older
+ * PascalDash names — Netlify matches those without regard to case). A
+ * page filed on one of those would be a page and a redirect at once, and
+ * the build refuses that.
+ */
+function takenPaths() {
+  const redirected = [...Object.keys(MOVED_PAGES), ...Object.keys(legacySlugMap).map((k) => k.toLowerCase())];
+  return [...listFiles().map((f) => docRel(f.path)), ...redirected.map((slug) => `${slug}.md`)];
+}
+
 export async function addPage({ where, title = 'Untitled' }) {
   const tree = await currentTree();
-  const existing = listFiles().map((f) => docRel(f.path));
+  const existing = takenPaths();
   const rel = pathForNewPage(tree, title, where, existing);
   await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null }); // a new file: an existing one is a conflict
   await writeTree(insertNode(tree, newPageNode(title, rel), where));
@@ -97,7 +111,7 @@ export async function addLevel(title) {
     list = newGroup(null);
     tree = { ...structuredClone(tree), groups: [list, ...tree.groups] };
   }
-  const existing = listFiles().map((f) => docRel(f.path));
+  const existing = takenPaths();
   const rel = pathForNewPage(tree, title, { group: list.id }, existing);
   await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null });
   await writeTree(insertNode(tree, { ...newPageNode(title, rel), kind: 'level' }, { group: list.id }));
@@ -165,7 +179,7 @@ export async function duplicatePage(id) {
   if (!e) return null;
   const raw = await readText(docAbs(e.node.path));
   const title = `${e.node.title} (copy)`;
-  const existing = listFiles().map((f) => docRel(f.path));
+  const existing = takenPaths();
   const rel = pathForNewPage(tree, title, { after: id }, existing);
   await writeText(docAbs(rel), raw ?? `# ${title}\n`, { baseSha: null });
   await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));

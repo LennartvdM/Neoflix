@@ -70,6 +70,15 @@ same ones. Move a chapter and every number after it follows; add a level
 (“Preparation and Consent”); Site health points out one that has slipped
 in.
 
+**A page's web address** comes from where its file sits, and that follows
+the course too: `/toolbox/in-action/record/recording-equipment/mobile-cameras`,
+no numbers. A new page is filed under the page it is made in, named after
+its title. After that the address stays put: renaming a page or dragging
+it elsewhere changes its title and its number, never its link, so nothing
+anyone has printed or shared breaks. (The addresses GitBook gave the
+pages — `/toolbox/level-2-in-action/6.-recording-equipment/6.2-mobile-cameras`
+— all redirect to the new ones; `pages/toolbox/movedPages.js`.)
+
 Pages are edited as blocks. Type <kbd>/</kbd> for the block menu, select
 text for formatting and links, and use the handle at the left of any block
 to drag it, duplicate it or turn it into something else.
@@ -125,7 +134,9 @@ Four things the Studio and the toolbox do that GitBook does not:
 The course is written in `docs-content/SUMMARY.md` as one nested list,
 with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's
 own table of contents has neither, nor titles without numbers, so **a sync
-from GitBook would put the old structure back**.
+from GitBook would put the old structure back** — and the old files beside
+the new ones, at which point the build stops: an old address would be a
+page and a redirect at once.
 
 Coloured cards are written into the page in a way GitBook does not know
 (`<tr data-color="green" data-mark="check">` on a card's row). GitBook

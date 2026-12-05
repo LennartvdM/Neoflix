@@ -11,10 +11,10 @@
  *
  *   * [Welcome](README.md)
  *     * [Who is this for?](welcome/who-is-this-for.md)
- *   * Level: [In Action](level-2-in-action/level-2-in-action.md)
- *     * Phase: [Record](level-2-in-action/record.md)
+ *   * Level: [In Action](in-action/README.md)
+ *     * Phase: [Record](in-action/record/README.md)
  *       * [Preparation and Consent](…/README.md)
- *         * [Obtain Consent](…/5.1-obtain-consent.md)
+ *         * [Obtain Consent](…/obtain-consent.md)
  *
  * Nobody types a number. Levels are counted in the order they stand;
  * chapters are counted through all the levels (so Level 2 opens with
