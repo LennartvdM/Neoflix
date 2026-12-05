@@ -39,14 +39,20 @@
 
   /* Paper and ink */
   --docs-paper: var(--paper);
-  /* The sheet the article lies on is not quite flat: a little light falls
-     on its head, from above the text's right-hand side, and is gone
-     within a screen. Very faint — the lightest point is eight steps from
-     the paper — and shaped so that the sheet's whole left edge stays the
-     plain paper colour: that is where the navigation's tab joins it, and
-     the tab is plain paper. (The ellipse is as wide as its centre is far
-     from that edge. Keep those two numbers equal.) */
-  --docs-sheet: radial-gradient(ellipse 70% 820px at 70% 0, #fcfdfe 0%, var(--docs-paper) 100%), var(--docs-paper);
+  /* The sheet the article lies on is a gradient over its WHOLE height:
+     the plain paper at its head, a few steps deeper at its foot. Far too
+     slow to see happening — on a long page a screenful covers a step or
+     two — but it gives every place on a page a tone of its own, and that
+     is what tells the eye, without anyone noticing, how far down it is.
+     Keep it running the full height; a light at the top only was tried
+     and does nothing for a reader halfway down.
+
+     Whatever touches the sheet in "the paper's colour" has to be the
+     shade the sheet is where it touches: --docs-paper-at mixes the two
+     ends by --sheet-tone, which useSheetTone.js keeps on the element
+     (the navigation's tab, the phone's bar). */
+  --docs-paper-deep: #e9edf2;
+  --docs-sheet: linear-gradient(to bottom, var(--docs-paper), var(--docs-paper-deep));
   --docs-surface: var(--cool-card);
   /* Fills on the paper (inline code, a table's head, the tab bar, a row
      under the pointer): a tint of the ink, so they are the paper's own
@@ -475,7 +481,9 @@
   left: var(--tab-x, 10px);
   height: var(--tab-h, 36px);
   border-radius: var(--docs-r-s) 0 0 var(--docs-r-s);
-  background: var(--docs-paper);
+  /* The sheet's shade at the height where the tab joins it. */
+  --docs-paper-at: var(--docs-paper);
+  background: var(--docs-paper-at);
   transform: translateY(var(--tab-y, 0));
   transition:
     transform 0.28s var(--docs-ease),
@@ -493,8 +501,14 @@
   width: 10px;
   height: 10px;
 }
-.docs-nav-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--docs-paper) 10px); }
-.docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-paper) 10px); }
+.docs-nav-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--docs-paper-at) 10px); }
+.docs-nav-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--docs-paper-at) 10px); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .docs-nav-tab,
+  .docs-bar {
+    --docs-paper-at: color-mix(in srgb, var(--docs-paper), var(--docs-paper-deep) var(--sheet-tone, 0%));
+  }
+}
 .docs-nav-tab[hidden] { display: none; }
 
 .docs-nav-row[data-tabbed] { color: var(--docs-navy); font-weight: 650; }
@@ -1296,9 +1310,8 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   transition: opacity 0.08s ease;
 }
 .docs-peek-page[data-fading] { opacity: 0; }
-/* The paper's margins: .docs-main's, which the owner measures and passes in.
-   Its light too, so a clicked peek lands on the page without a flicker. */
-.docs-peek-paper { padding: 44px 48px 48px 56px; background: var(--docs-sheet); }
+/* The paper's margins: .docs-main's, which the owner measures and passes in. */
+.docs-peek-paper { padding: 44px 48px 48px 56px; }
 .docs-peek-paper .docs-article { animation: none; }
 
 /* It runs off the right and the bottom rather than being cut. */
@@ -1361,9 +1374,6 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
     /* The bottom clears the site's floating dock. */
     padding: 20px 20px calc(112px + env(safe-area-inset-bottom));
     border-radius: 0;
-    /* Flat here: the bar above fades out in the plain paper colour, and
-       the sheet's light would show as a step where the two meet. */
-    background: var(--docs-paper);
     box-shadow: none;
   }
   .docs-title { font-size: 32px; }
@@ -1387,8 +1397,10 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
     gap: 8px;
     padding: max(8px, env(safe-area-inset-top)) 10px 8px;
     /* The paper, fading out under the bar, so text scrolls away beneath
-       it instead of colliding with it. */
-    background: linear-gradient(to bottom, var(--docs-paper) 62%, transparent);
+       it instead of colliding with it — in the shade the sheet is here
+       (--docs-paper-at is set with the tab's, above; don't restate it
+       here, this rule comes later and would win). */
+    background: linear-gradient(to bottom, var(--docs-paper-at, var(--docs-paper)) 62%, transparent);
   }
   .docs-bar-menu,
   .docs-bar-search {

@@ -17,6 +17,7 @@ here shows up there too.
 | `blocks/` | GitBook's own block types: callouts, tabs, expandables, steppers, columns, cards, buttons, page links, file downloads, article references (`Embed.jsx`; `linkTitle.js` names the ones without a caption), the world map embed — and two things GitBook doesn't do: cards with a colour and a mark (`Cards.jsx`; palette in `shared/cardTones.js` and `--tone-*` in `docs.css`), and task lists a reader can tick (`Checklist.jsx`, `checklistKeys.js`) |
 | `ArticleHead.jsx` | The top of an article — the way down to it, its number, title and description. Shared by the page and by its thumbnail, so the one can grow into the other |
 | `PagePeek.jsx`, `PeekSheet.jsx`, `peekAst.js` | The thumbnail: rest the mouse on a page in the navigation and a small live copy of it appears beside the pointer; click it and it grows into the page. `PagePeek` is the hovering, following and growing (it knows nothing about the toolbox — the Studio's page tree uses it too); `PeekSheet` draws the top of a page with the article's own components; `peekAst` says what a thumbnail leaves out (anchors, the world map, everything below the first screen) |
+| `useSheetTone.js` | The article's sheet is a gradient over its whole height (`--docs-sheet` in `docs.css`): plain paper at the head, a few steps deeper at the foot, so every place on a page has a tone of its own. This keeps the navigation's tab and the phone's bar in the shade the sheet has where they touch it — anything new that is drawn in "the paper's colour" against the sheet needs `data-sheet-tone` and `--docs-paper-at` too, or it shows as a seam once the page is scrolled |
 | `docsIndex.js` | The navigation tree and the page loader. Its exports are live bindings: in the editor's preview tab `showDraft` replaces the toolbox with her working version, and `watchToolbox`/`toolboxVersion` tell the components to redraw |
 | `previewChannel.js`, `draftPreview.js` | The editor's preview tab: how the Studio and a `/toolbox` tab find each other and what they say (`previewChannel.js`), and the site's half of it (`draftPreview.js`, loaded only in a tab the Studio opened — never by a visitor) |
 | `docs.css` | Everything the reader looks like |
@@ -26,7 +27,7 @@ here shows up there too.
 ## The look, in one paragraph
 
 Three things on the site's video backdrop: the navigation is one pane of
-dark glass; the page is a sheet of the site's paper, a pale cool grey; and the page you
+dark glass; the page is a sheet of the site's paper, a pale cool grey that deepens very slightly from head to foot; and the page you
 are on is a **tab** in that same paper, lying across the glass and reaching
 over the gap to join the page — it glides to the next row when you move.
 The glass shows the course as it is built: a block per level with its

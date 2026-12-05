@@ -325,7 +325,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
           </div>
         ) : (
           <nav className="docs-tree" ref={treeRef} aria-label="Toolbox pages">
-            <div className="docs-nav-tab" ref={tabRef} hidden aria-hidden="true" />
+            <div className="docs-nav-tab" ref={tabRef} hidden aria-hidden="true" data-sheet-tone="" />
             {topology.map((block, i) => (
               <Block key={block.key} block={block} first={i === 0} at={at} way={way} activeSlug={activeSlug} open={open} toggle={toggle} rivals={blockKeys} go={go} />
             ))}

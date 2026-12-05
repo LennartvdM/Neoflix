@@ -11,6 +11,7 @@ import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
 import DocsLink from './DocsLink';
 import ToolboxNav from './ToolboxNav';
 import DocsTocRail from './DocsTocRail';
+import useSheetTone from './useSheetTone';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useTabletLayout } from '../../lib/hooks/useTabletLayout';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
@@ -128,6 +129,8 @@ export default function DocsPage() {
   // Phones get the same navigation as a sheet, opened from a bar that
   // rides at the top of the page. `sheet` is what it was opened for.
   const compact = useMedia('(max-width: 768px)');
+  // The sheet is a gradient; the tab and the phone's bar take its shade where they meet it.
+  useSheetTone(scrollRef, slug, compact);
   const [sheet, setSheet] = useState(null); // null | 'menu' | 'search'
   const menuButton = useRef(null);
   const sheetRef = useRef(null);
@@ -203,7 +206,7 @@ export default function DocsPage() {
       <div ref={scrollRef} className="docs-scroll" inert={sheet ? '' : undefined}>
         <div className="docs-shell">
           {compact ? (
-            <header className="docs-bar">
+            <header className="docs-bar" data-sheet-tone="">
               <button ref={menuButton} type="button" className="docs-bar-menu" aria-haspopup="dialog" aria-expanded={sheet === 'menu'} onClick={() => setSheet('menu')}>
                 <Menu size={18} aria-hidden="true" />
                 <span className="docs-bar-where">
