@@ -2,7 +2,7 @@
 
 ## **From Observation to Transformation**
 
-In Level 1, you learned the fundamentals of video review. Now, it's time to take your skills to the next level! This section dives into the heart of video recording and reviewing for tangible improvement in medical care. You'll discover:
+On Level 1, you learned the fundamentals of video review. Now, it's time to take your skills to the next level! This section dives into the heart of video recording and reviewing for tangible improvement in medical care. You'll discover:
 
 * **Record: Optimal Recording Techniques:** How to ask for provider consent and capture the most relevant details for effective review.
 * **Reflect: Powerful Reflection Methods:** Strategies for organizing video review with emphasis on safety and effectivity, both on individual and team growth.
