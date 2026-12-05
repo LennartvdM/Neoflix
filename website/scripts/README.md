@@ -5,7 +5,7 @@ framework — so any of them can be run on its own while debugging.
 
 | Script | Does |
 |---|---|
-| `build-docs.mjs` | Turns the mirrored GitBook markdown in `docs-content/` into the Toolbox's compiled pages, and copies across **only the images and attachments a page actually links to** |
+| `build-docs.mjs` | Turns the GitBook-dialect markdown in `docs-content/` into the Toolbox's compiled pages, and copies across **only the images and attachments a page actually links to** |
 | `build-publications-zip.mjs` | Bundles the paper PDFs into the single archive the Publications page offers |
 | `build-route-html.mjs` | Gives every route its own HTML file with the right title, description and link-preview tags, then writes the sitemap, `robots.txt`, `404.html` and the redirects for old URLs. Driven by `shared/routeMeta.js`. |
 | `smoke-check.mjs` | Nine assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |

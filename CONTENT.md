@@ -51,10 +51,10 @@ the phone version, that page's words and that page's styles, side by side.
 ## /toolbox (the guide) — `pages/toolbox/`
 
 The **text** of every Toolbox page is markdown in `docs-content/` at the
-repository root — **but that directory is mirrored from GitBook** (repo
-`LennartvdM/NFLX-nieuwe-structuur`). Edit in GitBook, or retire the mirror
-first (AUDIT.md §7.1). Only images and files actually linked from a page are
-published.
+repository root, one file per page — edit it in the Studio, or here. (It
+was mirrored from GitBook until December 2026; that is switched off, and
+this folder is now the only copy that counts — CLAUDE.md rule 1.) Only
+images and files actually linked from a page are published.
 
 **The toolbox's structure** — which pages are levels, which are phases,
 what order the chapters come in — is `docs-content/SUMMARY.md`: one nested

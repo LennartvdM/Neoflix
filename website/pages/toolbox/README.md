@@ -1,9 +1,8 @@
 # website/pages/toolbox/
 
 The reader for `/toolbox`. **The text of those pages isn't here** — it's
-markdown in `docs-content/` at the repository root, mirrored automatically
-from GitBook. Edit the words in GitBook (or in the Studio once the mirror is
-retired — `STUDIO.md`); edit how they look here. The Studio's preview
+markdown in `docs-content/` at the repository root (GitBook's dialect; GitBook
+itself is retired). Edit the words in the Studio; edit how they look here. The Studio's preview
 renders with `DocsNode.jsx` and `docs.css` from this folder, so a change
 here shows up there too.
 

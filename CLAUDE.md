@@ -30,7 +30,7 @@ working in; they're short, and GitHub renders them when browsing too.
   surface, phone surface, that page's words and its styles, together.
   `shared/` holds what every page shares (navbar, footer, the backdrop,
   the motion system); `lib/` holds hooks and helpers. See `CONTENT.md`
-  for the per-page table. Toolbox content → `docs-content/` markdown (but see the mirror rule).
+  for the per-page table. Toolbox content → `docs-content/` markdown (rule 1).
 - **Two surfaces** → each of Home/Neoflix/Publications renders a
   desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
 - **Motion system** → `RouteSlider` (page slide), `BackdropProvider`
@@ -52,17 +52,21 @@ working in; they're short, and GitHub renders them when browsing too.
 
 ## Hard rules
 
-1. **`docs-content/` is a mirror.** A GitHub Action in
-   `LennartvdM/NFLX-nieuwe-structuur` overwrites it from GitBook. Edits made
-   here can be silently reverted by the next mirror push. Edit docs in
-   GitBook, or retire the chain first (decision documented in AUDIT.md §7.1).
-   Coloured cards (`<tr data-color="…" data-mark="…">`, STUDIO.md “Beyond
-   GitBook”) are syntax GitBook doesn't have: a mirror push writes the
-   page back without them. The same goes for the toolbox's structure
-   (rule 14): a mirror push would put back GitBook's groups, the typed
-   numbers and the stale headings — and GitBook's numbered files beside
-   the moved ones, which stops the build (an old address would be both a
-   page and a redirect).
+1. **`docs-content/` is the toolbox, and it is edited here.** Through
+   the Studio (the editor's way) or by hand; it is canonical. Until
+   2026-12-05 it was a mirror: a GitHub Action in
+   `LennartvdM/NFLX-nieuwe-structuur` overwrote it from GitBook on every
+   GitBook edit. That workflow is **disabled** (not deleted) and
+   `mirror.active` in `studio/app/config.js` is `false`. **Never
+   re-enable it**: it replaces the whole folder (`rsync --delete`) with
+   GitBook's copy from January 2025 — no levels or phases, typed
+   numbers, the old numbered file paths, no coloured cards — and the
+   build then refuses to deploy, because every redirect in
+   `movedPages.js` would point at a page that is gone. GitBook's space
+   and that repository are an archive of the pre-Studio text, nothing
+   more. The files still use GitBook's markdown dialect (`{% hint %}`,
+   card tables, `.gitbook/assets/`): that is the format the compiler and
+   the Studio read and write, not a sign that GitBook is involved.
 2. **`generated/` and `public/docs-assets/` are build output.** Never
    hand-edit; never commit files into them. Hand-placed images belong in
    `public/previews/` or another tracked directory.
@@ -198,8 +202,7 @@ working in; they're short, and GitHub renders them when browsing too.
     of these means updating `studio/app/site/` (and `homeModel.js`) in the
     same change, then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
-    characters — never regenerate these files from an AST. Toolbox edits
-    from the Studio are subject to rule 1; it shows a banner saying so.
+    characters — never regenerate these files from an AST.
 
 14. **The toolbox's structure is written down once, and nobody types a
     number.** `docs-content/SUMMARY.md` is one nested list: nesting is

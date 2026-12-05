@@ -366,7 +366,7 @@ function MirrorInfo() {
               <li>Until then, edit each toolbox page in one place only: here or in GitBook, not both.</li>
               <li>The Home, Neoflix and Publications pages, and search &amp; sharing, are not affected — they only live here.</li>
               <li>
-                How to switch it off is described under “Retiring the GitBook mirror” in <span className="st-mono">STUDIO.md</span>. Once it is retired, the warnings in the Studio go
+                How to switch it off is described under “GitBook is retired” in <span className="st-mono">STUDIO.md</span>. Once it is retired, the warnings in the Studio go
                 away.
               </li>
             </ul>

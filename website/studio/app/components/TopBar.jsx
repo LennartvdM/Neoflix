@@ -494,7 +494,7 @@ export function MirrorBanner() {
           <>Until that sync is switched off, GitBook’s copy wins: a toolbox page edited here can be overwritten the next time it runs. The site pages (Home, Neoflix, Publications) are not affected.</>
         ) : (
           <>
-            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “Retiring the GitBook mirror” in STUDIO.md.
+            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “GitBook is retired” in STUDIO.md.
           </>
         )}
       </div>

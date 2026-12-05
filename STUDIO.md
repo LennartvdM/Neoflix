@@ -133,16 +133,13 @@ Four things the Studio and the toolbox do that GitBook does not:
 
 The course is written in `docs-content/SUMMARY.md` as one nested list,
 with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's
-own table of contents has neither, nor titles without numbers, so **a sync
-from GitBook would put the old structure back** — and the old files beside
-the new ones, at which point the build stops: an old address would be a
-page and a redirect at once.
+own table of contents has neither, nor titles without numbers. That is one
+reason the sync from GitBook is off for good (*GitBook is retired*, below).
 
 Coloured cards are written into the page in a way GitBook does not know
 (`<tr data-color="green" data-mark="check">` on a card's row). GitBook
-ignores it, and **a sync from GitBook would write the page back without
-it** — one more reason to retire the mirror (below) once the Studio is
-where the toolbox is edited.
+ignores it, and a sync from GitBook would write the page back without it
+— another.
 
 ### The site's own pages
 
@@ -362,39 +359,54 @@ posts on each commit.
 
 ---
 
-## The GitBook mirror
+## GitBook is retired
 
-`docs-content/` is still **copied in from GitBook** by a GitHub Action in
-`LennartvdM/NFLX-nieuwe-structuur`. Until that copy is switched off, toolbox
-edits made in the Studio can be overwritten by the next GitBook sync — the
-Studio says so in a banner on every toolbox page. The site's own pages
-(homepage, Neoflix, Publications, Search & sharing) are not affected.
+The toolbox used to be written in GitBook and copied into `docs-content/`
+by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`, which replaced
+the whole folder every time someone edited in GitBook. Since
+**5 December 2026** the Studio is the only place the toolbox is edited and
+`docs-content/` is the only copy that counts.
 
-Keep editing the toolbox in **one** place. AUDIT.md §7.1 records the
-current decision (keep GitBook); if that changes, retire the mirror:
+What was done:
 
-### Retiring the GitBook mirror
+- The mirror workflow in `NFLX-nieuwe-structuur` is **disabled** (Actions →
+  *Mirror to frmrduplicate/docs-content* shows “This workflow was disabled
+  manually”). Its file and its token are still there.
+- `mirror.active` is `false` in `website/studio/app/config.js`, so the
+  Studio no longer warns about it; *Settings* says the sync is off.
+- CLAUDE.md rule 1 now reads “`docs-content/` is the toolbox, and it is
+  edited here”.
 
-1. **Know which copy is ahead.** Since the toolbox's structure moved into
-   this repository (levels, phases, counted numbers — *Beyond GitBook*),
-   `docs-content/` on `main` is the newer copy and GitBook the older one:
-   they no longer match, and must not be made to by a sync. If anything
-   was still edited in GitBook after that, carry those words over by hand
-   first.
-2. **Switch the sync off.** In `NFLX-nieuwe-structuur`, disable the mirror
-   workflow (Actions → the mirror workflow → ⋯ → *Disable workflow*), or
-   delete `.github/workflows/mirror.yml`. Also disconnect GitBook's GitHub
-   sync for that space so GitBook stops writing to the mirror repository.
-3. **Tell the Studio.** Set `mirror.active` to `false` in
-   `website/studio/app/config.js`; the warning banner disappears.
-4. **Update the rulebook.** In `CLAUDE.md`, replace hard rule 1 with
-   “`docs-content/` is canonical: edit it here (or in the Studio)”, update
-   the `docs-content/` rows in `README.md` and `CONTENT.md`, and record the
-   decision under AUDIT.md §7.1.
-5. Optionally archive the GitBook space (read-only) as a fallback.
+Nothing was deleted, so nothing is lost: the GitBook space and that
+repository still hold the toolbox as it stood at GitBook's last edit
+(January 2025). They are an archive.
 
-Nothing in the build changes: it already treats `docs-content/` as plain
-files.
+**It is a one-way door all the same.** The toolbox here has since gained
+things GitBook cannot hold — levels and phases, counted numbers, clean
+addresses with redirects, coloured cards — and the workflow copies with
+`rsync --delete`. Switching it back on and editing one word in GitBook
+would replace all of `docs-content/` with the January 2025 version. The
+build would then refuse to deploy (every redirect would point at a page
+that is gone), so the live site would stay as it was, but `main` would
+need the mirror's commit reverted. To take something from GitBook, copy
+the words across by hand.
+
+To make reopening it harder than one click, the owner can also (none of
+this is needed for the site to work):
+
+1. In GitBook, disconnect the space's **Git Sync** (space → *Configure* →
+   *Git Sync*), so GitBook stops writing to `NFLX-nieuwe-structuur`; or
+   make the space read-only, or archive it.
+2. In `NFLX-nieuwe-structuur` → *Settings* → *Secrets and variables* →
+   *Actions*, delete the secret the workflow pushes with, and revoke that
+   token under GitHub → *Settings* → *Developer settings*. Without it the
+   workflow cannot write here even if re-enabled.
+3. Archive `NFLX-nieuwe-structuur` (*Settings* → *Archive this
+   repository*): read-only, workflows cannot run.
+
+The pages still use GitBook's markdown dialect (`{% hint %}`, card tables,
+`.gitbook/assets/`). That is simply the file format; nothing in the build
+talks to GitBook.
 
 ---
 

@@ -1,7 +1,7 @@
 # neoflix.care
 
-This repository is the website at **https://neoflix.care** — everything on it
-except the Toolbox text, which is written in GitBook (see below).
+This repository is the website at **https://neoflix.care** — everything on it,
+the Toolbox included.
 
 Neoflix is interprofessional video review of real neonatal procedures,
 developed at the Department of Neonatology, Leiden University Medical Center.
@@ -35,12 +35,10 @@ when you start: *"read CONTENT.md first."*
 
 Two things are worth knowing before you ask:
 
-- **The Toolbox is written in GitBook, not here.** Everything under
-  `/toolbox` on the site comes from GitBook and is copied into this repository
-  automatically. Editing it here doesn't work — the next copy overwrites it.
-  Edit those pages in GitBook and they appear on the site by themselves.
-  (The Studio can edit the toolbox too, but only once that copying is
-  switched off — `STUDIO.md`, *The GitBook mirror*.)
+- **The Toolbox is written here now, not in GitBook.** Everything under
+  `/toolbox` is the markdown in `docs-content/`, edited in the Studio. It
+  used to be copied in from GitBook; that copying was switched off in
+  December 2026 and must stay off (`STUDIO.md`, *GitBook is retired*).
 - **The homepage says everything twice.** Phones get a different layout from
   laptops, so a sentence on the homepage exists in two places. The assistant
   knows this (it's written down in `CLAUDE.md`), but if a change shows up on
@@ -72,7 +70,7 @@ request. Click it, look at the page, and merge when you're happy.
 | `CONTENT.md` | You — "I want to change X" → the file it's in |
 | `CLAUDE.md` | The AI assistant — the rules and traps it must respect |
 | `AUDIT.md` | Developers — the 2026-08 review of the codebase and what's still open |
-| `STUDIO.md` | Everyone — the Studio: using it, setting up sign-in, retiring the GitBook sync |
+| `STUDIO.md` | Everyone — the Studio: using it, setting up sign-in, how GitBook was retired |
 
 ---
 
@@ -132,7 +130,7 @@ shows it when you open the folder.
 | `website/scripts/` | The four build steps |
 | `website/studio/` | Neoflix Studio, the site's editor (`/studio/`) — see `STUDIO.md` |
 | `website/public/` | Media served as-is: videos, stills, paper PDFs, fonts, icons |
-| `docs-content/` | **Mirrored** GitBook markdown for `/toolbox`. Pushed here by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`. Never hand-edit. |
+| `docs-content/` | The Toolbox: one markdown file per page (GitBook's dialect), and `SUMMARY.md`, the course's structure. Edited in the Studio. A page's path is its web address — see CLAUDE.md rule 14 before moving one. |
 | `netlify.toml` | Node version, security headers (strict CSP), caching. Deliberately no SPA rewrite — see below. |
 | `build.sh` | The one build entrypoint |
 | `.github/workflows/build.yml` | CI: runs `build.sh` on every PR and on pushes to `main` |
@@ -176,9 +174,8 @@ visitors see the styled not-found page while crawlers get a genuine 404 status.
 That only works because there is **no `/* → /index.html` rewrite** in
 `netlify.toml`; don't add one.
 
-Pushing to `main` triggers the Netlify build. Editing the docs in GitBook
-triggers the mirror Action in the other repo, which pushes `docs-content/` here,
-which triggers a rebuild.
+Pushing to `main` triggers the Netlify build; a change request merged in the
+Studio is such a push.
 
 `scripts/build-docs.mjs` publishes **only the GitBook assets that pages actually
 reference**. Unreferenced uploads in the GitBook space never reach the public site.
