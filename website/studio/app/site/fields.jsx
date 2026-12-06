@@ -328,17 +328,56 @@ export function PhoneLinesField({ lines, onChange, label = 'Phone lines' }) {
 }
 
 /**
- * The laptop homepage's story section: the video on one side and the
- * section's three sentences beside it — the current one dark, the others
- * grey (StoryDesktopLayout).
+ * A chapter heading's lines as the laptop sets them (StoryDesktopLayout):
+ * line1, then — joined to it by line1suffix, or on its own line — the
+ * highlight and what follows; then line3 and line4.
  */
-export function LaptopStoryPreview({ headlines, active, still, videoLeft }) {
-  const url = still ? assetUrl(still) : null;
+const laptopHeading = (h = {}) =>
+  [
+    h.line1suffix ? (
+      <>
+        {h.line1}
+        {h.line1suffix}
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ) : (
+      h.line1
+    ),
+    !h.line1suffix && (
+      <>
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ),
+    h.line3,
+    h.line4,
+  ].filter(Boolean);
+
+/**
+ * A story section on a laptop, as one screen (StoryDesktopLayout): the
+ * blurred video behind it all, the chapter heading, and a band holding
+ * the video beside the section's sentences — the current one on a pale
+ * bar with its progress line, a rule running from it to the screen's
+ * edge. Placed by the site's own proportions at 1440×900. The two
+ * sections mirror each other; the data's `orientation` names the side
+ * the layout measures the video from, which is the opposite of the side
+ * it appears on, so this takes the side it is seen on.
+ */
+export function LaptopStoryPreview({ header, headlines, active, still, backdrop, videoSide = 'left' }) {
+  const ground = backdrop ? assetUrl(backdrop) : null;
+  const video = still ? assetUrl(still) : null;
   return (
     <figure className="st-laptop-preview" aria-label="Laptop preview">
-      <div className="st-laptop-screen st-laptop-story" data-video-left={videoLeft || undefined}>
-        <div className="st-laptop-video" style={url ? { backgroundImage: `url("${url}")` } : undefined} />
-        <div className="st-laptop-list">
+      <div className="st-laptop-screen st-laptop-story" data-video={videoSide} style={ground ? { backgroundImage: `url("${ground}")` } : undefined}>
+        <div className="st-laptop-heading">
+          {laptopHeading(header).map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </div>
+        <div className="st-laptop-band" />
+        <div className="st-laptop-video" style={video ? { backgroundImage: `url("${video}")` } : undefined} />
+        <div className="st-laptop-captions">
           {(headlines || []).map((h, i) => (
             <p key={i} data-active={i === active || undefined}>
               {h?.firstLine}

@@ -21,6 +21,10 @@ import { SiteLoading, SiteSection, FileProblem } from './common.jsx';
 
 const NEOFLIX_CONTENT = 'website/pages/neoflix/content.js';
 
+/** Which side of a laptop screen a story's video is seen on. `orientation`
+ *  names the edge the layout measures it from — the opposite one. */
+const videoSideOf = (story, key) => (story.get(`STORIES.${key}.orientation`) === 'video-left' ? 'right' : 'left');
+
 /** A phone panel's poster as a repo path. Some panels name a constant
  *  (`poster: INTRO_BLUR_POSTER`), which arrives as `{ $ref }`. */
 const posterOf = (phone, panel) => {
@@ -170,18 +174,14 @@ function ChapterCard({ s, story, phone }) {
         <SyncBadge ok={sync} />
       </header>
       <div className="st-pair-stage">
-        <LaptopPreview still={stillFor(story.get(`STORIES.${s.key}.blurVideos[0].video`))}>
-          <span className="st-laptop-chapter">
-            <span>{header.line1}</span>
-            <span>
-              {header.line2prefix}
-              <em>{header.line2highlight}</em>
-              {header.line2suffix}
-            </span>
-            {header.line3 && <span>{header.line3}</span>}
-            {header.line4 && <span>{header.line4}</span>}
-          </span>
-        </LaptopPreview>
+        <LaptopStoryPreview
+          header={header}
+          headlines={story.items(`STORIES.${s.key}.headlines`)}
+          active={0}
+          still={stillFor(story.get(`STORIES.${s.key}.mainVideos[0].video`))}
+          backdrop={stillFor(story.get(`STORIES.${s.key}.blurVideos[0].video`))}
+          videoSide={videoSideOf(story, s.key)}
+        />
         <TabletStoryPreview
           header={header}
           headlines={story.items(`STORIES.${s.key}.headlines`)}
@@ -247,7 +247,7 @@ function SentenceCard({ s, i, h, story, phone, opens }) {
         <SyncBadge ok={sync} />
       </header>
       <div className="st-pair-stage">
-        <LaptopStoryPreview headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} videoLeft={story.get(`STORIES.${s.key}.orientation`) === 'video-left'} />
+        <LaptopStoryPreview header={story.get(`STORIES.${s.key}.header`)} headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} backdrop={backdrop} videoSide={videoSideOf(story, s.key)} />
         <TabletStoryPreview header={story.get(`STORIES.${s.key}.header`)} headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} backdrop={backdrop} />
         {panel ? <PhonePreview poster={posterOf(phone, panel)} lines={panel.lines} /> : <div className="st-phone-missing">No phone panel</div>}
       </div>

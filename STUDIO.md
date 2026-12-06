@@ -153,9 +153,11 @@ below it):
   can copy the laptop wording to the phone in one click. Tablets show the
   laptop's words in their own arrangement (on an upright tablet a story
   section is one screen: heading, video, its three sentences), so the
-  tablet is drawn but has no fields of its own — `TabletStoryPreview` in
-  `site/fields.jsx` copies how `StoryTabletLayout.jsx` sets the heading's
-  lines; change both together. Chapter headings are written once and fill
+  tablet is drawn but has no fields of its own. The mock-ups are drawn
+  from the real layouts — `LaptopStoryPreview` and `TabletStoryPreview` in
+  `site/fields.jsx` copy `StoryDesktopLayout.jsx` and `StoryTabletLayout.jsx`
+  (proportions, and how each splits a heading into lines; the two differ):
+  change a layout and its mock-up together. Chapter headings are written once and fill
   in all three.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
