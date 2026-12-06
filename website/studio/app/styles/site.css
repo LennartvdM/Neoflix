@@ -234,3 +234,36 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 
 .st-pub-counted { display: flex; flex-wrap: wrap; gap: 6px; }
 .st-pub-counted span { padding: 3px 10px; border-radius: 999px; background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* The thumbnail of a site page in the sidebar (components/SitePeek.jsx):
+   the live page in a frame at a laptop's width, shrunk to the window. */
+.st-sitepeek { position: relative; overflow: hidden; background: #f3f6fa; }
+.st-sitepeek-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.st-sitepeek-frame[data-ready] { opacity: 1; }
+.st-sitepeek-wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: var(--st-text-2, #4a5568);
+  font-family: Inter, var(--st-font);
+  transition: opacity 0.25s ease;
+}
+.st-sitepeek-wait strong { font-size: 26px; font-weight: 700; color: #16233a; letter-spacing: -0.01em; }
+.st-sitepeek-wait span { font-size: 14px; }
+.st-sitepeek-wait[data-gone] { opacity: 0; }
+.st-sitepeek-seo { display: flex; flex-direction: column; gap: 10px; min-height: 320px; }
+.st-sitepeek-seo h2 { margin: 0 0 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #16233a; }
+.st-sitepeek-seo-label { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #5b6474; }

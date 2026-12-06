@@ -152,25 +152,27 @@ export default function Sidebar() {
           Change requests
         </NavLink>
 
+        {/* The site's pages and the toolbox's: rows here show a thumbnail of their page on a resting mouse (TreePeek.jsx). */}
+        <div ref={setTreeEl}>
         <div data-tour="site">
         <div className="st-nav-section">
           <span>Site pages</span>
         </div>
-        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'}>
+        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'} peek="site:home">
           Home
         </NavLink>
-        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'}>
+        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'} peek="site:neoflix">
           Neoflix
         </NavLink>
-        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'}>
+        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'} peek="site:publications">
           Publications
         </NavLink>
-        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'}>
+        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'} peek="site:seo">
           Search &amp; sharing
         </NavLink>
         </div>
 
-        <div data-tour="tree" ref={setTreeEl}>
+        <div data-tour="tree">
         <div className="st-nav-section">
           <span>{STUDIO.spaceName}</span>
           <span className="st-row" style={{ gap: 0 }}>
@@ -205,6 +207,7 @@ export default function Sidebar() {
             <Group key={g.id} group={g} first={gi === 0} last={gi === tree.groups.length - 1} ctx={ctx} />
           ))
         )}
+        </div>
         </div>
 
         <div className="st-nav-section">
@@ -280,9 +283,12 @@ function SpaceHeader() {
   );
 }
 
-function NavLink({ icon: Icon, to, active, children, badge }) {
+function NavLink({ icon: Icon, to, active, children, badge, peek }) {
+  // `peek`: this row shows a thumbnail of its page when the mouse rests on
+  // it (TreePeek.jsx) — not the row she is already on.
+  const peekAttr = peek ? (active ? { 'data-peek-quiet': '' } : { 'data-peek': peek }) : null;
   return (
-    <a className="st-nav-item" href={to} aria-current={active ? 'page' : undefined}>
+    <a className="st-nav-item" href={to} aria-current={active ? 'page' : undefined} {...peekAttr}>
       <span className="st-nav-emoji">
         <Icon size={15} />
       </span>
