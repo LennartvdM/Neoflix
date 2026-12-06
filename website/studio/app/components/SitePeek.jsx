@@ -15,11 +15,22 @@
  * shared link shows it — the editor's own two previews, from her working
  * copy.
  *
- * The frame is same-origin (`frame-src 'self'` in netlify.toml), takes no
- * pointer and no focus, and is sandboxed so the page in it can't navigate
- * the Studio. It exists only while the thumbnail is shown.
+ * The live pages are loaded ONCE, in the background, a little after the
+ * Studio opens (SiteFrames, below), and kept: a frame built when the
+ * thumbnail opens took the better part of two seconds to fetch and draw
+ * the site, which is longer than anyone rests on a row. The kept frames
+ * sit in a layer of their own above the thumbnail, laid exactly over its
+ * window frame by frame, shown only while their page is in it; their
+ * videos pause whenever they are not. A row rested on before its frame
+ * has loaded asks for it at once; until then the window shows the page's
+ * name. A frame older than FRESH_MS is reloaded the next time it is put
+ * away, so a Studio left open all day doesn't show a morning's page.
+ *
+ * The frames are same-origin (`frame-src 'self'` in netlify.toml), take no
+ * pointer and no focus, and are sandboxed so the page in them can't
+ * navigate the Studio.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Globe, Search } from 'lucide-react';
 import { useJsFile } from '../site/useJsFile.js';
 import { GooglePreview, SocialPreview, ROUTES_FILE, OG_IMAGE } from '../site/SeoEditor.jsx';
@@ -27,18 +38,23 @@ import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
 import { assetUrl } from '../state/workspace.js';
 import '../styles/site.css';
 
+// `live`: the address it is shown under; `frame`: the one loaded (the
+// built site answers /neoflix with a redirect to /neoflix/ — a round trip
+// saved).
 export const SITE_PEEKS = {
-  home: { title: 'Homepage', live: '/', files: ['website/pages/home/'] },
-  neoflix: { title: 'Neoflix', live: '/neoflix', files: ['website/pages/neoflix/'] },
-  publications: { title: 'Publications', live: '/publications', files: ['website/pages/publications/', 'website/public/papers/'] },
+  home: { title: 'Homepage', live: '/', frame: '/', files: ['website/pages/home/'] },
+  neoflix: { title: 'Neoflix', live: '/neoflix', frame: '/neoflix/', files: ['website/pages/neoflix/'] },
+  publications: { title: 'Publications', live: '/publications', frame: '/publications/', files: ['website/pages/publications/', 'website/public/papers/'] },
   seo: { title: 'Search & sharing', live: null, files: [ROUTES_FILE] },
 };
+const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live);
 
 // The page is drawn as a laptop shows it, then shrunk to the window's paper.
 const FRAME_W = 1440;
 const FRAME_H = 900;
-// A frame's `load` comes before the site has drawn its first screen.
-const SETTLE_MS = 700;
+const PREWARM_MS = 2500; // after the thumbnails are ready, before the first frame loads
+const NEXT_MS = 400; // between one frame being ready and the next starting
+const FRESH_MS = 10 * 60 * 1000;
 
 const negate = (pad) =>
   String(pad || 0)
@@ -46,41 +62,166 @@ const negate = (pad) =>
     .map((v) => (parseFloat(v) ? `-${v}` : '0'))
     .join(' ');
 
+// Which frames have been asked for — by the warm-up, or by a row rested on first.
+const asked = { list: [], subs: new Set() };
+function want(which) {
+  if (!SITE_PEEKS[which]?.live || asked.list.includes(which)) return;
+  asked.list = [...asked.list, which];
+  asked.subs.forEach((f) => f());
+}
+const subscribe = (f) => (asked.subs.add(f), () => asked.subs.delete(f));
+const wanted = () => asked.list;
+
 /** The top of the site page, set on PagePeek's `paper`. */
 export function SiteSheet({ which, paper }) {
   const site = SITE_PEEKS[which];
   if (!site) return null;
   if (!site.live) return <SeoSheet />;
-  return <LiveFrame title={site.title} src={site.live} paper={paper} />;
+  return <LiveSlot which={which} title={site.title} paper={paper} />;
 }
 
-function LiveFrame({ title, src, paper }) {
-  const [ready, setReady] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    if (!loaded) return undefined;
-    const t = setTimeout(() => setReady(true), SETTLE_MS);
-    return () => clearTimeout(t);
-  }, [loaded]);
+/** Where the kept frame is laid (SiteFrames); the page's name until it is. */
+function LiveSlot({ which, title, paper }) {
+  useEffect(() => want(which), [which]);
   const scale = paper.width / FRAME_W;
   return (
-    <div className="st-sitepeek" style={{ margin: negate(paper.pad), height: FRAME_H * scale }}>
-      <div className="st-sitepeek-wait" data-gone={ready || undefined}>
+    <div className="st-sitepeek" data-site-slot={which} style={{ margin: negate(paper.pad), height: FRAME_H * scale }}>
+      <div className="st-sitepeek-wait">
         <strong>{title}</strong>
         <span>Opening the live page…</span>
       </div>
-      <iframe
-        className="st-sitepeek-frame"
-        src={src}
-        title={`${title}, as it is live`}
-        tabIndex={-1}
-        aria-hidden="true"
-        sandbox="allow-scripts allow-same-origin"
-        referrerPolicy="no-referrer"
-        data-ready={ready || undefined}
-        style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})` }}
-        onLoad={() => setLoaded(true)}
-      />
+    </div>
+  );
+}
+
+const media = (frame, play) => {
+  try {
+    frame.contentDocument?.querySelectorAll('video').forEach((v) => {
+      if (!play) v.pause();
+      else if (v.autoplay) v.play().catch(() => {});
+    });
+  } catch {
+    // a frame that is mid-reload has no document to reach
+  }
+};
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+/**
+ * The kept frames: loaded one after another once the Studio has settled,
+ * and laid over the thumbnail's window whenever their page is in it.
+ */
+export function SiteFrames() {
+  const list = useSyncExternalStore(subscribe, wanted);
+  const state = useRef({}); // which → { clip, frame, ready, shown, at }
+
+  // The warm-up: the first a moment after the thumbnails are, each next
+  // one once the one before is ready.
+  const warm = useRef(0);
+  const warmNext = () => {
+    clearTimeout(warm.current);
+    warm.current = setTimeout(() => {
+      const next = LIVE.find((k) => !asked.list.includes(k));
+      if (next) want(next);
+    }, NEXT_MS);
+  };
+  useEffect(() => {
+    warm.current = setTimeout(() => want(LIVE[0]), PREWARM_MS);
+    return () => clearTimeout(warm.current);
+  }, []);
+
+  const loaded = async (which) => {
+    const s = state.current[which];
+    if (!s?.frame) return;
+    try {
+      await s.frame.contentDocument?.fonts?.ready;
+    } catch {
+      // no document: it is drawn as it is
+    }
+    await nextFrame();
+    if (!s.shown) media(s.frame, false);
+    s.ready = true;
+    s.at = Date.now();
+    warmNext();
+  };
+
+  // Lay each frame over its slot while its page is in the window.
+  useEffect(() => {
+    let raf = 0;
+    let idle = 0;
+    const tick = () => {
+      let any = false;
+      for (const which of Object.keys(state.current)) {
+        const s = state.current[which];
+        if (!s.clip || !s.frame) continue;
+        const slot = s.ready ? document.querySelector(`.docs-peek-layer [data-site-slot="${which}"]`) : null;
+        const view = slot?.closest('.docs-peek-view');
+        if (!slot || !view) {
+          if (s.shown) {
+            s.shown = false;
+            s.clip.style.visibility = 'hidden';
+            media(s.frame, false);
+            if (Date.now() - s.at > FRESH_MS) {
+              s.ready = false;
+              try {
+                s.frame.contentWindow.location.reload();
+              } catch {
+                // left as it is; the next show still draws it
+              }
+            }
+          }
+          continue;
+        }
+        any = true;
+        const v = view.getBoundingClientRect();
+        const r = slot.getBoundingClientRect();
+        const card = view.closest('.docs-peek-card');
+        s.clip.style.transform = `translate3d(${v.left}px, ${v.top}px, 0)`;
+        s.clip.style.width = `${v.width}px`;
+        s.clip.style.height = `${v.height}px`;
+        s.clip.style.opacity = card ? getComputedStyle(card).opacity : '1';
+        s.frame.style.transform = `translate3d(${r.left - v.left}px, ${r.top - v.top}px, 0) scale(${r.width / FRAME_W})`;
+        if (!s.shown) {
+          s.shown = true;
+          s.clip.style.visibility = 'visible';
+          media(s.frame, true);
+        }
+      }
+      // Every frame while one is showing; a few times a second otherwise.
+      if (any) raf = requestAnimationFrame(tick);
+      else idle = setTimeout(() => (raf = requestAnimationFrame(tick)), 120);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(idle);
+    };
+  }, []);
+
+  return (
+    <div className="st-siteframes" aria-hidden="true">
+      {list.map((which) => (
+        <div
+          key={which}
+          className="st-siteframe-clip"
+          ref={(el) => {
+            (state.current[which] ||= {}).clip = el;
+          }}
+        >
+          <iframe
+            className="st-siteframe"
+            src={SITE_PEEKS[which].frame}
+            title={`${SITE_PEEKS[which].title}, as it is live`}
+            tabIndex={-1}
+            sandbox="allow-scripts allow-same-origin"
+            referrerPolicy="no-referrer"
+            style={{ width: FRAME_W, height: FRAME_H }}
+            ref={(el) => {
+              (state.current[which] ||= {}).frame = el;
+            }}
+            onLoad={() => loaded(which)}
+          />
+        </div>
+      ))}
     </div>
   );
 }
