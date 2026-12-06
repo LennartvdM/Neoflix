@@ -22,6 +22,12 @@ import {
   licenceInfo,
   collectionFacts,
   prefaceParts,
+  authorLink,
+  pubmedUrl,
+  pmcUrl,
+  keywordUrl,
+  publisherUrl,
+  orcids,
 } from '../../pages/publications/records.js';
 import { vancouver, apaText, bibtex, ris, scholarMeta, shortCitation } from '../../pages/publications/citations.js';
 import { suggestions } from '../app/site/crossref.js';
@@ -68,6 +74,38 @@ test('names: particles stay with the surname; ORCIDs match across spellings', ()
   assert.equal(orcidFor('Ruben S. G. M. Witlox'), orcidFor('Ruben Witlox'));
   assert.equal(orcidFor('Henriëtte A. van Zanten'), orcidFor('Henriette A. van Zanten'));
   assert.equal(orcidFor('Veerle Heijstek'), null, 'a different Veerle');
+});
+
+test('every fact that has a place elsewhere links to it', () => {
+  for (const id of publicationOrder) {
+    const r = R[id];
+    // identifiers as the indexes write them
+    assert.match(r.pmid, /^\d{6,9}$/, `${id}.pmid`);
+    if (r.pmcid !== null) assert.match(r.pmcid, /^PMC\d+$/, `${id}.pmcid`);
+    assert.equal(pubmedUrl(r), `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`);
+    assert.equal(pmcUrl(r), r.pmcid ? `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/` : null);
+    // the journal and its publisher have an address
+    assert.match(r.journalUrl, /^https:\/\/[^\s/]+\//, `${id}.journalUrl`);
+    assert.match(publisherUrl(r) || '', /^https:\/\//, `${id}: no address for publisher “${r.publisher}”`);
+    // and every author goes somewhere: ORCID if claimed, else PubMed
+    for (const name of r.authors) {
+      const link = authorLink(name, r);
+      assert.ok(link, `${id}: ${name}`);
+      if (orcidFor(name)) assert.equal(link.href, `https://orcid.org/${orcidFor(name)}`);
+      else assert.ok(link.href.endsWith(`&cauthor_id=${r.pmid}`), link.href);
+    }
+  }
+  for (const iD of Object.values(orcids)) assert.match(iD, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
+  // PubMed's own spelling of an author: family name, initials, no stops
+  assert.equal(
+    authorLink('Arjan B. te Pas', R.narrative).href,
+    'https://pubmed.ncbi.nlm.nih.gov/?term=te+Pas+AB&cauthor_id=35989985'
+  );
+  assert.equal(authorLink('Veerle Heesters', R.narrative).kind, 'orcid');
+  assert.equal(authorLink('Somebody Else', { authors: [] }), null, 'no PubMed ID, no ORCID: plain words');
+  assert.equal(keywordUrl('video review'), 'https://pubmed.ncbi.nlm.nih.gov/?term=%22video+review%22');
+  assert.equal(publisherUrl({ publisher: 'A press nobody listed' }), null);
+  assert.ok(scholarMeta(R.narrative, {}).some(([k, v]) => k === 'citation_pmid' && v === '35989985'));
 });
 
 test('citation formats', () => {

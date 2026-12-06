@@ -13,6 +13,11 @@ import {
   formatDate,
   yearOf,
   orcidFor,
+  authorLink,
+  keywordUrl,
+  pubmedUrl,
+  pmcUrl,
+  publisherUrl,
   licenceInfo,
   abstractParts,
   papersWithPages,
@@ -110,10 +115,10 @@ export default function PaperPage() {
           <div className="paper-page__kicker">
             <span>{record.type || 'Article'}</span>
             {licence && (
-              <span className="paper-page__open">
+              <Out className="paper-page__open" href={licence.url} rel="license" title={licence.name}>
                 <LockOpen size={12} strokeWidth={2.4} aria-hidden="true" />
                 Open access
-              </span>
+              </Out>
             )}
             {position >= 0 && (
               <span className="paper-page__count">
@@ -122,9 +127,13 @@ export default function PaperPage() {
             )}
           </div>
           <h1>{record.title}</h1>
-          <Byline authors={record.authors} />
+          <Byline authors={record.authors} record={record} />
           <p className="paper-page__source">
-            <cite>{record.journal}</cite>
+            <cite>
+              <Out href={record.journalUrl} title={`${record.journal}: the journal’s own site`}>
+                {record.journal}
+              </Out>
+            </cite>
             {where.length > 0 && <span>{where.join(', ')}</span>}
             {record.published && (
               <span>
@@ -182,7 +191,11 @@ export default function PaperPage() {
                 <h2 id="keywords">Keywords</h2>
                 <ul className="paper-page__keywords">
                   {record.keywords.map((k) => (
-                    <li key={k}>{k}</li>
+                    <li key={k}>
+                      <Out href={keywordUrl(k)} title={`Papers on “${k}” in PubMed`}>
+                        {k}
+                      </Out>
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -221,7 +234,11 @@ export default function PaperPage() {
             <div className="paper-page__panel">
               <h2 className="paper-page__panel-title">Details</h2>
               <dl className="paper-page__facts">
-                <Fact label="Journal" value={record.journal} />
+                <Fact label="Journal">
+                  <Out href={record.journalUrl} title="The journal’s own site">
+                    {record.journal}
+                  </Out>
+                </Fact>
                 {where.length > 0 && <Fact label="In" value={where.join(', ')} />}
                 <Fact label="Received" value={formatDate(record.received)} date={record.received} />
                 <Fact label="Accepted" value={formatDate(record.accepted)} date={record.accepted} />
@@ -248,6 +265,27 @@ export default function PaperPage() {
                     <span className="paper-page__muted">© {record.publisher || 'the publisher'}</span>
                   )}
                 </Fact>
+                {record.publisher && (
+                  <Fact label="Publisher">
+                    <Out href={publisherUrl(record)} title={`${record.publisher}’s own site`}>
+                      {record.publisher}
+                    </Out>
+                  </Fact>
+                )}
+                {record.pmid && (
+                  <Fact label="PubMed">
+                    <Out href={pubmedUrl(record)} title="This paper’s record in PubMed">
+                      {record.pmid}
+                    </Out>
+                  </Fact>
+                )}
+                {record.pmcid && (
+                  <Fact label="PMC">
+                    <Out href={pmcUrl(record)} title="The full text, free, in PubMed Central">
+                      {record.pmcid}
+                    </Out>
+                  </Fact>
+                )}
               </dl>
             </div>
           </aside>
@@ -277,29 +315,45 @@ function Fact({ label, value, date, children }) {
   );
 }
 
-/** The byline, with an ORCID iD beside each author who has one. */
-function Byline({ authors }) {
+/**
+ * A fact that has a place of its own elsewhere, linked to it in a new
+ * tab; without an address it is the plain words.
+ */
+function Out({ href, rel, title, className, children }) {
+  if (!href) return className ? <span className={className}>{children}</span> : children;
+  return (
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel={`noopener noreferrer${rel ? ` ${rel}` : ''}`}
+      title={title}
+    >
+      {children}
+    </a>
+  );
+}
+
+/**
+ * The byline. Each name goes to the author: their ORCID record where
+ * they have claimed this paper on it (and then the iD's mark rides with
+ * the name), otherwise PubMed's list of their papers.
+ */
+function Byline({ authors, record }) {
   return (
     <p className="paper-page__authors">
       {authors.map((name, i) => {
-        const orcid = orcidFor(name);
+        const link = authorLink(name, record);
         return (
           <React.Fragment key={name}>
-            <span className="paper-page__author">
+            <Out className="paper-page__author" href={link?.href} title={link?.title}>
               {name}
-              {orcid && (
-                <a
-                  className="paper-page__orcid"
-                  href={`https://orcid.org/${orcid}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`ORCID iD of ${name}`}
-                  title={`ORCID ${orcid}`}
-                >
+              {orcidFor(name) && (
+                <span className="paper-page__orcid">
                   <OrcidMark />
-                </a>
+                </span>
               )}
-            </span>
+            </Out>
             {i < authors.length - 1 ? ', ' : ''}
           </React.Fragment>
         );

@@ -24,11 +24,16 @@ import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
 import { PUBLICATIONS_INTRO } from './content';
 import {
+  authorLink,
   collectionFacts,
   doiUrl,
   formatDate,
+  keywordUrl,
   licenceInfo,
+  pmcUrl,
   prefaceParts,
+  publisherUrl,
+  pubmedUrl,
   yearOf,
 } from './records';
 import { vancouver } from './citations';
@@ -342,7 +347,10 @@ function PaperEntry({ section, open, lead, total }) {
   const band = record.preview ? { '--shot': `url("${assetUrl(record.preview)}")` } : null;
   const summary = Boolean(teaser) || record.keywords?.length > 0;
 
-  // What a publisher lists under "About this article".
+  // What a publisher lists under "About this article". Whatever has a
+  // place of its own elsewhere links to it: the licence to its deed, the
+  // publisher to its site, the paper's identifiers to its records in
+  // PubMed and PubMed Central.
   const about = [
     [
       'Received',
@@ -366,14 +374,9 @@ function PaperEntry({ section, open, lead, total }) {
       licence ? 'Licence' : 'Rights',
       licence ? (
         licence.url ? (
-          <a
-            href={licence.url}
-            target="_blank"
-            rel="noopener noreferrer license"
-            title={licence.name}
-          >
+          <Out href={licence.url} rel="license" title={licence.name}>
             {licence.code} 4.0
-          </a>
+          </Out>
         ) : (
           licence.code
         )
@@ -381,7 +384,30 @@ function PaperEntry({ section, open, lead, total }) {
         record.publisher && `© ${record.publisher}`
       ),
     ],
-    ['Publisher', record.publisher],
+    [
+      'Publisher',
+      record.publisher && (
+        <Out href={publisherUrl(record)} title={`${record.publisher}’s own site`}>
+          {record.publisher}
+        </Out>
+      ),
+    ],
+    [
+      'PubMed',
+      record.pmid && (
+        <Out href={pubmedUrl(record)} title="This paper’s record in PubMed">
+          {record.pmid}
+        </Out>
+      ),
+    ],
+    [
+      'PMC',
+      record.pmcid && (
+        <Out href={pmcUrl(record)} title="The full text, free, in PubMed Central">
+          {record.pmcid}
+        </Out>
+      ),
+    ],
   ].filter(([, value]) => value);
 
   return (
@@ -416,8 +442,10 @@ function PaperEntry({ section, open, lead, total }) {
           <span>{record.type}</span>
           {licence && (
             <span className="pi-art__open">
-              <LockOpen size={13} strokeWidth={2.4} aria-hidden="true" />
-              Open access
+              <Out href={licence.url} rel="license" title={licence.name}>
+                <LockOpen size={13} strokeWidth={2.4} aria-hidden="true" />
+                Open access
+              </Out>
             </span>
           )}
           {record.published && (
@@ -438,17 +466,35 @@ function PaperEntry({ section, open, lead, total }) {
         </h3>
 
         <p className="pi-art__authors">
-          {record.authors.map((name, i) => (
-            <React.Fragment key={name}>
-              {i > 0 && ', '}
-              {name === lead ? <strong>{name}</strong> : <span>{name}</span>}
-            </React.Fragment>
-          ))}
+          {record.authors.map((name, i) => {
+            // Each name goes to the author: their ORCID record where
+            // they have claimed this paper on it, otherwise PubMed's
+            // list of their papers.
+            const Name = name === lead ? 'strong' : 'span';
+            const link = authorLink(name, record);
+            return (
+              <React.Fragment key={name}>
+                {i > 0 && ', '}
+                <Name>
+                  <Out href={link?.href} title={link?.title}>
+                    {name}
+                  </Out>
+                </Name>
+              </React.Fragment>
+            );
+          })}
         </p>
 
         <p className="pi-art__cite">
           <span className="pi-art__ref">
-            <em>{record.journal}</em>
+            <em>
+              <Out
+                href={record.journalUrl}
+                title={`${record.journal}: the journal’s own site`}
+              >
+                {record.journal}
+              </Out>
+            </em>
             {record.volume && (
               <>
                 {' '}
@@ -492,7 +538,18 @@ function PaperEntry({ section, open, lead, total }) {
 
           {record.keywords?.length > 0 && (
             <p className="pi-art__keywords">
-              <strong>Keywords:</strong> {record.keywords.join('; ')}
+              <strong>Keywords:</strong>{' '}
+              {record.keywords.map((keyword, i) => (
+                <React.Fragment key={keyword}>
+                  {i > 0 && '; '}
+                  <Out
+                    href={keywordUrl(keyword)}
+                    title={`Papers on “${keyword}” in PubMed`}
+                  >
+                    {keyword}
+                  </Out>
+                </React.Fragment>
+              ))}
             </p>
           )}
         </div>
@@ -520,6 +577,24 @@ function PaperEntry({ section, open, lead, total }) {
         </dl>
       </aside>
     </article>
+  );
+}
+
+/**
+ * A fact that has a place of its own elsewhere, linked to it in a new
+ * tab; without an address it is the plain words.
+ */
+function Out({ href, rel, title, children }) {
+  if (!href) return children;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel={`noopener noreferrer${rel ? ` ${rel}` : ''}`}
+      title={title}
+    >
+      {children}
+    </a>
   );
 }
 

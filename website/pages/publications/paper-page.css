@@ -119,6 +119,14 @@
   letter-spacing: 0.06em;
 }
 
+/* linked to the licence's deed */
+a.paper-page__open {
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+a.paper-page__open:hover { background: rgba(98, 200, 201, 0.28); color: #c4f0f0; }
+a.paper-page__open:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
 .paper-page__count {
   margin-left: auto;
   color: rgba(255, 255, 255, 0.5);
@@ -148,16 +156,32 @@
   white-space: nowrap;
 }
 
+/* A name is a link to its author (ORCID, or their papers in PubMed);
+   the journal's name to the journal. A hairline at rest, so a byline
+   of twelve links still reads as a byline. */
+a.paper-page__author,
+.paper-page__source cite a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+a.paper-page__author:hover,
+.paper-page__source cite a:hover { color: #ffffff; text-decoration-color: currentColor; }
+a.paper-page__author:focus-visible,
+.paper-page__source cite a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .paper-page__orcid {
   display: inline-flex;
   margin-left: 4px;
   vertical-align: -2px;
   border-radius: 50%;
-}
-
-.paper-page__orcid:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
 }
 
 .paper-page__source {
@@ -332,7 +356,19 @@
   color: #2c3a4d;
   font-size: 13.5px;
   font-weight: 580;
+  transition: background-color 0.2s, color 0.2s;
 }
+/* each is a search for more papers under it; the whole pill is the link */
+.paper-page__keywords a {
+  display: block;
+  margin: -6px -12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+.paper-page__keywords li:has(a:hover) { background: #dde7f3; color: #16294b; }
+.paper-page__keywords a:focus-visible { outline: 2px solid var(--pp-link); outline-offset: 2px; }
 
 /* ── Rail ───────────────────────────────────────────────────────────── */
 

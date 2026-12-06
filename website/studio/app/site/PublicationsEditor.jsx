@@ -215,6 +215,7 @@ function CitationTab({ records, id, record }) {
       </Group>
       <Group title="Where it was published">
         <TextField file={records} path={p('journal')} label="Journal" />
+        <TextField file={records} path={p('journalUrl')} label="Journal’s web address" mono placeholder="https://www.frontiersin.org/journals/pediatrics" hint="The journal’s own front page. Its name on the site links here." {...nullable} />
         <div className="st-site-grid-3">
           <TextField file={records} path={p('journalAbbrev')} label="Abbreviation" placeholder="Front Pediatr" hint="As PubMed writes it" {...nullable} />
           <TextField file={records} path={p('publisher')} label="Publisher" {...nullable} />
@@ -235,6 +236,10 @@ function CitationTab({ records, id, record }) {
       </Group>
       <Group title="Finding it">
         <TextField file={records} path={p('doi')} label="DOI" mono hint="Just the identifier, e.g. 10.3389/fped.2022.931055 — the links are built from it." />
+        <div className="st-site-grid-3">
+          <TextField file={records} path={p('pmid')} label="PubMed ID" mono placeholder="35989985" hint="The number in the address of the paper’s page on PubMed. Authors’ names link to their papers through it." {...nullable} />
+          <TextField file={records} path={p('pmcid')} label="PubMed Central ID" mono placeholder="PMC9385994" hint="Only if the full text is in PubMed Central: “PMC” and a number." {...nullable} />
+        </div>
         <StringListField file={records} path={p('keywords')} label="Keywords" hint="As printed on the paper. Shown on its page and read by Google Scholar." addLabel="Add keyword" />
         <TextField
           file={records}

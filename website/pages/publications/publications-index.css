@@ -601,21 +601,52 @@ a.pi-entry__band:hover::after { opacity: 1; }
   line-height: 1.3;
   cursor: pointer;
 }
+/* Every fact with a place of its own elsewhere is a link to it, and
+   they all look alike: a hairline under the words, which firms up (and
+   the words turn navy) under the pointer. Identifiers — the DOI, the
+   licence, the PubMed numbers — are navy to begin with; names and
+   keywords keep the colour of the text they sit in, so a byline of
+   twelve links still reads as a byline. */
 .pi-art__citebtn span,
 .pi-art__doi a,
-.pi-about a {
+.pi-about a,
+.pi-art__kind a,
+.pi-art__authors a,
+.pi-art__ref a,
+.pi-art__keywords a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: rgba(28, 54, 100, 0.4);
-  transition: text-decoration-color 0.2s;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
+.pi-art__kind a,
+.pi-art__authors a,
+.pi-art__ref a,
+.pi-art__keywords a {
+  color: inherit;
+  text-decoration-color: rgba(28, 54, 100, 0.26);
+}
+.pi-art__kind a:hover,
+.pi-art__authors a:hover,
+.pi-art__ref a:hover,
+.pi-art__keywords a:hover { color: var(--pi-navy); }
 .pi-art__citebtn:hover span,
 .pi-art__doi a:hover,
-.pi-about a:hover { text-decoration-color: currentColor; }
+.pi-about a:hover,
+.pi-art__kind a:hover,
+.pi-art__authors a:hover,
+.pi-art__ref a:hover,
+.pi-art__keywords a:hover { text-decoration-color: currentColor; }
 .pi-art__citebtn:focus-visible,
 .pi-art__doi a:focus-visible,
-.pi-about a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; border-radius: 3px; }
+.pi-about a:focus-visible,
+.pi-art__kind a:focus-visible,
+.pi-art__authors a:focus-visible,
+.pi-art__ref a:focus-visible,
+.pi-art__keywords a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; border-radius: 3px; }
+/* the lock rides with its words */
+.pi-art__kind a { display: inline-flex; align-items: center; gap: 5px; }
 .pi-art__doi a { color: var(--pi-navy); overflow-wrap: break-word; }
 .pi-art__doi-end { white-space: nowrap; }
 .pi-art__doi svg { display: inline; margin-left: 3px; vertical-align: -1px; }

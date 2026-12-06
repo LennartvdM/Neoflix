@@ -15,6 +15,10 @@
  *   - title, byline, journal, volume, issue, pages, licence and ORCID iDs:
  *     the DOI's Crossref record (api.crossref.org/works/<doi>), which is
  *     what the publisher registered;
+ *   - pmid and pmcid: PubMed's record for the DOI (a search for
+ *     "<doi>[doi]") and PubMed Central's ID converter; pmcid is null
+ *     where the paper is not in PubMed Central;
+ *   - journalUrl: the journal's own front page;
  *   - article type, received/accepted dates and keywords: the first page
  *     of the PDF, as the journal printed them;
  *   - published: the first date the version of record was online (some
@@ -73,6 +77,7 @@ export const publicationRecords = {
     ],
     journal: 'Frontiers in Pediatrics',
     journalAbbrev: 'Front Pediatr',
+    journalUrl: 'https://www.frontiersin.org/journals/pediatrics',
     publisher: 'Frontiers Media',
     volume: '10',
     issue: null,
@@ -81,6 +86,8 @@ export const publicationRecords = {
     received: '2022-04-28',
     accepted: '2022-07-18',
     doi: '10.3389/fped.2022.931055',
+    pmid: '35989985',
+    pmcid: 'PMC9385994',
     licence: 'CC BY',
     keywords: [
       'video recording',
@@ -107,6 +114,7 @@ export const publicationRecords = {
     ],
     journal: 'Archives of Disease in Childhood — Fetal and Neonatal Edition',
     journalAbbrev: 'Arch Dis Child Fetal Neonatal Ed',
+    journalUrl: 'https://fn.bmj.com/',
     publisher: 'BMJ',
     volume: '109',
     issue: '5',
@@ -115,6 +123,8 @@ export const publicationRecords = {
     received: '2023-10-27',
     accepted: '2024-01-29',
     doi: '10.1136/archdischild-2023-326528',
+    pmid: '38326027',
+    pmcid: null,
     licence: null,
     keywords: [],
     pdf: '/papers/providers-perspective-adc-fetal-neonatal-2024.pdf',
@@ -133,6 +143,7 @@ export const publicationRecords = {
     ],
     journal: 'Pediatric Research',
     journalAbbrev: 'Pediatr Res',
+    journalUrl: 'https://www.nature.com/pr/',
     publisher: 'Springer Nature',
     volume: '96',
     issue: '2',
@@ -141,6 +152,8 @@ export const publicationRecords = {
     received: '2023-10-16',
     accepted: '2024-01-27',
     doi: '10.1038/s41390-024-03083-w',
+    pmid: '38356026',
+    pmcid: null,
     licence: null,
     keywords: [],
     pdf: '/papers/record-reflect-refine-pediatric-research-2024.pdf',
@@ -190,6 +203,7 @@ export const publicationRecords = {
     ],
     journal: 'BMJ Open Quality',
     journalAbbrev: 'BMJ Open Qual',
+    journalUrl: 'https://bmjopenquality.bmj.com/',
     publisher: 'BMJ',
     volume: '13',
     issue: '2',
@@ -198,6 +212,8 @@ export const publicationRecords = {
     received: '2023-09-06',
     accepted: '2024-04-24',
     doi: '10.1136/bmjoq-2023-002588',
+    pmid: '38749540',
+    pmcid: 'PMC11097868',
     licence: 'CC BY-NC',
     keywords: [],
     pdf: '/papers/practical-guidance-bmj-open-quality-2024.pdf',
@@ -243,6 +259,7 @@ export const publicationRecords = {
     ],
     journal: 'Resuscitation',
     journalAbbrev: 'Resuscitation',
+    journalUrl: 'https://www.sciencedirect.com/journal/resuscitation',
     publisher: 'Elsevier',
     volume: '194',
     issue: null,
@@ -251,6 +268,8 @@ export const publicationRecords = {
     received: '2023-10-11',
     accepted: '2023-11-12',
     doi: '10.1016/j.resuscitation.2023.110053',
+    pmid: '37979668',
+    pmcid: null,
     licence: 'CC BY',
     keywords: [
       'preterm infant',
@@ -304,6 +323,7 @@ export const publicationRecords = {
     ],
     journal: 'Children',
     journalAbbrev: 'Children (Basel)',
+    journalUrl: 'https://www.mdpi.com/journal/children',
     publisher: 'MDPI',
     volume: '13',
     issue: '6',
@@ -312,6 +332,8 @@ export const publicationRecords = {
     received: '2026-04-22',
     accepted: '2026-06-10',
     doi: '10.3390/children13060816',
+    pmid: '42353986',
+    pmcid: 'PMC13297573',
     licence: 'CC BY',
     keywords: [
       'video recording',
@@ -329,7 +351,10 @@ export const publicationRecords = {
  * ORCID iDs, one per person rather than per paper: the same people sign
  * several of these papers, sometimes spelled differently ("Ruben Witlox",
  * "Ruben S. G. M. Witlox"). Matched on first name and surname, ignoring
- * accents. Only iDs a publisher registered with Crossref are listed.
+ * accents. Listed are the iDs a publisher registered with Crossref, and
+ * those whose own ORCID record lists one of these papers by its DOI
+ * under the same name (pub.orcid.org, a search for doi-self:"<doi>") —
+ * never an iD found by searching for a name.
  */
 export const orcids = {
   'Veerle Heesters': '0000-0003-1972-3375',
@@ -337,6 +362,10 @@ export const orcids = {
   'Ruben Witlox': '0000-0002-5063-1316',
   'Angelika Berger': '0000-0001-8775-2405',
   'Michael Wagner': '0000-0003-0982-2310',
+  'Sophie J. Jansen': '0000-0002-2075-7487',
+  'Janneke Dekker': '0000-0002-6710-3587',
+  'Timothy J. R. Panneflek': '0000-0001-8987-3323',
+  'Stuart B. Hooper': '0000-0003-1676-4825',
 };
 
 /**
@@ -426,6 +455,52 @@ const ORCID_BY_PERSON = new Map(Object.entries(orcids).map(([name, id]) => [pers
 /** '0000-0003-1972-3375' for a byline name, or null. */
 export function orcidFor(name) {
   return ORCID_BY_PERSON.get(personKey(name)) || null;
+}
+
+/**
+ * Where a name leads — the best address there is for it:
+ *   their ORCID record, if the iD is known (see `orcids`);
+ *   otherwise PubMed's own list of that author's papers, which it
+ *   works out from this paper (the link PubMed itself puts on a name),
+ *   so a common surname does not bring up strangers.
+ * { href, kind: 'orcid' | 'pubmed', title } or null.
+ */
+export function authorLink(name, record) {
+  const orcid = orcidFor(name);
+  if (orcid) return { href: `https://orcid.org/${orcid}`, kind: 'orcid', title: `${name} on ORCID (${orcid})` };
+  if (!record?.pmid) return null;
+  const { family, initials } = splitName(name);
+  const term = encodeURIComponent(`${family} ${initials.replace(/-/g, '')}`).replace(/%20/g, '+');
+  return {
+    href: `https://pubmed.ncbi.nlm.nih.gov/?term=${term}&cauthor_id=${record.pmid}`,
+    kind: 'pubmed',
+    title: `Papers by ${name} on PubMed`,
+  };
+}
+
+/** The paper's record in PubMed, and its free full text in PubMed Central. */
+export function pubmedUrl(record) {
+  return record?.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${record.pmid}/` : null;
+}
+export function pmcUrl(record) {
+  return record?.pmcid ? `https://pmc.ncbi.nlm.nih.gov/articles/${record.pmcid}/` : null;
+}
+
+/** More papers under a keyword: a PubMed search for the phrase. */
+export function keywordUrl(keyword) {
+  return `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(`"${keyword}"`).replace(/%20/g, '+')}`;
+}
+
+/** The publishers' own sites, by the name the records give them. */
+const PUBLISHERS = {
+  'Frontiers Media': 'https://www.frontiersin.org/',
+  BMJ: 'https://journals.bmj.com/',
+  'Springer Nature': 'https://www.springernature.com/',
+  Elsevier: 'https://www.elsevier.com/',
+  MDPI: 'https://www.mdpi.com/',
+};
+export function publisherUrl(record) {
+  return PUBLISHERS[record?.publisher] || null;
 }
 
 /** The licences these journals use, with the deed a reader can check. */

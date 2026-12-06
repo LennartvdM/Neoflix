@@ -49,6 +49,9 @@ import {
   yearOf,
   orcidFor,
   licenceInfo,
+  pubmedUrl,
+  pmcUrl,
+  publisherUrl,
 } from '../pages/publications/records.js';
 import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
@@ -188,6 +191,7 @@ function paperJsonLd(id) {
     isBasedOn: canonicalUrl('/publications'),
     publisher: { '@type': 'Organization', name: record.publisher || record.journal },
   };
+  if (record.publisher && publisherUrl(record)) node.publisher.url = publisherUrl(record);
   if (record.pages) node.pagination = record.pages;
   if (record.abstract) node.abstract = record.abstract;
   if (record.keywords?.length) node.keywords = record.keywords.join(', ');
@@ -196,6 +200,10 @@ function paperJsonLd(id) {
     node.identifier = { '@type': 'PropertyValue', propertyID: 'DOI', value: record.doi };
     node.sameAs = doi;
   }
+  /* The same paper where the indexes keep it: its PubMed record and,
+     where the full text is deposited, PubMed Central. */
+  const same = [doi, pubmedUrl(record), pmcUrl(record)].filter(Boolean);
+  if (same.length > 1) node.sameAs = same;
   const licence = licenceInfo(record);
   if (licence) {
     node.license = licence.url || licence.code;
@@ -211,6 +219,7 @@ function paperJsonLd(id) {
    record knows. */
 function journalPart(record) {
   let part = { '@type': 'Periodical', name: record.journal };
+  if (record.journalUrl) part.url = record.journalUrl;
   if (record.volume) part = { '@type': 'PublicationVolume', volumeNumber: String(record.volume), isPartOf: part };
   if (record.issue) part = { '@type': 'PublicationIssue', issueNumber: String(record.issue), isPartOf: part };
   return part;

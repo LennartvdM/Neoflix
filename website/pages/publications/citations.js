@@ -161,6 +161,7 @@ export function scholarMeta(record, { pdfUrl = null, pageUrl = null } = {}) {
     first && ['citation_firstpage', first],
     last && ['citation_lastpage', last],
     record.doi && ['citation_doi', record.doi],
+    record.pmid && ['citation_pmid', String(record.pmid)],
     ...(record.keywords || []).map((k) => ['citation_keywords', k]),
     pageUrl && ['citation_abstract_html_url', pageUrl],
     pdfUrl && ['citation_pdf_url', pdfUrl],
