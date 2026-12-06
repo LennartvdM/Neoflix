@@ -6,20 +6,19 @@ import './publication-bundle.css';
 /**
  * PublicationBundle — take every paper at once.
  *
- * The per-section attachments answer "I want this one"; this answers "I
+ * Each paper's PDF button answers "I want this one"; this answers "I
  * want the set", which is the reason someone lands on a publications
  * page in the first place. It renders in two places, the same object in
  * two materials:
  *
- *   sidebar  a labelled row under the section index, in context
- *   mobile   a full-width card closing out the phone article stack
+ *   sidebar  a labelled row under the contents, on the glass
+ *   sheet    a card closing the page, on the paper
  *
- * The round button out in the gutter belongs to PublicationAttachment,
- * not here — it hands over the one paper it sits beside. Its arrow is a
- * single stroke where the glyph below is an arrow onto a stack, so the
- * two marks say "this paper" and "all of them".
+ * A paper's own download is a single arrow onto a tray; the glyph below
+ * is an arrow onto a stack, so the two marks say "this paper" and "all
+ * of them".
  *
- * Contents, count and size come from src/generated/publications-bundle.json,
+ * Contents, count and size come from generated/publications-bundle.json,
  * written by scripts/build-publications-zip.mjs from whatever PDFs are in
  * public/papers/ — so a seventh paper updates the label by itself.
  */

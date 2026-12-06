@@ -20,7 +20,8 @@ import {
   paperPath,
 } from './records';
 import { vancouver, apa, apaText, bibtex, ris, citeKey } from './citations';
-import { formatAttachmentMeta } from './PublicationAttachment';
+import { pdfMeta } from './pdfPages';
+import PaperCover from './PaperCover';
 import './paper-page.css';
 
 /**
@@ -95,6 +96,15 @@ export default function PaperPage() {
         </nav>
 
         <header className="paper-page__masthead">
+          {position >= 0 && (
+            <PaperCover
+              className="paper-page__cover"
+              number={position + 1}
+              total={order.length}
+              name={section?.title || record.type}
+              record={record}
+            />
+          )}
           <div className="paper-page__kicker">
             <span>{record.type || 'Article'}</span>
             {licence && (
@@ -197,7 +207,7 @@ export default function PaperPage() {
                   <span>
                     {guard.cooling ? `Ready again in ${guard.secondsLeft}s` : 'Download PDF'}
                     {!guard.cooling && (
-                      <small>{formatAttachmentMeta(pdf).replace('PDF · ', '')}</small>
+                      <small>{pdfMeta(pdf)}</small>
                     )}
                   </span>
                 </a>
@@ -415,7 +425,14 @@ function Series({ currentId, order, go }) {
                 aria-current={here ? 'page' : undefined}
                 onClick={(e) => (here ? e.preventDefault() : go(e, path))}
               >
-                <span className="paper-page__series-n">{i + 1}</span>
+                <PaperCover
+                  size="mini"
+                  className="paper-page__series-cover"
+                  number={i + 1}
+                  total={order.length}
+                  name={sections.find((x) => x.id === pid)?.title || r.type}
+                  record={r}
+                />
                 <span className="paper-page__series-text">
                   <span className="paper-page__series-meta">
                     {r.type} · {yearOf(r)}

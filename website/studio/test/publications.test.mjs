@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { countPdfPages, humanSize } from '../../pages/publications/pdfPages.js';
+import { countPdfPages, humanSize, pdfMeta } from '../../pages/publications/pdfPages.js';
 import {
   publicationRecords as R,
   publicationOrder,
@@ -20,6 +20,9 @@ import {
   formatDate,
   splitName,
   licenceInfo,
+  collectionFacts,
+  datePosition,
+  prefaceParts,
 } from '../../pages/publications/records.js';
 import { vancouver, apaText, bibtex, ris, scholarMeta, shortCitation } from '../../pages/publications/citations.js';
 import { suggestions } from '../app/site/crossref.js';
@@ -104,4 +107,48 @@ test('Crossref suggestions: facts that differ, names only when missing', () => {
   assert.deepEqual(offers.map((o) => o.key), ['volume', 'licence']);
   assert.deepEqual(suggestions({ ...R.providers, authors: [] }, found).map((o) => o.key), ['authors', 'volume', 'licence']);
   assert.deepEqual(suggestions(R.providers, { ...found, volume: '109', licence: undefined }).map((o) => o.key), []);
+});
+
+test('the collection, counted: people once however they are spelled', () => {
+  const f = collectionFacts();
+  assert.equal(f.papers, publicationOrder.length);
+  assert.equal(f.lead, 'Veerle Heesters');
+  assert.equal(f.journals, 6);
+  assert.equal(f.from, 2022);
+  assert.equal(f.to, 2026);
+  // "Ruben Witlox" and "Ruben S. G. M. Witlox", "Henriette" and "Henriëtte"
+  // are one person each; Veerle herself is not her own co-author.
+  assert.equal(f.coauthors, 18);
+  assert.equal(f.openAccess, publicationOrder.filter((id) => licenceInfo(R[id])).length);
+  assert.equal(collectionFacts(['providers']).coauthors, R.providers.authors.length - 1);
+});
+
+test('timeline positions: a date between two years, as a fraction', () => {
+  assert.equal(datePosition('2022-01-01', 2022, 2026), 0);
+  assert.ok(Math.abs(datePosition('2024', 2022, 2026) - 0.5) < 0.001, 'a year alone sits mid-year');
+  assert.ok(datePosition('2024-01', 2022, 2026) < datePosition('2024-02-07', 2022, 2026));
+  for (const id of publicationOrder) {
+    const x = datePosition(R[id].published, 2022, 2026);
+    assert.ok(x > 0 && x < 1, `${id}: ${x}`);
+  }
+});
+
+test('the preface as a foreword: opening, rest, pull quote, signature', () => {
+  const md = 'One.\n\nTwo **strong**.\n\nThree.\n\nLet us go on, one step at a time.\n\n<span>- Veerle</span>';
+  const p = prefaceParts(md);
+  assert.equal(p.opening, 'One.\n\nTwo **strong**.');
+  assert.equal(p.rest, 'Three.\n\nLet us go on, one step at a time.');
+  assert.equal(p.quote, 'Let us go on, one step at a time.');
+  assert.equal(p.signature, 'Veerle');
+  assert.equal(p.minutes, 1);
+  assert.equal(prefaceParts('Only.\n\n— V. Heesters').signature, 'V. Heesters');
+  assert.equal(prefaceParts('A line - with a dash.').signature, '', 'a dash in prose is not a signature');
+  assert.equal(prefaceParts('').quote, '');
+});
+
+test('PDF meta: pages and size, singular when it is one page', () => {
+  assert.equal(pdfMeta({ pages: 9, size: '1.8 MB' }), '9 pages · 1.8 MB');
+  assert.equal(pdfMeta({ pages: 1, size: '80 KB' }), '1 page · 80 KB');
+  assert.equal(pdfMeta({ size: '2 MB' }), '2 MB');
+  assert.equal(pdfMeta(null), '');
 });

@@ -154,8 +154,10 @@ below it):
   once and fill in both.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
-- **Publications** — each paper has its own page on the site, and three
-  tabs here. *Summary*: its short name and the summary in plain words.
+- **Publications** — the page's heading and the sentence under it (the
+  numbers beneath them — papers, years, journals, co-authors — are
+  counted, not typed). Then each paper, which has its own page on the
+  site, in three tabs. *Summary*: its short name and the summary in plain words.
   *Citation*: every fact a citation is made of (type, title, authors,
   journal, volume, issue, pages, dates, DOI, licence, keywords,
   abstract), with **Check against Crossref**, which compares them with
@@ -178,8 +180,7 @@ below it):
 
 ### Still done by a developer (or by asking the AI assistant)
 
-The footer and navigation, the phone-only introductions on the Neoflix and
-Publications pages, the 404 page, the showcase video, replacing videos
+The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos
 (see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
 adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives.
 

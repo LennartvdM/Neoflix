@@ -65,6 +65,7 @@
 /* ── Masthead ───────────────────────────────────────────────────────── */
 
 .paper-page__masthead {
+  display: flow-root;
   padding: 40px 48px 36px;
   border-radius: var(--pp-radius);
   background:
@@ -72,6 +73,19 @@
     var(--pp-navy);
   color: #ffffff;
   box-shadow: 0 24px 60px rgba(8, 17, 24, 0.2);
+}
+
+/* The paper's cover, as on /publications: it sits to the right of the
+   masthead's text, which wraps around it. */
+.paper-page__cover {
+  float: right;
+  width: 120px;
+  margin: 0 0 12px 40px;
+  /* the navy cover on the navy masthead: a hairline of light to stand on */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 3px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 30px -10px rgba(0, 0, 0, 0.55);
 }
 
 .paper-page__kicker {
@@ -568,23 +582,10 @@
   cursor: default;
 }
 
-.paper-page__series-n {
+.paper-page__series-cover {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #edf2f8;
-  color: var(--pp-navy);
-  font-size: 13px;
-  font-weight: 760;
-  font-variant-numeric: tabular-nums;
-}
-
-[aria-current='page'] > .paper-page__series-n {
-  background: var(--pp-navy);
-  color: #ffffff;
+  width: 30px;
+  align-self: flex-start;
 }
 
 .paper-page__series-text {
@@ -656,6 +657,15 @@
   .paper-page__masthead {
     padding: 28px 22px 24px;
   }
+
+  .paper-page__cover {
+    width: 64px;
+    margin: 0 0 8px 16px;
+  }
+
+  /* one fact a line: a wrapped line must not open with a dot */
+  .paper-page__source { flex-direction: column; gap: 2px; }
+  .paper-page__source > * + *::before { content: none; }
 
   .paper-page__masthead h1 {
     font-size: 25px;

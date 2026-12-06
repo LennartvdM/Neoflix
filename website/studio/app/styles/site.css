@@ -231,3 +231,6 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 @media (max-width: 860px) {
   .st-laptop-list p { font-size: 6px; padding: 1px 0; }
 }
+
+.st-pub-counted { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-pub-counted span { padding: 3px 10px; border-radius: 999px; background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text-2); font-size: 13px; font-variant-numeric: tabular-nums; }

@@ -34,6 +34,13 @@ export const publicationPdfs = Object.fromEntries(
   publicationOrder.map((id) => [id, pdfFor(id)]).filter(([, pdf]) => pdf)
 );
 
+// The head of /publications. The facts beneath it — how many papers,
+// the years, the journals, the co-authors — are counted from records.js.
+export const PUBLICATIONS_INTRO = {
+  heading: 'The research behind Neoflix',
+  lede: 'Peer-reviewed research on recording neonatal care on video and reflecting on it together: what video shows, how teams experience it, and how to make it part of everyday practice.',
+};
+
 // The preface, then one summary per paper (keyed by the paper's id in
 // records.js). The heading is the paper's short name on this site.
 const baseSections = [

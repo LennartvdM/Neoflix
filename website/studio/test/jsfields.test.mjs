@@ -285,6 +285,12 @@ test('publications/content.js: baseSections (not exported)', () => {
   assert.match(h.added[0], /"\w+" \\\\ \\`/, 'backslash and backtick escaped, double quotes literal');
 });
 
+test('publications/content.js: the page heading', () => {
+  assert.equal(typeof getField(PUBS, 'PUBLICATIONS_INTRO.heading'), 'string');
+  const out = checkEdit(PUBS, 'PUBLICATIONS_INTRO.lede', 'Six papers, one question: what can a team learn from watching itself work?');
+  assert.equal(hunk(PUBS, out).removed.length, 1);
+});
+
 test('records.js: the facts the citation tab edits', () => {
   checkEdit(RECORDS, 'publicationRecords.providers.issue', '6');
   const out = checkEdit(RECORDS, 'publicationRecords.narrative.issue', '3');

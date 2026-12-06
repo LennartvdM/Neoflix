@@ -42,13 +42,15 @@ the phone version, that page's words and that page's styles, side by side.
 
 | What you see | Where it lives |
 |---|---|
-| Preface, and each paper's plain-words summary (index shows its first paragraph, the paper's page all of it) | `pages/publications/content.js` |
+| The heading and the sentence under it (`PUBLICATIONS_INTRO`); the preface; each paper's plain-words summary (the index shows its first paragraph, the paper's page all of it) | `pages/publications/content.js` |
+| The numbers under the heading (papers, years, journals, co-authors, open access) | counted from `records.js` — `collectionFacts()`; never typed |
+| The layout of `/publications`: contents, masthead and timeline, the preface as a foreword, the list of papers | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
+| A paper's cover (on the index, its own page and the timeline) | `pages/publications/PaperCover.jsx` — drawn from the record: number, year, short name, journal |
 | Every fact about a paper: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract (feeds the index, the paper pages, citations and search-engine data) | `pages/publications/records.js` |
 | Citation formats, Google Scholar tags (generated — don't type citations) | `pages/publications/citations.js` |
 | A paper's own page (`/publications/<paper>`) | `pages/publications/PaperPage.jsx`, `paper-page.css` |
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
 | Preview thumbnails on article cards | `public/previews/` |
-| Phone-only hero ("Articles" + subtitle) | `pages/publications/PublicationsPhone.jsx` — search for `<h1>Articles</h1>` |
 
 ## /toolbox (the guide) — `pages/toolbox/`
 

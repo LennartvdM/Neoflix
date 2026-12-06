@@ -14,14 +14,14 @@
  * from the file, by the site's build as well as here.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle } from 'lucide-react';
+import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, StringListField } from './fields.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, Segmented } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { useWs, getBackend, writeBinary, discard } from '../state/workspace.js';
-import { paperPath, shortAuthors, doiUrl, formatDate, yearOf, publicationOrder } from '../../../pages/publications/records.js';
+import { paperPath, shortAuthors, doiUrl, formatDate, yearOf, publicationOrder, collectionFacts } from '../../../pages/publications/records.js';
 import { formatBytes } from '../lib/assets.js';
 import { lookupDoi, suggestions } from './crossref.js';
 import { committedFacts, factsFromBase64, fileToBase64, pdfFacts, PDF_MAX_BYTES } from './paperPdf.js';
@@ -36,13 +36,14 @@ const nullable = { display: (v) => v ?? '', store: (v) => (v.trim() ? v : null) 
 export default function PublicationsEditor() {
   const pubs = useJsFile(PUBS_FILE);
   const records = useJsFile(RECORDS_FILE);
-  const [sel, setSel] = useState('preface');
+  const [sel, setSel] = useState('intro');
   const [tab, setTab] = useState('text');
   const bad = [pubs, records].find((f) => f.status === 'error' || f.status === 'missing');
   if (bad) return <FileProblem file={bad} />;
   if (pubs.status !== 'ready' || records.status !== 'ready') return <SiteLoading />;
 
   const sections = pubs.items('baseSections');
+  if (sel === 'intro') return <Shell sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
   const current = sections.find((s) => s?.id === sel) || sections[0];
   const id = current?.id;
   const record = id ? records.get(`publicationRecords.${id}`) : null;
@@ -52,20 +53,7 @@ export default function PublicationsEditor() {
   const ownPage = id && record && paperPath(id);
 
   return (
-    <div className="st-site-split">
-      <nav className="st-site-toc" aria-label="Papers">
-        <div className="st-rail-title">Sections</div>
-        {sections.map((s, i) => {
-          const n = publicationOrder.indexOf(s?.id) + 1;
-          return (
-            <button key={s?.id || i} type="button" aria-current={s?.id === id || undefined} onClick={() => setSel(s.id)}>
-              <span className="st-pair-n">{n > 0 ? n : '✦'}</span>
-              <span className="st-truncate">{String(s?.title || '')}</span>
-            </button>
-          );
-        })}
-      </nav>
-      <div className="st-site-main">
+    <Shell sections={sections} sel={id} setSel={setSel}>
         <article className="st-pair st-site-article">
           <header className="st-pair-head">
             <h3>{current?.title}</h3>
@@ -103,12 +91,12 @@ export default function PublicationsEditor() {
                   file={pubs}
                   path={`baseSections[id=${id}].title`}
                   label={record ? 'Short name' : 'Heading on the page'}
-                  hint={record ? 'What this site calls the paper: the heading on /publications and in its menu. The number in front comes from the order.' : undefined}
+                  hint={record ? 'What this site calls the paper: on its cover, in the contents of /publications and on its own page. The number comes from the order.' : undefined}
                 />
                 <MarkdownField key={id} file={pubs} path={`baseSections[id=${id}].content`} label={record ? 'Summary in plain words' : 'Text'} minRows={14} />
                 {record && (
                   <div className="st-hint-text" style={{ marginTop: -6 }}>
-                    The paper’s own page shows all of it. /publications shows the first paragraph, with the way into the page.
+                    The paper’s own page shows all of it. /publications shows the first paragraph beside the paper’s cover.
                   </div>
                 )}
               </>
@@ -117,8 +105,76 @@ export default function PublicationsEditor() {
             {activeTab === 'pdf' && record && <PdfTab key={id} records={records} id={id} record={record} />}
           </div>
         </article>
-      </div>
+    </Shell>
+  );
+}
+
+/** The list of what can be edited here, beside the editor. */
+function Shell({ sections, sel, setSel, children }) {
+  return (
+    <div className="st-site-split">
+      <nav className="st-site-toc" aria-label="Papers">
+        <div className="st-rail-title">Sections</div>
+        <button type="button" aria-current={sel === 'intro' || undefined} onClick={() => setSel('intro')}>
+          <span className="st-pair-n">
+            <Heading size={12} />
+          </span>
+          <span className="st-truncate">Page heading</span>
+        </button>
+        {sections.map((s, i) => {
+          const n = publicationOrder.indexOf(s?.id) + 1;
+          return (
+            <button key={s?.id || i} type="button" aria-current={s?.id === sel || undefined} onClick={() => setSel(s.id)}>
+              <span className="st-pair-n">{n > 0 ? n : '✦'}</span>
+              <span className="st-truncate">{String(s?.title || '')}</span>
+            </button>
+          );
+        })}
+      </nav>
+      <div className="st-site-main">{children}</div>
     </div>
+  );
+}
+
+/**
+ * The head of /publications: a heading and a sentence or two under it.
+ * The numbers beneath them (papers, years, journals, co-authors, open
+ * access) are counted from the papers' details, so they are shown here
+ * but not typed.
+ */
+function IntroEditor({ pubs }) {
+  const facts = collectionFacts();
+  const counted = [
+    `${facts.papers} papers`,
+    facts.from && (facts.from === facts.to ? `${facts.from}` : `${facts.from}–${facts.to}`),
+    `${facts.journals} journals`,
+    facts.lead && `${facts.coauthors} co-authors`,
+    `${facts.openAccess} of ${facts.papers} open access`,
+  ].filter(Boolean);
+  return (
+    <article className="st-pair st-site-article">
+      <header className="st-pair-head">
+        <h3>Page heading</h3>
+        <a href={`${STUDIO.siteUrl}/publications`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+          <Badge tone="success">
+            <Globe size={11} /> /publications <ExternalLink size={10} />
+          </Badge>
+        </a>
+      </header>
+      <div className="st-site-article-body">
+        <TextField file={pubs} path="PUBLICATIONS_INTRO.heading" label="Heading" max={60} hint="The large line at the top of /publications." />
+        <TextField file={pubs} path="PUBLICATIONS_INTRO.lede" label="Under the heading" multiline max={240} hint="A sentence or two on what the research is about." />
+        <div className="st-field st-site-field">
+          <label>Counted for you</label>
+          <div className="st-pub-counted">
+            {counted.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+          <div className="st-hint-text">From the papers’ details: add a paper or correct a byline and these follow.</div>
+        </div>
+      </div>
+    </article>
   );
 }
 

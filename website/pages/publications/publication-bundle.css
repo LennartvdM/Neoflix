@@ -1,6 +1,6 @@
-/* PublicationBundle — "take all the papers" in three materials.
-     --sidebar   a row under the section index, inside the navy card
-     --mobile    a full-width card closing the phone article stack */
+/* PublicationBundle — "take all the papers" in two materials.
+     --sidebar   a row under the contents, on the dark glass
+     --sheet     a card closing the page, on the paper */
 
 .publication-bundle {
   font-family: Inter, sans-serif;
@@ -73,50 +73,62 @@
   opacity: 0.76;
 }
 
-/* ── Mobile card ─────────────────────────────────────────────────────
-   Closes the phone article stack: you've read to the end, here is all
-   of it. Neutral teal rather than a section accent, since it belongs to
-   the page and not to any one paper. */
-.publication-bundle--mobile {
-  display: flex;
+/* ── On the sheet ─────────────────────────────────────────────────────
+   Closes /publications: you have seen the list, here is all of it. A
+   card of the page's own white, the arrow in the navy disc the paper
+   pages use for their primary action. */
+.publication-bundle--sheet {
+  display: inline-flex;
   align-items: center;
   gap: 14px;
-  margin: 0;
-  padding: 20px 22px calc(20px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  background:
-    linear-gradient(135deg, rgba(98, 200, 201, 0.16), transparent 46%),
-    #07110f;
-  color: #ffffff;
+  padding: 12px 20px 12px 12px;
+  border: 1px solid var(--edge-1);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1d1d30;
   text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
-.publication-bundle--mobile .publication-bundle__glyph {
-  color: #62c8c9;
+.publication-bundle--sheet .publication-bundle__glyph {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #0e1c31;
+  color: #ffffff;
 }
 
-.publication-bundle--mobile .publication-bundle__glyph svg {
-  width: 26px;
-  height: 26px;
+.publication-bundle--sheet .publication-bundle__glyph svg {
+  width: 20px;
+  height: 20px;
 }
 
-.publication-bundle--mobile .publication-bundle__title {
-  font-size: 16px;
-  font-weight: 760;
+.publication-bundle--sheet .publication-bundle__title {
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.publication-bundle--mobile .publication-bundle__meta {
-  color: rgba(247, 250, 248, 0.62);
-  font-size: 12px;
+.publication-bundle--sheet .publication-bundle__meta {
+  color: #62627c;
 }
 
-.publication-bundle--mobile:focus-visible {
-  outline: 2px solid #62c8c9;
-  outline-offset: -3px;
+.publication-bundle--sheet:hover {
+  border-color: #1c3664;
+  box-shadow: 0 8px 20px -10px rgba(14, 28, 49, 0.4);
+}
+
+.publication-bundle--sheet:active {
+  transform: translateY(1px);
+}
+
+.publication-bundle--sheet:focus-visible {
+  outline: 2px solid #529c9c;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .publication-bundle--sidebar {
+  .publication-bundle--sidebar,
+  .publication-bundle--sheet {
     transition: none;
   }
 }

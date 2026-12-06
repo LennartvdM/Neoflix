@@ -24,12 +24,15 @@ phone version, its words and its styles, side by side.
 Every page folder follows the same shape:
 
 ```
-pages/publications/
-  PublicationsPage.jsx     picks the surface, laptop or phone
-  PublicationsPhone.jsx    the phone version
+pages/neoflix/
+  NeoflixPage.jsx          picks the surface, laptop or phone
+  NeoflixPhone.jsx         the phone version
   content.js               the words on the page
   *.css                    styles used only by this page
 ```
+
+(`/publications` is the exception: one tree for every width — see its
+README.)
 
 ```bash
 npm ci        # install (needs Node 22)

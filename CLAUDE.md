@@ -31,8 +31,10 @@ working in; they're short, and GitHub renders them when browsing too.
   `shared/` holds what every page shares (navbar, footer, the backdrop,
   the motion system); `lib/` holds hooks and helpers. See `CONTENT.md`
   for the per-page table. Toolbox content → `docs-content/` markdown (rule 1).
-- **Two surfaces** → each of Home/Neoflix/Publications renders a
-  desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
+- **Two surfaces** → Home and Neoflix each render a desktop tree or a
+  mobile tree (`< 600px`) — separate lazy chunks. `/publications` is one
+  responsive tree (`PublicationsIndex.jsx`): a document, not a
+  choreographed scroll, so it narrows instead of forking.
 - **Motion system** → `RouteSlider` (page slide), `BackdropProvider`
   (persistent video backdrop), `ScrollSnap` + `SectionManager` +
   `ScrollSection` (desktop home), `TransitionContext` (shared direction
@@ -76,9 +78,9 @@ working in; they're short, and GitHub renders them when browsing too.
    headlines: `pages/home/story/story.data.js`.
    Phone panels (same sentences, different shape):
    `pages/home/HomePhone.jsx` (`MOBILE_PANELS`). The files
-   carry warning comments. `/neoflix` and `/publications` share section
-   data between surfaces, but their phone files have their own hero
-   strings near the top.
+   carry warning comments. `/neoflix` shares section data between
+   surfaces, but its phone file has its own hero strings near the top.
+   `/publications` has one tree, so its words exist once.
 4. **The tagline has one home**: `TAGLINE` in `pages/home/content.js`.
    Never retype the sentence elsewhere.
 5. **Naming history trap**: the `/neoflix` page's prose (now
@@ -215,7 +217,8 @@ working in; they're short, and GitHub renders them when browsing too.
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
     (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
     `MOBILE_PANELS[id=…|target=…]`, neoflix `sections[id=…]`, publications
-    `baseSections[id=…]` / `publicationRecords.<id>.<field>`,
+    `PUBLICATIONS_INTRO.{heading,lede}` / `baseSections[id=…]` /
+    `publicationRecords.<id>.<field>`,
     `ROUTE_META`, `OG_IMAGE_ALT`. Homepage pairs are matched by identity:
     a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
     story's header ⟷ panel `moment`/`next`. Renaming or restructuring any

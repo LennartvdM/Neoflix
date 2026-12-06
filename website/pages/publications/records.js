@@ -454,6 +454,34 @@ export function shortAuthors(record, max = 3) {
 }
 
 /**
+ * The preface as /publications lays it out: its opening (two
+ * paragraphs), the rest, its closing line (the pull quote), the name it
+ * is signed with ("<span>- Veerle</span>" → "Veerle") and how long it
+ * takes to read.
+ */
+export function prefaceParts(markdown) {
+  const blocks = String(markdown || '')
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  let signature = '';
+  const last = blocks.at(-1) || '';
+  if (/^(<span>\s*)?[-–—]\s*\S/.test(last) && last.replace(/<[^>]+>/g, '').length < 40) {
+    signature = last.replace(/<[^>]+>/g, '').replace(/^[\s\-–—]+/, '').trim();
+    blocks.pop();
+  }
+  const quote = (blocks.at(-1) || '').replace(/[*_`#>]/g, '').trim();
+  const words = blocks.join(' ').split(/\s+/).length;
+  return {
+    opening: blocks.slice(0, 2).join('\n\n'),
+    rest: blocks.slice(2).join('\n\n'),
+    quote,
+    signature,
+    minutes: Math.max(1, Math.round(words / 220)),
+  };
+}
+
+/**
  * The abstract in its parts, where the journal labelled them
  * ("Aim: … Methods: … Results: …"); one unlabelled part otherwise.
  * Only labels at the start of a sentence count, so a colon in the prose
@@ -469,4 +497,41 @@ export function abstractParts(text) {
     label: m[1].replace(/\s?\/\s?/g, ' / '),
     text: src.slice(m.index + m[0].length, i + 1 < hits.length ? hits[i + 1].index : src.length).trim(),
   }));
+}
+
+/**
+ * The collection as a whole, for the head of /publications: how many
+ * papers, the years they span, the journals, the people, how many are
+ * open access. Counted from the records every time, so a seventh paper
+ * (or a corrected byline) changes the numbers by itself.
+ */
+export function collectionFacts(ids = publicationOrder) {
+  const records = ids.map((id) => publicationRecords[id]).filter(Boolean);
+  const years = records.map(yearOf).filter(Boolean).sort();
+  const firsts = new Set(records.map((r) => personKey(r.authors[0] || '')));
+  const lead = firsts.size === 1 ? records[0]?.authors[0] || null : null;
+  const people = new Set();
+  for (const r of records) for (const name of r.authors) people.add(personKey(name));
+  return {
+    papers: records.length,
+    from: years[0] || null,
+    to: years.at(-1) || null,
+    journals: new Set(records.map((r) => r.journal)).size,
+    lead,
+    coauthors: lead ? people.size - 1 : people.size,
+    openAccess: records.filter((r) => licenceInfo(r)).length,
+  };
+}
+
+/**
+ * Where a date falls between two years, 0 at the start of `from` and 1
+ * at the end of `to`. A month-only date sits mid-month.
+ */
+export function datePosition(value, from, to) {
+  const [y, m, d] = String(value || '').split('-').map(Number);
+  const start = Date.UTC(Number(from), 0, 1);
+  const end = Date.UTC(Number(to) + 1, 0, 1);
+  // a year alone sits mid-year, a month alone mid-month
+  const at = Date.UTC(y, m ? m - 1 : 6, d || (m ? 15 : 1));
+  return (at - start) / (end - start);
 }

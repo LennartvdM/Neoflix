@@ -111,3 +111,11 @@ export function humanSize(bytes) {
   if (mb >= 1) return `${mb.toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
+
+/** "9 pages · 1.8 MB" — what the site prints beside a PDF's download. */
+export function pdfMeta(pdf = {}) {
+  const parts = [];
+  if (Number.isFinite(pdf?.pages) && pdf.pages > 0) parts.push(`${pdf.pages} page${pdf.pages === 1 ? '' : 's'}`);
+  if (pdf?.size) parts.push(pdf.size);
+  return parts.join(' · ');
+}
