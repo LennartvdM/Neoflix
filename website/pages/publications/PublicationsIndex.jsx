@@ -22,7 +22,6 @@ import { BLOG_DECK, blogIdxForSection } from '../../shared/backdrop/decks';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
-import PaperCover from './PaperCover';
 import { PUBLICATIONS_INTRO } from './content';
 import {
   collectionFacts,
@@ -41,7 +40,7 @@ import './publications-index.css';
  *
  * The page is the toolbox's materials put to a publisher's use, laid
  * on the site's video backdrop: a pane of dark glass holding the
- * contents, a masthead that is a window onto the video, then cards of
+ * contents (a plain numbered list), a masthead that is a window onto the video, then cards of
  * the site's paper — the preface (its opening, folding out into the
  * whole) and one per paper — with the video showing between them. The backdrop follows
  * the card being read (sectionToVideo in content.js).
@@ -54,7 +53,7 @@ import './publications-index.css';
  * the top of the publisher's page (printed in navy, a background);
  * read it / download the PDF; the article's header — type | open
  * access | published, the title, the authors, the citation line and
- * the DOI; the summary and keywords; and what is known about the
+ * the DOI; the summary's opening and the keywords; and what is known about the
  * article — its history, licence and publisher.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
@@ -137,13 +136,8 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                     aria-current={active === 'preface' ? 'location' : undefined}
                     onClick={jump(go, 'preface')}
                   >
-                    <span className="pi-rail__tile">
-                      <PenLine size={14} strokeWidth={2.2} aria-hidden="true" />
-                    </span>
-                    <span className="pi-rail__text">
-                      <span className="pi-rail__name">{preface.title}</span>
-                      {facts.lead && <span className="pi-rail__meta">{facts.lead}</span>}
-                    </span>
+                    <span className="pi-rail__n" aria-hidden="true" />
+                    <span className="pi-rail__name">{preface.title}</span>
                   </a>
                 </li>
               )}
@@ -155,20 +149,8 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                     aria-current={active === p.id ? 'location' : undefined}
                     onClick={jump(go, p.id)}
                   >
-                    <PaperCover
-                      size="mini"
-                      number={p.number}
-                      total={total}
-                      name={p.title}
-                      record={p.paper}
-                      className="pi-rail__cover"
-                    />
-                    <span className="pi-rail__text">
-                      <span className="pi-rail__name">{p.title}</span>
-                      <span className="pi-rail__meta">
-                        {yearOf(p.paper)} · {p.paper.journalAbbrev || p.paper.journal}
-                      </span>
-                    </span>
+                    <span className="pi-rail__n">{p.number}</span>
+                    <span className="pi-rail__name">{p.title}</span>
                   </a>
                 </li>
               ))}
@@ -498,13 +480,10 @@ function PaperEntry({ section, open, lead, total }) {
       {summary && (
         <div className="pi-piece pi-entry__body">
           {teaser && (
-            <>
-              <h4 className="pi-art__h">In plain words</h4>
-              <div
-                className="pi-art__summary"
-                dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }}
-              />
-            </>
+            <div
+              className="pi-art__summary"
+              dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }}
+            />
           )}
 
           {record.keywords?.length > 0 && (

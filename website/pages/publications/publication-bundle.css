@@ -41,36 +41,45 @@
 }
 
 /* ── Sidebar row ─────────────────────────────────────────────────────
-   Lives inside the navy index card, below its divider. Muted like an
-   inactive section link until hovered, so it reads as an offer rather
-   than a demand. */
+   Under the contents on the glass, set like one of its rows: no box of
+   its own. Quiet until hovered, so it reads as an offer rather than a
+   demand. */
 .publication-bundle--sidebar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 18px 0 0;
-  padding: 12px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #8d97a4;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
-  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .publication-bundle--sidebar:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
 }
 
 .publication-bundle--sidebar:focus-visible {
   outline: 2px solid #ffffff;
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+.publication-bundle--sidebar .publication-bundle__glyph svg {
+  width: 18px;
+  height: 18px;
+}
+
+.publication-bundle--sidebar .publication-bundle__title {
+  font-weight: 600;
 }
 
 .publication-bundle--sidebar .publication-bundle__meta {
-  opacity: 0.76;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.8;
 }
 
 /* ── On the sheet ─────────────────────────────────────────────────────

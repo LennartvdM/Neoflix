@@ -12,7 +12,7 @@ import './paper-cover.css';
  * arcs turn a step further on each volume, so six covers side by side
  * read as one set.
  *
- *   size="full"  the cover on /publications and a paper's own page
+ *   size="full"  the cover on a paper's own page
  *   size="mini"  a spine-sized swatch: colour, arcs and number only
  */
 const NAVY = [214, 56, 17]; // hsl of the first volume
