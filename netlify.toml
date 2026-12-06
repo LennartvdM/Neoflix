@@ -67,7 +67,9 @@
   force = true
 
 # Security headers. The CSP is strict because the app is self-contained:
-# fonts are self-hosted and the only iframe is the Vimeo player. (img-src
+# fonts are self-hosted and the only iframes are the Vimeo player and,
+# in the Studio, the site's own pages shown small when the mouse rests on
+# them in its sidebar ('self'; studio/app/components/SitePeek.jsx). (img-src
 # used to allow two hosts for screenshot/favicon fallbacks on the
 # publication cards; those cards now show only the site's own previews.)
 [[headers]]
@@ -78,7 +80,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src 'self' https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
 # The Studio is a tool, not content: never index it, never cache its
 # page (a stale copy would load chunks a newer deploy has removed), never

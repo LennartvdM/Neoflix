@@ -1,6 +1,8 @@
 /**
  * TreePeek.jsx — rest the mouse on a page in the tree and see it, small,
  * the way the toolbox draws it. Click the small one and the page opens.
+ * The site's own pages above the tree get one too: the page as it is live
+ * (SitePeek.jsx).
  *
  * The same thing the toolbox's own navigation does for a reader
  * (pages/toolbox/PagePeek.jsx — the hovering, the following, the growing
@@ -29,6 +31,10 @@ import { useCompileCtx } from '../lib/compileCtx.js';
 import { docAbs } from '../config.js';
 import { go } from '../lib/router.js';
 import { releaseTip } from './overlay.jsx';
+import { SiteSheet, SiteFoot, SITE_PEEKS } from './SitePeek.jsx';
+
+// Rows of the site's own pages carry `site:<which>`; the toolbox's carry their file.
+const siteOf = (key) => (typeof key === 'string' && key.startsWith('site:') ? key.slice(5) : null);
 
 // The editor's column has 48px of margin either side; the toolbox's paper
 // has a little more on the left. Drawn with the editor's, a clicked peek
@@ -60,8 +66,14 @@ export default function TreePeek({ zone, course }) {
   const asked = useRef(new Set()); // texts already sent for
   const [, redraw] = useReducer((n) => n + 1, 0);
 
+  // Which page is showing: a site page doesn't grow into its view when
+  // clicked (its view is an editor, not the page), it just opens.
+  const showing = useRef(null);
+
   const resolve = useCallback(
     (rel) => {
+      const which = siteOf(rel);
+      if (which) return SITE_PEEKS[which] ? { site: which, title: SITE_PEEKS[which].title } : null;
       const path = docAbs(rel);
       const text = peekText(path);
       if (text === undefined && !asked.current.has(path)) {
@@ -92,16 +104,27 @@ export default function TreePeek({ zone, course }) {
     [ctx, pages, course],
   );
 
-  const render = useCallback((page, paper) => <PeekSheet {...page} width={paper.article} />, []);
+  const render = useCallback((page, paper) => (page.site ? <SiteSheet which={page.site} paper={paper} /> : <PeekSheet {...page} width={paper.article} />), []);
   // Under the picture: its sections and length — and whether it holds changes she hasn't saved.
-  const foot = useCallback((page, rel) => (page.ast ? <PeekFoot ast={page.ast} note={drafts[docAbs(rel)] ? 'Unsaved changes' : null} /> : null), [drafts]);
-  const open = useCallback((rel) => go('docs', rel), []);
+  const foot = useCallback(
+    (page, rel) => {
+      if (page.site) return <SiteFoot which={page.site} drafts={drafts} />;
+      return page.ast ? <PeekFoot ast={page.ast} note={drafts[docAbs(rel)] ? 'Unsaved changes' : null} /> : null;
+    },
+    [drafts],
+  );
+  const open = useCallback((rel) => (siteOf(rel) ? go('site', siteOf(rel)) : go('docs', rel)), []);
+  const peeked = useCallback((key) => {
+    showing.current = key;
+    if (key != null) releaseTip();
+  }, []);
+  const where = useCallback(() => (siteOf(showing.current) ? null : measure()), []);
 
   return createPortal(
     <MemoryRouter>
       <TransitionProvider>
         {/* The row's own tooltip would only repeat the title the peek already shows. */}
-        <PagePeek zone={zone} resolve={resolve} render={render} foot={foot} measure={measure} onOpen={open} onPeek={(key) => key != null && releaseTip()} rest={REST_MS} fixed />
+        <PagePeek zone={zone} resolve={resolve} render={render} foot={foot} measure={where} onOpen={open} onPeek={peeked} rest={REST_MS} fixed />
       </TransitionProvider>
     </MemoryRouter>,
     document.body,
