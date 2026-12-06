@@ -8,6 +8,8 @@
  *     recompile only what changed, and say what that was.
  *   - peekAst (pages/toolbox/peekAst.js) — the top of a page, for the
  *     thumbnail that appears when the mouse rests on it in a navigation.
+ *     And pageOutline, the line under that thumbnail: the page's
+ *     sections and its length.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assembleToolbox } from '../../scripts/lib/assemble-toolbox.mjs';
-import { peekAst, PEEK_BLOCKS } from '../../pages/toolbox/peekAst.js';
+import { peekAst, pageOutline, PEEK_BLOCKS } from '../../pages/toolbox/peekAst.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../docs-content');
 
@@ -110,4 +112,33 @@ test('a peek never loads the world map, wherever it sits in the page', () => {
   assert.equal(top.children[1].id, undefined);
   assert.equal(ast.children[1].id, 'x');
   assert.equal(peekAst(null), null);
+});
+
+test('under a peek: the sections of the whole page, and its length', () => {
+  for (const page of Object.values(pages)) {
+    const before = JSON.stringify(page.ast);
+    const { sections, words } = pageOutline(page.ast);
+    assert.ok(Number.isInteger(words) && words >= 0, page.slug);
+    for (const title of sections) {
+      assert.ok(title && title === title.trim(), `${page.slug}: an empty or padded section`);
+      assert.ok(!/[:：]$/.test(title), `${page.slug}: "${title}" kept its colon`);
+    }
+    assert.equal(pageOutline(page.ast), pageOutline(page.ast), `${page.slug}: worked out twice`);
+    assert.equal(JSON.stringify(page.ast), before, `${page.slug}: the page itself was changed`);
+  }
+  // Only the highest rank the page uses, from anywhere in it — not just the part a peek draws.
+  const text = (value) => ({ type: 'text', value });
+  const ast = {
+    type: 'root',
+    children: [
+      { type: 'paragraph', children: [text('One two '), { type: 'strong', children: [text('three')] }] },
+      { type: 'heading', depth: 3, children: [text('Deeper')] },
+      { type: 'heading', depth: 2, children: [text('Options:')] },
+      ...Array.from({ length: PEEK_BLOCKS }, () => ({ type: 'paragraph', children: [text('four')] })),
+      { type: 'heading', depth: 2, children: [text('Last '), { type: 'emphasis', children: [text('one')] }] },
+    ],
+  };
+  assert.deepEqual(pageOutline(ast).sections, ['Options', 'Last one']);
+  assert.equal(pageOutline(ast).words, 3 + 1 + 1 + PEEK_BLOCKS + 2);
+  assert.deepEqual(pageOutline(null), { sections: [], words: 0 });
 });

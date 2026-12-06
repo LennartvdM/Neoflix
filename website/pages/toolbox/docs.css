@@ -1254,12 +1254,14 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 /* ======================================================================
    The peek — a page, small, beside the pointer (PagePeek.jsx)
 
-   Rest the mouse on a page in the navigation and this shows it: the real
-   article, drawn at its real width and shrunk. Click it and it grows into
-   the page. The layer is a sibling of the page's scroller inside the
-   route slide (CLAUDE.md rule 11); everything in it is placed from
-   offsets within the layer. The Studio uses the same thing beside its
-   page tree, pinned to the window (`data-fixed`).
+   Rest the mouse on a page in the navigation and this shows it: a white
+   card with a window onto the top of the real article (set a little
+   narrower and drawn at three-quarter size, so it can be read), and a
+   line about the page under it. Click it and the window grows into the
+   page. The layer is a sibling of the page's scroller inside the route
+   slide (CLAUDE.md rule 11); everything in it is placed from offsets
+   within the layer. The Studio uses the same thing beside its page tree,
+   pinned to the window (`data-fixed`).
    ====================================================================== */
 
 .docs-peek-layer {
@@ -1278,60 +1280,118 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   will-change: transform;
 }
 .docs-peek[data-on] { pointer-events: auto; cursor: pointer; }
+/* The card is white, the window in it is the paper: on the page's own
+   grey a card of that grey was held apart by its shadow alone. */
 .docs-peek-card {
-  overflow: hidden;
-  border-radius: var(--docs-r-m);
-  background: var(--docs-paper);
+  border-radius: 16px;
+  background: var(--cool-card);
+  box-shadow:
+    0 0 0 1px rgba(14, 28, 49, 0.07),
+    0 2px 4px rgba(14, 28, 49, 0.06),
+    0 18px 44px -8px rgba(14, 28, 49, 0.3);
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateX(-6px) scale(0.97);
+  transform-origin: 0 50%; /* it comes out of the navigation */
+  /* Leaving is quicker than arriving. */
   transition:
-    opacity 0.15s ease,
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.15s ease;
+    opacity 0.12s ease,
+    transform 0.12s ease;
 }
 .docs-peek[data-on] .docs-peek-card {
   opacity: 1;
   transform: none;
-  box-shadow:
-    0 24px 64px rgba(14, 28, 49, 0.24),
-    0 2px 6px rgba(14, 28, 49, 0.1),
-    0 0 0 1px rgba(14, 28, 49, 0.08);
+  transition:
+    opacity 0.16s ease,
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.docs-peek-view { position: relative; overflow: hidden; }
+.docs-peek-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--docs-paper);
+  box-shadow: inset 0 0 0 1px rgba(var(--docs-navy-rgb), 0.06);
+}
 
-/* The page at full size, shrunk from its top left corner. Paler than the
-   real thing: it is a glimpse, and it must not pass for the page. */
+/* One page in the window. Moving to another row, the page that was there
+   leaves the way the pointer came from and the next follows it in. */
+.docs-peek-slide { position: absolute; inset: 0; }
+.docs-peek-slide[data-from] { animation: docs-peek-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.docs-peek-slide[data-to] { animation: docs-peek-out 0.12s ease both; }
+.docs-peek-slide[data-from='below'],
+.docs-peek-slide[data-to='below'] { --peek-shift: 18px; }
+.docs-peek-slide[data-from='above'],
+.docs-peek-slide[data-to='above'] { --peek-shift: -18px; }
+@keyframes docs-peek-in {
+  from { opacity: 0; transform: translateY(var(--peek-shift)); }
+}
+@keyframes docs-peek-out {
+  to { opacity: 0; transform: translateY(var(--peek-shift)); }
+}
+
+/* The page, shrunk from its top left corner. */
 .docs-peek-page {
+  position: absolute;
+  top: 0;
+  left: 0;
   transform-origin: 0 0;
-  opacity: 0.68;
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
-  transition: opacity 0.08s ease;
 }
-.docs-peek-page[data-fading] { opacity: 0; }
-/* The paper's margins: .docs-main's, which the owner measures and passes in. */
-.docs-peek-paper { padding: 44px 48px 48px 56px; }
 .docs-peek-paper .docs-article { animation: none; }
 
-/* It runs off the right and the bottom rather than being cut. */
-.docs-peek-fade-r,
+/* It runs off the bottom rather than being cut. */
 .docs-peek-fade-b {
   position: absolute;
   z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--docs-paper));
   pointer-events: none;
 }
-.docs-peek-fade-r { top: 0; right: 0; bottom: 0; width: 40px; background: linear-gradient(to right, transparent, var(--docs-paper)); }
-.docs-peek-fade-b { right: 0; bottom: 0; left: 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--docs-paper)); }
 
-/* A clicked peek on its way to being the page (sized and placed frame by
-   frame from PagePeek.jsx). */
+/* Under the window: what the navigation doesn't say about the page
+   (PeekFoot.jsx). */
+.docs-peek-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 4px 6px 0 8px;
+  color: var(--docs-text-muted);
+  font-family: var(--docs-font-sans);
+  font-size: var(--docs-12);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: docs-peek-foot 0.18s ease both;
+}
+@keyframes docs-peek-foot {
+  from { opacity: 0; }
+}
+.docs-peek-foot svg { display: inline-block; flex: none; vertical-align: -2px; }
+.docs-peek-foot-main { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.docs-peek-foot-main svg { margin-right: 5px; opacity: 0.7; }
+.docs-peek-foot-meta { display: flex; flex: none; gap: 12px; align-items: center; font-variant-numeric: tabular-nums; }
+.docs-peek-foot-ticks { color: var(--docs-teal-dark); }
+.docs-peek-foot-ticks svg { margin-right: 4px; }
+.docs-peek-foot-note {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--tone-orange-bg);
+  color: var(--tone-orange-ink);
+}
+
+/* The window of a clicked peek on its way to being the page (sized and
+   placed frame by frame from PagePeek.jsx). */
 .docs-peek-grow {
   position: absolute;
   top: 0;
   left: 0;
   overflow: hidden;
-  border-radius: var(--docs-r-m);
+  border-radius: 11px;
   background: var(--docs-paper);
   will-change: transform, width, height;
 }
@@ -1465,7 +1525,10 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .docs-article,
   .docs-sheet { animation: none; }
-  .docs-peek-card { transform: none; transition: opacity 0.1s ease; }
+  .docs-peek-card,
+  .docs-peek[data-on] .docs-peek-card { transform: none; transition: opacity 0.1s ease; }
+  .docs-peek-slide,
+  .docs-peek-foot { animation: none !important; }
   .docs-nav-tab,
   .docs-nav-sub,
   .docs-nav-fold svg,

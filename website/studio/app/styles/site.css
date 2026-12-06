@@ -102,6 +102,43 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-paper-cite strong { color: var(--st-text); font-size: 13.5px; line-height: 1.4; }
 .st-paper-cite a { color: var(--st-accent); display: inline-flex; align-items: center; gap: 4px; width: fit-content; }
 
+/* --- publications: grouped citation fields, Crossref check, PDF ---------- */
+
+.st-pub-group { margin: 0 0 6px; padding: 16px 0 4px; border-top: 1px solid var(--st-border); }
+.st-pub-group:first-of-type { border-top: 0; padding-top: 4px; }
+.st-pub-group h4 { margin: 0 0 12px; font-size: 11.5px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--st-muted); }
+
+.st-pub-crossref { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--st-border); border-radius: var(--st-radius-lg); background: var(--st-bg-subtle); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.st-pub-crossref-head { display: flex; align-items: center; gap: 12px; width: 100%; }
+.st-pub-crossref-head > div { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.st-pub-crossref-head span { color: var(--st-text-2); font-size: 12.5px; }
+.st-pub-crossref-note { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--st-success); }
+.st-pub-crossref-note[data-tone='error'] { color: var(--st-danger); }
+.st-pub-crossref-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.st-pub-crossref-list li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: var(--st-radius); background: var(--st-panel); border: 1px solid var(--st-border); font-size: 13px; }
+.st-pub-crossref-label { color: var(--st-muted); font-weight: 550; }
+.st-pub-crossref-values { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.st-pub-crossref-values del { color: var(--st-danger); background: var(--st-danger-soft); text-decoration: line-through; padding: 0 3px; border-radius: 3px; width: fit-content; }
+.st-pub-crossref-values ins { color: var(--st-success); background: var(--st-success-soft); text-decoration: none; padding: 0 3px; border-radius: 3px; width: fit-content; }
+
+.st-pub-pdf { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px dashed var(--st-border); border-radius: var(--st-radius-lg); background: var(--st-bg-subtle); transition: border-color 0.15s ease, background-color 0.15s ease; }
+.st-pub-pdf[data-dragging] { border-color: var(--st-accent); background: var(--st-accent-soft); }
+.st-pub-pdf[data-staged] { border-style: solid; border-color: var(--st-accent); }
+.st-pub-pdf-icon { display: grid; place-items: center; width: 46px; height: 56px; border-radius: 6px; background: var(--st-panel); border: 1px solid var(--st-border); color: var(--st-accent); flex: none; }
+.st-pub-pdf-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--st-text-2); }
+.st-pub-pdf-name { color: var(--st-text); font-weight: 550; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.st-pub-pdf-name:hover { text-decoration: underline; text-underline-offset: 2px; }
+.st-pub-pdf-name svg { display: inline-block; margin-left: 5px; vertical-align: -1px; color: var(--st-muted); }
+.st-pub-pdf-staged { display: flex; align-items: flex-start; gap: 6px; color: var(--st-accent); font-weight: 550; line-height: 1.45; }
+.st-pub-pdf-staged svg { flex: none; margin-top: 1px; }
+.st-pub-pdf-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 720px) {
+  .st-pub-crossref-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .st-pub-crossref-label { grid-column: 1 / -1; }
+  .st-pub-pdf { flex-wrap: wrap; }
+}
+
 /* --- markdown field ------------------------------------------------------- */
 
 .st-md-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -194,3 +231,6 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 @media (max-width: 860px) {
   .st-laptop-list p { font-size: 6px; padding: 1px 0; }
 }
+
+.st-pub-counted { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-pub-counted span { padding: 3px 10px; border-radius: 999px; background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text-2); font-size: 13px; font-variant-numeric: tabular-nums; }

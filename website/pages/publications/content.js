@@ -1,52 +1,48 @@
 /**
- * Publications Page Data
+ * /publications — the words on the page.
+ *
+ * Each paper's facts (title, byline, journal, DOI, PDF …) are in
+ * records.js and are not repeated here: the citation, the links and the
+ * download beside each summary are generated from the record. What this
+ * file holds is the site's own writing — the preface, and a summary of
+ * each paper in plain words, which is the body of that paper's page
+ * (/publications/<paper>) and whose opening paragraph introduces the
+ * paper on /publications.
  */
 import { assetUrl } from '../../lib/utils/assetUrl';
 import bundleManifest from '../../generated/publications-bundle.json';
+import { publicationRecords, publicationOrder, paperPath } from './records';
 
 // The "all the papers at once" archive, built from public/papers/
 // by scripts/build-publications-zip.mjs. Null when there is nothing to
 // bundle, which is what hides the download from the page.
 export const bundle = bundleManifest?.count > 0 ? bundleManifest : null;
 
-// Author copies of the papers, served from public/papers/.
-// `pages`/`size` describe the committed file and are shown in the
-// attachment's meta line — re-check them if a PDF is ever replaced.
-// A section without a `pdf` entry simply renders no attachment.
-export const publicationPdfs = {
-  narrative: {
-    src: '/papers/narrative-review-frontiers-2022.pdf',
-    pages: 9,
-    size: '1.8 MB',
-  },
-  providers: {
-    src: '/papers/providers-perspective-adc-fetal-neonatal-2024.pdf',
-    pages: 7,
-    size: '1.6 MB',
-  },
-  recordreflectrefine: {
-    src: '/papers/record-reflect-refine-pediatric-research-2024.pdf',
-    pages: 10,
-    size: '1.8 MB',
-  },
-  practicalguidance: {
-    src: '/papers/practical-guidance-bmj-open-quality-2024.pdf',
-    pages: 9,
-    size: '3.3 MB',
-  },
-  drivingresearch: {
-    src: '/papers/driving-research-resuscitation-2024.pdf',
-    pages: 7,
-    size: '1.5 MB',
-  },
-  internationalcollab: {
-    src: '/papers/international-collaboration-children-2026.pdf',
-    pages: 19,
-    size: '1.6 MB',
-  },
+// Each PDF's size and page count, read from the file by the same script —
+// so replacing a PDF can't leave a stale "9 pages" under it.
+const fileFacts = new Map((bundleManifest?.entries || []).map((entry) => [entry.name, entry]));
+
+/** { src, pages, size, bytes } for a paper's PDF, or null if it has none. */
+export function pdfFor(id) {
+  const src = publicationRecords[id]?.pdf;
+  if (!src) return null;
+  const facts = fileFacts.get(src.split('/').pop());
+  return { src, pages: facts?.pages ?? null, size: facts?.size ?? null, bytes: facts?.bytes ?? null };
+}
+
+export const publicationPdfs = Object.fromEntries(
+  publicationOrder.map((id) => [id, pdfFor(id)]).filter(([, pdf]) => pdf)
+);
+
+// The head of /publications. The facts beneath it — how many papers,
+// the years, the journals, the co-authors — are counted from records.js.
+export const PUBLICATIONS_INTRO = {
+  heading: 'Publications',
+  lede: 'Peer-reviewed papers from a PhD project on video recording and video review in neonatal care.',
 };
 
-// All 7 publication sections
+// The preface, then one summary per paper (keyed by the paper's id in
+// records.js). The heading is the paper's short name on this site.
 const baseSections = [
   {
     id: 'preface',
@@ -69,14 +65,8 @@ Let's embark on this journey together, improving one step and one patient at a t
   },
   {
     id: 'narrative',
-    title: '1. Narrative Review',
-    content: `**[Video recording emergency care and video-reflection to improve patient care; a narrative review and case-study of a neonatal intensive care unit.](https://www.frontiersin.org/articles/10.3389/fped.2022.931055/full)**
-
-*Heesters V, Witlox R, van Zanten HA, et al. Front Pediatr. 2022;10:931055. Published 2022 Aug 4*
-
----
-
-### Video: A Powerful Tool for Quality Improvement in Emergency Medicine
+    title: 'Narrative Review',
+    content: `### Video: A Powerful Tool for Quality Improvement in Emergency Medicine
 
 Video recordings offer a uniquely insightful and objective lens for evaluating and enhancing the quality of care within the fast-paced world of emergency medicine. This review explores the transformative applications of video in clinical settings, highlighting its potential to improve patient safety and outcomes.
 
@@ -97,14 +87,8 @@ Video in emergency care is evolving rapidly, transitioning from a research tool 
   },
   {
     id: 'providers',
-    title: "2. Provider's Perspective",
-    content: `**[Using the providers' perspective on video review of neonatal procedures to create a roadmap: a qualitative study](https://fn.bmj.com/content/early/2024/02/07/archdischild-2023-326528)**
-
-*Heesters V, van Zanten HA, den Boer MC, Te Pas AB, Witlox RS. Arch Dis Child Fetal Neonatal Ed. Published online February 7, 2024.*
-
----
-
-### Exploring the Power of Video in the NICU
+    title: "Providers' Perspective",
+    content: `### Exploring the Power of Video in the NICU
 
 Video review offers a unique lens for examining how we provide healthcare, especially in the dynamic environment of the neonatal intensive care unit (NICU). It has the potential to reveal opportunities for improvement, but its success depends on how healthcare providers embrace it and whether it's implemented thoughtfully.
 
@@ -128,14 +112,8 @@ Our study offers insights that can help other healthcare settings adopt video re
   },
   {
     id: 'recordreflectrefine',
-    title: '3. Record, Reflect, Refine',
-    content: `**[Record, reflect and refine: using video review as an initiative to improve neonatal care](https://www.nature.com/articles/s41390-024-03083-w)**
-
-*Heesters V, van Zanten HA, Heijstek V, Te Pas AB, Witlox RSGM. Pediatr Res. Published online February 14, 2024.*
-
----
-
-### Video Review: Where Insight Meets Innovation
+    title: 'Record, Reflect, Refine',
+    content: `### Video Review: Where Insight Meets Innovation
 
 In the world of neonatal care, every moment counts. Imagine having a tool that could give you an inside look at those critical procedures, dissecting not just what was done, but the how and the why behind the actions of your healthcare team. Video review offers this unique perspective, creating a powerful catalyst for continuous improvement and innovation.
 
@@ -161,14 +139,8 @@ Video review empowers healthcare providers to become drivers of positive change.
   },
   {
     id: 'practicalguidance',
-    title: '4. Practical Guidance',
-    content: `**[Quality improvement initiative: implementing and re-defining video review of real-time neonatal procedures using action research](https://docs.google.com/viewerng/viewer?url=https://bmjopenquality.bmj.com/content/bmjqir/13/2/e002588.full.pdf)**
-
-*Heesters V, van Zanten HA, Heijstek V, Te Pas AB, Witlox RSGM. Practical guidance (PDF).*
-
----
-
-### The Challenge: Optimizing NICU Care Through Video Review
+    title: 'Practical Guidance',
+    content: `### The Challenge: Optimizing NICU Care Through Video Review
 
 The Neonatal Intensive Care Unit (NICU) is a complex environment where even subtle changes in care can impact infant outcomes. Video review of real-time procedures offers a powerful tool for self-reflection and team learning. However, effectively implementing such a program requires a delicate balance between constructive feedback and a supportive learning culture.
 
@@ -193,14 +165,8 @@ Our refined guideline provides a blueprint for other healthcare organizations se
   },
   {
     id: 'drivingresearch',
-    title: '5. Driving Research',
-    content: `**[The vocal cords are predominantly closed in preterm infants <30 weeks gestation during transition after birth; an observational study](https://www.sciencedirect.com/science/article/pii/S030095722300789X)**
-
-*Heesters, V., Dekker, J., Panneflek, T. J., Kuypers, K. L., Hooper, S. B., Visser, R., & te Pas, A. B. (2024). Resuscitation, 194, 110053.*
-
----
-
-This observational study was conducted to assess the feasibility of using ultrasound to visualize vocal cord movement in preterm infants during non-invasive respiratory support. Previous studies, using video analysis, pinpointed specific areas of neonatal stabilization where knowledge was lacking. These observations became the foundation for the research question: do the vocal cords obstruct non-invasive ventilation when an infant <30 weeks is apneic at birth?
+    title: 'Driving Research',
+    content: `This observational study was conducted to assess the feasibility of using ultrasound to visualize vocal cord movement in preterm infants during non-invasive respiratory support. Previous studies, using video analysis, pinpointed specific areas of neonatal stabilization where knowledge was lacking. These observations became the foundation for the research question: do the vocal cords obstruct non-invasive ventilation when an infant <30 weeks is apneic at birth?
 
 ### Key Findings
 
@@ -214,14 +180,8 @@ These findings highlight the potential importance of considering vocal cord func
   },
   {
     id: 'internationalcollab',
-    title: '6. International Collaboration',
-    content: `**[International Multicenter Video Review on Neonatal Procedures: Lessons Learned from a Collaborative Study](https://www.mdpi.com/2227-9067/13/6/816)**
-
-*Heesters V, Schwarz H, van Zanten HA, et al. Children (Basel). 2026;13(6):816. Published 2026 Jun 13.*
-
----
-
-### The Challenge
+    title: 'International Collaboration',
+    content: `### The Challenge
 
 Video recording and review of medical procedures is a valuable tool for enhancing neonatal care. However, its potential for collaborative, multicenter learning has yet to be fully realized.
 
@@ -243,12 +203,30 @@ This innovative approach holds the potential to revolutionize neonatal care by d
   },
 ];
 
-// Hang each paper's file off its section. Keeping the registry above
-// rather than inline means adding a PDF is one entry, not an edit
-// buried in a wall of markdown.
-export const sections = baseSections.map((section) =>
-  publicationPdfs[section.id] ? { ...section, pdf: publicationPdfs[section.id] } : section
-);
+/** The first paragraph of a summary that is prose (not a heading or list). */
+export function openingParagraph(markdown) {
+  return (
+    String(markdown || '')
+      .split(/\n\s*\n/)
+      .map((block) => block.trim())
+      .find((block) => block && !/^(#{1,6}\s|[-*+]\s|\d+\.\s|>|---)/.test(block)) || ''
+  );
+}
+
+// Each paper's section carries its record, its place in the series, its
+// own address and its PDF; the preface carries none of these.
+export const sections = baseSections.map((section) => {
+  const record = publicationRecords[section.id];
+  if (!record) return section;
+  return {
+    ...section,
+    number: publicationOrder.indexOf(section.id) + 1,
+    paper: record,
+    path: paperPath(section.id),
+    pdf: pdfFor(section.id),
+    teaser: openingParagraph(section.content),
+  };
+});
 
 // Video backdrop mapping — same videos as neoflix page
 export const sectionToVideo = {

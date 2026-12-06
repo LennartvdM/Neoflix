@@ -7,7 +7,8 @@ import DocsNode from './DocsNode';
 import ArticleHead from './ArticleHead';
 import PagePeek from './PagePeek';
 import PeekSheet from './PeekSheet';
-import { ChecklistProvider, ChecklistBar } from './blocks/Checklist';
+import PeekFoot from './PeekFoot';
+import { ChecklistProvider, ChecklistBar, tickCount } from './blocks/Checklist';
 import DocsLink from './DocsLink';
 import ToolboxNav from './ToolboxNav';
 import DocsTocRail from './DocsTocRail';
@@ -190,6 +191,7 @@ export default function DocsPage() {
   }, []);
   const openPeeked = useCallback((s) => transitionNavigate(hrefOf(s)), [transitionNavigate]);
   const drawPeek = useCallback((p, paper) => <PeekSheet {...p} width={paper.article} />, []);
+  const peekFoot = useCallback((p, s) => (p.ast ? <PeekFoot ast={p.ast} ticks={tickCount(s, p.ast)} /> : null), []);
 
   if (!known) return <NotFound slug={raw} />;
 
@@ -271,7 +273,7 @@ export default function DocsPage() {
       {/* The phone's menu. A sibling of the scroller inside the route slide
           (CLAUDE.md rule 11), so it rides the page transition and is
           clipped with the page. */}
-      {!compact && <PagePeek zone={side} resolve={peekPage} render={drawPeek} measure={peekMeasure} onOpen={openPeeked} />}
+      {!compact && <PagePeek zone={side} resolve={peekPage} render={drawPeek} foot={peekFoot} measure={peekMeasure} onOpen={openPeeked} />}
 
       {compact && sheet && (
         <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">

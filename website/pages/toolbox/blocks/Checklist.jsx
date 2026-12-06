@@ -39,6 +39,19 @@ function writeStore(pageKey, ticked) {
 }
 
 /**
+ * How far this reader is through a page's checklist — for something that
+ * mentions the page without drawing it (a thumbnail's footer). Null for a
+ * page without one.
+ */
+export function tickCount(pageKey, ast) {
+  const tasks = [...tasksIn(ast).values()];
+  if (!tasks.length) return null;
+  const saved = readStore()[pageKey];
+  const ticked = Array.isArray(saved) ? new Set(saved) : new Set(tasks.filter((t) => t.initial).map((t) => t.key));
+  return { done: tasks.filter((t) => ticked.has(t.key)).length, total: tasks.length };
+}
+
+/**
  * Wrap a page's body. `pageKey` names the page (its slug); `persist` false
  * keeps the ticks for this view only (the Studio's preview).
  */

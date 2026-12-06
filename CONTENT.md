@@ -42,11 +42,16 @@ the phone version, that page's words and that page's styles, side by side.
 
 | What you see | Where it lives |
 |---|---|
-| Section prose, PDF links, bundle | `pages/publications/content.js` |
-| Titles, authors, abstracts, DOIs, licences (also feeds paper pages + search-engine data) | `pages/publications/records.js` |
-| The PDFs themselves | `public/papers/` (swap a file under the same name to correct it) |
-| Preview thumbnails on article cards | `public/previews/` |
-| Phone-only hero ("Articles" + subtitle) | `pages/publications/PublicationsPhone.jsx` — search for `<h1>Articles</h1>` |
+| The heading and the sentence under it (`PUBLICATIONS_INTRO`); the preface; each paper's plain-words summary (the index shows its first paragraph, the paper's page all of it) | `pages/publications/content.js` |
+| The numbers under the heading (papers, years, journals, co-authors, open access) | counted from `records.js` — `collectionFacts()`; never typed |
+| The layout of `/publications`: contents, masthead, the preface, each paper's entry and its tiles (which facts show where: `PaperEntry`, and `about` in it) | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
+| A paper's cover (on its own page) | `pages/publications/PaperCover.jsx` — drawn from the record: number, year, short name, journal |
+| Every fact about a paper: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract (feeds the index, the paper pages, citations and search-engine data) | `pages/publications/records.js` |
+| Where a fact links to — an author (ORCID, else PubMed), the journal, the publisher, a keyword, the paper's PubMed and PubMed Central records | also `records.js`: `orcids`, each record's `journalUrl` / `pmid` / `pmcid`, `PUBLISHERS`; the table in `pages/publications/README.md` says which goes where |
+| Citation formats, Google Scholar tags (generated — don't type citations) | `pages/publications/citations.js` |
+| A paper's own page (`/publications/<paper>`) | `pages/publications/PaperPage.jsx`, `paper-page.css` |
+| The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
+| The publisher's page — the band across the top of each paper's entry on the index and of a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
 ## /toolbox (the guide) — `pages/toolbox/`
 

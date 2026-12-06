@@ -1,0 +1,851 @@
+/* /publications — see PublicationsIndex.jsx.
+
+   The toolbox's materials and scale (pages/toolbox/docs.css), on the
+   video backdrop: dark glass for the contents, a masthead that is a
+   window onto the video, and sheets of paper with the video showing
+   between them. The papers are set out as a publisher sets out an
+   article's page: white, ruled, square inside. All of it is Inter. */
+
+.pi-scroll {
+  --pi-navy: #1c3664;
+  --pi-navy-dark: #0e1c31;
+  --pi-teal: #529c9c;
+  --pi-teal-ink: #27756c;
+  --pi-teal-light: #86cdc6;
+  --pi-ink: #1d1d30;
+  --pi-ink-2: #3c3c5d;
+  --pi-muted: #62627c;
+  --pi-edge: var(--edge-2);
+  --pi-fill: rgba(28, 54, 100, 0.05);
+  --pi-glass: rgba(14, 28, 49, 0.6);
+  --pi-glass-edge: rgba(255, 255, 255, 0.16);
+  --pi-on-glass: rgba(255, 255, 255, 0.84);
+  --pi-on-glass-quiet: rgba(255, 255, 255, 0.6);
+  --pi-top: 64px; /* the site's navbar */
+  --pi-gap: 20px;
+  --pi-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--pi-ink);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pi-shell {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: var(--pi-gap);
+  align-items: start;
+  max-width: 1400px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--pi-top) + var(--pi-gap)) var(--pi-gap) var(--pi-gap);
+}
+
+.pi-eyebrow {
+  margin: 0 0 12px;
+  color: var(--pi-teal-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Contents — the glass ───────────────────────────────────────────── */
+
+.pi-rail {
+  position: sticky;
+  top: calc(var(--pi-top) + var(--pi-gap));
+}
+
+.pi-rail__glass {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--pi-glass-edge);
+  border-radius: 22px;
+  background: var(--pi-glass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -24px rgba(6, 14, 28, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+}
+
+.pi-rail__inner {
+  position: relative;
+  max-height: calc(100vh - var(--pi-top) - 2 * var(--pi-gap));
+  max-height: calc(100dvh - var(--pi-top) - 2 * var(--pi-gap));
+  overflow-y: auto;
+  padding: 18px 10px 10px;
+  scrollbar-width: none;
+}
+.pi-rail__inner::-webkit-scrollbar { display: none; }
+
+.pi-rail__label {
+  margin: 0 10px 10px;
+  color: var(--pi-on-glass-quiet);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pi-rail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A plain list: its number, its name. */
+.pi-rail__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--pi-on-glass);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pi-rail__row:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.pi-rail__row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.pi-rail__n {
+  flex: none;
+  width: 12px;
+  color: var(--pi-on-glass-quiet);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.pi-rail__name { min-width: 0; overflow-wrap: anywhere; }
+
+/* Where you are: a slip of the page's paper, as in the toolbox. */
+.pi-rail__row[aria-current] { background: var(--paper); color: var(--pi-ink); }
+.pi-rail__row[aria-current] .pi-rail__n { color: var(--pi-muted); }
+
+.pi-rail__bundle {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── The column: a window, then cards ──────────────────────────────── */
+
+.pi-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pi-gap);
+}
+
+.pi-card {
+  border-radius: 22px;
+  background: linear-gradient(to bottom, var(--paper), #e9edf2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 30px 60px -30px rgba(6, 14, 28, 0.55);
+}
+
+/* ── Masthead — no fill of its own, only enough shade to read on ────── */
+
+.pi-mast {
+  position: relative;
+  padding: 72px 64px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background:
+    linear-gradient(to top, rgba(8, 17, 32, 0.62), rgba(8, 17, 32, 0.22) 75%),
+    radial-gradient(80% 100% at 0% 100%, rgba(8, 17, 32, 0.35), transparent 70%);
+  color: #fff;
+  text-shadow: 0 1px 18px rgba(8, 17, 32, 0.35);
+}
+
+.pi-mast__title {
+  max-width: 760px;
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.pi-mast__lede {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.pi-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 0;
+  margin: 36px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pi-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 0 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pi-fact:first-child { padding-left: 0; border-left: 0; }
+
+.pi-fact dt {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pi-fact dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Chips (below 1100px, in place of the glass) ────────────────────── */
+
+.pi-chips {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid var(--pi-glass-edge);
+  border-radius: 999px;
+  background: var(--pi-glass);
+  box-shadow: 0 16px 32px -20px rgba(6, 14, 28, 0.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+}
+
+.pi-chips__track {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pi-chips__track::-webkit-scrollbar { display: none; }
+
+.pi-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 11px;
+  border-radius: 999px;
+  color: var(--pi-on-glass);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pi-chip:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.pi-chip__n {
+  color: var(--pi-on-glass-quiet);
+  font-variant-numeric: tabular-nums;
+}
+/* where you are: a scrap of the page's paper, as in the contents */
+.pi-chip[aria-current] {
+  background: var(--paper);
+  color: var(--pi-ink);
+}
+.pi-chip[aria-current] .pi-chip__n { color: var(--pi-muted); }
+
+/* ── Preface ────────────────────────────────────────────────────────── */
+
+.pi-preface {
+  padding: 52px 56px 48px;
+}
+
+.pi-preface__body { max-width: 720px; }
+
+.pi-prose {
+  color: var(--pi-ink-2);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.pi-prose p { margin: 0 0 1em; }
+.pi-prose p:last-child { margin-bottom: 0; }
+.pi-prose strong { color: var(--pi-ink); font-weight: 650; }
+.pi-prose a { color: var(--pi-teal-ink); }
+
+.pi-prose--lead p:first-child {
+  color: var(--pi-ink);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.pi-preface__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--pi-ease);
+}
+.pi-preface__more > div {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.pi-preface__more[data-open] { grid-template-rows: 1fr; }
+.pi-preface__more[data-open] > div { opacity: 1; }
+
+/* while folded, the opening's last lines fade out */
+.pi-preface__body[data-folded] .pi-prose--lead {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5.5em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 5.5em), transparent);
+}
+.pi-preface__more .pi-prose { padding-top: 1em; }
+
+.pi-preface__sign {
+  margin: 1.4em 0 0;
+  color: var(--pi-navy);
+  font-size: 18px;
+  font-weight: 650;
+}
+.pi-preface__sign::before { content: '— '; color: var(--pi-teal); }
+
+.pi-preface__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pi-navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pi-preface__toggle:hover { color: var(--pi-teal-ink); }
+.pi-preface__toggle:focus-visible { outline: 2px solid var(--pi-teal); outline-offset: 4px; border-radius: 4px; }
+.pi-preface__time {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pi-fill);
+  color: var(--pi-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pi-preface__arrow { transition: transform 0.25s var(--pi-ease); }
+.pi-preface__toggle:hover .pi-preface__arrow { transform: translateX(3px); }
+.pi-preface__toggle[aria-expanded='true'] .pi-preface__arrow { transform: rotate(-90deg); }
+
+/* ── The papers ─────────────────────────────────────────────────────── */
+
+.pi-papers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pi-gap);
+}
+
+/* the section's heading stands on the video, between the cards */
+.pi-papers__head {
+  max-width: 640px;
+  padding: 28px 8px 4px;
+  color: #fff;
+  text-shadow: 0 1px 16px rgba(8, 17, 32, 0.55);
+}
+.pi-papers__head .pi-eyebrow { color: var(--pi-on-glass-quiet); }
+
+.pi-papers__title {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.pi-papers__note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 16px;
+}
+
+.pi-papers__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pi-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* the entries lay themselves out by this column's width, not the
+     window's: it is narrow on a phone and beside the contents alike */
+  container: papers / inline-size;
+}
+
+/* One paper: an article's page as its publisher sets it out, in the
+   site's type — broken into its parts. Each part is a tile of paper;
+   the video shows in the gaps between them. A tile is rounded only
+   where it is the entry's outside (each such corner is named below:
+   the entry cannot clip them, the download's lip has to reach out of
+   it) and all but square where it meets another tile. */
+.pi-entry {
+  --tile-gap: 8px;
+  --r: 22px;
+  --lip: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'band actions'
+    'head about'
+    'body about';
+  gap: var(--tile-gap);
+  border-radius: var(--r);
+  box-shadow: 0 30px 60px -30px rgba(6, 14, 28, 0.6);
+}
+.pi-entry--plain {
+  grid-template-areas:
+    'head actions'
+    'head about'
+    'body about';
+}
+.pi-entry--brief { grid-template-areas: 'band actions' 'head about' 'head about'; }
+.pi-entry--plain.pi-entry--brief { grid-template-areas: 'head actions' 'head about' 'head about'; }
+
+.pi-piece {
+  min-width: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+/* The header's corner at the crossing of the four tiles is rounded
+   like the entry's outside: the one place inside where the video
+   opens up. */
+.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; border-top-right-radius: var(--r); }
+.pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; border-bottom-left-radius: var(--r); }
+.pi-entry--plain .pi-entry__head { border-top-left-radius: var(--r); }
+.pi-entry--brief .pi-entry__head { border-bottom-left-radius: var(--r); }
+/* The actions have no tile of their own: the two buttons are the
+   tiles, on the same grid and gaps as the rest, with the video
+   between them. */
+.pi-entry__actions {
+  grid-area: actions;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--tile-gap);
+  background: none;
+}
+.pi-entry__actions .pi-act {
+  min-height: 56px;
+  padding: 8px 20px 8px 24px;
+  border: 0;
+  border-radius: 4px;
+}
+.pi-entry__actions .pi-act--primary { border-top-right-radius: var(--r); }
+/* The download has a lip: its end is rounded and reaches out past the
+   entry's edge, so it reads as something to press, not as one more
+   tile of facts. */
+.pi-entry__actions .pi-act:not(.pi-act--primary) {
+  margin-right: calc(-1 * var(--lip));
+  padding-right: calc(20px + var(--lip));
+  border-radius: 4px 30px 30px 4px;
+  box-shadow: 0 10px 20px -12px rgba(6, 14, 28, 0.55);
+}
+.pi-entry__actions .pi-act:not(.pi-act--primary):hover { background: var(--paper); }
+.pi-entry__actions .pi-act:not(.pi-act--primary):hover svg { transform: translateY(2px); }
+.pi-entry__about {
+  grid-area: about;
+  padding: 22px 24px 26px;
+  border-bottom-right-radius: var(--r);
+  background: var(--paper);
+}
+
+/* The top of the publisher's page — their name, the journal, their
+   menu — as a print: at its own size (a pixel to a pixel, from its top
+   left), in the site's navy instead of its own colours, and thinning
+   out to the right until the video shows through it. Untreated it
+   reads as a menu bar of this site. Pointed at, it shows its own
+   colours: it is a way to the page it is a picture of.
+
+   The navy is three backgrounds blended in one box (white; the page,
+   keeping only its light and dark; navy screened over that, so black
+   prints navy and white stays white) — in one box so the whole print
+   can be made translucent without the navy tinting what is behind. */
+.pi-entry__band {
+  grid-area: band;
+  position: relative;
+  display: block;
+  min-height: 120px;
+  overflow: hidden;
+  border-top-left-radius: var(--r);
+  background: none;
+}
+.pi-entry__band::before,
+.pi-entry__band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.12));
+}
+.pi-entry__band::before {
+  background-color: #fff;
+  background-image: linear-gradient(var(--pi-navy), var(--pi-navy)), var(--shot);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-blend-mode: screen, luminosity;
+}
+/* the page in its own colours, for the pointer */
+.pi-entry__band::after {
+  background: #fff var(--shot) no-repeat left top;
+  opacity: 0;
+  transition: opacity 0.35s var(--pi-ease);
+}
+a.pi-entry__band:hover::after { opacity: 1; }
+
+/* type | open access | published — and which of the six this is */
+.pi-art__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin: 0 0 10px;
+  color: var(--pi-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.pi-art__kind > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pi-art__kind > span + span {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--edge-1);
+}
+.pi-art__kind > span:first-child { color: var(--pi-ink); font-weight: 600; }
+/* the open lock is the one mark every publisher uses for this */
+.pi-art__open svg { color: #c8590a; }
+.pi-art__kind > .pi-art__n {
+  margin-left: auto;
+  padding-left: 16px;
+  border-left: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-art__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+.pi-art__title a {
+  color: var(--pi-ink);
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.pi-art__title a:hover { color: var(--pi-navy); text-decoration-color: currentColor; }
+.pi-art__title a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 3px; border-radius: 3px; }
+
+.pi-art__authors {
+  margin: 0 0 12px;
+  color: var(--pi-ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.pi-art__authors strong { color: var(--pi-ink); font-weight: 650; }
+/* a name is not broken across lines */
+.pi-art__authors strong,
+.pi-art__authors span { white-space: nowrap; }
+
+/* Journal volume(issue), pages (year) | Cite this article */
+.pi-art__cite,
+.pi-art__doi {
+  margin: 0;
+  color: var(--pi-ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pi-art__ref strong { color: var(--pi-ink); font-weight: 700; }
+.pi-art__pages { white-space: nowrap; }
+.pi-art__citebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-left: 1px solid var(--edge-1);
+  background: none;
+  color: var(--pi-navy);
+  font: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+}
+/* Every fact with a place of its own elsewhere is a link to it, and
+   they all look alike: a hairline under the words, which firms up (and
+   the words turn navy) under the pointer. Identifiers — the DOI, the
+   licence, the PubMed numbers — are navy to begin with; names and
+   keywords keep the colour of the text they sit in, so a byline of
+   twelve links still reads as a byline. */
+.pi-art__citebtn span,
+.pi-art__doi a,
+.pi-about a,
+.pi-art__kind a,
+.pi-art__authors a,
+.pi-art__ref a,
+.pi-art__keywords a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(28, 54, 100, 0.4);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.pi-art__kind a,
+.pi-art__authors a,
+.pi-art__ref a,
+.pi-art__keywords a {
+  color: inherit;
+  text-decoration-color: rgba(28, 54, 100, 0.26);
+}
+.pi-art__kind a:hover,
+.pi-art__authors a:hover,
+.pi-art__ref a:hover,
+.pi-art__keywords a:hover { color: var(--pi-navy); }
+.pi-art__citebtn:hover span,
+.pi-art__doi a:hover,
+.pi-about a:hover,
+.pi-art__kind a:hover,
+.pi-art__authors a:hover,
+.pi-art__ref a:hover,
+.pi-art__keywords a:hover { text-decoration-color: currentColor; }
+.pi-art__citebtn:focus-visible,
+.pi-art__doi a:focus-visible,
+.pi-about a:focus-visible,
+.pi-art__kind a:focus-visible,
+.pi-art__authors a:focus-visible,
+.pi-art__ref a:focus-visible,
+.pi-art__keywords a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; border-radius: 3px; }
+/* the lock rides with its words */
+.pi-art__kind a { display: inline-flex; align-items: center; gap: 5px; }
+.pi-art__doi a { color: var(--pi-navy); overflow-wrap: break-word; }
+.pi-art__doi-end { white-space: nowrap; }
+.pi-art__doi svg { display: inline; margin-left: 3px; vertical-align: -1px; }
+
+/* a part's name */
+.pi-art__h {
+  margin: 0 0 8px;
+  color: var(--pi-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* the summary's opening; the paper's page has all of it */
+.pi-art__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--pi-ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.pi-art__summary p { margin: 0; }
+
+.pi-art__keywords {
+  margin: 14px 0 0;
+  color: var(--pi-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pi-art__keywords strong { color: var(--pi-ink-2); font-weight: 650; }
+
+/* Read it, download it. */
+.pi-act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 14px;
+  border: 1px solid var(--edge-1);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--pi-ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.pi-act:hover { border-color: var(--pi-navy); }
+.pi-act:active { transform: translateY(1px); }
+.pi-act:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; }
+.pi-act svg { flex: none; transition: transform 0.25s var(--pi-ease); }
+.pi-act__text { display: flex; flex-direction: column; }
+.pi-act__meta { color: var(--pi-muted); font-size: 12px; font-weight: 500; }
+.pi-act--primary { border-color: var(--pi-navy-dark); background: var(--pi-navy-dark); color: #fff; }
+.pi-act--primary:hover { border-color: var(--pi-navy); background: var(--pi-navy); }
+.pi-act--primary:hover svg { transform: translateX(3px); }
+.pi-act.is-cooling { cursor: wait; opacity: 0.7; }
+
+.pi-entry__about .pi-art__h { margin-bottom: 10px; font-size: 13px; }
+.pi-about { margin: 0; }
+.pi-about > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--pi-edge);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.pi-about > div:first-child { padding-top: 0; border-top: 0; }
+.pi-about dt { color: var(--pi-muted); }
+.pi-about dd { margin: 0; color: var(--pi-ink); font-weight: 550; overflow-wrap: break-word; }
+.pi-about a { color: var(--pi-navy); }
+
+/* A narrower column (beside the contents on a small laptop). */
+@container papers (max-width: 860px) {
+  .pi-entry { grid-template-columns: minmax(0, 1fr) 248px; }
+  .pi-entry__head { padding: 24px 32px 26px; }
+  .pi-entry__body { padding: 22px 32px 26px; }
+  .pi-entry__about { padding: 20px 20px 24px; }
+  .pi-art__title { font-size: 22px; }
+  .pi-art__kind > .pi-art__n { display: none; }
+  .pi-about > div { grid-template-columns: 68px minmax(0, 1fr); }
+}
+
+/* Narrower still (a phone, a small tablet): one column, in reading
+   order. */
+@container papers (max-width: 700px) {
+  .pi-entry,
+  .pi-entry--plain,
+  .pi-entry--brief,
+  .pi-entry--plain.pi-entry--brief {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+  .pi-entry > .pi-piece { grid-area: auto; }
+  /* the outside is now the first tile's top and the last one's foot */
+  .pi-entry__head,
+  .pi-entry__body,
+  .pi-entry--brief .pi-entry__head { border-radius: 4px; }
+  .pi-entry__band,
+  .pi-entry--plain .pi-entry__head { border-radius: var(--r) var(--r) 4px 4px; }
+  .pi-entry__about { border-radius: 4px 4px var(--r) var(--r); }
+  .pi-entry__actions .pi-act--primary { border-top-right-radius: 4px; }
+  .pi-entry__band { min-height: 112px; }
+  .pi-entry__actions { grid-template-columns: 1fr 1fr; }
+  .pi-about { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .pi-about > div:nth-child(2) { padding-top: 0; border-top: 0; }
+}
+
+/* ── Foot ───────────────────────────────────────────────────────────── */
+
+.pi-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 24px 28px;
+}
+.pi-foot p {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--pi-muted);
+  font-size: 14px;
+}
+
+/* ── Narrower ───────────────────────────────────────────────────────── */
+
+@media (max-width: 1099px) {
+  .pi-shell { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+  .pi-rail { display: none; }
+  .pi-chips { display: block; top: calc(var(--pi-top) + 10px); }
+}
+
+@media (max-width: 860px) {
+  .pi-mast { padding: 56px 40px 36px; }
+  .pi-preface { padding: 44px 40px; }
+}
+
+/* Phones: the cards run nearly edge to edge, the masthead is the
+   opening screen's video with the words on it. */
+@media (max-width: 599px) {
+  .pi-scroll { --pi-top: 0px; --pi-gap: 12px; }
+  .pi-shell { padding: 0 10px calc(96px + env(safe-area-inset-bottom)); }
+  .pi-mast {
+    margin: 0 -10px;
+    padding: 96px 20px 28px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(to top, rgba(8, 17, 32, 0.7), rgba(8, 17, 32, 0.1));
+  }
+  .pi-mast__title { font-size: 30px; }
+  .pi-mast__lede { font-size: 16px; }
+  .pi-facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 16px 28px;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  .pi-fact,
+  .pi-fact:first-child { padding: 0; border-left: 0; }
+  .pi-fact dd { font-size: 21px; }
+  .pi-chips {
+    top: 0;
+    margin: 0 -10px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .pi-chips__track { padding: 8px 10px; }
+  .pi-card { border-radius: 18px; }
+  .pi-preface { padding: 32px 20px; }
+  .pi-papers__head { padding: 20px 10px 0; }
+  .pi-papers__title { font-size: 26px; }
+  .pi-entry { --tile-gap: 6px; --r: 18px; --lip: 6px; }
+  .pi-entry__head,
+  .pi-entry__body,
+  .pi-entry__about { padding: 20px 20px 22px; }
+  .pi-entry__actions .pi-act { padding: 8px 20px; }
+  .pi-art__title { font-size: 20px; }
+  .pi-art__kind { font-size: 13px; }
+  .pi-art__kind > .pi-art__n { display: none; }
+  /* the date takes the second line, so no rule is left stranded */
+  .pi-art__kind > span:nth-last-child(2) { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+  .pi-art__citebtn { margin-left: 0; padding-left: 0; border-left: 0; }
+  .pi-art__cite { display: flex; flex-direction: column; align-items: flex-start; }
+  .pi-entry__actions { grid-template-columns: 1fr; }
+  .pi-about { grid-template-columns: 1fr; }
+  .pi-about > div:nth-child(2) { padding-top: 7px; border-top: 1px solid var(--pi-edge); }
+  .pi-foot { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-scroll * { transition-duration: 0.01ms !important; }
+}

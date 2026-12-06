@@ -7,18 +7,16 @@ import { renderMarkdown } from '../lib/utils/renderMarkdown';
 import { useBackdropTarget } from './backdrop/useBackdrop';
 import { BLOG_DECK, blogIdxForSection } from './backdrop/decks';
 import IllustrationClip from './IllustrationClip';
-import PublicationAttachment from '../pages/publications/PublicationAttachment';
-import PublicationBundle from '../pages/publications/PublicationBundle';
-import { paperPath } from '../pages/publications/records';
 
 /**
- * BlogPage — shared layout for /neoflix and /publications.
+ * BlogPage — the layout of /neoflix: a navy index beside frosted
+ * sections on the video backdrop.
  *
- * Native React rebuild of the original Framer blog-style page. Content stays
- * in each page's `data/*Page.js` file (unchanged markdown strings); this
- * component auto-detects publications-style metadata (bold link +
- * italic citation + `---`) and renders those as structured cards while
- * falling through to plain markdown for everything else.
+ * Native React rebuild of the original Framer blog-style page. Content
+ * stays in the page's content.js (markdown strings). /publications used
+ * this layout until 2026-12 and now has its own (pages/publications/
+ * PublicationsIndex.jsx); both publish the same backdrop target ('blog'),
+ * which is why moving between them crossfades the video.
  *
  * The backdrop isn't rendered here — it lives at BackdropProvider level
  * so it persists across transitions between the two blog routes and
@@ -40,52 +38,7 @@ const STAGGER_OFFSET = '40%';
 const STAGGER_DELAY = 0.25;
 const STAGGER_DURATION = 0.5;
 const STAGGER_EASE = [0.4, 0, 0.2, 1];
-const PUBLICATION_PREVIEW_OVERRIDES = new Map([
-  [
-    'https://www.frontiersin.org/articles/10.3389/fped.2022.931055/full',
-    {
-      image: '/previews/narrative-review-frontiers-preview.png',
-      label: 'Frontiers in Pediatrics',
-    },
-  ],
-  [
-    'https://fn.bmj.com/content/early/2024/02/07/archdischild-2023-326528',
-    {
-      image: '/previews/providers-perspective-bmj-preview.png',
-      label: 'Fetal & Neonatal',
-    },
-  ],
-  [
-    'https://www.nature.com/articles/s41390-024-03083-w',
-    {
-      image: '/previews/record-reflect-refine-nature-preview.png',
-      label: 'Pediatric Research',
-    },
-  ],
-  [
-    'https://docs.google.com/viewerng/viewer?url=https://bmjopenquality.bmj.com/content/bmjqir/13/2/e002588.full.pdf',
-    {
-      image: '/previews/practical-guidance-bmj-open-quality-preview.png',
-      label: 'BMJ Open Quality',
-    },
-  ],
-  [
-    'https://www.sciencedirect.com/science/article/pii/S030095722300789X',
-    {
-      image: '/previews/driving-research-sciencedirect-preview.png',
-      label: 'Resuscitation',
-    },
-  ],
-  [
-    'https://www.mdpi.com/2227-9067/13/6/816',
-    {
-      image: '/previews/international-collaboration-mdpi-preview.png',
-      label: 'Children',
-    },
-  ],
-]);
-
-export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
+export default function BlogPage({ sections, scrollTo, pageTitle }) {
   // Internal scroll container. BlogPage renders inside RouteSlider,
   // which is `position: fixed; inset: 0` — window never scrolls under
   // that layout, so the page scrolls on this inner element instead.
@@ -165,36 +118,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
       body.style.backgroundColor = prevB;
     };
   }, []);
-
-  // Publish each publication section's hero height as a custom property
-  // so the gutter download button can sit that far up from the section's
-  // bottom edge. Anchoring it to a percentage instead put it at a
-  // different distance from every section boundary — articles run from
-  // 900 to 1500px of body copy — which read as arbitrary while
-  // scrolling. Measured rather than hard-coded because a wrapped title
-  // or a three-line citation changes the hero's height.
-  useEffect(() => {
-    const root = scrollRef.current;
-    if (!root || !bundle || typeof ResizeObserver === 'undefined') return undefined;
-
-    const pairs = Array.from(
-      root.querySelectorAll('section.blog-section--with-publication')
-    )
-      .map((section) => [section, section.querySelector('.blog-section__lead')])
-      .filter(([, lead]) => lead);
-    if (!pairs.length) return undefined;
-
-    const apply = () => {
-      pairs.forEach(([section, lead]) => {
-        section.style.setProperty('--publication-hero-h', `${Math.round(lead.offsetHeight)}px`);
-      });
-    };
-
-    apply();
-    const observer = new ResizeObserver(apply);
-    pairs.forEach(([, lead]) => observer.observe(lead));
-    return () => observer.disconnect();
-  }, [sections, bundle]);
 
   // Intercept clicks on internal toolbox/article links inside the
   // markdown body so they route through the direction-aware slide
@@ -283,16 +206,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                 : isHovered
                 ? '#c4ccd6'
                 : '#666f7c';
-              // Intro divider: render below the first item only when
-              // it's unnumbered and the next item IS numbered (e.g.
-              // "Preface" → "1. Narrative Review"). The /neoflix index
-              // has no numbering, so it doesn't get this divider.
-              const { numberPart: myNumber } = splitHeading(s.title);
-              const nextNumber = sections[idx + 1]
-                ? splitHeading(sections[idx + 1].title).numberPart
-                : '';
-              const isIntro =
-                idx === 0 && !myNumber && sections.length > 1 && !!nextNumber;
               // Divider above the Contact pin in the /neoflix index.
               const dividerAbove = s.id === 'contact' && idx > 0;
               return (
@@ -349,37 +262,11 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                       <span>{s.title}</span>
                     </motion.button>
                   </li>
-                  {isIntro && (
-                    <li aria-hidden="true" style={{ listStyle: 'none', padding: '10px 0' }}>
-                      <div
-                        style={{
-                          height: 1,
-                          background: 'rgba(255, 255, 255, 0.1)',
-                          margin: '0 8px',
-                        }}
-                      />
-                    </li>
-                  )}
                 </React.Fragment>
               );
             })}
           </ul>
 
-          {/* Foot of the index: everything at once. Divider matches the
-              one the numbered sections already sit under. */}
-          {bundle && (
-            <>
-              <div
-                aria-hidden="true"
-                style={{
-                  height: 1,
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  margin: '18px 8px 0',
-                }}
-              />
-              <PublicationBundle bundle={bundle} variant="sidebar" />
-            </>
-          )}
         </motion.aside>
 
         {/* Content column */}
@@ -395,16 +282,11 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
               video: section.video,
               videoAfterParagraph: section.videoAfterParagraph,
             });
-            const { numberPart, titlePart } = splitHeading(section.title);
-            const hasPublicationLead = Boolean(parsed.titleCard || parsed.citation);
-            const publicationPreview = hasPublicationLead && parsed.titleCard
-              ? getPublicationPreview(parsed.titleCard.href)
-              : null;
             return (
               <section
                 key={section.id}
                 id={section.id}
-                className={`blog-section${hasPublicationLead ? ' blog-section--with-publication' : ' blog-section--plain'}`}
+                className="blog-section blog-section--plain"
                 style={{
                   position: 'relative',
                   borderRadius: 0,
@@ -415,24 +297,7 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                   overflow: 'visible',
                 }}
               >
-                {/* This article's own PDF, out on the background beside
-                    it. Anchored to the section rather than the viewport,
-                    so it travels with the paper it hands over. */}
-                {hasPublicationLead && (
-                  <PublicationAttachment
-                    pdf={section.pdf}
-                    variant="gutter"
-                    title={parsed.titleCard?.title}
-                  />
-                )}
-
-                <div className={`blog-section__lead${hasPublicationLead ? ' blog-section__lead--publication' : ' blog-section__lead--plain'}`}>
-                  {hasPublicationLead && (
-                    <div aria-hidden="true" className="blog-section__glass" />
-                  )}
-                  {publicationPreview && (
-                    <PublicationGlassPreview preview={publicationPreview} />
-                  )}
+                <div className="blog-section__lead blog-section__lead--plain">
                   <div className="blog-section__header">
                     <h2
                       style={{
@@ -448,33 +313,12 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                         textShadow: '0 2px 14px rgba(8, 17, 24, 0.24)',
                       }}
                     >
-                      {numberPart && (
-                        <span
-                          style={{
-                            fontWeight: 300,
-                            fontSize: 42,
-                            color: 'rgba(248, 251, 255, 0.72)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {numberPart}
-                        </span>
-                      )}
                       <span style={{ fontWeight: 740, fontSize: 38 }}>
-                        {titlePart}
+                        {section.title}
                       </span>
                     </h2>
                   </div>
 
-                  {hasPublicationLead && (
-                    <PublicationLead
-                      card={parsed.titleCard}
-                      citation={parsed.citation}
-                      preview={publicationPreview}
-                      pdf={section.pdf}
-                      paperHref={paperPath(section.id)}
-                    />
-                  )}
                 </div>
 
                 <div className="blog-section__content">
@@ -490,7 +334,7 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                       lineHeight: 1.8,
                       color: '#383437',
                       maxWidth: 620,
-                      marginTop: hasPublicationLead ? 4 : 0,
+                      marginTop: 0,
                     }}
                     dangerouslySetInnerHTML={{ __html: parsed.bodyHtmlBefore }}
                     onClick={handleBodyClick}
@@ -509,7 +353,7 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                       lineHeight: 1.8,
                       color: '#383437',
                       maxWidth: 620,
-                      marginTop: section.video ? 24 : (hasPublicationLead ? 12 : 0),
+                      marginTop: section.video ? 24 : 0,
                     }}
                     dangerouslySetInnerHTML={{ __html: parsed.bodyHtmlAfter }}
                     onClick={handleBodyClick}
@@ -536,31 +380,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           isolation: isolate;
           margin-bottom: 2px;
         }
-        .blog-section__lead--publication {
-          display: grid;
-          grid-template-columns: repeat(12, minmax(0, 1fr));
-          grid-auto-rows: auto;
-          align-items: start;
-          margin-bottom: 0;
-          padding-bottom: 48px;
-        }
-        .blog-section__glass {
-          position: absolute;
-          z-index: 0;
-          top: -24px;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          pointer-events: none;
-          background:
-            linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(245, 249, 252, 0.34) 48%, rgba(232, 244, 246, 0.28));
-          border: 1px solid rgba(255, 255, 255, 0.24);
-          border-bottom: 0;
-          border-radius: 12px 12px 0 0;
-          box-shadow: 0 20px 54px rgba(17, 34, 65, 0.08);
-          backdrop-filter: none;
-          -webkit-backdrop-filter: none;
-        }
         .blog-section__header {
           position: relative;
           z-index: 3;
@@ -571,11 +390,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           border-radius: 0;
           backdrop-filter: none;
           -webkit-backdrop-filter: none;
-        }
-        .blog-section--with-publication .blog-section__header {
-          grid-column: 1 / 13;
-          margin: 0;
-          padding: 42px 54px 18px;
         }
         .blog-section--plain .blog-section__header {
           margin: 0 0 -1px;
@@ -595,11 +409,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           border-radius: 8px;
           overflow: hidden;
         }
-        .blog-section--with-publication .blog-section__content {
-          border-radius: 0 0 12px 12px;
-          overflow: hidden;
-          padding-top: 48px;
-        }
         .blog-section--plain .blog-section__content {
           border-radius: 0 0 8px 8px;
         }
@@ -612,186 +421,8 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           mix-blend-mode: screen;
           border-radius: 8px;
         }
-        .blog-section--with-publication .blog-section__content-wash {
-          border-radius: 0 0 12px 12px;
-        }
         .blog-section--plain .blog-section__content-wash {
           border-radius: 0 0 8px 8px;
-        }
-        .blog-section__glass-preview {
-          position: absolute;
-          z-index: 1;
-          top: -24px;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          overflow: hidden;
-          pointer-events: none;
-          border-radius: 12px 12px 0 0;
-        }
-        /* Journal-page still, peeking from behind the lead's right-hand
-           plates. Its left edge is set to the attachment sheet's left
-           edge (grid column 7 plus that sheet's 18px inset), so the
-           still reads as one band tucked underneath rather than a
-           rectangle the sheet happens to overlap. */
-        .blog-section__glass-preview-plate {
-          position: absolute;
-          top: 266px;
-          right: 0;
-          bottom: 0;
-          left: 52%;
-          overflow: hidden;
-          background: #f7fafc;
-        }
-        .blog-section__glass-preview-plate img {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          background: #ffffff;
-          object-fit: cover;
-          object-position: center;
-          filter: none;
-          opacity: 1;
-        }
-        .blog-section__glass-preview-plate::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background:
-            linear-gradient(0deg, rgba(14, 28, 49, 0.68) 0%, rgba(14, 28, 49, 0.52) 34%, rgba(14, 28, 49, 0.24) 72%, rgba(14, 28, 49, 0.08) 100%);
-        }
-        .publication-lead {
-          position: relative;
-          z-index: 2;
-          isolation: isolate;
-          grid-column: 1 / -1;
-          display: grid;
-          grid-template-columns: repeat(12, minmax(0, 1fr));
-          max-width: none;
-          margin: 6px 0 0;
-          font-family: Inter, sans-serif;
-        }
-        .publication-lead__title {
-          position: relative;
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(116px, 148px) 42px;
-          align-items: center;
-          gap: 24px;
-          grid-column: 2 / 13;
-          margin: 0 -16px 0 0;
-          min-height: 126px;
-          padding: 24px 28px 24px 32px;
-          max-width: none;
-          color: #ffffff;
-          background: #0e1c31;
-          border: 0;
-          border-radius: 8px;
-          box-shadow: 0 22px 44px rgba(17, 34, 65, 0.18);
-          text-decoration: none;
-          z-index: 3;
-        }
-        .publication-lead__title:hover {
-          color: #ffffff;
-          background: #132641;
-        }
-        .publication-lead__title-text {
-          display: block;
-          font-size: 19px;
-          font-weight: 760;
-          line-height: 1.28;
-          letter-spacing: 0;
-        }
-        .publication-lead__preview {
-          position: relative;
-          display: block;
-          width: 100%;
-          aspect-ratio: 16 / 9;
-          overflow: hidden;
-          border-radius: 5px;
-          background: #f7fafc;
-          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-        }
-        .publication-lead__preview img {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          background: #ffffff;
-          object-fit: cover;
-          object-position: center;
-          opacity: 1;
-        }
-        .publication-lead__preview-label {
-          position: absolute;
-          left: 8px;
-          right: 8px;
-          bottom: 7px;
-          padding: 4px 6px;
-          overflow: hidden;
-          color: rgba(255, 255, 255, 0.86);
-          background: rgba(14, 28, 49, 0.76);
-          border-radius: 4px;
-          font-size: 10px;
-          font-weight: 760;
-          line-height: 1;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-        .publication-lead__arrow {
-          display: grid;
-          place-items: center;
-          width: 42px;
-          height: 42px;
-          color: #ffffff;
-          background: rgba(255, 255, 255, 0.1);
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          border-radius: 999px;
-        }
-        .publication-lead__title svg {
-          width: 30px;
-          height: 30px;
-          color: rgba(255, 255, 255, 0.92);
-          margin-left: 0 !important;
-        }
-        .publication-lead__details {
-          position: relative;
-          z-index: 4;
-          grid-column: 1 / 7;
-          justify-self: start;
-          margin: 14px 0 0 -26px;
-          padding: 8px 14px;
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.14);
-          color: #ffffff;
-          font-size: 12.5px;
-          font-weight: 700;
-          text-decoration: none;
-          transition: background-color 0.22s ease, border-color 0.22s ease;
-        }
-        .publication-lead__details:hover {
-          border-color: rgba(255, 255, 255, 0.46);
-          background: rgba(255, 255, 255, 0.24);
-        }
-        .publication-lead__citation {
-          position: relative;
-          display: block;
-          grid-column: 1 / 7;
-          margin: -18px 0 0 -26px;
-          max-width: none;
-          padding: 24px 28px 22px;
-          background: #f5f9fc;
-          border: 0;
-          border-radius: 8px;
-          box-shadow: 0 16px 34px rgba(17, 34, 65, 0.09);
-          color: rgba(56, 52, 55, 0.72);
-          font-size: 14px;
-          font-style: italic;
-          font-weight: 500;
-          line-height: 1.62;
-          z-index: 4;
         }
         @media (max-width: 900px) {
           .blog-grid {
@@ -804,85 +435,12 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           .blog-grid section.blog-section {
             padding: 0 !important;
           }
-          .blog-section__glass {
-            top: -14px;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            border-radius: 8px 8px 0 0;
-          }
-          .blog-section__lead--publication {
-            grid-template-columns: 1fr;
-            padding-bottom: 28px;
-          }
           .blog-section__header {
             margin: 0 20px -1px 0;
             padding: 32px 24px 28px;
           }
-          .blog-section--with-publication .blog-section__header {
-            grid-column: 1;
-            margin: 0;
-          }
           .blog-section__content {
             padding: 32px 24px 40px;
-          }
-          .blog-section--with-publication .blog-section__content {
-            border-radius: 0 0 8px 8px;
-            padding-top: 28px;
-          }
-          .blog-section--with-publication .blog-section__content-wash {
-            border-radius: 0 0 8px 8px;
-          }
-          .publication-lead {
-            grid-column: 1;
-            grid-template-columns: 1fr;
-            margin: 30px 20px 34px;
-          }
-          .blog-section__glass-preview {
-            display: none;
-          }
-          .publication-lead__title {
-            grid-template-columns: minmax(0, 1fr) auto;
-            grid-column: 1;
-            margin-right: 0;
-            min-height: 104px;
-            padding: 22px 22px 26px;
-          }
-          .publication-lead__preview {
-            display: none;
-          }
-          .publication-lead__arrow {
-            width: 38px;
-            height: 38px;
-          }
-          .publication-lead__title svg {
-            width: 26px;
-            height: 26px;
-          }
-          .publication-lead__details {
-          position: relative;
-          z-index: 4;
-          grid-column: 1 / 7;
-          justify-self: start;
-          margin: 14px 0 0 -26px;
-          padding: 8px 14px;
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.14);
-          color: #ffffff;
-          font-size: 12.5px;
-          font-weight: 700;
-          text-decoration: none;
-          transition: background-color 0.22s ease, border-color 0.22s ease;
-        }
-        .publication-lead__details:hover {
-          border-color: rgba(255, 255, 255, 0.46);
-          background: rgba(255, 255, 255, 0.24);
-        }
-        .publication-lead__citation {
-            grid-column: 1;
-            margin: -10px 0 0 -12px;
-            padding: 20px 20px 18px;
           }
         }
         .blog-body {
@@ -917,197 +475,21 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
   );
 }
 
-/* ── Publication lead ───────────────────────────────────────────────── */
-function PublicationGlassPreview({ preview }) {
-  if (!preview) return null;
-
-  return (
-    <span className="blog-section__glass-preview" aria-hidden="true">
-      <span className="blog-section__glass-preview-plate">
-        <img
-          src={preview.image}
-          data-fallback-src={preview.fallbackImage}
-          alt=""
-          loading="lazy"
-          onError={handlePublicationPreviewError}
-        />
-      </span>
-    </span>
-  );
-}
-
-function PublicationLead({ card, citation, preview, pdf, paperHref }) {
-
-  return (
-    <div className="publication-lead">
-      {card && (
-        <a
-          className="publication-lead__title"
-          href={card.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="publication-lead__title-text">
-            {card.title}
-          </span>
-          {preview && (
-            <span className="publication-lead__preview" aria-hidden="true">
-              <img
-                src={preview.image}
-                data-fallback-src={preview.fallbackImage}
-                alt=""
-                loading="lazy"
-                onError={handlePublicationPreviewError}
-              />
-              <span className="publication-lead__preview-label">
-                {preview.label}
-              </span>
-            </span>
-          )}
-          <span className="publication-lead__arrow" aria-hidden="true">
-            <ExternalArrow />
-          </span>
-        </a>
-      )}
-      {citation && (
-        <cite className="publication-lead__citation">
-          {citation}
-        </cite>
-      )}
-      {/* Third plate in the stack: the paper's own PDF, tucked under the
-          title card's right edge opposite the citation. */}
-      <PublicationAttachment pdf={pdf} variant="blog" />
-      {/* Only papers with a page of their own link out to it — the two
-          under an exclusive publisher licence have nothing to put there
-          yet. Also how a crawler reaches those pages at all. */}
-      {paperHref && (
-        <a className="publication-lead__details" href={paperHref} data-internal="true">
-          Abstract, citation &amp; DOI →
-        </a>
-      )}
-    </div>
-  );
-}
-
-function handlePublicationPreviewError(event) {
-  const img = event.currentTarget;
-  const fallback = img.dataset.fallbackSrc;
-  if (fallback && img.src !== fallback) {
-    img.src = fallback;
-    img.dataset.fallbackSrc = '';
-    return;
-  }
-  img.style.display = 'none';
-}
-
-function getPublicationPreview(href) {
-  if (!href || !/^https?:\/\//i.test(href)) return null;
-
-  let label = 'Open article';
-  let host = '';
-  const canonicalHref = href.replace(/\/$/, '');
-  try {
-    const url = new URL(href);
-    host = url.hostname.replace(/^www\./, '');
-    label = host;
-    if (label.endsWith('bmj.com')) {
-      label = 'Fetal & Neonatal';
-    }
-  } catch {
-    // Keep the neutral label if the URL cannot be parsed.
-  }
-
-  const encoded = encodeURIComponent(href);
-  const fallback = host
-    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`
-    : '';
-  const override = PUBLICATION_PREVIEW_OVERRIDES.get(canonicalHref);
-
-  return {
-    label: override?.label || label,
-    image: override?.image || `https://s.wordpress.com/mshots/v1/${encoded}?w=640`,
-    fallbackImage: fallback,
-  };
-}
-
-function ExternalArrow() {
-  return (
-    <svg
-      width="30"
-      height="30"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{
-        display: 'block',
-      }}
-      aria-hidden="true"
-    >
-      <path
-        d="M7 17L17 7M17 7H9M17 7V15"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/* ── Heading split ──────────────────────────────────────────────────── */
-function splitHeading(title) {
-  if (!title) return { numberPart: '', titlePart: '' };
-  const m = title.match(/^(\d+\.)\s+(.+)$/);
-  if (m) return { numberPart: m[1], titlePart: m[2] };
-  return { numberPart: '', titlePart: title };
-}
-
 /* ── Content parsing ────────────────────────────────────────────────── */
-// Pattern at the top of a publications section:
-//   **[Title](URL)**
-//
-//   *Citation line*
-//
-//   ---
-//
-//   Body markdown...
-//
-// If the pattern matches, pull the title + citation out as structured
-// cards and render the body as markdown. Otherwise everything is body.
+// The body as HTML, split around the section's inline video when it has
+// one (after paragraph `videoAfterParagraph`).
 function parseSectionContent(content, opts = {}) {
   const { video, videoAfterParagraph } = opts;
-  const match = content.match(
-    /^\s*\*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*\n+\*([^*][^\n]*?)\*\s*\n+---\s*\n+([\s\S]*)$/
-  );
-  let titleCard = null;
-  let citation = null;
-  let body = content;
-  if (match) {
-    const [, title, href, cite, b] = match;
-    titleCard = { title: title.trim().replace(/\.$/, ''), href };
-    citation = cite.trim();
-    body = b;
-  }
-
+  const body = content;
   if (video && Number.isFinite(videoAfterParagraph) && videoAfterParagraph > 0) {
     const paragraphs = body.split(/\n\s*\n+/);
     const split = Math.min(videoAfterParagraph, paragraphs.length);
-    const before = paragraphs.slice(0, split).join('\n\n');
-    const after = paragraphs.slice(split).join('\n\n');
     return {
-      titleCard,
-      citation,
-      bodyHtmlBefore: renderMarkdown(before),
-      bodyHtmlAfter: renderMarkdown(after),
+      bodyHtmlBefore: renderMarkdown(paragraphs.slice(0, split).join('\n\n')),
+      bodyHtmlAfter: renderMarkdown(paragraphs.slice(split).join('\n\n')),
     };
   }
-
-  return {
-    titleCard,
-    citation,
-    bodyHtmlBefore: renderMarkdown(body),
-    bodyHtmlAfter: '',
-  };
+  return { bodyHtmlBefore: renderMarkdown(body), bodyHtmlAfter: '' };
 }
 
 /* ── Inline illustrative video ──────────────────────────────────────── */

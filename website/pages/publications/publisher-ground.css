@@ -1,0 +1,67 @@
+/* PublisherGround — see PublisherGround.jsx. A band across the top of
+   its host, printed in navy: the host must be position: relative with
+   isolation: isolate and clip its corners, set --band to the band's
+   height and start its own content below it. The ground sits at
+   z-index -1, above the host's background and under everything else. */
+
+.publisher-ground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--band, 168px);
+  overflow: hidden;
+  pointer-events: none;
+  background: #fff;
+}
+
+/* The top of the publisher's page — its name, the journal, the start
+   of the title — across the full width; never drawn narrower than
+   620px, so on a phone it shows its left side at a size that reads
+   rather than all of it in miniature. */
+.publisher-ground img {
+  display: block;
+  width: max(100%, 620px);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  user-select: none;
+}
+
+/* A print of the publisher's page, not a menu of this site: in the
+   site's navy instead of its own colours (screen: black prints navy,
+   white stays white), running out to the right. */
+.publisher-ground img {
+  filter: grayscale(1) contrast(0.9);
+  /* and running out to the right, as on /publications */
+  -webkit-mask-image: linear-gradient(to right, #000 35%, rgba(0, 0, 0, 0.12) 96%);
+  mask-image: linear-gradient(to right, #000 35%, rgba(0, 0, 0, 0.12) 96%);
+}
+.publisher-ground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* over the image, which its filter lifts into the same layer */
+  background: #1c3664;
+  mix-blend-mode: screen;
+}
+.publisher-ground::after { z-index: 2; }
+
+/* On a card the page runs out into the card's paper. */
+.publisher-ground--paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(243, 245, 248, 0) 45%, var(--paper, #f3f5f8));
+}
+
+/* Above a navy masthead the page ends on a clean edge, a shadow's
+   width of navy fading up into it. */
+.publisher-ground--navy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(14, 28, 49, 0) 72%, rgba(14, 28, 49, 0.35));
+}

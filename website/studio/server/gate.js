@@ -98,11 +98,15 @@ export const EDITABLE_FILES = [
   'website/pages/publications/records.js',
   'website/shared/routeMeta.js',
 ];
+// The papers' PDFs, which the publications editor can replace: one level
+// deep, a plain lower-case name ending in .pdf — nothing else in public/.
+export const PAPERS_PREFIX = 'website/public/papers/';
+const isPaperPdf = (path) => path.startsWith(PAPERS_PREFIX) && /^[a-z0-9][a-z0-9-]*\.pdf$/.test(path.slice(PAPERS_PREFIX.length));
 const editable = (path) =>
   typeof path === 'string' &&
   !/[\\\0]/.test(path) &&
   !path.split('/').some((seg) => seg === '' || seg === '.' || seg === '..') &&
-  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path));
+  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path) || isPaperPdf(path));
 
 // What github.js calls, relative to /repos/{owner}/{repo}. Anything else is refused.
 export const ROUTES = [

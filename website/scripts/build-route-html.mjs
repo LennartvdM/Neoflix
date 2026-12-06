@@ -46,7 +46,14 @@ import {
   recordForSlug,
   paperPath,
   doiUrl,
+  yearOf,
+  orcidFor,
+  licenceInfo,
+  pubmedUrl,
+  pmcUrl,
+  publisherUrl,
 } from '../pages/publications/records.js';
+import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 
@@ -134,7 +141,7 @@ function publicationsJsonLd() {
         headline: record.title,
         name: record.title,
         author: record.authors.map((name) => ({ '@type': 'Person', name })),
-        datePublished: String(record.year),
+        datePublished: record.published || String(yearOf(record)),
         isPartOf: { '@type': 'Periodical', name: record.journal },
         url: paperPath(id)
           ? canonicalUrl(paperPath(id))
@@ -145,7 +152,7 @@ function publicationsJsonLd() {
         node.identifier = { '@type': 'PropertyValue', propertyID: 'DOI', value: record.doi };
         node.sameAs = doi;
       }
-      if (record.licence) node.license = record.licence;
+      if (licenceInfo(record)) node.license = licenceInfo(record).url || record.licence;
       return node;
     });
 
@@ -170,22 +177,68 @@ function paperJsonLd(id) {
     '@type': 'ScholarlyArticle',
     headline: record.title,
     name: record.title,
-    author: record.authors.map((name) => ({ '@type': 'Person', name })),
-    datePublished: String(record.year),
-    isPartOf: { '@type': 'Periodical', name: record.journal },
+    genre: record.type,
+    author: record.authors.map((name) => {
+      const person = { '@type': 'Person', name };
+      const orcid = orcidFor(name);
+      if (orcid) person.sameAs = `https://orcid.org/${orcid}`;
+      return person;
+    }),
+    datePublished: record.published || String(yearOf(record)),
+    isPartOf: journalPart(record),
     url: canonicalUrl(paperPath(id)),
     mainEntityOfPage: canonicalUrl(paperPath(id)),
     isBasedOn: canonicalUrl('/publications'),
-    publisher: { '@type': 'Organization', name: record.journal },
+    publisher: { '@type': 'Organization', name: record.publisher || record.journal },
   };
+  if (record.publisher && publisherUrl(record)) node.publisher.url = publisherUrl(record);
+  if (record.pages) node.pagination = record.pages;
   if (record.abstract) node.abstract = record.abstract;
+  if (record.keywords?.length) node.keywords = record.keywords.join(', ');
   const doi = doiUrl(record);
   if (doi) {
     node.identifier = { '@type': 'PropertyValue', propertyID: 'DOI', value: record.doi };
     node.sameAs = doi;
   }
-  if (record.licence) node.license = record.licence;
+  /* The same paper where the indexes keep it: its PubMed record and,
+     where the full text is deposited, PubMed Central. */
+  const same = [doi, pubmedUrl(record), pmcUrl(record)].filter(Boolean);
+  if (same.length > 1) node.sameAs = same;
+  const licence = licenceInfo(record);
+  if (licence) {
+    node.license = licence.url || licence.code;
+    node.isAccessibleForFree = true;
+  }
+  if (record.pdf) {
+    node.encoding = { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: `${SITE_URL}${record.pdf}` };
+  }
   return node;
+}
+
+/* Journal → volume → issue, as schema.org nests them; as deep as the
+   record knows. */
+function journalPart(record) {
+  let part = { '@type': 'Periodical', name: record.journal };
+  if (record.journalUrl) part.url = record.journalUrl;
+  if (record.volume) part = { '@type': 'PublicationVolume', volumeNumber: String(record.volume), isPartOf: part };
+  if (record.issue) part = { '@type': 'PublicationIssue', issueNumber: String(record.issue), isPartOf: part };
+  return part;
+}
+
+/* Google Scholar reads <meta name="citation_*"> (citations.js says
+   which and why). Written into the head of each paper's HTML, where
+   Scholar's crawler — which doesn't run JavaScript — finds them. */
+function withScholarMeta(html, id) {
+  const record = publicationRecords[id];
+  const tags = scholarMeta(record, {
+    pageUrl: canonicalUrl(paperPath(id)),
+    pdfUrl: record.pdf ? `${SITE_URL}${record.pdf}` : null,
+  })
+    .map(([name, content]) => `    <meta name="${name}" content="${escapeAttr(content)}" />`)
+    .join('\n');
+  return html
+    .replace(/<meta\s+property="og:type"[^>]*>/i, '<meta property="og:type" content="article" />')
+    .replace('</head>', `${tags}\n  </head>`);
 }
 
 /* The homepage names the organization behind the site. Kept to facts
@@ -235,7 +288,7 @@ function llmsTxt() {
         `- [${record.title}](${
           paperPath(id) ? canonicalUrl(paperPath(id)) : `${canonicalUrl('/publications')}#${id}`
         })`,
-        `  ${record.authors.join(', ')}. *${record.journal}*, ${record.year}.`,
+        `  ${record.authors.join(', ')}. *${record.journal}*, ${yearOf(record)}.`,
         doi ? `  DOI: ${doi}` : null,
       ]
         .filter(Boolean)
@@ -454,7 +507,7 @@ async function main() {
       html = withJsonLd(html, publicationsJsonLd());
     } else if (paperPaths.includes(routePath)) {
       const found = recordForSlug(routePath.slice('/publications/'.length));
-      if (found) html = withJsonLd(html, paperJsonLd(found.id));
+      if (found) html = withScholarMeta(withJsonLd(html, paperJsonLd(found.id)), found.id);
     }
     await writeRoute(outDir, routePath, html);
   }

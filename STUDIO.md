@@ -26,7 +26,7 @@ careful person would have made by hand.
 | **Saving** | Edits are kept in your browser the moment you type (they survive a closed tab), and saved every few seconds — or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>S</kbd>. Every save is one entry in the page's history. |
 | **Merging** | **Merge** publishes a change request. Netlify rebuilds the site; it is live a minute or two later. |
 | **Preview** | Three, from quickest to most complete. The **eye** button shows the article beside the editor, exactly as the toolbox renders it (the same components, not an imitation). The **window** button next to it opens the page **on the site itself, in a browser tab**: the real address, the navbar, the navigation, search, previous/next — and the phone layout if you narrow the window. That tab shows your working version, unsaved edits included, and follows you: type and it changes, open another page in the Studio and it turns to it. Nothing is published by it — a badge in its corner says so — and it only works in the browser the Studio is open in. And every change request gets a complete preview copy of the site from Netlify, which is the one to send to someone else; **Open preview** appears on the change request when it is ready. |
-| **Page thumbnails** | Rest the mouse on a page in the sidebar and a small copy of it appears beside the pointer, drawn the way the toolbox draws it (your working version). Click the thumbnail to open the page. The toolbox does the same for its readers. Switch it off under **Settings → Editor → Page thumbnails**. |
+| **Page thumbnails** | Rest the mouse on a page in the sidebar (or move to it with Tab) and a small copy of it appears beside the pointer, drawn the way the toolbox draws it (your working version), with its sections and reading time under it — and **Unsaved changes** if it holds any. Click the thumbnail to open the page. The toolbox does the same for its readers. Switch it off under **Settings → Editor → Page thumbnails**. |
 | **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it stops, shows what keeping yours would change in theirs, and lets you choose — nothing of theirs is overwritten without that choice. In local mode an uncommitted edit to the file on disk counts too. |
 | **Undoing** | Every page has a history (clock icon). Pick any earlier version to see what changed and restore it. |
 
@@ -154,8 +154,19 @@ below it):
   once and fill in both.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
-- **Publications** — each paper's text, its full citation (authors,
-  journal, DOI, licence, abstract) and its PDF details.
+- **Publications** — the page's heading and the sentence under it (the
+  numbers beneath them — papers, years, journals, co-authors — are
+  counted, not typed). Then each paper, which has its own page on the
+  site, in three tabs. *Summary*: its short name and the summary in plain words.
+  *Citation*: every fact a citation is made of (type, title, authors,
+  journal, volume, issue, pages, dates, DOI, licence, keywords,
+  abstract), with **Check against Crossref**, which compares them with
+  what the publisher registered for the DOI and offers each difference
+  to accept — handy when an online-first paper gets its volume and
+  pages. Vancouver, APA, BibTeX, RIS and the Google Scholar tags are all
+  generated from these. *PDF*: drop in a new version of the paper (up to
+  4 MB); it keeps its address, and the site's page count and size are
+  read from the file.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 
@@ -169,10 +180,9 @@ below it):
 
 ### Still done by a developer (or by asking the AI assistant)
 
-The footer and navigation, the phone-only introductions on the Neoflix and
-Publications pages, the 404 page, the showcase video, replacing videos or
-paper PDFs (see CLAUDE.md rule 7 for video), and adding new pages to the
-site outside the toolbox. `CONTENT.md` says where each of those lives.
+The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos
+(see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
+adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives.
 
 ---
 
@@ -275,8 +285,8 @@ decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
 sign in can publish, and what the Studio publishes includes the site's JS
 content modules, which the build and every visitor's browser run. The
 server narrows a session to what the Studio does (files under
-`docs-content/` and those content modules, branches under `studio/`, no
-forced overwrites), which limits accidents and casual misuse; it cannot
+`docs-content/` and those content modules, a paper's PDF directly under
+`website/public/papers/`, branches under `studio/`, no forced overwrites), which limits accidents and casual misuse; it cannot
 make a stolen session harmless.
 
 **What GitHub sees.** Her saves are commits with her name as author and
@@ -288,7 +298,10 @@ written into the repository**, which is public.
 
 **Limits.** Netlify caps a function request at 6 MB, so an upload of a
 file over about 4 MB fails for Google-signed-in editors (use a smaller
-image). Netlify Functions also allow only 4 KB of environment variables
+image). The PDF tab refuses a paper over 4 MB up front for the same
+reason; a bigger one goes in by a developer. "Check against Crossref"
+goes through `/studio-api/crossref/`, a plain proxy in `netlify.toml`,
+because the site's CSP lets the page talk only to its own origin. Netlify Functions also allow only 4 KB of environment variables
 in total; the private key takes about 1.7 KB, so if Netlify complains,
 take unrelated variables out of the *Functions* scope.
 
@@ -462,8 +475,8 @@ Traps:
   `sectionTarget` ⟷ phone panel `target`; chapter header ⟷ phone panel
   `id` (`site/homeModel.js`). Renaming one side breaks the pair — the
   Studio's sync badges will show it.
-- `shared/routeMeta.js` and `pages/publications/records.js` stay Node-safe
-  (CLAUDE.md); the Studio imports helpers from both.
+- `shared/routeMeta.js` and `pages/publications/{records,citations,pdfPages}.js`
+  stay Node-safe (CLAUDE.md); the Studio imports helpers from them.
 - **Floating UI goes through the kit** rather than a hand-rolled portal
   (the command palette and the editor's slash menu are the exceptions,
   styled by the same classes): `Popover`/`Menu`/`Dialog` from `ui.jsx`, `HoverCard`/`FloatingCard`/

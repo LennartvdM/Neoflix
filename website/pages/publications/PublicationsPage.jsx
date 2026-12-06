@@ -1,31 +1,21 @@
 /**
- * /publications — native React. Uses the shared BlogPage layout;
- * content lives in data/publicationsPage.js and is unchanged. Video
- * backdrop is mounted at AppShell level (SharedVideoBackdrop).
+ * /publications — the collection: a masthead, the preface, the papers.
  *
- * Desktop (BlogPage) and mobile are separate chunks; the width branch is
- * stable on first render, so only one is fetched per device.
+ * One tree for every width (PublicationsIndex.jsx); below 1100px the
+ * glass contents become a row of chips, and on a phone the cards run
+ * nearly edge to edge. The video backdrop is mounted at the
+ * app level (BackdropProvider); the page tells it which section is in
+ * view. Words: content.js. Facts: records.js.
  */
 import React, { Suspense, lazy } from 'react';
-import useTabletLayout from '../../lib/hooks/useTabletLayout';
 import { sections, bundle } from './content';
 
-const BlogPage = lazy(() => import('../../shared/BlogPage'));
-const MobilePublicationsPage = lazy(() => import('./PublicationsPhone'));
+const PublicationsIndex = lazy(() => import('./PublicationsIndex'));
 
 export default function PublicationsPage() {
-  const { width } = useTabletLayout();
-  const mobile = width > 0 && width < 600;
-
-  // Only this route passes a bundle; /neoflix shares BlogPage and has
-  // no papers to hand over, so the download simply doesn't render there.
   return (
     <Suspense fallback={null}>
-      {mobile ? (
-        <MobilePublicationsPage sections={sections} bundle={bundle} />
-      ) : (
-        <BlogPage sections={sections} bundle={bundle} pageTitle="Publications" />
-      )}
+      <PublicationsIndex sections={sections} bundle={bundle} />
     </Suspense>
   );
 }
