@@ -442,45 +442,47 @@
   list-style: none;
 }
 
-/* One paper: a plate (the publisher's page, as background) and the
-   record, decoupled — the plate sits inset from the record's top and
-   bottom and overlaps its edge — but on one grid. */
+/* One paper, in pieces on one grid: the publisher's page is the
+   entry's ground, full bleed and unframed; the record lies over its
+   right-hand side and runs past its lower edge; the "Published in"
+   slip sits on the ground at the left, tucked over the record's edge;
+   the record's label hangs off its top edge. */
 .pi-entry {
-  --plate-w: 34%;
-  --overlap: 28px;
+  --ground-left: 36%;
+  --ground-top: 48px;
+  --overhang: 40px;
+  --tuck: 40px;
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: var(--plate-w) minmax(0, 1fr);
+  grid-template-columns: var(--ground-left) minmax(0, 1fr);
+  align-items: start;
 }
-.pi-entry:not(.pi-entry--plate) { grid-template-columns: minmax(0, 1fr); }
+.pi-entry--ground { padding: var(--ground-top) 28px 0 0; }
 
-.pi-plate {
-  position: relative;
-  z-index: 1;
-  margin: 32px calc(var(--overlap) * -1) 32px 0;
+.pi-ground {
+  position: absolute;
+  inset: 0 0 var(--overhang) 0;
+  z-index: -1;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 22px;
   background-color: #fff;
   background-repeat: no-repeat;
   background-position: left top;
   background-size: cover;
-  box-shadow:
-    0 0 0 1px rgba(14, 28, 49, 0.08),
-    0 24px 48px -24px rgba(6, 14, 28, 0.6);
-  transition: transform 0.45s var(--pi-ease), box-shadow 0.45s var(--pi-ease);
 }
-.pi-plate::after {
+/* A shade along the lower edge, for the publisher's name to sit on. */
+.pi-ground::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(14, 28, 49, 0.16), transparent 40%);
+  background: linear-gradient(to top, rgba(14, 28, 49, 0.22), transparent 30%);
 }
-.pi-entry:hover .pi-plate { transform: translateY(-3px); }
 
-.pi-plate__tag {
+.pi-ground__tag {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 20px;
+  bottom: 18px;
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -497,39 +499,80 @@
 }
 
 .pi-record {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
-  padding: 36px 44px 36px calc(var(--overlap) + 40px);
+  padding: 44px 44px 36px calc(var(--tuck) + 40px);
 }
-.pi-entry:not(.pi-entry--plate) .pi-record { padding-left: 44px; }
 
-/* number · type · open access ………… year */
-.pi-record__head {
-  display: flex;
-  flex-wrap: wrap;
+/* The label on the record's spine: number, kind, year. */
+.pi-label {
+  position: absolute;
+  top: -15px;
+  left: calc(var(--tuck) + 40px);
+  display: inline-flex;
   align-items: center;
-  gap: 8px 14px;
-  margin: 0 0 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--pi-edge);
-  color: var(--pi-teal-ink);
-  font-size: 12px;
+  gap: 12px;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: var(--pi-navy-dark);
+  color: #fff;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  box-shadow: 0 10px 20px -10px rgba(6, 14, 28, 0.7);
 }
-.pi-record__n {
-  color: var(--pi-navy);
+.pi-label__n {
+  color: var(--pi-teal-light);
   font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0;
 }
-.pi-record__year {
-  margin-left: auto;
-  color: var(--pi-muted);
+.pi-label__year {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
 }
-.pi-record__head .pi-open { letter-spacing: 0.02em; text-transform: none; }
+
+/* "Published in": the journal and where in it, on the ground at the
+   left, tucked over the record's edge and across the ground's foot,
+   as the record runs across it. */
+.pi-slip {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  width: min(250px, calc(100% + var(--tuck) - 20px));
+  margin: 0 calc(var(--tuck) * -1) 28px 0;
+  padding: 18px 20px 14px;
+  border-radius: 16px;
+  background: var(--paper, #f3f5f8);
+  box-shadow:
+    0 0 0 1px rgba(14, 28, 49, 0.06),
+    0 26px 50px -22px rgba(6, 14, 28, 0.65);
+}
+.pi-slip__kicker {
+  margin: 0 0 4px;
+  color: var(--pi-muted);
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pi-slip__journal {
+  margin: 0 0 12px;
+  color: var(--pi-navy);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 650;
+  line-height: 1.3;
+}
 
 .pi-record__title {
   margin: 0 0 10px;
@@ -561,22 +604,18 @@
 .pi-record__authors strong { color: var(--pi-ink); font-weight: 650; }
 
 /* The fields, as a catalogue lists them: one key and value per line,
-   the keys aligned, in two columns. Values wrap; nothing is cut off. */
+   the keys aligned. Values wrap; nothing is cut off. */
 .pi-fields {
-  columns: 2;
-  column-gap: 36px;
-  margin: 0 0 22px;
-  padding: 12px 0;
+  margin: 0;
+  padding-top: 10px;
   border-top: 1px solid var(--pi-edge);
-  border-bottom: 1px solid var(--pi-edge);
 }
 .pi-field {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
   align-items: baseline;
   gap: 10px;
-  padding: 3px 0;
-  break-inside: avoid;
+  padding: 2px 0;
 }
 .pi-field dt {
   color: var(--pi-muted);
@@ -587,26 +626,34 @@
 .pi-field dd {
   margin: 0;
   color: var(--pi-ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 550;
   line-height: 1.45;
   overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
 }
-.pi-field dd em { font-weight: 600; }
+
+/* The identifiers at the record's foot, in one mono line. */
+.pi-id {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 24px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--pi-edge);
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+.pi-id > div { display: flex; gap: 8px; min-width: 0; }
+.pi-id dt { color: var(--pi-muted); }
+.pi-id dt::after { content: ':'; opacity: 0.6; }
+.pi-id dd { margin: 0; min-width: 0; color: var(--pi-ink); overflow-wrap: break-word; }
+.pi-id a { color: var(--pi-teal-ink); text-decoration: none; }
+.pi-id a:hover { text-decoration: underline; }
+.pi-id__doi { margin-right: auto; }
+.pi-id dd.pi-id__open { color: var(--pi-teal-ink); }
 .pi-field dd a { color: var(--pi-teal-ink); text-decoration: none; }
 .pi-field dd a:hover { text-decoration: underline; }
-
-.pi-open {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: rgba(82, 156, 156, 0.14);
-  color: var(--pi-teal-ink);
-  font-size: 12px;
-  font-weight: 650;
-}
 
 /* The summary's opening, three lines of it; the paper's page has all. */
 .pi-record__teaser {
@@ -694,9 +741,8 @@
 @media (max-width: 860px) {
   .pi-mast { padding: 56px 40px 36px; }
   .pi-preface { padding: 44px 40px; }
-  .pi-entry { --plate-w: 30%; }
-  .pi-record { padding: 30px 32px 30px calc(var(--overlap) + 30px); }
-  .pi-fields { columns: 1; }
+  .pi-entry { --ground-left: 30%; --tuck: 32px; }
+  .pi-record { padding: 40px 32px 30px calc(var(--tuck) + 30px); }
 }
 
 /* Phones: the cards run nearly edge to edge, the masthead is the
@@ -735,19 +781,29 @@
   .pi-preface { padding: 32px 20px; }
   .pi-papers__head { padding: 20px 10px 0; }
   .pi-papers__title { font-size: 26px; }
-  /* the plate becomes a strip over the record's top edge */
-  .pi-entry,
-  .pi-entry--plate { grid-template-columns: minmax(0, 1fr); }
-  .pi-plate {
-    height: 132px;
-    margin: 0 14px -22px;
+  /* the ground shows above the record, which overlaps its lower part;
+     the slip tucks under the record's foot, offset to the right */
+  .pi-entry { --ground-top: 112px; grid-template-columns: minmax(0, 1fr); }
+  .pi-entry--ground { padding: var(--ground-top) 10px 0; }
+  .pi-ground {
+    bottom: auto;
+    height: calc(var(--ground-top) + 72px);
+    border-radius: 18px;
+    background-size: 620px auto;
   }
-  .pi-record,
-  .pi-entry:not(.pi-entry--plate) .pi-record { padding: 22px 18px; }
-  .pi-entry--plate .pi-record { padding-top: 40px; }
+  .pi-ground::after { background: linear-gradient(to bottom, transparent 30%, rgba(14, 28, 49, 0.25)); }
+  .pi-ground__tag { top: 14px; right: 14px; bottom: auto; left: auto; }
+  .pi-record { grid-column: 1; padding: 32px 18px 52px; }
+  .pi-label { left: 18px; }
+  .pi-slip {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    width: calc(100% - 28px);
+    margin: -30px 0 0;
+  }
   .pi-record__title { font-size: 18px; }
   .pi-record__authors { font-size: 13px; }
-  .pi-field { grid-template-columns: 72px minmax(0, 1fr); }
   .pi-record__actions { display: grid; grid-template-columns: 1fr 1fr; }
   .pi-btn { justify-content: center; min-height: 44px; padding: 0 12px; }
   .pi-btn--primary { grid-column: 1 / -1; }

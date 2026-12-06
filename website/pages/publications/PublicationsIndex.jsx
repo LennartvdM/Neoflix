@@ -27,11 +27,15 @@ import './publications-index.css';
  *
  * The masthead holds the heading and lede from content.js and the
  * collection's facts, counted from records.js. Each paper is a
- * catalogue record — its number, type and year, title, every author,
- * then its bibliographic fields laid out key over value, the opening of
- * its summary and three ways onward (its page, its PDF, its citation) —
- * with the publisher's page where it stands laid beside it as a plate,
- * offset from the record and overlapping its edge.
+ * catalogue record, in pieces that each sit where they belong: a label
+ * on the record's edge (number, type, year); the record itself (title,
+ * every author, the opening of its summary, three ways onward, and at
+ * its foot the identifiers: DOI, licence, access); and the "Published
+ * in" slip with the journal, volume, issue, pages and date, tucked over
+ * the record's edge. They lie on the publisher's page where the paper
+ * stands, which is the entry's ground: full bleed, unframed, showing
+ * down the left and across the top, the record running past its lower
+ * edge.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -246,13 +250,14 @@ function PaperEntry({ section, open, lead }) {
   const go = open(path);
   const doi = doiUrl(record);
   return (
-    <article id={id} className={`pi-entry${record.preview ? ' pi-entry--plate' : ''}`} aria-labelledby={`${id}-title`}>
-      {/* The publisher's page, as a sheet laid beside the record: a
-          background graphic, linked (for the pointer only) to where it
-          is. The record's doi field is the link for everyone else. */}
+    <article id={id} className={`pi-entry${record.preview ? ' pi-entry--ground' : ''}`} aria-labelledby={`${id}-title`}>
+      {/* The publisher's page as the ground the record lies on: full
+          bleed inside the entry, no frame of its own. Linked, for the
+          pointer only, to where it is; the record's doi field is the
+          link for everyone else. */}
       {record.preview && doi && (
         <a
-          className="pi-plate"
+          className="pi-ground"
           href={doi}
           target="_blank"
           rel="noopener noreferrer"
@@ -260,18 +265,18 @@ function PaperEntry({ section, open, lead }) {
           aria-hidden="true"
           style={{ backgroundImage: `url("${assetUrl(record.preview)}")` }}
         >
-          <span className="pi-plate__tag">
+          <span className="pi-ground__tag">
             {record.publisher}
             <ArrowUpRight size={13} strokeWidth={2.2} />
           </span>
         </a>
       )}
       <div className="pi-card pi-record">
-        <p className="pi-record__head">
-          <span className="pi-record__n">{String(number).padStart(2, '0')}</span>
-          <span className="pi-record__type">{record.type}</span>
-          {licenceInfo(record) && <span className="pi-open">Open access</span>}
-          <span className="pi-record__year">{yearOf(record)}</span>
+        {/* The label on its spine: number, kind, year. */}
+        <p className="pi-label">
+          <span className="pi-label__n">{String(number).padStart(2, '0')}</span>
+          <span>{record.type}</span>
+          <span className="pi-label__year">{yearOf(record)}</span>
         </p>
         <h3 className="pi-record__title" id={`${id}-title`}>
           <a href={path} onClick={go}>
@@ -286,7 +291,6 @@ function PaperEntry({ section, open, lead }) {
             </React.Fragment>
           ))}
         </p>
-        <RecordFields record={record} doi={doi} />
         {teaser && <div className="pi-prose pi-record__teaser" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />}
         <div className="pi-record__actions">
           <a className="pi-btn pi-btn--primary" href={path} onClick={go}>
@@ -296,7 +300,9 @@ function PaperEntry({ section, open, lead }) {
           {pdf && <PdfButton pdf={pdf} />}
           <CiteButton record={record} />
         </div>
+        <RecordId record={record} doi={doi} />
       </div>
+      <RecordSlip record={record} />
     </article>
   );
 }
@@ -307,34 +313,66 @@ const doiPrefix = (doi) => doi.slice(0, doi.indexOf('/') + 1);
 const doiSuffix = (doi) => doi.slice(doi.indexOf('/') + 1);
 
 /**
- * The record's bibliographic facts, laid out as the fields they are —
- * one key and value per line, as a catalogue (or the YAML behind one)
- * has them.
- * Empty fields are left out rather than shown as dashes.
+ * Where the paper stands, as the slip a publisher sets beside an
+ * article: "Published in", the journal, then volume, issue, pages and
+ * date one key and value per line, as a catalogue (or the YAML behind
+ * one) has them. Empty fields are left out rather than shown as dashes.
  */
-function RecordFields({ record, doi }) {
+function RecordSlip({ record }) {
   const pages = record.pages ? String(record.pages) : '';
   const fields = [
-    ['journal', <em>{record.journal}</em>],
     ['volume', record.volume],
     ['issue', record.issue],
     [/[–-]/.test(pages) ? 'pages' : 'article', pages],
     ['published', formatDate(record.published)],
-    ['doi', doi && (
-      <a href={doi} target="_blank" rel="noopener noreferrer">
-        {doiPrefix(record.doi)}<wbr />{doiSuffix(record.doi)}
-      </a>
-    )],
-    ['licence', licenceInfo(record)?.code],
   ].filter(([, value]) => value);
   return (
-    <dl className="pi-fields">
-      {fields.map(([key, value]) => (
-        <div key={key} className="pi-field">
-          <dt>{key}</dt>
-          <dd>{value}</dd>
+    <aside className="pi-slip" aria-label="Where it is published">
+      <p className="pi-slip__kicker">Published in</p>
+      <p className="pi-slip__journal">{record.journal}</p>
+      <dl className="pi-fields">
+        {fields.map(([key, value]) => (
+          <div key={key} className={`pi-field pi-field--${key}`}>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
+}
+
+/**
+ * The paper's identifiers at the foot of its record, where a call
+ * number goes: its DOI, and its licence and access when it is open.
+ */
+function RecordId({ record, doi }) {
+  const licence = licenceInfo(record);
+  if (!doi && !licence) return null;
+  return (
+    <dl className="pi-id">
+      {doi && (
+        <div className="pi-id__doi">
+          <dt>doi</dt>
+          <dd>
+            <a href={doi} target="_blank" rel="noopener noreferrer">
+              {doiPrefix(record.doi)}<wbr />{doiSuffix(record.doi)}
+            </a>
+          </dd>
         </div>
-      ))}
+      )}
+      {licence && (
+        <>
+          <div>
+            <dt>licence</dt>
+            <dd>{licence.code}</dd>
+          </div>
+          <div>
+            <dt>access</dt>
+            <dd className="pi-id__open">open</dd>
+          </div>
+        </>
+      )}
     </dl>
   );
 }

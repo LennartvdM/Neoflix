@@ -7,7 +7,7 @@ citation box, details, the PDF).
 | | |
 |---|---|
 | `PublicationsPage.jsx` | The route: hands the sections to the index |
-| `PublicationsIndex.jsx`, `publications-index.css` | `/publications`, at every width: on the video backdrop: contents on dark glass, a masthead that is a window onto the video (heading, counted facts), then cards of paper — the preface (its opening, folding out into the whole), then one catalogue record per paper — with the video between them. A record is the paper's facts laid out as a catalogue lists them (`RecordFields`: `journal:`, `volume:`, `doi:` … one per line, keys aligned), beside a plate of the publisher's page that sits apart from it and overlaps its edge |
+| `PublicationsIndex.jsx`, `publications-index.css` | `/publications`, at every width: on the video backdrop: contents on dark glass, a masthead that is a window onto the video (heading, counted facts), then cards of paper — the preface (its opening, folding out into the whole), then one catalogue record per paper — with the video between them. Each paper is in pieces on one grid, on the publisher's page as its ground: a label on the record's edge (number, type, year), the record (title, authors, summary's opening, actions, and at its foot `doi:` `licence:` `access:` — `RecordId`), and a "Published in" slip with the journal, volume, issue, pages and date, one `key:` per line (`RecordSlip`) |
 | `PublisherGround.jsx`, `publisher-ground.css` | The publisher's page as a band across the top of a paper's own page (see below) |
 | `PaperCover.jsx`, `paper-cover.css` | A paper drawn as one volume of a series — number, year, short name, journal, the logo's arcs — set from its record, never an image. Used in the index's contents and on each paper's page. |
 | `PaperPage.jsx`, `paper-page.css` | One paper's own page |
@@ -33,8 +33,9 @@ The PDFs themselves are in `public/papers/`. Replace one under the same
 name (the Studio's PDF tab does this) and its address, page count and size
 all follow. `public/previews/` holds a screenshot of each paper's page at its
 publisher (WebP, about 1100px wide, cookie banner dismissed), named by
-the record's `preview`. On /publications it is the plate beside each
-record (a background image, cropped from its top left); on the paper's
+the record's `preview`. On /publications it is each entry's ground
+(full bleed, cropped from its top left, the record and slip lying on
+it); on the paper's
 own page `PublisherGround.jsx` lays it as a band across the top of the
 masthead, at full strength, with the cover straddling its edge. A new paper needs one taken by hand: the
 publishers turn automated browsers away.
