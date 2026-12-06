@@ -50,7 +50,7 @@ the phone version, that page's words and that page's styles, side by side.
 | Citation formats, Google Scholar tags (generated — don't type citations) | `pages/publications/citations.js` |
 | A paper's own page (`/publications/<paper>`) | `pages/publications/PaperPage.jsx`, `paper-page.css` |
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
-| Preview thumbnails on article cards | `public/previews/` |
+| The publisher's page behind each paper's cover (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
 ## /toolbox (the guide) — `pages/toolbox/`
 

@@ -92,7 +92,7 @@ export const publicationRecords = {
       'videotape recording',
     ],
     pdf: '/papers/narrative-review-frontiers-2022.pdf',
-    preview: '/previews/narrative-review-frontiers-preview.png',
+    preview: '/previews/narrative-review-frontiers-preview.webp',
   },
   providers: {
     type: 'Original research',
@@ -118,7 +118,7 @@ export const publicationRecords = {
     licence: null,
     keywords: [],
     pdf: '/papers/providers-perspective-adc-fetal-neonatal-2024.pdf',
-    preview: '/previews/providers-perspective-bmj-preview.png',
+    preview: '/previews/providers-perspective-bmj-preview.webp',
   },
   recordreflectrefine: {
     type: 'Quality improvement article',
@@ -144,7 +144,7 @@ export const publicationRecords = {
     licence: null,
     keywords: [],
     pdf: '/papers/record-reflect-refine-pediatric-research-2024.pdf',
-    preview: '/previews/record-reflect-refine-nature-preview.png',
+    preview: '/previews/record-reflect-refine-nature-preview.webp',
   },
   practicalguidance: {
     type: 'Quality improvement report',
@@ -201,7 +201,7 @@ export const publicationRecords = {
     licence: 'CC BY-NC',
     keywords: [],
     pdf: '/papers/practical-guidance-bmj-open-quality-2024.pdf',
-    preview: '/previews/practical-guidance-bmj-open-quality-preview.png',
+    preview: '/previews/practical-guidance-bmj-open-quality-preview.webp',
   },
   drivingresearch: {
     type: 'Clinical paper',
@@ -261,7 +261,7 @@ export const publicationRecords = {
       'breathing',
     ],
     pdf: '/papers/driving-research-resuscitation-2024.pdf',
-    preview: '/previews/driving-research-sciencedirect-preview.png',
+    preview: '/previews/driving-research-sciencedirect-preview.webp',
   },
   internationalcollab: {
     type: 'Research article',
@@ -321,7 +321,7 @@ export const publicationRecords = {
       'international',
     ],
     pdf: '/papers/international-collaboration-children-2026.pdf',
-    preview: '/previews/international-collaboration-mdpi-preview.png',
+    preview: '/previews/international-collaboration-mdpi-preview.webp',
   },
 };
 

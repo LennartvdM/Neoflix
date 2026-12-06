@@ -452,6 +452,9 @@
   grid-template-rows: auto auto 1fr;
   column-gap: 44px;
   padding: 44px 48px 44px 44px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
 
 .pi-paper__cover {
@@ -626,6 +629,7 @@
   .pi-mast { padding: 56px 40px 36px; }
   .pi-preface { padding: 44px 40px; }
   .pi-paper { grid-template-columns: 132px minmax(0, 1fr); column-gap: 32px; padding: 36px 36px 36px 32px; }
+  .pi-paper .publisher-ground { --ground-w: 190px; --ground-scale: 0.42; }
 }
 
 /* Phones: the cards run nearly edge to edge, the masthead is the
@@ -675,6 +679,7 @@
     padding: 22px 18px;
   }
   .pi-paper__head { align-self: center; }
+  .pi-paper .publisher-ground { --ground-w: 120px; --ground-scale: 0.34; bottom: auto; height: 150px; }
   .pi-paper__title { margin-bottom: 0; font-size: 18px; }
   .pi-paper__meta { margin-top: 16px; }
   .pi-paper__source { margin-bottom: 0; font-size: 13px; }

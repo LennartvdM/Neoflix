@@ -9,6 +9,7 @@ import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
 import PaperCover from './PaperCover';
+import PublisherGround from './PublisherGround';
 import { PUBLICATIONS_INTRO } from './content';
 import { collectionFacts, formatDate, licenceInfo, prefaceParts, shortAuthors, yearOf } from './records';
 import { vancouver } from './citations';
@@ -29,7 +30,8 @@ import './publications-index.css';
  * collection's facts, counted from records.js. Each paper is a cover
  * (PaperCover — drawn from its record, never an image), its citation
  * details, the opening of its summary and three ways onward: its own
- * page, its PDF, its citation.
+ * page, its PDF, its citation. Faded into each card's background is
+ * the publisher's page where the paper stands (PublisherGround).
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -244,6 +246,7 @@ function PaperEntry({ section, total, open }) {
   const go = open(path);
   return (
     <article id={id} className="pi-card pi-paper" aria-labelledby={`${id}-title`}>
+      <PublisherGround record={record} />
       <a className="pi-paper__cover" href={path} onClick={go} tabIndex={-1} aria-hidden="true">
         <PaperCover number={number} total={total} name={title} record={record} />
       </a>

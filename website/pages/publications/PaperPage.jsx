@@ -22,6 +22,7 @@ import {
 import { vancouver, apa, apaText, bibtex, ris, citeKey } from './citations';
 import { pdfMeta } from './pdfPages';
 import PaperCover from './PaperCover';
+import PublisherGround from './PublisherGround';
 import './paper-page.css';
 
 /**
@@ -96,6 +97,7 @@ export default function PaperPage() {
         </nav>
 
         <header className="paper-page__masthead">
+          <PublisherGround record={record} tone="navy" />
           {position >= 0 && (
             <PaperCover
               className="paper-page__cover"

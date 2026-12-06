@@ -8,6 +8,7 @@ citation box, details, the PDF).
 |---|---|
 | `PublicationsPage.jsx` | The route: hands the sections to the index |
 | `PublicationsIndex.jsx`, `publications-index.css` | `/publications`, at every width: on the video backdrop: contents on dark glass, a masthead that is a window onto the video (heading, counted facts), then cards of paper — the preface (its opening, folding out into the whole), one per paper — with the video between them |
+| `PublisherGround.jsx`, `publisher-ground.css` | The publisher's page as a background graphic under the cover (see below) |
 | `PaperCover.jsx`, `paper-cover.css` | A paper drawn as one volume of a series — number, year, short name, journal, the logo's arcs — set from its record, never an image. Used on the index and each paper's page. |
 | `PaperPage.jsx`, `paper-page.css` | One paper's own page |
 | `records.js` | **The facts**, once: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract, PDF path. Plus what is read from them: names, ORCIDs, dates, licences, the abstract's parts, the preface's parts, and `collectionFacts()` — the numbers under the heading. |
@@ -30,9 +31,12 @@ count or a year by hand anywhere — fix the record and everything follows.
 
 The PDFs themselves are in `public/papers/`. Replace one under the same
 name (the Studio's PDF tab does this) and its address, page count and size
-all follow. `public/previews/` holds screenshots of the publishers' pages
-that the index used to show; the record's `preview` field still names
-them, but nothing draws them now that each paper has a cover.
+all follow. `public/previews/` holds a screenshot of each paper's page at its
+publisher (WebP, about 1100px wide, cookie banner dismissed), named by
+the record's `preview`. `PublisherGround.jsx` lays it under the paper's
+cover, on /publications and on the paper's own page, so the publisher's
+name shows in the corner. A new paper needs one taken by hand: the
+publishers turn automated browsers away.
 
 `records.js`, `citations.js` and `pdfPages.js` are also read by build
 scripts running in plain Node, so they must not use any Vite-only syntax

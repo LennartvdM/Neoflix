@@ -1,0 +1,61 @@
+/* PublisherGround — see PublisherGround.jsx. The host must be
+   position: relative with isolation: isolate (and clip its corners);
+   the ground sits at z-index -1, above the host's own background and
+   under everything else in it. */
+
+.publisher-ground {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.publisher-ground img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  /* every screenshot at the same fraction of its real size, so the
+     publishers' pages read alike whatever width they were taken at */
+  transform: scale(var(--ground-scale, 0.5));
+  transform-origin: 0 0;
+  user-select: none;
+}
+
+/* On a card: the page lies under the cover, as if the cover had been
+   put down on a printout of it — the publisher's name shows in the
+   corner above the cover, the page runs out below it, and it fades
+   before the card's words begin. */
+.publisher-ground--paper {
+  left: 0;
+  width: var(--ground-w, 250px);
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  filter: grayscale(0.2);
+  -webkit-mask-image:
+    linear-gradient(to right, #000 50%, transparent),
+    linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 50%, transparent),
+    linear-gradient(to bottom, #000 55%, transparent);
+  mask-composite: intersect;
+}
+
+/* Under a paper page's navy masthead, the same idea behind its cover,
+   under a navy veil. */
+.publisher-ground--navy {
+  right: 0;
+  width: var(--ground-w, 260px);
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+  mask-image: linear-gradient(to right, transparent, #000 30%);
+}
+.publisher-ground--navy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 28, 49, 0.85), rgba(14, 28, 49, 0.5));
+}

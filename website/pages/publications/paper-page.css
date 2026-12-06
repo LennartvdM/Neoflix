@@ -65,6 +65,9 @@
 /* ── Masthead ───────────────────────────────────────────────────────── */
 
 .paper-page__masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: flow-root;
   padding: 40px 48px 36px;
   border-radius: var(--pp-radius);
@@ -662,6 +665,8 @@
     width: 64px;
     margin: 0 0 8px 16px;
   }
+
+  .paper-page__masthead .publisher-ground { --ground-w: 110px; --ground-scale: 0.34; }
 
   /* one fact a line: a wrapped line must not open with a dot */
   .paper-page__source { flex-direction: column; gap: 2px; }
