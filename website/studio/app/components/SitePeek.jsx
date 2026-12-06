@@ -29,6 +29,13 @@
  * The frames are same-origin (`frame-src 'self'` in netlify.toml), take no
  * pointer and no focus, and are sandboxed so the page in them can't
  * navigate the Studio.
+ *
+ * Until its live page is there — the first moments after the Studio
+ * opens, or a frame reloading — the window shows a snapshot of the page
+ * baked into the Studio (assets/site-peeks/, made by
+ * scripts/bake-site-peeks.mjs), and the live page fades in over it when
+ * it arrives. A snapshot a little out of date does no harm: it is only
+ * ever on screen for a moment. Without one, the page's name stands in.
  */
 import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Globe, Search } from 'lucide-react';
@@ -36,15 +43,18 @@ import { useJsFile } from '../site/useJsFile.js';
 import { GooglePreview, SocialPreview, ROUTES_FILE, OG_IMAGE } from '../site/SeoEditor.jsx';
 import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
 import { assetUrl } from '../state/workspace.js';
+import homeShot from '../assets/site-peeks/home.jpg';
+import neoflixShot from '../assets/site-peeks/neoflix.jpg';
+import publicationsShot from '../assets/site-peeks/publications.jpg';
 import '../styles/site.css';
 
 // `live`: the address it is shown under; `frame`: the one loaded (the
 // built site answers /neoflix with a redirect to /neoflix/ — a round trip
 // saved).
 export const SITE_PEEKS = {
-  home: { title: 'Homepage', live: '/', frame: '/', files: ['website/pages/home/'] },
-  neoflix: { title: 'Neoflix', live: '/neoflix', frame: '/neoflix/', files: ['website/pages/neoflix/'] },
-  publications: { title: 'Publications', live: '/publications', frame: '/publications/', files: ['website/pages/publications/', 'website/public/papers/'] },
+  home: { title: 'Homepage', live: '/', frame: '/', shot: homeShot, files: ['website/pages/home/'] },
+  neoflix: { title: 'Neoflix', live: '/neoflix', frame: '/neoflix/', shot: neoflixShot, files: ['website/pages/neoflix/'] },
+  publications: { title: 'Publications', live: '/publications', frame: '/publications/', shot: publicationsShot, files: ['website/pages/publications/', 'website/public/papers/'] },
   seo: { title: 'Search & sharing', live: null, files: [ROUTES_FILE] },
 };
 const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live);
@@ -55,6 +65,7 @@ const FRAME_H = 900;
 const PREWARM_MS = 2500; // after the thumbnails are ready, before the first frame loads
 const NEXT_MS = 400; // between one frame being ready and the next starting
 const FRESH_MS = 10 * 60 * 1000;
+const FADE_MS = 220; // a live page arriving over the snapshot
 
 const negate = (pad) =>
   String(pad || 0)
@@ -77,19 +88,23 @@ export function SiteSheet({ which, paper }) {
   const site = SITE_PEEKS[which];
   if (!site) return null;
   if (!site.live) return <SeoSheet />;
-  return <LiveSlot which={which} title={site.title} paper={paper} />;
+  return <LiveSlot which={which} title={site.title} shot={site.shot} paper={paper} />;
 }
 
-/** Where the kept frame is laid (SiteFrames); the page's name until it is. */
-function LiveSlot({ which, title, paper }) {
+/** Where the kept frame is laid (SiteFrames): the baked snapshot until it is. */
+function LiveSlot({ which, title, shot, paper }) {
   useEffect(() => want(which), [which]);
   const scale = paper.width / FRAME_W;
   return (
     <div className="st-sitepeek" data-site-slot={which} style={{ margin: negate(paper.pad), height: FRAME_H * scale }}>
-      <div className="st-sitepeek-wait">
-        <strong>{title}</strong>
-        <span>Opening the live page…</span>
-      </div>
+      {shot ? (
+        <img className="st-sitepeek-shot" src={shot} alt="" draggable="false" />
+      ) : (
+        <div className="st-sitepeek-wait">
+          <strong>{title}</strong>
+          <span>Opening the live page…</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -153,9 +168,11 @@ export function SiteFrames() {
       for (const which of Object.keys(state.current)) {
         const s = state.current[which];
         if (!s.clip || !s.frame) continue;
-        const slot = s.ready ? document.querySelector(`.docs-peek-layer [data-site-slot="${which}"]`) : null;
-        const view = slot?.closest('.docs-peek-view');
-        if (!slot || !view) {
+        const slot = document.querySelector(`.docs-peek-layer [data-site-slot="${which}"]`);
+        // When the window first showed this page (the snapshot, perhaps).
+        if (slot && !slot.dataset.since) slot.dataset.since = String(performance.now());
+        const view = s.ready ? slot?.closest('.docs-peek-view') : null;
+        if (!view) {
           if (s.shown) {
             s.shown = false;
             s.clip.style.visibility = 'hidden';
@@ -178,13 +195,23 @@ export function SiteFrames() {
         s.clip.style.transform = `translate3d(${v.left}px, ${v.top}px, 0)`;
         s.clip.style.width = `${v.width}px`;
         s.clip.style.height = `${v.height}px`;
-        s.clip.style.opacity = card ? getComputedStyle(card).opacity : '1';
         s.frame.style.transform = `translate3d(${r.left - v.left}px, ${r.top - v.top}px, 0) scale(${r.width / FRAME_W})`;
+        const now = performance.now();
         if (!s.shown) {
           s.shown = true;
+          // Ready as the window opened: simply there. Arriving while the
+          // snapshot was already showing: fade in over it.
+          s.fade = now - Number(slot.dataset.since) > 60 ? now : null;
           s.clip.style.visibility = 'visible';
           media(s.frame, true);
         }
+        let opacity = card ? Number(getComputedStyle(card).opacity) : 1;
+        if (s.fade != null) {
+          const k = Math.min((now - s.fade) / FADE_MS, 1);
+          opacity *= k * k * (3 - 2 * k);
+          if (k >= 1) s.fade = null;
+        }
+        s.clip.style.opacity = String(opacity);
       }
       // Every frame while one is showing; a few times a second otherwise.
       if (any) raf = requestAnimationFrame(tick);

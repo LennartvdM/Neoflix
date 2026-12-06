@@ -8,6 +8,7 @@
     "prestudio": "npm run build:docs",
     "studio": "vite --open /studio/",
     "test:studio": "node --test studio/test/*.test.mjs",
+    "bake:site-peeks": "node scripts/bake-site-peeks.mjs",
     "prebuild": "npm run build:docs && npm run build:publications-zip",
     "build": "vite build",
     "postbuild": "node scripts/build-route-html.mjs",

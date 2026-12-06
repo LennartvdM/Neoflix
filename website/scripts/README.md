@@ -12,6 +12,12 @@ framework — so any of them can be run on its own while debugging.
 | `lib/compile-docs.mjs` | The GitBook-markdown compiler itself (`compilePage`), used by `build-docs.mjs` **and** by the Studio's previews, so the preview is the build. Pure: no filesystem access, safe in the browser. |
 | `lib/assemble-toolbox.mjs` | Every file of `docs-content/` in, the whole toolbox out (`assembleToolbox`): the manifest and all compiled pages. `build-docs.mjs` reads the files, calls it and writes the result; the Studio calls it in the browser on every edit, for the preview tab, with a cache so only the changed page is compiled again. Pure, like the compiler. |
 
+Not part of the build:
+
+| Script | Does |
+|---|---|
+| `bake-site-peeks.mjs` | Snapshots of Home, Neoflix and Publications for the Studio (`studio/app/assets/site-peeks/`): what the thumbnail of a site page shows until the live page has loaded behind it. Run by hand after a page's first screen changes visibly — `npm run bake:site-peeks -- --base http://localhost:5173` with the site running. Needs Playwright, which the site does not depend on. |
+
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML
 Vite emits.
 
