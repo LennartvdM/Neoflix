@@ -21,14 +21,17 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* The logo's mark (public/favicon.svg), whole and upright, below the
-   number and the year and clear of the title. */
+/* The logo's mark (public/favicon.svg), upright and in its own teal,
+   set large and run off the cover's top right corner — the eye inside
+   the cover, the outer rings cropped by its edges — above the title
+   and clear of the number and year, which sit together top left. */
 .paper-cover__mark {
   position: absolute;
-  top: 21cqw;
-  right: 9cqw;
+  top: -17cqw;
+  left: 25cqw;
   display: block;
-  width: 44cqw;
+  width: 98cqw;
+  max-width: none;
   height: auto;
   pointer-events: none;
   user-select: none;
@@ -38,7 +41,7 @@
   position: absolute;
   inset: 7.5cqw 8cqw auto 9.5cqw;
   display: flex;
-  justify-content: space-between;
+  gap: 3cqw;
   color: rgba(255, 255, 255, 0.66);
   font-size: 6.4cqw;
   font-weight: 650;
@@ -92,11 +95,10 @@
 }
 
 .paper-cover--mini .paper-cover__mark {
-  top: 13cqw;
-  right: auto;
-  left: 50%;
-  width: 62cqw;
-  transform: translateX(-50%);
+  /* run off the same corner, ending above the number */
+  top: -31cqw;
+  left: 16cqw;
+  width: 102cqw;
 }
 
 .paper-cover__mini-n {
