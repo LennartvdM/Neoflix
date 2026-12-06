@@ -436,13 +436,21 @@
    opens up. */
 .pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; border-top-right-radius: 22px; }
 .pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; }
+/* The actions have no tile of their own: the two buttons are the
+   tiles, on the same grid and gaps as the rest, with the video
+   between them. */
 .pi-entry__actions {
   grid-area: actions;
   display: grid;
-  align-content: center;
-  gap: 8px;
-  padding: 16px;
-  background: var(--paper);
+  grid-auto-rows: 1fr;
+  gap: var(--tile-gap);
+  background: none;
+}
+.pi-entry__actions .pi-act {
+  min-height: 56px;
+  padding: 8px 20px 8px 24px;
+  border: 0;
+  border-radius: 4px;
 }
 .pi-entry__about { grid-area: about; padding: 22px 24px 26px; background: var(--paper); }
 
@@ -765,7 +773,7 @@ a.pi-entry__band:hover::after { opacity: 1; }
   .pi-entry__head,
   .pi-entry__body,
   .pi-entry__about { padding: 20px 20px 22px; }
-  .pi-entry__actions { padding: 14px; }
+  .pi-entry__actions .pi-act { padding: 8px 20px; }
   .pi-art__title { font-size: 20px; }
   .pi-art__kind { font-size: 13px; }
   .pi-art__kind > .pi-art__n { display: none; }
