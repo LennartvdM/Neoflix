@@ -448,39 +448,45 @@
 
 /* The top of the publisher's page — their name, the journal, their
    menu — as a print: at its own size (a pixel to a pixel, from its top
-   left), in the site's navy instead of its own colours, and running
-   out to the right. Untreated it reads as a menu bar of this site.
-   Pointed at, it shows its own colours: it is a way to the page it
-   is a picture of. */
+   left), in the site's navy instead of its own colours, and thinning
+   out to the right until the video shows through it. Untreated it
+   reads as a menu bar of this site. Pointed at, it shows its own
+   colours: it is a way to the page it is a picture of.
+
+   The navy is three backgrounds blended in one box (white; the page,
+   keeping only its light and dark; navy screened over that, so black
+   prints navy and white stays white) — in one box so the whole print
+   can be made translucent without the navy tinting what is behind. */
 .pi-entry__band {
   grid-area: band;
   position: relative;
   display: block;
   min-height: 120px;
   overflow: hidden;
-  isolation: isolate;
+  background: none;
 }
 .pi-entry__band::before,
 .pi-entry__band::after {
   content: '';
   position: absolute;
   inset: 0;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.12));
 }
 .pi-entry__band::before {
-  background: var(--shot) no-repeat left top;
-  filter: grayscale(1) contrast(0.9);
-  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 96%);
-  mask-image: linear-gradient(to right, #000 35%, transparent 96%);
-  transition: filter 0.35s var(--pi-ease);
+  background-color: #fff;
+  background-image: linear-gradient(var(--pi-navy), var(--pi-navy)), var(--shot);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-blend-mode: screen, luminosity;
 }
-/* screen: black prints navy, white stays white */
+/* the page in its own colours, for the pointer */
 .pi-entry__band::after {
-  background: var(--pi-navy);
-  mix-blend-mode: screen;
+  background: #fff var(--shot) no-repeat left top;
+  opacity: 0;
   transition: opacity 0.35s var(--pi-ease);
 }
-a.pi-entry__band:hover::before { filter: none; }
-a.pi-entry__band:hover::after { opacity: 0; }
+a.pi-entry__band:hover::after { opacity: 1; }
 
 /* type | open access | published — and which of the six this is */
 .pi-art__kind {
@@ -581,6 +587,7 @@ a.pi-entry__band:hover::after { opacity: 0; }
 .pi-art__doi a:focus-visible,
 .pi-about a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; border-radius: 3px; }
 .pi-art__doi a { color: var(--pi-navy); overflow-wrap: break-word; }
+.pi-art__doi-end { white-space: nowrap; }
 .pi-art__doi svg { display: inline; margin-left: 3px; vertical-align: -1px; }
 
 /* a part's name */

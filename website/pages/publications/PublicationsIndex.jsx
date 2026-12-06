@@ -470,8 +470,12 @@ function PaperEntry({ section, open, lead, total }) {
             <a href={doi} target="_blank" rel="noopener noreferrer">
               https://doi.org/
               <wbr />
-              {record.doi}
-              <ArrowUpRight size={13} aria-hidden="true" />
+              {record.doi.slice(0, -4)}
+              {/* the arrow stays with the DOI's last characters */}
+              <span className="pi-art__doi-end">
+                {record.doi.slice(-4)}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </span>
             </a>
           </p>
         )}
