@@ -17,7 +17,7 @@ import { href } from '../lib/router.js';
 import { Badge } from '../components/ui.jsx';
 
 export const ROUTES_FILE = 'website/shared/routeMeta.js';
-const OG_IMAGE = 'website/public/og-preview.png';
+export const OG_IMAGE = 'website/public/og-preview.png';
 const TOKEN = '${SITE_NAME}';
 const CHIP = '{site name}';
 
@@ -116,7 +116,7 @@ export default function SeoEditor() {
   );
 }
 
-function GooglePreview({ url, title, description }) {
+export function GooglePreview({ url, title, description }) {
   const u = new URL(url);
   const crumbs = [u.hostname.replace(/^www\./, ''), ...u.pathname.split('/').filter(Boolean)];
   return (
@@ -134,7 +134,7 @@ function GooglePreview({ url, title, description }) {
   );
 }
 
-function SocialPreview({ title, description, image, url }) {
+export function SocialPreview({ title, description, image, url }) {
   return (
     <div className="st-social" aria-label="Shared link preview">
       <div className="st-social-img" style={{ backgroundImage: `url("${image}")` }} />
