@@ -27,12 +27,12 @@ import './publications-index.css';
  *
  * The masthead holds the heading and lede from content.js and the
  * collection's facts, counted from records.js. Each paper is one
- * object, rounded outside and square inside, its content cased in its
- * metadata: a strip of dark glass over it (number, type, date, rights,
- * the PDF) and one under it (journal, volume, pages, DOI, publisher), a
- * field to a cell; between them a sheet of paper with the publisher's
- * page printed into one side and the record on the other (title, every
- * author, the opening of its summary, three ways onward).
+ * object, rounded outside and square inside, in two parts that meet on
+ * a hairline: a sheet of paper with the publisher's page printed into
+ * one side and the record on the other (title, every author, the
+ * opening of its summary, three ways onward), and beside it a column
+ * of the contents' glass with its data, a field to a cell (number,
+ * type, journal, volume, pages, date, publisher, DOI, rights, the PDF).
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -250,36 +250,28 @@ function PaperEntry({ section, open, lead, total }) {
   const pages = record.pages ? String(record.pages) : '';
   const facsimile = record.preview ? { backgroundImage: `url("${assetUrl(record.preview)}")` } : null;
 
-  // What the record is, over the paper; where it stands, under it.
-  const head = [
-    ['type', 'type', record.type],
-    ['published', 'published', formatDate(record.published)],
-    ['rights', 'rights', licence ? `${licence.code} · open access` : record.publisher && `© ${record.publisher}`],
-    ['pdf', 'pdf', pdf && pdfMeta(pdf)],
-  ];
-  const foot = [
-    ['journal', 'journal', <em>{record.journal}</em>],
-    ['volume', 'volume', record.volume && (record.issue ? `${record.volume} (${record.issue})` : record.volume)],
-    ['pages', /[–-]/.test(pages) ? 'pages' : 'article', pages],
-    ['doi', 'doi', doi && (
+  // The paper's data, in the order the column lists it. (Where the
+  // column is narrow these go two or four to a row: the order is
+  // chosen so the short ones pair up.)
+  const cells = [
+    ['journal', 'Journal', <em>{record.journal}</em>],
+    ['volume', 'Volume', record.volume && (record.issue ? `${record.volume} (${record.issue})` : record.volume)],
+    ['pages', /[–-]/.test(pages) ? 'Pages' : 'Article', pages],
+    ['published', 'Published', formatDate(record.published)],
+    ['publisher', 'Publisher', record.publisher],
+    ['doi', 'DOI', doi && (
       <a href={doi} target="_blank" rel="noopener noreferrer">
         {record.doi.slice(0, record.doi.indexOf('/') + 1)}
         <wbr />
         {record.doi.slice(record.doi.indexOf('/') + 1)}
       </a>
     )],
-    ['publisher', 'publisher', record.publisher],
+    ['rights', 'Rights', licence ? `${licence.code} · open access` : record.publisher && `© ${record.publisher}`],
+    ['pdf', 'PDF', pdf && pdfMeta(pdf)],
   ];
 
   return (
     <article id={id} className="pi-entry" aria-labelledby={`${id}-title`}>
-      <div className="pi-strip pi-strip--head">
-        <p className="pi-strip__n" aria-label={`Paper ${number} of ${total}`}>
-          {String(number).padStart(2, '0')}
-        </p>
-        <Cells cells={head} />
-      </div>
-
       <div className={`pi-sheet${facsimile ? ' pi-sheet--facsimile' : ''}`}>
         {/* The publisher's page, printed into the sheet: its background,
             not a picture on it. Linked, for the pointer only, to where
@@ -316,16 +308,27 @@ function PaperEntry({ section, open, lead, total }) {
         </div>
       </div>
 
-      <div className="pi-strip pi-strip--foot">
-        <Cells cells={foot} />
-      </div>
+      <aside className="pi-data" aria-label="Publication details">
+        <div className="pi-data__head">
+          <p className="pi-data__n" aria-label={`Paper ${number} of ${total}`}>
+            {String(number).padStart(2, '0')}
+          </p>
+          <dl className="pi-data__type">
+            <div className="pi-cell">
+              <dt>Type</dt>
+              <dd>{record.type}</dd>
+            </div>
+          </dl>
+        </div>
+        <Cells cells={cells} />
+      </aside>
     </article>
   );
 }
 
 /**
- * A strip's fields, a cell each, key over value — the record as the
- * data it is. The cells are placed by name (publications-index.css),
+ * The column's fields, a cell each, label over value — the record as
+ * the data it is. The cells are placed by name (publications-index.css),
  * so every paper has the same grid; a field a paper lacks keeps its
  * cell, empty, so the grid holds.
  */
