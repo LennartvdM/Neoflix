@@ -400,11 +400,14 @@
 
 /* One paper: an article's page as its publisher sets it out, in the
    site's type — broken into its parts. Each part is a tile of paper;
-   the video shows in the gaps between them. The entry clips its own
-   corners, so a tile is rounded only where it is the entry's outside
-   and all but square where it meets another tile. */
+   the video shows in the gaps between them. A tile is rounded only
+   where it is the entry's outside (each such corner is named below:
+   the entry cannot clip them, the download's lip has to reach out of
+   it) and all but square where it meets another tile. */
 .pi-entry {
   --tile-gap: 8px;
+  --r: 22px;
+  --lip: 14px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 272px;
   grid-template-rows: auto auto 1fr;
@@ -413,8 +416,7 @@
     'head about'
     'body about';
   gap: var(--tile-gap);
-  overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--r);
   box-shadow: 0 30px 60px -30px rgba(6, 14, 28, 0.6);
 }
 .pi-entry--plain {
@@ -434,8 +436,10 @@
 /* The header's corner at the crossing of the four tiles is rounded
    like the entry's outside: the one place inside where the video
    opens up. */
-.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; border-top-right-radius: 22px; }
-.pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; }
+.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; border-top-right-radius: var(--r); }
+.pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; border-bottom-left-radius: var(--r); }
+.pi-entry--plain .pi-entry__head { border-top-left-radius: var(--r); }
+.pi-entry--brief .pi-entry__head { border-bottom-left-radius: var(--r); }
 /* The actions have no tile of their own: the two buttons are the
    tiles, on the same grid and gaps as the rest, with the video
    between them. */
@@ -452,7 +456,24 @@
   border: 0;
   border-radius: 4px;
 }
-.pi-entry__about { grid-area: about; padding: 22px 24px 26px; background: var(--paper); }
+.pi-entry__actions .pi-act--primary { border-top-right-radius: var(--r); }
+/* The download has a lip: its end is rounded and reaches out past the
+   entry's edge, so it reads as something to press, not as one more
+   tile of facts. */
+.pi-entry__actions .pi-act:not(.pi-act--primary) {
+  margin-right: calc(-1 * var(--lip));
+  padding-right: calc(20px + var(--lip));
+  border-radius: 4px 30px 30px 4px;
+  box-shadow: 0 10px 20px -12px rgba(6, 14, 28, 0.55);
+}
+.pi-entry__actions .pi-act:not(.pi-act--primary):hover { background: var(--paper); }
+.pi-entry__actions .pi-act:not(.pi-act--primary):hover svg { transform: translateY(2px); }
+.pi-entry__about {
+  grid-area: about;
+  padding: 22px 24px 26px;
+  border-bottom-right-radius: var(--r);
+  background: var(--paper);
+}
 
 /* The top of the publisher's page — their name, the journal, their
    menu — as a print: at its own size (a pixel to a pixel, from its top
@@ -471,6 +492,7 @@
   display: block;
   min-height: 120px;
   overflow: hidden;
+  border-top-left-radius: var(--r);
   background: none;
 }
 .pi-entry__band::before,
@@ -696,7 +718,14 @@ a.pi-entry__band:hover::after { opacity: 1; }
     grid-template-areas: none;
   }
   .pi-entry > .pi-piece { grid-area: auto; }
-  .pi-entry__head { border-top-right-radius: 4px; }
+  /* the outside is now the first tile's top and the last one's foot */
+  .pi-entry__head,
+  .pi-entry__body,
+  .pi-entry--brief .pi-entry__head { border-radius: 4px; }
+  .pi-entry__band,
+  .pi-entry--plain .pi-entry__head { border-radius: var(--r) var(--r) 4px 4px; }
+  .pi-entry__about { border-radius: 4px 4px var(--r) var(--r); }
+  .pi-entry__actions .pi-act--primary { border-top-right-radius: 4px; }
   .pi-entry__band { min-height: 112px; }
   .pi-entry__actions { grid-template-columns: 1fr 1fr; }
   .pi-about { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
@@ -768,8 +797,7 @@ a.pi-entry__band:hover::after { opacity: 1; }
   .pi-preface { padding: 32px 20px; }
   .pi-papers__head { padding: 20px 10px 0; }
   .pi-papers__title { font-size: 26px; }
-  .pi-entry { border-radius: 18px; }
-  .pi-entry { --tile-gap: 6px; }
+  .pi-entry { --tile-gap: 6px; --r: 18px; --lip: 6px; }
   .pi-entry__head,
   .pi-entry__body,
   .pi-entry__about { padding: 20px 20px 22px; }
