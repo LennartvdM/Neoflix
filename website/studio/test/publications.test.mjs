@@ -122,17 +122,16 @@ test('the collection, counted: people once however they are spelled', () => {
   assert.equal(collectionFacts(['providers']).coauthors, R.providers.authors.length - 1);
 });
 
-test('the preface as a foreword: opening, rest, pull quote, signature', () => {
+test('the preface: opening, rest, signature', () => {
   const md = 'One.\n\nTwo **strong**.\n\nThree.\n\nLet us go on, one step at a time.\n\n<span>- Veerle</span>';
   const p = prefaceParts(md);
   assert.equal(p.opening, 'One.\n\nTwo **strong**.');
   assert.equal(p.rest, 'Three.\n\nLet us go on, one step at a time.');
-  assert.equal(p.quote, 'Let us go on, one step at a time.');
   assert.equal(p.signature, 'Veerle');
   assert.equal(p.minutes, 1);
   assert.equal(prefaceParts('Only.\n\n— V. Heesters').signature, 'V. Heesters');
   assert.equal(prefaceParts('A line - with a dash.').signature, '', 'a dash in prose is not a signature');
-  assert.equal(prefaceParts('').quote, '');
+  assert.deepEqual(prefaceParts(''), { opening: '', rest: '', signature: '', minutes: 1 });
 });
 
 test('PDF meta: pages and size, singular when it is one page', () => {

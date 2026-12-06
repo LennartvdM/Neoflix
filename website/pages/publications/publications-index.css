@@ -321,48 +321,13 @@
 }
 .pi-chip[aria-current] .pi-chip__n { color: var(--pi-teal-ink); }
 
-/* ── Foreword ───────────────────────────────────────────────────────── */
+/* ── Preface ────────────────────────────────────────────────────────── */
 
-.pi-foreword {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 48px;
-  padding: 56px 56px 52px;
+.pi-preface {
+  padding: 52px 56px 48px;
 }
 
-.pi-foreword__quote {
-  position: sticky;
-  top: calc(var(--pi-top) + 40px);
-  margin: 0;
-}
-
-.pi-foreword__quote blockquote { margin: 0; }
-
-.pi-foreword__mark {
-  display: block;
-  width: 40px;
-  height: auto;
-  margin-bottom: 18px;
-  fill: var(--pi-teal);
-}
-
-.pi-foreword__quote p {
-  margin: 0;
-  color: var(--pi-navy);
-  font-size: 26px;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.pi-foreword__quote figcaption {
-  margin-top: 16px;
-  color: var(--pi-muted);
-  font-size: 14px;
-  font-weight: 600;
-}
-.pi-foreword__quote figcaption::before { content: '— '; }
+.pi-preface__body { max-width: 720px; }
 
 .pi-prose {
   color: var(--pi-ink-2);
@@ -380,36 +345,36 @@
   line-height: 1.7;
 }
 
-.pi-foreword__more {
+.pi-preface__more {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.5s var(--pi-ease);
 }
-.pi-foreword__more > div {
+.pi-preface__more > div {
   min-height: 0;
   overflow: hidden;
   opacity: 0;
   transition: opacity 0.35s;
 }
-.pi-foreword__more[data-open] { grid-template-rows: 1fr; }
-.pi-foreword__more[data-open] > div { opacity: 1; }
+.pi-preface__more[data-open] { grid-template-rows: 1fr; }
+.pi-preface__more[data-open] > div { opacity: 1; }
 
 /* while folded, the opening's last lines fade out */
-.pi-foreword__body[data-folded] .pi-prose--lead {
+.pi-preface__body[data-folded] .pi-prose--lead {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5.5em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 5.5em), transparent);
 }
-.pi-foreword__more .pi-prose { padding-top: 1em; }
+.pi-preface__more .pi-prose { padding-top: 1em; }
 
-.pi-foreword__sign {
+.pi-preface__sign {
   margin: 1.4em 0 0;
   color: var(--pi-navy);
   font-size: 18px;
   font-weight: 650;
 }
-.pi-foreword__sign::before { content: '— '; color: var(--pi-teal); }
+.pi-preface__sign::before { content: '— '; color: var(--pi-teal); }
 
-.pi-foreword__toggle {
+.pi-preface__toggle {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -423,9 +388,9 @@
   font-weight: 650;
   cursor: pointer;
 }
-.pi-foreword__toggle:hover { color: var(--pi-teal-ink); }
-.pi-foreword__toggle:focus-visible { outline: 2px solid var(--pi-teal); outline-offset: 4px; border-radius: 4px; }
-.pi-foreword__time {
+.pi-preface__toggle:hover { color: var(--pi-teal-ink); }
+.pi-preface__toggle:focus-visible { outline: 2px solid var(--pi-teal); outline-offset: 4px; border-radius: 4px; }
+.pi-preface__time {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--pi-fill);
@@ -433,9 +398,9 @@
   font-size: 12px;
   font-weight: 600;
 }
-.pi-foreword__arrow { transition: transform 0.25s var(--pi-ease); }
-.pi-foreword__toggle:hover .pi-foreword__arrow { transform: translateX(3px); }
-.pi-foreword__toggle[aria-expanded='true'] .pi-foreword__arrow { transform: rotate(-90deg); }
+.pi-preface__arrow { transition: transform 0.25s var(--pi-ease); }
+.pi-preface__toggle:hover .pi-preface__arrow { transform: translateX(3px); }
+.pi-preface__toggle[aria-expanded='true'] .pi-preface__arrow { transform: rotate(-90deg); }
 
 /* ── The papers ─────────────────────────────────────────────────────── */
 
@@ -655,13 +620,11 @@
   .pi-shell { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
   .pi-rail { display: none; }
   .pi-chips { display: block; top: calc(var(--pi-top) + 10px); }
-  .pi-foreword__quote { top: calc(var(--pi-top) + 90px); }
 }
 
 @media (max-width: 860px) {
   .pi-mast { padding: 56px 40px 36px; }
-  .pi-foreword { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 44px 40px; }
-  .pi-foreword__quote { position: static; }
+  .pi-preface { padding: 44px 40px; }
   .pi-paper { grid-template-columns: 132px minmax(0, 1fr); column-gap: 32px; padding: 36px 36px 36px 32px; }
 }
 
@@ -698,8 +661,7 @@
   }
   .pi-chips__track { padding: 8px 10px; }
   .pi-card { border-radius: 18px; }
-  .pi-foreword { padding: 32px 20px; }
-  .pi-foreword__quote p { font-size: 21px; }
+  .pi-preface { padding: 32px 20px; }
   .pi-papers__head { padding: 20px 10px 0; }
   .pi-papers__title { font-size: 26px; }
   .pi-paper {

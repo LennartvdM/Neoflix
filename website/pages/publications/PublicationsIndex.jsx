@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Download, Quote } from 'lucide-react';
+import { ArrowRight, Check, Download, PenLine, Quote } from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
@@ -21,8 +21,8 @@ import './publications-index.css';
  * The page is the toolbox's materials put to a publisher's use, laid
  * on the site's video backdrop: a pane of dark glass holding the
  * contents, a masthead that is a window onto the video, then cards of
- * the site's paper — the preface, laid out as a foreword, and one per
- * paper — with the video showing between them. The backdrop follows
+ * the site's paper — the preface (its opening, folding out into the
+ * whole) and one per paper — with the video showing between them. The backdrop follows
  * the card being read (sectionToVideo in content.js).
  *
  * The masthead holds the heading and lede from content.js and the
@@ -101,7 +101,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                 <li>
                   <a href="#preface" className="pi-rail__row" aria-current={active === 'preface' ? 'location' : undefined} onClick={jump(go, 'preface')}>
                     <span className="pi-rail__tile">
-                      <Quote size={14} strokeWidth={2.2} aria-hidden="true" />
+                      <PenLine size={14} strokeWidth={2.2} aria-hidden="true" />
                     </span>
                     <span className="pi-rail__text">
                       <span className="pi-rail__name">{preface.title}</span>
@@ -161,7 +161,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
             </div>
           </nav>
 
-          {preface && <Foreword section={preface} lead={facts.lead} />}
+          {preface && <Preface section={preface} lead={facts.lead} />}
 
           <section className="pi-papers" aria-labelledby="pi-papers-title">
             <header className="pi-papers__head">
@@ -203,45 +203,32 @@ function Fact({ label, value }) {
   );
 }
 
-/* ── The preface, as a foreword ─────────────────────────────────────── */
+/* ── The preface ───────────────────────────────────────────────────── */
 
-function Foreword({ section, lead }) {
+function Preface({ section, lead }) {
   const [open, setOpen] = useState(false);
-  const { opening, rest, quote, signature, minutes } = useMemo(() => prefaceParts(section.content), [section.content]);
+  const { opening, rest, signature, minutes } = useMemo(() => prefaceParts(section.content), [section.content]);
   const signedBy = signature || (lead ? lead.split(' ')[0] : '');
 
   return (
-    <section id={section.id} className="pi-card pi-foreword" aria-labelledby="pi-foreword-title">
-      <div className="pi-foreword__aside">
-        <p className="pi-eyebrow" id="pi-foreword-title">
-          {section.title}
-        </p>
-        {quote && (
-          <figure className="pi-foreword__quote">
-            <svg className="pi-foreword__mark" viewBox="0 0 50 36" aria-hidden="true" focusable="false">
-              <path d="M0 36V22.4C0 10 6.8 2.6 19.6 0l2 5.6c-6.8 2-10.2 6-10.6 12.4H21v18H0Zm29 0V22.4C29 10 35.8 2.6 48.6 0l2 5.6c-6.8 2-10.2 6-10.6 12.4H50v18H29Z" />
-            </svg>
-            <blockquote>
-              <p>{quote}</p>
-            </blockquote>
-            {signedBy && <figcaption>{signedBy}</figcaption>}
-          </figure>
-        )}
-      </div>
-      <div className="pi-foreword__body" data-folded={(rest && !open) || undefined}>
+    <section id={section.id} className="pi-card pi-preface" aria-labelledby="pi-preface-title">
+      <p className="pi-eyebrow" id="pi-preface-title">
+        {section.title}
+      </p>
+      <div className="pi-preface__body" data-folded={(rest && !open) || undefined}>
         <div className="pi-prose pi-prose--lead" dangerouslySetInnerHTML={{ __html: renderMarkdown(opening) }} />
         {rest && (
           <>
-            <div className="pi-foreword__more" id="pi-foreword-more" data-open={open || undefined} aria-hidden={!open}>
+            <div className="pi-preface__more" id="pi-preface-more" data-open={open || undefined} aria-hidden={!open}>
               <div>
                 <div className="pi-prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(rest) }} />
-                {signedBy && <p className="pi-foreword__sign">{signedBy}</p>}
+                {signedBy && <p className="pi-preface__sign">{signedBy}</p>}
               </div>
             </div>
-            <button type="button" className="pi-foreword__toggle" aria-expanded={open} aria-controls="pi-foreword-more" onClick={() => setOpen((v) => !v)}>
+            <button type="button" className="pi-preface__toggle" aria-expanded={open} aria-controls="pi-preface-more" onClick={() => setOpen((v) => !v)}>
               {open ? 'Show less' : `Read the whole ${section.title.toLowerCase()}`}
-              {!open && <span className="pi-foreword__time">{minutes} min</span>}
-              <ArrowRight size={15} aria-hidden="true" className="pi-foreword__arrow" />
+              {!open && <span className="pi-preface__time">{minutes} min</span>}
+              <ArrowRight size={15} aria-hidden="true" className="pi-preface__arrow" />
             </button>
           </>
         )}

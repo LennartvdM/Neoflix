@@ -455,9 +455,8 @@ export function shortAuthors(record, max = 3) {
 
 /**
  * The preface as /publications lays it out: its opening (two
- * paragraphs), the rest, its closing line (the pull quote), the name it
- * is signed with ("<span>- Veerle</span>" → "Veerle") and how long it
- * takes to read.
+ * paragraphs), the rest, the name it is signed with
+ * ("<span>- Veerle</span>" → "Veerle") and how long it takes to read.
  */
 export function prefaceParts(markdown) {
   const blocks = String(markdown || '')
@@ -470,12 +469,10 @@ export function prefaceParts(markdown) {
     signature = last.replace(/<[^>]+>/g, '').replace(/^[\s\-–—]+/, '').trim();
     blocks.pop();
   }
-  const quote = (blocks.at(-1) || '').replace(/[*_`#>]/g, '').trim();
   const words = blocks.join(' ').split(/\s+/).length;
   return {
     opening: blocks.slice(0, 2).join('\n\n'),
     rest: blocks.slice(2).join('\n\n'),
-    quote,
     signature,
     minutes: Math.max(1, Math.round(words / 220)),
   };
