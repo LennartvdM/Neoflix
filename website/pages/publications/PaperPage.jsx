@@ -229,7 +229,9 @@ export default function PaperPage() {
                 {record.doi && (
                   <Fact label="DOI">
                     <a href={doi} target="_blank" rel="noopener noreferrer">
-                      {record.doi}
+                      {record.doi.slice(0, record.doi.indexOf('/') + 1)}
+                      <wbr />
+                      {record.doi.slice(record.doi.indexOf('/') + 1)}
                     </a>
                   </Fact>
                 )}

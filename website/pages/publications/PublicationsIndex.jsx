@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Download, PenLine, Quote } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, PenLine, Quote } from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
@@ -9,9 +9,8 @@ import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
 import PaperCover from './PaperCover';
-import PublisherGround from './PublisherGround';
 import { PUBLICATIONS_INTRO } from './content';
-import { collectionFacts, formatDate, licenceInfo, prefaceParts, shortAuthors, yearOf } from './records';
+import { collectionFacts, doiUrl, formatDate, licenceInfo, prefaceParts, yearOf } from './records';
 import { vancouver } from './citations';
 import { pdfMeta } from './pdfPages';
 import './publications-index.css';
@@ -27,11 +26,12 @@ import './publications-index.css';
  * the card being read (sectionToVideo in content.js).
  *
  * The masthead holds the heading and lede from content.js and the
- * collection's facts, counted from records.js. Each paper is a cover
- * (PaperCover — drawn from its record, never an image), its citation
- * details, the opening of its summary and three ways onward: its own
- * page, its PDF, its citation. Faded into each card's background is
- * the publisher's page where the paper stands (PublisherGround).
+ * collection's facts, counted from records.js. Each paper is a
+ * catalogue record — its number, type and year, title, every author,
+ * then its bibliographic fields laid out key over value, the opening of
+ * its summary and three ways onward (its page, its PDF, its citation) —
+ * with the publisher's page where it stands laid beside it as a plate,
+ * offset from the record and overlapping its edge.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -176,7 +176,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
             <ol className="pi-papers__list">
               {papers.map((p) => (
                 <li key={p.id}>
-                  <PaperEntry section={p} total={total} open={open} />
+                  <PaperEntry section={p} open={open} lead={facts.lead} />
                 </li>
               ))}
             </ol>
@@ -241,40 +241,54 @@ function Preface({ section, lead }) {
 
 /* ── One paper ──────────────────────────────────────────────────────── */
 
-function PaperEntry({ section, total, open }) {
-  const { id, paper: record, number, path, pdf, teaser, title } = section;
+function PaperEntry({ section, open, lead }) {
+  const { id, paper: record, number, path, pdf, teaser } = section;
   const go = open(path);
+  const doi = doiUrl(record);
   return (
-    <article id={id} className="pi-card pi-paper" aria-labelledby={`${id}-title`}>
-      <PublisherGround record={record} />
-      <a className="pi-paper__cover" href={path} onClick={go} tabIndex={-1} aria-hidden="true">
-        <PaperCover number={number} total={total} name={title} record={record} />
-      </a>
-      <div className="pi-paper__head">
-        <p className="pi-paper__kicker">
-          <span className="pi-paper__n">{String(number).padStart(2, '0')}</span>
-          {record.type}
+    <article id={id} className={`pi-entry${record.preview ? ' pi-entry--plate' : ''}`} aria-labelledby={`${id}-title`}>
+      {/* The publisher's page, as a sheet laid beside the record: a
+          background graphic, linked (for the pointer only) to where it
+          is. The record's doi field is the link for everyone else. */}
+      {record.preview && doi && (
+        <a
+          className="pi-plate"
+          href={doi}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${assetUrl(record.preview)}")` }}
+        >
+          <span className="pi-plate__tag">
+            {record.publisher}
+            <ArrowUpRight size={13} strokeWidth={2.2} />
+          </span>
+        </a>
+      )}
+      <div className="pi-card pi-record">
+        <p className="pi-record__head">
+          <span className="pi-record__n">{String(number).padStart(2, '0')}</span>
+          <span className="pi-record__type">{record.type}</span>
+          {licenceInfo(record) && <span className="pi-open">Open access</span>}
+          <span className="pi-record__year">{yearOf(record)}</span>
         </p>
-        <h3 className="pi-paper__title" id={`${id}-title`}>
+        <h3 className="pi-record__title" id={`${id}-title`}>
           <a href={path} onClick={go}>
             {record.title}
           </a>
         </h3>
-      </div>
-      <div className="pi-paper__meta">
-        <p className="pi-paper__byline">{shortAuthors(record, 3)}</p>
-        <p className="pi-paper__source">
-          <em>{record.journal}</em>
-          <span className="pi-paper__sep" aria-hidden="true">
-            {' · '}
-          </span>
-          <span className="pi-paper__date">{formatDate(record.published)}</span>
-          {licenceInfo(record) && <span className="pi-open">Open access</span>}
+        <p className="pi-record__authors">
+          {record.authors.map((name, i) => (
+            <React.Fragment key={name}>
+              {i > 0 && ', '}
+              {name === lead ? <strong>{name}</strong> : name}
+            </React.Fragment>
+          ))}
         </p>
-      </div>
-      <div className="pi-paper__body">
-        {teaser && <div className="pi-prose pi-paper__teaser" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />}
-        <div className="pi-paper__actions">
+        <RecordFields record={record} doi={doi} />
+        {teaser && <div className="pi-prose pi-record__teaser" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />}
+        <div className="pi-record__actions">
           <a className="pi-btn pi-btn--primary" href={path} onClick={go}>
             Read the article
             <ArrowRight size={16} aria-hidden="true" />
@@ -284,6 +298,44 @@ function PaperEntry({ section, total, open }) {
         </div>
       </div>
     </article>
+  );
+}
+
+// A DOI may break after its registrant prefix (10.1016/) rather than at
+// any character — '10.1016/j.resuscitation.2023.110053'.
+const doiPrefix = (doi) => doi.slice(0, doi.indexOf('/') + 1);
+const doiSuffix = (doi) => doi.slice(doi.indexOf('/') + 1);
+
+/**
+ * The record's bibliographic facts, laid out as the fields they are —
+ * one key and value per line, as a catalogue (or the YAML behind one)
+ * has them.
+ * Empty fields are left out rather than shown as dashes.
+ */
+function RecordFields({ record, doi }) {
+  const pages = record.pages ? String(record.pages) : '';
+  const fields = [
+    ['journal', <em>{record.journal}</em>],
+    ['volume', record.volume],
+    ['issue', record.issue],
+    [/[–-]/.test(pages) ? 'pages' : 'article', pages],
+    ['published', formatDate(record.published)],
+    ['doi', doi && (
+      <a href={doi} target="_blank" rel="noopener noreferrer">
+        {doiPrefix(record.doi)}<wbr />{doiSuffix(record.doi)}
+      </a>
+    )],
+    ['licence', licenceInfo(record)?.code],
+  ].filter(([, value]) => value);
+  return (
+    <dl className="pi-fields">
+      {fields.map(([key, value]) => (
+        <div key={key} className="pi-field">
+          <dt>{key}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
