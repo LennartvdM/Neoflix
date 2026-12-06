@@ -44,13 +44,13 @@ the phone version, that page's words and that page's styles, side by side.
 |---|---|
 | The heading and the sentence under it (`PUBLICATIONS_INTRO`); the preface; each paper's plain-words summary (the index shows its first paragraph, the paper's page all of it) | `pages/publications/content.js` |
 | The numbers under the heading (papers, years, journals, co-authors, open access) | counted from `records.js` — `collectionFacts()`; never typed |
-| The layout of `/publications`: contents, masthead, the preface, each paper's catalogue record (which fields show where: `RecordSlip`, `RecordId`) | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
+| The layout of `/publications`: contents, masthead, the preface, each paper's sheet and the plate of data under it (which fields show: `RecordPlate`) | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
 | A paper's cover (in the index's contents and on its own page) | `pages/publications/PaperCover.jsx` — drawn from the record: number, year, short name, journal |
 | Every fact about a paper: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract (feeds the index, the paper pages, citations and search-engine data) | `pages/publications/records.js` |
 | Citation formats, Google Scholar tags (generated — don't type citations) | `pages/publications/citations.js` |
 | A paper's own page (`/publications/<paper>`) | `pages/publications/PaperPage.jsx`, `paper-page.css` |
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
-| The publisher's page — the ground of each entry on the index, the band across a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
+| The publisher's page — one side of each paper's sheet on the index, the band across a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
 ## /toolbox (the guide) — `pages/toolbox/`
 
