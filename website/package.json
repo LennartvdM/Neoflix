@@ -17,6 +17,7 @@
     "build:publications-zip": "node scripts/build-publications-zip.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
     "framer-motion": "^10.12.16",
     "lucide-react": "^0.536.0",
     "react": "^18.2.0",

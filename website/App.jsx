@@ -5,6 +5,7 @@ import MobileDock from './shared/MobileDock';
 import RouteSlider from './shared/motion/RouteSlider';
 import BackdropProvider from './shared/backdrop/BackdropProvider';
 import { TransitionProvider } from './shared/motion/TransitionContext';
+import { countView } from './lib/visits';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import ErrorBoundary from './shared/ErrorBoundary';
@@ -35,6 +36,11 @@ function AppShell() {
   // to be updated by hand. The build writes the same values into each
   // route's HTML for anything that doesn't run JavaScript.
   useDocumentMeta();
+
+  // The cookieless visitor count (lib/visits.js; read in the Studio).
+  React.useEffect(() => {
+    countView(location.pathname);
+  }, [location.pathname]);
 
   // After a client-side navigation, move focus into the new page's
   // region. Without this, focus stays on the navbar link that was

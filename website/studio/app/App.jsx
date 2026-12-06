@@ -22,6 +22,7 @@ import Overview from './views/Overview.jsx';
 const ChangeRequests = lazy(() => import('./views/ChangeRequests.jsx'));
 const Media = lazy(() => import('./views/Media.jsx'));
 const Health = lazy(() => import('./views/Health.jsx'));
+const Visitors = lazy(() => import('./views/Visitors.jsx'));
 const Settings = lazy(() => import('./views/Settings.jsx'));
 const SitePage = lazy(() => import('./views/SitePage.jsx'));
 const HistoryView = lazy(() => import('./views/HistoryView.jsx'));
@@ -112,6 +113,9 @@ function Frame({ viaStage }) {
       break;
     case 'health':
       view = <Health />;
+      break;
+    case 'visitors':
+      view = <Visitors />;
       break;
     case 'settings':
       view = <Settings />;

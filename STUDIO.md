@@ -184,6 +184,13 @@ below it):
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, and similar housekeeping, each linked to the
   page that needs it.
+- **Visitors** — how many people visit the site, over the last 7, 30 or 90
+  days or a year: visits, pages viewed and papers downloaded, visits per day
+  (per week over a year, with a table view), and ranked lists of the pages
+  read, where visitors came from, devices, countries, papers downloaded and
+  links followed out. Counted by the site itself without cookies (see
+  *Privacy and security*); the numbers start from the day it went live and
+  are shown only on the live site, to editors.
 
 ### Still done by a developer (or by asking the AI assistant)
 
@@ -376,8 +383,20 @@ posts on each commit.
 - `/studio/` is `noindex`, excluded in `robots.txt`, never framed and never
   cached. The public pages don't load any Studio code — `build.sh`'s smoke
   checks fail the deploy if they ever do.
-- No cookies, no analytics, no third-party services. Every edit is an
-  ordinary, attributed commit in the repository.
+- No cookies and no third-party services. Every edit is an ordinary,
+  attributed commit in the repository.
+- The visitor numbers are counts, not records. The site's beacon
+  (`website/lib/visits.js`) says which page was shown, and on the first
+  page of a visit which site linked to it (host only) and whether a laptop,
+  tablet or phone layout was drawn; Netlify adds a country.
+  `server/visits.js` adds that to the day's totals in Netlify Blobs and
+  keeps nothing else — no cookie, no browser storage, no identifier, no
+  address, no user agent — so no two page views can be tied together.
+  Robots, frames, the preview tab, automated browsers and visitors who ask
+  not to be tracked (Do Not Track, Global Privacy Control) aren't counted.
+  Days older than 400 are forgotten. Only editors can read them: a Google
+  session on the editor list, or a GitHub sign-in that can push to the
+  repository (`/studio-api/visits` in `gate.js`).
 
 ---
 
@@ -456,7 +475,8 @@ don't trust (`--host`).
 | `website/studio/core/gitbook/` | GitBook markdown ⟷ editor document, **source-preserving**: untouched blocks are written back byte-for-byte |
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
-| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`), and `gate.js`: Google sign-in and the GitHub gate, deployed as the Netlify Function in `server/functions/` — the site's only server-side code |
+| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate and the visitor numbers for editors; `visits.js`: the cookieless visitor counter. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
+| `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |

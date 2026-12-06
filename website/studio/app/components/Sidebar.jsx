@@ -11,7 +11,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useStat
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone,
+  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
@@ -218,6 +218,9 @@ export default function Sidebar() {
         </NavLink>
         <NavLink icon={HeartPulse} to={href('health')} active={route.view === 'health'}>
           Site health
+        </NavLink>
+        <NavLink icon={BarChart3} to={href('visitors')} active={route.view === 'visitors'}>
+          Visitors
         </NavLink>
         <NavLink icon={SettingsIcon} to={href('settings')} active={route.view === 'settings'}>
           Settings

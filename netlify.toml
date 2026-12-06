@@ -5,11 +5,16 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The site's one server-side piece: the Studio's Google sign-in and the gate
-# that does GitHub work for editors without a GitHub account
-# (website/studio/server/gate.js, STUDIO.md "Sign in with Google"). It
-# answers /studio-api/google/* and /studio-api/gate/* only; visitors never
-# touch it, and it sets no cookies.
+# The site's server-side pieces, two Netlify Functions:
+#  - studio-gate: the Studio's Google sign-in, the gate that does GitHub work
+#    for editors without a GitHub account, and the visitor numbers for the
+#    Studio (website/studio/server/gate.js, STUDIO.md "Sign in with Google").
+#    It answers /studio-api/google/*, /studio-api/gate/* and
+#    /studio-api/visits; visitors never touch it.
+#  - visit: /api/visit, where the site's cookieless beacon
+#    (website/lib/visits.js) is added to the day's totals in Netlify Blobs
+#    (website/studio/server/visits.js; CLAUDE.md rule 8).
+# Neither sets a cookie.
 [functions]
   directory = "website/studio/server/functions"
 

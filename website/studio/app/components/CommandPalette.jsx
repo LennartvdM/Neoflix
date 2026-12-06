@@ -22,7 +22,7 @@ import { createPortal } from 'react-dom';
 import MiniSearch from 'minisearch';
 import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
-  Sun, PanelLeft, Image as ImageIcon, HeartPulse, Settings as SettingsIcon, Keyboard, LayoutDashboard, Radio, ExternalLink,
+  Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
@@ -397,6 +397,7 @@ export default function CommandPalette() {
       { key: 'a:overview', icon: LayoutDashboard, title: 'Go to the overview', keys: 'home dashboard start', run: () => go('home') },
       { key: 'a:media', icon: ImageIcon, title: 'Open files & media', desc: 'Upload images and files, see where they are used', keys: 'media images pictures files uploads library assets', run: () => go('media') },
       { key: 'a:health', icon: HeartPulse, title: 'Open site health', desc: 'Broken links, missing images, search previews', keys: 'health check broken links seo problems', run: () => go('health') },
+      { key: 'a:visitors', icon: BarChart3, title: 'Open visitors', desc: 'How many people visit, what they read, where they come from', keys: 'visitors analytics statistics stats traffic views visits downloads', run: () => go('visitors') },
       { key: 'a:crs', icon: GitPullRequest, title: 'See all change requests', keys: 'change requests review merge pull', run: () => go('changes') },
       { key: 'a:settings', icon: SettingsIcon, title: 'Open settings', keys: 'settings preferences options account theme autosave', run: () => go('settings') },
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },
