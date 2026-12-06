@@ -26,13 +26,13 @@ import './publications-index.css';
  * the card being read (sectionToVideo in content.js).
  *
  * The masthead holds the heading and lede from content.js and the
- * collection's facts, counted from records.js. Each paper is two
- * things, set off from one another: a sheet of paper with the
- * publisher's page printed into one side of it and the record typeset
- * on the other (type, title, every author, the opening of its summary,
- * three ways onward); and under it, like the label on a library shelf,
- * a plate of dark glass with its catalogue data, a field to a cell
- * (journal, volume, pages, date, DOI, publisher, the PDF, rights).
+ * collection's facts, counted from records.js. Each paper is one
+ * object, rounded outside and square inside, its content cased in its
+ * metadata: a strip of dark glass over it (number, type, date, rights,
+ * the PDF) and one under it (journal, volume, pages, DOI, publisher), a
+ * field to a cell; between them a sheet of paper with the publisher's
+ * page printed into one side and the record on the other (title, every
+ * author, the opening of its summary, three ways onward).
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -246,13 +246,44 @@ function PaperEntry({ section, open, lead, total }) {
   const { id, paper: record, number, path, pdf, teaser } = section;
   const go = open(path);
   const doi = doiUrl(record);
+  const licence = licenceInfo(record);
+  const pages = record.pages ? String(record.pages) : '';
   const facsimile = record.preview ? { backgroundImage: `url("${assetUrl(record.preview)}")` } : null;
+
+  // What the record is, over the paper; where it stands, under it.
+  const head = [
+    ['type', 'type', record.type],
+    ['published', 'published', formatDate(record.published)],
+    ['rights', 'rights', licence ? `${licence.code} · open access` : record.publisher && `© ${record.publisher}`],
+    ['pdf', 'pdf', pdf && pdfMeta(pdf)],
+  ];
+  const foot = [
+    ['journal', 'journal', <em>{record.journal}</em>],
+    ['volume', 'volume', record.volume && (record.issue ? `${record.volume} (${record.issue})` : record.volume)],
+    ['pages', /[–-]/.test(pages) ? 'pages' : 'article', pages],
+    ['doi', 'doi', doi && (
+      <a href={doi} target="_blank" rel="noopener noreferrer">
+        {record.doi.slice(0, record.doi.indexOf('/') + 1)}
+        <wbr />
+        {record.doi.slice(record.doi.indexOf('/') + 1)}
+      </a>
+    )],
+    ['publisher', 'publisher', record.publisher],
+  ];
+
   return (
     <article id={id} className="pi-entry" aria-labelledby={`${id}-title`}>
-      <div className={`pi-card pi-sheet${facsimile ? ' pi-sheet--facsimile' : ''}`}>
+      <div className="pi-strip pi-strip--head">
+        <p className="pi-strip__n" aria-label={`Paper ${number} of ${total}`}>
+          {String(number).padStart(2, '0')}
+        </p>
+        <Cells cells={head} />
+      </div>
+
+      <div className={`pi-sheet${facsimile ? ' pi-sheet--facsimile' : ''}`}>
         {/* The publisher's page, printed into the sheet: its background,
             not a picture on it. Linked, for the pointer only, to where
-            it is; the plate's doi is the link for everyone else. */}
+            it is; the doi cell is the link for everyone else. */}
         {facsimile &&
           (doi ? (
             <a className="pi-facsimile" href={doi} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" style={facsimile} />
@@ -260,10 +291,6 @@ function PaperEntry({ section, open, lead, total }) {
             <div className="pi-facsimile" aria-hidden="true" style={facsimile} />
           ))}
         <div className="pi-record">
-          <p className="pi-record__kicker">
-            <span>{record.type}</span>
-            {licenceInfo(record) && <span className="pi-record__open">Open access</span>}
-          </p>
           <h3 className="pi-record__title" id={`${id}-title`}>
             <a href={path} onClick={go}>
               {record.title}
@@ -288,52 +315,30 @@ function PaperEntry({ section, open, lead, total }) {
           </div>
         </div>
       </div>
-      <RecordPlate record={record} number={number} total={total} doi={doi} pdf={pdf} />
+
+      <div className="pi-strip pi-strip--foot">
+        <Cells cells={foot} />
+      </div>
     </article>
   );
 }
 
 /**
- * The paper's catalogue data, as the label on the shelf under it: its
- * number in the collection, then every bibliographic field in a cell
- * of its own, key over value — the record as the data it is. The cells
- * are placed by name (publications-index.css), so the grid is the same
- * for every paper and a field a paper lacks leaves its cell out.
+ * A strip's fields, a cell each, key over value — the record as the
+ * data it is. The cells are placed by name (publications-index.css),
+ * so every paper has the same grid; a field a paper lacks keeps its
+ * cell, empty, so the grid holds.
  */
-function RecordPlate({ record, number, total, doi, pdf }) {
-  const pages = record.pages ? String(record.pages) : '';
-  const licence = licenceInfo(record);
-  const cells = [
-    ['journal', 'journal', <em>{record.journal}</em>],
-    ['volume', 'volume', record.volume && (record.issue ? `${record.volume} (${record.issue})` : record.volume)],
-    ['pages', /[–-]/.test(pages) ? 'pages' : 'article', pages],
-    ['published', 'published', formatDate(record.published)],
-    ['publisher', 'publisher', record.publisher],
-    ['doi', 'doi', doi && (
-      <a href={doi} target="_blank" rel="noopener noreferrer">
-        {record.doi.slice(0, record.doi.indexOf('/') + 1)}
-        <wbr />
-        {record.doi.slice(record.doi.indexOf('/') + 1)}
-      </a>
-    )],
-    ['pdf', 'pdf', pdf && pdfMeta(pdf)],
-    ['rights', 'rights', licence ? `${licence.code} · open access` : record.publisher && `© ${record.publisher}`],
-  ].filter(([, , value]) => value);
+function Cells({ cells }) {
   return (
-    <aside className="pi-plate" aria-label="Catalogue record">
-      <p className="pi-plate__n">
-        <span className="pi-plate__no">{String(number).padStart(2, '0')}</span>
-        <span className="pi-plate__of">of {String(total).padStart(2, '0')}</span>
-      </p>
-      <dl className="pi-plate__cells">
-        {cells.map(([name, key, value]) => (
-          <div key={name} className={`pi-cell pi-cell--${name}`}>
-            <dt>{key}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
+    <dl className="pi-cells">
+      {cells.map(([name, key, value]) => (
+        <div key={name} className={`pi-cell pi-cell--${name}`}>
+          <dt>{key}</dt>
+          <dd>{value || <span aria-label="none">–</span>}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
