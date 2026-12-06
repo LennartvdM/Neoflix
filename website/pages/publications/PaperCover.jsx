@@ -12,8 +12,8 @@ import './paper-cover.css';
  * from the site's navy to its teal along the series, so six covers side
  * by side read as one set. The mark is Neoflix's own — the rings of the
  * logo the homepage's opening slide assembles, from the same file as
- * the site's icon and the navbar's (`public/favicon.svg`): whole,
- * upright and in its own teal, never redrawn.
+ * the site's icon and the navbar's (`public/favicon.svg`): upright,
+ * in its own teal, never redrawn; set large and cropped by the corner.
  *
  *   size="full"  the cover on a paper's own page
  *   size="mini"  a spine-sized swatch: colour, mark and number only
