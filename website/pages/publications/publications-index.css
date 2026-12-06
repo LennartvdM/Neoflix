@@ -446,36 +446,85 @@
 }
 
 /* One paper: an article's page as its publisher sets it out, in the
-   site's type. White and ruled; rounded outside, square inside. */
+   site's type — broken into its parts. Each part is a tile of paper;
+   the video shows in the gaps between them. The entry clips its own
+   corners, so a tile is rounded only where it is the entry's outside
+   and all but square where it meets another tile. */
 .pi-entry {
-  overflow: hidden;
-  border: 1px solid var(--pi-glass-edge);
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 30px 60px -30px rgba(6, 14, 28, 0.6);
-}
-
-/* The top of the publisher's page — their name, the journal, their
-   menu — at its own size (a pixel to a pixel, from its top left), so
-   it is as sharp as the capture and never stretched. */
-.pi-entry__band {
-  display: block;
-  height: 120px;
-  border-bottom: 1px solid var(--pi-edge);
-  background-color: #fff;
-  background-repeat: no-repeat;
-  background-position: left top;
-}
-
-.pi-art {
+  --tile-gap: 8px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 272px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'band actions'
+    'head about'
+    'body about';
+  gap: var(--tile-gap);
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -30px rgba(6, 14, 28, 0.6);
 }
+.pi-entry--plain {
+  grid-template-areas:
+    'head actions'
+    'head about'
+    'body about';
+}
+.pi-entry--brief { grid-template-areas: 'band actions' 'head about' 'head about'; }
+.pi-entry--plain.pi-entry--brief { grid-template-areas: 'head actions' 'head about' 'head about'; }
 
-.pi-art__main {
+.pi-piece {
   min-width: 0;
-  padding: 26px 40px 30px 36px;
+  border-radius: 4px;
+  background: #fff;
 }
+.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; }
+.pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; }
+.pi-entry__actions {
+  grid-area: actions;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--paper);
+}
+.pi-entry__about { grid-area: about; padding: 22px 24px 26px; background: var(--paper); }
+
+/* The top of the publisher's page — their name, the journal, their
+   menu — as a print: at its own size (a pixel to a pixel, from its top
+   left), in the site's navy instead of its own colours, and running
+   out to the right. Untreated it reads as a menu bar of this site.
+   Pointed at, it shows its own colours: it is a way to the page it
+   is a picture of. */
+.pi-entry__band {
+  grid-area: band;
+  position: relative;
+  display: block;
+  min-height: 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pi-entry__band::before,
+.pi-entry__band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.pi-entry__band::before {
+  background: var(--shot) no-repeat left top;
+  filter: grayscale(1) contrast(0.9);
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 96%);
+  mask-image: linear-gradient(to right, #000 35%, transparent 96%);
+  transition: filter 0.35s var(--pi-ease);
+}
+/* screen: black prints navy, white stays white */
+.pi-entry__band::after {
+  background: var(--pi-navy);
+  mix-blend-mode: screen;
+  transition: opacity 0.35s var(--pi-ease);
+}
+a.pi-entry__band:hover::before { filter: none; }
+a.pi-entry__band:hover::after { opacity: 0; }
 
 /* type | open access | published — and which of the six this is */
 .pi-art__kind {
@@ -532,6 +581,9 @@
   line-height: 1.55;
 }
 .pi-art__authors strong { color: var(--pi-ink); font-weight: 650; }
+/* a name is not broken across lines */
+.pi-art__authors strong,
+.pi-art__authors span { white-space: nowrap; }
 
 /* Journal volume(issue), pages (year) | Cite this article */
 .pi-art__cite,
@@ -575,11 +627,9 @@
 .pi-art__doi a { color: var(--pi-navy); overflow-wrap: break-word; }
 .pi-art__doi svg { display: inline; margin-left: 3px; vertical-align: -1px; }
 
-/* a section of the article's page: a rule, then its name */
+/* a part's name */
 .pi-art__h {
-  margin: 20px 0 8px;
-  padding-top: 18px;
-  border-top: 1px solid var(--pi-edge);
+  margin: 0 0 8px;
   color: var(--pi-ink);
   font-size: 15px;
   font-weight: 700;
@@ -607,16 +657,7 @@
 }
 .pi-art__keywords strong { color: var(--pi-ink-2); font-weight: 650; }
 
-/* What a publisher keeps beside the article: read it, download it,
-   and what is known about it. */
-.pi-art__side {
-  min-width: 0;
-  padding: 26px 24px 28px;
-  border-left: 1px solid var(--pi-edge);
-  background: var(--paper);
-}
-.pi-art__actions { display: grid; gap: 8px; }
-
+/* Read it, download it. */
 .pi-act {
   display: flex;
   align-items: center;
@@ -645,7 +686,7 @@
 .pi-act--primary:hover svg { transform: translateX(3px); }
 .pi-act.is-cooling { cursor: wait; opacity: 0.7; }
 
-.pi-art__side .pi-art__h { margin-top: 22px; font-size: 13px; }
+.pi-entry__about .pi-art__h { margin-bottom: 10px; font-size: 13px; }
 .pi-about { margin: 0; }
 .pi-about > div {
   display: grid;
@@ -663,18 +704,29 @@
 
 /* A narrower column (beside the contents on a small laptop). */
 @container papers (max-width: 860px) {
-  .pi-art { grid-template-columns: minmax(0, 1fr) 248px; }
-  .pi-art__main { padding: 24px 32px 28px; }
-  .pi-art__side { padding: 24px 20px 26px; }
+  .pi-entry { grid-template-columns: minmax(0, 1fr) 248px; }
+  .pi-entry__head { padding: 24px 32px 26px; }
+  .pi-entry__body { padding: 22px 32px 26px; }
+  .pi-entry__about { padding: 20px 20px 24px; }
   .pi-art__title { font-size: 22px; }
+  .pi-art__kind > .pi-art__n { display: none; }
+  .pi-about > div { grid-template-columns: 68px minmax(0, 1fr); }
 }
 
-/* Narrower still (a phone, a small tablet): what was beside the
-   article goes under it. */
+/* Narrower still (a phone, a small tablet): one column, in reading
+   order. */
 @container papers (max-width: 700px) {
-  .pi-art { grid-template-columns: minmax(0, 1fr); }
-  .pi-art__side { border-top: 1px solid var(--pi-edge); border-left: 0; }
-  .pi-art__actions { grid-template-columns: 1fr 1fr; }
+  .pi-entry,
+  .pi-entry--plain,
+  .pi-entry--brief,
+  .pi-entry--plain.pi-entry--brief {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+  .pi-entry > .pi-piece { grid-area: auto; }
+  .pi-entry__band { min-height: 112px; }
+  .pi-entry__actions { grid-template-columns: 1fr 1fr; }
   .pi-about { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .pi-about > div:nth-child(2) { padding-top: 0; border-top: 0; }
 }
@@ -745,8 +797,11 @@
   .pi-papers__head { padding: 20px 10px 0; }
   .pi-papers__title { font-size: 26px; }
   .pi-entry { border-radius: 18px; }
-  .pi-art__main { padding: 20px 20px 24px; }
-  .pi-art__side { padding: 20px 20px 24px; }
+  .pi-entry { --tile-gap: 6px; }
+  .pi-entry__head,
+  .pi-entry__body,
+  .pi-entry__about { padding: 20px 20px 22px; }
+  .pi-entry__actions { padding: 14px; }
   .pi-art__title { font-size: 20px; }
   .pi-art__kind { font-size: 13px; }
   .pi-art__kind > .pi-art__n { display: none; }
@@ -754,7 +809,7 @@
   .pi-art__kind > span:nth-last-child(2) { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
   .pi-art__citebtn { margin-left: 0; padding-left: 0; border-left: 0; }
   .pi-art__cite { display: flex; flex-direction: column; align-items: flex-start; }
-  .pi-art__actions { grid-template-columns: 1fr; }
+  .pi-entry__actions { grid-template-columns: 1fr; }
   .pi-about { grid-template-columns: 1fr; }
   .pi-about > div:nth-child(2) { padding-top: 7px; border-top: 1px solid var(--pi-edge); }
   .pi-foot { padding: 20px 18px; }

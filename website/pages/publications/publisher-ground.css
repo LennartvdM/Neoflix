@@ -1,5 +1,5 @@
 /* PublisherGround — see PublisherGround.jsx. A band across the top of
-   its host, at full strength: the host must be position: relative with
+   its host, printed in navy: the host must be position: relative with
    isolation: isolate and clip its corners, set --band to the band's
    height and start its own content below it. The ground sits at
    z-index -1, above the host's background and under everything else. */
@@ -29,6 +29,25 @@
   object-position: left top;
   user-select: none;
 }
+
+/* A print of the publisher's page, not a menu of this site: in the
+   site's navy instead of its own colours (screen: black prints navy,
+   white stays white), running out to the right. */
+.publisher-ground img {
+  filter: grayscale(1) contrast(0.9);
+  /* and running out to the right, as on /publications */
+  -webkit-mask-image: linear-gradient(to right, #000 35%, rgba(0, 0, 0, 0.12) 96%);
+  mask-image: linear-gradient(to right, #000 35%, rgba(0, 0, 0, 0.12) 96%);
+}
+.publisher-ground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* over the image, which its filter lifts into the same layer */
+  background: #1c3664;
+  mix-blend-mode: screen;
+}
+.publisher-ground::after { z-index: 2; }
 
 /* On a card the page runs out into the card's paper. */
 .publisher-ground--paper::after {

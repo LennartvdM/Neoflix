@@ -6,7 +6,7 @@ import './publisher-ground.css';
  * The publisher's page as a background graphic: a screenshot of where
  * the paper stands as the version of record (the record's `preview`, a
  * file in public/previews/), as a band across the top of the card or
- * masthead it belongs to, at full strength, with the paper's cover
+ * masthead it belongs to, printed in the site's navy, with the paper's cover
  * straddling its lower edge — the old publications page did the same.
  *
  * It says what a list of titles can't: these papers stand in journals

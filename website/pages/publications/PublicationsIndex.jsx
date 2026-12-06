@@ -1,5 +1,19 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Download, LockOpen, PenLine } from 'lucide-react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Download,
+  LockOpen,
+  PenLine,
+} from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
@@ -10,7 +24,14 @@ import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
 import PaperCover from './PaperCover';
 import { PUBLICATIONS_INTRO } from './content';
-import { collectionFacts, doiUrl, formatDate, licenceInfo, prefaceParts, yearOf } from './records';
+import {
+  collectionFacts,
+  doiUrl,
+  formatDate,
+  licenceInfo,
+  prefaceParts,
+  yearOf,
+} from './records';
 import { vancouver } from './citations';
 import { pdfMeta } from './pdfPages';
 import './publications-index.css';
@@ -28,14 +49,13 @@ import './publications-index.css';
  * The masthead holds the heading and lede from content.js and the
  * collection's facts, counted from records.js. Each paper is set out
  * the way its publisher sets out an article's page, in the site's own
- * type: the top of the publisher's page as a band across the top
- * (their name, the journal, their menu — a background, not a picture),
- * then the article's header — type | open access | published, the
- * title, the authors, the citation line and the DOI, a summary and the
- * keywords — beside a column of what a publisher keeps in a sidebar:
- * read it, download the PDF, the article's history, its licence and
- * publisher. White, ruled, square inside; only the entry's outside is
- * rounded.
+ * type, and broken into its parts — tiles with the video in the gaps
+ * between them, rounded only where they are the entry's outside:
+ * the top of the publisher's page (printed in navy, a background);
+ * read it / download the PDF; the article's header — type | open
+ * access | published, the title, the authors, the citation line and
+ * the DOI; the summary and keywords; and what is known about the
+ * article — its history, licence and publisher.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -65,7 +85,10 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
   const ids = sections.map((s) => s.id);
   const active = useScrollSpy(ids, NAV_OFFSET + 40, scrollRef);
   const deckIdx = blogIdxForSection(active);
-  useBackdropTarget('blog', deckIdx >= 0 ? { kind: 'video', deck: BLOG_DECK, topIdx: deckIdx } : null);
+  useBackdropTarget(
+    'blog',
+    deckIdx >= 0 ? { kind: 'video', deck: BLOG_DECK, topIdx: deckIdx } : null
+  );
 
   // Overscroll shows the page colour, not a white flash.
   useEffect(() => {
@@ -82,7 +105,10 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
     const el = document.getElementById(id);
     if (!container || !el) return;
     const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    container.scrollTo({ top: offsetIn(container, el), behavior: smooth ? 'smooth' : 'instant' });
+    container.scrollTo({
+      top: offsetIn(container, el),
+      behavior: smooth ? 'smooth' : 'instant',
+    });
     history.replaceState(null, '', `#${id}`);
   }, []);
 
@@ -105,7 +131,12 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
             <ol className="pi-rail__list">
               {preface && (
                 <li>
-                  <a href="#preface" className="pi-rail__row" aria-current={active === 'preface' ? 'location' : undefined} onClick={jump(go, 'preface')}>
+                  <a
+                    href="#preface"
+                    className="pi-rail__row"
+                    aria-current={active === 'preface' ? 'location' : undefined}
+                    onClick={jump(go, 'preface')}
+                  >
                     <span className="pi-rail__tile">
                       <PenLine size={14} strokeWidth={2.2} aria-hidden="true" />
                     </span>
@@ -118,8 +149,20 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
               )}
               {papers.map((p) => (
                 <li key={p.id}>
-                  <a href={`#${p.id}`} className="pi-rail__row" aria-current={active === p.id ? 'location' : undefined} onClick={jump(go, p.id)}>
-                    <PaperCover size="mini" number={p.number} total={total} name={p.title} record={p.paper} className="pi-rail__cover" />
+                  <a
+                    href={`#${p.id}`}
+                    className="pi-rail__row"
+                    aria-current={active === p.id ? 'location' : undefined}
+                    onClick={jump(go, p.id)}
+                  >
+                    <PaperCover
+                      size="mini"
+                      number={p.number}
+                      total={total}
+                      name={p.title}
+                      record={p.paper}
+                      className="pi-rail__cover"
+                    />
                     <span className="pi-rail__text">
                       <span className="pi-rail__name">{p.title}</span>
                       <span className="pi-rail__meta">
@@ -141,25 +184,58 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
         <main className="pi-main">
           <header className="pi-mast">
             <h1 className="pi-mast__title">{PUBLICATIONS_INTRO.heading}</h1>
-            {PUBLICATIONS_INTRO.lede && <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>}
+            {PUBLICATIONS_INTRO.lede && (
+              <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>
+            )}
             <dl className="pi-facts">
-              <Fact label={facts.papers === 1 ? 'Paper' : 'Papers'} value={facts.papers} />
-              {facts.from && <Fact label="Published" value={facts.from === facts.to ? facts.from : `${facts.from}–${String(facts.to).slice(-2)}`} />}
-              <Fact label={facts.journals === 1 ? 'Journal' : 'Journals'} value={facts.journals} />
+              <Fact
+                label={facts.papers === 1 ? 'Paper' : 'Papers'}
+                value={facts.papers}
+              />
+              {facts.from && (
+                <Fact
+                  label="Published"
+                  value={
+                    facts.from === facts.to
+                      ? facts.from
+                      : `${facts.from}–${String(facts.to).slice(-2)}`
+                  }
+                />
+              )}
+              <Fact
+                label={facts.journals === 1 ? 'Journal' : 'Journals'}
+                value={facts.journals}
+              />
               {facts.lead && <Fact label="Co-authors" value={facts.coauthors} />}
-              {facts.openAccess > 0 && <Fact label="Open access" value={`${facts.openAccess} of ${facts.papers}`} />}
+              {facts.openAccess > 0 && (
+                <Fact
+                  label="Open access"
+                  value={`${facts.openAccess} of ${facts.papers}`}
+                />
+              )}
             </dl>
           </header>
 
           <nav className="pi-chips" aria-label="Contents">
             <div className="pi-chips__track">
               {preface && (
-                <a href="#preface" className="pi-chip" aria-current={active === 'preface' ? 'location' : undefined} onClick={jump(go, 'preface')}>
+                <a
+                  href="#preface"
+                  className="pi-chip"
+                  aria-current={active === 'preface' ? 'location' : undefined}
+                  onClick={jump(go, 'preface')}
+                >
                   {preface.title}
                 </a>
               )}
               {papers.map((p) => (
-                <a key={p.id} href={`#${p.id}`} className="pi-chip" aria-current={active === p.id ? 'location' : undefined} onClick={jump(go, p.id)}>
+                <a
+                  key={p.id}
+                  href={`#${p.id}`}
+                  className="pi-chip"
+                  aria-current={active === p.id ? 'location' : undefined}
+                  onClick={jump(go, p.id)}
+                >
                   <span className="pi-chip__n">{p.number}</span>
                   {p.title}
                 </a>
@@ -171,11 +247,16 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
 
           <section className="pi-papers" aria-labelledby="pi-papers-title">
             <header className="pi-papers__head">
-              <p className="pi-eyebrow">{total === 1 ? 'One paper' : `${spell(total)} papers`}</p>
+              <p className="pi-eyebrow">
+                {total === 1 ? 'One paper' : `${spell(total)} papers`}
+              </p>
               <h2 id="pi-papers-title" className="pi-papers__title">
                 The papers
               </h2>
-              <p className="pi-papers__note">Each has a page of its own: the abstract, a summary in plain words, and the citation in the format you need.</p>
+              <p className="pi-papers__note">
+                Each has a page of its own: the abstract, a summary in plain words, and
+                the citation in the format you need.
+              </p>
             </header>
             <ol className="pi-papers__list">
               {papers.map((p) => (
@@ -189,7 +270,8 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
           <footer className="pi-card pi-foot">
             {bundle && <PublicationBundle bundle={bundle} variant="sheet" />}
             <p>
-              Each paper links to its version of record through its DOI. Please cite that version.
+              Each paper links to its version of record through its DOI. Please cite that
+              version.
             </p>
           </footer>
         </main>
@@ -213,25 +295,49 @@ function Fact({ label, value }) {
 
 function Preface({ section, lead }) {
   const [open, setOpen] = useState(false);
-  const { opening, rest, signature, minutes } = useMemo(() => prefaceParts(section.content), [section.content]);
+  const { opening, rest, signature, minutes } = useMemo(
+    () => prefaceParts(section.content),
+    [section.content]
+  );
   const signedBy = signature || (lead ? lead.split(' ')[0] : '');
 
   return (
-    <section id={section.id} className="pi-card pi-preface" aria-labelledby="pi-preface-title">
+    <section
+      id={section.id}
+      className="pi-card pi-preface"
+      aria-labelledby="pi-preface-title"
+    >
       <p className="pi-eyebrow" id="pi-preface-title">
         {section.title}
       </p>
       <div className="pi-preface__body" data-folded={(rest && !open) || undefined}>
-        <div className="pi-prose pi-prose--lead" dangerouslySetInnerHTML={{ __html: renderMarkdown(opening) }} />
+        <div
+          className="pi-prose pi-prose--lead"
+          dangerouslySetInnerHTML={{ __html: renderMarkdown(opening) }}
+        />
         {rest && (
           <>
-            <div className="pi-preface__more" id="pi-preface-more" data-open={open || undefined} aria-hidden={!open}>
+            <div
+              className="pi-preface__more"
+              id="pi-preface-more"
+              data-open={open || undefined}
+              aria-hidden={!open}
+            >
               <div>
-                <div className="pi-prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(rest) }} />
+                <div
+                  className="pi-prose"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(rest) }}
+                />
                 {signedBy && <p className="pi-preface__sign">{signedBy}</p>}
               </div>
             </div>
-            <button type="button" className="pi-preface__toggle" aria-expanded={open} aria-controls="pi-preface-more" onClick={() => setOpen((v) => !v)}>
+            <button
+              type="button"
+              className="pi-preface__toggle"
+              aria-expanded={open}
+              aria-controls="pi-preface-more"
+              onClick={() => setOpen((v) => !v)}
+            >
               {open ? 'Show less' : `Read the whole ${section.title.toLowerCase()}`}
               {!open && <span className="pi-preface__time">{minutes} min</span>}
               <ArrowRight size={15} aria-hidden="true" className="pi-preface__arrow" />
@@ -251,18 +357,39 @@ function PaperEntry({ section, open, lead, total }) {
   const doi = doiUrl(record);
   const licence = licenceInfo(record);
   const year = yearOf(record);
-  const band = record.preview ? { backgroundImage: `url("${assetUrl(record.preview)}")` } : null;
+  const band = record.preview ? { '--shot': `url("${assetUrl(record.preview)}")` } : null;
+  const summary = Boolean(teaser) || record.keywords?.length > 0;
 
   // What a publisher lists under "About this article".
   const about = [
-    ['Received', record.received && <time dateTime={record.received}>{formatDate(record.received)}</time>],
-    ['Accepted', record.accepted && <time dateTime={record.accepted}>{formatDate(record.accepted)}</time>],
-    ['Published', record.published && <time dateTime={record.published}>{formatDate(record.published)}</time>],
+    [
+      'Received',
+      record.received && (
+        <time dateTime={record.received}>{formatDate(record.received)}</time>
+      ),
+    ],
+    [
+      'Accepted',
+      record.accepted && (
+        <time dateTime={record.accepted}>{formatDate(record.accepted)}</time>
+      ),
+    ],
+    [
+      'Published',
+      record.published && (
+        <time dateTime={record.published}>{formatDate(record.published)}</time>
+      ),
+    ],
     [
       licence ? 'Licence' : 'Rights',
       licence ? (
         licence.url ? (
-          <a href={licence.url} target="_blank" rel="noopener noreferrer license" title={licence.name}>
+          <a
+            href={licence.url}
+            target="_blank"
+            rel="noopener noreferrer license"
+            title={licence.name}
+          >
             {licence.code} 4.0
           </a>
         ) : (
@@ -276,87 +403,107 @@ function PaperEntry({ section, open, lead, total }) {
   ].filter(([, value]) => value);
 
   return (
-    <article id={id} className="pi-entry" aria-labelledby={`${id}-title`}>
+    <article
+      id={id}
+      className={`pi-entry${band ? '' : ' pi-entry--plain'}${summary ? '' : ' pi-entry--brief'}`}
+      aria-labelledby={`${id}-title`}
+    >
       {/* The top of the publisher's page — their name, the journal,
-          their menu — as the entry's own top: a background, not a
-          picture. Linked, for the pointer only, to where it is; the
-          DOI below is the link for everyone else. */}
+          their menu — printed in the site's navy and running out to
+          the right: a print of their page, not a menu of ours. Linked,
+          for the pointer only, to where it is (and shown in its own
+          colours while pointed at); the DOI below is the link for
+          everyone else. */}
       {band &&
         (doi ? (
-          <a className="pi-entry__band" href={doi} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" style={band} />
+          <a
+            className="pi-piece pi-entry__band"
+            href={doi}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            style={band}
+          />
         ) : (
-          <div className="pi-entry__band" aria-hidden="true" style={band} />
+          <div className="pi-piece pi-entry__band" aria-hidden="true" style={band} />
         ))}
 
-      <div className="pi-art">
-        <div className="pi-art__main">
-          <p className="pi-art__kind">
-            <span>{record.type}</span>
-            {licence && (
-              <span className="pi-art__open">
-                <LockOpen size={13} strokeWidth={2.4} aria-hidden="true" />
-                Open access
-              </span>
-            )}
-            {record.published && (
-              <span>
-                Published: <time dateTime={record.published}>{formatDate(record.published)}</time>
-              </span>
-            )}
-            <span className="pi-art__n" aria-label={`Paper ${number} of ${total}`}>
-              {number} / {total}
+      <header className="pi-piece pi-entry__head">
+        <p className="pi-art__kind">
+          <span>{record.type}</span>
+          {licence && (
+            <span className="pi-art__open">
+              <LockOpen size={13} strokeWidth={2.4} aria-hidden="true" />
+              Open access
             </span>
-          </p>
-
-          <h3 className="pi-art__title" id={`${id}-title`}>
-            <a href={path} onClick={go}>
-              {record.title}
-            </a>
-          </h3>
-
-          <p className="pi-art__authors">
-            {record.authors.map((name, i) => (
-              <React.Fragment key={name}>
-                {i > 0 && ', '}
-                {name === lead ? <strong>{name}</strong> : name}
-              </React.Fragment>
-            ))}
-          </p>
-
-          <p className="pi-art__cite">
-            <span className="pi-art__ref">
-              <em>{record.journal}</em>
-              {record.volume && (
-                <>
-                  {' '}
-                  <strong>{record.volume}</strong>
-                  {record.issue && `(${record.issue})`}
-                </>
-              )}
-              {record.pages && (
-                <>
-                  , <span className="pi-art__pages">{record.pages}</span>
-                </>
-              )}
-              {year && ` (${year})`}
-            </span>
-            <CiteButton record={record} />
-          </p>
-          {doi && (
-            <p className="pi-art__doi">
-              <a href={doi} target="_blank" rel="noopener noreferrer">
-                https://doi.org/
-                <wbr />
-                {record.doi}
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </p>
           )}
+          {record.published && (
+            <span>
+              Published:{' '}
+              <time dateTime={record.published}>{formatDate(record.published)}</time>
+            </span>
+          )}
+          <span className="pi-art__n" aria-label={`Paper ${number} of ${total}`}>
+            {number} / {total}
+          </span>
+        </p>
 
+        <h3 className="pi-art__title" id={`${id}-title`}>
+          <a href={path} onClick={go}>
+            {record.title}
+          </a>
+        </h3>
+
+        <p className="pi-art__authors">
+          {record.authors.map((name, i) => (
+            <React.Fragment key={name}>
+              {i > 0 && ', '}
+              {name === lead ? <strong>{name}</strong> : <span>{name}</span>}
+            </React.Fragment>
+          ))}
+        </p>
+
+        <p className="pi-art__cite">
+          <span className="pi-art__ref">
+            <em>{record.journal}</em>
+            {record.volume && (
+              <>
+                {' '}
+                <strong>{record.volume}</strong>
+                {record.issue && `(${record.issue})`}
+              </>
+            )}
+            {record.pages && (
+              <>
+                , <span className="pi-art__pages">{record.pages}</span>
+              </>
+            )}
+            {year && ` (${year})`}
+          </span>
+          <CiteButton record={record} />
+        </p>
+        {doi && (
+          <p className="pi-art__doi">
+            <a href={doi} target="_blank" rel="noopener noreferrer">
+              https://doi.org/
+              <wbr />
+              {record.doi}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </p>
+        )}
+      </header>
+
+      {summary && (
+        <div className="pi-piece pi-entry__body">
           {teaser && (
             <>
               <h4 className="pi-art__h">In plain words</h4>
-              <div className="pi-art__summary" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />
+              <div
+                className="pi-art__summary"
+                dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }}
+              />
             </>
           )}
 
@@ -366,26 +513,29 @@ function PaperEntry({ section, open, lead, total }) {
             </p>
           )}
         </div>
+      )}
 
-        <aside className="pi-art__side" aria-label="About this article">
-          <div className="pi-art__actions">
-            <a className="pi-act pi-act--primary" href={path} onClick={go}>
-              Read the article
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            {pdf && <PdfButton pdf={pdf} />}
-          </div>
-          <h4 className="pi-art__h">About this article</h4>
-          <dl className="pi-about">
-            {about.map(([key, value]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+      <div className="pi-piece pi-entry__actions">
+        <a className="pi-act pi-act--primary" href={path} onClick={go}>
+          Read the article
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+        {pdf && <PdfButton pdf={pdf} />}
       </div>
+
+      <aside className="pi-piece pi-entry__about" aria-labelledby={`${id}-about`}>
+        <h4 className="pi-art__h" id={`${id}-about`}>
+          About this article
+        </h4>
+        <dl className="pi-about">
+          {about.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </article>
   );
 }
@@ -399,7 +549,11 @@ function PdfButton({ pdf }) {
       href={assetUrl(pdf.src)}
       download
       aria-disabled={guard.cooling || undefined}
-      aria-label={guard.cooling ? `Download ready again in ${guard.secondsLeft} seconds` : `Download the PDF, ${meta}`}
+      aria-label={
+        guard.cooling
+          ? `Download ready again in ${guard.secondsLeft} seconds`
+          : `Download the PDF, ${meta}`
+      }
       onClick={guard.onClick}
     >
       <span className="pi-act__text">
@@ -436,7 +590,12 @@ function CiteButton({ record }) {
     timer.current = setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <button type="button" className="pi-art__citebtn" onClick={copy} title="Copies the citation in Vancouver style">
+    <button
+      type="button"
+      className="pi-art__citebtn"
+      onClick={copy}
+      title="Copies the citation in Vancouver style"
+    >
       <span aria-live="polite">{copied ? 'Citation copied' : 'Cite this article'}</span>
       {copied && <Check size={14} aria-hidden="true" />}
     </button>
@@ -446,9 +605,13 @@ function CiteButton({ record }) {
 /* ── helpers ────────────────────────────────────────────────────────── */
 
 function offsetIn(container, el) {
-  const top = el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+  const top =
+    el.getBoundingClientRect().top -
+    container.getBoundingClientRect().top +
+    container.scrollTop;
   const sticky = container.querySelector('.pi-chips');
-  const chips = sticky && getComputedStyle(sticky).display !== 'none' ? sticky.offsetHeight : 0;
+  const chips =
+    sticky && getComputedStyle(sticky).display !== 'none' ? sticky.offsetHeight : 0;
   const nav = window.innerWidth < 600 ? 0 : NAV_OFFSET - 20;
   return Math.max(0, top - nav - chips - 16);
 }
@@ -461,7 +624,21 @@ function jump(go, id) {
   };
 }
 
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const WORDS = [
+  'No',
+  'One',
+  'Two',
+  'Three',
+  'Four',
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten',
+  'Eleven',
+  'Twelve',
+];
 function spell(n) {
   return WORDS[n] || String(n);
 }
