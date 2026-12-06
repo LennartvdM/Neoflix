@@ -21,7 +21,6 @@ import {
   splitName,
   licenceInfo,
   collectionFacts,
-  datePosition,
   prefaceParts,
 } from '../../pages/publications/records.js';
 import { vancouver, apaText, bibtex, ris, scholarMeta, shortCitation } from '../../pages/publications/citations.js';
@@ -121,16 +120,6 @@ test('the collection, counted: people once however they are spelled', () => {
   assert.equal(f.coauthors, 18);
   assert.equal(f.openAccess, publicationOrder.filter((id) => licenceInfo(R[id])).length);
   assert.equal(collectionFacts(['providers']).coauthors, R.providers.authors.length - 1);
-});
-
-test('timeline positions: a date between two years, as a fraction', () => {
-  assert.equal(datePosition('2022-01-01', 2022, 2026), 0);
-  assert.ok(Math.abs(datePosition('2024', 2022, 2026) - 0.5) < 0.001, 'a year alone sits mid-year');
-  assert.ok(datePosition('2024-01', 2022, 2026) < datePosition('2024-02-07', 2022, 2026));
-  for (const id of publicationOrder) {
-    const x = datePosition(R[id].published, 2022, 2026);
-    assert.ok(x > 0 && x < 1, `${id}: ${x}`);
-  }
 });
 
 test('the preface as a foreword: opening, rest, pull quote, signature', () => {

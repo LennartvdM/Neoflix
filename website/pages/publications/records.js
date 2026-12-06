@@ -522,16 +522,3 @@ export function collectionFacts(ids = publicationOrder) {
     openAccess: records.filter((r) => licenceInfo(r)).length,
   };
 }
-
-/**
- * Where a date falls between two years, 0 at the start of `from` and 1
- * at the end of `to`. A month-only date sits mid-month.
- */
-export function datePosition(value, from, to) {
-  const [y, m, d] = String(value || '').split('-').map(Number);
-  const start = Date.UTC(Number(from), 0, 1);
-  const end = Date.UTC(Number(to) + 1, 0, 1);
-  // a year alone sits mid-year, a month alone mid-month
-  const at = Date.UTC(y, m ? m - 1 : 6, d || (m ? 15 : 1));
-  return (at - start) / (end - start);
-}

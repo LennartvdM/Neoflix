@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { ArrowRight, Check, Download, Quote } from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
-import useTabletLayout from '../../lib/hooks/useTabletLayout';
 import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
 import { BLOG_DECK, blogIdxForSection } from '../../shared/backdrop/decks';
@@ -11,7 +10,7 @@ import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
 import PaperCover from './PaperCover';
 import { PUBLICATIONS_INTRO } from './content';
-import { collectionFacts, datePosition, formatDate, licenceInfo, prefaceParts, shortAuthors, yearOf } from './records';
+import { collectionFacts, formatDate, licenceInfo, prefaceParts, shortAuthors, yearOf } from './records';
 import { vancouver } from './citations';
 import { pdfMeta } from './pdfPages';
 import './publications-index.css';
@@ -19,27 +18,27 @@ import './publications-index.css';
 /**
  * /publications — the collection.
  *
- * The page is the toolbox's materials put to a publisher's use: a pane
- * of dark glass holding the contents, and a sheet of the site's paper
- * for everything else, both lying on the site's video backdrop.
+ * The page is the toolbox's materials put to a publisher's use, laid
+ * on the site's video backdrop: a pane of dark glass holding the
+ * contents, a masthead that is a window onto the video, then cards of
+ * the site's paper — the preface, laid out as a foreword, and one per
+ * paper — with the video showing between them. The backdrop follows
+ * the card being read (sectionToVideo in content.js).
  *
- * The sheet opens on a masthead (the heading and lede from content.js,
- * the collection's facts counted from records.js, and a timeline of
- * when each paper appeared), then the preface, laid out as a foreword,
- * then the papers. Each paper is a cover (PaperCover — drawn from its
- * record, never an image), its citation details, the opening of its
- * summary and three ways onward: its own page, its PDF, its citation.
+ * The masthead holds the heading and lede from content.js and the
+ * collection's facts, counted from records.js. Each paper is a cover
+ * (PaperCover — drawn from its record, never an image), its citation
+ * details, the opening of its summary and three ways onward: its own
+ * page, its PDF, its citation.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
- * way to a row of chips that sticks to the top of the sheet; below
- * 600px (phones) the sheet fills the screen and the backdrop rests.
+ * way to a row of chips that sticks to the top of the column; below
+ * 600px (phones) the cards run nearly edge to edge.
  */
 const NAV_OFFSET = 84;
 
 export default function PublicationsIndex({ sections, bundle, scrollTo }) {
   const scrollRef = useRef(null);
-  const { width } = useTabletLayout();
-  const phone = width > 0 && width < 600;
   const transitionNavigate = useTransitionNavigate();
 
   const preface = sections.find((s) => !s.paper) || null;
@@ -60,7 +59,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
   const ids = sections.map((s) => s.id);
   const active = useScrollSpy(ids, NAV_OFFSET + 40, scrollRef);
   const deckIdx = blogIdxForSection(active);
-  useBackdropTarget('blog', !phone && deckIdx >= 0 ? { kind: 'video', deck: BLOG_DECK, topIdx: deckIdx } : null);
+  useBackdropTarget('blog', deckIdx >= 0 ? { kind: 'video', deck: BLOG_DECK, topIdx: deckIdx } : null);
 
   // Overscroll shows the page colour, not a white flash.
   useEffect(() => {
@@ -133,7 +132,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
           </div>
         </aside>
 
-        <main className="pi-sheet">
+        <main className="pi-main">
           <header className="pi-mast">
             <p className="pi-eyebrow pi-eyebrow--light">Publications</p>
             <h1 className="pi-mast__title">{PUBLICATIONS_INTRO.heading}</h1>
@@ -145,7 +144,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
               {facts.lead && <Fact label="Co-authors" value={facts.coauthors} />}
               {facts.openAccess > 0 && <Fact label="Open access" value={`${facts.openAccess} of ${facts.papers}`} />}
             </dl>
-            {facts.from && <Timeline papers={papers} total={total} from={facts.from} to={facts.to} active={active} onPick={go} />}
           </header>
 
           <nav className="pi-chips" aria-label="Contents">
@@ -183,7 +181,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
             </ol>
           </section>
 
-          <footer className="pi-sheet__foot">
+          <footer className="pi-foot">
             {bundle && <PublicationBundle bundle={bundle} variant="sheet" />}
             <p>
               Each paper links to its version of record through its DOI. Please cite that version.
@@ -206,78 +204,6 @@ function Fact({ label, value }) {
   );
 }
 
-/**
- * When each paper appeared, on a line from the first year to the last.
- * Papers that came out within weeks of each other stack instead of
- * overlapping: each takes the lowest row that has room at its date —
- * room measured in pixels, so a phone stacks where a laptop needn't.
- */
-const MARK_ROOM = 8; // px between two covers on one row
-
-function Timeline({ papers, total, from, to, active, onPick }) {
-  const track = useRef(null);
-  const [room, setRoom] = useState(0.055);
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const measure = () => {
-      const mark = parseFloat(getComputedStyle(el).getPropertyValue('--mark-w')) || 30;
-      if (el.clientWidth) setRoom((mark + MARK_ROOM) / el.clientWidth);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  const years = [];
-  for (let y = Number(from); y <= Number(to); y += 1) years.push(y);
-  const marks = useMemo(() => {
-    const rowEnds = [];
-    return papers
-      .map((p) => ({ p, x: datePosition(p.paper.published, from, to) }))
-      .sort((a, b) => a.x - b.x)
-      .map((m) => {
-        let row = rowEnds.findIndex((end) => m.x - end >= room);
-        if (row < 0) row = rowEnds.length;
-        rowEnds[row] = m.x;
-        return { ...m, row };
-      });
-  }, [papers, from, to, room]);
-  const rows = Math.max(1, ...marks.map((m) => m.row + 1));
-
-  return (
-    <div className="pi-time">
-      <p className="pi-time__label" id="pi-time-label">
-        When they appeared
-      </p>
-      <div className="pi-time__scroll">
-        <div className="pi-time__track" ref={track} style={{ '--rows': rows }}>
-          <ol className="pi-time__marks" aria-labelledby="pi-time-label">
-            {marks.map(({ p, x, row }) => (
-              <li key={p.id} style={{ '--x': x, '--row': row }} data-active={active === p.id || undefined}>
-                <a href={`#${p.id}`} className="pi-time__mark" onClick={jump(onPick, p.id)}>
-                  <PaperCover size="mini" number={p.number} total={total} name={p.title} record={p.paper} />
-                  <span className="pi-time__tip">
-                    <strong>{p.title}</strong>
-                    <span>{formatDate(p.paper.published)}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="pi-time__axis" aria-hidden="true">
-            {years.map((y, i) => (
-              <span key={y} className="pi-time__year" style={{ '--i': i, '--n': years.length }}>
-                {y}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── The preface, as a foreword ─────────────────────────────────────── */
 
 function Foreword({ section, lead }) {
@@ -286,7 +212,7 @@ function Foreword({ section, lead }) {
   const signedBy = signature || (lead ? lead.split(' ')[0] : '');
 
   return (
-    <section id={section.id} className="pi-foreword" aria-labelledby="pi-foreword-title">
+    <section id={section.id} className="pi-card pi-foreword" aria-labelledby="pi-foreword-title">
       <div className="pi-foreword__aside">
         <p className="pi-eyebrow" id="pi-foreword-title">
           {section.title}
@@ -331,7 +257,7 @@ function PaperEntry({ section, total, open }) {
   const { id, paper: record, number, path, pdf, teaser, title } = section;
   const go = open(path);
   return (
-    <article id={id} className="pi-paper" aria-labelledby={`${id}-title`}>
+    <article id={id} className="pi-card pi-paper" aria-labelledby={`${id}-title`}>
       <a className="pi-paper__cover" href={path} onClick={go} tabIndex={-1} aria-hidden="true">
         <PaperCover number={number} total={total} name={title} record={record} />
       </a>
