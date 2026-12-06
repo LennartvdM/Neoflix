@@ -9,16 +9,18 @@ import { BLOG_DECK, blogIdxForSection } from './backdrop/decks';
 import IllustrationClip from './IllustrationClip';
 import PublicationAttachment from '../pages/publications/PublicationAttachment';
 import PublicationBundle from '../pages/publications/PublicationBundle';
-import { paperPath } from '../pages/publications/records';
+import { shortCitation } from '../pages/publications/citations';
+import { assetUrl } from '../lib/utils/assetUrl';
 
 /**
  * BlogPage — shared layout for /neoflix and /publications.
  *
  * Native React rebuild of the original Framer blog-style page. Content stays
- * in each page's `data/*Page.js` file (unchanged markdown strings); this
- * component auto-detects publications-style metadata (bold link +
- * italic citation + `---`) and renders those as structured cards while
- * falling through to plain markdown for everything else.
+ * in each page's content.js (markdown strings). On /publications a
+ * section that carries a `paper` (its record from records.js) is an entry
+ * in the index: the paper's title card, its citation and its PDF are
+ * generated from the record, and the body is the opening of the paper's
+ * summary with the way into its own page. Everything else is markdown.
  *
  * The backdrop isn't rendered here — it lives at BackdropProvider level
  * so it persists across transitions between the two blog routes and
@@ -40,51 +42,6 @@ const STAGGER_OFFSET = '40%';
 const STAGGER_DELAY = 0.25;
 const STAGGER_DURATION = 0.5;
 const STAGGER_EASE = [0.4, 0, 0.2, 1];
-const PUBLICATION_PREVIEW_OVERRIDES = new Map([
-  [
-    'https://www.frontiersin.org/articles/10.3389/fped.2022.931055/full',
-    {
-      image: '/previews/narrative-review-frontiers-preview.png',
-      label: 'Frontiers in Pediatrics',
-    },
-  ],
-  [
-    'https://fn.bmj.com/content/early/2024/02/07/archdischild-2023-326528',
-    {
-      image: '/previews/providers-perspective-bmj-preview.png',
-      label: 'Fetal & Neonatal',
-    },
-  ],
-  [
-    'https://www.nature.com/articles/s41390-024-03083-w',
-    {
-      image: '/previews/record-reflect-refine-nature-preview.png',
-      label: 'Pediatric Research',
-    },
-  ],
-  [
-    'https://docs.google.com/viewerng/viewer?url=https://bmjopenquality.bmj.com/content/bmjqir/13/2/e002588.full.pdf',
-    {
-      image: '/previews/practical-guidance-bmj-open-quality-preview.png',
-      label: 'BMJ Open Quality',
-    },
-  ],
-  [
-    'https://www.sciencedirect.com/science/article/pii/S030095722300789X',
-    {
-      image: '/previews/driving-research-sciencedirect-preview.png',
-      label: 'Resuscitation',
-    },
-  ],
-  [
-    'https://www.mdpi.com/2227-9067/13/6/816',
-    {
-      image: '/previews/international-collaboration-mdpi-preview.png',
-      label: 'Children',
-    },
-  ],
-]);
-
 export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
   // Internal scroll container. BlogPage renders inside RouteSlider,
   // which is `position: fixed; inset: 0` — window never scrolls under
@@ -287,9 +244,9 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
               // it's unnumbered and the next item IS numbered (e.g.
               // "Preface" → "1. Narrative Review"). The /neoflix index
               // has no numbering, so it doesn't get this divider.
-              const { numberPart: myNumber } = splitHeading(s.title);
+              const { numberPart: myNumber, titlePart: myTitle } = headingOf(s);
               const nextNumber = sections[idx + 1]
-                ? splitHeading(sections[idx + 1].title).numberPart
+                ? headingOf(sections[idx + 1]).numberPart
                 : '';
               const isIntro =
                 idx === 0 && !myNumber && sections.length > 1 && !!nextNumber;
@@ -346,7 +303,7 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                           flexShrink: 0,
                         }}
                       />
-                      <span>{s.title}</span>
+                      <span>{myNumber ? `${myNumber} ${myTitle}` : myTitle}</span>
                     </motion.button>
                   </li>
                   {isIntro && (
@@ -391,14 +348,17 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           style={{ display: 'flex', flexDirection: 'column', gap: 40 }}
         >
           {sections.map((section) => {
-            const parsed = parseSectionContent(section.content || '', {
+            const paper = section.paper || null;
+            // An index entry shows the summary's opening; the whole of it
+            // is on the paper's own page.
+            const parsed = parseSectionContent(paper ? section.teaser || '' : section.content || '', {
               video: section.video,
               videoAfterParagraph: section.videoAfterParagraph,
             });
-            const { numberPart, titlePart } = splitHeading(section.title);
-            const hasPublicationLead = Boolean(parsed.titleCard || parsed.citation);
-            const publicationPreview = hasPublicationLead && parsed.titleCard
-              ? getPublicationPreview(parsed.titleCard.href)
+            const { numberPart, titlePart } = headingOf(section);
+            const hasPublicationLead = Boolean(paper);
+            const publicationPreview = paper?.preview
+              ? { image: assetUrl(paper.preview), label: paper.journal }
               : null;
             return (
               <section
@@ -422,7 +382,7 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                   <PublicationAttachment
                     pdf={section.pdf}
                     variant="gutter"
-                    title={parsed.titleCard?.title}
+                    title={paper?.title}
                   />
                 )}
 
@@ -468,11 +428,11 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
 
                   {hasPublicationLead && (
                     <PublicationLead
-                      card={parsed.titleCard}
-                      citation={parsed.citation}
+                      paper={paper}
+                      href={section.path}
                       preview={publicationPreview}
                       pdf={section.pdf}
-                      paperHref={paperPath(section.id)}
+                      onOpen={transitionNavigate}
                     />
                   )}
                 </div>
@@ -514,6 +474,23 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
                     dangerouslySetInnerHTML={{ __html: parsed.bodyHtmlAfter }}
                     onClick={handleBodyClick}
                   />
+                )}
+                {paper && section.path && (
+                  <a
+                    className="blog-section__read"
+                    href={section.path}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                      event.preventDefault();
+                      transitionNavigate(section.path);
+                    }}
+                  >
+                    <span>Read the article</span>
+                    <span className="blog-section__read-meta">
+                      {[paper.abstract && 'Abstract', 'summary', 'citation'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase())}
+                    </span>
+                    <ArrowRight />
+                  </a>
                 )}
                 </div>
               </section>
@@ -755,25 +732,46 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
           color: rgba(255, 255, 255, 0.92);
           margin-left: 0 !important;
         }
-        .publication-lead__details {
-          position: relative;
-          z-index: 4;
-          grid-column: 1 / 7;
-          justify-self: start;
-          margin: 14px 0 0 -26px;
-          padding: 8px 14px;
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.14);
-          color: #ffffff;
-          font-size: 12.5px;
-          font-weight: 700;
-          text-decoration: none;
-          transition: background-color 0.22s ease, border-color 0.22s ease;
+        .publication-lead__type {
+          display: block;
+          margin-bottom: 6px;
+          color: #2f6f6f;
+          font-size: 11.5px;
+          font-style: normal;
+          font-weight: 760;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
         }
-        .publication-lead__details:hover {
-          border-color: rgba(255, 255, 255, 0.46);
-          background: rgba(255, 255, 255, 0.24);
+        .blog-section__read {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          margin-top: 26px;
+          padding: 12px 16px 12px 20px;
+          border-radius: 10px;
+          background: #0e1c31;
+          color: #ffffff;
+          font-family: Inter, sans-serif;
+          font-size: 15px;
+          font-weight: 720;
+          text-decoration: none;
+          box-shadow: 0 10px 24px rgba(17, 34, 65, 0.14);
+          transition: background-color 0.2s ease, transform 0.12s ease;
+        }
+        .blog-section__read:hover {
+          background: #1b3050;
+        }
+        .blog-section__read:active {
+          transform: scale(0.985);
+        }
+        .blog-section__read:focus-visible {
+          outline: 2px solid #0e1c31;
+          outline-offset: 3px;
+        }
+        .blog-section__read-meta {
+          color: rgba(255, 255, 255, 0.6);
+          font-size: 13px;
+          font-weight: 560;
         }
         .publication-lead__citation {
           position: relative;
@@ -859,26 +857,6 @@ export default function BlogPage({ sections, scrollTo, bundle, pageTitle }) {
             width: 26px;
             height: 26px;
           }
-          .publication-lead__details {
-          position: relative;
-          z-index: 4;
-          grid-column: 1 / 7;
-          justify-self: start;
-          margin: 14px 0 0 -26px;
-          padding: 8px 14px;
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.14);
-          color: #ffffff;
-          font-size: 12.5px;
-          font-weight: 700;
-          text-decoration: none;
-          transition: background-color 0.22s ease, border-color 0.22s ease;
-        }
-        .publication-lead__details:hover {
-          border-color: rgba(255, 255, 255, 0.46);
-          background: rgba(255, 255, 255, 0.24);
-        }
         .publication-lead__citation {
             grid-column: 1;
             margin: -10px 0 0 -12px;
@@ -926,188 +904,85 @@ function PublicationGlassPreview({ preview }) {
       <span className="blog-section__glass-preview-plate">
         <img
           src={preview.image}
-          data-fallback-src={preview.fallbackImage}
           alt=""
           loading="lazy"
-          onError={handlePublicationPreviewError}
+          onError={hidePreview}
         />
       </span>
     </span>
   );
 }
 
-function PublicationLead({ card, citation, preview, pdf, paperHref }) {
-
+function PublicationLead({ paper, href, preview, pdf, onOpen }) {
   return (
     <div className="publication-lead">
-      {card && (
-        <a
-          className="publication-lead__title"
-          href={card.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="publication-lead__title-text">
-            {card.title}
+      <a
+        className="publication-lead__title"
+        href={href}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          onOpen(href);
+        }}
+      >
+        <span className="publication-lead__title-text">{paper.title}</span>
+        {preview && (
+          <span className="publication-lead__preview" aria-hidden="true">
+            <img src={preview.image} alt="" loading="lazy" onError={hidePreview} />
+            <span className="publication-lead__preview-label">{preview.label}</span>
           </span>
-          {preview && (
-            <span className="publication-lead__preview" aria-hidden="true">
-              <img
-                src={preview.image}
-                data-fallback-src={preview.fallbackImage}
-                alt=""
-                loading="lazy"
-                onError={handlePublicationPreviewError}
-              />
-              <span className="publication-lead__preview-label">
-                {preview.label}
-              </span>
-            </span>
-          )}
-          <span className="publication-lead__arrow" aria-hidden="true">
-            <ExternalArrow />
-          </span>
-        </a>
-      )}
-      {citation && (
-        <cite className="publication-lead__citation">
-          {citation}
-        </cite>
-      )}
+        )}
+        <span className="publication-lead__arrow" aria-hidden="true">
+          <ArrowRight size={30} />
+        </span>
+      </a>
+      <cite className="publication-lead__citation">
+        <span className="publication-lead__type">{paper.type}</span>
+        {shortCitation(paper)}
+      </cite>
       {/* Third plate in the stack: the paper's own PDF, tucked under the
           title card's right edge opposite the citation. */}
       <PublicationAttachment pdf={pdf} variant="blog" />
-      {/* Only papers with a page of their own link out to it — the two
-          under an exclusive publisher licence have nothing to put there
-          yet. Also how a crawler reaches those pages at all. */}
-      {paperHref && (
-        <a className="publication-lead__details" href={paperHref} data-internal="true">
-          Abstract, citation &amp; DOI →
-        </a>
-      )}
     </div>
   );
 }
 
-function handlePublicationPreviewError(event) {
-  const img = event.currentTarget;
-  const fallback = img.dataset.fallbackSrc;
-  if (fallback && img.src !== fallback) {
-    img.src = fallback;
-    img.dataset.fallbackSrc = '';
-    return;
-  }
-  img.style.display = 'none';
+function hidePreview(event) {
+  event.currentTarget.style.display = 'none';
 }
 
-function getPublicationPreview(href) {
-  if (!href || !/^https?:\/\//i.test(href)) return null;
-
-  let label = 'Open article';
-  let host = '';
-  const canonicalHref = href.replace(/\/$/, '');
-  try {
-    const url = new URL(href);
-    host = url.hostname.replace(/^www\./, '');
-    label = host;
-    if (label.endsWith('bmj.com')) {
-      label = 'Fetal & Neonatal';
-    }
-  } catch {
-    // Keep the neutral label if the URL cannot be parsed.
-  }
-
-  const encoded = encodeURIComponent(href);
-  const fallback = host
-    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`
-    : '';
-  const override = PUBLICATION_PREVIEW_OVERRIDES.get(canonicalHref);
-
-  return {
-    label: override?.label || label,
-    image: override?.image || `https://s.wordpress.com/mshots/v1/${encoded}?w=640`,
-    fallbackImage: fallback,
-  };
-}
-
-function ExternalArrow() {
+function ArrowRight({ size = 18 }) {
   return (
-    <svg
-      width="30"
-      height="30"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{
-        display: 'block',
-      }}
-      aria-hidden="true"
-    >
-      <path
-        d="M7 17L17 7M17 7H9M17 7V15"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: 'block' }} aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/* ── Heading split ──────────────────────────────────────────────────── */
-function splitHeading(title) {
-  if (!title) return { numberPart: '', titlePart: '' };
-  const m = title.match(/^(\d+\.)\s+(.+)$/);
-  if (m) return { numberPart: m[1], titlePart: m[2] };
+/* ── Heading ─────────────────────────────────────────────────────────
+   A paper's number is its place in the series (content.js counts it),
+   never typed into its title. Other pages' sections have none. */
+function headingOf(section) {
+  const title = section?.title || '';
+  if (section?.number) return { numberPart: `${section.number}.`, titlePart: title };
   return { numberPart: '', titlePart: title };
 }
 
 /* ── Content parsing ────────────────────────────────────────────────── */
-// Pattern at the top of a publications section:
-//   **[Title](URL)**
-//
-//   *Citation line*
-//
-//   ---
-//
-//   Body markdown...
-//
-// If the pattern matches, pull the title + citation out as structured
-// cards and render the body as markdown. Otherwise everything is body.
+// The body as HTML, split around the section's inline video when it has
+// one (after paragraph `videoAfterParagraph`).
 function parseSectionContent(content, opts = {}) {
   const { video, videoAfterParagraph } = opts;
-  const match = content.match(
-    /^\s*\*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*\n+\*([^*][^\n]*?)\*\s*\n+---\s*\n+([\s\S]*)$/
-  );
-  let titleCard = null;
-  let citation = null;
-  let body = content;
-  if (match) {
-    const [, title, href, cite, b] = match;
-    titleCard = { title: title.trim().replace(/\.$/, ''), href };
-    citation = cite.trim();
-    body = b;
-  }
-
+  const body = content;
   if (video && Number.isFinite(videoAfterParagraph) && videoAfterParagraph > 0) {
     const paragraphs = body.split(/\n\s*\n+/);
     const split = Math.min(videoAfterParagraph, paragraphs.length);
-    const before = paragraphs.slice(0, split).join('\n\n');
-    const after = paragraphs.slice(split).join('\n\n');
     return {
-      titleCard,
-      citation,
-      bodyHtmlBefore: renderMarkdown(before),
-      bodyHtmlAfter: renderMarkdown(after),
+      bodyHtmlBefore: renderMarkdown(paragraphs.slice(0, split).join('\n\n')),
+      bodyHtmlAfter: renderMarkdown(paragraphs.slice(split).join('\n\n')),
     };
   }
-
-  return {
-    titleCard,
-    citation,
-    bodyHtmlBefore: renderMarkdown(body),
-    bodyHtmlAfter: '',
-  };
+  return { bodyHtmlBefore: renderMarkdown(body), bodyHtmlAfter: '' };
 }
 
 /* ── Inline illustrative video ──────────────────────────────────────── */

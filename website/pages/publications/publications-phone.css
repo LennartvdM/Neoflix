@@ -326,6 +326,41 @@
   line-height: 1.58;
 }
 
+.mobile-publications__type {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--publication-accent, #62c8c9);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The way into the paper's own page, after the summary's opening. */
+.mobile-publications__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-top: 18px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--publication-accent, #62c8c9) 55%, rgba(255, 255, 255, 0.2));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 720;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mobile-publications__read:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
 .mobile-publications__status {
   display: inline-block;
   border: 1px solid rgba(13, 143, 145, 0.18);

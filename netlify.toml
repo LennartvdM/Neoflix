@@ -38,6 +38,15 @@
   status = 200
   force = true
 
+# Crossref's public metadata API, for the Studio's "Check against
+# Crossref" on a paper's citation (read-only GETs of a DOI's record; no
+# credentials involved). Same-origin for the same CSP reason.
+[[redirects]]
+  from = "/studio-api/crossref/*"
+  to = "https://api.crossref.org/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/studio-api/github-login/*"
   to = "https://github.com/login/:splat"
@@ -58,9 +67,9 @@
   force = true
 
 # Security headers. The CSP is strict because the app is self-contained:
-# fonts are self-hosted, the only iframe is the Vimeo player, and the two
-# extra img-src hosts serve favicon/screenshot fallbacks for external
-# link preview cards on the blog-style pages.
+# fonts are self-hosted and the only iframe is the Vimeo player. (img-src
+# used to allow two hosts for screenshot/favicon fallbacks on the
+# publication cards; those cards now show only the site's own previews.)
 [[headers]]
   for = "/*"
   [headers.values]
@@ -69,7 +78,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://s.wordpress.com; media-src 'self'; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
 # The Studio is a tool, not content: never index it, never cache its
 # page (a stale copy would load chunks a newer deploy has removed), never

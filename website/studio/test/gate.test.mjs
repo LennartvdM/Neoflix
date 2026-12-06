@@ -467,6 +467,8 @@ test('only the Studio’s own calls on its own repository get through', async ()
     ['POST', `${R}/git/trees`, { base_tree: sha, tree: [{ path: '/docs-content/a.md', mode: '100644', type: 'blob', sha }] }],
     ['POST', `${R}/git/trees`, { base_tree: sha, tree: [{ path: 'docs-content/a.md', mode: '100644', type: 'blob', sha }, { mode: '100644', type: 'blob', sha }] }],
     ['POST', `${R}/git/trees`, { base_tree: sha, tree: 'everything' }],
+    // a paper's PDF, and only that: one level deep, plain name, .pdf
+    ...['website/public/index.html', 'website/public/papers/a.js', 'website/public/papers/sub/a.pdf', 'website/public/papers/../a.pdf', 'website/public/papers/A.PDF', 'website/public/papers/.pdf', 'website/public/papers/neoflix-publications.zip', 'website/public/a.pdf'].map((path) => ['POST', `${R}/git/trees`, { base_tree: sha, tree: [{ path, mode: '100644', type: 'blob', sha }] }]),
   ];
   for (const [m, p, b] of refused) {
     const res = await call(m, p, b);
@@ -498,6 +500,7 @@ test('only the Studio’s own calls on its own repository get through', async ()
     ['GET', `${R}/git/matching-refs/heads/studio`],
     ['POST', `${R}/git/trees`, { base_tree: sha, tree: [
       { path: 'docs-content/level-1/a b.md', mode: '100644', type: 'blob', sha },
+      { path: 'website/public/papers/narrative-review-frontiers-2022.pdf', mode: '100644', type: 'blob', sha },
       { path: 'docs-content/.gitbook/assets/photo.jpg', mode: '100644', type: 'blob', sha },
       { path: 'docs-content/old.md', mode: '100644', type: 'blob', sha: null },
       { path: 'website/pages/home/content.js', mode: '100644', type: 'blob', sha },

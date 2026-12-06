@@ -30,6 +30,7 @@ export function describePath(path, pages = {}) {
   }
   const site = SITE_FILES[path];
   if (site) return { kind: 'site', label: site[0], sub: site[2], href: href('site', site[1]) };
+  if (path.startsWith('website/public/papers/')) return { kind: 'file', label: path.split('/').pop(), sub: 'Publications · PDF', href: href('site', 'publications') };
   if (path.startsWith(`${STUDIO.assetsDir}/`)) return { kind: 'file', label: path.slice(STUDIO.assetsDir.length + 1), sub: 'Files & media', href: href('media') };
   return { kind: 'other', label: path.split('/').pop(), sub: path, href: null };
 }

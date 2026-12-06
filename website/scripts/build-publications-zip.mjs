@@ -9,6 +9,10 @@
  *   public/papers/neoflix-publications.zip   the archive
  *   generated/publications-bundle.json   what the UI needs to describe
  *                                            it (count, size, entry list)
+ *                                            and each paper: its size and
+ *                                            page count, read from the
+ *                                            file, so a replaced PDF never
+ *                                            leaves a stale "9 pages" behind
  *
  * The directory is the source of truth, not the per-section registry in
  * data/publicationsPage.js: dropping a seventh paper into the folder
@@ -21,7 +25,9 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 import JSZip from 'jszip';
+import { countPdfPages, humanSize } from '../pages/publications/pdfPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -34,16 +40,6 @@ const MANIFEST_OUT = path.join(GENERATED_DIR, 'publications-bundle.json');
 // byte-identical archive. ZIP stores DOS time, which has no room for
 // anything before 1980 — the epoch silently wraps to 2098.
 const ENTRY_DATE = new Date(Date.UTC(2024, 0, 1));
-
-// Matches the meta line on the individual attachments: one decimal below
-// 10 MB ("1.8 MB"), none above it ("12 MB"), where a stray decimal would
-// only be noise.
-function humanSize(bytes) {
-  const mb = bytes / (1024 * 1024);
-  if (mb >= 10) return `${Math.round(mb)} MB`;
-  if (mb >= 1) return `${mb.toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-}
 
 async function main() {
   let names = [];
@@ -74,7 +70,9 @@ async function main() {
     // STORE, not DEFLATE: a PDF's streams are already compressed, so
     // deflating 12MB again buys under a percent for real build seconds.
     zip.file(name, buf, { compression: 'STORE', date: ENTRY_DATE });
-    entries.push({ name, bytes: buf.length });
+    const pages = await countPdfPages(new Uint8Array(buf), async (data) => inflateSync(data));
+    if (!pages) throw new Error(`${name} doesn't read as a PDF (no page tree found)`);
+    entries.push({ name, bytes: buf.length, size: humanSize(buf.length), pages });
     bytes += buf.length;
   }
 

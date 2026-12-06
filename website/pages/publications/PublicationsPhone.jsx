@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { ArrowDown, ExternalLink, FileText } from 'lucide-react';
+import { ArrowDown, ArrowRight, FileText } from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
@@ -9,6 +9,7 @@ import { decorativeVideoProps } from '../../lib/utils/decorativeVideoProps';
 import { prefersReducedMedia, stillFor } from '../../lib/utils/reducedMedia';
 import PublicationAttachment from './PublicationAttachment';
 import PublicationBundle from './PublicationBundle';
+import { shortCitation } from './citations';
 import './publications-phone.css';
 
 const HERO_VIDEO = assetUrl('/videos/mobile/neoflix_intro_blur_montage.mp4');
@@ -52,47 +53,9 @@ const PUBLICATION_MEDIA = {
   },
 };
 
-function splitHeading(title = '') {
-  const match = title.match(/^(\d+)\.\s+(.+)$/);
-  if (!match) return { number: '', title };
-  return { number: match[1], title: match[2] };
-}
-
-function parsePublicationContent(content = '') {
-  const paperMatch = content.match(
-    /^\s*\*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*\n+\*([^*][^\n]*?)\*\s*\n+---\s*\n+([\s\S]*)$/
-  );
-
-  if (paperMatch) {
-    const [, paperTitle, paperUrl, citation, body] = paperMatch;
-    return {
-      paperTitle: paperTitle.trim().replace(/\.$/, ''),
-      paperUrl: paperUrl.trim(),
-      citation: citation.trim(),
-      status: '',
-      body,
-    };
-  }
-
-  const statusMatch = content.match(/^\s*\*([^*\n]+)\*\s*\n+---\s*\n+([\s\S]*)$/);
-  if (statusMatch) {
-    const [, status, body] = statusMatch;
-    return {
-      paperTitle: '',
-      paperUrl: '',
-      citation: '',
-      status: status.trim(),
-      body,
-    };
-  }
-
-  return {
-    paperTitle: '',
-    paperUrl: '',
-    citation: '',
-    status: '',
-    body: content,
-  };
+// A paper's number is its place in the series (content.js counts it).
+function splitHeading(section) {
+  return { number: section.number ? String(section.number) : '', title: section.title || '' };
 }
 
 function sectionLabel(section, index) {
@@ -216,7 +179,7 @@ export default function MobilePublicationsPage({ sections, scrollTo, bundle }) {
 
       <nav className="mobile-publications__rail" aria-label="Article sections">
         {sections.map((section, index) => {
-          const { number, title } = splitHeading(section.title);
+          const { number, title } = splitHeading(section);
           return (
             <button
               key={section.id}
@@ -240,8 +203,8 @@ export default function MobilePublicationsPage({ sections, scrollTo, bundle }) {
       </div>
 
       {sections.map((section, index) => {
-        const { number, title } = splitHeading(section.title);
-        const parsed = parsePublicationContent(section.content);
+        const { number, title } = splitHeading(section);
+        const paper = section.paper || null;
         const media = PUBLICATION_MEDIA[section.id] || PUBLICATION_MEDIA.preface;
         return (
           <section
@@ -273,24 +236,25 @@ export default function MobilePublicationsPage({ sections, scrollTo, bundle }) {
               </p>
               <h2>{title}</h2>
 
-              {parsed.paperTitle && (
+              {paper && (
                 <a
                   className="mobile-publications__paper-link"
-                  href={parsed.paperUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={section.path}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    transitionNavigate(section.path);
+                  }}
                 >
-                  <span>{parsed.paperTitle}</span>
-                  <ExternalLink aria-hidden="true" size={26} strokeWidth={2.1} />
+                  <span>{paper.title}</span>
+                  <ArrowRight aria-hidden="true" size={26} strokeWidth={2.1} />
                 </a>
               )}
 
-              {parsed.status && (
-                <p className="mobile-publications__status">{parsed.status}</p>
-              )}
-
-              {parsed.citation && (
-                <p className="mobile-publications__citation">{parsed.citation}</p>
+              {paper && (
+                <p className="mobile-publications__citation">
+                  <span className="mobile-publications__type">{paper.type}</span>
+                  {shortCitation(paper)}
+                </p>
               )}
 
               {/* The paper itself, below its citation — inherits the
@@ -299,9 +263,23 @@ export default function MobilePublicationsPage({ sections, scrollTo, bundle }) {
 
               <div
                 className="mobile-publications__body"
-                dangerouslySetInnerHTML={{ __html: renderMarkdown(parsed.body) }}
+                dangerouslySetInnerHTML={{ __html: renderMarkdown(paper ? section.teaser || '' : section.content) }}
                 onClick={handleBodyClick}
               />
+
+              {paper && (
+                <a
+                  className="mobile-publications__read"
+                  href={section.path}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    transitionNavigate(section.path);
+                  }}
+                >
+                  Read the article
+                  <ArrowRight aria-hidden="true" size={18} strokeWidth={2.2} />
+                </a>
+              )}
             </div>
           </section>
         );

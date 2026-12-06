@@ -154,8 +154,17 @@ below it):
   once and fill in both.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
-- **Publications** — each paper's text, its full citation (authors,
-  journal, DOI, licence, abstract) and its PDF details.
+- **Publications** — each paper has its own page on the site, and three
+  tabs here. *Summary*: its short name and the summary in plain words.
+  *Citation*: every fact a citation is made of (type, title, authors,
+  journal, volume, issue, pages, dates, DOI, licence, keywords,
+  abstract), with **Check against Crossref**, which compares them with
+  what the publisher registered for the DOI and offers each difference
+  to accept — handy when an online-first paper gets its volume and
+  pages. Vancouver, APA, BibTeX, RIS and the Google Scholar tags are all
+  generated from these. *PDF*: drop in a new version of the paper (up to
+  4 MB); it keeps its address, and the site's page count and size are
+  read from the file.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 
@@ -170,9 +179,9 @@ below it):
 ### Still done by a developer (or by asking the AI assistant)
 
 The footer and navigation, the phone-only introductions on the Neoflix and
-Publications pages, the 404 page, the showcase video, replacing videos or
-paper PDFs (see CLAUDE.md rule 7 for video), and adding new pages to the
-site outside the toolbox. `CONTENT.md` says where each of those lives.
+Publications pages, the 404 page, the showcase video, replacing videos
+(see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
+adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives.
 
 ---
 
@@ -275,8 +284,8 @@ decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
 sign in can publish, and what the Studio publishes includes the site's JS
 content modules, which the build and every visitor's browser run. The
 server narrows a session to what the Studio does (files under
-`docs-content/` and those content modules, branches under `studio/`, no
-forced overwrites), which limits accidents and casual misuse; it cannot
+`docs-content/` and those content modules, a paper's PDF directly under
+`website/public/papers/`, branches under `studio/`, no forced overwrites), which limits accidents and casual misuse; it cannot
 make a stolen session harmless.
 
 **What GitHub sees.** Her saves are commits with her name as author and
@@ -288,7 +297,10 @@ written into the repository**, which is public.
 
 **Limits.** Netlify caps a function request at 6 MB, so an upload of a
 file over about 4 MB fails for Google-signed-in editors (use a smaller
-image). Netlify Functions also allow only 4 KB of environment variables
+image). The PDF tab refuses a paper over 4 MB up front for the same
+reason; a bigger one goes in by a developer. "Check against Crossref"
+goes through `/studio-api/crossref/`, a plain proxy in `netlify.toml`,
+because the site's CSP lets the page talk only to its own origin. Netlify Functions also allow only 4 KB of environment variables
 in total; the private key takes about 1.7 KB, so if Netlify complains,
 take unrelated variables out of the *Functions* scope.
 
@@ -462,8 +474,8 @@ Traps:
   `sectionTarget` ⟷ phone panel `target`; chapter header ⟷ phone panel
   `id` (`site/homeModel.js`). Renaming one side breaks the pair — the
   Studio's sync badges will show it.
-- `shared/routeMeta.js` and `pages/publications/records.js` stay Node-safe
-  (CLAUDE.md); the Studio imports helpers from both.
+- `shared/routeMeta.js` and `pages/publications/{records,citations,pdfPages}.js`
+  stay Node-safe (CLAUDE.md); the Studio imports helpers from them.
 - **Floating UI goes through the kit** rather than a hand-rolled portal
   (the command palette and the editor's slash menu are the exceptions,
   styled by the same classes): `Popover`/`Menu`/`Dialog` from `ui.jsx`, `HoverCard`/`FloatingCard`/

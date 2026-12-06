@@ -13,6 +13,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTE_META, SITE_URL } from '../shared/routeMeta.js';
+import { papersWithPages, paperPath, publicationRecords } from '../pages/publications/records.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outArg = process.argv.indexOf('--out');
@@ -120,6 +121,20 @@ await check("public pages don't load Studio code up front", async () => {
   for (const rel of refs) {
     const js = await fs.readFile(path.join(OUT, rel), 'utf8');
     if (js.includes('Neoflix Studio')) throw new Error(`${rel} contains Studio code`);
+  }
+});
+
+await check('every paper has its page, with Scholar tags, JSON-LD and its PDF', async () => {
+  for (const id of papersWithPages()) {
+    const record = publicationRecords[id];
+    const p = await mustExist(`${paperPath(id).slice(1)}/index.html`, 500);
+    const html = await fs.readFile(p, 'utf8');
+    for (const tag of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_journal_title', 'citation_doi']) {
+      if (!html.includes(`name="${tag}"`)) throw new Error(`${paperPath(id)} has no ${tag}`);
+    }
+    if (!html.includes('"ScholarlyArticle"')) throw new Error(`${paperPath(id)} has no ScholarlyArticle JSON-LD`);
+    if (!html.includes('<link rel="canonical" href="' + SITE_URL + paperPath(id) + '"')) throw new Error(`${paperPath(id)} canonical isn't itself`);
+    if (record.pdf) await mustExist(record.pdf.slice(1), 10_000);
   }
 });
 

@@ -11,14 +11,27 @@
  * and "re- time", which is no basis for a citation. The same facts as
  * structured data cost a couple of KB and are unambiguous.
  *
- * DOIs were read out of the PDFs themselves. Author lists are the full
- * bylines, not the "et al." of the display citations, because a
- * citation tool needs every name.
+ * Where the facts come from, so they can be checked again:
+ *   - title, byline, journal, volume, issue, pages, licence and ORCID iDs:
+ *     the DOI's Crossref record (api.crossref.org/works/<doi>), which is
+ *     what the publisher registered;
+ *   - article type, received/accepted dates and keywords: the first page
+ *     of the PDF, as the journal printed them;
+ *   - published: the first date the version of record was online (some
+ *     papers were in print months later; that issue is the volume/issue).
+ * Author lists are the full bylines, not the "et al." of a display
+ * citation, because a citation tool needs every name.
  *
- * Keyed by section id in publicationsPage.js.
+ * Dates are written 'YYYY-MM-DD' (or 'YYYY-MM' where the journal gives
+ * only a month). The citations, the paper pages and the metadata search
+ * engines read are all generated from these fields — nothing about a
+ * paper is typed twice. citations.js formats them.
+ *
+ * Keyed by section id in content.js.
  */
 export const publicationRecords = {
   narrative: {
+    type: 'Review',
     abstract:
       'As the complexity of emergency care increases, current research methods ' +
       'to improve care are often unable to capture all aspects of everyday ' +
@@ -59,11 +72,30 @@ export const publicationRecords = {
       'Arjan B. te Pas',
     ],
     journal: 'Frontiers in Pediatrics',
-    year: 2022,
+    journalAbbrev: 'Front Pediatr',
+    publisher: 'Frontiers Media',
+    volume: '10',
+    issue: null,
+    pages: '931055',
+    published: '2022-08-04',
+    received: '2022-04-28',
+    accepted: '2022-07-18',
     doi: '10.3389/fped.2022.931055',
     licence: 'CC BY',
+    keywords: [
+      'video recording',
+      'emergency care',
+      'video review',
+      'clinical audit',
+      'quality improvement',
+      'video-reflection',
+      'videotape recording',
+    ],
+    pdf: '/papers/narrative-review-frontiers-2022.pdf',
+    preview: '/previews/narrative-review-frontiers-preview.png',
   },
   providers: {
+    type: 'Original research',
     title:
       'Using the providers’ perspective on video review of neonatal procedures to create a roadmap: a qualitative study',
     authors: [
@@ -74,11 +106,22 @@ export const publicationRecords = {
       'Ruben S. G. M. Witlox',
     ],
     journal: 'Archives of Disease in Childhood — Fetal and Neonatal Edition',
-    year: 2024,
+    journalAbbrev: 'Arch Dis Child Fetal Neonatal Ed',
+    publisher: 'BMJ',
+    volume: '109',
+    issue: '5',
+    pages: '550–556',
+    published: '2024-02-07',
+    received: '2023-10-27',
+    accepted: '2024-01-29',
     doi: '10.1136/archdischild-2023-326528',
     licence: null,
+    keywords: [],
+    pdf: '/papers/providers-perspective-adc-fetal-neonatal-2024.pdf',
+    preview: '/previews/providers-perspective-bmj-preview.png',
   },
   recordreflectrefine: {
+    type: 'Quality improvement article',
     title:
       'Record, reflect and refine: using video review as an initiative to improve neonatal care',
     authors: [
@@ -89,11 +132,22 @@ export const publicationRecords = {
       'Ruben S. G. M. Witlox',
     ],
     journal: 'Pediatric Research',
-    year: 2024,
+    journalAbbrev: 'Pediatr Res',
+    publisher: 'Springer Nature',
+    volume: '96',
+    issue: '2',
+    pages: '299–308',
+    published: '2024-02-14',
+    received: '2023-10-16',
+    accepted: '2024-01-27',
     doi: '10.1038/s41390-024-03083-w',
     licence: null,
+    keywords: [],
+    pdf: '/papers/record-reflect-refine-pediatric-research-2024.pdf',
+    preview: '/previews/record-reflect-refine-nature-preview.png',
   },
   practicalguidance: {
+    type: 'Quality improvement report',
     abstract:
       'Video review (VR) of procedures in the medical environment can be used ' +
       'to drive quality improvement. However, first it has to be implemented in ' +
@@ -135,11 +189,22 @@ export const publicationRecords = {
       'Ruben S. G. M. Witlox',
     ],
     journal: 'BMJ Open Quality',
-    year: 2024,
+    journalAbbrev: 'BMJ Open Qual',
+    publisher: 'BMJ',
+    volume: '13',
+    issue: '2',
+    pages: 'e002588',
+    published: '2024-05-15',
+    received: '2023-09-06',
+    accepted: '2024-04-24',
     doi: '10.1136/bmjoq-2023-002588',
     licence: 'CC BY-NC',
+    keywords: [],
+    pdf: '/papers/practical-guidance-bmj-open-quality-2024.pdf',
+    preview: '/previews/practical-guidance-bmj-open-quality-preview.png',
   },
   drivingresearch: {
+    type: 'Clinical paper',
     abstract:
       'Aim: Studies in animals have shown that vocal cords (VCs) close during ' +
       'apnoea before and after birth, thereby impairing the effect of ' +
@@ -177,11 +242,29 @@ export const publicationRecords = {
       'Arjan B. te Pas',
     ],
     journal: 'Resuscitation',
-    year: 2024,
+    journalAbbrev: 'Resuscitation',
+    publisher: 'Elsevier',
+    volume: '194',
+    issue: null,
+    pages: '110053',
+    published: '2024-01',
+    received: '2023-10-11',
+    accepted: '2023-11-12',
     doi: '10.1016/j.resuscitation.2023.110053',
     licence: 'CC BY',
+    keywords: [
+      'preterm infant',
+      'vocal cords',
+      'ultrasonography',
+      'neonatal stabilisation',
+      'neonatal resuscitation',
+      'breathing',
+    ],
+    pdf: '/papers/driving-research-resuscitation-2024.pdf',
+    preview: '/previews/driving-research-sciencedirect-preview.png',
   },
   internationalcollab: {
+    type: 'Research article',
     abstract:
       'Background/Objectives: The Leiden University Medical Center (LUMC) and ' +
       'the Medical University of Vienna (MUV) both implemented video recording ' +
@@ -220,46 +303,58 @@ export const publicationRecords = {
       'Michael Wagner',
     ],
     journal: 'Children',
-    year: 2026,
+    journalAbbrev: 'Children (Basel)',
+    publisher: 'MDPI',
+    volume: '13',
+    issue: '6',
+    pages: '816',
+    published: '2026-06-13',
+    received: '2026-04-22',
+    accepted: '2026-06-10',
     doi: '10.3390/children13060816',
     licence: 'CC BY',
+    keywords: [
+      'video recording',
+      'neonatal care',
+      'quality improvement',
+      'video review',
+      'international',
+    ],
+    pdf: '/papers/international-collaboration-children-2026.pdf',
+    preview: '/previews/international-collaboration-mdpi-preview.png',
   },
+};
+
+/**
+ * ORCID iDs, one per person rather than per paper: the same people sign
+ * several of these papers, sometimes spelled differently ("Ruben Witlox",
+ * "Ruben S. G. M. Witlox"). Matched on first name and surname, ignoring
+ * accents. Only iDs a publisher registered with Crossref are listed.
+ */
+export const orcids = {
+  'Veerle Heesters': '0000-0003-1972-3375',
+  'Henriette A. van Zanten': '0000-0001-8397-000X',
+  'Ruben Witlox': '0000-0002-5063-1316',
+  'Angelika Berger': '0000-0001-8775-2405',
+  'Michael Wagner': '0000-0003-0982-2310',
 };
 
 /**
  * Section id → URL slug for its own page at /publications/<slug>.
  *
- * Only papers with an abstract get a page. The other two are under a
- * publisher's exclusive licence, so until their author confirms what may
- * be reproduced there is nothing to put on the page but a title and a
- * link — and a page that thin is worse than no page, both for a reader
- * arriving from search and for the site's standing with search itself.
- * They keep their anchor on /publications until that is settled.
+ * Every paper has one. A page's address is public (search results,
+ * citations, shared links), so a slug never changes once published.
  */
 export const publicationSlugs = {
   narrative: 'narrative-review',
+  providers: 'providers-perspective',
+  recordreflectrefine: 'record-reflect-refine',
   practicalguidance: 'practical-guidance',
   drivingresearch: 'driving-research',
   internationalcollab: 'international-collaboration',
 };
 
-/** Ids that have their own page, in page order. */
-export function papersWithPages() {
-  return publicationOrder.filter(
-    (id) => publicationSlugs[id] && publicationRecords[id]?.abstract
-  );
-}
-
-export function recordForSlug(slug) {
-  const id = Object.keys(publicationSlugs).find((key) => publicationSlugs[key] === slug);
-  return id ? { id, slug, record: publicationRecords[id] } : null;
-}
-
-export function paperPath(id) {
-  return publicationSlugs[id] ? `/publications/${publicationSlugs[id]}` : null;
-}
-
-/** Ordered the way the page presents them. */
+/** Ordered the way the site presents them. */
 export const publicationOrder = [
   'narrative',
   'providers',
@@ -269,20 +364,109 @@ export const publicationOrder = [
   'internationalcollab',
 ];
 
+/** Ids that have their own page, in page order. */
+export function papersWithPages() {
+  return publicationOrder.filter((id) => publicationSlugs[id] && publicationRecords[id]);
+}
+
+export function recordForSlug(slug) {
+  const id = Object.keys(publicationSlugs).find((key) => publicationSlugs[key] === slug);
+  return id && publicationRecords[id] ? { id, slug, record: publicationRecords[id] } : null;
+}
+
+export function paperPath(id) {
+  return publicationSlugs[id] ? `/publications/${publicationSlugs[id]}` : null;
+}
+
 export function doiUrl(record) {
   return record?.doi ? `https://doi.org/${record.doi}` : null;
+}
+
+/** 2024, from '2024-02-07' (or a bare year, for a record not yet dated). */
+export function yearOf(record) {
+  const m = String(record?.published ?? record?.year ?? '').match(/^\d{4}/);
+  return m ? Number(m[0]) : null;
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** '2024-02-07' → '7 February 2024'; '2024-01' → 'January 2024'. */
+export function formatDate(value) {
+  const m = String(value || '').match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
+  if (!m) return value || '';
+  const [, y, mo, d] = m;
+  if (!mo) return y;
+  const month = MONTHS[Number(mo) - 1];
+  return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`;
+}
+
+/**
+ * A name split the way citations need it. Lowercase particles stay with
+ * the surname: "Henriette A. van Zanten" → van Zanten / Henriette A. / HA,
+ * "Arjan B. te Pas" → te Pas / Arjan B. / AB.
+ */
+export function splitName(name) {
+  const parts = String(name || '').split(/\s+/).filter(Boolean);
+  const surname = [parts.pop()];
+  while (parts.length > 1 && /^\p{Ll}/u.test(parts[parts.length - 1])) surname.unshift(parts.pop());
+  return {
+    family: surname.join(' '),
+    given: parts.join(' '),
+    initials: parts.map((p) => p.replace(/[^\p{L}-]/gu, '').split('-').map((x) => x[0] || '').join('-')).join(''),
+  };
+}
+
+const plain = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const personKey = (name) => {
+  const { family, given } = splitName(name);
+  return `${plain(given.split(' ')[0] || '')} ${plain(family)}`;
+};
+const ORCID_BY_PERSON = new Map(Object.entries(orcids).map(([name, id]) => [personKey(name), id]));
+
+/** '0000-0003-1972-3375' for a byline name, or null. */
+export function orcidFor(name) {
+  return ORCID_BY_PERSON.get(personKey(name)) || null;
+}
+
+/** The licences these journals use, with the deed a reader can check. */
+const LICENCES = {
+  'CC BY': { name: 'Creative Commons Attribution 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+  'CC BY-NC': { name: 'Creative Commons Attribution-NonCommercial 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' },
+  'CC BY-NC-ND': { name: 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0', url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/' },
+  'CC BY-SA': { name: 'Creative Commons Attribution-ShareAlike 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+};
+
+/** { code, name, url } for an open licence; null for a publisher's own terms. */
+export function licenceInfo(record) {
+  const code = String(record?.licence || '').trim();
+  if (!code) return null;
+  return { code, ...(LICENCES[code] || { name: code, url: null }) };
 }
 
 /** "Heesters V, Witlox R, van Zanten HA, et al." — display form. */
 export function shortAuthors(record, max = 3) {
   const names = record?.authors || [];
-  const initials = names.slice(0, max).map((name) => {
-    const parts = name.split(' ').filter(Boolean);
-    const surname = [parts.pop()];
-    // Lowercase particles stay with the surname: "Henriette A. van Zanten"
-    // → "van Zanten HA", "Arjan B. te Pas" → "te Pas AB".
-    while (parts.length > 1 && /^\p{Ll}/u.test(parts[parts.length - 1])) surname.unshift(parts.pop());
-    return `${surname.join(' ')} ${parts.map((p) => p[0]).join('')}`;
+  const short = names.slice(0, max).map((name) => {
+    const { family, initials } = splitName(name);
+    return `${family} ${initials.replace(/-/g, '')}`;
   });
-  return names.length > max ? `${initials.join(', ')}, et al.` : initials.join(', ');
+  return names.length > max ? `${short.join(', ')}, et al.` : short.join(', ');
+}
+
+/**
+ * The abstract in its parts, where the journal labelled them
+ * ("Aim: … Methods: … Results: …"); one unlabelled part otherwise.
+ * Only labels at the start of a sentence count, so a colon in the prose
+ * stays prose.
+ */
+export function abstractParts(text) {
+  const src = String(text || '').trim();
+  if (!src) return [];
+  const LABEL = /(?:^|(?<=[.!?])\s+)((?:[A-Z][a-z]+)(?:\s?\/\s?[A-Z][a-z]+|\sand\s[a-z]+)?):\s+/g;
+  const hits = [...src.matchAll(LABEL)];
+  if (!hits.length || hits[0].index !== 0 || hits.length < 2) return [{ label: null, text: src }];
+  return hits.map((m, i) => ({
+    label: m[1].replace(/\s?\/\s?/g, ' / '),
+    text: src.slice(m.index + m[0].length, i + 1 < hits.length ? hits[i + 1].index : src.length).trim(),
+  }));
 }

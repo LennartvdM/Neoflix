@@ -510,8 +510,14 @@ async function baseShaOf(path) {
   return (await loadBase(path).catch(() => ({ sha: null }))).sha;
 }
 
-export async function writeBinary(path, base64) {
-  putDraft({ path, base64, baseSha: await baseShaOf(path), updatedAt: Date.now() });
+/**
+ * Stage a binary file. `baseSha` is the version being replaced when the
+ * caller already knows it (a file outside the toolbox, listed with
+ * listTree) — reading it here would download the whole file as text.
+ */
+export async function writeBinary(path, base64, opts = {}) {
+  const baseSha = 'baseSha' in opts ? opts.baseSha : await baseShaOf(path);
+  putDraft({ path, base64, baseSha, updatedAt: Date.now() });
 }
 
 export async function deleteFile(path) {

@@ -104,7 +104,9 @@ test('reads every kind of value', () => {
   });
   assert.deepEqual(getField(STORY, 'STORIES.pressure.punchOutBand'), { $ref: 'PunchOutBand' });
   assert.equal(getField(ROUTES, "ROUTE_META['/neoflix'].title"), 'How video review works | ${SITE_NAME}');
-  assert.equal(getField(PUBS, 'publicationPdfs.narrative.pages'), 9);
+  assert.equal(getField(RECORDS, 'publicationRecords.narrative.pdf'), '/papers/narrative-review-frontiers-2022.pdf');
+  assert.equal(getField(RECORDS, 'publicationRecords.narrative.issue'), null);
+  assert.deepEqual(getField(RECORDS, 'publicationRecords.providers.keywords'), []);
   assert.equal(getField(RECORDS, 'publicationRecords.providers.licence'), null);
   assert.equal(getField(PHONE, 'MOBILE_PANELS[id=urgency].lines[1][0].accent'), true);
   assert.equal(getField(RRR, 'WORDS[1].text'), ' Reflect,');
@@ -271,7 +273,7 @@ test('neoflix/content.js: sections[id=time-sensitive].title', () => {
 
 // ─── publications/content.js ─────────────────────────────────────────────
 
-test('publications/content.js: baseSections (not exported) and publicationPdfs', () => {
+test('publications/content.js: baseSections (not exported)', () => {
   const path = 'baseSections[id=narrative].content';
   const value = getField(PUBS, path);
   const lines = value.split('\n');
@@ -281,9 +283,19 @@ test('publications/content.js: baseSections (not exported) and publicationPdfs',
   assert.equal(h.removed.length, 1);
   assert.equal(h.added.length, 1);
   assert.match(h.added[0], /"\w+" \\\\ \\`/, 'backslash and backtick escaped, double quotes literal');
-  checkEdit(PUBS, 'publicationPdfs.narrative.pages', 10);
-  const out2 = checkEdit(PUBS, 'publicationPdfs.narrative.src', '/papers/narrative-review-frontiers-2022-v2.pdf');
-  assert.ok(out2.includes("    src: '/papers/narrative-review-frontiers-2022-v2.pdf',\n    pages: 9,"));
+});
+
+test('records.js: the facts the citation tab edits', () => {
+  checkEdit(RECORDS, 'publicationRecords.providers.issue', '6');
+  const out = checkEdit(RECORDS, 'publicationRecords.narrative.issue', '3');
+  assert.ok(out.includes("    volume: '10',\n    issue: '3',\n"));
+  assert.equal(setField(out, 'publicationRecords.narrative.issue', null), RECORDS);
+  checkEdit(RECORDS, 'publicationRecords.drivingresearch.published', '2023-11-19');
+  const kw = checkEdit(RECORDS, 'publicationRecords.providers.keywords', ['video review', 'neonatology']);
+  assert.deepEqual(getField(kw, 'publicationRecords.providers.keywords'), ['video review', 'neonatology']);
+  const both = setFields(RECORDS, { 'publicationRecords.providers.volume': '110', 'publicationRecords.providers.pages': '1–7' });
+  assert.equal(getField(both, 'publicationRecords.providers.volume'), '110');
+  assert.equal(getField(both, 'publicationRecords.providers.pages'), '1–7');
 });
 
 // ─── publications/records.js ─────────────────────────────────────────────
@@ -409,7 +421,7 @@ test('records.js: adding a whole new record in sibling style, then removing it',
     title: 'A new paper on video review of neonatal resuscitation in the delivery room',
     authors: ['Veerle Heesters', 'Arjan B. te Pas'],
     journal: 'Resuscitation',
-    year: 2027,
+    published: '2027-03-01',
     doi: '10.1016/j.example.2027.000001',
     licence: null,
   };
@@ -424,7 +436,7 @@ test('records.js: adding a whole new record in sibling style, then removing it',
     "      'Arjan B. te Pas',",
     '    ],',
     "    journal: 'Resuscitation',",
-    '    year: 2027,',
+    "    published: '2027-03-01',",
     "    doi: '10.1016/j.example.2027.000001',",
     '    licence: null,',
     '  },',
@@ -476,7 +488,7 @@ test('records.js: publicationOrder insert / move / remove round trips', () => {
 
 test('records.js: publicationSlugs.narrative', () => {
   const out = checkEdit(RECORDS, 'publicationSlugs.narrative', 'narrative-review-2022');
-  assert.ok(out.includes("  narrative: 'narrative-review-2022',\n  practicalguidance"));
+  assert.ok(out.includes("  narrative: 'narrative-review-2022',\n  providers"));
 });
 
 // ─── shared/routeMeta.js ─────────────────────────────────────────────────

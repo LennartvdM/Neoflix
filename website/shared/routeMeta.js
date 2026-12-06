@@ -16,6 +16,8 @@
  * touch import.meta.env, or use a Vite glob. Page data arrives as an
  * argument instead.
  */
+import { shortAuthors, yearOf } from '../pages/publications/records.js';
+
 
 // Canonical origin, no trailing slash. This must match the host Netlify
 // actually serves as primary — if the apex redirects to www this is
@@ -79,6 +81,13 @@ export function clampDescription(text, limit = DESCRIPTION_LIMIT) {
   return `${(lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\s]+$/, '')}…`;
 }
 
+/** "Review in Frontiers in Pediatrics (2022), by Heesters V, Witlox R, van Zanten HA, et al." */
+function paperFacts(paper) {
+  const year = yearOf(paper);
+  const by = paper.authors?.length ? `, by ${shortAuthors(paper)}` : '';
+  return `${paper.type || 'Paper'} in ${paper.journal}${year ? ` (${year})` : ''}${by}`.replace(/\.?$/, '.');
+}
+
 /**
  * Meta for one toolbox page.
  *
@@ -133,13 +142,15 @@ export function resolveRouteMeta(pathname, { docsPages, leadTextFor, resolveSlug
   // A paper's own page is described by the paper, not by the index it
   // sits under: its real title, and its abstract's opening as the
   // description, so a search result shows the study rather than the site.
+  // A paper whose abstract isn't reproduced here is described by its
+  // facts instead ("Original research in … (2024), by …").
   if (path.startsWith('/publications/') && paperFor) {
     const paper = paperFor(path.slice('/publications/'.length));
     if (paper) {
       return withDefaults(
         {
           title: `${paper.title} | ${SITE_NAME}`,
-          description: paper.abstract || ROUTE_META['/publications'].description,
+          description: clampDescription(paper.abstract || paperFacts(paper)),
         },
         path
       );

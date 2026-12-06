@@ -47,8 +47,10 @@ working in; they're short, and GitHub renders them when browsing too.
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only
-  imports. Same constraint for `pages/publications/records.js` and
-  `shared/cardTones.js` (the toolbox compiler reads it).
+  imports. Same constraint for `pages/publications/records.js`,
+  `citations.js` and `pdfPages.js` (the build writes each paper's page and
+  Scholar tags from them) and `shared/cardTones.js` (the toolbox compiler
+  reads it).
 
 ## Hard rules
 
@@ -213,7 +215,7 @@ working in; they're short, and GitHub renders them when browsing too.
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
     (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
     `MOBILE_PANELS[id=…|target=…]`, neoflix `sections[id=…]`, publications
-    `baseSections[id=…]` / `publicationPdfs` / `publicationRecords`,
+    `baseSections[id=…]` / `publicationRecords.<id>.<field>`,
     `ROUTE_META`, `OG_IMAGE_ALT`. Homepage pairs are matched by identity:
     a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
     story's header ⟷ panel `moment`/`next`. Renaming or restructuring any
