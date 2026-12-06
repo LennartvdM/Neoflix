@@ -182,7 +182,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
             </ol>
           </section>
 
-          <footer className="pi-foot">
+          <footer className="pi-card pi-foot">
             {bundle && <PublicationBundle bundle={bundle} variant="sheet" />}
             <p>
               Each paper links to its version of record through its DOI. Please cite that version.

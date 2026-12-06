@@ -96,7 +96,7 @@ export default function PaperPage() {
           <span aria-current="page">{section?.title || record.type}</span>
         </nav>
 
-        <header className="paper-page__masthead">
+        <header className={`paper-page__masthead${record.preview ? ' paper-page__masthead--publisher' : ''}`}>
           <PublisherGround record={record} tone="navy" />
           {position >= 0 && (
             <PaperCover

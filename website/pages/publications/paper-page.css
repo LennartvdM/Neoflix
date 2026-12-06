@@ -65,11 +65,12 @@
 /* ── Masthead ───────────────────────────────────────────────────────── */
 
 .paper-page__masthead {
+  --band: 0px;
   position: relative;
   isolation: isolate;
   overflow: clip;
   display: flow-root;
-  padding: 40px 48px 36px;
+  padding: calc(var(--band) + 40px) 48px 36px;
   border-radius: var(--pp-radius);
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(98, 200, 201, 0.14), transparent 55%),
@@ -78,12 +79,15 @@
   box-shadow: 0 24px 60px rgba(8, 17, 24, 0.2);
 }
 
+/* With the publisher's page as a band across its top (PublisherGround). */
+.paper-page__masthead--publisher { --band: 150px; }
+
 /* The paper's cover, as on /publications: it sits to the right of the
-   masthead's text, which wraps around it. */
+   masthead's text, which wraps around it, straddling the band. */
 .paper-page__cover {
   float: right;
   width: 120px;
-  margin: 0 0 12px 40px;
+  margin: calc(var(--band) * -0.55) 0 12px 40px;
   /* the navy cover on the navy masthead: a hairline of light to stand on */
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.22),
@@ -658,15 +662,15 @@
   }
 
   .paper-page__masthead {
-    padding: 28px 22px 24px;
+    padding: calc(var(--band) + 28px) 22px 24px;
   }
 
   .paper-page__cover {
     width: 64px;
-    margin: 0 0 8px 16px;
+    margin: calc(var(--band) * -0.45) 0 8px 16px;
   }
 
-  .paper-page__masthead .publisher-ground { --ground-w: 110px; --ground-scale: 0.34; }
+  .paper-page__masthead--publisher { --band: 112px; }
 
   /* one fact a line: a wrapped line must not open with a dot */
   .paper-page__source { flex-direction: column; gap: 2px; }

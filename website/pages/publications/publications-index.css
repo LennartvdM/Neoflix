@@ -451,7 +451,8 @@
     'cover body';
   grid-template-rows: auto auto 1fr;
   column-gap: 44px;
-  padding: 44px 48px 44px 44px;
+  --band: 168px;
+  padding: calc(var(--band) + 30px) 48px 44px 44px;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -461,6 +462,8 @@
   grid-area: cover;
   align-self: start;
   display: block;
+  /* the cover straddles the publisher's page above it */
+  margin-top: calc(var(--band) * -0.5);
   border-radius: 8px;
   transition: transform 0.35s var(--pi-ease);
 }
@@ -629,7 +632,7 @@
   .pi-mast { padding: 56px 40px 36px; }
   .pi-preface { padding: 44px 40px; }
   .pi-paper { grid-template-columns: 132px minmax(0, 1fr); column-gap: 32px; padding: 36px 36px 36px 32px; }
-  .pi-paper .publisher-ground { --ground-w: 190px; --ground-scale: 0.42; }
+  .pi-paper { --band: 140px; padding-top: calc(var(--band) + 26px); }
 }
 
 /* Phones: the cards run nearly edge to edge, the masthead is the
@@ -676,10 +679,10 @@
       'body body';
     grid-template-rows: auto auto auto;
     column-gap: 16px;
-    padding: 22px 18px;
+    --band: 112px;
+    padding: calc(var(--band) + 18px) 18px 22px;
   }
   .pi-paper__head { align-self: center; }
-  .pi-paper .publisher-ground { --ground-w: 120px; --ground-scale: 0.34; bottom: auto; height: 150px; }
   .pi-paper__title { margin-bottom: 0; font-size: 18px; }
   .pi-paper__meta { margin-top: 16px; }
   .pi-paper__source { margin-bottom: 0; font-size: 13px; }
