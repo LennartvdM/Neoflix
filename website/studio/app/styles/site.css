@@ -238,17 +238,27 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 /* The thumbnail of a site page in the sidebar (components/SitePeek.jsx):
    the live page in a frame at a laptop's width, shrunk to the window. */
 .st-sitepeek { position: relative; overflow: hidden; background: #f3f6fa; }
-.st-sitepeek-frame {
+/* The baked snapshot (scripts/bake-site-peeks.mjs): the page's first
+   screen, drawn exactly where the live one will lie. */
+.st-sitepeek-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* The kept frames (SiteFrames): a layer over the thumbnail's, each laid
+   over the window while its page is in it, thinning out at the bottom as
+   the window's own pages do. */
+.st-siteframes { position: fixed; inset: 0; z-index: 881; overflow: hidden; pointer-events: none; }
+.st-siteframe-clip {
   position: absolute;
   top: 0;
   left: 0;
-  border: 0;
-  transform-origin: 0 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  visibility: hidden;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
 }
-.st-sitepeek-frame[data-ready] { opacity: 1; }
+.st-siteframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
 .st-sitepeek-wait {
   position: absolute;
   inset: 0;
@@ -259,11 +269,9 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
   gap: 6px;
   color: var(--st-text-2, #4a5568);
   font-family: Inter, var(--st-font);
-  transition: opacity 0.25s ease;
 }
 .st-sitepeek-wait strong { font-size: 26px; font-weight: 700; color: #16233a; letter-spacing: -0.01em; }
 .st-sitepeek-wait span { font-size: 14px; }
-.st-sitepeek-wait[data-gone] { opacity: 0; }
 .st-sitepeek-seo { display: flex; flex-direction: column; gap: 10px; min-height: 320px; }
 .st-sitepeek-seo h2 { margin: 0 0 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #16233a; }
 .st-sitepeek-seo-label { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #5b6474; }

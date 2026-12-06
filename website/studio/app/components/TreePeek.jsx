@@ -31,7 +31,7 @@ import { useCompileCtx } from '../lib/compileCtx.js';
 import { docAbs } from '../config.js';
 import { go } from '../lib/router.js';
 import { releaseTip } from './overlay.jsx';
-import { SiteSheet, SiteFoot, SITE_PEEKS } from './SitePeek.jsx';
+import { SiteSheet, SiteFoot, SiteFrames, SITE_PEEKS } from './SitePeek.jsx';
 
 // Rows of the site's own pages carry `site:<which>`; the toolbox's carry their file.
 const siteOf = (key) => (typeof key === 'string' && key.startsWith('site:') ? key.slice(5) : null);
@@ -125,6 +125,8 @@ export default function TreePeek({ zone, course }) {
       <TransitionProvider>
         {/* The row's own tooltip would only repeat the title the peek already shows. */}
         <PagePeek zone={zone} resolve={resolve} render={render} foot={foot} measure={where} onOpen={open} onPeek={peeked} rest={REST_MS} fixed />
+        {/* The site's live pages, loaded once and laid over the window when theirs is in it. */}
+        <SiteFrames />
       </TransitionProvider>
     </MemoryRouter>,
     document.body,
