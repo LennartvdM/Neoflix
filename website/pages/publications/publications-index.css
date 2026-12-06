@@ -2,9 +2,9 @@
 
    The toolbox's materials and scale (pages/toolbox/docs.css), on the
    video backdrop: dark glass for the contents, a masthead that is a
-   window onto the video, and cards of the site's paper with the video
-   showing between them. Type is 12 · 13 · 14 · 16 · 18 · 21 · 26 · 30
-   · 40, corners 8 · 14 · 22 or a pill. */
+   window onto the video, and sheets of paper with the video showing
+   between them. The papers are set out as a publisher sets out an
+   article's page: white, ruled, square inside. All of it is Inter. */
 
 .pi-scroll {
   --pi-navy: #1c3664;
@@ -445,262 +445,239 @@
   container: papers / inline-size;
 }
 
-/* One paper is one object: rounded outside, square inside. Its two
-   parts — the sheet of paper, the column of glass with its data — meet
-   on a hairline. Only the object has corners; nothing inside it does. */
+/* One paper: an article's page as its publisher sets it out, in the
+   site's type. White and ruled; rounded outside, square inside. */
 .pi-entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 236px;
   overflow: hidden;
   border: 1px solid var(--pi-glass-edge);
   border-radius: 22px;
+  background: #fff;
   box-shadow: 0 30px 60px -30px rgba(6, 14, 28, 0.6);
 }
 
-/* The data: the contents' glass, a field to a cell, label over value,
-   in the site's own type. White on glass and nothing else: the glass
-   takes its colour from the video behind it, and an accent on top of
-   that is one too many. */
-.pi-data {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--pi-glass);
-  -webkit-backdrop-filter: blur(28px) saturate(1.5);
-  backdrop-filter: blur(28px) saturate(1.5);
-  color: var(--pi-on-glass);
-}
-
-.pi-data__head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.pi-data__n {
-  align-self: center;
-  margin: 0;
-  padding: 0 16px 0 20px;
-  color: #fff;
-  font-size: 26px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.pi-data__type { margin: 0; border-left: 1px solid rgba(255, 255, 255, 0.1); }
-.pi-data__type .pi-cell { border: 0; }
-
-/* Each cell draws the hairline to its right and under it; the grid is
-   pulled a pixel past the column's edge so the last ones don't show. */
-.pi-cells {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0 -1px -1px 0;
-}
-
-.pi-cell {
-  min-width: 0;
-  grid-column: 1 / -1;
-  padding: 11px 20px 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.pi-cell--volume,
-.pi-cell--pages { grid-column: auto; }
-.pi-cell dt {
-  margin-bottom: 3px;
-  color: var(--pi-on-glass-quiet);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.pi-cell dd {
-  margin: 0;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.4;
-  overflow-wrap: break-word;
-  font-variant-numeric: tabular-nums;
-}
-.pi-cell dd a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
-}
-.pi-cell dd a:hover { text-decoration-color: #fff; }
-.pi-cell dd a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
-
-/* The sheet: the publisher's page is printed into its left side (its
-   background, fading out into the paper), the record is set on the
-   right. */
-.pi-sheet {
-  display: grid;
-  grid-template-columns: 38% minmax(0, 1fr);
-  min-height: 360px;
-  background: linear-gradient(to bottom, var(--paper), #e9edf2);
-}
-.pi-sheet:not(.pi-sheet--facsimile) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-
-/* The top left of the publisher's page — its name, the journal, the
-   start of the article — filling its side of the sheet from top to
-   bottom, whatever the sheet's height. */
-.pi-facsimile {
+/* The top of the publisher's page — their name, the journal, their
+   menu — at its own size (a pixel to a pixel, from its top left), so
+   it is as sharp as the capture and never stretched. */
+.pi-entry__band {
   display: block;
+  height: 120px;
+  border-bottom: 1px solid var(--pi-edge);
   background-color: #fff;
   background-repeat: no-repeat;
   background-position: left top;
-  background-size: cover;
-  -webkit-mask-image: linear-gradient(to right, #000 60%, transparent);
-  mask-image: linear-gradient(to right, #000 60%, transparent);
 }
 
-.pi-record {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.pi-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+}
+
+.pi-art__main {
   min-width: 0;
-  padding: 44px 40px 44px 16px;
-}
-.pi-sheet:not(.pi-sheet--facsimile) .pi-record { padding-left: 48px; }
-
-.pi-record__title {
-  margin: 0 0 10px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
-}
-.pi-record__title a {
-  color: var(--pi-ink);
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1.5px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s var(--pi-ease), color 0.2s;
-}
-.pi-record__title a:hover { color: var(--pi-navy); background-size: 100% 1.5px; }
-.pi-record__title a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 3px; border-radius: 3px; }
-
-.pi-record__authors {
-  margin: 0 0 18px;
-  color: var(--pi-ink-2);
-  font-size: 14px;
-  line-height: 1.55;
-}
-.pi-record__authors strong { color: var(--pi-ink); font-weight: 650; }
-
-/* The summary's opening — five lines beside the data, three where the
-   sheet has the column to itself; the paper's page has all of it. */
-.pi-record__teaser {
-  display: -webkit-box;
-  margin-bottom: 22px;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
+  padding: 26px 40px 30px 36px;
 }
 
-.pi-record__actions {
+/* type | open access | published — and which of the six this is */
+.pi-art__kind {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 4px 0;
+  margin: 0 0 10px;
+  color: var(--pi-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
 }
-
-/* A little less of the publisher's page where the record would
-   otherwise be squeezed (the three actions stay on one line). */
-@container papers (max-width: 980px) {
-  .pi-entry { grid-template-columns: minmax(0, 1fr) 220px; }
-  .pi-sheet { grid-template-columns: 33% minmax(0, 1fr); }
-  .pi-record { padding-right: 32px; }
-  .pi-data__n { padding-left: 16px; }
-  .pi-cell { padding-left: 16px; padding-right: 16px; }
-}
-
-/* Where the column is narrow (a phone, or beside the contents on a
-   small laptop) the data goes under the sheet, four cells to a row,
-   and the publisher's page runs across the sheet's top. */
-@container papers (max-width: 900px) {
-  .pi-entry { grid-template-columns: minmax(0, 1fr); }
-  .pi-sheet,
-  .pi-sheet:not(.pi-sheet--facsimile) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .pi-facsimile {
-    height: 176px;
-    background-size: max(100%, 620px) auto;
-    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent);
-  }
-  .pi-record,
-  .pi-sheet:not(.pi-sheet--facsimile) .pi-record { padding: 36px 36px 40px; }
-  .pi-sheet--facsimile .pi-record { padding-top: 6px; }
-  .pi-record__teaser { -webkit-line-clamp: 3; line-clamp: 3; }
-  .pi-data__n { padding-left: 24px; }
-  .pi-cells { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pi-cell { grid-column: auto; }
-  .pi-cell--journal,
-  .pi-cell--doi,
-  .pi-cell--rights,
-  .pi-cell--pdf { grid-column: span 2; }
-  .pi-cell--journal,
-  .pi-cell--published,
-  .pi-cell--rights { padding-left: 24px; }
-}
-
-/* Narrower still, two cells to a row. */
-@container papers (max-width: 640px) {
-  .pi-data__n { padding-left: 18px; }
-  .pi-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pi-cell,
-  .pi-cell--journal,
-  .pi-cell--published,
-  .pi-cell--rights { padding: 11px 18px 12px; }
-  .pi-cell--rights,
-  .pi-cell--pdf { grid-column: auto; }
-}
-
-.pi-btn {
+.pi-art__kind > span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
+  gap: 5px;
+}
+.pi-art__kind > span + span {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--edge-1);
+}
+.pi-art__kind > span:first-child { color: var(--pi-ink); font-weight: 600; }
+/* the open lock is the one mark every publisher uses for this */
+.pi-art__open svg { color: #c8590a; }
+.pi-art__kind > .pi-art__n {
+  margin-left: auto;
+  padding-left: 16px;
+  border-left: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-art__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+.pi-art__title a {
+  color: var(--pi-ink);
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.pi-art__title a:hover { color: var(--pi-navy); text-decoration-color: currentColor; }
+.pi-art__title a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 3px; border-radius: 3px; }
+
+.pi-art__authors {
+  margin: 0 0 12px;
+  color: var(--pi-ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.pi-art__authors strong { color: var(--pi-ink); font-weight: 650; }
+
+/* Journal volume(issue), pages (year) | Cite this article */
+.pi-art__cite,
+.pi-art__doi {
+  margin: 0;
+  color: var(--pi-ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pi-art__ref strong { color: var(--pi-ink); font-weight: 700; }
+.pi-art__pages { white-space: nowrap; }
+.pi-art__citebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-left: 1px solid var(--edge-1);
+  background: none;
+  color: var(--pi-navy);
+  font: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.pi-art__citebtn span,
+.pi-art__doi a,
+.pi-about a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(28, 54, 100, 0.4);
+  transition: text-decoration-color 0.2s;
+}
+.pi-art__citebtn:hover span,
+.pi-art__doi a:hover,
+.pi-about a:hover { text-decoration-color: currentColor; }
+.pi-art__citebtn:focus-visible,
+.pi-art__doi a:focus-visible,
+.pi-about a:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; border-radius: 3px; }
+.pi-art__doi a { color: var(--pi-navy); overflow-wrap: break-word; }
+.pi-art__doi svg { display: inline; margin-left: 3px; vertical-align: -1px; }
+
+/* a section of the article's page: a rule, then its name */
+.pi-art__h {
+  margin: 20px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pi-edge);
+  color: var(--pi-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* the summary's opening; the paper's page has all of it */
+.pi-art__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--pi-ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.pi-art__summary p { margin: 0; }
+
+.pi-art__keywords {
+  margin: 14px 0 0;
+  color: var(--pi-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pi-art__keywords strong { color: var(--pi-ink-2); font-weight: 650; }
+
+/* What a publisher keeps beside the article: read it, download it,
+   and what is known about it. */
+.pi-art__side {
+  min-width: 0;
+  padding: 26px 24px 28px;
+  border-left: 1px solid var(--pi-edge);
+  background: var(--paper);
+}
+.pi-art__actions { display: grid; gap: 8px; }
+
+.pi-act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 14px;
   border: 1px solid var(--edge-1);
-  border-radius: 999px;
+  border-radius: 6px;
   background: #fff;
   color: var(--pi-ink);
-  font: inherit;
   font-size: 14px;
   font-weight: 650;
+  line-height: 1.25;
   text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
 }
-.pi-btn:hover { border-color: var(--pi-navy); box-shadow: 0 4px 12px -6px rgba(14, 28, 49, 0.35); }
-.pi-btn:active { transform: translateY(1px); }
-.pi-btn:focus-visible { outline: 2px solid var(--pi-teal); outline-offset: 2px; }
+.pi-act:hover { border-color: var(--pi-navy); }
+.pi-act:active { transform: translateY(1px); }
+.pi-act:focus-visible { outline: 2px solid var(--pi-navy); outline-offset: 2px; }
+.pi-act svg { flex: none; transition: transform 0.25s var(--pi-ease); }
+.pi-act__text { display: flex; flex-direction: column; }
+.pi-act__meta { color: var(--pi-muted); font-size: 12px; font-weight: 500; }
+.pi-act--primary { border-color: var(--pi-navy-dark); background: var(--pi-navy-dark); color: #fff; }
+.pi-act--primary:hover { border-color: var(--pi-navy); background: var(--pi-navy); }
+.pi-act--primary:hover svg { transform: translateX(3px); }
+.pi-act.is-cooling { cursor: wait; opacity: 0.7; }
 
-.pi-btn--primary {
-  border-color: var(--pi-navy-dark);
-  background: var(--pi-navy-dark);
-  color: #fff;
+.pi-art__side .pi-art__h { margin-top: 22px; font-size: 13px; }
+.pi-about { margin: 0; }
+.pi-about > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--pi-edge);
+  font-size: 13.5px;
+  line-height: 1.45;
 }
-.pi-btn--primary:hover { border-color: var(--pi-navy); background: var(--pi-navy); }
-.pi-btn--primary svg { transition: transform 0.25s var(--pi-ease); }
-.pi-btn--primary:hover svg { transform: translateX(3px); }
+.pi-about > div:first-child { padding-top: 0; border-top: 0; }
+.pi-about dt { color: var(--pi-muted); }
+.pi-about dd { margin: 0; color: var(--pi-ink); font-weight: 550; overflow-wrap: break-word; }
+.pi-about a { color: var(--pi-navy); }
 
-.pi-btn--quiet { border-color: transparent; background: transparent; color: var(--pi-ink-2); }
-.pi-btn--quiet:hover { border-color: transparent; background: var(--pi-fill); box-shadow: none; color: var(--pi-ink); }
+/* A narrower column (beside the contents on a small laptop). */
+@container papers (max-width: 860px) {
+  .pi-art { grid-template-columns: minmax(0, 1fr) 248px; }
+  .pi-art__main { padding: 24px 32px 28px; }
+  .pi-art__side { padding: 24px 20px 26px; }
+  .pi-art__title { font-size: 22px; }
+}
 
-.pi-btn.is-cooling { cursor: wait; opacity: 0.7; }
+/* Narrower still (a phone, a small tablet): what was beside the
+   article goes under it. */
+@container papers (max-width: 700px) {
+  .pi-art { grid-template-columns: minmax(0, 1fr); }
+  .pi-art__side { border-top: 1px solid var(--pi-edge); border-left: 0; }
+  .pi-art__actions { grid-template-columns: 1fr 1fr; }
+  .pi-about { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .pi-about > div:nth-child(2) { padding-top: 0; border-top: 0; }
+}
 
 /* ── Foot ───────────────────────────────────────────────────────────── */
 
@@ -768,16 +745,18 @@
   .pi-papers__head { padding: 20px 10px 0; }
   .pi-papers__title { font-size: 26px; }
   .pi-entry { border-radius: 18px; }
-  .pi-facsimile { height: 148px; }
-  .pi-record,
-  .pi-sheet:not(.pi-sheet--facsimile) .pi-record { padding: 28px 20px 28px; }
-  .pi-sheet--facsimile .pi-record { padding-top: 4px; }
-  .pi-record__title { font-size: 18px; }
-  .pi-record__authors { font-size: 13px; }
-  .pi-record__actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .pi-btn { justify-content: center; min-height: 44px; padding: 0 12px; }
-  .pi-btn--primary { grid-column: 1 / -1; }
-  .pi-btn--quiet { border-color: var(--edge-1); }
+  .pi-art__main { padding: 20px 20px 24px; }
+  .pi-art__side { padding: 20px 20px 24px; }
+  .pi-art__title { font-size: 20px; }
+  .pi-art__kind { font-size: 13px; }
+  .pi-art__kind > .pi-art__n { display: none; }
+  /* the date takes the second line, so no rule is left stranded */
+  .pi-art__kind > span:nth-last-child(2) { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+  .pi-art__citebtn { margin-left: 0; padding-left: 0; border-left: 0; }
+  .pi-art__cite { display: flex; flex-direction: column; align-items: flex-start; }
+  .pi-art__actions { grid-template-columns: 1fr; }
+  .pi-about { grid-template-columns: 1fr; }
+  .pi-about > div:nth-child(2) { padding-top: 7px; border-top: 1px solid var(--pi-edge); }
   .pi-foot { padding: 20px 18px; }
 }
 

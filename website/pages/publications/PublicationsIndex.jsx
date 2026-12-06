@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Download, PenLine, Quote } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, LockOpen, PenLine } from 'lucide-react';
 import useScrollSpy from '../../lib/hooks/useScrollSpy';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
@@ -26,13 +26,16 @@ import './publications-index.css';
  * the card being read (sectionToVideo in content.js).
  *
  * The masthead holds the heading and lede from content.js and the
- * collection's facts, counted from records.js. Each paper is one
- * object, rounded outside and square inside, in two parts that meet on
- * a hairline: a sheet of paper with the publisher's page printed into
- * one side and the record on the other (title, every author, the
- * opening of its summary, three ways onward), and beside it a column
- * of the contents' glass with its data, a field to a cell (number,
- * type, journal, volume, pages, date, publisher, DOI, rights, the PDF).
+ * collection's facts, counted from records.js. Each paper is set out
+ * the way its publisher sets out an article's page, in the site's own
+ * type: the top of the publisher's page as a band across the top
+ * (their name, the journal, their menu — a background, not a picture),
+ * then the article's header — type | open access | published, the
+ * title, the authors, the citation line and the DOI, a summary and the
+ * keywords — beside a column of what a publisher keeps in a sidebar:
+ * read it, download the PDF, the article's history, its licence and
+ * publisher. White, ruled, square inside; only the entry's outside is
+ * rounded.
  *
  * Every surface renders this one tree. Below 1100px the glass gives
  * way to a row of chips that sticks to the top of the column; below
@@ -247,48 +250,71 @@ function PaperEntry({ section, open, lead, total }) {
   const go = open(path);
   const doi = doiUrl(record);
   const licence = licenceInfo(record);
-  const pages = record.pages ? String(record.pages) : '';
-  const facsimile = record.preview ? { backgroundImage: `url("${assetUrl(record.preview)}")` } : null;
+  const year = yearOf(record);
+  const band = record.preview ? { backgroundImage: `url("${assetUrl(record.preview)}")` } : null;
 
-  // The paper's data, in the order the column lists it. (Where the
-  // column is narrow these go two or four to a row: the order is
-  // chosen so the short ones pair up.)
-  const cells = [
-    ['journal', 'Journal', <em>{record.journal}</em>],
-    ['volume', 'Volume', record.volume && (record.issue ? `${record.volume} (${record.issue})` : record.volume)],
-    ['pages', /[–-]/.test(pages) ? 'Pages' : 'Article', pages],
-    ['published', 'Published', formatDate(record.published)],
-    ['publisher', 'Publisher', record.publisher],
-    ['doi', 'DOI', doi && (
-      <a href={doi} target="_blank" rel="noopener noreferrer">
-        {record.doi.slice(0, record.doi.indexOf('/') + 1)}
-        <wbr />
-        {record.doi.slice(record.doi.indexOf('/') + 1)}
-      </a>
-    )],
-    ['rights', 'Rights', licence ? `${licence.code} · open access` : record.publisher && `© ${record.publisher}`],
-    ['pdf', 'PDF', pdf && pdfMeta(pdf)],
-  ];
+  // What a publisher lists under "About this article".
+  const about = [
+    ['Received', record.received && <time dateTime={record.received}>{formatDate(record.received)}</time>],
+    ['Accepted', record.accepted && <time dateTime={record.accepted}>{formatDate(record.accepted)}</time>],
+    ['Published', record.published && <time dateTime={record.published}>{formatDate(record.published)}</time>],
+    [
+      licence ? 'Licence' : 'Rights',
+      licence ? (
+        licence.url ? (
+          <a href={licence.url} target="_blank" rel="noopener noreferrer license" title={licence.name}>
+            {licence.code} 4.0
+          </a>
+        ) : (
+          licence.code
+        )
+      ) : (
+        record.publisher && `© ${record.publisher}`
+      ),
+    ],
+    ['Publisher', record.publisher],
+  ].filter(([, value]) => value);
 
   return (
     <article id={id} className="pi-entry" aria-labelledby={`${id}-title`}>
-      <div className={`pi-sheet${facsimile ? ' pi-sheet--facsimile' : ''}`}>
-        {/* The publisher's page, printed into the sheet: its background,
-            not a picture on it. Linked, for the pointer only, to where
-            it is; the doi cell is the link for everyone else. */}
-        {facsimile &&
-          (doi ? (
-            <a className="pi-facsimile" href={doi} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" style={facsimile} />
-          ) : (
-            <div className="pi-facsimile" aria-hidden="true" style={facsimile} />
-          ))}
-        <div className="pi-record">
-          <h3 className="pi-record__title" id={`${id}-title`}>
+      {/* The top of the publisher's page — their name, the journal,
+          their menu — as the entry's own top: a background, not a
+          picture. Linked, for the pointer only, to where it is; the
+          DOI below is the link for everyone else. */}
+      {band &&
+        (doi ? (
+          <a className="pi-entry__band" href={doi} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" style={band} />
+        ) : (
+          <div className="pi-entry__band" aria-hidden="true" style={band} />
+        ))}
+
+      <div className="pi-art">
+        <div className="pi-art__main">
+          <p className="pi-art__kind">
+            <span>{record.type}</span>
+            {licence && (
+              <span className="pi-art__open">
+                <LockOpen size={13} strokeWidth={2.4} aria-hidden="true" />
+                Open access
+              </span>
+            )}
+            {record.published && (
+              <span>
+                Published: <time dateTime={record.published}>{formatDate(record.published)}</time>
+              </span>
+            )}
+            <span className="pi-art__n" aria-label={`Paper ${number} of ${total}`}>
+              {number} / {total}
+            </span>
+          </p>
+
+          <h3 className="pi-art__title" id={`${id}-title`}>
             <a href={path} onClick={go}>
               {record.title}
             </a>
           </h3>
-          <p className="pi-record__authors">
+
+          <p className="pi-art__authors">
             {record.authors.map((name, i) => (
               <React.Fragment key={name}>
                 {i > 0 && ', '}
@@ -296,52 +322,71 @@ function PaperEntry({ section, open, lead, total }) {
               </React.Fragment>
             ))}
           </p>
-          {teaser && <div className="pi-prose pi-record__teaser" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />}
-          <div className="pi-record__actions">
-            <a className="pi-btn pi-btn--primary" href={path} onClick={go}>
+
+          <p className="pi-art__cite">
+            <span className="pi-art__ref">
+              <em>{record.journal}</em>
+              {record.volume && (
+                <>
+                  {' '}
+                  <strong>{record.volume}</strong>
+                  {record.issue && `(${record.issue})`}
+                </>
+              )}
+              {record.pages && (
+                <>
+                  , <span className="pi-art__pages">{record.pages}</span>
+                </>
+              )}
+              {year && ` (${year})`}
+            </span>
+            <CiteButton record={record} />
+          </p>
+          {doi && (
+            <p className="pi-art__doi">
+              <a href={doi} target="_blank" rel="noopener noreferrer">
+                https://doi.org/
+                <wbr />
+                {record.doi}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </p>
+          )}
+
+          {teaser && (
+            <>
+              <h4 className="pi-art__h">In plain words</h4>
+              <div className="pi-art__summary" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />
+            </>
+          )}
+
+          {record.keywords?.length > 0 && (
+            <p className="pi-art__keywords">
+              <strong>Keywords:</strong> {record.keywords.join('; ')}
+            </p>
+          )}
+        </div>
+
+        <aside className="pi-art__side" aria-label="About this article">
+          <div className="pi-art__actions">
+            <a className="pi-act pi-act--primary" href={path} onClick={go}>
               Read the article
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             {pdf && <PdfButton pdf={pdf} />}
-            <CiteButton record={record} />
           </div>
-        </div>
-      </div>
-
-      <aside className="pi-data" aria-label="Publication details">
-        <div className="pi-data__head">
-          <p className="pi-data__n" aria-label={`Paper ${number} of ${total}`}>
-            {String(number).padStart(2, '0')}
-          </p>
-          <dl className="pi-data__type">
-            <div className="pi-cell">
-              <dt>Type</dt>
-              <dd>{record.type}</dd>
-            </div>
+          <h4 className="pi-art__h">About this article</h4>
+          <dl className="pi-about">
+            {about.map(([key, value]) => (
+              <div key={key}>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
-        </div>
-        <Cells cells={cells} />
-      </aside>
+        </aside>
+      </div>
     </article>
-  );
-}
-
-/**
- * The column's fields, a cell each, label over value — the record as
- * the data it is. The cells are placed by name (publications-index.css),
- * so every paper has the same grid; a field a paper lacks keeps its
- * cell, empty, so the grid holds.
- */
-function Cells({ cells }) {
-  return (
-    <dl className="pi-cells">
-      {cells.map(([name, key, value]) => (
-        <div key={name} className={`pi-cell pi-cell--${name}`}>
-          <dt>{key}</dt>
-          <dd>{value || <span aria-label="none">–</span>}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -350,15 +395,18 @@ function PdfButton({ pdf }) {
   const meta = pdfMeta(pdf);
   return (
     <a
-      className={`pi-btn${guard.cooling ? ' is-cooling' : ''}`}
+      className={`pi-act${guard.cooling ? ' is-cooling' : ''}`}
       href={assetUrl(pdf.src)}
       download
       aria-disabled={guard.cooling || undefined}
       aria-label={guard.cooling ? `Download ready again in ${guard.secondsLeft} seconds` : `Download the PDF, ${meta}`}
       onClick={guard.onClick}
     >
+      <span className="pi-act__text">
+        {guard.cooling ? `Ready again in ${guard.secondsLeft}s` : 'Download PDF'}
+        <span className="pi-act__meta">{meta}</span>
+      </span>
       <Download size={16} aria-hidden="true" />
-      {guard.cooling ? `Ready again in ${guard.secondsLeft}s` : 'PDF'}
     </a>
   );
 }
@@ -388,9 +436,9 @@ function CiteButton({ record }) {
     timer.current = setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <button type="button" className="pi-btn pi-btn--quiet" onClick={copy} title="Copies the citation in Vancouver style">
-      {copied ? <Check size={16} aria-hidden="true" /> : <Quote size={15} aria-hidden="true" />}
-      <span aria-live="polite">{copied ? 'Citation copied' : 'Copy citation'}</span>
+    <button type="button" className="pi-art__citebtn" onClick={copy} title="Copies the citation in Vancouver style">
+      <span aria-live="polite">{copied ? 'Citation copied' : 'Cite this article'}</span>
+      {copied && <Check size={14} aria-hidden="true" />}
     </button>
   );
 }

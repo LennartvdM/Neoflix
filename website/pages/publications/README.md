@@ -7,7 +7,7 @@ citation box, details, the PDF).
 | | |
 |---|---|
 | `PublicationsPage.jsx` | The route: hands the sections to the index |
-| `PublicationsIndex.jsx`, `publications-index.css` | `/publications`, at every width: on the video backdrop: contents on dark glass, a masthead that is a window onto the video (heading, counted facts), then cards of paper — the preface (its opening, folding out into the whole), then the papers — with the video between them. Each paper is one object, rounded outside and square inside, in two parts that meet on a hairline: the sheet of paper (the publisher's page printed into one side, fading into the paper; title, authors, the summary's opening and the actions on the other), and beside it a column of the contents' glass with the paper's data, a field to a cell — number and type, then journal, volume, pages, date, publisher, DOI, rights, the PDF (`cells` in `PaperEntry`). **Nothing inside an entry has corners of its own** — rounded pieces can only overlap or float, never join. The data is white on glass with no accent colour: the glass takes its colour from the video. All of it is set in the site's own type (Inter); no monospace. The entries lay themselves out by their column's width (a container query), not the window's: where the column is narrow the data goes under the sheet, four cells to a row, then two |
+| `PublicationsIndex.jsx`, `publications-index.css` | `/publications`, at every width: on the video backdrop: contents on dark glass, a masthead that is a window onto the video (heading, counted facts), then cards of paper — the preface (its opening, folding out into the whole), then the papers — with the video between them. Each paper is set out the way its publisher sets out an article's page, in the site's own type (Inter; no monospace): the top of the publisher's page as a band across the entry's top (their name, the journal, their menu — a background at its own size, never a framed picture), then the article's header — type \| open access \| published, the title, the authors, the citation line with *Cite this article*, the DOI, the summary's opening under *In plain words*, the keywords — beside the column a publisher keeps for it: *Read the article*, *Download PDF*, and *About this article* (received, accepted, published, licence, publisher: `about` in `PaperEntry`). White and ruled, like the pages it follows; **only the entry's outside is rounded** — nothing inside has corners of its own, bar the two buttons' 6px. The entries lay themselves out by their column's width (a container query), not the window's: where it is narrow the side column goes under the article |
 | `PublisherGround.jsx`, `publisher-ground.css` | The publisher's page as a band across the top of a paper's own page (see below) |
 | `PaperCover.jsx`, `paper-cover.css` | A paper drawn as one volume of a series — number, year, short name, journal, the logo's arcs — set from its record, never an image. Used in the index's contents and on each paper's page. |
 | `PaperPage.jsx`, `paper-page.css` | One paper's own page |
@@ -33,9 +33,9 @@ The PDFs themselves are in `public/papers/`. Replace one under the same
 name (the Studio's PDF tab does this) and its address, page count and size
 all follow. `public/previews/` holds a screenshot of each paper's page at its
 publisher (WebP, about 1100px wide, cookie banner dismissed), named by
-the record's `preview`. On /publications it is the background of one
-side of the paper's sheet (its top left, fading into the paper; across
-the top of the sheet where the column is narrow); on the paper's own
+the record's `preview`. On /publications its top 120 pixels are the band
+across the top of the paper's entry (so capture with the publisher's
+header in view, scrolled to the top); on the paper's own
 page `PublisherGround.jsx` lays it as a band across the top of the
 masthead, at full strength, with the cover straddling its edge. A new paper needs one taken by hand: the
 publishers turn automated browsers away.
