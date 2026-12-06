@@ -1,5 +1,6 @@
 import React from 'react';
 import { yearOf } from './records';
+import { assetUrl } from '../../lib/utils/assetUrl';
 import './paper-cover.css';
 
 /**
@@ -8,12 +9,14 @@ import './paper-cover.css';
  * Nothing here is an image: the cover is set from the record (number,
  * year, the name this site gives the paper, the journal), so it is never
  * out of date and a new paper gets one by existing. The colour walks
- * from the site's navy to its teal along the series, and the logo's
- * arcs turn a step further on each volume, so six covers side by side
- * read as one set.
+ * from the site's navy to its teal along the series, so six covers side
+ * by side read as one set. The mark is Neoflix's own — the rings of the
+ * logo the homepage's opening slide assembles, from the same file as
+ * the site's icon and the navbar's (`public/favicon.svg`): whole,
+ * upright and in its own teal, never redrawn.
  *
  *   size="full"  the cover on a paper's own page
- *   size="mini"  a spine-sized swatch: colour, arcs and number only
+ *   size="mini"  a spine-sized swatch: colour, mark and number only
  */
 const NAVY = [214, 56, 17]; // hsl of the first volume
 const TEAL = [184, 44, 31]; // hsl of the last
@@ -33,14 +36,7 @@ export default function PaperCover({ number, total, name, record, size = 'full',
       style={{ '--cover-base': tone.base, '--cover-deep': tone.deep }}
       aria-hidden="true"
     >
-      <svg className="paper-cover__arcs" viewBox="0 0 100 141" focusable="false">
-        <g transform={`rotate(${(number - 1) * 52 - 20} 72 38)`}>
-          <circle cx="72" cy="38" r="5.2" className="paper-cover__dot" />
-          <circle cx="72" cy="38" r="13" pathLength="100" strokeDasharray="64 36" className="paper-cover__arc paper-cover__arc--1" />
-          <circle cx="72" cy="38" r="23" pathLength="100" strokeDasharray="58 42" strokeDashoffset="-14" className="paper-cover__arc paper-cover__arc--2" />
-          <circle cx="72" cy="38" r="34" pathLength="100" strokeDasharray="44 56" strokeDashoffset="-30" className="paper-cover__arc paper-cover__arc--3" />
-        </g>
-      </svg>
+      <img className="paper-cover__mark" src={assetUrl('/favicon.svg')} alt="" draggable="false" />
       {size === 'mini' ? (
         <span className="paper-cover__mini-n">{number}</span>
       ) : (
