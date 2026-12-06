@@ -270,5 +270,12 @@ working in; they're short, and GitHub renders them when browsing too.
   `cd website && npm run test:studio` too.
 - For visual changes, screenshot with Playwright against a static server on
   `dist/` at 1440×900 and 390×844 — mobile and desktop are different trees;
-  check the one you touched (or both when the change is shared).
+  check the one you touched (or both when the change is shared) — **and on a
+  tablet**, portrait and landscape: `devices['iPad Mini']` (768×1024) and
+  `devices['iPad Pro 11 landscape']`. Use the device presets, not a resized
+  window: a touch screen 600–1400px wide gets its own mode
+  (`lib/hooks/useTabletLayout.js`; the homepage's opening sizes itself by
+  it), and below 900px the side columns stack (`/neoflix`'s contents,
+  `/publications`' rail), so a portrait tablet is the narrowest the desktop
+  tree is ever drawn.
 - CI (`.github/workflows/build.yml`) runs the same build on every PR.

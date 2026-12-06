@@ -159,7 +159,10 @@ export default function RecordReflectRefine({
       <h1
         style={{
           fontFamily: '"Inter", "Inter Placeholder", sans-serif',
-          fontSize: "62px",
+          // Full size from ~840px wide; narrower (a portrait tablet) it
+          // shrinks with the window so "Refine:" stays clear of the
+          // section dots on the right.
+          fontSize: isMobile ? "62px" : "clamp(44px, 7.4vw, 62px)",
           fontWeight: 700,
           letterSpacing: "-2px",
           textAlign: "left",
@@ -194,7 +197,7 @@ export default function RecordReflectRefine({
         <p
           style={{
             fontFamily: '"Inter", "Inter Placeholder", sans-serif',
-            fontSize: "47px",
+            fontSize: "clamp(34px, 5.6vw, 47px)",
             fontWeight: 500,
             letterSpacing: "-2px",
             textAlign: "left",

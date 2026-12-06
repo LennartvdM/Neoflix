@@ -147,7 +147,10 @@ export default function IntroSlide({
   const logoDimensions = useMemo(() => {
     if (isMobile) return { width: "99.5vw", height: 242 };
     if (isDesktop) return { width: "60vw", height: 221 };
-    return { width: "99.5vw", height: 242 }; // tablet
+    // Tablet: large, but inside the hero's 40px margins. (It had the
+    // phone's 99.5vw, which on a portrait iPad pushed the mark off the
+    // left edge and the wordmark against the right.)
+    return { width: "78vw", height: 242 };
   }, [isMobile, isDesktop]);
 
   return (
