@@ -37,8 +37,8 @@ export const publicationPdfs = Object.fromEntries(
 // The head of /publications. The facts beneath it — how many papers,
 // the years, the journals, the co-authors — are counted from records.js.
 export const PUBLICATIONS_INTRO = {
-  heading: 'The research behind Neoflix',
-  lede: 'Peer-reviewed research on recording neonatal care on video and reflecting on it together: what video shows, how teams experience it, and how to make it part of everyday practice.',
+  heading: 'Publications',
+  lede: 'Peer-reviewed papers from a PhD project on video recording and video review in neonatal care.',
 };
 
 // The preface, then one summary per paper (keyed by the paper's id in

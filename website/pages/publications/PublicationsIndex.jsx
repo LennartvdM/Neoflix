@@ -134,7 +134,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
 
         <main className="pi-main">
           <header className="pi-mast">
-            <p className="pi-eyebrow pi-eyebrow--light">Publications</p>
             <h1 className="pi-mast__title">{PUBLICATIONS_INTRO.heading}</h1>
             {PUBLICATIONS_INTRO.lede && <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>}
             <dl className="pi-facts">
