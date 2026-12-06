@@ -182,7 +182,7 @@ function score(q, title, keys = '') {
 // ---------------------------------------------------------------------------
 
 const SITE_PAGES = [
-  { which: 'home', title: 'Home', icon: Home, desc: 'Homepage headlines, on laptop and phone', keys: 'homepage landing headline tagline hero front' },
+  { which: 'home', title: 'Home', icon: Home, desc: 'Homepage headlines, on laptop, tablet and phone', keys: 'homepage landing headline tagline hero front tablet ipad' },
   { which: 'neoflix', title: 'Neoflix', icon: Clapperboard, desc: 'The page about the Neoflix project', keys: 'about project video' },
   { which: 'publications', title: 'Publications', icon: BookOpen, desc: 'Papers and articles', keys: 'papers research articles studies references' },
   { which: 'seo', title: 'Search & sharing', icon: Share2, desc: 'How pages appear in Google and when shared', keys: 'seo google meta social share preview title description' },

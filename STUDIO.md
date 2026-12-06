@@ -147,11 +147,16 @@ ignores it, and a sync from GitBook would write the page back without it
 Under **Site pages**, at the top of the sidebar (the toolbox's page tree is
 below it):
 
-- **Homepage** — every sentence once, with a laptop and a phone mock-up
-  side by side. The laptop and phone versions are separate in the site's
-  code; the Studio shows both, warns when they disagree, and can copy the
-  laptop wording to the phone in one click. Chapter headings are written
-  once and fill in both.
+- **Homepage** — every sentence once, with a laptop, an upright tablet and
+  a phone mock-up side by side. The laptop and phone versions are separate
+  in the site's code; the Studio shows both, warns when they disagree, and
+  can copy the laptop wording to the phone in one click. Tablets show the
+  laptop's words in their own arrangement (on an upright tablet a story
+  section is one screen: heading, video, its three sentences), so the
+  tablet is drawn but has no fields of its own — `TabletStoryPreview` in
+  `site/fields.jsx` copies how `StoryTabletLayout.jsx` sets the heading's
+  lines; change both together. Chapter headings are written once and fill
+  in all three.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
 - **Publications** — the page's heading and the sentence under it (the
