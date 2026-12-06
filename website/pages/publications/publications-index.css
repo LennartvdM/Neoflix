@@ -478,7 +478,10 @@
   border-radius: 4px;
   background: #fff;
 }
-.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; }
+/* The header's corner at the crossing of the four tiles is rounded
+   like the entry's outside: the one place inside where the video
+   opens up. */
+.pi-entry__head { grid-area: head; padding: 26px 40px 28px 36px; border-top-right-radius: 22px; }
 .pi-entry__body { grid-area: body; padding: 24px 40px 28px 36px; }
 .pi-entry__actions {
   grid-area: actions;
@@ -725,6 +728,7 @@ a.pi-entry__band:hover::after { opacity: 0; }
     grid-template-areas: none;
   }
   .pi-entry > .pi-piece { grid-area: auto; }
+  .pi-entry__head { border-top-right-radius: 4px; }
   .pi-entry__band { min-height: 112px; }
   .pi-entry__actions { grid-template-columns: 1fr 1fr; }
   .pi-about { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
