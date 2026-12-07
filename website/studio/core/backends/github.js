@@ -218,7 +218,7 @@ export class GitHubBackend {
     return {
       // Through the gate, `login` is an opaque id and the address comes
       // separately: it is for showing her, never for anything sent to GitHub.
-      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github', ...(u.studio_via ? { email: u.email || null } : {}) },
+      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github', role: u.studio_role || null, ...(u.studio_via ? { email: u.email || null } : {}) },
       repo: { owner: r.owner?.login || this.#owner, name: r.name, defaultBranch: r.default_branch, htmlUrl: r.html_url },
     };
   }
@@ -252,7 +252,7 @@ export class GitHubBackend {
     if (!res.ok) {
       if (res.status === 401) this.#onUnauthorized?.(typeof said?.message === 'string' ? said.message : null);
       const code = res.status === 401 || res.status === 403 ? 'auth' : res.status === 404 || res.status === 503 ? 'not-found' : 'unknown';
-      throw new StudioError(code, (typeof said?.message === 'string' && said.message) || `The Studio's server answered ${res.status}.`, { status: res.status });
+      throw new StudioError(code, (typeof said?.message === 'string' && said.message) || `The Studio's server answered ${res.status}.`, { status: res.status, reason: typeof said?.reason === 'string' ? said.reason : null });
     }
     if (!said || typeof said !== 'object' || !ok(said)) throw new StudioError('not-found', 'The Studio’s server isn’t here.', { status: res.status });
     return said;
@@ -271,6 +271,25 @@ export class GitHubBackend {
   /** Add what the watch just saw on the live site; → the diary as it now stands. */
   noteDiary(findings) {
     return this.#ownServer('/diary', { method: 'POST', body: { findings }, ok: (d) => d.problems && typeof d.problems === 'object' });
+  }
+
+  /**
+   * Who may sign in (server/accounts.js): the admins, the moderators they
+   * invited, and the log. Admins only; anyone else gets 'auth' with
+   * detail.reason 'not-admin'.
+   */
+  readAccounts() {
+    return this.#ownServer('/accounts', { ok: (d) => Array.isArray(d.moderators) });
+  }
+
+  /** Invite a moderator. Needs a recent Google sign-in (detail.reason 'fresh-sign-in'). */
+  inviteAccount(email, name) {
+    return this.#ownServer('/accounts', { method: 'POST', body: { email, name }, ok: (d) => Array.isArray(d.moderators) });
+  }
+
+  /** Remove a moderator. */
+  removeAccount(email) {
+    return this.#ownServer('/accounts', { method: 'DELETE', body: { email }, ok: (d) => Array.isArray(d.moderators) });
   }
 
   // ===========================================================================

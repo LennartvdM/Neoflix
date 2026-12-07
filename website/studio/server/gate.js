@@ -22,6 +22,9 @@
  *   GET  /studio-api/visits?days=30     → the site's visitor numbers (visits.js), editors only
  *   GET  /studio-api/diary              → Site health's diary (diary.js), editors only
  *   POST /studio-api/diary { findings } → add what the watch saw on the live site
+ *   GET  /studio-api/accounts           → who may sign in, and the log (admins only)
+ *   POST /studio-api/accounts { email, name } → invite a moderator (admins, fresh sign-in)
+ *   DELETE /studio-api/accounts { email } → remove a moderator (admins)
  *
  * The session never travels in a URL. The browser keeps a random verifier
  * and sends only its SHA-256 (the challenge) along to Google and back; the
@@ -52,11 +55,18 @@
  * exactly as GitHub write access is; the narrowing above limits accidents
  * and casual misuse, not a determined holder of a stolen session.
  *
+ * Who is on that list: the admins in STUDIO_EDITORS, and the moderators
+ * they invited from the Studio (accounts.js, which says why the two differ).
+ * Both are asked for on every call, not just at sign-in, so a moderator who
+ * is removed is out within ROLE_CACHE_MS.
+ *
  * Settings, all Netlify environment variables (STUDIO.md, "Sign in with
  * Google"):
  *   STUDIO_GOOGLE_CLIENT_ID, STUDIO_GOOGLE_CLIENT_SECRET   Google OAuth client
- *   STUDIO_EDITORS             addresses allowed in (comma/space separated); an entry
- *                              may name its person: Ada Lovelace <ada@example.com>
+ *   STUDIO_EDITORS             the admins: addresses allowed in (comma/space separated),
+ *                              who may also invite moderators; an entry may name its
+ *                              person: Ada Lovelace <ada@example.com>
+ *   STUDIO_INVITES             'off' locks every moderator out and stops invitations
  *   STUDIO_SESSION_SECRET      ≥ 32 random characters; changing it signs everyone out
  *   STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY   a GitHub App …
  *     (STUDIO_GITHUB_APP_INSTALLATION_ID optional; looked up otherwise)
@@ -64,6 +74,7 @@
  *   STUDIO_REPO                owner/name, default LennartvdM/Neoflix
  *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@neoflix.care
  */
+import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_REPO = 'LennartvdM/Neoflix';
@@ -79,6 +90,8 @@ export const SESSION_MAX_DAYS = 90; // …but never longer than this after the G
 const STATE_SECONDS = 10 * 60; // time allowed on Google's pages
 const HANDOFF_SECONDS = 120; // time allowed between Google's return and the Studio asking for its session
 const SESSION_PREFIX = 'nfs1.';
+const FRESH_SECONDS = 15 * 60; // inviting someone needs a Google sign-in this recent
+const ROLE_CACHE_MS = 30 * 1000; // how long one function instance trusts what it read about an account
 const PICTURE_HOST = /(^|\.)googleusercontent\.com$/; // where Google serves profile pictures from
 const PICTURE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const PICTURE_MAX = 60 * 1024; // bytes; a 128px avatar is a tenth of that
@@ -247,7 +260,7 @@ const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')
 // the gate
 // =============================================================================
 
-export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null, diary = null } = {}) {
+export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null, diary = null, accounts = null } = {}) {
   // Trimmed: a value pasted into Netlify easily picks up a trailing newline.
   const v = (k) => String(env[k] ?? '').trim();
   const cfg = {
@@ -261,6 +274,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     token: v('STUDIO_GITHUB_TOKEN'),
     repo: v('STUDIO_REPO') || DEFAULT_REPO,
     email: v('STUDIO_COMMIT_EMAIL') || 'noreply@neoflix.care',
+    invites: v('STUDIO_INVITES').toLowerCase() !== 'off',
   };
   const [owner, repoName] = cfg.repo.split('/');
   const repoPrefix = `/repos/${owner}/${repoName}`.toLowerCase();
@@ -321,6 +335,23 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   // Not her address (it must never reach the repository, and `login` is the
   // field code is most likely to interpolate somewhere); stable across secret changes.
   const loginOf = (email) => `g-${createHash('sha256').update(`neoflix-studio:${email}`).digest('hex').slice(0, 12)}`;
+
+  // --- who may sign in --------------------------------------------------------
+  const accountsStore = () => (typeof accounts === 'function' ? accounts() : accounts);
+  const known = new Map(); // email → { who, until }
+  /** { role: 'admin' | 'moderator', name } for an address allowed in, else null. */
+  async function roleOf(email) {
+    if (cfg.editors.has(email)) return { role: 'admin', name: cfg.editors.get(email) };
+    if (!cfg.invites) return null;
+    const a = accountsStore();
+    if (!a) return null;
+    const hit = known.get(email);
+    if (hit && hit.until > now()) return hit.who;
+    const m = await a.moderator(email);
+    const who = m ? { role: 'moderator', name: m.name || null } : null;
+    known.set(email, { who, until: now() + ROLE_CACHE_MS });
+    return who;
+  }
 
   // --- GitHub credential ----------------------------------------------------
   let appToken = null; // { token, until (ms) }
@@ -454,10 +485,11 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (!(claims.exp > secs() - 60)) return failed(c, 'checking Google’s answer', 'stale_token', 'is this server’s clock right?');
     const email = String(claims.email || '').toLowerCase();
     if (!email || claims.email_verified !== true) return back({ reason: 'unverified', c });
-    if (!cfg.editors.has(email)) return back({ reason: 'not-allowed', email, c });
-    // What she is called everywhere: the name set for her in STUDIO_EDITORS,
-    // else her Google name without titles.
-    const name = (cfg.editors.get(email) || plainName(claims.name || claims.given_name) || email.split('@')[0]).slice(0, 80);
+    const who = await roleOf(email);
+    if (!who) return back({ reason: 'not-allowed', email, c });
+    // What she is called everywhere: the name set for her in STUDIO_EDITORS
+    // (or when she was invited), else her Google name without titles.
+    const name = (who.name || plainName(claims.name || claims.given_name) || email.split('@')[0]).slice(0, 80);
     const extra = {};
     if (/^\d{6,40}$/.test(String(claims.sub || ''))) extra.sub = String(claims.sub);
     if (pictureUrl(claims.picture)) extra.pic = String(claims.picture);
@@ -512,7 +544,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     const got = Buffer.from(challengeOf(body.verifier ?? ''));
     if (want.length !== got.length || !timingSafeEqual(want, got)) return json(400, { reason: 'window' });
     if (!enabled) return json(400, { reason: 'not-configured' });
-    if (!cfg.editors.has(h.email)) return json(400, { reason: 'not-allowed' });
+    if (!(await roleOf(h.email))) return json(400, { reason: 'not-allowed' });
     const profile = { name: h.name, picture: await picture(h.pic), hint: h.sub || null };
     return json(200, { session: newSession({ email: h.email, name: h.name }), remember: h.r === 1, profile });
   }
@@ -520,13 +552,14 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   async function gate(req, url, rest) {
     const s = readSession(req);
     if (!s) return json(401, { message: 'Your sign-in has expired. Sign in again.' });
-    if (!cfg.editors.has(s.email)) return json(401, { message: `${s.email} is no longer on the Studio's list of editors.` });
+    const who = await roleOf(s.email);
+    if (!who) return json(401, { message: `${s.email} is no longer on the Studio's list of editors.` });
     const renewed = secs() - s.iat > RENEW_AFTER ? { 'x-studio-session': newSession(s) } : {};
     if (!enabled) return json(503, { message: 'The Studio’s Google sign-in is not fully set up on the server.' });
 
     const method = req.method.toUpperCase();
     if (method === 'GET' && rest === '/user') {
-      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google' }, renewed);
+      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role }, renewed);
     }
 
     // /repos/{owner}/{repo}… on this repository only, one of the routes above.
@@ -654,7 +687,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (!m) return json(401, { message: `Sign in to the Studio to see ${what}.` });
     // 401 means "sign in again" to the Studio; 403 means signed in, but not an editor.
     const s = readSession(req);
-    const said = s ? (cfg.editors.has(s.email) ? 'push' : 'no') : m[1].startsWith(SESSION_PREFIX) ? 'invalid' : await canPush(m[1]);
+    const said = s ? ((await roleOf(s.email)) ? 'push' : 'no') : m[1].startsWith(SESSION_PREFIX) ? 'invalid' : await canPush(m[1]);
     if (said === 'invalid') return json(401, { message: `Your sign-in has expired. Sign in again to see ${what}.` });
     if (said !== 'push') return json(403, { message: `Only the site’s editors can see ${what}.` });
     return null;
@@ -690,6 +723,95 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return json(200, await d.record(body.findings));
   }
 
+  // --- accounts: admins invite and remove moderators ---------------------------
+  const logins = new Map(); // sha256(token) → { login, until }
+  /** The GitHub login behind a token that can push, for the log. */
+  async function githubLogin(token) {
+    const id = createHash('sha256').update(token).digest('hex');
+    const hit = logins.get(id);
+    if (hit && hit.until > now()) return hit.login;
+    let login = null;
+    try {
+      const res = await fetch(`${GITHUB_API}/user`, { headers: { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'neoflix-studio-gate', authorization: `Bearer ${token}` } });
+      login = res.ok ? String((await res.json())?.login || '') || null : null;
+    } catch {
+      login = null;
+    }
+    logins.set(id, { login, until: now() + 10 * 60 * 1000 });
+    return login;
+  }
+
+  /** → { by, fresh } for an admin, or the answer to give anyone else. */
+  async function adminOf(req) {
+    const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
+    if (!m) return json(401, { message: 'Sign in to the Studio to manage who can edit.' });
+    const s = readSession(req);
+    if (s) {
+      const who = await roleOf(s.email);
+      if (!who) return json(401, { message: `${s.email} is no longer on the Studio's list of editors.` });
+      if (who.role !== 'admin') return json(403, { reason: 'not-admin', message: 'Only the site’s admins can see and change who can edit.' });
+      return { by: s.email, fresh: secs() - s.since <= FRESH_SECONDS };
+    }
+    if (m[1].startsWith(SESSION_PREFIX)) return json(401, { message: 'Your sign-in has expired. Sign in again.' });
+    const said = await canPush(m[1]);
+    if (said === 'invalid') return json(401, { message: 'Your sign-in has expired. Sign in again.' });
+    if (said !== 'push') return json(403, { reason: 'not-admin', message: 'Only the site’s admins can see and change who can edit.' });
+    const login = await githubLogin(m[1]);
+    // GitHub's own sign-in is the fresh one here: whoever holds a token that
+    // can push could change this code anyway.
+    return { by: login ? `@${login} on GitHub` : 'GitHub', fresh: true };
+  }
+
+  async function accountsPage(req) {
+    const me = await adminOf(req);
+    if (me instanceof Response) return me;
+    const a = accountsStore();
+    if (!a) return json(503, { message: 'Accounts aren’t kept here.' });
+    const answer = async () => {
+      const d = await a.read();
+      return json(200, {
+        you: { by: me.by, fresh: me.fresh, freshSeconds: FRESH_SECONDS },
+        invites: cfg.invites,
+        limits: { perDay: INVITES_PER_DAY, max: MAX_MODERATORS },
+        admins: [...cfg.editors].map(([email, name]) => ({ email, name })),
+        moderators: Object.entries(d.moderators)
+          .map(([email, m]) => ({ email, ...m }))
+          .sort((x, y) => String(x.at).localeCompare(String(y.at))),
+        log: d.log.slice(-100).reverse(),
+      });
+    };
+    if (req.method === 'GET') return answer();
+
+    const text = await req.text();
+    if (text.length > 2000) return json(413, { message: 'Too much at once.' });
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      body = null;
+    }
+    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+    if (!emailOk(email)) return json(400, { reason: 'email', message: 'That isn’t an email address.' });
+    try {
+      if (req.method === 'POST') {
+        if (!cfg.invites) return json(409, { reason: 'invites-off', message: 'Invitations are switched off for this site (STUDIO_INVITES in Netlify).' });
+        if (!me.fresh) return json(403, { reason: 'fresh-sign-in', message: 'To invite someone, sign in with Google again first. It keeps a stolen sign-in from letting others in.' });
+        if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin already.` });
+        const name = typeof body.name === 'string' ? plainName(body.name).slice(0, 80) || null : null;
+        await a.invite({ email, name, by: me.by });
+      } else {
+        if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin: only the site’s owner can change that, in Netlify.` });
+        await a.remove({ email, by: me.by });
+      }
+    } catch (e) {
+      if (e instanceof AccountsError) return json(409, { reason: e.reason, message: e.message });
+      throw e;
+    } finally {
+      known.delete(email);
+    }
+    return answer();
+  }
+
   async function handle(req) {
     const url = new URL(req.url);
     const p = url.pathname;
@@ -701,6 +823,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
       if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
+      if (p === '/studio-api/accounts' && ['GET', 'POST', 'DELETE'].includes(req.method)) return await accountsPage(req);
       return json(404, { message: 'Not found.' });
     } catch (e) {
       return json(500, { message: `The Studio's server failed: ${e.message}` });

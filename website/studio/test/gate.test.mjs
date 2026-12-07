@@ -192,7 +192,7 @@ test('a listed, verified Google account gets a session, handed over outside the 
   assert.deepEqual(profile, { name: 'Ada Editor', picture: null, hint: null });
   const user = await (await me(session)).json();
   assert.match(user.login, /^g-[0-9a-f]{12}$/, 'login is an opaque id, not her address');
-  assert.deepEqual({ ...user, login: '' }, { login: '', email: HER, name: 'Ada Editor', avatar_url: null, type: 'User', studio_via: 'google' });
+  assert.deepEqual({ ...user, login: '' }, { login: '', email: HER, name: 'Ada Editor', avatar_url: null, type: 'User', studio_via: 'google', studio_role: 'admin' });
 });
 
 test('with the session comes a profile: her name, her picture as data, and an id for next time', async () => {
@@ -657,7 +657,7 @@ test('her work carries her name and never her address', async (t) => {
 
   const { user, repo } = await backend.init();
   assert.match(user.login, /^g-[0-9a-f]{12}$/);
-  assert.deepEqual({ ...user, login: '' }, { login: '', name: 'Ada Editor', avatarUrl: null, via: 'google', email: HER });
+  assert.deepEqual({ ...user, login: '' }, { login: '', name: 'Ada Editor', avatarUrl: null, via: 'google', role: 'admin', email: HER });
   assert.equal(repo.defaultBranch, 'main');
 
   // a change request with an edit

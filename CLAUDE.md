@@ -46,6 +46,11 @@ working in; they're short, and GitHub renders them when browsing too.
   server-side code: `studio/server/gate.js`, a Netlify Function that does
   the GitHub work for editors without a GitHub account and lets through
   only the calls `github.js` makes (`ROUTES`; `gate.test.mjs` checks).
+  Admins are `STUDIO_EDITORS` (Netlify); the moderators they invite
+  (`server/accounts.js`) can edit but never invite, and nothing may let
+  the Studio write the admin list: that line is the defence against a
+  stolen admin account (`accounts.test.mjs`). Addresses stay out of the
+  public repository.
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only

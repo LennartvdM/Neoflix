@@ -321,7 +321,7 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    |---|---|
    | `STUDIO_GOOGLE_CLIENT_ID` | from step 1 |
    | `STUDIO_GOOGLE_CLIENT_SECRET` | from step 1 (secret) |
-   | `STUDIO_EDITORS` | the Google addresses allowed in, comma-separated; optionally with the name to use: `Jane Smith <jane@example.com>` |
+   | `STUDIO_EDITORS` | the **admins**: the Google addresses allowed in, comma-separated, who may also invite moderators; optionally with the name to use: `Jane Smith <jane@example.com>` |
    | `STUDIO_SESSION_SECRET` | 32+ random characters, e.g. `openssl rand -base64 48` (secret) |
    | `STUDIO_GITHUB_APP_ID` | from step 2 |
    | `STUDIO_GITHUB_APP_PRIVATE_KEY` | the whole `.pem` file (secret) |
@@ -329,7 +329,9 @@ Nothing to install: three free accounts' settings pages and a redeploy.
 
    Then *Deploys → Trigger deploy*. Optional: `STUDIO_COMMIT_EMAIL` (the
    address on her commits, default `noreply@neoflix.care`),
-   `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent).
+   `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent),
+   `STUDIO_INVITES` (`off` locks out every invited moderator and stops
+   invitations; see *Admins and moderators*).
 4. **Check**: `https://neoflix.care/studio-api/google/config` says
    `"enabled": true`, or lists what is still missing. Then sign in at
    `/studio/`.
@@ -347,9 +349,15 @@ style codes from Google's page — the account isn't a test user while the
 app is in *Testing*. The log never contains the one-time code, a token,
 the secret or anyone's address.
 
-**Who can sign in** is exactly `STUDIO_EDITORS`. Add or remove an address
-and **redeploy** (a function only sees new values after a deploy); someone
-removed is then refused on their next click. Changing
+**Who can sign in**: the admins in `STUDIO_EDITORS`, and the moderators
+they invite from the Studio (below). Add or remove an admin in Netlify and
+**redeploy** (a function only sees new values after a deploy); someone
+removed is then refused on their next click. While the Google client's
+consent screen is in *Testing*, Google itself also only lets in the
+accounts listed under its *Test users*, so an invited moderator would be
+turned away by Google before the Studio sees them: put the consent screen
+*In production* (the Studio asks only for name and address, which needs no
+review by Google), so that an admin's invitation is all it takes. Changing
 `STUDIO_SESSION_SECRET` (and redeploying) signs everyone out. A sign-in
 lasts 30 days from the last visit on that device when *Stay signed in* is
 ticked (the default), otherwise until the tab closes; either way she is
@@ -361,6 +369,33 @@ account with titles taken off (`Dr. Jane Smith, PhD` → `Jane Smith`); the
 Studio greets her by first name and signs her work with the full one. To
 decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
 `STUDIO_EDITORS` — that name is used exactly as written.
+
+**Admins and moderators.** Admins (`STUDIO_EDITORS`) can invite people
+from *Settings → People*; whoever they invite is a **moderator**, who can
+edit and publish like an admin, but can never invite or remove anyone or
+see that list, and nothing in the Studio can make one an admin — no code
+writes `STUDIO_EDITORS`. The rules are the server's (`server/accounts.js`,
+`gate.js`; `test/accounts.test.mjs`), so they hold whatever a browser sends.
+They are built for an admin's Google account falling into the wrong hands:
+
+- **A fresh sign-in to invite.** An invitation needs a Google sign-in
+  from the last 15 minutes (the Studio offers *Confirm it's you*), so a
+  stolen session alone lets nobody in.
+- **Caps.** Five invitations a day per admin, 25 moderators in all.
+- **A log.** Every invitation and removal is kept with who did it and
+  when, under *Show who invited and removed whom*; nothing in the Studio
+  edits it.
+- **Removal is immediate.** Any admin can remove any moderator; within a
+  minute their open Studio stops working and they can't sign back in.
+- **Off switch.** `STUDIO_INVITES=off` in Netlify (and a redeploy) locks
+  every moderator out at once and stops invitations; admins carry on.
+  After a takeover: set it, change `STUDIO_SESSION_SECRET` (signs
+  everyone out), let the admin secure her Google account, read the log,
+  remove what doesn't belong, and switch invitations back on.
+
+The moderators' addresses are kept in Netlify Blobs (`studio-accounts`),
+never in the public repository. Signed in with GitHub, anyone who can push
+to the repository counts as an admin here.
 
 **Treat that list like the repository's collaborator list.** Whoever can
 sign in can publish, and what the Studio publishes includes the site's JS
@@ -544,8 +579,9 @@ don't trust (`--host`).
 | `website/studio/core/gitbook/` | GitBook markdown ⟷ editor document, **source-preserving**: untouched blocks are written back byte-for-byte |
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
-| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate, and the visitor numbers and Site health's diary for editors; `visits.js`: the cookieless visitor counter; `diary.js`: where the diary is kept. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
+| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate, the visitor numbers and Site health's diary for editors, and who may sign in; `visits.js`: the cookieless visitor counter; `diary.js`: where the diary is kept. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
 | `website/studio/app/lib/watch.js`, `watchRun.js`, `watchPrompt.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the brief for an AI assistant, the background runs and what she has seen, the panel on Site health |
+| `website/studio/server/accounts.js`, `app/components/PeoplePanel.jsx` | Admins and moderators: the invited accounts and their log in Netlify Blobs (the gate decides who may change them), and *Settings → People* |
 | `website/studio/core/diary.js`, `server/diary.js`, `app/state/diary.js`, `app/components/DiaryPanel.jsx` | Site health's diary: the bookkeeping (pure, shared by server and browser), keeping it in Netlify Blobs with conditional writes, reading and writing it from the Studio (only when looking at live), the panel |
 | `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |

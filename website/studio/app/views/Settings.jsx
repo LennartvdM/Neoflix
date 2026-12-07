@@ -3,8 +3,9 @@
  *
  * Everything here is stored by state/settings.js in localStorage and
  * applies the moment it changes; none of it touches the website or the
- * repository. Also shows who is signed in and how, and explains the
- * GitBook mirror (CLAUDE.md rule 1) in plain words.
+ * repository. Also shows who is signed in and how, lets the admins say
+ * who else may (PeoplePanel), and explains the GitBook mirror (CLAUDE.md
+ * rule 1) in plain words.
  */
 import React, { useId } from 'react';
 import {
@@ -18,6 +19,7 @@ import { useSignOut, useSessionFacts } from '../components/account.jsx';
 import { ui } from '../state/ui.js';
 import { STUDIO } from '../config.js';
 import { Segmented, Toggle, Avatar, Button, Badge, Kbd, modKey, isMac, useAsk, toast } from '../components/ui.jsx';
+import PeoplePanel, { RoleLine } from '../components/PeoplePanel.jsx';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -44,6 +46,7 @@ export default function Settings() {
           <Saving s={s} kind={kind} />
           <EditorPrefs s={s} />
           <Account />
+          <PeoplePanel />
           <MirrorInfo />
 
           <div className="st-set-foot">
@@ -328,6 +331,7 @@ function Account() {
               </dd>
             </>
           )}
+          <RoleLine />
           <dt>Repository</dt>
           <dd>
             {repo?.htmlUrl ? (
