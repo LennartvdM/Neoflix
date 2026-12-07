@@ -45,7 +45,7 @@ export default function Overview() {
       <TopBar title="Overview" />
       <MirrorBanner />
       <ChangeRequestStrip />
-      <div className="st-scroll">
+      <div className="st-scroll st-void">
         <div className="st-panel-page">
           <div className="st-panel-head">
             <div style={{ flex: 1 }}>

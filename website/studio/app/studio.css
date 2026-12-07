@@ -69,6 +69,12 @@
   --cool-sunken: #e2e9f3;
   --paper: #f4f6f8;
   --edge-1: rgba(28, 54, 100, 0.2);
+  /* The void behind a page of cards (the Overview): the site toolbox's
+     sheet — its paper at the head, a few steps deeper at the foot
+     (pages/toolbox/docs.css, --docs-sheet) — so the white cards lift off it. */
+  --st-void-top: #f4f6f8;
+  --st-void-foot: #e9edf2;
+
   --edge-2: rgba(28, 54, 100, 0.12);
   --edge-3: rgba(28, 54, 100, 0.09);
 }
@@ -77,6 +83,8 @@
   --st-bg: #121619;
   --st-bg-subtle: #171c20;
   --st-bg-sunken: #0d1113;
+  --st-void-top: #121619;
+  --st-void-foot: #0b0e10;
   --st-bg-hover: rgba(255, 255, 255, 0.05);
   --st-bg-active: rgba(255, 255, 255, 0.09);
   --st-bg-overlay: rgba(0, 0, 0, 0.55);
@@ -152,6 +160,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
 .st-scroll { flex: 1; min-height: 0; overflow: auto; scroll-behavior: smooth; }
+/* `local`: the gradient spans everything that scrolls, top to foot, not one screenful. */
+.st-void { background: linear-gradient(to bottom, var(--st-void-top), var(--st-void-foot)) local; }
 
 /* -------------------------------------------------------------------------
  * Sidebar
