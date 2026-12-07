@@ -339,11 +339,13 @@ export function runWatch(facts) {
     const meta = toolboxRouteMeta(p.slug, { title: p.title, description: p.description }, p.lead);
     x.searchTitle = meta.title;
     x.snippet = meta.description;
-    const subject = { label: p.title, views: x.views, target: toolboxTarget(x) };
+    // `facts`: the raw values, for the prompt an AI can be handed (lib/watchPrompt.js).
+    const raw = { page: p.title, file: p.rel, address: pagePath(p), description: x.description || null, searchTitle: x.searchTitle, searchSnippet: x.snippet };
+    const subject = { label: p.title, views: x.views, target: toolboxTarget(x), facts: raw };
     run(SNIPPET, x, { ...subject, note: x.description ? quote(x.description, 50) : null });
     run(TITLE, x, { ...subject, note: `${x.searchTitle.length} characters` });
     const iss = facts.issues?.[p.rel];
-    if (iss) run(FIX_FIRST, { ...x, broken: iss.broken || 0, other: iss.other || [] }, subject);
+    if (iss) run(FIX_FIRST, { ...x, broken: iss.broken || 0, other: iss.other || [] }, { ...subject, facts: { ...raw, problems: iss.problems || [] } });
   }
 
   // The same snippet on several pages.
@@ -361,7 +363,7 @@ export function runWatch(facts) {
         id: `same-snippet:${ps.map((p) => p.rel).sort().join('|')}`,
         title: `${ps.length} pages show the same text in Google`,
         detail: `Under each title Google would show ${quote(s)}. Pages that look alike may be shown as one. Give each its own description.`,
-        items: ps.map((p) => ({ label: p.title, target: toolboxTarget(p) })),
+        items: ps.map((p) => ({ label: p.title, target: toolboxTarget(p), facts: { page: p.title, file: p.rel, description: p.description || null, searchSnippet: s } })),
       },
       path: [{ q: 'Search results show the same text for several pages', yes: true }],
     });
@@ -370,12 +372,13 @@ export function runWatch(facts) {
   // The site's own pages.
   for (const sp of facts.sitePages || []) {
     const x = { ...sp, description: String(sp.description || '').trim() };
-    run(SITE_PAGE, x, { label: sp.label || sp.path, note: sp.path, target: { kind: 'site', which: 'seo' } });
+    const raw = { route: sp.path, title: sp.title || null, description: x.description || null };
+    run(SITE_PAGE, x, { label: sp.label || sp.path, note: sp.path, target: { kind: 'site', which: 'seo' }, facts: raw });
     if (sp.title && sp.title.length > TITLE_FITS) {
       leaves.push({
         advice: { level: 'later', group: 'site-title-long' },
         path: [{ q: `The title fits in a search result (${TITLE_FITS} characters)`, yes: false }],
-        subject: { label: sp.label || sp.path, note: `${sp.title.length} characters`, target: { kind: 'site', which: 'seo' } },
+        subject: { label: sp.label || sp.path, note: `${sp.title.length} characters`, target: { kind: 'site', which: 'seo' }, facts: raw },
       });
     }
   }
@@ -386,7 +389,7 @@ export function runWatch(facts) {
     for (const [path, views] of Object.entries(facts.traffic.wide?.pages || {})) {
       if (path === '…' || known.has(path)) continue;
       const x = { path, views, plausible: plausible(path), guess: nearest(path, known) };
-      run(DEAD_END, x, { label: path, views, guess: x.guess, verb: 'reached', note: x.guess ? `probably meant ${x.guess}` : null, target: null });
+      run(DEAD_END, x, { label: path, views, guess: x.guess, verb: 'reached', note: x.guess ? `probably meant ${x.guess}` : null, target: null, facts: { address: path, visits: views, probablyMeant: x.guess || null } });
     }
     const pulse = pulseOf(facts.traffic, now);
     if (pulse) run(PULSE, pulse, null);
@@ -405,7 +408,8 @@ export function runWatch(facts) {
       months: p.published ? (now - Date.parse(p.published)) / (30.4 * DAY) : 0,
       acceptedMonths: p.accepted ? (now - Date.parse(p.accepted)) / (30.4 * DAY) : 0,
     };
-    const subject = { label: shortTitle(p.title), target: { kind: 'site', which: 'publications' } };
+    const raw = { paper: p.id, title: p.title, doi: p.doi || null, licence: p.licence || null, published: p.published || null };
+    const subject = { label: shortTitle(p.title), target: { kind: 'site', which: 'publications' }, facts: raw };
     for (const tree of Object.values(PAPER)) run(tree, x, subject);
   }
 
@@ -420,7 +424,8 @@ export function runWatch(facts) {
     const x = { ...f, usedBy: f.usedBy || [], top: used.some((u) => u.top) };
     const on = used.sort((a, b) => b.views - a.views)[0];
     const title = on && (facts.pages || []).find((q) => q.rel === on.rel)?.title;
-    run(FILE, x, { label: f.name, note: `${mb(f.size)}${title ? ` · on “${title}”` : ''}${IMAGE.test(f.name) ? ` · ~${Math.max(1, Math.round((f.size * 8) / 4e6))} s on a phone` : ''}`, views: on?.views || 0, target: { kind: 'media', file: f.name } });
+    const raw = { file: f.name, bytes: f.size, usedOn: x.usedBy };
+    run(FILE, x, { facts: raw, label: f.name, note: `${mb(f.size)}${title ? ` · on “${title}”` : ''}${IMAGE.test(f.name) ? ` · ~${Math.max(1, Math.round((f.size * 8) / 4e6))} s on a phone` : ''}`, views: on?.views || 0, target: { kind: 'media', file: f.name } });
     if (f.sha) bySha.set(f.sha, [...(bySha.get(f.sha) || []), f]);
   }
   for (const copies of bySha.values()) {
@@ -429,7 +434,7 @@ export function runWatch(facts) {
       leaves.push({
         advice: { level: 'later', group: 'duplicate-files' },
         path: [{ q: 'The same file is in the library under another name', yes: true }],
-        subject: { label: f.name, note: `same as ${copies[0].name}`, target: { kind: 'media', file: f.name } },
+        subject: { label: f.name, note: `same as ${copies[0].name}`, target: { kind: 'media', file: f.name }, facts: { file: f.name, sameAs: copies[0].name, usedOn: f.usedBy || [], originalUsedOn: copies[0].usedBy || [] } },
       });
     }
   }
@@ -459,7 +464,7 @@ function assemble(leaves) {
       groups.set(a.group, g);
     } else {
       const { boost = 0, ...rest } = a;
-      findings.push({ ...rest, target: a.target === undefined ? l.subject?.target || null : a.target, path: l.path, weight: LEVEL_WEIGHT[a.level] + boost + Math.min(99, l.subject?.views || 0) });
+      findings.push({ ...rest, target: a.target === undefined ? l.subject?.target || null : a.target, facts: l.subject?.facts ? { ...l.subject.facts, ...(l.subject.views ? { views: l.subject.views } : {}) } : null, path: l.path, weight: LEVEL_WEIGHT[a.level] + boost + Math.min(99, l.subject?.views || 0) });
     }
   }
   for (const [id, g] of groups) {
@@ -472,7 +477,7 @@ function assemble(leaves) {
       level: g.level,
       title: spec.title(k, subjects),
       detail: spec.detail,
-      items: subjects.map(({ label, note, target, views, verb = 'read' }) => ({ label, note: [views ? `${verb} ${times(views)}` : null, note].filter(Boolean).join(' · ') || null, target })),
+      items: subjects.map(({ label, note, target, views, facts, verb = 'read' }) => ({ label, note: [views ? `${verb} ${times(views)}` : null, note].filter(Boolean).join(' · ') || null, target, facts: facts ? { ...facts, ...(views ? { views } : {}) } : null })),
       target: spec.target === undefined ? subjects[0]?.target || null : spec.target,
       copy: spec.copy ? spec.copy(subjects) : null,
       path: g.path,

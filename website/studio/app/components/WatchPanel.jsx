@@ -5,18 +5,19 @@
  * current is state/watch.js.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertOctagon, Clock, Lightbulb, Sparkles, Radar, RefreshCw, ChevronRight, ArrowRight, Check, X, BellOff, Bell, Copy, HelpCircle } from 'lucide-react';
+import { AlertOctagon, Clock, Lightbulb, Sparkles, Radar, RefreshCw, ChevronRight, ArrowRight, Check, X, BellOff, Bell, Copy, HelpCircle, MessageSquareCode, FileDown, Braces } from 'lucide-react';
 import { useWatch, refreshWatch, markSeen, snooze, isSnoozed, setIntroduced } from '../state/watch.js';
 import { href } from '../lib/router.js';
+import { promptFor, canPrompt, LEVEL_MEANS } from '../lib/watchPrompt.js';
 import { STUDIO } from '../config.js';
 import { Button, IconButton, Spinner, timeAgo, toast } from './ui.jsx';
 import '../styles/watch.css';
 
 const LEVEL = {
-  now: { label: 'Now', tone: 'danger', icon: AlertOctagon, means: 'Broken for readers today.' },
-  soon: { label: 'Soon', tone: 'warning', icon: Clock, means: 'Costs you readers, or a place in Google.' },
-  later: { label: 'Later', tone: 'info', icon: Lightbulb, means: 'Worth doing when there’s time.' },
-  good: { label: 'Good news', tone: 'success', icon: Sparkles, means: 'Nothing to do; just so you know.' },
+  now: { ...LEVEL_MEANS.now, tone: 'danger', icon: AlertOctagon },
+  soon: { ...LEVEL_MEANS.soon, tone: 'warning', icon: Clock },
+  later: { ...LEVEL_MEANS.later, tone: 'info', icon: Lightbulb },
+  good: { ...LEVEL_MEANS.good, tone: 'success', icon: Sparkles },
 };
 
 /** What the visitor numbers allow the watch to do, in one sentence. */
@@ -57,6 +58,7 @@ function Intro({ onDone }) {
         hides an item for a month. The watch looks again by itself as you work; the number next to <em>Site health</em> in the sidebar counts new urgent
         items.
       </p>
+      <p className="st-muted">If you ever want an AI assistant to do one, the small icons beside Set aside turn it into instructions it can follow.</p>
       <Button size="sm" variant="primary" onClick={onDone}>
         Got it
       </Button>
@@ -265,6 +267,7 @@ function Finding({ f, fresh, snoozed }) {
             <ChevronRight size={13} aria-hidden="true" className="st-watch-chev" data-open={why || undefined} />
             Why
           </button>
+          {canPrompt(f) && <ForAnAssistant f={f} />}
           <button type="button" className="st-watch-link st-watch-snooze" onClick={() => snooze(f, !snoozed)} title={snoozed ? undefined : 'Hide this for a month. It comes back sooner if it changes.'}>
             {snoozed ? <Bell size={13} aria-hidden="true" /> : <BellOff size={13} aria-hidden="true" />}
             {snoozed ? 'Bring back' : 'Set aside'}
@@ -275,11 +278,41 @@ function Finding({ f, fresh, snoozed }) {
   );
 }
 
-async function copyText(text) {
+async function copyText(text, said = 'Copied. Paste it into a message to your developer.') {
   try {
     await navigator.clipboard.writeText(text);
-    toast('Copied. Paste it into a message to your developer.');
+    toast(said);
   } catch {
     toast('Couldn’t copy here; select the addresses above instead.', { tone: 'error' });
   }
 }
+
+/**
+ * Hand the finding to an AI assistant: the brief from lib/watchPrompt.js,
+ * copied, saved as a file, or just its facts as JSON. Quiet on purpose:
+ * an offer, not a nudge.
+ */
+function ForAnAssistant({ f }) {
+  const make = () => {
+    const d = new Date();
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return promptFor(f, { repo: `${STUDIO.repo.owner}/${STUDIO.repo.name}`, siteUrl: STUDIO.siteUrl, docsRoot: STUDIO.docsRoot, assetsDir: STUDIO.assetsDir, date });
+  };
+  const save = () => {
+    const p = make();
+    const url = URL.createObjectURL(new Blob([p.markdown], { type: 'text/markdown' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: p.filename });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return (
+    <span className="st-watch-ai" role="group" aria-label="For an AI assistant">
+      <IconButton size="sm" icon={MessageSquareCode} label="Copy as a prompt for an AI assistant" onClick={() => copyText(make().markdown, 'Copied: what’s wrong, why it matters, where, the rules and when it’s done.')} />
+      <IconButton size="sm" icon={FileDown} label="Save the prompt as a Markdown file" onClick={save} />
+      <IconButton size="sm" icon={Braces} label="Copy just the facts, as JSON" onClick={() => copyText(JSON.stringify(make().data, null, 2), 'Copied the facts as JSON.')} />
+    </span>
+  );
+}
+

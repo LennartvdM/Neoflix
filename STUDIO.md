@@ -214,6 +214,17 @@ below it):
   ends) has *Copy for your developer*, which copies the addresses with the
   page each probably meant. Keep its words plain: say what happens to a
   reader or in Google, not the name of the mechanism.
+
+  Beside *Set aside*, three quiet icons hand a finding to an AI assistant:
+  copy it as a prompt, save that prompt as a Markdown file, or copy just
+  its facts as JSON. The prompt is written by `app/lib/watchPrompt.js`,
+  not by an AI: what is wrong, why (the watch's own reasoning), the real
+  files, the steps, the CLAUDE.md rules that apply, what stays the
+  editor's call (her words: descriptions and titles are proposed, not
+  written), and when it is done (the test that raised it, the build, a
+  pull request for her to review). Only findings an assistant can fix in
+  the repository offer it; a new rule that can be fixed gets a recipe
+  there and a case in `test/watchPrompt.test.mjs`.
 - **Visitors** — how many people visit the site, over the last 7, 30 or 90
   days or a year: visits, pages viewed and papers downloaded, visits per day
   (per week over a year, with a table view), and ranked lists of the pages
@@ -506,7 +517,7 @@ don't trust (`--host`).
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
 | `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate and the visitor numbers for editors; `visits.js`: the cookieless visitor counter. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
-| `website/studio/app/lib/watch.js`, `watchRun.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the background runs and what she has seen, the panel on Site health |
+| `website/studio/app/lib/watch.js`, `watchRun.js`, `watchPrompt.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the brief for an AI assistant, the background runs and what she has seen, the panel on Site health |
 | `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |

@@ -70,6 +70,12 @@
 .st-watch-chev[data-open] { transform: rotate(90deg); }
 .st-watch-snooze { margin-left: auto; }
 
+/* For an AI assistant: three quiet icons, there when wanted. */
+.st-watch-ai { display: inline-flex; gap: 2px; margin-left: auto; opacity: 0.55; transition: opacity 0.15s; }
+.st-watch-ai + .st-watch-snooze { margin-left: 0; }
+.st-watch-item:hover .st-watch-ai, .st-watch-ai:focus-within { opacity: 1; }
+@media (hover: none) { .st-watch-ai { opacity: 0.7; } }
+
 .st-watch-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 0 18px; }
 .st-watch-foot:not(:empty) { padding: 10px 18px; border-top: 1px solid var(--st-border); background: var(--st-bg-subtle); }
 .st-watch-foot .st-watch-link { color: var(--st-accent); font-weight: 500; font-size: 13px; }

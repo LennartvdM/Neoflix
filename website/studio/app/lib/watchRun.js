@@ -50,8 +50,11 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   for (const g of res.groups) {
     for (const it of g.items) {
       if (!it.rel) continue;
-      const e = (issues[it.rel] ||= { broken: 0, other: [] });
-      if (g.id === 'broken-links' || g.id === 'missing-files') e.broken++;
+      const e = (issues[it.rel] ||= { broken: 0, other: [], problems: [] });
+      if (g.id === 'broken-links' || g.id === 'missing-files') {
+        e.broken++;
+        e.problems.push({ link: it.quote || null, problem: it.detail || null }); // for the prompt (lib/watchPrompt.js)
+      }
       else if (!OWN.has(g.id) && g.severity !== 'suggestion') (counts[it.rel] ||= {})[g.title] = (counts[it.rel]?.[g.title] || 0) + 1;
     }
   }
