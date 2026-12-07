@@ -46,7 +46,7 @@ export const PUBLICATIONS_INTRO = {
 // numbered in the order of publicationOrder in records.js. The Studio
 // reorders both by dragging its tabs; the page reads them as it draws
 // (partsInOrder below), so a part missing here still appears.
-export const PUBLICATIONS_PARTS = ['heading', 'preface', 'papers'];
+export const PUBLICATIONS_PARTS = ['preface', 'heading', 'papers'];
 
 const PARTS = ['heading', 'preface', 'papers'];
 /** PUBLICATIONS_PARTS as the page uses it: known parts once each, none missing. */
