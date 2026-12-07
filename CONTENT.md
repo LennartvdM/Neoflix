@@ -44,6 +44,7 @@ the phone version, that page's words and that page's styles, side by side.
 |---|---|
 | The heading and the sentence under it (`PUBLICATIONS_INTRO`); the preface; each paper's plain-words summary (the index shows its first paragraph, the paper's page all of it) | `pages/publications/content.js` |
 | The numbers under the heading (papers, years, journals, co-authors, open access) | counted from `records.js` — `collectionFacts()`; never typed |
+| The order of the page: heading, preface and the run of papers (`PUBLICATIONS_PARTS`); the order of the papers, which is their numbering everywhere (`publicationOrder`) — both are dragged in the Studio's list | `pages/publications/content.js`, `pages/publications/records.js` |
 | The layout of `/publications`: contents, masthead, the preface, each paper's entry and its tiles (which facts show where: `PaperEntry`, and `about` in it) | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
 | A paper's cover (on its own page) | `pages/publications/PaperCover.jsx` — drawn from the record: number, year, short name, journal |
 | Every fact about a paper: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract (feeds the index, the paper pages, citations and search-engine data) | `pages/publications/records.js` |

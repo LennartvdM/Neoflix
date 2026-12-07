@@ -41,6 +41,20 @@ export const PUBLICATIONS_INTRO = {
   lede: 'Peer-reviewed papers from a PhD project on video recording and video review in neonatal care.',
 };
 
+// The parts of /publications, top to bottom: the heading (with the
+// counted facts and the contents), the preface, and the papers, which are
+// numbered in the order of publicationOrder in records.js. The Studio
+// reorders both by dragging its tabs; the page reads them as it draws
+// (partsInOrder below), so a part missing here still appears.
+export const PUBLICATIONS_PARTS = ['heading', 'preface', 'papers'];
+
+const PARTS = ['heading', 'preface', 'papers'];
+/** PUBLICATIONS_PARTS as the page uses it: known parts once each, none missing. */
+export function partsInOrder(parts = PUBLICATIONS_PARTS) {
+  const seen = (Array.isArray(parts) ? parts : []).filter((p, i, all) => PARTS.includes(p) && all.indexOf(p) === i);
+  return [...seen, ...PARTS.filter((p) => !seen.includes(p))];
+}
+
 // The preface, then one summary per paper (keyed by the paper's id in
 // records.js). The heading is the paper's short name on this site.
 const baseSections = [
@@ -214,7 +228,8 @@ export function openingParagraph(markdown) {
 }
 
 // Each paper's section carries its record, its place in the series, its
-// own address and its PDF; the preface carries none of these.
+// own address and its PDF; the preface carries none of these. Papers are
+// in publicationOrder, whatever their order above (orderSections).
 export const sections = baseSections.map((section) => {
   const record = publicationRecords[section.id];
   if (!record) return section;
@@ -227,6 +242,18 @@ export const sections = baseSections.map((section) => {
     teaser: openingParagraph(section.content),
   };
 });
+orderSections(sections);
+
+/** Put the papers in publicationOrder and number them from it, in place. */
+export function orderSections(list) {
+  const rank = (s) => (s.paper ? publicationOrder.indexOf(s.id) : -1);
+  const sorted = [...list].sort((a, b) => rank(a) - rank(b));
+  sorted.forEach((s, i) => {
+    list[i] = s.paper && s.number !== rank(s) + 1 ? { ...s, number: rank(s) + 1 } : s;
+  });
+  return list;
+}
+
 
 // Video backdrop mapping — same videos as neoflix page
 export const sectionToVideo = {

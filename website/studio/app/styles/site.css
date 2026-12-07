@@ -91,6 +91,15 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-site-toc a:hover, .st-site-toc button:hover { background: var(--st-bg-hover); color: var(--st-text); }
 .st-site-toc [aria-current] { background: var(--st-accent-soft); color: var(--st-accent); font-weight: 600; }
 .st-site-toc [aria-current] .st-pair-n { background: var(--st-accent); color: #fff; }
+.st-site-toc [data-sort] { position: relative; touch-action: pan-x pan-y; transition: transform 160ms ease, box-shadow 160ms; }
+.st-site-toc [data-sort='idle'] { cursor: grab; }
+.st-site-toc [data-sort='settling'] { transition: none; }
+.st-site-toc [data-sort='dragging'] { z-index: 2; cursor: grabbing; transition: box-shadow 160ms; background: var(--st-bg); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--st-border); }
+.st-site-toc[data-sortable] { user-select: none; }
+.st-site-toc[data-sortable] [data-sort] { pointer-events: none; }
+.st-sort-grip { flex: none; margin-left: auto; color: var(--st-muted); opacity: 0; transition: opacity 120ms; }
+.st-site-toc [data-sort]:hover .st-sort-grip, .st-site-toc [data-sort]:focus-visible .st-sort-grip, .st-site-toc [data-sort='dragging'] .st-sort-grip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .st-site-toc [data-sort] { transition: none; } }
 .st-site-main { min-width: 0; }
 .st-site-article { scroll-margin-top: 16px; }
 .st-site-article-body { padding: 16px 20px 20px; }
