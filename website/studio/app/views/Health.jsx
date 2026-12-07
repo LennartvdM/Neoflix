@@ -34,6 +34,7 @@ import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.j
 import { Button, Badge, Spinner, timeAgo, useTick, toast } from '../components/ui.jsx';
 import { assetUsage } from './Media.jsx';
 import WatchPanel from '../components/WatchPanel.jsx';
+import DiaryPanel from '../components/DiaryPanel.jsx';
 import { refreshWatch } from '../state/watch.js';
 import '../styles/library.css';
 
@@ -728,6 +729,7 @@ export default function Health() {
           </div>
 
           <WatchPanel />
+          <DiaryPanel />
 
           {failed && !result && (
             <div className="st-card-panel st-health-error" role="alert">

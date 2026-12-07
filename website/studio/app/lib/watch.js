@@ -495,11 +495,21 @@ export const signature = (f) => `${f.level}:${f.count ?? 1}`;
 // Visitors: the pulse, dead ends
 // ---------------------------------------------------------------------------
 
+/**
+ * Where counting began among a report's days (oldest first): the first day
+ * the server marks measured — a quiet day after it is a real zero — or, from
+ * a server that doesn't say, the first day with anything counted. -1: none.
+ */
+export function countingFrom(days = []) {
+  if (days.some((d) => typeof d.measured === 'boolean')) return days.findIndex((d) => d.measured);
+  return days.findIndex((d) => d.visits > 0 || d.views > 0);
+}
+
 /** Rates from the wide report's days (oldest first). */
 export function pulseOf(traffic, now = Date.now()) {
   const days = traffic?.wide?.days;
   if (!days?.length) return null;
-  const first = days.findIndex((d) => d.visits > 0 || d.views > 0);
+  const first = countingFrom(days);
   if (first < 0) return null;
   const counting = days.length - first;
   const v = days.map((d) => d.visits);

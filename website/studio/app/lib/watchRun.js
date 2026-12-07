@@ -15,7 +15,7 @@ import { checkSite } from '../views/Health.jsx';
 import { STUDIO, docRel, isDocPath } from '../config.js';
 import { describePath } from './describePath.js';
 import { getField } from '../../core/jsfields.js';
-import { runWatch, signature } from './watch.js';
+import { runWatch, signature, countingFrom } from './watch.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 
@@ -106,13 +106,13 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   });
   // What the watch read, so the panel can say so.
   const days = traffic?.wide?.days || [];
-  const first = days.findIndex((d) => d.visits > 0 || d.views > 0);
+  const first = countingFrom(days);
   const scope = {
     pages: res.reports.length,
     sitePages: sitePages.length,
     papers: papers.length,
     files: files.length,
-    // null: no visitor numbers here at all; otherwise how many days have visits, and how many visits.
+    // null: no visitor numbers here at all; otherwise how many days were counted, and how many visits.
     visitors: traffic ? { days: first < 0 ? 0 : days.length - first, visits: traffic.wide?.visits || 0 } : null,
   };
   return { findings: findings.map((f) => ({ ...f, sig: signature(f) })), scope };

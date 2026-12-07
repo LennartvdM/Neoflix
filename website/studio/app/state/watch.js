@@ -14,6 +14,7 @@
  */
 import { createStore, useStore } from './store.js';
 import { ws, getBackend } from './workspace.js';
+import { noteFromWatch } from './diary.js';
 
 const KEY = 'neoflix-studio-watch';
 const SNOOZE_DAYS = 30;
@@ -107,6 +108,8 @@ export function refreshWatch({ force = false } = {}) {
       const [{ gatherAndRun }, t] = await Promise.all([import('../lib/watchRun.js'), visitorNumbers(force)]);
       const { findings, scope } = await gatherAndRun({ traffic: t });
       watch.set({ status: 'ready', findings, scope, at: Date.now() });
+      // Site health's diary keeps what it saw on the live site (state/diary.js).
+      noteFromWatch(findings).catch(() => {});
     } catch (e) {
       watch.set({ status: 'error', error: e?.message || String(e) });
     } finally {
