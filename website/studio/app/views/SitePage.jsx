@@ -14,7 +14,8 @@
  * These files are not part of the GitBook sync, so the mirror warning
  * doesn't apply here.
  */
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
+import { lazyView } from '../lib/staleChunk.js';
 import { Home, Clapperboard, BookOpen, Share2, ExternalLink, AppWindow, X } from 'lucide-react';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { ensurePagesIndex } from '../state/pages.js';
@@ -28,7 +29,7 @@ import PublicationsEditor from '../site/PublicationsEditor.jsx';
 import SeoEditor from '../site/SeoEditor.jsx';
 import '../styles/site.css';
 
-const SiteFrame = lazy(() => import('../components/SiteFrame.jsx'));
+const SiteFrame = lazyView(() => import('../components/SiteFrame.jsx'));
 
 const PAGES = {
   home: { title: 'Homepage', icon: Home, live: '/', sub: 'Headlines for laptop, tablet and phone', Editor: HomeEditor },

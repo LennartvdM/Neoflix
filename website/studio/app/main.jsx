@@ -8,6 +8,7 @@ import './styles/door.css';
 import { applyTheme } from './state/settings.js';
 import { ws, boot, takeSignInReturn } from './state/workspace.js';
 import App from './App.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { trackRecent } from './lib/recent.js';
 
 takeSignInReturn(); // first: the Google sign-in return lives in the URL fragment
@@ -19,4 +20,8 @@ if (import.meta.env.DEV) window.__studio = { ws };
 // one: the front door, the welcome back, or the Studio's frame in grey —
 // never one flashing by on the way to another.
 boot();
-createRoot(document.getElementById('studio-root')).render(<App />);
+createRoot(document.getElementById('studio-root')).render(
+  <ErrorBoundary whole>
+    <App />
+  </ErrorBoundary>
+);

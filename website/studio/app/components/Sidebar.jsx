@@ -7,7 +7,8 @@
  * Numbers are shown, never typed — they are counted from where a page
  * stands (core/summary.js `outline`, the same counting the site does).
  */
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
@@ -30,7 +31,7 @@ import { AccountChip } from './account.jsx';
 
 // The small copy of a page that appears when the mouse rests on it in the
 // tree. Its own chunk, fetched once the Studio has settled (below).
-const TreePeek = lazy(() => import('./TreePeek.jsx'));
+const TreePeek = lazyView(() => import('./TreePeek.jsx'), { quiet: true });
 
 const EXPANDED_KEY = 'neoflix-studio-expanded';
 

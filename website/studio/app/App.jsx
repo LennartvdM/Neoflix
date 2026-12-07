@@ -1,7 +1,8 @@
 /**
  * App.jsx — boot, sign-in, and the frame every view sits in.
  */
-import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { lazyView } from './lib/staleChunk.js';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { boot, useWs, refresh } from './state/workspace.js';
 import { useUi, toggleSidebar, openPalette, ui } from './state/ui.js';
@@ -15,19 +16,20 @@ import Reauth, { SignedOutBanner } from './components/Reauth.jsx';
 import Welcome from './components/Welcome.jsx';
 import { PickerHost } from './components/pickers.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import SignIn, { Arrival } from './components/SignIn.jsx';
 import DocPage from './views/DocPage.jsx';
 import Overview from './views/Overview.jsx';
 
-const ChangeRequests = lazy(() => import('./views/ChangeRequests.jsx'));
-const Media = lazy(() => import('./views/Media.jsx'));
-const Health = lazy(() => import('./views/Health.jsx'));
-const Visitors = lazy(() => import('./views/Visitors.jsx'));
-const Settings = lazy(() => import('./views/Settings.jsx'));
-const SitePage = lazy(() => import('./views/SitePage.jsx'));
-const HistoryView = lazy(() => import('./views/HistoryView.jsx'));
-const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'));
-const Shortcuts = lazy(() => import('./components/Shortcuts.jsx'));
+const ChangeRequests = lazyView(() => import('./views/ChangeRequests.jsx'));
+const Media = lazyView(() => import('./views/Media.jsx'));
+const Health = lazyView(() => import('./views/Health.jsx'));
+const Visitors = lazyView(() => import('./views/Visitors.jsx'));
+const Settings = lazyView(() => import('./views/Settings.jsx'));
+const SitePage = lazyView(() => import('./views/SitePage.jsx'));
+const HistoryView = lazyView(() => import('./views/HistoryView.jsx'));
+const CommandPalette = lazyView(() => import('./components/CommandPalette.jsx'));
+const Shortcuts = lazyView(() => import('./components/Shortcuts.jsx'));
 
 // How long the stage takes to dissolve into the Studio (door.css: st-stage-out).
 const STAGE_OUT_MS = 620;
@@ -139,15 +141,17 @@ function Frame({ viaStage }) {
       <Sidebar />
       <main className="st-main">
         <SignedOutBanner />
-        <Suspense
-          fallback={
-            <div className="st-center" style={{ minHeight: 200 }}>
-              <Spinner />
-            </div>
-          }
-        >
-          {view}
-        </Suspense>
+        <ErrorBoundary resetKey={`${route.view}:${route.rest || ''}`}>
+          <Suspense
+            fallback={
+              <div className="st-center" style={{ minHeight: 200 }}>
+                <Spinner />
+              </div>
+            }
+          >
+            {view}
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <Suspense fallback={null}>
         <Presence when={palette} ms={180}>
