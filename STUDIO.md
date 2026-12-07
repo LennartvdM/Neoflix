@@ -177,6 +177,11 @@ below it):
   4 MB); it keeps its address, and the site's page count and size are
   read from the file.
 
+  The papers are headed by a row of their own (*The papers*): the
+  heading over the list of papers and the sentence under it. The small
+  line above them ("Six papers") is counted. That row leads the papers
+  and doesn't move by itself; drag the heading or preface past it.
+
   The list on the left is the page in order, and it can be dragged (or
   Alt + an arrow key): the page heading and the preface go before,
   between or after the papers, and a paper moves among the papers — its

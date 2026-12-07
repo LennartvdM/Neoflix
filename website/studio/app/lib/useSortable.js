@@ -133,7 +133,16 @@ export function useSortable({ count, place = (from, to) => to, onMove, describe 
       const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
       if (!step) return;
       e.preventDefault();
-      const to = live.current.place(i, i + step);
+      // The next place it may go: past a run it can't stand inside (the
+      // papers, for the page heading), and nowhere when nothing is free.
+      let to = null;
+      for (let k = i + step; k >= 0 && k < count; k += step) {
+        const t = live.current.place(i, k);
+        if (t != null && t !== i) {
+          to = t;
+          break;
+        }
+      }
       if (to == null || to === i) {
         setAnnounce(`${live.current.describe(i)} can’t move further.`);
         return;
@@ -142,7 +151,7 @@ export function useSortable({ count, place = (from, to) => to, onMove, describe 
       // Keep the keyboard on the row that moved.
       requestAnimationFrame(() => rows.current[to]?.focus());
     },
-    [finish]
+    [count, finish]
   );
 
   // A drag ends with a click on the row it started on: that click isn't one.

@@ -15,9 +15,9 @@ const tabsFor = (parts, order = ORDER) => publicationsTabs({ parts, order, secti
 const keys = (tabs) => tabs.map((t) => t.key).join(' ');
 
 test('the tabs follow the stored order of the parts and the papers, numbered by it', () => {
-  assert.equal(keys(tabsFor(['heading', 'preface', 'papers'])), 'intro preface a b c d');
-  assert.equal(keys(tabsFor(['papers', 'preface'])), 'a b c d preface intro', 'a part left out goes at the end');
-  assert.equal(keys(tabsFor(undefined)), 'intro preface a b c d');
+  assert.equal(keys(tabsFor(['heading', 'preface', 'papers'])), 'intro preface papers a b c d', 'the papers headed by their own tab');
+  assert.equal(keys(tabsFor(['papers', 'preface'])), 'papers a b c d preface intro', 'a part left out goes at the end');
+  assert.equal(keys(tabsFor(undefined)), 'intro preface papers a b c d');
   const t = tabsFor([], ['c', 'a', 'b', 'd']);
   assert.deepEqual(
     t.filter((x) => x.kind === 'paper').map((x) => [x.id, x.n]),
@@ -39,17 +39,19 @@ test('the page heading dragged below the preface swaps the two parts and leaves 
 test('a paper moves among the papers and renumbers them; it never leaves their run', () => {
   const parts = ['heading', 'preface', 'papers'];
   const tabs = tabsFor(parts);
-  assert.deepEqual(planPublicationsMove(tabs, 2, 4, { parts, order: ORDER }), { to: 4, order: ['b', 'c', 'a', 'd'] });
-  assert.deepEqual(planPublicationsMove(tabs, 5, 0, { parts, order: ORDER }), { to: 2, order: ['d', 'a', 'b', 'c'] }, 'dropped on the heading: first paper');
-  assert.equal(planPublicationsMove(tabs, 2, 1, { parts, order: ORDER }), null, 'the first paper dropped above the run stays put');
+  assert.deepEqual(planPublicationsMove(tabs, 3, 5, { parts, order: ORDER }), { to: 5, order: ['b', 'c', 'a', 'd'] });
+  assert.deepEqual(planPublicationsMove(tabs, 6, 0, { parts, order: ORDER }), { to: 3, order: ['d', 'a', 'b', 'c'] }, 'dropped on the heading: first paper, under the papers’ own heading');
+  assert.equal(planPublicationsMove(tabs, 3, 2, { parts, order: ORDER }), null, 'the first paper dropped on the papers’ heading stays put');
+  assert.equal(planPublicationsMove(tabs, 2, 0, { parts, order: ORDER }), null, 'the papers’ heading doesn’t move by itself');
 });
 
 test('a part dropped inside the run of papers goes to the nearer end', () => {
   const parts = ['heading', 'preface', 'papers'];
   const tabs = tabsFor(parts);
-  assert.deepEqual(planPublicationsMove(tabs, 0, 2, { parts, order: ORDER })?.parts, ['preface', 'heading', 'papers'], 'just inside the top: above the papers');
-  assert.deepEqual(planPublicationsMove(tabs, 0, 4, { parts, order: ORDER })?.parts, ['preface', 'papers', 'heading'], 'nearer the bottom: below them');
-  assert.deepEqual(planPublicationsMove(tabs, 1, 5, { parts, order: ORDER })?.parts, ['heading', 'papers', 'preface']);
+  assert.deepEqual(planPublicationsMove(tabs, 0, 2, { parts, order: ORDER })?.parts, ['preface', 'heading', 'papers'], 'on the papers’ heading: above the papers');
+  assert.deepEqual(planPublicationsMove(tabs, 0, 3, { parts, order: ORDER })?.parts, ['preface', 'heading', 'papers'], 'just inside the top: above the papers');
+  assert.deepEqual(planPublicationsMove(tabs, 0, 5, { parts, order: ORDER })?.parts, ['preface', 'papers', 'heading'], 'nearer the bottom: below them');
+  assert.deepEqual(planPublicationsMove(tabs, 1, 6, { parts, order: ORDER })?.parts, ['heading', 'papers', 'preface']);
 });
 
 test('a pinned item stays where it is and nothing passes it', () => {
@@ -71,9 +73,9 @@ test('on the real files: the parts and the papers are arrays the Studio can move
   const content = readFileSync(new URL('../../pages/publications/content.js', import.meta.url), 'utf8');
   const records = readFileSync(new URL('../../pages/publications/records.js', import.meta.url), 'utf8');
   const parts = getItems(content, 'PUBLICATIONS_PARTS');
-  assert.deepEqual(parts, ['heading', 'preface', 'papers']);
+  assert.deepEqual([...parts].sort(), ['heading', 'papers', 'preface'], 'all three, in whatever order the editor left them');
   const after = moveItem(content, 'PUBLICATIONS_PARTS', 0, 1);
-  assert.deepEqual(getItems(after, 'PUBLICATIONS_PARTS'), ['preface', 'heading', 'papers']);
+  assert.deepEqual(getItems(after, 'PUBLICATIONS_PARTS'), [parts[1], parts[0], parts[2]]);
   assert.equal(after.length, content.length, 'only the two words swapped');
   const order = getItems(records, 'publicationOrder');
   assert.equal(order.length, 6);

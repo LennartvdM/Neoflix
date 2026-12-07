@@ -245,7 +245,7 @@ working in; they're short, and GitHub renders them when browsing too.
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
     (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
     `MOBILE_PANELS[id=…|target=…]`, neoflix `sections[id=…]`, publications
-    `PUBLICATIONS_INTRO.{heading,lede}` / `PUBLICATIONS_PARTS` /
+    `PUBLICATIONS_INTRO.{heading,lede}` / `PUBLICATIONS_PAPERS.{heading,note}` / `PUBLICATIONS_PARTS` /
     `baseSections[id=…]` / `publicationRecords.<id>.<field>` /
     `publicationOrder` (the last two orders are dragged in the Studio),
     `ROUTE_META`, `OG_IMAGE_ALT`. Homepage pairs are matched by identity:

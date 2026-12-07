@@ -76,9 +76,11 @@ export function partsInOrder(parts) {
 
 /**
  * The tabs of the publications editor, top to bottom: the page heading,
- * the preface and the papers, in the order the page shows them.
+ * the preface and the papers, in the order the page shows them. The
+ * papers are headed by a tab of their own ('papers': the heading and
+ * note above the list), which stays at the top of their run.
  * `sections` are content.js's baseSections; `isPaper(id)` says which have
- * a record. Each tab: { key, kind: 'heading'|'preface'|'paper', id?, n? }.
+ * a record. Each tab: { key, kind: 'heading'|'preface'|'papers'|'paper', id?, n? }.
  */
 export function publicationsTabs({ parts, order, sections, isPaper }) {
   const list = (Array.isArray(sections) ? sections : []).filter((s) => s && typeof s.id === 'string');
@@ -89,9 +91,11 @@ export function publicationsTabs({ parts, order, sections, isPaper }) {
   return partsInOrder(parts).flatMap((part) => {
     if (part === 'heading') return [{ key: 'intro', kind: 'heading' }];
     if (part === 'preface') return preface ? [{ key: preface.id, kind: 'preface', id: preface.id }] : [];
-    return papers;
+    return [{ key: 'papers', kind: 'papers' }, ...papers];
   });
 }
+
+const inPapers = (t) => t.kind === 'paper' || t.kind === 'papers';
 
 /**
  * The legal place for a publications tab dragged from `from` to `to`, and
@@ -100,13 +104,22 @@ export function publicationsTabs({ parts, order, sections, isPaper }) {
  * (records.js); each only when it changes. Null when nothing moves.
  */
 export function planPublicationsMove(tabs, from, to, { parts, order } = {}) {
-  const slot = placeDrop({ count: tabs.length, from, to, groupOf: (i) => (tabs[i].kind === 'paper' ? 'papers' : null) });
-  if (slot == null || slot === from) return null;
+  // The papers' own heading leads their run and doesn't move by itself
+  // (dragging the run as a whole would take the list with it).
+  if (tabs[from]?.kind === 'papers') return null;
+  let slot = placeDrop({ count: tabs.length, from, to, groupOf: (i) => (inPapers(tabs[i]) ? 'papers' : null) });
+  if (slot == null) return null;
+  if (tabs[from].kind === 'paper') {
+    // A paper stays below that heading.
+    const head = tabs.filter((_, i) => i !== from).findIndex((t) => t.kind === 'papers');
+    if (head >= 0 && slot <= head) slot = head + 1;
+  }
+  if (slot === from) return null;
   const next = moved(tabs, from, slot);
   const out = { to: slot };
   const nextParts = [];
   for (const t of next) {
-    const part = t.kind === 'paper' ? 'papers' : t.kind;
+    const part = inPapers(t) ? 'papers' : t.kind;
     if (!nextParts.includes(part)) nextParts.push(part);
   }
   const fullParts = partsInOrder(nextParts);

@@ -66,6 +66,6 @@ export const PREVIEW_CONTENT = {
   'website/pages/home/story/story.data.js': ['STORIES'],
   'website/pages/home/HomePhone.jsx': ['MOBILE_PANELS'],
   'website/pages/neoflix/content.js': ['sections'],
-  'website/pages/publications/content.js': ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PARTS', 'baseSections'],
+  'website/pages/publications/content.js': ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'],
   'website/pages/publications/records.js': ['publicationRecords', 'publicationOrder'],
 };

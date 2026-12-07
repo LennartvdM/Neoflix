@@ -22,7 +22,7 @@ import { BLOG_DECK, blogIdxForSection } from '../../shared/backdrop/decks';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
-import { PUBLICATIONS_INTRO, partsInOrder } from './content';
+import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, partsInOrder } from './content';
 import {
   authorLink,
   collectionFacts,
@@ -258,12 +258,11 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                     {total === 1 ? 'One paper' : `${spell(total)} papers`}
                   </p>
                   <h2 id="pi-papers-title" className="pi-papers__title">
-                    The papers
+                    {PUBLICATIONS_PAPERS.heading}
                   </h2>
-                  <p className="pi-papers__note">
-                    Each has a page of its own: the abstract, a summary in plain words,
-                    and the citation in the format you need.
-                  </p>
+                  {PUBLICATIONS_PAPERS.note && (
+                    <p className="pi-papers__note">{PUBLICATIONS_PAPERS.note}</p>
+                  )}
                 </header>
                 <ol className="pi-papers__list">
                   {papers.map((p) => (
