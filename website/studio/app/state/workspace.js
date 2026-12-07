@@ -33,6 +33,7 @@ import { idbEntries, idbSet, idbDel, idbGet } from './idb.js';
 import { gitBlobSha, base64ToBytes, mimeFor } from '../lib/gitsha.js';
 import { STUDIO } from '../config.js';
 import { StudioError, branchForTitle } from '../../core/backends/contract.js';
+import { summarize, joinSummary, splitSummary } from '../../core/changeSummary.js';
 import { LocalBackend } from '../../core/backends/local.js';
 import { GitHubBackend } from '../../core/backends/github.js';
 import { loadToken, saveToken, clearToken, replaceToken, isRemembered } from '../../core/backends/githubAuth.js';
@@ -574,19 +575,67 @@ function scheduleAutosave() {
   autosaveTimer = setTimeout(() => save({ auto: true }).catch(() => {}), secs * 1000);
 }
 
+const BINARY = /\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|pdf|woff2?)$/i;
+
+/** What these drafts change, read against the versions they were edited from. */
+function summaryOf(drafts) {
+  const files = drafts.map((d) => {
+    const was = cache.get(d.path);
+    const binary = d.base64 != null || BINARY.test(d.path);
+    const before = was ? (was.content ?? (was.sha ? 'binary' : null)) : null;
+    const after = d.delete ? null : binary ? 'binary' : d.content;
+    return { path: d.path, before, after, binary };
+  });
+  return summarize(files, { siteUrl: STUDIO.siteUrl });
+}
+
+/** A title for these drafts (a commit's first line, a new change request's title). */
 function describe(drafts) {
-  const pages = drafts.filter((d) => d.path.endsWith('.md') && d.path !== STUDIO.summaryPath);
-  const titleOf = (d) => (!d.delete && d.content?.match(/^#\s+(.+?)\s*$/m)?.[1]) || d.path.split('/').pop().replace(/\.md$/, '').replace(/[-_]/g, ' ');
-  const names = pages.map(titleOf);
-  const parts = [];
-  if (names.length === 1) parts.push(`${drafts.find((d) => d === pages[0])?.delete ? 'Delete' : 'Update'} “${names[0]}”`);
-  else if (names.length > 1) parts.push(`Update ${names.length} pages`);
-  if (drafts.some((d) => d.path === STUDIO.summaryPath)) parts.push(parts.length ? 'reorder table of contents' : 'Reorder table of contents');
-  const media = drafts.filter((d) => d.base64).length;
-  if (media) parts.push(`${parts.length ? 'add' : 'Add'} ${media} file${media > 1 ? 's' : ''}`);
-  const site = drafts.filter((d) => d.path.startsWith('website/')).length;
-  if (site) parts.push(`${parts.length ? 'edit' : 'Edit'} site copy`);
-  return parts.join(', ') || 'Studio edits';
+  return summaryOf(drafts).title;
+}
+
+/**
+ * A change request as the Studio shows it: `description` is the editor's
+ * own words; the summary the Studio writes after them on GitHub (see
+ * core/changeSummary.js) is kept apart, with the title it gave.
+ */
+function asCR(cr) {
+  if (!cr) return cr;
+  const { description, summary, title } = splitSummary(cr.description);
+  return { ...cr, description, summary, summaryTitle: title };
+}
+
+/**
+ * Write a change request's summary again, from everything it changes
+ * compared with live. Its title follows too, unless someone renamed it.
+ */
+const summarising = new Map(); // branch → running
+async function refreshSummary(branch) {
+  if (summarising.get(branch)) return summarising.get(branch);
+  const run = (async () => {
+    const { live } = ws.get();
+    const cr = ws.get().crs.find((c) => c.branch === branch && c.status === 'open');
+    if (!cr || cr.id == null) return;
+    const { files } = await backend.compare(live, branch);
+    const read = async (ref, path) => ((await backend.readFile(ref, path).catch(() => null))?.content ?? null);
+    const pairs = await Promise.all(
+      files.slice(0, 40).map(async (f) => {
+        const binary = BINARY.test(f.path);
+        const from = f.previousPath || f.path;
+        const before = f.status === 'added' ? null : binary ? 'binary' : await read(live, from);
+        const after = f.status === 'removed' ? null : binary ? 'binary' : await read(branch, f.path);
+        return { path: f.path, previousPath: f.previousPath, before, after, binary };
+      }),
+    );
+    const { title, summary } = summarize(pairs, { siteUrl: STUDIO.siteUrl });
+    const auto = cr.summaryTitle && cr.title === cr.summaryTitle;
+    const nextTitle = auto ? title : cr.title;
+    if (summary === cr.summary && nextTitle === cr.title) return;
+    const updated = asCR(await backend.updateChangeRequest(cr.id, { title: nextTitle, description: joinSummary(cr.description, summary, auto ? title : '') }));
+    ws.set((s) => ({ crs: s.crs.map((c) => (c.id === updated.id ? updated : c)) }));
+  })().finally(() => summarising.delete(branch));
+  summarising.set(branch, run);
+  return run;
 }
 
 let saving = null;
@@ -636,13 +685,13 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   // A change request someone already merged or closed takes no more edits:
   // they'd sit on its branch and never reach the site.
   if (branch !== live && !ws.get().pending[branch]) {
-    const crs = await backend.listChangeRequests().catch(() => null);
+    const crs = (await backend.listChangeRequests().catch(() => null))?.map(asCR) ?? null;
     const cr = crs?.find((c) => c.branch === branch);
     if (crs) ws.set({ crs });
     if (cr && cr.status !== 'open') {
       toast(`${quote(cr.title)} was already ${cr.status === 'merged' ? 'merged' : 'closed'} — ${crMode ? 'your edits go into a new change request' : 'saving your edits to live'}`);
       if (crMode) {
-        opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+        opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
         branch = opened.branch;
       }
       else {
@@ -654,7 +703,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   }
 
   if (branch === live && crMode) {
-    opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true });
+    opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
     branch = opened.branch;
     list = Object.values(ws.get().drafts);
   }
@@ -663,7 +712,9 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   const changes = list.map((d) =>
     d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
   );
-  const msg = message || describe(list);
+  // Read against the versions they were edited from, before the save replaces them.
+  const sum = summaryOf(list);
+  const msg = message || (sum.summary ? `${sum.title}\n\n${sum.summary}` : sum.title);
   inSave = new Map(list.map((d) => [d.path, d]));
   try {
     const res = await commitWithRebase(branch, msg, changes, list);
@@ -691,8 +742,8 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       const meta = { ...ws.get().pending[branch], saved: true };
       await idbSet(pendingKey(branch), meta).catch(() => {});
       ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
-      await promotePending(branch).catch((e) => toast(`Saved, but the change request couldn’t be opened for review (${e.message}). Your work is safe on its branch — use “Open for review” to try again.`, { tone: 'error' }));
-    }
+      await promotePending(branch, sum).catch((e) => toast(`Saved, but the change request couldn’t be opened for review (${e.message}). Your work is safe on its branch — use “Open for review” to try again.`, { tone: 'error' }));
+    } else if (branch !== live) refreshSummary(branch).catch((e) => console.warn('[studio] summary', e));
     if (opened) toast(`Saved as a new change request, ${quote(opened.title)} — nothing is live until it’s merged`);
     const files = await backend.listTree(branch, STUDIO.docsRoot).catch(() => ws.get().files);
     ws.set((s) => ({
@@ -802,7 +853,7 @@ async function flushPersist() {
 
 export async function refreshChangeRequests() {
   try {
-    ws.set({ crs: await backend.listChangeRequests() });
+    ws.set({ crs: (await backend.listChangeRequests()).map(asCR) });
   } catch (e) {
     console.warn('[studio] change requests', e);
   }
@@ -815,7 +866,7 @@ export async function refreshChangeRequests() {
  * first save (GitHub refuses a PR with no commits); until then the CR is
  * "pending" — it has a title and a branch, and shows as a draft.
  */
-export async function openChangeRequest(title, { description = '', carryDrafts = false, fromSave = false } = {}) {
+export async function openChangeRequest(title, { description = '', carryDrafts = false, fromSave = false, autoTitle = false } = {}) {
   if (!fromSave) {
     // (a save that opens one has already flushed, and is the save in flight)
     await flushEditors();
@@ -824,7 +875,7 @@ export async function openChangeRequest(title, { description = '', carryDrafts =
   const { live } = ws.get();
   const name = branchForTitle(title);
   await backend.createBranch(name, live);
-  const meta = { branch: name, title, description, createdAt: new Date().toISOString() };
+  const meta = { branch: name, title, description, autoTitle: !!autoTitle, createdAt: new Date().toISOString() };
   await idbSet(pendingKey(name), meta);
   ws.set((s) => ({ pending: { ...s.pending, [name]: meta } }));
   await enterBranch(name, { quiet: true, carry: carryDrafts });
@@ -834,10 +885,12 @@ export async function openChangeRequest(title, { description = '', carryDrafts =
 }
 
 /** After a save: a pending change request becomes a real one. */
-async function promotePending(branch) {
+async function promotePending(branch, sum = null) {
   const meta = ws.get().pending[branch];
   if (!meta) return;
-  const cr = await backend.createChangeRequest({ title: meta.title, description: meta.description, branch });
+  // The title is the summary's own until someone changes it: then it is theirs.
+  const description = sum?.summary ? joinSummary(meta.description, sum.summary, meta.autoTitle ? meta.title : '') : meta.description;
+  const cr = asCR(await backend.createChangeRequest({ title: meta.title, description, branch }));
   await idbDel(pendingKey(branch));
   ws.set((s) => {
     const pending = { ...s.pending };
@@ -873,11 +926,15 @@ export async function updateChangeRequest(id, patch) {
     // pending: just metadata for now
     const { branch } = ws.get();
     const meta = { ...ws.get().pending[branch], ...patch };
+    if (patch.title !== undefined) meta.autoTitle = false; // her title now
     await idbSet(pendingKey(branch), meta);
     ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
     return { ...meta, status: 'draft', id: null };
   }
-  const cr = await backend.updateChangeRequest(id, patch);
+  // Her description goes before the Studio's summary, which is kept.
+  const was = ws.get().crs.find((c) => c.id === id);
+  const body = patch.description !== undefined && was ? { ...patch, description: joinSummary(patch.description, was.summary, was.summaryTitle) } : patch;
+  const cr = asCR(await backend.updateChangeRequest(id, body));
   ws.set((s) => ({ crs: s.crs.map((c) => (c.id === cr.id ? cr : c)) }));
   return cr;
 }
@@ -895,7 +952,8 @@ export async function mergeChangeRequest(cr) {
   // Publish exactly the version that was reviewed: if more was saved to it
   // meanwhile, the merge is refused rather than publishing it unseen.
   const sha = editing ? ws.get().head : cr.headSha;
-  const merged = await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})`, sha });
+  // The commit on live says what changed, as the change request did.
+  const merged = asCR(await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})${cr.summary ? `\n\n${cr.summary}` : ''}`, sha }));
   ws.set((s) => ({ crs: s.crs.map((c) => (c.id === merged.id ? merged : c)) }));
   if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
   else if (ws.get().branch === ws.get().live) {

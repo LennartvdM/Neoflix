@@ -1,0 +1,542 @@
+/**
+ * changeSummary.js — what a change request changes, in words, worked out
+ * from the files alone (no language model): a title and a short list a
+ * reviewer can read on GitHub without opening the diff.
+ *
+ * Each changed file is put in a category by its path, and each category
+ * has its own way of reading a before/after pair:
+ *
+ *   toolbox page    docs-content/**.md — its title, new / deleted /
+ *                   edited, how many words came and went, under which
+ *                   headings, and links or images added or taken out
+ *   contents        docs-content/SUMMARY.md — pages added, removed,
+ *                   renamed or moved in the table of contents
+ *   site words      the content modules the Studio edits (rule 13 in
+ *                   CLAUDE.md): each named value is read with jsfields on
+ *                   both sides and compared, so a change is named for what
+ *                   it is ("Publications: the order of the papers"), with
+ *                   short texts shown before → after
+ *   files           images, PDFs and other uploads: added, replaced, removed
+ *
+ * Pure (no DOM, no Node APIs): the Studio runs it in the browser, the
+ * tests in Node.
+ *
+ * The summary rides in the pull request's body after the editor's own
+ * description, behind a marker (`<!-- studio-summary:{…} -->`), so the
+ * Studio can show and edit her words alone and write the summary again
+ * after every save: `joinSummary` / `splitSummary`.
+ */
+import { getField } from './jsfields.js';
+import { parseSummary, flatten } from './summary.js';
+
+const DOCS = 'docs-content/';
+const CONTENTS = 'docs-content/SUMMARY.md';
+// Written when a page moves (CLAUDE.md rule 14); the move itself is the news.
+const REDIRECT_FILES = ['website/pages/toolbox/movedPages.js', 'website/pages/toolbox/legacySlugMap.js'];
+const MAX_LINES = 40;
+
+// =============================================================================
+// the pull request's body
+// =============================================================================
+
+const MARK_RE = /\n*<!--\s*studio-summary:(.*?)\s*-->[ \t]*\n?/;
+
+/** Her description and the summary, as one body. `title` is the title the summary gave. */
+export function joinSummary(description, summary, title) {
+  const text = String(description || '').trimEnd();
+  if (!summary) return text;
+  const meta = JSON.stringify({ title: title || '' }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+  return `${text}${text ? '\n\n' : ''}<!-- studio-summary:${meta} -->\n${summary}`;
+}
+
+/** A body → { description (hers), summary, title (the one the summary gave, if any) }. */
+export function splitSummary(body) {
+  const s = String(body || '');
+  const m = MARK_RE.exec(s);
+  if (!m) return { description: s, summary: '', title: '' };
+  let title = '';
+  try {
+    title = String(JSON.parse(m[1]).title || '');
+  } catch {
+    /* a marker someone typed by hand: no title */
+  }
+  return { description: s.slice(0, m.index), summary: s.slice(m.index + m[0].length).trim(), title };
+}
+
+// =============================================================================
+// the summary
+// =============================================================================
+
+/**
+ * files: [{ path, before, after, binary? }] — `before`/`after` the text on
+ * each side (null where the file doesn't exist; for a binary, any truthy
+ * value for "exists"). → { title, summary (markdown), groups }.
+ * `siteUrl` makes the pages into links.
+ */
+export function summarize(files, { siteUrl = '' } = {}) {
+  const groups = new Map(); // area → { link, lines: [] , headline: [] }
+  const group = (area, link) => {
+    if (!groups.has(area)) groups.set(area, { area, link, lines: [], heads: [] });
+    const g = groups.get(area);
+    if (link && !g.link) g.link = link;
+    return g;
+  };
+  const url = (p) => (siteUrl ? `${siteUrl.replace(/\/$/, '')}${p}` : '');
+
+  const list = (files || []).filter((f) => f && typeof f.path === 'string' && (f.before != null || f.after != null));
+  const pages = list.filter((f) => f.path.startsWith(DOCS) && f.path.endsWith('.md') && f.path !== CONTENTS && !f.binary);
+  const contents = list.find((f) => f.path === CONTENTS);
+  const site = list.filter((f) => SITE_FILES[f.path] && !f.binary);
+  const redirects = list.filter((f) => REDIRECT_FILES.includes(f.path));
+  const other = list.filter((f) => !pages.includes(f) && f !== contents && !site.includes(f) && !redirects.includes(f));
+
+  // ── toolbox pages ──
+  if (pages.length) {
+    const g = group('Toolbox', url('/toolbox'));
+    const did = { add: [], delete: [], edit: [], move: [] };
+    // A page that went from one address to another: by the rename GitHub
+    // reported, or a deleted and an added page with the same title.
+    const moves = new Map(); // added f → old path
+    for (const f of pages) if (f.previousPath) moves.set(f, f.previousPath);
+    const gone = pages.filter((f) => f.after == null);
+    for (const f of pages.filter((x) => x.before == null && !x.previousPath)) {
+      const twin = gone.find((o) => !o.matched && pageTitle(o.before, o.path) === pageTitle(f.after, f.path));
+      if (twin) {
+        twin.matched = true;
+        moves.set(f, twin.path);
+        f.movedFrom = twin;
+      }
+    }
+    for (const f of pages) {
+      if (f.matched) continue; // shown as its move
+      const name = pageTitle(f.after ?? f.before, f.path);
+      const link = url(pageAddress(f.path));
+      const named = link ? `[${name}](${link})` : name;
+      const from = moves.get(f);
+      const before = f.movedFrom ? f.movedFrom.before : f.before;
+      if (from) {
+        const d = before != null && f.after != null ? docDiff(before, f.after) : null;
+        const edits = d && (d.added || d.removed) ? `; +${d.added} / −${d.removed} words` : '';
+        g.lines.push(`Moved ${named} from ${pageAddress(from)}${edits}`);
+        did.move.push(name);
+      } else if (before == null) {
+        g.lines.push(`New page ${named} (${words(f.after)} words)`);
+        did.add.push(name);
+      } else if (f.after == null) {
+        g.lines.push(`Deleted page “${name}”`);
+        did.delete.push(name);
+      } else {
+        const d = docDiff(before, f.after);
+        const was = pageTitle(before, f.path);
+        const bits = [];
+        if (was !== name) bits.push(`renamed from “${was}”`);
+        if (d.added || d.removed) bits.push(`+${d.added} / −${d.removed} words`);
+        if (d.sections.length) bits.push(`${d.sections.length === 1 ? 'under' : 'in'} ${d.sections.slice(0, 3).map((x) => `“${x}”`).join(', ')}${d.sections.length > 3 ? ` and ${d.sections.length - 3} more` : ''}`);
+        for (const [what, n] of Object.entries(d.things)) if (n) bits.push(`${Math.abs(n)} ${Math.abs(n) === 1 ? what.replace(/s$/, '') : what} ${n > 0 ? 'added' : 'removed'}`);
+        if (!bits.length) bits.push('formatting only');
+        g.lines.push(`Edited ${named}: ${bits.join('; ')}`);
+        did.edit.push(name);
+      }
+    }
+    for (const [verb, names] of Object.entries(did)) {
+      if (names.length === 1) g.heads.push(`${verb} “${names[0]}”`);
+      else if (names.length > 1) g.heads.push(`${verb} ${names.length} pages`);
+    }
+  }
+
+  // ── the table of contents ──
+  if (contents) {
+    const g = group('Toolbox', url('/toolbox'));
+    const lines = contentsDiff(contents.before, contents.after);
+    g.lines.push(...lines.map((l) => `Contents: ${l}`));
+    if (lines.length) g.heads.push('reorder contents');
+  }
+
+  // ── the redirect tables a page move writes: part of the move, not a headline ──
+  if (redirects.length) {
+    const rows = (t) => (t || '').match(/^\s*['"][^'"\n]+['"]\s*:/gm)?.length || 0;
+    const n = redirects.reduce((sum, f) => sum + Math.max(0, rows(f.after) - rows(f.before)), 0);
+    group('Toolbox', url('/toolbox')).lines.push(n ? `Old addresses forward to the new ones (${n} redirect${n === 1 ? '' : 's'} added)` : 'Redirects for moved pages updated');
+  }
+
+  // ── the site's own words ──
+  for (const f of site) {
+    const spec = SITE_FILES[f.path];
+    let said = 0;
+    for (const name of spec.names) {
+      const a = read(f.before, name);
+      const b = read(f.after, name);
+      if (same(a, b)) continue;
+      for (const change of diffValue(a, b, [name])) {
+        const line = spec.say(change, { a, b, before: f.before, after: f.after });
+        if (!line) continue;
+        const g = group(line.area, line.link ? url(line.link) : '');
+        g.lines.push(line.line);
+        if (line.head) g.heads.push(line.head);
+        said++;
+      }
+    }
+    // Changed, but not in a value it knows by name (a comment, the code).
+    if (!said) group('Site', '').lines.push(`Edited ${f.path.replace(/^website\//, '')} (outside the words the Studio edits)`);
+  }
+
+  // ── files ──
+  for (const f of other) {
+    const name = f.path.split('/').pop();
+    const paper = /^website\/public\/papers\//.test(f.path);
+    const g = group(paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', paper ? url('/publications') : '');
+    const verb = f.before == null ? 'Added' : f.after == null ? 'Removed' : f.binary ? 'Replaced' : 'Edited';
+    g.lines.push(`${verb} ${paper ? 'the PDF ' : ''}${name}`);
+    g.heads.push(`${verb.toLowerCase()} ${paper ? 'a PDF' : name}`);
+  }
+
+  // ── put together ──
+  const all = [...groups.values()].filter((g) => g.lines.length);
+  const order = ['Homepage', 'Neoflix', 'Publications', 'Toolbox', 'Search & sharing', 'Files', 'Site'];
+  all.sort((x, y) => (order.indexOf(x.area) + 99) % 99 - (order.indexOf(y.area) + 99) % 99);
+  let budget = MAX_LINES;
+  const out = [];
+  for (const g of all) {
+    out.push(`**${g.area}**${g.link ? ` — ${g.link}` : ''}`);
+    const shown = g.lines.slice(0, Math.max(1, budget));
+    budget -= shown.length;
+    out.push(...shown.map((l) => `- ${l}`));
+    if (shown.length < g.lines.length) out.push(`- …and ${g.lines.length - shown.length} more`);
+    out.push('');
+  }
+  const summary = out.length ? `${out.join('\n').trim()}\n\n_Summary written by the Studio from the changed files._` : '';
+  return { title: titleFor(all), summary, groups: all };
+}
+
+/** "Publications: reorder the page; Toolbox: edit “Consent”" — short enough for a title. */
+function titleFor(groups) {
+  const NOUN = { Homepage: 'texts', Neoflix: 'sections', Publications: 'parts', Toolbox: 'pages', 'Search & sharing': 'pages', Files: 'files', Site: 'files' };
+  const parts = groups.map((g) => {
+    let heads = [...new Set(g.heads)];
+    if (!heads.length) return `${g.area}: edit`;
+    if (heads.length > 2) {
+      // Many: one phrase per verb ("edit 5 sections, reorder the sections").
+      const byVerb = new Map();
+      for (const h of heads) {
+        const verb = h.split(' ')[0];
+        byVerb.set(verb, [...(byVerb.get(verb) || []), h]);
+      }
+      heads = [...byVerb].map(([verb, hs]) => (hs.length === 1 ? hs[0] : `${verb} ${hs.length} ${NOUN[g.area] || 'things'}`));
+    }
+    return `${g.area}: ${heads.join(', ')}`;
+  });
+  if (!parts.length) return 'Studio edits';
+  let title = parts.join('; ');
+  if (title.length > 90 && parts.length > 1) title = `${parts[0]}; and ${groups.length - 1} more area${groups.length > 2 ? 's' : ''}`;
+  if (title.length > 90) title = `${title.slice(0, 87).trimEnd()}…`;
+  return title.charAt(0).toUpperCase() + title.slice(1);
+}
+
+// =============================================================================
+// toolbox pages
+// =============================================================================
+
+function pageTitle(text, path) {
+  const h = String(text || '').match(/^#\s+(.+?)\s*$/m)?.[1];
+  return h || path.split('/').pop().replace(/\.md$/, '').replace(/[-_]+/g, ' ');
+}
+
+/** docs-content/a/b/README.md → /toolbox/a/b; docs-content/README.md → /toolbox. */
+export function pageAddress(path) {
+  const rel = path.slice(DOCS.length).replace(/\.md$/, '').replace(/(^|\/)README$/, '');
+  return `/toolbox${rel ? `/${rel}` : ''}`;
+}
+
+/** The words a reader reads: no front matter, no title line, no link targets, tags or {% %} blocks. */
+const prose = (t) =>
+  stripFront(t)
+    .replace(/^#\s.*$/m, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\{%[^%]*%\}/g, ' ');
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+const words = (t) => (prose(t).match(WORD) || []).length;
+const wordList = (t) => prose(t).toLowerCase().match(WORD) || [];
+
+/** Words added and removed (as multisets), the headings whose text changed, and links/images/hints added or removed. */
+export function docDiff(before, after) {
+  const count = (list) => list.reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map());
+  const a = count(wordList(before));
+  const b = count(wordList(after));
+  let added = 0;
+  let removed = 0;
+  for (const [w, n] of b) added += Math.max(0, n - (a.get(w) || 0));
+  for (const [w, n] of a) removed += Math.max(0, n - (b.get(w) || 0));
+
+  // Which sections: a section is the text under a heading; compare them by heading.
+  const sa = sectionsOf(before);
+  const sb = sectionsOf(after);
+  const sections = [];
+  for (const [h, body] of sb) if (sa.get(h) !== body) sections.push(h);
+  for (const h of sa.keys()) if (!sb.has(h)) sections.push(h);
+  const tally = (t, re) => (String(t || '').match(re) || []).length;
+  const things = {
+    links: tally(after, /(?<!!)\[[^\]]*\]\([^)]+\)/g) - tally(before, /(?<!!)\[[^\]]*\]\([^)]+\)/g),
+    images: tally(after, /!\[[^\]]*\]\([^)]+\)|<img\b/g) - tally(before, /!\[[^\]]*\]\([^)]+\)|<img\b/g),
+    hints: tally(after, /\{%\s*hint\b/g) - tally(before, /\{%\s*hint\b/g),
+  };
+  // The top section (before the first ## heading) is named after the page.
+  return { added, removed, sections: sections.filter((s) => s !== ''), things };
+}
+
+const stripFront = (t) => String(t || '').replace(/^---\n[\s\S]*?\n---\n/, '');
+
+function sectionsOf(text) {
+  const out = new Map();
+  let head = '';
+  let buf = [];
+  const flush = () => out.set(head, (out.get(head) || '') + buf.join('\n').trim());
+  for (const line of stripFront(text).split('\n')) {
+    const m = /^#{2,4}\s+(.+?)\s*$/.exec(line);
+    if (m) {
+      flush();
+      head = m[1].replace(/[*_`]/g, '');
+      buf = [];
+    } else if (!/^#\s/.test(line)) buf.push(line);
+  }
+  flush();
+  return out;
+}
+
+/** The table of contents before → after, as sentences. */
+export function contentsDiff(before, after) {
+  const entries = (src) => {
+    try {
+      return flatten(parseSummary(String(src || ''))).filter((e) => e.node.path).map((e) => ({ path: e.node.path, title: e.node.title, parent: e.parent?.path || '', index: e.index }));
+    } catch {
+      return [];
+    }
+  };
+  const a = entries(before);
+  const b = entries(after);
+  const byA = new Map(a.map((e) => [e.path, e]));
+  const byB = new Map(b.map((e) => [e.path, e]));
+  const titleOf = (path, list) => list.get(path)?.title || path;
+  const out = [];
+  for (const e of b) if (!byA.has(e.path)) out.push(`added “${e.title}”${e.parent ? ` under “${titleOf(e.parent, byB)}”` : ''}`);
+  for (const e of a) if (!byB.has(e.path)) out.push(`removed “${e.title}”`);
+  for (const e of b) {
+    const was = byA.get(e.path);
+    if (!was) continue;
+    if (was.title !== e.title) out.push(`renamed “${was.title}” to “${e.title}”`);
+    if (was.parent !== e.parent) out.push(`moved “${e.title}” ${e.parent ? `under “${titleOf(e.parent, byB)}”` : 'to the top level'}`);
+  }
+  // Same parents, different order among siblings.
+  const siblings = (list) => {
+    const m = new Map();
+    for (const e of list) m.set(e.parent, [...(m.get(e.parent) || []), e.path]);
+    return m;
+  };
+  const sa = siblings(a);
+  for (const [parent, kids] of siblings(b)) {
+    const was = (sa.get(parent) || []).filter((p) => kids.includes(p));
+    const now = kids.filter((p) => was.includes(p));
+    if (was.join() !== now.join()) out.push(`reordered the pages ${parent ? `under “${titleOf(parent, byB)}”` : 'at the top level'}`);
+  }
+  return out;
+}
+
+// =============================================================================
+// the site's words
+// =============================================================================
+
+function read(src, name) {
+  if (src == null) return undefined;
+  try {
+    return getField(String(src), name);
+  } catch {
+    return undefined;
+  }
+}
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isObj = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+const keyed = (list) => Array.isArray(list) && list.length > 0 && list.every((v) => isObj(v) && (typeof v.id === 'string' || typeof v.id === 'number'));
+
+/**
+ * Where two values differ, as [{ path: [...], kind: 'changed'|'added'|'removed'|'order', a, b }].
+ * Arrays of objects with an id are matched by id (path step `{id}`), and a
+ * change of order among them is one 'order' entry; arrays of strings that
+ * hold the same strings in another order are one 'order' entry too.
+ */
+export function diffValue(a, b, path = []) {
+  if (same(a, b)) return [];
+  if (keyed(a) && keyed(b)) {
+    const out = [];
+    const ida = a.map((v) => String(v.id));
+    const idb = b.map((v) => String(v.id));
+    for (const v of b) {
+      const w = a.find((x) => String(x.id) === String(v.id));
+      if (!w) out.push({ path: [...path, { id: String(v.id) }], kind: 'added', b: v });
+      else out.push(...diffValue(w, v, [...path, { id: String(v.id) }]));
+    }
+    for (const w of a) if (!idb.includes(String(w.id))) out.push({ path: [...path, { id: String(w.id) }], kind: 'removed', a: w });
+    const keptA = ida.filter((id) => idb.includes(id));
+    const keptB = idb.filter((id) => ida.includes(id));
+    if (keptA.join('\u0000') !== keptB.join('\u0000')) out.push({ path, kind: 'order', a: ida, b: idb });
+    return out;
+  }
+  if (Array.isArray(a) && Array.isArray(b) && a.every((v) => typeof v === 'string') && b.every((v) => typeof v === 'string') && a.length === b.length && [...a].sort().join('\u0000') === [...b].sort().join('\u0000')) {
+    return [{ path, kind: 'order', a, b }];
+  }
+  if (isObj(a) && isObj(b) && !isMarker(a) && !isMarker(b)) {
+    const out = [];
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (!(k in a)) out.push({ path: [...path, k], kind: 'added', b: b[k] });
+      else if (!(k in b)) out.push({ path: [...path, k], kind: 'removed', a: a[k] });
+      else out.push(...diffValue(a[k], b[k], [...path, k]));
+    }
+    return out;
+  }
+  if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) {
+    return a.flatMap((v, i) => diffValue(v, b[i], [...path, i]));
+  }
+  return [{ path, kind: a === undefined ? 'added' : b === undefined ? 'removed' : 'changed', a, b }];
+}
+
+const isMarker = (v) => isObj(v) && ('$call' in v || '$ref' in v || '$source' in v);
+
+/** A value for a sentence: a short text quoted, a long one counted, anything else as "changed". */
+function shown(v) {
+  if (typeof v === 'string') {
+    const t = v.replace(/\s+/g, ' ').trim();
+    return t.length <= 90 ? `“${t}”` : null;
+  }
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (v === null) return 'nothing';
+  if (Array.isArray(v) && v.length <= 6 && v.every((x) => typeof x === 'string' && x.length <= 40)) return v.join(', ');
+  if (isObj(v) && v.$call === 'assetUrl') return String(v.args?.[0] || '').split('/').pop();
+  return null;
+}
+
+/** "changed from “a” to “b”" / "rewritten (+12 / −3 words)" / "changed". */
+function how(change) {
+  const { kind, a, b } = change;
+  if (kind === 'added') return shown(b) ? `added: ${shown(b)}` : 'added';
+  if (kind === 'removed') return shown(a) ? `removed (was ${shown(a)})` : 'removed';
+  const sa = shown(a);
+  const sb = shown(b);
+  if (sa && sb) return `${sa} → ${sb}`;
+  if (typeof a === 'string' && typeof b === 'string') {
+    const d = docDiff(a, b);
+    return `rewritten (+${d.added} / −${d.removed} words)`;
+  }
+  return 'changed';
+}
+
+const step = (s) => (typeof s === 'object' ? s.id : s);
+const humanKey = (k) =>
+  ({
+    lede: 'the sentence under the heading',
+    note: 'the sentence under the heading',
+    heading: 'the heading',
+    title: 'the title',
+    content: 'the text',
+    description: 'the description',
+    video: 'the video',
+    videoAfterParagraph: 'where the video sits',
+    header: 'the chapter heading',
+    headlines: 'the headlines',
+    mainVideos: 'the videos',
+    pdf: 'the PDF',
+  })[k] || String(k).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+
+/** The section id → its title, from either side of the file. */
+function titleById(ctx, listName, id) {
+  for (const v of [ctx.b, ctx.a]) {
+    const s = Array.isArray(v) ? v.find((x) => String(x?.id) === String(id)) : null;
+    if (s?.title) return s.title;
+  }
+  void listName;
+  return id;
+}
+
+const SITE_FILES = {
+  'website/pages/home/content.js': {
+    names: ['TAGLINE'],
+    say: (c) => ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
+  },
+  'website/pages/home/intro/RecordReflectRefine.jsx': {
+    names: ['WORDS'],
+    say: (c) => ({ area: 'Homepage', link: '/', line: `The opening words (Record · Reflect · Refine): ${how(c)}`, head: 'edit the opening words' }),
+  },
+  'website/pages/home/story/story.data.js': {
+    names: ['STORIES'],
+    say: (c) => {
+      const story = step(c.path[1]);
+      const part = c.path[2];
+      const what = part === 'headlines' ? `a headline` : part ? humanKey(part) : 'the story';
+      return { area: 'Homepage', link: '/', line: `The “${story}” story, ${what} (laptop): ${how(c)}`, head: `edit the “${story}” story` };
+    },
+  },
+  'website/pages/home/HomePhone.jsx': {
+    names: ['MOBILE_PANELS'],
+    say: (c) => ({ area: 'Homepage', link: '/', line: c.kind === 'order' ? 'The phone panels: reordered' : `A phone panel${c.path[1] != null ? ` (“${step(c.path[1])}”)` : ''}: ${how(c)}`, head: 'edit the phone panels' }),
+  },
+  'website/pages/neoflix/content.js': {
+    names: ['sections'],
+    say: (c, ctx) => {
+      if (c.kind === 'order') return { area: 'Neoflix', link: '/neoflix', line: `The order of the sections: ${c.b.map((id) => titleById(ctx, 'sections', id)).join(', ')}`, head: 'reorder the sections' };
+      const title = titleById(ctx, 'sections', step(c.path[1]));
+      if (c.path.length === 2) return { area: 'Neoflix', link: '/neoflix', line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a section` };
+      return { area: 'Neoflix', link: '/neoflix', line: `“${title}”, ${humanKey(c.path[2])}: ${how(c)}`, head: `edit “${title}”` };
+    },
+  },
+  'website/pages/publications/content.js': {
+    names: ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'],
+    say: (c, ctx) => {
+      const area = 'Publications';
+      const link = '/publications';
+      const name = c.path[0];
+      const PART = { heading: 'Page heading', preface: 'Preface', papers: 'The papers' };
+      if (name === 'PUBLICATIONS_PARTS') return { area, link, line: `The order of the page: ${(c.b || []).map((p) => PART[p] || p).join(', ')} (was ${(c.a || []).map((p) => PART[p] || p).join(', ')})`, head: 'reorder the page' };
+      if (name === 'PUBLICATIONS_INTRO') return { area, link, line: `Page heading, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the page heading' };
+      if (name === 'PUBLICATIONS_PAPERS') return { area, link, line: `Above the papers, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the heading above the papers' };
+      if (c.kind === 'order') return null; // the papers' order is publicationOrder's (records.js)
+      const title = titleById(ctx, 'baseSections', step(c.path[1]));
+      if (c.path.length === 2) return { area, link, line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} “${title}”` };
+      const what = c.path[2] === 'content' ? (step(c.path[1]) === 'preface' ? 'the text' : 'the summary') : humanKey(c.path[2]);
+      return { area, link, line: `“${title}”, ${what}: ${how(c)}`, head: `edit “${title}”` };
+    },
+  },
+  'website/pages/publications/records.js': {
+    names: ['publicationRecords', 'publicationOrder'],
+    say: (c, ctx) => {
+      const area = 'Publications';
+      const link = '/publications';
+      if (c.path[0] === 'publicationOrder') {
+        const records = read(ctx.after, 'publicationRecords') || {};
+        return { area, link, line: `The order (and numbering) of the papers: ${(c.b || []).map((x, i) => `${i + 1}. ${paperName(records[x], x)}`).join('; ')}`, head: 'reorder the papers' };
+      }
+      const id = paperName((isObj(ctx.b) && ctx.b[step(c.path[1])]) || (isObj(ctx.a) && ctx.a[step(c.path[1])]), step(c.path[1]));
+      if (c.path.length === 2) return { area, link, line: `Paper “${id}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a paper` };
+      const field = humanKey(c.path[2]);
+      const short = ['abstract', 'authors', 'keywords'].includes(c.path[2]) ? (c.kind === 'changed' && typeof c.a === 'string' ? how(c) : 'changed') : how(c);
+      return { area, link, line: `Citation details of “${id}”, ${field}: ${short}`, head: `edit the details of “${id}”` };
+    },
+  },
+  'website/shared/routeMeta.js': {
+    names: ['ROUTE_META', 'OG_IMAGE_ALT'],
+    say: (c) => {
+      if (c.path[0] === 'OG_IMAGE_ALT') return { area: 'Search & sharing', line: `The shared image’s description: ${how(c)}`, head: 'edit the image description' };
+      const route = step(c.path[1]);
+      return { area: 'Search & sharing', line: `${route}, ${c.path[2] ? humanKey(c.path[2]) : 'its entry'}: ${how(c)}`, head: `edit ${route}` };
+    },
+  },
+};
+
+/** A paper by the first words of its title ("Video recording emergency care…"), else its id. */
+function paperName(record, id) {
+  const t = typeof record?.title === 'string' ? record.title.split(/[;:.]/)[0].trim() : '';
+  if (!t) return id;
+  const w = t.split(/\s+/);
+  return w.length > 6 ? `${w.slice(0, 6).join(' ')}…` : t;
+}
+
+/** The site files a summary can read value by value. */
+export const SUMMARISED_SITE_FILES = Object.keys(SITE_FILES);
