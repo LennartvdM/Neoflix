@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { isTouchSideWindow } from '../../pages/toolbox/previewChannel';
 
 /**
  * Viewport/layout mode, served from ONE module-level store.
@@ -25,6 +26,8 @@ const DEBOUNCE_MS = 150;
 
 const detectTouchDevice = () => {
   if (typeof window === 'undefined') return false;
+  // The Studio's preview of a phone or tablet (previewChannel.js).
+  if (isTouchSideWindow(window.name)) return true;
   return (
     'ontouchstart' in window ||
     navigator.maxTouchPoints > 0 ||

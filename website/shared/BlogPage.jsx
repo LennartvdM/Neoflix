@@ -7,6 +7,7 @@ import { renderMarkdown } from '../lib/utils/renderMarkdown';
 import { useBackdropTarget } from './backdrop/useBackdrop';
 import { BLOG_DECK, blogIdxForSection } from './backdrop/decks';
 import IllustrationClip from './IllustrationClip';
+import { useContentVersion } from '../lib/contentVersion';
 
 /**
  * BlogPage — the layout of /neoflix: a navy index beside frosted
@@ -39,6 +40,8 @@ const STAGGER_DELAY = 0.25;
 const STAGGER_DURATION = 0.5;
 const STAGGER_EASE = [0.4, 0, 0.2, 1];
 export default function BlogPage({ sections, scrollTo, pageTitle }) {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   // Internal scroll container. BlogPage renders inside RouteSlider,
   // which is `position: fixed; inset: 0` — window never scrolls under
   // that layout, so the page scrolls on this inner element instead.

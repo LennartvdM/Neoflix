@@ -8,6 +8,7 @@ import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import { decorativeVideoProps } from '../../lib/utils/decorativeVideoProps';
 import { prefersReducedMedia, stillFor } from '../../lib/utils/reducedMedia';
 import './neoflix-phone.css';
+import { useContentVersion } from '../../lib/contentVersion';
 
 const NEOFLIX_MEDIA_BY_SECTION = {
   'time-sensitive': {
@@ -66,6 +67,8 @@ function plainInline(markdown = '') {
 }
 
 export default function MobileNeoflixPage({ sections, scrollTo }) {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   const scrollRef = useRef(null);
   const heroVideoRef = useRef(null);
   const videoRefs = useRef([]);

@@ -1,5 +1,6 @@
 /**
- * tabPreview.js — the toolbox she is editing, in a real browser tab.
+ * tabPreview.js — the site she is editing, in a real browser tab and in
+ * the frame beside the editor (components/SiteFrame.jsx).
  *
  * The preview pane inside the Studio shows one article. This shows the
  * site: the page behind its real address, with the navbar, the backdrop,
@@ -14,19 +15,30 @@
  * each edit sends just the pages it changed, and opening another page in
  * the Studio moves the tab to it.
  *
+ * The site's own words (homepage, /neoflix, /publications) go the same
+ * way: for each file in PREVIEW_CONTENT, the values the Studio edits, read
+ * from her working copy with jsfields, sent before the toolbox so that a
+ * page drawn from both never shows half of each.
+ *
+ * Any number of listeners: the tab, and a frame per open preview pane.
+ * Each says hello with its own id and bye when it goes.
+ *
  * Nothing is uploaded: both tabs are in her browser. Nothing is published:
  * the tab is told what to draw, the site's files don't change.
  */
 import { ws, listFiles, readMany, assetUrl, currentCR, flushEdits } from '../state/workspace.js';
+import { getField } from '../../core/jsfields.js';
+import { pagesIndex } from '../state/pages.js';
 import { STUDIO, docRel } from '../config.js';
-import { parseHash } from './router.js';
+import { parseHash, go } from './router.js';
 import { toast } from '../components/toast.js';
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
-import { PREVIEW_CHANNEL, PREVIEW_WINDOW } from '../../../pages/toolbox/previewChannel.js';
+import { PREVIEW_CHANNEL, PREVIEW_WINDOW, PREVIEW_CONTENT } from '../../../pages/toolbox/previewChannel.js';
 
 let channel = null;
-let watched = false; // a preview tab is open and listening
+const listeners = new Set(); // ids of the tabs and frames listening
+const watched = () => listeners.size > 0;
 let cache = new Map(); // assembleToolbox's memory: unchanged pages aren't compiled twice
 let cachedFor = null; // …for this branch (asset addresses carry the branch)
 let sent = null; // the compiled pages the tab already has
@@ -65,6 +77,27 @@ async function assemble() {
   return assembleToolbox({ files: text, assetMap, assetUrl: (name) => assetUrl(assets + name), cache, onError: () => {} });
 }
 
+/** The site's words as she has them: { file: { NAME: value } }. */
+async function content() {
+  const files = Object.keys(PREVIEW_CONTENT);
+  const texts = await readMany(files);
+  const out = {};
+  for (const file of files) {
+    if (texts[file] == null) continue;
+    const values = {};
+    for (const name of PREVIEW_CONTENT[file]) {
+      try {
+        const v = getField(texts[file], name);
+        if (v !== undefined) values[name] = v;
+      } catch {
+        /* mid-edit and not valid JavaScript for a moment: the frame keeps what it had */
+      }
+    }
+    out[file] = values;
+  }
+  return out;
+}
+
 async function send(full) {
   if (!channel || ws.get().phase !== 'ready') return;
   if (running) {
@@ -74,6 +107,7 @@ async function send(full) {
   }
   running = true;
   try {
+    channel.postMessage({ type: 'content', files: await content() });
     const { manifest, pages } = await assemble();
     const whole = full || !sent;
     const changed = {};
@@ -94,6 +128,19 @@ async function send(full) {
   }
 }
 
+/** A link clicked in the frame beside the editor: open that page here instead. */
+function openInStudio(raw) {
+  const path = raw.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  if (path === '/') return go('site', 'home');
+  if (path === '/neoflix' || path === '/contact') return go('site', 'neoflix');
+  if (path === '/publications' || path.startsWith('/publications/')) return go('site', 'publications');
+  if (path === '/toolbox' || path.startsWith('/toolbox/')) {
+    const slug = decodeURIComponent(path.slice('/toolbox/'.length));
+    const page = Object.values(pagesIndex.get().pages).find((p) => p.slug === slug);
+    if (page) go('docs', page.rel);
+  }
+}
+
 const schedule = () => {
   clearTimeout(timer);
   timer = setTimeout(() => send(false), 180);
@@ -105,10 +152,12 @@ export function startTabPreview() {
   channel = new BroadcastChannel(PREVIEW_CHANNEL);
   channel.onmessage = ({ data }) => {
     if (data?.type === 'hello') {
-      watched = true;
+      listeners.add(data.id ?? 'tab');
       send(true);
     } else if (data?.type === 'bye') {
-      watched = false;
+      listeners.delete(data.id ?? 'tab');
+    } else if (data?.type === 'open' && typeof data.path === 'string') {
+      openInStudio(data.path);
     }
   };
 
@@ -119,13 +168,13 @@ export function startTabPreview() {
     const now = ws.get();
     const news = now.drafts !== last.drafts || now.branch !== last.branch || now.head !== last.head || now.files !== last.files || now.crs !== last.crs;
     last = now;
-    if (watched && news) schedule();
+    if (watched() && news) schedule();
   });
 
   // The tab follows her: open another page here and it turns to it.
   window.addEventListener('hashchange', () => {
     const route = parseHash();
-    if (watched && route.view === 'docs' && route.rest) channel.postMessage({ type: 'show', path: pathFor(route.rest) });
+    if (watched() && route.view === 'docs' && route.rest) channel.postMessage({ type: 'show', path: pathFor(route.rest) });
   });
 
   window.addEventListener('pagehide', () => channel.postMessage({ type: 'closed' }));
@@ -137,9 +186,11 @@ export function startTabPreview() {
  * Open `rel` (a page's path inside docs-content/, or nothing for the
  * toolbox's front page) in the preview tab — the same tab every time.
  */
-export function openTabPreview(rel = '') {
+export const openTabPreview = (rel = '') => openPathInTab(rel ? pathFor(rel) : '/toolbox');
+
+/** Open one of the site's own addresses ('/', '/neoflix' …) in the preview tab. */
+export function openPathInTab(path) {
   startTabPreview();
-  const path = rel ? pathFor(rel) : '/toolbox';
   // What is still in the editor's hands goes into the workspace first.
   flushEdits();
   const tab = window.open('', PREVIEW_WINDOW);
@@ -152,11 +203,12 @@ export function openTabPreview(rel = '') {
     // An earlier preview tab, still on the site: turn it to the page
     // without a reload. (A blank tab is new; one that wandered off to
     // another site can't be read at all.)
-    reuse = watched && tab.location.origin === window.location.origin && !tab.location.pathname.startsWith('/studio');
+    reuse = watched() && tab.location.origin === window.location.origin && !tab.location.pathname.startsWith('/studio');
   } catch {
     reuse = false;
   }
-  if (reuse) channel?.postMessage({ type: 'show', path });
+  // The tab moves itself only within the toolbox; to anywhere else it goes by address.
+  if (reuse && path.startsWith('/toolbox')) channel?.postMessage({ type: 'show', path });
   else tab.location.replace(path);
   tab.focus();
 }

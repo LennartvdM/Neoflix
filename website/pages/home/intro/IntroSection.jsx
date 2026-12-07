@@ -2,8 +2,11 @@ import React from 'react';
 import IntroSlide from './IntroSlide.jsx';
 import { useTabletLayout } from '../../../lib/hooks/useTabletLayout';
 import { TAGLINE } from '../content';
+import { useContentVersion } from '../../../lib/contentVersion';
 
 const IntroSection = ({ inView }) => {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   const { isTablet, isTouchDevice, width } = useTabletLayout();
 
   // No backdrop publish needed. Under BackdropEngine, Home's 4-cell

@@ -189,7 +189,7 @@ export function Segmented({ value, onChange, options, label }) {
   );
 }
 
-/** A textarea that grows with its content (titles, descriptions). */
+/** A textarea that grows with its content (titles, descriptions). onChange gets the text, not the event. */
 export const AutoTextarea = forwardRef(function AutoTextarea({ value, onChange, className, onEnter, onKeyDown, ...rest }, outer) {
   const ref = useRef(null);
   const set = useCallback(

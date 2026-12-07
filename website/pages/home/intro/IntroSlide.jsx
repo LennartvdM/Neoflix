@@ -29,6 +29,7 @@ import { motion } from "framer-motion";
 import NeoflixLogo from "./NeoflixLogo.jsx";
 import RecordReflectRefine from "./RecordReflectRefine.jsx";
 import useDropPhysics from "./useDropPhysics.js";
+import { useContentVersion } from '../../../lib/contentVersion';
 
 // Headline — gentle fade + rise, timed relative to drop landing.
 const HEADLINE_TRANSITION_DEFAULT = {
@@ -91,6 +92,8 @@ export default function IntroSlide({
   style = {},
   calibration,
 }) {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
 

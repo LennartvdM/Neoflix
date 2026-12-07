@@ -1,6 +1,14 @@
 /* site.css — the site-copy editors (views/SitePage.jsx, site/*.jsx). */
 
 .st-site-page { max-width: 1120px; margin: 0 auto; padding: 28px 40px 120px; }
+/* with the real page beside it (views/SitePage.jsx): half the width, so
+   the contents run across the top instead of down the side */
+.st-site-page[data-beside] { max-width: none; padding-left: 32px; padding-right: 32px; }
+.st-site-page[data-beside] .st-site-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.st-site-page[data-beside] .st-site-toc { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+.st-site-page[data-beside] .st-site-toc .st-rail-title { display: none; }
+.st-site-page[data-beside] .st-site-toc a, .st-site-page[data-beside] .st-site-toc button { flex: none; max-width: 220px; }
+
 .st-site-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .st-site-hero h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
 .st-site-hero p { margin: 2px 0 0; color: var(--st-muted); }

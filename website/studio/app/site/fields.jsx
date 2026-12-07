@@ -40,7 +40,7 @@ export function TextField({ file, path, label, hint, max, multiline, placeholder
         </label>
       )}
       {multiline ? (
-        <AutoTextarea id={id} className={`st-input st-textarea${mono ? ' st-mono' : ''}`} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly} />
+        <AutoTextarea id={id} className={`st-input st-textarea${mono ? ' st-mono' : ''}`} value={value} onChange={onChange} placeholder={placeholder} readOnly={readOnly} />
       ) : (
         <input id={id} className={`st-input${mono ? ' st-mono' : ''}`} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly} spellCheck />
       )}
@@ -202,7 +202,7 @@ export function MarkdownField({ file, path, label, minRows = 8 }) {
               <IconButton icon={BookOpen} size="sm" label="Link to a toolbox page" onClick={() => insertLink(true)} />
               <IconButton icon={Link2} size="sm" label="Link to a website" onClick={() => insertLink(false)} />
             </div>
-            <AutoTextarea ref={ref} className="st-input st-textarea st-md-input" value={md} onChange={(e) => set(e.target.value)} rows={minRows} spellCheck aria-label={label || 'Text'} />
+            <AutoTextarea ref={ref} className="st-input st-textarea st-md-input" value={md} onChange={set} rows={minRows} spellCheck aria-label={label || 'Text'} />
           </div>
         )}
         {mode !== 'write' && <div className="st-md-preview site-prose" dangerouslySetInnerHTML={{ __html: html }} onClick={(e) => e.target.closest('a') && e.preventDefault()} />}

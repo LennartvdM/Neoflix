@@ -17,6 +17,7 @@
  */
 import { TAGLINE } from "../content.js";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useContentVersion } from '../../../lib/contentVersion';
 
 const CYCLE_DELAY_MS = 1260;
 
@@ -25,7 +26,7 @@ const TEAL = "rgb(82, 156, 156)";
 const DARK = "rgb(56, 52, 55)";
 const GREY = "rgb(131, 130, 143)";
 
-const WORDS = [
+export const WORDS = [
   { text: "Record,", id: 0 },
   { text: " Reflect,", id: 1 },
   { text: " Refine:", id: 2 },
@@ -46,6 +47,8 @@ export default function RecordReflectRefine({
   className = "",
   style = {},
 }) {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   // introStep: 0 = nothing visible, 1/2/3 = that many words revealed
   const [introStep, setIntroStep] = useState(0);
   const [introComplete, setIntroComplete] = useState(false);

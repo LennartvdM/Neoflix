@@ -12,7 +12,10 @@ export const DEFAULT_SETTINGS = {
   publishMode: 'change-requests', // 'change-requests' | 'direct'
   autosave: true,
   autosaveSeconds: null,      // null = backend default (local 4s, GitHub 30s)
-  preview: 'off',             // 'off' | 'split'
+  preview: 'off',             // 'off' | 'split' — the toolbox page beside its editor
+  frameDocs: 'fill',          // how that preview draws it: 'fill' | 'laptop' | 'tablet' | 'phone'
+  sitePreview: 'split',       // 'off' | 'split' — the site's pages beside their editors
+  frameSite: 'laptop',        // …drawn as 'laptop' | 'tablet' | 'phone'
   width: 'normal',            // 'normal' | 'wide'
   spellcheck: true,
   outline: true,

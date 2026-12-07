@@ -39,6 +39,7 @@ import {
 import { vancouver } from './citations';
 import { pdfMeta } from './pdfPages';
 import './publications-index.css';
+import { useContentVersion } from '../../lib/contentVersion';
 
 /**
  * /publications — the collection.
@@ -68,6 +69,8 @@ import './publications-index.css';
 const NAV_OFFSET = 84;
 
 export default function PublicationsIndex({ sections, bundle, scrollTo }) {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   const scrollRef = useRef(null);
   const transitionNavigate = useTransitionNavigate();
 

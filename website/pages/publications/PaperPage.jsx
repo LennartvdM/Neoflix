@@ -29,6 +29,7 @@ import { pdfMeta } from './pdfPages';
 import PaperCover from './PaperCover';
 import PublisherGround from './PublisherGround';
 import './paper-page.css';
+import { useContentVersion } from '../../lib/contentVersion';
 
 /**
  * /publications/<slug> — one paper, the way a journal presents it.
@@ -45,6 +46,8 @@ import './paper-page.css';
  * convenience copy.
  */
 export default function PaperPage() {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   const { slug } = useParams();
   const found = recordForSlug(slug);
   const transitionNavigate = useTransitionNavigate();
