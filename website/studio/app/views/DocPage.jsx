@@ -9,6 +9,7 @@
  */
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
+import PreviewDock from '../components/PreviewDock.jsx';
 import { useEditor, EditorContent } from '@tiptap/react';
 import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2 } from 'lucide-react';
 import { parsePage } from '../../core/gitbook/parse.js';
@@ -86,7 +87,7 @@ export default function DocPage({ rel }) {
       {/* The preview sits beside the page, not inside it: the editor is made
           afresh for every page, and the site in the frame shouldn't reload
           each time she opens another one. */}
-      <div className="st-panes" data-preview={preview === 'split' ? 'split' : undefined}>
+      <div className="st-panes" data-preview={preview === 'split' || preview === 'min' ? preview : undefined}>
         <div className="st-pane">
           {state === 'loading' && <PageSkeleton />}
           {state === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
@@ -105,11 +106,13 @@ export default function DocPage({ rel }) {
             />
           )}
         </div>
-        {preview === 'split' && (
-          <Suspense fallback={<div className="st-preview" />}>
-            <Preview rel={rel} />
-          </Suspense>
-        )}
+        <PreviewDock setting="preview">
+          {(controls) => (
+            <Suspense fallback={<div className="st-preview" />}>
+              <Preview rel={rel} controls={controls} />
+            </Suspense>
+          )}
+        </PreviewDock>
       </div>
     </>
   );

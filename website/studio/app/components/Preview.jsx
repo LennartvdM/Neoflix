@@ -10,14 +10,14 @@
  * Clicking a link to another toolbox page opens that page in the Studio.
  */
 import React from 'react';
-import { AppWindow, X } from 'lucide-react';
+import { AppWindow } from 'lucide-react';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { setSetting, useSettings } from '../state/settings.js';
 import { IconButton } from './ui.jsx';
 import { openTabPreview } from '../lib/tabPreview.js';
 import SiteFrame from './SiteFrame.jsx';
 
-export default function Preview({ rel }) {
+export default function Preview({ rel, controls }) {
   const device = useSettings((s) => s.frameDocs);
   const slug = pageSlugFromRelPath(rel);
   return (
@@ -30,7 +30,7 @@ export default function Preview({ rel }) {
       actions={
         <>
           <IconButton icon={AppWindow} size="sm" label="See it on the site itself, in a browser tab" onClick={() => openTabPreview(rel)} />
-          <IconButton icon={X} size="sm" label="Close preview" onClick={() => setSetting('preview', 'off')} />
+          {controls}
         </>
       }
     />

@@ -12,9 +12,11 @@ export const DEFAULT_SETTINGS = {
   publishMode: 'change-requests', // 'change-requests' | 'direct'
   autosave: true,
   autosaveSeconds: null,      // null = backend default (local 4s, GitHub 30s)
-  preview: 'off',             // 'off' | 'split' — the toolbox page beside its editor
+  preview: 'off',             // 'off' | 'split' | 'min' (folded to the side) — the toolbox page beside its editor
+  previewWidth: 50,           // its share of the width, in percent (components/PreviewDock.jsx)
   frameDocs: 'fill',          // how that preview draws it: 'fill' | 'laptop' | 'tablet' | 'phone'
-  sitePreview: 'split',       // 'off' | 'split' — the site's pages beside their editors
+  sitePreview: 'split',       // 'off' | 'split' | 'min' — the site's pages beside their editors
+  sitePreviewWidth: 50,       // …and its share of the width
   frameSite: 'laptop',        // …drawn as 'laptop' | 'tablet' | 'phone'
   width: 'normal',            // 'normal' | 'wide'
   spellcheck: true,
