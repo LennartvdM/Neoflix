@@ -1,0 +1,140 @@
+/* /privacy — a document in the materials of the paper pages
+   (publications/paper-page.css): the pale paper ground, one white
+   reading sheet, navy headings, Inter, the site's teal for links. */
+
+.privacy-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, var(--paper, #f4f6f8), #e9edf2);
+  font-family: Inter, sans-serif;
+  color: #383437;
+  --pv-navy: #0e1c31;
+  --pv-muted: rgba(56, 52, 55, 0.62);
+  --pv-rule: rgba(56, 52, 55, 0.12);
+  --pv-link: #2f6f6f;
+}
+
+.privacy-page__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 112px 32px 120px;
+}
+
+.privacy-page__head { margin-bottom: 28px; }
+
+.privacy-page__kicker {
+  margin: 0 0 10px;
+  color: var(--pv-link);
+  font-size: 13px;
+  font-weight: 760;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.privacy-page h1 {
+  margin: 0;
+  color: var(--pv-navy);
+  font-size: clamp(30px, 4.4vw, 42px);
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.privacy-page__lede {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  font-size: 18px;
+  font-weight: 460;
+  line-height: 1.6;
+}
+
+.privacy-page__updated {
+  margin: 14px 0 0;
+  color: var(--pv-muted);
+  font-size: 13.5px;
+  font-weight: 520;
+}
+
+.privacy-page__short {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #0e1c31;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.privacy-page__short h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.privacy-page__short li::marker { color: #6fc7c9; }
+.privacy-page__body li::marker { color: var(--pv-link); }
+
+.privacy-page__short ul {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+  display: grid;
+  gap: 6px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.privacy-page__body {
+  padding: 8px 36px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(14, 28, 49, 0.06), 0 12px 32px rgba(14, 28, 49, 0.07);
+}
+
+.privacy-page__body section { padding: 26px 0; }
+.privacy-page__body section + section { border-top: 1px solid var(--pv-rule); }
+
+.privacy-page__body h2 {
+  margin: 0 0 10px;
+  color: var(--pv-navy);
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.privacy-page__body p,
+.privacy-page__body li {
+  font-size: 16px;
+  font-weight: 460;
+  line-height: 1.72;
+}
+
+.privacy-page__body p { margin: 0; max-width: 66ch; }
+.privacy-page__body p + p,
+.privacy-page__body ul + p,
+.privacy-page__body p + ul { margin-top: 12px; }
+.privacy-page__body ul { margin: 0; padding-left: 1.2em; list-style: disc; max-width: 64ch; display: grid; gap: 4px; }
+
+.privacy-page a {
+  color: var(--pv-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.privacy-page__short a { color: #9fe0e0; }
+.privacy-page a:hover { color: var(--pv-navy); }
+.privacy-page a:focus-visible { outline: 2px solid var(--pv-link); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 600px) {
+  /* No navbar on a phone; room for the dock below. */
+  .privacy-page__inner { padding: 48px 16px 132px; }
+  .privacy-page__lede { font-size: 17px; }
+  .privacy-page__short { padding: 18px 18px; }
+  .privacy-page__body { padding: 4px 20px; border-radius: 12px; }
+  .privacy-page__body section { padding: 22px 0; }
+  .privacy-page__body h2 { font-size: 18.5px; }
+  .privacy-page__body p, .privacy-page__body li { font-size: 15.5px; }
+}

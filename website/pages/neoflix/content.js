@@ -89,7 +89,9 @@ Leiden University Medical Center, the Netherlands
 
 **Email:** [info@neoflix.care](mailto:info@neoflix.care)
 
-This toolbox was developed under the guidance of **Professor Arjan te Pas** and **Dr. Ruben Witlox**.`,
+This toolbox was developed under the guidance of **Professor Arjan te Pas** and **Dr. Ruben Witlox**.
+
+How the site handles your data: [Privacy](/privacy).`,
   },
 ];
 

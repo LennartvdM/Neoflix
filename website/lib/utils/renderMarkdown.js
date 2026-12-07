@@ -112,6 +112,8 @@ export function renderMarkdown(text) {
   return blocks.join('\n');
 }
 
+const SITE_PAGE = /^\/(?:neoflix|publications|contact|privacy)(?:[/#?]|$)/;
+
 function renderInline(str) {
   return str
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -152,6 +154,12 @@ function renderInline(str) {
       }
       if (url.startsWith('mailto:')) {
         return `<a href="${url}">${label}</a>`;
+      }
+      // The site's own pages slide in like any other navigation (the
+      // page's click handler picks up data-internal). Files such as
+      // /papers/*.pdf are not pages and keep opening as files.
+      if (SITE_PAGE.test(url)) {
+        return `<a href="${url}" data-internal="true">${label}</a>`;
       }
       return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
     });

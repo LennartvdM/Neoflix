@@ -53,6 +53,13 @@ the phone version, that page's words and that page's styles, side by side.
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
 | The publisher's page — the band across the top of each paper's entry on the index and of a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
+## /privacy — `pages/privacy/`
+
+| What | Where |
+|---|---|
+| The whole privacy page: words and layout (it describes what the code does, so change it, and its date, in the same commit as anything it describes) | `pages/privacy/PrivacyPage.jsx`, `privacy.css` |
+| The links to it | the footer's bottom bar (`shared/Footer.jsx`) and the contact section (`pages/neoflix/content.js`) |
+
 ## /toolbox (the guide) — `pages/toolbox/`
 
 The **text** of every Toolbox page is markdown in `docs-content/` at the

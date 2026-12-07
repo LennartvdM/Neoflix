@@ -21,6 +21,7 @@ const NeoflixPage = lazy(() => import('./pages/neoflix/NeoflixPage'));
 const PublicationsPage = lazy(() => import('./pages/publications/PublicationsPage'));
 const DocsPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PaperPage = lazy(() => import('./pages/publications/PaperPage'));
+const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 
 function AppShell() {
@@ -105,6 +106,7 @@ function AppShell() {
                   <Route path="/publications" element={<PublicationsPage />} />
                   <Route path="/publications/:slug" element={<PaperPage />} />
                   <Route path="/contact" element={<NeoflixPage scrollTo="contact" />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/toolbox" element={<DocsPage />} />
                   <Route path="/toolbox/*" element={<DocsPage />} />
                   <Route path="*" element={<NotFoundPage />} />

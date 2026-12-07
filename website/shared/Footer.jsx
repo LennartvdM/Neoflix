@@ -113,6 +113,13 @@ export default function Footer() {
             >
               Developed by <strong>Lennart vd Molen</strong>
             </a>
+            <a
+              href="/privacy"
+              onClick={handleNav('/privacy')}
+              className="hover:text-white underline-offset-2 hover:underline transition-colors"
+            >
+              Privacy
+            </a>
           </div>
 
           <button
