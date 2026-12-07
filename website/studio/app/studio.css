@@ -949,10 +949,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-preview-frame { padding: 28px 32px 120px; }
 
 /* an editor and, beside it, the real site in a frame (components/SiteFrame.jsx) */
-.st-panes { flex: 1; min-height: 0; display: flex; }
-.st-pane { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.st-panes[data-preview='split'] > .st-pane { flex-basis: 50%; }
-.st-sitepane { flex: 0 0 50%; min-width: 0; display: flex; flex-direction: column; }
+.st-panes { position: relative; flex: 1; min-height: 0; display: flex; }
+.st-pane { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.st-sitepane { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+/* where the preview sits (components/PreviewDock.jsx): open, folded to a strip, or closed to a tab */
+.st-dock { flex: 0 0 var(--st-preview-w, 50%); min-width: 0; min-height: 0; display: flex; }
+.st-dock[data-state='min'] { flex: 0 0 auto; }
+.st-dock-body { flex: 1; min-width: 0; min-height: 0; display: flex; }
+.st-dock-body[hidden] { display: none; }
+.st-dock-body > .st-preview { flex: 1; }
+.st-dock-handle { position: relative; flex: 0 0 0; width: 0; z-index: 3; cursor: col-resize; outline: none; touch-action: none; }
+/* the grip: wider than it looks, centred on the preview's left border */
+.st-dock-handle::before { content: ''; position: absolute; inset: 0 -5px; }
+.st-dock-handle::after { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: var(--st-accent); opacity: 0; transition: opacity 0.15s; }
+.st-dock-handle:hover::after, .st-dock-handle:focus-visible::after, .st-dock-handle[data-dragging]::after { opacity: 1; }
+/* while it is dragged the frames would swallow the pointer, and text would get selected */
+:root[data-resizing='x'] { cursor: col-resize; user-select: none; }
+:root[data-resizing='x'] iframe { pointer-events: none; }
+.st-dock-rail { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 36px; padding: 12px 0; border: 0; border-left: 1px solid var(--st-border); background: var(--st-bg-subtle); color: var(--st-muted); font: inherit; font-size: 12px; cursor: pointer; }
+.st-dock-rail:hover { color: var(--st-text); background: var(--st-bg-active); }
+.st-dock-rail-label { writing-mode: vertical-rl; letter-spacing: 0.04em; }
+.st-preview-recall { position: absolute; right: 0; top: 50%; z-index: 4; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 5px 10px 6px; border: 1px solid var(--st-border); border-right: 0; border-radius: 10px 0 0 10px; background: var(--st-panel); color: var(--st-muted); box-shadow: var(--st-shadow-sm); cursor: pointer; transition: padding 0.15s, color 0.15s; }
+.st-preview-recall:hover { color: var(--st-accent); padding-right: 9px; }
 .st-sitepane .st-preview-bar { position: static; flex: none; }
 .st-sitepane-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-sitepane .st-segmented button { padding: 4px 7px; }
@@ -969,12 +988,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 1180px) {
   .st-doc-layout { grid-template-columns: minmax(0, 1fr); }
   .st-rail { display: none; }
-  .st-panes[data-preview='split'] { flex-direction: column; }
-  .st-sitepane { flex-basis: 48%; border-left: 0; border-top: 1px solid var(--st-border); }
+  .st-panes[data-preview] { flex-direction: column; }
+  .st-dock { flex-basis: 48%; }
+  .st-dock-handle { display: none; }
+  .st-sitepane { border-left: 0; border-top: 1px solid var(--st-border); }
+  .st-dock-rail { flex-direction: row; width: 100%; padding: 8px 14px; border-left: 0; border-top: 1px solid var(--st-border); }
+  .st-dock-rail-label { writing-mode: horizontal-tb; }
+  .st-dock-rail > svg:first-child { transform: rotate(90deg); }
 }
 /* a phone has no room for a second page: the preview tab is the way there */
 @media (max-width: 700px) {
-  .st-sitepane { display: none; }
+  .st-sitepane, .st-dock, .st-dock-handle, .st-preview-recall { display: none; }
 }
 
 @media (max-width: 860px) {

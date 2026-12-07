@@ -16,7 +16,8 @@
  */
 import React, { Suspense, useEffect } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
-import { Home, Clapperboard, BookOpen, Share2, ExternalLink, AppWindow, X } from 'lucide-react';
+import PreviewDock from '../components/PreviewDock.jsx';
+import { Home, Clapperboard, BookOpen, Share2, ExternalLink, AppWindow } from 'lucide-react';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
@@ -44,6 +45,7 @@ export default function SitePage({ which = 'home' }) {
   const preview = useSettings((s) => s.sitePreview);
   const device = useSettings((s) => s.frameSite);
   const framed = preview === 'split' && page.live;
+  const docked = page.live && (preview === 'split' || preview === 'min') ? preview : undefined;
   useEffect(() => {
     ensurePagesIndex().catch(() => {});
   }, []);
@@ -51,7 +53,7 @@ export default function SitePage({ which = 'home' }) {
     <>
       <TopBar title={page.title} crumbs={[{ label: 'Site pages' }]} sitePath={page.live} />
       <ChangeRequestStrip />
-      <div className="st-panes" data-preview={framed ? 'split' : undefined}>
+      <div className="st-panes" data-preview={docked}>
         <div className="st-pane">
           <div className="st-scroll">
             <div className="st-site-page" data-which={which} data-beside={framed || undefined}>
@@ -73,23 +75,27 @@ export default function SitePage({ which = 'home' }) {
             </div>
           </div>
         </div>
-        {framed && (
-          <Suspense fallback={<div className="st-preview" />}>
-            <SiteFrame
-              key={which}
-              path={page.live}
-              title={`Preview — ${page.title.toLowerCase()}, with your words`}
-              device={device}
-              devices={['laptop', 'tablet', 'phone']}
-              onDevice={(v) => setSetting('frameSite', v)}
-              actions={
-                <>
-                  <IconButton icon={AppWindow} size="sm" label="See it on the site itself, in a browser tab" onClick={() => openPathInTab(page.live)} />
-                  <IconButton icon={X} size="sm" label="Close preview" onClick={() => setSetting('sitePreview', 'off')} />
-                </>
-              }
-            />
-          </Suspense>
+        {page.live && (
+          <PreviewDock setting="sitePreview">
+            {(controls) => (
+              <Suspense fallback={<div className="st-preview" />}>
+                <SiteFrame
+                  key={which}
+                  path={page.live}
+                  title={`Preview — ${page.title.toLowerCase()}, with your words`}
+                  device={device}
+                  devices={['laptop', 'tablet', 'phone']}
+                  onDevice={(v) => setSetting('frameSite', v)}
+                  actions={
+                    <>
+                      <IconButton icon={AppWindow} size="sm" label="See it on the site itself, in a browser tab" onClick={() => openPathInTab(page.live)} />
+                      {controls}
+                    </>
+                  }
+                />
+              </Suspense>
+            )}
+          </PreviewDock>
         )}
       </div>
     </>

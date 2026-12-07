@@ -45,7 +45,9 @@ export default function SiteFrame({ path, title, device = 'laptop', devices = Ob
   useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return undefined;
-    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    // Folded away (PreviewDock), the stage measures 0: keep the last size,
+    // so the site stays loaded in it and unfolds without reloading.
+    const measure = () => el.clientWidth > 0 && el.clientHeight > 0 && setBox({ w: el.clientWidth, h: el.clientHeight });
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(measure);
