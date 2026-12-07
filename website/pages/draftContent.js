@@ -24,7 +24,7 @@ import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { sections as neoflixSections } from './neoflix/content';
-import { PUBLICATIONS_INTRO, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
+import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
 import { publicationRecords, publicationOrder } from './publications/records';
 
 const KEEP = Symbol('keep');
@@ -87,8 +87,9 @@ const PUT = {
     if (Array.isArray(order) && order.every((id) => typeof id === 'string')) assignInto(publicationOrder, order);
     orderSections(publicationSections);
   },
-  'website/pages/publications/content.js': ({ PUBLICATIONS_INTRO: intro, PUBLICATIONS_PARTS: parts, baseSections }) => {
+  'website/pages/publications/content.js': ({ PUBLICATIONS_INTRO: intro, PUBLICATIONS_PAPERS: papersHead, PUBLICATIONS_PARTS: parts, baseSections }) => {
     if (intro) assignInto(PUBLICATIONS_INTRO, intro);
+    if (papersHead) assignInto(PUBLICATIONS_PAPERS, papersHead);
     if (Array.isArray(parts) && parts.every((p) => typeof p === 'string')) assignInto(PUBLICATIONS_PARTS, parts);
     // The page's sections are made from these when the module loads
     // (publications/content.js); make each one again from its draft.

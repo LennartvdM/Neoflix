@@ -14,7 +14,7 @@
  * from the file, by the site's build as well as here.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical } from 'lucide-react';
+import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical, Library } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, StringListField } from './fields.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
@@ -46,6 +46,7 @@ export default function PublicationsEditor() {
 
   const sections = pubs.items('baseSections');
   if (sel === 'intro') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
+  if (sel === 'papers') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><PapersHeadEditor pubs={pubs} /></Shell>;
   const current = sections.find((s) => s?.id === sel) || sections[0];
   const id = current?.id;
   const record = id ? records.get(`publicationRecords.${id}`) : null;
@@ -123,7 +124,8 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
   const parts = pubs.items('PUBLICATIONS_PARTS');
   const order = records.items('publicationOrder');
   const tabs = publicationsTabs({ parts, order, sections, isPaper: (id) => records.get(`publicationRecords.${id}`) != null });
-  const titleOf = (t) => (t.kind === 'heading' ? 'Page heading' : String(sections.find((s) => s?.id === t.id)?.title || ''));
+  const titleOf = (t) => (t.kind === 'heading' ? 'Page heading' : t.kind === 'papers' ? String(pubs.get('PUBLICATIONS_PAPERS.heading') || 'The papers') : String(sections.find((s) => s?.id === t.id)?.title || ''));
+  const selOf = (t) => (t.kind === 'heading' ? 'intro' : t.kind === 'papers' ? 'papers' : t.id);
   const move = (from, to) => {
     const plan = planPublicationsMove(tabs, from, to, { parts, order });
     if (!plan) return;
@@ -140,7 +142,7 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
   };
   const sort = useSortable({
     count: tabs.length,
-    place: (from, to) => planPublicationsMove(tabs, from, to, { parts, order })?.to ?? from,
+    place: (from, to) => (tabs[from]?.kind === 'papers' ? null : planPublicationsMove(tabs, from, to, { parts, order })?.to ?? from),
     onMove: move,
     describe: (i) => titleOf(tabs[i]),
     said: (from, to) => {
@@ -159,14 +161,14 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
             key={t.key}
             type="button"
             {...sort.rowProps(i)}
-            aria-current={(t.kind === 'heading' ? sel === 'intro' : t.id === sel) || undefined}
-            aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
-            title="Drag to change the order on the page"
-            onClick={() => setSel(t.kind === 'heading' ? 'intro' : t.id)}
+            aria-current={selOf(t) === sel || undefined}
+            aria-keyshortcuts={t.kind === 'papers' ? undefined : 'Alt+ArrowUp Alt+ArrowDown'}
+            title={t.kind === 'papers' ? 'The heading above the papers. Drag a paper to reorder the papers.' : 'Drag to change the order on the page'}
+            onClick={() => setSel(selOf(t))}
           >
-            <span className="st-pair-n">{t.kind === 'heading' ? <Heading size={12} /> : t.kind === 'paper' && t.n ? t.n : '✦'}</span>
+            <span className="st-pair-n">{t.kind === 'heading' ? <Heading size={12} /> : t.kind === 'papers' ? <Library size={12} /> : t.kind === 'paper' && t.n ? t.n : '✦'}</span>
             <span className="st-truncate">{titleOf(t)}</span>
-            <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />
+            {t.kind !== 'papers' && <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />}
           </button>
         ))}
         <span className="st-sr" aria-live="polite">
@@ -214,6 +216,37 @@ function IntroEditor({ pubs }) {
             ))}
           </div>
           <div className="st-hint-text">From the papers’ details: add a paper or correct a byline and these follow.</div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Above the list of papers: a heading and a sentence under it. The line
+ * over them ("Six papers") is counted from the papers, so it isn't typed.
+ */
+function PapersHeadEditor({ pubs }) {
+  const n = collectionFacts().papers;
+  return (
+    <article className="st-pair st-site-article">
+      <header className="st-pair-head">
+        <h3>Above the papers</h3>
+        <a href={`${STUDIO.siteUrl}/publications#pi-papers-title`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+          <Badge tone="success">
+            <Globe size={11} /> /publications <ExternalLink size={10} />
+          </Badge>
+        </a>
+      </header>
+      <div className="st-site-article-body">
+        <TextField file={pubs} path="PUBLICATIONS_PAPERS.heading" label="Heading" max={60} hint="The heading over the list of papers." />
+        <TextField file={pubs} path="PUBLICATIONS_PAPERS.note" label="Under the heading" multiline max={240} hint="A sentence on what each paper’s page holds. Leave it empty for none." />
+        <div className="st-field st-site-field">
+          <label>Counted for you</label>
+          <div className="st-pub-counted">
+            <span>{n === 1 ? 'One paper' : `${n} papers`}</span>
+          </div>
+          <div className="st-hint-text">The small line above the heading counts the papers, so it changes by itself when one is added.</div>
         </div>
       </div>
     </article>

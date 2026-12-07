@@ -36,7 +36,7 @@ const bundled = await build({
       export { STORIES } from './pages/home/story/story.data.js';
       export { MOBILE_PANELS } from './pages/home/HomePhone.jsx';
       export { sections as neoflixSections } from './pages/neoflix/content.js';
-      export { PUBLICATIONS_INTRO, PUBLICATIONS_PARTS, partsInOrder, sections as publicationSections } from './pages/publications/content.js';
+      export { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, partsInOrder, sections as publicationSections } from './pages/publications/content.js';
       export { publicationRecords, publicationOrder } from './pages/publications/records.js';
     `,
     loader: 'js',
@@ -114,6 +114,7 @@ test('draft content: an edit lands where the page reads it, and only there', asy
   const neoflixId = getField(SOURCES['website/pages/neoflix/content.js'], 'sections[0].id');
   edit('website/pages/neoflix/content.js', `sections[id=${neoflixId}].title`, 'A new section title');
   edit('website/pages/publications/content.js', 'PUBLICATIONS_INTRO.heading', 'Papers');
+  edit('website/pages/publications/content.js', 'PUBLICATIONS_PAPERS.heading', 'Six studies');
 
   const story = m.STORIES.reflection;
   const firstPanel = m.MOBILE_PANELS[0];
@@ -127,6 +128,7 @@ test('draft content: an edit lands where the page reads it, and only there', asy
   assert.equal(m.neoflixSections.find((s) => s.id === neoflixId).title, 'A new section title');
   assert.equal(m.neoflixSections[1], otherNeoflix, 'other sections keep their identity');
   assert.equal(m.PUBLICATIONS_INTRO.heading, 'Papers');
+  assert.equal(m.PUBLICATIONS_PAPERS.heading, 'Six studies', 'the heading above the papers too');
 });
 
 test('draft content: papers dragged into a new order are numbered by it, and the parts follow theirs', async () => {
@@ -139,6 +141,7 @@ test('draft content: papers dragged into a new order are numbered by it, and the
     [CONTENT]: moveItem(SOURCES[CONTENT], 'PUBLICATIONS_PARTS', 0, 1),
   };
   const order = [...m.publicationOrder];
+  const published = m.partsInOrder();
   m.showDraftContent(filesFrom(edited));
 
   const want = [order[1], order[2], order[0], ...order.slice(3)];
@@ -149,12 +152,12 @@ test('draft content: papers dragged into a new order are numbered by it, and the
     want.map((id, i) => [id, i + 1]),
     'the sections are in the new order and numbered from it'
   );
-  assert.deepEqual(m.partsInOrder(), ['preface', 'heading', 'papers']);
+  assert.deepEqual(m.partsInOrder(), [published[1], published[0], published[2]]);
   for (const parts of [[], ['papers'], ['preface', 'heading'], ['papers', 'x', 'papers'], null]) {
     assert.deepEqual(m.partsInOrder(parts), studioPartsInOrder(parts), 'the Studio orders the parts as the page does');
   }
 
   m.showDraftContent(filesFrom(SOURCES));
   assert.deepEqual([...m.publicationOrder], order, 'and back again');
-  assert.deepEqual(m.partsInOrder(), ['heading', 'preface', 'papers']);
+  assert.deepEqual(m.partsInOrder(), published);
 });
