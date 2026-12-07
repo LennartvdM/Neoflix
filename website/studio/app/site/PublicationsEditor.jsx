@@ -14,14 +14,16 @@
  * from the file, by the site's build as well as here.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading } from 'lucide-react';
+import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, StringListField } from './fields.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, Segmented } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { useWs, getBackend, writeBinary, discard } from '../state/workspace.js';
-import { paperPath, shortAuthors, doiUrl, formatDate, yearOf, publicationOrder, collectionFacts } from '../../../pages/publications/records.js';
+import { paperPath, shortAuthors, doiUrl, formatDate, yearOf, collectionFacts } from '../../../pages/publications/records.js';
+import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
+import { useSortable } from '../lib/useSortable.js';
 import { formatBytes } from '../lib/assets.js';
 import { lookupDoi, suggestions } from './crossref.js';
 import { committedFacts, factsFromBase64, fileToBase64, pdfFacts, PDF_MAX_BYTES } from './paperPdf.js';
@@ -43,7 +45,7 @@ export default function PublicationsEditor() {
   if (pubs.status !== 'ready' || records.status !== 'ready') return <SiteLoading />;
 
   const sections = pubs.items('baseSections');
-  if (sel === 'intro') return <Shell sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
+  if (sel === 'intro') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
   const current = sections.find((s) => s?.id === sel) || sections[0];
   const id = current?.id;
   const record = id ? records.get(`publicationRecords.${id}`) : null;
@@ -53,7 +55,7 @@ export default function PublicationsEditor() {
   const ownPage = id && record && paperPath(id);
 
   return (
-    <Shell sections={sections} sel={id} setSel={setSel}>
+    <Shell pubs={pubs} records={records} sections={sections} sel={id} setSel={setSel}>
         <article className="st-pair st-site-article">
           <header className="st-pair-head">
             <h3>{current?.title}</h3>
@@ -109,27 +111,67 @@ export default function PublicationsEditor() {
   );
 }
 
-/** The list of what can be edited here, beside the editor. */
-function Shell({ sections, sel, setSel, children }) {
+/**
+ * The list of what can be edited here, beside the editor, in the order
+ * the page shows it. Drag a row (or Alt + an arrow key) to reorder the
+ * page: the heading and the preface go before, between or after the
+ * papers (PUBLICATIONS_PARTS in content.js); a paper moves among the
+ * papers, and their order is their numbering (publicationOrder in
+ * records.js), on the page and here.
+ */
+function Shell({ pubs, records, sections, sel, setSel, children }) {
+  const parts = pubs.items('PUBLICATIONS_PARTS');
+  const order = records.items('publicationOrder');
+  const tabs = publicationsTabs({ parts, order, sections, isPaper: (id) => records.get(`publicationRecords.${id}`) != null });
+  const titleOf = (t) => (t.kind === 'heading' ? 'Page heading' : String(sections.find((s) => s?.id === t.id)?.title || ''));
+  const move = (from, to) => {
+    const plan = planPublicationsMove(tabs, from, to, { parts, order });
+    if (!plan) return;
+    if (plan.parts) {
+      const step = parts.length === plan.parts.length && singleMove(parts, plan.parts);
+      if (step) pubs.move('PUBLICATIONS_PARTS', step.from, step.to);
+      else pubs.set('PUBLICATIONS_PARTS', plan.parts);
+    }
+    if (plan.order) {
+      const step = singleMove(order, plan.order);
+      if (step) records.move('publicationOrder', step.from, step.to);
+      else records.set('publicationOrder', plan.order);
+    }
+  };
+  const sort = useSortable({
+    count: tabs.length,
+    place: (from, to) => planPublicationsMove(tabs, from, to, { parts, order })?.to ?? from,
+    onMove: move,
+    describe: (i) => titleOf(tabs[i]),
+    said: (from, to) => {
+      const t = tabs[from];
+      const plan = planPublicationsMove(tabs, from, to, { parts, order });
+      if (t.kind === 'paper' && plan?.order) return `${titleOf(t)} is now paper ${plan.order.indexOf(t.id) + 1}.`;
+      return `${titleOf(t)} moved to place ${to + 1} on the page.`;
+    },
+  });
   return (
     <div className="st-site-split">
-      <nav className="st-site-toc" aria-label="Papers">
+      <nav className="st-site-toc" aria-label="Sections" data-sortable={sort.dragging || undefined}>
         <div className="st-rail-title">Sections</div>
-        <button type="button" aria-current={sel === 'intro' || undefined} onClick={() => setSel('intro')}>
-          <span className="st-pair-n">
-            <Heading size={12} />
-          </span>
-          <span className="st-truncate">Page heading</span>
-        </button>
-        {sections.map((s, i) => {
-          const n = publicationOrder.indexOf(s?.id) + 1;
-          return (
-            <button key={s?.id || i} type="button" aria-current={s?.id === sel || undefined} onClick={() => setSel(s.id)}>
-              <span className="st-pair-n">{n > 0 ? n : '✦'}</span>
-              <span className="st-truncate">{String(s?.title || '')}</span>
-            </button>
-          );
-        })}
+        {tabs.map((t, i) => (
+          <button
+            key={t.key}
+            type="button"
+            {...sort.rowProps(i)}
+            aria-current={(t.kind === 'heading' ? sel === 'intro' : t.id === sel) || undefined}
+            aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+            title="Drag to change the order on the page"
+            onClick={() => setSel(t.kind === 'heading' ? 'intro' : t.id)}
+          >
+            <span className="st-pair-n">{t.kind === 'heading' ? <Heading size={12} /> : t.kind === 'paper' && t.n ? t.n : '✦'}</span>
+            <span className="st-truncate">{titleOf(t)}</span>
+            <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />
+          </button>
+        ))}
+        <span className="st-sr" aria-live="polite">
+          {sort.announce}
+        </span>
       </nav>
       <div className="st-site-main">{children}</div>
     </div>

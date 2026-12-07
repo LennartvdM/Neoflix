@@ -22,7 +22,7 @@ import { BLOG_DECK, blogIdxForSection } from '../../shared/backdrop/decks';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
-import { PUBLICATIONS_INTRO } from './content';
+import { PUBLICATIONS_INTRO, partsInOrder } from './content';
 import {
   authorLink,
   collectionFacts,
@@ -76,6 +76,10 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
 
   const preface = sections.find((s) => !s.paper) || null;
   const papers = sections.filter((s) => s.paper);
+  // The order of the page's parts is the editor's (content.js); the
+  // contents list the preface and the papers in that order too.
+  const parts = partsInOrder();
+  const prefaceFirst = parts.indexOf('preface') < parts.indexOf('papers');
   const total = papers.length;
   const facts = useMemo(() => collectionFacts(papers.map((p) => p.id)), [papers]);
 
@@ -128,6 +132,30 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
     [transitionNavigate]
   );
 
+  const railPreface = preface && (
+    <li>
+      <a
+        href="#preface"
+        className="pi-rail__row"
+        aria-current={active === 'preface' ? 'location' : undefined}
+        onClick={jump(go, 'preface')}
+      >
+        <span className="pi-rail__n" aria-hidden="true" />
+        <span className="pi-rail__name">{preface.title}</span>
+      </a>
+    </li>
+  );
+  const chipPreface = preface && (
+    <a
+      href="#preface"
+      className="pi-chip"
+      aria-current={active === 'preface' ? 'location' : undefined}
+      onClick={jump(go, 'preface')}
+    >
+      {preface.title}
+    </a>
+  );
+
   return (
     <div ref={scrollRef} className="pi-scroll">
       <div className="pi-shell">
@@ -136,19 +164,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
           <div className="pi-rail__inner">
             <p className="pi-rail__label">Contents</p>
             <ol className="pi-rail__list">
-              {preface && (
-                <li>
-                  <a
-                    href="#preface"
-                    className="pi-rail__row"
-                    aria-current={active === 'preface' ? 'location' : undefined}
-                    onClick={jump(go, 'preface')}
-                  >
-                    <span className="pi-rail__n" aria-hidden="true" />
-                    <span className="pi-rail__name">{preface.title}</span>
-                  </a>
-                </li>
-              )}
+              {preface && prefaceFirst && railPreface}
               {papers.map((p) => (
                 <li key={p.id}>
                   <a
@@ -162,6 +178,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                   </a>
                 </li>
               ))}
+              {preface && !prefaceFirst && railPreface}
             </ol>
             {bundle && (
               <div className="pi-rail__bundle">
@@ -172,90 +189,97 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
         </aside>
 
         <main className="pi-main">
-          <header className="pi-mast">
-            <h1 className="pi-mast__title">{PUBLICATIONS_INTRO.heading}</h1>
-            {PUBLICATIONS_INTRO.lede && (
-              <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>
-            )}
-            <dl className="pi-facts">
-              <Fact
-                label={facts.papers === 1 ? 'Paper' : 'Papers'}
-                value={facts.papers}
-              />
-              {facts.from && (
-                <Fact
-                  label="Published"
-                  value={
-                    facts.from === facts.to
-                      ? facts.from
-                      : `${facts.from}–${String(facts.to).slice(-2)}`
-                  }
-                />
-              )}
-              <Fact
-                label={facts.journals === 1 ? 'Journal' : 'Journals'}
-                value={facts.journals}
-              />
-              {facts.lead && <Fact label="Co-authors" value={facts.coauthors} />}
-              {facts.openAccess > 0 && (
-                <Fact
-                  label="Open access"
-                  value={`${facts.openAccess} of ${facts.papers}`}
-                />
-              )}
-            </dl>
-          </header>
+          {parts.map((part) =>
+            part === 'heading' ? (
+              <React.Fragment key="heading">
+                <header className="pi-mast">
+                  <h1 className="pi-mast__title">{PUBLICATIONS_INTRO.heading}</h1>
+                  {PUBLICATIONS_INTRO.lede && (
+                    <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>
+                  )}
+                  <dl className="pi-facts">
+                    <Fact
+                      label={facts.papers === 1 ? 'Paper' : 'Papers'}
+                      value={facts.papers}
+                    />
+                    {facts.from && (
+                      <Fact
+                        label="Published"
+                        value={
+                          facts.from === facts.to
+                            ? facts.from
+                            : `${facts.from}–${String(facts.to).slice(-2)}`
+                        }
+                      />
+                    )}
+                    <Fact
+                      label={facts.journals === 1 ? 'Journal' : 'Journals'}
+                      value={facts.journals}
+                    />
+                    {facts.lead && <Fact label="Co-authors" value={facts.coauthors} />}
+                    {facts.openAccess > 0 && (
+                      <Fact
+                        label="Open access"
+                        value={`${facts.openAccess} of ${facts.papers}`}
+                      />
+                    )}
+                  </dl>
+                </header>
 
-          <nav className="pi-chips" aria-label="Contents">
-            <div className="pi-chips__track">
-              {preface && (
-                <a
-                  href="#preface"
-                  className="pi-chip"
-                  aria-current={active === 'preface' ? 'location' : undefined}
-                  onClick={jump(go, 'preface')}
-                >
-                  {preface.title}
-                </a>
-              )}
-              {papers.map((p) => (
-                <a
-                  key={p.id}
-                  href={`#${p.id}`}
-                  className="pi-chip"
-                  aria-current={active === p.id ? 'location' : undefined}
-                  onClick={jump(go, p.id)}
-                >
-                  <span className="pi-chip__n">{p.number}</span>
-                  {p.title}
-                </a>
-              ))}
-            </div>
-          </nav>
-
-          {preface && <Preface section={preface} lead={facts.lead} />}
-
-          <section className="pi-papers" aria-labelledby="pi-papers-title">
-            <header className="pi-papers__head">
-              <p className="pi-eyebrow">
-                {total === 1 ? 'One paper' : `${spell(total)} papers`}
-              </p>
-              <h2 id="pi-papers-title" className="pi-papers__title">
-                The papers
-              </h2>
-              <p className="pi-papers__note">
-                Each has a page of its own: the abstract, a summary in plain words, and
-                the citation in the format you need.
-              </p>
-            </header>
-            <ol className="pi-papers__list">
-              {papers.map((p) => (
-                <li key={p.id}>
-                  <PaperEntry section={p} open={open} lead={facts.lead} total={total} />
-                </li>
-              ))}
-            </ol>
-          </section>
+                <nav className="pi-chips" aria-label="Contents">
+                  <div className="pi-chips__track">
+                    {prefaceFirst && chipPreface}
+                    {papers.map((p) => (
+                      <a
+                        key={p.id}
+                        href={`#${p.id}`}
+                        className="pi-chip"
+                        aria-current={active === p.id ? 'location' : undefined}
+                        onClick={jump(go, p.id)}
+                      >
+                        <span className="pi-chip__n">{p.number}</span>
+                        {p.title}
+                      </a>
+                    ))}
+                    {!prefaceFirst && chipPreface}
+                  </div>
+                </nav>
+              </React.Fragment>
+            ) : part === 'preface' ? (
+              preface && <Preface key="preface" section={preface} lead={facts.lead} />
+            ) : (
+              <section
+                key="papers"
+                className="pi-papers"
+                aria-labelledby="pi-papers-title"
+              >
+                <header className="pi-papers__head">
+                  <p className="pi-eyebrow">
+                    {total === 1 ? 'One paper' : `${spell(total)} papers`}
+                  </p>
+                  <h2 id="pi-papers-title" className="pi-papers__title">
+                    The papers
+                  </h2>
+                  <p className="pi-papers__note">
+                    Each has a page of its own: the abstract, a summary in plain words,
+                    and the citation in the format you need.
+                  </p>
+                </header>
+                <ol className="pi-papers__list">
+                  {papers.map((p) => (
+                    <li key={p.id}>
+                      <PaperEntry
+                        section={p}
+                        open={open}
+                        lead={facts.lead}
+                        total={total}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          )}
 
           <footer className="pi-card pi-foot">
             {bundle && <PublicationBundle bundle={bundle} variant="sheet" />}

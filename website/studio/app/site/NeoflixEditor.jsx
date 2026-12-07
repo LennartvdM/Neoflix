@@ -6,12 +6,14 @@
  * so they are shown but not editable.
  */
 import React, { useMemo } from 'react';
-import { Film, Link as LinkIcon, Mail } from 'lucide-react';
+import { Film, Link as LinkIcon, Mail, GripVertical } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, LaptopPreview } from './fields.jsx';
 import { stillFor } from './homeModel.js';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge } from '../components/ui.jsx';
+import { placeDrop } from './sortTabs.js';
+import { useSortable } from '../lib/useSortable.js';
 
 export const NEOFLIX_FILE = 'website/pages/neoflix/content.js';
 const HOME_STORY = 'website/pages/home/story/story.data.js';
@@ -34,18 +36,7 @@ export default function NeoflixEditor() {
 
   return (
     <div className="st-site-split">
-      <nav className="st-site-toc" aria-label="Sections">
-        <div className="st-rail-title">Sections</div>
-        {sections.map((s, i) => (
-          <a key={s?.id || i} href={`#sec-${s?.id}`} onClick={(e) => {
-            e.preventDefault();
-            document.getElementById(`sec-${s?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}>
-            <span className="st-pair-n">{i + 1}</span>
-            <span className="st-truncate">{s?.title}</span>
-          </a>
-        ))}
-      </nav>
+      <SectionList file={file} sections={sections} />
       <div className="st-site-main">
         <div className="st-site-intro">
           <p>
@@ -101,5 +92,45 @@ export default function NeoflixEditor() {
         })}
       </div>
     </div>
+  );
+}
+
+/**
+ * The sections, in page order: drag one (or Alt + an arrow key) to move it
+ * on the page, and the numbers follow. Contact stays last — /contact
+ * scrolls to the end of the page, and the page draws a line above it.
+ */
+function SectionList({ file, sections }) {
+  const pinned = (i) => sections[i]?.id === 'contact';
+  const sort = useSortable({
+    count: sections.length,
+    place: (from, to) => placeDrop({ count: sections.length, from, to, pinned }),
+    onMove: (from, to) => file.move('sections', from, to),
+    describe: (i) => String(sections[i]?.title || ''),
+  });
+  return (
+    <nav className="st-site-toc" aria-label="Sections" data-sortable={sort.dragging || undefined}>
+      <div className="st-rail-title">Sections</div>
+      {sections.map((s, i) => (
+        <a
+          key={s?.id || i}
+          href={`#sec-${s?.id}`}
+          {...sort.rowProps(i)}
+          aria-keyshortcuts={pinned(i) ? undefined : 'Alt+ArrowUp Alt+ArrowDown'}
+          title={pinned(i) ? 'Contact stays at the end of the page' : 'Drag to change the order on the page'}
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById(`sec-${s?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        >
+          <span className="st-pair-n">{i + 1}</span>
+          <span className="st-truncate">{s?.title}</span>
+          {!pinned(i) && <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />}
+        </a>
+      ))}
+      <span className="st-sr" aria-live="polite">
+        {sort.announce}
+      </span>
+    </nav>
   );
 }

@@ -24,8 +24,8 @@ import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { sections as neoflixSections } from './neoflix/content';
-import { PUBLICATIONS_INTRO, sections as publicationSections, openingParagraph } from './publications/content';
-import { publicationRecords } from './publications/records';
+import { PUBLICATIONS_INTRO, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
+import { publicationRecords, publicationOrder } from './publications/records';
 
 const KEEP = Symbol('keep');
 const isObject = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
@@ -81,9 +81,15 @@ const PUT = {
   'website/pages/home/story/story.data.js': ({ STORIES: v }) => v && assignInto(STORIES, v),
   'website/pages/home/HomePhone.jsx': ({ MOBILE_PANELS: v }) => v && assignInto(MOBILE_PANELS, v),
   'website/pages/neoflix/content.js': ({ sections: v }) => v && assignInto(neoflixSections, v),
-  'website/pages/publications/records.js': ({ publicationRecords: v }) => v && assignInto(publicationRecords, v),
-  'website/pages/publications/content.js': ({ PUBLICATIONS_INTRO: intro, baseSections }) => {
+  'website/pages/publications/records.js': ({ publicationRecords: v, publicationOrder: order }) => {
+    if (v) assignInto(publicationRecords, v);
+    // The papers' order is their numbering; the sections follow it.
+    if (Array.isArray(order) && order.every((id) => typeof id === 'string')) assignInto(publicationOrder, order);
+    orderSections(publicationSections);
+  },
+  'website/pages/publications/content.js': ({ PUBLICATIONS_INTRO: intro, PUBLICATIONS_PARTS: parts, baseSections }) => {
     if (intro) assignInto(PUBLICATIONS_INTRO, intro);
+    if (Array.isArray(parts) && parts.every((p) => typeof p === 'string')) assignInto(PUBLICATIONS_PARTS, parts);
     // The page's sections are made from these when the module loads
     // (publications/content.js); make each one again from its draft.
     for (const base of Array.isArray(baseSections) ? baseSections : []) {

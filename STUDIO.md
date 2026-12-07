@@ -160,7 +160,9 @@ below it):
   change a layout and its mock-up together. Chapter headings are written once and fill
   in all three.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
-  button that checks the link exists) and where each video sits.
+  button that checks the link exists) and where each video sits. Drag a
+  section in the list on the left (or Alt + an arrow key) to move it on
+  the page; the numbers follow. Contact stays last.
 - **Publications** — the page's heading and the sentence under it (the
   numbers beneath them — papers, years, journals, co-authors — are
   counted, not typed). Then each paper, which has its own page on the
@@ -174,6 +176,14 @@ below it):
   generated from these. *PDF*: drop in a new version of the paper (up to
   4 MB); it keeps its address, and the site's page count and size are
   read from the file.
+
+  The list on the left is the page in order, and it can be dragged (or
+  Alt + an arrow key): the page heading and the preface go before,
+  between or after the papers, and a paper moves among the papers — its
+  number on the site, on its own page and in the list is its place in
+  that order. A part dropped in the middle of the papers goes to the
+  nearer end of them. (The order of the parts is `PUBLICATIONS_PARTS` in
+  `content.js`; the papers' is `publicationOrder` in `records.js`.)
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 
