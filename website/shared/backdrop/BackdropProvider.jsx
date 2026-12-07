@@ -45,7 +45,9 @@ const PAGE_BLOG = 'blog';
 const PAGE_TOOLBOX = 'toolbox';
 const PAGE_CAMO = 'camo';
 
-function pageIdForPath(pathname) {
+function pageIdForPath(raw) {
+  // A trailing slash (a link written as /neoflix/) is the same page.
+  const pathname = raw && raw.length > 1 ? raw.replace(/\/+$/, '') : raw;
   if (!pathname || pathname === '/') return PAGE_HOME;
   if (pathname === '/neoflix' || pathname === '/publications' || pathname === '/contact') {
     return PAGE_BLOG;
