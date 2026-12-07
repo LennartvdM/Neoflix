@@ -25,7 +25,7 @@ careful person would have made by hand.
 | **Change request** | A set of edits waiting for review. Start editing anything while on Live and the first save opens one automatically (you can also start one from the pill). Nothing in a change request is public until it is merged. |
 | **Saving** | Edits are kept in your browser the moment you type (they survive a closed tab), and saved every few seconds — or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>S</kbd>. Every save is one entry in the page's history. |
 | **Merging** | **Merge** publishes a change request. Netlify rebuilds the site; it is live a minute or two later. |
-| **Preview** | Three, from quickest to most complete. The **eye** button shows the article beside the editor, exactly as the toolbox renders it (the same components, not an imitation). The **window** button next to it opens the page **on the site itself, in a browser tab**: the real address, the navbar, the navigation, search, previous/next — and the phone layout if you narrow the window. That tab shows your working version, unsaved edits included, and follows you: type and it changes, open another page in the Studio and it turns to it. Nothing is published by it — a badge in its corner says so — and it only works in the browser the Studio is open in. And every change request gets a complete preview copy of the site from Netlify, which is the one to send to someone else; **Open preview** appears on the change request when it is ready. |
+| **Preview** | Two, plus the change request's own. The **eye** button puts the page **beside the editor, on the site itself**: the real site in a frame, showing your working version as you type — the toolbox without its side navigation (the Studio's page tree is that), the homepage, /neoflix and /publications with their videos as still frames. Draw it as a laptop, a tablet or a phone (each at its real size, shrunk to fit — the line breaks are a reader's), or, for the toolbox, at full size in the pane. A link clicked in it opens that page in the Studio. The **window** button opens the same thing **in a browser tab**: the real address, the navbar, the navigation, search, previous/next, playing videos — and the phone layout if you narrow the window. Both follow you: type and they change, open another page and they turn to it. Nothing is published by them — the tab says so in its corner — and they only work in the browser the Studio is open in. And every change request gets a complete preview copy of the site from Netlify, which is the one to send to someone else; **Open preview** appears on the change request when it is ready. |
 | **Page thumbnails** | Rest the mouse on a page in the sidebar (or move to it with Tab) and a small copy of it appears beside the pointer, drawn the way the toolbox draws it (your working version), with its sections and reading time under it — and **Unsaved changes** if it holds any. The site pages get one too: Home, Neoflix and Publications show the page as it is live now (your unsaved changes aren't on it, and the line under it says so when you have some), Search & sharing shows the homepage as Google lists it and as a shared link shows it. Click the thumbnail to open the page. The toolbox does the same for its readers. Switch it off under **Settings → Editor → Page thumbnails**. |
 | **Someone else edited the same page** | The Studio notices before saving. If they changed other files it simply saves on top; if they changed yours, it stops, shows what keeping yours would change in theirs, and lets you choose — nothing of theirs is overwritten without that choice. In local mode an uncommitted edit to the file on disk counts too. |
 | **Undoing** | Every page has a history (clock icon). Pick any earlier version to see what changed and restore it. |
@@ -176,6 +176,12 @@ below it):
   read from the file.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
+
+Beside the homepage, /neoflix and /publications editors stands the page
+itself, in a frame, with her words in it as she types (the eye button in
+the top bar hides it; ⌘⇧P too). The mock-ups above are quick sketches;
+the frame is the page a reader gets, on a laptop, a tablet or a phone,
+with still frames for the videos.
 
 ### Also
 
@@ -524,7 +530,8 @@ don't trust (`--host`).
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's previews |
 | `website/scripts/lib/assemble-toolbox.mjs` | The whole toolbox from a folder of markdown (manifest + every compiled page). The build writes its result to `generated/`; the Studio runs the same function in the browser for the preview tab |
-| `website/studio/app/lib/tabPreview.js` | The Studio's half of the browser-tab preview: opens the tab, compiles the working toolbox, sends what changed. The site's half is `pages/toolbox/draftPreview.js`; the messages are written down in `pages/toolbox/previewChannel.js` |
+| `website/studio/app/lib/tabPreview.js` | The Studio's half of the previews (the browser tab and the frames beside the editors): opens the tab, compiles the working toolbox, reads the site's words, sends what changed, opens a page a frame asks for. The site's half is `pages/toolbox/draftPreview.js` (and `pages/draftContent.js` for the words); the messages are written down in `pages/toolbox/previewChannel.js` |
+| `website/studio/app/components/SiteFrame.jsx` | The real site in a frame beside an editor, at a laptop's, tablet's or phone's size; `Preview.jsx` (toolbox pages) and `views/SitePage.jsx` (homepage, /neoflix, /publications) use it |
 | `website/studio/app/components/TreePeek.jsx` | The thumbnail of a page in the tree: her working copy, compiled on the spot, handed to the site's own `pages/toolbox/PagePeek.jsx` |
 | `website/studio/app/components/SitePeek.jsx` | The thumbnail of a site page: the live page in a sandboxed same-origin frame at a laptop's width, shrunk (hence `frame-src 'self'` in `netlify.toml`); for Search & sharing, the homepage's Google and share-card previews. The three live pages are loaded once, in the background a few seconds after the Studio opens, and kept (`SiteFrames`): laid over the thumbnail's window while their page is in it, videos paused otherwise, reloaded when put away after ten minutes. A frame made on hover took up to two seconds to appear. Until a frame is there, the window shows a snapshot baked into the Studio (`studio/app/assets/site-peeks/`, made by `npm run bake:site-peeks`), and the live page fades in over it |
 | `website/shared/cardTones.js` | The card palette and marks, and the four meanings that pair them — one list for the compiler, the Studio's reader/writer and the colour picker (Node-safe) |
@@ -618,7 +625,7 @@ Traps:
   or red ✗ card — unless she gave it a colour herself, which always wins.
   Tested in `toolbox-cards.test.mjs`.
 - **The preview tab is the site, told what to draw.** The Studio opens
-  `/toolbox/…` in a tab named `neoflix-studio-preview`; the site's
+  the site in a tab named `neoflix-studio-preview`; the site's
   `main.jsx` sees that name and only then loads `draftPreview.js`, which
   asks for the toolbox over a `BroadcastChannel`. The Studio answers with
   what `assembleToolbox` makes of her working files, and `docsIndex.js`
@@ -630,11 +637,45 @@ Traps:
   a second, the tab follows the Studio from page to page without
   reloading, a reload asks again, and closing the Studio says so in the
   badge.
-- **The preview is the site's article, not a copy of it.** It imports
-  `pages/toolbox/docs.css`; the site tokens that sheet needs (`--paper`,
-  `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't style
-  `.docs-*` classes from `studio.css` — a stale rule there once put the
-  body in a second card inside the first.
+- **The preview beside the editor is that tab, in a frame**
+  (`components/SiteFrame.jsx`). An iframe of the site named
+  `neoflix-studio-side-<n>` (`SIDE_WINDOW`) runs the same code on the
+  same channel, so it is exactly the site; the name changes three things:
+  `docs.css` hides the toolbox's navigation (`html[data-studio-side]`),
+  `reducedMedia.js` gives stills instead of video, and `draftPreview.js`
+  shows no badge, replaces history instead of adding to it (a frame's
+  history is the Studio tab's), and turns a click on a site link into an
+  `open` message the Studio answers by opening that page. A name with
+  `-touch` in it (the tablet and phone sizes) counts as a touch screen in
+  `useTabletLayout`/`useViewport`, because the site picks its tablet
+  layout by touch. The frame sits beside the editor, not inside it
+  (`.st-panes`): the editor is remade per page, and the site shouldn't
+  reload each time; moving to another page is a `replaceState` inside the
+  frame. Its laptop/tablet/phone sizes are real (1440×900, 768×1024,
+  390×844) and scaled to fit; *fill* never goes under 720 pixels, so a
+  half-width pane doesn't flip the toolbox to its phone layout. The
+  frame shows the deployed site's code with her words: a change to the
+  site's code shows only once it is deployed.
+- **The site's own words in the preview** come over the same channel
+  (`{ type: 'content', files }`, before the toolbox). The Studio reads each
+  file in `PREVIEW_CONTENT` (`previewChannel.js`) from her working copy
+  with jsfields and sends the named values; `pages/draftContent.js`, loaded
+  only in a preview, merges them into the live modules — `TAGLINE` is an
+  `export let` with a setter for this, `WORDS` and `MOBILE_PANELS` are
+  exported for it — keeping the identity of everything unchanged, and
+  calls `bumpContent()`. The components that draw those words call
+  `useContentVersion()` (`lib/contentVersion.js`, a few bytes for every
+  visitor; the number never moves outside a preview). Values jsfields
+  can't read as data (a `$ref`, JSX, a template string with `${…}`) keep
+  what the site has. Adding a name the Studio edits means adding it to
+  `PREVIEW_CONTENT` and to `PUT` in `draftContent.js`; a new component
+  that draws one of them calls `useContentVersion()`. Tested over the real
+  files in `draft-content.test.mjs`.
+- **The tree's page thumbnail draws the site's article** (`TreePeek.jsx`).
+  It imports `pages/toolbox/docs.css`; the site tokens that sheet needs
+  (`--paper`, `--edge-*`, `--cool-*`) are restated in `studio.css`. Don't
+  style `.docs-*` classes from `studio.css` — a stale rule there once put
+  the body in a second card inside the first.
 - **Reader ticks live in `neoflix-toolbox-ticks`** (localStorage on the
   public site): `{ pageSlug: [taskKey…] }`, written only when it differs
   from what the page ticks by default, and never sent anywhere — which is

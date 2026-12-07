@@ -5,6 +5,7 @@ import { useTabletLayout } from '../../../lib/hooks/useTabletLayout';
 import { useThrottleWithTrailing } from '../../../lib/hooks/useDebounce';
 import { visibilityReducer, measurementsReducer, interactionReducer } from './story.reducers';
 import { STORIES } from './story.data';
+import { useContentVersion } from '../../../lib/contentVersion';
 import { HEADLINE_FONT_SIZE, HEADLINE_CAP_INSET_RATIO } from './story.styles';
 
 // True when the primary pointer can hover and is fine (a mouse or trackpad),
@@ -34,7 +35,9 @@ function useHasFinePointer() {
 
 export function useMedicalSection({ inView, story = 'pressure' }) {
   // Memoize config to prevent unnecessary recalculations
-  const config = useMemo(() => STORIES[story] || STORIES.pressure, [story]);
+  // The version: the Studio's preview can put new words in STORIES (lib/contentVersion.js).
+  const contentVersion = useContentVersion();
+  const config = useMemo(() => STORIES[story] || STORIES.pressure, [story, contentVersion]);
   const {
     blurVideos,
     headlines,

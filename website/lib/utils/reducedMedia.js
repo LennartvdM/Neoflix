@@ -1,4 +1,5 @@
 import { assetUrl } from './assetUrl';
+import { isSideWindow } from '../../pages/toolbox/previewChannel';
 
 /**
  * Reduced-media mode: serve a high-quality still instead of a looping
@@ -14,12 +15,16 @@ import { assetUrl } from './assetUrl';
  * - Save-Data: the visitor asked their browser to spend less data.
  * - deviceMemory < 4 GB: a low-end device; a dozen video decoders is
  *   the difference between smooth and janky scrolling there.
+ * - the Studio's preview frame (pages/toolbox/previewChannel.js).
  *
  * Stills live in /videos/stills/<name>.webp, generated from the
  * original (pre-compression) footage — see CLAUDE.md's media rule.
  */
 export function prefersReducedMedia() {
   if (typeof window === 'undefined') return false;
+  // The Studio's preview beside its editor: a still shows how the words
+  // sit on the picture, and the Studio doesn't pay for a dozen decoders.
+  if (isSideWindow(window.name)) return true;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true;
   const connection = navigator.connection;
   if (connection?.saveData) return true;

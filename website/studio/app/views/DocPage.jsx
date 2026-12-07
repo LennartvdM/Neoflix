@@ -46,6 +46,7 @@ export default function DocPage({ rel }) {
   const rev = useWs((s) => s.rev);
   const branch = useWs((s) => s.branch);
   const draft = useWs((s) => s.drafts[path]);
+  const preview = useSettings((s) => s.preview);
   const { crumbs, title: navTitle } = useDocCrumbs(rel);
   const threads = useWs((s) => s.threads.filter((t) => t.path === path && !t.resolved).length);
 
@@ -81,22 +82,34 @@ export default function DocPage({ rel }) {
       <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} rel={rel} />
       <MirrorBanner />
       <ChangeRequestStrip />
-      {state === 'loading' && <PageSkeleton />}
-      {state === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
-      {state === 'missing' && <MissingPage rel={rel} />}
-      {state === 'ready' && (
-        <Editor
-          key={`${path}@${branch}#${nonce}`}
-          rel={rel}
-          path={path}
-          text={loaded.text}
-          dirty={!!draft}
-          version={version}
-          onWrite={(t) => {
-            lastWritten.current = t;
-          }}
-        />
-      )}
+      {/* The preview sits beside the page, not inside it: the editor is made
+          afresh for every page, and the site in the frame shouldn't reload
+          each time she opens another one. */}
+      <div className="st-panes" data-preview={preview === 'split' ? 'split' : undefined}>
+        <div className="st-pane">
+          {state === 'loading' && <PageSkeleton />}
+          {state === 'error' && <Empty icon={FileQuestion} title="Couldn’t open this page">{loaded.error}</Empty>}
+          {state === 'missing' && <MissingPage rel={rel} />}
+          {state === 'ready' && (
+            <Editor
+              key={`${path}@${branch}#${nonce}`}
+              rel={rel}
+              path={path}
+              text={loaded.text}
+              dirty={!!draft}
+              version={version}
+              onWrite={(t) => {
+                lastWritten.current = t;
+              }}
+            />
+          )}
+        </div>
+        {preview === 'split' && (
+          <Suspense fallback={<div className="st-preview" />}>
+            <Preview rel={rel} />
+          </Suspense>
+        )}
+      </div>
     </>
   );
 }
@@ -143,7 +156,6 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   const spellcheck = useSettings((s) => s.spellcheck);
   const outlineOn = useSettings((s) => s.outline);
   const rightPanel = useUi((s) => s.rightPanel);
-  const [previewText, setPreviewText] = useState(text);
   const latest = useRef({ title, fm });
   latest.current = { title, fm };
   const timer = useRef(null);
@@ -162,7 +174,6 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
         frontmatter: latest.current.fm,
       });
       onWrite(out);
-      setPreviewText(out);
       // A failed write (offline, say) must not pass silently: the words
       // would be lost when the tab closes.
       return writeText(path, out, version.current).catch((e) => toast(`Couldn’t keep your last edit: ${e.message}`, { tone: 'error' }));
@@ -242,7 +253,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
 
   return (
     <div className="st-scroll" id="st-doc-scroll">
-      <div className="st-doc-layout" data-preview={preview} data-rail={!outlineOn && !rightPanel ? 'off' : undefined}>
+      <div className="st-doc-layout" data-rail={preview === 'split' || (!outlineOn && !rightPanel) ? 'off' : undefined}>
         <div style={{ minWidth: 0 }}>
           <article className="st-doc" data-width={width}>
             {cover && (
@@ -343,11 +354,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
             )}
           </article>
         </div>
-        {preview === 'split' ? (
-          <Suspense fallback={<div className="st-preview" />}>
-            <Preview rel={rel} text={previewText} />
-          </Suspense>
-        ) : rightPanel === 'comments' ? (
+        {preview === 'split' ? null : rightPanel === 'comments' ? (
           <CommentsPanel path={path} editor={editor} />
         ) : rightPanel === 'history' ? (
           <Suspense fallback={<aside className="st-rail" />}>

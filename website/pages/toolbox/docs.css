@@ -141,6 +141,15 @@
   padding: calc(var(--docs-top-offset) + var(--docs-gap)) var(--docs-gap) var(--docs-gap);
 }
 
+/* The Studio's preview beside its editor (previewChannel.js): the Studio
+   has its own index of the pages, so the page is drawn without this one. */
+html[data-studio-side] .docs-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-studio-side] .docs-side {
+  display: none;
+}
+
 /* ======================================================================
    Navigation — the glass
    ====================================================================== */

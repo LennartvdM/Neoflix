@@ -15,7 +15,7 @@ import {
 import { useSettings, setSetting } from '../state/settings.js';
 import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
 import { useRoute, href, go } from '../lib/router.js';
-import { openTabPreview } from '../lib/tabPreview.js';
+import { openTabPreview, openPathInTab } from '../lib/tabPreview.js';
 import { useSummary } from '../state/tree.js';
 import { STUDIO } from '../config.js';
 import { Button, IconButton, Menu, Dialog, Badge, Spinner, timeAgo, useTick, useHotkey, modKey, useAsk, toast, HoverCard } from './ui.jsx';
@@ -23,10 +23,11 @@ import { usePagesIndex } from '../state/pages.js';
 import { describePath } from '../lib/describePath.js';
 import { Term } from './glossary.jsx';
 
-export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null }) {
+export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null, sitePath = null }) {
   const sidebar = useUi((s) => s.sidebar);
   const rightPanel = useUi((s) => s.rightPanel);
   const preview = useSettings((s) => s.preview);
+  const sitePreview = useSettings((s) => s.sitePreview);
   return (
     <header className="st-topbar">
       <IconButton icon={sidebar === 'open' ? PanelLeft : MenuIcon} label={sidebar === 'open' ? 'Hide sidebar' : 'Show sidebar'} shortcut={`${modKey} \\`} onClick={toggleSidebar} />
@@ -41,6 +42,12 @@ export default function TopBar({ title, crumbs = [], pageTools = false, threadCo
       </nav>
       <SaveState />
       <BranchPill />
+      {sitePath && (
+        <>
+          <IconButton icon={Eye} label="Preview beside the editor" active={sitePreview === 'split'} onClick={() => setSetting('sitePreview', sitePreview === 'split' ? 'off' : 'split')} shortcut={`${modKey} ⇧ P`} />
+          <IconButton icon={AppWindow} label="Preview on the site, in a browser tab" onClick={() => openPathInTab(sitePath)} />
+        </>
+      )}
       {pageTools && (
         <>
           <IconButton icon={Eye} label="Preview beside the editor" active={preview === 'split'} onClick={() => setSetting('preview', preview === 'split' ? 'off' : 'split')} shortcut={`${modKey} ⇧ P`} />

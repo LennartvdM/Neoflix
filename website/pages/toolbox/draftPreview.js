@@ -1,8 +1,9 @@
 /**
  * draftPreview.js — the site's half of the Studio's tab preview.
  *
- * Runs only in the tab the Studio opened (previewChannel.js; main.jsx
- * checks the tab's name), never for a visitor. It asks the Studio for
+ * Runs only in the tab the Studio opened, or in the frame it draws beside
+ * its editor (previewChannel.js; main.jsx checks the window's name), never
+ * for a visitor. It asks the Studio for
  * the toolbox as the editor has it right now, hands that to the reader
  * (docsIndex.js, showDraft) and keeps handing it over as she types. The
  * rest of the tab is the site, untouched: its navbar, its backdrop, its
@@ -34,7 +35,9 @@ const DETAIL = {
 };
 
 let badge = null;
+let quiet = false; // the Studio's own frame: the Studio says what it is
 function say(state) {
+  if (quiet) return;
   if (!badge) {
     badge = document.createElement('button');
     badge.type = 'button';
@@ -89,14 +92,18 @@ function say(state) {
 function show(path) {
   const here = window.location.pathname;
   if (path === here) return;
+  // A frame's history is the Studio tab's history: there, replace rather
+  // than add, or the Studio's Back button would page through the preview.
   if (!here.startsWith('/toolbox')) {
     // Elsewhere on the site: arrive the ordinary way, through the front door.
-    window.location.assign(path);
+    if (quiet) window.location.replace(path);
+    else window.location.assign(path);
     return;
   }
   // Inside the toolbox a move is instant and nothing slides, so the
   // router only needs to hear that the address changed.
-  window.history.pushState(null, '', path);
+  if (quiet) window.history.replaceState(null, '', path);
+  else window.history.pushState(null, '', path);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
@@ -105,10 +112,15 @@ function show(path) {
  * or after `patience` ms without an answer, so a preview tab reloaded
  * with the Studio closed still opens, on the published site.
  */
-export function startDraftPreview({ patience = 1500 } = {}) {
+export function startDraftPreview({ patience = 1500, side = false } = {}) {
   if (typeof BroadcastChannel === 'undefined') return Promise.resolve(false);
   const channel = new BroadcastChannel(PREVIEW_CHANNEL);
+  // Several can listen at once (a tab, the Studio's frame): each says who it is.
+  const id = Math.random().toString(36).slice(2);
+  quiet = side;
   say('waiting');
+  // The site's own words, once the Studio sends them (pages/draftContent.js).
+  let words = Promise.resolve();
 
   return new Promise((resolve) => {
     let answered = false;
@@ -119,16 +131,23 @@ export function startDraftPreview({ patience = 1500 } = {}) {
 
     channel.onmessage = ({ data }) => {
       if (!data || typeof data !== 'object') return;
-      if (data.type === 'studio') channel.postMessage({ type: 'hello' });
+      if (data.type === 'studio') channel.postMessage({ type: 'hello', id });
+      else if (data.type === 'content') {
+        const files = data.files;
+        words = import('../draftContent').then((m) => m.showDraftContent(files)).catch(() => {});
+      }
       else if (data.type === 'closed') {
         if (answered) say('stale');
       } else if (data.type === 'show') {
+        // A frame showing one of the site's own pages stays on it: the
+        // Studio moves its frames itself (SiteFrame.jsx), this is for the tab.
+        if (quiet && !window.location.pathname.startsWith('/toolbox')) return;
         if (typeof data.path === 'string' && data.path.startsWith('/toolbox')) show(data.path);
       } else if (data.type === 'draft') {
         // A partial update means nothing unless the full version it
         // builds on is here: ask for that instead.
         if (!data.full && !manifest) {
-          channel.postMessage({ type: 'hello' });
+          channel.postMessage({ type: 'hello', id });
           return;
         }
         manifest = data.manifest;
@@ -139,11 +158,31 @@ export function startDraftPreview({ patience = 1500 } = {}) {
         answered = true;
         clearTimeout(giveUp);
         say('live');
-        resolve(true);
+        // Open on her words, not on a flash of the published ones.
+        words.then(() => resolve(true));
       }
     };
 
-    window.addEventListener('pagehide', () => channel.postMessage({ type: 'bye' }));
-    channel.postMessage({ type: 'hello' });
+    if (side) {
+      // The Studio's frame is for looking: a click on a link of the site
+      // asks the Studio to open that page in its editor (which then turns
+      // this frame to it), and a link out opens in a tab of its own.
+      document.addEventListener(
+        'click',
+        (e) => {
+          const a = e.target.closest?.('a[href]');
+          if (!a || e.defaultPrevented) return;
+          const url = new URL(a.getAttribute('href'), window.location.href);
+          if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) return; // a jump within the page
+          e.preventDefault();
+          e.stopPropagation();
+          if (url.origin === window.location.origin) channel.postMessage({ type: 'open', id, path: url.pathname });
+          else window.open(url.href, '_blank', 'noopener');
+        },
+        true,
+      );
+    }
+    window.addEventListener('pagehide', () => channel.postMessage({ type: 'bye', id }));
+    channel.postMessage({ type: 'hello', id });
   });
 }

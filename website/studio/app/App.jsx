@@ -78,10 +78,14 @@ function Frame({ viaStage }) {
   const palette = useUi((s) => s.palette);
   const shortcuts = useUi((s) => s.shortcuts);
   const preview = useSettings((s) => s.preview);
+  const sitePreview = useSettings((s) => s.sitePreview);
+  // One key for the preview beside the editor, whichever editor is open.
+  const previewKey = route.view === 'site' ? 'sitePreview' : 'preview';
+  const previewOn = (route.view === 'site' ? sitePreview : preview) === 'split';
 
   useHotkey('mod+k', () => openPalette('search'));
   useHotkey('mod+p', () => openPalette('search'));
-  useHotkey('mod+shift+p', () => setSetting('preview', preview === 'split' ? 'off' : 'split'));
+  useHotkey('mod+shift+p', () => setSetting(previewKey, previewOn ? 'off' : 'split'));
   useHotkey('mod+\\', toggleSidebar);
   useHotkey('mod+/', () => ui.set({ shortcuts: true }));
 

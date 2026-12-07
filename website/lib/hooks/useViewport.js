@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { isTouchSideWindow } from '../../pages/toolbox/previewChannel';
 
 // Match the timing constant from ScrollSnap.jsx
 const ROTATION_SETTLE_MS = 400;
@@ -24,6 +25,7 @@ export function useViewport() {
     }
 
     const isTouchDevice =
+      isTouchSideWindow(window.name) || // the Studio's preview of a phone or tablet
       'ontouchstart' in window ||
       navigator.maxTouchPoints > 0 ||
       navigator.msMaxTouchPoints > 0;
@@ -74,6 +76,7 @@ export function useViewport() {
       isUpdatingRef.current = true;
 
       const isTouchDevice =
+        isTouchSideWindow(window.name) ||
         'ontouchstart' in window ||
         navigator.maxTouchPoints > 0 ||
         navigator.msMaxTouchPoints > 0;

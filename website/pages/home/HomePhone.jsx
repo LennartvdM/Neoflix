@@ -4,6 +4,7 @@ import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { decorativeVideoProps } from '../../lib/utils/decorativeVideoProps';
 import { prefersReducedMedia } from '../../lib/utils/reducedMedia';
 import './home-phone.css';
+import { useContentVersion } from '../../lib/contentVersion';
 
 const TEXT_REVEAL_DELAY_MS = 140;
 const OPENING_HEADER_REVEAL_DELAY_MS = 260;
@@ -17,7 +18,7 @@ const INTRO_BLUR_POSTER = assetUrl('/videos/mobile/neoflix_intro_blur_montage_po
 // shape (per-line accents and delays). When wording changes on either
 // surface, make the same change in the other file, or phone and
 // desktop will say different things. See data/homePage.js.
-const MOBILE_PANELS = [
+export const MOBILE_PANELS = [
   {
     id: 'intro',
     video: INTRO_BLUR_VIDEO,
@@ -206,6 +207,8 @@ function headlineLabel(lines) {
 }
 
 export default function MobileHome() {
+  // The Studio's preview can change the words under this page (lib/contentVersion.js).
+  useContentVersion();
   // Reduced-media mode (utils/reducedMedia): panels keep their poster
   // frames and never fetch or play their clips.
   const liteMedia = prefersReducedMedia();

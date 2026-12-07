@@ -211,9 +211,11 @@ working in; they're short, and GitHub renders them when browsing too.
     and redraws; without it the body stayed empty until the next click.
 
     The toolbox a visitor reads never changes under them, with one
-    exception: **the editor's preview tab**. The Studio opens `/toolbox`
-    in a tab with a known name (`previewChannel.js`); `main.jsx` sees the
-    name and only then imports `draftPreview.js`, which is handed her
+    exception: **the editor's previews** — a browser tab, and a frame
+    beside her editor (`SIDE_WINDOW`; it hides the toolbox's nav and shows
+    stills). The Studio opens the site under a known window name
+    (`previewChannel.js`); `main.jsx` sees the name and only then imports
+    `draftPreview.js`, which is handed her
     working toolbox over a same-origin `BroadcastChannel` and passes it
     to `showDraft` in `docsIndex.js`. That is why `navSections`,
     `pageMeta`, `orderedSlugs` and `topology` are `let` exports (live
@@ -225,6 +227,15 @@ working in; they're short, and GitHub renders them when browsing too.
     for the build and for that tab alike — like `compile-docs.mjs` it
     must stay free of Node built-ins.
 
+    The previews show the site's own words as she has them, too:
+    `pages/draftContent.js` (loaded only there) merges the Studio's values
+    into the content modules and bumps `lib/contentVersion.js`. So a
+    component that draws `TAGLINE`, `WORDS`, `STORIES`, `MOBILE_PANELS`,
+    the neoflix `sections` or the publications content **calls
+    `useContentVersion()`** (a hook that memoises from them lists the
+    version as a dependency), and reads them when it renders — the same
+    rule as above. `TAGLINE` is an `export let` for this; keep it one.
+
 13. **The Studio edits content modules by path — keep their shapes.**
     `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
     (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
@@ -235,7 +246,9 @@ working in; they're short, and GitHub renders them when browsing too.
     a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
     story's header ⟷ panel `moment`/`next`. Renaming or restructuring any
     of these means updating `studio/app/site/` (and `homeModel.js`) in the
-    same change, then `npm run test:studio`. Edits go through
+    same change — and `PREVIEW_CONTENT` in `previewChannel.js` with `PUT`
+    in `pages/draftContent.js`, which put them into the Studio's preview —
+    then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
     characters — never regenerate these files from an AST.
 

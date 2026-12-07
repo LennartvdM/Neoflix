@@ -16,4 +16,9 @@
  *
  * SEO title/description for the homepage → data/routeMeta.js ('/').
  */
-export const TAGLINE = 'Improve patient care through video reflection.';
+export let TAGLINE = 'Improve patient care through video reflection.';
+// `let`, and this setter, only so the Studio's preview can show her
+// working tagline (pages/draftContent.js). Nothing else calls it.
+export function setTagline(value) {
+  TAGLINE = value;
+}
