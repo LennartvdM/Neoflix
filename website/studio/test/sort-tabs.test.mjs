@@ -71,9 +71,9 @@ test('on the real files: the parts and the papers are arrays the Studio can move
   const content = readFileSync(new URL('../../pages/publications/content.js', import.meta.url), 'utf8');
   const records = readFileSync(new URL('../../pages/publications/records.js', import.meta.url), 'utf8');
   const parts = getItems(content, 'PUBLICATIONS_PARTS');
-  assert.deepEqual(parts, ['heading', 'preface', 'papers']);
+  assert.deepEqual([...parts].sort(), ['heading', 'papers', 'preface'], 'all three, in whatever order the editor left them');
   const after = moveItem(content, 'PUBLICATIONS_PARTS', 0, 1);
-  assert.deepEqual(getItems(after, 'PUBLICATIONS_PARTS'), ['preface', 'heading', 'papers']);
+  assert.deepEqual(getItems(after, 'PUBLICATIONS_PARTS'), [parts[1], parts[0], parts[2]]);
   assert.equal(after.length, content.length, 'only the two words swapped');
   const order = getItems(records, 'publicationOrder');
   assert.equal(order.length, 6);

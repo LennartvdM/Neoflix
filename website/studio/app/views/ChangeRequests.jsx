@@ -501,6 +501,7 @@ function CRDetail({ cr }) {
 
           <TitleField cr={cr} readOnly={readOnly} />
           <DescriptionField cr={cr} readOnly={readOnly} />
+          <SummaryBlock summary={cr.summary} />
 
           <div className="st-cr-actions">
             {cr.status === 'open' && (
@@ -637,6 +638,28 @@ function TitleField({ cr, readOnly }) {
         spellCheck
       />
     </div>
+  );
+}
+
+/**
+ * What the change request changes, as the Studio wrote it on GitHub
+ * (core/changeSummary.js): read-only, and written again after each save.
+ */
+function SummaryBlock({ summary }) {
+  if (!summary) return null;
+  const lines = summary.split('\n').filter((l) => l.trim() && !/^_.*_$/.test(l.trim()));
+  const plain = (t) => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  return (
+    <section className="st-cr-summary" aria-label="What changed">
+      <h3>What changed <span>written by the Studio, for reviewers on GitHub</span></h3>
+      {lines.map((l, i) =>
+        l.startsWith('- ') ? (
+          <p key={i} className="st-cr-summary-item">{plain(l.slice(2))}</p>
+        ) : (
+          <p key={i} className="st-cr-summary-area">{plain(l).replace(/ — https?:\/\/\S+$/, '')}</p>
+        )
+      )}
+    </section>
   );
 }
 

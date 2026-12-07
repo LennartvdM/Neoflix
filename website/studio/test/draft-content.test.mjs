@@ -139,6 +139,7 @@ test('draft content: papers dragged into a new order are numbered by it, and the
     [CONTENT]: moveItem(SOURCES[CONTENT], 'PUBLICATIONS_PARTS', 0, 1),
   };
   const order = [...m.publicationOrder];
+  const published = m.partsInOrder();
   m.showDraftContent(filesFrom(edited));
 
   const want = [order[1], order[2], order[0], ...order.slice(3)];
@@ -149,12 +150,12 @@ test('draft content: papers dragged into a new order are numbered by it, and the
     want.map((id, i) => [id, i + 1]),
     'the sections are in the new order and numbered from it'
   );
-  assert.deepEqual(m.partsInOrder(), ['preface', 'heading', 'papers']);
+  assert.deepEqual(m.partsInOrder(), [published[1], published[0], published[2]]);
   for (const parts of [[], ['papers'], ['preface', 'heading'], ['papers', 'x', 'papers'], null]) {
     assert.deepEqual(m.partsInOrder(parts), studioPartsInOrder(parts), 'the Studio orders the parts as the page does');
   }
 
   m.showDraftContent(filesFrom(SOURCES));
   assert.deepEqual([...m.publicationOrder], order, 'and back again');
-  assert.deepEqual(m.partsInOrder(), ['heading', 'preface', 'papers']);
+  assert.deepEqual(m.partsInOrder(), published);
 });

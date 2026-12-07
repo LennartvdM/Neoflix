@@ -254,6 +254,8 @@ working in; they're short, and GitHub renders them when browsing too.
     of these means updating `studio/app/site/` (and `homeModel.js`) in the
     same change — and `PREVIEW_CONTENT` in `previewChannel.js` with `PUT`
     in `pages/draftContent.js`, which put them into the Studio's preview —
+    and `SITE_FILES` in `studio/core/changeSummary.js`, which describes
+    each change in a change request's title and summary —
     then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
     characters — never regenerate these files from an AST.

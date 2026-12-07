@@ -258,6 +258,12 @@ a.st-cr-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--st-
 }
 .st-cr-title-input { font: 700 28px/1.25 var(--st-font); letter-spacing: -0.02em; }
 .st-cr-desc-input { font: 400 15px/1.6 var(--st-font); color: var(--st-text-2); min-height: 1.6em; }
+.st-cr-summary { margin: 10px 0 4px; padding: 12px 14px; border-radius: var(--st-radius-lg); background: var(--st-bg-subtle); border: 1px solid var(--st-border); font-size: 13.5px; color: var(--st-text-2); }
+.st-cr-summary h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--st-muted); }
+.st-cr-summary h3 span { margin-left: 6px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--st-faint); }
+.st-cr-summary-area { margin: 8px 0 2px; font-weight: 600; color: var(--st-text); }
+.st-cr-summary-item { margin: 2px 0; padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.st-cr-summary-item::before { content: '–'; position: absolute; left: 2px; color: var(--st-faint); }
 .st-cr-title-input:hover, .st-cr-desc-input:hover { background: var(--st-bg-hover); }
 .st-cr-title-input:focus, .st-cr-desc-input:focus { background: var(--st-bg); box-shadow: 0 0 0 1px var(--st-accent), 0 0 0 4px var(--st-focus); }
 .st-cr-title-input::placeholder, .st-cr-desc-input::placeholder { color: var(--st-faint); }
