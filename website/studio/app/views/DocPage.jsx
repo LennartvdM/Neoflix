@@ -7,7 +7,8 @@
  * core/gitbook/serialize.js) into a workspace draft a moment later. The
  * workspace commits drafts; this component never talks to a backend.
  */
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazyView } from '../lib/staleChunk.js';
 import { useEditor, EditorContent } from '@tiptap/react';
 import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2 } from 'lucide-react';
 import { parsePage } from '../../core/gitbook/parse.js';
@@ -31,8 +32,8 @@ import EmojiPicker from '../components/EmojiPicker.jsx';
 import CommentsPanel from '../components/CommentsPanel.jsx';
 import { addPage } from '../state/tree.js';
 
-const Preview = lazy(() => import('../components/Preview.jsx'));
-const HistoryPanel = lazy(() => import('../components/HistoryPanel.jsx'));
+const Preview = lazyView(() => import('../components/Preview.jsx'));
+const HistoryPanel = lazyView(() => import('../components/HistoryPanel.jsx'));
 
 export default function DocPage({ rel }) {
   const path = docAbs(rel);

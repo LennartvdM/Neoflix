@@ -625,6 +625,14 @@ Traps:
   say only “edited <file>”. `change-summary.test.mjs` fails on a file the Studio
   writes that has no entry there; a new value in a file that has one needs a
   labeler added by hand (its change shows as “outside the words the Studio edits”).
+- **Load a view on demand with `lazyView`, never bare `React.lazy`** (`lib/staleChunk.js`).
+  Every deploy replaces the Studio's hashed files, and merging a change request
+  starts one, so a tab opened earlier asks for files that are gone. `lazyView`
+  reloads the tab onto the new deploy once her drafts are in IndexedDB
+  (`{ quiet: true }` for things drawn on hover: they just don't appear). Anything
+  else that breaks while drawing lands in `components/ErrorBoundary.jsx`, which
+  keeps the sidebar and clears when she goes to another page. Before both, one
+  missing file blanked the whole Studio and Back couldn't bring it back.
 - **Never regenerate a file from an AST.** Both engines edit text by source
   range so diffs stay reviewable; their tests assert exact round trips.
 - **Homepage pairing is by identity**, not position: laptop headline

@@ -4,7 +4,8 @@
  * change-request strip, the merge dialog and the save-conflict dialog,
  * which all hang off the same state.
  */
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
+import { lazyView } from '../lib/staleChunk.js';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
   Eye, AppWindow, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
@@ -368,7 +369,7 @@ export function MergeDialog({ open, onClose, cr }) {
   );
 }
 
-const Diff = lazy(() => import('./Diff.jsx'));
+const Diff = lazyView(() => import('./Diff.jsx'));
 
 function ConflictDialog() {
   const s = useWs((st) => st.save);
