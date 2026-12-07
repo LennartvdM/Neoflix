@@ -9,8 +9,9 @@
 #  - studio-gate: the Studio's Google sign-in, the gate that does GitHub work
 #    for editors without a GitHub account, and the visitor numbers for the
 #    Studio (website/studio/server/gate.js, STUDIO.md "Sign in with Google").
-#    It answers /studio-api/google/*, /studio-api/gate/* and
-#    /studio-api/visits and /studio-api/diary; visitors never touch it.
+#    It answers /studio-api/google/*, /studio-api/gate/*,
+#    /studio-api/visits, /studio-api/diary and /studio-api/accounts;
+#    visitors never touch it.
 #  - visit: /api/visit, where the site's cookieless beacon
 #    (website/lib/visits.js) is added to the day's totals in Netlify Blobs
 #    (website/studio/server/visits.js; CLAUDE.md rule 8).
