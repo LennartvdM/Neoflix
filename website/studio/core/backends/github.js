@@ -231,7 +231,10 @@ export class GitHubBackend {
    * answers (a local preview), 'auth' when she may not see them.
    */
   async visitorNumbers(days = 30) {
-    const url = `${this.#apiBase.replace(/\/github$/, '')}/visits?days=${encodeURIComponent(days)}`;
+    // Beside the API base, whichever it is: /studio-api/github with a GitHub
+    // token, /studio-api/gate with a Google session (the gate's repository
+    // routes would refuse /gate/visits as "not its own repository").
+    const url = `${this.#apiBase.replace(/\/(github|gate)$/, '')}/visits?days=${encodeURIComponent(days)}`;
     let res;
     try {
       res = await this.#fetch(url, { headers: this.#token ? { Authorization: `Bearer ${this.#token}` } : {}, cache: 'no-store' });

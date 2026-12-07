@@ -676,3 +676,15 @@ test('GETs revalidate with ETags: a 304 reuses the cached body and costs no quot
   assert.ok(third.some((f) => f.path === 'x.md'));
   assert.deepEqual(gh.log.map((e) => e.status), [200]);
 });
+
+test('github backend: visitor numbers come from /studio-api/visits, whichever way she signed in', async () => {
+  const asked = [];
+  const fetch = async (url) => {
+    asked.push(String(url));
+    return new Response(JSON.stringify({ days: [] }), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  // A GitHub token goes through the GitHub proxy; a Google session through the gate.
+  await new GitHubBackend({ owner: 'neoflix', repo: 'site', token: 'ghp_x', fetch }).visitorNumbers(7);
+  await new GitHubBackend({ owner: 'neoflix', repo: 'site', token: 'nfs1.x', apiBase: '/studio-api/gate', fetch }).visitorNumbers(30);
+  assert.deepEqual(asked, ['/studio-api/visits?days=7', '/studio-api/visits?days=30']);
+});
