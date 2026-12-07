@@ -238,9 +238,11 @@ const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
  * resting camera leans from the station to its hub (`towardNext`: from a
  * sentence of the story to the next); `roomMs` is the glide
  * when staying brings something up and the camera makes room for it.
+ * `turn` is how far into a hop the station you are going to starts to
+ * turn dark (see "The role passes" in travelling.css).
  * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, towardNext: 0.3, roomMs: 700 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, towardNext: 0.3, roomMs: 700, turn: 0.35 };
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).

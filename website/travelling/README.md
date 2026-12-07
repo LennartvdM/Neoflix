@@ -164,10 +164,20 @@ one."
   moves, the card in the hand is over everything on it. During the hop
   it moves aside, to the side you came from (`besideBox`), and the
   station you come down on lands **beside** it.
+- **The role passes during the hop, overlapping.** A first version
+  passed the dark from the old card to the new one at the landing, both
+  at once; the owner: "The role switch (white to dark) feels strobic and
+  unpleasant. It should happen during the transition with overlap
+  between the two, so the old card is already fading out while the new
+  card is already solid dark." So from `CAMERA.turn` of the way into the
+  hop the station you are going to turns dark (`.coming`, solid by about
+  three quarters), and from half way the card in your hand turns light
+  (`read`, light just after the landing). There is always one dark card,
+  and the two never change in the same instant (timings in
+  `travelling.css`, "THE ROLE PASSES", in parts of `--hop`, which the
+  camera sets).
 - **Side by side.** For a moment (`PILE.waitMs`) the two are next to
-  each other at the same size: where you were, where you are. The dark
-  passes from the one to the other (the card you were on turns light:
-  `read`).
+  each other at the same size: where you were, where you are.
 - **Then under.** Now that both are equally near, the card slides under
   the new one and shows its top above it as a **tab**: where it was and
   what it said. Under = what it rests on; what you read rests on what
@@ -302,6 +312,11 @@ follows the reader with `replaceState`, so Back leaves the interface.
   by the same components as a station (`carried`), so it carries the
   same classes, plus `carried`. Anything that looks for the station you
   are on has to say `:not(.carried)`.
+- **The station you are going to is `here` from the middle of the hop**
+  (`dark` in `Travelling`: landed, or `turned` by the camera's `onTurn`),
+  not from the landing; `lit` (landed) still gates what comes up round
+  it and the depth clock. Its layout changes at that moment, high up in
+  the hop where it is small, not at the landing.
 - **A hop starts on the render the reader moves**, not a frame later:
   `lit` is "the camera has come down on *this* place" (`landed` in
   `Travelling`) and `tucked` is "the pile lies under *this* place", so
