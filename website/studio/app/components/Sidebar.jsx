@@ -14,6 +14,7 @@ import {
   ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
+import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
   useSummary, addPage, addLevel, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
@@ -65,6 +66,9 @@ export default function Sidebar() {
   const drafts = useWs((s) => s.drafts);
   const branch = useWs((s) => s.branch);
   const crCount = useWs((s) => s.crs.filter((c) => c.status === 'open').length + Object.keys(s.pending).length);
+  // The watch keeps looking in the background; the badge counts what is urgent and new to her.
+  const watchBadge = useWatch((s) => unseenUrgent(s));
+  useEffect(() => startWatch(), []);
   const [expanded, toggleExpanded] = useExpanded();
   const [drag, setDrag] = useState(null);
   const [drop, setDrop] = useState(null);
@@ -216,7 +220,7 @@ export default function Sidebar() {
         <NavLink icon={ImageIcon} to={href('media')} active={route.view === 'media'}>
           Files &amp; media
         </NavLink>
-        <NavLink icon={HeartPulse} to={href('health')} active={route.view === 'health'}>
+        <NavLink icon={HeartPulse} to={href('health')} active={route.view === 'health'} badge={watchBadge || null}>
           Site health
         </NavLink>
         <NavLink icon={BarChart3} to={href('visitors')} active={route.view === 'visitors'}>

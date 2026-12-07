@@ -183,7 +183,26 @@ below it):
   is used, and which are unused. Upload, replace or delete.
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, and similar housekeeping, each linked to the
-  page that needs it.
+  page that needs it. At the top, **the watch**: a short list of what
+  needs her, ranked *Now / Soon / Later / Good news*, each with a link to
+  where it's fixed and a *Why* that shows the reasoning. It combines the
+  checks with what nothing else in the Studio knows:
+  - what Google is actually shown for each page (the build's own
+    `toolboxRouteMeta`), and which titles and descriptions get cut off
+  - which pages people read: a flaw on a much-read page comes first
+  - addresses visitors reach that don't exist, with the page they probably
+    meant
+  - visits stopping or falling sharply, and new sites sending visitors
+  - papers missing an abstract, keywords, licence, PDF or final citation
+  - heavy images and videos, files stored twice
+  - unsaved edits left for days, and change requests nobody reviewed
+
+  It is rules, not AI: one small decision tree per subject
+  (`app/lib/watch.js`, tested in `test/watch.test.mjs`), fed from her
+  working copy by `app/lib/watchRun.js`. It runs in the background while
+  the Studio is open, and the sidebar badge counts urgent findings she
+  hasn't seen. *Set aside* hides a finding for a month, unless it changes.
+  What she has seen and set aside is kept in her browser only.
 - **Visitors** — how many people visit the site, over the last 7, 30 or 90
   days or a year: visits, pages viewed and papers downloaded, visits per day
   (per week over a year, with a table view), and ranked lists of the pages
@@ -476,6 +495,7 @@ don't trust (`--host`).
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
 | `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate and the visitor numbers for editors; `visits.js`: the cookieless visitor counter. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
+| `website/studio/app/lib/watch.js`, `watchRun.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the background runs and what she has seen, the panel on Site health |
 | `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
