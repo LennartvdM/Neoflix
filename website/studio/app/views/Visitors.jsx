@@ -8,6 +8,8 @@
  *
  * The top half is the numbers that answer "is anyone reading it?" (visits,
  * pages viewed, papers downloaded) and one chart of visits per day; the
+ * days before counting began are drawn as "not measured", never as zero
+ * (server/visits.js marks each day `measured`); the
  * bottom half is plain ranked lists. Names are made readable here: a path
  * becomes the page's title, a PDF's file name its paper, a country code
  * its name, a search engine's host its name.
@@ -138,24 +140,36 @@ const fmt = (n) => new Intl.NumberFormat('en-GB').format(n);
 const parseDay = (d) => new Date(`${d}T12:00:00Z`);
 const dayLabel = (d, opts = { day: 'numeric', month: 'short' }) => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' }).format(parseDay(d));
 
+/** Was this day counted? (A report from before the server said so: yes.) */
+const measuredDay = (d) => d.measured !== false;
+
 /** A year of days is drawn as weeks (Monday to Sunday) so the bars stay readable. */
 function buckets(days) {
-  if (days.length <= 120) return days.map((d) => ({ ...d, label: dayLabel(d.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), short: dayLabel(d.date) }));
+  if (days.length <= 120) return days.map((d) => ({ ...d, measured: measuredDay(d), label: dayLabel(d.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), short: dayLabel(d.date) }));
   const weeks = [];
   for (const d of days) {
     const monday = (parseDay(d.date).getUTCDay() + 6) % 7 === 0;
-    if (!weeks.length || monday) weeks.push({ date: d.date, views: 0, visits: 0, n: 0 });
+    if (!weeks.length || monday) weeks.push({ date: d.date, views: 0, visits: 0, n: 0, m: 0 });
     const w = weeks[weeks.length - 1];
     w.views += d.views;
     w.visits += d.visits;
     w.n += 1;
+    if (measuredDay(d)) w.m += 1;
   }
-  // The first and last weeks are usually cut short by the period; say so.
-  return weeks.map(({ n, ...w }) => ({
-    ...w,
-    label: `Week of ${dayLabel(w.date, { day: 'numeric', month: 'short', year: 'numeric' })}${n < 7 ? ` (${n} ${n === 1 ? 'day' : 'days'} of it)` : ''}`,
-    short: dayLabel(w.date),
-  }));
+  // The first and last weeks are usually cut short by the period, and the
+  // week counting began only partly measured; say so.
+  return weeks.map(({ n, m, ...w }) => {
+    const part = m && m < n ? ` (${m} of its ${n} days measured)` : n < 7 ? ` (${n} ${n === 1 ? 'day' : 'days'} of it)` : '';
+    return { ...w, measured: m > 0, label: `Week of ${dayLabel(w.date, { day: 'numeric', month: 'short', year: 'numeric' })}${part}`, short: dayLabel(w.date) };
+  });
+}
+
+/** "since 7 Dec 2026", or null when the whole period was counted. */
+function countedFrom(report) {
+  const all = report.days?.length || 0;
+  const measured = report.measuredDays ?? all;
+  if (measured >= all) return null;
+  return { measured, unmeasured: all - measured, since: report.since };
 }
 
 // A round top for the axis whose half is a whole number too.
@@ -276,7 +290,14 @@ function Notice({ icon: Icon, tone, title, children, action }) {
 function Report({ report, days, names, stale }) {
   const downloads = Object.values(report.downloads || {}).reduce((a, b) => a + b, 0);
   const perVisit = report.visits ? report.views / report.visits : 0;
-  const period = days === 365 ? 'in the last year' : `in the last ${days} days`;
+  const partial = countedFrom(report);
+  const period = partial
+    ? partial.since
+      ? `since counting began, ${dayLabel(partial.since)}`
+      : 'nothing counted yet'
+    : days === 365
+      ? 'in the last year'
+      : `in the last ${days} days`;
   const nothing = report.views === 0 && downloads === 0;
 
   return (
@@ -287,15 +308,32 @@ function Report({ report, days, names, stale }) {
         <Tile label="Papers downloaded" value={fmt(downloads)} note="PDFs opened from the site" />
       </section>
 
+      {partial && (
+        <p className="st-visitors-unmeasured" role="note">
+          <span className="st-visitors-hatch" aria-hidden="true" />
+          <span>
+            {partial.since ? (
+              <>
+                Counting began on <strong>{dayLabel(partial.since, { day: 'numeric', month: 'long', year: 'numeric' })}</strong>. The{' '}
+                {partial.unmeasured === 1 ? 'day' : `${fmt(partial.unmeasured)} days`} before it in this period {partial.unmeasured === 1 ? 'wasn’t' : 'weren’t'}{' '}
+                measured, so {partial.unmeasured === 1 ? 'it is' : 'they are'} shown as <em>not measured</em>, not as zero.
+              </>
+            ) : (
+              <>Nothing has been counted yet, so none of these days were measured. The first visits show up here within a minute of happening.</>
+            )}
+          </span>
+        </p>
+      )}
+
       {nothing ? (
         <div className="st-card-panel st-visitors-empty">
           <BarChart3 size={26} aria-hidden="true" />
-          <h2>No visits counted {period}</h2>
-          <p className="st-muted">Counting started when this feature went live; the first visits will show up here within a minute of happening.</p>
+          <h2>{partial && !partial.since ? 'No visits counted yet' : `No visits counted ${period}`}</h2>
+          <p className="st-muted">The first visits show up here within a minute of happening.</p>
         </div>
       ) : (
         <>
-          <DailyChart days={report.days} />
+          <DailyChart days={report.days} since={report.since} />
           <div className="st-visitors-lists">
             <RankList title="Pages people read" unit="views" rows={rank(report.pages, (p) => pageLabel(p, names))} total={report.views} />
             <RankList title="Where visitors came from" unit="visits" rows={rank(report.sources, sourceName)} total={report.visits} />
@@ -327,7 +365,7 @@ function Tile({ label, value, note }) {
 const H = 180; // plot height in px
 const PAD = { top: 10, right: 8, bottom: 26, left: 34 };
 
-function DailyChart({ days }) {
+function DailyChart({ days, since }) {
   const bars = useMemo(() => buckets(days), [days]);
   const weekly = bars.length !== days.length;
   const [asTable, setAsTable] = useState(false);
@@ -365,6 +403,15 @@ function DailyChart({ days }) {
   };
 
   const hb = hover != null ? bars[hover] : null;
+  const notMeasured = since ? `Not measured: counting began ${dayLabel(since, { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Not measured: nothing counted yet';
+  // Runs of days nobody was counting, drawn as one hatched band each.
+  const gaps = [];
+  bars.forEach((b, i) => {
+    if (b.measured) return;
+    const last = gaps[gaps.length - 1];
+    if (last && last.to === i - 1) last.to = i;
+    else gaps.push({ from: i, to: i });
+  });
 
   return (
     <section className="st-card-panel st-visitors-chart" aria-label={weekly ? 'Visits per week' : 'Visits per day'}>
@@ -388,8 +435,16 @@ function DailyChart({ days }) {
               {[...bars].reverse().map((b) => (
                 <tr key={b.date}>
                   <th scope="row">{b.label}</th>
-                  <td>{fmt(b.visits)}</td>
-                  <td>{fmt(b.views)}</td>
+                  {b.measured ? (
+                    <>
+                      <td>{fmt(b.visits)}</td>
+                      <td>{fmt(b.views)}</td>
+                    </>
+                  ) : (
+                    <td colSpan={2} className="st-visitors-table-unmeasured">
+                      Not measured
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -397,7 +452,18 @@ function DailyChart({ days }) {
         </div>
       ) : (
         <div className="st-visitors-plot" ref={box} onMouseLeave={() => setHover(null)}>
-          <svg width={width} height={H + PAD.top + PAD.bottom} role="img" aria-label={`${weekly ? 'Visits per week' : 'Visits per day'}, most ${fmt(Math.max(...bars.map((b) => b.visits)))}. Use “Show table” for the numbers.`}>
+          <svg width={width} height={H + PAD.top + PAD.bottom} role="img" aria-label={`${weekly ? 'Visits per week' : 'Visits per day'}, most ${fmt(Math.max(...bars.map((b) => b.visits)))}${gaps.length ? `; ${notMeasured.toLowerCase()}, so the days before it are not measured` : ''}. Use “Show table” for the numbers.`}>
+            <defs>
+              <pattern id="st-visitors-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="6" height="6" className="st-visitors-gap-ground" />
+                <line x1="0" y1="0" x2="0" y2="6" className="st-visitors-gap-line" />
+              </pattern>
+            </defs>
+            {gaps.map((g) => {
+              const x = PAD.left + g.from * slot;
+              const w = (g.to - g.from + 1) * slot;
+              return <rect key={g.from} className="st-visitors-gap" x={x} y={PAD.top} width={w} height={H} fill="url(#st-visitors-hatch)" />;
+            })}
             {ticks.map((t) => (
               <g key={t}>
                 <line className="st-visitors-grid" x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} data-base={t === 0 || undefined} />
@@ -406,9 +472,18 @@ function DailyChart({ days }) {
                 </text>
               </g>
             ))}
-            {bars.map((b, i) => (
-              <path key={b.date} className="st-visitors-bar" d={barPath(xOf(i), y(b.visits), barW)} data-dim={hover != null && hover !== i ? '' : undefined} />
-            ))}
+            {/* Over the grid, so no line runs through the words. */}
+            {gaps.map((g) => {
+              const w = (g.to - g.from + 1) * slot;
+              return w < 84 ? null : (
+                <text key={g.from} className="st-visitors-gap-label" x={PAD.left + g.from * slot + w / 2} y={PAD.top + H / 2} dy="0.32em" textAnchor="middle">
+                  Not measured
+                </text>
+              );
+            })}
+            {bars.map((b, i) =>
+              b.measured ? <path key={b.date} className="st-visitors-bar" d={barPath(xOf(i), y(b.visits), barW)} data-dim={hover != null && hover !== i ? '' : undefined} /> : null
+            )}
             {labelled.map((i) => (
               <text key={i} className="st-visitors-axis" x={xOf(i) + barW / 2} y={PAD.top + H + 17} textAnchor={i === 0 ? 'start' : i === bars.length - 1 ? 'end' : 'middle'}>
                 {bars[i].short}
@@ -422,13 +497,17 @@ function DailyChart({ days }) {
           {hb && (
             <div
               className="st-visitors-tip"
-              style={{ left: Math.min(Math.max(xOf(hover) + barW / 2, 90), width - 90), top: Math.max(y(hb.visits) - 8, 34) }}
+              style={{ left: Math.min(Math.max(xOf(hover) + barW / 2, 90), width - 90), top: hb.measured ? Math.max(y(hb.visits) - 8, 34) : PAD.top + H / 2 }}
               role="status"
             >
               <span className="st-visitors-tip-date">{hb.label}</span>
-              <span>
-                <strong>{fmt(hb.visits)}</strong> {hb.visits === 1 ? 'visit' : 'visits'} · {fmt(hb.views)} {hb.views === 1 ? 'page' : 'pages'}
-              </span>
+              {hb.measured ? (
+                <span>
+                  <strong>{fmt(hb.visits)}</strong> {hb.visits === 1 ? 'visit' : 'visits'} · {fmt(hb.views)} {hb.views === 1 ? 'page' : 'pages'}
+                </span>
+              ) : (
+                <span>{notMeasured}</span>
+              )}
             </div>
           )}
         </div>

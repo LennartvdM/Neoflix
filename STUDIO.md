@@ -231,13 +231,33 @@ with still frames for the videos.
   pull request for her to review). Only findings an assistant can fix in
   the repository offer it; a new rule that can be fixed gets a recipe
   there and a case in `test/watchPrompt.test.mjs`.
+
+  Under the watch, **the diary**: every problem the watch has found on the
+  live site, the day it was spotted, whether it got worse or better, and
+  the day it was gone — so what has been put right is on record, not just
+  what is still wrong. *Open* lists what is still there, longest-waiting
+  first; *Fixed* what was put right, most recent first, with how long it
+  took; *Day by day* reads it as a diary. A problem that returns is marked
+  *Came back*. It is written only when the watch looks at the live version
+  with nothing unsaved (what it says about a draft isn't the site), on
+  Amsterdam days, so every editor's entries line up. The bookkeeping is one
+  pure function (`core/diary.js`, tested in `test/diary.test.mjs`); on the
+  live Studio the diary is kept once for everyone in Netlify Blobs
+  (`server/diary.js`, `/studio-api/diary` in `gate.js`, editors only); a
+  local copy of the Studio keeps its own in the browser and says so. It is
+  bounded: a problem keeps its first and latest 39 events, and one fixed
+  more than 400 days ago is forgotten.
 - **Visitors** — how many people visit the site, over the last 7, 30 or 90
   days or a year: visits, pages viewed and papers downloaded, visits per day
   (per week over a year, with a table view), and ranked lists of the pages
   read, where visitors came from, devices, countries, papers downloaded and
   links followed out. Counted by the site itself without cookies (see
-  *Privacy and security*); the numbers start from the day it went live and
-  are shown only on the live site, to editors.
+  *Privacy and security*), and shown only on the live site, to editors.
+  The counter remembers the day it began (`since`); days before it are
+  drawn as *not measured* (hatched, and so in the table), never as zero,
+  so a month in which counting began yesterday shows one measured day and
+  the rest not measured. The totals say "since counting began" while that
+  is so, and the watch judges a drop only from measured days.
 
 ### Still done by a developer (or by asking the AI assistant)
 
@@ -443,7 +463,9 @@ posts on each commit.
   not to be tracked (Do Not Track, Global Privacy Control) aren't counted.
   Days older than 400 are forgotten. Only editors can read them: a Google
   session on the editor list, or a GitHub sign-in that can push to the
-  repository (`/studio-api/visits` in `gate.js`).
+  repository (`/studio-api/visits` in `gate.js`). Site health's diary is
+  kept the same way and to the same people (`/studio-api/diary`); it is
+  about the site, not about visitors.
 
 ---
 
@@ -522,8 +544,9 @@ don't trust (`--host`).
 | `website/studio/core/gitbook/` | GitBook markdown ⟷ editor document, **source-preserving**: untouched blocks are written back byte-for-byte |
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
-| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate and the visitor numbers for editors; `visits.js`: the cookieless visitor counter. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
+| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate, and the visitor numbers and Site health's diary for editors; `visits.js`: the cookieless visitor counter; `diary.js`: where the diary is kept. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
 | `website/studio/app/lib/watch.js`, `watchRun.js`, `watchPrompt.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the brief for an AI assistant, the background runs and what she has seen, the panel on Site health |
+| `website/studio/core/diary.js`, `server/diary.js`, `app/state/diary.js`, `app/components/DiaryPanel.jsx` | Site health's diary: the bookkeeping (pure, shared by server and browser), keeping it in Netlify Blobs with conditional writes, reading and writing it from the Studio (only when looking at live), the panel |
 | `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |

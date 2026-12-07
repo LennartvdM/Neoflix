@@ -16,6 +16,11 @@
  *   downloads  { "narrative-review.pdf": 2, … }   papers' PDFs
  *   outbound   { "doi.org": 1, … }                sites linked to, by host
  *
+ * It also keeps the day counting began (`since`), so a report can tell a
+ * day with no visitors from a day nobody was counting: the days before it
+ * are marked `measured: false`, and the Studio shows them as not measured
+ * rather than as zero.
+ *
  * No cookie, no browser storage, no identifier, no IP address, no user
  * agent is stored; robots are skipped. Days are Amsterdam days and are
  * kept for KEEP_DAYS. The Studio reads them (gate.js, /studio-api/visits;
@@ -42,6 +47,7 @@ const ROBOT = /bot|crawl|spider|slurp|scrape|fetch|monitor|uptime|preview|headle
 /** YYYY-MM-DD in Amsterdam. */
 export const dayOf = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
 const keyOf = (day) => `day/${day}`;
+const SINCE = 'since'; // { day }: the first day anything was counted
 const empty = () => ({ v: 1, views: 0, visits: 0, pages: {}, sources: {}, devices: {}, countries: {}, downloads: {}, outbound: {} });
 
 // --- what a beacon may say ----------------------------------------------------
@@ -107,6 +113,15 @@ const sum = (into, from) => {
 const noContent = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 
 export function createVisits({ store, now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), random = Math.random, log = (line) => console.warn(line) }) {
+  let sinceKept = false; // this instance has made sure `since` is written
+
+  /** Write the day counting began, once: the first write wins, later ones change nothing. */
+  async function keepSince(day) {
+    if (sinceKept) return;
+    await store.setJSON(SINCE, { day }, { onlyIfNew: true });
+    sinceKept = true;
+  }
+
   /** Read–change–write, conditional on the version read; retried when another write got there first. */
   async function bump(key, change) {
     for (let attempt = 0; attempt < 16; attempt++) {
@@ -141,14 +156,19 @@ export function createVisits({ store, now = () => Date.now(), sleep = (ms) => ne
     const change = readBeacon(body, { country, siteHost: cleanHost(url.hostname) });
     if (!change) return noContent();
     try {
-      await bump(keyOf(dayOf(now())), change);
+      const day = dayOf(now());
+      if (await bump(keyOf(day), change)) await keepSince(day);
     } catch (e) {
       log(`visits: couldn't count a visit: ${e.message}`);
     }
     return noContent();
   }
 
-  /** The last `days` days, newest last, with every table summed over them. */
+  /**
+   * The last `days` days, newest last, with every table summed over them.
+   * `since` is the day counting began (null: nothing counted yet); each day
+   * says whether it was `measured`.
+   */
   async function report({ days = 30 } = {}) {
     const n = Math.max(1, Math.min(MAX_DAYS, Math.floor(Number(days)) || 30));
     const t = now();
@@ -156,14 +176,23 @@ export function createVisits({ store, now = () => Date.now(), sleep = (ms) => ne
     for (let i = n - 1; i >= 0; i--) dates.push(dayOf(t - i * 86400000));
     // Daylight-saving days can repeat a date or skip one; the set keeps each once.
     const unique = [...new Set(dates)];
-    const records = await Promise.all(unique.map((d) => store.get(keyOf(d), { type: 'json' }).catch(() => null)));
-    const out = { from: unique[0], to: unique[unique.length - 1], days: [], views: 0, visits: 0 };
+    const [records, kept] = await Promise.all([
+      Promise.all(unique.map((d) => store.get(keyOf(d), { type: 'json' }).catch(() => null))),
+      store.get(SINCE, { type: 'json' }).catch(() => null),
+    ]);
+    // Days counted before `since` was kept (or if writing it failed) still count as measured.
+    let since = typeof kept?.day === 'string' ? kept.day : null;
+    const firstRecord = unique.find((d, i) => records[i]);
+    if (firstRecord && (!since || firstRecord < since)) since = firstRecord;
+    const out = { from: unique[0], to: unique[unique.length - 1], since, measuredDays: 0, days: [], views: 0, visits: 0 };
     for (const table of TABLES) out[table] = {};
     unique.forEach((date, i) => {
       const r = records[i] || {};
       const views = Number(r.views) || 0;
       const visits = Number(r.visits) || 0;
-      out.days.push({ date, views, visits });
+      const measured = since != null && date >= since;
+      if (measured) out.measuredDays += 1;
+      out.days.push({ date, views, visits, measured });
       out.views += views;
       out.visits += visits;
       for (const table of TABLES) sum(out[table], r[table]);

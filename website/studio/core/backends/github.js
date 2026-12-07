@@ -224,20 +224,22 @@ export class GitHubBackend {
   }
 
   /**
-   * The site's visitor numbers for the last `days` days (server/visits.js
-   * `report`), from the gate's /studio-api/visits — not GitHub, but signed
+   * A call to the Studio's own server (server/gate.js), not GitHub, signed
    * in the same way, so a renewed session and a lapsed one are handled as
-   * for every other call. Throws StudioError: 'not-found' where nothing
-   * answers (a local preview), 'auth' when she may not see them.
+   * for every other call. `path` is beside the API base, whichever it is:
+   * /studio-api/github with a GitHub token, /studio-api/gate with a Google
+   * session (the gate's repository routes would refuse /gate/visits as
+   * "not its own repository"). Throws StudioError: 'not-found' where
+   * nothing answers (a local preview), 'auth' when she may not see it.
+   * `ok(body)` says whether an answer is the real thing: anything else (an
+   * HTML page) means the server isn't there.
    */
-  async visitorNumbers(days = 30) {
-    // Beside the API base, whichever it is: /studio-api/github with a GitHub
-    // token, /studio-api/gate with a Google session (the gate's repository
-    // routes would refuse /gate/visits as "not its own repository").
-    const url = `${this.#apiBase.replace(/\/(github|gate)$/, '')}/visits?days=${encodeURIComponent(days)}`;
+  async #ownServer(path, { method = 'GET', body, ok }) {
+    const url = `${this.#apiBase.replace(/\/(github|gate)$/, '')}${path}`;
+    const headers = { ...(this.#token ? { Authorization: `Bearer ${this.#token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) };
     let res;
     try {
-      res = await this.#fetch(url, { headers: this.#token ? { Authorization: `Bearer ${this.#token}` } : {}, cache: 'no-store' });
+      res = await this.#fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
     } catch (err) {
       throw new StudioError('network', `Could not reach the Studio's server: ${err?.message || err}`, { cause: err });
     }
@@ -252,9 +254,23 @@ export class GitHubBackend {
       const code = res.status === 401 || res.status === 403 ? 'auth' : res.status === 404 || res.status === 503 ? 'not-found' : 'unknown';
       throw new StudioError(code, (typeof said?.message === 'string' && said.message) || `The Studio's server answered ${res.status}.`, { status: res.status });
     }
-    // The gate answers JSON; anything else (an HTML page) means it isn't there.
-    if (!said || typeof said !== 'object' || !Array.isArray(said.days)) throw new StudioError('not-found', 'Visitor numbers aren’t available here.', { status: res.status });
+    if (!said || typeof said !== 'object' || !ok(said)) throw new StudioError('not-found', 'The Studio’s server isn’t here.', { status: res.status });
     return said;
+  }
+
+  /** The site's visitor numbers for the last `days` days (server/visits.js `report`). */
+  visitorNumbers(days = 30) {
+    return this.#ownServer(`/visits?days=${encodeURIComponent(days)}`, { ok: (r) => Array.isArray(r.days) });
+  }
+
+  /** Site health's diary (core/diary.js), shared by every editor. */
+  readDiary() {
+    return this.#ownServer('/diary', { ok: (d) => d.problems && typeof d.problems === 'object' });
+  }
+
+  /** Add what the watch just saw on the live site; → the diary as it now stands. */
+  noteDiary(findings) {
+    return this.#ownServer('/diary', { method: 'POST', body: { findings }, ok: (d) => d.problems && typeof d.problems === 'object' });
   }
 
   // ===========================================================================

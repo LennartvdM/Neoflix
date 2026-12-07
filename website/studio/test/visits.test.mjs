@@ -170,6 +170,13 @@ test('the report covers each day asked for, newest last, with the tables summed'
   assert.deepEqual(r.devices, { phone: 1, laptop: 1 });
   assert.deepEqual(r.pages, { '/': 2, '/toolbox': 1 });
   assert.deepEqual(r.downloads, { 'narrative-review.pdf': 1 });
+  // Counting began on the first of those days: the four before weren't measured.
+  assert.equal(r.since, dayOf(T0 - 2 * DAY));
+  assert.deepEqual(
+    r.days.map((d) => d.measured),
+    [false, false, false, false, true, true, true]
+  );
+  assert.equal(r.measuredDays, 3);
   assert.equal((await visits.report({ days: 'lots' })).days.length, 30);
   assert.equal((await visits.report({ days: 9999 })).days.length, 366);
 });
@@ -179,9 +186,30 @@ test('days past keeping are forgotten', async () => {
   await visits.record(beacon({ p: '/' }));
   tick((KEEP_DAYS + 3) * DAY);
   await visits.record(beacon({ p: '/' }));
-  assert.equal(store.data.size, 2);
+  const dayKeys = () => [...store.data.keys()].filter((k) => k.startsWith('day/'));
+  assert.equal(dayKeys().length, 2);
   assert.equal(await visits.prune(), 1);
-  assert.deepEqual([...store.data.keys()], [`day/${dayOf(T0)}`]);
+  assert.deepEqual(dayKeys(), [`day/${dayOf(T0)}`]);
+  // When counting began is kept: a quiet day after it is a measured zero.
+  assert.equal(store.data.get('since').value.day, dayOf(T0 - (KEEP_DAYS + 3) * DAY));
+  assert.ok((await visits.report({ days: 30 })).days.every((d) => d.measured));
+});
+
+test('before anything is counted, no day is measured; days counted before `since` was kept still are', async () => {
+  const { visits, store } = setup();
+  const r = await visits.report({ days: 7 });
+  assert.equal(r.since, null);
+  assert.equal(r.measuredDays, 0);
+  assert.ok(r.days.every((d) => d.measured === false && d.visits === 0));
+  // A day written by an older version of the counter, which didn't keep `since`.
+  await store.setJSON(`day/${dayOf(T0 - 3 * DAY)}`, { v: 1, views: 4, visits: 2, pages: {}, sources: {}, devices: {}, countries: {}, downloads: {}, outbound: {} });
+  await visits.record(beacon({ p: '/' }));
+  const again = await visits.report({ days: 7 });
+  assert.equal(again.since, dayOf(T0 - 3 * DAY));
+  assert.deepEqual(
+    again.days.map((d) => d.measured),
+    [false, false, false, true, true, true, true]
+  );
 });
 
 // =============================================================================

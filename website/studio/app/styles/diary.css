@@ -1,0 +1,41 @@
+/* diary.css — Site health's diary (components/DiaryPanel.jsx). Shares the
+   watch's header and level chips (watch.css). */
+
+.st-diary { margin-bottom: 20px; overflow: hidden; }
+.st-diary-summary, .st-diary-note { margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--st-border); font-size: 13px; line-height: 1.55; color: var(--st-text-2); }
+.st-diary-note { display: flex; align-items: center; gap: 8px; background: var(--st-bg-subtle); color: var(--st-muted); }
+.st-diary-tabs { padding: 10px 18px; border-bottom: 1px solid var(--st-border); }
+
+.st-diary-list { list-style: none; margin: 0; padding: 0; }
+.st-diary-item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--st-border); }
+.st-diary-item:last-child { border-bottom: 0; }
+.st-diary-item[data-fixed] .st-diary-title { color: var(--st-text-2); }
+.st-diary-body { min-width: 0; display: grid; gap: 3px; justify-items: start; }
+.st-diary-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.st-diary-line { font-size: 12.5px; color: var(--st-muted); font-variant-numeric: tabular-nums; }
+.st-diary-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--st-accent); font: inherit; font-size: 12.5px; cursor: pointer; }
+.st-diary-more svg { transition: transform 0.15s; }
+.st-diary-more[aria-expanded='true'] svg { transform: rotate(90deg); }
+.st-diary-history { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--st-border); display: grid; gap: 4px; font-size: 12.5px; }
+.st-diary-history li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.st-diary-when { min-width: 52px; color: var(--st-muted); font-variant-numeric: tabular-nums; }
+
+/* An event: icon + word, never colour alone. */
+.st-diary-event { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12px; white-space: nowrap; color: var(--st-muted); }
+.st-diary-event[data-tone='success'] { color: var(--st-success); }
+.st-diary-event[data-tone='danger'] { color: var(--st-danger); }
+.st-diary-event[data-tone='warning'] { color: var(--st-warning); }
+.st-diary-event[data-tone='info'] { color: var(--st-info); }
+
+.st-diary-days { list-style: none; margin: 0; padding: 0; }
+.st-diary-days > li { padding: 12px 18px; border-bottom: 1px solid var(--st-border); }
+.st-diary-days > li:last-child { border-bottom: 0; }
+.st-diary-days h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--st-muted); }
+.st-diary-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.st-diary-day-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 10px; font-size: 13px; line-height: 1.45; }
+.st-diary-day-change { grid-column: 2; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .st-diary-item, .st-diary-day-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .st-diary-day-change { grid-column: 1; }
+}

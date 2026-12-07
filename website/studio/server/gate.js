@@ -20,6 +20,8 @@
  *   POST /studio-api/google/session    → { session, profile } for a handoff + verifier
  *   ANY  /studio-api/gate/<GitHub API path>
  *   GET  /studio-api/visits?days=30     → the site's visitor numbers (visits.js), editors only
+ *   GET  /studio-api/diary              → Site health's diary (diary.js), editors only
+ *   POST /studio-api/diary { findings } → add what the watch saw on the live site
  *
  * The session never travels in a URL. The browser keeps a random verifier
  * and sends only its SHA-256 (the challenge) along to Google and back; the
@@ -245,7 +247,7 @@ const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')
 // the gate
 // =============================================================================
 
-export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null } = {}) {
+export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null, diary = null } = {}) {
   // Trimmed: a value pasted into Netlify easily picks up a trailing newline.
   const v = (k) => String(env[k] ?? '').trim();
   const cfg = {
@@ -646,20 +648,46 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return 'push';
   }
 
-  async function visitNumbers(req, url) {
+  /** null when she may read the editors' numbers and diary, else the answer to give. */
+  async function editorsOnly(req, what) {
     const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
-    if (!m) return json(401, { message: 'Sign in to the Studio to see visitor numbers.' });
+    if (!m) return json(401, { message: `Sign in to the Studio to see ${what}.` });
     // 401 means "sign in again" to the Studio; 403 means signed in, but not an editor.
     const s = readSession(req);
     const said = s ? (cfg.editors.has(s.email) ? 'push' : 'no') : m[1].startsWith(SESSION_PREFIX) ? 'invalid' : await canPush(m[1]);
-    if (said === 'invalid') return json(401, { message: 'Your sign-in has expired. Sign in again to see visitor numbers.' });
-    if (said !== 'push') return json(403, { message: 'Only the site’s editors can see visitor numbers.' });
+    if (said === 'invalid') return json(401, { message: `Your sign-in has expired. Sign in again to see ${what}.` });
+    if (said !== 'push') return json(403, { message: `Only the site’s editors can see ${what}.` });
+    return null;
+  }
+
+  async function visitNumbers(req, url) {
+    const no = await editorsOnly(req, 'visitor numbers');
+    if (no) return no;
     const v = typeof visits === 'function' ? visits() : visits;
     if (!v) return json(503, { message: 'Visitor numbers aren’t collected here.' });
     const out = await v.report({ days: url.searchParams.get('days') });
     // Now and then, forget days past keeping.
     if (Math.random() < 0.05) v.prune().catch((e) => log(`visits: prune failed: ${e.message}`));
     return json(200, out);
+  }
+
+  // --- Site health's diary ----------------------------------------------------
+  async function diaryPage(req) {
+    const no = await editorsOnly(req, 'the diary');
+    if (no) return no;
+    const d = typeof diary === 'function' ? diary() : diary;
+    if (!d) return json(503, { message: 'The diary isn’t kept here.' });
+    if (req.method === 'GET') return json(200, await d.read());
+    const text = await req.text();
+    if (text.length > 200000) return json(413, { message: 'Too much for the diary at once.' });
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      return json(400, { message: 'Expected a JSON body.' });
+    }
+    if (!body || !Array.isArray(body.findings)) return json(400, { message: 'Expected { findings: [...] }.' });
+    return json(200, await d.record(body.findings));
   }
 
   async function handle(req) {
@@ -672,6 +700,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p === '/studio-api/google/session' && req.method === 'POST') return await session(req);
       if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
+      if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
       return json(404, { message: 'Not found.' });
     } catch (e) {
       return json(500, { message: `The Studio's server failed: ${e.message}` });
