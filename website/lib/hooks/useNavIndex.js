@@ -38,13 +38,15 @@ export function getNavIndexForPath(pathname, surface = 'desktop') {
 
   if (surface === 'mobile') {
     if (pathname === '/toolbox' || pathname.startsWith('/toolbox/')) return 3;
-    if (pathname === '/neoflix' || pathname.startsWith('/neoflix/') || pathname === '/contact') return 0;
+    if (pathname === '/neoflix' || pathname.startsWith('/neoflix/') || pathname === '/contact' || pathname === '/privacy') return 0;
     const match = MOBILE_DOCK_ORDER.find((n) => n.path === pathname);
     return match ? match.index : 2;
   }
 
   if (pathname === '/toolbox' || pathname.startsWith('/toolbox/')) return 4;
   if (pathname.startsWith('/neoflix/')) return 1;
+  // Privacy has no tab of its own; it sits with Contact, which links to it.
+  if (pathname === '/privacy') return 3;
   const match = DESKTOP_NAV_ORDER.find((n) => n.path === pathname);
   return match ? match.index : 0;
 }

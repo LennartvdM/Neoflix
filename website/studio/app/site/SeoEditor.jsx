@@ -26,6 +26,7 @@ const NAMES = {
   '/neoflix': 'Neoflix',
   '/publications': 'Publications',
   '/contact': 'Contact',
+  '/privacy': 'Privacy',
   '/toolbox': 'Toolbox (front page)',
 };
 

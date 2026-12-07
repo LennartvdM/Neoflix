@@ -65,6 +65,11 @@ export const ROUTE_META = {
     // page that owns the content — and the sitemap skips it.
     canonicalPath: '/neoflix',
   },
+  '/privacy': {
+    title: `Privacy | ${SITE_NAME}`,
+    description:
+      'Neoflix sets no cookies and shows no ads. What the site counts, what stays in your browser, and how editors who sign in with Google are handled.',
+  },
   '/toolbox': {
     title: `Toolbox | ${SITE_NAME}`,
     description:
