@@ -10,7 +10,7 @@
  * browser only (localStorage): `seen` holds each finding's signature when
  * she last saw it, so a finding is new again when it gets worse (more
  * pages, a higher level); `snoozed` holds until-when and in what shape; `last` the findings
- * she saw last time, so the watch can say what has been fixed since.
+ * she saw last time, `introduced` whether she has read how it works, so the watch can say what has been fixed since.
  */
 import { createStore, useStore } from './store.js';
 import { ws, getBackend } from './workspace.js';
@@ -23,9 +23,9 @@ const SETTLE = 4000; // after an edit, wait this long before looking again
 function loadMemo() {
   try {
     const m = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { seen: m.seen || {}, snoozed: m.snoozed || {}, last: m.last || null };
+    return { seen: m.seen || {}, snoozed: m.snoozed || {}, last: m.last || null, introduced: !!m.introduced };
   } catch {
-    return { seen: {}, snoozed: {}, last: null };
+    return { seen: {}, snoozed: {}, last: null, introduced: false };
   }
 }
 function saveMemo(memo) {
@@ -36,7 +36,7 @@ function saveMemo(memo) {
   }
 }
 
-export const watch = createStore({ status: 'idle', findings: [], at: null, error: null, traffic: 'unknown', memo: loadMemo() });
+export const watch = createStore({ status: 'idle', findings: [], scope: null, at: null, error: null, memo: loadMemo() });
 export const useWatch = (sel) => useStore(watch, sel);
 
 const URGENT = new Set(['now', 'soon']);
@@ -57,6 +57,13 @@ export function markSeen() {
   for (const f of findings) seen[f.id] = f.sig;
   const last = Object.fromEntries(findings.filter((f) => f.level !== 'good').map((f) => [f.id, f.title]));
   const next = { ...memo, seen, last };
+  saveMemo(next);
+  watch.set({ memo: next });
+}
+
+/** She has read (or closed) the explanation of how the watch works. */
+export function setIntroduced(on = true) {
+  const next = { ...watch.get().memo, introduced: on };
   saveMemo(next);
   watch.set({ memo: next });
 }
@@ -98,8 +105,8 @@ export function refreshWatch({ force = false } = {}) {
   running = (async () => {
     try {
       const [{ gatherAndRun }, t] = await Promise.all([import('../lib/watchRun.js'), visitorNumbers(force)]);
-      const findings = await gatherAndRun({ traffic: t });
-      watch.set({ status: 'ready', findings, at: Date.now(), traffic: t ? 'yes' : 'no' });
+      const { findings, scope } = await gatherAndRun({ traffic: t });
+      watch.set({ status: 'ready', findings, scope, at: Date.now() });
     } catch (e) {
       watch.set({ status: 'error', error: e?.message || String(e) });
     } finally {

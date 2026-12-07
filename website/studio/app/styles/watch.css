@@ -15,6 +15,16 @@
 .st-watch-item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--st-border); }
 .st-watch-item:last-child { border-bottom: 0; }
 
+/* The first-visit explanation (reopened from the ? in the header). */
+.st-watch-intro { padding: 14px 18px 16px; border-bottom: 1px solid var(--st-border); background: var(--st-accent-soft); font-size: 13.5px; line-height: 1.55; color: var(--st-text-2); }
+.st-watch-intro h3 { margin: 0 0 4px; font-size: 14px; color: var(--st-text); }
+.st-watch-intro p { margin: 0 0 10px; max-width: 80ch; }
+.st-watch-legend { display: grid; gap: 6px; margin: 0 0 12px; }
+.st-watch-legend > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; }
+.st-watch-legend dd { margin: 0; }
+
+.st-watch-scope { margin: 0; padding: 8px 18px; border-bottom: 1px solid var(--st-border); background: var(--st-bg-subtle); font-size: 12.5px; line-height: 1.5; color: var(--st-muted); }
+
 /* Level: icon + word, never colour alone. */
 .st-watch-level {
   justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 5px;
@@ -44,6 +54,7 @@
   border: 1px solid var(--st-border); background: var(--st-bg-subtle); font-size: 12px; color: var(--st-text-2);
 }
 .st-watch-why li svg { color: var(--st-faint); }
+.st-watch-why li.st-watch-why-lead { border: 0; background: none; padding-left: 0; color: var(--st-muted); }
 .st-watch-why li[data-yes] svg { color: var(--st-accent); }
 
 .st-watch-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }

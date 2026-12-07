@@ -135,7 +135,7 @@ export const SNIPPET = ask(
         level: 'soon',
         id: `desc-top:${x.rel}`,
         title: `Give “${x.title}” a description`,
-        detail: `It’s among the most-read pages; search results show its first paragraph instead: ${quote(x.lead)}`,
+        detail: `It’s one of the most-read pages, and Google shows its first paragraph under the title instead: ${quote(x.lead)}`,
       })),
       say(() => ({ level: 'later', group: 'desc-none' })),
     ),
@@ -280,24 +280,25 @@ const toolboxTarget = (x) => ({ kind: 'page', rel: x.rel });
 const GROUPS = {
   'desc-none': {
     title: (k) => `${n(k, 'page')} without a description of ${k === 1 ? 'its' : 'their'} own`,
-    detail: 'Search results show the opening paragraph instead. Fine, but a written one sells the page better. Most-read first:',
+    detail: 'Google shows the page’s first paragraph under its title instead. That works, but a description written for the purpose tells searchers better why to click.',
   },
   'desc-generic': {
-    title: (k) => `${n(k, 'page')} that search results describe with a stock sentence`,
-    detail: 'No description, and the opening paragraph is too short to use. Add a description under the title.',
+    title: (k) => `${n(k, 'page')} that Google can only describe with a stock sentence`,
+    detail: 'They have no description, and their first paragraph is too short to stand in for one. Add a description under the page title.',
   },
   'desc-thin': {
     title: (k) => `${n(k, 'page')} with a one-line description and little else`,
-    detail: 'A short label works as a subtitle; with a short opening paragraph behind it, search results have almost nothing to show.',
+    detail: 'A short label works as a subtitle. But with only a short first paragraph behind it, Google has almost nothing to show under the title.',
   },
-  'desc-long': { title: (k) => `${n(k, 'description')} longer than search results show`, detail: 'Google cuts after about 158 characters; put what matters first.' },
-  'title-long': { title: (k) => `${n(k, 'title')} too long for search results`, detail: `With “| Neoflix Toolbox” added they pass ${TITLE_FITS} characters, so Google cuts them.` },
+  'desc-long': { title: (k) => `${n(k, 'description')} longer than Google shows`, detail: 'Google shows about 158 characters and cuts the rest, so put what matters first.' },
+  'title-long': { title: (k) => `${n(k, 'title')} too long for Google`, detail: `Google adds “| Neoflix Toolbox” and shows about ${TITLE_FITS} characters, so the end of these is cut off. A shorter title, or the key words first, fixes it.` },
   'site-desc-none': { title: (k) => `${n(k, 'site page')} without a description`, detail: 'Search results and shared links will show whatever text they find first.', target: { kind: 'site', which: 'seo' } },
   'site-desc-long': { title: (k) => `${n(k, 'site page description')} too long for search results`, detail: 'Google cuts after about 158 characters.', target: { kind: 'site', which: 'seo' } },
   'site-desc-short': { title: (k) => `${n(k, 'site page description')} under 70 characters`, detail: 'There’s room to say more about the page.', target: { kind: 'site', which: 'seo' } },
   'dead-ends': {
     title: (k, xs) => `${n(xs.reduce((a, x) => a + x.views, 0), 'visit')} reached ${k === 1 ? 'an address that doesn’t exist' : `${k} addresses that don’t exist`}`,
-    detail: 'Something links to them — an old bookmark, a post, a printed code. Ask your developer to send each to the right page (a row in movedPages.js).',
+    detail: 'Something out there links to them: an old bookmark, a post, a printed QR code. Visitors who follow it get “page not found”. Your developer can send each address on to the right page; copy the list for them.',
+    copy: (xs) => xs.map((x) => `${x.label}${x.guess ? ` → ${x.guess}` : ''}   (${times(x.views)})`).join('\n'),
     target: null,
   },
   'new-sources': { title: (k, xs) => `${k === 1 ? xs[0].host : `${k} sites`} started sending visitors`, detail: 'New this week; none in the six weeks before.', target: { kind: 'visitors' } },
@@ -358,8 +359,8 @@ export function runWatch(facts) {
       advice: {
         level: 'soon',
         id: `same-snippet:${ps.map((p) => p.rel).sort().join('|')}`,
-        title: `${ps.length} pages show the same search snippet`,
-        detail: `${quote(s)} Search engines may treat them as one page. Give each its own description.`,
+        title: `${ps.length} pages show the same text in Google`,
+        detail: `Under each title Google would show ${quote(s)}. Pages that look alike may be shown as one. Give each its own description.`,
         items: ps.map((p) => ({ label: p.title, target: toolboxTarget(p) })),
       },
       path: [{ q: 'Search results show the same text for several pages', yes: true }],
@@ -385,7 +386,7 @@ export function runWatch(facts) {
     for (const [path, views] of Object.entries(facts.traffic.wide?.pages || {})) {
       if (path === '…' || known.has(path)) continue;
       const x = { path, views, plausible: plausible(path), guess: nearest(path, known) };
-      run(DEAD_END, x, { label: path, views, verb: 'reached', note: x.guess ? `probably meant ${x.guess}` : null, target: null });
+      run(DEAD_END, x, { label: path, views, guess: x.guess, verb: 'reached', note: x.guess ? `probably meant ${x.guess}` : null, target: null });
     }
     const pulse = pulseOf(facts.traffic, now);
     if (pulse) run(PULSE, pulse, null);
@@ -473,6 +474,7 @@ function assemble(leaves) {
       detail: spec.detail,
       items: subjects.map(({ label, note, target, views, verb = 'read' }) => ({ label, note: [views ? `${verb} ${times(views)}` : null, note].filter(Boolean).join(' · ') || null, target })),
       target: spec.target === undefined ? subjects[0]?.target || null : spec.target,
+      copy: spec.copy ? spec.copy(subjects) : null,
       path: g.path,
       weight: LEVEL_WEIGHT[g.level] + Math.min(99, reads),
       count: k,

@@ -35,6 +35,7 @@ const field = (text, path) => {
   }
 };
 
+/** → { findings, scope }: what needs her, and what was read to decide it. */
 export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   const index = await ensurePagesIndex();
   const paths = Object.keys(index).sort();
@@ -100,5 +101,16 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
     known,
     work: { drafts, crs: st.crs || [] },
   });
-  return findings.map((f) => ({ ...f, sig: signature(f) }));
+  // What the watch read, so the panel can say so.
+  const days = traffic?.wide?.days || [];
+  const first = days.findIndex((d) => d.visits > 0 || d.views > 0);
+  const scope = {
+    pages: res.reports.length,
+    sitePages: sitePages.length,
+    papers: papers.length,
+    files: files.length,
+    // null: no visitor numbers here at all; otherwise how many days have visits, and how many visits.
+    visitors: traffic ? { days: first < 0 ? 0 : days.length - first, visits: traffic.wide?.visits || 0 } : null,
+  };
+  return { findings: findings.map((f) => ({ ...f, sig: signature(f) })), scope };
 }

@@ -203,6 +203,17 @@ below it):
   the Studio is open, and the sidebar badge counts urgent findings she
   hasn't seen. *Set aside* hides a finding for a month, unless it changes.
   What she has seen and set aside is kept in her browser only.
+
+  It explains itself to a beginner: the first time she opens it, a short
+  *How the watch works* says what it reads, what each level means and
+  what *Why*, *Set aside* and the badge do (the **?** in its header brings
+  it back). A line under the header says what it just read and what the
+  visitor numbers allow — none here (a local copy), none yet, too few days
+  to judge a drop, or six weeks — so she knows when the ranking is by
+  readers and when it can't be. A finding meant for the developer (dead
+  ends) has *Copy for your developer*, which copies the addresses with the
+  page each probably meant. Keep its words plain: say what happens to a
+  reader or in Google, not the name of the mechanism.
 - **Visitors** — how many people visit the site, over the last 7, 30 or 90
   days or a year: visits, pages viewed and papers downloaded, visits per day
   (per week over a year, with a table view), and ranked lists of the pages

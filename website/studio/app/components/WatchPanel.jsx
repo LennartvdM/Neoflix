@@ -5,19 +5,65 @@
  * current is state/watch.js.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertOctagon, Clock, Lightbulb, Sparkles, Radar, RefreshCw, ChevronRight, ArrowRight, Check, X, BellOff, Bell } from 'lucide-react';
-import { useWatch, refreshWatch, markSeen, snooze, isSnoozed } from '../state/watch.js';
+import { AlertOctagon, Clock, Lightbulb, Sparkles, Radar, RefreshCw, ChevronRight, ArrowRight, Check, X, BellOff, Bell, Copy, HelpCircle } from 'lucide-react';
+import { useWatch, refreshWatch, markSeen, snooze, isSnoozed, setIntroduced } from '../state/watch.js';
 import { href } from '../lib/router.js';
 import { STUDIO } from '../config.js';
-import { IconButton, Spinner, timeAgo } from './ui.jsx';
+import { Button, IconButton, Spinner, timeAgo, toast } from './ui.jsx';
 import '../styles/watch.css';
 
 const LEVEL = {
-  now: { label: 'Now', tone: 'danger', icon: AlertOctagon },
-  soon: { label: 'Soon', tone: 'warning', icon: Clock },
-  later: { label: 'Later', tone: 'info', icon: Lightbulb },
-  good: { label: 'Good news', tone: 'success', icon: Sparkles },
+  now: { label: 'Now', tone: 'danger', icon: AlertOctagon, means: 'Broken for readers today.' },
+  soon: { label: 'Soon', tone: 'warning', icon: Clock, means: 'Costs you readers, or a place in Google.' },
+  later: { label: 'Later', tone: 'info', icon: Lightbulb, means: 'Worth doing when there’s time.' },
+  good: { label: 'Good news', tone: 'success', icon: Sparkles, means: 'Nothing to do; just so you know.' },
 };
+
+/** What the visitor numbers allow the watch to do, in one sentence. */
+function visitorLine(v) {
+  if (!v) return 'Visitor numbers are only counted on the live site, so here pages aren’t ranked by how much they’re read.';
+  if (!v.visits) return 'No visits counted yet. Once they come in, much-read pages move up the list, and the watch notices if visits stop.';
+  if (v.days < 21) return `Visitor numbers: ${v.days} ${v.days === 1 ? 'day' : 'days'} so far. Enough to rank pages by readers; a drop in visits is watched for after three weeks.`;
+  return 'Visitor numbers: the last six weeks, used to rank pages by readers and to notice if visits drop.';
+}
+const scopeLine = (sc) => {
+  const parts = [`${sc.pages} toolbox pages`, `${sc.sitePages} site pages`, `${sc.papers} papers`, `${sc.files} files`];
+  return `Read just now: ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}.`;
+};
+
+function Intro({ onDone }) {
+  return (
+    <div className="st-watch-intro">
+      <h3>How the watch works</h3>
+      <p>
+        It reads the whole site — every toolbox page, the site’s own pages, the papers and the files — and, once there are visitor numbers, what people
+        read. Then it lists what needs you, most urgent first:
+      </p>
+      <dl className="st-watch-legend">
+        {Object.values(LEVEL).map((L) => (
+          <div key={L.label}>
+            <dt>
+              <span className="st-watch-level" data-tone={L.tone}>
+                <L.icon size={13} aria-hidden="true" />
+                {L.label}
+              </span>
+            </dt>
+            <dd>{L.means}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        Each item links to where you fix it. <strong>Why</strong> shows the reasoning step by step, so you can judge it yourself. <strong>Set aside</strong>{' '}
+        hides an item for a month. The watch looks again by itself as you work; the number next to <em>Site health</em> in the sidebar counts new urgent
+        items.
+      </p>
+      <Button size="sm" variant="primary" onClick={onDone}>
+        Got it
+      </Button>
+    </div>
+  );
+}
+
 const SHOWN = 6;
 const ITEMS = 3;
 
@@ -42,8 +88,10 @@ export function targetHref(t) {
 }
 
 export default function WatchPanel() {
-  const { status, findings, at, error, traffic, memo } = useWatch((s) => s);
+  const { status, findings, scope, at, error, memo } = useWatch((s) => s);
   const [more, setMore] = useState(false);
+  const [help, setHelp] = useState(false);
+  const intro = help || !memo.introduced;
   const [showSnoozed, setShowSnoozed] = useState(false);
   // What was new when she opened the page stays marked "New" while she is here.
   const openedWith = useRef(null);
@@ -80,8 +128,24 @@ export default function WatchPanel() {
           <p>What needs you, most urgent first: weighed by what readers and search engines see.</p>
         </div>
         {at && <span className="st-small st-muted st-hide-narrow">{busy ? 'Looking…' : `Looked ${timeAgo(at)}`}</span>}
+        {!intro && <IconButton icon={HelpCircle} label="How the watch works" onClick={() => setHelp(true)} />}
         <IconButton icon={RefreshCw} label="Look again" onClick={() => refreshWatch({ force: true })} disabled={busy} />
       </div>
+
+      {scope && (
+        <p className="st-watch-scope">
+          {scopeLine(scope)} {visitorLine(scope.visitors)}
+        </p>
+      )}
+
+      {intro && (
+        <Intro
+          onDone={() => {
+            setHelp(false);
+            setIntroduced(true);
+          }}
+        />
+      )}
 
       {status === 'error' && !findings.length && <p className="st-watch-empty st-muted">The watch couldn’t run: {error}</p>}
       {(status === 'idle' || status === 'running') && !findings.length && (
@@ -114,7 +178,6 @@ export default function WatchPanel() {
             {showSnoozed ? 'Back to the watch' : `${asleep.length} set aside`}
           </button>
         )}
-        {traffic === 'no' && <span className="st-small st-muted">Without visitor numbers here, pages aren’t ranked by readers.</span>}
       </div>
 
       {fixed.length > 0 && !showSnoozed && (
@@ -139,7 +202,7 @@ function Finding({ f, fresh, snoozed }) {
   const shown = all ? items : items.slice(0, ITEMS);
   return (
     <li className="st-watch-item" data-level={f.level}>
-      <span className="st-watch-level" data-tone={L.tone}>
+      <span className="st-watch-level" data-tone={L.tone} title={L.means}>
         <L.icon size={13} aria-hidden="true" />
         {L.label}
       </span>
@@ -171,6 +234,7 @@ function Finding({ f, fresh, snoozed }) {
         )}
         {why && (
           <ul className="st-watch-why" aria-label="Why this is here">
+            <li className="st-watch-why-lead">Why it’s here:</li>
             {f.path.map((s, i) => (
               <li key={i} data-yes={s.yes || undefined}>
                 {s.yes ? <Check size={12} aria-hidden="true" /> : <X size={12} aria-hidden="true" />}
@@ -191,6 +255,12 @@ function Finding({ f, fresh, snoozed }) {
                 {go.label} <ArrowRight size={13} aria-hidden="true" />
               </a>
             ))}
+          {f.copy && (
+            <button type="button" className="st-watch-link" onClick={() => copyText(f.copy)}>
+              <Copy size={13} aria-hidden="true" />
+              Copy for your developer
+            </button>
+          )}
           <button type="button" className="st-watch-link" aria-expanded={why} onClick={() => setWhy((v) => !v)}>
             <ChevronRight size={13} aria-hidden="true" className="st-watch-chev" data-open={why || undefined} />
             Why
@@ -203,4 +273,13 @@ function Finding({ f, fresh, snoozed }) {
       </div>
     </li>
   );
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Copied. Paste it into a message to your developer.');
+  } catch {
+    toast('Couldn’t copy here; select the addresses above instead.', { tone: 'error' });
+  }
 }
