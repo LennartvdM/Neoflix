@@ -5,7 +5,7 @@
  * useJsFile (see useJsFile.js); none of them knows which file it is in.
  */
 import React, { useMemo, useRef, useState } from 'react';
-import { Bold, Italic, Link2, BookOpen, Heading3, List, Eye, PenLine, Columns2, AlertTriangle, Check, Smartphone, Laptop, Plus, X } from 'lucide-react';
+import { Bold, Italic, Link2, BookOpen, Heading3, List, Eye, PenLine, Columns2, AlertTriangle, Check, Smartphone, Tablet, Laptop, Plus, X } from 'lucide-react';
 import { renderMarkdown } from '../../../lib/utils/renderMarkdown.js';
 import { AutoTextarea, Badge, IconButton, Segmented, useAsk } from '../components/ui.jsx';
 import { pickPage } from '../components/pickers.jsx';
@@ -233,14 +233,18 @@ export function SyncBadge({ ok, label }) {
   );
 }
 
-/** The laptop homepage's headline over its video still. */
-export function LaptopPreview({ still, children, label = 'Laptop' }) {
+/** The laptop homepage's headline over its video still — or, `pale`, on the page's own ground. */
+export function LaptopPreview({ still, children, label = 'Laptop', pale }) {
   const url = still ? assetUrl(still) : null;
   return (
     <figure className="st-laptop-preview" aria-label={`${label} preview`}>
-      <div className="st-laptop-screen" style={url ? { backgroundImage: `url("${url}")` } : undefined}>
-        <div className="st-laptop-shade" />
-        <div className="st-laptop-text">{children}</div>
+      <div className="st-laptop-screen" data-pale={pale || undefined} style={url ? { backgroundImage: `url("${url}")` } : undefined}>
+        {pale ? children : (
+          <>
+            <div className="st-laptop-shade" />
+            <div className="st-laptop-text">{children}</div>
+          </>
+        )}
       </div>
       <figcaption>
         <Laptop size={12} /> {label}
@@ -324,17 +328,56 @@ export function PhoneLinesField({ lines, onChange, label = 'Phone lines' }) {
 }
 
 /**
- * The laptop homepage's story section: the video on one side and the
- * section's three sentences beside it — the current one dark, the others
- * grey (StoryDesktopLayout).
+ * A chapter heading's lines as the laptop sets them (StoryDesktopLayout):
+ * line1, then — joined to it by line1suffix, or on its own line — the
+ * highlight and what follows; then line3 and line4.
  */
-export function LaptopStoryPreview({ headlines, active, still, videoLeft }) {
-  const url = still ? assetUrl(still) : null;
+const laptopHeading = (h = {}) =>
+  [
+    h.line1suffix ? (
+      <>
+        {h.line1}
+        {h.line1suffix}
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ) : (
+      h.line1
+    ),
+    !h.line1suffix && (
+      <>
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ),
+    h.line3,
+    h.line4,
+  ].filter(Boolean);
+
+/**
+ * A story section on a laptop, as one screen (StoryDesktopLayout): the
+ * blurred video behind it all, the chapter heading, and a band holding
+ * the video beside the section's sentences — the current one on a pale
+ * bar with its progress line, a rule running from it to the screen's
+ * edge. Placed by the site's own proportions at 1440×900. The two
+ * sections mirror each other; the data's `orientation` names the side
+ * the layout measures the video from, which is the opposite of the side
+ * it appears on, so this takes the side it is seen on.
+ */
+export function LaptopStoryPreview({ header, headlines, active, still, backdrop, videoSide = 'left' }) {
+  const ground = backdrop ? assetUrl(backdrop) : null;
+  const video = still ? assetUrl(still) : null;
   return (
     <figure className="st-laptop-preview" aria-label="Laptop preview">
-      <div className="st-laptop-screen st-laptop-story" data-video-left={videoLeft || undefined}>
-        <div className="st-laptop-video" style={url ? { backgroundImage: `url("${url}")` } : undefined} />
-        <div className="st-laptop-list">
+      <div className="st-laptop-screen st-laptop-story" data-video={videoSide} style={ground ? { backgroundImage: `url("${ground}")` } : undefined}>
+        <div className="st-laptop-heading">
+          {laptopHeading(header).map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </div>
+        <div className="st-laptop-band" />
+        <div className="st-laptop-video" style={video ? { backgroundImage: `url("${video}")` } : undefined} />
+        <div className="st-laptop-captions">
           {(headlines || []).map((h, i) => (
             <p key={i} data-active={i === active || undefined}>
               {h?.firstLine}
@@ -348,5 +391,103 @@ export function LaptopStoryPreview({ headlines, active, still, videoLeft }) {
         <Laptop size={12} /> Laptop
       </figcaption>
     </figure>
+  );
+}
+
+/**
+ * The opening screen as laptops and tablets draw it (IntroSlide): the
+ * logo, then the three words and the tagline, on the page's pale ground.
+ * Sized in container units, so one drawing serves both screens.
+ */
+export function IntroScreen({ words, tagline, device = 'laptop' }) {
+  return (
+    <div className="st-intro-screen" data-device={device}>
+      <div className="st-intro-logo">
+        <img src={assetUrl('website/public/favicon.svg')} alt="" draggable="false" />
+        <span>Neoflix</span>
+      </div>
+      <div className="st-intro-words">
+        <span className="st-intro-headline">
+          {(words || []).map((w, i) => (
+            <span key={i} data-accent={i === 1 || undefined}>
+              {w?.text}
+            </span>
+          ))}
+        </span>
+        <span className="st-intro-tagline">{tagline}</span>
+      </div>
+    </div>
+  );
+}
+
+/** An upright tablet. Tablets are given the laptop's words, in their own arrangement. */
+export function TabletPreview({ children, label = 'Tablet' }) {
+  return (
+    <figure className="st-tablet-preview" aria-label={`${label} preview`}>
+      <div className="st-tablet-screen">{children}</div>
+      <figcaption>
+        <Tablet size={12} /> {label}
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * A chapter heading's lines as the upright tablet sets them
+ * (StoryTabletLayout) — which joins and drops lines differently from the
+ * laptop, so it is copied here rather than shared.
+ */
+const tabletHeading = (h = {}) =>
+  [
+    h.line1suffix ? (
+      <>
+        {h.line1}
+        {h.line1suffix}
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ) : (
+      h.line1
+    ),
+    h.line1suffix ? (
+      h.line3
+    ) : (
+      <>
+        {h.line2prefix}
+        <em>{h.line2highlight}</em>
+        {h.line2suffix}
+      </>
+    ),
+    h.line1suffix ? h.line4 : h.line3,
+  ].filter(Boolean);
+
+/**
+ * A story section on an upright tablet: one screen holding the chapter
+ * heading, the video, and the section's sentences beneath it — the current
+ * one on a pale bar with its progress line (StoryTabletLayout + TravellingBar).
+ */
+export function TabletStoryPreview({ header, headlines, active, still, backdrop }) {
+  const ground = backdrop ? assetUrl(backdrop) : null;
+  const video = still ? assetUrl(still) : null;
+  return (
+    <TabletPreview>
+      <div className="st-tablet-story" style={ground ? { backgroundImage: `url("${ground}")` } : undefined}>
+        <div className="st-tablet-heading">
+          {tabletHeading(header).map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </div>
+        <div className="st-tablet-video" style={video ? { backgroundImage: `url("${video}")` } : undefined} />
+        <div className="st-tablet-captions">
+          {(headlines || []).map((h, i) => (
+            <p key={i} data-active={i === active || undefined}>
+              {h?.firstLine}
+              <br />
+              {h?.secondLine}
+            </p>
+          ))}
+        </div>
+      </div>
+    </TabletPreview>
   );
 }

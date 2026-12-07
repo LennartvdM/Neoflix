@@ -147,11 +147,18 @@ ignores it, and a sync from GitBook would write the page back without it
 Under **Site pages**, at the top of the sidebar (the toolbox's page tree is
 below it):
 
-- **Homepage** — every sentence once, with a laptop and a phone mock-up
-  side by side. The laptop and phone versions are separate in the site's
-  code; the Studio shows both, warns when they disagree, and can copy the
-  laptop wording to the phone in one click. Chapter headings are written
-  once and fill in both.
+- **Homepage** — every sentence once, with a laptop, an upright tablet and
+  a phone mock-up side by side. The laptop and phone versions are separate
+  in the site's code; the Studio shows both, warns when they disagree, and
+  can copy the laptop wording to the phone in one click. Tablets show the
+  laptop's words in their own arrangement (on an upright tablet a story
+  section is one screen: heading, video, its three sentences), so the
+  tablet is drawn but has no fields of its own. The mock-ups are drawn
+  from the real layouts — `LaptopStoryPreview` and `TabletStoryPreview` in
+  `site/fields.jsx` copy `StoryDesktopLayout.jsx` and `StoryTabletLayout.jsx`
+  (proportions, and how each splits a heading into lines; the two differ):
+  change a layout and its mock-up together. Chapter headings are written once and fill
+  in all three.
 - **Neoflix page** — section titles, text (with a “link to a toolbox page”
   button that checks the link exists) and where each video sits.
 - **Publications** — the page's heading and the sentence under it (the
@@ -176,7 +183,55 @@ below it):
   is used, and which are unused. Upload, replace or delete.
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, and similar housekeeping, each linked to the
-  page that needs it.
+  page that needs it. At the top, **the watch**: a short list of what
+  needs her, ranked *Now / Soon / Later / Good news*, each with a link to
+  where it's fixed and a *Why* that shows the reasoning. It combines the
+  checks with what nothing else in the Studio knows:
+  - what Google is actually shown for each page (the build's own
+    `toolboxRouteMeta`), and which titles and descriptions get cut off
+  - which pages people read: a flaw on a much-read page comes first
+  - addresses visitors reach that don't exist, with the page they probably
+    meant
+  - visits stopping or falling sharply, and new sites sending visitors
+  - papers missing an abstract, keywords, licence, PDF or final citation
+  - heavy images and videos, files stored twice
+  - unsaved edits left for days, and change requests nobody reviewed
+
+  It is rules, not AI: one small decision tree per subject
+  (`app/lib/watch.js`, tested in `test/watch.test.mjs`), fed from her
+  working copy by `app/lib/watchRun.js`. It runs in the background while
+  the Studio is open, and the sidebar badge counts urgent findings she
+  hasn't seen. *Set aside* hides a finding for a month, unless it changes.
+  What she has seen and set aside is kept in her browser only.
+
+  It explains itself to a beginner: the first time she opens it, a short
+  *How the watch works* says what it reads, what each level means and
+  what *Why*, *Set aside* and the badge do (the **?** in its header brings
+  it back). A line under the header says what it just read and what the
+  visitor numbers allow — none here (a local copy), none yet, too few days
+  to judge a drop, or six weeks — so she knows when the ranking is by
+  readers and when it can't be. A finding meant for the developer (dead
+  ends) has *Copy for your developer*, which copies the addresses with the
+  page each probably meant. Keep its words plain: say what happens to a
+  reader or in Google, not the name of the mechanism.
+
+  Beside *Set aside*, three quiet icons hand a finding to an AI assistant:
+  copy it as a prompt, save that prompt as a Markdown file, or copy just
+  its facts as JSON. The prompt is written by `app/lib/watchPrompt.js`,
+  not by an AI: what is wrong, why (the watch's own reasoning), the real
+  files, the steps, the CLAUDE.md rules that apply, what stays the
+  editor's call (her words: descriptions and titles are proposed, not
+  written), and when it is done (the test that raised it, the build, a
+  pull request for her to review). Only findings an assistant can fix in
+  the repository offer it; a new rule that can be fixed gets a recipe
+  there and a case in `test/watchPrompt.test.mjs`.
+- **Visitors** — how many people visit the site, over the last 7, 30 or 90
+  days or a year: visits, pages viewed and papers downloaded, visits per day
+  (per week over a year, with a table view), and ranked lists of the pages
+  read, where visitors came from, devices, countries, papers downloaded and
+  links followed out. Counted by the site itself without cookies (see
+  *Privacy and security*); the numbers start from the day it went live and
+  are shown only on the live site, to editors.
 
 ### Still done by a developer (or by asking the AI assistant)
 
@@ -369,8 +424,20 @@ posts on each commit.
 - `/studio/` is `noindex`, excluded in `robots.txt`, never framed and never
   cached. The public pages don't load any Studio code — `build.sh`'s smoke
   checks fail the deploy if they ever do.
-- No cookies, no analytics, no third-party services. Every edit is an
-  ordinary, attributed commit in the repository.
+- No cookies and no third-party services. Every edit is an ordinary,
+  attributed commit in the repository.
+- The visitor numbers are counts, not records. The site's beacon
+  (`website/lib/visits.js`) says which page was shown, and on the first
+  page of a visit which site linked to it (host only) and whether a laptop,
+  tablet or phone layout was drawn; Netlify adds a country.
+  `server/visits.js` adds that to the day's totals in Netlify Blobs and
+  keeps nothing else — no cookie, no browser storage, no identifier, no
+  address, no user agent — so no two page views can be tied together.
+  Robots, frames, the preview tab, automated browsers and visitors who ask
+  not to be tracked (Do Not Track, Global Privacy Control) aren't counted.
+  Days older than 400 are forgotten. Only editors can read them: a Google
+  session on the editor list, or a GitHub sign-in that can push to the
+  repository (`/studio-api/visits` in `gate.js`).
 
 ---
 
@@ -449,7 +516,9 @@ don't trust (`--host`).
 | `website/studio/core/gitbook/` | GitBook markdown ⟷ editor document, **source-preserving**: untouched blocks are written back byte-for-byte |
 | `website/studio/core/jsfields.js` | Reads and edits single values in the site's JS content modules by source range — never reformats a file |
 | `website/studio/core/backends/` | Storage: `local.js` (dev server → git CLI) and `github.js` (REST, device-flow sign-in); same contract (`contract.js`) |
-| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`), and `gate.js`: Google sign-in and the GitHub gate, deployed as the Netlify Function in `server/functions/` — the site's only server-side code |
+| `website/studio/server/` | The dev-server plugin and local git API (`devApi.js`, `localApi.js`); `gate.js`: Google sign-in, the GitHub gate and the visitor numbers for editors; `visits.js`: the cookieless visitor counter. Both are deployed as Netlify Functions from `server/functions/` — the site's only server-side code |
+| `website/studio/app/lib/watch.js`, `watchRun.js`, `watchPrompt.js`, `state/watch.js`, `components/WatchPanel.jsx` | The watch: the rules (pure, one decision tree per subject; a new rule is a tree plus a test), the gathering of facts from her working copy, the brief for an AI assistant, the background runs and what she has seen, the panel on Site health |
+| `website/studio/app/views/Visitors.jsx` | The *Visitors* page: reads `/studio-api/visits` through the backend (`github.js` `visitorNumbers`); in local mode there is nothing to read and it says so. The site's half is `website/lib/visits.js` |
 | `website/studio/app/components/Stage.jsx`, `SignIn.jsx`, `Reauth.jsx`, `Welcome.jsx`, `account.jsx` | Arriving and leaving: the front door on the site's backdrop, the arrival, signing in again mid-session, the first-visit welcome and tour, the account menu (styles in `app/styles/door.css`; what the door remembers in `app/lib/profile.js`) |
 | `website/studio/app/components/overlay.jsx` | How things float: exit animations, margin-based dismissal, the one shared tooltip, hover cards, the spotlight, flick-to-dismiss (styles in `app/styles/overlays.css`; hover and press response in `app/styles/feel.css`) |
 | `website/studio/test/` | Round-trip tests over all 74 real toolbox pages, every content-module field, both backends; a seeded fuzz of random edits on every page (`gitbook-fuzz`); data-safety scenarios run against the real workspace and a fake GitHub (`workspace/`, via `workspace-safety`) |

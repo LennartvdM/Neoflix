@@ -427,10 +427,15 @@ export default function BlogPage({ sections, scrollTo, pageTitle }) {
         @media (max-width: 900px) {
           .blog-grid {
             grid-template-columns: 1fr !important;
+            row-gap: 16px;
             padding: 96px 16px 80px !important;
           }
+          /* Above the article rather than beside it (a portrait tablet):
+             only as tall as its list, not the side column's full height. */
           .blog-grid aside {
             position: static !important;
+            min-height: 0 !important;
+            padding: 28px 22px !important;
           }
           .blog-grid section.blog-section {
             padding: 0 !important;

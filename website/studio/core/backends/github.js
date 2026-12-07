@@ -223,6 +223,37 @@ export class GitHubBackend {
     };
   }
 
+  /**
+   * The site's visitor numbers for the last `days` days (server/visits.js
+   * `report`), from the gate's /studio-api/visits — not GitHub, but signed
+   * in the same way, so a renewed session and a lapsed one are handled as
+   * for every other call. Throws StudioError: 'not-found' where nothing
+   * answers (a local preview), 'auth' when she may not see them.
+   */
+  async visitorNumbers(days = 30) {
+    const url = `${this.#apiBase.replace(/\/github$/, '')}/visits?days=${encodeURIComponent(days)}`;
+    let res;
+    try {
+      res = await this.#fetch(url, { headers: this.#token ? { Authorization: `Bearer ${this.#token}` } : {}, cache: 'no-store' });
+    } catch (err) {
+      throw new StudioError('network', `Could not reach the Studio's server: ${err?.message || err}`, { cause: err });
+    }
+    const renewed = res.headers.get('x-studio-session');
+    if (renewed && renewed !== this.#token) {
+      this.#token = renewed;
+      this.#onSession?.(renewed);
+    }
+    const said = parseBody(await res.text());
+    if (!res.ok) {
+      if (res.status === 401) this.#onUnauthorized?.(typeof said?.message === 'string' ? said.message : null);
+      const code = res.status === 401 || res.status === 403 ? 'auth' : res.status === 404 || res.status === 503 ? 'not-found' : 'unknown';
+      throw new StudioError(code, (typeof said?.message === 'string' && said.message) || `The Studio's server answered ${res.status}.`, { status: res.status });
+    }
+    // The gate answers JSON; anything else (an HTML page) means it isn't there.
+    if (!said || typeof said !== 'object' || !Array.isArray(said.days)) throw new StudioError('not-found', 'Visitor numbers aren’t available here.', { status: res.status });
+    return said;
+  }
+
   // ===========================================================================
   // files
   // ===========================================================================

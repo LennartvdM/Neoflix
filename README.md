@@ -196,10 +196,12 @@ are built at runtime from the clip's filename.
 
 ### Privacy
 
-- **No cookies, no analytics, nothing that needs a consent banner.** Keep it
-  that way: if analytics are ever wanted, it has to be a cookieless option.
-  GoatCounter (free) and Netlify Analytics ($9/mo, zero client JS) are the
-  shortlisted candidates. Still an open decision — `AUDIT.md` §6.2.
+- **No cookies, nothing that needs a consent banner.** Visitor numbers are
+  counted by the site itself, without cookies or identifiers: `lib/visits.js`
+  sends a beacon to `/api/visit`, `studio/server/visits.js` keeps only daily
+  totals (Netlify Blobs), and editors read them on the Studio's *Visitors*
+  page. That settles `AUDIT.md` §6.2 with no third party and no fee. The
+  rules for keeping it consent-free are CLAUDE.md rule 8.
 - Inter and Montserrat are **self-hosted** (`public/fonts/`,
   `shared/fonts.css`). Don't reintroduce a Google Fonts `<link>` — the CSP
   forbids it and a smoke check fails the build if one appears.

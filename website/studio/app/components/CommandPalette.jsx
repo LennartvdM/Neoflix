@@ -22,7 +22,7 @@ import { createPortal } from 'react-dom';
 import MiniSearch from 'minisearch';
 import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
-  Sun, PanelLeft, Image as ImageIcon, HeartPulse, Settings as SettingsIcon, Keyboard, LayoutDashboard, Radio, ExternalLink,
+  Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
@@ -182,7 +182,7 @@ function score(q, title, keys = '') {
 // ---------------------------------------------------------------------------
 
 const SITE_PAGES = [
-  { which: 'home', title: 'Home', icon: Home, desc: 'Homepage headlines, on laptop and phone', keys: 'homepage landing headline tagline hero front' },
+  { which: 'home', title: 'Home', icon: Home, desc: 'Homepage headlines, on laptop, tablet and phone', keys: 'homepage landing headline tagline hero front tablet ipad' },
   { which: 'neoflix', title: 'Neoflix', icon: Clapperboard, desc: 'The page about the Neoflix project', keys: 'about project video' },
   { which: 'publications', title: 'Publications', icon: BookOpen, desc: 'Papers and articles', keys: 'papers research articles studies references' },
   { which: 'seo', title: 'Search & sharing', icon: Share2, desc: 'How pages appear in Google and when shared', keys: 'seo google meta social share preview title description' },
@@ -397,6 +397,7 @@ export default function CommandPalette() {
       { key: 'a:overview', icon: LayoutDashboard, title: 'Go to the overview', keys: 'home dashboard start', run: () => go('home') },
       { key: 'a:media', icon: ImageIcon, title: 'Open files & media', desc: 'Upload images and files, see where they are used', keys: 'media images pictures files uploads library assets', run: () => go('media') },
       { key: 'a:health', icon: HeartPulse, title: 'Open site health', desc: 'Broken links, missing images, search previews', keys: 'health check broken links seo problems', run: () => go('health') },
+      { key: 'a:visitors', icon: BarChart3, title: 'Open visitors', desc: 'How many people visit, what they read, where they come from', keys: 'visitors analytics statistics stats traffic views visits downloads', run: () => go('visitors') },
       { key: 'a:crs', icon: GitPullRequest, title: 'See all change requests', keys: 'change requests review merge pull', run: () => go('changes') },
       { key: 'a:settings', icon: SettingsIcon, title: 'Open settings', keys: 'settings preferences options account theme autosave', run: () => go('settings') },
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },

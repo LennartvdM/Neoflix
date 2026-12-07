@@ -141,7 +141,7 @@ export default function Overview() {
               <h2>Jump in</h2>
             </div>
             <div className="st-card-panel-body st-grid-3">
-              <Quick icon={Home} title="Edit the homepage" desc="Headlines, both laptop and phone" to={href('site', 'home')} />
+              <Quick icon={Home} title="Edit the homepage" desc="Headlines on laptop, tablet and phone" to={href('site', 'home')} />
               <Quick icon={ImageIcon} title="Files & media" desc="Upload, find where a file is used" to={href('media')} />
               <Quick icon={HeartPulse} title="Site health" desc={status === 'ready' && stats.noDesc ? `${stats.noDesc} pages without a description` : 'Broken links, missing images, SEO'} to={href('health')} />
             </div>

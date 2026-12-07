@@ -148,8 +148,20 @@ working in; they're short, and GitHub renders them when browsing too.
    `preload="metadata"`. Don't reintroduce a Google Fonts link (fonts
    are self-hosted) and don't remove `dnt=1` from the Vimeo URL.
 
-8. **No cookies, no analytics without an explicit cookieless choice** —
-   the site's privacy posture is "no banner needed" and it should stay so.
+8. **No cookies, and nothing that tells one visitor from another.** The
+   site's privacy posture is "no banner needed" and it must stay so. The
+   one count it keeps is the Studio's *Visitors* page: `lib/visits.js`
+   beacons a page view (path, the referring host on arrival, which of the
+   three layouts was drawn), a paper download or a link out to
+   `/api/visit`, and `studio/server/visits.js` adds it to that day's
+   totals in Netlify Blobs. No cookie, no browser storage, no identifier,
+   no IP address or user agent is kept, so no two views can be joined —
+   that is what makes it consent-free. Keep it that way: don't add a
+   field that could single someone out (a full referrer URL, a screen
+   size, a timestamp finer than the day, a hash of anything), don't
+   store per-visit records, and no third-party analytics script. It is
+   silent off the live host, in frames, in the Studio's preview tab, in
+   automated browsers, and under Do Not Track / Global Privacy Control.
 9. **Netlify config**: there is intentionally NO `/* → /index.html`
    rewrite. Every route is a physical file; unknown paths must 404 via
    `404.html`. New routes need an entry in `routeMeta.js` (that alone makes
@@ -270,5 +282,12 @@ working in; they're short, and GitHub renders them when browsing too.
   `cd website && npm run test:studio` too.
 - For visual changes, screenshot with Playwright against a static server on
   `dist/` at 1440×900 and 390×844 — mobile and desktop are different trees;
-  check the one you touched (or both when the change is shared).
+  check the one you touched (or both when the change is shared) — **and on a
+  tablet**, portrait and landscape: `devices['iPad Mini']` (768×1024) and
+  `devices['iPad Pro 11 landscape']`. Use the device presets, not a resized
+  window: a touch screen 600–1400px wide gets its own mode
+  (`lib/hooks/useTabletLayout.js`; the homepage's opening sizes itself by
+  it), and below 900px the side columns stack (`/neoflix`'s contents,
+  `/publications`' rail), so a portrait tablet is the narrowest the desktop
+  tree is ever drawn.
 - CI (`.github/workflows/build.yml`) runs the same build on every PR.

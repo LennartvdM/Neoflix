@@ -2,7 +2,7 @@
  * SitePage.jsx — the site's own pages (#/site/<which>): the words that
  * live in the site's code rather than in the toolbox.
  *
- *   home          homepage, laptop + phone          site/HomeEditor.jsx
+ *   home          homepage, laptop/tablet/phone     site/HomeEditor.jsx
  *   neoflix       /neoflix and /contact             site/NeoflixEditor.jsx
  *   publications  /publications + paper pages       site/PublicationsEditor.jsx
  *   seo           titles, descriptions, sharing     site/SeoEditor.jsx
@@ -22,7 +22,7 @@ import SeoEditor from '../site/SeoEditor.jsx';
 import '../styles/site.css';
 
 const PAGES = {
-  home: { title: 'Homepage', icon: Home, live: '/', sub: 'Headlines for laptop and phone', Editor: HomeEditor },
+  home: { title: 'Homepage', icon: Home, live: '/', sub: 'Headlines for laptop, tablet and phone', Editor: HomeEditor },
   neoflix: { title: 'Neoflix page', icon: Clapperboard, live: '/neoflix', sub: 'The story behind each homepage sentence', Editor: NeoflixEditor },
   publications: { title: 'Publications', icon: BookOpen, live: '/publications', sub: 'The papers, their text and their citations', Editor: PublicationsEditor },
   seo: { title: 'Search & sharing', icon: Share2, live: null, sub: 'How pages look in Google and when shared', Editor: SeoEditor },

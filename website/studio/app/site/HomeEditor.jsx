@@ -1,15 +1,17 @@
 /**
- * HomeEditor.jsx — the homepage's words, laptop and phone side by side.
+ * HomeEditor.jsx — the homepage's words, laptop, tablet and phone side by side.
  *
  * Each sentence appears once, with both of its shapes: the laptop's two
- * lines (story.data.js) and the phone's lines (HomePhone.jsx). The two
+ * lines (story.data.js) and the phone's lines (HomePhone.jsx). Tablets
+ * show the laptop's words in an arrangement of their own, so they are
+ * drawn too, between the two, but have no words to edit. The two
  * are compared on every keystroke; when they disagree the card says so
  * and offers to carry the laptop wording across (CLAUDE.md, rule 3).
  */
 import React, { useMemo } from 'react';
 import { ArrowRightLeft, Sparkles, MessageSquareQuote, Accessibility, MousePointerClick } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
-import { TextField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, SyncBadge } from './fields.jsx';
+import { TextField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, TabletPreview, TabletStoryPreview, IntroScreen, SyncBadge } from './fields.jsx';
 import {
   HOME_FILES, HOME_STORIES, publicFile, stillFor, sentenceOf, headerText, linesText, sameWords,
   linesFromHeader, linesFromMarkup, labelFor, phoneLinesFromSentence,
@@ -18,6 +20,10 @@ import { Button, Badge } from '../components/ui.jsx';
 import { SiteLoading, SiteSection, FileProblem } from './common.jsx';
 
 const NEOFLIX_CONTENT = 'website/pages/neoflix/content.js';
+
+/** Which side of a laptop screen a story's video is seen on. `orientation`
+ *  names the edge the layout measures it from — the opposite one. */
+const videoSideOf = (story, key) => (story.get(`STORIES.${key}.orientation`) === 'video-left' ? 'right' : 'left');
 
 /** A phone panel's poster as a repo path. Some panels name a constant
  *  (`poster: INTRO_BLUR_POSTER`), which arrives as `{ $ref }`. */
@@ -55,7 +61,7 @@ export default function HomeEditor() {
       <div className="st-site-intro">
         <div>
           <p>
-            The homepage is drawn twice — once for laptops and once for phones — and each version has its own copy of every sentence. Here they sit side by side, so a change can’t reach one and miss the other.
+            The homepage is drawn twice — once for laptops and tablets, once for phones — and each version has its own copy of every sentence. Here they sit side by side, so a change can’t reach one and miss the other.
           </p>
         </div>
         <SyncBadge ok={inSync === checks.length} label={inSync === checks.length ? `All ${checks.length} sentences match` : `${checks.length - inSync} of ${checks.length} sentences differ`} />
@@ -98,21 +104,17 @@ function HeroCard({ hero, content, phone }) {
   return (
     <article className="st-pair">
       <div className="st-pair-stage">
-        <LaptopPreview still="website/public/videos/stills/neoflix_intro_blur_montage.webp">
-          <span className="st-laptop-hero">
-            {words.map((w, i) => (
-              <span key={i} data-accent={i === 1 || undefined}>
-                {w?.text}
-              </span>
-            ))}
-          </span>
-          <span className="st-laptop-sub">{content.get('TAGLINE')}</span>
+        <LaptopPreview pale>
+          <IntroScreen words={words} tagline={content.get('TAGLINE')} />
         </LaptopPreview>
+        <TabletPreview>
+          <IntroScreen words={words} tagline={content.get('TAGLINE')} device="tablet" />
+        </TabletPreview>
         <PhonePreview poster={posterOf(phone, intro)} lines={intro?.lines} />
       </div>
       <div className="st-pair-fields">
         <div>
-          <h4>Laptop</h4>
+          <h4>Laptop &amp; tablet</h4>
           <div className="st-site-grid-3">
             {words.map((w, i) => (
               <TextField key={i} file={hero} path={`WORDS[${i}].text`} label={`Word ${i + 1}`} display={(v) => v.replace(/^\s+/, '')} store={keepLead(w?.text ?? '')} />
@@ -172,18 +174,21 @@ function ChapterCard({ s, story, phone }) {
         <SyncBadge ok={sync} />
       </header>
       <div className="st-pair-stage">
-        <LaptopPreview still={stillFor(story.get(`STORIES.${s.key}.blurVideos[0].video`))}>
-          <span className="st-laptop-chapter">
-            <span>{header.line1}</span>
-            <span>
-              {header.line2prefix}
-              <em>{header.line2highlight}</em>
-              {header.line2suffix}
-            </span>
-            {header.line3 && <span>{header.line3}</span>}
-            {header.line4 && <span>{header.line4}</span>}
-          </span>
-        </LaptopPreview>
+        <LaptopStoryPreview
+          header={header}
+          headlines={story.items(`STORIES.${s.key}.headlines`)}
+          active={0}
+          still={stillFor(story.get(`STORIES.${s.key}.mainVideos[0].video`))}
+          backdrop={stillFor(story.get(`STORIES.${s.key}.blurVideos[0].video`))}
+          videoSide={videoSideOf(story, s.key)}
+        />
+        <TabletStoryPreview
+          header={header}
+          headlines={story.items(`STORIES.${s.key}.headlines`)}
+          active={0}
+          still={stillFor(story.get(`STORIES.${s.key}.mainVideos[0].video`))}
+          backdrop={stillFor(story.get(`STORIES.${s.key}.blurVideos[0].video`))}
+        />
         <PhonePreview poster={posterOf(phone, panel)} header={panel.chapterHeader} />
       </div>
       <div className="st-pair-fields" data-single>
@@ -198,7 +203,7 @@ function ChapterCard({ s, story, phone }) {
             {'line4' in header && part('line4', 'Last line')}
           </div>
           <p className="st-hint-text" style={{ margin: 0 }}>
-            One heading, written once: both the laptop and the phone show it, and the phone’s spoken version follows automatically.
+            One heading, written once: the laptop, the tablet and the phone all show it, and the phone’s spoken version follows automatically.
           </p>
         </div>
       </div>
@@ -225,6 +230,8 @@ function SentenceCard({ s, i, h, story, phone, opens }) {
   const sentence = sentenceOf(h);
   const sync = panel ? sameWords(sentence, linesText(panel.lines)) : false;
   const still = useMemo(() => stillFor(story.get(`STORIES.${s.key}.mainVideos[${i}].video`)), [story, s.key, i]);
+  // The tablet's ground: this video's blurred twin (the section's first, failing that).
+  const backdrop = stillFor(story.get(`STORIES.${s.key}.blurVideos[${i}].video`) || story.get(`STORIES.${s.key}.blurVideos[0].video`));
 
   const writeLines = (lines) =>
     phone.setMany({
@@ -240,12 +247,13 @@ function SentenceCard({ s, i, h, story, phone, opens }) {
         <SyncBadge ok={sync} />
       </header>
       <div className="st-pair-stage">
-        <LaptopStoryPreview headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} videoLeft={story.get(`STORIES.${s.key}.orientation`) === 'video-left'} />
+        <LaptopStoryPreview header={story.get(`STORIES.${s.key}.header`)} headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} backdrop={backdrop} videoSide={videoSideOf(story, s.key)} />
+        <TabletStoryPreview header={story.get(`STORIES.${s.key}.header`)} headlines={story.items(`STORIES.${s.key}.headlines`)} active={i} still={still} backdrop={backdrop} />
         {panel ? <PhonePreview poster={posterOf(phone, panel)} lines={panel.lines} /> : <div className="st-phone-missing">No phone panel</div>}
       </div>
       <div className="st-pair-fields">
         <div>
-          <h4>Laptop</h4>
+          <h4>Laptop &amp; tablet</h4>
           <TextField file={story} path={`${base}.firstLine`} label="First line" />
           <TextField file={story} path={`${base}.secondLine`} label="Second line" />
         </div>

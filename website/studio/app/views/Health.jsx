@@ -33,6 +33,8 @@ import { compilePage, pageSlugFromRelPath, slugifyAssetName, decodeEntities } fr
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Spinner, timeAgo, useTick, toast } from '../components/ui.jsx';
 import { assetUsage } from './Media.jsx';
+import WatchPanel from '../components/WatchPanel.jsx';
+import { refreshWatch } from '../state/watch.js';
 import '../styles/library.css';
 
 // ===========================================================================
@@ -237,6 +239,21 @@ function htmlText(html) {
   );
 }
 
+/** The first paragraph with text, read as scripts/build-route-html.mjs reads it for a page's description. */
+function firstParagraphText(node) {
+  if (!node || typeof node !== 'object') return '';
+  if (node.type === 'paragraph') {
+    const text = collectText(node);
+    if (text.trim()) return text;
+  }
+  for (const child of node.children || []) {
+    const found = firstParagraphText(child);
+    if (found) return found;
+  }
+  return '';
+}
+const collectText = (node) => (!node || typeof node !== 'object' ? '' : typeof node.value === 'string' ? node.value : (node.children || []).map(collectText).join(''));
+
 const countWords = (text) => (String(text).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
 
 /** A short window of `text` around [start, end), for quoting in a report. */
@@ -330,6 +347,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     slug: pageSlugFromRelPath(rel),
     title: String(title || '').trim(),
     description: typeof frontmatter.description === 'string' ? frontmatter.description.trim() : '',
+    lead: firstParagraphText(ast).replace(/\s+/g, ' ').trim(), // what search results fall back on
     words: 0,
     media: 0, // images, embeds, cards… — content that isn't words
     refs: [], // { url, text, kind, where }
@@ -672,6 +690,7 @@ export default function Health() {
       await refresh().catch(() => {}); // pick up saves made elsewhere
       await ensurePagesIndex();
       setRunId((n) => n + 1);
+      refreshWatch({ force: true });
     } catch (e) {
       toast(`Couldn’t re-run the checks: ${e?.message || e}`, { tone: 'error' });
     } finally {
@@ -694,7 +713,7 @@ export default function Health() {
           <div className="st-panel-head">
             <div style={{ flex: 1, minWidth: 220 }}>
               <h1>Site health</h1>
-              <p>Automatic checks over every toolbox page: broken links, missing files, accessibility and search basics.</p>
+              <p>The watch picks what matters; below it, every check over every toolbox page.</p>
             </div>
             <div className="st-row">
               {state.at && (
@@ -707,6 +726,8 @@ export default function Health() {
               </Button>
             </div>
           </div>
+
+          <WatchPanel />
 
           {failed && !result && (
             <div className="st-card-panel st-health-error" role="alert">
