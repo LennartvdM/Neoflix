@@ -47,6 +47,15 @@
   padding: calc(var(--pi-top) + var(--pi-gap)) var(--pi-gap) var(--pi-gap);
 }
 
+.pi-eyebrow {
+  margin: 0 0 12px;
+  color: var(--pi-teal-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 /* ── Contents — the glass ───────────────────────────────────────────── */
 
 .pi-rail {
@@ -234,15 +243,6 @@
 
 .pi-preface {
   padding: 52px 56px 48px;
-}
-
-.pi-preface__title {
-  margin: 0 0 16px;
-  color: var(--pi-navy);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
 }
 
 .pi-preface__body { max-width: 720px; }

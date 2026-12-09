@@ -278,9 +278,9 @@ function Preface({ section, lead }) {
       className="pi-card pi-preface"
       aria-labelledby="pi-preface-title"
     >
-      <h2 className="pi-preface__title" id="pi-preface-title">
+      <p className="pi-eyebrow" id="pi-preface-title">
         {section.title}
-      </h2>
+      </p>
       <div className="pi-preface__body" data-folded={(rest && !open) || undefined}>
         <div
           className="pi-prose pi-prose--lead"
