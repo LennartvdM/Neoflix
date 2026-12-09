@@ -51,8 +51,9 @@ import { useContentVersion } from '../../lib/contentVersion';
  * whole) and one per paper — with the video showing between them. The backdrop follows
  * the card being read (sectionToVideo in content.js).
  *
- * The masthead holds the heading and lede from content.js and the
- * collection's facts, counted from records.js. Each paper is set out
+ * The masthead holds the heading and lede from content.js, and nothing
+ * else: no tally of papers, journals or co-authors — an academic's page
+ * lists the work and lets it speak. Each paper is set out
  * the way its publisher sets out an article's page, in the site's own
  * type, and broken into its parts — tiles with the video in the gaps
  * between them, rounded only where they are the entry's outside:
@@ -80,7 +81,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
   // contents list the preface and the papers in that order too.
   const parts = partsInOrder();
   const prefaceFirst = parts.indexOf('preface') < parts.indexOf('papers');
-  const total = papers.length;
   const facts = useMemo(() => collectionFacts(papers.map((p) => p.id)), [papers]);
 
   // Land on the anchor (a shared /publications#providers link) or at the
@@ -197,33 +197,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                   {PUBLICATIONS_INTRO.lede && (
                     <p className="pi-mast__lede">{PUBLICATIONS_INTRO.lede}</p>
                   )}
-                  <dl className="pi-facts">
-                    <Fact
-                      label={facts.papers === 1 ? 'Paper' : 'Papers'}
-                      value={facts.papers}
-                    />
-                    {facts.from && (
-                      <Fact
-                        label="Published"
-                        value={
-                          facts.from === facts.to
-                            ? facts.from
-                            : `${facts.from}–${String(facts.to).slice(-2)}`
-                        }
-                      />
-                    )}
-                    <Fact
-                      label={facts.journals === 1 ? 'Journal' : 'Journals'}
-                      value={facts.journals}
-                    />
-                    {facts.lead && <Fact label="Co-authors" value={facts.coauthors} />}
-                    {facts.openAccess > 0 && (
-                      <Fact
-                        label="Open access"
-                        value={`${facts.openAccess} of ${facts.papers}`}
-                      />
-                    )}
-                  </dl>
                 </header>
 
                 <nav className="pi-chips" aria-label="Contents">
@@ -254,9 +227,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                 aria-labelledby="pi-papers-title"
               >
                 <header className="pi-papers__head">
-                  <p className="pi-eyebrow">
-                    {total === 1 ? 'One paper' : `${spell(total)} papers`}
-                  </p>
                   <h2 id="pi-papers-title" className="pi-papers__title">
                     {PUBLICATIONS_PAPERS.heading}
                   </h2>
@@ -271,7 +241,6 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
                         section={p}
                         open={open}
                         lead={facts.lead}
-                        total={total}
                       />
                     </li>
                   ))}
@@ -293,22 +262,11 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
   );
 }
 
-/* ── The masthead ───────────────────────────────────────────────────── */
-
-function Fact({ label, value }) {
-  return (
-    <div className="pi-fact">
-      <dt>{label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-}
-
 /* ── The preface ───────────────────────────────────────────────────── */
 
 function Preface({ section, lead }) {
   const [open, setOpen] = useState(false);
-  const { opening, rest, signature, minutes } = useMemo(
+  const { opening, rest, signature } = useMemo(
     () => prefaceParts(section.content),
     [section.content]
   );
@@ -352,7 +310,6 @@ function Preface({ section, lead }) {
               onClick={() => setOpen((v) => !v)}
             >
               {open ? 'Show less' : `Read the whole ${section.title.toLowerCase()}`}
-              {!open && <span className="pi-preface__time">{minutes} min</span>}
               <ArrowRight size={15} aria-hidden="true" className="pi-preface__arrow" />
             </button>
           </>
@@ -364,8 +321,8 @@ function Preface({ section, lead }) {
 
 /* ── One paper ──────────────────────────────────────────────────────── */
 
-function PaperEntry({ section, open, lead, total }) {
-  const { id, paper: record, number, path, pdf, teaser } = section;
+function PaperEntry({ section, open, lead }) {
+  const { id, paper: record, path, pdf, teaser } = section;
   const go = open(path);
   const doi = doiUrl(record);
   const licence = licenceInfo(record);
@@ -480,9 +437,6 @@ function PaperEntry({ section, open, lead, total }) {
               <time dateTime={record.published}>{formatDate(record.published)}</time>
             </span>
           )}
-          <span className="pi-art__n" aria-label={`Paper ${number} of ${total}`}>
-            {number} / {total}
-          </span>
         </p>
 
         <h3 className="pi-art__title" id={`${id}-title`}>
@@ -708,21 +662,3 @@ function jump(go, id) {
   };
 }
 
-const WORDS = [
-  'No',
-  'One',
-  'Two',
-  'Three',
-  'Four',
-  'Five',
-  'Six',
-  'Seven',
-  'Eight',
-  'Nine',
-  'Ten',
-  'Eleven',
-  'Twelve',
-];
-function spell(n) {
-  return WORDS[n] || String(n);
-}

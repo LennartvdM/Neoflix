@@ -246,8 +246,6 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-laptop-captions p[data-active]::before { content: ''; position: absolute; top: 50%; left: 100%; width: 100cqw; height: max(1px, 0.25cqw); background: rgba(220, 226, 222, 0.45); }
 .st-laptop-story[data-video='right'] .st-laptop-captions p[data-active]::before { left: auto; right: 100%; }
 
-.st-pub-counted { display: flex; flex-wrap: wrap; gap: 6px; }
-.st-pub-counted span { padding: 3px 10px; border-radius: 999px; background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* The thumbnail of a site page in the sidebar (components/SitePeek.jsx):
    the live page in a frame at a laptop's width, shrunk to the window. */

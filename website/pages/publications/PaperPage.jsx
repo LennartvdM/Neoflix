@@ -123,11 +123,6 @@ export default function PaperPage() {
                 Open access
               </Out>
             )}
-            {position >= 0 && (
-              <span className="paper-page__count">
-                Paper {position + 1} of {order.length}
-              </span>
-            )}
           </div>
           <h1>{record.title}</h1>
           <Byline authors={record.authors} record={record} />

@@ -41,8 +41,7 @@ export const PUBLICATIONS_INTRO = {
   lede: 'Peer-reviewed papers from a PhD project on video recording and video review in neonatal care.',
 };
 
-// Above the list of papers. The line over the heading ("Six papers") is
-// counted from records.js, so it isn't typed here.
+// Above the list of papers.
 export const PUBLICATIONS_PAPERS = {
   heading: 'The papers',
   note: 'Each has a page of its own: the abstract, a summary in plain words, and the citation in the format you need.',
