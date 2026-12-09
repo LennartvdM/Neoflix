@@ -163,9 +163,7 @@ below it):
   button that checks the link exists) and where each video sits. Drag a
   section in the list on the left (or Alt + an arrow key) to move it on
   the page; the numbers follow. Contact stays last.
-- **Publications** — the page's heading and the sentence under it (the
-  numbers beneath them — papers, years, journals, co-authors — are
-  counted, not typed). Then each paper, which has its own page on the
+- **Publications** — the page's heading and the sentence under it. Then each paper, which has its own page on the
   site, in three tabs. *Summary*: its short name and the summary in plain words.
   *Citation*: every fact a citation is made of (type, title, authors,
   journal, volume, issue, pages, dates, DOI, licence, keywords,
@@ -178,8 +176,7 @@ below it):
   read from the file.
 
   The papers are headed by a row of their own (*The papers*): the
-  heading over the list of papers and the sentence under it. The small
-  line above them ("Six papers") is counted. That row leads the papers
+  heading over the list of papers and the sentence under it. That row leads the papers
   and doesn't move by itself; drag the heading or preface past it.
 
   The list on the left is the page in order, and it can be dragged (or

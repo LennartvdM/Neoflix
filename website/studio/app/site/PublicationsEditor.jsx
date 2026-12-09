@@ -21,7 +21,7 @@ import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, Segmented } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { useWs, getBackend, writeBinary, discard } from '../state/workspace.js';
-import { paperPath, shortAuthors, doiUrl, formatDate, yearOf, collectionFacts } from '../../../pages/publications/records.js';
+import { paperPath, shortAuthors, doiUrl, formatDate, yearOf } from '../../../pages/publications/records.js';
 import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { formatBytes } from '../lib/assets.js';
@@ -180,21 +180,8 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
   );
 }
 
-/**
- * The head of /publications: a heading and a sentence or two under it.
- * The numbers beneath them (papers, years, journals, co-authors, open
- * access) are counted from the papers' details, so they are shown here
- * but not typed.
- */
+/** The head of /publications: a heading and a sentence or two under it. */
 function IntroEditor({ pubs }) {
-  const facts = collectionFacts();
-  const counted = [
-    `${facts.papers} papers`,
-    facts.from && (facts.from === facts.to ? `${facts.from}` : `${facts.from}–${facts.to}`),
-    `${facts.journals} journals`,
-    facts.lead && `${facts.coauthors} co-authors`,
-    `${facts.openAccess} of ${facts.papers} open access`,
-  ].filter(Boolean);
   return (
     <article className="st-pair st-site-article">
       <header className="st-pair-head">
@@ -208,26 +195,13 @@ function IntroEditor({ pubs }) {
       <div className="st-site-article-body">
         <TextField file={pubs} path="PUBLICATIONS_INTRO.heading" label="Heading" max={60} hint="The large line at the top of /publications." />
         <TextField file={pubs} path="PUBLICATIONS_INTRO.lede" label="Under the heading" multiline max={240} hint="A sentence or two on what the research is about." />
-        <div className="st-field st-site-field">
-          <label>Counted for you</label>
-          <div className="st-pub-counted">
-            {counted.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
-          </div>
-          <div className="st-hint-text">From the papers’ details: add a paper or correct a byline and these follow.</div>
-        </div>
       </div>
     </article>
   );
 }
 
-/**
- * Above the list of papers: a heading and a sentence under it. The line
- * over them ("Six papers") is counted from the papers, so it isn't typed.
- */
+/** Above the list of papers: a heading and a sentence under it. */
 function PapersHeadEditor({ pubs }) {
-  const n = collectionFacts().papers;
   return (
     <article className="st-pair st-site-article">
       <header className="st-pair-head">
@@ -241,13 +215,6 @@ function PapersHeadEditor({ pubs }) {
       <div className="st-site-article-body">
         <TextField file={pubs} path="PUBLICATIONS_PAPERS.heading" label="Heading" max={60} hint="The heading over the list of papers." />
         <TextField file={pubs} path="PUBLICATIONS_PAPERS.note" label="Under the heading" multiline max={240} hint="A sentence on what each paper’s page holds. Leave it empty for none." />
-        <div className="st-field st-site-field">
-          <label>Counted for you</label>
-          <div className="st-pub-counted">
-            <span>{n === 1 ? 'One paper' : `${n} papers`}</span>
-          </div>
-          <div className="st-hint-text">The small line above the heading counts the papers, so it changes by itself when one is added.</div>
-        </div>
       </div>
     </article>
   );

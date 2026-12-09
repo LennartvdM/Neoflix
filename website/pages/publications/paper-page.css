@@ -127,12 +127,6 @@ a.paper-page__open {
 a.paper-page__open:hover { background: rgba(98, 200, 201, 0.28); color: #c4f0f0; }
 a.paper-page__open:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
-.paper-page__count {
-  margin-left: auto;
-  color: rgba(255, 255, 255, 0.5);
-  font-variant-numeric: tabular-nums;
-}
-
 .paper-page__masthead h1 {
   max-width: 900px;
   margin: 0 0 18px;
@@ -720,9 +714,6 @@ a.paper-page__author:focus-visible,
     font-size: 14px;
   }
 
-  .paper-page__count {
-    margin-left: 0;
-  }
 
   /* One column; the actions lead so the paper itself is a tap away,
      the citation and details follow the reading. */

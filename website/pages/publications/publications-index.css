@@ -47,15 +47,6 @@
   padding: calc(var(--pi-top) + var(--pi-gap)) var(--pi-gap) var(--pi-gap);
 }
 
-.pi-eyebrow {
-  margin: 0 0 12px;
-  color: var(--pi-teal-ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* ── Contents — the glass ───────────────────────────────────────────── */
 
 .pi-rail {
@@ -159,7 +150,7 @@
 
 .pi-mast {
   position: relative;
-  padding: 72px 64px 40px;
+  padding: 64px 64px 56px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 22px;
   background:
@@ -186,41 +177,6 @@
   font-size: 18px;
   line-height: 1.6;
   text-wrap: pretty;
-}
-
-.pi-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 0;
-  margin: 36px 0 0;
-  padding: 24px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.pi-fact {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
-  padding: 0 28px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-}
-.pi-fact:first-child { padding-left: 0; border-left: 0; }
-
-.pi-fact dt {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pi-fact dd {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── Chips (below 1100px, in place of the glass) ────────────────────── */
@@ -278,6 +234,15 @@
 
 .pi-preface {
   padding: 52px 56px 48px;
+}
+
+.pi-preface__title {
+  margin: 0 0 16px;
+  color: var(--pi-navy);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .pi-preface__body { max-width: 720px; }
@@ -343,14 +308,6 @@
 }
 .pi-preface__toggle:hover { color: var(--pi-teal-ink); }
 .pi-preface__toggle:focus-visible { outline: 2px solid var(--pi-teal); outline-offset: 4px; border-radius: 4px; }
-.pi-preface__time {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--pi-fill);
-  color: var(--pi-muted);
-  font-size: 12px;
-  font-weight: 600;
-}
 .pi-preface__arrow { transition: transform 0.25s var(--pi-ease); }
 .pi-preface__toggle:hover .pi-preface__arrow { transform: translateX(3px); }
 .pi-preface__toggle[aria-expanded='true'] .pi-preface__arrow { transform: rotate(-90deg); }
@@ -370,7 +327,6 @@
   color: #fff;
   text-shadow: 0 1px 16px rgba(8, 17, 32, 0.55);
 }
-.pi-papers__head .pi-eyebrow { color: var(--pi-on-glass-quiet); }
 
 .pi-papers__title {
   margin: 0 0 8px;
@@ -542,12 +498,6 @@ a.pi-entry__band:hover::after { opacity: 1; }
 .pi-art__kind > span:first-child { color: var(--pi-ink); font-weight: 600; }
 /* the open lock is the one mark every publisher uses for this */
 .pi-art__open svg { color: #c8590a; }
-.pi-art__kind > .pi-art__n {
-  margin-left: auto;
-  padding-left: 16px;
-  border-left: 0;
-  font-variant-numeric: tabular-nums;
-}
 
 .pi-art__title {
   margin: 0 0 12px;
@@ -733,7 +683,6 @@ a.pi-entry__band:hover::after { opacity: 1; }
   .pi-entry__body { padding: 22px 32px 26px; }
   .pi-entry__about { padding: 20px 20px 24px; }
   .pi-art__title { font-size: 22px; }
-  .pi-art__kind > .pi-art__n { display: none; }
   .pi-about > div { grid-template-columns: 68px minmax(0, 1fr); }
 }
 
@@ -806,17 +755,6 @@ a.pi-entry__band:hover::after { opacity: 1; }
   }
   .pi-mast__title { font-size: 30px; }
   .pi-mast__lede { font-size: 16px; }
-  .pi-facts {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 16px 28px;
-    margin-top: 28px;
-    padding-top: 20px;
-  }
-  .pi-fact,
-  .pi-fact:first-child { padding: 0; border-left: 0; }
-  .pi-fact dd { font-size: 21px; }
   .pi-chips {
     top: 0;
     margin: 0 -10px;
@@ -835,9 +773,8 @@ a.pi-entry__band:hover::after { opacity: 1; }
   .pi-entry__actions .pi-act { padding: 8px 20px; }
   .pi-art__title { font-size: 20px; }
   .pi-art__kind { font-size: 13px; }
-  .pi-art__kind > .pi-art__n { display: none; }
   /* the date takes the second line, so no rule is left stranded */
-  .pi-art__kind > span:nth-last-child(2) { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+  .pi-art__kind > span:last-child { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
   .pi-art__citebtn { margin-left: 0; padding-left: 0; border-left: 0; }
   .pi-art__cite { display: flex; flex-direction: column; align-items: flex-start; }
   .pi-entry__actions { grid-template-columns: 1fr; }
