@@ -146,6 +146,9 @@ export const START = { q: 0, u: 0 };
  * station the next one shows at the window's edge, with the track to it.
  * The side is whichever has most room clear of the network.
  */
+export const LED_IN = STORY.filter((beat) => !beat.closes).length; // sentences on the way in
+export const CLOSING = STORY.findIndex((beat) => beat.closes); // the one past the last question
+export const LAST = QUESTIONS.length - 1;
 const STRIDE = 1250; // station to station
 const APPROACH = 1750; // the last station to the hub it leads to
 const BENDS = [0.5, -0.38, 0.3, -0.45]; // each stride turns a little, its own way
@@ -155,7 +158,7 @@ const WAY_IN = (() => {
   const along = (a) => {
     let p = { x: hub.x + Math.cos(a) * APPROACH, y: hub.y + Math.sin(a) * APPROACH };
     const points = [p];
-    for (let k = 1; k < STORY.length; k += 1) {
+    for (let k = 1; k < LED_IN; k += 1) {
       const b = a + BENDS[(k - 1) % BENDS.length];
       p = { x: p.x + Math.cos(b) * STRIDE, y: p.y + Math.sin(b) * STRIDE };
       points.push(p);
@@ -178,6 +181,23 @@ const WAY_IN = (() => {
   return best.points;
 })();
 
+// The way out: one station past the last question's hub, on whichever
+// side of it has most room, so the path ends somewhere instead of
+// stopping.
+const WAY_OUT = (() => {
+  const hub = HUBS[LAST];
+  const others = [...RAW.flat(), ...HUBS.filter((_, q) => q !== LAST), ...WAY_IN];
+  let best = null;
+  for (let a = 0; a < Math.PI * 2; a += 0.05) {
+    const p = { x: hub.x + Math.cos(a) * APPROACH, y: hub.y + Math.sin(a) * APPROACH };
+    const half = { x: (p.x + hub.x) / 2, y: (p.y + hub.y) / 2 };
+    const r = Math.min(...[p, half].flatMap((c) => others.map((o) => Math.hypot(c.x - o.x, c.y - o.y))));
+    if (!best || r > best.r) best = { r, p };
+  }
+  return best.p;
+})();
+const WAY = [...WAY_IN, WAY_OUT];
+
 // Everything shifted so the map starts at (MARGIN, MARGIN).
 const BOUNDS = (() => {
   let x0 = Infinity;
@@ -193,7 +213,7 @@ const BOUNDS = (() => {
       y1 = Math.max(y1, c.y + h / 2);
     })
   );
-  WAY_IN.forEach((c) => {
+  WAY.forEach((c) => {
     x0 = Math.min(x0, c.x - STATION.w / 2);
     y0 = Math.min(y0, c.y - STATION.h / 2);
     x1 = Math.max(x1, c.x + STATION.w / 2);
@@ -211,7 +231,10 @@ export const stationAt = (q, u) => {
   return { x: c.x - w / 2, y: c.y - h / 2, w, h };
 };
 // The story's stations: centre and box.
-export const storyAt = (k) => shift(WAY_IN[k]);
+export const storyAt = (k) => shift(WAY[k]);
+// What a sentence's track leads to: the next one, the first question's
+// hub after the last on the way in; the closing one hangs on the last hub.
+const onward = (k) => (k === CLOSING ? hubAt(LAST) : k < LED_IN - 1 ? storyAt(k + 1) : hubAt(START.q));
 export const storyBox = (k) => {
   const c = storyAt(k);
   return { x: c.x - STATION.w / 2, y: c.y - STATION.h / 2, w: STATION.w, h: STATION.h };
@@ -327,7 +350,7 @@ export function cameraAt(q, u, depth = 1, pile = 0, beside = null) {
  * track goes is in view.
  */
 export function storyCamera(k, pile = 0, beside = null) {
-  const next = k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q);
+  const next = onward(k);
   const box = storyBox(k);
   return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...(beside ? [beside] : []), ...storyAround(k).map((a) => a.box)]);
 }
@@ -407,8 +430,7 @@ const thread = (q, u) => edge(centreOf(q, u), centreOf(q + 1, u), 0.24 * noise(q
 
 const link = (l) => edge(hubAt(l.a), hubAt(l.b), 0.18 * noise(l.a, l.b, 11));
 
-const lead = (k) =>
-  edge(storyAt(k), k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q), 0.1 * (k % 2 ? -1 : 1));
+const lead = (k) => (k === CLOSING ? edge(hubAt(LAST), storyAt(k), 0.1) : edge(storyAt(k), onward(k), 0.1 * (k % 2 ? -1 : 1)));
 
 export function tracks() {
   const out = [];
@@ -462,10 +484,13 @@ export function walked(trail) {
 /**
  * How much of the way in was walked: the first `led` stretches of it,
  * and, once it was walked to its end, the spoke out to the first answer.
+ * `closed` is the unit from which the closing sentence was reached, or
+ * null: the way out, drawn the same.
  */
-export function ledWay(led) {
+export function ledWay(led, closed = null) {
   const parts = STORY.slice(0, led).map((_, k) => line(lead(k)));
-  if (led >= STORY.length) parts.push(line(spoke(START.q, START.u)));
+  if (led >= LED_IN) parts.push(line(spoke(START.q, START.u)));
+  if (closed != null) parts.push(line(spoke(LAST, closed)), line(lead(CLOSING)));
   return parts.join(' ');
 }
 
@@ -483,7 +508,7 @@ const BESIDE = { w: 250, h: 110, at: [[-490, -290], [470, -300], [510, 175], [-5
 const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 function standing(k, n) {
   const c = storyAt(k);
-  const ends = [k > 0 ? storyAt(k - 1) : null, k < STORY.length - 1 ? storyAt(k + 1) : hubAt(START.q)].filter(Boolean);
+  const ends = [k > 0 && k !== CLOSING ? storyAt(k - 1) : null, onward(k)].filter(Boolean);
   const ways = ends.map((e) => Math.atan2(e.y - c.y, e.x - c.x));
   return BESIDE.at
     .map((at, i) => ({ at, i, clear: Math.min(...ways.map((w) => apart(Math.atan2(at[1], at[0]), w))) }))
@@ -504,7 +529,8 @@ export function storyAround(k) {
     const len = Math.hypot(dx, dy);
     // Where the line from them to the station's middle meets its wall,
     // less a little so the dot sits just off it.
-    const wall = 1 - Math.min(dx ? box.w / 2 / Math.abs(dx) : Infinity, dy ? box.h / 2 / Math.abs(dy) : Infinity) - 18 / len;
+    // Someone who sees in (`seesIn`): the line goes on under the card.
+    const wall = beat.seesIn ? 0.92 : 1 - Math.min(dx ? box.w / 2 / Math.abs(dx) : Infinity, dy ? box.h / 2 / Math.abs(dy) : Infinity) - 18 / len;
     const end = { x: Math.round(from.x - dx * wall), y: Math.round(from.y - dy * wall) };
     const bow = (i % 2 ? -1 : 1) * 0.14;
     const mid = { x: (from.x + end.x) / 2 - (end.y - from.y) * bow, y: (from.y + end.y) / 2 + (end.x - from.x) * bow };
@@ -513,7 +539,7 @@ export function storyAround(k) {
       person,
       box: { x: from.x - BESIDE.w / 2, y: from.y - BESIDE.h / 2, w: BESIDE.w, h: BESIDE.h },
       sight: `M${from.x} ${from.y} Q${mid.x} ${mid.y} ${end.x} ${end.y}`,
-      end,
+      end: beat.seesIn ? null : end,
     });
   });
   const film = beat.proof && QUESTIONS[beat.proof.q].cells[beat.proof.u]?.film;
@@ -524,12 +550,15 @@ export function storyAround(k) {
 /**
  * Steps along the way in, counted like steps on the network. `s` is the
  * sentence the reader is on, or null when they are among the questions
- * at (q, u). From the last sentence it is one step to the first answer.
+ * at (q, u). From the last sentence it is one step to the first answer;
+ * from any answer to the last question it is one step to the closing
+ * sentence, and back.
  */
 export function stepsToStory(k, s, q, u) {
-  return s == null ? STORY.length - k + stepsBetween(q, u, START.q, START.u) : Math.abs(k - s);
+  if (s != null) return k === s ? 0 : k === CLOSING || s === CLOSING ? LED_IN + LAST : Math.abs(k - s);
+  return k === CLOSING ? 1 + LAST - q : LED_IN - k + stepsBetween(q, u, START.q, START.u);
 }
-export const stepsFromStory = (s, i, j) => STORY.length - s + stepsBetween(i, j, START.q, START.u);
+export const stepsFromStory = (s, i, j) => (s === CLOSING ? 1 + LAST - i : LED_IN - s + stepsBetween(i, j, START.q, START.u));
 
 /**
  * What comes up around a station while you stay, in map coordinates:

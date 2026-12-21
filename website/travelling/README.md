@@ -114,6 +114,19 @@ What stands round them is the map's own language, met here first:
 What was walked of the way in is drawn in the blue of a walked way
 (`ledWay`), like every other track.
 
+## The way out
+
+One step past the last question is a closing sentence (`closes` in
+`STORY`, `CLOSING` in `world.js`): "Film something you do well." It hangs
+on the last question's hub, on the side with most room. It is reached
+from any unit's answer to that question, up goes back to the answer you
+came from, down does nothing, and its button goes to the toolbox's
+Quick-start. The three people of "Beside you" stand round it again;
+`seesIn` runs their line of sight on under the card instead of stopping
+it at the wall. `LED_IN` counts the sentences on the way in; don't use
+`STORY.length` for that. On a narrow window there is no story, so no way
+out either (`ends` on the panel).
+
 ## The panel and the route
 
 - **On the way in there is almost no chrome**: the name, "Skip to the

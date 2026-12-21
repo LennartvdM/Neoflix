@@ -146,4 +146,4 @@ if (problems.length) {
   problems.forEach((p) => console.error(`  ✗ ${p}`));
   process.exit(1);
 }
-console.log(`travelling-check: ${STORY.length} sentences on the way in, ${places.length} places × ${DEPTHS.length} depths; nothing overlaps, everything that comes up is inside the window, with a full pile too`);
+console.log(`travelling-check: ${STORY.length} sentences of the story, ${places.length} places × ${DEPTHS.length} depths; nothing overlaps, everything that comes up is inside the window, with a full pile too`);

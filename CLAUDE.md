@@ -94,7 +94,8 @@ working in; they're short, and GitHub renders them when browsing too.
   work) is the first four stations of the path, on a track that leads to
   the first question; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
-  one station), staying goes deeper. The card you leave comes along: it
+  one station), staying goes deeper. One step past the last question a closing station hands it over and goes on to the
+  Quick-start. Open-ended rounds are logged in `travelling/EXPLORATION.md`. The card you leave comes along: it
   stays in view through the hop, over everything on the map (near never
   goes behind far), lands beside the new one and only then slides under
   it, so the cards pile up and the last one's top stays readable. The map is laid out by rules;

@@ -57,6 +57,13 @@
  * emphasis, as the owner reports it). `proof` names the place whose
  * film moment is shown as the evidence; its line is the film's own
  * subtitle.
+ *
+ * The last one (`closes`) is not on the way in but at the other end:
+ * one step past the last question. It answers the first sentence ("what
+ * you do well") with something to do. What it says to do is the
+ * toolbox's own Quick-start (a familiar routine procedure, a phone,
+ * watching it with those involved, privacy and support arranged
+ * first), and `leads` is the page it goes on to.
  */
 export const STORY = [
   { id: "moment", tag: "In the moment", mark: "You", h: "What you do well, you do without thinking." },
@@ -87,6 +94,24 @@ export const STORY = [
     mark: "Four",
     h: "Four neonatal units film their care and watch it back together.",
     turn: "Ask them how.",
+  },
+  {
+    id: "yours",
+    closes: true,
+    tag: "Your unit",
+    mark: "Now",
+    h: "Film something you do well.",
+    turn: "Watch it with those beside you.",
+    parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
+    // The same three as at "Beside you". There their line of sight stops
+    // at the station's wall; here it goes in.
+    seesIn: true,
+    beside: [
+      { who: "A student", tie: "Sees how" },
+      { who: "A resident", tie: "Sees how" },
+      { who: "A colleague", tie: "Sees how" },
+    ],
+    leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
   },
 ];
 

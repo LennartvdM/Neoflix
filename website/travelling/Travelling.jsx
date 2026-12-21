@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY } from './places.js';
 import {
   STAGE,
@@ -11,6 +12,9 @@ import {
   SEAMS_OPEN_AT,
   WHEEL,
   START,
+  LED_IN,
+  CLOSING,
+  LAST,
   stationAt,
   centreOf,
   hubAt,
@@ -61,6 +65,8 @@ import './travelling.css';
  *   - It begins on the path. The story (why anyone would want this) is
  *     the first four stations, walked like all the others; the panel
  *     and the route come when the reader reaches the questions.
+ *   - It ends on the path too: one step past the last question is a
+ *     sentence that hands it over ("Film something you do well").
  *
  * The rules (where stations stand, how the camera hops, what comes up
  * when) are world.js; the words are places.js; this file draws them and
@@ -70,7 +76,8 @@ import './travelling.css';
 
 // `s` is the sentence of the story the reader is on, or null once they
 // are among the questions, at (q, u). `led` is how much of the way in
-// they walked. `pile` is the cards they carry, the last one first: each
+// they walked; `closed` the unit they reached the closing sentence from.
+// `pile` is the cards they carry, the last one first: each
 // the name of a place ('s:2' a sentence, '3:1' a question in a unit).
 const nameOf = (state) => (state.s != null ? `s:${state.s}` : `${state.q}:${state.u}`);
 // Leaving a place you were on, its card comes along on top of the pile.
@@ -82,6 +89,7 @@ function init(start, onStory) {
   return {
     s: onStory ? 0 : null,
     led: 0,
+    closed: null,
     q: start.q,
     u: start.u,
     depth: 1,
@@ -102,7 +110,7 @@ function reducer(state, action) {
         ...state,
         s: null,
         // Walked to its end, the way in is walked whole; skipped, it is not.
-        led: state.s === STORY.length - 1 ? STORY.length : state.led,
+        led: state.s === LED_IN - 1 ? LED_IN : state.led,
         q,
         u,
         depth: 1,
@@ -117,7 +125,8 @@ function reducer(state, action) {
       // Onto a sentence of the story (from another, or back from the questions).
       const s = Math.max(0, Math.min(STORY.length - 1, action.s));
       if (s === state.s) return state;
-      return { ...state, s, led: Math.max(state.led, s), depth: 1, held: false, step: state.step + 1, pile: carry(state, `s:${s}`, action.landed) };
+      const end = s === CLOSING;
+      return { ...state, s, led: end ? state.led : Math.max(state.led, s), closed: end && state.s == null && state.q === LAST ? state.u : state.closed, depth: 1, held: false, step: state.step + 1, pile: carry(state, `s:${s}`, action.landed) };
     }
     case 'depth': {
       // `only: 'raise'` is staying (never takes anything away again).
@@ -591,7 +600,7 @@ const SIGHTS = STORY.flatMap((_, k) => storyAround(k).filter((a) => a.kind === '
  * again in blue. When the page opens, the tracks lay themselves out
  * from the station you land on (a mask drawn along each edge).
  */
-function Tracks({ s, led, q, u, depth, trail, arriving }) {
+function Tracks({ s, led, closed, q, u, depth, trail, arriving }) {
   const at = satellites(q, u);
   const here = s == null ? centreOf(q, u) : storyAt(s);
   const edges = EDGES;
@@ -630,10 +639,10 @@ function Tracks({ s, led, q, u, depth, trail, arriving }) {
       {SIGHTS.map((a) => (
         <g key={a.sight} className="sight">
           <path d={a.sight} />
-          <circle cx={a.end.x} cy={a.end.y} r="10" />
+          {a.end ? <circle cx={a.end.x} cy={a.end.y} r="10" /> : null}
         </g>
       ))}
-      <path className="walked" d={`${ledWay(led)} ${way.tracks}`} />
+      <path className="walked" d={`${ledWay(led, closed)} ${way.tracks}`} />
       <path className="walked flight" d={way.flights} />
       {s == null && depth >= 4 ? (
         <g key={`spur${q}:${u}`} className="spur">
@@ -722,7 +731,7 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * on the way in (the story) it is away, above the stage, and comes down
  * when the reader reaches the first one.
  */
-function Console({ away, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+function Console({ away, ends, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   return (
@@ -747,7 +756,7 @@ function Console({ away, q, u, onStep, onHome, onGo, depth, held, onDepth, publi
           <button
             type="button"
             aria-label="Next question"
-            disabled={q === QUESTIONS.length - 1}
+            disabled={ends && q === LAST}
             tabIndex={tab}
             onClick={() => onStep(1)}
           >
@@ -911,9 +920,10 @@ export default function Travelling() {
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
-  const { s, led, q, u, depth, held, step, trail, seen, pile } = state;
+  const { s, led, closed, q, u, depth, held, step, trail, seen, pile } = state;
   const pileRef = useRef(null);
   const onStory = s != null;
+  const closing = s === CLOSING;
   // The place the camera has come down on. On the render in which the
   // reader moves on, that is already not the place they are going to:
   // nothing is lit, and the card they leave is in the hand, from the
@@ -968,13 +978,18 @@ export default function Travelling() {
   // One step along the path, from wherever the reader is. On the way in
   // there is only on and back; the last sentence leads into the first
   // question, and up from the first question is the last sentence again.
+  // Down from the last question is the closing sentence, and up from
+  // that the answer you came from.
   const step1 = (axis, d) => {
     const here = stateRef.current;
-    if (here.s != null) {
-      if (here.s + d >= STORY.length) go(START.q, START.u);
+    if (here.s === CLOSING) {
+      if (d < 0) go(here.q, here.u);
+    } else if (here.s != null) {
+      if (here.s + d >= LED_IN) go(START.q, START.u);
       else toStory(here.s + d);
     } else if (axis === 'round') go(here.q, roundHub(here.u, d));
-    else if (d < 0 && here.q === 0) toStory(STORY.length - 1);
+    else if (d < 0 && here.q === 0) toStory(LED_IN - 1);
+    else if (d > 0 && here.q === LAST) toStory(CLOSING);
     else go(here.q + d, here.u);
   };
 
@@ -1028,7 +1043,7 @@ export default function Travelling() {
       else if (event.key === 'ArrowLeft') step1('round', -1);
       else if (event.key === 'ArrowDown') step1('along', 1);
       else if (event.key === 'ArrowUp') step1('along', -1);
-      else if (event.key === 'Escape' && here.s != null) go(START.q, START.u);
+      else if (event.key === 'Escape' && here.s != null) here.s === CLOSING ? go(here.q, here.u) : go(START.q, START.u);
       else if (event.key === ' ' && !onButton) {
         // Space brings the next depth now.
         dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
@@ -1124,7 +1139,7 @@ export default function Travelling() {
           {!published ? (
             <div className="trv-view" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                {flow ? null : <Tracks s={s} led={led} q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
+                {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
                 {flow ? null : <Hubs s={s} q={q} u={u} onGo={go} />}
                 {flow ? null : <StoryAround s={s} lit={lit} />}
                 {flow
@@ -1152,13 +1167,20 @@ export default function Travelling() {
                 </svg>
                 Neoflix
               </p>
-              <button type="button" className="trv-wayin__skip" onClick={() => go(START.q, START.u)}>
-                Skip to the questions
+              <button type="button" className="trv-wayin__skip" onClick={() => (closing ? go(q, u) : go(START.q, START.u))}>
+                {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>
-              <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} onClick={() => step1('along', 1)}>
-                <span>{step === 0 ? 'Scroll to walk on' : 'On'}</span>
-                <i aria-hidden="true">↓</i>
-              </button>
+              {closing ? (
+                <Link className="trv-wayin__on first" to={STORY[CLOSING].leads.to}>
+                  <span>{STORY[CLOSING].leads.label}</span>
+                  <i aria-hidden="true">→</i>
+                </Link>
+              ) : (
+                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} onClick={() => step1('along', 1)}>
+                  <span>{step === 0 ? 'Scroll to walk on' : 'On'}</span>
+                  <i aria-hidden="true">↓</i>
+                </button>
+              )}
             </div>
           )}
 
@@ -1166,7 +1188,8 @@ export default function Travelling() {
             away={onStory && !flow}
             q={q}
             u={u}
-            onStep={(d) => go(q + d, u)}
+            ends={flow}
+            onStep={(d) => (d > 0 && q === LAST ? toStory(CLOSING) : go(q + d, u))}
             onHome={() => toStory(0)}
             onGo={go}
             depth={depth}
