@@ -253,6 +253,12 @@ async function connect(b) {
   if (arriving) greetBack(user);
   refreshChangeRequests();
   refreshThreads();
+  published(false);
+}
+
+/** Is what was published on the site yet? (lib/goneLive.js, which reads this file: hence loaded when needed) */
+function published(mine = true) {
+  import('../lib/goneLive.js').then((m) => m.watchGoneLive({ mine })).catch(() => {});
 }
 
 /** Back from signing in again mid-work: say that nothing was lost. */
@@ -825,6 +831,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       save: { status: Object.keys(s.drafts).length ? 'dirty' : 'saved', at: Date.now(), error: null, conflicts: null },
     }));
     if (Object.keys(ws.get().drafts).length) scheduleAutosave();
+    if (branch === live) published();
     return res;
   } catch (e) {
     inSave = null;
@@ -1041,7 +1048,8 @@ export async function mergeChangeRequest(cr) {
     cache = new Map();
     await refresh();
   }
-  toast(`Merged ${quote(cr.title)} — ${ws.get().kind === 'github' ? 'live on the site after the next deploy (a minute or two)' : 'it’s live'}`, { tone: 'success' });
+  toast(`Merged ${quote(cr.title)} — ${ws.get().kind === 'github' ? 'on the site in a minute or two' : 'it’s live'}`, { tone: 'success' });
+  published();
   return merged;
 }
 

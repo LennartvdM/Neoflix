@@ -120,6 +120,7 @@ await check('Studio emitted at /studio/, noindex, out of robots and sitemap', as
   if (!robots.includes('Disallow: /studio/')) throw new Error('robots.txt does not disallow /studio/');
   const xml = await fs.readFile(path.join(OUT, 'sitemap.xml'), 'utf8');
   if (xml.includes('/studio')) throw new Error('sitemap lists the Studio');
+  if (!('commit' in JSON.parse(await fs.readFile(await mustExist('studio/version.json', 20), 'utf8')))) throw new Error('studio/version.json does not say which version this is');
 });
 
 // The Studio (editor, TipTap, git plumbing) is its own entry. If a shared

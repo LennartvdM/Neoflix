@@ -96,6 +96,7 @@ What ties it to Neoflix, largest first:
 - [x] A copy of the whole site to take home, for someone without a GitHub
       account. See the log.
 - [x] Pictures in pasted text no longer vanish without a word. See the log.
+- [x] After publishing: it is on the site, or it didn't get there. See the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -830,3 +831,16 @@ paste in a browser, through the real gate with a stand-in for GitHub. *Not prove
 Word, Excel and Google Docs themselves; what they put on the clipboard is imitated here.
 *Neoflix:* editors notice it when they paste, and Site health shows one error more. The
 website is the same.
+
+**2026-12-22, is it on the site yet?** *Expected:* someone on their own has to notice a
+build that failed, or a host that is paused. The Studio said "live in a minute or two"
+after publishing and never looked again. *Built:* each build writes its version in a small file, and
+the Studio compares that with the newest version published. *Chosen:* asking the
+site itself, not the host. It needs no key, goes along when a site moves to another
+account, and also notices what the host wouldn't report, such as a paused
+account. *Proven:* a publish that arrived, one whose build failed and one that was
+late, on a copy with a stand-in for GitHub and for the site. *Learned there:* a
+computer whose clock is off would call its own publish late at once; that is timed
+from the click now. *Not proven:* at Netlify itself. It starts with the first build that
+has the file; until then the Studio says nothing. *Neoflix:* editors see it when they
+publish. The website gets one small file more.

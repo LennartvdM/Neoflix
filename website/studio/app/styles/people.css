@@ -56,3 +56,14 @@
 .st-people-pages > span { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
 .st-people-pages svg { flex: none; }
 .st-people-choose { grid-column: 1 / -1; display: grid; gap: 10px; margin: 4px 0 8px; }
+
+/* Published, but not on the site yet (GoneLive.jsx). */
+.st-gone-live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; color: var(--st-muted); font: inherit; font-size: 12.5px; white-space: nowrap; }
+button.st-gone-live { cursor: pointer; }
+button.st-gone-live:hover { background: var(--st-hover); }
+.st-gone-live[data-state="building"] svg { animation: st-spin 0.8s linear infinite; }
+.st-gone-live:not([data-state="building"]) { color: var(--st-warning); }
+.st-gone-live-text a { text-decoration: none; }
+.st-gone-live-text p { margin: 0 0 10px; max-width: 68ch; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { .st-gone-live svg { animation: none !important; } }
+@media (max-width: 640px) { .st-gone-live > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

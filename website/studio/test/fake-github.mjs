@@ -98,6 +98,7 @@ export class FakeGitHub {
     this.issues = new Map(); // number → issue record
     this.comments = new Map(); // issue number → [comment]
     this.statuses = new Map(); // commit sha → [status], oldest first
+    this.checkRuns = new Map(); // commit sha → [check run]
     this.nextNumber = 1; // issues and pulls share a counter, as on GitHub
     this.nextId = 1000;
     this.clock = Date.parse('2026-01-01T00:00:00Z');
@@ -761,6 +762,13 @@ export class FakeGitHub {
         frontier.push(...c.parents.filter((p) => !seen.has(p)));
       }
       return { body: out.slice((page - 1) * perPage, page * perPage).map((s) => this.#restCommitJSON(s)) };
+    }],
+
+    ['GET', /^\/commits\/([^/]+)\/check-runs$/, function ([ref]) {
+      const sha = this.resolveCommit(ref);
+      if (!sha) throw new HttpError(404, 'Not Found');
+      const list = this.checkRuns.get(sha) || [];
+      return { body: { total_count: list.length, check_runs: list } };
     }],
 
     ['GET', /^\/commits\/([^/]+)\/statuses$/, function ([ref]) {

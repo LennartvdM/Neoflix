@@ -297,6 +297,15 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **Is it on the site yet?** Publishing puts a change on the live branch;
+  visitors see it once the host has built the site. The build writes which version it
+  made in `/studio/version.json`, and the Studio compares that with the newest one
+  published (`core/goneLive.js`, `app/lib/goneLive.js`). The top bar says *Going live…*
+  meanwhile, and a notice says when it is there. A build that failed, or one not there after
+  ten minutes, gets a card on the overview. It works with any host and needs no
+  account there. Why a build failed is only known where GitHub runs the build too
+  (`.github/workflows/build.yml`); elsewhere it is late after ten minutes. On a
+  preview, and on a computer, it says nothing.
 - **Pictures in pasted text.** A web page, Google Docs and Word copy only the
   address of a picture, and the site shows no picture from another website
   (`img-src 'self'`). Until 2026-12-22 such pictures vanished without a word. Now

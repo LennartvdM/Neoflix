@@ -392,6 +392,20 @@ export class GitHubBackend {
     return r.object.sha;
   }
 
+  /** The newest version on a branch: { sha, date, message }. */
+  async newestVersion(ref) {
+    const sha = await this.head(ref);
+    const c = await this.#get(this.#repoPath(`/git/commits/${sha}`));
+    return { sha: c.sha, date: c.committer?.date || c.author?.date || null, message: c.message };
+  }
+
+  /** The build of a version that failed, as far as GitHub was told: { url }, else null. */
+  async failedBuild(sha) {
+    const { check_runs: runs = [] } = await this.#get(this.#repoPath(`/commits/${sha}/check-runs`), { per_page: 100 });
+    const bad = runs.find((r) => /^(failure|timed_out)$/.test(r.conclusion || '') && (r.name === 'build' || /netlify/i.test(r.app?.slug || '')));
+    return bad ? { url: bad.details_url || bad.html_url || null } : null;
+  }
+
   async commit(ref, { message, changes, expectedHead, onto } = {}) {
     if (!ref) throw new StudioError('invalid', 'commit() needs a branch.');
     if (!message || !String(message).trim()) throw new StudioError('invalid', 'A commit needs a message.');

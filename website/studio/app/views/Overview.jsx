@@ -15,6 +15,7 @@ import { Badge, Button, Avatar, timeAgo, useTick, modKey, Kbd } from '../compone
 import FirstSteps from '../components/FirstSteps.jsx';
 import { WaitingCard } from '../components/Waiting.jsx';
 import { NewsCard } from '../components/News.jsx';
+import { GoneLiveCard } from '../components/GoneLive.jsx';
 import { callName, greeting as greet } from '../lib/profile.js';
 
 export default function Overview() {
@@ -68,6 +69,7 @@ export default function Overview() {
           </div>
 
           <FirstSteps />
+          <GoneLiveCard />
           <WaitingCard />
           <NewsCard />
 

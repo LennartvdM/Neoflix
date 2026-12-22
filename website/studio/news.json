@@ -1,4 +1,5 @@
 [
+  { "id": "gone-live", "on": "2026-12-22", "what": "After you publish, the Studio keeps watching until your change is on the site, and tells you when it is there. If it doesn’t get there, the overview says so, which version visitors still see, and what to do." },
   { "id": "pasted-pictures", "on": "2026-12-22", "what": "Text you paste from a mail brings its pictures along. From a web page, Google Docs or Word a picture can’t come, so its place is marked for you to fill. Site health lists places still empty, and pictures on other websites, which visitors don’t see." },
   { "id": "take-a-copy", "on": "2026-12-22", "what": "You can take the whole site home: “Download a copy” under Settings. It gives one page with every text, which opens in any browser and prints as a book, and a folder with the pages, pictures, videos and PDFs." },
   { "id": "own-pages", "on": "2026-12-22", "what": "You can add a page outside the toolbox yourself, such as About us: the + beside “Site pages”. It has an address of its own, and a switch puts it in the bar at the top." },

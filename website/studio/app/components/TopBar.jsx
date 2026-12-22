@@ -4,6 +4,7 @@
  * change-request strip, the merge dialog and the save-conflict dialog,
  * which all hang off the same state.
  */
+import { GoneLiveChip } from './GoneLive.jsx';
 import React, { Suspense, useEffect, useState } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import {
@@ -44,6 +45,7 @@ export default function TopBar({ title, crumbs = [], pageTools = false, threadCo
         <span className="st-crumb-current">{title}</span>
       </nav>
       <SaveState />
+      <GoneLiveChip />
       <BranchPill />
       {sitePath && (
         <>

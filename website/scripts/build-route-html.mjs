@@ -29,6 +29,7 @@
  */
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROUTE_META } from '../shared/routeMeta.js';
 import { resolveRouteMeta, canonicalUrl, staticRoutePaths } from '../shared/pageMeta.js';
@@ -54,6 +55,18 @@ import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
 const GENERATED_DIR = path.join(WEBSITE_ROOT, 'generated');
+
+/** The commit being built: from the host (Netlify, Vercel, Cloudflare, GitHub), else from git, else null. */
+function commitOfThisBuild() {
+  const { COMMIT_REF, VERCEL_GIT_COMMIT_SHA, CF_PAGES_COMMIT_SHA, GITHUB_SHA } = process.env;
+  const told = COMMIT_REF || VERCEL_GIT_COMMIT_SHA || CF_PAGES_COMMIT_SHA || GITHUB_SHA;
+  if (told) return told;
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: WEBSITE_ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return null; // not a git checkout: the Studio then says nothing
+  }
+}
 
 function parseOutDir() {
   const i = process.argv.indexOf('--out');
@@ -515,6 +528,11 @@ async function main() {
   const manifestPath = path.join(outDir, 'site.webmanifest');
   const app = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
   await fs.writeFile(manifestPath, `${JSON.stringify({ ...app, name: SITE_NAME, short_name: SITE_NAME }, null, 2)}\n`);
+
+  // Which version this is, for the Studio to see whether what was published
+  // has arrived (studio/core/goneLive.js). It stands under /studio/, which is
+  // never cached. A preview says it is one.
+  await fs.writeFile(path.join(outDir, 'studio', 'version.json'), `${JSON.stringify({ commit: commitOfThisBuild(), builtAt: new Date().toISOString(), context: process.env.CONTEXT || null })}\n`);
 
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), sitemap(sitemapPaths));
   // /papers/ is disallowed for bandwidth, not secrecy. The PDFs already
