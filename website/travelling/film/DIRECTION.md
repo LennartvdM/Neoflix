@@ -308,19 +308,22 @@ Parts: your hands, your words, your way with a patient.
   then up it goes, past everyone, and each of them nods.
 
 ### together: "Then watch it together. They ask. Now they see it too."
-- *Journey.* Four are waiting round a table with one stool free. The table
-  and who sits there are `meeting.js`, one set for this scene and the next.
-- *Place.* Over every head something else. A hand goes up, the film stops,
-  an answer, it is run back, and one after another the threads turn until
-  they are alike. How to run a session is left out on purpose (the owner:
-  "half of veerles film is about how to handle that meeting which isn't
-  fun").
+- *Journey.* Four are waiting round a table with one stool free, each in
+  their own way. The table and who sits there are `meeting.js`, one set for
+  this scene and the next. The screen is heaved onto its pole.
+- *Place.* Over every head something else. The eager one hops off the stool
+  to tap the picture; the answer is drawn in the air while the film runs
+  back; the first sees it, then the second. One does not: plucks their
+  thought out of the air, puts it on the table, and two of them turn it until
+  it fits. How to run a session is left out on purpose (the owner: "half of
+  veerles film is about how to handle that meeting which isn't fun").
 
 ### packet: "Pack up what you learned. So others can use it too."
-- *Journey.* None: same table. The screen comes down onto it and is the box
-  again; in go the film, the notes, and what was over their heads. A band.
-- *Place.* One stays, three leave: another group bends over it, on the globe
-  it spreads, the last goes into the cabinet.
+- *Journey.* None: same table. Two of them turn the screen over and pull its
+  rim up: a case. In go the film, the notes, and what was over their heads.
+  It will not stay shut; whoever had to be convinced sits on it and ties it.
+- *Place.* One stays, three leave: one is handed to another group, one is
+  thrown onto the globe, where it spreads, the last goes into the cabinet.
 
 ### wider: "It isn't only about surgery. Film what you want to pass on."
 - *Journey.* One of the boxes travels on and comes down; three screens come

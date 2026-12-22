@@ -60,6 +60,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 57. The table and the packet, acted (2026-12-22)
+
+From the third session. **Together:** four who wait each in their own way; one
+who cannot stay on the stool; and one who does not agree, takes their thought
+out of the air and puts it on the table, where two of them turn it until it
+fits. **Packet:** the screen turned over is a case; it springs open twice;
+whoever had to be convinced sits on it and ties the bow. Then it is carried,
+thrown and put away. **Seen:** aligning is not everyone nodding, it is one
+person who turns theirs a little: that is now what one sees.
+
 ### 56. The colleague and the calendar, acted (2026-12-22)
 
 From the second of the four sessions. **Peer:** a head round the corner; the

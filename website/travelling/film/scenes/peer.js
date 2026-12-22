@@ -23,7 +23,7 @@
  */
 import * as THREE from 'three';
 import { INK, clamp, ease, grow, mix, seg, span, thread, v3 } from '../kit.js';
-import { grasp, hold, poses, wide } from '../acting.js';
+import { grasp, hold, poses } from '../acting.js';
 import { headcam } from '../headcam.js';
 import { placed } from '../carry.js';
 import { path } from '../hero.js';
@@ -48,8 +48,6 @@ const SEES = to(AT, MONITOR); // the way they look at the screen
 let seen = null;
 /** The colleague as they are now, for whoever goes on with that room; and how much was drawn once more by then. */
 export const colleague = () => seen;
-/** office.js has them; they stretch and squash as the one whose film it is does. */
-export const stretched = (room, tall = 1) => room.group.children.find((o) => o.parts?.head)?.scale.set(wide(tall), tall, wide(tall));
 /** The colleague (office.js has them; they sit at the table later on, meeting.js), `k` of the way in; or, `back`, out again. */
 export const enters = (k, back = false) => {
   const from = (back && seen) || { ...AT, turn: SEES };
@@ -243,7 +241,6 @@ export default function peer({ scene }) {
           at: there, chair: { x: one.x - there, z: one.z, turn: one.turn }, ink: Math.max(had[0], seg(e, 0, 1)), more: again ? 1 : adds,
           pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
         });
-        stretched(room, guest.tall);
       }
 
       // ── what they make of it ──

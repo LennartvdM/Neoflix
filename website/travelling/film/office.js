@@ -19,6 +19,7 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, clay, glow, grow, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
+import { wide } from './acting.js';
 import { path } from './hero.js';
 
 export const DESK = { x: -0.45, y: 0.8, z: -1.3 };
@@ -260,11 +261,12 @@ function make() {
     draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, grip = 1, spin = 0, guest = null, clock }) {
       shown = ink;
       if (guest) {
-        const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1 } = guest;
+        const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1, tall = 1 } = guest;
         mate.position.set(gx, y, z);
         mate.rotation.set(0, turn, roll);
         mate.look(look, down).lean(lean).hands(left, right).bob(clock, 6);
         grow(mate, size);
+        mate.scale.multiply(v3(wide(tall), tall, wide(tall)));
       } else mate.visible = false;
       g.visible = Math.abs(x) < 15;
       if (!g.visible) return;

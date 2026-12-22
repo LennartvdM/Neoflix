@@ -33,7 +33,7 @@ import { LONG } from '../building.js';
 import { MONITOR, SEAT, office } from '../office.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
-import { colleague, enters, stretched } from './peer.js';
+import { colleague, enters } from './peer.js';
 
 const WAITS = 1.5; // the building stands still until they have it
 const LIFT = [1.12, 1.62];
@@ -326,7 +326,6 @@ export default function plan({ scene }) {
           for (const n of ['left', 'right']) guest[n] = guest[n].map((v, i) => mix(had[n][i], v, k));
         }
         room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: 1, more: mix(had?.drew ?? 1, 1, k), guest, clock });
-        stretched(room, guest.tall);
       }
 
       const came = left ? 0 : inner.take(group);
