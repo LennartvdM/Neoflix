@@ -60,6 +60,25 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 51. Not a ghost hospital (2026-12-22)
+
+**Asked** (the owner): "The hospital corridors should have more NPCs …
+It shouldn't be a deserted ghost hospital." **Now** nine kinds of people
+(`passers.js`): a doctor reading, two nurses talking, someone in bed being
+rolled, a wheelchair, someone out with their drip, someone behind a rollator
+with a helper beside them, a janitor mopping (cart, wet floor sign),
+grandchildren with a balloon and flowers for grandmother, a visitor. Through
+the camera on the head (`corridors.js`) every corridor has one who comes
+toward us, one we catch up with, and one who crosses at its end, timed so
+that they are met. In the long building seven are about between any two
+places, each on a stretch of their own; they look up as the recording comes
+by. How they walk comes from how far they went: nothing slips.
+**First** everyone had half a corridor and they stood in one bunch: the
+stretches fixed that. **Cost**: a figure is four meshes, what they push one;
+the bed went from 32,000 triangles to 8,500.
+**Also**: the sweep of the words now waits for them; it called sentences
+"never said" that were only late on a slow machine.
+
 ### 50. "Would you wear this?" (2026-12-22)
 
 **Asked** (the owner): a beat in which the camera is put on, "the most

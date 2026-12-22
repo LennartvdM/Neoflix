@@ -20,17 +20,20 @@
  * Some scenes happen in a room we were in already (`roomOf` in world.js): then it stands still.
  *
  * Everything in it is quiet: it is what you travel through, not what you
- * look at. Who is about looks up as the recording comes by.
+ * look at. Who is about (passers.js) looks up as the recording comes by.
  */
 import * as THREE from 'three';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
 import { SCENES, roomOf } from '../world.js';
+import { KINDS, passer } from './passers.js';
 
 export const LONG = 30; // from one place to the next
 const OPEN = 5.5; // half of what is open at a place
 const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
 const FLOOR = 7.9; // from one floor to the next
+const ABOUT = 7; // how many are on their way between two places
+const LANES = [-5.25, -3.65, -4.45, -2.85]; // wide enough apart for a bed to pass a wheelchair
 const SEEN = [-14, 11]; // what of it can be in the picture
 
 const [story, asked] = [SCENES.story.filter((name) => roomOf(name) === name), SCENES.questions];
@@ -100,9 +103,32 @@ function along(seg, floor) {
     if (n) things.push({ kind: 'door', x, n, ajar: 0 });
     else if ((i + start) % 3 === 1) things.push({ kind: 'window', x });
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
-    if ((i + start) % 3 !== 0 || i === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.95 + r(i + 5) * 0.9, who: Math.floor(r(i + 3) * 3), n: i });
+    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.95 + r(i + 5) * 0.9, who: Math.floor(r(i + 3) * 3), n: i });
+  }
+  // And who is on their way: one of a kind, back and forth over
+  // a stretch of their own: the corridor is never empty in one place and full in another, and nobody
+  // walks through anybody (two in one lane are four stretches apart).
+  const who = Object.keys(KINDS);
+  const from = Math.floor(r(40) * who.length);
+  for (let i = 0; i < ABOUT; i += 1) {
+    const kind = who[(from + i * 2) % who.length];
+    const { pace, long } = KINDS[kind];
+    const c = a + ((i + 0.5) / ABOUT) * (b - a);
+    things.push({ kind: 'passer', who: kind, pace, z: LANES[i % LANES.length], lo: Math.max(a + long, c - 3), hi: Math.min(b - long, c + 3), at: r(i + 50) * 2, way: r(i + 70) < 0.5 ? 1 : -1 });
   }
   return things;
+}
+/** Where someone on their way is, at `clock`: they turn round at the ends. */
+function strolls({ lo, hi, at, way, pace }, clock) {
+  const long = hi - lo;
+  if (!pace) return { x: lo + (at / 2) * long, d: 0, turn: 0.5 };
+  const d = at * long + (way > 0 ? 0 : long) + pace * clock;
+  const u = (d / long) % 2;
+  const back = u > 1;
+  const left = (back ? 2 - u : 1 - u) * long; // to where they turn
+  const since = (back ? u - 1 : u) * long;
+  const half = Math.max(0, 1 - left / 0.5) * 0.5 - Math.max(0, 1 - since / 0.5) * 0.5;
+  return { x: lo + (back ? 2 - u : u) * long, d, turn: (back ? -1 : 1) * Math.PI * 0.5 + Math.PI * half };
 }
 
 /** One floor of it, with a stock of parts that are put where they are needed. */
@@ -214,7 +240,9 @@ function storey(line) {
     p.traverse((o) => o.material && stuff(o.material));
     return p;
   });
-  const parts = [walls, doors, windows, numbers, people];
+  const paint = stuff(clay('#ffffff', { vertexColors: true }));
+  const about = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, stock(2, () => passer(kind, paint))]));
+  const parts = [walls, doors, windows, numbers, people, ...Object.values(about)];
   const who = [ROLE.doctor, ROLE.nurse, ROLE.guide];
   let toned = null;
   g.draw = ({ at, stops, segs, floor, t }) => {
@@ -247,6 +275,18 @@ function storey(line) {
     });
     segs.forEach((seg) => {
       (seg.things[floor] ||= along(seg, floor)).forEach((o) => {
+        if (o.kind === 'passer') {
+          const s = strolls(o, t);
+          if (!seen(s.x, 1.5)) return;
+          const p = about[o.who].next();
+          if (!p) return;
+          p.position.set(s.x - at, 0, o.z);
+          p.rotation.y = s.turn;
+          const to = Math.atan2(at - s.x, -o.z) - s.turn;
+          const side = Math.atan2(Math.sin(to), Math.cos(to));
+          p.act({ d: s.d, clock: t, look: Math.abs(side) < 2 ? side * 0.8 : 0 });
+          return;
+        }
         if (!seen(o.x, 1.5)) return;
         const x = o.x - at;
         if (o.kind === 'door') {

@@ -58,7 +58,9 @@ first in a thought, then on a screen: it is the same picture
 
 ## Where it takes place
 
-One long building (`building.js`, round 26 in EXPLORATION.md). The recording
+One long building (`building.js`, round 26 in EXPLORATION.md). It is
+a working hospital: people are about everywhere in it (`passers.js`), on
+their way, and none of them is a crowd. The recording
 travels along its corridor; every place is an opening in the wall, with a
 ring on the floor. The stage does this for every scene: at 68% of the journey
 (`ARRIVE`) you are there, so what a scene asks comes under way and what it

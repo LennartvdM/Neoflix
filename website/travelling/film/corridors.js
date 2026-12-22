@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, glow, grow, mesh, person, seg, slab, span, v3 } from './kit.js';
 import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
+import { KINDS, passer } from './passers.js';
 
 const D = 14; // from crossing to crossing
 const [W, H] = [1.75, 3.3]; // half the width; the height
@@ -31,6 +32,8 @@ const DOOR = { w: 1.24, h: 2.3 };
 const PACE = 1.35;
 const BEND = 1.1; // how early they cut a corner
 const GLANCE = 1.5; // every so many seconds they look at something else
+/** Whom they meet, in turn. */
+const MEET = { toward: ['kids', 'doctor', 'wheelchair', 'visitor'], along: ['drip', 'janitor', 'rollator'], across: ['bed', 'duo'] };
 const TONES = [ROLE.nurse, ROLE.other, ROLE.doctor, ROLE.guide];
 
 const dice = (n) => {
@@ -132,6 +135,16 @@ export function corridors({ near, end }) {
     return p;
   });
 
+  // And who is on their way, as anywhere in a hospital: in every corridor one comes toward them, one
+  // they catch up with, and at its end one crosses. No two of a kind in sight, so there is one of each.
+  const cloth = clay('#ffffff', { vertexColors: true });
+  const about = {};
+  for (const kind of Object.values(MEET).flat()) {
+    about[kind] = passer(kind, cloth, { shade: true });
+    about[kind].visible = false;
+    group.add(about[kind]);
+  }
+
   // ── their way ──
   const nodes = [{ x: 0, z: 0, dx: 0, dz: -1 }];
   const node = (k) => {
@@ -225,6 +238,55 @@ export function corridors({ near, end }) {
     });
   };
 
+  /**
+   * Everyone goes straight on, at their own pace, and so that they are met where there is room: a plain
+   * function of the clock, as all of this. `w`: the door that was chosen; whoever stands before it gives way.
+   */
+  const passBy = (s, clock, at, w = null) => {
+    Object.values(about).forEach((p) => (p.visible = false));
+    const k = Math.floor(s / D);
+    const when = (there) => (there - 5) / PACE; // when they are at `there`
+    for (let n = Math.max(k - 1, 0); n <= k + 1; n += 1) {
+      const { x, z, dx, dz } = node(n);
+      const { side } = stands(n);
+      const turns = node(n + 1);
+      const right = turns.dx * -dz + turns.dz * dx; // which way they go at its end: 1, -1, or on
+      for (const [how, kinds] of Object.entries(MEET)) {
+        const kind = kinds[n % kinds.length];
+        const { pace, long } = KINDS[kind];
+        const p = about[kind];
+        let [far, off, turn] = [0, 0, 0];
+        if (how === 'across') {
+          // At the crossing ahead, out of the way they will take.
+          const to = right > 0 ? -1 : right < 0 ? 1 : dice(n + 610) < 0.5 ? -1 : 1;
+          const gone = pace * (clock - when((n + 1) * D - 5.5));
+          if (Math.abs(gone) > 13) continue;
+          far = D + (to > 0 ? 0.85 : -0.85);
+          off = to * gone;
+          turn = Math.atan2(-dz * to, dx * to);
+        } else {
+          const there = n * D + (how === 'toward' ? 8.6 : 10.4) + (dice(n + 400) - 0.5) * 0.8;
+          const v = how === 'toward' ? -pace : pace;
+          const gone = v * (clock - when(there));
+          far = there - n * D + gone;
+          if (Math.abs(gone) > 15) continue;
+          off = (how === 'toward' ? -side : side) * (kind === 'rollator' ? 1.0 + 0.36 * side : long > 1 && how !== 'along' ? 1.0 : 1.08);
+          turn = how === 'toward' ? Math.atan2(-dx, -dz) : kind === 'janitor' ? Math.atan2(dz * side, -dx * side) : Math.atan2(dx, dz);
+        }
+        // `off`: to the right of where they are going.
+        p.position.set(x + dx * far - dz * off, 0, z + dz * far + dx * off);
+        const room = w ? seg(Math.hypot(p.position.x - w.P.x, p.position.z - w.P.z), 1.5 + long, 2.4 + long) : 1;
+        if (w && (p.position.x - w.P.x) * w.nx + (p.position.z - w.P.z) * w.nz > 0) continue;
+        grow(p, room);
+        p.rotation.y = turn;
+        const to = Math.atan2(at.x - p.position.x, at.z - p.position.z) - turn;
+        const eyes = Math.atan2(Math.sin(to), Math.cos(to));
+        const near = 1 - seg(Math.hypot(at.x - p.position.x, at.z - p.position.z), 3.6, 5.2);
+        p.act({ d: pace * clock, clock, look: Math.abs(eyes) < 1.9 ? eyes * near : 0 });
+      }
+    }
+  };
+
   let way = null;
   return {
     group,
@@ -234,6 +296,7 @@ export function corridors({ near, end }) {
       looks(clock, walk);
       lay(s, null);
       meet(s, clock, walk.at);
+      passBy(s, clock, walk.at);
       gate.visible = sign.visible = false;
       cut.constant = 1e5;
       group.rotation.y = 0;
@@ -274,6 +337,7 @@ export function corridors({ near, end }) {
       walk.aims = seg(e, 0.15, 0.7) * seg(s, w.k * D - 0.6, w.k * D + 0.8) * seg(past, -5.5, -4);
       lay(Math.min(s, w.sd), w);
       meet(Math.min(s, w.sd), clock, walk.at);
+      passBy(Math.min(s, w.sd), clock, walk.at, w);
       // Whoever stands beyond that door makes way for the room.
       people.forEach((p) => (p.visible = (p.position.x - w.P.x) * w.nx + (p.position.z - w.P.z) * w.nz < 0));
       // Its light goes on, it slides aside, and what is behind it is there.

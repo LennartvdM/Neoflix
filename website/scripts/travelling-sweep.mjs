@@ -189,6 +189,13 @@ async function visit(n) {
     // On a busy machine the cards are still sliding out by then.
     const slides = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && a.effect.target?.closest?.('.trv-view .trv-sat, .trv-view .trv-st, .trv-words'));
     await page.waitForFunction(slides, null, { timeout: 15000 }).catch(() => found.push(`${at}: does not come to rest`));
+    // The words come at the film's pace, and here that is a slow one.
+    const said = () => [...document.querySelectorAll('.trv-words:not(.gone) *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())).every((e) => {
+      let o = 1;
+      for (let p = e; p && !p.classList.contains('trv-words'); p = p.parentElement) o *= +getComputedStyle(p).opacity;
+      return o > 0.15;
+    });
+    await page.waitForFunction(said, null, { timeout: 12000 }).catch(() => {});
     const view = await windowOf(page);
     for (const what of await page.evaluate(measure, { ...view, least: screen.least, film: screen.film !== false })) found.push(`${at}: ${what}`);
     visited += 1;
