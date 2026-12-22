@@ -218,6 +218,19 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    answers together are thinner; a cross-link carries its reason. */
 .trv-tracks__laid .spine,
 .trv-tracks__laid .lead { stroke-width: 16; stroke-dasharray: 26 26; stroke-opacity: 0.95; }
+/* Standing somewhere: the tracks you can take from here keep their
+   white and get a cold shadow just under them, like the cards; the
+   others step back. */
+.trv-tracks__laid { transition: opacity 0.4s; }
+.trv-tracks__laid.receding { opacity: 0.42; }
+.trv-tracks__laid.mine { animation: trv-appear 0.4s ease-out both; }
+.trv-tracks__laid.mine path { stroke-opacity: 1; }
+.trv-tracks__laid.mine .thread { stroke-width: 9; stroke-opacity: 1; }
+.trv-tracks__laid.mine .link { stroke-width: 10; stroke-opacity: 0.8; }
+.trv-tracks__laid.mine .under { stroke: #5b6fae; stroke-opacity: 0.3; stroke-width: 11; transform: translateY(6px); }
+.trv-tracks__laid.mine .thread.under { stroke-width: 10; stroke-opacity: 0.3; }
+.trv-tracks__laid.mine .lead.under { stroke-width: 17; }
+.trv-tracks__laid.mine .link.under { stroke: none; }
 /* How far the people beside a sentence see: to its wall, and a dot. */
 .trv-tracks .sight path { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 16 20; }
 .trv.arriving .trv-tracks .sight { animation: trv-appear 0.6s 0.9s ease-out both; }
@@ -541,6 +554,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   .trv-laid__card,
   .trv-laid__title,
   .trv-tracks .sight,
+  .trv-tracks__laid.mine,
   .trv-wayin__on i,
   .trv-hub,
   .trv-tracks .spur,

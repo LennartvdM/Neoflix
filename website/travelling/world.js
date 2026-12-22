@@ -454,6 +454,26 @@ export function tracks() {
 }
 
 /**
+ * The tracks that start where the reader stands: the ones a step can
+ * take. Among the questions: the spoke in to the hub and the ones out to
+ * the other answers, the unit's thread back and on, and the hub's
+ * cross-links. On the story: the track in and the track on. As the keys
+ * `tracks()` gives them.
+ */
+export function waysFrom(s, q, u) {
+  if (s === CLOSING) return [`lead${s}`];
+  if (s != null) return [`lead${s - 1}`, `lead${s}`];
+  return [
+    ...UNITS.map((_, j) => `spoke${q}:${j}`),
+    `thread${q - 1}:${u}`,
+    `thread${q}:${u}`,
+    ...LINKS.filter((l) => l.a === q || l.b === q).map((l) => `link${l.a}:${l.b}`),
+    ...(q === START.q ? [`lead${LED_IN - 1}`] : []),
+    ...(q === LAST ? [`lead${CLOSING}`] : []),
+  ];
+}
+
+/**
  * The way you came. A step along a track (round the hub, down or up
  * the unit's thread, or over a cross-link) is drawn on that track; a jump (a hub, a stop on
  * the route, a dot in the matrix) is drawn as the flight it was, straight

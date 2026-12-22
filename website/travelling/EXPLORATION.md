@@ -10,7 +10,11 @@ is in `README.md`; this file is why they were tried.
 - **A question you skipped is nowhere at the end.** What you read is
   laid out; that there were questions you passed over is not said.
   Maybe it should not be.
-- The tracks on the light stage are faint next to the cards.
+- **The route along the bottom and the signposts say the same thing**
+  about the next question. Two ways to say "next" (three with the arrow
+  in the panel); maybe one can go.
+- **The panel is a lot at once** when it first arrives, after a story
+  that showed one sentence at a time.
 
 ## For the owner
 
@@ -22,6 +26,25 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 4. The tracks you can take from here (2026-12-22)
+
+**Expected:** the white tracks are faint on the light stage, so they
+want more contrast. Looking again, the trouble was rather that all of
+them were *equally* faint: spokes, threads of other units and the spine
+crossed behind the card, and nothing told which ones start here.
+
+**Tried:** while you stand somewhere, the tracks a step can take (the
+spokes of this hub, this unit's thread back and on, this question's
+cross-links; on the story the track in and on) are drawn again on top;
+all others fall back to under half. On a hop everything is back, because
+then the whole network is the point.
+
+A darker outline round each dash made a string of beads of them. A
+shadow just below, as the cards have, keeps them white marks on a
+board.
+
+**Kept.** The tracks stay white.
 
 ### 3. The pile is laid out at the end (2026-12-22)
 

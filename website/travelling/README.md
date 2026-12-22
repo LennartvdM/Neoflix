@@ -132,6 +132,12 @@ the last answer you read to each question, in the questions' order. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
 back in the hand when the reader moves on.
 
+## The tracks from here
+
+At rest the tracks that start where the reader stands (`waysFrom`) are
+drawn again over the others (`.trv-tracks__laid.mine`), which recede; on
+a hop the whole network is there at full strength.
+
 ## The signposts
 
 The second depth, "Further on", says where the tracks go that leave the
@@ -380,8 +386,7 @@ follows the reader with `replaceState`, so Back leaves the interface.
 
 - **The camera's timings are guesses too:** the tracks laying
   themselves out (.9 s), the hop (`CAMERA` in `world.js`), how far the
-  way in's stations stand apart (`STRIDE`). The tracks on the light stage
-  are faint once the cards are in; maybe they want more contrast.
+  way in's stations stand apart (`STRIDE`).
 - **The pile has not been felt either.** The card in the hand covers
   part of the pulled-out map during a hop; whether that costs the hop
   its overview, how long the two cards stand side by side

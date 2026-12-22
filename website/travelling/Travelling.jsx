@@ -27,6 +27,7 @@ import {
   PILE,
   besideBox,
   tracks,
+  waysFrom,
   SIGN,
   signposts,
   LAID,
@@ -660,15 +661,19 @@ const EDGES = tracks();
 const SIGHTS = STORY.flatMap((_, k) => storyAround(k).filter((a) => a.kind === 'beside'));
 
 /**
- * The tracks, and on them the way you came: every step you took drawn
+ * The tracks. While you stand somewhere, the ones that start there are
+ * drawn again on top, with a shadow under them, and all others recede; on a
+ * hop the whole network is there. On them the way you came: every step you took drawn
  * again in blue. When the page opens, the tracks lay themselves out
  * from the station you land on (a mask drawn along each edge).
  */
-function Tracks({ s, led, closed, q, u, depth, trail, arriving }) {
+function Tracks({ s, led, closed, q, u, lit, depth, trail, arriving }) {
   const at = satellites(q, u);
   const here = s == null ? centreOf(q, u) : storyAt(s);
   const edges = EDGES;
   const way = walked(trail);
+  const mine = waysFrom(s, q, u);
+  const resting = lit && !arriving;
   return (
     <svg className="trv-tracks" width={MAP.w} height={MAP.h} aria-hidden="true">
       {/* The mask is as large as the map, so it is only there while the
@@ -688,11 +693,23 @@ function Tracks({ s, led, closed, q, u, depth, trail, arriving }) {
           })}
         </mask>
       ) : null}
-      <g className="trv-tracks__laid" mask={arriving ? 'url(#trv-laid)' : undefined}>
+      <g className={`trv-tracks__laid${resting ? ' receding' : ''}`} mask={arriving ? 'url(#trv-laid)' : undefined}>
         {edges.map((t) => (
           <path key={t.key} className={t.kind} d={t.d} />
         ))}
       </g>
+      {resting ? (
+        <g key={mine.join()} className="trv-tracks__laid mine">
+          {edges
+            .filter((t) => mine.includes(t.key))
+            .map((t) => (
+              <React.Fragment key={t.key}>
+                <path className={`${t.kind} under`} d={t.d} />
+                <path className={t.kind} d={t.d} />
+              </React.Fragment>
+            ))}
+        </g>
+      ) : null}
       {edges
         .filter((t) => t.why)
         .map((t) => (
@@ -1205,7 +1222,7 @@ export default function Travelling() {
           {!published ? (
             <div className="trv-view" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} depth={depth} trail={trail} arriving={arriving} />}
+                {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} depth={depth} trail={trail} arriving={arriving} />}
                 {flow ? null : <Hubs s={s} q={q} u={u} onGo={go} />}
                 {flow ? null : <StoryAround s={s} lit={lit} />}
                 {flow
