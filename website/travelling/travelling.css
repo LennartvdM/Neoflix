@@ -560,9 +560,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 @keyframes trv-tuck-film { from { opacity: 0; transform: translate(-80px, -70px); } }
 .trv-sat__line { font-size: 16.5px; line-height: 1.32; color: #eef2fc; margin-top: 4px; }
 /* where it stops: words on the glass, no card */
-.trv-edge { position: absolute; z-index: 3; animation: trv-appear 0.8s 0.3s ease-out both; }
+/* On the same sheet as the signposts: the film goes on behind it. */
+.trv-edge { position: absolute; z-index: 3; box-sizing: border-box; padding: 14px 18px 15px; border-radius: 16px; background: rgba(248, 251, 255, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(28, 28, 110, 0.07), var(--shadow); animation: trv-appear 0.8s 0.3s ease-out both; }
 .trv-edge .trv-st__tag { display: block; color: var(--ink-mute); font-size: 11.5px; }
-.trv-edge .trv-st__hd { display: block; font-size: 18px; line-height: 1.3; margin-top: 6px; color: var(--ink-soft); }
+.trv-edge .trv-st__hd { display: block; font-size: 17px; line-height: 1.3; margin-top: 6px; color: var(--ink-soft); }
 
 /* ── as published: the control ────────────────────────────────────── */
 .trv-docs { position: absolute; left: 14px; top: 134px; right: 14px; bottom: 114px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); display: grid; grid-template-columns: 300px 1fr; overflow: hidden; z-index: 10; }

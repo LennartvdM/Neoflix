@@ -10,6 +10,11 @@
  * lid and an empty seat before it. Philadelphia: one after another, each
  * in their own time; others walk on to a group. Melbourne: two seats and
  * a talk, and behind them the same two seats, ten times in all.
+ *
+ * What one recognises. Leiden: do I really stand like that? A straight
+ * back, for a while; the one in the picture stays as crooked as ever.
+ * Vienna: someone comes, stops, stands there a little too long, and goes
+ * away again. Philadelphia: the seat is taken.
  */
 import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, ease, hoop, mix, rnd, seg, span, veil, voice, v3, wave } from '../kit.js';
@@ -19,7 +24,12 @@ import { copies, crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 4.5;
 const TURN = 1.6; // seconds from one unit's picture to another's
-const LAST = 60; // `since` for a unit that has been on for long
+const LAST = 60;
+const START = 0.6 * J; // when `since` starts running on arrival
+/** Is this unit the first since the visitor came, or did they come back to it? (`s`: its `since`) */
+const first = (t, s) => Math.abs(t - s - START) < 0.01 || s > t + 30;
+/** Seconds its loop has been running: coming back, it begins as if one had just arrived. */
+const running = (t, s) => (s > t + 30 ? s - LAST + 5 : s);
 const col = (c) => new THREE.Color(c);
 const TONE = { doctor: col(ROLE.doctor), nurse: col(ROLE.nurse), guide: col(ROLE.guide), other: col(ROLE.other), pale: col('#d5dfef') };
 /** The lid, half down. */
@@ -39,12 +49,17 @@ const dark = (t) => ({
 
 const leiden = (t, since, prev) => {
   const s = since - 0.3;
-  const L = Math.max(t - 0.6 * J - 4.2, 0);
+  const L = Math.max(running(t, since) - 3.9, 0);
   const go = seg(since, 4, 4.6);
-  const beat = L % 10;
-  const open = Math.floor(L / 10) % 2 === 0; // one round it goes on to the others, the next it does not
-  const ask = go * span(beat, 1.6, 2.4, 3.0, 3.8);
-  const yes = go * span(beat, 3.0, 3.8, 8.0, 9.2);
+  const beat = L % 13.4;
+  const open = Math.floor(L / 13.4) % 2 === 0; // one round it goes on to the others, the next it does not
+  const ask = go * span(beat, 5.9, 6.4, 6.9, 7.5);
+  const yes = go * span(beat, 6.8, 7.6, 11, 12.2);
+  // Do I really stand like that? A look at the picture, down at oneself, at
+  // the picture; nothing; and then a straight back, for as long as it lasts.
+  const sees = span(beat, 0.2, 0.7, 3.4, 3.9);
+  const self = span(beat, 1.2, 1.6, 2.1, 2.5);
+  const straight = span(beat, 3.4, 3.9, 11.2, 13);
   const [show, shut] = open ? [yes, 0] : [0, yes];
   const lit = prev > 1 ? 1 : seg(s, 0, 1.2);
   const hero = { s: 1, y: 1.6, z: -0.7, heads: seg(since, 0, 0.9), light: mix(0.1, 0.9, lit) * (1 - shut), lid: Math.max(prev > 1 ? 0 : HALF * (1 - seg(s, 0, 1.5, ease.sine)), shut) };
@@ -57,7 +72,8 @@ const leiden = (t, since, prev) => {
     const down = seg(m, 1.9, 2.7);
     const round = seg(m, 2.4, 3.6);
     const [x0, z0] = [side * 0.98, -0.7 - 0.56];
-    const [x1, z1] = [side * 2.1, 2.05];
+    const [x1, z1] = [side * 2.35, 1.15];
+    const bent = i ? 1 - seg(m, 0.8, 1.5) : 1 - straight; // the first comes out of the picture just as they are in it
     const here = { x: mix(x0, x1, seg(m, 1.5, 2.9)), z: mix(z0, z1, out), y: mix(1.6 - BOX.h / 2 + 0.14, 0, down) };
     const home = facing(x1, z1, side * 0.35, -0.7);
     return {
@@ -65,18 +81,19 @@ const leiden = (t, since, prev) => {
       on: m > 0.65 ? 1 : 0,
       size: mix(0.92, 1, seg(m, 1, 2.6)),
       tone: i ? TONE.nurse : TONE.doctor,
-      turn: mix(side * 0.25 * seg(m, 1, 1.8), home, round) + side * 0.5 * ask,
-      lean: 0.5 * (1 - seg(m, 0.8, 1.5)) + 0.25 * span(beat, 0.2, 1, 1.4, 2) * go,
-      look: -side * 0.7 * (1 - seg(m, 0.8, 1.5)),
-      nod: 0.8 * (1 - seg(m, 0.8, 1.5)) + 0.7 * span(beat, 2.5, 2.8, 2.9, 3.2) * go,
-      reach: i ? [0, yes * (1 - seg(beat, 4.8, 5.6))] : [yes * (1 - seg(beat, 4.8, 5.6)), 0],
+      turn: mix(side * 0.25 * seg(m, 1, 1.8), home, round),
+      lean: i ? 0.5 * bent : mix(-0.25, 0.8, bent),
+      tall: i ? 1 : 1 + 0.06 * straight,
+      look: -side * 0.7 * (1 - seg(m, 0.8, 1.5)) - side * 0.6 * ask + (i ? 0.75 * span(beat, 4.4, 4.8, 5.4, 5.8) : 0), // the other one saw that
+      nod: 0.8 * bent * (i ? 1 : 1 - sees) + (i ? 0 : 1.9 * self) + 0.7 * span(beat, 6.4, 6.6, 6.7, 7) * go,
+      reach: i ? [0, yes * (1 - seg(beat, 8.6, 9.4))] : [yes * (1 - seg(beat, 8.6, 9.4)), 0],
       walk: 2.6 * out + round,
     };
   });
   const comes = seg(since, 0.5, 2.4);
-  const guide = { x: mix(5.4, 3.05, comes), z: mix(1.6, 0.1, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 3.6, 3.9, 4.1, 4.6) * go };
+  const guide = { x: mix(5.6, 3.5, comes), z: mix(1.2, -0.35, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 7.4, 7.7, 7.9, 8.4) * go };
   const row = [-2, -1, 0, 1, 2].map((n, i) => ({ x: 0.3 + n * 1.06, z: 4.1 - Math.abs(n) * 0.16, turn: Math.PI + n * 0.12, on: 0, size: 0.92, seat: seg(show, 0.08 * i, 0.68 + 0.08 * i) }));
-  return { hero, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, dusk: 1 - lit, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 1.5 : 0 } };
+  return { hero, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, dusk: 1 - lit, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
 };
 
 const vienna = (t, since) => ({
@@ -88,28 +105,47 @@ const vienna = (t, since) => ({
   minis: [],
 });
 
-const ROUND = 13;
-const philadelphia = (t, since, prev) => {
-  const L = Math.max(t - 0.6 * J, 0);
+const ROUND = 15;
+/** The one who finds the seat taken: they come to it, and later go round behind it all to the group. */
+const FINDS = new THREE.CatmullRomCurve3([v3(-5.4, 0, 3.3), v3(-3.6, 0, 3), v3(-2.3, 0, 2.5)]);
+const GOES = new THREE.CatmullRomCurve3([v3(-2.3, 0, 2.5), v3(-3.1, 0, 1), v3(-3, 0, -1.2), v3(-1, 0, -2.4), v3(1.95, 0, -2.25)]);
+const philadelphia = (t, since) => {
+  const L = Math.max(running(t, since), 0);
   const [n, b] = [Math.floor(L / ROUND), L % ROUND];
-  const [come, sit, leave] = [seg(b, 0, 2.3), span(b, 2.1, 3, 9.2, 10), seg(b, 10, 12.6)];
-  const open = span(b, 2.7, 4, 10, 11.6) * (prev === 1 ? seg(since, 1.6, 3) : 1);
+  const [come, sit, leave] = [seg(b, 0, 2.3), span(b, 2.1, 3, 11.4, 12.2), seg(b, 12.2, 14.8)];
+  const open = span(b, 2.7, 4, 12.2, 13.8);
   const one = {
     x: mix(mix(-5.3, -1.15, come), 5.4, leave), z: mix(mix(3.4, 2.9, come), 3.3, leave),
-    turn: swing(swing(1.7, Math.PI - 0.12, seg(b, 1.7, 2.6)), 1.4, seg(b, 9.8, 10.6)),
+    turn: swing(swing(1.7, Math.PI - 0.12, seg(b, 1.7, 2.6)), 1.4, seg(b, 12, 12.8)),
+    look: 1.15 * span(b, 9.1, 9.5, 10.3, 10.8), // they feel it, and look; and look back
     tone: [TONE.nurse, TONE.doctor, TONE.other][n % 3], size: [0.98, 1.04, 0.92][n % 3],
-    sit, lean: 0.6 * span(b, 5.2, 6, 7.6, 8.4), nod: 0.5 * span(b, 8.3, 8.6, 8.7, 9), walk: 5 * come + 5 * leave,
+    sit, lean: 0.6 * span(b, 4.6, 5.4, 7.4, 8.2), nod: 0, walk: 5 * come + 5 * leave,
   };
   // The group, further on: two who are there, two who come and go.
   const at = [1.95, 2.8, 3.62, 4.38].map((x, i) => ({ x, z: [-2.25, -1.9, -1.9, -2.2][i] }));
   const seated = at.map((p, i) => ({ ...p, turn: facing(p.x, p.z, 3.1, -4.6), size: 0.74, tone: [TONE.doctor, TONE.nurse, TONE.other][i % 3], on: seg(since, 0.3 + i * 0.1, 1.2 + i * 0.1), sit: 1, nod: 0.5 * span((b + i * 2.6) % 6.5, 1, 1.3, 1.5, 1.9) }));
-  [[1, 3.4], [0, 5.0]].forEach(([i, from]) => {
+  [[1, 3.2], [0, 9.8]].forEach(([i, from]) => {
+    if (n === 0 && b <= from) return (seated[i] = null); // nobody has gone there yet
     const goes = seg(b, from, from + 3.2);
     const off = seg(b, 0.2, 2.2);
     const there = goes > 0 ? 1 : 0;
     const p = at[i];
     seated[i] = { ...seated[i], on: seated[i].on, x: there ? mix(-6.2, p.x, goes) : mix(p.x, 6.8, off), z: p.z, turn: there ? swing(Math.PI / 2, seated[i].turn, seg(goes, 0.85, 1)) : swing(seated[i].turn, Math.PI / 2, seg(off, 0, 0.2)), sit: there ? seg(b, from + 2.9, from + 3.7) : 1 - seg(b, -0.6, 0.4), walk: there ? goes * 9 : off * 4 };
+    return seated[i];
   });
+  if (b > 6) {
+    // The seat is taken. They stand there a moment, and go on to the group.
+    const [came, went] = [seg(b, 6, 7.7), seg(b, 10.2, 13.3, ease.sine)];
+    const [curve, k] = went > 0 ? [GOES, went] : [FINDS, came];
+    const [p, d] = [curve.getPoint(k), curve.getTangent(Math.min(k, 0.98))];
+    const [ahead, near] = [Math.atan2(d.x, d.z), facing(-2.3, 2.5, -1.15, 2.9)];
+    const seat = facing(at[0].x, at[0].z, 3.1, -4.6);
+    seated[0] = {
+      x: p.x, z: p.z, size: mix(0.98, 0.74, went), tone: TONE.doctor, sit: seg(b, 13, 13.8), on: 1,
+      turn: went > 0 ? swing(swing(near, ahead, seg(b, 10.2, 10.9)), seat, seg(b, 12.8, 13.4)) : swing(ahead, near, seg(b, 7.3, 8)),
+      nod: 0.8 * span(b, 7.9, 8.3, 9.5, 9.9), walk: came * 3.4 + went * 9,
+    };
+  }
   return {
     hero: { s: 0.96, x: -0.55, y: 1.44, z: -0.2, lid: HALF * (1 - open), light: 0.2 + 0.7 * open },
     cam: { x: 0.9, y: 3.1, z: 12.6, tx: 0.2, ty: 1.2 },
@@ -121,7 +157,7 @@ const philadelphia = (t, since, prev) => {
 };
 
 const melbourne = (t, since, prev) => {
-  const L = Math.max(t - J, 0);
+  const L = Math.max(running(t, since) - 1.8, 0);
   const s = since - 0.2;
   const beat = L % 9;
   const open = prev === 0 || prev === 2 ? 1 : seg(s, 1.6, 2.8);
@@ -159,10 +195,10 @@ const between = (a, b, w, i) => {
   if (w <= 0) return a;
   if (a && b && i < 3) {
     const up = Math.sin(Math.PI * w);
-    const flat = { on: 1, size: 1, sit: 0, lean: 0, look: 0, nod: 0, walk: 0, y: 0 };
+    const flat = { on: 1, size: 1, sit: 0, lean: 0, look: 0, nod: 0, walk: 0, y: 0, tip: 0, tall: 1 };
     const [p, q] = [{ ...flat, ...a }, { ...flat, ...b }];
     const r = {};
-    for (const f of ['x', 'y', 'z', 'on', 'size', 'sit', 'lean', 'look', 'nod']) r[f] = mix(p[f], q[f], w);
+    for (const f of ['x', 'y', 'z', 'on', 'size', 'sit', 'lean', 'look', 'nod', 'tip', 'tall']) r[f] = mix(p[f], q[f], w);
     return { ...r, tone: p.tone.clone().lerp(q.tone, w), turn: swing(p.turn, q.turn, w), sit: r.sit * (1 - up * 0.5), walk: w * Math.hypot(q.x - p.x, q.z - p.z) };
   }
   const [who, k] = w < 0.5 ? [a, 1 - seg(w, 0, 0.5)] : [b, seg(w, 0.5, 1)];
@@ -197,15 +233,13 @@ export default function firstlook() {
     journey: J,
     turn: TURN,
     still: 10.2,
-    update({ t, entered = t, unit, prev, since, out, clock, hero, cam }) {
+    update({ t, entered = t, unit, prev, since, prevSince = LAST, out, clock, hero, cam }) {
       const b = UNIT[unit](t, since, prev);
-      const a = prev === null ? dark(t) : UNIT[prev](t, LAST, null);
+      const a = prev === null ? dark(t) : UNIT[prev](t, prevSince, first(t, prevSince) ? null : (prev + 3) % 4); // most come from the one before
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
       // A lid that is down faces the light: a shade under porcelain, or it burns out.
       hero.tone = 1 - 0.28 * seg(hero.lid, 0, 0.6, ease.sine);
-      // And the sleeves, which reach out of the front, draw in under it.
-      hero.doing *= 1 - 0.27 * seg(hero.lid, 0.02, 0.42, ease.sine);
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, w));
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;
@@ -233,17 +267,24 @@ export default function firstlook() {
       }
       small.done();
 
-      // Footsteps: someone comes, and there is nobody to see yet. In Vienna they go on coming.
-      const again = Math.max(t - J - 3, 0) % 11;
-      const quiet = unit === 1 && since > 3 ? seg(since, 3, 4) : 0;
+      // Footsteps: someone comes, and there is nobody to see yet. In Vienna
+      // they come again: up to the seat, stop, and in the end go away.
+      const again = unit === 1 ? running(t, since) - 4.5 : -1;
       const [fromX, toX, toZ] = [[3.9, 2.6, 1.3], [-3.9, -0.95, 2.9], [-3.9, -1.3, 2.9], [-3.9, -2, 2.2]][unit];
       steps.forEach((h, i) => {
-        const age = quiet && t > J + 3 ? again - i * 0.55 : t - 1.5 - i * 0.34;
-        const k = clamp(age / 1.7);
-        const u = i / (steps.length - 1);
-        h.position.set(mix(fromX, toX, u), 0.03, mix(3.2, toZ, u) + (i % 2 ? 0.17 : -0.17));
+        const waits = again > 0 && i > 4;
+        const u = waits ? 0.92 : i / (steps.length - 1);
+        let [k, stands] = [clamp((t - 1.5 - i * 0.34) / 1.7), false];
+        if (again > 0) {
+          const b = again % 13;
+          const [came, left] = [b - i * 0.45, b - 7.4 - (6 - i) * 0.45];
+          k = clamp((left > 0 ? left : came) / 1.7);
+          // The last two stand still, side by side, until it has been too long.
+          if (i > 4) [k, stands] = left > 0 ? [mix(0.45, 1, clamp(left / 1.3)), false] : [Math.min(k, 0.45), k > 0];
+        }
+        h.position.set(mix(fromX, toX, u), 0.03, mix(3.2, toZ, u) + (i % 2 ? 0.17 : -0.17) * (waits ? 1.3 : 1));
         h.scale.set(0.07 + 0.2 * k, 0.05 + 0.15 * k, 0.3);
-        h.material.opacity = (k > 0 && k < 1 ? Math.sin(Math.PI * k ** 0.6) : 0) * 0.9 * stay;
+        h.material.opacity = (stands ? Math.sin(Math.PI * k ** 0.6) : k > 0 && k < 1 ? Math.sin(Math.PI * k ** 0.6) : 0) * 0.9 * stay;
         h.visible = h.material.opacity > 0.01;
       });
 

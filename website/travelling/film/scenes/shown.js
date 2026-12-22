@@ -15,14 +15,14 @@
  *
  * Going from one unit to another is going round the recording: the pair is
  * placed by an angle and a distance from the middle, so it never crosses it.
- * The loops run on the scene's own `t`, for every unit alike, so the unit
- * one comes from can always be drawn as it was.
+ * Every unit's loop runs from when it was chosen (`loop`), also the one
+ * that is being left.
  *
  * `recording()` is a light copy of the hero; `kept` uses it too.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { INK, ROLE, breath, clamp, clay, ease, grow, hand, infant, mesh, mix, person, rim, seg, slab, span, thread, v3, voice, wave } from '../kit.js';
+import { INK, ROLE, breath, capGeometry, clamp, clay, ease, grow, hand, infant, mesh, mix, person, rim, seg, slab, span, thread, v3, voice, wave } from '../kit.js';
 import { BOX, HOME, ROUND, path } from '../hero.js';
 
 // ── a light copy of the recording ────────────────────────────────────
@@ -41,7 +41,7 @@ export function melt(group) {
       ExtrudeGeometry: () => new THREE.ExtrudeGeometry(q.shapes, { ...q.options, bevelSegments: 3, curveSegments: 9 }).center(),
       LatheGeometry: () => new THREE.LatheGeometry(q.points.filter((_, i) => i % 2 === 0), 32),
     };
-    const geo = ((g) => (g.index ? g.toNonIndexed() : g))(coarse[type]()).applyMatrix4(o.matrixWorld);
+    const geo = ((g) => (g.index ? g.toNonIndexed() : g.clone()))(coarse[type]?.() ?? o.geometry).applyMatrix4(o.matrixWorld);
     for (const name of Object.keys(geo.attributes)) if (!['position', 'normal'].includes(name)) geo.deleteAttribute(name);
     const key = o.material.color.getHexString();
     if (!by.has(key)) by.set(key, { material: o.material, all: [] });
@@ -83,6 +83,8 @@ export function recording({ withHeads = false } = {}) {
       const p = person({ tone: s < 0 ? ROLE.doctor : ROLE.nurse, size: 0.92 }).lean(0.5).look(-s * 0.7, 0.8);
       p.hands([-0.34, 0.5, 0.2], [0.34, 0.5, 0.2]);
       p.position.set(s * 0.98, 0.02, -0.36);
+      p.parts.cap.geometry = capGeometry(6, 24);
+      p.parts.cap.geometry.type = 'Cap'; // it is turned: not to be made anew
       heads.add(p);
     });
     heads = melt(heads);
@@ -139,10 +141,10 @@ const LAP = 13; // seconds of a loop
  */
 const WAIT = { pair: { a: -16, r: 2.75, f: -30, wide: 1 }, hero: { x: 0, y: 1.42, z: 0, ry: 0.2, s: 1 }, cam: { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32 }, light: 0, down: 0.5 };
 const PLACES = [
-  { pair: { a: 4, r: 2.2, f: -40, wide: 1.06 }, hero: { x: -1.3, y: 1.5, z: -0.15, ry: 0.74, s: 1 }, cam: { x: 0.7, y: 2.6, z: 11, tx: 0.05, ty: 1.3 }, light: 1, down: 0 },
+  { pair: { a: 4, r: 2.2, f: -34, wide: 1.2 }, hero: { x: -1.3, y: 1.5, z: -0.15, ry: 0.74, s: 1 }, cam: { x: 0.7, y: 2.6, z: 11, tx: 0.05, ty: 1.3 }, light: 1, down: 0 },
   { pair: { a: 90, r: 2.6, f: 180, wide: 1.5 }, hero: { x: 0, y: 2.3, z: -0.7, ry: 0, s: 1.15 }, cam: { x: 0.5, y: 3.3, z: 12.2, tx: 0, ty: 1.62 }, light: 1, down: 0 },
-  { pair: { a: 196, r: 2.4, f: 40, wide: 1 }, hero: { x: 1.15, y: 1.5, z: 0.1, ry: 0.5, s: 1 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
-  { pair: { a: 112, r: 3.0, f: 14, wide: 1 }, hero: { x: 2.1, y: 1.8, z: -3.6, ry: 2.1, s: 1 }, cam: { x: -0.7, y: 2.1, z: 10.8, tx: 0.15, ty: 1.2 }, light: 0, down: 1 },
+  { pair: { a: 196, r: 2.4, f: 36, wide: 1.12 }, hero: { x: 1.15, y: 1.5, z: 0.1, ry: 0.5, s: 1 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
+  { pair: { a: 112, r: 3.0, f: 14, wide: 1.08 }, hero: { x: 2.1, y: 1.8, z: -3.6, ry: 2.1, s: 1 }, cam: { x: -0.7, y: 2.1, z: 10.8, tx: 0.15, ty: 1.2 }, light: 0, down: 1 },
 ];
 /** The same angle, written as near to `from` as it can be. */
 const near = (from, to) => to - 360 * Math.round((to - from) / 360);
@@ -150,8 +152,18 @@ function step(a, b, k) {
   const to = { ...b, pair: { ...b.pair, a: near(a.pair.a, b.pair.a), f: near(a.pair.f, b.pair.f) } };
   return blend(a, to, k);
 }
-/** How much of a scene is there: it goes with `out`; who comes back to it from the other side (`since` is long ago then) finds it growing in. */
-export const present = ({ t, prev, since, out }, journey) => (1 - out) * (prev === null && since > t ? seg(t - journey, 0, 1.1) : 1);
+/** How much of a scene is there: it goes with `out`; who comes back to it from the other side finds it growing in. */
+export const present = ({ t, entered, out }) => (1 - out) * (t > entered + 0.01 ? seg(entered, 0, 1.1) : 1);
+/**
+ * Seconds the loop of unit `n` has been running: from the end of the
+ * journey, or, chosen later, from `wait` seconds into the passage.
+ */
+export function loop({ t, unit, prev, since, prevSince }, n, journey, wait = 1.4) {
+  if (n !== unit && n !== prev) return 0;
+  const ago = n === unit ? since : prevSince;
+  const first = ago >= t - journey * 0.6 - 0.002; // it was there when the visitor came
+  return Math.max(first ? t - journey : Math.min(ago - wait, t - journey), 0);
+}
 const only = (unit, n) => (unit === n ? 1 : 0);
 
 export default function shown() {
@@ -170,7 +182,7 @@ export default function shown() {
   const seatShape = new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0], [0.36, 0.005], [0.43, 0.05], [0.44, 0.2], [0.4, 0.3], [0, 0.32]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 48);
   const parents = [0, 1].map(() => {
     const seat = mesh(seatShape, seatStuff);
-    const p = person({ tone: '#d7e2f3' });
+    const p = person({ tone: '#d7e2f3', cap: false });
     p.position.y = 0.3;
     const one = new THREE.Group();
     one.add(seat, p);
@@ -210,9 +222,11 @@ export default function shown() {
   return {
     group,
     journey: 4.5,
+    turn: 1.9,
     still: 13.4,
-    update({ t, unit, prev, since, out, clock, hero, cam }) {
-      const here = present({ t, prev, since, out }, 4.5);
+    update(now) {
+      const { t, unit, prev, since, out, clock, hero, cam } = now;
+      const here = present(now);
       // Where everything is: on the way in, round the question, or there.
       const come = seg(t, 2.7, 4.5, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.9, ease.sine);
@@ -220,7 +234,8 @@ export default function shown() {
       const at = step(WAIT, round < 1 ? step(from, PLACES[unit], round) : PLACES[unit], come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
-      const lap = (((t - 4.5) % LAP) + LAP) % LAP;
+      const lapOf = (n) => loop(now, n, 4.5) % LAP;
+      const lap = lapOf(0); // Leiden's
 
       // The recording: on its way, slower, all but a turn of the head.
       const doubt = span(t, 1.9, 2.6, 2.7, 3.5);
@@ -267,10 +282,11 @@ export default function shown() {
       const gaze = span(lap, 3.0, 4.4, 5.8, 6.6);
       const talk = span(lap, 6.2, 6.8, 8.6, 9.4);
       // Vienna: one turns to the other, and the child is lifted to see.
-      const lift = span(lap, 1.5, 3.4, 9.4, 11.4) * V;
-      const aside = span(lap, 4.2, 5.4, 6.8, 8) * V;
+      const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
+      const aside = span(lapOf(1), 4.2, 5.4, 6.8, 8) * V;
       // No: once a round one of them looks up after it, and back to the child.
-      const up = span(lap, 5.2, 6.4, 7.6, 8.8) * (P + M);
+      const looks = (n) => span(lapOf(n), 5.2, 6.4, 7.6, 8.8);
+      const up = looks(2) * P + looks(3) * M;
       const down = at.down;
       const wide = at.pair.wide;
       const b1 = breath(clock);
@@ -288,7 +304,7 @@ export default function shown() {
       child.breathe(b1);
       child.parts.heart.scale.multiplyScalar(1.25);
       const [p0, p1] = [parents[0].p, parents[1].p];
-      const free = Math.max(touch * L, span(lap, 1, 2.6, 10, 12) * V, 0.75 * down); // the first one's free hand goes to the other
+      const free = Math.max(touch * L, span(lapOf(1), 1, 2.6, 10, 12) * V, 0.75 * down); // the first one's free hand goes to the other
       const reachX = wide - 0.33;
       p0.hands([-0.2, 0.52 + 0.26 * lift, 0.52], [mix(0.32, reachX * 0.86, free * (1 - down)), mix(0.52, 0.5, free) + 0.3 * lift * (1 - free), mix(0.5, 0.46, free)]);
       const tuck = heart * L; // the copy; the hands come back after it
@@ -319,13 +335,13 @@ export default function shown() {
       if (copy.visible) {
         box.localToWorld(a.set(0.2, -0.05, 0.2));
         p1.updateWorldMatrix(true, false);
-        p1.localToWorld(b.set(0.1, 0.62 + 0.14 * tuck, mix(0.56, 0.12, tuck)));
+        p1.localToWorld(b.set(0.17, 0.56 + 0.14 * tuck, mix(0.56, 0.12, tuck)));
         const k = loose;
-        c.lerpVectors(a, b, k);
-        c.y += Math.sin(Math.PI * k) * 0.75;
-        c.z += Math.sin(Math.PI * k) * 0.9;
+        // Over the first one's head, and down in front of the other: never before the child.
+        const ahead = ease.sine(clamp(k * 1.35));
+        c.set(mix(a.x, b.x, ahead), mix(a.y, b.y, k * k) + Math.sin(Math.PI * k) * 0.95, mix(a.z, b.z, k) + Math.sin(Math.PI * k) * 0.5);
         copy.position.copy(c);
-        copy.rotation.set(-0.35 * k, mix(ry, at.pair.f * DEG + 0.25, k), 0);
+        copy.rotation.set(-0.35 * k, mix(ry, at.pair.f * DEG + 0.3, k), 0);
         copy.scale.setScalar(Math.max(mix(0.34, 0.27, k) * seg(loose, 0, 0.16) * (1 - tuck) * L * here, 0.001));
         copy.play(clock);
       }
@@ -336,7 +352,7 @@ export default function shown() {
         ring.visible = k > 0.01;
         if (!ring.visible) return;
         parents[i].p.updateWorldMatrix(true, false);
-        parents[i].p.localToWorld(ring.position.set(0, 1.24, 0.42));
+        parents[i].p.localToWorld(ring.position.set(0, 1.16, 0.5));
         ring.rotation.y = at.pair.f * DEG;
         ring.say(clock, k);
       });
@@ -346,7 +362,7 @@ export default function shown() {
       if (wound > 0.004) {
         const mouth = parents[0].p;
         mouth.updateWorldMatrix(true, false);
-        const points = [mouth.localToWorld(v3(0, 1.24, 0.3)), mouth.localToWorld(v3(-0.1, 1.5, 1)), box.localToWorld(v3(0.55, 0.55, 1.0))];
+        const points = [mouth.localToWorld(v3(0, 1.16, 0.36)), mouth.localToWorld(v3(-0.1, 1.5, 1)), box.localToWorld(v3(0.55, 0.55, 1.0))];
         for (let i = 0; i <= 26; i += 1) {
           const q = path(0.12 - i / 26).add(v3(0, -BOX.h / 2 + 0.74, -0.2));
           const turn = (i / 26) * Math.PI * 14;

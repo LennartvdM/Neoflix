@@ -5,25 +5,30 @@
  * over and down, and the shadow swings across the floor: a day. Another.
  * LEIDEN. Beside it stands one with heads in it. People come, watch, and
  * go. That one lets go of itself, bead by bead, from the top; the one with
- * hands only goes into the drawer of a white cabinet, and stays there.
+ * hands only goes into the drawer of a white cabinet, and stays there. The
+ * drawer shuts, and comes back open a crack. Somebody comes to push it shut,
+ * stays to see that it is, and goes. It comes back open a crack.
  * VIENNA. The way of the sun, as a great ring of empty places. Nothing
- * goes round in it.
+ * goes round in it. Somebody comes to look, hands behind the back, walks
+ * along it, waits politely, looks round at us, and goes.
  * PHILADELPHIA. The same places, now two rings with a bead in each:
  * 28 and 45. A light goes round and takes one at every step. In one round
  * the smaller runs out and its recording is gone, while for the other the
  * parents lay a bead of their own; in the next it is the other way round.
- * MELBOURNE. Seven rings grow out from under it, like a tree's.
+ * MELBOURNE. Seven rings grow out from under it, like a tree's. Somebody
+ * stands guard, very straight at the first, a little less at each; at the
+ * seventh they look at us. Then they pull themselves up and go on.
  *
- * The loops run on the scene's own `t`, for every unit alike, so the unit
- * one comes from can always be drawn as it was.
+ * Every unit's loop runs from when it was chosen (`loop` in shown.js).
  */
 import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
-import { blend, melt, present, recording } from './shown.js';
+import { blend, loop, melt, present, recording } from './shown.js';
 
 const JOURNEY = 5.4;
 const LAP = 14;
+const DRAWER = 16; // Leiden's loop is a little longer
 const [FEW, MANY, YEARS] = [28, 45, 7];
 const DAY = 0.165; // seconds a day takes in Philadelphia
 const DIAL = 37; // places in the empty ring: no number anyone knows
@@ -116,6 +121,14 @@ const place = (i, n, r, out) => {
   return out.set(Math.cos(w) * r, Math.sin(w) * r, 0);
 };
 
+/** Somebody on foot: facing `turn`, at `x` of their way, rocking a little by as much as they walk (`k`). */
+function stroll(p, turn, x, k) {
+  p.rotation.set(0.05 * k, turn, 0.045 * k * Math.sin(x * 5.2));
+  p.parts.body.scale.set(1, 1, 1);
+  p.parts.upper.position.set(0, 0.02 * k * Math.abs(Math.cos(x * 5.2)), 0);
+  return p.look(0, 0).hands();
+}
+
 // ── the places ───────────────────────────────────────────────────────
 const CAM = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0 };
 /** On the way in: the recording alone, seen from a little higher. */
@@ -130,36 +143,42 @@ const WAIT = {
 };
 const SPOT = { hero: { x: 0.5, y: 1.92, s: 0.7 }, copy: { x: -2.05, y: 1.92, s: 0.7 } };
 const CAB = { x: 2.85, y: 1.5, z: -0.55, w: 1.6, h: 3, d: 1 };
+const CRACK = 0.36; // how far a drawer comes back
+const PUSH = [13, 13.5];
+/** The camera goes a little to one side, and stands still for the rest of the round; the next round it goes back. */
+const drift = (b, wide) => wide * mix(-1, 1, Math.abs((Math.floor(b / LAP) % 2) - seg(b % LAP, 0, 6.8, ease.sine)));
 
 /** The four pictures at second `b` since arrival, as plain numbers. */
 const PLACES = [
   // Leiden
   (b) => {
-    const lap = b % LAP;
-    const back = b >= LAP ? 1 - seg(lap, 0.7, 2.2) : 0; // where the last round left it: in the cabinet
-    const go = Math.max(back, seg(lap, 9.9, 11.8));
-    const tray = lap < 6 ? (b >= LAP ? span(lap, 0, 0.8, 1.7, 2.5) : 0) : span(lap, 9.4, 10.3, 11.9, 13.1);
-    const inside = lap < 6 ? (b >= LAP && lap < 0.7 ? 1 : 0) : lap > 11.8 ? 1 : 0;
+    const lap = b % DRAWER;
+    const again = b >= DRAWER; // the last round left it in the cabinet, the drawer open a crack
+    const go = Math.max(again ? 1 - seg(lap, 0.6, 2.2) : 0, seg(lap, 7.7, 9.5));
+    const crack = CRACK * (seg(lap, 11, 11.7, ease.out) - seg(lap, ...PUSH, ease.out) + seg(lap, 15.2, 15.9, ease.out));
+    const tray = lap < 5 ? (again ? mix(CRACK, 1, seg(lap, 0, 0.7)) * (1 - seg(lap, 1.6, 2.4)) : 0) : span(lap, 7.2, 8.1, 9.5, 10.6) + crack;
+    const inside = lap < 5 ? again && lap < 0.65 : lap > 9.5;
     // Over the drawer first, then down into it, then in with it.
     const over = ease.sine(clamp(go / 0.72));
     const down = ease.sine(clamp((go - 0.62) / 0.38));
     const shut = CAB.z + 0.06;
     const front = CAB.z + 1.0;
-    const from = seg(lap, 0.6, 2.3);
+    const from = seg(lap, 0.2, 1.8);
     return {
       hero: { x: mix(SPOT.hero.x, CAB.x, over), y: mix(SPOT.hero.y + 0.75 * Math.sin(Math.PI * clamp(over)) * 0.9, 1.525, down) + 0.55 * over * (1 - down), z: mix(0, inside ? mix(shut, front, tray) : front, over), ry: 0, s: mix(SPOT.hero.s, 0.39, over) },
-      cam: { ...CAM, x: 0.3 + 1.0 * go, y: 3.3 - 0.4 * go, z: 13.8 - 3 * go, tx: 0.25 + 1.75 * go, ty: 1.5 },
-      copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.6, 1.8), gone: 2 * seg(lap, 6.9, 11.4, (k) => k), heads: 1 },
+      cam: { ...CAM, x: 0.3 - 1.9 * go, y: 3.3 + 0.5 * go, z: 13.8 - 3.7 * go, tx: 0.25 + 2.55 * go, ty: 1.5 },
+      copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k), heads: 1 },
       few: { x: 0.5, y: 1.92, r: 1.5 },
       many: { x: 0.5, y: 1.92, r: 1.5 },
       tray,
+      rest: go,
       lost: 0,
     };
   },
   // Vienna
   (b) => ({
     hero: { x: 0, y: 2.5, z: 0, ry: 0, s: 0.96 },
-    cam: { ...CAM, x: 0.9 * Math.sin(b * 0.2), y: 3, z: 14.6, ty: 2.25 },
+    cam: { ...CAM, x: drift(b, 0.6), y: 3, z: 14.6, ty: 2.25 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0, heads: 0 },
     few: { x: 0, y: 2.5, r: 2.4 },
     many: { x: 0, y: 2.5, r: 2.4 },
@@ -185,7 +204,7 @@ const PLACES = [
   // Melbourne
   (b) => ({
     hero: { x: 0, y: 1.42, z: 0, ry: 0, s: 0.86 },
-    cam: { ...CAM, x: 0.5 * Math.sin(b * 0.2), y: 6.9, z: 13.3, ty: 0.62 },
+    cam: { ...CAM, x: drift(b, 0.4), y: 6.8, z: 13.2, ty: 0.62 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0, heads: 0 },
     few: { x: 0, y: 1.5, r: 1.2 },
     many: { x: 0, y: 1.5, r: 1.2 },
@@ -193,7 +212,7 @@ const PLACES = [
     lost: 0,
   }),
 ];
-const layout = (unit, b) => ({ back: 1, dim: 0, ...PLACES[unit](b) });
+const layout = (unit, b) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](b) });
 const only = (unit, n) => (unit === n ? 1 : 0);
 
 export default function kept({ scene } = {}) {
@@ -230,10 +249,21 @@ export default function kept({ scene } = {}) {
   // Leiden: who comes to watch, and the cabinet.
   const crowd = [
     { x: -2.95, from: -7, tone: ROLE.doctor },
-    { x: -0.78, from: -6, tone: ROLE.nurse },
-    { x: 1.4, from: 7, tone: ROLE.other },
+    { x: -0.78, from: -6, tone: ROLE.other },
+    { x: 1.4, from: 7, tone: ROLE.nurse },
   ].map((one) => ({ ...one, p: person({ tone: one.tone, size: 0.92 }) }));
+  const visitor = person({ tone: ROLE.nurse });
+  const guard = person({ tone: ROLE.doctor });
   crowd.forEach(({ p }) => group.add(p));
+  group.add(visitor, guard);
+  // Seven people is a lot to draw: small as they are here, their hands and bodies can be coarser.
+  const palm = new THREE.SphereGeometry(0.085, 16, 12);
+  const trunk = (({ points }) => new THREE.LatheGeometry(points.filter((_, i) => i % 2 === 0), 36))(visitor.parts.body.geometry.parameters);
+  group.traverse(({ parts }) => {
+    if (!parts?.upper) return;
+    parts.left.geometry = parts.right.geometry = palm;
+    parts.body.geometry = trunk;
+  });
   const cabinet = new THREE.Group();
   const white = clay('#f1f5fc');
   const shade = clay(INK.mist);
@@ -270,10 +300,11 @@ export default function kept({ scene } = {}) {
 
   // Vienna and Philadelphia: the places, the beads in them, the light that takes them.
   const N = FEW + MANY;
-  const places = new THREE.InstancedMesh(new THREE.TorusGeometry(0.085, 0.02, 7, 18), clay(INK.sky), N);
+  const places = new THREE.InstancedMesh(new THREE.TorusGeometry(0.085, 0.02, 6, 16), clay(INK.sky), N);
   places.castShadow = true;
   places.frustumCulled = false;
   const beads = motes(N, INK.iris, 0.066);
+  beads.geometry = new THREE.SphereGeometry(0.066, 11, 8);
   const own = [0, 1].map(() => motes(1, INK.mint, 0.095));
   const lights = [FEW, MANY].map((n) => {
     const g = new THREE.Group();
@@ -286,7 +317,7 @@ export default function kept({ scene } = {}) {
     return { g, ball, tail };
   });
   const parents = [-1, 1].map((side) => {
-    const p = person({ tone: '#d7e2f3', size: 0.84 });
+    const p = person({ tone: '#d7e2f3', size: 0.84, cap: false });
     p.position.set(-0.62 + side * 0.4, 0, 1.55);
     group.add(p);
     return p;
@@ -303,21 +334,33 @@ export default function kept({ scene } = {}) {
   return {
     group,
     journey: JOURNEY,
-    still: JOURNEY + 8.6,
-    update({ t, unit, prev, since, out, clock, hero, cam }) {
-      const here = present({ t, prev, since, out }, JOURNEY);
-      const b = Math.max(t - JOURNEY, 0);
-      const lap = b % LAP;
-      const other = Math.floor(b / LAP) % 2; // see PLACES[2]
+    still: JOURNEY + 6.9,
+    turn: 1.8,
+    update(now) {
+      const { t, unit, prev, since, clock, hero, cam } = now;
+      const here = present(now);
+      const run = (n) => loop(now, n, JOURNEY, 1.3);
+      const lap = run(2) % LAP; // Philadelphia's
+      const other = Math.floor(run(2) / LAP) % 2; // see PLACES[2]
       const come = seg(t, 3.9, JOURNEY, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.8, ease.sine);
-      const there = round < 1 ? blend(layout(prev, b), layout(unit, b), round) : layout(unit, b);
-      const at = blend({ back: 1, dim: 0, ...WAIT, copy: { ...there.copy, ...WAIT.copy } }, there, come);
+      let there = layout(unit, run(unit));
+      let free = round; // the hero's own way: out of the cabinet first, if that is where it was
+      if (round < 1) {
+        const old = layout(prev, run(prev));
+        // Where there is no second recording, it goes or comes as it is in the other place.
+        if (unit % 2) there.copy = { ...old.copy, s: 0 };
+        if (prev % 2) old.copy = { ...there.copy, s: 0 };
+        free = clamp((round - 0.32 * old.rest) / (1 - 0.32 * old.rest));
+        const own = blend(old.hero, there.hero, free);
+        there = { ...blend(old, there, round), hero: own };
+      }
+      const at = blend({ back: 1, dim: 0, rest: 0, ...WAIT, copy: { ...there.copy, ...WAIT.copy } }, there, come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
 
       // The recording, still in it all. Its own light goes on.
-      const calm = 0.03 * Math.sin(clock * 0.8) * come * (1 - at.tray) * (1 - L * seg(lap, 9, 10));
+      const calm = 0.03 * Math.sin(clock * 0.8) * come * (1 - at.rest);
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back, light: 0.5 * (1 - at.dim), glass: 1 - at.dim });
       Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)));
 
@@ -368,17 +411,55 @@ export default function kept({ scene } = {}) {
       freed2.set((i, p) => letGo(i, at.lost, at.hero, p) * here);
 
       // Leiden.
+      const lei = run(0) % DRAWER;
       crowd.forEach(({ p, x, from }, i) => {
-        const k = seg(lap, 1.7 + i * 0.25, 3.3 + i * 0.25) * (1 - seg(lap, 5.9 + i * 0.2, 7.5 + i * 0.2, ease.in));
-        const looks = mix(-1, 1, seg(lap, 4.1 + i * 0.1, 4.8 + i * 0.1)); // first the one, then the other
+        const k = seg(lei, 0.9 + i * 0.2, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2, ease.in));
+        const looks = mix(1, -1, seg(lei, 3 + i * 0.1, 3.7 + i * 0.1)); // first the one, then the other
+        const way = (from < 0 ? -1 : 1) * (lei < 3.5 ? 1 : -1); // towards their place, and back
         p.position.set(mix(from, x, k), 0, 2.35 - 0.25 * (i % 2));
-        p.rotation.y = Math.PI + 0.5 * (i - 1) * -1 * 0.4 - looks * 0.3 + (1 - k) * (from < 0 ? 0.9 : -0.9) * (lap < 5 ? -1 : 1);
-        p.look(0, 0).lean(0.12 * k).bob(clock, i + 2);
+        stroll(p, Math.PI + way * 1.3 * seg(1 - k, 0, 0.35), p.position.x, seg(1 - k, 0, 0.25));
+        p.look((looks * 0.45 - 0.2 * (i - 1)) * k, -0.25 * k);
         grow(p, L * here * clamp(k * 5), 0.92);
       });
-      cabinet.position.x = CAB.x + (1 - L * here) * 3.2;
-      grow(cabinet, seg(L * here, 0.02, 0.6));
+      // The last one to go comes back for the drawer.
+      if (lei > 11.2) {
+        const { p } = crowd[2];
+        const near = seg(lei, 11.6, 12.8);
+        const off = seg(lei, 14.4, 15.8, ease.in);
+        const reach = span(lei, 12.5, 13, 13.6, 14.1);
+        const turned = seg(lei, 14.1, 14.7);
+        p.position.set(mix(7.6, 4.08, near) + 4 * off, 0, 0.66 + 0.5 * off);
+        stroll(p, mix(-Math.PI / 2 - 0.65 * seg(near, 0.7, 1), -Math.PI * 1.5, turned), p.position.x, 1 - seg(near, 0.8, 1) + clamp(off * 4));
+        grow(p, L * here * clamp(near * 5) * clamp((1 - off) * 4), 0.92);
+        // One hand, on the grip, for as long as it takes; and then a look, whether it stays.
+        p.lean(0.4 * reach).look(-0.1, 0.7 * seg(near, 0.7, 1) * (1 - turned));
+        p.updateWorldMatrix(true, false);
+        p.parts.upper.updateWorldMatrix(true, false);
+        a.set(CAB.x + 0.45, CAB.y - 0.34, CAB.z + 0.58 + 0.95 * at.tray);
+        p.parts.upper.worldToLocal(a);
+        p.parts.left.position.lerp(a, reach);
+      }
+      // When it goes, it first draws back from round what stands in it.
+      const stays = (prev === 0 && unit !== 0 ? 1 - free : L) * here;
+      const back = prev === 0 && unit !== 0 ? seg(round, 0, 0.5) : seg(1 - here, 0, 0.22);
+      cabinet.position.set(CAB.x + (1 - stays) * 3.2, CAB.y, CAB.z - 2.4 * back);
+      grow(cabinet, seg(stays, 0.02, 0.6));
       drawer.position.z = 0.95 * at.tray;
+
+      // Vienna: somebody who came to look.
+      const vie = run(1) % LAP;
+      visitor.visible = V * here > 0.01;
+      if (visitor.visible) {
+        const x = mix(-4.9, -1.75, seg(vie, 1.6, 3.6, ease.out)) + 3.3 * seg(vie, 4.8, 7) + 3.4 * seg(vie, 12, 13.7, ease.in);
+        const walks = Math.max(1 - seg(vie, 2.8, 3.6), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.8, 12.3));
+        // Nothing. Then the head, over the shoulder; the rest hardly follows. And back, and off.
+        const round = span(vie, 9.6, 10.1, 11.3, 11.8);
+        visitor.position.set(x, 0, 1.5);
+        stroll(visitor, Math.PI * (1 - 0.4 * walks) - 0.75 * round, x, walks);
+        visitor.look(0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round, -0.75 * (1 - round) * (1 - seg(vie, 11.6, 12.3)) + 0.3 * round);
+        visitor.hands([-0.075, 0.5, -0.42], [0.075, 0.46, -0.42]);
+        grow(visitor, V * here * clamp((x + 4.9) * 1.2) * clamp((4.9 - x) * 1.2), 1.04);
+      }
 
       // Rings of places.
       const ringed = Math.max(V, P);
@@ -470,13 +551,37 @@ export default function kept({ scene } = {}) {
       });
 
       // Melbourne: a year, and a year, and a year.
+      const mel = run(3) % LAP;
+      let served = 0;
       years.forEach((ring, i) => {
-        const R = 1.66 + i * 0.4;
-        const born = seg(lap, 0.2 + i * 1.1, 1.9 + i * 1.1);
-        const sinks = seg(lap, 12.1 + (YEARS - 1 - i) * 0.1, 13.3 + (YEARS - 1 - i) * 0.1);
+        const R = 2.46 + i * 0.3;
+        const from = 0.9 + i * 0.85;
+        const born = seg(mel, from, from + 1.3);
+        served += seg(mel, from + 0.3, from + 1) / YEARS;
+        const sinks = seg(mel, 12 + (YEARS - 1 - i) * 0.1, 13.2 + (YEARS - 1 - i) * 0.1);
         const k = born * (1 - sinks) * seg(M, 0.25, 1) * here;
-        ring.size((mix(R - 0.4, R, born) + 0.2 * sinks) * mix(0.8, 1, M), 0.06 * Math.min(k * 2.5, 1));
+        ring.size((mix(i ? R - 0.3 : R, R, born) + 0.2 * sinks) * mix(0.8, 1, M), 0.055 * Math.min(k * 2.5, 1));
       });
+      // Somebody has to stay with it.
+      guard.visible = M * here > 0.01;
+      if (guard.visible) {
+        const come3 = run(3) < LAP ? seg(mel, 0, 1.5, ease.out) : 1;
+        const there3 = seg(come3, 0.6, 1);
+        const toUs = span(mel, 9.2, 9.7, 11.2, 11.7);
+        const tired = served * (1 - seg(mel, 11.7, 12.3));
+        guard.position.set(2.02 + 3 * (1 - come3), 0, 0.45);
+        stroll(guard, mix(-Math.PI / 2, 0.8, there3), guard.position.x, 1 - there3);
+        // From one foot to the other.
+        guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07;
+        guard.look(-0.75 * toUs, mix(1.0 * tired, -0.5, toUs));
+        const { body, upper } = guard.parts;
+        body.scale.set(1 + 0.09 * tired, 1 - 0.2 * tired, 1 + 0.09 * tired);
+        upper.position.y -= 0.2 * tired;
+        // The hands were behind the back.
+        const drop = tired ** 2;
+        guard.hands([-mix(0.08, 0.41, drop), mix(0.52, 0.42, drop), mix(-0.4, 0.1, drop)], [mix(0.08, 0.41, drop), mix(0.48, 0.42, drop), mix(-0.4, 0.1, drop)]);
+        grow(guard, seg(M, 0.2, 0.9) * here * clamp(come3 * 4), 1);
+      }
     },
   };
 }

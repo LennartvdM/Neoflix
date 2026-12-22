@@ -8,14 +8,16 @@
  * settle into it, a little shorter and rounder. Getting up is the same
  * backwards.
  *
- * `crowd(n)` draws up to n people and n seats in five draw calls, in the
+ * `crowd(n)` draws up to n people and n seats in six draw calls, in the
  * same shapes and tones as `person` in kit.js.
  */
 import * as THREE from 'three';
-import { INK, clamp, clay, mix, rnd, seg, thread, v3 } from '../kit.js';
+import { HEAD, INK, capGeometry, clamp, clay, mix, rnd, seg, thread, v3 } from '../kit.js';
 
 /** Height of the cushion: how far one is lifted while sitting. */
 const LIFT = 0.2;
+/** From the top of the body to the middle of the head. */
+const NECK = HEAD.y - 0.965;
 /** A little under porcelain, or it burns out in the light from above. */
 const SEAT = '#e6edf7';
 
@@ -57,12 +59,14 @@ const lathe = (points, steps, sides) => new THREE.LatheGeometry(new THREE.Spline
  *   seat             the seat apart from its person, 0..1 (else: `sit`)
  *   at               where the seat is if not under them: { x, z, turn }
  *   lean, look, nod  as `person`: forward, head sideways, head down
+ *   tip              the head to one side, as one does at a mirror
+ *   tall             1, or a little more or less: a straight back, or none
  *   reach            [left, right] 0..1: a hand raised
  *   walk             metres gone: they rock a little as they go
  */
 export function crowd(n, { fine = false } = {}) {
   const g = new THREE.Group();
-  const [a, b] = fine ? [18, 28] : [11, 18];
+  const [a, b] = fine ? [16, 26] : [11, 18];
   const many = (geometry, count, color = '#ffffff') => {
     const m = new THREE.InstancedMesh(geometry, clay(color), count);
     m.castShadow = m.receiveShadow = true;
@@ -71,19 +75,20 @@ export function crowd(n, { fine = false } = {}) {
     return m;
   };
   const body = many(lathe([[0, 0], [0.2, 0.005], [0.33, 0.04], [0.365, 0.16], [0.345, 0.42], [0.28, 0.7], [0.19, 0.88], [0.08, 0.955], [0, 0.965]], a, b), n);
-  const head = many(new THREE.SphereGeometry(0.235, b, fine ? 20 : 12), n);
+  const head = many(new THREE.SphereGeometry(HEAD.r, b, fine ? 20 : 12), n);
+  const cap = many(fine ? capGeometry(8, 24) : capGeometry(7, 18), n);
   const palm = many(new THREE.SphereGeometry(0.085, 10, 7), n * 2);
   const shell = many(shellGeometry(fine), n, SEAT);
   const cushion = many(lathe([[0, 0], [0.3, 0.004], [0.395, 0.03], [0.41, 0.1], [0.38, 0.175], [0.25, 0.2], [0, 0.205]], fine ? 14 : 7, fine ? 28 : 16), n, INK.sky);
 
   const [o, base, part, pos, size, quat, turn] = [new THREE.Object3D(), new THREE.Matrix4(), new THREE.Matrix4(), v3(), v3(), new THREE.Quaternion(), new THREE.Euler()];
   const [pale, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
-  const still = new THREE.Quaternion();
+  const [still, gaze] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const put = (m, i, x, y, z, sx, sy = sx, sz = sx) => m.setMatrixAt(i, part.compose(pos.set(x, y, z), still, size.set(sx, sy, sz)).premultiply(base));
   let [bodies, seats] = [0, 0];
   g.set = (n, who, clock = 0) => {
-    const { x = 0, y = 0, z = 0, turn: way = 0, on = 1, size: big = 1, wide = 1, slim = 1, tone = white, sit = 0, seat = sit * on, at = null, lean = 0, look = 0, nod = 0, reach = null, walk = 0 } = who ?? { on: 0, seat: 0 };
-    if (on > 0.004) someone(who.id ?? n, bodies++, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, reach, walk });
+    const { x = 0, y = 0, z = 0, turn: way = 0, on = 1, size: big = 1, wide = 1, slim = 1, tone = white, sit = 0, seat = sit * on, at = null, lean = 0, look = 0, nod = 0, tip = 0, tall = 1, reach = null, walk = 0 } = who ?? { on: 0, seat: 0 };
+    if (on > 0.004) someone(who.id ?? n, bodies++, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch: tall, reach, walk });
     if (seat <= 0.004) return;
     // The seat comes up out of the floor.
     const up = clamp(seat);
@@ -96,29 +101,33 @@ export function crowd(n, { fine = false } = {}) {
     cushion.setMatrixAt(seats, o.matrix);
     seats += 1;
   };
-  const someone = (n, i, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, reach, walk }) => {
+  const someone = (n, i, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch, reach, walk }) => {
     const k = Math.max(on, 0.0001) * big;
     const life = Math.sin(clock * (0.9 + rnd(n) * 0.5) + n * 2.1);
     const step = (1 - sit) * Math.sin(walk * 5.2);
     base.compose(pos.set(x, y + LIFT * sit * big, z), quat.setFromEuler(turn.set(lean * 0.3 - 0.05 * sit, way, step * 0.055, 'YXZ')), size.set(k * slim, k, k * slim));
-    const tall = mix(1, 0.64, sit) + life * 0.008;
+    const tall = mix(1, 0.64, sit) * stretch + life * 0.008;
     const broad = wide * mix(1, 1.08, sit);
-    const top = 0.965 * tall + 0.275 + life * 0.012;
+    const top = 0.965 * tall + NECK + life * 0.012;
     put(body, i, 0, 0, 0, broad, tall, broad);
-    put(head, i, Math.sin(look) * 0.07, top - nod * 0.05, Math.cos(look) * 0.03 + nod * 0.09, 1);
+    // The cap is on the head, and turns with it.
+    part.compose(pos.set(Math.sin(look) * 0.05 + tip * 0.07, top - nod * 0.04 - Math.abs(tip) * 0.03, Math.cos(look) * 0.03 + nod * 0.09), gaze.setFromEuler(turn.set(nod * 0.5, look, -tip * 0.42, 'YXZ')), size.set(1, 1, 1)).premultiply(base);
+    head.setMatrixAt(i, part);
+    cap.setMatrixAt(i, part);
     [-1, 1].forEach((s, j) => {
       const up = reach?.[j] ?? 0;
       const low = mix(0.55 * tall + 0.01, 0.31, sit);
       put(palm, i * 2 + j, s * mix(mix(0.4, 0.17, sit), 0.36, up) * mix(1, wide, 0.8), mix(low, top - 0.05, up) + life * 0.012, mix(mix(0.12, 0.37, sit) + step * s * 0.1, 0.34, up), 1);
     });
-    pale.copy(tone).lerp(white, 0.55);
+    pale.copy(tone).lerp(white, 0.72);
     body.setColorAt(i, tone);
+    cap.setColorAt(i, tone);
     head.setColorAt(i, pale);
     palm.setColorAt(i * 2, pale);
     palm.setColorAt(i * 2 + 1, pale);
   };
   g.done = () => {
-    for (const [m, count] of [[body, bodies], [head, bodies], [palm, bodies * 2], [shell, seats], [cushion, seats]]) {
+    for (const [m, count] of [[body, bodies], [head, bodies], [cap, bodies], [palm, bodies * 2], [shell, seats], [cushion, seats]]) {
       m.count = count;
       m.visible = count > 0;
       m.instanceMatrix.needsUpdate = true;
@@ -128,7 +137,7 @@ export function crowd(n, { fine = false } = {}) {
     return g;
   };
   /** About where the head of `who` is, for a line that starts or ends there. */
-  g.crown = (who, out = v3(), above = 0.3) => out.set(who.x, (who.y ?? 0) + (mix(1.24, 0.2 + 0.965 * 0.64 + 0.275, who.sit ?? 0) + above) * (who.size ?? 1), who.z);
+  g.crown = (who, out = v3(), above = 0.3) => out.set(who.x, (who.y ?? 0) + (mix(HEAD.y, LIFT + 0.965 * 0.64 + NECK, who.sit ?? 0) + above) * (who.size ?? 1), who.z);
   return g;
 }
 

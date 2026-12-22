@@ -28,7 +28,7 @@ const [BEFORE, AFTER] = [-1.0, 1.5];
 const BEADS = 28;
 
 const MUM = { ...ONE, x: 1.85, z: 1.15, ry: -0.8, side: -0.1 };
-const DAD = { ...ONE, x: 2.62, z: 0.85, ry: -0.75, side: -0.1 };
+const DAD = { ...ONE, x: 2.7, z: 0.85, ry: -0.75, side: -0.1 };
 const BOX0 = { x: X, y: SMALL.y, z: BEFORE, s: SMALL.s, ry: 0, doing: 1, keep: 1 };
 const CAM = { x: -2.8, y: 2.95, z: 12.0, tx: 0.15, ty: 1.22, tz: 0.2 };
 const LITTLE = { ...GATE, s: 0.47, light: 1 };
@@ -91,7 +91,7 @@ const PLACES = [
     return {
       box, face: 0,
       gate: { ...GATE, x: X, up: 1, open: seg(p, 1.7, 2.9) - seg(p, 12.9, 13.9), a: ring(p, 1.4, 1.1, 1.15) },
-      mum, dad: { ...DAD, x: 2.66, z: z - 0.25, ry: mix(-0.3, -0.75, go), lean: 0.2 * again },
+      mum, dad: { ...DAD, x: 2.76, z: z - 0.25, ry: mix(-0.3, -0.75, go), lean: 0.2 * again },
       cam: { ...CAM, x: -3.0, y: 3.2, z: 14.4, ty: 1.55 }, great: 1,
       beads: span(p, 4.9, 6.0, 10.4, 11.4), count: clamp((p - 6.0) / 3.6) * BEADS,
       slip: 0, more: 0, slipAt: [X, 2.5, 0.6], slipTurn: 0, gone: 0,

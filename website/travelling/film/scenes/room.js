@@ -10,6 +10,11 @@
  * stand up and go to the front, and six slow pulses go through the room.
  * Melbourne: the rows part, tone by tone, each to its own screen; now and
  * then two change places.
+ *
+ * What one recognises. Leiden: the one who comes in late. All caps turn
+ * to them; nothing happens; they shuffle past the screen to the last
+ * seat; all caps turn back. Melbourne: one sits down among the others,
+ * looks left, looks right, and stays.
  */
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
@@ -19,7 +24,6 @@ import { crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 5.2;
 const START = 0.6 * J; // when `since` starts running on arrival
-const LAST = 60;
 const MOVE = 1.9; // seconds in which one arrangement becomes the next
 const col = (c) => new THREE.Color(c);
 const [DOC, NUR, YOUNG] = [col(ROLE.doctor), col(ROLE.nurse), col('#b3bffa')];
@@ -85,9 +89,10 @@ const APART = (() => {
   });
   return all;
 })();
-/** The two who change places now and then: the ones nearest the middle, at the front. */
-const near = (side) => APART.map((p, i) => ({ ...p, i })).filter((p) => p.side === side && p.row === 0).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0].i;
+/** The two who change places now and then: the ones nearest the middle, at the back, where one sees them best. */
+const near = (side) => APART.map((p, i) => ({ ...p, i })).filter((p) => p.side === side && p.row === 1).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0].i;
 const SWAP = [near(0), near(1)];
+const BESIDE = APART.map((p, i) => ({ ...p, i })).filter((p) => p.side === 1 && p.row === 1 && p.i !== SWAP[1]).sort((a, b) => a.x - b.x)[0].i;
 
 /**
  * How a room full of people gets from places `a` to places `b` without
@@ -128,7 +133,35 @@ function ways(a, b, room = 1.02) {
 
 /** Something said: at second `at` of the round, from one to one other. */
 const nodded = (talk, i, beat) => talk.reduce((k, [, to, at]) => Math.max(k, to === i ? span(beat, at + 1.2, at + 1.5, at + 1.7, at + 2.2) : 0), 0);
+/** Who speaks looks at the one they speak to, and that one looks up at them. */
+const meets = (talk, i, beat, cast) =>
+  talk.reduce((sum, [from, to, at]) => {
+    const other = i === from ? cast[to] : i === to ? cast[from] : null;
+    return other ? sum + gaze(cast[i], other.x, other.z) * (i === from ? span(beat, at - 0.5, at, at + 1.6, at + 2.2) : span(beat, at + 0.8, at + 1.2, at + 2, at + 2.6)) : sum;
+  }, 0);
 const speaks = (talk, i, beat) => talk.reduce((k, [from, , at]) => Math.max(k, from === i ? span(beat, at - 0.6, at, at + 0.9, at + 1.5) : 0), 0);
+
+/** Leiden: the seventeenth comes in when the rows are complete but for one, in the middle of the front. Once is enough. */
+const LATE = 2;
+const LATE_TALK = [[12, 9, 0.2], [14, 4, 11.4]];
+const LATE_FOR = 14;
+const DOOR = { x: 3.95, z: 4.3 }; // behind most of them: so they have to turn round
+const INTO = new THREE.CatmullRomCurve3([v3(DOOR.x, 0, DOOR.z), v3(4.05, 0, 1.9), v3(2.5, 0, 0.1), v3(0.5, 0, 0.62), v3(-0.5, 0, 1.25), v3(SPOTS[LATE].x, 0, SPOTS[LATE].z)]);
+const late = (L) => {
+  const seat = SPOTS[LATE];
+  const [come, on] = [seg(L, 2.4, 4.1), seg(L, 6.7, 9.9, ease.sine)];
+  const p = on > 0 ? INTO.getPoint(on) : { x: mix(6.9, DOOR.x, come), z: mix(3.9, DOOR.z, come) };
+  const d = INTO.getTangent(Math.min(on, 0.8));
+  const ahead = on > 0 ? Math.atan2(d.x, d.z) : -1.4;
+  return {
+    ...seat, x: p.x, z: p.z, at: seat, seat: 1, tone: TONES[LATE], size: SIZES[LATE],
+    on: L > 2.4 ? 1 : 0,
+    // They stop, and look at the room, that looks at them; and make themselves a little smaller.
+    turn: swing(swing(swing(-1.4, -1.85, seg(L, 3.8, 4.3)), ahead, seg(L, 6.6, 7.1)), seat.turn, seg(L, 9.3, 10)),
+    nod: 0.9 * span(L, 6, 6.3, 9.4, 10.2), tall: 1 - 0.06 * span(L, 6, 6.4, 9.4, 10.2),
+    sit: seg(L, 9.7, 10.4), walk: come * 3.4 + on * 8.5,
+  };
+};
 
 const TALK = [
   [[12, 3, 0.6], [3, 10, 2.5], [10, 1, 4.4]],
@@ -136,13 +169,34 @@ const TALK = [
   [[1, 9, 0.8], [12, 3, 3.2], [4, 7, 5.6], [15, 1, 8], [3, 10, 10.4]],
   [[0, 0, 99]],
 ];
-const EVERY = [13, 11, 14.4, 14];
+const EVERY = [13, 11, 14.4, 16];
 
-/** Everyone in their place in each unit, at second `t`: seats and people. */
+/** How long a unit has been at rest in its own arrangement; `s` its `since`. Before that it is negative. */
+const first = (t, s) => Math.abs(t - s - START) < 0.01 || s > t + 30;
+const GATHER = 1.9; // on arrival, from then on until all have come in
+const resting = (u, t, s) => (s > t + 30 ? s - 61.2 : first(t, s) ? s - GATHER - (u ? MOVE : 0) : s - MOVE);
+/** How far someone who faces `turn` has to turn their head to see (tx, tz). */
+const gaze = (p, tx, tz) => clamp(swing(0, facing(p.x, p.z, tx, tz) - p.turn, 1), -1.4, 1.4);
+/** The same, `k` of the way, for what is behind them: what the neck cannot do, the chair does. */
+const turned = (p, to, k) => {
+  const all = swing(0, facing(p.x, p.z, to.x, to.z) - p.turn, 1);
+  const neck = clamp(all, -1.3, 1.3);
+  return { look: neck * k, turn: p.turn + clamp((all - neck) * 0.75, -0.8, 0.8) * k };
+};
+
+/** Everyone in their place in each unit, `L` seconds after it came to rest (`fresh`: and someone is still to come in). */
 const PLACE = [
-  (t, i) => {
-    const b = t % EVERY[0];
+  (L, i, fresh) => {
     const p = SPOTS[i];
+    if (fresh && L < LATE_FOR) {
+      const l = late(L);
+      if (i === LATE) return l.sit >= 1 ? { ...l, at: null } : l;
+      // All caps turn, the nearest first; they follow; and turn back.
+      const lag = Math.hypot(p.x - DOOR.x, p.z - DOOR.z) * 0.05;
+      const to = late(L - 0.2);
+      return { ...p, tone: TONES[i], size: SIZES[i], sit: 1, on: 1, ...turned(p, to, span(L, 4.4 + lag, 4.9 + lag, 10.6 + lag * 0.5, 11.1 + lag * 0.5)) };
+    }
+    const b = L < 0 ? 0 : (fresh ? L - LATE_FOR : L) % EVERY[0];
     // The handover: at the ends of the rows some get up and go, and others come.
     const k = [11, 5, 6].indexOf(i) < 0 ? -1 : [11, 5, 6].indexOf(i);
     const who = { ...p, tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
@@ -155,29 +209,31 @@ const PLACE = [
     const away = b < from + 2.7 ? side * 1.5 : -side * 1.5;
     return { ...who, tone: NUR, id: b < from + 2.7 ? i : i + 50, size: b < from + 2.7 ? SIZES[i] : 1.98 - SIZES[i], x: p.x + side * far * 4.2, z: p.z - far * 0.2, sit, turn: swing(p.turn, away, Math.min((1 - sit) * 1.2, 1)), seat: sit, walk: far * 4.2 };
   },
-  (t, i) => ({ ...WIDE[i], tone: MANY[Math.floor(rnd(i + 3.3) * MANY.length)], size: 0.74 + rnd(i + 7) * 0.36, wide: 0.86 + rnd(i + 21) * 0.24, sit: 1, on: 1 }),
-  (t, i) => {
+  (L, i) => ({ ...WIDE[i], tone: MANY[Math.floor(rnd(i + 3.3) * MANY.length)], size: 0.74 + rnd(i + 7) * 0.36, wide: 0.86 + rnd(i + 21) * 0.24, sit: 1, on: 1 }),
+  (L, i) => {
     const f = FELLOWS.indexOf(i);
     const p = { ...SPOTS[i], tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
     if (f < 0) return p;
     return { ...p, ...FRONT[f], at: SPOTS[i], tone: YOUNG, size: 0.92, y: STAGE, sit: 0, seat: 1, turn: FRONT[f].x * -0.12 };
   },
-  (t, i) => {
-    const b = t % EVERY[3];
+  (L, i) => {
+    const b = Math.max(L, 0) % EVERY[3];
     const p = { ...APART[i], tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
     const s = SWAP.indexOf(i);
+    // The one they sat down beside looks back, once.
+    if (i === BESIDE) return { ...p, look: 1.2 * span(b, 8.6, 9, 9.9, 10.4) };
     if (s < 0) return p;
     const q = APART[SWAP[1 - s]];
-    const k = span(b, 3 + s * 0.3, 5.4 + s * 0.3, 10 + s * 0.3, 12.4 + s * 0.3);
+    const k = span(b, 2.4 + s * 0.3, 4.8 + s * 0.3, 13.1 + s * 0.3, 15.5 + s * 0.3);
     const arc = Math.sin(Math.PI * k) * (s ? -0.66 : 0.46);
-    return { ...p, x: mix(p.x, q.x, k), z: mix(p.z, q.z, k) + arc, turn: swing(p.turn, q.turn, k) };
+    return { ...p, x: mix(p.x, q.x, k), z: mix(p.z, q.z, k) + arc, turn: swing(p.turn, q.turn, k), look: s ? 0 : 1.25 * span(b, 6.2, 6.7, 7.4, 8.2) - 1.25 * span(b, 7.6, 8.4, 9.6, 10.1) };
   },
 ];
 /** The screen and the camera in each. */
 const VIEW = [
-  () => ({ hero: { s: 1.4, y: 2.75, z: -1.7 }, cam: { x: 2.1, y: 5.9, z: 16, ty: 1.3, tz: 0.3 }, light: { x: 0, z: 0.4, w: 3.6, d: 2, k: 0.7 } }),
-  () => ({ hero: { s: 1.4, y: 2.75, z: -1.9 }, cam: { x: -1.6, y: 5.4, z: 16.4, ty: 1.35, tz: 0 }, light: { x: 0, z: 0.4, w: 4.6, d: 2, k: 0.7 } }),
-  () => ({ hero: { s: 1.4, y: 3, z: -1.7 }, cam: { x: -1.2, y: 6.2, z: 15.8, ty: 1.35, tz: 0.3 }, light: { x: 0, z: 0.6, w: 3.6, d: 1.6, k: 0.9 } }),
+  () => ({ hero: { s: 1.4, y: 2.75, z: -1.7 }, cam: { x: 1.7, y: 7, z: 16.6, ty: 1.15, tz: 0.3 }, light: { x: 0, z: 0.4, w: 3.6, d: 2, k: 0.7 } }),
+  () => ({ hero: { s: 1.4, y: 2.75, z: -1.9 }, cam: { x: -1.6, y: 6.4, z: 17, ty: 1.2, tz: 0 }, light: { x: 0, z: 0.4, w: 4.6, d: 2, k: 0.7 } }),
+  () => ({ hero: { s: 1.4, y: 3, z: -1.7 }, cam: { x: -1.2, y: 7, z: 16.6, ty: 1.2, tz: 0.3 }, light: { x: 0, z: 0.6, w: 3.6, d: 1.6, k: 0.9 } }),
   () => ({ hero: { s: 0.98, x: SCREEN[0].x, y: 2.1, z: SCREEN[0].z - 0.3, ry: 0.1 }, cam: { x: 0, y: 6.6, z: 18, ty: 1.1, tz: 0.4 }, light: { x: 0, z: 0.6, w: 5.6, d: 1.6, k: 0.7 } }),
 ];
 
@@ -205,7 +261,8 @@ export default function room() {
   const way = (a, b) => (known[`${a}${b}`] ??= ways(...[a, b].map((u) => SPOTS.map((_, i) => (u === 3 ? APART[i] : u === 1 ? WIDE[i] : SPOTS[i])))));
 
   /** Person `i` as the room fills up for the first time. */
-  const arrive = (t, i, q) => {
+  const arrive = (t, i, q, fresh) => {
+    if (i === LATE && fresh) return { ...late(-1), seat: seg(t, 3.3, 4.2) };
     if (i === FIRST) {
       const k = seg(t, 1.5, 3.6);
       return { ...q, x: mix(ALONE.x, q.x, k), z: mix(ALONE.z, q.z, k), sit: 1, on: seg(t, 0, 0.5), slim: mix(0.55, 1, seg(t, 0.4, 0.75)), turn: q.turn - 0.12 * (1 - k) };
@@ -225,12 +282,11 @@ export default function room() {
     group,
     journey: J,
     turn: MOVE,
-    still: 10.5,
-    update({ t, entered = t, unit, prev, since, out, clock, hero, cam }) {
-      const loop = Math.max(t - START, 0);
+    still: 17,
+    update({ t, entered = t, unit, prev, since, prevSince = 60, out, clock, hero, cam }) {
       const before = prev ?? 0;
       // On arrival everyone comes into one room first; then it becomes this unit's.
-      const s = prev === null ? since - 1.9 : since;
+      const s = prev === null ? since - GATHER : since;
       const w = before === unit ? 1 : seg(s, 0, MOVE);
       const [a, b] = [VIEW[before](), VIEW[unit]()];
       const view = (part, base) => {
@@ -257,9 +313,14 @@ export default function room() {
         twin.draw({ ...HOME, x: mix(0, SCREEN[1].x, e), y: hero.y, z: mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)), ry: -0.1 * e, s: hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, light: 0 }, clock + 2.6);
       } else twin.visible = false;
 
-      const go = seg(s, MOVE, MOVE + 0.8) * seg(t, J - 0.3, J + 0.5);
-      const beat = loop % EVERY[unit];
-      const talk = TALK[unit];
+      // Each unit's own clock. A room they only pass through on arrival has none.
+      const L = resting(unit, t, since);
+      const L0 = prev === null ? -1 : resting(prev, t, prevSince);
+      const [fresh, fresh0] = [unit === 0 && first(t, since), prev === 0 && first(t, prevSince)];
+      const waits = fresh && L < LATE_FOR;
+      const go = seg(L, 0, 0.8);
+      const beat = waits ? Math.max(L, 0) : Math.max(L - (fresh ? LATE_FOR : 0), 0) % EVERY[unit];
+      const talk = waits ? LATE_TALK : TALK[unit];
       // Six pulses in a round: six times a year.
       const turnOf = (unit === 2 ? go : 0) * stay;
       const beatOf = beat / (EVERY[2] / 6);
@@ -283,8 +344,9 @@ export default function room() {
       });
 
       const cast = Array.from({ length: TOTAL }, (_, i) => {
-        const here = (u) => (i < N || u === 1 ? PLACE[u](loop, i) : null);
-        let [p, q] = [here(before), here(unit)];
+        const here = (u, l, f) => (i < N || u === 1 ? PLACE[u](l, i, f) : null);
+        const q = here(unit, L, fresh);
+        const p = before === unit ? q : here(before, L0, fresh0);
         if (i >= N) {
           // Vienna's others come from both sides, and go there again.
           if (!p && !q) return null;
@@ -298,9 +360,13 @@ export default function room() {
           const [m, n] = [p.at ?? p, q.at ?? q];
           const [fromHome, toHome] = [[p.x - homeOf(before, i).x, p.z - homeOf(before, i).z], [q.x - homeOf(unit, i).x, q.z - homeOf(unit, i).z]];
           const seat = { x: x + (p.at ? 0 : fromHome[0] * (1 - w)) + (q.at ? 0 : toHome[0] * w), z: z + (p.at ? 0 : fromHome[1] * (1 - w)) + (q.at ? 0 : toHome[1] * w), turn: swing(m.turn, n.turn, w) };
-          r = { ...q, id: i, ...seat, tone: p.tone.clone().lerp(q.tone, w), size: mix(p.size, q.size, w), wide: mix(p.wide ?? 1, q.wide ?? 1, w), sit: mix(p.sit, q.sit, w), seat: mix(p.seat ?? 1, q.seat ?? 1, w), at: null, walk: 0 };
-          if (p.at || q.at) {
-            // A fellow: up, and to the front; or back into the seat.
+          r = { ...q, id: i, ...seat, tone: p.tone.clone().lerp(q.tone, w), size: mix(p.size, q.size, w), wide: mix(p.wide ?? 1, q.wide ?? 1, w), sit: mix(p.sit, q.sit, w), look: mix(p.look ?? 0, q.look ?? 0, w), seat: mix(p.seat ?? 1, q.seat ?? 1, w), at: null, walk: 0 };
+          if (i === LATE && p.at) {
+            // Not in yet when the visitor goes on: gone from the door, and there in the seat.
+            if (w < 0.5) r = { ...p, at: seat, on: p.on * (1 - seg(w, 0, 0.45)) };
+            else r = { ...r, sit: 1, on: seg(w, 0.5, 1), seat: 1 };
+          } else if (p.at || q.at) {
+            // One who is not in their seat: up, and to the front; or back into it.
             const f = p.at && q.at ? 1 : p.at ? 1 - w : w;
             const front = p.at ? p : q;
             r.at = seat;
@@ -309,10 +375,10 @@ export default function room() {
             r.sit = 1 - seg(f, 0, 0.3);
             r.turn = swing(seat.turn, front.turn, seg(f, 0.5, 1));
             r.walk = f * 3;
-            r.y = STAGE * seg(f, 0.55, 0.8);
+            r.y = (front.y ?? 0) * seg(f, 0.55, 0.8);
           }
         }
-        return prev === null && s < 0 ? arrive(t, i, before === unit ? q : p) : r;
+        return prev === null && s < 0 ? arrive(t, i, p, fresh) : r;
       });
       cast.forEach((who, i) => {
         if (!who || Math.abs(who.x) > 7) return people.set(i, null); // nobody sees that far out
@@ -320,7 +386,7 @@ export default function room() {
         const felt = unit === 2 && !who.at ? span(beatOf % 1, 0.24 + WIDE[i].row * 0.12, 0.36 + WIDE[i].row * 0.12, 0.42 + WIDE[i].row * 0.12, 0.6 + WIDE[i].row * 0.12) * go * 0.35 : 0;
         const gone = (1 - seg(out, (i % 6) * 0.04, 0.72 + (i % 6) * 0.04)) * returning(t, entered, (i % 6) * 0.05);
         const seat = who.seat ?? who.sit * who.on;
-        return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: 0.75 * nod + felt, lean: 0.35 * say, look: 0.5 * Math.sin(clock * 0.23 + i * 1.7), reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
+        return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) + meets(talk, i, beat, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
       });
       people.done();
 

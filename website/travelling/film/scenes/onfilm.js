@@ -7,13 +7,15 @@
  * the hand, stays: a whole shape, hanging in the air.
  * PLACE. Those who stood outside come round to the front; their lines of
  * sight go in, and now they arrive. Then the one whose hands they are
- * comes too, looks, starts, leans in, and does it along in the air. The
- * thread comes apart in its three strands, one at a time: the hands, a
- * voice, and the way with the child, that lies down round it and breathes.
+ * comes too, looks, and starts back. The thread comes apart in its three
+ * strands, one at a time: the hands (they look down at their own two; at
+ * the film; at their own again; and carefully try it), a voice, and the
+ * way with the child, that lies down round it and breathes.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hoop, mix, person, rim, seg, slab, span, thread, v3, veil, voice } from '../kit.js';
+import { HEAD, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hoop, mix, person, rim, seg, slab, span, thread, v3, veil, voice } from '../kit.js';
 import { BOX, ROUND, path } from '../hero.js';
+import { BESIDE } from './beside.js';
 
 const JOURNEY = 5.5;
 const LOOP = ROUND * 2; // two rounds of the work, so the beats fall in with the hands
@@ -22,12 +24,13 @@ export const OPEN = { s: 1.24, y: 1.62 };
 /** Where the hands' own space begins, in the box. */
 const IN = v3(0, -BOX.h / 2 + 0.12 + 0.62, -0.2);
 
+const stood = (i) => ({ from: [BESIDE[i].x, BESIDE[i].z], turn: BESIDE[i].turn, box: BESIDE[i].box, tone: BESIDE[i].tone });
 /** Who stands where at the end of this scene; `units` takes them over from here. */
 export const WATCHERS = [
-  { from: [-3.15, 0.75], turn: 0.95, to: [-3.0, 1.35], tone: ROLE.other, start: 3.7 },
-  { from: [3.1, 0.85], turn: -0.95, to: [2.0, 2.6], tone: ROLE.nurse, start: 3.4 },
-  { from: [2.75, -1.5], turn: -0.9, to: [3.05, 1.55], tone: ROLE.doctor, start: 4.1 },
-  { from: [-4.1, 3.9], to: [-1.9, 2.55], tone: ROLE.doctor, start: 6.0, own: true },
+  { ...stood(0), to: [-3.0, 1.35], start: 3.7 },
+  { ...stood(1), to: [2.0, 2.6], start: 3.4 },
+  { ...stood(2), to: [3.05, 1.55], start: 4.1 },
+  { from: [-4.1, 3.9], to: [-1.9, 2.55], tone: ROLE.doctor, start: 5.6, own: true },
 ];
 export const facing = ([x, z], [tx, tz] = [0, 0.3]) => Math.atan2(tx - x, tz - z);
 
@@ -135,7 +138,6 @@ export default function onfilm() {
 
   const people = WATCHERS.map((who) => {
     const p = person({ tone: who.tone });
-    p.rotation.order = 'YXZ'; // so that they lean the way they face
     const sight = thread({ r: 0.013, from: INK.teal, to: INK.teal, steps: 36 });
     group.add(p, sight);
     return { ...who, p, sight, line: [v3(), v3(), v3()] };
@@ -152,11 +154,9 @@ export default function onfilm() {
   return {
     group,
     journey: JOURNEY,
-    still: 10.2,
-    update({ t, since, out, clock, hero, cam }) {
-      // Seconds since we came in, whichever side we came from.
-      const again = since - t > 40;
-      const e = again ? since - 60 : t;
+    still: 9.8,
+    update({ t, entered: e, out, clock, hero, cam }) {
+      const again = t - e > 0.5; // from the other side
       const here = 1 - out;
       const settled = seg(e, 1.3, 2.3) * (1 - clamp(out * 1.4));
       const now = t - JOURNEY;
@@ -169,18 +169,18 @@ export default function onfilm() {
       const up = seg(t, 1.5, 4.6);
       const done = 5.45;
       const pose = { s: mix(1.12, OPEN.s, up), y: mix(1.26, OPEN.y, up) };
-      const unfold = seg(t, 2.2, 3.3);
       Object.assign(hero, pose, {
         lid: 1 - open,
         tone: seg(t, done - 1.35, done - 0.2, ease.sine), // what is still bare pales as it comes near
-        doing: mix(0.5, 1, unfold),
         keep: seg(t, 2.6, 4.7, ease.sine),
         glass: 0.7 * seg(t, 5.0, 6.0),
         light: mix(0.9, 0.35, seg(t, 3.2, 4.8)),
       });
       const draws = seg(t, 0.2, 5.4, ease.sine);
+      // It stands still while they look at their hands, and drifts after that.
+      const drift = now > 7.6 ? clamp(((now - 7.6) % LOOP) / 7.8) : 0;
       Object.assign(cam, {
-        x: mix(1.5, -0.5, draws) + Math.sin((Math.max(now, 0) / LOOP) * Math.PI) * 0.45,
+        x: mix(1.5, -0.5, draws) + Math.sin(drift * Math.PI) ** 2 * 0.45,
         y: mix(2.7, 2.55, draws),
         z: mix(12.4, 11.7, draws),
         tx: mix(0.1, 0, draws),
@@ -207,9 +207,9 @@ export default function onfilm() {
       light.visible = light.material.uniforms.k.value > 0.004;
 
       // ── the strands: the hands, a voice, the way with the child ──
-      const hands = span(beat, 3.6, 4.7, 5.9, 6.9) * round * settled;
-      const words = span(beat, 6.3, 7.3, 8.6, 9.5) * round * settled;
-      const child = span(beat, 9.0, 10.3, 11.7, 12.8) * round * settled;
+      const hands = span(beat, 3.0, 4.1, 5.9, 6.9) * round * settled;
+      const words = span(beat, 7.6, 8.4, 9.4, 10.2) * round * settled;
+      const child = span(beat, 9.7, 10.8, 11.9, 12.9) * round * settled;
       const lift = [hands, words, child];
       const air = breath(clock);
       strands.forEach((s, j) => {
@@ -240,7 +240,7 @@ export default function onfilm() {
       });
       says.say(clock * 0.8, words);
       answers.forEach((ring, i) => {
-        const k = clamp((((beat - 10.0 - i * 1.1) / 1.9)));
+        const k = clamp((((beat - 10.5 - i * 0.8) / 1.9)));
         const on = Math.sin(Math.PI * k) * child;
         ring.visible = on > 0.01;
         ring.position.set(0.02, IN.y - 0.3 + 0.1 * k, IN.z + 0.02);
@@ -253,7 +253,7 @@ export default function onfilm() {
       const world = (k, o) => path(((k % 1) + 1) % 1, o).add(IN).multiplyScalar(pose.s).add(v3(0, pose.y, 0));
       let met = 0;
       let mirror = 0;
-      people.forEach(({ p, from, to, turn, start, own: mine, sight, line: pts }, i) => {
+      people.forEach(({ p, from, to, turn, start, own: mine, box: side = 0, sight, line: pts }, i) => {
         const go = seg(t, start, start + 1.7, ease.sine);
         const step = Math.sin(Math.PI * go);
         const [x, z] = [mix(from[0], to[0], go), mix(from[1], to[1], go)];
@@ -268,30 +268,34 @@ export default function onfilm() {
         // The light catches them before they come.
         const drawn = seg(t, 2.4 + i * 0.1, 3.3 + i * 0.1) * 0.25;
         let lean = drawn;
+        let eyes = 0; // the owner's, on their own hands
         let [l, r] = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
         if (mine) {
-          // Looks, starts back a little, and then wants to see it from close by.
-          const start2 = span(now, 2.2, 2.65, 2.8, 3.3);
-          const close = seg(now, 3.1, 4.4);
-          lean = 0.15 * go - 0.55 * start2 + 0.6 * close * (0.75 + 0.25 * Math.sin(clock * 0.5));
-          // And its own hands go along with the ones in the picture.
-          const along = seg(now, 3.2, 4.6) * (now > LOOP ? span(beat, 3.2, 4.6, 7.0, 8.2) : 1 - seg(now, 7.0, 8.2));
+          // Looks, and starts back a little.
+          const oh = span(now, 1.7, 2.1, 2.25, 2.7);
+          // Their own two hands. The film. Their own two hands.
+          const hold = span(beat, 2.6, 3.3, 9.0, 10.0) * round * settled;
+          eyes = (span(beat, 3.3, 3.75, 4.8, 5.25) + span(beat, 6.05, 6.5, 8.7, 9.4)) * round;
+          // And then, carefully, the right one tries.
+          const tries = span(beat, 7.3, 7.9, 8.9, 9.6) * round * settled;
+          lean = 0.15 * go - 0.5 * oh + 0.3 * seg(now, 2.7, 3.4);
           small(head, own);
-          r = [mix(0.4, own.x, along), mix(0.55, own.y, along) + 0.12 * start2, mix(0.12, own.z, along)];
-          l = [mix(-0.4, -0.3, along), mix(0.55, 0.7 + 0.06 * child, along) + 0.12 * start2, mix(0.12, 0.42 + 0.06 * child, along)];
-          mirror = along;
+          r = [mix(mix(0.4, 0.17, hold), own.x, tries), mix(mix(0.55, 0.78, hold), own.y, tries) + 0.12 * oh, mix(mix(0.12, 0.62, hold), own.z, tries)];
+          l = [mix(-0.4, -0.2, hold), mix(0.55, 0.74, hold) + 0.12 * oh, mix(0.12, 0.6, hold)];
+          mirror = tries;
         } else {
           lean = mix(drawn, 0.35, go) + 0.12 * Math.sin(clock * 0.45 + i * 2);
         }
         const follow = Math.sin(head * Math.PI * 2 - 0.4) * 0.3;
         lean = mix(lean, 0.3, clamp(out * 6));
-        p.look(go * follow * -1, mix(0, 0.1 + 0.3 * child, go)).lean(lean).hands(l, r).bob(clock, i);
+        const [sideways, down] = mine ? [0.5 * (1 - eyes), mix(-0.15 + 0.35 * child, 1.5, eyes)] : [side * (1 - go) - go * follow, mix(0, 0.1 + 0.3 * child, go)];
+        p.look(sideways, down).lean(lean).hands(l, r).bob(clock, i);
 
         // Their eyes go in, and go along the thread behind the hand.
-        const sees = mine ? span(beat, 0.6, 1.5, 3.0, 3.8) * (now > LOOP ? 1 : 0) + (now < LOOP ? span(now, 1.7, 2.6, 3.4, 4.2) : 0) : span(beat, 0.2 + i * 0.3, 1.2 + i * 0.3, 3.0, 3.8) * round;
+        const sees = mine ? span(beat, 0.6, 1.5, 2.3, 3.0) * (now > LOOP ? 1 : 0) + (now < LOOP ? span(now, 1.3, 1.9, 2.4, 3.0) : 0) : span(beat, 0.2 + i * 0.3, 1.2 + i * 0.3, 2.4, 3.1) * round;
         const k = sees * settled;
         world(head - 0.04, at);
-        eye.set(x, 1.22, z).addScaledVector(own.set(at.x - x, 0, at.z - z).normalize(), 0.3);
+        eye.set(x, HEAD.y + 0.02, z).addScaledVector(own.set(at.x - x, 0, at.z - z).normalize(), 0.36);
         pts[0].copy(eye);
         pts[1].copy(eye).lerp(at, 0.5).y += 0.1;
         pts[2].copy(at);

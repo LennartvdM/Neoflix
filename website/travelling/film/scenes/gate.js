@@ -81,7 +81,7 @@ function curtain(opening, count) {
     form: { value: new THREE.Vector4(opening.a, opening.foot, opening.b, opening.n) },
   };
   const g = new THREE.Group();
-  const [rows, sides] = [20, 5];
+  const [rows, sides] = [15, 5];
   const [at, turn, index] = [[], [], []];
   for (let i = 0; i < count; i += 1) {
     const x = (((i + 0.5) / count) * 2 - 1) * (opening.a - 0.02);
@@ -133,7 +133,7 @@ function curtain(opening, count) {
 }
 
 /** One gate. `.draw(state, clock)`, state as `GATE`. */
-export function makeGate({ opening = OPENING, count = 34 } = {}) {
+export function makeGate({ opening = OPENING, count = 32 } = {}) {
   const g = new THREE.Group();
   const lies = new THREE.Group();
   const frame = arch(opening);

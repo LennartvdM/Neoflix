@@ -6,13 +6,13 @@
  * 2,000. Given two poses it can go from one to the other (`.open(k)`).
  */
 import * as THREE from 'three';
-import { INK, clay, hand, infant, mix, breath, rim, slab, thread, v3 } from '../kit.js';
+import { INK, capGeometry, clay, hand, infant, mix, breath, person, rim, slab, thread, v3 } from '../kit.js';
 import { BOX, ROUND, path } from '../hero.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
 function lighter(geo) {
   const p = geo.parameters;
-  if (!p) return geo;
+  if (!p || geo.userData.asIs) return geo;
   if (geo.type === 'SphereGeometry') return new THREE.SphereGeometry(p.radius, 22, 14, p.phiStart, p.phiLength, p.thetaStart, p.thetaLength);
   if (geo.type === 'CapsuleGeometry') return new THREE.CapsuleGeometry(p.radius, p.height, 4, 10);
   if (geo.type === 'LatheGeometry') return new THREE.LatheGeometry(p.points.filter((_, i) => i % 3 === 0 || i === p.points.length - 1), 26);
@@ -78,6 +78,36 @@ export const together = (...all) => {
   g.add(...all);
   return g;
 };
+
+/** A small person in two pieces: the body, and a head that can still turn. `.look(x, y)`, `.lean(k)`. */
+export function figure({ tone, size = 1, hands = true }) {
+  const p = person({ tone });
+  const { head, cap, left, right } = p.parts;
+  cap.geometry = capGeometry(7, 22);
+  cap.geometry.userData.asIs = true; // it is tilted: not to be made again from its points
+  left.visible = right.visible = hands;
+  const at = head.position.clone();
+  head.removeFromParent();
+  head.position.set(0, 0, 0);
+  head.rotation.set(0, 0, 0);
+  const g = new THREE.Group();
+  g.rotation.order = 'YXZ';
+  if (!hands) [left, right].forEach((h) => h.removeFromParent());
+  const top = bake(head);
+  top.rotation.order = 'YXZ';
+  g.add(bake(p), top);
+  g.scale.setScalar(size);
+  g.look = (x = 0, y = 0) => {
+    top.position.set(Math.sin(x) * 0.05, at.y - y * 0.04, Math.cos(x) * 0.03 + y * 0.09);
+    top.rotation.set(y * 0.5, x, 0);
+    return g;
+  };
+  g.lean = (k) => {
+    g.rotation.x = k * 0.3;
+    return g;
+  };
+  return g.look();
+}
 
 /** A closed thread that is drawn round and round, like the hero's own: `.ring(head, len, k)`. */
 export function ringed(line) {

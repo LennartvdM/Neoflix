@@ -45,7 +45,7 @@ const pair = (at, k, open, no = 0) =>
   });
 const gateAt = (i, more = {}) => ({ ...GATE, z: DEPTHS[i], ...more });
 /** In Philadelphia: where they stand (x, z, turned), in the order in which they are told. */
-const AROUND = [[-2.3, 1.95, 0.8], [2.4, 1.85, -0.8], [-3.15, 0.2, 0.7], [3.1, 0.3, -0.7], [-2.3, -1.2, 0.4], [1.9, -1.5, -0.35]];
+const AROUND = [[-2.3, 1.95, 0.8], [2.02, 2.05, -0.8], [-3.15, 0.2, 0.7], [3.12, 0.35, -0.7], [-2.3, -1.2, 0.4], [1.9, -1.5, -0.35]];
 const TOLD = [0, 2, 4, 5, 3, 1];
 const NONE = { word: 0, wrote: 0, wash: 0, told: 0, ground: 0, gone: 0, from: 0, speak: [0, 0] };
 
@@ -105,8 +105,8 @@ const PLACES = [
       box: { ...BOX0, z: mix(WAY[2], WAY[3], go) },
       gates: [gateAt(0), gateAt(1), gateAt(2, { up: 1 - seg(p, 8.4, 9.7) + seg(p, 12.1, 13.7), open: seg(p, 4.5, 5.8) * (1 - seg(p, 10, 11.5)), a: ring(p, 1.2, -1.7, 1.45, 5.4), b: ring(p, 2.4, 1.7, 1.4, 4.2) })],
       staff: [
-        beside(0, { x: -2.35, ry: 0.95, lean: 0.35 * Math.max(one, both) - 0.1 * after, side: 0.55 * after, down: 0.4 * after, r: [0.36 + 0.16 * after, 0.55 + 0.25 * Math.max(one, both, after), 0.12 + 0.3 * Math.max(one, both, after)] }),
-        beside(1, { x: 2.35, ry: -0.95, lean: 0.35 * Math.max(two, both) - 0.1 * after, side: -0.55 * after, down: 0.4 * after, l: [-0.36 - 0.16 * after, 0.55 + 0.25 * Math.max(two, both, after), 0.12 + 0.3 * Math.max(two, both, after)] }),
+        beside(0, { x: -2.35, ry: 0.95, lean: 0.35 * Math.max(one, both) - 0.1 * after, side: 0.55 * after, down: 0.4 * after, r: [0.36 + 0.16 * after, 0.55 + 0.25 * Math.max(one, both, after), 0.12 + 0.3 * Math.max(one, both, 0.6 * after)] }),
+        beside(1, { x: 2.35, ry: -0.95, lean: 0.35 * Math.max(two, both) - 0.1 * after, side: -0.55 * after, down: 0.4 * after, l: [-0.36 - 0.16 * after, 0.55 + 0.25 * Math.max(two, both, after), 0.12 + 0.3 * Math.max(two, both, 0.6 * after)] }),
         beside(2, { x: -3.2, z: -0.5, ry: 0.6, k: 0 }), beside(3, { x: 3.2, z: -0.5, ry: -0.6, k: 0 }),
         beside(4, { k: 0 }), beside(5, { k: 0 }),
       ],
@@ -121,7 +121,7 @@ const PLACES = [
     const hear = (i) => ((k) => span(p, k, k + 0.5, k + 0.9, k + 1.6))(0.75 + TOLD.indexOf(i) * 0.6);
     // And the last one looks after it, and then at the one beside: what was that about? Who knows.
     const [after, ask, turns, shrug] = [span(p, 7.8, 8.5, 9.2, 9.9), span(p, 9.2, 9.9, 12.0, 13.0), span(p, 10.4, 10.9, 12.0, 12.8), span(p, 11.0, 11.3, 11.6, 12.0)];
-    const does = (i) => (i === 1 ? { ry: -0.8 + 0.9 * after + 1.7 * ask, side: 0.9 * after + 1.2 * ask } : i === 3 ? { side: mix(-0.4, 0.35, turns), l: [-0.42 - 0.08 * shrug, 0.55 + 0.25 * shrug, 0.12 + 0.1 * shrug], r: [0.42 + 0.08 * shrug, 0.55 + 0.25 * shrug, 0.12 + 0.1 * shrug] } : {});
+    const does = (i) => (i === 1 ? { ry: -0.8 + 0.9 * after + 1.7 * ask, side: 0.9 * after + 1.2 * ask } : i === 3 ? { side: mix(-0.4, 0.35, turns), l: [-0.42 - 0.12 * shrug, 0.55 + 0.35 * shrug, 0.12 + 0.12 * shrug], r: [0.42 + 0.12 * shrug, 0.55 + 0.35 * shrug, 0.12 + 0.12 * shrug] } : {});
     return {
       ...NONE,
       box: { ...BOX0, z: mix(-0.5, 1.3, go) },
@@ -135,12 +135,12 @@ const PLACES = [
   (p) => {
     const say = span(p, 0.4, 0.9, 2.0, 2.8);
     // Written. The other one is about to draw the curtain aside. No: there is more.
-    const wrote = 0.724 * clamp((p - 4.2) / 2.2) + 0.276 * seg(p, 7.6, 8.9, ease.sine);
-    const pen = span(p, 3.4, 4.2, 8.9, 10.8);
+    const wrote = 0.724 * clamp((p - 4.2) / 2.2) + 0.276 * seg(p, 7.4, 9.3, ease.sine);
+    const pen = span(p, 3.4, 4.2, 9.2, 10.9);
     const ready = span(p, 6.4, 7.1, 7.5, 8.1);
     const helps = Math.max(ready, span(p, 8.8, 9.3, 9.9, 10.8));
-    const open2 = 0.07 * ready + seg(p, 9.1, 10.2) - seg(p, 11.9, 12.5);
-    const z = mix(mix(WAY[1], WAY[2], seg(p, 2.3, 4.0)), 1.45, seg(p, 9.5, 11.2));
+    const open2 = 0.07 * ready + seg(p, 9.4, 10.4) - seg(p, 11.9, 12.5);
+    const z = mix(mix(WAY[1], WAY[2], seg(p, 2.3, 4.0)), 1.45, seg(p, 9.7, 11.3));
     const front = beside(0, { lean: 0.2 * pen });
     const tip = sign(wrote);
     return {
@@ -149,14 +149,14 @@ const PLACES = [
       gates: [
         gateAt(0),
         gateAt(1, { up: 1 - seg(p, 10.9, 12.0) + seg(p, 12.7, 14), open: seg(p, 1.7, 2.8) - seg(p, 11.9, 12.5), light: mix(0.45, 1, 1 - seg(p, 3.2, 4.2) + seg(p, 12.9, 14)), a: ring(p, 0.9, -1.7, 1.4, 2.6) }),
-        gateAt(2, { up: 1 - seg(p, 10.9, 12.0) + seg(p, 12.7, 14), open: open2, light: mix(0.45, 1, seg(p, 3.2, 4.2) - seg(p, 12.9, 14)), a: ring(p, 8.7, 0.9, 1, 2) }),
+        gateAt(2, { up: 1 - seg(p, 10.9, 12.0) + seg(p, 12.7, 14), open: open2, light: mix(0.45, 1, seg(p, 3.2, 4.2) - seg(p, 12.9, 14)), a: ring(p, 9.0, 0.9, 1, 2) }),
       ],
       staff: [
-        touch({ ...front, x: front.x + 0.15 * pen }, 'r', tip.x, tip.y, tip.z + 0.06, pen, TALL[0]), touch(beside(1, { x: 2.55 - 0.25 * helps, z: DEPTHS[2] + 0.9, lean: 0.2 * helps }), 'l', mix(1.0, 1.4, seg(p, 9.1, 10.2)), 1.25, DEPTHS[2] + 0.32, helps, TALL[1]),
+        touch({ ...front, x: front.x + 0.15 * pen }, 'r', tip.x, tip.y, tip.z + 0.06, pen, TALL[0]), touch(beside(1, { x: 2.55 - 0.25 * helps, z: DEPTHS[2] + 0.9, lean: 0.2 * helps }), 'l', mix(1.0, 1.4, seg(p, 9.4, 10.4)), 1.25, DEPTHS[2] + 0.32, helps, TALL[1]),
         beside(2, { ry: 0.95, lean: 0.35 * say, r: [0.36, 0.55 + 0.25 * say, 0.12 + 0.3 * say] }), beside(3),
         beside(4, { k: 0 }), beside(5, { k: 0 }),
       ],
-      word: say, wrote, wash: seg(p, 8.9, 9.9),
+      word: say, wrote, wash: seg(p, 9.2, 10.1),
       cam: { ...CAM, x: -5.4, y: 4.2, z: 11.9, tx: 0.1, ty: 1.05, tz: -0.4 },
     };
   },
@@ -173,6 +173,7 @@ export default function staff() {
   const group = new THREE.Group();
   const gates = DEPTHS.map(() => makeGate());
   const people = TONES.map((tone) => person({ tone }));
+  people.forEach(({ parts }) => { parts.left.castShadow = parts.right.castShadow = false; }); // six people, three gates: spare what nobody sees
   const dust = makeDust();
   const voices = [voice({ rings: 3, r: 0.55 }), voice({ rings: 3, r: 0.55 }), voice({ rings: 3, r: 0.55 })];
   const wind = thread({ r: 0.024, from: INK.mint, to: INK.mint, steps: 220 });
@@ -214,7 +215,7 @@ export default function staff() {
     group,
     journey: JOURNEY,
     turn: TURN,
-    still: 12.3,
+    still: 13,
     update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
       const [p, n] = round(t, since, JOURNEY, EVERY);
       const [q, m] = prev === null ? [p, n] : round(t, prevSince, JOURNEY, EVERY);
@@ -270,7 +271,7 @@ export default function staff() {
       const mouths = [[s.staff[0], s.speak[0], 1, 1.15], [s.staff[1], s.speak[1], -1, -1.15], [s.staff[2], s.word, 1, 0.45]];
       voices.forEach((v, i) => {
         const [who, much, side, turn] = mouths[i];
-        v.position.set(who.x + side * 0.42, 1.42, who.z + (i === 2 ? 0.3 : 0.12));
+        v.position.set(who.x + side * 0.48, 1.3, who.z + (i === 2 ? 0.3 : 0.12));
         v.rotation.y = turn;
         v.say(clock, much * stay);
       });

@@ -9,11 +9,12 @@
  * PLACE. The four stand round one floor. A thread leaves one of them,
  * crosses to the next, and that one's leaves for the third: they watch
  * each other's, until the circle is closed. Then one of the four, each
- * round another, turns to us with everyone before it: ask.
+ * round another, turns to us with everyone before it: ask. And the
+ * other three, recordings and all, lean over to see how those do it.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { INK, ROLE, breath, clamp, clay, ease, glow, hand, infant, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { HEAD, INK, ROLE, capGeometry, breath, clamp, clay, ease, glow, hand, infant, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
 import { OPEN, WATCHERS, facing } from './onfilm.js';
 
@@ -130,12 +131,14 @@ function crowd(who) {
     return m;
   };
   const bodies = make(new THREE.LatheGeometry(lathe, 28), who.length);
-  const heads = make(new THREE.SphereGeometry(0.235, 26, 18), who.length);
+  const heads = make(new THREE.SphereGeometry(HEAD.r, 26, 18), who.length);
+  const caps = make(capGeometry(8, 22), who.length);
   const hands = make(new THREE.SphereGeometry(0.085, 14, 10), who.length * 2);
   const c = new THREE.Color();
   who.forEach(({ tone }, i) => {
     bodies.setColorAt(i, c.set(tone));
-    c.lerp(new THREE.Color('#ffffff'), 0.55);
+    caps.setColorAt(i, c);
+    c.lerp(new THREE.Color('#ffffff'), 0.72);
     heads.setColorAt(i, c);
     hands.setColorAt(i * 2, c);
     hands.setColorAt(i * 2 + 1, c);
@@ -143,12 +146,14 @@ function crowd(who) {
   const [root, part] = [new THREE.Object3D(), new THREE.Object3D()];
   root.rotation.order = 'YXZ';
   const out = new THREE.Matrix4();
-  const put = (mesh, i, x, y, z) => {
+  part.rotation.order = 'YXZ';
+  const put = (mesh, i, x, y, z, turn = 0, dip = 0) => {
     part.position.set(x, y, z);
+    part.rotation.set(dip, turn, 0);
     part.updateMatrix();
     mesh.setMatrixAt(i, out.multiplyMatrices(root.matrix, part.matrix));
   };
-  /** Puts person i somewhere, `turn`ed, leaning, looking `down`, `size` large. */
+  /** Puts person i somewhere, `turn`ed, leaning, the head `look`ing sideways and `down`, `size` large. */
   g.put = (i, { x, y = 0, z, turn, lean = 0, look = 0, down = 0, raise = 0, size }, clock) => {
     const bob = Math.sin(clock * (0.9 + (i % 5) * 0.1) + i * 2.1) * 0.018;
     root.position.set(x, y, z);
@@ -156,11 +161,11 @@ function crowd(who) {
     root.scale.setScalar(Math.max(size, 0.0001));
     root.updateMatrix();
     put(bodies, i, 0, 0, 0);
-    put(heads, i, Math.sin(look) * 0.07, 1.24 - down * 0.05 + bob, Math.cos(look) * 0.03 + down * 0.09);
+    for (const m of [heads, caps]) put(m, i, Math.sin(look) * 0.05, HEAD.y - down * 0.04 + bob, Math.cos(look) * 0.03 + down * 0.09, look, down * 0.5);
     put(hands, i * 2, -0.4, 0.55 + bob, 0.12);
     put(hands, i * 2 + 1, 0.4 + 0.06 * raise, 0.55 + bob + 0.62 * raise, 0.12 + 0.1 * raise);
   };
-  g.done = () => [bodies, heads, hands].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+  g.done = () => [bodies, heads, caps, hands].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
   return g;
 }
 
@@ -177,6 +182,8 @@ const PEOPLE = [
   { of: 3, tone: ROLE.nurse, at: [0.5, 1.35] },
 ];
 const SMALL = 0.66; // people, beside the recordings
+/** The short way round. */
+const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export default function units() {
   const group = new THREE.Group();
@@ -203,13 +210,14 @@ export default function units() {
     group,
     journey: JOURNEY,
     still: 13.5,
-    update({ t, since, out, clock, hero, cam }) {
-      const again = since - t > 40;
-      const e = again ? since - 60 : t;
+    update({ t, entered: e, out, clock, hero, cam }) {
+      const again = t - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
       const beat = now % LOOP;
       const turnOf = [2, 0, 3, 1][Math.floor(now / LOOP) % 4];
-      const asked = span(beat, 9.6, 11, 12.4, 13.7) * (1 - out);
+      const asked = span(beat, 8.6, 9.9, 12.7, 13.8) * (1 - out);
+      // Nothing, for a moment. Then: how do they do that? And at once nobody was looking.
+      const nosy = (n) => span(beat, 10.5 + n * 0.18, 11.3 + n * 0.18, 12.4, 12.9) * (1 - out);
 
       // ── it goes back from us ──
       const go = seg(t, 0.2, 3.6, ease.sine);
@@ -234,6 +242,10 @@ export default function units() {
           o.turn = p.turn;
           o.s = S;
         }
+        // The others lean over to the one that is asked, as one does over a fence.
+        const over = Math.sign(PLACES[turnOf].x - p.x);
+        o.nosy = i === turnOf ? 0 : nosy(Math.abs(turnOf - i));
+        o.tilt = -0.09 * over * o.nosy;
         // Asked: it turns to us, and comes a little nearer.
         const toUs = Math.atan2(-o.x, 15 - o.z);
         o.turn = mix(o.turn, toUs, 0.85 * o.ask);
@@ -244,15 +256,16 @@ export default function units() {
           const b = boxes[i];
           b.visible = out < 0.99 && Math.abs(o.x) < 8;
           b.position.set(o.x, o.y, o.z);
-          b.rotation.y = o.turn;
+          b.rotation.set(0, o.turn, o.tilt);
           b.scale.setScalar(o.s);
           if (b.visible) b.live(clock);
         }
       });
       const h = now4[HERO];
-      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, s: h.s, glass: 0.7, light: 0.35 });
+      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0.7, light: 0.35 });
+      // It drifts while the threads go round, and stands still when one is asked.
       Object.assign(cam, {
-        x: mix(-0.05, 0, wide) + 0.5 * Math.sin((now / LOOP) * Math.PI * 2),
+        x: mix(-0.05, 0, wide) + 0.5 * Math.sin(seg(beat, 0, 8.4, ease.sine) * Math.PI * 2),
         y: mix(2.55, 3.9, wide),
         z: mix(11.7, 14.9, wide),
         ty: mix(1.4, 1.7, wide),
@@ -262,8 +275,8 @@ export default function units() {
       visits.forEach((line, i) => {
         const [a, b] = VISITS[i];
         const [from, to] = [now4[a], now4[b]];
-        const goes = seg(beat, 0.6 + i * 1.7, 2.7 + i * 1.7, ease.sine) * (now > 0 ? 1 : 0);
-        const lets = seg(beat, 9.2 + i * 0.25, 10.8 + i * 0.25, ease.sine);
+        const goes = seg(beat, 0.4 + i * 1.6, 2.4 + i * 1.6, ease.sine) * (now > 0 ? 1 : 0);
+        const lets = seg(beat, 8.2 + i * 0.2, 9.7 + i * 0.2, ease.sine);
         const k = goes > 0 ? 1 - clamp(out * 4) : 0;
         line.visible = k > 0.004 && lets < 1;
         if (!line.visible) return;
@@ -300,24 +313,33 @@ export default function units() {
           px = mix(was[0], way.x, go);
           pz = mix(was[1], way.z, go);
           big = mix(1, size, go);
-          turn = mix(facing(was, [0, 0.2]), turn, go);
+          const then = facing(was, i === 3 ? [0.2, 1.5] : [0, 0.2]);
+          turn = then + near(turn - then) * go;
         }
         // A visitor's thread arrives: they look at where it came from.
         let look = 0;
+        let down = 0.1;
         VISITS.forEach(([a, b], n) => {
           if (b !== of) return;
-          const k = span(beat, 2.0 + n * 1.7, 3.0 + n * 1.7, 4.4 + n * 1.7, 5.4 + n * 1.7) * (now > 0 ? 1 : 0);
-          look = k;
+          const k = span(beat, 1.8 + n * 1.6, 2.6 + n * 1.6, 3.6 + n * 1.6, 4.4 + n * 1.6) * (now > 0 ? 1 : 0);
+          down -= 0.8 * k;
           const to = facing([px, pz], [now4[a].x, now4[a].z]);
-          const by = ((to - turn + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-          turn += by * 0.35 * k;
+          const by = near(to - turn);
+          look += by * 0.6 * k;
         });
         if (o.ask > 0) {
           const us = facing([px, pz], [0, 15]);
-          const by = ((us - turn + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+          const by = near(us - turn);
           turn += by * o.ask;
         }
-        folk.put(i, { x: px, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) - 0.25 * look, down: 0.1 - 0.7 * look, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : big * grown * (1 - seg(out, was ? 0 : 0.4, was ? 0.7 : 1)) }, clock);
+        // Whoever is not asked cranes round to see.
+        if (o.nosy > 0) {
+          const to = facing([px, pz], [now4[turnOf].x, now4[turnOf].z]);
+          const by = near(to - turn);
+          turn += by * 0.45 * o.nosy;
+          look += by * 0.55 * o.nosy;
+        }
+        folk.put(i, { x: px, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : big * grown * (1 - seg(out, was ? 0 : 0.4, was ? 0.7 : 1)) }, clock);
       });
       folk.done();
       folk.visible = out < 0.99;
