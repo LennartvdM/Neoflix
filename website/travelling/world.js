@@ -16,6 +16,20 @@ import { QUESTIONS, UNITS, STORY } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
 export const STAGE = { w: 1440, h: 900 };
+/**
+ * The stage takes the window's shape before it shrinks. What the letters'
+ * size depends on is its height, and the panel and the route take the
+ * same 236 of that whatever happens; so in a low window it gets lower
+ * (the map can do with `low`), and then wider, and only then smaller.
+ * Everything here reads STAGE and VIEW when it is asked, not before.
+ */
+export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900 };
+export function shapeStage(w, h) {
+  const scale = Math.min(w / SHAPE.w, h / SHAPE.low);
+  STAGE.w = Math.round(Math.max(SHAPE.w, Math.min(SHAPE.wide, w / scale)));
+  STAGE.h = Math.round(Math.max(SHAPE.low, Math.min(SHAPE.h, h / scale)));
+  return scale;
+}
 
 /**
  * THE MAP is a network (the owner, 2026-12: "a stereotypical graph
@@ -252,8 +266,20 @@ export const MAP = {
  * The window on the map: between the panel and the route, the full
  * width of the stage. The camera's point sits in its middle.
  */
-export const VIEW = { top: 128, bottom: 792 };
-const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
+export const VIEW = {
+  top: 128,
+  get bottom() {
+    return STAGE.h - 108;
+  },
+};
+const VIEW_MID = {
+  get x() {
+    return STAGE.w / 2;
+  },
+  get y() {
+    return (VIEW.bottom - VIEW.top) / 2;
+  },
+};
 
 /**
  * The camera. `here` is the zoom you look at a station with; on a hop
@@ -263,17 +289,19 @@ const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
  * longer ones take longer, up to `maxMs`. `towardHub` is how far the
  * resting camera leans from the station to its hub (`towardNext`: from a
  * sentence of the story to the next); `forHub` is how far it may pull
- * back from `here` to have the hub in view whole; `roomMs` is the glide
+ * back from `here` to have the hub in view whole, `least` how far for
+ * anything at all; `roomMs` is the glide
  * when staying brings something up and the camera makes room for it.
  * `turn` is how far into a hop the station you are going to starts to
  * turn dark (see "The role passes" in travelling.css).
  * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, towardNext: 0.3, roomMs: 700, turn: 0.35 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, least: 0.85, towardNext: 0.3, roomMs: 700, turn: 0.35 };
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).
 const FRAME = 48;
+const EDGE = 32; // the least of it: just clear of the fade
 const within = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
 
 // The camera's resting point: on a station at `c`, leaning `lean` of the
@@ -351,18 +379,21 @@ export function cameraAt(q, u, depth = 1, pile = 0, beside = null) {
   const boxes = [box, ...under(box, pile), ...(beside ? [beside] : []), ...around(q, u, depth).map((a) => a.box)];
   const look = (more) => rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [...boxes, ...more]);
   const whole = look([hubBox(q)]);
-  return whole.s >= CAMERA.here * CAMERA.forHub ? whole : without(hubBox(q), look([]), boxes);
+  if (whole.s >= CAMERA.here * CAMERA.forHub) return whole;
+  // Out of sight, then; or, where there is no room for that either, in
+  // view after all, for as far back as the text allows.
+  return without(hubBox(q), look([]), boxes) || (whole.s >= CAMERA.here * CAMERA.least ? whole : look([]));
 }
 
 // The resting camera `cam`, moved up or down just far enough that `box`
-// is out of the window altogether, if `boxes` allow it.
+// is out of the window altogether; null if `boxes` do not allow it.
 function without(box, cam, boxes) {
   const half = { w: STAGE.w / 2 / cam.s, h: VIEW_MID.y / cam.s };
   if (box.x > cam.x + half.w || box.x + box.w < cam.x - half.w) return cam;
   const above = box.y + box.h / 2 < cam.y;
   const y = above ? Math.max(cam.y, box.y + box.h + half.h) : Math.min(cam.y, box.y - half.h);
-  const fits = above ? y - half.h + FRAME <= Math.min(...boxes.map((b) => b.y)) : y + half.h - FRAME >= Math.max(...boxes.map((b) => b.y + b.h));
-  return fits ? { ...cam, y } : cam;
+  const fits = above ? y - half.h + EDGE <= Math.min(...boxes.map((b) => b.y)) : y + half.h - EDGE >= Math.max(...boxes.map((b) => b.y + b.h));
+  return fits ? { ...cam, y } : null;
 }
 
 /**
@@ -382,7 +413,7 @@ export function storyCamera(k, pile = 0, beside = null) {
  * station, because the window's soft edge is, from up here.
  */
 export function wideCamera(q) {
-  const boxes = [hubBox(q), ...UNITS.map((_, j) => stationAt(q, j))].map((b) => ({ x: b.x - 20, y: b.y - 20, w: b.w + 40, h: b.h + 40 }));
+  const boxes = [hubBox(q), ...UNITS.map((_, j) => stationAt(q, j))].map((b) => ({ x: b.x - 30, y: b.y - 30, w: b.w + 60, h: b.h + 60 }));
   return rest(hubAt(q), hubAt(q), 0, boxes);
 }
 
@@ -797,19 +828,22 @@ export function signposts(q, u, pile = 0, beside = null) {
  * station and just above its top, so that none of them slides over the
  * sentence the reader has just begun.
  */
-export const LAID = { from: 2, w: 295, h: 84, gap: 14, right: 636, top: 244, rows: 4, title: 34 };
+export const LAID = { from: 2, w: 295, h: 84, gap: 14, rows: 4, title: 34, right: 84, top: 244 };
 export function laidOut(pile) {
   const read = pile.filter((name) => !name.startsWith('s:')).map((name) => name.split(':').map(Number));
   const cards = QUESTIONS.map((_, q) => ({ q, u: read.find(([i]) => i === q)?.[1] ?? null }));
   const cols = Math.ceil(cards.length / LAID.rows);
-  const x0 = LAID.right - cols * LAID.w - (cols - 1) * LAID.gap;
+  const right = STAGE.w / 2 - LAID.right;
+  // As low as it may stand, in a window that has the room for it.
+  const top = Math.min(LAID.top, VIEW.bottom - VIEW.top - 32 - LAID.rows * (LAID.h + LAID.gap) + LAID.gap);
+  const x0 = right - cols * LAID.w - (cols - 1) * LAID.gap;
   const cam = storyCamera(CLOSING, pile.length, pile.length ? besideBox(storyBox(CLOSING), STATION, storyAt(CLOSING)) : null);
   const from = inWindow(cam, pileBox(storyBox(CLOSING), pile.length));
   return {
-    title: { x: x0, y: LAID.top - LAID.title },
+    title: { x: x0, y: top - LAID.title },
     cards: cards.map((card, n) => {
-      const box = { x: x0 + Math.floor(n / LAID.rows) * (LAID.w + LAID.gap), y: LAID.top + (n % LAID.rows) * (LAID.h + LAID.gap), w: LAID.w, h: LAID.h };
-      return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: LAID.right - LAID.w - box.x, y: LAID.top - LAID.h - 20 - box.y } };
+      const box = { x: x0 + Math.floor(n / LAID.rows) * (LAID.w + LAID.gap), y: top + (n % LAID.rows) * (LAID.h + LAID.gap), w: LAID.w, h: LAID.h };
+      return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: right - LAID.w - box.x, y: top - LAID.h - 20 - box.y } };
     }),
   };
 }

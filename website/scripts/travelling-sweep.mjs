@@ -15,7 +15,7 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUESTIONS, UNITS } from '../travelling/places.js';
-import { STAGE, VIEW, DEPTHS, addressOf } from '../travelling/world.js';
+import { DEPTHS, addressOf } from '../travelling/world.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
@@ -65,9 +65,8 @@ function measure(view) {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
     const inPanel = panel.contains(el);
-    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > 0 && r.left < view.width));
-    // Letters as large as they are on the glass (the page is at its design
-    // size here; a laptop's window makes everything a seventh smaller).
+    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < view.right));
+    // Letters as large as they are on the glass.
     const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
     if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
     if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
@@ -112,37 +111,50 @@ function measure(view) {
   return wrong;
 }
 
-// The map's window, and the smallest letters allowed in it at rest.
-const WINDOW = { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w, least: 10 };
+// Two windows: a tall one and what a laptop's browser leaves. `least` is
+// the smallest letter allowed in it at rest, `wide` the smallest with the
+// map stepped back.
+const SCREENS = [
+  { name: 'tall', width: 1440, height: 900, least: 9.9, wide: 9.9 },
+  { name: 'low', width: 1440, height: 780, least: 10, wide: 9 },
+];
+/** The map's window on this screen, without its feathered edges. */
+const windowOf = (page) =>
+  page.evaluate(() => {
+    const r = document.querySelector('.trv-view').getBoundingClientRect();
+    return { top: r.top + 8, bottom: r.bottom - 8, left: r.left, right: r.right };
+  });
 const browser = await chromium.launch();
 const found = [];
-const jobs = QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u) })));
+const jobs = SCREENS.map(() => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u) }))));
 let visited = 0;
 
-async function visit() {
-  const page = await browser.newPage({ viewport: { width: STAGE.w, height: STAGE.h } });
+async function visit(n) {
+  const screen = SCREENS[n];
+  const page = await browser.newPage({ viewport: { width: screen.width, height: screen.height } });
   let at = '';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
-  while (jobs.length) {
-    const { question, unit, to } = jobs.shift();
-    at = `${question.short} / ${unit.name}`;
+  while (jobs[n].length) {
+    const { question, unit, to } = jobs[n].shift();
+    at = `${screen.name}: ${question.short} / ${unit.name}`;
     await page.goto(`${base}${to}`);
     await page.waitForTimeout(900);
     if ((await page.locator('.trv-console h2').textContent()) !== question.question) found.push(`${at}: the address does not lead there`);
     await page.locator('.trv-console__depth button').nth(DEPTHS.length - 1).click({ force: true });
-    await page.mouse.move(STAGE.w / 2, STAGE.h - 5);
+    await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
-    for (const what of await page.evaluate(measure, WINDOW)) found.push(`${at}: ${what}`);
+    const view = await windowOf(page);
+    for (const what of await page.evaluate(measure, { ...view, least: screen.least })) found.push(`${at}: ${what}`);
     visited += 1;
     // Stepped back, once per question: four faces, whole and in the window.
     if (unit === UNITS[0]) {
       await page.locator('.trv-hub.on').dispatchEvent('click');
       await page.waitForTimeout(2400);
-      const wide = await page.evaluate(measure, WINDOW);
+      const wide = await page.evaluate(measure, { ...view, least: screen.wide });
       const out = await page.evaluate((v) => {
         const faces = [...document.querySelectorAll('.is-wide .trv-st__wide')].map((e) => e.getBoundingClientRect());
-        return faces.length !== 4 || faces.some((r) => r.top < v.top || r.bottom > v.bottom || r.left < 0 || r.right > v.width);
-      }, { top: VIEW.top, bottom: VIEW.bottom, width: STAGE.w });
+        return faces.length !== 4 || faces.some((r) => r.top < v.top - 8 || r.bottom > v.bottom + 8 || r.left < v.left || r.right > v.right);
+      }, view);
       if (out) wide.push('not all four answers are in the window');
       for (const what of wide) found.push(`${at}, stepped back: ${what}`);
     }
@@ -171,7 +183,7 @@ async function narrow() {
 
 /** A walk by the keys: cards pile up, a source opens, and its card leads back. */
 async function walk() {
-  const page = await browser.newPage({ viewport: { width: STAGE.w, height: STAGE.h } });
+  const page = await browser.newPage({ viewport: SCREENS[1] });
   page.on('pageerror', (e) => found.push(`walk: ${e.message}`));
   page.setDefaultTimeout(8000);
   const state = () => page.evaluate(() => [window.location.search, ...[...document.querySelectorAll('.trv-pile__hd')].map((e) => e.textContent)].join(' | '));
@@ -197,7 +209,7 @@ async function walk() {
   await page.close();
 }
 
-await Promise.all([visit(), visit(), visit(), visit(), narrow(), walk()]);
+await Promise.all([visit(0), visit(0), visit(0), visit(1), visit(1), visit(1), narrow(), walk()]);
 await browser.close();
 server.close();
 

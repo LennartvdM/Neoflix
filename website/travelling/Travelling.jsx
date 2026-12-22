@@ -6,6 +6,7 @@ import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
   STAGE,
+  shapeStage,
   HUB,
   SPAN,
   MAP,
@@ -149,19 +150,19 @@ function reducer(state, action) {
   }
 }
 
-/** The stage is drawn at 1440×900 and scaled to the window as one piece. */
+/** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
 function useFit() {
-  const [fit, setFit] = useState({ scale: 1, flow: false });
+  const measure = () => {
+    const w = window.innerWidth - 32;
+    const scale = shapeStage(w, Math.max(window.innerHeight - 24, 520));
+    const flow = w < 900;
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h };
+  };
+  const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {
-    const measure = () => {
-      const w = window.innerWidth - 32;
-      const h = window.innerHeight - 24;
-      const flow = w < 900;
-      setFit({ flow, scale: flow ? 1 : Math.min(w / STAGE.w, Math.max(h, 520) / STAGE.h) });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    const onResize = () => setFit(measure());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
   return fit;
 }
@@ -197,6 +198,8 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
   const rafRef = useRef(0);
   const wasActive = useRef(false);
   const placeRef = useRef(place);
+  const shapeRef = useRef(`${STAGE.w}:${STAGE.h}`);
+  const shape = `${STAGE.w}:${STAGE.h}`;
   useLayoutEffect(() => {
     const el = worldRef.current;
     const to = rest;
@@ -205,6 +208,9 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
     wasActive.current = active && !!el;
     const stayed = placeRef.current === place;
     placeRef.current = place;
+    // Another window: everything has a new spot in it, at once.
+    const reshaped = shapeRef.current !== shape;
+    shapeRef.current = shape;
     cancelAnimationFrame(rafRef.current);
     if (!el) {
       camRef.current = to;
@@ -218,7 +224,7 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
       heldRef.current = heldAt(cam, at);
       if (pileRef.current) pileRef.current.style.transform = laid(heldRef.current);
     };
-    if (!active || arriving || reduced || (far < 1 && Math.abs(to.s - from.s) < 0.001)) {
+    if (!active || arriving || reduced || reshaped || (far < 1 && Math.abs(to.s - from.s) < 0.001)) {
       camRef.current = to;
       el.style.transform = lens(to);
       hold(to, down);
@@ -278,7 +284,7 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
     };
     rafRef.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [place, rest.x, rest.y, rest.s, under.x, under.y, active, reduced]);
+  }, [place, rest.x, rest.y, rest.s, under.x, under.y, active, reduced, shape]);
   return [camRef, heldRef];
 }
 
@@ -1168,7 +1174,7 @@ export default function Travelling() {
   // tracks lay themselves out from it.
   const [arriving, setArriving] = useState(!back);
   const [published, setPublished] = useState(() => !!back && leftWalk().published);
-  const { scale, flow } = useFit();
+  const { scale, flow, w: stageW, h: stageH } = useFit();
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
@@ -1405,7 +1411,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale }}>
+    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
           {published ? <AsPublished question={question} onLeave={onLeave} /> : null}

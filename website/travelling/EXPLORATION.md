@@ -11,10 +11,6 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **A low window leaves the sides empty.** The stage is 1440 by 900 and
-  scales as one piece, so a laptop's browser window (1440 by 780) shows
-  it smaller, with bare strips left and right. The map could use them.
-
 ## For the owner
 
 - "Who sees it first?", Leiden: the answer says people watch it with
@@ -35,6 +31,29 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 16. The stage takes the window's shape (2026-12-22)
+
+**Expected:** a laptop's browser window is low and wide, and the stage
+was one fixed shape in it, small, with bare strips left and right. If it
+may get lower and wider before it gets smaller, the letters grow and the
+map fills the window.
+
+**Tried:** the stage is now anything from 1440 by 900 to 1800 by 800
+(`SHAPE`, `shapeStage`). The panel and the route keep their size; the map
+between them gives. The camera, the signposts and the laid-out cards
+already worked from the stage's size, so they followed. 780 was too low:
+the last answers no longer laid out, and some sentences of the way in
+made the camera pull out. At 800 everything fits.
+
+**Kept.** At 1440 by 780 the smallest letters go from 8.8 to 10.9 px,
+at 1280 by 640 from 7.2 to 8.9, and there are no bare sides. Resizing in
+the middle of a walk puts everything straight at once. The price: the
+question seen whole, stepped back, is about 5% smaller there than before.
+The build now checks the map in five shapes, the sweep walks two.
+**Learned:** in a wider view more of the map shows, also what was wrong
+with it: the tracks ran across the words of the empty stations, which
+were see-through. They are solid now.
 
 ### 15. Letters you can read on a laptop (2026-12-22)
 

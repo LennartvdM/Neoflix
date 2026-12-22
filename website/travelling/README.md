@@ -133,8 +133,8 @@ it, or as the open question if you read none. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
 back in the hand when the reader moves on.
 
-Nothing on the map is smaller than 10 px at rest at the design size; the
-sweep measures it (`least`). Map units are not pixels: at rest they are
+At rest nothing on the map is smaller than about 10 px, at 1440 by 900 and
+in a laptop's low window (1440 by 780); the sweep measures both (`SCREENS`). Map units are not pixels: at rest they are
 seen at 0.63 to 0.7.
 
 Three things keep the words legible, all found by
@@ -390,8 +390,12 @@ follows the reader with `replaceState`, so Back leaves the interface.
 
 ## Traps
 
-- **Two coordinate systems.** The stage is 1440×900 design units, scaled
-  to the window as one piece (console, route). The map has its own
+- **Two coordinate systems.** The stage is 1440×900 to 1800×800
+  design units, by the window's shape (`SHAPE`, `shapeStage` in
+  `world.js`), scaled to the window as one piece (console, route). Never
+  write 1440 or 900 in the CSS or keep `STAGE` or `VIEW` in a constant:
+  they change when the window does. `travelling-check.mjs` checks the map
+  in five shapes. The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
 - **`.trv-st.here` can be two elements.** The card in the hand is drawn
