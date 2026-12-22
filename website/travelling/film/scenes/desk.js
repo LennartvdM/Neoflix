@@ -24,8 +24,12 @@
  * on the screen: one in the one hand, one in the other, and there is a
  * third. It goes on the forehead, where the camera was. They look at us with
  * it. A jump for the highest, and they drop into the chair they pull up.
- * After that they look out of the window now and then. Nothing leaves this
- * room until they say so.
+ * AND ON IT GOES (`ACTS`), one thing at a time, and nothing leaves this room
+ * until they say so. They stop it once more, run it back, and watch that
+ * slowly. They do it after it with their hands in the air. They roll over to
+ * the board and go along the line with a finger. They press on the notes: they
+ * stick. They look out of the window, stretch, hop their chair a bit nearer,
+ * and once in a while, as nobody is looking, they go all the way round on it.
  */
 import * as THREE from 'three';
 import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
@@ -36,6 +40,8 @@ import { playback } from '../playback.js';
 import { BOARD, DESK, MONITOR, SEAT, office } from '../office.js';
 import { BROW, reach, thinker } from '../thinker.js';
 import { STAND } from './onfilm.js';
+import { glances } from '../improv.js';
+import { lived } from './lives.js';
 import { enters } from './peer.js';
 
 const WALK = [0.45, 4.9];
@@ -110,10 +116,56 @@ const chairs = poses([
 const lines = poses([[DRAW[0], { ink: 0 }], [8.1, { ink: 0.2 }], [8.75, { ink: 0.48 }, io], [9.4, { ink: 0.6 }], [10.45, { ink: 0.95 }, io], [DRAW[1], { ink: 1 }, quick]]);
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
+// ── and on it goes ──
+const SITS = { x: SEAT.x, y: SEAT.y, z: SEAT.z, turn: SEAT.turn };
+/** `off` their right hand is not on the desk; `eyes` they look at the screen, whichever way they sit. */
+const ONE = { ...SITS, tall: 1, lean: 0.06, roll: 0, look: 0, down: 0.05, tilt: 0, eyes: 1, off: 0, back: 0, up: 0, wide: 0, mimes: 0, chin: 0, taps: 0, traces: 0, edge: 0, push: 0 };
+const AT_BOARD = { ...before(-0.62, 1.12), turn: BOARD.turn + Math.PI + 0.06 };
+const ACTS = {
+  // Once more, that. Slowly.
+  again: [[7.0, 9.0], (r, T) => ({
+    one: [[0.5, { lean: 0.35, tall: 0.98 }], [0.9, { push: 0 }], [1.1, { push: 1 }], [1.3, { push: 0 }], [1.7, { tall: 1.03, lean: 0.1 }], [2.7, { lean: 0.15 }], [3.3, { lean: 0.7, tall: 0.96, tilt: 0 }], [4.0, { tilt: 0.18 }], [T - 1.8, { lean: 0.75, tilt: 0.18, tall: 0.96 }], [T - 1.2, { lean: 0, tilt: 0, down: 0.05 }], [T - 0.95, { down: 0.3 }], [T - 0.7, { down: 0.05 }]],
+    more: { runs: [[1.2, 0], [1.9, -1.6], [2.8 + 0.4 * r(1), 0], [3.3 + 0.4 * r(1), 0.45], [T - 1.5, 1]], stops: [1.2, 3.3 + 0.4 * r(1)] },
+  })],
+  // The window. Hands behind the head.
+  dreams: [[6.0, 8.5], (r, T) => ({ one: [[0.4, { off: 1, tall: 0.97 }], [1.3, { turn: 3.35, eyes: 0, down: -0.2, lean: -0.22 }], [1.6, { back: 1 }], [T * 0.5, { look: 0.25, turn: 3.3 }], [T - 1.7, { look: -0.2, down: -0.28, turn: 3.36, back: 1, lean: -0.24, eyes: 0 }], [T - 0.8, { back: 0, lean: 0.1 }]] })],
+  // Aah.
+  stretches: [[3.2, 4.2], (r, T) => ({ one: [[0.5, { off: 1, tall: 0.94, lean: 0.2 }], [1.3, { up: 1, tall: 1.16, lean: -0.3, down: -0.35, eyes: 0.4 }], [1.7, { roll: 0.1 }], [T - 1.4, { roll: -0.08, up: 1, tall: 1.15, lean: -0.3, down: -0.3, eyes: 0.4 }], [T - 0.8, { up: 0, roll: 0, tall: 0.95, lean: 0.15, down: 0.1 }]] })],
+  // Nobody is looking? All the way round. Well, once more, then.
+  spins: [[4.8, 5.8], (r, T) => {
+    const rounds = Math.PI * 2 * (r(1) > 0.6 ? 2 : 1);
+    return { one: [[0.35, { eyes: 0, look: 0.5 }], [0.8, { look: -0.5 }], [1.1, { look: 0, off: 1 }], [1.4, { turn: SEAT.turn - 0.2, tall: 0.92, lean: 0.35, edge: 1 }], [1.55, { edge: 1 }], [1.8, { edge: 0, wide: 1, tall: 1.05, lean: -0.3 }], [T - 1.5, { turn: SEAT.turn + rounds + 0.12, wide: 1, lean: -0.25, tall: 1.05 }, (k) => 1 - (1 - (k - 0.1 * (1 - Math.exp(-k / 0.1))) / 0.9) ** 2], [T - 1.1, { turn: SEAT.turn + rounds, tall: 0.95, lean: 0.1, wide: 0, eyes: 0 }], [T - 0.9, { roll: 0.09 }], [T - 0.55, { roll: -0.05 }]], ends: { one: { turn: SEAT.turn + rounds } } };
+  }],
+  // A bit nearer. Hop, hop.
+  hops: [[5.0, 6.4], (r, T) => ({ one: [[0.4, { off: 0.4, tall: 0.9, lean: 0.35 }], [0.6, { x: SEAT.x, z: SEAT.z, y: SEAT.y + 0.07, tall: 1.06 }, quick], [0.8, { x: SEAT.x - 0.08, z: SEAT.z - 0.05, y: SEAT.y, tall: 0.9 }, falls], [1.1, { tall: 0.93, y: SEAT.y }], [1.3, { y: SEAT.y + 0.07, tall: 1.06 }, quick], [1.5, { x: SEAT.x - 0.16, z: SEAT.z - 0.1, y: SEAT.y, tall: 0.9 }, falls], [1.9, { tall: 1, lean: 0.5, off: 0 }], [T - 1.8, { lean: 0.5, x: SEAT.x - 0.16, z: SEAT.z - 0.1, tall: 1 }], [T - 1.4, { tall: 0.95, lean: 0.6 }], [T - 0.7, { x: SEAT.x + 0.02, z: SEAT.z + 0.01, lean: -0.1, tall: 1.02 }]] })],
+  // They do it after it, in the air; and again.
+  mimes: [[5.4, 7.0], (r, T) => ({ one: [[0.6, { off: 1, lean: 0.15 }], [1.1, { mimes: 1, tall: 1.02 }], [T * 0.6, { tilt: 0.12, lean: 0.2 }], [T - 1.6, { mimes: 1, tilt: 0.12, tall: 1.02 }], [T - 1.2, { mimes: 0, tilt: 0, down: 0.05 }], [T - 0.95, { down: 0.35 }], [T - 0.7, { down: 0.05 }]] })],
+  // Hm.
+  thinks: [[4.2, 5.8], (r, T) => ({ one: [[0.6, { chin: 1, off: 1, lean: 0.2 }], [1.1, { tilt: 0.24 }], [T * 0.55, { tilt: 0.24 }], [T * 0.55 + 0.4, { tilt: -0.18 }], [T - 1.3, { tilt: -0.18, chin: 1, lean: 0.2 }], [T - 0.8, { tilt: 0, chin: 0 }]] })],
+  // One, two, three: they stick.
+  taps: [[4.6, 5.6], (r, T) => ({ one: [[0.7, { lean: 0.55, off: 1, taps: 0.01, eyes: 1 }], [1.1, { taps: 1 }], [T - 1.3, { taps: 1, lean: 0.6, tall: 1.02 }], [T - 0.8, { taps: 0, lean: 0.1 }]] })],
+  // Over to the board; with a finger along the line: is it what is on there?
+  traces: [[8.4, 10.0], (r, T) => ({
+    one: [[0.35, { eyes: 1, off: 1, tall: 0.92, lean: 0.4 }], [0.5, { edge: 1 }], [0.65, { edge: 1, tall: 0.9 }], [0.95, { edge: 0, tall: 1.05, lean: -0.3, wide: 0.6 }, quick], [1.25, { x: 1.75, z: 0.42, eyes: 0 }, falls], [2.1, { ...AT_BOARD, tall: 0.94, lean: 0.25, wide: 0 }, quick], [2.4, { traces: 0, tall: 1.02 }], [2.8, { traces: 1 }], [T - 3.2, { traces: 1, tilt: 0 }], [T - 2.9, { traces: 0, tilt: 0.16 }], [T - 2.5, { look: -0.9, tilt: 0.16 }], [T - 2.1, { ...AT_BOARD, look: -0.9, tilt: 0.16, tall: 0.92, lean: 0.35 }], [T - 1.95, { tilt: 0, eyes: 0 }], [T - 1.75, { tall: 1.05, lean: -0.1, look: -0.5 }, quick], [T - 1.2, { x: 1.75, z: 0.42, eyes: 0 }], [T - 0.5, { ...SITS, tall: 0.95, look: 0, eyes: 1 }]],
+    more: { line: [2.8, T - 3.2] },
+  })],
+};
+const lives = lived(ACTS, { rest: { one: ONE }, seed: 7, pause: [1.6, 4.4] });
+/** How fast it runs, also from then on: whatever they still stop, as far as it is known. (They only add what is yet to come.) */
+const speeds = [...SPEEDS];
+let known = 0;
+const ran = (now) => {
+  const row = lives.until(Math.max(now - DONE, 0) + 12).filter((o) => o.is === 'again');
+  for (; known < row.length; known += 1) {
+    const { from: a, lasts, r } = row[known];
+    ACTS.again[1](r, lasts).more.runs.forEach(([k, fast]) => speeds.push([DONE + a + k, fast]));
+  }
+};
+
 export default function desk({ scene }) {
   const group = new THREE.Group();
   const inner = headcam(scene);
-  const film = playback(inner, SPEEDS);
+  const film = playback(inner, speeds);
   const who = thinker(scene);
   const room = office(scene);
   if (!room.group.parent) room.take(group); // so that it can be made ready with the scene
@@ -147,7 +199,11 @@ export default function desk({ scene }) {
       const desk = walked || seg(t, 4.3, 5.4);
       const down = walked || seg(t, ...DOWN);
       const sits = walked || seg(t, 6.1, 7.2);
-      const dreams = now > DONE ? span((now - DONE) % 14, 5, 6.2, 11.5, 12.6) : 0;
+      const rest = now > DONE;
+      const life = lives(now - DONE); // (as they rest, until then)
+      const act = life.at.one;
+      const settled = seg(now, DONE, DONE + 0.7);
+      ran(now);
       const acts = !again && now > ACT[0] && now < ACT[1];
       const one = {
         x: mix(mix(STAND.x, MONITOR.x, desk), SEAT.x, sits),
@@ -156,7 +212,11 @@ export default function desk({ scene }) {
         turn: mix(mix(mix(0, Math.PI / 2, seg(t, 0.1, 0.8)), Math.PI, seg(t, 4.3, 5.1)), SEAT.turn, sits),
       };
       if (walked) one.turn = SEAT.turn;
-      one.turn = mix(one.turn, 3.35, dreams);
+      if (rest) {
+        const { x, y, z, turn, tall, lean, roll } = act;
+        // (Never more than half a turn off: whoever takes them over in the middle of a spin need not unwind it.)
+        Object.assign(one, { x, y, z, turn: SEAT.turn + near(turn - SEAT.turn), tall, lean, roll });
+      }
       const screen = blend(overhead(one, { tilt: f.tilt }), MONITOR, down);
       Object.assign(hero, placed(screen));
 
@@ -182,10 +242,12 @@ export default function desk({ scene }) {
         one.down = mix(one.down, -0.35 * high, drawing);
         // They walk on two feet, though nobody has ever seen them.
         const walks = Math.max(span(now, 13.15, 13.25, 13.4, 13.5), span(now, 14.42, 14.5, 14.65, 14.74), span(now, 15.62, 15.7, 15.85, 15.94), span(now, 20.05, 20.2, 20.4, 20.5), span(now, 21.2, 21.35, 21.7, 21.84), span(now, 11.25, 11.4, 11.7, 11.85));
-        one.y += walks * 0.07 * Math.abs(Math.sin(now * 14));
-        one.roll += walks * 0.06 * Math.sin(now * 14);
+        one.y += walks * 0.06 * Math.abs(Math.sin(now * 8));
+        one.roll += walks * 0.05 * Math.sin(now * 8);
       }
       // The pen: from its ledge, and when they are done with it, through the air back to it.
+      const line = life.more?.line;
+      const traced = line ? seg(life.k, ...line, sine) : 0;
       const flies = seg(now, 11.12, 11.86, (k) => k);
       const grip = acts ? Math.min(seg(now, 6.98, 7.12), 1 - flies) : 0;
       if (now < 11.12) pen.copy(tip);
@@ -200,42 +262,66 @@ export default function desk({ scene }) {
       lens.on = inner.holds(group) && melt < 0.995 && out < 0.99;
       const stuck = again ? 3 : STUCK.filter((at) => now > at).length;
       if (lens.on) {
-        const stops = Math.max(...STOPS.map(([a, b]) => span(now, a, a + 0.15, b, b + 0.2)));
+        const stops = Math.max(rest && life.more?.stops ? span(life.k, life.more.stops[0], life.more.stops[0] + 0.15, life.more.stops[1], life.more.stops[1] + 0.2) : 0, ...STOPS.map(([a, b]) => span(now, a, a + 0.15, b, b + 0.2)));
         const marks = MARKED.map((at, i) => (again || now > STUCK[i] ? at : -1));
         inner.show({ melt, lit: 0, says: 1 - stops, stops, bar: seg(t, 6.6, 7.4), marks, noted: stuck });
       }
 
       // ── their hands ──
-      const click = Math.max(...STOPS.map(([a]) => span(now, a - 0.35, a - 0.15, a, a + 0.3)));
+      const click = Math.max(rest ? act.push : 0, ...STOPS.map(([a]) => span(now, a - 0.35, a - 0.15, a, a + 0.3)));
       // At rest: one hand on the desk, at the thing that stops it.
       let [l, r] = [[-0.34, 0.62, 0.42], [0.34, 0.62, 0.42]];
-      r = hold(r, [[(1 - dreams) * 0.98, reach(one, [DESK.x + 1.5, DESK.y + 0.08 - 0.05 * click, DESK.z + 0.42])]]);
-      if (dreams) [l, r] = [hold(l, [[dreams, [-0.36, 1.16, -0.2]]]), hold(r, [[dreams, [0.36, 1.16, -0.2]]])];
+      r = hold(r, [[0.98, reach(one, [DESK.x + 1.5, DESK.y + 0.08 - 0.05 * click, DESK.z + 0.42])]]);
       const onScreen = (i) => {
         spot.copy(inner.noteAt(i)).multiplyScalar(MONITOR.s / OPEN.s);
         return spot.set(spot.x + MONITOR.x, spot.y + MONITOR.y, MONITOR.z + 0.62 * MONITOR.s + 0.1);
       };
+      if (rest) {
+        const u = now * 2.5;
+        // From note to note, and a push on every one of them.
+        const [a, b] = [1.1, life.lasts - 1.3];
+        const nth = clamp((life.k - a) / (b - a)) * 3;
+        const which = Math.min(Math.floor(nth), 2);
+        const goes = which && seg(nth - which, 0, 0.45);
+        const pushes = Math.sin(Math.PI * clamp((nth - which - 0.5) / 0.4));
+        const noted = act.taps > 0 ? onScreen(Math.max(which - 1, 0)).toArray().map((v, i, at) => mix(v, onScreen(which).getComponent(i), goes)) : null;
+        const both = (x) => [
+          [x > 0 ? act.off : Math.max(act.edge, act.wide, act.back, act.up, act.mimes), [x * 0.42, 0.56, 0.14]],
+          [act.edge, act.edge ? grasp(one, [x > 0 ? 1.12 : 0.82, DESK.y + 0.07, -0.85]) : null],
+          [act.wide, [x * 0.62, 1.08, -0.05]],
+          [act.back, [x * 0.36, 1.16, -0.2]],
+          [act.up, [x * 0.32, 1.68, 0.02]],
+          [act.mimes, [x * 0.5 + 0.16 * Math.sin(u + (x < 0 ? 0.9 : 0)), 1.2 + 0.1 * Math.sin(u * 2 + (x < 0 ? 0.5 : 0)), 0.3]],
+          [x < 0 ? act.chin : 0, [-0.05, 0.93, 0.4]],
+          [x > 0 ? act.taps : 0, noted && grasp(one, [noted[0], noted[1], noted[2] + 0.1 - 0.07 * pushes])],
+          [x > 0 ? act.traces : 0, act.traces ? grasp(one, room.mark(traced, spot).add(from.set(0, 0, 0.06)).toArray()) : null],
+        ];
+        [l, r] = [hold(l, both(-1)), hold(r, both(1))];
+      }
       if (acts) {
         const it = (to, dx = 0, dy = 0, dz = 0.05) => grasp(one, [to.x + dx, to.y + dy, to.z + dz]);
         const board = (i, dx, dy) => it(room.onBoard(...SPOTS[i], from), dx, dy, 0.08);
         const [free, has] = [(x) => [x * 0.42, 0.56, 0.14], (x) => [x * 0.56, 0.98 + 0.03 * Math.sin(now * 5 + x), 0.24]];
         const loose = seg(now, 4.1, 4.4);
         const wheels = span(now, 5.05, 5.25, 6.1, 6.4);
-        // The pen in it, and what they write with it: small, and fast.
-        const n = NOTED.filter((at) => now > at - 0.3).length - 1;
-        const s = NOTED[n] ?? 99;
-        const scribbles = span(now, s + 0.42, s + 0.5, s + 0.95, s + 1.0);
-        const pats = Math.max(0, Math.sin((now - 23.8) * 18)) * span(now, 23.8, 23.85, 24.1, 24.15);
+        // The pen in it, and what they write with it: small, and quick. (Every note by itself: the hand still goes on from the one when the next has begun.)
+        const notes = NOTED.flatMap((s, n) => {
+          const scribbles = span(now, s + 0.42, s + 0.55, s + 0.9, s + 1.0);
+          return [
+            [span(now, s - 0.3, s - 0.08, s, s + 0.14), [0.24, 0.55, -0.44]],
+            [seg(now, s + 0.04, s + 0.32, falls) * (1 - seg(now, s + 0.92, s + 1.2)), board(n, 0.06 * scribbles * Math.sin(now * 14), 0.035 * scribbles * Math.sin(now * 7) - 0.03)],
+          ];
+        });
+        const pats = Math.max(0, Math.sin((now - 23.8) * 14)) * span(now, 23.8, 23.85, 24.1, 24.15);
         r = hold(r, [
           [loose, free(1)],
           [span(now, 4.2, 4.35, 4.55, 4.75), [0.32, 1.52, 0.2]], // that's it
           [span(now, 4.68, 4.9, 5.02, 5.12), grasp(one, [1.12, DESK.y + 0.07, -0.86])],
-          [wheels, [0.62, 1.12 + 0.05 * Math.sin(now * 20), -0.1]],
+          [wheels, [0.62, 1.12 + 0.05 * Math.sin(now * 9), -0.1]],
           [span(now, 6.75, 6.98, 7.02, 7.24), it(room.ledge(from))],
           [span(now, 7.04, 7.25, 10.9, 11.08), it(tip, 0.02, -0.03, 0.1)],
           [span(now, 10.92, 11.12, 11.25, 11.7), [0.62, 1.5, 0.1]],
-          [n >= 0 ? span(now, s - 0.3, s - 0.1, s, s + 0.12) : 0, [0.24, 0.55, -0.44]],
-          [n >= 0 ? seg(now, s + 0.04, s + 0.32, falls) * (1 - seg(now, s + 1.0, s + 1.2)) : 0, n >= 0 ? board(n, 0.07 * scribbles * Math.sin(now * 31), 0.05 * scribbles * Math.sin(now * 17) - 0.03) : null],
+          ...notes,
           [span(now, 17.82, 18.06, 18.3, 18.42), board(1)],
           [span(now, 18.28, 18.45, 22.6, 22.75), has(1)],
           [seg(now, 22.68, 22.92, falls) * (1 - seg(now, 22.98, 23.12)), it(onScreen(1))],
@@ -246,7 +332,7 @@ export default function desk({ scene }) {
         l = hold(l, [
           [loose, free(-1)],
           [span(now, 4.68, 4.9, 5.02, 5.12), grasp(one, [0.82, DESK.y + 0.07, -0.84])],
-          [wheels, [-0.62, 1.12 + 0.05 * Math.sin(now * 20 + 1), -0.1]],
+          [wheels, [-0.62, 1.12 + 0.05 * Math.sin(now * 9 + 1), -0.1]],
           [span(now, 7.3, 7.6, 10.8, 11.1), [-0.5, 0.7 + 0.12 * Math.sin(now * 3), -0.05]], // for balance
           [span(now, 11.8, 12.1, 12.95, 13.2), [-0.05, 0.93, 0.4]], // hm
           [span(now, 17.02, 17.26, 17.5, 17.66), board(0)],
@@ -259,16 +345,26 @@ export default function desk({ scene }) {
 
       if (!left) who.take(group, clock, 0.6);
       if (who.holds(group)) {
-        const h = grips(one, screen, down);
+        // They turn round under it: their hands change places there.
+        const at = grips(one, screen, down);
+        const sides = walked || seg(t, 4.2, 4.8);
+        const was = Math.cos(one.turn) < -0.01 ? ['r', 'l'] : ['l', 'r'];
+        const h = {};
+        for (const k of 'xyz') [h[`l${k}`], h[`r${k}`]] = [mix(at[was[0] + k], at[was[1] + k], sides), mix(at[was[1] + k], at[was[0] + k], sides)];
         const g = walked ? 0 : 1 - seg(t, 6.0, 6.35);
         const hands = {};
         for (const k in h) hands[k] = mix(mix({ lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 }[k], seated[k], seg(sits, 0.6, 1)), h[k], g);
-        const eyes = near(Math.atan2(MONITOR.x - one.x, MONITOR.z - one.z) - one.turn) * sits * (1 - dreams);
+        const eyes = near(Math.atan2(MONITOR.x - one.x, MONITOR.z - one.z) - one.turn) * sits;
         const close = span(now, 2.7, 3.1, 3.7, 4.0);
+        // The screen, mostly; the window behind it; what lies on the desk.
+        const [glance, dip] = rest ? glances(now, [[0, 0.05], [0, 0.1], [-0.8, -0.1], [0, 0.05], [0.4, 0.4]], { seed: 9, every: [2.5, 6.5] }) : [0, 0.05];
+        const idle = settled * (1 - life.busy.one);
+        const [sees, low] = [clamp(act.look + act.eyes * near(eyes) + glance * idle, -1.25, 1.25), mix(act.down, dip, idle)];
         who.put({
-          look: eyes, down: 0.05 * sits - 0.25 * dreams, lean: 0.06 + 0.3 * close - 0.28 * dreams - 0.1 * sits * (1 - close), roll: f.roll * (1 - down),
-          ...one, ...hands, size: 1 - clamp(out * 1.4), bubble: 0, cam: walked ? 0 : 1 - seg(t, 6.2, 6.6),
+          look: eyes, down: 0.05 * sits, lean: 0.06 + 0.3 * close - 0.1 * sits * (1 - seg(now, 2.7, 3.1)), roll: f.roll * (1 - down),
+          ...one, ...(rest ? { look: sees, down: low } : {}), ...hands, size: 1 - clamp(out * 1.4), bubble: 0, cam: walked ? 0 : 1 - seg(t, 6.2, 6.6),
         }, clock);
+        if (rest) who.one.parts.head.rotation.z = act.tilt;
       }
 
       // ── three notes: out of nowhere, on the board, and then on the screen ──
@@ -318,9 +414,10 @@ export default function desk({ scene }) {
         });
       });
 
-      const near_ = walked || seg(t, 4.2, 6.6);
+      const near_ = walked || seg(t, 5.0, 5.3);
       // The camera goes along to the board, and back to the screen.
-      const along = again ? 0 : span(now, 4.9, 6.9, 20.9, 22.6);
+      const along = rest ? (life.is === 'traces' ? 0.7 * span(life.k, 1.0, 1.3, life.lasts - 1.2, life.lasts - 0.9) : 0) : span(now, 5.2, 5.5, 21.3, 21.6);
+      cam.beat = rest ? 40 + life.beat : [0.1, 1.5, 4.2, 6.5, 8.6, 11.1, 12.3, 13.5, 14.7, 15.9, 17.3, 18.6, 19.6, 20.6, 22.2, 23.7, 24.6].filter((at) => now > at).length;
       Object.assign(cam, {
         x: mix(0.3, 1.1, near_) + 0.62 * along,
         y: mix(2.2, 3.0, near_),
