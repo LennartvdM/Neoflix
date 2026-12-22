@@ -241,6 +241,8 @@ function storey(line) {
       m.position.x = mid - at;
       m.position.y = 3.5;
       m.material.map = sign(s.n);
+      // It tells you where you are passing. Once you are there the wall is for the words.
+      m.material.opacity = clamp((Math.abs(s.x - at) - 0.6) / 4);
     });
     segs.forEach((seg) => {
       (seg.things[floor] ||= along(seg, floor)).forEach((o) => {

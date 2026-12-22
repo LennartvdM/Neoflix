@@ -17,7 +17,9 @@ is in `README.md`; this file is why they were tried.
   recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- With the others: the card with the evidence hangs over the student at 1440.
+- **Words said at things** (43): only Leiden's gates and its three changes do
+  it. Vienna's three changes, the two hospitals of "28 days, or 45", hands,
+  words and patient in "On film" could too.
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -35,7 +37,7 @@ is in `README.md`; this file is why they were tried.
   "the coordinator". The sources say the chair (paper 4). Not rewritten;
   one word to decide.
 
-- "The questions your unit will meet", over the cards at the end, is
+- "The questions your unit will meet", over the questions at the end, is
   Claude's line too (round 13).
 - The closing sentence and its three parts are Claude's words after the
   toolbox's Quick-start (a familiar routine procedure, a smartphone,
@@ -45,6 +47,27 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 43. No more cards (2026-12-22, the owner)
+
+"The cards are becoming redundant. The captions can be wherever the
+animations need them to be."
+
+**Now** the words stand in the picture, and each place has its own
+arrangement (`captions.js`): the picture moves aside for them. "Nobody else
+can see it." is beside the one who cannot see it; "Not asked." beside the
+parents who are not; the three moments of consent hang over the three gates.
+They also have their own time: "Explain what you do." is said while you see it
+being done, "Now it's out of your head." when it is up there. The pile is gone
+with the cards; what you leave stays in its room. **Kept.**
+
+**Learnt:** a card was dark so that it could be read over anything; on a pale
+wall ink is enough, with a breath of the wall's light behind it. The number on
+the wall lay under the words, so it fades as you arrive. The leaving words were
+invisible from the first moment (a transition does not start on something that
+was just made); only measuring it at real speed showed that. The sweep now also
+goes through the story, and through a browser without 3D, where the cards still
+are.
 
 ### 42. The thread comes out of the picture (2026-12-22)
 

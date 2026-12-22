@@ -48,6 +48,11 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     return lastedRef.current;
   };
 
+  // For the words that stand in the picture (Words.jsx): how far off a scene's
+  // room is now, and where a point of the scene is, in the stage's pixels.
+  flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
+  flightRef.current.where = (...point) => stageRef.current?.where(...point) ?? null;
+
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
   // In the same window the picture glides to another place in it (`GLIDE`

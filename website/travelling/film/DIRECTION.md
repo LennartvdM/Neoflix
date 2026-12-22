@@ -8,9 +8,11 @@ each transition (not just the destination but the transition itself has a
 story). […] That gives the user something stable and coherent to focus on
 and it makes the site feel more calmer."
 
-So: one film, in a fixed spot in the window, that never cuts. The visitor
-scrolls; the film travels on (**the journey**) and arrives (**the place**).
-The card is its caption.
+So: one film that never cuts. The visitor scrolls; the film travels on
+(**the journey**) and arrives (**the place**). The words stand in the picture
+("The captions can be wherever the animations need them to be", the owner,
+2026-12-22): `../captions.js` says where, and moves the frame aside for them.
+So leave wall or floor free on one side, or over people's heads.
 
 ## The one story
 
@@ -66,7 +68,7 @@ the place, unless the next one says it goes on with them (`along: '<name>'`).
   child's breath.
 - **Nothing black or near it** (the owner, 2026-12-22: "remove the black
   elements out of the animations, it's jarring"). The darkest things are the
-  slate of a wheel and the indigo of ink. The text cards are not the film.
+  slate of a wheel and the indigo of ink. There are no dark cards any more either.
 - **No faces, letters, numbers, logos, ticks, crosses or question marks.**
   A "no" is something that closes, stops or turns away. A number is a
   count of things. (Only the building has numbers: the questions', on its walls.)
@@ -127,7 +129,7 @@ faces. What we do learn from it:
   last question turns into this one. It must make sense without words.
   The visitor flies as long as it lasts (`journey`), with the question in
   view and the answer not yet: it lands with the film. So the journey asks
-  and shows, and the card is the last word.
+  and shows, and the words are the last word.
 - **The place breathes.** After the journey a loop of 8 to 14 seconds that
   keeps telling the answer, quietly, with stillness in it.
 - **Spectacular is the idea made visible**, large and beautifully lit, not

@@ -69,7 +69,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     }
     return built[name];
   };
-  const spare = { hero: {}, cam: {} };
+  const spare = { hero: {}, cam: {}, point: new THREE.Vector3() };
   let now = null; // { name, unit, prev, start, since, from }: who is on, and since when
   let leaving = []; // the same, each with `left`: when it was told to go
   const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
@@ -157,6 +157,15 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         return at === 'end' ? BACK : on(name).journey;
       }
       return turnOf(name, now.unit, unit) + (t > now.since ? Math.max(0, turnOf(name, now.prev, now.unit) - (t - now.since)) : 0);
+    },
+    /** How far off the room of scene `name` is now, and where a point of the picture is: in pixels of the canvas. */
+    away(name) {
+      const x = building.away(name);
+      return x == null ? null : (x * frame.tall) / 5.6;
+    },
+    where(...point) {
+      const p = spare.point.set(...point).project(camera);
+      return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
     },
     /** The one picture of a scene that tells it best, for who wants no motion. */
     still(name, unit) {

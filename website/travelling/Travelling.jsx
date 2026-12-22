@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
+import WordsIn from './Words.jsx';
+import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
   STAGE,
   shapeStage,
   isSnug,
-  CAPTION,
   HUB,
   SPAN,
   MAP,
@@ -40,7 +41,6 @@ import {
   SIGN,
   signposts,
   edgeBox,
-  filmFrame,
   sceneOf,
   FLIGHT,
   goesBack,
@@ -344,6 +344,7 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
       last = now;
       const t = Math.min(1, gone / ms);
       if (gone >= ms - landing) el.classList.add('is-landing');
+      if (!stayed) flight.togo?.((ms - gone) / 1000);
       const e = ms >= FLIGHT.long ? cruise(t) : easeInOut(t);
       if (inFilm) {
         // The card is put down at the place, once you are there.
@@ -1231,8 +1232,8 @@ export default function Travelling() {
   // (`hand` is where the card then is, seen from the station).
   const base = onStory ? storyBox(s) : stationAt(q, u);
   const [noFilm, setNoFilm] = useState(false);
-  // In the film's window there is only room on the one side.
-  const hand = pile.length ? besideBox(base, sizeOfCard(pile[0]), (flow || published || noFilm) && goesBack(pile[0], place)) : null;
+  // With the film there are no cards: nothing is carried (Words.jsx).
+  const hand = pile.length && (flow || published || noFilm) ? besideBox(base, sizeOfCard(pile[0]), goesBack(pile[0], place)) : null;
   // Stepped back from the place you are on, to see the question's four
   // answers at once. Any move ends it.
   const [wideAt, setWideAt] = useState(null);
@@ -1258,6 +1259,8 @@ export default function Travelling() {
   // The clock the camera and the film share while you are on the way.
   const flightRef = useRef({ lasts: () => 0, pace: 1, hurry: null });
   flightRef.current.filmed = filmed;
+  // Where the picture is, and the words in it.
+  const { film: picture } = arrange(sceneOf(s, q), onStory ? 0 : u);
   const headingRef = useRef(null); // the step you are on the way with
   // The place the card in your hand came from is empty while you hold it,
   // and fills again when it is put down.
@@ -1453,7 +1456,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px`, '--caption-top': `${CAPTION.top}px` }}>
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
@@ -1484,14 +1487,14 @@ export default function Travelling() {
               w={stageW}
               h={stageH}
               scale={scale}
-              frame={filmFrame(onStory)}
+              frame={picture}
               onNone={() => setNoFilm(true)}
             />
           )}
           {flow || published || noFilm || onStory ? null : <CrossSection shown={outside} q={q} u={u} seen={seen} whole={whole} onGo={go} onIn={onWide} />}
           {published ? <AsPublished question={question} onLeave={onLeave} /> : null}
           {!published ? (
-            <div className={`trv-view${overMap ? ' is-wide' : ''}${filmed || outside ? ' is-veiled' : ''}${outside ? ' is-outside' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+            <div className={`trv-view${overMap ? ' is-wide' : ''}${filmed || outside ? ' is-outside' : ''}`} inert={filmed || outside ? '' : undefined} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-map">
                 <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
                   {flow ? null : <StoryAround s={s} lit={lit} />}
@@ -1507,15 +1510,15 @@ export default function Travelling() {
                   {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
                 </div>
               </div>
-              {/* Where the film is, the map under it is out of reach. */}
-              {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
             </div>
           ) : null}
+          {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
+          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={returns} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
               {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u)} onGo={go} onStory={toStory} /> : null}
-              {lit && !onStory && !wide && depth >= DEPTHS.length ? <WhereItStops q={q} style={{ left: edgeBox().x, top: edgeBox().y, width: edgeBox().w }} /> : null}
+              {noFilm && lit && !onStory && !wide && depth >= DEPTHS.length ? <WhereItStops q={q} style={{ left: edgeBox().x, top: edgeBox().y, width: edgeBox().w }} /> : null}
             </div>
           ) : null}
 
@@ -1539,7 +1542,7 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: filmFrame().x }} onClick={() => step1('along', 1)}>
+                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: picture.x }} onClick={() => step1('along', 1)}>
                   <span>{step === 0 ? 'Scroll to walk on' : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">↓</i>
                 </button>

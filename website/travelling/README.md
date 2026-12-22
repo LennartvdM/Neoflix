@@ -51,14 +51,16 @@ this change.
 7. **The card you leave stays with you** (the owner, 2026-12). It holds
    its place through the hop; the new one lands beside it and comes over
    it: see "The pile".
-8. **The card is a caption; the slide is the film** (the owner,
-   2026-12-22). One thing to look at, in one spot: see "The film".
+8. **The slide is the film; the words are in it** (the owner,
+   2026-12-22), wherever the picture needs them: see "The film". Rules 6 and
+   7 are about cards, and there are only cards without a film.
 
 ## The pieces
 
 | | |
 |---|---|
 | `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
+| `captions.js`, `Words.jsx` | Where the words are in the picture, place by place, and when; and the words. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
@@ -69,7 +71,7 @@ the page slide, like the composition. Its address is in
 `shared/routeMeta.js` (canonical points at `/`, so it stays out of the
 sitemap).
 
-## The film, and the card as its caption
+## The film, and the words in it
 
 The owner, 2026-12-22: "Maybe the problem is that the block of text is
 the only thing we're giving the user to focus on. But it should be the
@@ -94,18 +96,24 @@ coherent to focus on and it makes the site feel more calmer."
   "scrolling back and forth loses the fun corridor walk, which is the best
   part, I can't retrieve it anymore"); who is in a hurry scrolls again and
   lands.
-- **The caption is always in the same spot** (`CAPTION`, `captioned`): the
-  station you are on is at the left, in the middle of the height, at the
-  same size, whatever comes up round it. The camera no longer leans or
-  makes room.
-- **The map is veiled where the film plays** (`.trv-map`, `--veil`): it
-  shows round the caption and gives way to the void. "All four"
-  takes the film away and shows the building in cross-section; "As
-  published" takes it away too.
-  Under the veil the map cannot be pressed or aimed at (`.trv-shield`).
-- **What is said over the film is on the glass** (`.trv-glass`): the
-  signposts along its foot, where it stops in its upper right corner, the
-  pile laid out at the end.
+- **There is no card: the words are in the picture** (the owner,
+  2026-12-22: "The cards are becoming redundant. The captions can be wherever
+  the animations need them to be"). `captions.js` has one arrangement per
+  place for both: where the picture sits, where the words stand, when they
+  come (also before you have arrived), and, for an answer in parts, at which
+  things in the scene the parts are said (`on`: Leiden's three gates, its
+  three changes). `Words.jsx` draws them. Upright they are always under the
+  picture. **To move a caption, change its line there**, and look: words go on
+  wall or floor, not over people; `travelling-sweep.mjs` finds words over
+  words, behind buttons and outside the window, not words over a figure.
+- **Words belong to their room.** Walk on and they go out of sight with it
+  (`away`, from the film's building); to another unit, where the room stays,
+  they make way at once. Nothing is carried, nothing is stacked.
+- "All four" takes the film away and shows the building in cross-section; "As
+  published" takes it away too. A click on the picture lands you
+  (`.trv-shield`).
+- **The buttons are on the glass** (`.trv-glass`): the signposts along the
+  foot, the questions laid out at the end.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and takes fewer pixels, then no shadows, on a
   machine that cannot keep up. Reduced motion, Save-Data and little memory
@@ -196,19 +204,18 @@ questions are tied is on the signpost.
 
 A step lasts as long as the film's journey (`FLIGHT` in `world.js`,
 `useCamera`, `lasts` in `film/stage.js`): the question at take-off, the
-card with the landing. The same step again lands at once; going back to a
+words when `captions.js` says so, mostly with the landing. The same step again lands at once; going back to a
 scene already told is a short hop.
 
 THE BUILDING (`film/building.js`): while the film plays you travel in the
 film, not over the map: a corridor goes by and opens at every place, another
-unit is another floor. The page only keeps the old card in view and puts the
-new one down at the end (`FLIGHT.from`). The map's lines and nodes
+unit is another floor. The words you leave go with their room. The map's lines and nodes
 (`.trv-ground`, under the cards, same camera) are there only when
 there is no film.
 
 A step itself is looked at with `scripts/travelling-hop.mjs <out.png>
 <address> <key>`: twelve exact moments of it on one sheet. While the film
-plays, of the cards only yours are up, and the new one from the landing on (`is-landing`).
+plays there are no cards in it, only words.
 
 ## A film moment's still
 
@@ -291,6 +298,9 @@ as the map). The map is seen through a window between panel and route
 (`VIEW` in `world.js`).
 
 ## The pile: the card you leave comes along
+
+(Since 2026-12-22 only in a browser without WebGL: with the film there are
+no cards. Kept because that browser gets this, and for what was learnt.)
 
 The owner, 2026-12: "The hopping means you lose your old card. Which
 feels disorientating, because what if you hadn't read it properly? For a

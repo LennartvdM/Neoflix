@@ -7,7 +7,8 @@
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, edgeBox, laidOut, filmFrame, inWindow, CLOSING } from '../travelling/world.js';
+import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
+import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, edgeBox, laidOut, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -130,9 +131,24 @@ function check(h) {
   });
   // 5. On the glass: the signposts are a row at the foot of the film, clear
   //    of the caption and of where it stops, which is above it.
-  const films = [filmFrame(true), filmFrame(false)];
   const window = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
-  if (films.some((film) => film.y - film.tall / 2 < 0 || film.y + film.tall / 2 > STAGE.h)) problems.push('the film does not fit the stage');
+  // The words in the picture (captions.js): inside the stage, clear of the
+  // panel and the route, and every place has them.
+  const said = [...SCENES.story.map((scene) => [scene, 0, true]), ...SCENES.questions.flatMap((scene) => UNITS.map((_, u) => [scene, u, false]))];
+  said.forEach(([scene, u, story]) => {
+    const at = arrange(scene, u);
+    const room = roomFor(story);
+    const spots = [at.words, at.turn, at.edge, at.foot].filter(Boolean);
+    spots.forEach((b) => {
+      if (b.x < 24 || b.x + b.w > STAGE.w - 24 || b.y < room.top || b.y > room.foot) problems.push(`${scene}, ${UNITS[u].name}: words outside the window`);
+      if (b.w < 180) problems.push(`${scene}, ${UNITS[u].name}: only ${b.w} px for its words`);
+    });
+    // Side by side, or one further down.
+    spots.forEach((a, n) => spots.slice(n + 1).forEach((b) => {
+      if (Math.abs(a.y - b.y) < 90 && a.x < b.x + b.w && b.x < a.x + a.w) problems.push(`${scene}, ${UNITS[u].name}: words in each other's spot`);
+    }));
+    if (at.film.y - at.film.tall / 2 < 0 || at.film.y + at.film.tall / 2 > STAGE.h) problems.push(`${scene}, ${UNITS[u].name}: the film does not fit the stage`);
+  });
   places.forEach(([q, u]) => {
     const signs = signposts(q, u);
     // Where it stops is said clear of the card and what lies under it.
@@ -146,7 +162,7 @@ function check(h) {
       if (overlap(box, edgeBox(), 40)) problems.push(`${name(q, u)}: the signpost to "${to}" runs into where it stops`);
     });
   });
-  if (SCENES.questions.length !== QUESTIONS.length || SCENES.story.length !== STORY.length) problems.push('not every place has its scene in the film (SCENES in world.js)');
+  if (SCENES.questions.length !== QUESTIONS.length || SCENES.story.length !== STORY.length || String(ARRANGED.story) !== String(SCENES.story) || String(ARRANGED.questions) !== String(SCENES.questions)) problems.push('not every place has its scene in the film (SCENES in world.js)');
   // 6. The pile laid out at the closing station: with an answer to every
   //    question in it, clear of the station.
   {

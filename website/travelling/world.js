@@ -324,9 +324,12 @@ export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, from: 64 };
  * role of a caption to the real slide. And the real slide would be some
  * spectacular animated abstract cartoon that tells the story").
  *
- * The station you are on is the caption: always in the same spot of the
- * window, at the left, `CAPTION.x` its middle. The rest of the stage is
- * the film's (`filmFrame`), and there the map is veiled (travelling.css).
+ * And then (the same day): "The cards are becoming redundant. The captions
+ * can be wherever the animations need them to be." So while the film is on
+ * there is no card at all: captions.js says where the words and the picture
+ * are, place by place. What follows here is for a browser that cannot show
+ * the film: there the station you are on is the caption, always in the same
+ * spot of the window, at the left, `CAPTION.x` its middle.
  * SCENES names what plays where: a sentence of the story, a question.
  */
 export const CAPTION = {
@@ -349,16 +352,6 @@ export const SCENES = {
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
 };
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
-/** The film's frame on the stage: its middle, and how high it is (5.6 units, with room for 8.1 across, or people at the side fall out of the window). */
-export function filmFrame(story = true) {
-  if (STAGE.upright) {
-    // Among the questions the panel hangs over its top.
-    const [top, foot] = [story ? 64 : 122, VIEW.top + CAPTION.top - 46];
-    return { x: Math.round(STAGE.w / 2), y: Math.round((top + foot) / 2), tall: Math.round(Math.min((STAGE.w / 7.6) * 5.6, (foot - top) * (story ? 1.04 : 1.1))) };
-  }
-  const room = STAGE.w - CAPTION.right;
-  return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 8.1) * 5.6)) };
-}
 /** Where the camera is when the middle `c` of a card is in the caption's spot. */
 const captioned = (c) => ({ x: c.x + (VIEW_MID.x - CAPTION.x) / CAMERA.here, y: c.y - CAPTION.down / CAMERA.here, s: CAMERA.here });
 

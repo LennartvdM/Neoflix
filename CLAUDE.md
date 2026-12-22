@@ -95,8 +95,9 @@ working in; they're short, and GitHub renders them when browsing too.
   the first question; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
   one station), staying goes deeper. One step past the last question a closing station hands it over and goes on to the
-  Quick-start. **The slide is a film, the card is its caption** (the owner,
-  2026-12-22): one abstract 3D cartoon (`travelling/film/`, three.js, read
+  Quick-start. **The slide is a film, and the words stand in it** (the owner,
+  2026-12-22; there are no cards: `travelling/captions.js` says per place
+  where picture and words are): one abstract 3D cartoon (`travelling/film/`, three.js, read
   its `DIRECTION.md`) that goes on through every step, in one spot, with
   the map out of sight behind it. You travel through one long
   building (`film/building.js`): a corridor that opens at every place,
@@ -104,11 +105,11 @@ working in; they're short, and GitHub renders them when browsing too.
   ("magical distances", the owner);
   stepping back ("All four") shows that building in cross-section, all 32
   answers (`CrossSection.jsx`); the drawn map is there only without a film. A step takes as long as
-  the film's journey, and the card lands with its arrival ("in-flight
-  entertainment", the owner). Open-ended rounds are logged in `travelling/EXPLORATION.md`. The card you leave comes along: it
-  stays in view through the hop, over everything on the map (near never
-  goes behind far), lands beside the new one and only then slides under
-  it, so the cards pile up and the last one's top stays readable. The map is laid out by rules;
+  the film's journey, and the words come with the arrival ("in-flight
+  entertainment", the owner); the ones you leave go out of sight with
+  their room. Open-ended rounds are logged in `travelling/EXPLORATION.md`.
+  Only a browser without WebGL still gets the map with its cards and pile.
+  The map is laid out by rules;
   `scripts/travelling-check.mjs` (in `build.sh`) fails the build when
   things on it overlap or fall outside the window. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers

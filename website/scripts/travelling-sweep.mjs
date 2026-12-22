@@ -1,13 +1,13 @@
 // Measures the travelling interface's words in a real browser.
 //
-// travelling-check.mjs knows where the cards are, not how their text
-// falls. This opens the built page (dist/) at every place, stays until
+// travelling-check.mjs knows where the words are to be, not how they
+// fall. This opens the built page (dist/) at every place, stays until
 // everything is up, and reports text lying over text, text cut off or
 // hanging out of its card, a headline word broken over two lines, and, in a narrow window, anything
 // that sticks out of it. It also walks a few steps, opens a source and
 // comes back. Not part of the build: it needs a browser.
 //
-//   bash build.sh && node website/scripts/travelling-sweep.mjs [desk | beside | walk]
+//   bash build.sh && node website/scripts/travelling-sweep.mjs [desk | beside | tale | walk]
 
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -63,21 +63,33 @@ function measure(view) {
   const asks = panel.querySelector('h2');
   if (asks.scrollWidth > asks.clientWidth) wrong.push('the question is cut off');
   const edge = panel.getBoundingClientRect();
-  // Where the film plays the map fades out: from here on nobody sees it.
-  const veil = view.left + (document.querySelector('.trv-view').getBoundingClientRect().width / document.querySelector('.trv-view').offsetWidth) * (document.querySelector('.trv.upright') ? 1e4 : 540);
   const read = (node) => {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
     const inPanel = panel.contains(el);
-    const right = el.closest('.is-veiled .trv-map') ? veil : view.right;
-    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < right));
+    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < view.right));
     // Letters as large as they are on the glass.
     const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
     if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
     if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
-    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
+    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b, .trv-words__h') || el, lines });
   };
-  each(document.querySelector('.trv-view'), read);
+  const inFilm = !!document.querySelector('.trv-words');
+  if (view.film !== inFilm) wrong.push(view.film ? 'the words are not in the picture' : 'without a film there are no cards');
+  if (!inFilm) each(document.querySelector('.trv-view'), read);
+  // Words in the picture stay clear of the panel, the route and the buttons.
+  const words = document.querySelector('.trv-words:not(.gone)');
+  if (words) {
+    each(words, read);
+    const solid = [...document.querySelectorAll('.trv-sign, .trv-laid__card, .trv-wayin.shown button, .trv-wayin.shown a, .trv-console:not(.is-away)')].filter((e) => seen(e) > 0.15).map((e) => e.getBoundingClientRect());
+    each(words, (node) => {
+      if (seen(node.parentElement) < 0.15) return wrong.push(`never said: "${node.data.trim().slice(0, 40)}"`);
+      for (const r of boxes(node)) {
+        if (r.top < view.top - 8 || r.bottom > view.bottom + 8 || r.left < view.left + 8 || r.right > view.right - 8) return wrong.push(`outside the window: "${node.data.trim().slice(0, 40)}"`);
+        if (solid.some((s) => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) return wrong.push(`behind a button or the panel: "${node.data.trim().slice(0, 40)}"`);
+      }
+    });
+  }
   // The ground is to be read when you step back; under the film it is only passed over.
   each(document.querySelector('.trv-ground:not(.is-veiled)') || document.createElement('i'), read);
   each(document.querySelector('.trv-glass'), read);
@@ -85,6 +97,8 @@ function measure(view) {
   texts.forEach((a, n) =>
     texts.slice(n + 1).forEach((b) => {
       if (a.of === b.of) return; // two halves of one headline
+      // Without a film the map goes on under the frosted glass of these.
+      if (!inFilm && [a, b].filter((t) => t.of.closest('.trv-sign, .trv-edge')).length === 1) return;
       const over = a.lines.some((r) =>
         b.lines.some((t) => Math.min(r.right, t.right) - Math.max(r.left, t.left) > 2 && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 1.5)
       );
@@ -104,13 +118,13 @@ function measure(view) {
     })
   );
   // What lies under the station keeps its words clear of it.
-  const over = document.querySelector('.trv-view .trv-st.here:not(.carried)').getBoundingClientRect();
-  document.querySelectorAll('.trv-view .trv-sat').forEach((sat) =>
+  const over = !inFilm && document.querySelector('.trv-view .trv-st.here:not(.carried)').getBoundingClientRect();
+  if (over) document.querySelectorAll('.trv-view .trv-sat').forEach((sat) =>
     each(sat, (node) => {
       if (boxes(node).some((r) => r.left < over.right - 2 && r.right > over.left + 2 && r.top < over.bottom - 3 && r.bottom > over.top)) wrong.push(`under the station: "${node.data.trim().slice(0, 40)}"`);
     })
   );
-  each(document.querySelector('.trv-st.here .trv-st__hd'), (node) => {
+  each(document.querySelector(inFilm ? '.trv-words:not(.gone) .trv-words__h' : '.trv-st.here .trv-st__hd'), (node) => {
     for (const word of node.data.matchAll(/\S+/g)) {
       const rows = new Set(boxes(node, word.index, word.index + word[0].length).map((r) => Math.round(r.top)));
       if (rows.size > 1) wrong.push(`broken over two lines: "${word[0]}"`);
@@ -128,6 +142,8 @@ const SCREENS = [
   // Beside a conversation: less wide, and upright.
   { name: 'snug', width: 1000, height: 900, least: 9.3, wide: 9.3, some: true },
   { name: 'upright', width: 560, height: 880, least: 8, wide: 8, some: true },
+  // A browser without 3D: the map and its cards.
+  { name: 'no film', width: 1440, height: 900, least: 9.9, wide: 9.9, some: true, film: false },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -138,9 +154,10 @@ const windowOf = (page) =>
 const browser = await chromium.launch();
 // The film plays, but nothing is painted: nine pages of 3D drawn in software
 // at once leave no time for the words, which are what is measured here.
-const open = async (options) => {
+const open = async (options, film = true) => {
   const page = await browser.newPage(options);
-  await page.addInitScript(() => {
+  if (!film) await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null));
+  else await page.addInitScript(() => {
     for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {};
   });
   return page;
@@ -151,7 +168,7 @@ let visited = 0;
 
 async function visit(n) {
   const screen = SCREENS[n];
-  const page = await open({ viewport: { width: screen.width, height: screen.height } });
+  const page = await open({ viewport: { width: screen.width, height: screen.height } }, screen.film);
   let at = '';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
   while (jobs[n].length) {
@@ -170,13 +187,13 @@ async function visit(n) {
     await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
     // On a busy machine the cards are still sliding out by then.
-    const slides = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && a.effect.target?.closest?.('.trv-view .trv-sat, .trv-view .trv-st'));
+    const slides = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && a.effect.target?.closest?.('.trv-view .trv-sat, .trv-view .trv-st, .trv-words'));
     await page.waitForFunction(slides, null, { timeout: 15000 }).catch(() => found.push(`${at}: does not come to rest`));
     const view = await windowOf(page);
-    for (const what of await page.evaluate(measure, { ...view, least: screen.least })) found.push(`${at}: ${what}`);
+    for (const what of await page.evaluate(measure, { ...view, least: screen.least, film: screen.film !== false })) found.push(`${at}: ${what}`);
     visited += 1;
     // Stepped back, once per question: every room, whole and in the window.
-    if (unit === UNITS[0]) {
+    if (unit === UNITS[0] && screen.film !== false) {
       await page.locator('.trv-console__units .all').dispatchEvent('click');
       await page.waitForTimeout(1600);
       const wide = [];
@@ -247,13 +264,53 @@ async function walk() {
     await page.locator('.trv-console__depth button').nth(2).click();
     if (await more.count()) await more.click();
     await page.waitForTimeout(1000);
-    await page.locator('a.trv-sat.slip[href^="/"]').first().click({ position: { x: 50, y: 90 } });
+    await page.locator('.trv-words__under a[href^="/"]').first().click();
     await page.locator('.walk-card__back').click();
     await page.waitForTimeout(1500);
     if ((await state()) !== before) found.push(`walk: back from a source is not where it left: ${await state()}`);
     if (await page.locator('.walk-card').count()) found.push('walk: the card is still there after coming back');
   } catch (e) {
     found.push(`walk: ${e.message.split('\n')[0]}`);
+  }
+  await page.close();
+}
+
+/** The story, sentence by sentence, to the closing station: in this window. */
+async function tale(n) {
+  const screen = SCREENS[n];
+  const page = await open({ viewport: { width: screen.width, height: screen.height } });
+  let at = 'the story';
+  page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
+  try {
+    const said = async (name) => {
+      at = `${screen.name}: ${name}`;
+      await page.waitForFunction((w) => document.querySelector(`[data-words="${w}"]`) && !document.querySelector('.is-hopping'), name);
+      await page.waitForTimeout(6200);
+      const box = await page.evaluate(() => {
+        const r = document.querySelector('.trv-stage').getBoundingClientRect();
+        return { top: r.top + 8, bottom: r.bottom - 8, left: r.left, right: r.right };
+      });
+      for (const what of await page.evaluate(measure, { ...box, least: screen.least, film: true })) found.push(`${at}: ${what}`);
+      visited += 1;
+    };
+    const on = async () => {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(300);
+      await page.keyboard.press(' ');
+    };
+    await page.goto(base);
+    await page.waitForSelector('.trv-film.shown');
+    for (let k = 0; k < 7; k += 1) {
+      if (k) await on();
+      await said(`s:${k}`);
+    }
+    await page.goto(`${base}${addressOf(QUESTIONS.length - 1, 0)}`);
+    await page.waitForSelector('.trv-film.shown');
+    await page.waitForTimeout(1500);
+    await on();
+    await said('s:7');
+  } catch (e) {
+    found.push(`${at}: ${e.message.split('\n')[0]}`);
   }
   await page.close();
 }
@@ -287,10 +344,12 @@ async function flick() {
   await page.close();
 }
 
-// All of it, or one part: `desk` (the large windows), `beside` (the small ones), `walk`.
+// All of it, or one part: `desk` (the large windows), `beside` (the small
+// ones, and no film), `tale` (the story), `walk`.
 const part = process.argv[2];
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
-if (!part || part === 'beside') await Promise.all([visit(2), visit(3), narrow()]);
+if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), narrow()]);
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3].map(tale));
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick()]);
 await browser.close();
