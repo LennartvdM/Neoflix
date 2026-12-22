@@ -13,12 +13,12 @@ is in `README.md`; this file is why they were tried.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
-- **The line under the name in the panel** ("A design study. Answers are
-  shortened ...") is now the only place that says so, and still three
-  lines of small print beside the first question. It may deserve a
-  better place, not a smaller one.
 
 ## For the owner
+
+- "Who sees it first?", Leiden: the answer says people watch it with
+  "the coordinator". The sources say the chair (paper 4). Not rewritten;
+  one word to decide.
 
 - The clip "skills" has some red and orange in it (the curtain, the
   hair), against "no warm colours". Left as it is: it is your own
@@ -32,6 +32,26 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 11. Every answer says where it was shortened from (2026-12-22)
+
+**Expected:** three lines of small print said that answers are shortened
+"from each unit's own page". True or not, nobody could check it from
+there.
+
+**Tried:** the line is now about the one answer you are at, and is the
+way to its source: "This answer is shortened from Leiden's own page".
+Where a unit says nothing, "Not mentioned on Vienna's own page" leads to
+the page that is silent. "A design study" went up beside the name: that
+is about the whole, not about an answer.
+
+**Kept.** **Learned:** reading the answers beside the pages showed that
+the old line was not true for four of them. Leiden's preview, its
+changes, the handover its sessions are held at, and what Vienna changed
+come from the toolbox and papers 3 and 6. They say so now (`from` in
+`places.js`). A blanket statement hides its exceptions; a link per answer
+has to be right. And the sweep had never looked at the panel: it passed
+a version with words over words up there. It measures the panel too now.
 
 ### 10. The card comes along to the source (2026-12-22)
 

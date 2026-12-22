@@ -13,7 +13,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTE_META, SITE_URL } from '../shared/routeMeta.js';
-import { QUESTIONS, SOURCES, STORY } from '../travelling/places.js';
+import { QUESTIONS, SOURCES, STORY, UNITS } from '../travelling/places.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outArg = process.argv.indexOf('--out');
@@ -65,10 +65,11 @@ await check('every paper has its own page', async () => {
 });
 
 await check('every source and way on of the travelling interface has a page', async () => {
-  for (const [name] of QUESTIONS.flatMap((question) => question.under)) {
+  const named = QUESTIONS.flatMap(({ under, cells }) => [...under.map(([name]) => name), ...cells.flatMap((cell) => cell?.from || [])]);
+  for (const name of named.filter((n) => n !== 'own')) {
     if (!SOURCES[name]?.to && !SOURCES[name]?.doi) throw new Error(`no address for "${name}"`);
   }
-  const pages = [...Object.values(SOURCES), ...STORY.map((beat) => beat.leads)].map((x) => x?.to).filter(Boolean);
+  const pages = [...Object.values(SOURCES), ...STORY.map((beat) => beat.leads), ...UNITS.map((unit) => ({ to: unit.page }))].map((x) => x?.to).filter(Boolean);
   for (const to of pages) await mustExist(`${to.slice(1)}/index.html`);
 });
 

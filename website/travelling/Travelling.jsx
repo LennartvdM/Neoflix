@@ -685,6 +685,7 @@ function Satellites({ q, u, depth, onLeave }) {
         <div
           key={`f${q}:${u}`}
           className="trv-sat film"
+          title="Word for word from the session film’s subtitles"
           style={{ ...box(at.film), ...stillOf(cell.film, at.film) }}
         >
           <span className="trv-st__tag">{cell.film.who} · {cell.film.at}</span>
@@ -918,6 +919,32 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
 const number = (i) => String(i + 1).padStart(2, '0');
 
 /**
+ * Whose words the answer on the station is: shortened by us, from where,
+ * and the way there. Said for the one answer you are at, because it is
+ * not the same source for all of them (`from` in places.js).
+ */
+function Provenance({ q, u, tab, onLeave }) {
+  const cell = cellOf(q, u);
+  const unit = UNITS[u];
+  const from = (cell?.from || ['own']).map((name) =>
+    name === 'own' ? { to: unit.page, says: `${unit.name}’s own page` } : { to: SOURCES[name].to, says: name, title: SOURCES[name].title }
+  );
+  return (
+    <p className="trv-console__note">
+      {cell ? 'This answer is shortened from ' : 'Not mentioned on '}
+      {from.map(({ to, says, title }, i) => (
+        <React.Fragment key={to}>
+          {i ? ' and ' : null}
+          <Link to={to} title={title} tabIndex={tab} onClick={onLeave}>
+            {says}
+          </Link>
+        </React.Fragment>
+      ))}
+    </p>
+  );
+}
+
+/**
  * The panel across the top: the question you are on, the units, the
  * view, the depth, the whole in small. It belongs to the questions, so
  * on the way in (the story) it is away, above the stage, and comes down
@@ -931,7 +958,7 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * keys, the route and the signposts; only a narrow window, which has
  * neither of the last two, gets buttons for it.
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   return (
@@ -945,6 +972,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           </svg>
           Neoflix
         </button>
+        <small>a design study</small>
       </h1>
       <div className="trv-console__ask">
         <b>{number(q)}</b>
@@ -966,9 +994,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           </span>
         ) : null}
       </div>
-      <p className="trv-console__note">
-        A design study. Answers are shortened from each unit’s own page; film lines are its subtitles.
-      </p>
+      <Provenance q={q} u={u} tab={tab} onLeave={onLeave} />
       <div className="trv-console__units" role="group" aria-label="Unit">
         {UNITS.map((unit, j) => (
           <button
@@ -1422,6 +1448,7 @@ export default function Travelling() {
 
           <Console
             away={onStory && !flow}
+            onLeave={onLeave}
             q={q}
             u={u}
             narrow={flow}

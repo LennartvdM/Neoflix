@@ -59,12 +59,18 @@ function measure(view) {
     if (el.getClientRects().length) wrong.push(`a white card shows its big name: "${el.textContent}"`);
   });
   const texts = [];
-  each(document.querySelector('.trv-view'), (node) => {
+  const panel = document.querySelector('.trv-console');
+  const edge = panel.getBoundingClientRect();
+  const read = (node) => {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
-    const lines = boxes(node).filter((r) => r.bottom > view.top && r.top < view.bottom && r.right > 0 && r.left < view.width);
+    const inPanel = panel.contains(el);
+    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > 0 && r.left < view.width));
+    if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
     if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
-  });
+  };
+  each(document.querySelector('.trv-view'), read);
+  each(panel, read);
   texts.forEach((a, n) =>
     texts.slice(n + 1).forEach((b) => {
       if (a.of === b.of) return; // two halves of one headline

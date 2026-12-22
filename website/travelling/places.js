@@ -9,8 +9,10 @@
  * - `h` (the answer in a few words) and `b` (one to three sentences) were
  *   shortened by Claude from each unit's own page in
  *   docs-content/level-1-fundamentals/4.-learning-from-success-stories/
- *   and, for Vienna's "what changed", from paper 6. They are NOT the
- *   researcher's wording, and the sidebar says so. Keep that label, or
+ *   (`page` in UNITS). An answer that comes from elsewhere says so in
+ *   `from`: names in SOURCES, with "own" for the unit's page when that
+ *   holds a part of it. They are NOT the researcher's wording, and the
+ *   panel says so for each, with the way to the source. Keep that label, or
  *   replace them with the pages' own sentences, before this is shown as
  *   anything but a design study.
  * - `film.line` is the session film's own subtitle, verbatim
@@ -125,10 +127,10 @@ export const STORY = [
 ];
 
 export const UNITS = [
-  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands" },
-  { id: "V", slug: "vienna", name: "Vienna", where: "Austria" },
-  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA" },
-  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia" },
+  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands" },
+  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria" },
+  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
+  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia" },
 ];
 
 export const QUESTIONS = [
@@ -275,6 +277,7 @@ export const QUESTIONS = [
     cells: [
       {
         h: "The people in it.",
+        from: ["Toolbox 10"],
         b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
         film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
@@ -299,6 +302,7 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Doctors and nurses, together.",
+        from: ["own", "Toolbox 2.3"],
         b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
         film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
@@ -328,6 +332,7 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Gloves, words, a time-out.",
+        from: ["Paper 3"],
         b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
         parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
         all: "Each was checked on a later recording.",
@@ -335,6 +340,7 @@ export const QUESTIONS = [
       },
       {
         h: "What it saw in Leiden.",
+        from: ["Paper 6"],
         b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
         parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],
         all: "After five joint sessions.",
@@ -350,7 +356,7 @@ export const QUESTIONS = [
 
 // The published toolbox's own tree, as far as these questions touch it.
 /**
- * Where each source named in `under` can be read: a page of this site
+ * Where each source named in `under` or `from` can be read: a page of this site
  * (`to`), or the publisher's when it is not one of ours (`doi`; both den
  * Boer papers are cited by the toolbox, at 3.2 and 3.1). The papers are
  * numbered in the order of /publications. smoke-check.mjs fails the
@@ -362,9 +368,11 @@ export const SOURCES = {
   "Paper 3": { to: "/publications/record-reflect-refine", title: "Record, reflect and refine" },
   "Paper 4": { to: "/publications/practical-guidance", title: "Implementing and redefining video review of real-time neonatal procedures using action research" },
   "Paper 6": { to: "/publications/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
+  "Toolbox 2.3": { to: "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks", title: "Tips and tricks" },
   "Toolbox 3.1": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe", title: "Safe" },
   "Toolbox 3.2": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple", title: "Simple" },
   "Toolbox 6": { to: "/toolbox/level-2-in-action/6.-recording-equipment", title: "Recording equipment" },
+  "Toolbox 10": { to: "/toolbox/level-2-in-action/10.-previewing", title: "Previewing" },
   "Toolbox 10.1": { to: "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing", title: "Questions to ask during previewing" },
   "Toolbox 11.1": { to: "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session", title: "Getting the most out of your Neoflix session" },
   "Toolbox 13.3": { to: "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices", title: "Learning from variety or best practices" },

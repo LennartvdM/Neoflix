@@ -411,7 +411,8 @@ follows the reader with `replaceState`, so Back leaves the interface.
   wide it falls back to a stack that is not designed, only made not to
   break.
 - **The answers are shortened by Claude, not the researcher's wording**,
-  and the panel says so. Keep that label or replace the sentences
+  and the panel says so for the answer you are at, with a link to where
+  it was shortened from (the unit's own page, or `from`). Keep that label or replace the sentences
   before this is more than a design study. Film lines are verbatim
   subtitles; never edit those.
 - **No Google Fonts.** The prototype linked them; here the faces come
