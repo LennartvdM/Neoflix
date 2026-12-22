@@ -10,6 +10,7 @@
  */
 import * as THREE from 'three';
 import { ROLE, ease, grow, person, seg } from '../kit.js';
+import { SCREEN_DEEP } from '../hero.js';
 import { jumps } from '../handheld.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
@@ -29,7 +30,7 @@ export default function moment({ scene }) {
     journey: 2.4,
     still: 4,
     update({ t, entered: e, out, left, clock, hero, cam }) {
-      Object.assign(hero, { box: 0, tone: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
+      Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
       Object.assign(cam, { x: -0.5 + 0.5 * Math.sin(clock * 0.25), y: 2.05, z: 9.6, tx: 0.1, ty: 1.72, tz: 0 });
       const here = seg(e, 0, 1) * (1 - out);
       if (!left) who.take(group, clock);

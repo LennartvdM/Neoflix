@@ -214,7 +214,7 @@ export default function firstlook() {
   const group = new THREE.Group();
   const people = crowd(SLOTS, { fine: true });
   const light = pool('#ffffff');
-  const dusk = new THREE.Mesh(new THREE.BoxGeometry(BOX.w - 0.22, BOX.h - 0.22, BOX.d - 0.16), new THREE.MeshBasicMaterial({ color: '#22305e', side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false }));
+  const dusk = new THREE.Mesh(new THREE.BoxGeometry(BOX.w - 0.22, BOX.h - 0.22, BOX.d - 0.16), new THREE.MeshBasicMaterial({ color: '#7f93cf', side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false }));
   const steps = Array.from({ length: 7 }, () => {
     const h = hoop(1, 0.05, veil(INK.iris, 0.9));
     h.rotation.x = -Math.PI / 2;
@@ -239,7 +239,7 @@ export default function firstlook() {
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
       // A lid that is down faces the light: a shade under porcelain, or it burns out.
-      hero.tone = 1 - 0.28 * seg(hero.lid, 0, 0.6, ease.sine);
+      hero.tone = 1 - 0.4 * seg(hero.lid, 0, 0.6, ease.sine);
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, w));
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;

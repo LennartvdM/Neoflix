@@ -1,7 +1,7 @@
 /**
  * Rounds: "The next best thing is simple. Show what you see."
  *
- * JOURNEY. The dark thought goes back into the head it came from, and
+ * JOURNEY. The thought goes back into the head it came from, and
  * there, on the forehead, is a camera. They walk on; what it sees goes
  * ahead of them as a pyramid of light. We go after them, into the back of
  * their head, and out through the lens.
@@ -12,6 +12,7 @@
  */
 import * as THREE from 'three';
 import { HEAD, INK, clamp, ease, mix, seg, span, v3 } from '../kit.js';
+import { SCREEN_DEEP } from '../hero.js';
 import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
 import { jumps, steps, sway } from '../handheld.js';
 import { thinker } from '../thinker.js';
@@ -92,7 +93,7 @@ export default function rounds({ scene }) {
           look: side, down, size: 1 - clamp(out * 1.4),
           lx: -0.38, ly: 0.56 + 0.72 * press, lz: 0.1 + swing * on, rx: 0.38, ry: 0.56 + 0.72 * press, rz: 0.1 - swing * on,
           bx: MIDDLE.bx * (1 - into), by: mix(MIDDLE.by, HEAD.y + 0.2, into), bz: mix(MIDDLE.bz, 0.3, into), bubble: MIDDLE.bubble * (1 - into) * (1 - out),
-          dark: 1, cam: seg(t, 0.55, 0.85, ease.out),
+          cam: seg(t, 0.55, 0.85, ease.out),
         }, clock);
       }
       sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - clamp(out * 3) : 0);
@@ -113,7 +114,7 @@ export default function rounds({ scene }) {
       }
 
       if (outside) {
-        Object.assign(hero, { box: 0, tone: 0, doing: 0, hands: 0, glass: 0, light: 0 });
+        Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0 });
         // Somebody carries this one too: a step behind, and a moment late.
         const f = steps(t, 0.9, 9, { every: 0.43 });
         const go = seg(t, 0.5, 2.3, ease.sine);
@@ -134,7 +135,7 @@ export default function rounds({ scene }) {
           roll: on * (0.02 * f.roll + 0.02 * sway(clock, 5)),
         });
       } else {
-        Object.assign(hero, OPEN, { box: again && e < 1.3 ? 1 : 0, doing: 0, lid: 0, tone: 0, rec: 0, keep: 1, hands: 0, glass: 0, light: 0.35 });
+        Object.assign(hero, OPEN, { deep: SCREEN_DEEP, box: again && e < 1.3 ? 1 : 0, doing: 0, lid: 0, rec: 0, keep: 1, hands: 0, glass: 0, light: 0 });
         Object.assign(cam, { x: 0, y: OPEN.y, z: SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0, fov: CLOSE.fov });
       }
     },

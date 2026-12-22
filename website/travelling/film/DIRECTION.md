@@ -24,16 +24,21 @@ first in a thought, then on a screen: it is the same picture
 
 1. Someone works; above their head is all of it, bright. The one across the
    table sees two hands. (`moment`)
-2. To anyone else that thought is **black**. They try to send it over;
-   what arrives is a question mark. (`beside`)
+2. They try to put it into words. In their head it stays sharp; what comes
+   out of their mouth, and is over the others' heads then, is the same
+   picture **out of focus**. (`beside`)
 3. The thought goes back into the head, and there, on the forehead, is a
    camera. Through it we walk the corridors with them, for as long as we
    like. (`rounds`)
 4. We go on: they take the nearest door, and there is the table. They tell
    what they do (the voice along the foot of the picture), and it becomes a
-   **recording**. In the thoughts of those who watch is now the same
-   thread. (`onfilm`)
-5. There are four of them, in four units. (`units`)
+   **recording**: a screen, that someone holds over their head, exactly
+   where the thought was. (`onfilm`)
+5. It has to be carried. First to their own desk, high over the city, where
+   they watch it alone, stop it, run it back, and note three things.
+   (`desk`) Then to the others, with the notes stuck on it. In the thoughts
+   of those who watch is now the same thread. (`together`) And there are
+   four of them, in four units. (`units`)
 6. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
    lasts, who opens it, who sits round it, what comes out of it again.
@@ -59,6 +64,9 @@ the place, unless the next one says it goes on with them (`along: '<name>'`).
   pink, brown, beige. The thread (indigo to mint) is the one thing that
   shines; anything else that glows must have to do with it or with the
   child's breath.
+- **Nothing black or near it** (the owner, 2026-12-22: "remove the black
+  elements out of the animations, it's jarring"). The darkest things are the
+  slate of a wheel and the indigo of ink. The text cards are not the film.
 - **No faces, letters, numbers, logos, ticks, crosses or question marks.**
   A "no" is something that closes, stops or turns away. A number is a
   count of things. (Only the building has numbers: the questions', on its walls.)
@@ -127,7 +135,7 @@ faces. What we do learn from it:
 
 ## How it is made
 
-`kit.js` cast, stuff, timing · `hero.js` the hero · `stage.js` light,
+`kit.js` cast, stuff, timing · `hero.js` the hero · `carry.js` the hero as a thing one carries · `stage.js` light,
 camera, who is on · `scenes/<name>.js` one file per scene ·
 `scripts/film-strip.mjs` draws a contact sheet. Read `kit.js`, `hero.js`
 and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
@@ -188,18 +196,21 @@ them. A helper you need goes in your own file.
 whole thread inside. A question scene begins and ends there unless it says
 otherwise, so that any two fit together.
 
-One person walks through the first four (`thinker.js`): the scene that is
+One person walks through the whole way in, up to `units` (`thinker.js`): the scene that is
 on takes them over where they are.
 
 ### moment: "The best of what you know happens in your head. Nobody else can see it." (done)
 Ends: the thought over their head, bright.
 
 ### beside: "If only they could read your mind. They can't. Not yet." (done)
-Ends: the thought black, three people round it. No box: the hero is out of
-sight until `onfilm` needs a screen.
+- *Place* (the owner, 2026-12-22: "the thought is sharp but when he tries to
+  vocalize it's blurred"). Small white clouds out of the mouth, one to each
+  of the three, that lose focus on the way (`same().blur`).
+- Ends: the thought over their head, bright. No box: the hero is out of
+  sight until `onfilm` needs a screen.
 
 ### rounds: "The next best thing is simple. Show what you see."
-- *Journey.* The black thought goes back into the head; on the forehead is
+- *Journey.* The thought goes back into the head; on the forehead is
   a camera. They walk on, what it sees going ahead of them as a pyramid of
   light. We go after them and into the back of their head.
 - *Place* (the owner, 2026-12-22: "the doctor can roam the corridors at
@@ -208,7 +219,7 @@ sight until `onfilm` needs a screen.
   glance round every corner and at whoever stands there. Where they are is
   a function of the clock. It is the one place that waits for nothing.
 
-### onfilm: "Explain what you do. Now they see it too."
+### onfilm: "Explain what you do. Now it's out of your head."
 Parts: your hands, your words, your way with a patient.
 - *Journey* ("then the doctor finds the closest door where miraculously the
   operating floor is and he can start"). A light goes on over the nearest
@@ -216,19 +227,37 @@ Parts: your hands, your words, your way with a patient.
   it: any door will do. How long that takes depends on how far the door is
   (`ready`, a `journey` that is worked out at the moment of going). A
   colleague, a child, our own two hands. The colleague looks at us and
-  nods. Then the picture has an edge, it is on a black screen, we step
-  back, and there is a room with people in it.
+  nods. Then the picture has an edge, it is a screen, we step back, and
+  someone is holding it. They hoist it over their head.
 - *Two cameras.* What is recorded is a film of its own, with its own room
   and lens (`headcam.js`), on a head that nobody steers: eyes that jump and
   go a little too far, feet, breath, a tilt (`handheld.js`). It goes on
   being restless on the screen. Ours stands still by then. That difference
   is how one sees that it is a recording; never ease the one or shake the
   other.
-- *Place.* They look, and their lines of sight go along with the hand in
-  the picture. The one who made it, camera still on, starts back; looks at
-  their own hands, at the film, and carefully tries it.
+- *Place.* It has a weight: it leans over, they go after it.
+
+### desk: "You see it first. What goes further is up to you."
+- *Journey* (the owner: "the doctor phsycially carries a large screen, and
+  that screen still shows the recording as the screen moves through being
+  carried"). Through the building with it over their head (`carry.js`).
+  Where the wall opens there is a window this time, and a city (`office.js`;
+  it is cut to the window in its shader, for the floor is transparent).
+- *Place.* Three rounds: watch, stop, run it back, watch that slowly, stop,
+  write it down, wheel over to the board, stick it up. The recording itself
+  does what they do with it (`played`, `inner.at`), and each note leaves a
+  mark on its line. Then they are done, and look out of the window now and
+  then. Who comes back to it finds them there, with all three notes.
+
+### together: "Then watch it together. Now they see it too."
+- *Journey.* The notes come off the board and onto the edge of the screen;
+  up it goes, out of the office (the building waits until they have it:
+  `waits`), to three who are waiting. There it is put down, and grows.
+- *Place.* Their lines of sight go along with the hand in the picture. The
+  one whose hands they are looks at their own, at the film, and tries it.
 - Ends with the recording still running: `units` takes the picture over as
-  it is. After that, at the questions, the box is the porcelain one again.
+  it is, notes and all. After that, at the questions, it is the deep box
+  again.
 
 ### units: "Four neonatal units film their care and watch it back together. Ask them how."
 - *Journey.* The recording goes back from us, and it turns out it was one

@@ -1,7 +1,7 @@
 /**
  * hero.js — the one thing the eye never has to let go of: what you do
  * well (two hands, a child, the thread they draw) and the box it is in,
- * first shut and black, then a recording.
+ * first in a head, then a recording.
  *
  * It is one object for the whole film. A scene does not build its own; it
  * is handed this one at HOME every frame and says how it differs
@@ -12,6 +12,8 @@ import * as THREE from 'three';
 import { INK, ROLE, clay, mesh, rim, slab, veil, glow, ball, hand, infant, person, thread, grow, mix, clamp, ease, breath, wave, v3 } from './kit.js';
 
 export const BOX = { w: 3.3, h: 2.15, d: 1.3 };
+/** Once it is a recording: thin enough to carry. */
+export const SCREEN_DEEP = 0.15;
 
 /** How it stands at the start and the end of every scene, unless told otherwise. */
 export const HOME = {
@@ -20,7 +22,8 @@ export const HOME = {
   s: 1,
   box: 1, // its walls: 0 not there, 1 closed round it
   lid: 0, // the front: 1 shut, 0 open (it swings up and is gone)
-  tone: 1, // 0 the black box, 1 a recording: porcelain
+  tone: 1, // 1 porcelain; less is a shade under it
+  deep: 1, // how deep the box is; a screen is thin (`SCREEN_DEEP`), its front stays where it is
   glass: 1, // a sheen over the front
   rec: 0, // recording: the light in the corner
   doing: 1, // the hands, the child and the thread in it: how large
@@ -43,7 +46,7 @@ export const ROUND = 6.5;
 export function makeHero() {
   const g = new THREE.Group();
   const shell = clay(INK.porcelain);
-  const night = new THREE.Color(INK.night);
+  const shade = new THREE.Color(INK.slate);
   const pale = new THREE.Color('#eef3fb');
   const { w, h, d } = BOX;
 
@@ -107,11 +110,12 @@ export function makeHero() {
     // The walls close round the work: they come from wide and far.
     const b = clamp(s.box);
     box.visible = b > 0.004;
-    shell.color.copy(night).lerp(pale, clamp(s.tone));
+    shell.color.copy(shade).lerp(pale, clamp(s.tone));
     shell.envMapIntensity = back.material.envMapIntensity = mix(0.25, 0.6, clamp(s.tone));
-    back.material.color.copy(night).lerp(new THREE.Color(INK.mist), clamp(s.tone));
-    walls.scale.set(mix(1.9, 1, b), mix(1.9, 1, b), Math.max(b, 0.02));
-    walls.position.z = mix(d, 0, b);
+    back.material.color.copy(shade).lerp(new THREE.Color(INK.mist), clamp(s.tone));
+    walls.scale.set(mix(1.9, 1, b), mix(1.9, 1, b), Math.max(b, 0.02) * s.deep);
+    walls.position.z = mix(d, 0, b) + (d / 2) * (1 - s.deep);
+    back.position.z = d / 2 - d * s.deep + 0.04;
     // The back wall rises from the floor.
     const up = ease.io(clamp((b - 0.4) / 0.6));
     back.visible = up > 0.004;

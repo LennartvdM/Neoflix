@@ -13,10 +13,10 @@
  * other three, recordings and all, lean over to see how those do it.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, capGeometry, clamp, clay, ease, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
-import { BOX } from '../hero.js';
+import { HEAD, ROLE, capGeometry, clamp, clay, ease, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { BOX, SCREEN_DEEP } from '../hero.js';
 import { OPEN, SCREEN, headcam } from '../headcam.js';
-import { WATCHERS, facing } from './onfilm.js';
+import { WATCHERS, facing } from './together.js';
 
 const JOURNEY = 5;
 const LOOP = 14;
@@ -107,16 +107,19 @@ export default function units({ scene }) {
   const film = headcam(scene);
   const lens = { ...film, of: 'units', on: false, record: (...all) => film.record(...all, wanted) };
   const wanted = { need: [true, false, false, false], first: true };
-  const black = clay(INK.night, { envMapIntensity: 0.25 });
+  const white = clay('#eef3fb');
   const boxes = PLACES.map((_, i) => {
     if (i === HERO) return null;
     const b = new THREE.Group();
-    const back = slab(BOX.w - 0.02, BOX.h - 0.02, 0.07, black, { r: 0.3 });
-    back.position.z = -BOX.d / 2 + 0.04;
+    const back = slab(BOX.w - 0.02, BOX.h - 0.02, 0.07, white, { r: 0.3 });
+    back.position.z = BOX.d / 2 - BOX.d * SCREEN_DEEP + 0.04;
     const pane = film.panes[TAKE[i]];
     pane.scale.set(SCREEN.w / OPEN.s, SCREEN.h / OPEN.s, 1);
     pane.position.z = SCREEN.z / OPEN.s;
-    b.add(rim(BOX.w, BOX.h, BOX.d, 0.11, black, { r: 0.3 }), back, pane);
+    const edge = rim(BOX.w, BOX.h, BOX.d, 0.11, white, { r: 0.3 });
+    edge.scale.z = SCREEN_DEEP;
+    edge.position.z = (BOX.d / 2) * (1 - SCREEN_DEEP);
+    b.add(edge, back, pane);
     group.add(b);
     return b;
   });
@@ -135,7 +138,7 @@ export default function units({ scene }) {
   return {
     group,
     lens,
-    along: 'onfilm',
+    along: 'together',
     journey: JOURNEY,
     still: 13.5,
     update({ t, entered: e, out, clock, hero, cam }) {
@@ -190,7 +193,7 @@ export default function units({ scene }) {
         }
       });
       const h = now4[HERO];
-      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0, light: 0.35, tone: 0, hands: 0 });
+      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0, light: 0, deep: SCREEN_DEEP, doing: 0, hands: 0 });
       // The picture that was on, goes on.
       const came = out ? 0 : film.take(group);
       const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)), clamp(out * 3));
@@ -200,7 +203,7 @@ export default function units({ scene }) {
       wanted.first = go < 1;
       if (holds) {
         film.on(clock);
-        film.show({ melt, lit: 0.5 + 0.5 * Math.sin(clock * 3.6) });
+        film.show({ melt, lit: 0, noted: 3 * (1 - clamp(out * 3)) });
       }
       // It drifts while the threads go round, and stands still when one is asked.
       Object.assign(cam, {

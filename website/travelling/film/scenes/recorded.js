@@ -300,7 +300,7 @@ export default function recorded() {
   const glass = mesh(
     new THREE.PlaneGeometry(1.14, 0.76),
     painted(
-      clay(INK.night, { roughness: 0.35 }),
+      clay(INK.slate, { roughness: 0.35 }),
       `{ vec2 p=vOwn.xy; vec2 b=abs(p)-vec2(.57,.38)+.1; if(length(max(b,0.))-.1>0.) discard;
         float w=0.; for(int i=0;i<2;i++){ float f=float(i); float x=p.x*(f<.5?7.:16.)-fNow*(f<.5?1.4:2.6);
           float y=(f<.5? .1*sin(x)+.02*sin(x*2.+.6) : .035+.075*pow(.5+.5*sin(x),7.)) +(f<.5?.13:-.2);
@@ -338,7 +338,7 @@ export default function recorded() {
   const row = BRING.map((_, i) => bearer(i, stuff));
   const helping = HELPING.map(({ cuff, side }) => bake(all(hand({ side, cuff, size: 1.15 }).pose({ curl: 0.34, spread: 0.4, pinch: 0.25 })), stuff));
   const small = bake(
-    all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0.07, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.night)), 0.07, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.17, 0.1, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
+    all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0.07, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.slate)), 0.07, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.17, 0.1, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
     clay('#ffffff', { vertexColors: true })
   );
   const view = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: INK.iris, vertexColors: true, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }));

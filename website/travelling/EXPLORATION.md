@@ -13,7 +13,7 @@ is in `README.md`; this file is why they were tried.
   Philadelphia from above, Melbourne on magnets): each could be stepped into.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- On film: the card with the evidence hangs over the student at 1440.
+- With the others: the card with the evidence hangs over the student at 1440.
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -41,6 +41,35 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 36. The footage is a thing you carry (2026-12-22, the owner's idea)
+
+**The owner:** "after the recording it's about handling and transporting the
+footage. It'd be cool if the doctor phsycially carries a large screen, and
+that screen still shows the recording as the screen moves […] And after the
+recording there's a stage where the doctor who 'owns' his own recording is
+free to first evaluate it himself. Before sharing." And, while it was being
+built: no black in the animations; and the thought "is sharp but when he
+tries to vocalize it's blurred".
+
+**Expected:** the screen over their head hangs exactly where the thought hung
+that nobody else could see. Then the argument needs no words.
+
+**Now** two stations more (`desk`, `together`), so the way in has seven. The
+sentence "Now they see it too" moved to where it is true; on film it says
+"Now it's out of your head". Leiden's answer to "Who sees it first?" bears
+the desk out (the people in it, before anyone else does), and its moment is
+the evidence there.
+
+**Seen:** the three pictures of one thing now stand in a row: sharp in one
+head, out of focus once it is said, sharp again on something you can hand
+over. The black thought was only a stand-in for that. A place used to be
+gone 1.7 s after you left it; the office must stay until they are out of
+the door, so it is shared like the person is. The floor is transparent: the
+city stood under it. And getting a scene ready beforehand took the person
+out of the one that was on, for a blink here, for seconds on a slow
+machine (`left: true` in `prepare`).
+**Kept.**
 
 ### 35. The corridors, and any door (2026-12-22, the owner's idea)
 

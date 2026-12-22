@@ -13,7 +13,7 @@
  * was, so going back you meet it again.
  *
  *   .put(name, unit)              be there
- *   .go(name, t, seconds)         travel there, from wherever it is now
+ *   .go(name, t, seconds, wait)   travel there, from wherever it is now (after `wait`, if it stands still)
  *   .lift(unit, t, seconds)       to another floor
  *   .draw(t)
  *   .away(name)                   how far off that place is now, along x
@@ -25,7 +25,7 @@ import * as THREE from 'three';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
 import { SCENES } from '../world.js';
 
-const LONG = 30; // from one place to the next
+export const LONG = 30; // from one place to the next
 const OPEN = 5.5; // half of what is open at a place
 const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
@@ -59,9 +59,10 @@ function traveller(at = 0) {
     put(x) {
       [from, to, v0] = [x, x, 0];
     },
-    send(x, t, s) {
+    send(x, t, s, wait = 0) {
       const v = (where(t) - where(t - 0.01)) / 0.01;
-      [from, to, t0, secs, v0] = [where(t), x, t, s, v];
+      // Someone may have to pick something up first; not if we are under way.
+      [from, to, t0, secs, v0] = [where(t), x, t + (Math.abs(v) < 0.01 ? wait : 0), s, v];
     },
   };
 }
@@ -308,7 +309,7 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name, t, seconds) {
+    go(name, t, seconds, wait) {
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
       const way = j < i ? -1 : 1;
@@ -325,7 +326,7 @@ export function makeBuilding() {
         segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, things: {} });
         target = add(name, to);
       }
-      x.send(target.x, t, seconds);
+      x.send(target.x, t, seconds, wait);
       return undefined;
     },
     lift(u, t, seconds) {

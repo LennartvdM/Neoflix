@@ -26,12 +26,14 @@
  *   cam.thought                  the same, in the shape of a thought (thinker.js)
  *   cam.at(t, clock)             second t of the recording; cam.on(clock): it just goes on
  *   cam.roam(clock)              or: it walks the corridors, without end; cam.door(clock): and takes the nearest door
+ *   cam.time()                   where it is; cam.at(t, its clock, clock) can stop it and run it back
+ *   cam.show({ …, bar, stops, marks, notes }) being watched back: a line with where we are, stopped, what was marked, notes stuck on it
  *   cam.show({ all, melt, ink, pale }) all: past the edges of the screen; melt: gone; ink: still in the dark (`pale`: in the light)
  *   cam.record(renderer, …)      records what is due
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { INK, ROLE, clamp, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
+import { INK, ROLE, clamp, grow, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
 import { corridors } from './corridors.js';
@@ -56,6 +58,23 @@ export const CLOUD = [[0, 0, 0.72], [-0.6, 0, 0.66], [0.6, 0, 0.66], ...Array.fr
   const a = (i / 11) * Math.PI * 2 + 0.2;
   return [Math.cos(a) * 1.16, Math.sin(a) * 0.62, 0.3 + 0.07 * Math.sin(i * 2.4)];
 })];
+/** What someone noted while they watched: a slip of paper. */
+export const NOTE = { size: 0.34, on: 1.15 };
+export const NOTES = [{ tone: INK.mint, x: -1.25, roll: 0.07 }, { tone: '#c3cdfb', x: -0.78, roll: -0.05 }, { tone: '#ffffff', x: 1.2, roll: 0.05 }];
+export function note(tone) {
+  const g = new THREE.Group();
+  const paper = slab(NOTE.size, NOTE.size, 0.025, clay(tone), { r: 0.03, bevel: 0.006 });
+  g.add(paper);
+  const ink = clay(INK.indigo);
+  [[0.2, 0.06], [0.23, -0.005], [0.12, -0.07]].forEach(([w, y]) => {
+    const o = mesh(new THREE.BoxGeometry(w, 0.022, 0.01), ink, { cast: false, take: false });
+    o.position.set((w - 0.24) / 2, y, 0.016);
+    g.add(o);
+  });
+  return g;
+}
+/** How far along it is, watched back. */
+export const progress = (t) => (((t - ROUNDS.from) / ROUNDS.every) % 1 + 1) % 1;
 const SMALL = [512, Math.round((512 * SCREEN.h) / SCREEN.w)];
 
 const LENS = 64; // wide, as they are
@@ -159,6 +178,11 @@ function recorder(outer) {
   const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
   const seen = (target, i) => ({
     voice: { value: 0 },
+    blur: { value: 0 }, // a thought put into words (thinker.js, `same`)
+    rails: { value: 0 },
+    gone: { value: 0 },
+    stops: { value: 0 },
+    marks: { value: v3(-1, -1, -1) },
     says: { value: i ? 1 : 0 },
     puffs: { value: CLOUD.map((c) => v3(...c)) },
     map: { value: target.texture },
@@ -169,11 +193,13 @@ function recorder(outer) {
     all: { value: 0 },
     melt: { value: 0 },
     ink: { value: 0 },
-    dark: { value: new THREE.Color(i === THOUGHT ? INK.night : INK.iris) },
+    dark: { value: new THREE.Color(INK.iris) },
     red: { value: new THREE.Color(INK.mint) },
     lit: { value: 1 },
   });
   const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
+  // Out of focus is a coarser picture of it.
+  Object.assign(targets[THOUGHT].texture, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const panes = targets.map((target, i) => new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.ShaderMaterial({
@@ -182,7 +208,7 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice,says; uniform vec3 dark,red; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops; uniform vec3 dark,red,marks; varying vec2 vU;
         #ifdef CLOUD
           uniform vec3 puffs[CLOUD];
         #endif
@@ -197,7 +223,9 @@ function recorder(outer) {
           float w=fwidth(p.y)*1.5;
           float in_=1.-smoothstep(-w,w,d);
           vec3 c=texture2D(map,vU).rgb;
-          #ifndef CLOUD
+          #ifdef CLOUD
+          if(blur>.001){ vec3 s=vec3(0.); for(int i=0;i<16;i++){ float k=float(i); float r=sqrt((k+.5)/16.)*.11*blur; s+=textureLod(map,vU+r*vec2(cos(k*2.4),sin(k*2.4)*ratio),blur*4.6).rgb; } c=mix(s/16.,vec3(1.),.3*blur); }
+          #else
           // It is being recorded: four corners and a light.
           vec2 a=b-abs(p); float n=.012; float far=.09;
           float tick=(1.-smoothstep(n,n+w,min(abs(a.x-far),abs(a.y-far))))*step(far-n,min(a.x,a.y))*step(max(a.x,a.y),far+.13);
@@ -208,6 +236,14 @@ function recorder(outer) {
           float tall=(.012+.075*said*abs(sin(voice*7.+i*1.9)*sin(voice*4.3+i*.8)))*(1.-abs(i)/8.);
           float bar=edge(vec2(p.x-i*.05,p.y+b.y-.17),vec2(.013,max(tall,.013)),.013);
           c=mix(c,vec3(1.),(1.-smoothstep(0.,w,bar))*step(abs(i),6.5)*.95*says*(1.-melt));
+          // Someone is watching it back: how far it is, what they marked, and that it stands still.
+          vec2 q=vec2(p.x,p.y+b.y-.13); float L=b.x-.22; float to=mix(-L,L,gone);
+          float rail=1.-smoothstep(0.,w,edge(q,vec2(L,.014),.014));
+          c=mix(c,vec3(1.),rail*(q.x<to?.95:.5)*rails);
+          c=mix(c,vec3(1.),(1.-smoothstep(.042,.042+w,length(q-vec2(to,0.))))*rails);
+          for(int n=0;n<3;n++){ float m=n==0?marks.x:n==1?marks.y:marks.z; if(m<0.) continue; float o=1.-smoothstep(0.,w,edge(q-vec2(mix(-L,L,m),.1),vec2(.036),.012)); c=mix(c,red,o*rails); }
+          float two=edge(vec2(abs(p.x)-.07,p.y),vec2(.027,.1),.02);
+          c=mix(c,dark,(1.-smoothstep(.23,.23+w,length(p)))*.9*stops); c=mix(c,vec3(1.),(1.-smoothstep(0.,w,two))*stops);
           #endif
           c=mix(c,dark,ink);
           gl_FragColor=vec4(c,mix(all,1.,in_)*(1.-melt));
@@ -225,6 +261,14 @@ function recorder(outer) {
   const hung = new THREE.Group();
   const front = new THREE.Group();
   front.add(pane);
+  // What they noted about it, stuck on its upper edge.
+  const notes = NOTES.map(({ tone, x, roll }) => {
+    const o = note(tone);
+    o.position.set(x, SCREEN.h / 2 + 0.02, 0.06);
+    o.rotation.z = roll;
+    front.add(o);
+    return o;
+  });
   hung.add(front);
   const lines = TAKES.map(({ path: goes }) => {
     work.parts.line.run(Array.from({ length: 40 }, (_, i) => goes((i / 40) * Math.PI * 2, v3())));
@@ -240,7 +284,7 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
-  const now = { t: 20, clock: 0, roams: false }; // where the first recording is
+  const now = { t: 20, clock: 0, last: 0, roams: false }; // where the first recording is
   let entry = null; // through which door they came in
   const walk = { at: v3(), ahead: v3(), yaw: 0, dip: 0, aims: 0, turned: 0, inside: 1 };
   const beside = v3();
@@ -424,7 +468,12 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0 }) {
+      look.rails.value = bar * (1 - melt);
+      look.stops.value = stops * (1 - melt);
+      look.gone.value = progress(now.t);
+      look.marks.value.fromArray(marks || [-1, -1, -1]);
+      notes.forEach((o, i) => grow(o, clamp(noted - i) * (1 - melt), NOTE.on));
       look.dark.value.set(pale ? '#d3def3' : INK.iris);
       look.says.value = says;
       look.all.value = all;
@@ -433,17 +482,20 @@ function recorder(outer) {
       look.lit.value = lit;
       pane.visible = melt < 0.995;
     },
-    at(t, clock) {
-      Object.assign(now, { t, clock, roams: false });
+    /** Second `t` of it, the work where it is at `own`; the film itself is at `clock`. */
+    at(t, own, clock = own) {
+      Object.assign(now, { t, clock: own, last: clock, roams: false });
     },
     on(clock) {
-      now.t += clamp(clock - now.clock, 0, 1);
-      now.clock = clock;
-      now.roams = false;
+      const d = clamp(clock - now.last, 0, 1);
+      Object.assign(now, { t: now.t + d, clock: now.clock + d, last: clock, roams: false });
     },
+    time: () => ({ t: now.t, clock: now.clock }),
+    /** Where in the picture's own frame a note hangs. */
+    noteAt: (i) => notes[i].position,
     /** They walk about, and go on doing so. */
     roam(clock) {
-      Object.assign(now, { clock, roams: true });
+      Object.assign(now, { clock, last: clock, roams: true });
     },
     /** They take the nearest door; gives how many seconds before second `TAKE.there` that is. */
     door(clock) {
@@ -465,7 +517,7 @@ function recorder(outer) {
       frame = { ...stage, ratio };
       key.castShadow = shadows;
       turn4 += 1;
-      panes.forEach((o) => (o.material.uniforms.voice.value = clock));
+      panes.forEach((o, i) => (o.material.uniforms.voice.value = i ? clock : now.clock));
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
         const due = n === 0 && first ? true : n % 2 === turn4 % 2;
@@ -474,7 +526,7 @@ function recorder(outer) {
         aim(n, stage, ratio);
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
-        else pose(0, now.t, clock);
+        else pose(0, now.t, now.clock);
         renderer.setRenderTarget(targets[n]);
         renderer.clear();
         renderer.render(scene, camera);

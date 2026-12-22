@@ -15,14 +15,13 @@ export const INK = {
   mist: '#dde6f3',
   sky: '#b9c8e4',
   slate: '#5d698a',
-  night: '#070d22',
   indigo: '#3b5bdb',
   iris: '#8296f0',
   mint: '#8fdbe0',
   teal: '#2b9aa0',
 };
-/** Who is who: two tones for the two professions, white for the family, night for the one who guides. */
-export const ROLE = { doctor: INK.iris, nurse: '#74bcc6', family: INK.porcelain, guide: INK.slate, other: INK.sky };
+/** Who is who: two tones for the two professions, white for the family, a greyer blue for the one who guides. */
+export const ROLE = { doctor: INK.iris, nurse: '#74bcc6', family: INK.porcelain, guide: '#93a0c8', other: INK.sky };
 
 // ── time ─────────────────────────────────────────────────────────────
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

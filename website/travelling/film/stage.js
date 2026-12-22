@@ -93,11 +93,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       key.castShadow = yes;
       floor.visible = yes;
     },
-    /** Builds a scene before it is needed. */
+    /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare(name) {
       if (built[name]) return;
       const s = on(name);
-      s.update({ t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+      s.update({ t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
       // Some scenes bring a light, and every material is made for the lights
       // there are: with the scene that is on beside it, and without.
       s.group.visible = true;
@@ -136,7 +136,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
-        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE));
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits);
       } else building.put(name, unit);
       now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
@@ -186,11 +186,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       });
       // A camera in the picture (headcam.js) records first; while that is all
       // there is to see, the rest need not be there.
-      const inner = [now, ...leaving].map((o) => on(o.name).lens).find((l) => l?.on);
-      if (inner) {
-        inner.record(renderer, frame, renderer.getPixelRatio(), key.castShadow, t);
-        inner.hang(shown.hero);
-      }
+      const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
+      const inner = lenses[0];
+      inner?.record(renderer, frame, renderer.getPixelRatio(), key.castShadow, t);
+      lenses.forEach((l) => l.hang(shown.hero)); // also one that is dissolving stays in its frame
       const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
       building.group.visible = !whole;

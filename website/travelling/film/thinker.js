@@ -25,8 +25,12 @@ export const REST = {
   look: 0, down: 0, lean: 0,
   lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12,
   bx: 1.0, by: 2.6, bz: -0.2, bubble: 1, // where their thought is, and how large (0 none)
-  dark: 0, // how much of it can be seen: 1 nothing
   cam: 0, // the camera on their forehead
+};
+/** A place in the room, from where they stand (`x`, `y`, `z`, `turn`): what their hands want. */
+export const reach = ({ x, y = 0, z, turn = 0 }, [tx, ty, tz]) => {
+  const [c, s, dx, dz] = [Math.cos(turn), Math.sin(turn), tx - x, tz - z];
+  return [dx * c - dz * s, ty - y, dx * s + dz * c];
 };
 const HANDS = new Set(['lx', 'ly', 'lz', 'rx', 'ry', 'rz']); // let go at once
 const TAKEN = 0.9; // seconds in which one scene's way becomes the next's
@@ -60,11 +64,11 @@ export function notion(mark) {
 /** The camera they wear, for on a head. */
 export function worn(p) {
   const g = new THREE.Group();
-  const dark = clay('#262b3d');
-  const strap = hoop(HEAD.r * 1.085, 0.02, dark);
+  const white = clay('#ffffff');
+  const strap = hoop(HEAD.r * 1.035, 0.02, clay(INK.porcelain));
   strap.rotation.x = Math.PI / 2 - 0.2;
   strap.position.y = 0.09;
-  const body = slab(0.19, 0.125, 0.085, dark, { r: 0.035 });
+  const body = slab(0.19, 0.125, 0.085, white, { r: 0.035 });
   body.position.set(0, 0.17, 0.325);
   const lens = ball(0.042, glow(INK.mint, 0.8));
   lens.position.set(0.035, 0.17, 0.365);
@@ -86,7 +90,6 @@ function make(scene) {
   const camera = worn(one);
   const film = headcam(scene);
   const white = clay('#f4f7fc');
-  const [pale, night] = [new THREE.Color('#f4f7fc'), new THREE.Color(INK.night)];
   const thought = new THREE.Group();
   const half = SCREEN.h / 2;
   const shape = cloud(white);
@@ -117,7 +120,7 @@ function make(scene) {
       since = clock;
       group.add(g);
     },
-    /** The same thought, in someone else's head: the very same picture, as large as `bubble` 1. */
+    /** The same thought, in someone else's head: the very same picture, as large as `bubble` 1. `.blur(k)`: as it is once it has been put into words. */
     same() {
       const o = new THREE.Group();
       const inside = shape.clone();
@@ -127,7 +130,11 @@ function make(scene) {
       near.position.set(-half * 0.85, -half * 1.4, 0);
       [near, far].forEach((dot) => ((dot.visible = true), dot.scale.setScalar(1.3)));
       picture.visible = true;
+      const { uniforms, defines, vertexShader, fragmentShader } = picture.material;
+      const blur = { value: 0 };
+      picture.material = new THREE.ShaderMaterial({ transparent: true, defines, vertexShader, fragmentShader, uniforms: { ...uniforms, blur } });
       o.add(inside, picture, near, far);
+      o.blur = (k) => (blur.value = k);
       return o;
     },
     holds: (group) => holder === group,
@@ -161,10 +168,7 @@ function make(scene) {
         o.position.y += 0.22 * (1 - u) + 0.02 * Math.sin(clock * 1.3 + i);
         o.scale.setScalar(clamp(b * 1.6));
       });
-      white.color.copy(pale).lerp(night, s.dark);
-      white.envMapIntensity = mix(0.6, 0.25, s.dark);
-      film.thought.material.uniforms.ink.value = s.dark;
-      need[4] = thought.visible && s.dark < 0.99;
+      need[4] = thought.visible;
       return need[4];
     },
   };
