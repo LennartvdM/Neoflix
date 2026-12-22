@@ -10,13 +10,18 @@
  *
  * `lazyView` is React.lazy that recognises that failure and reloads the
  * tab onto the new deploy instead — the Studio's page is never cached
- * (netlify.toml), so the reload gets the new file names. It waits until
- * her drafts are in IndexedDB first, and reloads at most once a minute:
+ * (netlify.toml), so the reload gets the new file names. It puts what she
+ * typed in IndexedDB first, to the last key, and reloads at most once a minute:
  * if the file is still missing after a reload, the error goes on to
  * ErrorBoundary.jsx, which shows it with a button rather than looping.
+ *
+ * Only what she opened herself reloads the tab. Something the Studio loads
+ * on its own (the watch, state/watch.js) must fail quietly: a listener on
+ * Vite's `vite:preloadError` used to answer every missing file, and the tab
+ * reloaded under her while she was writing, a few seconds after a deploy.
  */
 import { lazy } from 'react';
-import { draftsSettled } from '../state/workspace.js';
+import { settleDrafts } from '../state/workspace.js';
 
 const KEY = 'neoflix-studio-reloaded-for-deploy';
 const AGAIN_AFTER_MS = 60_000;
@@ -48,13 +53,8 @@ export function reloadForNewDeploy() {
   } catch {
     /* ignore */
   }
-  const started = Date.now();
-  const go = () => {
-    // Drafts are written 250ms after the last keystroke; give it up to 10s.
-    if (!draftsSettled() && Date.now() - started < 10_000) return setTimeout(go, 200);
-    setTimeout(() => window.location.reload(), 150);
-  };
-  go();
+  // However storing goes, never leave her with a spinner: ten seconds at most.
+  Promise.race([settleDrafts().catch(() => {}), new Promise((r) => setTimeout(r, 10_000))]).then(() => window.location.reload());
   return true;
 }
 
@@ -74,11 +74,4 @@ export function lazyView(load, { quiet = false } = {}) {
       throw error;
     })
   );
-}
-
-// Vite's own preloading of a chunk's CSS and imports reports the same failure here.
-if (typeof window !== 'undefined') {
-  window.addEventListener('vite:preloadError', (e) => {
-    if (reloadForNewDeploy()) e.preventDefault();
-  });
 }

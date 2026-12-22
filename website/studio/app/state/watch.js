@@ -15,6 +15,7 @@
 import { createStore, useStore } from './store.js';
 import { ws, getBackend } from './workspace.js';
 import { noteFromWatch } from './diary.js';
+import { isStaleChunk } from '../lib/staleChunk.js';
 
 const KEY = 'neoflix-studio-watch';
 const SNOOZE_DAYS = 30;
@@ -111,7 +112,11 @@ export function refreshWatch({ force = false } = {}) {
       // Site health's diary keeps what it saw on the live site (state/diary.js).
       noteFromWatch(findings).catch(() => {});
     } catch (e) {
-      watch.set({ status: 'error', error: e?.message || String(e) });
+      // A deploy replaced the Studio's files. Looking on its own, it waits for
+      // the next time she opens something, which brings the tab up to date.
+      const stale = isStaleChunk(e);
+      if (stale && !force) watch.set((s) => ({ status: s.at ? 'ready' : 'idle' }));
+      else watch.set({ status: 'error', error: stale ? 'The Studio was updated while this tab was open. Reload it, and look again.' : e?.message || String(e) });
     } finally {
       running = null;
     }

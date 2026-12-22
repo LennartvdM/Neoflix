@@ -1,4 +1,5 @@
 [
+  { "id": "no-reload-while-writing", "on": "2026-12-22", "what": "The Studio no longer reloads itself while you are writing. That could happen shortly after something was published, and the words of that moment could be lost." },
   { "id": "locked-pdfs", "on": "2026-12-22", "what": "A PDF that its publisher locked can now be added to a paper; it used to be refused, though it opens for everyone. A paper without a DOI no longer keeps the site from being built: Site health names it. An emptied page title falls back to the site’s name." },
   { "id": "gone-live", "on": "2026-12-22", "what": "After you publish, the Studio keeps watching until your change is on the site, and tells you when it is there. If it doesn’t get there, the overview says so, which version visitors still see, and what to do." },
   { "id": "pasted-pictures", "on": "2026-12-22", "what": "Text you paste from a mail brings its pictures along. From a web page, Google Docs or Word a picture can’t come, so its place is marked for you to fill. Site health lists places still empty, and pictures on other websites, which visitors don’t see." },

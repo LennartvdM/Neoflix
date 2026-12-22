@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Download } from 'lucide-react';
 import { Button } from './ui.jsx';
+import { isStaleChunk } from '../lib/staleChunk.js';
 
 export default function CopyPanel() {
   const [state, setState] = useState(null); // { busy, text } while it is made and after
@@ -17,7 +18,7 @@ export default function CopyPanel() {
       const few = missing.length === 1 ? 'One file couldn’t be fetched; the page names it.' : missing.length ? `${missing.length} files couldn’t be fetched; the page names them.` : '';
       setState({ busy: false, text: `Saved as ${name}. Unpack it and open “Open this”. ${few}` });
     } catch (e) {
-      setState({ busy: false, text: `That didn’t work: ${e?.message || e}` });
+      setState({ busy: false, text: isStaleChunk(e) ? 'The Studio was updated while this tab was open. Reload it, and try again.' : `That didn’t work: ${e?.message || e}` });
     }
   };
   return (

@@ -828,8 +828,10 @@ Traps:
 - **Load a view on demand with `lazyView`, never bare `React.lazy`** (`lib/staleChunk.js`).
   Every deploy replaces the Studio's hashed files, and merging a change request
   starts one, so a tab opened earlier asks for files that are gone. `lazyView`
-  reloads the tab onto the new deploy once her drafts are in IndexedDB
-  (`{ quiet: true }` for things drawn on hover: they just don't appear). Anything
+  reloads the tab onto the new deploy once what she typed is in IndexedDB
+  (`{ quiet: true }` for things drawn on hover: they just don't appear). Only
+  something she opened may reload the tab: what the Studio loads on its own fails
+  quietly, or she loses the tab while writing. Anything
   else that breaks while drawing lands in `components/ErrorBoundary.jsx`, which
   keeps the sidebar and clears when she goes to another page. Before both, one
   missing file blanked the whole Studio and Back couldn't bring it back.

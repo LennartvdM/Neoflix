@@ -1189,9 +1189,11 @@ export const memo = {
   set: (k, v) => idbSet(`memo:${k}`, v),
 };
 
-/** True when every draft is in IndexedDB and no save is running: safe to reload (lib/staleChunk.js). */
-export function draftsSettled() {
-  return !persistTimers.size && !saving;
+/** Everything she typed is in IndexedDB, and no save is running: safe to reload (lib/staleChunk.js). */
+export async function settleDrafts() {
+  await flushEditors();
+  await flushPersist();
+  await saving?.catch(() => {});
 }
 
 // Warn before closing a tab with unsaved drafts that aren't in IndexedDB yet.

@@ -98,6 +98,8 @@ What ties it to Neoflix, largest first:
 - [x] Pictures in pasted text no longer vanish without a word. See the log.
 - [x] After publishing: it is on the site, or it didn't get there. See the log.
 - [x] Nothing an editor writes can stop the site from being built. See the log.
+- [x] The day this goes live, rehearsed with two editors in the middle of
+      something. See the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -142,6 +144,11 @@ What ties it to Neoflix, largest first:
       the contact section's own words (those are content, and right).
 
 ## For the owner of the platform
+
+- **Putting this branch live.** Rehearsed on 2026-12-22 (see the log). Best at a moment nobody
+  is writing in the Studio, and ask editors to reload it afterwards: the version that is live
+  now can reload itself while someone types, shortly after any publish. Change requests,
+  unsaved words, sign-ins and invited people all come through. No new setting is needed.
 
 Decisions that aren't the code's to take. Until they are taken, the
 default applies.
@@ -860,3 +867,19 @@ test. *Held:* the toolbox, whatever was in its files, and every page, also at ph
 stop the whole site. *Left:* a file that isn't a PDF at all still stops it; the
 Studio refuses those. Emptying the site's own name leaves titles empty. *Neoflix:* its
 87 pages are the same as before but for the names of the scripts.
+
+**2026-12-22, the day this goes live.** *Expected:* after this many rounds, something in
+the step from the live version to this one goes wrong. *Tried:* every public page of
+both versions side by side at three sizes, and a rehearsal in which one editor has a change request
+and unsaved words, another was invited by the old server and has an old tab open, and
+then the new version goes live. *Found on the site:* the same on a laptop and a phone, all
+85 pages, with the same addresses. Different on an upright tablet, where the live site hides the
+toolbox's menu behind the bar; that was put right in an earlier round. The first
+page is 8 KB more to download. *Found in the Studio:* everything came through, but a
+tab reloaded itself while someone was typing, and what was typed was lost. It isn't new, and
+not about this day: it can happen after every deploy, so after every publish. A check
+the Studio does on its own asked for a file the deploy had replaced, and a listener
+answered any missing file with a reload. *Built:* only something the editor opened reloads the
+tab, and first everything typed is stored, to the last key. *Proven:* thirty words
+typed through a deploy, with pauses: all lost before, none after, three times each. *Not
+proven:* on Netlify itself. *Neoflix:* its editors stop losing words after a publish.
