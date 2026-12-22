@@ -297,6 +297,15 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **A copy of the site** (*Settings*): one download with everything written on
+  it. `Open this.html` holds every text in order, opens in any browser without
+  a connection and prints as a book. `files/` beside it holds the pages as
+  they are kept, with the pictures, videos and PDFs they use, under the paths
+  of the repository. It is the site as the Studio has it, unsaved changes included. Not in
+  it: history, comments, visitor numbers, who may edit, and pictures no page
+  uses. Every editor of the whole site can take one; someone with certain pages can't.
+  The words of a page built in code (`/privacy`) aren't in it either. Made in the
+  browser (`app/lib/takeCopy.js`, `core/siteCopy.js`): nothing is sent anywhere.
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, and similar housekeeping, each linked to the
   page that needs it. At the top, **the watch**: a short list of what

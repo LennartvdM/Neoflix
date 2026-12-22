@@ -10,7 +10,7 @@
 import React, { useId } from 'react';
 import {
   Palette, UploadCloud, PenLine, UserRound, RefreshCw, Sun, Moon, Monitor, Laptop, Github, LogOut, AlertTriangle, CheckCircle2,
-  ExternalLink, Keyboard, RotateCcw, GitPullRequest, Zap, Mail,
+  ExternalLink, Keyboard, RotateCcw, GitPullRequest, Zap, Mail, PackageOpen,
 } from 'lucide-react';
 import TopBar from '../components/TopBar.jsx';
 import { FIRST_STEPS } from '../../../site.start.js';
@@ -22,6 +22,8 @@ import { STUDIO } from '../config.js';
 import { Segmented, Toggle, Avatar, Button, Badge, Kbd, modKey, isMac, useAsk, toast } from '../components/ui.jsx';
 import PeoplePanel, { RoleLine } from '../components/PeoplePanel.jsx';
 import { NewsPanel } from '../components/News.jsx';
+import CopyPanel from '../components/CopyPanel.jsx';
+import { useGranted } from '../state/mine.js';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -29,6 +31,7 @@ const SHIFT = isMac ? '⇧' : 'Shift';
 export default function Settings() {
   const s = useSettings((st) => st);
   const kind = useWs((st) => st.kind);
+  const granted = useGranted();
   const ask = useAsk();
   const changed = Object.keys(DEFAULT_SETTINGS).some((k) => s[k] !== DEFAULT_SETTINGS[k]);
 
@@ -48,6 +51,11 @@ export default function Settings() {
           <Saving s={s} kind={kind} />
           <EditorPrefs s={s} />
           <Account />
+          {!granted && (
+            <Panel icon={PackageOpen} title="A copy of the site">
+              <CopyPanel />
+            </Panel>
+          )}
           <PeoplePanel />
           <NewsPanel />
           <MirrorInfo />

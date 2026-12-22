@@ -64,6 +64,10 @@ than one person can find them. Then write the GitHub account in
 
 Before anything moves:
 
+- **Everything on the site, readable**: *Settings → Download a copy* in the
+  Studio. No account at GitHub is needed. It is one page that opens in any browser and a
+  folder with the texts, pictures and PDFs. It doesn't have the history or the site's code,
+  so it doesn't replace the next one.
 - **The repository**, with its history:
   `git clone --mirror https://github.com/OWNER/NAME.git`
 - **The comments and change requests**, with GitHub's `gh` program:

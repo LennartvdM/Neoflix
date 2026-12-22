@@ -259,7 +259,6 @@
 .st-set-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; font-size: 13px; }
 .st-set-facts dt { color: var(--st-muted); }
 .st-set-facts dd { margin: 0; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; color: var(--st-text); overflow-wrap: anywhere; }
-.st-set-facts dd > .st-muted { white-space: nowrap; }
 .st-set-facts a { color: var(--st-accent); text-decoration: none; }
 .st-set-facts a:hover { text-decoration: underline; }
 

@@ -93,6 +93,8 @@ What ties it to Neoflix, largest first:
 - [x] *Who holds what*, in the Studio (`#/holders`), and a move-out guide
       with a script that checks the steps (`MOVING-OUT.md`,
       `scripts/moving-out.mjs`). See the log for what isn't proven.
+- [x] A copy of the whole site to take home, for someone without a GitHub
+      account. See the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -794,3 +796,19 @@ table of redirects tells them apart by itself: a deleted page's row leads to the
 page above it. *One case it can't tell:* a page that moved to the address right
 above its own looks like a deleted one. A new page of the same name in the same
 place would then take its old address. *Neoflix:* none of its redirects is of that kind.
+
+**2026-12-22, a copy to take home.** *Expected:* a site is only someone's own if they
+can carry it out of the door without asking. An editor who signs in with Google has no
+account at GitHub, so until now they couldn't. *Built:* *Download a copy* under
+Settings: one page with every text, and a folder with the files. *Chosen:* a
+page to read as well as the files, because a folder of markdown is of no use to the
+person it belongs to. The page doubles as a handbook to print. It says itself
+what is not in it. Made in the browser, from what the Studio already has; no
+new call in the gate. *Proven:* on a copy of Neoflix, through the real gate with a
+stand-in for GitHub: 128 MB in about 4 seconds from a server on the same machine, so
+longer over a real line. Opened without a connection: every page there, no dead
+link, one picture missing. *That picture:* a toolbox page shows it from another
+website. The copy now lists such pictures by name. *Not done:* the words of a page
+built in code, such as `/privacy`. *On the way:* the line about staying signed in
+ran out of its box in Settings; it wraps now. *Neoflix:* a new panel in the Studio's
+settings; the site itself is the same.

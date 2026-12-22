@@ -24,6 +24,7 @@ import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
+  PackageOpen,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
@@ -46,7 +47,7 @@ import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui
 import { usePresenceState } from './overlay.jsx';
 
 // What someone who keeps certain pages (core/grants.js) has no use for.
-const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in']);
+const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in', 'a:copy']);
 import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
@@ -402,6 +403,7 @@ export default function CommandPalette() {
       ...(openKinds().length ? [{ key: 'a:sent-in', icon: Inbox, title: 'See what was sent in', desc: 'What visitors filled in and nobody has dealt with yet', keys: 'sent in contributions waiting inbox form lessons', run: () => go('sent-in') }] : []),
       { key: 'a:crs', icon: GitPullRequest, title: 'See all change requests', keys: 'change requests review merge pull', run: () => go('changes') },
       { key: 'a:settings', icon: SettingsIcon, title: 'Open settings', keys: 'settings preferences options account theme autosave', run: () => go('settings') },
+      { key: 'a:copy', icon: PackageOpen, title: 'Take a copy of the site', desc: 'Every text, picture and PDF in one download, under Settings', keys: 'download export backup zip copy book print own leave', run: () => go('settings') },
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },
     ];
     return list.filter((a) => !granted || !WHOLE_SITE.has(a.key)).map((a) => ({ ...a, group: 'actions' }));

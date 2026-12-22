@@ -94,7 +94,7 @@ export default function Holders() {
                 <a href={GUIDE} target="_blank" rel="noreferrer">
                   the guide to moving out <ExternalLink size={12} aria-hidden="true" />
                 </a>
-                . What can’t be checked is written down in <span className="st-mono">website/holders.config.js</span>.
+                . A copy of everything on the site is under <a href="#/settings">Settings</a>, for any editor, at any time. What can’t be checked is written down in <span className="st-mono">website/holders.config.js</span>.
               </p>
             </>
           )}
