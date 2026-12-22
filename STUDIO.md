@@ -248,9 +248,17 @@ hospital that tried the same. They are switched on apart from it, the button and
 form stand under each one on the page, and an answer waits under *Sent in* like
 everything else. Whoever removes what was answered removes the answers with it.
 
+Whoever sends something can tick **Write to me when it is on the site** (*and
+when someone answers it*, where there are answers). Once it is, or an answer goes
+live, *Sent in* shows them under **Write back**. *Write to them* opens the message,
+with the link in it, in your own mail program: the Studio sends no mail. *I've
+written* takes it off the list. Under that is everyone who asked, so that an address
+can go the moment they say stop.
+
 What waits is kept in Netlify Blobs (`server/contributions.js`), readable by
 the editors alone. Once it is on the live site, or turned down, the waiting copy is
-deleted; after a year without an answer as well. Nothing is kept about the
+deleted; after a year without an answer as well. Only the address of someone who
+asked to be written to stays, for at most a year after it went live. Nothing is kept about the
 sender's browser or IP address. Five a minute from one address is the limit,
 counted by Netlify; forty a day in all.
 

@@ -71,7 +71,7 @@ async function setup(t) {
   const env = { STUDIO_GOOGLE_CLIENT_ID: 'cid', STUDIO_GOOGLE_CLIENT_SECRET: 'x', STUDIO_EDITORS: `Ada <${ADMIN}>`, STUDIO_SESSION_SECRET: 's'.repeat(40), STUDIO_GITHUB_TOKEN: gh.token };
   const gate = createGate({
     env, now: () => clock, accounts: () => createAccounts({ store, now: () => clock }),
-    visits: () => ({ report: async () => ({}), prune: async () => {} }), diary: () => ({ read: async () => ({}), record: async () => ({}) }), contributions: () => ({ list: async () => [] }),
+    visits: () => ({ report: async () => ({}), prune: async () => {} }), diary: () => ({ read: async () => ({}), record: async () => ({}) }), contributions: () => ({ list: async () => [], asked: async () => [] }),
     fetch: async (url, init) => {
       if (String(url).includes('oauth2.googleapis.com')) return Response.json({ id_token: `${b64({})}.${b64({ iss: 'https://accounts.google.com', aud: 'cid', exp: clock / 1000 + 3600, email: says, email_verified: true, name: 'Someone' })}.s` });
       return fetch(String(url).replace('https://api.github.com', gh.apiBase), init);

@@ -8,10 +8,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
-import { answersTo, checkSent, pageKindOf, inWords, lastSwitched, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
+import { answersTo, checkSent, pageKindOf, inWords, lastSwitched, newsFor, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
 import { CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
+import { letter } from '../core/writeBack.js';
 import { diffValue } from '../core/changeSummary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 
@@ -178,6 +179,56 @@ test('taken is said to the others; removed leaves nothing; a year is the longest
   assert.equal(store.docs.size, 0);
 });
 
+const REPLIES = { ...KIND, id: 'replies', at: undefined, answers: 'stories', one: 'answer', title: 'by', list: 'REPLIES' };
+
+test('who asked to hear about it is written to: once it is on the site, and for each answer', async () => {
+  const { c, store, at } = make({ kinds: [KIND, REPLIES] });
+  assert.equal((await (await c.send(post({ ...good, tell: true }))).json()).faults.email, 'We need your address to write to you.');
+  await c.send(post({ ...good, email: 'one@site.example', tell: true }));
+  const [{ id, tell }] = await c.list();
+  assert.equal(tell, true);
+  assert.deepEqual(await c.asked(), []); // not before it is on the site
+  assert.equal(await c.live(id), true);
+  assert.deepEqual([...store.docs], [[`asked/2026-12-22/${id}`, { id, kind: 'stories', on: '2026-12-22', email: 'one@site.example', told: [] }]]);
+
+  const kinds = [KIND, REPLIES];
+  const live = { stories: [{ id, title: 'It worked' }], replies: [{ id: 'answer-a', to: id, by: 'Dravna' }, { id: 'answer-b', to: 'another', by: 'X' }] };
+  const news = async () => newsFor(await c.asked(), live, kinds);
+  const [first] = await news();
+  assert.deepEqual([first.onSite, first.answers.map((a) => a.id)], [true, ['answer-a']]);
+  const mail = letter(first, { from: 'Ada', siteName: 'Site', siteUrl: 'https://site.example' }, kinds);
+  assert.match(mail.body, /“It worked” is on Site now[^]*\/stories#short-story-[^]*Dravna:\nhttps:\/\/site\.example\/stories#answer-a[^]*delete your address[^]*Ada$/);
+  await c.told(id, [id, 'answer-a']);
+  assert.deepEqual(await news(), []);
+  live.replies.push({ id: 'answer-c', to: id, by: 'Halvermond' });
+  assert.deepEqual((await news()).map((n) => [n.onSite, n.answers.map((a) => a.id)]), [[false, ['answer-c']]]);
+  live.stories = [];
+  assert.deepEqual(await news(), []); // off the site again
+
+  at(NOW + (KEEP_DAYS + 1) * 86400000);
+  assert.deepEqual([await c.asked(), store.docs.size], [[], 0]);
+});
+
+test('the address goes when nothing more can come, when they say stop, and when it is turned down', async () => {
+  const { c, store } = make({ kinds: [KIND, REPLIES] });
+  const send = async (more) => {
+    await c.send(post({ ...good, email: 'one@site.example', ...more }));
+    return (await c.list())[0].id;
+  };
+  await c.live(await send({})); // left an address, didn't ask
+  assert.equal(store.docs.size, 0);
+  await c.remove(await send({ tell: true }));
+  assert.equal(store.docs.size, 0);
+  const story = await send({ tell: true });
+  await c.live(story);
+  assert.deepEqual([await c.forget('../x'), await c.forget(story), await c.forget(story), store.docs.size], [false, true, false, 0]);
+  const reply = await send({ kind: 'replies', to: 'short-story-abc', tell: true, item: { ...good.item, by: 'Dravna' } });
+  await c.live(reply);
+  assert.equal(store.docs.size, 1);
+  assert.equal(await c.told(reply, [reply]), true); // an answer isn't answered: that was all
+  assert.equal(store.docs.size, 0);
+});
+
 test('only the site’s editors get to see or clear the list', async () => {
   const { c } = make();
   await c.send(post(good));
@@ -191,7 +242,10 @@ test('only the site’s editors get to see or clear the list', async () => {
   assert.equal((await ask('ghp_nobody'))[0], 401);
   assert.equal((await ask('ghp_stranger'))[0], 403);
   assert.equal((await ask('ghp_stranger', { id: 'x', do: 'remove' }))[0], 403);
-  const [status, { waiting }] = await ask('ghp_editor');
+  const [status, { waiting, asked }] = await ask('ghp_editor');
+  assert.deepEqual(asked, []);
+  for (const of of [undefined, 'x', [1], ['x'.repeat(65)]]) assert.equal((await ask('ghp_editor', { id: waiting[0].id, do: 'told', of }))[0], 400);
+  assert.deepEqual(await ask('ghp_editor', { id: waiting[0].id, do: 'told', of: ['x'] }), [200, { found: false }]);
   assert.deepEqual([status, waiting.length], [200, 1]);
   assert.equal((await ask('ghp_editor', { id: waiting[0].id, do: 'publish' }))[0], 400);
   assert.deepEqual(await ask('ghp_editor', { id: waiting[0].id, do: 'remove' }), [200, { found: true }]);

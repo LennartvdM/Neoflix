@@ -8,11 +8,11 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_EMAIL } from '../../site.config.js';
-import { checkSent, inWords, tooLong, worries } from '../../shared/contributions.js';
+import { answersTo, checkSent, inWords, tooLong, worries } from '../../shared/contributions.js';
 import { PREVIEW_WINDOW, isSideWindow } from '../toolbox/previewChannel.js';
 
 const written = new Map(); // form → what is filled in, while the site stays open
-const blank = { item: {}, email: '', agreed: [], website: '' };
+const blank = { item: {}, email: '', tell: false, agreed: [], website: '' };
 
 async function post(body) {
   // The Studio's preview shows the page to an editor; nothing leaves it.
@@ -75,7 +75,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
     const found = worries(kind, checked.item);
     if (found.length && !doubt) return setDoubt(found);
     setState('sending');
-    const said = await send({ kind: kind.id, ...(to && { to }), item: checked.item, email: checked.email, agreed: true, website: form.website });
+    const said = await send({ kind: kind.id, ...(to && { to }), item: checked.item, email: checked.email, tell: checked.tell, agreed: true, website: form.website });
     if (said.ok) {
       setForm(blank);
       setDoubt(null);
@@ -153,6 +153,10 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
       )}
       {kind.fields.map((f) => field(f, form.item[f.at] || '', (v) => change({ item: { [f.at]: v } }, f.at)))}
       {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: 'Only so we can write back to you. It never appears on the site.' }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
+      <label className="contributions__tell">
+        <input type="checkbox" name="tell" checked={form.tell} onChange={(e) => change({ tell: e.target.checked }, 'email')} />
+        <span>Write to me when it is on the site{answersTo(kind.id) && ', and when someone answers it'}.</span>
+      </label>
       <div className="contributions__trap" aria-hidden="true">
         <label htmlFor={`${key}-website`}>Leave this empty</label>
         <input id={`${key}-website`} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />

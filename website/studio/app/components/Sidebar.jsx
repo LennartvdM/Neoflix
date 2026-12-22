@@ -87,7 +87,7 @@ export default function Sidebar() {
   // The watch keeps looking in the background; the badge counts what is urgent and new to her.
   const watchBadge = useWatch((s) => unseenUrgent(s));
   useEffect(() => startWatch(), []);
-  const sentIn = useSentIn((s) => s.waiting.filter((x) => !x.taken).length);
+  const sentIn = useSentIn((s) => s.waiting.filter((x) => !x.taken).length + s.news.length);
   useEffect(() => startSentIn(), []);
   const [expanded, toggleExpanded] = useExpanded();
   const [drag, setDrag] = useState(null);

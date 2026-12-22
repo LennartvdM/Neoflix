@@ -1,4 +1,5 @@
 [
+  { "id": "write-back", "on": "2026-12-22", "what": "Visitors who send something in can ask to hear when it is on the site or was answered. “Sent in” then shows whom to write to, with the message ready for your own mail." },
   { "id": "page-news", "on": "2026-12-22", "what": "Pages shown by “Pages under this one” have a line “What’s new?” under their description. It appears on that list with the month, and goes away by itself after a year. The newest thing their people sent in is named there too." },
   { "id": "subjects", "on": "2026-12-22", "what": "A page with what visitors sent in can have subjects. Each gathers what was sent in about it and shows who is working on it, and visitors choose one in the form." },
   { "id": "gitbook-door", "on": "2026-12-22", "what": "Site health finds links that end at GitBook’s sign-in page. They can stay behind in text that came from there." },

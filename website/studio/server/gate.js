@@ -899,22 +899,23 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   }
 
   // --- what visitors sent in ----------------------------------------------------
-  /** GET → what waits; POST { id, do: 'take' | 'remove' }. Putting one on its page is a change like any other: this only keeps the list. */
+  /** GET → what waits, and who asked to hear about theirs; POST { id, do, of }: `do` a function of server/contributions.js, `of` for 'told'. Putting one on its page is a change like any other: this only keeps the list. */
   async function contributionsPage(req) {
     const no = await editorsOnly(req, 'what was sent in');
     if (no) return no;
     const c = typeof contributions === 'function' ? contributions() : contributions;
     if (!c) return json(503, { message: 'Nothing can be sent in here.' });
-    if (req.method === 'GET') return json(200, { waiting: await c.list() });
+    if (req.method === 'GET') return json(200, { waiting: await c.list(), asked: await c.asked() });
     let body;
     try {
-      body = JSON.parse((await req.text()).slice(0, 2000));
+      body = JSON.parse((await req.text()).slice(0, 8000));
     } catch {
       body = null;
     }
-    if (typeof body?.id !== 'string' || !['take', 'remove'].includes(body.do)) return json(400, { message: 'Expected { id, do }.' });
-    const found = body.do === 'take' ? await c.take(body.id, readSession(req)?.name || null) : await c.remove(body.id);
-    return json(200, { found });
+    if (typeof body?.id !== 'string' || !['take', 'live', 'remove', 'told', 'forget'].includes(body.do)) return json(400, { message: 'Expected { id, do }.' });
+    if (body.do === 'told' && !(Array.isArray(body.of) && body.of.every((x) => typeof x === 'string' && x.length <= 64))) return json(400, { message: 'Expected { of: [ids] }.' });
+    const more = { take: readSession(req)?.name || null, told: body.of }[body.do];
+    return json(200, { found: await c[body.do](body.id, more) });
   }
 
   // --- accounts: admins invite and remove moderators ---------------------------

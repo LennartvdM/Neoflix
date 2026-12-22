@@ -310,14 +310,14 @@ export class GitHubBackend {
     return this.#ownServer('/news', { ok: (d) => 'news' in d });
   }
 
-  /** What visitors sent in and no editor has dealt with yet (server/contributions.js). */
+  /** → { waiting, asked }: what visitors sent in and no editor has dealt with yet, and who asked to hear about theirs (server/contributions.js). */
   async readSentIn() {
-    return (await this.#ownServer('/contributions', { ok: (d) => Array.isArray(d.waiting) })).waiting;
+    return this.#ownServer('/contributions', { ok: (d) => Array.isArray(d.waiting) });
   }
 
-  /** `what`: 'take' (it is in a change now) or 'remove' (it is live, or turned down: its last copy here goes). */
-  async clearSentIn(id, what) {
-    return this.#ownServer('/contributions', { method: 'POST', body: { id, do: what }, ok: (d) => typeof d.found === 'boolean' });
+  /** `what`: 'take' (it is in a change now), 'live' (it is on the site), 'remove' (turned down); for who asked to hear: 'told' (about `of`, ids) or 'forget'. */
+  async clearSentIn(id, what, of) {
+    return this.#ownServer('/contributions', { method: 'POST', body: { id, do: what, of }, ok: (d) => typeof d.found === 'boolean' });
   }
 
   /** What the server can check about who holds the site (server/holders.js). Admins only. */

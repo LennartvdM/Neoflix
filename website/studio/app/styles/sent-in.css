@@ -13,5 +13,12 @@
 .st-sent-worry svg { flex: none; margin-top: 3px; color: var(--st-warning); }
 .st-sent-card footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--st-border); }
 .st-sent-card footer .st-btn { text-decoration: none; }
+.st-sent-part { margin: 34px 0 12px; font-size: 17px; font-weight: 600; color: var(--st-text); }
+.st-sent-who { margin-top: 26px; font-size: 13.5px; color: var(--st-text-2); }
+.st-sent-who summary { width: fit-content; cursor: pointer; border-radius: 6px; }
+.st-sent-who p { margin: 8px 0 0; max-width: 68ch; line-height: 1.55; color: var(--st-muted); }
+.st-sent-who ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.st-sent-who li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--st-border); overflow-wrap: anywhere; }
+.st-sent-who li span span { display: block; color: var(--st-muted); }
 .st-sent-state { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; font-size: 13.5px; color: var(--st-text-2); }
 .st-sent-state svg { color: var(--st-success); }

@@ -27,6 +27,26 @@ export const pageKindOf = (kind) => kind.answers || kind.id;
 /** The switched-on kind that answers the ones of kind `id`, or undefined. */
 export const answersTo = (id, all = CONTRIBUTIONS) => all.find((k) => k.on && k.answers === id);
 
+/**
+ * What is new for the people who asked to hear about what they sent: → one
+ * entry for each who has news, { ...asked, item, onSite, answers }. `asked`
+ * is the server's list ({ id, kind, email, told: [ids they heard about] }),
+ * `live` what is on the site per kind ({ lessons: [item, …] }). `onSite` is
+ * true until they heard that theirs is there; `answers` are the ones they
+ * haven't heard of.
+ */
+export function newsFor(asked, live, all = CONTRIBUTIONS) {
+  return asked.flatMap((a) => {
+    const item = live[a.kind]?.find((x) => x?.id === a.id);
+    if (!item) return [];
+    const heard = new Set(a.told);
+    const kind = answersTo(a.kind, all);
+    const answers = kind ? (live[kind.id] || []).filter((x) => x?.to === a.id && !heard.has(x.id)) : [];
+    const onSite = !heard.has(a.id);
+    return onSite || answers.length ? [{ ...a, item, onSite, answers }] : [];
+  });
+}
+
 /** Does this look like the id of a subject (`subjects` in site.contributions.js)? */
 const isId = (v) => typeof v === 'string' && /^[A-Za-z0-9][\w-]{0,63}$/.test(v);
 
@@ -59,8 +79,9 @@ const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"
  * right yet ('email' and 'agree' beside the kind's own), and is empty when
  * it can be sent. An answer also has `to`, the id of what it answers. For a
  * kind with subjects, `item.about` is the id of the one that was chosen, if any.
+ * `tell` is there, true, when they want to hear what becomes of it.
  */
-export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
+export function checkSent(kind, { item: given, email: from, agreed, to, tell } = {}) {
   const item = {};
   const faults = {};
   for (const f of kind.fields) {
@@ -74,10 +95,12 @@ export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
   if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= `Use at most ${MAX_LINKS} web addresses in all.`;
   const email = tidy(from);
   if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
+  if (!email && tell === true) faults.email = 'We need your address to write to you.';
   if (agreed !== true) faults.agree = 'Please confirm this first.';
-  if (!kind.answers) return { item, email, faults };
+  const more = tell === true ? { tell } : {};
+  if (!kind.answers) return { item, email, faults, ...more };
   if (!isId(to)) faults.to = 'It isn’t clear what this answers.';
-  return { item, email, faults, to };
+  return { item, email, faults, to, ...more };
 }
 
 const MONTH = '(?:jan|feb|mar|maart|apr|may|jun|jul|aug|sep|oct|nov|dec|mrt|mei|okt)[a-z]*';

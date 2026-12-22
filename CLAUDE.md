@@ -68,7 +68,8 @@ working in; they're short, and GitHub renders them when browsing too.
   (`studio/server/contributions.js`) until an editor puts it on its page, which is
   an ordinary edit: **nothing may publish it by itself**, and nothing about
   the sender is kept but what they typed. The waiting copy goes once it is
-  live; `/privacy` promises that.
+  live; only the address of who asked to hear about it stays, for at most a
+  year. `/privacy` promises that. An editor writes to them: the site sends no mail.
 - **Who holds what** → the Studio's page `#/holders` (admins only):
   `studio/server/holders.js` says what the server can check,
   `website/holders.config.js` what a person wrote down, and

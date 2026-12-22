@@ -24,6 +24,7 @@ import './privacy.css';
 const CONTACT = CONTACT_EMAIL;
 const UPDATED = lastSwitched(OURS);
 const KINDS = openKinds(); // what visitors can send in (site.contributions.js)
+const ANSWERED = KINDS.some((k) => k.answers);
 
 export default function PrivacyPage() {
   const transitionNavigate = useTransitionNavigate();
@@ -139,7 +140,9 @@ export default function PrivacyPage() {
             </p>
             <p>
               Your e-mail address is optional. We use it to write to you about what you sent, never show it on the site, and delete it together
-              with the waiting copy. To stop floods of messages, our host counts how often one IP address sends something in a minute; we don’t
+              with the waiting copy. If you ask us to write when it is on the site{ANSWERED && ' or someone answers it'}, we keep the address for
+              that until {ANSWERED ? 'at most a year after it went on the site' : 'we have'}, or until you tell us to stop. To stop floods of
+              messages, our host counts how often one IP address sends something in a minute; we don’t
               see or keep that address. What is on the site is public{PUBLIC_SOURCE && ', and so is its history in the site’s source'}. If you want something of yours corrected or taken off, write to us.
             </p>
           </section>}

@@ -131,10 +131,12 @@
 
 .contributions__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+.contributions .contributions__tell { margin-top: -8px; }
+
 .contributions__agree { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
 .contributions__agree legend { margin-bottom: 8px; padding: 0; color: var(--co-navy); font-size: 15.5px; font-weight: 660; }
-.contributions__agree label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.55; cursor: pointer; }
-.contributions__agree input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--co-link); }
+.contributions :is(.contributions__agree label, .contributions__tell) { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.55; cursor: pointer; }
+.contributions :is(.contributions__agree, .contributions__tell) input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--co-link); }
 .contributions__agree [aria-invalid] { outline: 2px solid var(--co-fault); outline-offset: 1px; }
 
 .contributions__doubt { margin: 0; padding: 14px 16px; border-radius: 10px; background: #fdf3df; color: #5b4312; font-size: 15px; line-height: 1.55; }

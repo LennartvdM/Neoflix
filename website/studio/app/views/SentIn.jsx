@@ -10,23 +10,38 @@ import { kindById, pageKindOf, usedKinds } from '../../../shared/contributions.j
 import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
 import SentInCard from '../components/SentInCard.jsx';
+import { ToldCard, WhoAsked } from '../components/ToldCard.jsx';
 import TopBar from '../components/TopBar.jsx';
 import { whosePage } from '../../core/describedPage.js';
 import { listedPages, usePagesIndex } from '../state/pages.js';
 import { useSummary } from '../state/tree.js';
 import { useJsFile } from '../site/useJsFile.js';
 import { useWs } from '../state/workspace.js';
-import { markTaken, refreshSentIn, turnDown, useSentIn } from '../state/sentIn.js';
+import { forget, markTaken, markTold, refreshSentIn, turnDown, useSentIn } from '../state/sentIn.js';
 import { href } from '../lib/router.js';
 import '../styles/sent-in.css';
 
 export default function SentIn() {
   const status = useSentIn((s) => s.status);
   const waiting = useSentIn((s) => s.waiting);
+  const news = useSentIn((s) => s.news);
+  const asked = useSentIn((s) => s.asked);
   const error = useSentIn((s) => s.error);
+  const me = useWs((s) => s.user?.name || '');
+  const ask = useAsk();
   React.useEffect(() => {
     refreshSentIn();
   }, []);
+  const failed = (e) => toast(e.message, { tone: 'error' });
+  const stop = async (a) => {
+    const ok = await ask.confirm({
+      title: 'Forget their address?',
+      message: `${a.email} is deleted here, and you won’t be asked to write to them again. What they sent stays on the site.`,
+      confirmLabel: 'Forget it',
+      tone: 'danger',
+    });
+    if (ok) await forget(a.id).catch(failed);
+  };
   const kinds = usedKinds().filter((k) => waiting.some((x) => x.kind === k.id));
   return (
     <>
@@ -52,10 +67,19 @@ export default function SentIn() {
               <Button onClick={() => refreshSentIn()}>Try again</Button>
             </div>
           )}
-          {status === 'ready' && !waiting.length && <p className="st-card-panel st-sent-note">Nothing is waiting. When someone sends something, it appears here.</p>}
+          {status === 'ready' && !waiting.length && !news.length && <p className="st-card-panel st-sent-note">Nothing is waiting. When someone sends something, it appears here.</p>}
           {kinds.map((k) => (
             <OfKind key={k.id} kind={k} waiting={waiting.filter((x) => x.kind === k.id)} />
           ))}
+          {news.length > 0 && (
+            <>
+              <h2 className="st-sent-part">Write back</h2>
+              {news.map((n) => (
+                <ToldCard key={n.id} news={n} from={me} onTold={() => markTold(n).catch(failed)} onForget={() => stop(n)} />
+              ))}
+            </>
+          )}
+          {asked.length > 0 && <WhoAsked asked={asked} onForget={stop} />}
         </div>
       </div>
     </>

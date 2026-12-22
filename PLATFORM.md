@@ -75,6 +75,8 @@ What ties it to Neoflix, largest first:
 - [x] Subjects that gather what was sent in and who works on it. See the log.
 - [x] An overview of a chapter's pages that shows what is new on each: a line
       its keeper writes, and the newest thing they sent in. See the log.
+- [x] Someone who sent something in hears that it is on the site, and that it was
+      answered: an editor writes to them, with the message ready. See the log.
 - [ ] A worksheet to fill in, print and keep, for any site with a guide. Neoflix
       has one of its own (`pages/session/`); make it shared when a second site
       wants one, not before.
@@ -696,3 +698,19 @@ again, published, built, and looked at on three sizes. *Not done:* the picture o
 paper's page at its publisher (those sites turn robots away) and the PubMed
 number, which stays a field to fill in. *Neoflix:* new in the editor; the
 live pages are the same.
+
+**2026-12-22, writing back.** *Expected:* people send something once, and never
+again if they don't hear what came of it. The address went the moment a lesson was
+live, so nobody could tell its writer about an answer. *Built:* a box to tick on
+the form; the server then keeps the address, with nothing but the id of what it
+is about; *Sent in* shows who has news, with the message written and the link in it.
+*Chosen:* the editor sends it from their own mail. A mail service would be one more
+account to hold and hand over, and a message from a person gets an answer. Off
+unless ticked, gone after a year, or when they say stop. For that there is a list
+of everyone who asked, also when there is no news: without it "delete my address"
+could not be done. *Found on the way:* a link to one lesson (`/lessons#…`), as on the
+overview of hospitals, opened the page at the top, because the browser looks for it
+before the page is drawn. It now goes to the lesson. *Proven:* on a copy, from the
+form to the second message. *Not done:* an editor has to look in the Studio to see it; the
+number in the sidebar is the only signal. *Neoflix:* nothing changes while Lessons
+is off.

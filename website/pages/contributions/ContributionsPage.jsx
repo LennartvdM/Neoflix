@@ -135,11 +135,18 @@ function Subject({ subject, words }) {
 export default function ContributionsPage({ kind, words, items: all, answers = [], subjects: given = [], send }) {
   useContentVersion();
   const navigate = useTransitionNavigate();
-  const { search } = useLocation();
+  const { search, hash } = useLocation();
   const subjects = given.filter((s) => s?.id && s.name?.trim());
   const subject = subjects.find((s) => s.id === new URLSearchParams(search).get('about'));
   const items = subject ? all.filter((x) => x.about === subject.id) : all;
   const answerKind = answersTo(kind.id);
+  const page = useRef(null);
+  // A link to one of them, as an editor sends it to whoever wrote it: the
+  // browser looked for it before this page was there.
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (/^[\w-]+$/.test(id)) page.current?.querySelector(`[id="${id}"]`)?.scrollIntoView({ block: 'start' });
+  }, [hash]);
   const form = useRef(null);
   const toForm = () => {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -147,7 +154,7 @@ export default function ContributionsPage({ kind, words, items: all, answers = [
     form.current?.querySelector('input, textarea')?.focus({ preventScroll: true });
   };
   return (
-    <div className="contributions">
+    <div className="contributions" ref={page}>
       <div className="contributions__inner">
         <header className="contributions__head">
           <h1>{words.heading}</h1>
