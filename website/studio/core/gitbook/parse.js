@@ -26,7 +26,7 @@ const PAIRED = new Set(['hint', 'tabs', 'tab', 'content-ref', 'stepper', 'step',
 // Tags whose end tag is optional (present when there is a caption).
 const OPTIONAL_END = new Set(['embed', 'file']);
 // Tags that never have one.
-const SINGLE = new Set(['worldmap', 'include', 'raw']);
+const SINGLE = new Set(['worldmap', 'pages', 'include', 'raw']);
 
 export function liquidAttrs(str) {
   const out = {};
@@ -234,6 +234,7 @@ function liquidContainer(text, start, openEnd, isEnd, name, attrs, to, ctx) {
   if (SINGLE.has(name)) {
     const end = lineEndAfter(text, openEnd, to);
     if (name === 'worldmap') return { json: { type: 'worldmap', attrs: { city: attrs.city ?? null } }, end };
+    if (name === 'pages') return { json: { type: 'pageList' }, end };
     return raw(end);
   }
 

@@ -119,6 +119,23 @@ export function navTitle(slug) {
   return navTitles.get(slug) ?? pageMeta[slug]?.title ?? '';
 }
 
+/** The pages right under a page, in the navigation's order. */
+export function childrenOf(slug) {
+  const find = (items) => {
+    for (const item of items || []) {
+      if (item.slug === slug) return item;
+      const hit = find(item.children);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  for (const section of navSections) {
+    const hit = find(section.items);
+    if (hit) return (hit.children || []).map((c) => c.slug).filter((s) => s != null && pageMeta[s]);
+  }
+  return [];
+}
+
 export function neighbors(slug) {
   const i = orderedSlugs.indexOf(slug);
   if (i === -1) return { prev: null, next: null };

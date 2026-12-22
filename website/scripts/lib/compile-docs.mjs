@@ -185,6 +185,10 @@ export function preprocessLiquid(src) {
     },
   );
 
+  // {% pages %} — a card for every page under this one (blocks/PageList.jsx).
+  // Ours too, not GitBook's.
+  out = out.replace(/\{%\s*pages\s*%\}/g, '\n<div data-gb="pages"></div>\n');
+
   // <figure><img src="X" alt="A"><figcaption>C</figcaption></figure>
   //   → sentinel div that survives markdown parsing and gets lifted back
   //     into a `figure` AST node in the collapse pass.
@@ -628,6 +632,7 @@ export function convertHtml(node, ctx) {
     if (kind === "worldmap") {
       return { type: "worldmap", city: attrs.city || null };
     }
+    if (kind === "pages") return { type: "pageList", of: pageSlugFromRelPath(ctx.relPath) };
     if (kind === "contentref") {
       const resolved = resolveInternalLink(attrs.url || "", ctx.relPath, ctx.pageSlugs);
       const slug = resolved && resolved.internal ? resolved.href.replace(/^\/toolbox\/?/, "").replace(/#.*$/, "") : null;

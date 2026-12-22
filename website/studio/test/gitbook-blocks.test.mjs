@@ -63,6 +63,7 @@ const everything = {
     { type: 'worldmap', attrs: { city: 'vienna' } },
     { type: 'worldmap' },
     { type: 'contentRef', attrs: { url: 'welcome/faqs.md', label: 'faqs.md' } },
+    { type: 'pageList' },
     { type: 'button', attrs: { href: 'https://neoflix.care', label: 'Visit', kind: 'secondary' } },
     { type: 'table', attrs: { align: ['left', 'center'] }, content: [
       { type: 'tableRow', content: [{ type: 'tableHeader', content: [p(t('Name'))] }, { type: 'tableHeader', content: [p(t('Value | pipe'))] }] },

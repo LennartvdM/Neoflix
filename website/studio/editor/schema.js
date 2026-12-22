@@ -32,7 +32,7 @@ import CodeBlock from '@tiptap/extension-code-block';
 export const BLOCK_TYPES = [
   'paragraph', 'heading', 'bulletList', 'orderedList', 'taskList', 'blockquote',
   'codeBlock', 'horizontalRule', 'hint', 'tabs', 'tab', 'embed', 'fileBlock',
-  'figure', 'cards', 'details', 'worldmap', 'contentRef', 'stepper', 'step',
+  'figure', 'cards', 'details', 'worldmap', 'contentRef', 'pageList', 'stepper', 'step',
   'columns', 'column', 'table', 'htmlBlock', 'liquidBlock', 'button',
 ];
 
@@ -105,6 +105,7 @@ export const FileBlock = atom('fileBlock', { src: '', caption: '' });
 export const Figure = atom('figure', { src: '', alt: '', caption: '', width: null, extra: null });
 export const Worldmap = atom('worldmap', { city: null });
 export const ContentRef = atom('contentRef', { url: '', label: '' });
+export const PageList = atom('pageList', {});
 export const Button = atom('button', { href: '', label: 'Button', kind: 'primary', html: null });
 export const HtmlBlock = atom('htmlBlock', { html: '' });
 export const LiquidBlock = atom('liquidBlock', { source: '' });
@@ -226,7 +227,7 @@ export const baseExtensions = [
   CodeBlockGB,
   Hint, Tabs, Tab, Stepper, Step, Columns, Column,
   Details, DetailsSummary, DetailsContent,
-  Embed, FileBlock, Figure, Worldmap, ContentRef, Button, HtmlBlock, LiquidBlock,
+  Embed, FileBlock, Figure, Worldmap, ContentRef, PageList, Button, HtmlBlock, LiquidBlock,
   Image, HtmlInline, LiquidInline,
   Cards, Card, CardCell,
   SourceIds,

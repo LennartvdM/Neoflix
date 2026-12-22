@@ -423,6 +423,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
         r.refs.push({ url: node.url, text: '', kind: 'embed', where });
         break;
       case 'worldmap':
+      case 'pageList':
       case 'code':
         r.media++;
         break;

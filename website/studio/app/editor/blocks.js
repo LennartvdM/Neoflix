@@ -6,7 +6,7 @@
 import {
   Type, Heading1, Heading2, Heading3, List, ListOrdered, ListChecks, Quote, Minus, Code2, Info, CheckCircle2, AlertTriangle,
   OctagonAlert, PanelTop, ChevronsDownUp, ListOrdered as Steps, Columns2, Columns3, Table2, LayoutGrid, Image, Paperclip, Globe2,
-  FileText, MousePointerClick, Map, Code, ThumbsUp,
+  FileText, ListTree, MousePointerClick, Map, Code, ThumbsUp,
 } from 'lucide-react';
 import { pickMedia } from '../components/pickers.jsx';
 import { assetRef } from '../lib/assets.js';
@@ -106,6 +106,7 @@ export const BLOCKS = [
   },
   { id: 'embed', group: 'Media', title: 'Embed a URL', desc: 'Link card for an article or video', icon: Globe2, keys: 'embed url link video youtube vimeo article', run: insert({ type: 'embed', attrs: { url: '' } }) },
   { id: 'contentRef', group: 'Media', title: 'Page link', desc: 'A card linking to another page', icon: FileText, keys: 'page link content ref reference', run: insert({ type: 'contentRef', attrs: { url: '' } }) },
+  { id: 'pageList', group: 'Media', title: 'Pages under this one', desc: 'A card for each, kept up to date by itself', icon: ListTree, keys: 'pages under this one list overview index subpages children contents', run: insert({ type: 'pageList' }) },
   { id: 'button', group: 'Media', title: 'Button', desc: 'A call-to-action button', icon: MousePointerClick, keys: 'button cta action', run: insert({ type: 'button', attrs: { label: 'Read more', href: '', kind: 'primary' } }) },
   ...(WORLD_MAP ? [{ id: 'worldmap', group: 'Media', title: 'World map', desc: `Where ${SITE_NAME} is used`, icon: Map, keys: 'world map neoflix locations cities', run: insert({ type: 'worldmap' }) }] : []),
   { id: 'html', group: 'Advanced', title: 'HTML', desc: 'Raw HTML, kept verbatim', icon: Code, keys: 'html raw embed code advanced', run: insert({ type: 'htmlBlock', attrs: { html: '<div>\n\n</div>' } }) },

@@ -107,6 +107,7 @@ to drag it, duplicate it or turn it into something else.
 | Code blocks with language and title | ✓ With syntax highlighting |
 | Images with captions, files, embeds | ✓ Upload or pick from the media library |
 | Buttons, page links, inline colours | ✓ |
+| — | *Pages under this one* (`{% pages %}`): a card for each page under the page it stands on, from the tree and the pages’ own descriptions; nobody keeps the list |
 | The Neoflix world map | ✓ Pick the city |
 | HTML / GitBook-only syntax | Kept exactly as written; editable as source |
 | Change requests, review, merge | ✓ Backed by GitHub pull requests |

@@ -66,8 +66,8 @@ What ties it to Neoflix, largest first:
 - [ ] Switch such a kind on in the Studio, instead of in the code.
 - [x] Pages kept by someone who can change those and nothing else, such as
       a hospital's own page. The gate holds them to it. See the log.
-- [ ] Somewhere for the hospitals' own pages to stand: today that is a
-      chapter of the toolbox; an index of them (a list, a map) could come.
+- [x] Somewhere for the hospitals' own pages to stand: a chapter of the
+      toolbox, whose front page lists them by itself (`{% pages %}`).
 - [ ] Someone's page that moves to another address drops out of what they
       keep, until an admin ticks it again.
 - [ ] Accounts for contributors, replies, following: that needs sign-up, a
@@ -488,3 +488,16 @@ since merging puts live whatever else is in there, and they don't see what
 visitors sent in, which has addresses in it. They can't add, move or rename
 pages: an admin makes the page, they fill it. *Neoflix:* an admin finds one more
 choice under *Settings → People*; for everyone there now nothing changes.
+
+**2026-12-22, an overview that keeps itself.** *Expected:* a page that lists
+the hospitals, switched on per site like the lessons. *Chosen instead:* a block,
+*Pages under this one*, for any page of the toolbox: a card for each page
+under it, with its name and description. The hospitals are then a chapter like
+any other, an admin adds one by adding a page, and there is no second list, no
+switch and no new kind of page. *Proven:* in a real browser behind the gate:
+put in with `/`, the same cards in the editor, in the preview and on the built
+site (laptop, tablet, phone); a page that is renamed is renamed on its card; a
+page with nothing under it says so to the editor and shows visitors nothing.
+*Dead end:* a page of its own at `/hospitals`: it needed its own route, words,
+search entry and editor, and a list of names somebody had to keep. *Neoflix:*
+one more block in the `/` menu; no page uses it, so the site is the same.

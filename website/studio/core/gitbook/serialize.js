@@ -189,6 +189,8 @@ export function serializeBlock(node, ctx = fresh, marker = null) {
     }
     case 'worldmap':
       return a.city ? `{% worldmap city="${a.city}" %}` : '{% worldmap %}';
+    case 'pageList':
+      return '{% pages %}';
     case 'contentRef':
       return `{% content-ref url="${a.url}" %}\n[${a.label || a.url}](${linkDest(a.url)})\n{% endcontent-ref %}`;
     case 'button':

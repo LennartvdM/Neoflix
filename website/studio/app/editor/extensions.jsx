@@ -19,7 +19,7 @@ import { baseExtensions } from '../../editor/schema.js';
 import { parsePage } from '../../core/gitbook/parse.js';
 import { HintView, TabsView, StepperView, ColumnsView, DetailsView, ViewState } from './nodeviews/containers.jsx';
 import { EmbedView, FileView, FigureView, InlineImageView, WorldmapView } from './nodeviews/media.jsx';
-import { ContentRefView, ButtonView, CardsView, CardView } from './nodeviews/links.jsx';
+import { ContentRefView, PageListView, ButtonView, CardsView, CardView } from './nodeviews/links.jsx';
 import { CodeBlockView, HtmlBlockView, LiquidBlockView, HtmlInlineView, LiquidInlineView } from './nodeviews/raw.jsx';
 import SlashMenu from './SlashMenu.jsx';
 import { filterBlocks, runBlock } from './blocks.js';
@@ -41,6 +41,7 @@ const VIEWS = {
   image: InlineImageView,
   worldmap: WorldmapView,
   contentRef: ContentRefView,
+  pageList: PageListView,
   button: ButtonView,
   cards: CardsView,
   card: CardView,

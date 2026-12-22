@@ -11,6 +11,7 @@ import Expandable from './blocks/Expandable';
 import Stepper from './blocks/Stepper';
 import Columns from './blocks/Columns';
 import ContentRef from './blocks/ContentRef';
+import PageList from './blocks/PageList';
 import Button from './blocks/Button';
 import { TaskItem } from './blocks/Checklist';
 
@@ -145,6 +146,8 @@ export default function DocsNode({ node }) {
       return <div>{kids()}</div>;
     case 'contentRef':
       return <ContentRef href={node.href} slug={node.slug} url={node.url} />;
+    case 'pageList':
+      return <PageList of={node.of} />;
     case 'button':
       return <Button href={node.href} internal={node.internal} kind={node.kind} label={node.label} />;
 

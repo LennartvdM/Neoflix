@@ -7,6 +7,7 @@ import { FileText, ArrowRight, Pencil, Link2, Image as ImageIcon, Plus, Trash2, 
 import { CARD_COLORS, CARD_MEANINGS } from '../../../../shared/cardTones.js';
 import { pickPage, pickMedia, relativeMd, resolveMd } from '../../components/pickers.jsx';
 import { usePagesIndex } from '../../state/pages.js';
+import { useSummary, findByPath } from '../../state/tree.js';
 import { displayUrl, assetRef, assetName } from '../../lib/assets.js';
 import { docAbs } from '../../config.js';
 import { IconButton, Field, Segmented, Menu, Popover } from '../../components/ui.jsx';
@@ -45,6 +46,37 @@ export function ContentRefView({ node, updateAttributes, selected, editor }) {
           {editor.isEditable && <IconButton icon={Pencil} label="Change page" onClick={choose} />}
           <ArrowRight size={16} color="var(--st-faint)" />
         </div>
+      </div>
+    </NodeViewWrapper>
+  );
+}
+
+/** The cards visitors get, one for each page under this one: there is nothing to fill in. */
+export function PageListView({ selected, editor }) {
+  const rel = pageRel(editor);
+  const tree = useSummary();
+  const pages = usePagesIndex((s) => s.pages);
+  const under = (tree && findByPath(tree, rel)?.node.children) || [];
+  return (
+    <NodeViewWrapper className="st-block" data-drag-handle>
+      <div className="st-card-block st-pagelist" data-selected={selected || undefined} contentEditable={false}>
+        {under.length > 0 && (
+          <div className="st-cards">
+            {under.map((n) => (
+              <div key={n.path} className="st-card">
+                <div className="st-card-body">
+                  <strong>{n.title}</strong>
+                  {pages[docAbs(n.path)]?.description && <p>{pages[docAbs(n.path)].description}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="st-pagelist-note">
+          {under.length
+            ? 'A card for each page under this one. Add, move or rename a page and the cards follow; the line under a title is that page’s description.'
+            : tree && 'There are no pages under this one yet. Add one in the page tree and it gets a card here.'}
+        </p>
       </div>
     </NodeViewWrapper>
   );

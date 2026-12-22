@@ -779,6 +779,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-card-block-form { padding: 12px 14px; border-top: 1px solid var(--st-border); background: var(--st-bg-subtle); display: grid; gap: 10px; }
 .st-card-block-form .st-field { margin: 0; }
 
+.st-pagelist { padding: 14px; }
+.st-pagelist .st-card-body p { margin: 4px 0 0; color: var(--st-muted); }
+.st-pagelist .st-cards + .st-pagelist-note { margin-top: 12px; }
+.st-pagelist-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--st-muted); }
+
 .st-figure { margin: 0; text-align: center; }
 .st-figure-frame { position: relative; display: inline-block; max-width: 100%; border-radius: 8px; overflow: hidden; background: var(--st-bg-sunken); }
 .st-figure img { display: block; max-width: 100%; height: auto; }

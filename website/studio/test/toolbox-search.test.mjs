@@ -91,6 +91,12 @@ test('the words inside every kind of block are searchable', () => {
   for (const w of ['hintword', 'tabtitleword', 'tabbodyword', 'summaryword', 'detailsword', 'cardword', 'taskword']) assert.ok(text.includes(w), w);
 });
 
+test('{% pages %} knows which page it stands on, also when it fronts a folder', () => {
+  const of = (rel) => compilePage('# X\n\nBefore\n\n{% pages %}\n\nAfter', rel, ctx()).ast.children.map((n) => (n.type === 'pageList' ? n.of : n.type));
+  assert.deepEqual(of('hospitals/README.md'), ['paragraph', 'hospitals', 'paragraph']);
+  assert.deepEqual(of('a/b.md'), ['paragraph', 'a/b', 'paragraph']);
+});
+
 test('the real toolbox: every page is indexed and can be found by its own title', () => {
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name.startsWith('.') ? [] : walk(path.join(dir, e.name))) : e.name.endsWith('.md') && e.name !== 'SUMMARY.md' ? [path.join(dir, e.name)] : []));
   const pages = walk(DOCS).map((file) => {
