@@ -400,7 +400,7 @@ function CRDetail({ cr }) {
     return () => {
       alive = false;
     };
-  }, [live, cr.branch, headHere, reload, cr.updatedAt]);
+  }, [live, cr.branch, headHere, reload, cr.updatedAt, cr.headSha]);
 
   const [preview, setPreview] = useState(null);
   useEffect(() => {
@@ -445,7 +445,7 @@ function CRDetail({ cr }) {
       await updateFromLive(cr);
       setReload((n) => n + 1);
     } catch (e) {
-      toast(e.code === 'conflict' ? 'Live changed the same lines as this change request, so the two can’t be combined automatically.' : e.message, { tone: 'error', timeout: 8000 });
+      toast(e.message, { tone: 'error', timeout: 8000 });
     } finally {
       setBusy(null);
     }

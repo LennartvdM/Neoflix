@@ -61,9 +61,7 @@ What ties it to Neoflix, largest first:
 
 ## Open, most valuable first
 
-- [ ] Two people who changed the same sentence. *Bring in live changes* says
-      the two can't be combined and leaves it there: the change request can
-      then only be closed. She should see both sentences and choose.
+- [x] Two people who changed the same sentence: she sees both and chooses.
 - [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
 - [x] A field for a picture, chosen or uploaded in the editor.
@@ -390,3 +388,20 @@ imitation GitHub the tests use called it a conflict whenever both sides had
 touched a file, and real git doesn't; it now lets git do the merging. The
 rehearsal also showed what is left when two people change the same sentence:
 nothing. That is the top of the list. *Not proven:* the deploy itself, at Netlify.
+
+**2026-12-22, the same words, twice.** *Expected:* GitHub gives up on a file as
+soon as both sides changed the same lines, but nearly all of it needs no
+person: only the sentence does. So the Studio works out the rest and asks about
+that, with both versions side by side. *Proven:* two people changed one
+paragraph and the tagline. Merging asked two questions, offered both edits to
+the paragraph as one, and live got what was chosen, an edit elsewhere in the
+same change request, and what the other had published. 400 random texts: nothing
+one side alone changed was lost. *Changed on the server:* it accepts a commit
+that brings live in, judged by what it makes of the live site. An older live is
+refused, or old code could come back in by that door. *Learnt:* after *Bring in
+live changes* on a change request that wasn't open for editing, the Studio
+went on asking GitHub to merge the version before it, until its next look at
+the list up to two minutes later. By the code it did so before this too; only a
+rehearsal that went on to merge showed it. *Not covered:*
+two people who move the same page to different places choose by file, and may
+have to put the page tree right by hand.

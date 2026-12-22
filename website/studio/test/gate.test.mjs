@@ -528,6 +528,36 @@ test('only the Studio’s own calls on its own repository get through', async ()
   assert.equal(Buffer.from(calls.at(-1).body).toString(), blob);
 });
 
+test('live brought into a change request by hand: judged by what it makes of the live site', async (t) => {
+  const HOME = 'website/pages/home/content.js';
+  const home = (words, code = '') => `export let TAGLINE = '${words}';\n${code}`;
+  const gh = await startFakeGitHub({ owner: 'LennartvdM', repo: 'Neoflix', files: { [HOME]: home('Old'), 'build.sh': 'true\n' } });
+  t.after(() => gh.close());
+  const gate = createGate({ env: { ...ENV, STUDIO_GITHUB_TOKEN: gh.token }, now: () => T0, fetch: googleFetch({}, (url, init) => fetch(`${gh.apiBase}${String(url).slice('https://api.github.com'.length)}`, init)) });
+  const session = await signIn(gate);
+  gh.refs.set('refs/heads/studio/a', gh.head('main'));
+  const first = gh.head('main');
+  gh.commitFiles('studio/a', { [HOME]: home('Mine') });
+  const older = gh.commitFiles('main', { [HOME]: home('Live'), 'build.sh': 'newer\n' }) || gh.head('main');
+  const live = (gh.commitFiles('main', { [HOME]: home('Live', '// newest code\n'), 'build.sh': 'newest\n' }), gh.head('main'));
+  const made = (onto, files, parents) => {
+    const flat = gh.flatten(gh.objects.get(onto).tree);
+    for (const [p, text] of Object.entries(files)) flat.set(p, { sha: gh.putBlob(Buffer.from(text)), mode: '100644' });
+    return gh.putCommit({ tree: gh.buildTree(flat), parents, message: 'x', author: { name: 'x' } });
+  };
+  const move = async (sha) => (await get(gate, `/studio-api/gate${R}/git/refs/heads/studio/a`, { method: 'PATCH', headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: JSON.stringify({ sha, force: false }) })).status;
+  const at = gh.head('studio/a');
+  assert.equal(await move(made(live, { 'build.sh': 'mine\n' }, [at, live])), 403, 'a file that isn’t hers');
+  assert.equal(await move(made(live, { [HOME]: home('Mine', '// my code\n') }, [at, live])), 403, 'more than words');
+  const stranger = made(first, { 'build.sh': 'elsewhere\n' }, [first]);
+  assert.equal(await move(made(stranger, {}, [at, stranger])), 403, 'a commit that never was live');
+  assert.equal(await move(made(live, {}, [live, at])), 403, 'the wrong way around');
+  assert.equal(await move(made(live, { [HOME]: home('Mine', '// newest code\n') }, [at, live])), 200);
+  // live as it was before doesn't come back in by the same door
+  const now = gh.head('studio/a');
+  for (const back of [older, first]) assert.equal(await move(made(back, {}, [now, back])), 403, 'an older live');
+});
+
 test('what only admins may change, the gate keeps from moderators', async (t) => {
   const IDENTITY = 'website/site.config.js';
   const src = "export const SITE_NAME = 'Old';\nexport const REPO = { owner: 'a', name: 'b' };\n";

@@ -372,10 +372,10 @@ export class GitHubBackend {
     return r.object.sha;
   }
 
-  async commit(ref, { message, changes, expectedHead } = {}) {
+  async commit(ref, { message, changes, expectedHead, onto } = {}) {
     if (!ref) throw new StudioError('invalid', 'commit() needs a branch.');
     if (!message || !String(message).trim()) throw new StudioError('invalid', 'A commit needs a message.');
-    if (!Array.isArray(changes) || changes.length === 0) throw new StudioError('invalid', 'Nothing to commit: no changes given.');
+    if (!Array.isArray(changes) || (changes.length === 0 && !onto)) throw new StudioError('invalid', 'Nothing to commit: no changes given.');
     for (const c of changes) validateChange(c);
 
     // 1. Where is the branch now? Refuse early if it moved since the editor loaded it.
@@ -383,7 +383,9 @@ export class GitHubBackend {
     if (expectedHead && expectedHead !== headSha) {
       throw new StudioError('conflict', `${ref} has new commits since you started editing. Reload to see them before saving.`, { expectedHead, actualHead: headSha });
     }
-    const parent = await this.#get(this.#repoPath(`/git/commits/${headSha}`));
+    // `onto`: the live commit this one brings in. The changes then stand on
+    // live's files, and the commit has both as parents.
+    const parent = await this.#get(this.#repoPath(`/git/commits/${onto || headSha}`));
 
     // 2. Upload contents as blobs (serially — see the header on secondary limits).
     const entries = [];
@@ -392,16 +394,20 @@ export class GitHubBackend {
         entries.push({ path: c.path, mode: '100644', type: 'blob', sha: null });
         continue;
       }
+      if (c.sha) {
+        entries.push({ path: c.path, mode: '100644', type: 'blob', sha: c.sha });
+        continue;
+      }
       const content = c.base64 !== undefined ? String(c.base64).replace(/\s+/g, '') : textToBase64(c.content);
       const { data: blob } = await this.#request('POST', this.#repoPath('/git/blobs'), { body: { content, encoding: 'base64' } });
       entries.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
     }
 
     // 3. New tree on top of the parent's, then the commit.
-    const { data: tree } = await this.#request('POST', this.#repoPath('/git/trees'), { body: { base_tree: parent.tree.sha, tree: entries } });
-    if (tree.sha === parent.tree.sha) return { sha: headSha }; // the edits changed nothing; don't make an empty commit
+    const tree = entries.length ? (await this.#request('POST', this.#repoPath('/git/trees'), { body: { base_tree: parent.tree.sha, tree: entries } })).data : parent.tree;
+    if (!onto && tree.sha === parent.tree.sha) return { sha: headSha }; // the edits changed nothing; don't make an empty commit
     const { data: commit } = await this.#request('POST', this.#repoPath('/git/commits'), {
-      body: { message, tree: tree.sha, parents: [headSha] },
+      body: { message, tree: tree.sha, parents: onto ? [headSha, onto] : [headSha] },
     });
 
     // 4. Move the branch — only as a fast-forward, so a concurrent save is never lost.
@@ -456,7 +462,7 @@ export class GitHubBackend {
       if (status === 'renamed' && f.previous_filename) entry.previousPath = f.previous_filename;
       files.push(entry);
     }
-    return { aheadBy: r.ahead_by, behindBy: r.behind_by, files };
+    return { aheadBy: r.ahead_by, behindBy: r.behind_by, base: r.merge_base_commit?.sha || null, files };
   }
 
   /** POST /merges, shared by mergeInto and updateFromBase. */
@@ -738,8 +744,8 @@ function validateChange(c) {
   if (c.path.startsWith('/') || c.path.split('/').some((s) => s === '' || s === '.' || s === '..')) {
     throw new StudioError('invalid', `Not a repo-relative path: "${c.path}".`);
   }
-  const kinds = [c.delete === true, typeof c.content === 'string', typeof c.base64 === 'string'].filter(Boolean).length;
-  if (kinds !== 1) throw new StudioError('invalid', `Change to ${c.path} must have exactly one of content, base64 or delete.`);
+  const kinds = [c.delete === true, typeof c.content === 'string', typeof c.base64 === 'string', SHA_RE.test(c.sha || '')].filter(Boolean).length;
+  if (kinds !== 1) throw new StudioError('invalid', `Change to ${c.path} must have exactly one of content, base64, sha or delete.`);
 }
 
 function userOf(u) {

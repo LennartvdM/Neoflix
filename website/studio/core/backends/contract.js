@@ -45,9 +45,12 @@
  *   readBinary(ref, path): Promise<{ base64: string, sha } | null>
  *   rawUrl(ref, path): string
  *       a URL an <img>/<video> can load directly
- *   commit(ref, { message, changes, expectedHead? }): Promise<{ sha }>
+ *   commit(ref, { message, changes, expectedHead?, onto? }): Promise<{ sha }>
  *       ONE atomic commit on branch `ref`.
- *       changes: Array<{ path, content?: string, base64?: string, delete?: true }>
+ *       changes: Array<{ path, content?: string, base64?: string, sha?: string, delete?: true }>
+ *       (sha: a file's content that is in the repository already)
+ *       onto: a commit of the live branch to bring in; the changes then stand
+ *       on its files (core/combine.js).
  *       expectedHead: if given and the branch has moved on, throw
  *       StudioError('conflict') instead of committing.
  *   head(ref): Promise<string>                         current commit sha
@@ -57,7 +60,7 @@
  *   createBranch(name, fromRef): Promise<{ name, sha }>
  *   deleteBranch(name): Promise<void>
  *   compare(base, head): Promise<{
- *     aheadBy, behindBy,
+ *     aheadBy, behindBy, base (the commit where the two parted),
  *     files: Array<{ path, status: 'added'|'modified'|'removed'|'renamed', previousPath? }>,
  *   }>
  *   mergeInto(head, base, { message }): Promise<{ sha }>

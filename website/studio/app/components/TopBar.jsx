@@ -24,6 +24,7 @@ import { usePagesIndex } from '../state/pages.js';
 import { describePath } from '../lib/describePath.js';
 import { Term } from './glossary.jsx';
 import AskToPublish from './AskToPublish.jsx';
+import CombineDialog from './CombineDialog.jsx';
 
 export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null, sitePath = null }) {
   const sidebar = useUi((s) => s.sidebar);
@@ -251,6 +252,7 @@ function PrimaryAction() {
       )}
       <MergeDialog open={merging} onClose={() => setMerging(false)} cr={cr} />
       <ConflictDialog />
+      <CombineDialog />
     </>
   );
 }
@@ -270,6 +272,10 @@ function MergeNow({ open, onClose, cr }) {
   const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  /** Live's changes in first. What there is to choose has a dialog of its own. */
+  const bringIn = async (target) => {
+    if (!(await updateFromLive(target))) onClose();
+  };
   useEffect(() => {
     if (!open || !cr) return;
     setCmp(null);
@@ -298,7 +304,14 @@ function MergeNow({ open, onClose, cr }) {
       await mergeChangeRequest(target);
       onClose();
     } catch (e) {
-      setError(e.code === 'conflict' && !e.detail?.moved ? 'The live site changed the same lines since this change request started. Use “Bring in live changes” first, then check the result.' : e.message);
+      if (e.code !== 'conflict' || e.detail?.moved) return setError(e.message);
+      // Live changed the same words since: put the two together first.
+      try {
+        await bringIn(ws.get().crs.find((c) => c.branch === cr.branch) || cr);
+        setError('The live site had changed since. Those changes are in this change request now: look it over, then merge.');
+      } catch (e2) {
+        setError(e2.message);
+      }
     } finally {
       setBusy(false);
     }
@@ -312,7 +325,7 @@ function MergeNow({ open, onClose, cr }) {
       footer={
         <>
           {cr.id != null && (
-            <Button variant="ghost" icon={RefreshCw} onClick={() => updateFromLive(cr).catch((e) => setError(e.message))} disabled={busy} title="Copy what was published to Live since this change request began into it, so the merge is checked against the site as it is now">
+            <Button variant="ghost" icon={RefreshCw} onClick={() => bringIn(cr).catch((e) => setError(e.message))} disabled={busy} title="Copy what was published to Live since this change request began into it, so the merge is checked against the site as it is now">
               Bring in live changes
             </Button>
           )}

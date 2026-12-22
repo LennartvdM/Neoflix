@@ -426,6 +426,19 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   let live = null;
   const liveBranch = async () => (live ||= (await repoGet(''))?.default_branch || null);
 
+  /** The last commit two have in common. */
+  const parted = async (a, b) => (await repoGet(`/compare/${encodeURIComponent(a)}...${b}`))?.merge_base_commit?.sha;
+  /** The last commit of live that is in `sha`. */
+  const partedFromLive = async (sha) => {
+    const main = await liveBranch();
+    return main && parted(main, sha);
+  };
+  /** Is `sha` a commit of live, and later than the live that branch `now` already has? */
+  const newerLive = async (sha, now) => {
+    const has = await partedFromLive(now);
+    return !!has && has !== sha && (await partedFromLive(sha)) === sha && (await parted(has, sha)) === has;
+  };
+
   /** Every file at a commit: Map(path → { sha, mode }), or null. */
   async function filesAt(commit) {
     const t = await repoGet(`/git/trees/${commit}?recursive=1`);
@@ -468,12 +481,16 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     const isSha = (x) => new RegExp(`^${SHA}$`).test(String(x || ''));
     if (method === 'PATCH' && sub.startsWith('/git/refs/heads/')) {
       const now = (await repoGet(`/git/ref/heads/${sub.slice('/git/refs/heads/'.length)}`))?.object?.sha;
-      return isSha(now) && isSha(body.sha) ? objection(now, body.sha, who) : no;
+      if (!isSha(now) || !isSha(body.sha)) return no;
+      // A commit that brings live in, with the editor's choice where both had
+      // changed the same words: judged by what it makes of the live site.
+      const parents = (await repoGet(`/git/commits/${body.sha}`))?.parents?.map((p) => p.sha) || [];
+      const brought = sub.startsWith('/git/refs/heads/studio/') && parents.length === 2 && parents[0] === now && (await newerLive(parents[1], now)) ? parents[1] : null;
+      return objection(brought || now, body.sha, who);
     }
     if (method === 'POST' && sub === '/git/refs') {
       // A new branch starts from the live site, now or earlier.
-      const main = await liveBranch();
-      const base = main && isSha(body.sha) && (await repoGet(`/compare/${encodeURIComponent(main)}...${body.sha}`))?.merge_base_commit?.sha;
+      const base = isSha(body.sha) && (await partedFromLive(body.sha));
       return isSha(base) ? objection(base, body.sha, who) : no;
     }
     if (method === 'POST' && sub === '/merges') return body.head === (await liveBranch()) ? null : 'The Studio only brings live changes into a change request this way.';

@@ -1,0 +1,23 @@
+/* CombineDialog.jsx: two versions of the same words, one to choose. */
+.st-combine-intro { margin: 0 0 4px; color: var(--st-text-2); }
+.st-combine-file + .st-combine-file { border-top: 1px solid var(--st-border); }
+.st-combine-file { padding: 14px 0; }
+.st-combine-file:last-child { padding-bottom: 0; }
+.st-combine-file > h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.st-combine-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.st-combine-ask + .st-combine-ask { margin-top: 16px; }
+.st-combine-ask > legend { padding: 0; margin-bottom: 8px; font-size: 13px; color: var(--st-text-2); }
+.st-combine-option { display: flex; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--st-border); border-radius: var(--st-radius); cursor: pointer; }
+.st-combine-option:nth-of-type(3) { grid-column: 1 / -1; }
+.st-combine-option:hover { border-color: var(--st-border-strong, var(--st-text-3)); }
+.st-combine-option[data-picked] { border-color: var(--st-accent); background: var(--st-accent-soft); }
+.st-combine-option:has(:focus-visible) { outline: 2px solid var(--st-accent); outline-offset: 1px; }
+.st-combine-option > input { flex: none; align-self: flex-start; margin: 3px 0 0; accent-color: var(--st-accent); }
+.st-combine-option > span { min-width: 0; flex: 1; }
+.st-combine-option strong { font-size: 13px; }
+.st-combine-note { margin-left: 6px; font-size: 12px; color: var(--st-text-2); }
+.st-combine-text { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.st-combine-text mark { background: var(--st-warning-soft); color: inherit; border-radius: 3px; }
+@media (max-width: 640px) {
+  .st-combine-ask { grid-template-columns: 1fr; }
+}

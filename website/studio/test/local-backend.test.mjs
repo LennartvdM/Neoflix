@@ -117,6 +117,16 @@ test('conflicting edits refuse to merge and leave both branches alone', async ()
   assert.equal(await api.head('main'), mainAfter);
 });
 
+test('a commit onto live brings live in, with a choice where both changed the same', async () => {
+  const [mine, live] = [await api.head('studio/one'), await api.head('main')];
+  const { base } = await api.compare('main', 'studio/one');
+  assert.match((await api.readFileAt(base, 'docs-content/a.md')).content, /^# A/);
+  await api.commit('studio/one', { message: 'Bring in live changes', changes: [{ path: 'docs-content/a.md', content: '# A\n\nVersion one.\n' }], expectedHead: mine, onto: live });
+  assert.equal((await api.compare('main', 'studio/one')).behindBy, 0);
+  assert.match((await api.readFile('studio/one', 'docs-content/a.md')).content, /Version one/);
+  assert.ok((await api.listTree(base)).length > 0);
+});
+
 test('updateFromBase brings live changes into a CR branch', async () => {
   await api.createBranch('studio/two', 'main');
   await api.commit('studio/two', { message: 'two', changes: [{ path: 'docs-content/new.md', content: '# New\n\nCR edit.\n' }] });

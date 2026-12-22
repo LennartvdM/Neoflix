@@ -317,7 +317,7 @@ test('compare reports ahead/behind and the files the branch changed (three-dot)'
   ]);
 
   const same = await backend.compare('main', 'main');
-  assert.deepEqual(same, { aheadBy: 0, behindBy: 0, files: [] });
+  assert.deepEqual(same, { aheadBy: 0, behindBy: 0, base: gh.head('main'), files: [] });
 });
 
 test('updateFromBase brings main into a branch; mergeInto publishes it; both are no-ops when up to date', async (t) => {

@@ -115,9 +115,12 @@ export function createLocalApi({ repoRoot }) {
     return (await currentBranch()) === ref;
   }
 
+  const isCommitId = (ref) => /^[0-9a-f]{40}$/.test(ref);
+
+  /** A branch's commit; a commit id is itself. */
   async function revParse(ref) {
     try {
-      const { stdout } = await git(['rev-parse', '--verify', '--quiet', `refs/heads/${ref}^{commit}`]);
+      const { stdout } = await git(['rev-parse', '--verify', '--quiet', `${isCommitId(ref) ? ref : `refs/heads/${ref}`}^{commit}`]);
       return stdout.trim();
     } catch {
       throw new StudioError('not-found', `No branch ${ref}`);
@@ -223,7 +226,7 @@ export function createLocalApi({ repoRoot }) {
           continue;
         }
         const data = c.base64 != null ? Buffer.from(c.base64, 'base64') : Buffer.from(String(c.content ?? ''), 'utf8');
-        const { stdout: blob } = await git(['hash-object', '-w', '--stdin'], { input: data });
+        const { stdout: blob } = c.sha ? { stdout: c.sha } : await git(['hash-object', '-w', '--stdin'], { input: data });
         const { stdout: ls } = await git(['ls-files', '-s', '--', p], { env });
         const mode = ls.split(' ')[0] || '100644';
         await git(['update-index', '--add', '--cacheinfo', `${mode},${blob.trim()},${p}`], { env });
@@ -307,7 +310,7 @@ export function createLocalApi({ repoRoot }) {
     },
 
     async listTree(ref, prefix = '') {
-      await checkRef(ref);
+      if (!isCommitId(ref)) await checkRef(ref);
       const pre = prefix ? String(prefix).replace(/\/?$/, '/') : '';
       if (pre) checkPath(pre.slice(0, -1));
       if (await isCheckedOut(ref)) {
@@ -343,8 +346,7 @@ export function createLocalApi({ repoRoot }) {
         }
         return out.sort((a, b) => a.path.localeCompare(b.path));
       }
-      await revParse(ref);
-      const args = ['ls-tree', '-r', '-z', '--long', `refs/heads/${ref}`];
+      const args = ['ls-tree', '-r', '-z', '--long', await revParse(ref)];
       if (pre) args.push('--', pre);
       const { stdout } = await git(args);
       return stdout
@@ -377,14 +379,20 @@ export function createLocalApi({ repoRoot }) {
       return readAny(ref, p);
     },
 
-    commit(ref, { message, changes, expectedHead } = {}) {
+    commit(ref, { message, changes, expectedHead, onto } = {}) {
       return queue(async () => {
         await checkRef(ref);
-        if (!Array.isArray(changes) || !changes.length) throw new StudioError('invalid', 'Nothing to commit.');
+        if (!Array.isArray(changes) || (!changes.length && !onto)) throw new StudioError('invalid', 'Nothing to commit.');
         if (!message || !String(message).trim()) throw new StudioError('invalid', 'A commit needs a message.');
         const head = await revParse(ref);
         if (expectedHead && expectedHead !== head) {
           throw new StudioError('conflict', `${ref} has new changes since you opened it.`, { expectedHead, head });
+        }
+        if (onto) {
+          // brings the live commit `onto` in: its files, with these changes
+          const sha = await commitTree(await writeTreeWith(onto, changes), [head, await revParse(onto)], message);
+          await moveRef(ref, sha, head);
+          return { sha };
         }
         if (await isCheckedOut(ref)) return commitWorking(ref, { message, changes });
         const tree = await writeTreeWith(head, changes);
@@ -455,7 +463,7 @@ export function createLocalApi({ repoRoot }) {
           }
         }
       }
-      return { aheadBy, behindBy, files };
+      return { aheadBy, behindBy, base: mb.trim() || null, files };
     },
 
     mergeInto(head, base, { message } = {}) {

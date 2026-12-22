@@ -568,5 +568,21 @@ function paperName(record, id) {
   return w.length > 6 ? `${w.slice(0, 6).join(' ')}…` : t;
 }
 
+/** What differs in one site file, value by value: [{ label, a, b }]. */
+export function valueChanges(path, before, after) {
+  const spec = SITE_FILES[path];
+  const out = [];
+  for (const name of spec?.names || []) {
+    const a = read(before, name);
+    const b = read(after, name);
+    for (const change of diffValue(a, b, [name])) {
+      const line = (spec.page.edit ? sayDescribed(spec) : SAY[path] || sayPlainly(spec))(change, { a, b, before, after })?.line;
+      const said = how(change);
+      if (line) out.push({ label: line.endsWith(said) ? line.slice(0, -said.length).replace(/:\s*$/, '') : spec.label, a: change.a, b: change.b });
+    }
+  }
+  return out;
+}
+
 /** The site files a summary can read value by value. */
 export const SUMMARISED_SITE_FILES = Object.keys(SITE_FILES);

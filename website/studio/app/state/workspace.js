@@ -41,6 +41,7 @@ import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startG
 import { loadProfile, callName } from '../lib/profile.js';
 import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
+import { changesFor, combining } from '../../core/combining.js';
 import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
 
 export const ws = createStore({
@@ -64,6 +65,7 @@ export const ws = createStore({
   files: [], // [{ path, sha, size }] under docsRoot on `branch`
   drafts: {}, // path → Draft (current branch only)
   save: { status: 'idle', at: null, error: null, conflicts: null },
+  combine: null, // a change request to be put together with live (combineWithLive)
   crs: [],
   pending: {}, // branch → { title, description } for change requests not yet saved
   threads: [],
@@ -1031,14 +1033,70 @@ export async function closeChangeRequest(cr) {
   return closed;
 }
 
+/**
+ * Bring what was published since into a change request. GitHub does it
+ * unless both changed the same lines; then the Studio works it out
+ * (core/combining.js), and asks about what only a person can say.
+ * → true when it is done, false when there is something to choose
+ * (ws.combine, shown by CombineDialog).
+ */
 export async function updateFromLive(cr) {
-  await backend.updateFromBase(cr.branch, ws.get().live);
+  try {
+    await backend.updateFromBase(cr.branch, ws.get().live);
+  } catch (e) {
+    if (e.code !== 'conflict') throw e;
+    return combineWithLive(cr);
+  }
+  await broughtIn(cr);
+  return true;
+}
+
+async function combineWithLive(cr) {
+  const { live } = ws.get();
+  if (ws.get().branch === cr.branch) {
+    await flushEditors();
+    if (Object.keys(ws.get().drafts).length) await save();
+  }
+  const [mineSha, liveSha, { base }] = await Promise.all([backend.head(cr.branch), backend.head(live), backend.compare(live, cr.branch)]);
+  if (!base) throw new StudioError('conflict', 'This change request and the live site have nothing in common to compare.');
+  const at = { base, mine: mineSha, live: liveSha };
+  const trees = {};
+  for (const [side, sha] of Object.entries(at)) trees[side] = new Map((await backend.listTree(sha)).map((f) => [f.path, f.sha]));
+  const { take, files } = await combining(trees, async (side, path) => (await backend.readFileAt(at[side], path))?.content ?? null);
+  const open = files.filter((f) => f.text === undefined);
+  const combine = { cr, mineSha, liveSha, take, files };
+  if (!open.length) {
+    await finishCombining({}, combine);
+    return true;
+  }
+  // Who published what it clashes with, and when.
+  await Promise.all(
+    open.map(async (f) => {
+      f.by = (await backend.history(liveSha, f.path, { limit: 1 }).catch(() => []))[0] || null;
+    })
+  );
+  ws.set({ combine });
+  return false;
+}
+
+/** Her choices ({ path: ['mine' | 'live' | 'both', …] }) made into one commit that has live in it. */
+export async function finishCombining(chosen, combine = ws.get().combine) {
+  const { cr, mineSha, liveSha } = combine;
+  await backend.commit(cr.branch, { message: 'Bring in live changes', changes: changesFor(combine, chosen), expectedHead: mineSha, onto: liveSha });
+  ws.set({ combine: null });
+  await broughtIn(cr, 'Put together with what is live. Look it over, then merge');
+  refreshSummary(cr.branch).catch(() => {});
+}
+
+async function broughtIn(cr, said = 'Brought in the latest live changes') {
+  // It has a new last commit, which is what a merge asks for.
+  await refreshChangeRequests();
   if (ws.get().branch === cr.branch) {
     cache = new Map();
     await refresh();
     ws.set((s) => ({ rev: s.rev + 1 }));
   }
-  toast('Brought in the latest live changes');
+  toast(said);
 }
 
 export const currentCR = (s = ws.get()) =>
