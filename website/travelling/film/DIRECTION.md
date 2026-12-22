@@ -24,8 +24,10 @@ head or in a thought bubble without anyone to access this". One picture,
 first in a thought, then on a screen: it is the same picture
 (`headcam.js`), and that is the whole argument.
 
-1. Someone works; above their head is all of it, bright. The one across the
-   table sees two hands. (`moment`)
+1. Someone works; above their head is all of it, bright. A whole team stands
+   round them: one across the table, one with a tray, one on their toes
+   behind their back. All they share is the endoscope's picture, a round
+   tunnel with nothing beside it. (`moment`)
 2. They try to put it into words. In their head it stays sharp; what comes
    out of their mouth, and is over the others' heads then, is the same
    picture **out of focus**. (`beside`)
@@ -37,10 +39,15 @@ first in a thought, then on a screen: it is the same picture
    **recording**: a screen, that someone holds over their head, exactly
    where the thought was. (`onfilm`)
 5. It has to be carried. First to their own desk, high over the city, where
-   they watch it alone, stop it, run it back, and note three things.
-   (`desk`) Then to the others, with the notes stuck on it. In the thoughts
-   of those who watch is now the same thread. (`together`) And there are
-   four of them, in four units. (`units`)
+   they watch it alone, draw it on an empty board, and stick three questions
+   on the screen. (`desk`) Then one colleague: can they follow it? A piece is
+   missing in what they make of it, and it is drawn once more. (`peer`)
+   Then nobody is waiting; a time has to be found that suits everyone.
+   (`plan`) Then a round table, questions, and the same thread over every
+   head. (`together`) What came of it is packed and goes on, to another
+   group, the community, the cabinet. (`packet`) It isn't only about
+   surgery. (`wider`) And who may see it, and for how long? Four units had to
+   decide. (`units`)
 6. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
    lasts, who opens it, who sits round it, what comes out of it again.
@@ -246,30 +253,56 @@ Parts: your hands, your words, your way with a patient.
   carried"). Through the building with it over their head (`carry.js`).
   Where the wall opens there is a window this time, and a city (`office.js`;
   it is cut to the window in its shader, for the floor is transparent).
-- *Place.* Three rounds: watch, stop, run it back, watch that slowly, stop,
-  write it down, wheel over to the board, stick it up. The recording itself
-  does what they do with it (`played`, `inner.at`), and each note leaves a
-  mark on its line. Then they are done, and look out of the window now and
-  then. Who comes back to it finds them there, with all three notes.
+- *Place.* It is day, and the board is empty (the owner: "an opportunity
+  where he can draw on the white board, write notes and then stick to the
+  screen which he takes further"). Watch, stop, run it back, watch that
+  slowly; wheel over and draw it; then three times: write it down, stick it
+  on the screen's edge. After that they look out of the window now and then.
+  Who comes back finds them there, with all of it done.
 
-### together: "Then watch it together. Now they see it too."
-- *Journey.* The notes come off the board and onto the edge of the screen;
-  up it goes, out of the office (the building waits until they have it:
-  `waits`), to three who are waiting. There it is put down, and grows.
-- *Place.* Their lines of sight go along with the hand in the picture. The
-  one whose hands they are looks at their own, at the film, and tries it.
-- Ends with the recording still running: `units` takes the picture over as
-  it is, notes and all. After that, at the questions, it is the deep box
-  again.
+### peer: "Then show one colleague. Can they follow it?"
+- *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
+  colleague belongs to `office.js` (`guest`), so that they are still there
+  when the screen is carried out.
+- *Place.* What they make of it is the thread with a gap (`MISSED`). They
+  tilt their head and point; the gap is drawn on the board, thicker, the film
+  runs back, and it closes over the other head too.
 
-### units: "Four neonatal units film their care and watch it back together. Ask them how."
-- *Journey.* The recording goes back from us, and it turns out it was one
-  of four. The others rise out of the void round it, each a little
-  different in how the hands move (another order, tempo or tilt: the same
-  work done differently). The camera draws back to take them in.
-- *Place.* Four boxes in an arc, each with a small crowd of two or three
-  people before it. Threads go from one to the other between them: they
-  watch each other's. On each runs
+### plan: "Nobody is waiting for it. So find a time that suits everyone."
+- *Journey.* Up with the screen, out of the office (the building waits until
+  they have it: `waits`). They look left and right. Nobody.
+- *Place.* A calendar: a column per day, a row per person. Along the days;
+  one thing moves over to the next day; the session goes in; they nod.
+
+### together: "Then watch it together. They ask. Now they see it too."
+- *Journey.* Four are waiting round a table with one stool free. The table
+  and who sits there are `meeting.js`, one set for this scene and the next.
+- *Place.* Over every head something else. A hand goes up, the film stops,
+  an answer, it is run back, and one after another the threads turn until
+  they are alike. How to run a session is left out on purpose (the owner:
+  "half of veerles film is about how to handle that meeting which isn't
+  fun").
+
+### packet: "Pack up what you learned. So others can use it too."
+- *Journey.* None: same table. The screen comes down onto it and is the box
+  again; in go the film, the notes, and what was over their heads. A band.
+- *Place.* One stays, three leave: another group bends over it, on the globe
+  it spreads, the last goes into the cabinet.
+
+### wider: "It isn't only about surgery. Film what you want to pass on."
+- *Journey.* One of the boxes travels on and comes down; three screens come
+  out of it.
+- *Place.* Someone by a bed, listening to who lies in it. Someone walking
+  backwards before a person who learns to walk again, hands out, not
+  touching. Someone showing a parent how to hold their child, who then lets
+  go. All three wear the camera. These are what it is for, not cases that
+  took place: nobody outside a neonatal unit has described theirs yet.
+
+### units: "Who may see it? How long is it kept? Four neonatal units had to decide. Ask them how."
+- *Journey.* The recording comes out of the box, large, goes back from us,
+  and is one of four; the others come in from outside the window.
+- *Place.* Over each hangs the question. Then threads go from one to the
+  other between them: they watch each other's. On each runs
   what that unit's own head camera sees (`TAKES` in `headcam.js`): other
   sleeves, another colleague, another way for the hand to go. At intervals one of the four
   turns a little toward us, as if to be asked.

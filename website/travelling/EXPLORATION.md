@@ -29,6 +29,11 @@ is in `README.md`; this file is why they were tried.
 
 ## For the owner
 
+- The new sentences of the story (round 47) are Claude's, on your outline.
+- "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
+  among the eight questions; the researcher's film spends much of its time on
+  both.
+
 - **The drawn map is out of sight** since round 29: with the film, stepping
   back shows the building. The network of the prototype (threads per unit,
   links where two questions share a source) now only shows without WebGL. The
@@ -48,6 +53,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 47. The whole story, on the owner's outline (2026-12-22)
+
+**Expected:** laid beside the researcher's film, our story jumped from one
+person at a desk to a crowd that was waiting for them. The owner gave the
+outline: alone, one colleague, then a meeting that has to be planned, then
+round a table, then a packet for others, "and of course all the data and
+consent questions that arise". And: "this isn't about surgery alone".
+
+**Now** eleven steps instead of seven. New: `peer`, `plan`, `packet`,
+`wider`. Rebuilt: `moment` (a team that sees hands, a back, or an endoscope's
+picture without context), `desk` (day, an empty board they draw on, notes
+they stick on themselves), `together` (a round table; the threads over their
+heads turn until they are alike), `units` (each with the question over it).
+
+First, going back, everything in a room stood in the middle while the
+corridor was still passing behind it. What belongs to a place now arrives
+with it (`away`); who sits there rides along on their chair. Two scenes in
+one room share its people, so only the one that has the room moves them.
+
+**Kept.** Consequence: the first of the eight questions is four steps further
+off. "Skip to the questions" is there from the start.
 
 ### 46. How long the footage is kept (2026-12-22)
 

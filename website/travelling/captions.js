@@ -35,7 +35,7 @@ const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle
 
 const STORY = {
   // What is in the head on the one side; who cannot see it on the other.
-  moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.79, 0.62, 0.17, 'middle'], at: [0, 1.6] },
+  moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.79, 0.3, 0.17, 'middle'], at: [0, 1.6] },
   // The answer to the wish waits until what was said has come over, blurred.
   beside: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-0.6, 3.2] },
   // In the corridors the floor is the one quiet thing.
@@ -43,7 +43,11 @@ const STORY = {
   // Said while you see it being done; and then it is up there, out of the head.
   onfilm: { film: [0.6, 0.5, 0.88], words: [0.05, 0.4, 0.27, 'middle'], at: [-5.2, 0] },
   desk: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 1.4] },
-  together: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.6, 1.4] },
+  peer: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.6] },
+  plan: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.4, 1.2] },
+  together: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.6, 3.8] },
+  packet: { film: [0.645, 0.52, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.4], on: [[-3.45, 2.0, -2.3], [0, 4.75, -3.2], [3.2, 2.8, -1.8]], stalk: [10, 10, 10] },
+  wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-2.8, 2.95, 0.4], [0.05, 3.85, -1.2], [2.9, 2.95, 0.4]], stalk: [10, 10, 10] },
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2] },
   // The questions they will meet are laid along the foot (world.js, laidOut).
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },

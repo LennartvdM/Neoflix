@@ -348,9 +348,11 @@ export const CAPTION = {
   },
 };
 export const SCENES = {
-  story: ['moment', 'beside', 'rounds', 'onfilm', 'desk', 'together', 'units', 'yours'],
+  story: ['moment', 'beside', 'rounds', 'onfilm', 'desk', 'peer', 'plan', 'together', 'packet', 'wider', 'units', 'yours'],
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
 };
+/** What happens in a room we were in already: nobody walks there. */
+export const roomOf = (scene) => ({ peer: 'desk', packet: 'together' })[scene] || scene;
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
 /** Where the camera is when the middle `c` of a card is in the caption's spot. */
 const captioned = (c) => ({ x: c.x + (VIEW_MID.x - CAPTION.x) / CAMERA.here, y: c.y - CAPTION.down / CAMERA.here, s: CAMERA.here });
@@ -619,7 +621,7 @@ export function ledWay(led, closed = null) {
 export function storyAround(k) {
   const beat = STORY[k];
   const box = storyBox(k);
-  const film = beat.proof && QUESTIONS[beat.proof.q].cells[beat.proof.u]?.film;
+  const film = beat.film || (beat.proof && QUESTIONS[beat.proof.q].cells[beat.proof.u]?.film);
   return film ? [{ kind: 'film', film, box: { x: box.x + box.w - 120, y: box.y + box.h - 110, w: 270, h: 240 } }] : [];
 }
 

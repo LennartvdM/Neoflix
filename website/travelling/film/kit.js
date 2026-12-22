@@ -396,6 +396,23 @@ export function motes(n, color = INK.iris, r = 0.035) {
   return m;
 }
 
+/** A question, about as high as a head. */
+export function query(tone = INK.indigo) {
+  const g = new THREE.Group();
+  const stuff = clay(tone);
+  const bow = mesh(new THREE.TorusGeometry(0.15, 0.05, 16, 40, Math.PI * 1.42), stuff);
+  bow.rotation.z = -Math.PI * 0.5;
+  bow.position.y = 0.2;
+  const end = ball(0.05, stuff);
+  end.position.set(-0.15 * Math.sin(Math.PI * 0.42), 0.2 - 0.15 * Math.cos(Math.PI * 0.42) + 0.093, 0);
+  const stem = pill(0.05, 0.07, stuff);
+  stem.position.y = 0;
+  const dot = ball(0.06, stuff);
+  dot.position.y = -0.18;
+  g.add(bow, stem, dot, end);
+  return g;
+}
+
 /** A voice: rings that spread from a mouth. `.say(t, k)`, facing +z. */
 export function voice({ color = INK.teal, rings = 3, r = 0.5 } = {}) {
   const g = new THREE.Group();

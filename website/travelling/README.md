@@ -137,20 +137,28 @@ The owner: "The intro is a cop-out. It has to begin with walking a path
 straight away, so the visitor gets used to it." So there is no intro and
 no call: **the visit opens on a station**, on the map, with the track
 running on and the next station at the window's edge. The first scroll
-is already a hop. By the time the questions come, the reader has hopped
-four times.
+is already a hop. By the time the questions come, hopping is a habit.
 
-The story is five stations on one track that leads to the first
+The story is eleven stations on one track that leads to the first
 question's hub (`STORY` in `places.js`; Claude's words after the owner's
-outline, not the researcher's; `WAY_IN` in `world.js` lays them out on
-the side of the network with the most room):
+outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
+out on the side of the network with the most room):
 
 1. The best of what you know happens in your head. Nobody else can see it.
 2. If only they could read your mind. They can't. Not yet.
 3. The next best thing is simple. Show what you see.
-4. Explain what you do. Now they see it too.
-5. Four neonatal units film their care and watch it back together. Ask
-   them how.
+4. Explain what you do. Now it's out of your head.
+5. You see it first. What goes further is up to you.
+6. Then show one colleague. Can they follow it?
+7. Nobody is waiting for it. So find a time that suits everyone.
+8. Then watch it together. They ask. Now they see it too.
+9. Pack up what you learned. So others can use it too.
+10. It isn't only about surgery. Film what you want to pass on.
+11. Who may see it? How long is it kept? Four neonatal units had to decide.
+    Ask them how.
+
+Meeting protocol is left out (the owner: the researcher's film "focussed a
+bit too much on the meeting protocols than is appropriate for an intro").
 
 They are stations like any other: dark when you are on them, one gesture
 one step, the same keys and wheel, the hover that aims
@@ -167,7 +175,7 @@ one step, the same keys and wheel, the hover that aims
   intervention, not hands alone). The moment is the one `STORY.proof`
   names (the build checks it exists), and it is found again in its own
   place on the map.
-- **From the fifth** the track runs to hub 01, and one more step lands
+- **From the last** the track runs to hub 01, and one more step lands
   on the first unit's answer to "What do you record?".
 
 What was walked of the way in is drawn in the blue of a walked way

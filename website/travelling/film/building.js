@@ -17,13 +17,14 @@
  *   .lift(unit, t, seconds)       to another floor
  *   .draw(t)
  *   .away(name)                   how far off that place is now, along x
+ * Some scenes happen in a room we were in already (`roomOf` in world.js): then it stands still.
  *
  * Everything in it is quiet: it is what you travel through, not what you
  * look at. Who is about looks up as the recording comes by.
  */
 import * as THREE from 'three';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
-import { SCENES } from '../world.js';
+import { SCENES, roomOf } from '../world.js';
 
 export const LONG = 30; // from one place to the next
 const OPEN = 5.5; // half of what is open at a place
@@ -32,7 +33,7 @@ const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it run
 const FLOOR = 7.9; // from one floor to the next
 const SEEN = [-14, 11]; // what of it can be in the picture
 
-const [story, asked] = [SCENES.story, SCENES.questions];
+const [story, asked] = [SCENES.story.filter((name) => roomOf(name) === name), SCENES.questions];
 const ORDER = [...story.slice(0, -1), ...asked, story[story.length - 1]];
 const TONES = ['#8296f0', '#74bcc6', '#a9bbdf', '#6f7fa8'];
 const pale = (c, k) => new THREE.Color(c).lerp(new THREE.Color('#ffffff'), k);
@@ -303,7 +304,8 @@ export function makeBuilding() {
 
   const api = {
     group,
-    put(name, u) {
+    put(name_, u) {
+      const name = roomOf(name_);
       [stops, segs] = [[], []];
       target = add(name, 0);
       x.put(0);
@@ -311,10 +313,12 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name, t, seconds, wait) {
+    go(name_, t, seconds, wait) {
+      const name = roomOf(name_);
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
       const way = j < i ? -1 : 1;
+      if (i === j) return undefined;
       const at = stops.indexOf(target);
       const next = stops[at + way];
       if (next?.name === name) target = next;
@@ -342,7 +346,7 @@ export function makeBuilding() {
       y.send(0, t, seconds);
     },
     away(name) {
-      const s = stops.find((p) => p.name === name);
+      const s = stops.find((p) => p.name === roomOf(name));
       return s ? s.x - at.x : null;
     },
     draw(t) {

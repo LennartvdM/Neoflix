@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, SOURCES } from './places.js';
-import { STAGE, SEAMS_OPEN_AT, DEPTHS, cellOf, sceneOf } from './world.js';
+import { STAGE, SEAMS_OPEN_AT, DEPTHS, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 
 /**
@@ -16,7 +16,7 @@ export function saidAt(name) {
   const [a, b] = name.split(':');
   if (a === 's') {
     const beat = STORY[b];
-    const proof = beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film;
+    const proof = beat.film || (beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film);
     return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof };
   }
   const [q, u] = [Number(a), Number(b)];
@@ -188,7 +188,7 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   if (!shown) return null;
   return (
     <>
-      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={saidAt(o.name).scene === said.scene} flightRef={flightRef} />)}
+      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} flightRef={flightRef} />)}
       <Words key={name} name={name} cue={cue} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} />
     </>
   );

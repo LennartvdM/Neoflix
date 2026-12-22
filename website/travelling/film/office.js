@@ -2,19 +2,22 @@
  * office.js — their own desk, high over the city (the owner, 2026-12-22:
  * "his own secluded and comfortable desk (overlooking the city)").
  *
- * One set for two scenes: they come to it with the recording (`desk`) and
- * leave with it (`together`), and it must not be gone before they are.
+ * One set for three scenes: they come to it with the recording (`desk`), a
+ * colleague comes by (`peer`), and they leave with it (`plan`); it must not
+ * be gone before they are. It is day (the owner: the night view was
+ * distracting), and the board is empty until they draw on it.
  * Where the corridor opens, this place has a window instead of nothing.
  *
  *   const room = office(scene)
  *   room.take(group)
- *   room.draw({ at, chair: { x, z, turn }, noted, clock })   at: how far off, along x; noted: slips on the board (0..3)
- *   room.slip(i, out)                                        where on the board the i-th hangs, in the room
+ *   room.draw({ at, chair: { x, z, turn }, ink, more, pen, clock })   at: how far off, along x; ink: how much is drawn on the board;
+ *                                                                     more: what a colleague asked about, over it; pen: where that is
+ *                                                                     guest: the colleague who is there too: { x, y, z, turn, … }
+ *   room.mark(k, out)                                                 where on the board the pen is, in the room
  */
 import * as THREE from 'three';
-import { INK, ball, clay, glow, mesh, mix, pill, rnd, slab, thread, v3 } from './kit.js';
+import { INK, ROLE, ball, clay, glow, grow, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
 import { path } from './hero.js';
-import { NOTES, note } from './headcam.js';
 
 export const DESK = { x: -0.45, y: 0.8, z: -1.3 };
 /** The screen, once it stands on it. */
@@ -23,7 +26,9 @@ export const MONITOR = { x: DESK.x, y: DESK.y + 0.86, z: DESK.z - 0.1, rx: 0, ry
 export const SEAT = { x: 1.25, y: 0.3, z: 0.05, turn: 3.98 };
 export const PAD = { x: 0.98, y: DESK.y + 0.06, z: DESK.z + 0.36 };
 const BOARD = { x: 2.95, y: 1.95, z: -0.75, turn: -0.5, w: 1.9, h: 1.55 };
-const SLIPS = [[-0.6, -0.36], [-0.12, -0.42], [0.42, -0.34]];
+const DRAWN = { x: 0.02, y: -0.02, sx: 1.05, sy: 1.25 }; // the way the hand goes, on the board
+/** The part of it the colleague did not get (`peer`), of the way round. */
+export const MISSED = [0.58, 0.94];
 const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
@@ -33,34 +38,32 @@ const THROUGH = `varying vec3 vP; void through(){ float k=(modelMatrixZ-cameraPo
 /** The sky and what stands under it: flat colours, paler the further off. No light falls on it; it has its own. */
 function city() {
   const g = new THREE.Group();
-  const pale = { value: new THREE.Color('#dfe7fb') };
+  const pale = { value: new THREE.Color('#eef5fd') };
   const midst = { value: 0 }; // how far off the window is, along x
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(76, 44), new THREE.ShaderMaterial({
-    uniforms: { pale, midst, high: { value: new THREE.Color('#93a8ea') } },
+    uniforms: { pale, midst, high: { value: new THREE.Color('#a8cdf6') } },
     vertexShader: 'varying float vY; varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; vY=vP.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform float midst; ${THROUGH} uniform vec3 pale,high; varying float vY; void main(){ through(); gl_FragColor=vec4(mix(pale,high,smoothstep(1.,19.,vY)),1.);
         #include <colorspace_fragment>
       }`,
   }));
   sky.position.set(0, 4, -64);
-  const clock = { value: 0 };
   const N = 190;
   const towers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.ShaderMaterial({
-    uniforms: { pale, midst, clock, near: { value: new THREE.Color('#6b80cf') }, lit: { value: new THREE.Color('#f3fbff') } },
+    uniforms: { pale, midst, near: { value: new THREE.Color('#b3c6ea') }, lit: { value: new THREE.Color('#d3e3f8') } },
     vertexShader: `varying vec3 vL,vN,vP; varying float vFar,vS; void main(){
       vec3 s=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)); vL=(position+.5)*s; vN=normal; vP=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
       vS=fract(sin(instanceMatrix[3].x*12.99+instanceMatrix[3].z*7.23)*437.58); vFar=smoothstep(-20.,-62.,instanceMatrix[3].z);
       gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }`,
-    fragmentShader: `uniform float midst; ${THROUGH} uniform vec3 pale,near,lit; uniform float clock; varying vec3 vL,vN; varying float vFar,vS;
+    fragmentShader: `uniform float midst; ${THROUGH} uniform vec3 pale,near,lit; varying vec3 vL,vN; varying float vFar,vS;
       float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1))+vS*91.)*4375.5); }
       void main(){
         through();
         vec3 c=mix(near,pale,.12+.78*vFar); c*=vN.y>.5?1.08:abs(vN.x)>.5?.9:1.;
         if(vN.y<.5){ vec2 u=vec2(abs(vN.x)>.5?vL.z:vL.x,vL.y)/vec2(.62,.8); vec2 f=fract(u); vec2 w=fwidth(u);
           vec2 m=smoothstep(vec2(.26)-w,vec2(.26)+w,f)*(1.-smoothstep(vec2(.74)-w,vec2(.74)+w,f));
-          // Here and there a light goes on, and off.
-          float on=smoothstep(.62,.66,hash(floor(u))+.07*sin(clock*.25+hash(floor(u)+3.)*40.));
-          c=mix(c,mix(lit,pale,.35*vFar),m.x*m.y*(.16+.74*on)*(1.-.45*vFar)); }
+          // By day a window is only a little lighter or darker than the wall.
+          c=mix(c,mix(near*.94,lit,step(.5,hash(floor(u)))),m.x*m.y*.5*(1.-.7*vFar)); }
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`,
@@ -96,7 +99,6 @@ function city() {
   g.add(sky, towers);
   g.draw = (t, x) => {
     midst.value = x;
-    clock.value = t;
     clouds.forEach(({ c, x }) => (c.position.x = ((((x + 26 + t * 0.12) % 52) + 52) % 52) - 26));
   };
   return g;
@@ -157,7 +159,7 @@ function make() {
   pole.position.y = 1.0;
   const foot = mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.05, 36), clay(INK.sky));
   foot.position.y = 0.025;
-  const hood = mesh(new THREE.CylinderGeometry(0.17, 0.34, 0.4, 36), glow('#f1fbff', 0.5), { take: false });
+  const hood = mesh(new THREE.CylinderGeometry(0.17, 0.34, 0.4, 36), clay('#e9f1fd'), { take: false });
   hood.position.y = 2.1;
   lamp.add(pole, foot, hood);
   at(lamp, -2.7, 0, -1.7);
@@ -192,16 +194,19 @@ function make() {
   const drawn = thread({ r: 0.05, closed: true, steps: 90 });
   drawn.run(Array.from({ length: 32 }, (_, i) => path(i / 32)));
   drawn.children[1].visible = false; // no glow: it is a marker
-  drawn.scale.set(0.78, 0.72, 0.03);
-  drawn.position.set(0.05, 0.12, 0.05);
-  const slips = SLIPS.map(([x, y], i) => {
-    const o = note(NOTES[i].tone);
-    o.position.set(x, y, 0.06);
-    o.rotation.z = [0.06, -0.05, 0.04][i];
-    board.add(o);
-    return o;
-  });
-  board.add(edge, plate, drawn, ...legs);
+  drawn.scale.set(DRAWN.sx, DRAWN.sy, 0.03);
+  drawn.position.set(DRAWN.x, DRAWN.y - 0.25 * DRAWN.sy, 0.05);
+  // What was not clear, once more, in another colour (`peer`).
+  const more = thread({ r: 0.075, from: INK.teal, to: INK.teal, steps: 60 });
+  more.run(Array.from({ length: 16 }, (_, i) => path(mix(...MISSED, i / 15))));
+  more.children[1].visible = false;
+  more.scale.copy(drawn.scale);
+  more.position.copy(drawn.position).z += 0.012;
+  const mate = person({ tone: ROLE.nurse });
+  g.add(mate);
+  const pen = pill(0.026, 0.2, clay(INK.teal));
+  g.add(pen);
+  board.add(edge, plate, drawn, more, ...legs);
   at(board, BOARD.x, BOARD.y, BOARD.z, BOARD.turn);
 
   // ── the chair ──
@@ -219,24 +224,43 @@ function make() {
   g.add(chair);
 
   const e = new THREE.Euler();
+  const PEN = v3(0.05, 0.06, 0.08);
+  let shown = 0;
   return {
     group: g,
     take(group) {
       if (g.parent !== group) group.add(g);
     },
     holds: (group) => g.parent === group,
-    slip(i, out) {
-      return out.set(SLIPS[i][0], SLIPS[i][1], 0.09).applyEuler(e.set(0, BOARD.turn, 0)).add(v3(BOARD.x, BOARD.y, BOARD.z));
+    /** Where on the board the pen is, `k` of the way round. */
+    mark(k, out) {
+      path(k, out);
+      return out.set(out.x * DRAWN.sx + DRAWN.x, (out.y - 0.25) * DRAWN.sy + DRAWN.y, 0.09).applyEuler(e.set(0, BOARD.turn, 0)).add(v3(BOARD.x, BOARD.y, BOARD.z));
     },
-    draw({ at: x = 0, chair: c = SEAT, noted = 0, clock }) {
+    /** How much of it was drawn, when last seen. */
+    drawn: () => shown,
+    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, guest = null, clock }) {
+      shown = ink;
+      if (guest) {
+        const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1 } = guest;
+        mate.position.set(gx, y, z);
+        mate.rotation.set(0, turn, roll);
+        mate.look(look, down).lean(lean).hands(left, right).bob(clock, 6);
+        grow(mate, size);
+      } else mate.visible = false;
       g.visible = Math.abs(x) < 15;
       if (!g.visible) return;
       g.position.x = x;
       view.draw(clock, x + (g.parent?.position.x || 0));
       chair.position.set(c.x, 0, c.z);
       chair.rotation.y = c.turn;
-      drawn.show(0, 1, 1, 0);
-      slips.forEach((o, i) => (o.visible = noted > i));
+      drawn.show(0, ink, ink > 0.004 ? 1 : 0, 0);
+      more.show(0, k, k > 0.004 ? 1 : 0, 0);
+      pen.visible = !!held;
+      if (held) {
+        pen.position.copy(held).add(PEN);
+        pen.rotation.set(0.9, 0, 0.5);
+      }
       steam.forEach((o, i) => {
         const k = ((((clock * 0.28 + i / 3) % 1) + 1) % 1);
         o.position.set(mug.position.x + 0.05 * Math.sin(clock * 1.2 + i * 2), DESK.y + 0.24 + k * 0.5, mug.position.z);

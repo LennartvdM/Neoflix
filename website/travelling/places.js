@@ -68,7 +68,18 @@
  * intervention, also how you are with a patient (the units' own
  * emphasis, as the owner reports it). `proof` names the place whose
  * film moment is shown as the evidence; its line is the film's own
- * subtitle.
+ * subtitle (`film`: the moment itself, when no answer has it).
+ *
+ * From the desk on it follows the owner's outline of 2026-12-22: first you
+ * watch it yourself, then one colleague says whether it can be followed,
+ * then a time has to be found ("he doesn't have a group of fans waiting
+ * with bated breath"), then the table, where everyone asks and "finally
+ * aligns"; and then what came of it is packed up for other groups, the
+ * community and documentation, which is where the questions about data and
+ * consent come from (`units` asks them, and leads into the eight). In
+ * between, what the LUMC and the researcher want said: surgery is only the
+ * example, it is about every kind of care (`wider`). How a session is run is not told here: "that isn't
+ * fun" (the questions have it).
  *
  * The last one (`closes`) is not on the way in but at the other end:
  * one step past the last question. It answers the first sentence (what
@@ -109,23 +120,56 @@ export const STORY = [
     mark: "First",
     h: "You see it first.",
     turn: "What goes further is up to you.",
+    on: "Show a colleague",
+  },
+  {
+    id: "peer",
+    tag: "One colleague",
+    mark: "Two",
+    h: "Then show one colleague.",
+    turn: "Can they follow it?",
     proof: { q: 5, u: 0 },
-    on: "Take it to the others",
+    on: "Plan a session",
+  },
+  {
+    id: "plan",
+    tag: "On the calendar",
+    mark: "When",
+    h: "Nobody is waiting for it.",
+    turn: "So find a time that suits everyone.",
+    on: "Take it to the table",
   },
   {
     id: "together",
-    tag: "With the others",
+    tag: "Round the table",
     mark: "We",
     h: "Then watch it together.",
-    turn: "Now they see it too.",
-    proof: { q: 7, u: 0 },
+    turn: "They ask. Now they see it too.",
+    film: { frame: "p109", face: [0.36, 0.33], wide: 620, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
+    on: "Pack it up",
+  },
+  {
+    id: "packet",
+    tag: "Passed on",
+    mark: "On",
+    h: "Pack up what you learned.",
+    turn: "So others can use it too.",
+    parts: ["Other groups.", "The community.", "Documentation."],
+  },
+  {
+    id: "wider",
+    tag: "Not only surgery",
+    mark: "All",
+    h: "It isn’t only about surgery.",
+    turn: "Film what you want to pass on.",
+    parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
   },
   {
     id: "units",
     tag: "Four units",
     mark: "Four",
-    h: "Four neonatal units film their care and watch it back together.",
-    turn: "Ask them how.",
+    h: "Who may see it? How long is it kept?",
+    turn: "Four neonatal units had to decide. Ask them how.",
   },
   {
     id: "yours",

@@ -1,8 +1,10 @@
 /**
- * Four units: "Four neonatal units film their care and watch it back
- * together. Ask them how."
+ * Four units: "Who may see it? How long is it kept? Four neonatal units had
+ * to decide. Ask them how." (The owner, 2026-12-22: once it is passed on
+ * come "all the data and consent questions that arise".) Over each of the
+ * four stands that question, until their threads begin.
  *
- * JOURNEY. The recording and those before it go back from us, and more
+ * JOURNEY. The recording goes back from us, and more
  * room comes into view: another recording beside it, and another, and
  * another. It was one of four. On each a unit's own head camera, all still
  * running: the same work, each in its own way, other hands, another tempo.
@@ -13,14 +15,15 @@
  * other three, recordings and all, lean over to see how those do it.
  */
 import * as THREE from 'three';
-import { HEAD, ROLE, capGeometry, clamp, clay, ease, mix, person, seg, span, thread, v3 } from '../kit.js';
+import { HEAD, ROLE, capGeometry, clamp, clay, ease, grow, mix, person, query, seg, span, thread, v3 } from '../kit.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { OPEN, headcam } from '../headcam.js';
 import { screenOf } from '../carry.js';
-import { WATCHERS, facing } from './together.js';
+import { facing } from './together.js';
 
 const JOURNEY = 5;
 const LOOP = 14;
+const ASKED = 2.2; // the threads begin when that has been said
 const S = 0.8; // how large the four are
 
 /** Where the four stand, left to right; the second is the hero. */
@@ -89,8 +92,10 @@ function crowd(who) {
 
 /** Who stands before which: a place on the floor from the middle of their recording, in its own direction. */
 const PEOPLE = [
-  // The four of the scene before, who came along with the hero.
-  ...WATCHERS.map((p, i) => ({ of: HERO, tone: p.tone, was: p.to, at: [[-0.42, 1.25], [0.62, 1.75], [1.12, 1.3], [0.06, 1.75]][i] })),
+  { of: HERO, tone: ROLE.other, at: [-0.42, 1.25] },
+  { of: HERO, tone: ROLE.nurse, at: [0.62, 1.75] },
+  { of: HERO, tone: ROLE.guide, at: [1.12, 1.3] },
+  { of: HERO, tone: ROLE.doctor, at: [0.06, 1.75] },
   { of: 0, tone: ROLE.nurse, at: [-0.55, 1.35] },
   { of: 0, tone: ROLE.doctor, at: [0.4, 1.5] },
   { of: 2, tone: ROLE.other, at: [-1.0, 1.4] },
@@ -123,20 +128,24 @@ export default function units({ scene }) {
     return line;
   });
 
+  const asks = PLACES.map(() => {
+    const o = query();
+    group.add(o);
+    return o;
+  });
   const now4 = PLACES.map(() => ({ x: 0, y: 0, z: 0, turn: 0, s: 1, ask: 0 }));
   const way = v3();
 
   return {
     group,
     lens,
-    along: 'together',
     journey: JOURNEY,
     still: 13.5,
-    update({ t, entered: e, out, clock, hero, cam }) {
+    update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
-      const beat = now % LOOP;
-      const turnOf = [2, 0, 3, 1][Math.floor(now / LOOP) % 4];
+      const beat = Math.max(now - (again ? 0 : ASKED), 0) % LOOP;
+      const turnOf = [2, 0, 3, 1][Math.floor(Math.max(now - ASKED, 0) / LOOP) % 4];
       const asked = span(beat, 8.6, 9.9, 12.7, 13.8) * (1 - out);
       // Nothing, for a moment. Then: how do they do that? And at once nobody was looking.
       const nosy = (n) => span(beat, 10.5 + n * 0.18, 11.3 + n * 0.18, 12.4, 12.9) * (1 - out);
@@ -204,11 +213,19 @@ export default function units({ scene }) {
         ty: mix(1.4, 1.7, wide),
       });
 
+      // ── what they all had to decide ──
+      asks.forEach((o, i) => {
+        const at = now4[i];
+        o.position.set(at.x, at.y + 1.32 * at.s + 0.1 + 0.04 * Math.sin(clock * 1.6 + i), at.z + 0.1);
+        o.rotation.y = 0.35 * Math.sin(clock * 0.8 + i * 1.3);
+        grow(o, (again ? 0 : seg(t, 3.0 + i * 0.25, 3.7 + i * 0.25, ease.out) * (1 - seg(now, 2.2 + i * 0.15, 2.8 + i * 0.15))) * (1 - clamp(out * 4)), 1.15);
+      });
+
       // ── they watch each other's ──
       visits.forEach((line, i) => {
         const [a, b] = VISITS[i];
         const [from, to] = [now4[a], now4[b]];
-        const goes = seg(beat, 0.4 + i * 1.6, 2.4 + i * 1.6, ease.sine) * (now > 0 ? 1 : 0);
+        const goes = seg(beat, 0.4 + i * 1.6, 2.4 + i * 1.6, ease.sine) * (now > (again ? 0 : ASKED) ? 1 : 0);
         const lets = seg(beat, 8.2 + i * 0.2, 9.7 + i * 0.2, ease.sine);
         const k = goes > 0 ? 1 - clamp(out * 4) : 0;
         line.visible = k > 0.004 && lets < 1;
@@ -229,26 +246,17 @@ export default function units({ scene }) {
       });
 
       // ── those before them ──
-      PEOPLE.forEach(({ of, at, was }, i) => {
-        const o = now4[of];
+      PEOPLE.forEach(({ of, at }, i) => {
+        // Before the hero they stand waiting: it comes to them.
+        const o = of === HERO && !again && t < 3.6 ? { ...now4[of], ...PLACES[HERO], s: S } : now4[of];
         const [x, z] = at;
         const [c, s] = [Math.cos(o.turn), Math.sin(o.turn)];
         way.set(o.x + x * c + z * s, 0, o.z - x * s + z * c);
         const size = SMALL * (1 + 0.04 * o.ask);
         // They watch theirs; the one whose turn it is to be asked, turns with everyone.
         let turn = facing([way.x, way.z], [o.x, o.z]);
-        // Those who came along are simply still there.
-        const grown = was && !again ? seg(e, 0, 0.26, ease.out) : seg(e, again ? 0.4 : 0, again ? 1.3 : 0.9);
-        let px = way.x;
-        let pz = way.z;
-        let big = size;
-        if (was) {
-          px = mix(was[0], way.x, go);
-          pz = mix(was[1], way.z, go);
-          big = mix(1, size, go);
-          const then = facing(was, i === 3 ? [0.2, 1.5] : [0, 0.2]);
-          turn = then + near(turn - then) * go;
-        }
+        const grown = again ? seg(e, 0.4, 1.3) : of === HERO ? 1 : seg(t, COMES[of], COMES[of] + 0.35);
+        const [px, pz] = [way.x + (of === HERO && !left && !again ? away : 0), way.z];
         // A visitor's thread arrives: they look at where it came from.
         let look = 0;
         let down = 0.1;
@@ -272,7 +280,7 @@ export default function units({ scene }) {
           turn += by * 0.45 * o.nosy;
           look += by * 0.55 * o.nosy;
         }
-        folk.put(i, { x: px, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : big * grown * (1 - seg(out, was ? 0 : 0.4, was ? 0.7 : 1)) }, clock);
+        folk.put(i, { x: px, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : size * grown * (1 - seg(out, 0.4, 1)) }, clock);
       });
       folk.done();
       folk.visible = out < 0.99;

@@ -61,7 +61,7 @@ export const CLOUD = [[0, 0, 0.72], [-0.6, 0, 0.66], [0.6, 0, 0.66], ...Array.fr
 })];
 /** What someone noted while they watched: a slip of paper. */
 export const NOTE = { size: 0.34, on: 1.15 };
-export const NOTES = [{ tone: INK.mint, x: -1.25, roll: 0.07 }, { tone: '#c3cdfb', x: -0.78, roll: -0.05 }, { tone: '#ffffff', x: 1.2, roll: 0.05 }];
+export const NOTES = [{ tone: INK.mint, y: 0.66, roll: 0.07 }, { tone: '#c3cdfb', y: 0.22, roll: -0.05 }, { tone: '#ffffff', y: -0.22, roll: 0.05 }];
 export function note(tone) {
   const g = new THREE.Group();
   const paper = slab(NOTE.size, NOTE.size, 0.025, clay(tone), { r: 0.03, bevel: 0.006 });
@@ -263,10 +263,10 @@ function recorder(outer) {
   const hung = new THREE.Group();
   const front = new THREE.Group();
   front.add(pane);
-  // What they noted about it, stuck on its upper edge.
-  const notes = NOTES.map(({ tone, x, roll }) => {
+  // What they noted about it, stuck on its edge, within reach of who sits beside it.
+  const notes = NOTES.map(({ tone, y, roll }) => {
     const o = note(tone);
-    o.position.set(x, SCREEN.h / 2 + 0.02, 0.06);
+    o.position.set(SCREEN.w / 2 + 0.06, y, 0.06);
     o.rotation.z = roll;
     front.add(o);
     return o;
@@ -487,6 +487,7 @@ function recorder(outer) {
       look.gone.value = progress(now.t);
       look.marks.value.fromArray(marks || [-1, -1, -1]);
       notes.forEach((o, i) => grow(o, clamp(noted - i) * (1 - melt), NOTE.on));
+      now.noted = noted;
       look.dark.value.set(pale ? '#d3def3' : INK.iris);
       look.says.value = says;
       look.all.value = all;
@@ -508,6 +509,7 @@ function recorder(outer) {
       Object.assign(now, { t: now.t + d, clock: now.clock + d, last: clock, roams: false });
     },
     time: () => ({ t: now.t, clock: now.clock }),
+    noted: () => now.noted || 0,
     /** Where in the picture's own frame a note hangs. */
     noteAt: (i) => notes[i].position,
     /** They walk about, and go on doing so. */
