@@ -15,7 +15,7 @@ import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeBuilding } from './building.js';
 
-export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26 };
+export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
@@ -106,6 +106,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       renderer.compile(scene, camera);
       if (now) on(now.name).group.visible = true;
       s.group.visible = false;
+      if (!s.lens) return;
+      renderer.setRenderTarget(s.lens.target);
+      renderer.compile(s.lens.scene, s.lens.camera);
+      renderer.setRenderTarget(null);
     },
     /**
      * Goes to scene `name` at second `t`. `at` 'end': comes back to it, already
@@ -176,10 +180,23 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
+      // A camera in the picture (headcam.js) records first; while that is all
+      // there is to see, the rest need not be there.
+      const inner = [now, ...leaving].map((o) => on(o.name).lens).find((l) => l?.on);
+      if (inner) {
+        inner.fit(frame, renderer.getPixelRatio());
+        inner.roll(renderer, key.castShadow);
+      }
+      inner?.hang(shown.hero);
+      const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
+      building.group.visible = !whole;
+      floor.visible = !whole && key.castShadow;
+      if (whole) hero.visible = false;
       const c = shown.cam;
       camera.position.set(c.x, c.y, c.z);
       camera.lookAt(c.tx, c.ty, c.tz);
+      if (c.roll) camera.rotateZ(c.roll);
       camera.fov = c.fov;
       const { w, h, x, y, tall } = frame;
       const wide = tall * 1.55;
@@ -188,6 +205,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       renderer.render(scene, camera);
     },
     dispose() {
+      Object.values(built).forEach((s) => s.lens?.dispose());
       scene.traverse((o) => {
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());

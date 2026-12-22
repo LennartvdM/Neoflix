@@ -185,26 +185,26 @@ people round it.
 
 ### onfilm: "On film, they see how. So do you."
 Parts: your hands, your words, your way with a patient.
-- *Journey* (the owner, 2026-12-22: "showing the sightlines of the go pro,
-  then the camera joins the sightlines and you watch the character act in
-  first person and then that first person becomes a screen that's reviewed
-  by others"). The shut black box comes along the corridor, grows small and
-  lands on the forehead of someone at work: it is the camera they wear.
-  What it sees opens over their hands as a pyramid of light with a frame.
-  We go into it. From there that frame is exactly the edge of what we see:
-  their two hands, the child, and for the first time the thread **stays**.
-  Porcelain walls close round it on that same edge, we draw back along the
-  line we came in by, and it is a recording with others round it.
-- There is no cut in it. The hands on the table, the hands in
-  first person and the hands in the recording are the same hero, small and
-  then large, with the camera drawing back at the same rate.
-- *Place.* The three who stood outside stand before it and their lines of
-  sight go in and follow the thread. The one whose hands they are is a
-  fourth, who comes and looks too, and leans in, surprised: so do you.
-  Then the thread shows its three strands, one at a time: the hands; a
-  voice (soft rings); and the other hand's way with the child (it rests
-  by the head, the child's breath answers in mint).
-- Ends about at HOME.
+- *Journey* (the owner, 2026-12-22: the sightlines of the camera they wear;
+  we join them; first person; that becomes a screen others review). The
+  black box stays behind. Someone comes past us with a camera on their
+  forehead, what it sees going ahead of them as a pyramid of light. We go
+  after them and into the back of their head: that fills the picture, and
+  opens on what their camera records. A corridor, someone who looks up, a
+  colleague who is waiting, a child, our own two hands. The colleague looks
+  at us and nods. Then the picture has an edge, it is on a black screen, we
+  step back, and there is a room with people in it.
+- *Two cameras.* What is recorded is a film of its own, with its own room
+  and lens (`headcam.js`), on a head that nobody steers: eyes that jump and
+  go a little too far, feet, breath, a tilt (`handheld.js`). It goes on
+  being restless on the screen. Ours stands still by then. That difference
+  is how one sees that it is a recording; never ease the one or shake the
+  other.
+- *Place.* They look, and their lines of sight go along with the hand in
+  the picture. The one who made it, camera still on, starts back; looks at
+  their own hands, at the film, and carefully tries it.
+- Ends with the recording as `units` knows it: on leaving, the screen pales
+  and is the box again.
 
 ### units: "Four neonatal units film their care and watch it back together. Ask them how."
 - *Journey.* The recording goes back from us, and it turns out it was one

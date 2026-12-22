@@ -7,10 +7,11 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First person in more places.** "What is recorded" is where the units
-  differ in who carries the camera (Vienna glasses, Philadelphia from above,
-  Melbourne on magnets): there each unit's own view could be stepped into
-  the same way.
+- **First person in more places.** From "Four units" on, the recordings are
+  the doll's house again: hands without arms, seen from the front. The head
+  camera's picture could be on those screens too. And "What is recorded" is
+  where the units differ in who carries the camera (Vienna glasses,
+  Philadelphia from above, Melbourne on magnets): each could be stepped into.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - On film: the card with the evidence hangs over the student at 1440.
@@ -42,6 +43,29 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 31. A camera of its own (2026-12-22)
+
+**The owner**, about round 30: "No this is a mess. And I think it's part
+because you feel you're not allowed to decouple the viewport from the rails
+to simulate the first person handheld feel."
+
+**What was wrong:** there was one camera, and everything had to stay right
+for it. So "first person" was the crane, parked at a forehead, and the box,
+the head, the frame and the walls were moved about to suit it.
+
+**Now** there are two. The one on the forehead records a film of its own,
+in its own room (`film/headcam.js`), and sits on a head that walks, glances
+and overshoots (`film/handheld.js`). The other one follows somebody, goes in
+at the back of their head, and at the end steps back and stands still while
+the recording goes on shaking on its screen. The flying box, the walls that
+closed round the work and the three strands in the recording are gone.
+
+**Seen:** first person needs something to look *at*: a colleague who looks
+back and nods does more than any amount of shaking. Arms have to come from
+your own shoulders. And letting the recording turn into the old doll's house
+while people watched was a mess again: it now keeps running.
+**Kept.**
+
 ### 30. Through the camera on their forehead (2026-12-22)
 
 **The owner:** "The surgeons are wearing go pros on their heads, or special
@@ -62,7 +86,7 @@ view, or it is two pictures instead of one. So one line of sight sets both
 (`AIM`, `FRAME`), and the way back follows it too. The true material agrees:
 Vienna and Leiden film with glasses, and the session film opens with a head
 camera being switched on.
-**Kept.**
+**Replaced** by round 31: right idea, wrong camera.
 
 ### 29. Stepping back out of the building (2026-12-22)
 
