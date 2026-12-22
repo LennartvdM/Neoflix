@@ -435,3 +435,9 @@ intubations; specialists guiding an outback hospital by video and reviewing
 afterwards; a low-resource and a high-resource hospital reviewing together
 (all in 1.2); and the adult-ICU triple-consent story of Dr. van der Velde
 and Nurse Jeroen (chapter 5). None of them happened.
+
+## The preview page
+
+`node scripts/travelling-preview.mjs <out.html>` (from `website/`) packs
+the interface into one HTML file, for the shared preview. It is built
+from this source each time; never edit the output.
