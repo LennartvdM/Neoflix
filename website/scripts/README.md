@@ -18,6 +18,7 @@ Not part of the build:
 |---|---|
 | `bake-site-peeks.mjs` | Snapshots of Home, Neoflix and Publications for the Studio (`studio/app/assets/site-peeks/`): what the thumbnail of a site page shows until the live page has loaded behind it. Run by hand after a page's first screen changes visibly — `npm run bake:site-peeks -- --base http://localhost:5173` with the site running. Needs Playwright, which the site does not depend on. |
 | `new-site.mjs` | Makes a new site in a new folder: the shared code and the files of `starter/`. `lib/site-files.mjs` says which files are shared. |
+| `update.mjs` | In a site made that way: shows what is new in the shared code and, with `--take`, brings it in. What the site changed itself stays. `lib/update-plan.mjs` decides per file, from the site's record `website/shared-code.json`. |
 | `moving-out.mjs` | Goes through the steps of `MOVING-OUT.md` and says for each: done, not yet, or can't be checked from here. Only looks. `node website/scripts/moving-out.mjs`, or with `--offline`. |
 
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML

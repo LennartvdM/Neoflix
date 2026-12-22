@@ -17,7 +17,9 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setField } from '../studio/core/jsfields.js';
+import { REPO } from '../site.config.js';
 import { isShared } from './lib/site-files.mjs';
+import { RECORD, blobId, serializeRecord } from './lib/update-plan.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const stop = (message) => {
@@ -61,6 +63,16 @@ for (const [at, value] of [['SITE_NAME', given.name], ['SITE_URL', given.url], [
   if (value) text = setField(text, at, value);
 }
 writeFileSync(config, text);
+
+// What the site was given, so that update.mjs can tell later what the site
+// changed itself and what is new here.
+const record = {
+  from: `https://github.com/${REPO.owner}/${REPO.name}`,
+  version: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
+  files: Object.fromEntries(shared.map((f) => [f, blobId(readFileSync(path.join(ROOT, f)))])),
+  starter: own,
+};
+writeFileSync(path.join(to, RECORD), serializeRecord(record));
 
 console.log(`[new-site] ${to}: ${shared.length} shared files, ${own.length} of its own`);
 const open = [['name', '--name'], ['url', '--url'], ['email', '--email'], ['repo', '--repo']].filter(([k]) => !given[k]).map(([, f]) => f);

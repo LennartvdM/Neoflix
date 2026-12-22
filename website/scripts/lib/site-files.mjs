@@ -21,6 +21,7 @@ export const OWN = [
   'website/holders.config.js',
   'website/site.config.js',
   'website/site.nav.js',
+  'website/shared-code.json',
   'website/site.pages.js',
   'website/pages/home/',
   'website/pages/draftWords.js',
@@ -38,6 +39,7 @@ export const OWN = [
 /** Only Neoflix has these: its pages, its motion, its map, its notes. */
 export const NEOFLIX = [
   'starter/',
+  '.github/workflows/starter.yml',
   'AUDIT.md',
   'CLAUDE.md',
   'CONTENT.md',
@@ -59,6 +61,7 @@ export const NEOFLIX = [
   'website/pages/publications/publication-bundle.css',
   'website/pages/publications/publications-index.css',
   'website/pages/publications/publisher-ground.css',
+  'website/scripts/new-site.mjs',
   'website/shared/BlogPage.jsx',
   'website/shared/Footer.jsx',
   'website/shared/IllustrationClip.jsx',
@@ -84,6 +87,9 @@ NEOFLIX.push(
 const SHARED = ['website/public/fonts/'];
 
 const within = (list, path) => list.some((p) => (p.endsWith('/') ? path.startsWith(p) : p === path));
+
+/** Is this file a site's own? */
+export const isOwn = (path) => !within(SHARED, path) && within(OWN, path);
 
 /** Is this file the same on every site? */
 export const isShared = (path) => within(SHARED, path) || !(within(OWN, path) || within(NEOFLIX, path));

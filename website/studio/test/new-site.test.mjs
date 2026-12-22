@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { OWN, NEOFLIX, isShared } from '../../scripts/lib/site-files.mjs';
+import { RECORD } from '../../scripts/lib/update-plan.mjs';
 import { pageAt, pageOfFile } from '../core/sitePages.js';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -14,8 +15,9 @@ const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { c
 const covers = (entry, file) => (entry.endsWith('/') ? file.startsWith(entry) : file === entry);
 
 test('every file listed as a site’s own exists here, and the starter has one', () => {
-  for (const entry of [...OWN, ...NEOFLIX]) assert.ok(files.some((f) => covers(entry, f)), `${entry} is listed, but there is no such file`);
-  for (const entry of OWN) assert.ok(files.some((f) => covers(`starter/${entry}`, f)), `starter/ has no ${entry}`);
+  const own = OWN.filter((entry) => entry !== RECORD); // new-site.mjs writes that one
+  for (const entry of [...own, ...NEOFLIX]) assert.ok(files.some((f) => covers(entry, f)), `${entry} is listed, but there is no such file`);
+  for (const entry of own) assert.ok(files.some((f) => covers(`starter/${entry}`, f)), `starter/ has no ${entry}`);
 });
 
 test('the starter never brings its own copy of a shared file', () => {

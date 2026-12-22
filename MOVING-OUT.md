@@ -243,11 +243,15 @@ signs people in without anything of the holder's.
 
 - **Prove it.** On a fresh copy of the repository run `bash build.sh`. It
   takes everything it needs from the public npm registry.
-- **Look after it.** Updates to the Studio don't arrive by themselves, and
-  there is no fixed way to take them yet. The site keeps working without
-  them, but the packages it is built from grow old: have someone look at
-  them once a year. `CLAUDE.md` tells a developer or an AI assistant how the
-  code is put together. Write down who does this: `STATED.updates`, where
+- **Look after it.** Updates to the Studio don't arrive by themselves. The
+  site keeps working without them, but the packages it is built from grow
+  old: have someone look at them once a year. If the site has a file
+  `website/shared-code.json`, `node website/scripts/update.mjs` shows what
+  is new, and with `--take` brings it in. It leaves alone what is yours and
+  what you changed, publishes nothing, and can be undone. The address after
+  `"from"` in that file is where updates come from; it can be anyone's.
+  `STUDIO.md` tells a developer or an AI assistant how the Studio is put
+  together. Write down who does this: `STATED.updates`, where
   `owner` means you or whoever you ask.
 - **The licence.** The Studio has none yet. On what terms you may keep using
   and changing its code is still to be decided; ask for the answer in

@@ -55,7 +55,7 @@ What ties it to Neoflix, largest first:
    start on a site that is still blank.
 5. **No licence.** The repository is public without one, so nobody, the
    client included, formally has the right to keep running the code.
-6. **Updates have no route** to a second site.
+6. ~~Updates have no route to a second site.~~ Done: `update.mjs`, see the log.
 7. ~~The site's name, address and repository were typed in some thirty
    places.~~ Done, see the log.
 
@@ -83,8 +83,12 @@ What ties it to Neoflix, largest first:
 - [ ] A guided start for a blank site: name, first page, first publish.
 - [ ] Hand-holding as a setting: how much the Studio explains, and whether
       publishing asks for a second pair of eyes. The owner turns it down.
-- [ ] A way for other sites to take updates, and to decline them. The list
-      of shared files it needs exists: `scripts/lib/site-files.mjs`.
+- [x] A way for other sites to take updates, and to decline them:
+      `scripts/update.mjs`.
+- [ ] Updates without a terminal: a button that puts one on a branch, as a
+      change request with its own preview.
+- [ ] A `CLAUDE.md` for new sites. Neoflix's own describes Neoflix, so a new
+      site has none, and an AI assistant working there starts without rules.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -219,3 +223,19 @@ on the way:* "new page" typed in the palette opened any page holding those
 words before the action of that name; an action typed out in full comes
 first now. And a change request that added a page was titled "add “X”,
 reorder contents"; only a real reordering says so now.
+
+**2026-12-22, taking an update.** *Expected:* if a site remembers which
+version of each shared file it was given, an update can tell what the site
+changed from what is new, without a fork or a shared git history. Built
+`update.mjs` and the record `website/shared-code.json`. Untouched files get
+the new version; a file both changed is put together when the changes are
+in different lines; otherwise the site's stays and is named, now and at the
+next update. Declining is not running it. It never commits or publishes, and
+asks for committed work first, so it can be undone. *Proven:* a site was
+made from the code as it was a round ago, one word of its Studio was
+changed, and the last round was taken as an update: nine shared files came
+in, the changed word stayed, and the site built and passed its tests.
+*Not proven:* an update from GitHub's main, which needs this branch merged.
+*Learnt:* the CI job that builds a site from `starter/` was handed to every
+new site, where it could only fail. It has a workflow of its own now, that
+stays here.

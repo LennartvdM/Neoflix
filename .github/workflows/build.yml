@@ -21,25 +21,3 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - name: Build the site (same script Netlify runs)
         run: bash build.sh
-
-  # A new site made from starter/ and the shared code: it has to build and
-  # pass its tests too, or the next site starts broken.
-  starter:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-      - run: npm ci --prefer-offline
-        working-directory: website
-      - name: Make a site
-        run: node website/scripts/new-site.mjs --to "$RUNNER_TEMP/site" --name "Test site" --url https://site.example --email hello@site.example --repo someone/site
-      - name: Build it
-        run: bash build.sh
-        working-directory: ${{ runner.temp }}/site
-      - name: Its tests
-        run: npm run test:studio
-        working-directory: ${{ runner.temp }}/site/website
