@@ -14,7 +14,6 @@ import {
   CAMERA,
   DEPTHS,
   SEAMS_OPEN_AT,
-  WHEEL,
   START,
   LED_IN,
   CLOSING,
@@ -54,6 +53,7 @@ import {
   addressOf,
   placeAt,
 } from './world.js';
+import { WHEEL, stepper } from './gesture.js';
 import './travelling.css';
 
 /**
@@ -1333,13 +1333,11 @@ export default function Travelling() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  // One gesture, one step (see WHEEL in world.js). A native listener:
+  // One gesture, one step (gesture.js). A native listener:
   // React's wheel events are passive and could not stop the page.
   useEffect(() => {
     const stage = stageRef.current;
-    let sum = [0, 0];
-    let last = 0;
-    let spent = false;
+    const feed = stepper();
     // The place under the pointer counts only once the pointer has been
     // moved since the last hop, and moved on purpose (`aim` px, not a
     // tremor): a hop slides the map under a still pointer, and the next
@@ -1358,21 +1356,11 @@ export default function Travelling() {
       // A pinch is a zoom, not a step; "As published" scrolls by itself.
       if (idleRef.current || event.ctrlKey) return;
       event.preventDefault();
-      const now = Date.now();
-      if (now - last > WHEEL.gap) {
-        spent = false;
-        sum = [0, 0];
-      }
-      last = now;
-      if (spent) return;
       // A mouse wheel may count in lines (Firefox) or pages, not pixels.
       const unit = event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? window.innerHeight : 1;
-      sum[0] += event.deltaX * unit;
-      sum[1] += event.deltaY * unit;
-      const ax = Math.abs(sum[0]);
-      const ay = Math.abs(sum[1]);
-      if (Math.max(ax, ay) < WHEEL.threshold) return;
-      spent = true;
+      // The event's own time: while a hop is starting they may come late.
+      const sum = feed(event.timeStamp, event.deltaX * unit, event.deltaY * unit);
+      if (!sum) return;
       // Over a place (a station, a stop on the route, a dot in the
       // matrix, a unit), the tick goes there, whichever way it turned.
       // Elsewhere it takes one step along the axis it turned on.
@@ -1387,7 +1375,7 @@ export default function Travelling() {
         else go(Number(a), Number(b));
         return;
       }
-      if (ax > ay) step1('round', sum[0] > 0 ? 1 : -1);
+      if (Math.abs(sum[0]) > Math.abs(sum[1])) step1('round', sum[0] > 0 ? 1 : -1);
       else step1('along', sum[1] > 0 ? 1 : -1);
     };
     stage.addEventListener('wheel', onWheel, { passive: false });

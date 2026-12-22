@@ -28,7 +28,10 @@ this change.
    across; a jump down the route pulls out to the whole map.
 3. **Staying goes deeper.** While you stay, the place comes up around
    its station: what it rests on, where it stops.
-4. **One gesture is one step.** Pagination, momentum swallowed. **The
+4. **One gesture is one step** (`gesture.js`). Pagination: the tail a
+   trackpad sends after a flick is swallowed, the next flick is not, even
+   in the middle of that tail (`scripts/travelling-gestures.mjs`, in the
+   build, runs it on recorded trackpads and mice). **The
    hover decides where it goes** (the owner, 2026-12): with the pointer
    over a station, a stop on the route, a dot in the matrix or a unit,
    a scroll tick hops there, whichever way the wheel turned (anything
@@ -449,15 +452,16 @@ follows the reader with `replaceState`, so Back leaves the interface.
   its overview, how long the two cards stand side by side
   (`PILE.waitMs`), how much of the last card the tab should show, and
   whether the pile should ever be emptied are open.
-- **Never felt on a real trackpad or mouse.** The wheel threshold and
-  gap (`WHEEL`) and the dwell timings (`DEPTHS`) are guesses.
+- **Never felt by hand on a trackpad.** The reading of the wheel is
+  tested on recordings (`gesture.js`); how it feels is not, and the dwell
+  timings (`DEPTHS`) are guesses.
 - The stations above and below show only as a white edge at rest; the
   station you are on is smaller than the first version's subject card.
   8 × 4 may be too small a map to feel like travelling at all.
 
 ## Where next
 
-1. Feel it on a trackpad and tune `WHEEL`, `DEPTHS`, the curve (`--ease`).
+1. Feel it on a trackpad and tune `DEPTHS`, `WHEEL.rest`, the curve (`--ease`).
 2. Lengthen the axes with more of the questions below, filled from
    `docs-content/`. Keep the unanswered places.
 3. Join it to the composition (`website/composition/`): the hop is the

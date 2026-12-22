@@ -32,6 +32,31 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 17. A second flick counts (2026-12-22)
+
+**Expected:** the whole thing is moved through by scrolling, and that had
+only been tried with single neat ticks. A trackpad sends a long tail
+after each flick, so some flicks would be lost or count double.
+
+**Seen:** worse than that. The rule was "nothing more until it has been
+quiet for 160 ms", and on recordings of real trackpads (from the tests of
+wheel-gestures, MIT) one flick goes on for 1.2 to 2 seconds. A recorded
+double swipe counted as one step. Three flicks half a second to a second
+apart, put together from the recordings, were three steps in 3 of 2000
+tries, and mostly one: whoever scrolled at a normal pace stood still.
+
+**Tried:** a tail only fades. If what had faded picks up again, or goes
+another way, that is a new flick (`gesture.js`).
+
+**Kept.** Three flicks are three steps in 1994 of 2000 tries; no single
+recorded flick counts double, and mouse wheels do what they did. The recordings
+are in the build's checks now. The sweep replays the double swipe on the
+page: the second flick turns the hop in mid-air, the card stays in the
+hand, and the unit in between, never landed on, leaves no card.
+**Learned:** the most used gesture was the least tested, and it was on
+the list as "never felt on a trackpad" for sixteen rounds. What cannot be
+felt here can still be replayed.
+
 ### 16. The stage takes the window's shape (2026-12-22)
 
 **Expected:** a laptop's browser window is low and wide, and the stage

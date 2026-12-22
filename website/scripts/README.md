@@ -9,6 +9,7 @@ framework — so any of them can be run on its own while debugging.
 | `build-publications-zip.mjs` | Bundles the paper PDFs into the single archive the Publications page offers |
 | `build-route-html.mjs` | Gives every route its own HTML file with the right title, description and link-preview tags, then writes the sitemap, `robots.txt`, `404.html` and the redirects for old URLs. Driven by `shared/routeMeta.js`. |
 | `travelling-check.mjs` | Walks all 32 places of the travelling map at every depth, and the story (the way in and the closing station): nothing may overlap, and what comes up round a station, with a full pile of carried cards above it, must fit the window where the camera rests. The map is laid out by rules, so nobody sees every place by hand. |
+| `travelling-gestures.mjs` | One gesture is one step on the travelling map: runs its reading of the wheel (`travelling/gesture.js`) on recorded trackpads and mice (`wheel-recordings.json`), and on 1600 rows of three flicks made from them. `--all` lists the rows that go wrong. |
 | `smoke-check.mjs` | Seven assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |
 | `travelling-sweep.mjs` | Not part of the build (it needs a browser): opens the built page at all 32 places and measures the words themselves: text over text, text cut off, hanging out of its card or lying under another, a headline word broken in two, and at 800 px wide anything outside the window. `node scripts/travelling-sweep.mjs` after a build; about half a minute. |
 | `travelling-preview.mjs` | Not part of the build: packs the travelling interface into one HTML file for the shared preview page. `node scripts/travelling-preview.mjs <out.html>` |
@@ -20,3 +21,30 @@ The smoke checks exist because each one encodes a mistake that actually
 shipped — the share image every page pointed at was missing for months, and
 nothing noticed. If you find a new class of silent breakage, add an assertion
 here.
+
+## Licence of the wheel recordings
+
+`wheel-recordings.json` is taken from the tests of
+[wheel-gestures](https://github.com/xiel/wheel-gestures) 2.3.0:
+
+> MIT License
+>
+> Copyright (c) 2020 Felix Leupold
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.

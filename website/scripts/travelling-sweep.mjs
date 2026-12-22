@@ -11,7 +11,7 @@
 
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUESTIONS, UNITS } from '../travelling/places.js';
@@ -209,7 +209,36 @@ async function walk() {
   await page.close();
 }
 
-await Promise.all([visit(0), visit(0), visit(0), visit(1), visit(1), visit(1), narrow(), walk()]);
+/**
+ * The recorded double swipe, replayed over the map: two units on, not one,
+ * not three. The second comes in the middle of the hop, so the unit in
+ * between was not landed on and leaves no card.
+ */
+async function flick() {
+  const { recordings } = JSON.parse(readFileSync(new URL('./wheel-recordings.json', import.meta.url)));
+  const page = await browser.newPage({ viewport: SCREENS[1] });
+  page.on('pageerror', (e) => found.push(`flick: ${e.message}`));
+  await page.goto(`${base}${addressOf(1, 0)}`);
+  await page.waitForTimeout(1500);
+  await page.evaluate(async (events) => {
+    const t0 = performance.now();
+    for (const [t, deltaX, deltaY] of events) {
+      const wait = t - (performance.now() - t0);
+      if (wait > 0) await new Promise((next) => setTimeout(next, wait));
+      const event = new WheelEvent('wheel', { deltaX, deltaY, bubbles: true, cancelable: true });
+      // As a browser does: the time of the input, however late it is handed over.
+      Object.defineProperty(event, 'timeStamp', { value: t0 + t });
+      document.querySelector('.trv-view').dispatchEvent(event);
+    }
+  }, recordings['double-swipe-right'].map(([t, x, y]) => [t, Math.abs(x), y]));
+  await page.waitForTimeout(2500);
+  const at = await page.evaluate(() => window.location.search);
+  const cards = await page.locator('.trv-pile__hd').count();
+  if (!addressOf(1, 2).endsWith(at) || cards !== 1) found.push(`flick: a double swipe ends at ${at} with ${cards} cards`);
+  await page.close();
+}
+
+await Promise.all([visit(0), visit(0), visit(0), visit(1), visit(1), visit(1), narrow(), walk(), flick()]);
 await browser.close();
 server.close();
 

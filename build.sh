@@ -24,6 +24,8 @@ node scripts/system-check.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and
 # what comes up round a station must fit the window at every depth
 node scripts/travelling-check.mjs
+# One gesture on it is one step, on recorded trackpads and mice
+node scripts/travelling-gestures.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
 npx vite build --outDir "../$OUT"

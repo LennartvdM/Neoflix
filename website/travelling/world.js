@@ -870,15 +870,3 @@ export function placeAt(search) {
   if (q < 0 && u < 0) return null;
   return { q: Math.max(q, 0), u: Math.max(u, 0) };
 }
-
-
-/**
- * One gesture is one step. Wheel and trackpad deltas are summed until
- * `threshold` px, then one step is taken on the dominant axis, and
- * nothing more until the wheel has been quiet for `gap` ms, so inertia
- * does not carry a reader two places. A wheel that counts in lines
- * counts `line` px for each. The place under the pointer is where a tick
- * goes once the pointer has been moved `aim` px since the last one.
- * Guesses, like the timings above.
- */
-export const WHEEL = { threshold: 40, gap: 160, line: 16, aim: 8 };
