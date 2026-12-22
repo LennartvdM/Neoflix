@@ -33,6 +33,24 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 27. The panel is one line (2026-12-22)
+
+**Expected:** with a real place behind it, the panel was the busiest thing
+in the window: two rows, fifteen controls. Most of them are not needed to
+walk on.
+
+**Now** one line: the question, the units, "All four", and where the answer
+was shortened from (that always stays in sight). The view, the depths, the
+whole in small and "a design study" are under one button and open over the
+picture, without moving it. In "As published" the way back is on the line.
+
+**Seen:** 44 px more picture, and the number on the wall is whole at last.
+**Lost:** the names of the depths no longer appear while you stay; what they
+name still does.
+**What it taught:** the walk reported 192 faults that were its own: it
+clicked in a panel that was still opening.
+**Kept.**
+
 ### 26. The building (2026-12-22)
 
 **The owner:** "Right but now it's just following a sine wave without

@@ -257,6 +257,10 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   dot until then); the view switch and the small matrix after the first
   step (`.trv-console.walked`). On and back have no buttons in it, except
   under 900 px, where there is no route.
+- **It is one line** (`.trv-console.line`): question, units, "All four" and
+  where the answer comes from. View, depth and the small matrix open under
+  it, over the picture, with the button at its end. Under 900 px it is a
+  stack with everything in it.
 - **Back onto the way in:** up from the first question (↑ or a scroll
   up) is the last sentence again, and the panel goes away; the name in
   the panel goes to the first sentence.

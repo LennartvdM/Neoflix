@@ -182,6 +182,27 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console:not(.walked) .trv-console__switch,
 .trv-console:not(.walked) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .trv-mini { position: relative; width: 48px; height: 80px; }
+/* One line, on a desktop (the picture is what to look at). What it opens
+   comes under it, over the picture, and does not move anything. */
+.trv-console.line { height: 60px; overflow: clip; overflow-clip-margin: 40px; transition: opacity 0.5s, transform 0.8s var(--fold), height 0.45s var(--fold); }
+.trv-console.line.open { height: 158px; background: rgba(248, 251, 255, 0.92); }
+.line .trv-console__brand small { position: absolute; left: 0; top: 74px; margin: 0; transition: opacity 0.2s; }
+.line:not(.open) .trv-console__brand small { opacity: 0; }
+.line .trv-console__ask { left: 164px; top: 10px; width: 372px; }
+.line .trv-console__ask h2 { font-size: 20px; }
+.line .trv-console__units { left: 556px; top: 15px; }
+.line .trv-console__note { left: auto; right: 74px; top: 21px; width: auto; white-space: nowrap; }
+.line .trv-console__more { right: 20px; top: 13px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(28, 28, 110, 0.06); cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s, opacity 0.6s 0.5s; }
+.trv-console__more:hover { background: rgba(59, 91, 219, 0.14); }
+.trv-console__more svg { width: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.line .trv-console__switch { right: auto; left: 640px; top: 88px; }
+.line .trv-console__depth { right: auto; left: 164px; top: 90px; }
+.line .trv-console__whole { right: 74px; top: 66px; }
+.line:not(.open) .trv-console__depth,
+.line:not(.open):not(.published) .trv-console__switch,
+.line:not(.open) .trv-console__whole { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.line.published .trv-console__switch { left: auto; right: 74px; top: 12px; }
+.line.published .trv-console__note { opacity: 0; pointer-events: none; }
 .trv-mini svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .trv-mini polyline { fill: none; stroke: var(--accent); stroke-opacity: 0.4; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .trv-mini__cell { position: absolute; width: 12px; height: 10px; border: 0; padding: 0; background: none; cursor: pointer; }

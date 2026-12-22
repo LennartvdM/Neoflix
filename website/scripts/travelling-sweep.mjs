@@ -155,7 +155,13 @@ async function visit(n) {
     await page.goto(`${base}${to}`);
     await page.waitForTimeout(900);
     if ((await page.locator('.trv-console h2').textContent()) !== question.question) found.push(`${at}: the address does not lead there`);
+    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
+    if (await more.count()) {
+      await more.click();
+      await page.waitForTimeout(500);
+    }
     await page.locator('.trv-console__depth button').nth(DEPTHS.length - 1).click({ force: true });
+    if (await more.count()) await more.click();
     await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
     const view = await windowOf(page);
@@ -214,7 +220,13 @@ async function walk() {
     }
     const before = await state();
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
+    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
+    if (await more.count()) {
+      await more.click();
+      await page.waitForTimeout(500);
+    }
     await page.locator('.trv-console__depth button').nth(2).click();
+    if (await more.count()) await more.click();
     await page.waitForTimeout(1000);
     await page.locator('a.trv-sat.slip[href^="/"]').first().click({ position: { x: 50, y: 90 } });
     await page.locator('.walk-card__back').click();

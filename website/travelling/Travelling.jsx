@@ -949,7 +949,7 @@ function Provenance({ q, u, tab, onLeave }) {
   );
   return (
     <p className="trv-console__note">
-      {cell ? 'This answer is shortened from ' : 'Not mentioned on '}
+      {cell ? 'Shortened from ' : 'Not mentioned on '}
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}
@@ -968,6 +968,9 @@ function Provenance({ q, u, tab, onLeave }) {
  * on the way in (the story) it is away, above the stage, and comes down
  * when the reader reaches the first one.
  *
+ * On a desktop it is one line: where you are, whose answer, from where.
+ * The view, the depth and the whole in small open under it when asked for.
+ *
  * Its parts arrive the same way, each with what it controls: at the
  * first answer the question, the units and the first depth; a depth's
  * name when you have stayed that long (until then it is a dot); the
@@ -979,8 +982,11 @@ function Provenance({ q, u, tab, onLeave }) {
 function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
+  // One line, until you ask for the rest of it.
+  const [open, setOpen] = useState(false);
+  const shut = !narrow && !open;
   return (
-    <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
+    <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
         <button type="button" onClick={onHome} tabIndex={tab} title="Back to the start of the path">
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
@@ -1033,7 +1039,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           </button>
         )}
       </div>
-      <div className="trv-console__switch" role="group" aria-label="View" inert={hasWalked ? undefined : ''}>
+      <div className="trv-console__switch" role="group" aria-label="View" inert={hasWalked && (!shut || published) ? undefined : ''}>
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
@@ -1041,7 +1047,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           As published
         </button>
       </div>
-      <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published ? '' : undefined}>
+      <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published || shut ? '' : undefined}>
         <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
         {DEPTHS.map((level, i) => (
           <button
@@ -1056,7 +1062,14 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           </button>
         ))}
       </div>
-      <div className="trv-console__whole" inert={hasWalked ? undefined : ''}>{children}</div>
+      <div className="trv-console__whole" inert={hasWalked && !shut ? undefined : ''}>{children}</div>
+      {narrow ? null : (
+        <button type="button" className="trv-console__more" aria-expanded={open} aria-label={open ? 'Fewer controls' : 'More controls'} title={open ? 'Fewer controls' : 'More controls'} tabIndex={tab} onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            {open ? <path d="M5 12.5 10 7.5l5 5" /> : <path d="M5 7.5l5 5 5-5" />}
+          </svg>
+        </button>
+      )}
     </section>
   );
 }
