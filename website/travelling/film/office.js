@@ -2,7 +2,8 @@
  * office.js — their own desk, high over the city (the owner, 2026-12-22:
  * "his own secluded and comfortable desk (overlooking the city)").
  *
- * One set for three scenes: they come to it with the recording (`desk`), a
+ * One set for four scenes: they come to it with the recording (`desk`), draw
+ * on the board and note down what they see (`notes`), a
  * colleague comes by (`peer`), and they leave with it (`plan`); it must not
  * be gone before they are. It is day (the owner: the night view was
  * distracting), and the board is empty until they draw on it.
@@ -14,11 +15,15 @@
  *                                                                     more: what a colleague asked about, over it; pen: where that is
  *                                                                     guest: the colleague who is there too: { x, y, z, turn, … }
  *                                                                     grip: 0 it lies on the ledge … 1 held; spin: turned in the air
+ *                                                                     fades: how much of what is on the board is there at all (1)
+ *                                                                     cup: { x, y, z, pitch, turn, warm, level, held }: where their coffee is, by its middle;
+ *                                                                     without one it stays where it was put (or goes there, if somebody had it in their hand)
+ *                                                                     pours: how hard the machine by the window is running
  *   room.mark(k, out)                                                 where on the board the pen is, in the room
  *   room.onBoard(x, y, out)                                           any place on it; room.ledge(out): where the pen lies
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clay, glow, grow, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
+import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
 import { wide } from './acting.js';
 import { path } from './hero.js';
 
@@ -33,6 +38,8 @@ const LEDGE = { x: -0.5, y: -BOARD.h / 2 + 0.03, z: 0.11 };
 const DRAWN = { x: 0.02, y: -0.02, sx: 1.05, sy: 1.25 }; // the way the hand goes, on the board
 /** The part of it the colleague did not get (`peer`), of the way round. */
 export const MISSED = [0.58, 0.94];
+/** Where their coffee stands, by the middle of the cup: on the desk, on the sill, under the machine. */
+export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], sill: [1.56, 0.92, -6.24], tray: [2.12, 0.96, -5.62] };
 const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
@@ -149,14 +156,44 @@ function make() {
   pad.rotation.set(-Math.PI / 2, 0, 0.2);
   pad.position.set(PAD.x, PAD.y - 0.03, PAD.z);
   g.add(pad);
-  const mug = mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 28), clay(INK.mint));
-  at(mug, DESK.x - 1.32, DESK.y + 0.1, DESK.z + 0.28);
+  // Their coffee. It goes where they take it; and it steams for as long as it is warm.
+  const cup = new THREE.Group();
+  cup.name = 'cup';
+  cup.rotation.order = 'YXZ';
+  const mug = mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 28, 1, true), clay(INK.mint, { side: THREE.DoubleSide }));
+  const under = mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 28), clay(INK.mint));
+  under.position.y = -0.094;
+  const ear = hoop(0.05, 0.014, clay(INK.mint));
+  ear.position.set(0.11, 0, 0);
+  const coffee = mesh(new THREE.CircleGeometry(0.093, 28), clay('#7f90c8'), still);
+  coffee.rotation.x = -Math.PI / 2;
+  cup.add(mug, under, ear, coffee);
+  g.add(cup);
   const steam = [0, 1, 2].map(() => {
-    const o = ball(0.05, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false }));
+    const o = ball(0.055, new THREE.MeshBasicMaterial({ color: '#ffffff' })); // (small round puffs, as a thought has)
     o.castShadow = o.receiveShadow = false;
     g.add(o);
     return o;
   });
+  // Where a fresh one comes from: a small machine on a small cupboard, by the window.
+  const [mx, , mz] = CUP.tray;
+  const machine = new THREE.Group();
+  const cupboard = slab(0.5, 0.8, 0.44, clay('#f3f6fc'), { r: 0.07 });
+  cupboard.position.set(0, 0.4, 0);
+  const plinth = slab(0.36, 0.06, 0.4, clay(INK.sky), { r: 0.02 });
+  plinth.position.y = 0.83;
+  const back_ = slab(0.36, 0.5, 0.17, clay(INK.iris), { r: 0.06 });
+  back_.position.set(0, 1.08, -0.13);
+  const top_ = slab(0.36, 0.17, 0.4, clay(INK.iris), { r: 0.06 });
+  top_.position.set(0, 1.3, 0);
+  const spout = pill(0.025, 0.05, clay('#ffffff'));
+  spout.position.set(0, 1.2, 0.07);
+  const lamp_ = glow(INK.mint, 0.2);
+  const button = ball(0.032, lamp_);
+  button.position.set(0.1, 1.31, 0.2);
+  const stream = mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 10), clay('#7f90c8'), still);
+  machine.add(cupboard, plinth, back_, top_, spout, button, stream);
+  at(machine, mx, 0, mz - 0.07);
   // A lamp, and something that grows.
   const lamp = new THREE.Group();
   const pole = pill(0.03, 1.9, clay(INK.sky));
@@ -240,6 +277,9 @@ function make() {
   // Whoever comes in takes the chair from where it was.
   const sat = { x: SEAT.x, z: SEAT.z, turn: SEAT.turn, from: null, since: 0 };
   let shown = 0;
+  // The cup is somewhere, whoever is on. In between two scenes it goes over; or, if that is far, it is gone here and there it is.
+  const put_ = { x: CUP.desk[0], y: CUP.desk[1], z: CUP.desk[2], pitch: 0, turn: 0, warm: 0, level: 0.8, held: 0 };
+  let cupWas = null;
   return {
     group: g,
     take(group) {
@@ -247,7 +287,10 @@ function make() {
       group.add(g);
       sat.from = { x: sat.x, z: sat.z, turn: sat.turn };
       sat.since = null;
+      cupWas = { ...put_ };
     },
+    /** Where the coffee is, and how warm. */
+    cup: () => ({ ...put_ }),
     holds: (group) => g.parent === group,
     onBoard: (x, y, out) => put(out.set(x, y, 0.06)),
     ledge: (out) => put(out.set(LEDGE.x, LEDGE.y, LEDGE.z)),
@@ -258,7 +301,7 @@ function make() {
     },
     /** How much of it was drawn, when last seen. */
     drawn: () => shown,
-    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, grip = 1, spin = 0, guest = null, clock }) {
+    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, grip = 1, spin = 0, guest = null, fades = 1, cup: has = null, pours = 0, clock }) {
       shown = ink;
       if (guest) {
         const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1, tall = 1 } = guest;
@@ -272,6 +315,7 @@ function make() {
       if (!g.visible) return;
       g.position.x = x;
       view.draw(clock, x + (g.parent?.position.x || 0));
+      const first = sat.since == null;
       sat.since ??= clock;
       const came = sat.from ? Math.min((clock - sat.since) / 0.6, 1) : 1;
       const soft = came * came * (3 - 2 * came);
@@ -280,19 +324,40 @@ function make() {
       if (came >= 1) sat.from = null;
       chair.position.set(sat.x, 0, sat.z);
       chair.rotation.y = sat.turn;
-      drawn.show(0, ink, ink > 0.004 ? 1 : 0, 0);
-      more.show(0, k, k > 0.004 ? 1 : 0, 0);
+      drawn.show(0, ink, ink > 0.004 ? fades : 0, 0);
+      more.show(0, k, k > 0.004 ? fades : 0, 0);
       put(lies.set(LEDGE.x, LEDGE.y, LEDGE.z));
-      const has = held ? grip : 0;
+      const holds = held ? grip : 0;
       pen.position.copy(lies);
-      if (held) pen.position.lerp(lies.copy(held).add(PEN), has);
+      if (held) pen.position.lerp(lies.copy(held).add(PEN), holds);
       pen.position.y += spin * 0.9;
-      pen.quaternion.slerpQuaternions(lying, inHand, has).multiply(turned.setFromAxisAngle(across, (1 - has) * (spin > 0 ? Math.PI * 6 : 0)));
+      pen.quaternion.slerpQuaternions(lying, inHand, holds).multiply(turned.setFromAxisAngle(across, (1 - holds) * (spin > 0 ? Math.PI * 6 : 0)));
+      // ── the coffee ──
+      const goes = has || (cupWas?.held || put_.held ? { ...put_, x: CUP.desk[0], y: CUP.desk[1], z: CUP.desk[2], pitch: 0, held: 0 } : put_);
+      const far = cupWas ? Math.hypot(goes.x - cupWas.x, goes.y - cupWas.y, goes.z - cupWas.z) : 0;
+      if (first && far < 0.25) cupWas = null; // whoever takes over goes on from there
+      let size = 1;
+      if (cupWas && came < 1 && far > 0.02) {
+        if (far > 0.9) {
+          size = Math.abs(1 - 2 * soft);
+          Object.assign(put_, soft < 0.5 ? cupWas : goes);
+        } else for (const f in put_) put_[f] = mix(cupWas[f] ?? 0, goes[f] ?? 0, soft);
+      } else Object.assign(put_, goes);
+      if (came >= 1) cupWas = null;
+      grow(cup, size);
+      cup.position.set(put_.x, put_.y, put_.z);
+      cup.rotation.set(put_.pitch, put_.turn, 0);
+      coffee.position.y = mix(-0.085, 0.075, put_.level);
+      coffee.scale.setScalar(mix(0.9, 1.02, put_.level));
+      coffee.visible = put_.level > 0.02 && Math.abs(put_.pitch) < 0.7;
+      stream.visible = pours > 0.02;
+      stream.scale.set(pours, 0.32, pours);
+      stream.position.set(0, 1.03, 0.07);
+      lamp_.emissiveIntensity = 0.2 + 0.8 * clamp(pours * 2);
       steam.forEach((o, i) => {
         const k = ((((clock * 0.28 + i / 3) % 1) + 1) % 1);
-        o.position.set(mug.position.x + 0.05 * Math.sin(clock * 1.2 + i * 2), DESK.y + 0.24 + k * 0.5, mug.position.z);
-        o.scale.setScalar(0.6 + k);
-        o.material.opacity = 0.5 * Math.sin(Math.PI * k);
+        o.position.set(put_.x + 0.05 * Math.sin(clock * 1.2 + i * 2), put_.y + 0.13 + k * 0.42, put_.z);
+        grow(o, Math.sin(Math.PI * k) * (0.55 + 0.45 * k), put_.warm * size);
       });
     },
   };
