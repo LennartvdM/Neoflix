@@ -98,7 +98,9 @@ working in; they're short, and GitHub renders them when browsing too.
   Quick-start. **The slide is a film, the card is its caption** (the owner,
   2026-12-22): one abstract 3D cartoon (`travelling/film/`, three.js, read
   its `DIRECTION.md`) that goes on through every step, in one spot, with
-  the map veiled behind it. A step takes as long as
+  the map out of sight behind it. You travel along a road that
+  is much longer than the map says ("magical distances", the owner);
+  the map itself shows when you step back. A step takes as long as
   the film's journey, and the card lands with its arrival ("in-flight
   entertainment", the owner). Open-ended rounds are logged in `travelling/EXPLORATION.md`. The card you leave comes along: it
   stays in view through the hop, over everything on the map (near never

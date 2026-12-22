@@ -188,15 +188,15 @@ A step lasts as long as the film's journey (`FLIGHT` in `world.js`,
 card with the landing. The same step again lands at once; a scene already
 told gets a short hop.
 
-The map is two layers under one camera (`useCamera`, `see`): the ground
-(`.trv-ground`: tracks, question nodes, a spot per place) under the film,
-the cards (`.trv-map`) over it. The ground never goes away: a journey is
-over something.
+THE ROAD (`ROAD`, `leg`, `stretch` in `world.js`; `layRoad` in the page):
+while the film plays you travel along a road of its own, not over the map:
+one stretch per step, much longer than the map says; another unit is the
+next road. The map's lines and nodes (`.trv-ground`, under the cards, same
+camera) are there only when you step back or there is no film.
 
 A step itself is looked at with `scripts/travelling-hop.mjs <out.png>
 <address> <key>`: twelve exact moments of it on one sheet. While the film
-plays, other places are spots on the ground; of the cards only yours are
-up, and the new one from the landing on (`is-landing`).
+plays, of the cards only yours are up, and the new one from the landing on (`is-landing`).
 
 ## A film moment's still
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
@@ -40,7 +40,10 @@ import {
   filmFrame,
   sceneOf,
   FLIGHT,
-  flightTop,
+  ROAD,
+  leg,
+  stretch,
+  roadStart,
   goesBack,
   LAID,
   laidOut,
@@ -212,7 +215,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  * there the station you are going to is the dark one, turning dark as
  * the camera comes down on it.
  */
-function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn, flightRef) {
+function useCamera(worldRef, groundRef, roadRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn, flightRef) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
   const overRef = useRef(onOver);
@@ -220,6 +223,7 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
   const turnRef = useRef(onTurn);
   turnRef.current = onTurn;
   const camRef = useRef(rest);
+  const roadAt = useRef({ x: 0, y: 0 }); // on the road, in stretches
   // Where the pile is, in the map, and how large.
   const heldRef = useRef(heldAt(rest, inWindow(rest, under)));
   const rafRef = useRef(0);
@@ -231,10 +235,7 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     const el = worldRef.current;
     const see = (cam) => {
       el.style.transform = lens(cam);
-      if (!groundRef.current) return;
-      groundRef.current.style.transform = lens(cam);
-      // From high up the names would be specks of dust.
-      groundRef.current.classList.toggle('is-high', cam.s < FLIGHT.names);
+      if (groundRef.current) groundRef.current.style.transform = lens(cam);
     };
     // Coming with a card, the camera first comes down beside the place.
     const to = beside(rest, aside);
@@ -242,6 +243,7 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     const arriving = !wasActive.current;
     wasActive.current = active && !!el;
     const stayed = placeRef.current === place;
+    const came = placeRef.current;
     placeRef.current = place;
     // Another window: everything has a new spot in it, at once.
     const reshaped = shapeRef.current !== shape;
@@ -304,8 +306,13 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     }
     const hop = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
     const ms = Math.max(hop, stayed ? 0 : flight.lasts() * 1000);
-    const top = ms >= FLIGHT.long ? flightTop(from, to, ms / 1000) : hopTop(from, to);
-    const dip = Math.log(Math.min(from.s, to.s) / top);
+    const dip = Math.log(Math.min(from.s, to.s) / hopTop(from, to));
+    // Along the road, or, without a film, over the map. The road goes on from
+    // where it is, to the end of a stretch (you may be turning round).
+    const steps = flight.road && roadRef.current && !stayed ? leg(came, place) : null;
+    const at0 = { ...roadAt.current };
+    const next = (at, n) => (n > 0 ? Math.floor(at + 1e-6) + n : n < 0 ? Math.ceil(at - 1e-6) + n : Math.round(at));
+    const at1 = steps && { x: next(at0.x, steps.x), y: next(at0.y, steps.y) };
     // The new card is seen when it is past the film's picture, coming down.
     const landing = Math.min(FLIGHT.landMs, ms * 0.32);
     // The dot on the route is where you are: under way as long as you are.
@@ -331,16 +338,29 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     landRef.current(false);
     const frame = (now) => {
       // As the film counts: a long frame, or a tab that was away, is no flying time.
-      gone += Math.max(0, Math.min(now - last, 100)) * flight.pace;
+      const passed = Math.max(0, Math.min(now - last, 100));
+      gone += passed * flight.pace;
       last = now;
       const t = Math.min(1, gone / ms);
       if (gone >= ms - landing) el.classList.add('is-landing');
       const e = ms >= FLIGHT.long ? cruise(t) : easeInOut(t);
+      if (steps) {
+        const at = { x: at0.x + (at1.x - at0.x) * e, y: at0.y + (at1.y - at0.y) * e };
+        const speed = Math.hypot((at.x - roadAt.current.x) * ROAD.long, (at.y - roadAt.current.y) * ROAD.lane) / Math.max(1, passed);
+        roadAt.current = at;
+        layRoad(roadRef.current, at, speed);
+        // The new card stands at the end of the stretch, and comes along with it.
+        const cam = { x: to.x - ((at1.x - at.x) * ROAD.long) / to.s, y: to.y - ((at1.y - at.y) * ROAD.lane) / to.s, s: to.s };
+        camRef.current = cam;
+        el.style.transform = lens(cam);
+        hold(cam, { x: up.x + (down.x - up.x) * e, y: up.y + (down.y - up.y) * e, k: up.k + (down.k - up.k) * e });
+      } else {
       const ls = Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * e - dip * Math.sin(Math.PI * t);
       const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: Math.exp(ls) };
       camRef.current = cam;
       see(cam);
       hold(cam, { x: up.x + (down.x - up.x) * e, y: up.y + (down.y - up.y) * e, k: up.k + (down.k - up.k) * e });
+      }
       // High up, the station you are going to starts to turn dark.
       if (!turned && t >= CAMERA.turn) {
         turned = true;
@@ -360,6 +380,27 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     return () => cancelAnimationFrame(rafRef.current);
   }, [place, rest.x, rest.y, rest.s, aside, under.x, under.y, active, reduced, shape]);
   return [camRef, heldRef];
+}
+
+/** The road under way: `at` in stretches. Going fast, its dashes run into one line, as a road's do. */
+const wrap = (n) => ((n % 1) + 1) % 1;
+function layRoad(el, at, speed) {
+  el.style.transform = `translate3d(${(-1 - wrap(at.x)) * ROAD.long}px, ${(-1 - wrap(at.y)) * ROAD.lane}px, 0)`;
+  el.style.setProperty('--blur', Math.max(0, Math.min(1, (speed - 1.5) / 1.5)).toFixed(2));
+}
+function Road({ roadRef, on, h }) {
+  const start = roadStart();
+  const all = useMemo(() => [0, 1, 2].flatMap((j) => [0, 1, 2, 3].map((i) => stretch(i * ROAD.long + start.x, j * ROAD.lane))).join(' '), [h]);
+  return (
+    <div className={`trv-road${on ? ' shown' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+      <svg ref={roadRef} width={ROAD.long * 4} height={ROAD.lane * 3} style={{ transform: `translate3d(${-ROAD.long}px, ${-ROAD.lane}px, 0)` }} aria-hidden="true">
+        <path className="under" d={all} />
+        <path className="fast" d={all} />
+        <path className="dash" d={all} />
+        {[0, 1, 2].flatMap((j) => [0, 1, 2, 3].map((i) => <circle key={`${i}${j}`} cx={i * ROAD.long + start.x} cy={j * ROAD.lane + start.y} r="17" />))}
+      </svg>
+    </div>
+  );
 }
 
 /**
@@ -1177,6 +1218,7 @@ export default function Travelling() {
   const stageRef = useRef(null);
   const worldRef = useRef(null);
   const groundRef = useRef(null);
+  const roadRef = useRef(null);
   const { s, led, closed, q, u, depth, held, step, trail, seen, told, pile } = state;
   const pileRef = useRef(null);
   const onStory = s != null;
@@ -1222,11 +1264,12 @@ export default function Travelling() {
   const aside = hand ? hand.x - base.x : 0;
   // The clock the camera and the film share while you are on the way.
   const flightRef = useRef({ lasts: () => 0, pace: 1, hurry: null });
+  flightRef.current.road = filmed;
   const headingRef = useRef(null); // the step you are on the way with
   // The place the card in your hand came from is empty while you hold it,
   // and fills again when it is put down.
   const fromPlace = (name) => (name !== pile[0] ? '' : tucked ? 'refill' : 'gone');
-  const [camRef, heldRef] = useCamera(worldRef, groundRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place), flightRef);
+  const [camRef, heldRef] = useCamera(worldRef, groundRef, roadRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place), flightRef);
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
@@ -1432,8 +1475,8 @@ export default function Travelling() {
           )}
           {published || flow ? null : (
             <>
+              <Road roadRef={roadRef} on={filmed} h={stageH} />
               <div className="trv-haze rim" style={{ '--top': `${VIEW.top}px`, '--foot': `${VIEW.bottom}px` }} />
-              <div className="trv-haze film" />
             </>
           )}
           {flow ? null : (

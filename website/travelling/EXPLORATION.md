@@ -33,6 +33,36 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 25. A distance that isn't on the map (2026-12-22)
+
+**The owner:** "hmm messy, cramped", and then: "There's just not enough
+distance to cover, but you're working in code, you can also create magical
+distances that travel further than they seem in retrospect."
+
+**Seen** at full size (the sheets of small pictures had looked tidy): the
+flight went over the real map, where everything lies close together. So you
+hardly covered any ground, and crossed every line there is while doing it.
+Too short and too full had one cause.
+
+**Now:** the journey has a space of its own. ONE road (`ROAD` in
+`world.js`), 3600 px to the next question, two and a half windows, whatever
+the map says; the film goes along beside it. Another unit is the next road,
+below or above. A jump of six questions is two stretches with a place going
+by. Each stretch is drawn the same, so the road has no end. The map, with
+all its lines, is only there when you step back, and there it all turns out
+to lie round the corner.
+
+Going fast (back, or in a hurry) the dashes run into one line instead of
+flickering. The new card stands at the end of the stretch and comes along
+with it.
+
+**Dropped:** the height that followed from the distance, the names that went
+from high up, the map as ground during a flight (rounds 23 and 24).
+
+**What it taught:** the map is for overview, the road for travelling; one
+picture could not be both. And: look at full size before calling it calm.
+**Kept.**
+
 ### 24. The long jumps (2026-12-22)
 
 **Expected:** trouble when someone goes from question 1 to 7 at once: at
