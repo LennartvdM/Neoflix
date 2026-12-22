@@ -24,14 +24,18 @@
  * shelf, waits, and moves over. Not said: somebody follows the thread to
  * its end, looks at it, and then at us.
  *
- * Every unit's loop runs on its own time: `since`, or `prevSince` while it
- * is on its way out.
+ * Every unit runs on its own time: `since`, or `prevSince` while it is on its
+ * way out. It is told again, but not on the beat (`reel` in life.js); in between
+ * all of it is there to be looked at.
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3, veil, wave } from '../kit.js';
 import { path } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { FLAT, screenOf } from '../carry.js';
+import { hold } from '../acting.js';
+import { improv, whole } from '../improv.js';
+import { life, reel } from '../life.js';
 import { bake, figure, reach, together } from './changed-bits.js';
 
 const JOURNEY = 5.2;
@@ -95,9 +99,12 @@ const along = (u, x, z, from = 0) => {
 // ── Leiden: gloves, words, a time-out ────────────────────────────────
 const FROM = [0, 3.4, 6.7]; // when the thread sets out for each
 const SEEN = [2.3, 5.9, 11.6]; // when a recording comes for it
-const HABIT = 13.4; // when the hand comes for the gloves
+const HABIT = 13.1; // when the hand comes for the gloves
 const BACK = 18.1; // when the recordings go home
-const LEIDEN = 20.4; // seconds in its round
+const LEIDEN = 20.4; // seconds in which it is told
+const AGAIN = reel((n, r) => [[0, BACK - 0.35, mix(10, 18, r(1))], [BACK - 0.35, LEIDEN, mix(1.5, 3.5, r(2))]], { seed: 41 });
+/** That hand keeps coming for where the box always was. */
+const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const lift = (v, i) => seg(v, BACK + i * 0.12, BACK + 1.1 + i * 0.12);
 /** Where the camera is along the three (-1..1), and how near: it goes along, and stands still while something happens. */
 const walkBy = (v) => -seg(v, 0, 1.2) + seg(v, FROM[1] - 0.2, FROM[1] + 1.1) + seg(v, FROM[2] - 0.2, FROM[2] + 1.1) - 2 * seg(v, 12.2, 13.8) + seg(v, BACK - 0.3, BACK + 1);
@@ -142,12 +149,12 @@ function gloves() {
   const at = v3();
   const drops = motes(22, INK.iris, 0.032);
   g.add(drops);
-  g.draw = (v, clock) => {
+  g.draw = (v, clock, habit = 0) => {
     const k = seg(v, 0.9, 2.2);
     box.position.set(mix(0.06, 0.57, k), 0.41 + 0.02 * Math.sin(Math.PI * k), -0.02);
     box.rotation.z = -0.07 * Math.sin(Math.PI * k) - 0.03 * (1 - k) * Math.sin(clock * 2.6);
     // Comes, pats where the box was, once more; nothing; and over to where it is.
-    const h = v - HABIT;
+    const h = habit || v - HABIT;
     const pat = span(h, 0.75, 0.95, 1.0, 1.2) + span(h, 1.25, 1.45, 2.5, 2.8);
     const over = seg(h, 2.65, 3.35);
     const gone = seg(h, 3.9, 4.6);
@@ -211,7 +218,7 @@ function words() {
     g.add(who, said);
     return { who, said, x, z, tone: new THREE.Color(tone) };
   });
-  g.draw = (v, clock) => {
+  g.draw = (v, clock, habit, rest = 0) => {
     all.forEach(({ who, said, x, z, tone }, i) => {
       const a = v - FROM[1];
       // First they lean to each other; then the first becomes it, and the next, and the last.
@@ -222,7 +229,9 @@ function words() {
       said.morphTargetInfluences[0] = 1 - k;
       said.material.color.copy(tone).lerp(one, k);
       const yes = span(a, 2.1 + i * 0.05, 2.35 + i * 0.05, 2.45 + i * 0.05, 2.8 + i * 0.05);
-      who.look((1 - i) * 0.55 * span(a, 0.6, 1.1, 2.0, 2.4), yes * 0.9).lean(yes * 0.3);
+      const own = life(clock, 600 + i, { at: [[0, 0], [(1 - i) * 0.6, 0], [0, -0.3], [(1 - i) * 0.3 || 0.4, 0.05], [0, 0.1]], every: [2.2, 6] });
+      who.look((1 - i) * 0.55 * span(a, 0.6, 1.1, 2.0, 2.4) + own.look * rest, yes * 0.9 + own.down * rest).lean(yes * 0.3);
+      who.rotation.z = own.roll * rest;
     });
   };
   return g;
@@ -251,13 +260,15 @@ function timeout() {
   });
   g.add(bed, child, calm);
   const p = v3();
-  g.draw = (v, clock) => {
+  g.draw = (v, clock, habit, rest = 0) => {
     const a = v - FROM[2];
     const halt = span(a, 0.9, 1.4, 4.75, 5.4);
     // Everybody waits. One of them looks: is it over?
     const asks = span(a, 3.5, 3.75, 4.3, 4.55);
     two.forEach(({ who, hands, s: side }, i) => {
-      who.look(-side * 0.2 - 0.85 * asks * i, 0.85 - 0.75 * halt).lean(0.35 * (1 - halt));
+      // At work, and they look up now and then: at each other, or only up.
+      const own = life(clock, 610 + i, { at: [[0, 0], [-side * 0.25, -0.75], [0, 0.05], [side * 0.1, 0], [0, -0.5]], every: [2.4, 6] });
+      who.look(-side * 0.2 - 0.85 * asks * i + own.look * rest, 0.85 - 0.75 * halt + own.down * rest).lean(0.35 * (1 - halt));
       hands.forEach((hand, n) => {
         // At work over the child; and then up, and off.
         const c = clock * (1.5 + n * 0.4 + i * 0.25) + i * 2 + n * 1.7;
@@ -294,7 +305,9 @@ function leiden() {
   g.draw = (k, u, clock) => {
     g.visible = k > 0.002;
     if (!g.visible) return;
-    const v = u % LEIDEN;
+    const { p: v, rest } = AGAIN(u);
+    const comes = HABITS(u);
+    const habit = rest > 0.99 && comes.is && comes.lasts > comes.k ? comes.k : 0;
     stages.forEach(({ place, what, frame, light, i }) => {
       const seen = seg(v, SEEN[i], SEEN[i] + 1.3, ease.sine);
       const home = lift(v, i);
@@ -307,7 +320,7 @@ function leiden() {
       const size = next ? again : 1 - home;
       grow(place, size * k * (k < 1 ? seg(k, i * 0.12, 0.76 + i * 0.12) : 1));
       if (next) place.position.set(AT[i], y * again, DEEP), (place.rotation.y = -AT[i] * 0.055);
-      what.draw(next ? 0 : v, clock);
+      what.draw(next ? 0 : v, clock, habit, next ? 0 : rest);
       // The new recording comes from the big one, down behind it, and closes round it from the back.
       const [down, round] = [seg(seen, 0, 0.66, ease.sine), seg(seen, 0.5, 1, ease.sine)];
       const there = next ? 0 : 1;
@@ -323,6 +336,9 @@ function leiden() {
 // ── Vienna: what it saw in Leiden ────────────────────────────────────
 const VIENNA = 13.5;
 const TURN = VIENNA / 3;
+/** What it saw comes over in another order each time, and in between nothing does. */
+const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
+const OVER = reel((n, r) => [[0, VIENNA, mix(3, 8, r(1))]], { seed: 43 });
 
 function detectors() {
   const g = new THREE.Group();
@@ -535,9 +551,10 @@ function vienna(film) {
       const on = seg(k, 0.35 + i * 0.1, 0.7 + i * 0.1);
       tie.show(0, on, 0.62 + 0.25 * wave(clock, 7, i / 5), 0.02);
     });
-    const v = u % VIENNA;
+    const { p: v, n, r } = OVER(u);
+    const order = ORDERS[n ? Math.floor(r(3) * 6) % 6 : 0];
     things.forEach((it, i) => {
-      const a = v - i * TURN;
+      const a = v - order[i] * TURN;
       it.visible = a > 0.05 && a < TURN + 0.4 && k > 0.3;
       if (!it.visible) return;
       const [come, go] = [seg(a, 0.1, 1.2, ease.sine), seg(a, 3.7, TURN + 0.1, ease.sine)];
@@ -554,18 +571,25 @@ function vienna(film) {
 
 // ── not said: somebody who wants to know ─────────────────────────────
 const ASKS = 14;
+/** They stay with it for a good while; then they go, and for some time there is nobody. */
+const VISITS = [44, 45].map((seed) => reel((n, r) => [[0, 8.6, mix(11, 20, r(1))], [8.6, ASKS, mix(4, 9, r(2))]], { seed }));
+const WONDERS = [46, 47].map((seed) => improv({ bends: [2.6, 4], points: [2.4, 3.4], crouches: [3, 4.6], shrugs: [1.8, 2.4] }, { seed, pause: [2, 6] }));
 /** `walk`: where he goes along the thread; `see`: what he follows with his eyes, if he stands; `us`: which way we are. */
-function curious({ walk, see, us, tone }) {
+function curious({ walk, see, us, tone }, i) {
   const p = person({ tone, size: 0.86 });
   const way = new THREE.CatmullRomCurve3(walk, false, 'centripetal');
   const gaze = see && new THREE.CatmullRomCurve3(see, false, 'centripetal');
   const [here, look] = [v3(), v3()];
   const turned = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
   p.draw = (k, u, clock, tip) => {
-    const v = u % ASKS;
+    const { p: v, rest, n, r } = VISITS[i](u);
+    const it = WONDERS[i](u);
+    const w = rest * whole(it, 0.6, 0.7);
+    const is = (name) => (it.is === name ? w : 0);
+    const own = life(u, 620 + i, { at: [[0, 0.5], [0.3, 0.3], [0, 0.4], [-0.5, 0], [0, 0.55], [0.1, -0.2]], pause: [5, 12] });
     grow(p, k * seg(v, 0.3, 1.2) * (1 - seg(v, 12.6, 13.5)), 0.86);
     if (!p.visible) return;
-    const on = seg(v, 1.3, 5.4, ease.sine);
+    const on = mix(n ? 0.3 + 0.45 * r(3) : 0, 1, seg(v, 1.3, 5.4, ease.sine)); // (not always from the very beginning)
     way.getPoint(on, here);
     if (gaze) gaze.getPoint(on, look).sub(here);
     else way.getTangent(on, look);
@@ -574,12 +598,21 @@ function curious({ walk, see, us, tone }) {
     const body = turned(Math.atan2(look.x, look.z), Math.atan2(tip.x - here.x, tip.z - here.z), seg(v, 4.6, 5.7));
     p.rotation.y = body;
     // A good look at it. Nothing. And then at us.
-    const bend = span(v, 5.8, 6.5, 7.7, 8.3) + 0.6 * seg(v, 11.0, 11.5);
+    const bend = span(v, 5.8, 6.5, 7.7, 8.3) + 0.6 * seg(v, 11.0, 11.5) + rest * (0.8 * is('bends') + 0.9 * is('crouches'));
     const asks = span(v, 9.2, 9.5, 10.9, 11.2);
-    p.look(turned(0, us - body, 0.92 * asks), 0.45 * (1 - seg(v, 5.4, 5.8)) + bend * 0.8).lean(bend * 0.6 + on * (1 - on) * 0.5).bob(clock, 5);
+    const free = rest * (1 - w);
+    p.look(turned(0, us - body, 0.92 * Math.max(asks, is('shrugs'))) + own.look * free, 0.45 * (1 - seg(v, 5.4, 5.8)) + bend * 0.8 + own.down * free + 0.4 * is('points')).lean(bend * 0.6 + on * (1 - on) * 0.5 * seg(v, 1.3, 2) + 0.15 * is('points')).bob(clock, 5);
+    p.rotation.z = own.roll * free + 0.05 * is('shrugs');
+    p.scale.y *= 1 - 0.14 * is('crouches') + 0.03 * is('shrugs') + (own.tall - 1) * free;
+    // A hand out to it, and not quite touching. Or both, to us: nobody knows.
+    p.hands(hold([-0.4, 0.55, 0.12], [...own.l.map(([a, to]) => [a * free, to]), [is('shrugs'), [-0.56, 0.86, 0.24]]]), hold([0.4, 0.55, 0.12], [...own.r.map(([a, to]) => [a * free, to]), [is('shrugs'), [0.56, 0.86, 0.24]], [Math.max(is('points'), 0.7 * is('crouches')), [0.16, 0.62, 0.62]]]));
   };
   return p;
 }
+
+const PULSE = improv({ goes: [4.4, 5.8] }, { seed: 48, pause: [0.8, 5] });
+/** For the camera: what there is to see, per unit. */
+const SIGHTS = [[0.4, 3.4, 6.7, 9.5, 12.6, 15], [1.2, TURN + 1.2, 2 * TURN + 1.2], [1.4, 5.6, 9.3], [1.4, 5.6, 9.3]];
 
 // ── together ─────────────────────────────────────────────────────────
 export default function changed({ scene }) {
@@ -589,8 +622,8 @@ export default function changed({ scene }) {
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const places = [leiden(), vienna(film)];
   const someone = [
-    curious({ tone: ROLE.other, us: -0.26, walk: [v3(-1.7, 0, 1.85), v3(-0.5, 0, 1.75), v3(0.7, 0, 1.25), v3(1.55, 0, 0.98)] }),
-    curious({ tone: ROLE.doctor, us: 0.08, walk: [v3(0.86, 0, 0.2), v3(0.9, 0, 0.32)], see: [v3(-0.1, 0.3, 0.7), v3(0.4, 0, 1.4), v3(1.9, 0, 1.8), v3(2.7, 0, 1.2), v3(2.4, 0, 0.6), v3(1.6, 0, 0.7)] }),
+    curious({ tone: ROLE.other, us: -0.26, walk: [v3(-1.7, 0, 1.85), v3(-0.5, 0, 1.75), v3(0.7, 0, 1.25), v3(1.55, 0, 0.98)] }, 0),
+    curious({ tone: ROLE.doctor, us: 0.08, walk: [v3(0.86, 0, 0.2), v3(0.9, 0, 0.32)], see: [v3(-0.1, 0.3, 0.7), v3(0.4, 0, 1.4), v3(1.9, 0, 1.8), v3(2.7, 0, 1.2), v3(2.4, 0, 0.6), v3(1.6, 0, 0.7)] }, 1),
   ];
   group.add(...places, ...someone);
 
@@ -625,7 +658,7 @@ export default function changed({ scene }) {
 
   /** How far Leiden's thread has come, `u` seconds in its round. */
   const reached = (u) => {
-    const v = u % LEIDEN;
+    const v = AGAIN(u).p;
     let b = edge[0];
     stops.forEach((s, i) => {
       b = mix(b, s, seg(v, FROM[i] + 0.05, FROM[i] + 1.15, ease.sine));
@@ -670,13 +703,17 @@ export default function changed({ scene }) {
       wanted.need[1] = here(1) > 0.002;
       for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = mix(cam[f], of(CAM, f), g);
       // In Leiden the picture goes along with what happens, and close.
-      const v = own(0) % LEIDEN;
-      const by = W[0] * g * walkBy(v) * 1.12;
+      // And when all three are done it steps back, to have them all.
+      const { p: v, rest, beat } = AGAIN(own(0));
+      const by = W[0] * g * walkBy(v) * 1.12 * (1 - rest);
       cam.x += by;
       cam.tx += by;
-      cam.z -= W[0] * g * nearBy(v) * 2.5;
-      cam.y -= W[0] * g * nearBy(v) * 0.3;
-      cam.ty -= W[0] * g * nearBy(v) * 0.12;
+      const close = W[0] * g * nearBy(v) * (1 - 0.8 * rest);
+      cam.z -= close * 2.5;
+      cam.y -= close * 0.3;
+      cam.ty -= close * 0.12;
+      const it = unit === 1 ? OVER(own(1)) : unit > 1 ? VISITS[unit - 2](own(unit)) : { p: v, beat };
+      cam.beat = 1000 * unit + it.beat * 10 + SIGHTS[unit].filter((at) => it.p > at).length;
 
       said.forEach((s, i) => {
         const a = 0.02 + i * 0.08;
@@ -710,9 +747,10 @@ export default function changed({ scene }) {
 
       // Now and then something goes out from it over the floor, and nothing answers.
       // (Not while somebody stands there and looks: then all is still.)
-      const hush = (u) => span(own(u) % ASKS, 7.6, 8.2, 11, 11.6);
+      const hush = (u) => span(VISITS[u - 2](own(u)).p, 7.6, 8.2, 11, 11.6);
       const quiet = (W[2] * (1 - hush(2)) + W[3] * (1 - hush(3))) * seg(t, JOURNEY, JOURNEY + 0.8) * (1 - out) * seg(b, 0.9, 0.99);
-      const k = ((clock % 5) / 5 + 0.6) % 1;
+      const goes = PULSE(clock);
+      const k = goes.is ? goes.k / goes.lasts : 0;
       const r = Math.sin(Math.PI * k) * quiet;
       feel.visible = r > 0.01;
       feel.position.set(now[N - 1].x, 0.03, now[N - 1].z);

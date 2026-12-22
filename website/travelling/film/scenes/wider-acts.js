@@ -8,14 +8,35 @@
  * They are acted as at the desk (acting.js): they gather, stretch, squash
  * and settle; what they hold they really hold. In each it is the one with
  * the camera who is a little funny, never who they look after.
+ *
+ * AFTER THAT it goes on (improv.js): `LIVES`, a handful of small things for each
+ * screen, and `wider.js` picks: one at a time over all three, so there is one
+ * place to look, and long rests. `play(s, clock, jolt, act)`: `act` is what is
+ * going on in this screen now, or null.
  */
 import * as THREE from 'three';
 import { HAIR, HEAD, INK, ROLE, breath, clamp, clay, ease, infant, mesh, mix, person, seg, span, v3, voice } from '../kit.js';
 import { hold, poses, wide } from '../acting.js';
+import { glances, improv, whole } from '../improv.js';
 import { worn } from '../thinker.js';
 import { ball, pill, put, slab } from '../light.js';
 import { bake, together } from './changed-bits.js';
 
+export const LIVES = {
+  bedside: { chuckles: [3.2, 4.4], sinks: [6.6, 7.6], papers: [4.4, 5.6], large: [4, 5.4], pats: [2.4, 3.2] },
+  walking: { steps: [4.8, 6], one: [4.6, 6], sits: [4.8, 6.4], five: [2.6, 3], looks: [3.2, 4.6] },
+  holding: { rocks: [3.6, 5.4], finds: [3.8, 5.4], yawns: [3.2, 4.2], peeks: [3.2, 4.6], shows: [3.6, 5] },
+};
+/** `it(name)`: how much of that is on, 0..1; `it.t(name, a, b, c, d)`: up and down in it, below nought from its end. */
+const playing = (act) => {
+  const w = act ? whole(act, 0.6) : 0;
+  const it = (name) => (act?.is === name ? w : 0);
+  it.k = act ? act.k : 0;
+  it.r = act ? act.r : () => 0;
+  it.t = (name, ...at) => (act?.is === name ? span(act.k, ...at.map((s) => (s < 0 ? act.lasts + s : s))) : 0);
+  it.s = (name, a, b, how) => (act?.is === name ? seg(act.k, a < 0 ? act.lasts + a : a, b < 0 ? act.lasts + b : b, how) : 0);
+  return it;
+};
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const { out: quick, in: falls, io } = ease;
 const lerp = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
@@ -121,24 +142,37 @@ export function bedside(into) {
   const [a, q] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const e = new THREE.Euler();
 
-  return (s, clock, jolt) => {
-    const quiet = seg(s, 13.2, 15);
-    const listens = Math.max(span(s, 10.9, 11.3, 40, 41) * (1 - quiet), quiet);
+  const talks = improv({ tells: [2.4, 6] }, { seed: 14, pause: [1.6, 6] });
+  return (s, clock, jolt, act) => {
+    const it = playing(act);
+    const listens = seg(s, 10.9, 11.3);
     // They have something to say; not now, it seems; and then they have.
     const tries = span(s, 0.25, 0.6, 1.0, 1.5);
-    const tells = (Math.sin(clock * 0.55) > 0 ? Math.sin(clock * 0.55) ** 0.5 : 0) * listens;
-    const chuckle = span(s, 7.9, 8.3, 9.2, 9.8);
+    const story = it.t('large', 0.4, 1.0, -1.0, -0.4);
+    const tells = Math.max(whole(talks(Math.max(s - 10.9, 0)), 0.5) * listens * (1 - Math.max(it('sinks'), it('papers'))), story);
+    const laugh = Math.max(it.t('chuckles', 0.8, 1.3, -0.9, -0.2), 0.6 * it.t('sinks', -1.2, -0.9, -0.5, -0.1));
+    const chuckle = Math.max(span(s, 7.9, 8.3, 9.2, 9.8), laugh);
     const m = bedMoves(s);
     const nod = 0.16 * tells * Math.max(0, Math.sin(clock * 2.3));
-    one.put({ ...m, down: m.down + nod, y: m.y + jolt * 0.12, tall: m.tall }, clock);
+    // The stool gives, slowly; they go on listening, lower and lower. Then they notice. Two strokes of the lever.
+    const slow = it.s('sinks', 0.5, 3.6, (k) => k ** 1.2);
+    const pumps = 0.5 * it.s('sinks', -2.5, -2.2, quick) + 0.5 * it.s('sinks', -1.95, -1.65, quick);
+    const gives = -0.15 * slow * (1 - pumps);
+    const notices = it.t('sinks', -3.7, -3.35, -2.8, -2.5);
+    const pumping = it.t('sinks', -2.85, -2.6, -1.6, -1.2);
+    const [papers, away_] = [it.t('papers', 0.6, 1.7, -2.0, -1.65), it.t('papers', -1.9, -1.6, -1.0, -0.3)];
+    // Mostly they look at who they are with; now and then at the hands.
+    const [side, low] = quietly(s) ? glances(s - 13, [[0, 0], [0.12, 0.35], [0, 0.05], [-0.1, -0.05]], { seed: 71, every: [2.5, 6] }) : [0, 0];
+    one.put({ ...m, see: mix(m.see + side * 0.8, 0.1, notices), down: m.down + nod + low * 0.7 + 0.5 * papers - 0.1 * slow * (1 - pumps) - 0.12 * notices, y: m.y + gives + jolt * 0.12 + 0.016 * laugh * Math.sin(clock * 11), tall: m.tall + 0.03 * notices + 0.05 * beat(it.k, act ? act.lasts - 2.5 : 1e9, 0.4) + 0.05 * beat(it.k, act ? act.lasts - 1.95 : 1e9, 0.4) + 0.03 * story, lean: m.lean - 0.5 * story - 0.35 * away_ + 0.1 * papers - 0.2 * laugh }, clock);
     const level = seg(s, 7.8, 9.2);
     patient.put({
-      x: 0.4, y: 0.41 + 0.012 * chuckle * Math.sin(clock * 11) + 0.07 * jolt, z: BED.z, turn: -1.42, size: 0.75, tall: 0.96 + 0.03 * tries + 0.02 * breath(clock), lean: lies / 0.3 + 0.35 * tries + 0.25 * seg(s, 10.6, 11.2),
-      see: -1.35 + 0.25 * tells, down: 0.35 - 0.3 * tries + 0.35 * span(s, 1.2, 1.7, 2.0, 2.4) - 0.5 * seg(s, 5.2, 5.6) * (1 - level) - 0.15 * level + 0.1 * chuckle,
+      x: 0.4, y: 0.41 + 0.012 * chuckle * Math.sin(clock * 11) + 0.07 * jolt, z: BED.z, turn: -1.42, size: 0.75, tall: 0.96 + 0.03 * tries + 0.02 * breath(clock), lean: lies / 0.3 + 0.35 * tries + 0.25 * seg(s, 10.6, 11.2) + 0.25 * story,
+      see: -1.35 + 0.25 * tells + 0.1 * side, down: 0.35 - 0.3 * tries + 0.35 * span(s, 1.2, 1.7, 2.0, 2.4) - 0.5 * seg(s, 5.2, 5.6) * (1 - level) - 0.15 * level + 0.1 * chuckle + 0.3 * slow * (1 - pumps) + 0.3 * papers - 0.12 * away_ - 0.12 * story,
     }, clock);
 
     // The stool, with whoever is on it.
-    const c = stoolMoves(s);
+    const c = { ...stoolMoves(s) };
+    c.h += gives;
     stool.position.set(c.x, 0, c.z);
     stool.rotation.y = c.spin * 2;
     seat.position.y = c.h - 0.03 + 0.03 * (1 - seg(s, 5.3, 5.45)) + 0.012;
@@ -156,18 +190,19 @@ export function bedside(into) {
     board.quaternion.copy(a).slerp(q.setFromEuler(e.set(-1.42, 0, 1.45, 'YXZ')), down);
     board.position.set(...held);
     board.position.y += 0.1 * Math.sin(Math.PI * down) + 0.06 * jolt;
-    const pat = beat(s, 11.75) + beat(s, 12.15) + beat(s, 12.55);
+    const pat = beat(s, 11.75) + beat(s, 12.15) + beat(s, 12.55) + (act?.is === 'pats' ? beat(it.k, 0.7) + beat(it.k, 1.1) + (it.r(3) > 0.5 ? beat(it.k, 1.5) : 0) : 0);
     const rim_ = [stool.position.x + 0.05, seat.position.y + 0.02, stool.position.z + 0.12];
     const [atBoard, take, pulls] = [reads * down, seg(s, 10.1, 10.7), span(s, 3.65, 4.05, 4.6, 4.8)];
     const falls_ = span(s, 5.02, 5.2, 5.4, 5.75); // up go the arms
     one.p.hands(
-      hold(FREE_L, [[reads, lh], [atBoard, one.to([lies_[0] - 0.13, lies_[1] + 0.03, lies_[2] + 0.02])], [falls_, [-0.6, 0.95, 0.1]], [seg(s, 9.5, 10.2), [-0.3, 0.66, 0.36]]]),
-      hold(FREE_R, [[reads, rh], [atBoard, one.to([lies_[0] + 0.13, lies_[1] + 0.03, lies_[2] - 0.04])], [pulls, one.to(rim_)], [falls_, [0.6, 0.95, 0.1]], [span(s, 7.55, 7.8, 9.2, 9.5), one.to([stool.position.x + 0.24, seat.position.y - 0.03, stool.position.z + 0.2])], [take, one.to([HELD[0], HELD[1] + 0.045 - 0.02 * pat, HELD[2]])]])
+      hold(FREE_L, [[reads, lh], [atBoard, one.to([lies_[0] - 0.13, lies_[1] + 0.03, lies_[2] + 0.02])], [falls_, [-0.6, 0.95, 0.1]], [seg(s, 9.5, 10.2), [-0.3, 0.66, 0.36]], [papers, one.to([lies_[0] - 0.06, lies_[1] + 0.06, lies_[2] + 0.02])], [away_, [-0.42, 0.9, 0.2]]]),
+      hold(FREE_R, [[reads, rh], [atBoard, one.to([lies_[0] + 0.13, lies_[1] + 0.03, lies_[2] - 0.04])], [pulls, one.to(rim_)], [falls_, [0.6, 0.95, 0.1]], [span(s, 7.55, 7.8, 9.2, 9.5), one.to([stool.position.x + 0.24, seat.position.y - 0.03, stool.position.z + 0.2])], [take, one.to([HELD[0], HELD[1] + 0.045 - 0.02 * pat, HELD[2]])], [pumping, one.to([stool.position.x + 0.24, seat.position.y - 0.03 + 0.05 * (beat(it.k, act ? act.lasts - 2.5 : 1e9) + beat(it.k, act ? act.lasts - 1.95 : 1e9)), stool.position.z + 0.2])]])
     );
     const over = seg(s, 11.2, 11.75);
+    const grows = it.s('large', 1.2, 2.6); // and it was this large
     patient.p.hands(
-      hold(patient.to([0.2, 0.78, 0.4]), [[tries, patient.to([0.2, 1.06 + 0.03 * Math.sin(s * 9), 0.42])], [over, patient.to([HELD[0] + 0.02, HELD[1] + 0.14 - 0.03 * pat + 0.12 * Math.sin(Math.PI * over), HELD[2] + 0.03])]]),
-      hold(patient.to([0.16, 0.79, 0.1]), [[seg(s, 9.7, 10.1), patient.to([HELD[0] + 0.02, HELD[1] - 0.035, HELD[2]])]])
+      hold(patient.to([0.2, 0.78, 0.4]), [[tries, patient.to([0.2, 1.06 + 0.03 * Math.sin(s * 9), 0.42])], [over, patient.to([HELD[0] + 0.02, HELD[1] + 0.14 - 0.03 * pat + 0.12 * Math.sin(Math.PI * over), HELD[2] + 0.03])], [story, patient.to([-0.02 - 0.12 * grows, 1.06 + 0.04 * Math.sin(it.k * 5), 0.42])]]),
+      hold(patient.to([0.16, 0.79, 0.1]), [[seg(s, 9.7, 10.1), patient.to([HELD[0] + 0.02, HELD[1] - 0.035, HELD[2]])], [story, patient.to([0.3 + 0.1 * grows, 1.18 + 0.1 * grows + 0.04 * Math.sin(it.k * 5), 0.42])]])
     );
     // It is the patient who talks.
     const mouth = patient.on([0, 1.14, 0.36]);
@@ -240,31 +275,45 @@ export function walking(into) {
   const guide = actor({ tone: ROLE.nurse }, 5);
   worn(guide.p);
   into.add(bake(together(...bars)), round, walker.p, guide.p);
-  return (s, clock, jolt) => {
+  return (s, clock, jolt, act) => {
+    const it = playing(act);
     const w = walks(s);
     const m = mood(s);
     const quiet = seg(s, 12.4, 13.6);
-    // Now and then they look back along the bars: all of that.
-    const proud = quiet * span(clock % 11, 4, 4.8, 6.6, 7.4);
+    // Now and then they look back along the bars: all of that. Or one more step, with nothing to hold.
+    const proud = it('looks');
+    const [there_, free] = [it.s('steps', 0.8, 1.35) - it.s('steps', -1.6, -1.05), it.t('steps', 0.2, 0.7, -1.0, -0.4)];
+    // Look: on one foot. So the other tries it as well.
+    const [stands_, copies] = [it.t('one', 0.4, 0.9, -1.4, -0.9), it.t('one', 1.7, 2.3, -1.1, -0.6)];
+    const wobbles = copies * Math.sin(it.k * 4.4);
+    // Once more on that ball, and now on purpose.
+    const [up_, down_] = [it.s('sits', 0.5, 0.95, (k) => k), it.s('sits', -1.15, -0.7, (k) => k)];
+    const sits = up_ - down_;
+    const makesWay = 0.05 * free;
+    const air = Math.sin(Math.PI * up_) + Math.sin(Math.PI * down_);
+    const bounces = sits > 0.99 ? 0.05 * (1 - Math.cos((it.k - 0.95) * 5.2)) * (1 - it.s('sits', -1.7, -1.2)) : 0;
+    const [look1, low1] = quietly(s) ? glances(s - 13, [[0, 0], [0.5, 0.3], [0, 0.1], [0.25, 0]], { seed: 72, every: [2.5, 6] }) : [0, 0];
+    const [look2, low2] = quietly(s) ? glances(s - 13, [[0, 0], [0, 0.35], [-0.5, 0.05], [0.9, 0.3]], { seed: 73, every: [2.2, 6] }) : [0, 0];
+    const fives = it.t('five', 0.5, 0.95, -1.2, -0.7);
     const going = steps.reduce((k, [at], i) => k + beat(s, at, i < 3 ? 0.62 : 0.42), 0);
     const foot = steps.reduce((k, [at], i) => k + (i % 2 ? -1 : 1) * beat(s, at, i < 3 ? 0.62 : 0.42), 0);
-    walker.put({ ...m, x: w.x, z: 0, turn: mix(1.25, 0.75, proud), y: 0.035 * going + 0.12 * jolt, roll: m.roll + 0.06 * foot, down: m.down + 0.12 * proud, see: mix(m.see, -1.2, proud) }, clock);
+    walker.put({ ...m, x: w.x + 0.08 * there_, z: 0, turn: mix(1.25, 0.75, proud), y: 0.035 * going + 0.12 * jolt, roll: m.roll + 0.06 * foot + 0.16 * stands_, down: m.down + 0.12 * proud + low1 * (1 - proud) + 0.35 * free - 0.1 * sits, see: mix(m.see - 0.6 * look1, -1.2, proud), tall: m.tall + 0.03 * stands_ + 0.06 * fives, lean: m.lean + 0.15 * fives }, clock);
 
     const on = s > 6.97;
     const g = on ? lands(s) : guides(s);
     if (!on) g.x = w.x + g.gap;
-    const nods = quiet * 0.35 * span(clock % 11, 5.2, 5.5, 5.7, 6.1);
+    const nods = 0.35 * it.t('looks', 1.4, 1.7, 1.9, 2.3) + 0.3 * it.t('steps', -1.0, -0.7, -0.5, -0.1);
+    Object.assign(g, { x: g.x + makesWay + 0.32 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: g.see + 0.7 * look2 });
     guide.put({ ...g, turn: -1.2, y: g.y + (on ? 0 : 0.03 * going) + 0.12 * jolt, roll: g.roll - (on ? 0.05 * Math.sin((s - 7.3) * 7) * (1 - seg(s, 7.4, 8.6)) : 0.05 * foot), down: g.down + nods }, clock);
 
     // The ball gives, and comes back; and afterwards it rolls aside.
     const under = on ? clamp((guide.p.position.y - 0.41) / 0.3 + 0.12, -0.3, 0) * span(s, 7.3, 7.6, 10.0, 10.15) : 0;
-    const sat = span(s, 7.4, 7.6, 10.0, 10.2);
+    const sat = Math.max(span(s, 7.4, 7.6, 10.0, 10.2), it.t('sits', 0.9, 1.05, -1.2, -1.05) * (1 - 5 * bounces));
     const rolls = seg(s, 10.1, 11.1, quick);
     const pushed = 0.03 * beat(s, 6.95, 0.35);
     const h = 1 - 0.2 * sat + under;
     round.scale.set(1 / Math.sqrt(h), h, 1 / Math.sqrt(h));
     round.position.set(BALL.x + 0.08 * rolls + pushed, BALL.r * h + 0.05 * jolt, BALL.z - 0.22 * rolls);
-    round.rotation.z = -0.8 * rolls;
 
     // The rail is held; then it is not; and it is not even missed.
     const lets = seg(s, 7.15, 7.5, quick);
@@ -274,9 +323,12 @@ export function walking(into) {
     const parts = seg(s, 11.05, 11.5);
     const meet = (z) => [(w.x + 0.86) / 2, 1.34 - 0.02 * claps, z];
     const ready = 1 - seg(s, 11.7, 12.3);
+    // (Again. It was good.) Up, back a little, and together.
+    const five1 = it.t('five', 0.2, 0.7, -0.8, -0.2);
+    const high = (z, me) => [mix(me < 0 ? w.x + 0.12 : 0.78, (w.x + 0.86) / 2 + 0.055 * me, it.t('five', 0.95, 1.15, 1.3, 1.6)), 1.34, z];
     walker.p.hands(
-      hold(walker.to(along(LEFT, -0.94, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.66, -0.2])], [own, walker.to([w.x + 0.36, 0.78, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]]]),
-      hold(walker.to(along(RIGHT, -0.92, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.66, 0.26])], [own, walker.to([w.x + 0.36, 0.78, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])]])
+      hold(walker.to(along(LEFT, -0.94, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.66, -0.2])], [own, walker.to([w.x + 0.36, 0.78, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]], [Math.max(free, stands_), [-0.6, 0.86, 0.12]], [five1, walker.to(high(-0.1, -1))]]),
+      hold(walker.to(along(RIGHT, -0.92, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.66, 0.26])], [own, walker.to([w.x + 0.36, 0.78, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])], [Math.max(free, stands_), [0.6, 0.86, 0.12]], [five1, walker.to(high(0.2, -1))]])
     );
     const dart = span(s, 3.66, 3.88, 4.8, 5.3);
     const shows = span(s, 5.0, 5.35, 6.6, 6.95); // both palms: that was all you
@@ -287,8 +339,8 @@ export function walking(into) {
     const base = (k) => [k * 0.3, 0.74, 0.46 + beckon];
     const calm = seg(s, 11.7, 12.4);
     guide.p.hands(
-      hold(base(-1), [[dart, guide.to([w.x + 0.28, 0.66, 0.36])], [shows, [-0.42, 0.95, 0.34]], [flung, [-0.62, 1.15 + 0.08 * Math.sin(s * 12), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [-0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, 0.36])], [clap2, guide.to(meet(0.2).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [calm, [-0.09, 0.62, 0.42]]]),
-      hold(base(1), [[dart, guide.to([w.x + 0.28, 0.68, -0.32])], [shows, [0.42, 0.95, 0.34]], [flung, [0.62, 1.15 + 0.08 * Math.sin(s * 12 + 1), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, -0.22])], [clap2, guide.to(meet(-0.1).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [calm, [0.09, 0.63, 0.43]]])
+      hold(base(-1), [[dart, guide.to([w.x + 0.28, 0.66, 0.36])], [shows, [-0.42, 0.95, 0.34]], [flung, [-0.62, 1.15 + 0.08 * Math.sin(s * 12), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [-0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, 0.36])], [clap2, guide.to(meet(0.2).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [calm, [-0.09, 0.62, 0.42]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.66, 0.3])], [Math.max(copies, 0.8 * clamp(air)), [-0.62, 0.92 + 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [-0.3, 0.42, 0.3]], [five1, guide.to(high(0.2, 1))]]),
+      hold(base(1), [[dart, guide.to([w.x + 0.28, 0.68, -0.32])], [shows, [0.42, 0.95, 0.34]], [flung, [0.62, 1.15 + 0.08 * Math.sin(s * 12 + 1), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, -0.22])], [clap2, guide.to(meet(-0.1).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [calm, [0.09, 0.63, 0.43]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.68, -0.26])], [Math.max(copies, 0.8 * clamp(air)), [0.62, 0.92 - 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [0.3, 0.42, 0.3]], [five1, guide.to(high(-0.1, 1))]])
     );
   };
 }
@@ -327,16 +379,21 @@ export function holding(into) {
   child.add(fist);
   into.add(parent.p, nurse.p, child);
   const point = v3();
-  return (s, clock, jolt) => {
-    const quiet = seg(s, 14.6, 16);
+  return (s, clock, jolt, act) => {
+    const it = playing(act);
     const sway = Math.sin(clock * 1.5);
     const [n, p] = [nurses(s), parents(s)];
     const [first, shown] = [1 - seg(s, 2.6, 3.0), span(s, 5.7, 6.3, 12.0, 12.35)];
-    const again = quiet * span(clock % 15, 9, 10, 11.2, 11.7); // it is in the arms
+    const again = it('rocks'); // it is in the arms
+    const peeks = it.t('peeks', 0.3, 1.1, -1.0, -0.4);
+    const [shows, yawns] = [it('shows'), it.t('yawns', 0.5, 1.1, -1.1, -0.5)];
+    const finds2 = it('finds');
+    const [look1, low1] = quietly(s) ? glances(s - 13, [[0, 0], [0.1, 0.35], [0, 0.1], [0, 0.3], [0, 0]], { seed: 74, every: [2.4, 6] }) : [0, 0];
+    const [look2, low2] = quietly(s) ? glances(s - 13, [[0, 0], [0, 0.1], [-0.65, -0.75], [0, 0]], { seed: 75, every: [3, 7] }) : [0, 0];
     const rocks = seg(s, 7.4, 9.2);
     const tiptoe = span(s, 9.0, 9.2, 10.2, 10.4) * Math.abs(Math.sin((s - 9) * 7.5));
-    nurse.put({ ...n, size: 0.8, y: 0.05 * tiptoe + 0.12 * jolt, roll: 0.075 * sway * Math.max(0.7 * first, shown, 0.6 * again) + 0.05 * tiptoe * Math.sin((s - 9) * 7.5) }, clock);
-    parent.put({ ...p, size: 0.83, y: 0.12 * jolt, roll: 0.065 * sway * rocks }, clock);
+    nurse.put({ ...n, x: n.x + 0.13 * peeks, tall: n.tall + 0.09 * peeks, lean: n.lean + 0.45 * peeks, see: n.see + look1, down: n.down + low1 + 0.35 * peeks + 0.12 * shows * Math.sin(it.k * 4) + 0.3 * yawns, size: 0.8, y: 0.05 * tiptoe + 0.12 * jolt, roll: 0.075 * sway * Math.max(0.7 * first, shown, 0.6 * again) + 0.05 * tiptoe * Math.sin((s - 9) * 7.5) }, clock);
+    parent.put({ ...p, turn: p.turn + 0.42 * shows, see: mix(p.see + look2, 0.1, shows * it.t('shows', 0.7, 1.2, -1.3, -0.8)), down: mix(p.down + low2 + 0.3 * finds2, 0.12, Math.max(0.9 * shows * it.t('shows', 0.7, 1.2, -1.3, -0.8), 0)) + 0.15 * yawns, lean: p.lean + 0.2 * finds2 - 0.3 * shows, tall: p.tall + 0.03 * yawns - 0.02 * finds2, size: 0.83, y: 0.12 * jolt, roll: 0.065 * sway * rocks * (1 - 0.8 * yawns) }, clock);
 
     // From the one's arms into the other's, along a slow line, and never without two hands under it.
     const over = seg(s, 3.2, 4.5);
@@ -346,12 +403,11 @@ export function holding(into) {
     child.rotation.set(0.3, mix(0.25, -0.22, over), mix(-0.12, -0.1, over) + mix(nurse.p.rotation.z, parent.p.rotation.z, over));
     child.breathe(breath(clock, 3));
     // A very small hand.
-    const finds = span(s, 9.5, 10.0, 11.5, 12.1);
-    const stirs = quiet * 0.4 * span(clock % 15, 2, 3, 4.5, 5.5);
+    const finds = Math.max(span(s, 9.5, 10.0, 11.5, 12.1), it.t('finds', 0.8, 1.4, -1.2, -0.5));
     child.updateMatrix();
     point.set(...parent.on([-0.06, 1.0, 0.44])).applyMatrix4(back.copy(child.matrix).invert());
     const idle = [-0.1, 0.36, 0.16];
-    const up = lerp(idle, point.toArray(), Math.max(finds, stirs));
+    const up = lerp(idle, point.toArray(), finds).map((v, i) => mix(v, [-0.16, 0.66, 0.16][i], yawns)); // (or straight up: a yawn)
     up[2] += 0.02 * Math.sin(clock * 3) * finds;
     fist.position.set(...up);
     const under = (q) => point.set(...q).applyMatrix4(child.matrix).toArray();
@@ -368,7 +424,7 @@ export function holding(into) {
       hold(hold([0.38, 0.6, 0.2], [[rearN, nurse.to(under(REAR_AT))]]), [[calm, folded(1)], [empty, bed(1)], [wow, [0.3, 0.72, 0.42]]])
     );
     const [headP, rearP] = [seg(s, 3.35, 4.0), seg(s, 3.75, 4.45)];
-    const wipe = 0.09 * Math.sin((s - 2.15) * 18);
+    const wipe = 0.09 * Math.sin((s - 2.15) * 12);
     // Half out, half back: they would, if they knew how.
     const dares = 0.06 * Math.sin(s * 2.2);
     parent.p.hands(
@@ -378,5 +434,9 @@ export function holding(into) {
   };
 }
 
+/** The piece is over, and everybody is at rest. */
+function quietly(s) {
+  return s > 13;
+}
 /** When each of them is done. */
 export const ENDS = { bedside: 15, walking: 13.6, holding: 16 };

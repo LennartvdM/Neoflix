@@ -22,13 +22,17 @@
  * stands guard, very straight at the first, a little less at each; at the
  * seventh they look at us. Then they pull themselves up and go on.
  *
- * Every unit's loop runs from when it was chosen (`loop` in shown.js).
+ * What there is to tell runs from when a unit was chosen (`loop` in shown.js),
+ * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
 import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
+import { hold } from '../acting.js';
+import { improv, whole } from '../improv.js';
+import { idly, life, reel } from '../life.js';
 import { blend, loop, melt, present } from './shown.js';
 
 const JOURNEY = 5.4;
@@ -36,6 +40,18 @@ const LAP = 14;
 const DRAWER = 16; // Leiden's loop is a little longer
 const [FEW, MANY, YEARS] = [28, 45, 7];
 const DAY = 0.165; // seconds a day takes in Philadelphia
+const AGAIN = [
+  // That drawer: it is pushed shut again and again (and now they wait long to see whether it stays, now hardly), before all of it is told once more.
+  reel((n, r) => [[0, DRAWER, mix(3.5, 7, r(1))], ...Array.from({ length: 1 + Math.floor(r(2) * 2.5) }, (_, i) => [[11.22, 13.9, 3.5 * r(6 + i)], [13.9, DRAWER, mix(3.5, 9, r(3 + i))]]).flat()], { seed: 31 }),
+  reel((n, r) => [[0, LAP, mix(2, 6.5, r(1))]], { seed: 32 }),
+  reel((n, r) => [[0, LAP, mix(6, 11, r(1))]], { seed: 33 }),
+  reel((n, r) => [[0, 9.1, mix(14, 25, r(1))], [9.1, LAP, mix(2, 4, r(2))]], { seed: 34 }), // seven years: that is what there is to see
+];
+const BEATS = [[0.8, 3.2, 5.6, 7.7, 9.6, 11.4, 13, 15.2], [2.4, 6.6, 9.8, 12], [1, 5.7, 7.1, 9.9, 11.4], [1, 5, 9.3, 11.8]];
+/** Whose turn it is to be kept: the one, the other, and then who knows. */
+const turnOf = ({ n, r }) => (n < 2 ? n : r(7) < 0.5 ? 0 : 1);
+/** What somebody does who has stood there for seven years. */
+const TIRED = improv({ dozes: [4.4, 6], yawns: [2.6, 3.4], looks: [2.6, 4], pulls: [3.6, 5], shifts: [2, 3] }, { seed: 35, pause: [1.6, 5] });
 const DIAL = 37; // places in the empty ring: no number anyone knows
 
 // ── helpers ──────────────────────────────────────────────────────────
@@ -138,10 +154,10 @@ const place = (i, n, r, out) => {
 };
 
 /** Somebody on foot: facing `turn`, at `x` of their way, rocking a little by as much as they walk (`k`). */
-function stroll(p, turn, x, k) {
-  p.rotation.set(0.05 * k, turn, 0.045 * k * Math.sin(x * 5.2));
+function stroll(p, turn, x, k, step = 1.9) {
+  p.rotation.set(0.05 * k, turn, 0.045 * k * Math.sin(x * step));
   p.parts.body.scale.set(1, 1, 1);
-  p.parts.upper.position.set(0, 0.02 * k * Math.abs(Math.cos(x * 5.2)), 0);
+  p.parts.upper.position.set(0, 0.02 * k * Math.cos(x * step) ** 2, 0);
   return p.look(0, 0).hands();
 }
 
@@ -161,17 +177,13 @@ const SPOT = { hero: { x: 0.5, y: 1.92, s: 0.7 }, copy: { x: -2.05, y: 1.92, s: 
 const CAB = { x: 2.85, y: 1.5, z: -0.55, w: 1.6, h: 3, d: 1 };
 const CRACK = 0.36; // how far a drawer comes back
 const PUSH = [13, 13.5];
-/** The camera goes a little to one side, and stands still for the rest of the round; the next round it goes back. */
-const drift = (b, wide) => wide * mix(-1, 1, Math.abs((Math.floor(b / LAP) % 2) - seg(b % LAP, 0, 6.8, ease.sine)));
-
-/** The four pictures at second `b` since arrival, as plain numbers. */
+/** The four pictures, as plain numbers: where in the telling it is (`reel`). */
 const PLACES = [
   // Leiden
-  (b) => {
-    const lap = b % DRAWER;
-    const again = b >= DRAWER; // the last round left it in the cabinet, the drawer open a crack
+  ({ p: lap, n }) => {
+    const again = n > 0; // the last round left it in the cabinet, the drawer open a crack
     const go = Math.max(again ? 1 - seg(lap, 0.6, 2.2) : 0, seg(lap, 7.7, 9.5));
-    const crack = CRACK * (seg(lap, 11, 11.7, ease.out) - seg(lap, ...PUSH, ease.out) + seg(lap, 15.2, 15.9, ease.out));
+    const crack = CRACK * (seg(lap, 10.65, 11.2, ease.out) - seg(lap, ...PUSH, ease.out) + seg(lap, 15.2, 15.9, ease.out));
     const tray = lap < 5 ? (again ? mix(CRACK, 1, seg(lap, 0, 0.7)) * (1 - seg(lap, 1.6, 2.4)) : 0) : span(lap, 7.2, 8.1, 9.5, 10.6) + crack;
     const inside = lap < 5 ? again && lap < 0.65 : lap > 9.5;
     // Over the drawer first, then down into it, then in with it.
@@ -192,9 +204,9 @@ const PLACES = [
     };
   },
   // Vienna
-  (b) => ({
+  () => ({
     hero: { x: 0, y: 2.5, z: 0, ry: 0, s: 0.96 },
-    cam: { ...CAM, x: drift(b, 0.6), y: 3, z: 14.6, ty: 2.25 },
+    cam: { ...CAM, y: 3, z: 14.6, ty: 2.25 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
     few: { x: 0, y: 2.5, r: 2.4 },
     many: { x: 0, y: 2.5, r: 2.4 },
@@ -202,9 +214,9 @@ const PLACES = [
     lost: 0,
   }),
   // Philadelphia
-  (b) => {
-    const lap = b % LAP;
-    const other = Math.floor(b / LAP) % 2; // whose turn it is to be kept
+  (u) => {
+    const lap = u.p;
+    const other = turnOf(u); // whose turn it is to be kept
     return {
       hero: { x: 1.28, y: 2.2, z: 0, ry: 0, s: 0.76 },
       cam: { ...CAM, x: 0, y: 2.9, z: 14.2, ty: 1.95 },
@@ -218,9 +230,9 @@ const PLACES = [
     };
   },
   // Melbourne
-  (b) => ({
+  () => ({
     hero: { x: 0, y: 1.42, z: 0, ry: 0, s: 0.86 },
-    cam: { ...CAM, x: drift(b, 0.4), y: 6.8, z: 13.2, ty: 0.62 },
+    cam: { ...CAM, y: 6.8, z: 13.2, ty: 0.62 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
     few: { x: 0, y: 1.5, r: 1.2 },
     many: { x: 0, y: 1.5, r: 1.2 },
@@ -228,7 +240,7 @@ const PLACES = [
     lost: 0,
   }),
 ];
-const layout = (unit, b) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](b) });
+const layout = (unit, u) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](u) });
 const only = (unit, n) => (unit === n ? 1 : 0);
 
 export default function kept({ scene }) {
@@ -267,8 +279,8 @@ export default function kept({ scene }) {
 
   // Leiden: who comes to watch, and the cabinet.
   const crowd = [
-    { x: -2.95, from: -7, tone: ROLE.doctor },
-    { x: -0.78, from: -6, tone: ROLE.other },
+    { x: -2.95, from: -7, tone: ROLE.doctor, early: 0.8, late: 0.7 },
+    { x: -0.78, from: -6, tone: ROLE.other, early: 1.0, late: 0.7 },
     // On this side the window reaches far (captions.js): so a longer way, and more time for it.
     { x: 1.4, from: 11, tone: ROLE.nurse, early: 1.1, late: 1.1 },
   ].map((one) => ({ ...one, p: person({ tone: one.tone, size: 0.92 }) }));
@@ -361,9 +373,9 @@ export default function kept({ scene }) {
     update(now) {
       const { t, unit, prev, since, clock, hero, cam } = now;
       const here = present(now);
-      const run = (n) => loop(now, n, JOURNEY, 1.3);
-      const lap = run(2) % LAP; // Philadelphia's
-      const other = Math.floor(run(2) / LAP) % 2; // see PLACES[2]
+      const run = (n) => AGAIN[n](loop(now, n, JOURNEY, 1.3));
+      const lap = run(2).p; // Philadelphia's
+      const other = turnOf(run(2)); // see PLACES[2]
       const come = seg(t, 3.9, JOURNEY, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.8, ease.sine);
       let there = layout(unit, run(unit));
@@ -386,7 +398,7 @@ export default function kept({ scene }) {
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
-      Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)));
+      Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)), { beat: 1000 * unit + run(unit).beat * 10 + BEATS[unit].filter((s_) => run(unit).p > s_).length });
 
       // Two days.
       let high = 0;
@@ -432,9 +444,9 @@ export default function kept({ scene }) {
       freed2.set((i, p) => letGo(i, at.lost, at.hero, p) * here);
 
       // Leiden.
-      const lei = run(0) % DRAWER;
+      const lei = run(0).p;
       crowd.forEach(({ p, x, from, early = 0, late = 0 }, i) => {
-        const k = seg(lei, 0.9 + i * 0.2 - early, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2 + late, ease.in));
+        const k = seg(lei, 0.9 + i * 0.2 - early, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2 + late, ease.sine));
         const looks = mix(1, -1, seg(lei, 3 + i * 0.1, 3.7 + i * 0.1)); // first the one, then the other
         const way = (from < 0 ? -1 : 1) * (lei < 3.5 ? 1 : -1); // towards their place, and back
         p.position.set(mix(from, x, k), 0, 2.35 - 0.25 * (i % 2));
@@ -445,8 +457,8 @@ export default function kept({ scene }) {
       // The last one to go comes back for the drawer.
       if (lei > 11.2) {
         const { p } = crowd[2];
-        const near = seg(lei, 11.25, 12.8);
-        const off = seg(lei, 14.4, 15.95, ease.in);
+        const near = seg(lei, 11.25, 12.8, ease.sine);
+        const off = seg(lei, 14.4, 15.95, ease.sine);
         const reach = span(lei, 12.5, 13, 13.6, 14.1);
         const turned = seg(lei, 14.1, 14.7);
         p.position.set(mix(10.6, 4.08, near) + 6.5 * off, 0, mix(3.2, 0.66, near) + 2.6 * off);
@@ -468,18 +480,22 @@ export default function kept({ scene }) {
       drawer.position.z = 0.95 * at.tray;
 
       // Vienna: somebody who came to look.
-      const vie = run(1) % LAP;
+      const { p: vie, n: visits, r: chance } = run(1);
+      // Every time they come they stand somewhere else; and look round at us, or have to see it from nearer by.
+      const [wide, turnsRound, way] = [visits ? mix(1.6, 4.4, chance(4)) : 3.3, visits === 0 || chance(5) < 0.5, visits === 1 || (visits && chance(6) < 0.5) ? -1 : 1]; // (from the other side, too)
       visitor.visible = V * here > 0.01;
       if (visitor.visible) {
-        const x = mix(-10.3, -1.75, seg(vie, 0.2, 3.6, ease.out)) + 3.3 * seg(vie, 4.8, 7) + 5 * seg(vie, 12, 13.9, ease.in);
-        const walks = Math.max(1 - seg(vie, 2.8, 3.6), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.8, 12.3));
+        const x = mix(-8.6, -1.75, seg(vie, 0.1, 4.2, ease.sine)) + wide * seg(vie, 4.8, 7, ease.sine) + (8.3 - wide) * seg(vie, 11.9, 14, ease.sine);
+        const walks = Math.max(1 - seg(vie, 3.2, 4.2), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.8, 12.3));
         // Nothing. Then the head, over the shoulder; the rest hardly follows. And back, and off.
-        const round = span(vie, 9.6, 10.1, 11.3, 11.8);
-        visitor.position.set(x, 0, 1.5);
-        stroll(visitor, Math.PI * (1 - 0.4 * walks) - 0.75 * round, x, walks);
-        visitor.look(0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round, -0.75 * (1 - round) * (1 - seg(vie, 11.6, 12.3)) + 0.3 * round);
+        const round = turnsRound ? span(vie, 9.6, 10.1, 11.3, 11.8) : 0;
+        const peers = turnsRound ? 0 : span(vie, 8.4, 9.4, 11.0, 11.7);
+        visitor.position.set(way * x, 0, 1.5);
+        stroll(visitor, way * (Math.PI * (1 - 0.4 * walks) - 0.75 * round), x, walks);
+        visitor.look(way * (0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round), -0.75 * (1 - round) * (1 - seg(vie, 11.6, 12.3)) + 0.3 * round).lean(0.05 / 0.3 * walks + 0.8 * peers);
+        visitor.scale.y = 1;
         visitor.hands([-0.075, 0.5, -0.42], [0.075, 0.46, -0.42]);
-        grow(visitor, V * here * clamp((x + 10.3) * 1.2) * clamp((6.5 - x) * 1.2), 1.04);
+        grow(visitor, V * here * clamp((x + 8.6) * 1.2) * clamp((6.5 - x) * 1.2), 1.04);
       }
 
       // Rings of places.
@@ -553,8 +569,13 @@ export default function kept({ scene }) {
         const to = which ? 0.75 : -0.75;
         p.rotation.y = mix(Math.PI + side * 0.25, Math.PI - to, asks);
         const lifts = asks * (1 - 0.6 * lay);
-        p.look(0, -0.5 * lay * asks).lean(0.16 * asks).bob(clock, i + 5);
-        p.hands([-0.38 + 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts], [0.38 - 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts]);
+        // They look at the one, at the other, at each other: two hospitals, and it is about theirs.
+        const own_ = life(t, 500 + i, { at: [[0, -0.35], [0.4, -0.3], [-0.4, -0.3], [-side * 0.9, 0], [0, -0.1]], pause: [4, 10] });
+        const free = (1 - clamp(asks * 2)) * P;
+        p.rotation.z = own_.roll * free;
+        p.scale.y *= 1 + (own_.tall - 1) * free;
+        p.look(own_.look * free, -0.5 * lay * asks + own_.down * free).lean(0.16 * asks).bob(clock, i + 5);
+        p.hands(...idly([-0.38 + 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts], [0.38 - 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts], own_, free));
       });
       own.forEach((bead, i) => {
         const mine = i === which;
@@ -572,7 +593,8 @@ export default function kept({ scene }) {
       });
 
       // Melbourne: a year, and a year, and a year.
-      const mel = run(3) % LAP;
+      const standing = run(3);
+      const mel = standing.p;
       let served = 0;
       years.forEach((ring, i) => {
         const R = 2.46 + i * 0.3;
@@ -586,21 +608,25 @@ export default function kept({ scene }) {
       // Somebody has to stay with it.
       guard.visible = M * here > 0.01;
       if (guard.visible) {
-        const come3 = run(3) < LAP ? seg(mel, 0, 1.5, ease.out) : 1;
+        const come3 = standing.n ? 1 : seg(mel, 0, 1.8, ease.sine);
         const there3 = seg(come3, 0.6, 1);
         const toUs = span(mel, 9.2, 9.7, 11.2, 11.7);
-        const tired = served * (1 - seg(mel, 11.7, 12.3));
+        // In between: the head sinks, and comes up with a start; a yawn; for a moment they are very straight again.
+        const it = TIRED(t);
+        const is = (name, up, down) => (it.is === name ? standing.rest * whole(it, up, down) : 0);
+        const [dozes, yawns, looks, pulls, shifts] = [it.is === 'dozes' ? standing.rest * Math.min(seg(it.k, 0, it.lasts - 0.6, (k) => k ** 1.5), 1 - seg(it.k, it.lasts - 0.45, it.lasts - 0.15, ease.out)) : 0, is('yawns', 0.7), is('looks', 0.7), is('pulls', 0.45, 1.8), is('shifts', 0.6)];
+        const tired = served * (1 - seg(mel, 11.7, 12.3)) * (1 - 0.85 * pulls) + 0.12 * dozes;
         guard.position.set(2.02 + 3 * (1 - come3), 0, 0.45);
         stroll(guard, mix(-Math.PI / 2, 0.8, there3), guard.position.x, 1 - there3);
         // From one foot to the other.
-        guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07;
-        guard.look(-0.75 * toUs, mix(1.0 * tired, -0.5, toUs));
+        guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07 + 0.06 * shifts * (it.r(1) < 0.5 ? -1 : 1) + 0.05 * dozes;
+        guard.look(-0.75 * toUs - 1.0 * looks, mix(1.0 * tired * (1 - 0.8 * looks) + 0.45 * dozes - 0.9 * yawns, -0.5, toUs));
         const { body, upper } = guard.parts;
         body.scale.set(1 + 0.09 * tired, 1 - 0.2 * tired, 1 + 0.09 * tired);
         upper.position.y -= 0.2 * tired;
         // The hands were behind the back.
         const drop = tired ** 2;
-        guard.hands([-mix(0.08, 0.41, drop), mix(0.52, 0.42, drop), mix(-0.4, 0.1, drop)], [mix(0.08, 0.41, drop), mix(0.48, 0.42, drop), mix(-0.4, 0.1, drop)]);
+        guard.hands([-mix(0.08, 0.41, drop), mix(0.52, 0.42, drop), mix(-0.4, 0.1, drop)], hold([mix(0.08, 0.41, drop), mix(0.48, 0.42, drop), mix(-0.4, 0.1, drop)], [[yawns, [0.1, 1.0, 0.42]]]));
         grow(guard, seg(M, 0.2, 0.9) * here * clamp(come3 * 4), 1);
       }
     },
