@@ -97,7 +97,7 @@ const { outputFiles } = await build({
       };`,
     resolveDir: site,
   },
-  bundle: true, write: false, format: 'iife', target: 'es2022',
+  bundle: true, write: false, format: 'iife', target: 'es2022', define: { 'import.meta.env.BASE_URL': '"/"' },
 });
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();

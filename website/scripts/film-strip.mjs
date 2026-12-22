@@ -64,6 +64,7 @@ const result = await build({
     resolveDir: site,
   },
   bundle: true,
+  define: { 'import.meta.env.BASE_URL': '"/"' },
   write: false,
   format: 'iife',
   target: 'es2022',

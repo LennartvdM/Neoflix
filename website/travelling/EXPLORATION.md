@@ -33,7 +33,7 @@ is in `README.md`; this file is why they were tried.
 
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused.
-- Real people are recognisable in the footage (50), if in blue: is that agreed
+- Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
 - The new sentences of the story (round 47) are Claude's, on your outline.
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
@@ -59,6 +59,27 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 60. How does it look, and excuse me (2026-12-22, the owner)
+
+**Offer, after the camera is on.** Nobody knows what to say about it: glances
+at each other, a nod that goes on too long, one who claps alone. Never the
+same order. First the glances were heads only, and small: nobody would have
+seen them. With the shoulders coming along it reads at once, and the two on
+the right have each other while the pale one only has us.
+**The real clip** is in colour, plays once, and leaves for good. Found on the
+way: on a slow machine it was a black slab (a video before its first picture
+is black); now the still stands there until there is one.
+**The corridors.** He walked straight through a man with a rollator. Measured
+now, over twenty minutes: he makes room for everyone, in time, and never
+faster than a stroll. Half of it was his steering; the other half was theirs,
+people who met beside each other so that nobody could have passed.
+Grandmother's helper walks on her open side now, never in the wall; nobody
+else sticks into one either (measured in the same go).
+**A wide little lens** on the forehead, in the corridors: doorposts bend a
+little at the edges. At the table it has straightened out, there your own
+hands should look like your own.
+
 
 ### 59. Hands, an operator, and nobody gives up (2026-12-22, the owner)
 

@@ -267,14 +267,20 @@ hold it out. A finger on it, as if it were hot; both hands take it, and it
 stays on by itself. Whoever it looks at stands up straight. Then the great
 thought goes in behind it, and its light goes on. Behind them a doctor of
 flesh and blood does the same, in the same second (`broll.js`).
+And then: how does it look? It isn't much of a fashion statement, so nobody
+knows what to say. They look at each other, one nods a little too long,
+someone claps, alone; the pale one, who thought of it, looks at us.
+(`VERDICTS`; the owner: "awkward glances at each other", "just subtle comedy".)
 
 ### Footage of real people (`broll.js`)
 
 Snippets of the researcher's film and of the toolbox's own clips, large,
-behind the actors, without an edge, in the film's four inks. "Mainly there to
+behind the actors, without an edge, in their own colours. "Mainly there to
 prove that humans are already doing it": so only where someone in the scene
-does the very same thing, and in time with them. Never sound, never skin
-tones, one to a scene.
+does the very same thing, and in time with them. Each plays once and is gone for
+as long as you are there (the owner: "their job was to show evidence of real
+life people and that's all they ever had to do"). Never sound, one to a
+scene. It is the only thing in the film that is not in its inks.
 
 ### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is
@@ -285,6 +291,9 @@ tones, one to a scene.
   end (`corridors.js`): one crossing over and over, left, right or on, a
   glance round every corner and at whoever stands there. Where they are is
   a function of the clock. It is the one place that waits for nothing.
+  He is in no hurry: slower where there are people, to the other side in good
+  time, and past before he comes back to the middle (`steer`). Nobody is ever
+  walked through; the build measures it (`scripts/travelling-corridors.mjs`).
 
 ### onfilm: "Explain what you do. Now it's out of your head."
 Parts: your hands, your words, your way with a patient.

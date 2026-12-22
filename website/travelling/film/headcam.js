@@ -45,6 +45,8 @@ import { corridors } from './corridors.js';
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
 export const SCREEN = { w: (BOX.w - 0.2) * OPEN.s, h: (BOX.h - 0.2) * OPEN.s, z: (BOX.d / 2) * OPEN.s + 0.05 };
+/** A wide little lens, as such cameras have: what is straight bends a little towards the edges (the owner: "some mild fish eye look to get the go pro feel"). In the corridors; at the table your own hands are to look like your own. */
+const FISH = 0.1;
 /** How far off it is when it lets go of our eyes: near, with its whole edge in view. */
 const LOOSE = 1.16;
 export const CLOSE = { fov: 26, reach: (LOOSE * SCREEN.h) / 2 / Math.tan((13 * Math.PI) / 180) };
@@ -252,6 +254,8 @@ function recorder(outer) {
     mid: { value: new THREE.Vector2(0.5, 0.5) }, // the middle of the screen in the picture
     halfOf: { value: new THREE.Vector2(0.5, 0.5) }, // half of what the screen holds of it
     ratio: { value: SCREEN.w / SCREEN.h },
+    fish: { value: 0 },
+    wide: { value: 1 }, // so much more is recorded than is shown, to have something to bend
     roundOf: { value: 0.07 },
     all: { value: 0 },
     melt: { value: 0 },
@@ -271,7 +275,7 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops; uniform vec3 dark,red,marks; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops; uniform vec3 dark,red,marks; varying vec2 vU;
         #ifdef CLOUD
           uniform vec3 puffs[CLOUD];
         #endif
@@ -285,7 +289,7 @@ function recorder(outer) {
           #endif
           float w=fwidth(p.y)*1.5;
           float in_=1.-smoothstep(-w,w,d);
-          vec3 c=texture2D(map,vU).rgb;
+          vec3 c=texture2D(map,mid+(vU-mid)*(1.+fish*dot(p,p))/wide).rgb;
           #ifdef CLOUD
           if(blur>.001){ vec3 s=vec3(0.); for(int i=0;i<16;i++){ float k=float(i); float r=sqrt((k+.5)/16.)*.11*blur; s+=textureLod(map,vU+r*vec2(cos(k*2.4),sin(k*2.4)*ratio),blur*4.6).rgb; } c=mix(s/16.,vec3(1.),.3*blur); }
           #else
@@ -499,6 +503,7 @@ function recorder(outer) {
     turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [WORKS + 4.55, 0.03], [WORKS + 5.35, -0.01]], { pace: 5, loose: 0.85 }) + 0.045 * settles(t, { seed: 8 + n * 9, every: [2.5, 6], takes: 0.9 })[0] * seg(t, ROUNDS.from, ROUNDS.from + 1), foot);
   };
   /** The first is seen as large as the window, and has the stage's own frame; the others are only a screen. */
+  const bends = () => FISH * (now.roams ? 1 : 1 - seg(now.t, TAKE.there - 1.2, TAKE.there + 1.4, ease.sine));
   const aim = (n, { w, h, x, y, tall }, ratio) => {
     if (n) {
       camera.clearViewOffset();
@@ -512,15 +517,19 @@ function recorder(outer) {
       size = s.join();
       targets[0].setSize(...s);
     }
-    const wide = tall * 1.55;
-    camera.fov = LENS;
-    camera.aspect = wide / tall;
-    camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
     const unit = (2 * CLOSE.reach * Math.tan((CLOSE.fov * Math.PI) / 360)) / tall; // of one pixel, there
     pane.scale.set(w * unit, h * unit, 1);
     pane.position.set((w / 2 - x) * unit, (y - h / 2) * unit, 0);
     look.mid.value.set(x / w, 1 - y / h);
     look.halfOf.value.set(SCREEN.w / 2 / (w * unit), SCREEN.h / 2 / (h * unit));
+    // The furthest corner is bent most; it has to be in the picture.
+    const far = (Math.max(x, w - x) ** 2 + Math.max(y, h - y) ** 2) * (unit / (SCREEN.h / 2)) ** 2;
+    look.fish.value = bends();
+    look.wide.value = 1 + look.fish.value * far;
+    const wide = tall * 1.55;
+    camera.fov = (Math.atan(Math.tan((LENS * Math.PI) / 360) * look.wide.value) * 360) / Math.PI;
+    camera.aspect = wide / tall;
+    camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
   };
   let frame = null;
 

@@ -290,7 +290,7 @@ function storey(line) {
           p.rotation.y = s.turn;
           const to = Math.atan2(at - s.x, -o.z) - s.turn;
           const side = Math.atan2(Math.sin(to), Math.cos(to));
-          p.act({ d: s.d, clock: t, look: Math.abs(side) < 2 ? side * 0.8 : 0 });
+          p.act({ d: s.d, clock: t, look: Math.abs(side) < 2 ? side * 0.8 : 0, wall: Math.sin(s.turn) });
           return;
         }
         if (!seen(o.x, 1.5)) return;
