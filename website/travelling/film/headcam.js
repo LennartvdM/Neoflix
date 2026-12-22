@@ -25,7 +25,8 @@
  *   cam.panes[1..3]              the others', each as large as a screen
  *   cam.thought                  the same, in the shape of a thought (thinker.js)
  *   cam.at(t, clock)             second t of the recording; cam.on(clock): it just goes on
- *   cam.show({ all, melt, ink }) all: past the edges of the screen; melt: gone; ink: still in the dark
+ *   cam.roam(clock)              or: it walks the corridors, without end; cam.door(clock): and takes the nearest door
+ *   cam.show({ all, melt, ink, pale }) all: past the edges of the screen; melt: gone; ink: still in the dark (`pale`: in the light)
  *   cam.record(renderer, …)      records what is due
  *   cam.spot(out)                where in the picture the hand is
  */
@@ -33,6 +34,7 @@ import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
+import { corridors } from './corridors.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -58,13 +60,15 @@ const SMALL = [512, Math.round((512 * SCREEN.h) / SCREEN.w)];
 
 const LENS = 64; // wide, as they are
 const TABLE = { s: 0.42, y: 1.06 };
-/** When, in seconds of the recording: walking, at the table, the hands come, the work goes on. */
-export const TAKE = { walk: 2.3, there: 2.5, hands: 2.75, works: 3.5 };
+/** When, in seconds of the recording: at the table, the hands come, the work goes on. */
+export const TAKE = { there: 2.5, hands: 2.75, works: 3.5 };
 /** From here on it goes round, as long as anyone is looking. */
 const ROUNDS = { from: 6.6, every: 13 };
 const EYE = 1.42;
 
-/** One corridor, seen from in it, and the room it comes out in. */
+/** The room where it happens. The door is in the wall behind us, at `NEAR` (corridors.js). */
+const NEAR = 2.6;
+const END = 0.86; // where they stand at the table
 function place() {
   const g = new THREE.Group();
   const wall = clay('#cfdcf3');
@@ -78,31 +82,7 @@ function place() {
     g.add(o);
     return o;
   };
-  const LONG = 13;
-  const [near, W, H] = [2.6, 1.75, 3.3]; // where the corridor ends, half its width, its height
-  for (const side of [-1, 1]) {
-    const mid = near + LONG / 2;
-    box(0.3, H, LONG, wall, side * (W + 0.15), H / 2, mid);
-    box(0.06, 0.8, LONG, low, side * W, 0.4, mid);
-    box(0.09, 0.09, LONG, white, side * (W - 0.08), 1.0, mid);
-    box(0.5, H, 0.4, white, side * (W + 0.15), H / 2, near);
-    for (let i = 0; i < 4; i += 1) {
-      const z = near + 1.9 + i * 3 + (side > 0 ? 1.3 : 0);
-      const frame = slab(1.5, 2.5, 0.16, white, { r: 0.2 });
-      const leaf = slab(1.2, 2.3, 0.2, (i + (side > 0 ? 1 : 0)) % 2 ? day : low, { r: 0.13 });
-      [frame, leaf].forEach((o, n) => {
-        o.castShadow = o.receiveShadow = false;
-        o.rotation.y = Math.PI / 2;
-        o.position.set(side * (W - 0.02), 1.25 - n * 0.05, z);
-        g.add(o);
-      });
-    }
-    // The room is wider.
-    box(0.3, 4.4, 8, wall, side * 4.6, 2.2, near - 4);
-    box(3, 4.4, 0.3, wall, side * (W + 1.6), 2.2, near - 0.1);
-  }
-  box(2 * W + 1, 0.2, LONG, white, 0, H + 0.1, near + LONG / 2);
-  for (let i = 0; i < 4; i += 1) box(1.1, 0.04, 1.5, glow('#ffffff', 0.8), 0, H - 0.02, near + 1.4 + i * 3);
+  for (const side of [-1, 1]) box(0.3, 4.4, 7, wall, side * 4.6, 2.2, NEAR - 3.7);
   box(9.4, 4.4, 0.3, wall, 0, 2.2, -4.2);
   box(9.4, 0.9, 0.36, low, 0, 0.45, -4.2);
   [-2.4, 0.2, 2.8].forEach((x) => {
@@ -114,9 +94,9 @@ function place() {
       g.add(o);
     });
   });
-  const floor = mesh(new THREE.PlaneGeometry(12, 26), clay('#aebfe2'), { cast: false });
+  const floor = mesh(new THREE.PlaneGeometry(9.4, 7), clay('#aebfe2'), { cast: false });
   floor.rotation.x = -Math.PI / 2;
-  floor.position.z = 6;
+  floor.position.z = NEAR - 3.75;
   g.add(floor);
   return g;
 }
@@ -143,7 +123,11 @@ function recorder(outer) {
   key.shadow.normalBias = 0.02;
   const fill = new THREE.DirectionalLight('#dbe6ff', 0.5);
   fill.position.set(3, 2, 4);
-  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, place());
+  const room = new THREE.Group();
+  room.add(place());
+  const halls = corridors({ near: NEAR, end: END });
+  scene.fog = new THREE.Fog('#d9e4f5', 60, 200);
+  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room, halls.group);
 
   // The table, the child, the thread and their own two hands: the same ones as always.
   const work = makeHero();
@@ -164,13 +148,10 @@ function recorder(outer) {
   const top = slab(1.02, 0.62, 0.07, clay('#c3d0ee'), { r: 0.16 });
   top.rotation.x = -Math.PI / 2;
   top.position.set(0, 1.0 - 0.38, 0);
-  scene.add(work, post, top);
+  room.add(work, post, top);
 
   const mate = person({ tone: ROLE.nurse });
-  const passer = person({ tone: ROLE.other });
-  passer.position.set(-1.2, 0, 4.7);
-  passer.rotation.y = 0.5;
-  scene.add(mate, passer);
+  room.add(mate);
 
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
@@ -178,6 +159,7 @@ function recorder(outer) {
   const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
   const seen = (target, i) => ({
     voice: { value: 0 },
+    says: { value: i ? 1 : 0 },
     puffs: { value: CLOUD.map((c) => v3(...c)) },
     map: { value: target.texture },
     mid: { value: new THREE.Vector2(0.5, 0.5) }, // the middle of the screen in the picture
@@ -200,7 +182,7 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice; uniform vec3 dark,red; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice,says; uniform vec3 dark,red; varying vec2 vU;
         #ifdef CLOUD
           uniform vec3 puffs[CLOUD];
         #endif
@@ -225,7 +207,7 @@ function recorder(outer) {
           float i=floor(p.x/.05+.5); float said=.35+.65*smoothstep(-.35,.25,sin(voice*1.1)+.6*sin(voice*2.7+1.));
           float tall=(.012+.075*said*abs(sin(voice*7.+i*1.9)*sin(voice*4.3+i*.8)))*(1.-abs(i)/8.);
           float bar=edge(vec2(p.x-i*.05,p.y+b.y-.17),vec2(.013,max(tall,.013)),.013);
-          c=mix(c,vec3(1.),(1.-smoothstep(0.,w,bar))*step(abs(i),6.5)*.95*(1.-melt));
+          c=mix(c,vec3(1.),(1.-smoothstep(0.,w,bar))*step(abs(i),6.5)*.95*says*(1.-melt));
           #endif
           c=mix(c,dark,ink);
           gl_FragColor=vec4(c,mix(all,1.,in_)*(1.-melt));
@@ -258,7 +240,46 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
-  const now = { t: 20, clock: 0 }; // where the first recording is
+  const now = { t: 20, clock: 0, roams: false }; // where the first recording is
+  let entry = null; // through which door they came in
+  const walk = { at: v3(), ahead: v3(), yaw: 0, dip: 0, aims: 0, turned: 0, inside: 1 };
+  const beside = v3();
+  const STRIDE = { every: 0.5 };
+
+  /** Outside every wall has its own light; in the room it is the room's. The change is made on the threshold. */
+  const lit = (turned, inside) => {
+    key.position.set(-2.2, 6, 3.2).applyAxisAngle(camera.up, turned);
+    fill.position.set(3, 2, 4).applyAxisAngle(camera.up, turned);
+    scene.environmentRotation.y = turned;
+    scene.fog.near = mix(9, 60, inside);
+    scene.fog.far = mix(27, 200, inside);
+  };
+  /** Turns the lens to `gaze`, as a head does that is never still. */
+  const turnTo = (n, clock, turn, foot) => {
+    camera.position.copy(eye);
+    m.lookAt(eye, gaze, camera.up);
+    camera.rotation.setFromRotationMatrix(m);
+    camera.rotation.x += foot.nod * 0.03 + sway(clock, 5 + n * 7) * 0.021;
+    camera.rotation.y += foot.x * 0.02 + sway(clock, 6 + n * 7) * 0.025;
+    camera.rotation.z += turn + foot.roll * 0.028 + sway(clock, 7 + n * 7) * 0.021;
+  };
+  /** Three steps ahead of `eye`, or beside that. */
+  const ahead3 = (o) => {
+    o.copy(walk.ahead).applyAxisAngle(camera.up, walk.yaw).multiplyScalar(3).add(eye);
+    o.y += walk.dip * 3 - 0.12;
+    return o;
+  };
+  const roams = (clock) => {
+    room.visible = false;
+    halls.roam(clock, walk);
+    lit(0, 0);
+    const foot = steps(clock, -10, 1e9, STRIDE);
+    beside.set(-walk.ahead.z, 0, walk.ahead.x);
+    eye.copy(walk.at).addScaledVector(beside, foot.x * 0.05 + sway(clock, 1) * 0.018);
+    eye.y = EYE + foot.y * 0.06 + sway(clock, 2) * 0.014;
+    ahead3(gaze);
+    turnTo(0, clock, 0, foot);
+  };
 
   /** Puts everything where it is at second `t` of recording `n`. */
   const pose = (n, t, clock) => {
@@ -316,24 +337,33 @@ function recorder(outer) {
     const up = span(t, 1.5, 1.9, 2.9, 3.3) + span(t, 4.4, 4.7, 5.9, 6.4) + span(u, 4.6, 5.0, 6.8, 7.3);
     mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
     mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
-    passer.look(mix(0.2, -0.3, seg(t, 0.3, 1.1)), -0.05).bob(clock, 2);
 
     // ── the head it is on ──
-    const foot = steps(t, 0, TAKE.walk);
+    // The first may still be on its way in, through a door.
+    const e = n || !entry ? Infinity : t - TAKE.there + entry.T;
+    const enters = e < entry?.T;
+    halls.group.visible = false;
+    room.visible = true;
+    walk.inside = 1;
+    if (enters) {
+      halls.enter(entry, e, clock, walk);
+      room.visible = walk.open;
+      lit(walk.turned, walk.inside);
+    } else lit(0, 1);
+    const foot = enters ? steps(clock, -10, clock + entry.T - e - 0.2, STRIDE) : steps(0, 5, 6);
     const [ex, ey, ez] = jumps(t, [
-      [0, [0.1, EYE, 0]],
+      [0, [0, EYE, 0]],
       [TAKE.there + 0.2, [0.02, 1.5, 0], 6], // bends over it
       [TAKE.works + 1.0, [-0.05, 1.42, 0], 4],
       [TAKE.works + 2.7, [0.03, 1.49, 0], 4],
     ], { loose: 0.8 });
-    // It walks, slows down for the table, and is there.
-    const k = Math.min(t / TAKE.there, 1);
-    const z = 8.6 - (8.6 - 0.86) * (1 - (1 - Math.max(k, 0)) ** 1.55) + ez;
-    eye.set(ex + foot.x * 0.05 + sway(clock, 1 + n * 7) * 0.018, ey + who.tall + foot.y * 0.06 + sway(clock, 2 + n * 7) * 0.014, z + sway(clock, 3 + n * 7) * 0.012);
+    eye.set(ex + sway(clock, 1 + n * 7) * 0.018, ey + who.tall + foot.y * 0.06 + sway(clock, 2 + n * 7) * 0.014, END + ez + sway(clock, 3 + n * 7) * 0.012);
+    if (enters) {
+      eye.x += walk.at.x - walk.ahead.z * foot.x * 0.05;
+      eye.z += walk.at.z - END + walk.ahead.x * foot.x * 0.05;
+    }
     const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, [who.side * 0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
-      [0, [0.3, 1.25, 1.5]],
-      [0.25, [-0.85, 1.2, 4.4], 6], // someone in the corridor
-      [0.9, [0.1, 1.15, -0.6], 6.5],
+      [0, [0.1, 1.15, -0.6]],
       [1.55, [who.side * 0.5, 1.22, -0.95], 11], // the one who is waiting
       [2.15, [-0.02, 0.92, -0.04], 8], // the child
       [4.55, [who.side * 0.42, 1.16, -0.9], 12], // "all right?"
@@ -342,13 +372,8 @@ function recorder(outer) {
     // Their eyes go along with their hand, a moment behind.
     const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(t, 4.5, 4.65, 5.2, 5.45)) * (1 - asks);
     gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
-    camera.position.copy(eye);
-    m.lookAt(eye, gaze, camera.up);
-    camera.rotation.setFromRotationMatrix(m);
-    const turn = jumps(t, [[0, 0], [0.25, 0.05], [0.85, -0.03], [1.55, 0.03], [2.15, -0.045], [4.55, 0.05], [5.25, -0.03]], { pace: 6 }) + (u >= 0 ? jumps(u, [[0, 0], [2.2, 0.05], [5.0, 0.07], [6.0, -0.02], [9.5, 0.03], [11.4, 0]], { pace: 5 }) : 0);
-    camera.rotation.x += foot.nod * 0.03 + sway(clock, 5 + n * 7) * 0.021;
-    camera.rotation.y += foot.x * 0.02 + sway(clock, 6 + n * 7) * 0.025;
-    camera.rotation.z += turn + foot.roll * 0.028 + sway(clock, 7 + n * 7) * 0.021;
+    if (enters) gaze.lerp(ahead3(low).lerp(nail.set(0, 1.15, NEAR - 1.4), walk.aims), 1 - seg(t, 1.0, 1.7));
+    turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [4.55, 0.05], [5.25, -0.03]], { pace: 6 }) + (u >= 0 ? jumps(u, [[0, 0], [2.2, 0.05], [5.0, 0.07], [6.0, -0.02], [9.5, 0.03], [11.4, 0]], { pace: 5 }) : 0), foot);
   };
   /** The first is seen as large as the window, and has the stage's own frame; the others are only a screen. */
   const aim = (n, { w, h, x, y, tall }, ratio) => {
@@ -399,7 +424,9 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1 }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false }) {
+      look.dark.value.set(pale ? '#d3def3' : INK.iris);
+      look.says.value = says;
       look.all.value = all;
       look.melt.value = melt;
       look.ink.value = ink;
@@ -407,11 +434,21 @@ function recorder(outer) {
       pane.visible = melt < 0.995;
     },
     at(t, clock) {
-      Object.assign(now, { t, clock });
+      Object.assign(now, { t, clock, roams: false });
     },
     on(clock) {
       now.t += clamp(clock - now.clock, 0, 1);
       now.clock = clock;
+      now.roams = false;
+    },
+    /** They walk about, and go on doing so. */
+    roam(clock) {
+      Object.assign(now, { clock, roams: true });
+    },
+    /** They take the nearest door; gives how many seconds before second `TAKE.there` that is. */
+    door(clock) {
+      entry = halls.door(clock);
+      return entry.T;
     },
     /** Where on the screen the hand is right now. */
     spot(out) {
@@ -436,6 +473,7 @@ function recorder(outer) {
         last[n] = clock;
         aim(n, stage, ratio);
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
+        else if (now.roams) roams(clock);
         else pose(0, now.t, clock);
         renderer.setRenderTarget(targets[n]);
         renderer.clear();

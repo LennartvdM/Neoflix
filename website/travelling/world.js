@@ -311,7 +311,7 @@ export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, from: 64 };
  */
 export const CAPTION = { x: 226, down: 14, right: 420 };
 export const SCENES = {
-  story: ['moment', 'beside', 'onfilm', 'units', 'yours'],
+  story: ['moment', 'beside', 'rounds', 'onfilm', 'units', 'yours'],
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
 };
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);

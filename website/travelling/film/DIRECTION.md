@@ -27,14 +27,17 @@ first in a thought, then on a screen: it is the same picture
 2. To anyone else that thought is **black**. They try to send it over;
    what arrives is a question mark. (`beside`)
 3. The thought goes back into the head, and there, on the forehead, is a
-   camera. Through it we see what they see and they tell what they do (the
-   voice along the foot of the picture), and that becomes a **recording**.
-   In the thoughts of those who watch is now the same thread. (`onfilm`)
-4. There are four of them, in four units. (`units`)
-5. Eight questions are eight things that happen to that recording: what is
+   camera. Through it we walk the corridors with them, for as long as we
+   like. (`rounds`)
+4. We go on: they take the nearest door, and there is the table. They tell
+   what they do (the voice along the foot of the picture), and it becomes a
+   **recording**. In the thoughts of those who watch is now the same
+   thread. (`onfilm`)
+5. There are four of them, in four units. (`units`)
+6. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
    lasts, who opens it, who sits round it, what comes out of it again.
-6. It ends where it began, at the same table (`work.js`), with a phone
+7. It ends where it began, at the same table (`work.js`), with a phone
    beside it; and then the thought that was over one head is over four.
    (`yours`)
 
@@ -185,7 +188,7 @@ them. A helper you need goes in your own file.
 whole thread inside. A question scene begins and ends there unless it says
 otherwise, so that any two fit together.
 
-One person walks through the first three (`thinker.js`): the scene that is
+One person walks through the first four (`thinker.js`): the scene that is
 on takes them over where they are.
 
 ### moment: "The best of what you know happens in your head. Nobody else can see it." (done)
@@ -195,17 +198,26 @@ Ends: the thought over their head, bright.
 Ends: the thought black, three people round it. No box: the hero is out of
 sight until `onfilm` needs a screen.
 
-### onfilm: "Show what you see. Explain what you do."
+### rounds: "The next best thing is simple. Show what you see."
+- *Journey.* The black thought goes back into the head; on the forehead is
+  a camera. They walk on, what it sees going ahead of them as a pyramid of
+  light. We go after them and into the back of their head.
+- *Place* (the owner, 2026-12-22: "the doctor can roam the corridors at
+  random in a loop until the user scrolls forwards"). A hospital without an
+  end (`corridors.js`): one crossing over and over, left, right or on, a
+  glance round every corner and at whoever stands there. Where they are is
+  a function of the clock. It is the one place that waits for nothing.
+
+### onfilm: "Explain what you do. Now they see it too."
 Parts: your hands, your words, your way with a patient.
-- *Journey* (the owner, 2026-12-22: the sightlines of the camera they wear;
-  we join them; first person; that becomes a screen others review). The
-  black thought goes back into the head; on the forehead is a camera. They
-  walk on, what it sees going ahead of them as a pyramid of light. We go
-  after them and into the back of their head: that fills the picture, and
-  opens on what their camera records. A corridor, someone who looks up, a
-  colleague who is waiting, a child, our own two hands. The colleague looks
-  at us and nods. Then the picture has an edge, it is on a black screen, we
-  step back, and there is a room with people in it.
+- *Journey* ("then the doctor finds the closest door where miraculously the
+  operating floor is and he can start"). A light goes on over the nearest
+  door ahead, their eyes go there, it slides aside, and the table is behind
+  it: any door will do. How long that takes depends on how far the door is
+  (`ready`, a `journey` that is worked out at the moment of going). A
+  colleague, a child, our own two hands. The colleague looks at us and
+  nods. Then the picture has an edge, it is on a black screen, we step
+  back, and there is a room with people in it.
 - *Two cameras.* What is recorded is a film of its own, with its own room
   and lens (`headcam.js`), on a head that nobody steers: eyes that jump and
   go a little too far, feet, breath, a tilt (`handheld.js`). It goes on

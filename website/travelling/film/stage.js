@@ -133,6 +133,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       }
       const s = on(name);
       const end = at === 'end';
+      if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
         building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE));
@@ -142,7 +143,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at) {
       if (!now) return 0;
-      if (now.name !== name) return at === 'end' ? BACK : on(name).journey;
+      if (now.name !== name) {
+        if (at !== 'end') on(name).ready?.(t);
+        return at === 'end' ? BACK : on(name).journey;
+      }
       const turn = on(name).turn ?? TURN;
       return turn + (t > now.since ? Math.max(0, turn - (t - now.since)) : 0);
     },

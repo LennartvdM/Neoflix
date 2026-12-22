@@ -89,7 +89,11 @@ coherent to focus on and it makes the site feel more calmer."
 - **A unit is a change within the scene**, not another scene: round the
   hub the film stays where it is and becomes that unit's answer.
 - **Going back**, a scene has already been told: it is there at its
-  place, without its journey (`goesBack`).
+  place, without its journey (`goesBack`). **Going on, the journey is
+  always made again**, also the second time (the owner, 2026-12-22:
+  "scrolling back and forth loses the fun corridor walk, which is the best
+  part, I can't retrieve it anymore"); who is in a hurry scrolls again and
+  lands.
 - **The caption is always in the same spot** (`CAPTION`, `captioned`): the
   station you are on is at the left, in the middle of the height, at the
   same size, whatever comes up round it. The camera no longer leans or
@@ -128,28 +132,34 @@ running on and the next station at the window's edge. The first scroll
 is already a hop. By the time the questions come, the reader has hopped
 four times.
 
-The story is four stations on one track that leads to the first
+The story is five stations on one track that leads to the first
 question's hub (`STORY` in `places.js`; Claude's words after the owner's
 outline, not the researcher's; `WAY_IN` in `world.js` lays them out on
 the side of the network with the most room):
 
 1. The best of what you know happens in your head. Nobody else can see it.
 2. If only they could read your mind. They can't. Not yet.
-3. Show what you see. Explain what you do.
-4. Four neonatal units film their care and watch it back together. Ask
+3. The next best thing is simple. Show what you see.
+4. Explain what you do. Now they see it too.
+5. Four neonatal units film their care and watch it back together. Ask
    them how.
 
 They are stations like any other: dark when you are on them, one gesture
 one step, the same keys and wheel, the hover that aims
 (`data-goto="s:k"`). What they mean is told by the film.
 
-- **Under the third** a film moment is tucked (under = what it rests
+- **The third is a place to stay** (the owner, 2026-12-22: "the doctor can
+  roam the corridors at random in a loop until the user scrolls forwards,
+  then the doctor finds the closest door where miraculously the operating
+  floor is and he can start"). It has no end of its own; the button says
+  "Take a door" (`on`).
+- **Under the fourth** a film moment is tucked (under = what it rests
   on), and the station comes apart along its seams: your hands, your
   words, your way with a patient (the units stress it is every practical
   intervention, not hands alone). The moment is the one `STORY.proof`
   names (the build checks it exists), and it is found again in its own
   place on the map.
-- **From the fourth** the track runs to hub 01, and one more step lands
+- **From the fifth** the track runs to hub 01, and one more step lands
   on the first unit's answer to "What do you record?".
 
 What was walked of the way in is drawn in the blue of a walked way
@@ -186,8 +196,8 @@ questions are tied is on the signpost.
 
 A step lasts as long as the film's journey (`FLIGHT` in `world.js`,
 `useCamera`, `lasts` in `film/stage.js`): the question at take-off, the
-card with the landing. The same step again lands at once; a scene already
-told gets a short hop.
+card with the landing. The same step again lands at once; going back to a
+scene already told is a short hop.
 
 THE BUILDING (`film/building.js`): while the film plays you travel in the
 film, not over the map: a corridor goes by and opens at every place, another

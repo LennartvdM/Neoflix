@@ -115,7 +115,7 @@
 .trv-wayin.shown a { pointer-events: auto; }
 .trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
-.trv-wayin__skip { position: absolute; right: 34px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: var(--ink-mute); font: 600 13px var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.trv-wayin__skip { position: absolute; right: 34px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 13px var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
 .trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
 .trv-wayin__on:hover { background: #fff; }

@@ -42,6 +42,33 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 35. The corridors, and any door (2026-12-22, the owner's idea)
+
+**The owner:** "scrolling back and forth loses the fun corridor walk, which
+is the best part, I can't retrieve it anymore after that. So we need better
+journey projection and keep the agency for the viewer. […] the doctor can
+roam the corridors at random in a loop until the user scrolls forwards,
+then the doctor finds the closest door where miraculously the operating
+floor is and he can start."
+
+**Expected:** what one likes best must be a place, not a passage. Then it
+can be stayed in, and come back to.
+
+**Now** the walk is a station of its own (`rounds`), and the one after it
+starts from wherever they happen to be. The sentence fell into two by
+itself: show what you see (the corridors), explain what you do (the room).
+And going on makes every journey again, also the second time; only going
+back is short.
+
+**Seen:** the trick is that not the doctor but the building moves: once a
+door is chosen the corridors are laid against the operating room, which
+stays put. The light has to turn with them, and turns back on the
+threshold; it reads as lamps going on when you come in. Edges of blocks
+that meet shine through as hairlines: leave out the faces between them. The
+black out between screen and corridor was violet and flashed; pale it is a
+blink.
+**Kept.**
+
 ### 34. The last picture answers the first (2026-12-22)
 
 **Expected:** the closing station still told the old story: great loose

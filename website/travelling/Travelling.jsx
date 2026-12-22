@@ -102,7 +102,9 @@ const nameOf = (state) => (state.s != null ? `s:${state.s}` : `${state.q}:${stat
 // A card is in one place only: the one you go to is not in the pile.
 // Passing over a place without landing leaves the pile as it was.
 const carry = (state, to, landed) => [...(landed ? [nameOf(state)] : []), ...state.pile].filter((name, n, all) => name !== to && all.indexOf(name) === n);
-// What the film showed where you landed has been told: it is not told again.
+// What the film showed where you landed has been told: going back it is there
+// at once. Going on, its journey is made again, every time (the owner,
+// 2026-12-22: the walk is the best part, and it could not be had back).
 const toldBy = (state, landed) => (landed ? { ...state.told, [sceneOf(state.s, state.q)]: true } : state.told);
 
 function init(start, onStory) {
@@ -116,6 +118,7 @@ function init(start, onStory) {
     held: false, // the reader set the depth by hand; staying no longer raises it
     step: 0,
     trail: onStory ? [] : [[start.q, start.u]],
+    returns: false, // the last step went back
     told: {}, // the scenes of the film that have been seen
     seen: onStory ? {} : { [`${start.q}:${start.u}`]: true },
     pile: [],
@@ -140,6 +143,7 @@ function reducer(state, action) {
         trail: [...state.trail, [q, u]],
         seen: { ...state.seen, [`${q}:${u}`]: true },
         told: toldBy(state, action.landed),
+        returns: goesBack(nameOf(state), `${q}:${u}`),
         pile: carry(state, `${q}:${u}`, action.landed),
       };
     }
@@ -148,7 +152,7 @@ function reducer(state, action) {
       const s = Math.max(0, Math.min(STORY.length - 1, action.s));
       if (s === state.s) return state;
       const end = s === CLOSING;
-      return { ...state, s, led: end ? state.led : Math.max(state.led, s), closed: end && state.s == null && state.q === LAST ? state.u : state.closed, depth: 1, held: false, step: state.step + 1, told: toldBy(state, action.landed), pile: carry(state, `s:${s}`, action.landed) };
+      return { ...state, s, led: end ? state.led : Math.max(state.led, s), closed: end && state.s == null && state.q === LAST ? state.u : state.closed, depth: 1, held: false, step: state.step + 1, told: toldBy(state, action.landed), returns: goesBack(nameOf(state), `s:${s}`), pile: carry(state, `s:${s}`, action.landed) };
     }
     case 'depth': {
       // `only: 'raise'` is staying (never takes anything away again).
@@ -1199,7 +1203,7 @@ export default function Travelling() {
   const stageRef = useRef(null);
   const worldRef = useRef(null);
   const groundRef = useRef(null);
-  const { s, led, closed, q, u, depth, held, step, trail, seen, told, pile } = state;
+  const { s, led, closed, q, u, depth, held, step, trail, seen, told, returns, pile } = state;
   const pileRef = useRef(null);
   const onStory = s != null;
   const closing = s === CLOSING;
@@ -1467,7 +1471,7 @@ export default function Travelling() {
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
               begins={s === 0}
-              back={!!told?.[sceneOf(s, q)]}
+              back={returns && !!told?.[sceneOf(s, q)]}
               flightRef={flightRef}
               next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}
               shown={filmed}
@@ -1531,7 +1535,7 @@ export default function Travelling() {
                 </Link>
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: filmFrame().x }} onClick={() => step1('along', 1)}>
-                  <span>{step === 0 ? 'Scroll to walk on' : 'On'}</span>
+                  <span>{step === 0 ? 'Scroll to walk on' : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">↓</i>
                 </button>
               )}
