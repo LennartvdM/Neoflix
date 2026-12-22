@@ -5,9 +5,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { OWN, NEOFLIX, isShared } from '../../scripts/lib/site-files.mjs';
 import { RECORD } from '../../scripts/lib/update-plan.mjs';
+import { filesOf, progress } from '../core/firstSteps.js';
+import { getField } from '../core/jsfields.js';
 import { pageAt, pageOfFile } from '../core/sitePages.js';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -33,4 +36,16 @@ test('Neoflix: an address and a file lead to their page', () => {
   assert.equal(pageOfFile('website/public/papers/a.pdf').id, 'publications');
   assert.equal(pageOfFile('website/shared/routeMeta.js').id, 'seo');
   assert.equal(pageOfFile('website/site.pages.js'), undefined);
+});
+
+test('a new site starts with every first step still to do', async () => {
+  const { FIRST_STEPS } = await import('../../../starter/website/site.start.js');
+  const texts = Object.fromEntries(filesOf(FIRST_STEPS).map((f) => [f, readFileSync(`${ROOT}starter/${f}`, 'utf8')]));
+  for (const { words = [] } of FIRST_STEPS) {
+    for (const { file, at, is } of words) {
+      if (at) assert.equal(getField(texts[file], at), is, `${file}, ${at}`);
+      else assert.ok(texts[file].includes(is), `${file} doesn't say “${is}”`);
+    }
+  }
+  assert.ok(progress(FIRST_STEPS, texts, texts).every((s) => !s.done));
 });

@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS = {
   width: 'normal',            // 'normal' | 'wide'
   spellcheck: true,
   outline: true,
+  firstSteps: true,           // the first steps on a new site's overview; 'started' once shown, false when put away
   peeks: true,                // a small copy of a page when the mouse rests on it in the tree
 };
 

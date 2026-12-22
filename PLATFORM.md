@@ -51,8 +51,8 @@ What ties it to Neoflix, largest first:
 3. **Setting up is a developer's afternoon**: Google client, GitHub App,
    Netlify variables, from a page of instructions. That is also the list a
    departing owner has to go through, and nothing checks it for them.
-4. **First steps for a new editor** are a short welcome, not a guided
-   start on a site that is still blank.
+4. ~~A new editor gets a short welcome, not a guided start on a site that
+   is still blank.~~ Done: `site.start.js`, see the log.
 5. **No licence.** The repository is public without one, so nobody, the
    client included, formally has the right to keep running the code.
 6. ~~Updates have no route to a second site.~~ Done: `update.mjs`, see the log.
@@ -80,7 +80,9 @@ What ties it to Neoflix, largest first:
       records, citations and Scholar tags are shared; the page isn't.
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
       Studio to every site, unused.
-- [ ] A guided start for a blank site: name, first page, first publish.
+- [x] A guided start for a blank site: from the first headline to live.
+- [ ] The site's name, address and contact, set from the Studio. They are
+      in `site.config.js`, which the sign-in gate rightly refuses to editors.
 - [ ] Hand-holding as a setting: how much the Studio explains, and whether
       publishing asks for a second pair of eyes. The owner turns it down.
 - [x] A way for other sites to take updates, and to decline them:
@@ -239,3 +241,19 @@ in, the changed word stayed, and the site built and passed its tests.
 *Learnt:* the CI job that builds a site from `starter/` was handed to every
 new site, where it could only fail. It has a workflow of its own now, that
 stays here.
+
+**2026-12-22, the first steps.** *Expected:* a new owner needs one next
+thing to do, not an explanation of everything. The overview of a new site
+lists five steps, with help and a button at the one she is at. Nobody
+ticks them off: a step is done when the site no longer says what it said on
+the first day, and the last one when visitors can read any of it. The list
+is a file of the site's own (`site.start.js`), so a developer can add a
+step; Neoflix's is empty and its overview is as it was. She can hide it, and
+Settings brings it back. *Proven:* a blank site walked from the first
+headline to merged, on a laptop, with the list on a phone in dark mode.
+*Learnt:* "done" first meant "a change request was merged", which would
+never come true for someone who saves straight to live; what the live site
+says is the better question. A test holds the steps against the starter's
+words, or a changed sentence there would tick a step by itself. The walk
+also showed two clumsy lines in change summaries ("the under the headline",
+"edit /"), fixed for every site.

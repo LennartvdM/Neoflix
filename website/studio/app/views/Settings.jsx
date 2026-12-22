@@ -13,6 +13,7 @@ import {
   ExternalLink, Keyboard, RotateCcw, GitPullRequest, Zap, Mail,
 } from 'lucide-react';
 import TopBar from '../components/TopBar.jsx';
+import { FIRST_STEPS } from '../../../site.start.js';
 import { useSettings, setSetting, settings, applyTheme, DEFAULT_SETTINGS } from '../state/settings.js';
 import { useWs } from '../state/workspace.js';
 import { useSignOut, useSessionFacts } from '../components/account.jsx';
@@ -173,6 +174,9 @@ function Appearance({ s }) {
       <Row inline label="Check spelling" desc="Underline misspelled words as you type, using your browser’s dictionary." render={(a) => <Toggle checked={s.spellcheck} onChange={(v) => setSetting('spellcheck', v)} {...a} />} />
       <Row inline label="Page outline" desc="Show “On this page” — the list of a page’s headings — beside the text." render={(a) => <Toggle checked={s.outline} onChange={(v) => setSetting('outline', v)} {...a} />} />
       <Row inline label="Page thumbnails" desc="Rest the mouse on a page in the sidebar to see it, small, as the toolbox shows it. Click the thumbnail to open the page." render={(a) => <Toggle checked={s.peeks} onChange={(v) => setSetting('peeks', v)} {...a} />} />
+      {FIRST_STEPS.length > 0 && (
+        <Row inline label="First steps" desc="On the overview, until the last one is done." render={(a) => <Toggle checked={s.firstSteps !== false} onChange={(v) => setSetting('firstSteps', v ? 'started' : false)} {...a} />} />
+      )}
     </Panel>
   );
 }

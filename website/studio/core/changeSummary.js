@@ -29,7 +29,7 @@
 import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
 import { SITE_PAGES } from '../../site.pages.js';
-import { SITE_FILES, areaOf, pageOfFile } from './sitePages.js';
+import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 
 const DOCS = 'docs-content/';
@@ -507,7 +507,7 @@ const SAY = {
   },
   'website/shared/routeMeta.js': (c) => {
     if (c.path[0] === 'OG_IMAGE_ALT') return { area: 'Search & sharing', line: `The shared image’s description: ${how(c)}`, head: 'edit the image description' };
-    const route = step(c.path[1]);
+    const route = pageNameAt(step(c.path[1]));
     return { area: 'Search & sharing', line: `${route}, ${c.path[2] ? humanKey(c.path[2]) : 'its entry'}: ${how(c)}`, head: `edit ${route}` };
   },
 };
@@ -521,7 +521,9 @@ const sayDescribed = (spec) => (c, ctx) => {
   const last = c.path[c.path.length - 1];
   // "Short text" → "the short text"; "LinkedIn page" keeps its capital.
   const label = field?.label && (/^[A-Z][a-z]*(\s|$)/.test(field.label) ? field.label.charAt(0).toLowerCase() + field.label.slice(1) : field.label);
-  const what = field?.after === last ? 'where the video sits' : field?.alt && (field.alt === last || field.alt === c.path.join('.')) ? `the description of ${label ? `the ${label}` : 'the picture'}` : label ? `the ${label}` : humanKey(last);
+  // …and "Under the headline" is said as it stands.
+  const the = label && (/^(above|after|at|before|below|beside|for|in|on|to|under|with)\b/.test(label) ? `“${field.label}”` : `the ${label}`);
+  const what = field?.after === last ? 'where the video sits' : field?.alt && (field.alt === last || field.alt === c.path.join('.')) ? `the description of ${the || 'the picture'}` : the || humanKey(last);
   if (!block.list) return { ...here, line: `${block.label}, ${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${block.label}”` };
   const named = (x) => itemTitle(block, [ctx.b, ctx.a].map((v) => (Array.isArray(v) ? v.find((y) => String(y?.id) === String(x)) : null)).find((y) => y?.[block.title]));
   const many = { ...here, noun: block.label.toLowerCase() };

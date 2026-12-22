@@ -23,6 +23,7 @@ export const OWN = [
   'website/site.nav.js',
   'website/shared-code.json',
   'website/site.pages.js',
+  'website/site.start.js',
   'website/pages/home/',
   'website/pages/draftWords.js',
   'website/pages/privacy/ours.js',

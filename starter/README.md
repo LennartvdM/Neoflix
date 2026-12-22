@@ -6,6 +6,7 @@ nobody has to touch this repository for that.
 - **Whose site it is** (name, address, contact): `website/site.config.js`
 - **Its pages, and what can be edited on them:** `website/site.pages.js`
 - **The bar at the top and the dock on phones:** `website/site.nav.js`
+- **The first steps on the Studio's overview:** `website/site.start.js`
 - **The homepage:** `website/pages/home/`
 - **What is particular to this site on the privacy page:** `website/pages/privacy/ours.js`
 - **The toolbox:** `docs-content/`, ordered by `docs-content/SUMMARY.md`

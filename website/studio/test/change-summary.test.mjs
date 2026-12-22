@@ -157,3 +157,11 @@ test('a page added to site.pages.js is described without words of its own', asyn
     delete SITE_FILES[path];
   }
 });
+
+test('a page’s search text is named after the page, not its address', () => {
+  const path = 'website/shared/routeMeta.js';
+  const meta = (d) => `export const ROUTE_META = { '/': { title: 'A', description: '${d}' } };\n`;
+  const { title, summary } = summarize([{ path, before: meta('Old.'), after: meta('New.') }]);
+  assert.equal(title, 'Search & sharing: edit Homepage');
+  assert.match(summary, /- Homepage, the description: “Old\.” → “New\.”/);
+});

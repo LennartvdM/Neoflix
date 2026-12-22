@@ -1,0 +1,36 @@
+/**
+ * firstSteps.js — how far a new site is, read from the site itself. The
+ * steps are data in website/site.start.js; test/first-steps.test.mjs.
+ */
+import { getField } from './jsfields.js';
+
+/** The files the steps look at. */
+export const filesOf = (steps) => [...new Set(steps.flatMap((s) => (s.words || []).map((w) => w.file)))];
+
+const tidy = (v) => String(v).replace(/\s+/g, ' ').trim();
+
+/** Does this place no longer say what it said on the first day? Emptied isn't filled in; taken away is a choice. */
+function changed({ file, at, is }, texts) {
+  const text = texts[file];
+  if (text == null) return true;
+  if (!at) return tidy(text) !== '' && !tidy(text).includes(tidy(is));
+  let value;
+  try {
+    value = getField(text, at);
+  } catch {
+    return false; // half a sentence of code: ask again later
+  }
+  return value === undefined || (tidy(value) !== '' && tidy(value) !== tidy(is));
+}
+
+const written = (step, texts) => !!step.words?.length && step.words.every((w) => changed(w, texts));
+
+/**
+ * The steps with `done`, and `now` at the first one that isn't.
+ * `texts` and `live`: path → text, as she has it and as the site has it.
+ */
+export function progress(steps, texts, live) {
+  const list = steps.map((step) => ({ ...step, done: step.live ? steps.some((s) => written(s, live)) : written(step, texts) }));
+  const at = list.findIndex((s) => !s.done);
+  return list.map((s, i) => ({ ...s, now: i === at }));
+}
