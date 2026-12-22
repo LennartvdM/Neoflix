@@ -33,6 +33,25 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 24. The long jumps (2026-12-22)
+
+**Expected:** trouble when someone goes from question 1 to 7 at once: at
+one ground speed that flight goes very high.
+
+**Seen:** it holds. From high up the whole network lies there, small, and
+the dot on the route runs past six stops; skipping the story flies along it.
+Two things were off. From that height the questions' names were specks of
+dust: below `FLIGHT.names` they go. And in "What do you record?" the
+viewfinder that comes in from outside the window stood half inside it, a
+thin line behind the caption (the film had moved to the right since): it
+starts wider.
+
+**The tool:** `travelling-hop.mjs` can click (a jump) and shows a single
+moment full size. It can draw a landed card half transparent; followed in
+the real page it is solid. Check there before mending anything it shows.
+
+**Kept.**
+
 ### 23. A ground to travel over (2026-12-22)
 
 **The owner:** "That's cheating, there's no travelling happening, the routes

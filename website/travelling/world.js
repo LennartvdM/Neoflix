@@ -296,8 +296,9 @@ export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700
  * `hurryMs`; the new card is seen for the last `landMs` of it.
  * How high it goes follows from how far it is: the ground passes at about
  * `pace` px a second, whether it is one sentence on or seven questions.
+ * Below the scale `names` the questions lose their names.
  */
-export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, pace: 260 };
+export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, pace: 260, names: 0.36 };
 
 /**
  * THE FILM AND ITS CAPTION (the owner, 2026-12-22: "the block of text is

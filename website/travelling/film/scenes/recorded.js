@@ -241,7 +241,8 @@ const DOCK = v3(0, 2.52, -0.55); // where the small camera sits on the warmer
 // A frame is told what it is to hold (a middle and a size there); it hangs
 // `d` nearer to us on the line to the camera, so it always lines up.
 const CARE = { x: 0, y: 1.38, z: 0.1, w: 3.75, h: 2.1, d: 1.5, yaw: 0, pitch: 0, k: 1 };
-const AWAY = { x: 0, y: 1.6, z: 0, w: 10.5, h: 7, d: 1.5, yaw: 0, pitch: 0, k: 1 };
+// Wider than the window, also on the caption's side: it comes in from outside.
+const AWAY = { x: 0, y: 1.6, z: 0, w: 21, h: 11, d: 1.5, yaw: 0, pitch: 0, k: 1 };
 const HEADS = { ...CARE, y: 1.72, z: -0.4, w: 4.5, h: 3.3, d: 2.1 };
 const CAMS = [
   { tx: 0.1, ty: 1.6, tz: 0, el: 23, az: 1.4, dist: 10.8 },

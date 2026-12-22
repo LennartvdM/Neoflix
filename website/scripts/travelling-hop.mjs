@@ -6,6 +6,7 @@
 //
 //   node scripts/travelling-hop.mjs <out.png> <address> <key> [seconds,…] [WxH]
 //   node scripts/travelling-hop.mjs hop.png "?q=what-is-recorded&unit=leiden" ArrowDown
+//   node scripts/travelling-hop.mjs hop.png "" .trv-wayin__skip   (a jump: click that instead)
 //
 // Opens the built page (dist/, so: bash build.sh first), waits there for
 // six seconds, presses the key and puts the moments on one sheet.
@@ -67,7 +68,8 @@ const go = async (ms, step = 50) => {
   }
 };
 await go(6000, 100);
-await page.keyboard.press(key);
+if (/^[.[]/.test(key)) await page.evaluate((what) => document.querySelector(what).click(), key);
+else await page.keyboard.press(key);
 const shots = [];
 let now = 0;
 for (const moment of moments) {
@@ -78,8 +80,8 @@ for (const moment of moments) {
   await page.evaluate(() => { window.painting = false; });
   now = moment * 1000;
 }
-const w = 480;
-const sheet = await browser.newPage({ viewport: { width: w * 4, height: Math.ceil(shots.length / 4) * Math.round((w * height) / width) } });
+const w = shots.length > 1 ? 480 : width; // one moment: as large as it is
+const sheet = await browser.newPage({ viewport: { width: w * Math.min(4, shots.length), height: Math.ceil(shots.length / 4) * Math.round((w * height) / width) } });
 await sheet.setContent(`<style>body{margin:0;display:grid;grid-template-columns:repeat(4,${w}px);font:600 13px sans-serif}div{position:relative}img{width:100%;display:block}b{position:absolute;left:8px;bottom:6px;color:#2b9aa0}</style>${shots.map(([t, d]) => `<div><img src="data:image/jpeg;base64,${d}"><b>${t.toFixed(2)} s</b></div>`).join('')}`);
 await sheet.screenshot({ path: out });
 await browser.close();

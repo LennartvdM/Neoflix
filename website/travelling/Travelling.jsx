@@ -231,7 +231,10 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     const el = worldRef.current;
     const see = (cam) => {
       el.style.transform = lens(cam);
-      if (groundRef.current) groundRef.current.style.transform = lens(cam);
+      if (!groundRef.current) return;
+      groundRef.current.style.transform = lens(cam);
+      // From high up the names would be specks of dust.
+      groundRef.current.classList.toggle('is-high', cam.s < FLIGHT.names);
     };
     // Coming with a card, the camera first comes down beside the place.
     const to = beside(rest, aside);
