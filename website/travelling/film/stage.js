@@ -14,6 +14,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeBuilding } from './building.js';
+import { drawn } from './cel.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -59,6 +60,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const building = makeBuilding();
   scene.add(building.group);
   renderer.localClippingEnabled = true;
+  const cel = drawn(renderer);
 
   const built = {};
   const on = (name) => {
@@ -100,6 +102,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     shadows(yes) {
       if (key.castShadow === yes) return;
       key.castShadow = yes;
+      cel.lines = yes;
       floor.visible = yes;
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
@@ -205,7 +208,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // there is to see, the rest need not be there.
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
-      inner?.record(renderer, frame, renderer.getPixelRatio(), key.castShadow, t);
+      inner?.record(renderer, cel, frame, renderer.getPixelRatio(), key.castShadow, t);
       lenses.forEach((l) => l.hang(shown.hero, shown.cam)); // also one that is dissolving stays in its frame
       const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
@@ -221,7 +224,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      renderer.render(scene, camera);
+      cel.render(scene, camera);
     },
     dispose() {
       Object.values(built).forEach((s) => s.lens?.dispose());
@@ -230,6 +233,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         [o.material].flat().forEach((m) => m?.dispose());
       });
       scene.environment.dispose();
+      cel.dispose();
       renderer.dispose();
     },
   };

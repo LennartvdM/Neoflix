@@ -248,7 +248,8 @@ function recorder(outer) {
           c=mix(c,dark,(1.-smoothstep(.23,.23+w,length(p)))*.9*stops); c=mix(c,vec3(1.),(1.-smoothstep(0.,w,two))*stops);
           #endif
           c=mix(c,dark,ink);
-          gl_FragColor=vec4(c,mix(all,1.,in_)*(1.-melt));
+          float there=mix(all,1.,in_)*(1.-melt); if(there<.004) discard; // or it stands in front of things as a pane
+          gl_FragColor=vec4(c,there);
           #include <colorspace_fragment>
         }`,
     })
@@ -532,7 +533,7 @@ function recorder(outer) {
       return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
     },
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
-    record(renderer, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
+    record(renderer, cel, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
       frame = { ...stage, ratio };
       key.castShadow = shadows;
       turn4 += 1;
@@ -546,9 +547,7 @@ function recorder(outer) {
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);
-        renderer.setRenderTarget(targets[n]);
-        renderer.clear();
-        renderer.render(scene, camera);
+        cel.render(scene, camera, targets[n]);
       });
       renderer.setRenderTarget(null);
     },

@@ -52,6 +52,20 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 49. Half a cartoon (2026-12-22)
+
+**Asked** (the owner): "cell shade everything so it feels more stylised."
+**First** in three tones all over, with a line round things. **Dropped** by
+the owner: "the stepped gradient doesn't work on the round shapes. Best to
+find a hybrid: a cell shaded shadow for the cast shadow, and a gradient to
+imply soft roundedness."
+**Now** (`film/cel.js`) round things have their gradient, a shaded side is
+bluer, a cast shadow has a cut edge, and there is a thin line in a thing's
+own deeper colour where it is in front of something else. The line comes
+from the depth of the finished picture, so no scene had to be changed; a
+machine that cannot keep up goes without. **Kept.** Side catch: the
+recordings' panes were there to the depth where nothing was to be seen.
+
 ### 48. It ends with those it began with (2026-12-22)
 
 **Expected:** since 47 the film opens on a whole team, and the closing
