@@ -296,7 +296,7 @@ const VIEW_MID = {
  * turn dark (see "The role passes" in travelling.css).
  * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, least: 0.85, towardNext: 0.3, roomMs: 700, turn: 0.35 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, least: 0.85, towardNext: 0.3, roomMs: 700, turn: 0.15 };
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).
@@ -340,24 +340,28 @@ function rest(c, toward, lean, boxes) {
  * "It breaks all z-dimension: what you think is close suddenly slides
  * behind something that is far. The older card lands next to the new
  * one and only slides under it after the landing." So the card in the
- * hand is over everything on the map for as long as the map moves; it
- * comes down beside the station (`gap` away, on the side you came from:
- * `besideBox`), the two are side by side for `waitMs`, and then it goes
- * under.
+ * hand is over everything on the map until the station has come down
+ * beside it (`gap` away: `besideBox`), as near as it is.
+ *
+ * And it is the card your eyes are on (the owner, 2026-12-22: "It's very
+ * uncomfortable to be looking at the active card, tracking it with your
+ * eyes and then seeing it go negative with the next card appearing dark
+ * behind it while your familiar card shifts behind it"). So it does not
+ * move aside, it does not slide away and it does not change colour: it
+ * stays where it is, and `waitMs` after landing beside it the station
+ * comes over it, in `overMs`, and is there to be read in the same spot.
  */
-export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 500 };
+export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 140, overMs: 800 };
 /** How far a pile of `n` cards shows above the station it lies under. */
 export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
 /** The room it takes there, given the station's box. */
 export const pileBox = (box, n) => ({ x: box.x, y: box.y - pileRise(n), w: box.w, h: pileRise(n) });
 const under = (box, n) => (n > 0 ? [pileBox(box, n)] : []);
 /**
- * Where the card in the hand comes down: beside the station at `box`,
- * level with its top, on the side the reader came from (`from`, the
- * middle of the place they left), so the card they were on is behind
- * them and the way on is clear. The camera keeps that spot in the
- * window for as long as there is a pile (`cameraAt`, `storyCamera`), so
- * it does not have to move again when the card has gone under.
+ * Where the card in the hand is when the station at `box` has landed:
+ * beside it, on the side the reader came from (`from`, the middle of the
+ * place they left), so the station comes from where the way goes, and
+ * goes on the same way when it comes over the card.
  */
 export function besideBox(box, card, from) {
   const left = from.x <= box.x + box.w / 2;
@@ -374,9 +378,9 @@ export function besideBox(box, card, from) {
  * The hub is in the window whole, its label too, or not at all: half a
  * number under the panel's edge reads as a mistake.
  */
-export function cameraAt(q, u, depth = 1, pile = 0, beside = null) {
+export function cameraAt(q, u, depth = 1, pile = 0) {
   const box = stationAt(q, u);
-  const boxes = [box, ...under(box, pile), ...(beside ? [beside] : []), ...around(q, u, depth).map((a) => a.box)];
+  const boxes = [box, ...under(box, pile), ...around(q, u, depth).map((a) => a.box)];
   const look = (more) => rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [...boxes, ...more]);
   const whole = look([hubBox(q)]);
   if (whole.s >= CAMERA.here * CAMERA.forHub) return whole;
@@ -401,11 +405,17 @@ function without(box, cam, boxes) {
  * (after the last, toward the hub the way in leads to), so where the
  * track goes is in view.
  */
-export function storyCamera(k, pile = 0, beside = null) {
+export function storyCamera(k, pile = 0) {
   const next = onward(k);
   const box = storyBox(k);
-  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...(beside ? [beside] : []), ...storyAround(k).map((a) => a.box)]);
+  // Coming back, a sentence lands to the left of the card you hold; at the
+  // closing station the pile is laid out there (`laidOut`).
+  const room = pile ? [besideBox(box, STATION, storyAt(k))] : [];
+  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...room, ...storyAround(k).map((a) => a.box)]);
 }
+
+/** Where the hop to `cam` ends when a card lies `aside` of the station: there. */
+export const beside = (cam, aside) => ({ ...cam, x: cam.x + aside });
 
 /**
  * Stepped back from the question q: all four answers and their hub in
@@ -764,8 +774,8 @@ const sample = (e, n = 80) =>
     const at = (k) => m * m * m * e.A[k] + 3 * m * m * t * e.c1[k] + 3 * m * t * t * e.c2[k] + t * t * t * e.B[k];
     return { x: at('x'), y: at('y') };
   });
-export function signposts(q, u, pile = 0, beside = null) {
-  const cams = DEPTHS.map((_, d) => cameraAt(q, u, d + 1, pile, beside)).slice(SIGN.from - 1);
+export function signposts(q, u, pile = 0) {
+  const cams = DEPTHS.map((_, d) => cameraAt(q, u, d + 1, pile)).slice(SIGN.from - 1);
   const cam = cams[0];
   const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
   const seen = (p) => inWindow(cam, p);
@@ -837,7 +847,7 @@ export function laidOut(pile) {
   // As low as it may stand, in a window that has the room for it.
   const top = Math.min(LAID.top, VIEW.bottom - VIEW.top - 32 - LAID.rows * (LAID.h + LAID.gap) + LAID.gap);
   const x0 = right - cols * LAID.w - (cols - 1) * LAID.gap;
-  const cam = storyCamera(CLOSING, pile.length, pile.length ? besideBox(storyBox(CLOSING), STATION, storyAt(CLOSING)) : null);
+  const cam = storyCamera(CLOSING, pile.length);
   const from = inWindow(cam, pileBox(storyBox(CLOSING), pile.length));
   return {
     title: { x: x0, y: top - LAID.title },

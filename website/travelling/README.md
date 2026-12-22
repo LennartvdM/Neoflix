@@ -46,10 +46,10 @@ this change.
    meaning each: the same question in another unit (round the hub, every
    answer one step from every other), the same unit on another question
    (along its thread). `stepsBetween` counts them that way.
-6. **One dark object: where you are.** It turns dark when the camera
-   comes down on it and light again when it takes off.
-7. **The card you leave comes along** (the owner, 2026-12). It stays in
-   view through the hop, lands beside the new one and then goes under
+6. **Dark is what you are reading or have just read.** Never two flips,
+   never a flip where the eyes are.
+7. **The card you leave stays with you** (the owner, 2026-12). It holds
+   its place through the hop; the new one lands beside it and comes over
    it: see "The pile".
 
 ## The pieces
@@ -236,39 +236,34 @@ the context of the last one. So to avoid that vertigo, we're going to
 stack the cards. The card travels with the user and slides under the new
 one."
 
-- **In the hand.** When you move on, the card you were on does not go
-  with the map. It stays in the window, dark and whole, at reading size,
-  while the map pulls out and crosses under it (the station itself stays
-  on the map, light again: a place is a place, the card is what you take
-  from it). `useCamera` holds it: the pile is an element in the map
-  whose transform is worked out every frame so that it is seen where it
-  should be (`inWindow`, `heldAt` in `world.js`).
+- **It stays where your eyes are, and stays dark** (the owner,
+  2026-12-22: "It's very uncomfortable to be looking at the active card,
+  tracking it with your eyes and then seeing it go negative with the next
+  card appearing dark behind it while your familiar card shifts behind
+  it"). When you move on, the card you were on does not go with the map
+  and does not move aside: it is held in the window, whole, and only
+  rises by the height of a tab, to the spot it will lie in. `useCamera`
+  holds it: the pile is an element in the map whose transform is worked
+  out every frame so that it is seen where it should be (`inWindow`,
+  `heldAt` in `world.js`).
+- **Nothing you look at turns into its negative.** The station you are
+  going to turns dark early in the hop, small and far off
+  (`CAMERA.turn`, `.coming`); the card in your hand keeps its look. The
+  place it came from is an empty outline while you hold it (`.gone`): its
+  white copy used to come out from behind the dark card. A card that has
+  been read is a dark tab, a shade lighter (`--slate`), not a white one.
 - **Near never goes behind far.** A first version let the new station
   land on top of the card. The owner: "This is worse, because it breaks
   all z-dimension: what you think is close suddenly slides behind
   something that is far. The older card lands next to the new one and
   only slides under it after the landing." So for as long as the map
-  moves, the card in the hand is over everything on it. During the hop
-  it moves aside, to the side you came from (`besideBox`), and the
-  station you come down on lands **beside** it.
-- **The role passes during the hop, overlapping.** A first version
-  passed the dark from the old card to the new one at the landing, both
-  at once; the owner: "The role switch (white to dark) feels strobic and
-  unpleasant. It should happen during the transition with overlap
-  between the two, so the old card is already fading out while the new
-  card is already solid dark." So from `CAMERA.turn` of the way into the
-  hop the station you are going to turns dark (`.coming`, solid by about
-  three quarters), and from half way the card in your hand turns light
-  (`read`, light just after the landing). There is always one dark card,
-  and the two never change in the same instant (timings in
-  `travelling.css`, "THE ROLE PASSES", in parts of `--hop`, which the
-  camera sets).
-- **Side by side.** For a moment (`PILE.waitMs`) the two are next to
-  each other at the same size: where you were, where you are.
-- **Then under.** Now that both are equally near, the card slides under
-  the new one and shows its top above it as a **tab**: where it was and
-  what it said. Under = what it rests on; what you read rests on what
-  you read before.
+  moves, the card in the hand is over everything on it, and the station
+  comes down **beside** it (`besideBox`, `beside`), as large and as near.
+- **Then over.** A moment later (`PILE.waitMs`) the station comes over the
+  card, in the direction it was already going, and is there to be read in
+  the same spot (`PILE.overMs`). The card's top still shows above it as a
+  **tab**: where it was and what it said. Under = what it rests on; what
+  you read rests on what you read before.
 - **A pile.** Every card below goes one deeper: the two before the last
   show an edge each, narrower every time; older ones are in the pile but
   out of sight (`PILE` in `world.js`). The pile travels as a whole, in
@@ -279,13 +274,11 @@ one."
   the one you go to leaves the pile. A place you passed over without
   landing leaves no card.
 
-The camera makes room for the pile like for anything else that comes up,
-and keeps the spot beside the station in the window for as long as there
-is a pile, so it does not move again when the card goes under
-(`cameraAt(q, u, depth, pile, beside)`). Nobody on the way in stands
-above a station, and the build checks that a full pile and a full-size
-card on either side are clear of everything and inside the window at
-every place and depth.
+The camera makes room for the pile like for anything else that comes up
+(`cameraAt(q, u, depth, pile)`). Nobody on the way in stands above a
+station, and the build checks that a full pile is clear of everything and
+inside the window at every place and depth, and that a station lands in
+sight beside the card, from either side.
 
 ## Stations, the camera, the tracks
 

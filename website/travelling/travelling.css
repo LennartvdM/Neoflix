@@ -21,6 +21,7 @@
   --mint: #9fdde3;
   --night: #0f1628;
   --night-soft: #cfd8ee;
+  --slate: #2c3857; /* a dark card that has been read */
   --card: #ffffff;
   --bg0: #eef3fb;
   --bg1: #dfe7f3;
@@ -347,7 +348,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .is-wide .trv-pile__card { opacity: 0; pointer-events: none; }
 
 /* the station you are on: the one dark object */
-.trv-st.here { background: var(--night); color: #e6ecfb; padding: 40px 46px; cursor: default; z-index: 4; box-shadow: 0 3px 8px rgba(12, 18, 34, 0.16), 0 30px 64px rgba(12, 18, 34, 0.3); }
+.trv-st.here { background: var(--night); color: #e6ecfb; padding: 40px 46px; cursor: default; z-index: 4; box-shadow: 0 0 0 2px rgba(190, 204, 236, 0.22), 0 3px 8px rgba(12, 18, 34, 0.16), 0 30px 64px rgba(12, 18, 34, 0.3); }
 .trv-st.here .trv-st__tag { color: var(--mint); }
 /* --fit is set by the station when its answer would not fit the card
    (Travelling.jsx, Station): the type steps down together. */
@@ -362,8 +363,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-reel > * { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .trv-st.story.reeled.here { justify-content: flex-end; padding-bottom: 36px; }
 .trv-st.reeled.here .trv-reel { opacity: 1; }
-.trv-st.reeled.carried.read .trv-reel { opacity: 0; }
-.trv-pile.in-hand .trv-st.carried.read .trv-reel { transition-property: opacity; }
 .trv-st.reeled.here > .trv-st__city { display: none; }
 .trv-st.reeled.here > :not(.trv-reel) { position: relative; }
 
@@ -373,39 +372,34 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 
    In the hand (from leaving a place until a moment after landing on the
    next) the pile is over everything on the map: it is nearer than any of
-   it, and near never goes behind far. Its top card (level 0) is the
-   station as you left it. During the hop the pile moves aside (--side),
-   so the station you come down on lands beside it. Then it goes under
-   that station (under = what it rests on) and every card lies one level
-   deeper: 1 shows its top as a tab, 2 and 3 an edge each, narrower every
-   time; deeper is out of sight. */
+   it, and near never goes behind far. The card you just left is whole and
+   dark, exactly as you left it (its face), and stays where your eyes are:
+   it only rises by a tab. The station lands beside it and comes over it;
+   what still shows of the card then is its tab, a shade lighter, and the
+   two before it an edge each, lighter and narrower every time. Dark stays
+   dark: nothing you are looking at changes to its negative. */
 .trv-pile { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; z-index: 3; }
 .trv-pile.in-hand { z-index: 6; }
 .trv-pile__card { position: absolute; left: 0; top: 0; z-index: calc(8 - var(--n, 0)); transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform 0.7s var(--ease), opacity 0.4s; }
-.trv-pile__card.level-0 { z-index: 9; }
 .trv-pile__card.level-1 { --dy: calc(-1 * var(--tab)); }
 .trv-pile__card.level-2 { --dy: calc(-1 * (var(--tab) + var(--edge))); }
 .trv-pile__card.level-3,
 .trv-pile__card.level-4 { --dy: calc(-1 * (var(--tab) + 2 * var(--edge))); }
 .trv-pile__card.level-4 { opacity: 0; pointer-events: none; }
-/* Aside, over the first part of the hop. The card you just took up
-   starts on its station (`fresh`, for its first frame) and goes from
-   there. */
-.trv-pile.in-hand .trv-pile__card { --dx: var(--side, 0px); transition-duration: calc(var(--hop, 1000ms) * 0.7), 0.4s; transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1), ease; }
-.trv-pile.in-hand .trv-pile__card.fresh { --dx: 0px; }
-.trv-pile__face { position: absolute; left: 0; top: 0; z-index: 1; transition: opacity 0.4s 0.15s; }
-.trv-pile__card.level-1 .trv-pile__face { opacity: 0; pointer-events: none; }
+/* In step with the hop. The card you just took up starts on its station
+   (`fresh`, for its first frame, --dx and --dy) and rises from there. */
+.trv-pile.in-hand .trv-pile__card { transition-duration: var(--hop, 1000ms), 0.4s; transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1), ease; }
+.trv-pile.in-hand .trv-pile__card.fresh { transition: none; }
+/* Its words give way to the tab's once the station is well over it. */
+.trv-pile__face { position: absolute; left: 0; top: 0; z-index: 1; opacity: 0; pointer-events: none; transition: opacity 0.45s 0.3s; }
+.trv-pile.in-hand .trv-pile__face { opacity: 1; transition: none; }
 /* The card in your hand is not part of the map: a hop does not thin it. */
 .trv-st.carried,
 .trv-world.is-hopping .trv-st.carried { cursor: default; opacity: 1; }
-/* THE ROLE PASSES during the hop, overlapping, never as a flip: from
-   CAMERA.turn (0.35) of the way in the station you are going to turns
-   dark (.coming), and is solid by about three quarters; the card in your
-   hand starts to turn light at half way and is light just after the
-   landing (.read). In between both are part way: there is always one
-   dark card, and the two never change in the same instant. --hop is the
-   hop's length, set by the camera. The card you were on is the same
-   card, read. */
+/* The station you are going to turns dark early in the hop, small and far
+   off (from CAMERA.turn of the way), and is solid well before it lands.
+   The card in your hand does not change. --hop is the hop's length, set
+   by the camera. */
 .trv-st.here.coming,
 .trv-st.here.coming * {
   transition-property: background-color, color, box-shadow, border-color;
@@ -413,22 +407,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   transition-delay: 0s;
   transition-timing-function: ease-in-out;
 }
-.trv-pile.in-hand .trv-st.carried.read,
-.trv-pile.in-hand .trv-st.carried.read * {
-  transition-property: background-color, color, box-shadow, border-color;
-  transition-duration: calc(var(--hop, 1000ms) * 0.6);
-  transition-delay: calc(var(--hop, 1000ms) * 0.5);
-  transition-timing-function: ease-in-out;
-}
-.trv-st.carried.read { background: var(--card); color: var(--ink); box-shadow: var(--shadow-hi); }
-.trv-st.carried.read .trv-st__tag { color: var(--teal); }
-.trv-st.carried.read .trv-st__hd { color: var(--brand); }
-.trv-st.story.carried.read .trv-st__hd em { color: var(--accent); }
-.trv-st.carried.read .trv-st__bd { color: var(--ink-soft); }
-.trv-st.carried.read .trv-st__city { color: rgba(28, 28, 110, 0.05); }
-.trv-st.carried.read .trv-st__src { color: var(--ink-mute); }
-.trv-st.carried.read .trv-part,
-.trv-st.carried.read .trv-parts__all { background: rgba(28, 28, 110, 0.06); color: var(--ink-soft); box-shadow: none; }
+/* You have its card in your hand, so the place itself is an empty spot;
+   its white copy would come out from behind the dark card as its negative.
+   It fills again, slowly, when the card has been put down. */
+.trv-st.gone { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); transition: none; }
+.trv-st.gone > * { opacity: 0 !important; transition: none; }
+.trv-st.refill { transition-duration: 0.9s; transition-delay: 0.6s; }
+.trv-st.refill > * { animation: trv-appear 0.9s 0.6s ease-out backwards; }
 .trv-pile__tab {
   position: absolute;
   left: calc(var(--n, 0) * var(--inset));
@@ -440,7 +425,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   margin: 0;
   padding: 21px 34px 0;
   border-radius: 30px 30px 0 0;
-  background: var(--card);
+  background: var(--slate);
   box-shadow: var(--shadow);
   text-align: left;
   display: flex;
@@ -450,12 +435,16 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 }
 .trv-pile__tab > * { transition: opacity 0.3s; }
 .trv-pile__tab .trv-st__tag { letter-spacing: 0.04em; margin-right: -18px; }
-.trv-pile__hd { font: 500 25px/1.16 var(--display); color: var(--brand); margin-top: 7px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.trv-pile__card.level-2 .trv-pile__tab { background: #f3f6fb; }
+.trv-pile__tab .trv-st__tag { color: var(--mint); }
+.trv-pile__hd { font: 500 25px/1.16 var(--display); color: #fff; margin-top: 7px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.trv-pile__card.level-2 .trv-pile__tab { background: #5d698a; }
 .trv-pile__card.level-3 .trv-pile__tab,
-.trv-pile__card.level-4 .trv-pile__tab { background: #e8eef7; }
-.trv-pile__card:not(.level-0):not(.level-1) .trv-pile__tab { cursor: default; pointer-events: none; }
-.trv-pile__card:not(.level-0):not(.level-1) .trv-pile__tab > * { opacity: 0; }
+.trv-pile__card.level-4 .trv-pile__tab { background: #93a0bd; }
+.trv-pile__card.open .trv-pile__tab { background: #e9f0f9; }
+.trv-pile__card.open .trv-st__tag { color: var(--teal); }
+.trv-pile__card.open .trv-pile__hd { color: var(--brand); }
+.trv-pile__card:not(.level-1) .trv-pile__tab { cursor: default; pointer-events: none; }
+.trv-pile__card:not(.level-1) .trv-pile__tab > * { opacity: 0; }
 /* The last card can be taken out again: it comes up a little under the pointer. */
 .trv-pile__card.level-1 .trv-pile__tab:hover { transform: translateY(-8px); box-shadow: var(--shadow-hi); }
 .trv-stage.is-aimed .trv-pile__card.level-1 .trv-pile__tab:hover { box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
@@ -463,12 +452,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 
 /* The pile laid out at the closing station. The cards leave from where
    the pile lay, so the pile itself is gone at once. */
-.trv-pile.apart .trv-pile__card { opacity: 0; transition: none; }
+.trv-pile.apart .trv-pile__card { opacity: 0; transition: opacity 0.4s; }
 .trv-laid__title { position: absolute; z-index: 7; font: 600 12px/1.2 var(--text); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-mute); animation: trv-appear 0.5s 0.4s ease-out both; }
 .trv-laid__card { position: absolute; z-index: 7; border: 0; margin: 0; padding: 0 20px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; transition: box-shadow 0.2s; animation: trv-deal 0.9s var(--d, 0s) both; }
 @keyframes trv-deal {
-  0% { transform: translate(var(--fx), var(--fy)); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6); }
-  45% { transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1); }
+  0% { opacity: 0; transform: translate(var(--fx), var(--fy)); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6); }
+  45% { opacity: 1; transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1); }
 }
 .trv-laid__card .trv-st__tag { font-size: 11.5px; }
 .trv-laid__card b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -510,7 +499,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st.none:not(.here) .trv-st__bd { font-size: 18px; }
 .trv-st.none .trv-st__hd,
 .trv-st.none .trv-st__tag { color: var(--ink-mute); }
-.trv-st.here.none { background: rgba(233, 240, 249, 0.96); box-shadow: inset 0 0 0 3px #fff, var(--shadow-hi); color: var(--ink); }
+.trv-st.here.none { background: #e9f0f9; box-shadow: inset 0 0 0 3px #fff, var(--shadow-hi); color: var(--ink); }
 .trv-st.here.none { padding: 26px 30px; }
 .trv-st.here.none .trv-st__hd { color: var(--brand); font-size: 44px; }
 .trv-st.here.none .trv-st__bd { font-size: 19px; margin-top: 14px; }

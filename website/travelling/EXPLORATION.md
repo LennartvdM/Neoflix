@@ -32,6 +32,23 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 18. The card you read holds still (2026-12-22)
+
+**The owner:** "It's very uncomfortable to be looking at the active card,
+tracking it with your eyes and then seeing it go negative with the next
+card appearing dark behind it while your familiar card shifts behind it."
+
+**Seen,** frame by frame: three things at once where the eyes are. The
+card turned from dark to white, it slid away while being looked at, and
+its white copy on the map came out from behind it.
+
+**Tried, kept:** the reverse. The card holds its spot and its colour; the
+new one turns dark while it is still small, lands beside it and comes
+over it. The place it came from is empty while you hold it.
+**Learned:** three rounds on this hand-over were judged by what moves
+where on the map. What counts is what happens at the one spot the eyes
+are on.
+
 ### 17. A second flick counts (2026-12-22)
 
 **Expected:** the whole thing is moved through by scrolling, and that had

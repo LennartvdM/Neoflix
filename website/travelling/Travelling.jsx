@@ -29,6 +29,7 @@ import {
   laid,
   PILE,
   besideBox,
+  beside,
   tracks,
   waysFrom,
   wideCamera,
@@ -179,17 +180,21 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  *
  * It also carries the pile (`pileRef`, an element in the map). At rest
  * the pile lies at `under`, the corner of the station you are on. On a
- * hop it does not go with the map: it is held where it is in the window
- * and eased to where the next station will be, so the card you left
- * stays in view, at reading size, until the new one lands beside it.
+ * hop it does not go with the map: it is held in the window, where the
+ * next station will end up. The hop itself ends `aside` of the place, so
+ * the station lands beside the card you hold; after `PILE.waitMs` the
+ * camera goes on to `rest`, the card still held where it is, and so the
+ * station comes over it (`onOver`). Your eyes can stay where they are.
  *
  * `onTurn` is called once, `CAMERA.turn` of the way into a hop: from
  * there the station you are going to is the dark one, turning dark as
  * the camera comes down on it.
  */
-function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, under, onTurn) {
+function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
+  const overRef = useRef(onOver);
+  overRef.current = onOver;
   const turnRef = useRef(onTurn);
   turnRef.current = onTurn;
   const camRef = useRef(rest);
@@ -202,7 +207,8 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
   const shape = `${STAGE.w}:${STAGE.h}`;
   useLayoutEffect(() => {
     const el = worldRef.current;
-    const to = rest;
+    // Coming with a card, the camera first comes down beside the place.
+    const to = beside(rest, aside);
     // Arriving on the map is not a hop: the camera is simply there.
     const arriving = !wasActive.current;
     wasActive.current = active && !!el;
@@ -213,40 +219,55 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
     shapeRef.current = shape;
     cancelAnimationFrame(rafRef.current);
     if (!el) {
-      camRef.current = to;
-      heldRef.current = heldAt(to, inWindow(to, under));
+      camRef.current = rest;
+      heldRef.current = heldAt(rest, inWindow(rest, under));
       return undefined;
     }
     const from = { ...camRef.current };
     const far = Math.hypot(to.x - from.x, to.y - from.y);
-    const down = inWindow(to, under);
+    const down = inWindow(rest, under);
     const hold = (cam, at) => {
       heldRef.current = heldAt(cam, at);
       if (pileRef.current) pileRef.current.style.transform = laid(heldRef.current);
     };
-    if (!active || arriving || reduced || reshaped || (far < 1 && Math.abs(to.s - from.s) < 0.001)) {
-      camRef.current = to;
-      el.style.transform = lens(to);
-      hold(to, down);
+    if (!active || arriving || reduced || reshaped || (far < 1 && Math.abs(to.s - from.s) < 0.001 && !stayed)) {
+      camRef.current = rest;
+      el.style.transform = lens(rest);
+      hold(rest, down);
       el.classList.remove('is-hopping');
       landRef.current(true);
+      overRef.current();
       return undefined;
     }
-    if (stayed && !el.classList.contains('is-hopping')) {
-      // Staying brought something up beside the station: the camera
-      // makes room for it. A glide, not a hop.
-      const t0 = performance.now();
+    // Over the map to the place itself, when the station lies beside the
+    // card you came with, or something beside the station needs room. The
+    // pile stays where it is in the window while the station comes over it
+    // (`off`: how far it still is from lying under it).
+    const settle = (wait) => {
+      const cam0 = { ...camRef.current };
+      const off = { x: heldRef.current.x - under.x, y: heldRef.current.y - under.y };
+      const over = Math.hypot(off.x, off.y) > 1;
+      const ms = over ? PILE.overMs : CAMERA.roomMs;
+      const t0 = performance.now() + wait;
+      let begun = false;
       const glide = (now) => {
-        const t = Math.min(1, (now - t0) / CAMERA.roomMs);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        if (!begun && now >= t0) {
+          begun = true;
+          overRef.current();
+        }
         const e = easeInOut(t);
-        const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: from.s + (to.s - from.s) * e };
+        const cam = { x: cam0.x + (rest.x - cam0.x) * e, y: cam0.y + (rest.y - cam0.y) * e, s: cam0.s + (rest.s - cam0.s) * e };
         camRef.current = cam;
         el.style.transform = lens(cam);
-        // The pile lies under its station and moves with the map.
-        hold(cam, inWindow(cam, under));
+        heldRef.current = { x: under.x + off.x * (1 - e), y: under.y + off.y * (1 - e), k: 1 };
+        if (pileRef.current) pileRef.current.style.transform = laid(heldRef.current);
         if (t < 1) rafRef.current = requestAnimationFrame(glide);
       };
       rafRef.current = requestAnimationFrame(glide);
+    };
+    if (stayed && !el.classList.contains('is-hopping')) {
+      settle(0);
       return () => cancelAnimationFrame(rafRef.current);
     }
     const top = hopTop(from, to);
@@ -280,11 +301,13 @@ function useCamera(worldRef, place, rest, active, reduced, onLand, pileRef, unde
       else {
         el.classList.remove('is-hopping');
         landRef.current(true);
+        if (aside) settle(PILE.waitMs);
+        else overRef.current();
       }
     };
     rafRef.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [place, rest.x, rest.y, rest.s, under.x, under.y, active, reduced, shape]);
+  }, [place, rest.x, rest.y, rest.s, aside, under.x, under.y, active, reduced, shape]);
   return [camRef, heldRef];
 }
 
@@ -337,7 +360,7 @@ const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span k
  * off they fade with the distance, until you stay or hop, when the map
  * is legible everywhere.
  */
-function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, read }) {
+function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, gone }) {
   const question = QUESTIONS[i];
   const unit = UNITS[j];
   const cell = cellOf(i, j);
@@ -353,7 +376,7 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, r
   // The station you are going to is dark from the middle of the hop
   // (`coming`: turning dark while the camera comes down on it).
   const reach = here && dark ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
-  const classes = ['trv-st', reach, here && dark && !lit && 'coming', !cell && 'none', carried && 'carried', read && 'read', s == null && i === q && !carried && 'mate'].filter(Boolean).join(' ');
+  const classes = ['trv-st', reach, here && dark && !lit && 'coming', !cell && 'none', carried && 'carried', gone, s == null && i === q && !carried && 'mate'].filter(Boolean).join(' ');
   const ref = useFitText(reach === 'here');
   return (
     <Tag
@@ -461,7 +484,7 @@ function Reel({ reel, play, carried }) {
  * A sentence of the story: a station like any other, on the way in. It
  * says one thing; its turn (the short second half) is the accent.
  */
-function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, read }) {
+function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, gone }) {
   const beat = STORY[k];
   const here = carried || s === k;
   const d = carried ? 0 : stepsToStory(k, s, q, u);
@@ -474,7 +497,7 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
       ref={ref}
       type={carried ? undefined : 'button'}
       aria-hidden={carried ? 'true' : undefined}
-      className={`trv-st story ${reach}${beat.reel ? ' reeled' : ''}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${read ? ' read' : ''}`}
+      className={`trv-st story ${reach}${beat.reel ? ' reeled' : ''}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${gone ? ` ${gone}` : ''}`}
       style={{ left: at.x, top: at.y, width: at.w, height: at.h, '--hs': '46px', '--d': `${Math.min(d, 6) * 70}ms` }}
       tabIndex={carried ? undefined : reach === 'next' ? 0 : -1}
       aria-current={here && !carried ? 'true' : undefined}
@@ -510,18 +533,15 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
  * it goes back there), the two before it an edge each.
  *
  * On a hop the card you just left is in your hand: the station as it
- * was, whole, held in the window while the map moves (the camera does
- * that: `useCamera`), over everything on the map, because what is in
- * your hand is nearer than any of it. It moves aside as you go, so the
- * station you come down on lands beside it, not on it. The dark passes
- * from the one to the other in the course of the hop, overlapping: the
- * new station turns dark first, the card in the hand turns light after
- * it (`read`, from its second frame; the timing is CSS), so there is
- * never a moment without a dark card, or two flips at once.
- * Only then (`tucked`) does the card slide under the new one and become
- * the tab, and every card below goes one deeper.
+ * was, whole and dark, held in the window while the map moves (the camera
+ * does that: `useCamera`), over everything on the map, because what is in
+ * your hand is nearer than any of it. It stays where your eyes are: as
+ * you go it only rises by the height of a tab, to the spot it will lie
+ * in, and every card below goes one deeper. The station you come down on
+ * lands beside it, and then comes over it (`tucked`). The card you were
+ * reading never moves off and never changes from dark to light.
  */
-function Pile({ pile, lit, tucked, apart, base, side, pileRef, held, onGo, onStory }) {
+function Pile({ pile, lit, tucked, apart, base, pileRef, held, onGo, onStory }) {
   // In the hand the pile is as wide as the card on top of it; lying
   // under a station, as wide as that.
   const top = pile[0] && sizeOfCard(pile[0]);
@@ -540,34 +560,36 @@ function Pile({ pile, lit, tucked, apart, base, side, pileRef, held, onGo, onSto
       style={{
         transform: laid(held),
         '--w': `${tucked || !top ? base.w : top.w}px`,
-        '--side': `${side}px`,
         '--tab': `${PILE.tab}px`,
         '--edge': `${PILE.edge}px`,
         '--inset': `${PILE.inset}px`,
       }}
     >
       {pile.slice(0, PILE.shown + 1).map((name, n) => {
-        const level = n + (tucked ? 1 : 0);
+        const level = n + 1;
+        const fresh = n === 0 && aside !== name;
+        // Taken up where its station is, wherever the pile is just then.
+        const at = fresh ? sizeOfCard(name) : null;
         const [a, b] = name.split(':');
         const story = a === 's';
         const card = tabOf(name);
         return (
-          <div key={name} className={`trv-pile__card level-${Math.min(level, PILE.shown + 1)}${n === 0 && aside !== name ? ' fresh' : ''}`} style={{ '--n': Math.max(level - 1, 0) }}>
+          <div key={name} className={`trv-pile__card level-${Math.min(level, PILE.shown + 1)}${fresh ? ' fresh' : ''}${isOpen(name) ? ' open' : ''}`} style={{ '--n': n, ...(at ? { '--dx': `${(at.x - held.x) / held.k}px`, '--dy': `${(at.y - held.y) / held.k}px` } : null) }}>
             {level <= 1 ? (
               <span className="trv-pile__face">
                 {story ? (
-                  <StoryStation k={Number(b)} carried read={!(n === 0 && aside !== name)} lit depth={1} />
+                  <StoryStation k={Number(b)} carried lit depth={1} />
                 ) : (
-                  <Station i={Number(a)} j={Number(b)} carried read={!(n === 0 && aside !== name)} lit depth={1} />
+                  <Station i={Number(a)} j={Number(b)} carried lit depth={1} />
                 )}
               </span>
             ) : null}
             <button
               type="button"
               className="trv-pile__tab"
-              tabIndex={level === 1 ? 0 : -1}
+              tabIndex={level === 1 && tucked ? 0 : -1}
               aria-label={`Back to the card before: ${card.tag}. ${card.headline}`}
-              data-goto={level === 1 ? name : undefined}
+              data-goto={level === 1 && tucked ? name : undefined}
               onClick={() => (story ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
             >
               <span className="trv-st__tag">{card.tag}</span>
@@ -587,6 +609,11 @@ const tabOf = (name) => {
   const [a, b] = name.split(':');
   if (a === 's') return { tag: STORY[b].tag, headline: tabLine(STORY[b]) };
   return { tag: `${UNITS[b].name} · ${QUESTIONS[a].short}`, headline: cellOf(Number(a), Number(b))?.h || 'Not said.' };
+};
+/** A place without an answer is a pale card, in the pile too. */
+const isOpen = (name) => {
+  const [a, b] = name.split(':');
+  return a !== 's' && !cellOf(Number(a), Number(b));
 };
 const sizeOfCard = (name) => {
   const [a, b] = name.split(':');
@@ -1197,7 +1224,8 @@ export default function Travelling() {
   // "As published" takes the map away: the camera has nothing to drive,
   // and is simply on the place when the map comes back.
   // The station you are on: the pile lies under it. The card in the hand
-  // comes down beside it first (`hand`), and the camera keeps room for that.
+  // is where that will be from the start; the station lands beside it
+  // (`hand` is where the card then is, seen from the station).
   const base = onStory ? storyBox(s) : stationAt(q, u);
   const hand = pile.length ? besideBox(base, sizeOfCard(pile[0]), middleOfCard(pile[0])) : null;
   // Stepped back from the place you are on, to see the question's four
@@ -1210,23 +1238,19 @@ export default function Travelling() {
     setPublished(false);
     setWideAt(wide ? null : place);
   };
-  const rest = onStory ? storyCamera(s, pile.length, hand) : wide ? wideCamera(q) : cameraAt(q, u, depth, pile.length, hand);
-  const [camRef, heldRef] = useCamera(worldRef, place, rest, !flow && !published, reduced, setLit, pileRef, base, () => setTurned(place));
+  const rest = onStory ? storyCamera(s, pile.length) : wide ? wideCamera(q) : cameraAt(q, u, depth, pile.length);
+  // The station comes over the card you brought a moment after it landed:
+  // `tucked` is "the pile lies under *this* place".
+  const [tuckedAt, setTuckedAt] = useState(place);
+  const tucked = tuckedAt === place;
+  const aside = hand ? hand.x - base.x : 0;
+  // The place the card in your hand came from is empty while you hold it,
+  // and fills again when it is put down.
+  const fromPlace = (name) => (name !== pile[0] ? '' : tucked ? 'refill' : 'gone');
+  const [camRef, heldRef] = useCamera(worldRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place));
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
-  // The card in the hand comes down beside the station, and goes under
-  // it a moment after the landing: `tucked` is "the pile lies under
-  // *this* place".
-  const [tuckedAt, setTuckedAt] = useState(place);
-  const tucked = tuckedAt === place;
-  const carrying = pile.length > 0;
-  useEffect(() => {
-    if (!lit || tucked) return undefined;
-    const timer = setTimeout(() => setTuckedAt(place), reduced || !carrying ? 0 : PILE.waitMs);
-    return () => clearTimeout(timer);
-  }, [lit, tucked, place, reduced, carrying]);
-  const side = hand ? hand.x - base.x : 0;
   // At the closing station the pile comes apart, if there is an answer in it.
   const apart = closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
 
@@ -1412,16 +1436,16 @@ export default function Travelling() {
                 {flow
                   ? null
                   : STORY.map((beat, k) => (
-                      <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onStory={toStory} />
+                      <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onStory={toStory} gone={fromPlace(`s:${k}`)} />
                     ))}
                 {stations.map(([i, j]) => (
-                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} />
+                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} gone={fromPlace(`${i}:${j}`)} />
                 ))}
                 {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} onLeave={onLeave} /> : null}
-                {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
+                {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
-              {lit && !onStory && !flow && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !flow && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}
 
