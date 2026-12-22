@@ -126,7 +126,9 @@ export function makeHero() {
     grow(rec, s.rec * (0.75 + 0.25 * wave(t, 1.6)));
     inner.intensity = s.light * 2.4 * b;
 
-    // The work.
+    // The work. Under a lid that comes down the hands draw back: they are
+    // nearer than it is.
+    const hands = s.hands * (b > 0.5 ? 1 - ease.io(clamp((s.lid - 0.3) / 0.45)) : 1);
     grow(doing, s.doing);
     if (s.lid > 0.985 && b > 0.985) doing.visible = false;
     const at = ((t * (1 - s.still)) / ROUND) % 1;
@@ -142,11 +144,11 @@ export function makeHero() {
     path(at + 0.03, near);
     tip.y += 0.62;
     const [dx, dy] = [near.x - tip.x, near.y + 0.62 - tip.y];
-    grow(right, s.hands, 1.2);
+    grow(right, hands, 1.2);
     reach(right, tip, 0.86 + dx * 1.2, 0.6 - dy * 1.3, 0.2 + dx);
     right.pose({ curl: 0.36 + 0.1 * Math.sin(at * Math.PI * 4), spread: 0.35, pinch: 0.8 });
     // The other one holds: it hardly moves.
-    grow(left, s.hands, 1.2);
+    grow(left, hands, 1.2);
     reach(left, tip.set(-0.28, 0.47 + 0.02 * Math.sin(t * 1.1), 0.24), -0.86, 0.42 + 0.03 * Math.sin(t * 0.8), -0.2);
     left.pose({ curl: 0.3 + 0.08 * wave(t, 5), spread: 0.45, pinch: 0.15 });
     // Its tail runs behind the hand; the longer it is kept, the more of it.

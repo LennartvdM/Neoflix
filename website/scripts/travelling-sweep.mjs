@@ -73,6 +73,7 @@ function measure(view) {
     if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
   };
   each(document.querySelector('.trv-view'), read);
+  each(document.querySelector('.trv-glass'), read);
   each(panel, read);
   texts.forEach((a, n) =>
     texts.slice(n + 1).forEach((b) => {
@@ -85,7 +86,7 @@ function measure(view) {
   );
   // Every line of a card's text stays inside the card, or whatever in
   // it clips.
-  document.querySelectorAll('.trv-view .trv-st.here, .trv-view .trv-sat, .is-wide .trv-st.mate').forEach((card) =>
+  document.querySelectorAll('.trv-view .trv-st.here, .trv-view .trv-sat, .is-wide .trv-st.mate, .trv-sign').forEach((card) =>
     each(card, (node) => {
       const el = node.parentElement;
       if (el.closest(behind) || seen(el) < 0.15) return;

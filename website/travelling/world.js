@@ -249,12 +249,9 @@ export const storyAt = (k) => shift(WAY[k]);
 // What a sentence's track leads to: the next one, the first question's
 // hub after the last on the way in; the closing one hangs on the last hub.
 const onward = (k) => (k === CLOSING ? hubAt(LAST) : k < LED_IN - 1 ? storyAt(k + 1) : hubAt(START.q));
-// A sentence with a film in its card (`reel`) is taller by that much.
-const REEL_H = 150;
 export const storyBox = (k) => {
   const c = storyAt(k);
-  const h = STATION.h + (STORY[k].reel ? REEL_H : 0);
-  return { x: c.x - STATION.w / 2, y: c.y - h / 2, w: STATION.w, h };
+  return { x: c.x - STATION.w / 2, y: c.y - STATION.h / 2, w: STATION.w, h: STATION.h };
 };
 // The whole map, in its own units.
 export const MAP = {
@@ -286,28 +283,45 @@ const VIEW_MID = {
  * it pulls out to at most `out` × that, further when the hop is long, so
  * both stations and the track between them are in view at the top of
  * the hop; then it comes down on the new one. `ms` is a one-step hop;
- * longer ones take longer, up to `maxMs`. `towardHub` is how far the
- * resting camera leans from the station to its hub (`towardNext`: from a
- * sentence of the story to the next); `forHub` is how far it may pull
- * back from `here` to have the hub in view whole, `least` how far for
- * anything at all; `roomMs` is the glide
- * when staying brings something up and the camera makes room for it.
- * `turn` is how far into a hop the station you are going to starts to
- * turn dark (see "The role passes" in travelling.css).
- * Guesses, like the timings below.
+ * longer ones take longer, up to `maxMs`. `roomMs` is the glide when you
+ * step back from a question and in again. `turn` is how far into a hop
+ * the station you are going to starts to turn dark (see "The role
+ * passes" in travelling.css).
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, least: 0.85, towardNext: 0.3, roomMs: 700, turn: 0.15 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700, turn: 0.15 };
+
+/**
+ * THE FILM AND ITS CAPTION (the owner, 2026-12-22: "the block of text is
+ * the only thing we're giving the user to focus on. But it should be the
+ * role of a caption to the real slide. And the real slide would be some
+ * spectacular animated abstract cartoon that tells the story").
+ *
+ * The station you are on is the caption: always in the same spot of the
+ * window, at the left, `CAPTION.x` its middle. The rest of the stage is
+ * the film's (`filmFrame`), and there the map is veiled (travelling.css).
+ * SCENES names what plays where: a sentence of the story, a question.
+ */
+export const CAPTION = { x: 226, down: 14, right: 420 };
+export const SCENES = {
+  story: ['moment', 'beside', 'onfilm', 'units', 'yours'],
+  questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
+};
+export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
+/** The film's frame on the stage: its middle, and how high it is. */
+export function filmFrame() {
+  const room = STAGE.w - CAPTION.right;
+  return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 7.3) * 5.6)) };
+}
+/** Where the camera is when the middle `c` of a card is in the caption's spot. */
+const captioned = (c) => ({ x: c.x + (VIEW_MID.x - CAPTION.x) / CAMERA.here, y: c.y - CAPTION.down / CAMERA.here, s: CAMERA.here });
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).
 const FRAME = 48;
-const EDGE = 32; // the least of it: just clear of the fade
 const within = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
 
-// The camera's resting point: on a station at `c`, leaning `lean` of the
-// way toward `toward`, but never so far that any of `boxes` leaves the
-// window; pulled out only if they would not fit at the reading zoom.
-function rest(c, toward, lean, boxes) {
+// The camera's point and zoom with all of `boxes` in the window, as near to `c` as they allow.
+function framing(c, boxes) {
   const x0 = Math.min(...boxes.map((b) => b.x));
   const y0 = Math.min(...boxes.map((b) => b.y));
   const x1 = Math.max(...boxes.map((b) => b.x + b.w));
@@ -315,11 +329,7 @@ function rest(c, toward, lean, boxes) {
   const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
   const s = Math.min(CAMERA.here, view.w / (x1 - x0 + 2 * FRAME), view.h / (y1 - y0 + 2 * FRAME));
   const half = { w: view.w / 2 / s, h: view.h / 2 / s };
-  return {
-    x: within(c.x + (toward.x - c.x) * lean, x1 - half.w + FRAME, x0 + half.w - FRAME),
-    y: within(c.y + (toward.y - c.y) * lean, y1 - half.h + FRAME, y0 + half.h - FRAME),
-    s,
-  };
+  return { x: within(c.x, x1 - half.w + FRAME, x0 + half.w - FRAME), y: within(c.y, y1 - half.h + FRAME, y0 + half.h - FRAME), s };
 }
 
 /**
@@ -356,63 +366,24 @@ export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 
 export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
 /** The room it takes there, given the station's box. */
 export const pileBox = (box, n) => ({ x: box.x, y: box.y - pileRise(n), w: box.w, h: pileRise(n) });
-const under = (box, n) => (n > 0 ? [pileBox(box, n)] : []);
 /**
  * Where the card in the hand is when the station at `box` has landed:
- * beside it, on the side the reader came from (`from`, the middle of the
- * place they left), so the station comes from where the way goes, and
- * goes on the same way when it comes over the card.
+ * beside it, already in the caption's spot. Going on, the station comes
+ * from the right, out of the void where the film is, and over the card;
+ * going back (`back`) from the left.
  */
-export function besideBox(box, card, from) {
-  const left = from.x <= box.x + box.w / 2;
-  return { x: left ? box.x - PILE.gap - card.w : box.x + box.w + PILE.gap, y: box.y, w: card.w, h: card.h };
-}
+export const besideBox = (box, card, back = false) => ({ x: back ? box.x + box.w + PILE.gap : box.x - PILE.gap - card.w, y: box.y, w: card.w, h: card.h });
+/** Where a place is on the path: a sentence, a question in a unit, the closing one. */
+const along = (name) => {
+  const [a, b] = name.split(':');
+  return a === 's' ? (Number(b) === CLOSING ? Infinity : Number(b)) : LED_IN + Number(a) + Number(b) / UNITS.length;
+};
+/** Does going from one place to the other go back? */
+export const goesBack = (from, to) => along(to) < along(from);
 
-/**
- * Where the camera rests to look at the station (q, u): on the station,
- * leaning toward its hub, so the question it answers (and the spoke to
- * it) is in view; but never so far that the station, or anything that
- * has come up round it while you stayed, leaves the window. Staying can
- * therefore move the camera a little: it makes room.
- *
- * The hub is in the window whole, its label too, or not at all: half a
- * number under the panel's edge reads as a mistake.
- */
-export function cameraAt(q, u, depth = 1, pile = 0) {
-  const box = stationAt(q, u);
-  const boxes = [box, ...under(box, pile), ...around(q, u, depth).map((a) => a.box)];
-  const look = (more) => rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [...boxes, ...more]);
-  const whole = look([hubBox(q)]);
-  if (whole.s >= CAMERA.here * CAMERA.forHub) return whole;
-  // Out of sight, then; or, where there is no room for that either, in
-  // view after all, for as far back as the text allows.
-  return without(hubBox(q), look([]), boxes) || (whole.s >= CAMERA.here * CAMERA.least ? whole : look([]));
-}
-
-// The resting camera `cam`, moved up or down just far enough that `box`
-// is out of the window altogether; null if `boxes` do not allow it.
-function without(box, cam, boxes) {
-  const half = { w: STAGE.w / 2 / cam.s, h: VIEW_MID.y / cam.s };
-  if (box.x > cam.x + half.w || box.x + box.w < cam.x - half.w) return cam;
-  const above = box.y + box.h / 2 < cam.y;
-  const y = above ? Math.max(cam.y, box.y + box.h + half.h) : Math.min(cam.y, box.y - half.h);
-  const fits = above ? y - half.h + EDGE <= Math.min(...boxes.map((b) => b.y)) : y + half.h - EDGE >= Math.max(...boxes.map((b) => b.y + b.h));
-  return fits ? { ...cam, y } : null;
-}
-
-/**
- * The same on the way in: on the sentence, leaning toward the next one
- * (after the last, toward the hub the way in leads to), so where the
- * track goes is in view.
- */
-export function storyCamera(k, pile = 0) {
-  const next = onward(k);
-  const box = storyBox(k);
-  // Coming back, a sentence lands to the left of the card you hold; at the
-  // closing station the pile is laid out there (`laidOut`).
-  const room = pile ? [besideBox(box, STATION, storyAt(k))] : [];
-  return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...room, ...storyAround(k).map((a) => a.box)]);
-}
+/** Where the camera rests to look at the station (q, u), and at a sentence of the story: in the caption's spot. */
+export const cameraAt = (q, u) => captioned(centreOf(q, u));
+export const storyCamera = (k) => captioned(storyAt(k));
 
 /** Where the hop to `cam` ends when a card lies `aside` of the station: there. */
 export const beside = (cam, aside) => ({ ...cam, x: cam.x + aside });
@@ -424,7 +395,7 @@ export const beside = (cam, aside) => ({ ...cam, x: cam.x + aside });
  */
 export function wideCamera(q) {
   const boxes = [hubBox(q), ...UNITS.map((_, j) => stationAt(q, j))].map((b) => ({ x: b.x - 30, y: b.y - 30, w: b.w + 60, h: b.h + 60 }));
-  return rest(hubAt(q), hubAt(q), 0, boxes);
+  return framing(hubAt(q), boxes);
 }
 
 /**
@@ -594,56 +565,15 @@ export function ledWay(led, closed = null) {
 }
 
 /**
- * What stands round a sentence of the story, in map coordinates. The
- * people beside you (`beside` in places.js) are small nodes round their
- * station, each looking at it along a track that stops at its wall in a
- * dot: the map's sign for "nobody has said". The film moment (`proof`)
- * is tucked under the lower right corner, like every film moment.
+ * What comes up round a sentence of the story, in map coordinates: the
+ * film moment (`proof`), tucked under the lower right corner like every
+ * film moment. (The people beside you are in the film: scenes/beside.js.)
  */
-// The places a person can stand, round the station (none above it: that
-// is where the pile shows); each takes the ones furthest from the track
-// in and the track on, so nobody stands on the way.
-const BESIDE = { w: 250, h: 110, at: [[-490, -290], [470, -300], [510, 175], [-500, 190], [0, 330]] };
-const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-function standing(k, n) {
-  const c = storyAt(k);
-  const ends = [k > 0 && k !== CLOSING ? storyAt(k - 1) : null, onward(k)].filter(Boolean);
-  const ways = ends.map((e) => Math.atan2(e.y - c.y, e.x - c.x));
-  return BESIDE.at
-    .map((at, i) => ({ at, i, clear: Math.min(...ways.map((w) => apart(Math.atan2(at[1], at[0]), w))) }))
-    .sort((a, b) => b.clear - a.clear)
-    .slice(0, n)
-    .sort((a, b) => a.i - b.i)
-    .map((slot) => slot.at);
-}
 export function storyAround(k) {
   const beat = STORY[k];
-  const c = storyAt(k);
   const box = storyBox(k);
-  const out = [];
-  const slots = standing(k, (beat.beside || []).length);
-  (beat.beside || []).forEach((person, i) => {
-    const [dx, dy] = slots[i];
-    const from = { x: c.x + dx, y: c.y + dy };
-    const len = Math.hypot(dx, dy);
-    // Where the line from them to the station's middle meets its wall,
-    // less a little so the dot sits just off it.
-    // Someone who sees in (`seesIn`): the line goes on under the card.
-    const wall = beat.seesIn ? 0.92 : 1 - Math.min(dx ? box.w / 2 / Math.abs(dx) : Infinity, dy ? box.h / 2 / Math.abs(dy) : Infinity) - 18 / len;
-    const end = { x: Math.round(from.x - dx * wall), y: Math.round(from.y - dy * wall) };
-    const bow = (i % 2 ? -1 : 1) * 0.14;
-    const mid = { x: (from.x + end.x) / 2 - (end.y - from.y) * bow, y: (from.y + end.y) / 2 + (end.x - from.x) * bow };
-    out.push({
-      kind: 'beside',
-      person,
-      box: { x: from.x - BESIDE.w / 2, y: from.y - BESIDE.h / 2, w: BESIDE.w, h: BESIDE.h },
-      sight: `M${from.x} ${from.y} Q${mid.x} ${mid.y} ${end.x} ${end.y}`,
-      end: beat.seesIn ? null : end,
-    });
-  });
   const film = beat.proof && QUESTIONS[beat.proof.q].cells[beat.proof.u]?.film;
-  if (film) out.push({ kind: 'film', film, box: { x: box.x + box.w - 120, y: box.y + box.h - 110, w: 270, h: 240 } });
-  return out;
+  return film ? [{ kind: 'film', film, box: { x: box.x + box.w - 120, y: box.y + box.h - 110, w: 270, h: 240 } }] : [];
 }
 
 /**
@@ -661,17 +591,10 @@ export const stepsFromStory = (s, i, j) => (s === CLOSING ? 1 + LAST - i : LED_I
 
 /**
  * What comes up around a station while you stay, in map coordinates:
- * the sources it rests on and the film moment tucked under its lower
- * edge (under = what it rests on), and where it stops: a spur running
- * out sideways and ending there, with the words nobody has said at its
- * end.
- *
- * The spur leaves on the side away from the hub when that side is free,
- * and always sideways: the window is wide and low, and under the station
- * is where the sources are.
+ * the sources it rests on and the film moment, tucked under its lower
+ * edge (under = what it rests on). Where it stops is said on the glass
+ * (`edgeBox`).
  */
-const WHERE_IT_STOPS = { w: 250, h: 190, reach: 500 };
-const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
 /** The room a hub takes: its node and the label under it. */
 export function hubBox(q) {
   const h = hubAt(q);
@@ -679,43 +602,11 @@ export function hubBox(q) {
   const half = Math.max(HUB.r + 12, label / 2);
   return { x: h.x - half, y: h.y - HUB.r - 12, w: half * 2, h: HUB.r * 2 + 12 + 22 + 50 };
 }
-function stopOn(q, u, side) {
-  const c = centreOf(q, u);
-  const hub = hubAt(q);
-  const len = Math.hypot(c.x - hub.x, c.y - hub.y) || 1;
-  // Level with the station's upper half: under it is taken.
-  const end = { x: c.x + side * WHERE_IT_STOPS.reach, y: Math.round(c.y - 60 + within((c.y - hub.y) / len, -0.5, 0.5) * 160) };
-  return {
-    end,
-    box: { x: side > 0 ? end.x + 26 : end.x - 26 - WHERE_IT_STOPS.w, y: end.y - 34, w: WHERE_IT_STOPS.w, h: WHERE_IT_STOPS.h },
-    spur: `M${c.x} ${c.y} C${c.x + side * 260} ${c.y} ${end.x - side * 150} ${end.y} ${end.x} ${end.y}`,
-  };
-}
-const STOPS = QUESTIONS.map((_, q) =>
-  UNITS.map((__, u) => {
-    const c = centreOf(q, u);
-    const hub = hubAt(q);
-    const first = c.x >= hub.x ? 1 : -1;
-    const free = (side) => {
-      const { box } = stopOn(q, u, side);
-      return (
-        QUESTIONS.every((___, i) => !overlap(box, hubBox(i), 30)) &&
-        QUESTIONS.every((___, i) => UNITS.every((____, j) => (i === q && j === u) || !overlap(box, stationAt(i, j), 30)))
-      );
-    };
-    return stopOn(q, u, free(first) || !free(-first) ? first : -first);
-  })
-);
-
 export function satellites(q, u) {
   const { x, y, w, h } = stationAt(q, u);
-  const { end, box, spur } = STOPS[q][u];
   return {
     slips: [0, 1].map((i) => ({ x: x + 20 + i * 168, y: y + h - 36, w: 164, h: 152 })),
     film: { x: x + w - 120, y: y + h - 110, w: 270, h: 240 },
-    edge: box,
-    spur,
-    end,
   };
 }
 
@@ -730,7 +621,6 @@ export function around(q, u, depth) {
     QUESTIONS[q].under.slice(0, at.slips.length).forEach((_, i) => out.push({ kind: 'slip', box: at.slips[i] }));
     if (QUESTIONS[q].cells[u]?.film) out.push({ kind: 'film', box: at.film });
   }
-  if (depth >= DEPTHS.length) out.push({ kind: 'edge', box: at.edge });
   return out;
 }
 
@@ -750,110 +640,58 @@ export const cellOf = (q, u) => QUESTIONS[q].cells[u];
 export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l.b === q && l.a === i));
 
 /**
- * FURTHER ON: where the tracks go that leave the window. The next
- * question is a whole window away at the resting zoom, and so is every
- * question that rests on the same source, so staying brings up a
- * signpost for each at the window's edge, where its track runs out of
- * it (or, when that track is not in view, in its direction). They are
- * on the glass, not on the map: `box` is in the window's own pixels.
+ * ON THE GLASS, in the window's own pixels, over the film's empty edges.
  *
- * A signpost never covers anything: it slides along the edge to the
- * nearest spot clear of the stations, the hubs, the pile and all that
- * can still come up round the station. It also never moves: the camera
- * makes room as you stay, so the spot has to be clear wherever the
- * camera will rest here (`beside` is the card in the hand, which that
- * depends on). If there is no such spot `box` is null; travelling-check
- * says so.
+ * FURTHER ON (`signposts`): the next question, and every question that
+ * rests on the same source, as a row along the foot of the film, the
+ * next one last. WHERE IT STOPS (`edgeBox`): what nobody has said, in
+ * the upper right corner.
  */
-export const SIGN = { h: 58, inset: 26, pad: 12, from: 2 };
+export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
 const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
-const sample = (e, n = 80) =>
-  Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n;
-    const m = 1 - t;
-    const at = (k) => m * m * m * e.A[k] + 3 * m * m * t * e.c1[k] + 3 * m * t * t * e.c2[k] + t * t * t * e.B[k];
-    return { x: at('x'), y: at('y') };
-  });
-export function signposts(q, u, pile = 0) {
-  const cams = DEPTHS.map((_, d) => cameraAt(q, u, d + 1, pile)).slice(SIGN.from - 1);
-  const cam = cams[0];
-  const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
-  const seen = (p) => inWindow(cam, p);
+export function signposts(q, u) {
   const ways = [
-    q < LAST
-      ? { goto: `${q + 1}:${u}`, tag: 'Next', name: QUESTIONS[q + 1].short, to: centreOf(q + 1, u), track: sample(thread(q, u)) }
-      : { goto: `s:${CLOSING}`, tag: 'Next', name: STORY[CLOSING].tag, to: storyAt(CLOSING), track: sample(lead(CLOSING)) },
+    q < LAST ? { goto: `${q + 1}:${u}`, tag: 'Next', name: QUESTIONS[q + 1].short } : { goto: `s:${CLOSING}`, tag: 'Next', name: STORY[CLOSING].tag },
     ...LINKS.filter((l) => l.a === q || l.b === q).map((l) => {
       const other = l.a === q ? l.b : l.a;
-      const track = sample(link(l));
-      return { goto: `${other}:${u}`, tag: l.why, name: QUESTIONS[other].short, to: centreOf(other, u), track: l.a === q ? track : track.reverse() };
+      return { goto: `${other}:${u}`, tag: l.why, name: QUESTIONS[other].short };
     }),
   ];
-  const taken = [
-    stationAt(q, u),
-    ...under(stationAt(q, u), pile),
-    ...around(q, u, DEPTHS.length).map((a) => a.box),
-    ...QUESTIONS.flatMap((_, i) => [hubBox(i), ...UNITS.map((__, j) => stationAt(i, j)).filter((___, j) => i !== q || j !== u)]),
-    storyBox(CLOSING),
-  ].flatMap((b) => cams.map((c) => ({ ...inWindow(c, b), w: b.w * c.s, h: b.h * c.s })));
-  const from = seen(centreOf(q, u));
-  return ways.map(({ goto, tag, name, to, track }) => {
-    const w = signWidth(tag, name);
-    const lo = { x: SIGN.inset, y: SIGN.inset };
-    const hi = { x: view.w - SIGN.inset - w, y: view.h - SIGN.inset - SIGN.h };
-    const target = seen(to);
-    // Where the track leaves the window, or the edge in its direction.
-    const inside = track.map(seen).filter((p) => p.x > 0 && p.x < view.w && p.y > 0 && p.y < view.h);
-    let aim = inside[inside.length - 1];
-    if (!aim) {
-      const d = { x: target.x - from.x, y: target.y - from.y };
-      const t = Math.min(1, ...['x', 'y'].map((k) => (d[k] ? ((d[k] > 0 ? (k === 'x' ? view.w : view.h) : 0) - from[k]) / d[k] : Infinity)));
-      aim = { x: from.x + d.x * t, y: from.y + d.y * t };
-    }
-    const spots = [];
-    for (let x = lo.x; x <= hi.x; x += 8) spots.push({ x, y: lo.y }, { x, y: hi.y });
-    for (let y = lo.y; y <= hi.y; y += 8) spots.push({ x: lo.x, y }, { x: hi.x, y });
-    let best = null;
-    spots.forEach((p) => {
-      const box = { x: Math.round(p.x), y: Math.round(p.y), w, h: SIGN.h };
-      const mid = { x: box.x + w / 2, y: box.y + SIGN.h / 2 };
-      // Near where the track leaves, and rather toward where it goes than away from it.
-      const far = Math.hypot(mid.x - aim.x, mid.y - aim.y) + 0.35 * Math.hypot(mid.x - target.x, mid.y - target.y);
-      if ((!best || far < best.far) && !taken.some((b) => overlap(box, b, SIGN.pad))) best = { far, box };
-    });
-    if (best) taken.push(best.box);
-    const middle = best && { x: best.box.x + w / 2, y: best.box.y + SIGN.h / 2 };
-    return { goto, tag, name, box: best && best.box, turn: best && Math.round((Math.atan2(target.y - middle.y, target.x - middle.x) * 180) / Math.PI) };
+  let right = STAGE.w - SIGN.inset;
+  return ways.map((way) => {
+    const w = signWidth(way.tag, way.name);
+    const box = { x: right - w, y: VIEW.bottom - VIEW.top - SIGN.inset - SIGN.h, w, h: SIGN.h };
+    right -= w + SIGN.gap;
+    return { ...way, box };
   });
 }
+export const edgeBox = () => ({ x: STAGE.w - 40 - 290, y: 30, w: 290, h: 120 });
 
 /**
  * THE PILE, LAID OUT. At the closing station there is no next card to
  * go under, so the pile comes apart: the answers you carried, one per
  * question (the last one you read), in the questions' order. A question
  * you have no answer to has its place among them (`u` is null). The story's
- * own sentences stay out of it. Window pixels, like the signposts, in
- * the part of the window left of the station. `from` is where they lay:
- * the pile's top; `by` the point they pass on their way, left of the
- * station and just above its top, so that none of them slides over the
- * sentence the reader has just begun.
+ * own sentences stay out of it. In the window's pixels, along the foot of
+ * the stage (there is no route here), under the film's last picture.
+ * `from` is where they lay: the pile's top; `by` the point they pass on
+ * their way, so that none of them slides over the sentence the reader
+ * has just begun.
  */
-export const LAID = { from: 2, w: 295, h: 84, gap: 14, rows: 4, title: 34, right: 84, top: 244 };
+export const LAID = { from: 2, h: 70, gap: 10, cols: 4, title: 26, right: 34, foot: 30 };
 export function laidOut(pile) {
   const read = pile.filter((name) => !name.startsWith('s:')).map((name) => name.split(':').map(Number));
   const cards = QUESTIONS.map((_, q) => ({ q, u: read.find(([i]) => i === q)?.[1] ?? null }));
-  const cols = Math.ceil(cards.length / LAID.rows);
-  const right = STAGE.w / 2 - LAID.right;
-  // As low as it may stand, in a window that has the room for it.
-  const top = Math.min(LAID.top, VIEW.bottom - VIEW.top - 32 - LAID.rows * (LAID.h + LAID.gap) + LAID.gap);
-  const x0 = right - cols * LAID.w - (cols - 1) * LAID.gap;
-  const cam = storyCamera(CLOSING, pile.length);
-  const from = inWindow(cam, pileBox(storyBox(CLOSING), pile.length));
+  const rows = Math.ceil(cards.length / LAID.cols);
+  const x0 = CAPTION.right + 24;
+  const w = Math.floor((STAGE.w - LAID.right - x0 - (LAID.cols - 1) * LAID.gap) / LAID.cols);
+  const top = STAGE.h - VIEW.top - LAID.foot - rows * LAID.h - (rows - 1) * LAID.gap;
+  const from = inWindow(storyCamera(CLOSING), pileBox(storyBox(CLOSING), pile.length));
   return {
     title: { x: x0, y: top - LAID.title },
     cards: cards.map((card, n) => {
-      const box = { x: x0 + Math.floor(n / LAID.rows) * (LAID.w + LAID.gap), y: top + (n % LAID.rows) * (LAID.h + LAID.gap), w: LAID.w, h: LAID.h };
-      return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: right - LAID.w - box.x, y: top - LAID.h - 20 - box.y } };
+      const box = { x: x0 + (n % LAID.cols) * (w + LAID.gap), y: top + Math.floor(n / LAID.cols) * (LAID.h + LAID.gap), w, h: LAID.h };
+      return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: x0 - box.x, y: Math.round(from.y - box.y) } };
     }),
   };
 }

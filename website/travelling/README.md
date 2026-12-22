@@ -51,6 +51,8 @@ this change.
 7. **The card you leave stays with you** (the owner, 2026-12). It holds
    its place through the hop; the new one lands beside it and comes over
    it: see "The pile".
+8. **The card is a caption; the slide is the film** (the owner,
+   2026-12-22). One thing to look at, in one spot: see "The film".
 
 ## The pieces
 
@@ -60,11 +62,51 @@ this change.
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
+| `film/` | The film: `DIRECTION.md` (story, look, storyboards, what a scene is), the cast, the stage, one file per scene. |
 
 It has its own chrome, so `App.jsx` renders it outside the navbar and
 the page slide, like the composition. Its address is in
 `shared/routeMeta.js` (canonical points at `/`, so it stays out of the
 sitemap).
+
+## The film, and the card as its caption
+
+The owner, 2026-12-22: "Maybe the problem is that the block of text is
+the only thing we're giving the user to focus on. But it should be the
+role of a caption to the real slide. And the real slide would be some
+spectacular animated abstract cartoon that tells the story. And you can
+do that for each transition (not just the destination but the transition
+itself has a story)." And: "That gives the user something stable and
+coherent to focus on and it makes the site feel more calmer."
+
+- **One film, in one spot, that never cuts.** `film/Film.jsx` is one
+  canvas over the whole stage, behind everything. Every step begins a
+  scene (`SCENES`, `sceneOf` in `world.js`): first its journey, which
+  turns the last thing into this one, then its place, which goes on
+  quietly. What you do well (two hands, a child, the thread they draw) is
+  the same object from the first second to the last. **Read
+  `film/DIRECTION.md` before touching a scene.**
+- **A unit is a change within the scene**, not another scene: round the
+  hub the film stays where it is and becomes that unit's answer.
+- **Going back**, a scene has already been told: it is there at its
+  place, without its journey (`goesBack`).
+- **The caption is always in the same spot** (`CAPTION`, `captioned`): the
+  station you are on is at the left, in the middle of the height, at the
+  same size, whatever comes up round it. The camera no longer leans or
+  makes room.
+- **The map is veiled where the film plays** (`.trv-map`, `--veil`): it
+  shows round the caption and gives way to the void. Stepping back
+  ("All four") takes the veil and the film away; so does "As published".
+  Under the veil the map cannot be pressed or aimed at (`.trv-shield`).
+- **What is said over the film is on the glass** (`.trv-glass`): the
+  signposts along its foot, where it stops in its upper right corner, the
+  pile laid out at the end.
+- **It is loaded after the page** (three.js is in its own chunk), runs only
+  while it can be seen, and takes fewer pixels, then no shadows, on a
+  machine that cannot keep up. Reduced motion, Save-Data and little memory
+  get one still picture per scene (`still`). Without WebGL there is no
+  film and no veil: the page as it was.
+- Look at it without the site: `node scripts/film-strip.mjs`.
 
 ## The way in: the story is the first stretch of the path
 
@@ -96,15 +138,10 @@ the side of the network with the most room):
 4. Four neonatal units film their care and watch it back together. Ask
    them how.
 
-They are stations like any other: dark when you are on them, a camera
-that leans toward where the track goes (`storyCamera`), one gesture one
-step, the same keys and wheel, the hover that aims (`data-goto="s:k"`).
-What stands round them is the map's own language, met here first:
+They are stations like any other: dark when you are on them, one gesture
+one step, the same keys and wheel, the hover that aims
+(`data-goto="s:k"`). What they mean is told by the film.
 
-- **Beside the second** stand a student, a resident and a colleague,
-  small nodes, each looking at the station along a track that stops at
-  its wall in a dot (the map's sign for "nobody has said"). They take
-  the places clear of the track in and the track on (`standing`).
 - **Under the third** a film moment is tucked (under = what it rests
   on), and the station comes apart along its seams: your hands, your
   words, your way with a patient (the units stress it is every practical
@@ -124,9 +161,8 @@ One step past the last question is a closing sentence (`closes` in
 on the last question's hub, on the side with most room. It is reached
 from any unit's answer to that question, up goes back to the answer you
 came from, down does nothing, and its button goes to the toolbox's
-Quick-start. The three people of "Beside you" stand round it again;
-`seesIn` runs their line of sight on under the card instead of stopping
-it at the wall. `LED_IN` counts the sentences on the way in; don't use
+Quick-start. The three people of "Beside you" are in the film again, and
+now they see how. `LED_IN` counts the sentences on the way in; don't use
 `STORY.length` for that. On a narrow window there is no story, so no way
 out either (`ends` on the panel).
 
@@ -134,7 +170,8 @@ Staying at the closing station lays the pile out (`laidOut`, `LAID`):
 all eight questions in their order, each with the last answer you read to
 it, or as the open question if you read none. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
-back in the hand when the reader moves on.
+back in the hand when the reader moves on. They lie along the foot of the
+stage, under the film's last picture.
 
 At rest nothing on the map is smaller than about 10 px, at 1440 by 900 and
 in a laptop's low window (1440 by 780); the sweep measures both (`SCREENS`). Map units are not pixels: at rest they are
@@ -147,14 +184,7 @@ where an answer comes from is said once, in the panel, and why two
 questions are tied is on the track during a hop and on the signpost at
 rest.
 
-## The film at "On film"
-
-One sentence has a film in its card (`reel` in `places.js`, `Reel` in
-`Travelling.jsx`): the clip plays once after landing, up to `until`, and
-stays on that frame. Visitors with reduced motion, Save-Data or little
-memory get the last frame as a still, and so does the card in the hand.
-If the clip changes, make both stills again (`first`, `last`). The quote
-beside it waits until the film has stopped.
+## A film moment's still
 
 A film moment's still is laid so that the one who speaks is in the
 corner that shows (`face`, `wide`; `stillOf`). A new one needs both.
@@ -190,11 +220,10 @@ a hop the whole network is there at full strength.
 
 The second depth, "Further on", says where the tracks go that leave the
 window: the next question, and every question that rests on the same
-source (a cross-link, `LINKS`). `signposts` in `world.js` gives each one
-spot at the window's edge, near where its track runs out, clear of
-everything that is or can come up at any depth, so it never moves.
-They are on the glass (window pixels, outside `.trv-world`), not on the
-map. A walked cross-link is drawn on its own track (`walked`).
+source (a cross-link, `LINKS`): a row along the foot of the film, the next
+one last (`signposts` in `world.js`). They are on the glass (window
+pixels), not on the map. A walked cross-link is drawn on its own track
+(`walked`).
 
 ## The panel and the route
 
@@ -274,11 +303,10 @@ one."
   the one you go to leaves the pile. A place you passed over without
   landing leaves no card.
 
-The camera makes room for the pile like for anything else that comes up
-(`cameraAt(q, u, depth, pile)`). Nobody on the way in stands above a
-station, and the build checks that a full pile is clear of everything and
-inside the window at every place and depth, and that a station lands in
-sight beside the card, from either side.
+Going on, the new card comes out of the void on the right, where the film
+is, and over the one you hold; going back, from the left. The build
+checks that a full pile is clear of everything and inside the window at
+every place and depth, and that a station lands in sight beside the card.
 
 ## Stations, the camera, the tracks
 
@@ -327,14 +355,8 @@ step mid-hop starts the next hop from wherever the camera is. Opening
 the page, a deep link, coming back from "As published" and reduced
 motion are not hops: the camera is simply there.
 
-Where it rests is `cameraAt(q, u, depth)`: on the station, leaning a
-third of the way toward its hub (`CAMERA.towardHub`) so the question it
-answers stays in view, but never so far that the station, or anything
-that has come up round it at this depth (`around`), leaves
-the window. So staying can move the camera a little: it glides
-(`CAMERA.roomMs`) to make room for what came up.
-The hub is in the window whole or not at all: the camera pulls back at
-most a tenth for it (`CAMERA.forHub`), and else moves it out of sight.
+Where it rests is `cameraAt(q, u)`: with the station in the caption's
+spot. Always the same spot and size, so staying never moves anything.
 
 **The tracks** (`tracks` in `world.js`) are the network's edges, each a
 curve that bows by its own amount, under the nodes: spokes (hub to
@@ -375,9 +397,8 @@ Depth by staying (`DEPTHS` in `world.js`), counted from the moment the
 camera has come down: the ways on at once; the stations two steps away
 brighten after 1.2 s; after 3 s the sources the question rests on slide
 out from under the station's lower edge and a film moment (Leiden only)
-from under its lower right corner (under = rests on); after 5.2 s a spur
-runs out sideways (on the side away from the hub when that is free) and
-stops there, at what nobody has said. Every move resets it. Space
+from under its lower right corner (under = rests on); after 5.2 s, on the
+glass over the film, what nobody has said. Every move resets it. Space
 brings the next depth now; the four pills set it by hand (for
 presenting) and stop the clock until the next move.
 

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
+import Film from './film/Film.jsx';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
@@ -35,6 +36,10 @@ import {
   wideCamera,
   SIGN,
   signposts,
+  edgeBox,
+  filmFrame,
+  sceneOf,
+  goesBack,
   LAID,
   laidOut,
   satellites,
@@ -437,50 +442,6 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, g
 }
 
 /**
- * The film in a sentence's card: the moment, dissolved into the dark,
- * with the words under it. It is there (still) one step before, plays
- * once when the camera has come down, and stays on its last frame: it
- * says one thing and then holds still, so there is something to read.
- * Without motion, or if it cannot play, it is that last frame.
- */
-function Reel({ reel, play, carried }) {
-  const ref = useRef(null);
-  const [still, setStill] = useState(() => carried || prefersReducedMedia());
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return undefined;
-    if (!play) {
-      video.pause();
-      video.currentTime = 0;
-      return undefined;
-    }
-    let raf = 0;
-    let live = true;
-    const watch = () => {
-      if (video.currentTime >= reel.until) video.pause();
-      else raf = requestAnimationFrame(watch);
-    };
-    video.play().then(
-      () => live && watch(),
-      () => live && setStill(true)
-    );
-    return () => {
-      live = false;
-      cancelAnimationFrame(raf);
-    };
-  }, [play, still, reel]);
-  return (
-    <span className="trv-reel" aria-hidden="true">
-      {still ? (
-        <img src={media(reel.last)} alt="" />
-      ) : (
-        <video ref={ref} src={media(reel.clip)} poster={media(reel.first)} muted playsInline preload="metadata" disablePictureInPicture onError={() => setStill(true)} />
-      )}
-    </span>
-  );
-}
-
-/**
  * A sentence of the story: a station like any other, on the way in. It
  * says one thing; its turn (the short second half) is the accent.
  */
@@ -497,7 +458,7 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, go
       ref={ref}
       type={carried ? undefined : 'button'}
       aria-hidden={carried ? 'true' : undefined}
-      className={`trv-st story ${reach}${beat.reel ? ' reeled' : ''}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${gone ? ` ${gone}` : ''}`}
+      className={`trv-st story ${reach}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${gone ? ` ${gone}` : ''}`}
       style={{ left: at.x, top: at.y, width: at.w, height: at.h, '--hs': '46px', '--d': `${Math.min(d, 6) * 70}ms` }}
       tabIndex={carried ? undefined : reach === 'next' ? 0 : -1}
       aria-current={here && !carried ? 'true' : undefined}
@@ -505,7 +466,6 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, go
       data-goto={here ? undefined : `s:${k}`}
       onClick={here ? undefined : () => onStory(k)}
     >
-      {beat.reel && (here || (s != null && d === 1)) ? <Reel reel={beat.reel} play={here && !!lit && !carried} carried={carried} /> : null}
       <span className="trv-st__city">{beat.mark}</span>
       <span className="trv-st__tag">{beat.tag}</span>
       <span className="trv-st__hd">
@@ -619,19 +579,12 @@ const sizeOfCard = (name) => {
   const [a, b] = name.split(':');
   return a === 's' ? storyBox(Number(b)) : stationAt(Number(a), Number(b));
 };
-const middleOfCard = (name) => {
-  const [a, b] = name.split(':');
-  return a === 's' ? storyAt(Number(b)) : centreOf(Number(a), Number(b));
-};
-
 /**
  * A film moment's still, laid so that whoever says the line is in the
  * corner of the card that is not under the station (right and above).
- * `after`: seconds to wait, where the station has a film of its own to
- * show first.
  */
 const FACE_AT = { x: 0.71, y: 0.25 };
-const stillOf = (film, box, after = 0) => {
+const stillOf = (film, box) => {
   const w = film.wide;
   const h = (w * 406) / 720;
   const place = (want, size, room) => Math.round(Math.max(room - size, Math.min(0, want)));
@@ -639,40 +592,18 @@ const stillOf = (film, box, after = 0) => {
     backgroundImage: `url(${media(`videos/session/${film.frame}.webp`)})`,
     backgroundSize: `${w}px auto`,
     backgroundPosition: `${place(box.w * FACE_AT.x - film.face[0] * w, w, box.w)}px ${place(box.h * FACE_AT.y - film.face[1] * h, h, box.h)}px`,
-    animationDelay: after ? `${after}s` : undefined,
   };
 };
 
-/**
- * What stands round the story's stations: the people beside you (always
- * there, they are part of the map) and, under the station you are on,
- * the film moment it points at.
- */
+/** Under the sentence you are on: the film moment it points at. */
 function StoryAround({ s, lit }) {
-  return STORY.map((beat, k) =>
-    storyAround(k).map((a, i) => {
-      const box = { left: a.box.x, top: a.box.y, width: a.box.w, height: a.box.h };
-      if (a.kind === 'beside') {
-        return (
-          <div key={`${beat.id}-${a.person.who}`} className="trv-beside" style={{ ...box, '--d': `${i * 90}ms` }}>
-            <span className="trv-st__tag">{a.person.tie}</span>
-            <b>{a.person.who}</b>
-          </div>
-        );
-      }
-      const cell = { film: a.film };
-      return s === k && lit ? (
-        <div
-          key={`${beat.id}-film`}
-          className="trv-sat film"
-          style={{ ...box, ...stillOf(cell.film, a.box, beat.reel ? beat.reel.until + 0.4 : 0) }}
-        >
-          <span className="trv-st__tag">{cell.film.who} · {cell.film.at}</span>
-          <span className="trv-sat__line">{cell.film.line}</span>
-        </div>
-      ) : null;
-    })
-  );
+  if (!lit || s == null) return null;
+  return storyAround(s).map(({ film, box }) => (
+    <div key={`${s}-film`} className="trv-sat film" style={{ left: box.x, top: box.y, width: box.w, height: box.h, ...stillOf(film, box) }}>
+      <span className="trv-st__tag">{film.who} · {film.at}</span>
+      <span className="trv-sat__line">{film.line}</span>
+    </div>
+  ));
 }
 
 /**
@@ -703,7 +634,7 @@ function Slip({ source: [name, short], onLeave, style }) {
 }
 
 /** What comes up around the station you are on while you stay. */
-function Satellites({ q, u, depth, onLeave }) {
+function Satellites({ q, u, depth, flow, onLeave }) {
   if (depth < 3) return null;
   const question = QUESTIONS[q];
   const cell = cellOf(q, u);
@@ -725,12 +656,7 @@ function Satellites({ q, u, depth, onLeave }) {
           <span className="trv-sat__line">{cell.film.line}</span>
         </div>
       ) : null}
-      {depth >= 4 ? (
-        <div key={`e${q}:${u}`} className="trv-sat edge" style={{ left: at.edge.x, top: at.edge.y, width: at.edge.w }}>
-          <span className="trv-st__tag">Nobody has said</span>
-          <span className="trv-st__hd">{question.edge}</span>
-        </div>
-      ) : null}
+      {flow && depth >= 4 ? <WhereItStops q={q} /> : null}
     </>
   );
 }
@@ -773,37 +699,43 @@ function LaidOut({ pile, u: unit, onGo }) {
 }
 
 /**
- * Where the tracks go that leave the window: a signpost each, at its
- * edge. Pressing one, or a tick of the wheel over it, goes there.
+ * On the glass, along the foot of the film: a signpost for every way on.
+ * Pressing one, or a tick of the wheel over it, goes there.
  */
 function Signposts({ signs, onGo, onStory }) {
-  return signs
-    .filter((sign) => sign.box)
-    .map((sign, i) => {
-      const [a, b] = sign.goto.split(':');
-      return (
-        <button
-          key={sign.goto}
-          type="button"
-          className="trv-sign"
-          style={{ transform: `translate(${sign.box.x}px, ${sign.box.y}px)`, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
-          data-goto={sign.goto}
-          onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
-        >
-          <span className="trv-sign__face">
-            <span className="trv-sign__tag">{sign.tag}</span>
-            <b>{sign.name}</b>
-            <i aria-hidden="true" style={{ transform: `rotate(${sign.turn}deg)` }}>→</i>
-          </span>
-        </button>
-      );
-    });
+  return signs.map((sign, i) => {
+    const [a, b] = sign.goto.split(':');
+    return (
+      <button
+        key={sign.goto}
+        type="button"
+        className="trv-sign"
+        style={{ transform: `translate(${sign.box.x}px, ${sign.box.y}px)`, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
+        data-goto={sign.goto}
+        onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
+      >
+        <span className="trv-sign__face">
+          <span className="trv-sign__tag">{sign.tag}</span>
+          <b>{sign.name}</b>
+          <i aria-hidden="true">→</i>
+        </span>
+      </button>
+    );
+  });
 }
 
-// The network's edges do not change: worked out once. So are the lines
-// along which the people beside a sentence look at it.
+/** Where it stops: what nobody has said about this question. */
+function WhereItStops({ q, style }) {
+  return (
+    <div className="trv-edge" style={style}>
+      <span className="trv-st__tag">Nobody has said</span>
+      <span className="trv-st__hd">{QUESTIONS[q].edge}</span>
+    </div>
+  );
+}
+
+// The network's edges do not change: worked out once.
 const EDGES = tracks();
-const SIGHTS = STORY.flatMap((_, k) => storyAround(k).filter((a) => a.kind === 'beside'));
 
 /**
  * The tracks. While you stand somewhere, the ones that start there are
@@ -812,8 +744,7 @@ const SIGHTS = STORY.flatMap((_, k) => storyAround(k).filter((a) => a.kind === '
  * again in blue. When the page opens, the tracks lay themselves out
  * from the station you land on (a mask drawn along each edge).
  */
-function Tracks({ s, led, closed, q, u, lit, depth, trail, arriving }) {
-  const at = satellites(q, u);
+function Tracks({ s, led, closed, q, u, lit, trail, arriving }) {
   const here = s == null ? centreOf(q, u) : storyAt(s);
   const edges = EDGES;
   const way = walked(trail);
@@ -866,20 +797,8 @@ function Tracks({ s, led, closed, q, u, lit, depth, trail, arriving }) {
             </text>
           ))}
       </g>
-      {SIGHTS.map((a) => (
-        <g key={a.sight} className="sight">
-          <path d={a.sight} />
-          {a.end ? <circle cx={a.end.x} cy={a.end.y} r="10" /> : null}
-        </g>
-      ))}
       <path className="walked" d={`${ledWay(led, closed)} ${way.tracks}`} />
       <path className="walked flight" d={way.flights} />
-      {s == null && depth >= 4 ? (
-        <g key={`spur${q}:${u}`} className="spur">
-          <path d={at.spur} />
-          <circle cx={at.end.x} cy={at.end.y} r="10" />
-        </g>
-      ) : null}
     </svg>
   );
 }
@@ -1227,18 +1146,22 @@ export default function Travelling() {
   // is where that will be from the start; the station lands beside it
   // (`hand` is where the card then is, seen from the station).
   const base = onStory ? storyBox(s) : stationAt(q, u);
-  const hand = pile.length ? besideBox(base, sizeOfCard(pile[0]), middleOfCard(pile[0])) : null;
+  const hand = pile.length ? besideBox(base, sizeOfCard(pile[0]), goesBack(pile[0], place)) : null;
   // Stepped back from the place you are on, to see the question's four
   // answers at once. Any move ends it.
   const [wideAt, setWideAt] = useState(null);
   const wide = wideAt === place && lit && !onStory && !flow && !published;
   const wideRef = useRef(wide);
   wideRef.current = wide;
+  // The film is on, and the map veiled where it plays, unless you have
+  // stepped back to look at the map itself.
+  const [noFilm, setNoFilm] = useState(false);
+  const filmed = !flow && !published && !wide && !noFilm;
   const onWide = () => {
     setPublished(false);
     setWideAt(wide ? null : place);
   };
-  const rest = onStory ? storyCamera(s, pile.length) : wide ? wideCamera(q) : cameraAt(q, u, depth, pile.length);
+  const rest = onStory ? storyCamera(s) : wide ? wideCamera(q) : cameraAt(q, u);
   // The station comes over the card you brought a moment after it landed:
   // `tucked` is "the pile lies under *this* place".
   const [tuckedAt, setTuckedAt] = useState(place);
@@ -1426,32 +1349,56 @@ export default function Travelling() {
     <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
+          {flow ? null : (
+            <Film
+              scene={sceneOf(s, q)}
+              unit={onStory ? 0 : u}
+              back={!!pile.length && goesBack(pile[0], place)}
+              next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}
+              shown={filmed}
+              still={reduced || prefersReducedMedia()}
+              w={stageW}
+              h={stageH}
+              scale={scale}
+              frame={filmFrame()}
+              onNone={() => setNoFilm(true)}
+            />
+          )}
           {published ? <AsPublished question={question} onLeave={onLeave} /> : null}
           {!published ? (
-            <div className={`trv-view${wide ? ' is-wide' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
-              <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} depth={depth} trail={trail} arriving={arriving} />}
-                {flow ? null : <Hubs s={s} q={q} u={u} wide={wide} onGo={go} onWide={onWide} />}
-                {flow ? null : <StoryAround s={s} lit={lit} />}
-                {flow
-                  ? null
-                  : STORY.map((beat, k) => (
-                      <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onStory={toStory} gone={fromPlace(`s:${k}`)} />
-                    ))}
-                {stations.map(([i, j]) => (
-                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} gone={fromPlace(`${i}:${j}`)} />
-                ))}
-                {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} onLeave={onLeave} /> : null}
-                {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
+            <div className={`trv-view${wide ? ' is-wide' : ''}${filmed ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+              <div className="trv-map">
+                <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
+                  {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} trail={trail} arriving={arriving} />}
+                  {flow ? null : <Hubs s={s} q={q} u={u} wide={wide} onGo={go} onWide={onWide} />}
+                  {flow ? null : <StoryAround s={s} lit={lit} />}
+                  {flow
+                    ? null
+                    : STORY.map((beat, k) => (
+                        <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onStory={toStory} gone={fromPlace(`s:${k}`)} />
+                      ))}
+                  {stations.map(([i, j]) => (
+                    <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} gone={fromPlace(`${i}:${j}`)} />
+                  ))}
+                  {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} flow={flow} onLeave={onLeave} /> : null}
+                  {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
+                </div>
               </div>
+              {/* Where the film is, the map under it is out of reach. */}
+              {filmed ? <div className="trv-shield" /> : null}
+            </div>
+          ) : null}
+          {!published && !flow ? (
+            <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
-              {lit && !onStory && !flow && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !wide && depth >= DEPTHS.length ? <WhereItStops q={q} style={{ left: edgeBox().x, top: edgeBox().y, width: edgeBox().w }} /> : null}
             </div>
           ) : null}
 
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
-            <div className={`trv-wayin${onStory ? ' shown' : ''}`} inert={onStory ? undefined : ''}>
+            <div className={`trv-wayin${onStory ? ' shown' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
               <p className="trv-wayin__brand">
                 <svg viewBox="0 0 44 8" aria-hidden="true">
                   {[4, 16, 28, 40].map((cx, i) => (
@@ -1469,7 +1416,7 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} onClick={() => step1('along', 1)}>
+                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: filmFrame().x }} onClick={() => step1('along', 1)}>
                   <span>{step === 0 ? 'Scroll to walk on' : 'On'}</span>
                   <i aria-hidden="true">↓</i>
                 </button>

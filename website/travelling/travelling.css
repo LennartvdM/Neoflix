@@ -119,6 +119,8 @@
 .trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
 .trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
 .trv-wayin__on:hover { background: #fff; }
+/* At the closing station the pile lies along the foot; the way on is under the caption. */
+.trv-wayin.closing .trv-wayin__on { left: 226px; bottom: 60px; }
 .trv-wayin__on i { font-style: normal; opacity: 0.7; }
 /* Before the first step it is the one dark thing besides the station. */
 .trv-wayin__on.first { background: var(--night); color: #fff; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); }
@@ -198,9 +200,31 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   overflow: hidden;
   overflow: clip;
   z-index: 2;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
 }
+/* Where the film plays the map is veiled: it is there on the left, round
+   the caption, and gives way to the void (--veil: how much of it is left).
+   Stepped back, the veil goes. The world moves under it. */
+@property --veil { syntax: '<number>'; inherits: false; initial-value: 1; }
+.trv-map {
+  position: absolute;
+  inset: 0;
+  --veil: 1;
+  transition: --veil 0.7s ease-in-out;
+  --to-right: linear-gradient(to right, #000 400px, rgba(0, 0, 0, var(--veil)) 620px);
+  --to-foot: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  -webkit-mask-image: var(--to-right), var(--to-foot);
+  mask-image: var(--to-right), var(--to-foot);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.is-veiled .trv-map { --veil: 0; }
+.trv-shield { position: absolute; left: 420px; right: 0; top: 0; bottom: 0; }
+/* What is said over the film: signposts, where it stops, the pile laid out. */
+.trv-glass { position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none; }
+.trv-glass button { pointer-events: auto; }
+/* The film: over the whole stage, behind everything. */
+.trv-film { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
+.trv-film.shown { opacity: 1; }
 .trv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .trv-view.is-going .trv-tracks,
 .trv-view.is-going .trv-hub,
@@ -233,8 +257,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    The way you came is drawn again over them, in blue. */
 .trv-tracks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
 .trv-tracks__laid path,
-.trv-tracks .walked,
-.trv-tracks .spur path { fill: none; stroke: #fff; stroke-opacity: 0.85; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 20 24; }
+.trv-tracks .walked { fill: none; stroke: #fff; stroke-opacity: 0.85; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 20 24; }
 /* When the page opens, each edge is drawn along its length, the ones
    nearest the station you land on first. */
 .trv-tracks mask path { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
@@ -261,9 +284,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-tracks__laid.mine .thread.under { stroke-width: 10; stroke-opacity: 0.3; }
 .trv-tracks__laid.mine .lead.under { stroke-width: 17; }
 .trv-tracks__laid.mine .link.under { stroke: none; }
-/* How far the people beside a sentence see: to its wall, and a dot. */
-.trv-tracks .sight path { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 16 20; }
-.trv.arriving .trv-tracks .sight { animation: trv-appear 0.6s 0.9s ease-out both; }
 .trv-tracks__laid .thread { stroke-width: 7; stroke-opacity: 0.5; }
 .trv-tracks__laid .link { stroke: var(--teal); stroke-opacity: 0.4; stroke-width: 8; stroke-dasharray: 6 22; }
 .trv-tracks__whys { transition: opacity 0.3s; }
@@ -281,8 +301,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .is-wide .trv-hub.on span { transform: scale(1.4) translateX(-50%); }
 .trv-hub.on b { color: #fff; }
 .trv-stage.is-aimed .trv-hub[data-goto]:hover { box-shadow: 0 0 0 8px var(--accent), var(--shadow-hi); }
-.trv-tracks circle { fill: #fff; }
-.trv-tracks .spur { animation: trv-appear 0.6s ease-out both; }
 @keyframes trv-appear { from { opacity: 0; } }
 
 /* A station: one place. Every station is the same element whatever it
@@ -356,15 +374,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st.here .trv-st__bd { color: var(--night-soft); font-size: calc(21px * var(--fit, 1)); line-height: 1.55; padding-left: 20px; border-left: 3px solid #6fc7cf; margin-top: calc(24px * var(--fit, 1)); -webkit-line-clamp: unset; }
 .trv-st.here .trv-st__city { display: block; position: absolute; left: 34px; top: -6px; font: 600 168px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; pointer-events: none; }
 .trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 12px; font-size: 16.5px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
-
-/* A film in the card: over its top, dissolving into the dark; the
-   words stand under it. On the white card it waits, unseen. */
-.trv-reel { position: absolute; inset: 0 0 auto; height: 330px; border-radius: inherit; overflow: hidden; opacity: 0; transition: opacity 0.5s; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); }
-.trv-reel > * { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.trv-st.story.reeled.here { justify-content: flex-end; padding-bottom: 36px; }
-.trv-st.reeled.here .trv-reel { opacity: 1; }
-.trv-st.reeled.here > .trv-st__city { display: none; }
-.trv-st.reeled.here > :not(.trv-reel) { position: relative; }
 
 /* THE PILE: the cards you carry. The camera holds the whole pile still
    in the window during a hop (Travelling.jsx, useCamera); here is only
@@ -454,17 +463,17 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    the pile lay, so the pile itself is gone at once. */
 .trv-pile.apart .trv-pile__card { opacity: 0; transition: opacity 0.4s; }
 .trv-laid__title { position: absolute; z-index: 7; font: 600 12px/1.2 var(--text); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-mute); animation: trv-appear 0.5s 0.4s ease-out both; }
-.trv-laid__card { position: absolute; z-index: 7; border: 0; margin: 0; padding: 0 20px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; transition: box-shadow 0.2s; animation: trv-deal 0.9s var(--d, 0s) both; }
+.trv-laid__card { position: absolute; z-index: 7; border: 0; margin: 0; padding: 0 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; transition: box-shadow 0.2s; animation: trv-deal 0.9s var(--d, 0s) both; }
 @keyframes trv-deal {
   0% { opacity: 0; transform: translate(var(--fx), var(--fy)); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6); }
   45% { opacity: 1; transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1); }
 }
-.trv-laid__card .trv-st__tag { font-size: 11.5px; }
-.trv-laid__card b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trv-laid__card .trv-st__tag { font-size: 11px; letter-spacing: 0.04em; }
+.trv-laid__card b { font: 500 15.5px/1.18 var(--display); color: var(--brand); text-wrap: balance; }
 /* A question you have not read an answer to: nothing to deal, so it does
    not come out of the pile. The place is there, and the question on it. */
 .trv-laid__card.open { background: rgba(255, 255, 255, 0.34); box-shadow: none; animation: trv-appear 0.6s calc(0.7s + var(--d, 0s)) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
-.trv-laid__card.open b { white-space: normal; color: var(--ink-soft); }
+.trv-laid__card.open b { color: var(--ink-soft); }
 .trv-laid__card.open:hover { background: var(--card); }
 .trv-laid__card:hover { box-shadow: var(--shadow-hi); }
 .trv-stage.is-aimed .trv-laid__card:hover { box-shadow: 0 0 0 2px var(--accent), var(--shadow-hi); }
@@ -487,11 +496,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st.story .trv-st__hd em { display: block; margin-top: 0.14em; font-style: normal; color: var(--accent); }
 .trv-st.story.here .trv-st__hd { font-size: calc(var(--hs, 46px) * var(--fit, 1)); line-height: 1.06; }
 .trv-st.story.here .trv-st__hd em { color: var(--mint); }
-/* The people beside you: small nodes round their station. */
-.trv-beside { position: absolute; z-index: 2; border-radius: 26px; background: var(--card); box-shadow: var(--shadow); padding: 0 30px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-.trv-beside b { font: 500 32px/1.1 var(--display); color: var(--brand); }
-.trv.arriving .trv-beside { animation: trv-rise 0.6s var(--d, 0s) ease-out both; }
-
 /* a place nobody has filled */
 /* Pale, not see-through: the tracks that end behind it would cross its words. */
 .trv-st.none { background: #e8eef8; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75); padding: 24px 28px; }
@@ -555,12 +559,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-sat.film .trv-st__tag { color: var(--mint); font-size: 16.5px; }
 @keyframes trv-tuck-film { from { opacity: 0; transform: translate(-80px, -70px); } }
 .trv-sat__line { font-size: 16.5px; line-height: 1.32; color: #eef2fc; margin-top: 4px; }
-/* where it stops: words at the end of a spur, no card */
-/* A patch of the page's own colour behind them, so a track that happens
-   to pass does not run through the words. */
-.trv-sat.edge { z-index: 3; display: flex; flex-direction: column; border-radius: 10px; background: rgba(228, 236, 247, 0.88); box-shadow: 0 0 0 12px rgba(228, 236, 247, 0.88); animation: trv-appear 0.6s 0.3s ease-out both; }
-.trv-sat.edge .trv-st__tag { color: var(--ink-mute); font-size: 16.5px; }
-.trv-sat.edge .trv-st__hd { font-size: 24px; line-height: 1.25; opacity: 0.85; margin-top: 8px; }
+/* where it stops: words on the glass, no card */
+.trv-edge { position: absolute; z-index: 3; animation: trv-appear 0.8s 0.3s ease-out both; }
+.trv-edge .trv-st__tag { display: block; color: var(--ink-mute); font-size: 11.5px; }
+.trv-edge .trv-st__hd { display: block; font-size: 18px; line-height: 1.3; margin-top: 6px; color: var(--ink-soft); }
 
 /* ── as published: the control ────────────────────────────────────── */
 .trv-docs { position: absolute; left: 14px; top: 134px; right: 14px; bottom: 114px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); display: grid; grid-template-columns: 300px 1fr; overflow: hidden; z-index: 10; }
@@ -595,7 +597,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv.flow .trv-console__ask h2 { white-space: normal; font-size: 22px; }
 .trv.flow .trv-console__units,
 .trv.flow .trv-console__depth { flex-wrap: wrap; }
-.trv.flow .trv-view { position: static; width: auto; height: auto !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.trv.flow .trv-view,
+.trv.flow .trv-map { position: static; width: auto; height: auto !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .trv.flow .trv-world { position: static; transform: none !important; width: auto !important; height: auto !important; }
 .trv.flow .trv-tracks { display: none; }
 .trv.flow .trv-world { display: flex; flex-direction: column; gap: 12px; }
@@ -621,15 +624,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .trv-st,
   .trv-sat,
-  .trv-beside,
   .trv-sign__face,
   .trv-laid__card,
   .trv-laid__title,
-  .trv-tracks .sight,
   .trv-tracks__laid.mine,
   .trv-wayin__on i,
   .trv-hub,
-  .trv-tracks .spur,
   .trv-tracks__why,
   .trv-tracks mask path { animation: none !important; }
   .trv-st,

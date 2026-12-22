@@ -17,10 +17,6 @@ is in `README.md`; this file is why they were tried.
   "the coordinator". The sources say the chair (paper 4). Not rewritten;
   one word to decide.
 
-- The clip "skills" has some red and orange in it (the curtain, the
-  hair), against "no warm colours". Left as it is: it is your own
-  illustration, and it is on screen for three seconds.
-
 - "The questions your unit will meet", over the cards at the end, is
   Claude's line too (round 13).
 - The closing sentence and its three parts are Claude's words after the
@@ -31,6 +27,39 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 19. A film, and the card is its caption (2026-12-22)
+
+**The owner:** "Maybe the problem is that the block of text is the only
+thing we're giving the user to focus on. But it should be the role of a
+caption to the real slide. And the real slide would be some spectacular
+animated abstract cartoon that tells the story. […] These animated
+stories appear in the void during the journey or at the destinations […]
+That gives the user something stable and coherent to focus on and it
+makes the site feel more calmer. It also means you're going to have to
+use the grey void more."
+
+**Why this is the answer to rounds 15 to 18:** those kept tuning how one
+card gives way to the next. As long as the card is the only thing to look
+at, every hop takes away what the eye holds on to. With one picture that
+stays, the cards may change.
+
+**Tried:** first the story, as one line and not thirteen drawings: what
+you do well is a thread your hands draw; it is lost, shut in a black box,
+the box turns out to have a window, and every question is something that
+happens to that recording (`film/DIRECTION.md`). Then a pilot of the first
+two scenes, to see if real 3D (three.js, matte porcelain, no background)
+could carry it. It could, better than drawings on a card would: things
+come from behind the caption and go out past the window's edge. Then six
+animators, two scenes each, on the same cast and the same hero.
+
+**What had to give way:** the station went from the middle of the window
+to one fixed spot at the left; the camera no longer leans to the hub or
+makes room; the map is veiled where the film plays; the people beside the
+second station and the clip "skills" in the third card are gone, because
+the film tells both; the signposts and where it stops moved onto the
+glass; the cards laid out at the end went to the foot of the stage.
+
 
 ### 18. The card you read holds still (2026-12-22)
 

@@ -7,7 +7,7 @@
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
+import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, edgeBox, laidOut, filmFrame, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -42,8 +42,7 @@ function check(h) {
   places.forEach(([q, u]) => {
     DEPTHS.forEach((_, d) => {
       const depth = d + 1;
-      const cam = cameraAt(q, u, depth);
-      if (cam.s < CAMERA.here * 0.85) problems.push(`${name(q, u)}, depth ${depth}: the camera has to pull out to ${cam.s.toFixed(2)} to fit it`);
+      const cam = cameraAt(q, u);
       const half = { w: STAGE.w / 2 / cam.s, h: ((VIEW.bottom - VIEW.top) / 2 - fade) / cam.s };
       const shown = [{ kind: 'station', box: stationAt(q, u) }, ...around(q, u, depth)];
       shown.forEach(({ kind, box }) => {
@@ -59,11 +58,6 @@ function check(h) {
           if (overlap(box, hubBox(i), 20)) problems.push(`${name(q, u)}, depth ${depth}: the ${kind} runs into the hub of "${question.short}"`);
         });
       });
-    });
-    // The words at the spur's end are clear of the film moment and the sources.
-    const at = satellites(q, u);
-    [at.film, ...at.slips].forEach((box) => {
-      if (overlap(at.edge, box, 10)) problems.push(`${name(q, u)}: where it stops runs into what it rests on`);
     });
   });
 
@@ -94,7 +88,6 @@ function check(h) {
     });
   });
   STORY.forEach((beat, k) => {
-    if (storyCamera(k).s < CAMERA.here * 0.85) problems.push(`the sentence "${beat.tag}": the camera has to pull out to fit it`);
     if (beat.proof && !QUESTIONS[beat.proof.q]?.cells[beat.proof.u]?.film) {
       problems.push(`the sentence "${beat.tag}" points at a place without a film moment (proof in places.js)`);
     }
@@ -105,15 +98,16 @@ function check(h) {
   //    every other station and hub and of what comes up round the station,
   //    and inside the window at a zoom the text can still be read at.
   const card = { w: STATION.w, h: STATION.h };
-  // Coming from either side, the station lands beside the card you hold
-  // (which is already where the station will rest), whole and in sight.
-  const landing = (what, box, cam, side, from) => {
-    const at = beside(cam, besideBox(box, card, from).x - box.x);
-    const x = inWindow(at, box).x;
-    const out = Math.round(Math.max(-x, x + box.w * at.s - STAGE.w));
-    if (out > 0) problems.push(`${what}, coming from the ${side}: it lands ${out} px outside the window`);
+  // The caption is in the same spot wherever you are, clear of the film's
+  // middle; and going on, the next one lands beside the card you hold (which
+  // is already there), whole and in sight, to come over it from there.
+  const landing = (what, box, cam) => {
+    const at = inWindow(beside(cam, besideBox(box, card).x - box.x), box);
+    const out = Math.round(at.x + box.w * cam.s - STAGE.w);
+    if (at.x < CAPTION.x || out > 0) problems.push(`${what}: it lands outside the window`);
+    const mid = inWindow(cam, { x: box.x + box.w / 2, y: 0 }).x;
+    if (Math.abs(mid - CAPTION.x) > 1) problems.push(`${what}: not in the caption's spot`);
   };
-  const sides = [['left', { x: -Infinity, y: 0 }], ['right', { x: Infinity, y: 0 }]];
   places.forEach(([q, u]) => {
     const station = stationAt(q, u);
     const pile = pileBox(station, PILE.shown);
@@ -125,60 +119,49 @@ function check(h) {
       if (overlap(pile, hubBox(i), 20)) problems.push(`${name(q, u)}: the pile runs into the hub of "${question.short}"`);
     });
     DEPTHS.forEach((_, d) => {
-      const cam = cameraAt(q, u, d + 1, PILE.shown);
-      if (cam.s < CAMERA.here * 0.85) problems.push(`${name(q, u)}, depth ${d + 1}: with a pile the camera has to pull out to ${cam.s.toFixed(2)}`);
+      const cam = cameraAt(q, u);
       [{ kind: 'pile', box: pile }, { kind: 'station', box: station }, ...around(q, u, d + 1)].forEach(({ kind, box }) => {
         if (!within(cam, box)) problems.push(`${name(q, u)}, depth ${d + 1}: the ${kind} is outside the window`);
         if (!['pile', 'station'].includes(kind) && overlap(pile, box, 10)) problems.push(`${name(q, u)}, depth ${d + 1}: the pile runs into the ${kind}`);
       });
     });
-    sides.forEach(([side, from]) => landing(name(q, u), station, cameraAt(q, u, 1, PILE.shown), side, from));
+    landing(name(q, u), station, cameraAt(q, u));
   });
-  // 5. The signposts at the window's edge: every way on has a clear spot,
-  //    with and without a pile, wherever the reader came from.
+  // 5. On the glass: the signposts are a row at the foot of the film, clear
+  //    of the caption and of where it stops, which is above it.
+  const film = filmFrame();
+  const window = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
+  if (film.y - film.tall / 2 < 0 || film.y + film.tall / 2 > STAGE.h) problems.push('the film does not fit the stage');
   places.forEach(([q, u]) => {
-    [0, PILE.shown].forEach((n) => {
-      signposts(q, u, n).forEach((sign) => {
-        if (!sign.box) problems.push(`${name(q, u)}: no room at the window's edge for the signpost to "${sign.name}"`);
-      });
+    const signs = signposts(q, u);
+    signs.forEach(({ name: to, box }, n) => {
+      if (box.x < CAPTION.right + 20 || box.x + box.w > window.w || box.y + box.h > window.h) problems.push(`${name(q, u)}: no room for the signpost to "${to}"`);
+      if (signs.slice(n + 1).some((other) => overlap(box, other.box))) problems.push(`${name(q, u)}: signposts overlap`);
+      if (overlap(box, edgeBox(), 40)) problems.push(`${name(q, u)}: the signpost to "${to}" runs into where it stops`);
     });
   });
-  // The hub of the question you are at is in the window whole, or not at
-  // all, wherever the camera rests.
-  places.forEach(([q, u]) => {
-    [0, PILE.shown].forEach((n) => {
-      DEPTHS.forEach((_, d) => {
-        const cam = cameraAt(q, u, d + 1, n);
-        const hub = hubBox(q);
-        const at = inWindow(cam, hub);
-        const [w, h] = [hub.w * cam.s, hub.h * cam.s];
-        const gone = at.x + w <= 1 || at.x >= STAGE.w - 1 || at.y + h <= 1 || at.y >= VIEW.bottom - VIEW.top - 1;
-        if (!gone && !within(cam, hub)) problems.push(`${name(q, u)}, depth ${d + 1}, ${n ? 'with a pile' : 'without a pile'}: the hub is cut off by the window's edge`);
-      });
-    });
-  });
+  if (SCENES.questions.length !== QUESTIONS.length || SCENES.story.length !== STORY.length) problems.push('not every place has its scene in the film (SCENES in world.js)');
   // 6. The pile laid out at the closing station: with an answer to every
-  //    question in it, clear of the station and the people round it.
+  //    question in it, clear of the station.
   {
     const box = storyBox(CLOSING);
-    const cam = storyCamera(CLOSING, PILE.shown);
+    const cam = storyCamera(CLOSING);
     const round = [{ kind: 'station', box }, ...storyAround(CLOSING)].map((a) => ({ ...a, box: { ...inWindow(cam, a.box), w: a.box.w * cam.s, h: a.box.h * cam.s } }));
     laidOut(QUESTIONS.map((_, q) => `${q}:0`)).cards.forEach(({ q, box: b }) => {
       round.forEach((a) => {
         if (overlap(b, a.box, 10)) problems.push(`the closing station: the laid-out card of "${QUESTIONS[q].short}" runs into the ${a.kind}`);
       });
-      if (b.x < 0 || b.y < 0 || b.x + b.w > STAGE.w || b.y + b.h > VIEW.bottom - VIEW.top - fade) problems.push(`the closing station: the laid-out card of "${QUESTIONS[q].short}" is outside the window`);
+      if (b.x < 0 || b.y < 0 || b.x + b.w > STAGE.w || b.y + b.h > STAGE.h - VIEW.top) problems.push(`the closing station: the laid-out card of "${QUESTIONS[q].short}" is outside the window`);
     });
   }
   STORY.forEach((beat, k) => {
     const pile = pileBox(storyBox(k), PILE.shown);
-    const cam = storyCamera(k, PILE.shown);
-    if (cam.s < CAMERA.here * 0.85) problems.push(`the sentence "${beat.tag}": with a pile the camera has to pull out to fit it`);
+    const cam = storyCamera(k);
     [{ kind: 'pile', box: pile }, { kind: 'sentence', box: storyBox(k) }, ...storyAround(k)].forEach(({ kind, box }) => {
       if (!within(cam, box)) problems.push(`the sentence "${beat.tag}": the ${kind} is outside the window`);
       if (!['pile', 'sentence'].includes(kind) && overlap(pile, box, 20)) problems.push(`the sentence "${beat.tag}": the pile runs into the ${kind}`);
     });
-    sides.forEach(([side, from]) => landing(`the sentence "${beat.tag}"`, storyBox(k), cam, side, from));
+    landing(`the sentence "${beat.tag}"`, storyBox(k), cam);
   });
 
   // Stepped back from a question, its four answers are in the window and

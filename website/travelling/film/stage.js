@@ -53,58 +53,92 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const built = {};
   const on = (name) => {
     if (!built[name]) {
-      built[name] = scenes[name]({ THREE, scene, camera });
+      built[name] = (scenes[name] || (() => ({ group: new THREE.Group(), journey: 1, still: 1, update() {} })))({ THREE, scene, camera });
+      built[name].group.visible = false;
       scene.add(built[name].group);
     }
     return built[name];
   };
   const spare = { hero: {}, cam: {} };
-  const fill = (into, from) => Object.assign(into, from);
-  let now = null; // { name, start, unit, prev, since }
-  let was = null; // { ...now, left }
-  let shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
-  let caught = null;
+  let now = null; // { name, unit, prev, start, since, from }: who is on, and since when
+  let leaving = []; // the same, each with `left`: when it was told to go
+  const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
+  let caught = null; // what `shown` was when the visitor moved on
+  let frame = { x: 0, y: 0, h: 1 };
 
   const api = {
     renderer,
-    size(w, h, ratio = 1) {
+    /**
+     * The canvas is `w` by `h`; the frame the scenes are made for (5.6
+     * high in it, see DIRECTION.md) has its middle at `x`, `y` and is
+     * `tall` high. What goes out of the frame just goes on.
+     */
+    size(w, h, ratio = 1, { x = w / 2, y = h / 2, tall = h } = {}) {
+      frame = { w, h, x, y, tall };
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
     },
-    /** Goes to scene `name` at second `t`. `at` = 'end' comes back to it, already arrived. */
+    shadows(yes) {
+      if (key.castShadow === yes) return;
+      key.castShadow = yes;
+      floor.visible = yes;
+    },
+    /** Builds a scene before it is needed. */
+    prepare(name) {
+      if (built[name]) return;
+      const s = on(name);
+      s.update({ t: s.journey + 1, unit: 0, prev: null, since: 60, out: 0, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+      renderer.compile(s.group, camera, scene);
+    },
+    /** Goes to scene `name` at second `t`. `at` 'end': comes back to it, already arrived. */
     go(name, unit, t, at = 'start') {
       if (now?.name === name) {
         if (now.unit !== unit) now = { ...now, prev: now.unit, unit, since: t };
         return;
       }
-      if (was && was.name !== name) on(was.name).group.visible = false;
-      was = now && { ...now, left: t };
-      caught = now && { hero: { ...shown.hero }, cam: { ...shown.cam } };
+      if (now) {
+        leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t }];
+        caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
+      }
       const s = on(name);
-      now = { name, unit, prev: null, start: at === 'end' ? t - s.journey : t, since: at === 'end' ? t - 60 : t + s.journey * 0.6, from: t };
+      const end = at === 'end';
+      now = { name, unit, prev: null, from: t, start: end ? t - s.journey : t, since: end ? t - 60 : t + s.journey * 0.6 };
+    },
+    /** The one picture of a scene that tells it best, for who wants no motion. */
+    still(name, unit) {
+      leaving.forEach((s) => (on(s.name).group.visible = false));
+      if (now && now.name !== name) on(now.name).group.visible = false;
+      const s = on(name);
+      const t = s.still ?? s.journey + 2;
+      leaving = [];
+      caught = null;
+      now = { name, unit, prev: null, from: 0, start: 0, since: s.journey * 0.6 };
+      api.draw(t);
     },
     draw(t) {
       if (!now) return;
       const s = on(now.name);
-      const state = { hero: fill(spare.hero, HOME), cam: fill(spare.cam, CAMERA_HOME) };
+      const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       s.group.visible = true;
       s.update({ t: t - now.start, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), out: 0, clock: t, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
-      if (was) {
-        const out = clamp((t - was.left) / LEAVE);
-        const old = on(was.name);
-        if (out < 1) old.update({ t: t - was.start, unit: was.unit, prev: was.prev, since: Math.max(t - was.since, 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
-        old.group.visible = out < 1;
-        if (out >= 1) was = null;
-      }
+      leaving = leaving.filter((old) => {
+        const out = clamp((t - old.left) / LEAVE);
+        const was = on(old.name);
+        was.group.visible = out < 1;
+        if (out < 1) was.update({ t: t - old.start, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        return out < 1;
+      });
       hero.draw(shown.hero, t);
       const c = shown.cam;
       camera.position.set(c.x, c.y, c.z);
       camera.lookAt(c.tx, c.ty, c.tz);
       camera.fov = c.fov;
-      camera.updateProjectionMatrix();
+      const { w, h, x, y, tall } = frame;
+      const wide = tall * 1.55;
+      camera.aspect = wide / tall;
+      camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
       renderer.render(scene, camera);
     },
     dispose() {
@@ -112,6 +146,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());
       });
+      scene.environment.dispose();
       renderer.dispose();
     },
   };
