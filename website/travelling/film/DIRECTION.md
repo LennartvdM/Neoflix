@@ -273,12 +273,14 @@ Parts: your hands, your words, your way with a patient.
 - Ends: four boxes, the hero one of them (middle left, smaller).
 
 ### recorded: "What do you record?"
-- *Journey.* Out of the four, one comes forward, **empty**: a bare frame,
-  a viewfinder, floating over a whole delivery room of plain unpainted
-  porcelain: the bed with the child, three or four people round it, a
-  monitor, a cart. It searches over the scene: what is inside the frame
-  takes on colour and life, what is outside stays pale and dim. Then it
-  finds the hands and settles there.
+- *Journey.* Out of the four, one comes at us, still running, until there is
+  nothing else: we are behind those eyes again (`headcam.js`). It lets go,
+  and we are at that table, in the room it was made in; we draw back. As long
+  as everything is in the picture everything has its colours. Then a bare
+  frame, a viewfinder, comes in from outside the window: what is inside it
+  keeps colour and life, what is outside goes pale, plain porcelain: the bed
+  with the child, three or four people round it, a monitor, a cart. It
+  searches over the scene, finds the hands and settles there.
 - *Leiden: "Every birth, hands only."* Two frames, from two fixed arms,
   close on hands and child; the heads stay outside, pale. (Beat: now and
   then a wider frame with the heads in it, for the other procedures.)

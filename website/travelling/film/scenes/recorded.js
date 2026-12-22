@@ -1,11 +1,13 @@
 /**
  * What do you record? What is in the picture, and what is not.
  *
- * JOURNEY. The recording comes forward and its walls open out, past us:
- * we stand in the room it was made in. It is all there, in plain unpainted
- * porcelain: the bed with the child, the people round it, the warmer, the
- * monitor, a cart. What was the box is now a bare frame. It comes in from
- * wide and searches: what is seen through it takes on its colours, what is
+ * JOURNEY. The recording comes at us, still running, until there is nothing
+ * else: we are behind those eyes again. Then it lets go of us and we are in
+ * the room it was made in, at that same table. We
+ * draw back, and it is all there: the bed with the child, the people round
+ * it, the warmer, the monitor, a cart. As long as everything is in the
+ * picture everything has its colours. Then the frame comes in from wide and
+ * searches: what is seen through it takes on its colours, what is
  * outside stays pale. The monitor; the heads; and then it finds the hands,
  * and there it stays, and the thread is there again.
  * PLACE. Leiden: two arms, two frames, close on hands and child; now and
@@ -26,16 +28,27 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
+import { SCREEN_DEEP } from '../hero.js';
 import { HEAD, INK, ROLE, ball, capGeometry, clamp, clay, ease, grow, hand, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, voice } from '../kit.js';
 
-const JOURNEY = 5.6;
+/** Into the recording: all of the window at `FULL`, letting go of us from `OUT[0]`. The seconds after `IN` are those of the search. */
+const FULL = 1.75;
+const OUT = [2.7, 3.5];
+const IN = 2.5;
+const SEARCHED = 5.6;
+const JOURNEY = IN + SEARCHED;
 const FRAMES = 2;
 const RAD = Math.PI / 180;
 /** Every unit's loop runs on its own seconds. It begins `REST` in (that is when one has arrived), and `LOOP` goes four times into the 60 s at which one comes back to it, so then it begins too. */
 const REST = JOURNEY * 0.4;
 const LOOP = (60 - REST) / 4;
 const EVERY = (60 - REST) / 17; // Vienna: from one in the row to the next
-const HOME_CAM = { tx: 0, ty: 1.32, tz: 0, el: 5.4, az: 0, dist: 12.46 };
+const NEAR = 4.2; // where the recording comes to: before all the others
+const TAN = Math.tan((CLOSE.fov / 2) * RAD);
+/** What those eyes see (headcam.js), at the table as it is here. */
+const EYES = { tx: 0.12, ty: 1.12, tz: -0.3, el: 27, az: 0, dist: 3.1 };
+const WIDE = 64;
 
 // ── what is seen through a frame has colour ──────────────────────────
 const seen = {
@@ -280,8 +293,15 @@ const search = (t) => {
   return f;
 };
 
-export default function recorded() {
+export default function recorded({ scene }) {
   const group = new THREE.Group();
+  const inner = headcam(scene);
+  const pane = { x: 0, y: OPEN.y, z: NEAR, rx: 0, ry: 0, rz: 0, s: OPEN.s };
+  const lens = {
+    ...inner, of: 'recorded', on: false, whole: false,
+    hang: (box) => inner.hang(inner.holds(group) && lens.full ? pane : box),
+    record: (...all) => inner.record(...all, { need: [true, lens.others, lens.others, lens.others], first: true }), // the other three go on too, while they are there
+  };
   const stuff = painted(clay('#ffffff', { vertexColors: true }));
 
   // The bed's foot, the warmer over it.
@@ -401,12 +421,16 @@ export default function recorded() {
 
   return {
     group,
+    lens,
     journey: JOURNEY,
     turn: 2.4, // seconds the longest passage between two units takes
-    still: 10.2,
-    update({ t, entered = t, unit, prev, since, prevSince = since, out, clock, hero, cam }) {
+    still: 10.2 + IN,
+    update({ t: whole, entered = whole, unit, prev, since, prevSince = since, out, left, clock, hero, cam }) {
+      const t = whole - IN;
+      const again = whole - entered > 0.5; // from the other side
+      const inside = again || whole >= FULL;
       // Which unit's picture this is: `on[u]` 0..1, together never more than 1.
-      const there = seg(t, JOURNEY * 0.72, JOURNEY);
+      const there = seg(t, SEARCHED * 0.72, SEARCHED);
       const pace = prev === 2 || unit === 2 ? 2.4 : 1.8;
       const k = prev === null ? 1 : seg(since, 0, pace, ease.sine);
       const is = (u) => (u === unit ? k : u === prev ? 1 - k : 0);
@@ -418,8 +442,9 @@ export default function recorded() {
       const comes = seg(entered, 0.1, 1.1); // for who comes back from the other side: nothing stands there at once
 
       // ── the hero: the work itself, out of its box ──
-      const work = 1 - seg(t, 0.3, 1.3) + seg(t, 4.1, 5.1);
-      Object.assign(hero, { y: 1.62, box: 1 - seg(t, 0.3, 1.8, ease.sine), glass: 1 - seg(t, 0, 0.8), hands: work, light: 0.5 });
+      const work = seg(t, 4.1, 5.1); // ours go with the picture; these are there once it has found them
+if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work, light: 0.5 });
+      else Object.assign(hero, { z: NEAR, y: OPEN.y, s: OPEN.s, deep: SCREEN_DEEP, glass: 0, light: 0, doing: 0, hands: 0 });
 
       // ── the camera ──
       const wide = { tx: 0, ty: 1.6, tz: 0, el: 8, az: 0, dist: 13.2 };
@@ -429,11 +454,33 @@ export default function recorded() {
       // It is hardly ever quite still, but it is while something small happens.
       const sway = (u) => mix(-1, 1, span(lap(u), 0, 6.8, 11.8, LOOP));
       const pose = (u) => ({ ...(u ? CAMS[u] : leiden), az: CAMS[u].az * sway(u) });
-      const c = blend(blend(HOME_CAM, wide, seg(t, 0.2, 2.2)), blend(pose(from), pose(unit), k), there);
+      const back = seg(t, 0.5, 3, ease.sine); // out of those eyes
+      const c = blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there);
       const el = c.el * RAD;
       const az = c.az * RAD;
       eye.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
-      Object.assign(cam, { x: eye.x, y: eye.y, z: eye.z, tx: c.tx, ty: c.ty, tz: c.tz });
+      const fov = mix(WIDE, CLOSE.fov, back);
+      if (inside) Object.assign(cam, { x: eye.x, y: eye.y, z: eye.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
+      else Object.assign(cam, { x: 0, y: OPEN.y, z: NEAR + SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0 });
+
+      // ── the recording we go into ──
+      const came = left || again || whole > FULL ? 0 : inner.take(group);
+      const holds = inner.holds(group);
+      if (holds) {
+        if (came > 0.995 && entered < 0.1) inner.at(8, clock); // nobody was watching it
+        else inner.on(clock);
+        const melt = Math.max(came * (1 - seg(entered, 0.3, 0.9)), seg(whole, ...OUT), clamp(out * 3));
+        lens.on = melt < 0.995;
+        lens.whole = lens.on && whole >= FULL && melt < 0.005;
+        lens.full = whole >= FULL;
+        lens.others = whole < FULL;
+        inner.show({ all: seg(whole, 0.95, FULL - 0.05), melt, lit: 0, says: 1 - seg(whole, 0.95, FULL), noted: 3 * (1 - seg(whole, 0.4, 1)) });
+        // It stays right before our eyes, however wide they are open.
+        const q = 0.1;
+        const off = (q * CLOSE.reach * TAN) / Math.tan((fov / 2) * RAD) + q * SCREEN.z;
+        to.set(c.tx, c.ty, c.tz).sub(eye).normalize();
+        Object.assign(pane, { x: eye.x + to.x * off, y: eye.y + to.y * off, z: eye.z + to.z * off, rx: -el, s: OPEN.s * q });
+      } else lens.on = lens.whole = lens.full = false;
       if (out > 0) eye.lerp(to.set(0, 2.5, 12.4), out);
 
       // ── Melbourne's camera: comes, is caught, opens; gets warm and cools ──
@@ -448,7 +495,7 @@ export default function recorded() {
       const other = [blend(SECOND[0], HEADS, heads), third[1], third[2], third[3]];
       const found = search(t);
       const shut = { x: 0, y: 1.42, z: 0.6, w: 3.4, h: 2.2, d: 0.12, yaw: 0, pitch: 0, k: 1 };
-      const line = seg(t, 1.4, 1.75);
+      const line = inside ? 1 : 0;
       frames.forEach((f) => { f.material.opacity = comes * (1 - seg(out, 0.6, 0.98)); });
       const apart = clamp(close * 12);
       hang(0, blend(blend(found, blend(third[from], third[unit], k), there), shut, out), line);
@@ -456,7 +503,7 @@ export default function recorded() {
 
       // ── the room ──
       seen.now.value = clock;
-      const rise = (i) => seg(t, 0.7 + i * 0.16, 1.9 + i * 0.16) * seg(entered, 0.1 + i * 0.1, 1 + i * 0.1) * (1 - seg(out, 0, 0.75));
+      const rise = (i) => (inside ? 1 : 0) * (again ? seg(entered, 0.1 + i * 0.1, 1 + i * 0.1) : 1) * (1 - seg(out, 0, 0.75));
       const row1 = on[1]; // in Vienna the room makes place for the row
       grow(foot, rise(0));
       // The warmer's upright only matters in Melbourne; it comes up for the camera.

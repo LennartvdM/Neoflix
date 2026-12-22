@@ -7,7 +7,8 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First person at the questions.** There the recording is the porcelain
+- **First person at the questions.** The first is entered through the
+  recording (round 37). After that the recording is the porcelain
   box again: hands without arms, seen from the front. "What is recorded" is
   where the units differ in who carries the camera (Vienna glasses,
   Philadelphia from above, Melbourne on magnets): each could be stepped into.
@@ -41,6 +42,29 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 37. Into the first question through the picture (2026-12-22)
+
+**Seen first:** the owner wants the footage carried on, "footage within
+footage". At the first question it was dropped: the thin screen swelled
+into the deep porcelain box, the picture in it shrank and faded, and an
+empty crate came at us past the other three.
+
+**Expected:** if we go in *through* the recording, "What do you record?" is
+asked by the film itself: you were in the picture, now you see all that was
+round it.
+
+**Now** the screen comes at us, still running, until it is the window; then it
+lets go, at the same table, and we draw back. The room begins in full
+colour and pales as the frame comes in from outside the window. Before,
+colour was something the frame gave; now one sees what is lost by framing,
+which is the question. It takes 2.5 s more.
+
+**Seen:** a dissolve between two pictures asks for one thing that stays put.
+The child does; the hands could not (up close their sleeves are sawn off), so
+ours go with the picture. Behind a full window the camera may jump anywhere,
+the screen only has to hang right before it.
+**Kept.**
 
 ### 36. The footage is a thing you carry (2026-12-22, the owner's idea)
 
