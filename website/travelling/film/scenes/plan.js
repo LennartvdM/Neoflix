@@ -22,6 +22,7 @@
  * a few quick steps, and they catch it. Then it goes in at the foot of the
  * free column, and up, with all of them: from their knees to their toes and
  * off the floor, past one row after the other, and everyone it passes nods.
+ * AND ON IT GOES. It is not today. They fill the time: see `lives`.
  */
 import * as THREE from 'three';
 import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
@@ -33,7 +34,9 @@ import { LONG } from '../building.js';
 import { MONITOR, SEAT, office } from '../office.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
+import { glances, settles } from '../improv.js';
 import { colleague, enters } from './peer.js';
+import { repertoire } from './repertoire.js';
 
 const WAITS = 1.5; // the building stands still until they have it
 const LIFT = [1.12, 1.62];
@@ -96,6 +99,8 @@ const [HAT, LOOSE, SLAP, CATCH, IN] = [8.12, 9.5, 10.36, 10.96, 12.12];
 /** How far the thing that is in the way gives. */
 const gives = poses([[8.6, { out: 0 }], [8.78, { out: 0.09 }, quick], [8.9, { out: 0 }], [9.0, { out: 0 }], [9.2, { out: 0.13 }, quick], [9.3, { out: 0.04 }], [LOOSE, { out: 0.2 }, falls]]);
 const CAUGHT = [-0.36, 1.5, 0.24];
+const nodAt = (t, s) => span(t, s, s + 0.18, s + 0.22, s + 0.44);
+const HEADS = [[0, 0], [0.4, 0], [-0.45, 0], [0.1, 0.35], [0.05, -0.3]];
 const LEAVES = 13.04; // their hands leave it, and it goes on by itself
 const highs = poses([[12.36, { h: LOW }], [12.76, { h: 0.8 }, falls], [LEAVES, { h: 1.5 }, (k) => k], [13.5, { h: HIGH + 0.09 }, quick], [13.72, { h: HIGH }]]);
 /** When it passes whose row: from the lowest up. */
@@ -142,7 +147,47 @@ const acts = poses([
   [16.2, { turn: 5.3, look: 0.75, tall: 1.03, lean: 0 }, io], [16.75, { turn: 5.3, look: 0.75 }], [17.0, { look: 0, tall: 1 }], [DONE, { turn: PLANNER.turn, down: -0.5, look: -0.38, lean: 0.2 }, io],
 ]);
 /** Steps of someone in a hurry: from, to. */
-const WALKS = [[0.32, 0.92], [2.34, 2.6], [8.24, 8.5], [9.96, 10.22], [10.66, 10.9], [11.64, 11.9], [14.72, 15.92]];
+const WALKS = [[0.32, 0.92], [2.34, 2.6], [8.24, 8.5], [10.66, 10.9], [11.64, 11.9], [14.72, 15.92]];
+
+// ── and on it goes ──
+const STEP = 7.8; // of who walks, in turns a second times two pi: half of it is a foot
+const SITS = { x: STOOLS[0][0], z: STOOLS[0][1] };
+const ONE = { ...acts(DONE), walks: 0, shows: 0, talks: 0, claps: 0, behind: 0, shades: 0, points: 0, aim: 0, there: 0, holds: 0, tips: 0, rocks: 0, hm: 0 };
+const lives = repertoire({ one: ONE }, {
+  // What will it be like, to sit there? One can see it well. They'd clap.
+  tries: [[10, 12], (r, T) => ({
+    one: [[0.1, { turn: 0.87, look: 0, down: 0.15, lean: 0.12 }, 0.6], [0.6, { x: -0.5, z: 1.34 }, 0.8], [0.62, { walks: 1 }, 0.1], [1.32, { walks: 0 }, 0.1], [1.45, { tall: 0.84, lean: 0.3 }, 0.22], [1.7, { ...SITS }, 0.42], [1.7, { y: 0.56, tall: 1.1 }, 0.24, quick], [1.94, { y: STOOL }, 0.2, falls], [2.14, { tall: 0.88, lean: 0 }, 0.12], [2.28, { tall: 1 }, 0.3],
+      [2.5, { turn: -2.06, down: 0.05 }, 0.8], [3.4, { lean: 0.5 }, 0.7], [4.6, { down: 0.45 }, 0.24], [4.88, { down: 0.05 }, 0.26], [5.5, { claps: 1, lean: 0.2 }, 0.35], [7.0 + r(1), { claps: 0 }, 0.4],
+      [T - 3.1, { turn: -2.27, down: 0.1 }, 0.4], [T - 2.6, { tall: 0.86, lean: 0.3 }, 0.22], [T - 2.35, { x: -0.52, z: 1.3 }, 0.44], [T - 2.35, { y: 0.5, tall: 1.08 }, 0.2, quick], [T - 2.15, { y: 0 }, 0.24, falls], [T - 1.9, { tall: 0.86 }, 0.12], [T - 1.76, { tall: 1, lean: 0.1 }, 0.3], [T - 1.5, { x: P.x, z: P.z }, 0.7], [T - 1.48, { walks: 1 }, 0.1], [T - 0.9, { walks: 0 }, 0.1]],
+  })],
+  // One, two, three, four. Yes.
+  counts: [[5, 5.8], () => ({
+    one: [[0.1, { turn: 1.15, look: 0, down: 0.3, lean: 0.12 }, 0.6], [0.7, { points: 1 }, 0.35], [1.3, { aim: 1, look: 0.06 }, 0.3], [1.9, { aim: 2, look: 0.12 }, 0.3], [2.5, { aim: 3, look: 0.16 }, 0.3], [3.1, { points: 0, down: 0.05 }, 0.45], [3.6, { down: 0.4 }, 0.24], [3.88, { down: 0.05 }, 0.26]],
+  })],
+  // What they will say. And a small bow.
+  rehearses: [[8, 10], (r, T) => ({
+    one: [[0.1, { turn: 0.8, look: 0, down: 0, lean: 0 }, 0.7], [0.8, { talks: 1, tall: 1.03 }, 0.45], [2.8, { talks: 0, shows: 1, look: -0.85 }, 0.45], [4.1, { shows: 0, look: 0 }, 0.45], [4.5, { talks: 1 }, 0.45], [T - 2.6, { talks: 0 }, 0.45], [T - 2.0, { lean: 1.5, down: 0.4, tall: 0.96 }, 0.5], [T - 1.2, { lean: 0, down: 0, tall: 1 }, 0.45]],
+  })],
+  // It isn't quite straight. Now it is. Now it isn't. Now it is.
+  straightens: [[5.4, 6.4], () => ({
+    one: [[0.1, { turn: 4.55, look: 0, down: 0.15, lean: 0 }, 0.7], [0.9, { roll: 0.13 }, 0.4], [1.7, { roll: 0, holds: 1, lean: 0.35 }, 0.4], [2.2, { tips: 1 }, 0.35], [2.65, { roll: -0.13 }, 0.4], [3.3, { tips: -0.6, roll: 0 }, 0.35], [3.8, { tips: 0 }, 0.35], [4.3, { holds: 0, lean: -0.1 }, 0.45]],
+  })],
+  // Is that someone coming? No.
+  peers: [[4.6, 5.8], (r, T) => ({
+    one: [[0.1, { turn: 5.15, look: 0, down: 0, lean: 0 }, 0.8], [0.9, { shades: 1, lean: 0.9, tall: 1.07 }, 0.45], [1.8, { look: 0.35 }, 0.5], [2.6, { look: -0.05 }, 0.5], [T - 1.5, { shades: 0, lean: 0, tall: 0.94, down: 0.2 }, 0.45]],
+  })],
+  // Heel, toe. Heel, toe.
+  rocks: [[5, 8], (r, T) => ({
+    one: [[0.1, { turn: 1.2, look: -0.1, down: 0, lean: 0, behind: 1 }, 0.7], [0.9, { rocks: 1 }, 0.6], [2.4 + r(1), { look: -0.5, down: -0.15 }, 0.6], [T - 1.5, { rocks: 0 }, 0.6]],
+  })],
+  // There it is. It is still there. They all still can.
+  checks: [[4.8, 5.6], () => ({
+    one: [[0.1, { turn: 2.2, look: 0, down: -0.45, lean: 0 }, 0.5], [0.6, { there: 1, tall: 1.09 }, 0.4], [1.6, { there: 0, tall: 1 }, 0.5], [2.1, { down: 0.15 }, 0.26], [2.4, { down: -0.4 }, 0.28]],
+  })],
+}, { seed: 403, pause: [2.8, 6.5] });
+const WAIT = [[0, 0], [0.16, 0.12], [-0.2, 0.2], [0.35, 0.6], [-0.5, 0.45]];
+const BEATS = [0.9, 1.6, 5.5, 6.4, 7.0, 7.9]; // on the way there
+const LATER = [0.9, POP, 2.3, 3.4, 4.6, 5.8, 6.7, 8.1, 9.5, SLAP, CATCH, IN, 12.8, 14, 16];
 
 const body = new THREE.Object3D();
 body.rotation.order = 'YXZ';
@@ -253,6 +298,12 @@ export default function plan({ scene }) {
   const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, BOARD.turn, 0));
   const [turned, other_] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const e_ = new THREE.Euler(0, 0, 0, 'YXZ');
+  /** The upper corner of the screen, on the side where they stand. */
+  const corner_ = ({ x, y, z, ry, rz, s }) => {
+    const [a, b] = [(BOX.w / 2 - 0.05) * s, (BOX.h / 2 - 0.2) * s];
+    const across = a * Math.cos(rz) - b * Math.sin(rz);
+    return [x + across * Math.cos(ry), y + a * Math.sin(rz) + b * Math.cos(rz), z - across * Math.sin(ry) + 0.12];
+  };
   let had = null; // the colleague, when we came in
 
   return {
@@ -266,11 +317,12 @@ export default function plan({ scene }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
-      const rest = now > DONE ? (now - DONE) % 16 : 0;
+      const rests = now > DONE;
+      const life = lives(now - DONE);
       const here = left ? 0 : away;
       // Left behind, the calendar rolls off on its wheels, and what was still in the air is where it belongs.
       const rolls = here + 9.5 * out ** 0.55;
-      const settles = left ? seg(out, 0, 0.25) : 0;
+      const tidies = left ? seg(out, 0, 0.25) : 0;
       /** A place on the calendar, in the room. */
       const on = (x, y, z, o = v3()) => o.set(x, y, z).applyQuaternion(flat).add(spare.set(BOARD.x + rolls, BOARD.y, BOARD.z));
 
@@ -279,7 +331,7 @@ export default function plan({ scene }) {
       const up = goes || seg(t, ...LIFT);
       const down = goes || seg(t, ...DOWN, falls);
       const { day } = days(now);
-      const one = now < 0 ? comes(t) : acts(now);
+      const one = rests ? { ...life.one } : { ...ONE, ...(now < 0 ? comes(t) : acts(now)) };
       if (now > 2.6 && now < 7.8) {
         // With the frame: they go as far as it goes.
         const back = span(now, 3.28, 3.36, 3.37, 3.42) + span(now, 4.48, 4.56, 4.57, 4.62) + 1.4 * span(now, 5.5, 5.72, 5.74, 5.82);
@@ -289,22 +341,29 @@ export default function plan({ scene }) {
         one.y += f.y * (1 - down);
         one.roll += f.roll * (1 - down);
         const aside = span(t, 7.24, 7.3, 7.4, 7.46);
-        one.y += 0.05 * aside * Math.abs(Math.sin(t * 13));
+        one.y += 0.05 * aside * Math.abs(Math.sin(t * STEP));
       } else {
-        const walks = Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.08, b - 0.08, b)));
-        one.y += walks * 0.075 * Math.abs(Math.sin(now * 13));
-        one.roll += walks * 0.06 * Math.sin(now * 13);
+        const walks = rests ? one.walks : Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.1, b - 0.1, b)));
+        one.y += walks * 0.07 * Math.abs(Math.sin(now * STEP));
+        one.roll += walks * 0.06 * Math.sin(now * STEP);
       }
-      // Later on: still nobody, there on the stools. No matter.
-      const later = span(rest, 7, 7.7, 9.6, 10.4);
-      one.turn += (1.35 - PLANNER.turn) * later;
-      one.look += 0.38 * later + 0.35 * later * Math.sin(((rest - 7.7) / 1.9) * Math.PI);
-      one.down += 0.6 * later;
+      if (rests) {
+        const quiet = (1 - life.on) * seg(now, DONE, DONE + 1);
+        const [side, low] = glances(now - DONE, WAIT, { seed: 6, every: [3, 8] });
+        const [sways] = settles(now - DONE, { seed: 4, every: [4, 9], takes: 1.1 });
+        one.look += side * quiet;
+        one.down += low * quiet;
+        one.lean += 0.1 * sways * quiet;
+        one.roll += 0.02 * sways * quiet;
+        one.y += 0.05 * one.rocks * (0.5 - 0.5 * Math.cos(life.k * 2.5));
+        one.lean += 0.22 * one.rocks * Math.sin(life.k * 2.5);
+      }
 
       let screen = blend({ ...MONITOR, y: MONITOR.y + (one.high || 0) * (1 - up) }, overhead({ ...one, y: one.y + (one.high || 0) }, { tilt: (now < 0 ? f.tilt : 0) + (one.tips || 0) }), up);
       // Forward first, clear of their own head, and only then down.
       const ahead = goes || seg(t, 7.2, 7.5);
       screen = { ...blend(screen, LEFT_AT, down), z: mix(screen.z, LEFT_AT.z, ahead), x: mix(screen.x, LEFT_AT.x, Math.max(down, ahead * 0.8)) };
+      if (one.tips && now > 0) Object.assign(screen, { rz: 0.05 * one.tips, y: screen.y + 0.05 * Math.abs(one.tips) });
       Object.assign(hero, placed(screen));
       if (!left && !again && !room.holds(group)) {
         had = colleague();
@@ -348,10 +407,14 @@ export default function plan({ scene }) {
       heads.forEach((o, i) => {
         // Not then: they shake their heads. And when it comes past: yes, that suits me.
         const cannot = BUSY[i].includes(col) && now < 8 ? eased : 0;
-        const nod = (s) => span(now, s, s + 0.14, s + 0.18, s + 0.36);
-        const yes = nod(PASSES[i]) + nod(PASSES[i] + 0.36) + 0.8 * nod(14.2);
+        const nod = (s) => nodAt(now, s);
+        const yes = nod(PASSES[i]) + nod(PASSES[i] + 0.46) + 0.8 * nod(14.3);
         const follows = mix(0.25, 0.75, day / 3) * (1 - seg(now, 15.0, 16.0));
-        o.rotation.set(0.12 + 0.55 * yes, follows + 0.5 * cannot * Math.sin((now - asked) * 19), 0);
+        // Later on they look about; and when they are asked again: yes, still.
+        const [side, low] = rests ? glances(now - DONE, HEADS, { seed: 20 + i, every: [5, 14], takes: 0.8 }) : HEADS[0];
+        const still = life.is === 'checks' ? nodAt(life.k, 2.7 + i * 0.14) : 0;
+        const settled = seg(now, DONE, DONE + 1);
+        o.rotation.set(0.12 + 0.55 * Math.max(yes, still) + low * settled, follows + side * settled + 0.5 * cannot * Math.sin((now - asked) * 15), 0);
       });
 
       // ── the thing that is in the way ──
@@ -365,8 +428,8 @@ export default function plan({ scene }) {
         other.quaternion.setFromEuler(e_.set(-0.25, one.turn - Math.PI, 0));
         other.quaternion.slerp(flat, 1 - seg(now, LOOSE, LOOSE + 0.12));
         if (now < LOOSE + 0.12) other.position.lerp(on(column(FREE), cell(FREE, MOVED, spare).y, 0.075 + 0.2, at), 1 - seg(now, LOOSE, LOOSE + 0.12));
-        other.position.lerp(on(column(FREE + 1), cell(FREE + 1, MOVED, spare).y, 0.075, at), Math.max(stuck, settles));
-        other.quaternion.slerp(flat, Math.max(stuck, settles));
+        other.position.lerp(on(column(FREE + 1), cell(FREE + 1, MOVED, spare).y, 0.075, at), Math.max(stuck, tidies));
+        other.quaternion.slerp(flat, Math.max(stuck, tidies));
       }
 
       // ── who looks for it ──
@@ -374,16 +437,19 @@ export default function plan({ scene }) {
       const mine = who.holds(group);
       const it = (o, dx = 0, dy = 0, dz = 0) => grasp(one, [o.x + dx, o.y + dy, o.z + dz]);
       let r = [0.4, 0.55, 0.12];
-      const swings = Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.1, b - 0.1, b))) * 0.18 * Math.sin(now * 13);
+      const swings = (rests ? one.walks : Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.12, b - 0.12, b)))) * 0.18 * Math.sin(now * STEP);
       let l = [-0.4, 0.55, 0.12 + swings];
       // Under it, or at its sides. (Two places in the room; which hand is at which depends on where they look.)
-      const g = again ? 0 : seg(t, 0.52, 0.72) * (1 - seg(now, 0.04, 0.24));
+      const g = again ? 0 : seg(t, 0.52, 0.72) * (1 - seg(now, 0.04, 0.42));
       if (g) {
         const h = grips({ x: 0, z: 0 }, screen, 1 - Math.min(up, 1 - down * 0.9));
         const sides = [[h.lx, h.ly, h.lz], [h.rx, h.ry, h.rz]];
-        if (Math.cos(one.turn) < -0.01) sides.reverse();
-        l = hold(l, [[g, grasp(one, sides[0])]]);
-        r = hold(r, [[g, grasp(one, sides[1])]]);
+        // When they turn round under it the hands change places, one after the other, along its lower edge.
+        const back_ = 1 - seg(t, 1.95, 2.5);
+        const fore = 0.14 * Math.sin(Math.PI * back_);
+        const [a, b] = sides;
+        l = hold(l, [[g, grasp(one, [mix(a[0], b[0], back_), mix(a[1], b[1], back_), mix(a[2], b[2], back_) + fore])]]);
+        r = hold(r, [[g, grasp(one, [mix(b[0], a[0], back_), mix(b[1], a[1], back_), mix(b[2], a[2], back_) - fore])]]);
       }
       if (now > 0) {
         const edge = on(column(day) - (CELL.w + 0.14) / 2, -1.02, 0.17, at).toArray();
@@ -398,6 +464,13 @@ export default function plan({ scene }) {
         // Out of the picture with it.
         const [c, n] = [Math.cos(LEFT_AT.ry), Math.sin(LEFT_AT.ry)];
         const comesOut = 0.08 + 0.06 * seg(now, 1.06, 1.26, quick) + 0.34 * seg(now, 1.32, POP, falls);
+        // One finger, at whichever stool it is.
+        const toward = ([a, b], [c_, d], k) => {
+          const [x, y, z] = grasp(one, [mix(a, c_, k), STOOL, mix(b, d, k)]);
+          const far = Math.hypot(x, y - 0.95, z);
+          return [(x / far) * 0.78, 0.95 + ((y - 0.95) / far) * 0.78, (z / far) * 0.78];
+        };
+        const beat_ = 0.5 - 0.5 * Math.cos(life.k * 11);
         // The hand that is nearest to us has the session; the other one does the work.
         l = hold(l, [
           [span(now, 0.9, 1.06, POP, POP + 0.14), it(at.set(LEFT_AT.x + 0.5 * c + comesOut * (n + 0.6), LEFT_AT.y + 0.12, LEFT_AT.z - 0.5 * n + comesOut * c))],
@@ -413,6 +486,9 @@ export default function plan({ scene }) {
           [lets, [-0.46, 1.4, 0.1]],
           [cheers, [-0.46, 1.55, 0.1]],
           [span(now, 15.95, 16.15, 16.7, 16.95), grasp(one, pat)],
+          [one.behind, [-0.33, 0.62, -0.26]],
+          [one.talks, [-0.42 + 0.06 * Math.sin(life.k * 2.7), 0.95 + 0.12 * Math.sin(life.k * 3.7), 0.44]],
+          [one.claps, [-0.13 - 0.07 * beat_, 0.98, 0.5]],
         ]);
         r = hold(r, [
           [shoves, grasp(one, edge)],
@@ -423,6 +499,14 @@ export default function plan({ scene }) {
           [lifts, under(-1)],
           [lets, [0.46, 1.4, 0.1]],
           [cheers, [0.46, 1.55, 0.1]],
+          [one.behind, [0.33, 0.62, -0.26]],
+          [one.talks, [0.42 + 0.06 * Math.sin(life.k * 3.1), 0.95 + 0.12 * Math.sin(life.k * 3.1 + 2), 0.44]],
+          [one.claps, [0.13 + 0.07 * beat_, 0.98, 0.5]],
+          [one.shades, [0.12, 1.42, 0.42]],
+          [one.points, toward(STOOLS[Math.floor(one.aim)], STOOLS[Math.min(Math.floor(one.aim) + 1, 3)], one.aim % 1)],
+          [one.there, [0.14, 1.72, 0.5]],
+          [one.shows, [0.62, 1.05, 0.12]],
+          [one.holds, grasp(one, corner_(screen))],
         ]);
       }
       if (mine) who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
@@ -430,7 +514,7 @@ export default function plan({ scene }) {
       // ── the session: in their hand, on their head, in the air, on the calendar ──
       const { h } = highs(now);
       stretch(now > IN ? h : LOW);
-      const lands = Math.max(seg(now, IN - 0.16, IN, falls), settles);
+      const lands = Math.max(seg(now, IN - 0.16, IN, falls), tidies);
       const { head } = who.one.parts;
       if (now >= IN) on(column(FREE), FOOT + h / 2, 0.075, session.position), session.quaternion.copy(flat);
       else {
@@ -485,6 +569,7 @@ export default function plan({ scene }) {
         tx: mix(0.2, 0, back),
         ty: mix(mix(1.75, 1.85, over_), 1.85, back),
         tz: mix(-1, 0, over_),
+        beat: rests ? 40 + 2 * life.n + (life.is ? 1 : 0) : BEATS.filter((s) => t > s).length + LATER.filter((s) => now > s).length,
       });
     },
   };
