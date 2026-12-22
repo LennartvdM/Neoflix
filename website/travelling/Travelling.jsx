@@ -1462,6 +1462,7 @@ export default function Travelling() {
             <Film
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
+              begins={s === 0}
               back={!!told?.[sceneOf(s, q)]}
               flightRef={flightRef}
               next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}

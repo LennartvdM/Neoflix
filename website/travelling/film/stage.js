@@ -107,7 +107,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (now) on(now.name).group.visible = true;
       s.group.visible = false;
     },
-    /** Goes to scene `name` at second `t`. `at` 'end': comes back to it, already arrived. */
+    /**
+     * Goes to scene `name` at second `t`. `at` 'end': comes back to it, already
+     * arrived. 'here': the visit opens on it, at the moment of arriving.
+     */
     go(name, unit, t, at = 'start') {
       if (now?.name === name) {
         now.next = null;
@@ -130,7 +133,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         building.lift(unit, t, TURN);
         building.go(name, t, end ? BACK * 0.9 : s.journey * ARRIVE);
       } else building.put(name, unit);
-      now = { name, unit, prev: null, from: t, start: end ? t - s.journey : t, since: end ? t - 60 : t + s.journey * 0.6 };
+      now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at) {

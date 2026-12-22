@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * The film: one canvas over the whole stage, behind the caption and the
  * glass. It plays the scene it is told to (`scene`, `unit`); `back` says
  * it has been told already: it is there at once.
+ * `begins`: this is where the film itself begins.
  *
  * `flightRef` is the clock it shares with the camera (Travelling.jsx,
  * useCamera): `lasts` tells the camera how long the flight is, `pace` how
@@ -13,11 +14,12 @@ import React, { useEffect, useRef, useState } from 'react';
  * no film and `onNone` says so. `still`: one picture per scene, no motion.
  */
 const MOST = 2; // device pixels per pixel, at most
-export default function Film({ scene, unit, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
+export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
   const timeRef = useRef(0);
+  const openRef = useRef(true);
   const noneRef = useRef(onNone);
   noneRef.current = onNone;
 
@@ -57,7 +59,10 @@ export default function Film({ scene, unit, back, next, shown, still, w, h, scal
     fit();
     if (still) stageRef.current.still(scene, unit);
     else {
-      stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : 'start');
+      // A link to an answer: the card gives it at once, so the film is there too.
+      const opens = openRef.current && !begins;
+      openRef.current = false;
+      stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
       stageRef.current.draw(timeRef.current);
     }
   }, [ready, scene, unit, still, w, h, scale, x, y, tall]);

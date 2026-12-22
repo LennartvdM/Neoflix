@@ -7,6 +7,9 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **"All four" in the building**: stepping back shows the drawn map, while
+  the units are floors now. Could the four floors be seen at once, each with
+  its answer? The map would stay for the ways between questions.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - On film: the card with the evidence hangs over the student at 1440.
@@ -32,6 +35,22 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 28. A link opens where it arrives (2026-12-22)
+
+**Looked at:** nine places at rest and the jump from 01 to 07, all in the new
+building. The number, the wall and the ring sit well everywhere; the jump
+passes doors 02 to 06 and stops at 07.
+
+**Seen:** someone who opens a link to an answer has the card at once, while
+the film was still asking the question, with nobody on the stage.
+**Now** the film opens there at the moment of arriving (`'here'` in
+`stage.js`), and its people come up straight away. The story still begins at
+its beginning.
+
+**What it taught:** the walk is only to be trusted when nothing runs beside
+it: six faults with another test next to it, none alone.
+**Kept.**
 
 ### 27. The panel is one line (2026-12-22)
 
