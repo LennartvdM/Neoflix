@@ -287,6 +287,9 @@ working in; they're short, and GitHub renders them when browsing too.
     the page's `edit`, or plainly) — then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
     characters — never regenerate these files from an AST.
+    The gate lets an editor change nothing else in them
+    (`studio/core/onlyWords.js`): a value the Studio should edit has to be
+    in the page's `names` in `site.pages.js`, and be plain data.
 
 14. **The toolbox's structure is written down once, and nobody types a
     number.** `docs-content/SUMMARY.md` is one nested list: nesting is

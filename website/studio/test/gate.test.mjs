@@ -432,6 +432,7 @@ test('however often it is renewed, a session ends 90 days after the Google sign-
 // =============================================================================
 
 test('only the Studio’s own calls on its own repository get through', async () => {
+  // (What a branch may move to is asked of GitHub first; the next test is about that.)
   const { gate, calls } = setup();
   const session = await signIn(gate);
   const call = (method, path, body) =>
@@ -497,9 +498,6 @@ test('only the Studio’s own calls on its own repository get through', async ()
   // what the Studio does do
   const allowed = [
     ['DELETE', `${R}/git/refs/heads/studio/old-change`],
-    ['PATCH', `${R}/git/refs/heads/main`, { sha, force: false }],
-    ['POST', `${R}/git/refs`, { ref: 'refs/heads/studio/new', sha }],
-    ['POST', `${R}/merges`, { base: 'studio/new', head: 'main' }],
     ['GET', `${R}/git/matching-refs/heads/studio`],
     ['POST', `${R}/git/trees`, { base_tree: sha, tree: [
       { path: 'docs-content/level-1/a b.md', mode: '100644', type: 'blob', sha },
@@ -522,6 +520,80 @@ test('only the Studio’s own calls on its own repository get through', async ()
   const blob = '{ "content":"aGk=",   "encoding" : "base64" }';
   await get(gate, `/studio-api/gate${R}/git/blobs`, { method: 'POST', headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: blob });
   assert.equal(Buffer.from(calls.at(-1).body).toString(), blob);
+});
+
+test('a branch moves only to words: whatever is sent, and however it came about', async (t) => {
+  const HOME = 'website/pages/home/content.js';
+  const META = 'website/shared/routeMeta.js';
+  const home = "/** The tagline. */\nexport let TAGLINE = 'Old words';\n";
+  const meta = "import { SITE_NAME } from '../site.config.js';\nexport const ROUTE_META = { '/': { title: `Home | ${SITE_NAME}` } };\nexport const OG_IMAGE_ALT = 'A picture';\n";
+  const gh = await startFakeGitHub({ owner: 'LennartvdM', repo: 'Neoflix', files: { 'docs-content/README.md': '# Welcome\n', [HOME]: home, [META]: meta, 'build.sh': 'true\n' } });
+  t.after(() => gh.close());
+  const gate = createGate({ env: { ...ENV, STUDIO_GITHUB_TOKEN: gh.token }, now: () => T0, fetch: googleFetch({}, (url, init) => fetch(`${gh.apiBase}${String(url).slice('https://api.github.com'.length)}`, init)) });
+  const session = await signIn(gate);
+  const call = async (method, path, body) => {
+    const res = await get(gate, `/studio-api/gate${R}${path}`, { method, headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    return { status: res.status, ...(res.status === 204 ? {} : await res.json()) };
+  };
+  const main = gh.head('main');
+  /** A commit on top of `parent`, made through the gate like the Studio does. */
+  const commit = async (path, content, parent = main, mode = '100644') => {
+    const blob = content === null ? { sha: null } : await call('POST', '/git/blobs', { content: Buffer.from(content).toString('base64'), encoding: 'base64' });
+    const tree = await call('POST', '/git/trees', { base_tree: gh.objects.get(parent).tree, tree: [{ path, mode, type: 'blob', sha: blob.sha }] });
+    if (tree.status !== 201) return tree;
+    return (await call('POST', '/git/commits', { message: 'x', tree: tree.sha, parents: [parent] })).sha;
+  };
+  /** The same behind the gate's back: a commit GitHub has from elsewhere, such as a fork. */
+  const elsewhere = (files, parent = main) => {
+    const flat = gh.flatten(gh.objects.get(parent).tree);
+    for (const [path, { text, mode = '100644' }] of Object.entries(files)) flat.set(path, { sha: gh.putBlob(Buffer.from(text)), mode });
+    return gh.putCommit({ tree: gh.buildTree(flat), parents: [parent], message: 'x', author: { name: 'x' } });
+  };
+  const branch = '/git/refs/heads/studio/a';
+  assert.equal((await call('POST', '/git/refs', { ref: 'refs/heads/studio/a', sha: main })).status, 201);
+
+  const refused = async (sha, why) => {
+    const at = gh.head('studio/a');
+    const move = await call('PATCH', branch, { sha, force: false });
+    assert.equal(move.status, 403, `moved: ${why}`);
+    assert.equal((await call('POST', '/git/refs', { ref: 'refs/heads/studio/b', sha })).status, 403, `started: ${why}`);
+    assert.equal((await call('PATCH', '/git/refs/heads/main', { sha, force: false })).status, 403, `live: ${why}`);
+    assert.equal(gh.head('studio/a'), at);
+    assert.equal(gh.head('main'), main);
+    return move.message;
+  };
+  assert.match(await refused(await commit(HOME, `${home}console.log(1);\n`), 'a line of code'), /only changes the words in website\/pages\/home\/content\.js/);
+  await refused(await commit(HOME, home.replace("'Old words'", 'String(process.version)')), 'a call where a text was');
+  await refused(await commit(HOME, home.replace("'Old words'", '`${globalThis.x}`')), 'code inside a text');
+  await refused(await commit(META, meta.replace('../site.config.js', '../other.js')), 'another import');
+  await refused(await commit(META, meta.replace('| ${SITE_NAME}', '| ${(() => 1)()}')), 'code where a name stood');
+  await refused(await commit(HOME, null), 'the file taken away');
+  await refused(elsewhere({ 'build.sh': { text: 'false\n' } }), 'a file that isn’t hers');
+  await refused(elsewhere({ 'docs-content/link.md': { text: '../build.sh', mode: '120000' } }), 'a link to another file');
+  await refused(elsewhere({ 'docs-content/page.html': { text: '<p>' } }), 'a page of its own');
+  assert.equal((await commit('docs-content/link.md', '../build.sh', main, '120000')).status, 403);
+  assert.equal((await commit('docs-content/.gitbook/assets/x.js', 'x')).status, 403);
+
+  // Unrelated history, and a change request or a branch that isn't the Studio's.
+  const alien = gh.putCommit({ tree: gh.buildTree(gh.flatten(gh.objects.get(main).tree)), parents: [], message: 'x', author: { name: 'x' } });
+  assert.equal((await call('POST', '/git/refs', { ref: 'refs/heads/studio/b', sha: alien })).status, 403);
+  assert.equal((await call('PATCH', branch, { sha: alien, force: false })).status, 422, 'GitHub’s own refusal: not a step forward');
+  assert.equal((await call('POST', '/merges', { base: 'studio/a', head: elsewhere({ 'build.sh': { text: 'false\n' } }) })).status, 403);
+  gh.refs.set('refs/heads/feature', elsewhere({ 'build.sh': { text: 'false\n' } }));
+  const pr = await (await fetch(`${gh.apiBase}${R}/pulls`, { method: 'POST', headers: { authorization: `Bearer ${gh.token}`, 'content-type': 'application/json' }, body: JSON.stringify({ title: 'x', body: '', head: 'feature', base: 'main' }) })).json();
+  assert.equal((await call('PUT', `/pulls/${pr.number}/merge`, { merge_method: 'squash' })).status, 403);
+  assert.equal(gh.head('main'), main);
+
+  // Words go through: on a change request, brought up to date with live, and straight to live.
+  const one = await commit(HOME, home.replace('Old words', 'New words; process.exit() is a text here'));
+  assert.equal((await call('PATCH', branch, { sha: one, force: false })).status, 200);
+  gh.commitFiles('main', { 'build.sh': 'echo developer\n' }, 'The developer’s');
+  assert.equal((await call('POST', '/merges', { base: 'studio/a', head: 'main' })).status, 201, 'the developer’s code comes along with live');
+  const two = await commit(META, meta.replace('Home |', 'Start |'), gh.head('studio/a'));
+  assert.equal((await call('PATCH', branch, { sha: two, force: false })).status, 200);
+  assert.equal((await call('POST', '/git/refs', { ref: 'refs/heads/studio/older', sha: main })).status, 201, 'a branch may start at an earlier live');
+  const direct = await commit('docs-content/new.md', '# New\n', gh.head('main'));
+  assert.equal((await call('PATCH', '/git/refs/heads/main', { sha: direct, force: false })).status, 200);
 });
 
 test('GitHub refusing the server is never mistaken for her sign-in failing', async () => {

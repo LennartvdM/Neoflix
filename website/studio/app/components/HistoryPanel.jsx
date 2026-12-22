@@ -18,6 +18,7 @@ import { ui } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
 import { isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
+import { namesIn, withWordsOf } from '../../core/onlyWords.js';
 import { Avatar, Button, IconButton, Dialog, Segmented, Spinner, Badge, useAsk, toast, useTick, Presence } from './ui.jsx';
 import Diff, { ContentView, DiffStat, isBinaryPath, isProsePath, useDiffModel } from './Diff.jsx';
 import '../styles/review.css';
@@ -340,7 +341,10 @@ export function RestoreButton({ path, v, onRestored, size, label = 'Restore this
     if (!ok) return;
     setBusy(true);
     try {
-      await writeText(path, v.self);
+      // A site page's words live among code; that stays as it is now.
+      const text = namesIn(path) ? withWordsOf(path, await readText(path), v.self) : v.self;
+      if (text == null) throw new Error('This page has been rebuilt since, and the old version no longer fits. Copy the words you want from it instead.');
+      await writeText(path, text);
       const rel = isDocPath(path) ? docRel(path) : null;
       toast(`Restored the version from ${shortDate(it.date)}. It’s an unsaved change — save to keep it.`, {
         tone: 'success',

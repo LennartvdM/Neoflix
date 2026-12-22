@@ -83,6 +83,7 @@ import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES } from '../core/sitePages.js';
 import { ADDRESS_FILES } from '../core/addresses.js';
+import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';
@@ -115,6 +116,10 @@ const SHA = '[0-9a-f]{40}';
 // lists for the site's own pages. That list is outside what it allows, so
 // nobody can widen it from the Studio (gate.test.mjs).
 export const EDITABLE_PREFIX = 'docs-content/';
+// In the toolbox: pages, and what a page can show or offer to download.
+// Nothing a browser would run.
+const TOOLBOX_FILE = /\.(md|png|jpe?g|gif|webp|avif|svg|mp4|m4v|mov|webm|mp3|m4a|wav|ogg|vtt|srt|pdf|docx?|xlsx?|pptx?|odt|ods|odp|csv|txt|rtf|zip)$/i;
+const isToolboxFile = (path) => path.startsWith(EDITABLE_PREFIX) && TOOLBOX_FILE.test(path);
 // Plus the two tables that keep a moved or deleted page's address answered.
 export const EDITABLE_FILES = [...Object.keys(SITE_FILES), ...ADDRESS_FILES];
 // The papers' PDFs, which the publications editor can replace: one level
@@ -127,7 +132,8 @@ const editable = (path) =>
   typeof path === 'string' &&
   !/[\\\0]/.test(path) &&
   !path.split('/').some((seg) => seg === '' || seg === '.' || seg === '..') &&
-  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path) || isPaperPdf(path) || isPagePicture(path));
+  (isToolboxFile(path) || EDITABLE_FILES.includes(path) || isPaperPdf(path) || isPagePicture(path));
+const PLAIN_FILE = '100644'; // git's mode for an ordinary file: not a link to another one, not a program
 
 // What github.js calls, relative to /repos/{owner}/{repo}. Anything else is refused.
 export const ROUTES = [
@@ -410,6 +416,72 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return res;
   };
 
+  // --- what a branch may move to ----------------------------------------------
+
+  const repoGet = async (path) => {
+    const res = await github('GET', `/repos/${owner}/${repoName}${path}`);
+    return res.ok ? res.json() : null;
+  };
+  let live = null;
+  const liveBranch = async () => (live ||= (await repoGet(''))?.default_branch || null);
+
+  /** Every file at a commit: Map(path → { sha, mode }), or null. */
+  async function filesAt(commit) {
+    const t = await repoGet(`/git/trees/${commit}?recursive=1`);
+    return Array.isArray(t?.tree) && !t.truncated ? new Map(t.tree.filter((e) => e.type !== 'tree').map((e) => [e.path, { sha: e.sha, mode: e.mode }])) : null;
+  }
+  const textOf = async (sha) => {
+    const b = await repoGet(`/git/blobs/${sha}`);
+    return typeof b?.content === 'string' ? Buffer.from(b.content, 'base64').toString('utf8') : null;
+  };
+
+  /**
+   * Why a branch may not go from one commit to another, or null when it may:
+   * only files the Studio edits, and only words in those that are code
+   * (core/onlyWords.js). It looks at the files as they would be, not at what
+   * was sent, so it doesn't matter how the commit came about.
+   */
+  async function objection(from, to) {
+    if (from === to) return null;
+    const [was, is] = await Promise.all([filesAt(from), filesAt(to)]);
+    if (!was || !is) return 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
+    const changed = [...new Set([...was.keys(), ...is.keys()])].filter((p) => was.get(p)?.sha !== is.get(p)?.sha || was.get(p)?.mode !== is.get(p)?.mode);
+    for (const p of changed) {
+      if (!editable(p) || (is.has(p) && is.get(p).mode !== PLAIN_FILE)) return `The Studio doesn't edit ${p.slice(0, 120)}.`;
+    }
+    const checks = await Promise.all(
+      changed.filter(namesIn).map(async (p) => {
+        const [a, b] = await Promise.all([was.get(p), is.get(p)].map((f) => (f ? textOf(f.sha) : null)));
+        return onlyWords(p, a, b) ? null : p;
+      }),
+    );
+    const code = checks.find(Boolean);
+    return code ? `The Studio only changes the words in ${code}, and this changes more than that. Nothing was saved.` : null;
+  }
+
+  /** The same for every way of moving a branch. */
+  async function mayMove(method, sub, body) {
+    const no = 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
+    const isSha = (x) => new RegExp(`^${SHA}$`).test(String(x || ''));
+    if (method === 'PATCH' && sub.startsWith('/git/refs/heads/')) {
+      const now = (await repoGet(`/git/ref/heads/${sub.slice('/git/refs/heads/'.length)}`))?.object?.sha;
+      return isSha(now) && isSha(body.sha) ? objection(now, body.sha) : no;
+    }
+    if (method === 'POST' && sub === '/git/refs') {
+      // A new branch starts from the live site, now or earlier.
+      const main = await liveBranch();
+      const base = main && isSha(body.sha) && (await repoGet(`/compare/${encodeURIComponent(main)}...${body.sha}`))?.merge_base_commit?.sha;
+      return isSha(base) ? objection(base, body.sha) : no;
+    }
+    if (method === 'POST' && sub === '/merges') return body.head === (await liveBranch()) ? null : 'The Studio only brings live changes into a change request this way.';
+    if (method === 'PUT' && /\/merge$/.test(sub)) {
+      const pr = await repoGet(sub.replace(/\/merge$/, ''));
+      const ours = pr?.head?.ref?.startsWith('studio/') && pr.head.repo?.full_name?.toLowerCase() === `${owner}/${repoName}`.toLowerCase();
+      return ours && pr.base?.ref === (await liveBranch()) ? null : 'The Studio only merges its own change requests.';
+    }
+    return null;
+  }
+
   // --- routes -----------------------------------------------------------------
 
   async function start(url) {
@@ -604,11 +676,19 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (method === 'POST' && sub === '/git/trees') {
       // On top of an existing tree, and only files the Studio edits.
       if (!/^[0-9a-f]{40}$/.test(String(body.base_tree || '')) || !Array.isArray(body.tree)) return json(403, { message: 'The Studio only saves changes on top of the current files.' });
-      const stray = body.tree.find((e) => !editable(e?.path));
+      const stray = body.tree.find((e) => !editable(e?.path) || e.mode !== PLAIN_FILE);
       if (stray) return json(403, { message: `The Studio doesn't edit ${String(stray?.path).slice(0, 120)}.` });
     }
     if (method === 'PATCH' && /^\/issues\/\d+$/.test(sub)) body = pick(body, ['state', 'state_reason']); // resolve / reopen, nothing else
     if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub)) body = pick(body, ['title', 'body', 'state']);
+
+    let no;
+    try {
+      no = await mayMove(method, sub, body);
+    } catch (e) {
+      return json(502, { message: `The Studio's server couldn't reach GitHub: ${e.message}` }, renewed);
+    }
+    if (no) return json(403, { message: no }, renewed);
 
     // Her name on the work.
     const by = s.name;

@@ -82,8 +82,11 @@ What ties it to Neoflix, largest first:
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
-- [ ] The site's name, address and contact, set from the Studio. They are
-      in `site.config.js`, which the sign-in gate rightly refuses to editors.
+- [x] What an editor sends is checked for being words, on the server.
+- [ ] The site's name and contact, set from the Studio. They are in
+      `site.config.js`, which the sign-in gate refuses to editors. Now that
+      it can tell a word from anything else, it could open those two values
+      and keep the repository and the address shut.
 - [x] A second pair of eyes before publishing, chosen for each person and
       kept by the server.
 - [ ] How much the Studio explains, as one setting she turns down.
@@ -289,3 +292,20 @@ built, with all old addresses answered. The same deletion as it was before
 stops the build. *Not proven:* two people moving the same page at once.
 *Learnt:* a rule the build enforces needs somebody who keeps it for the
 editor; else it is a trap that only springs after she has pressed Merge.
+
+**2026-12-22, words and nothing else.** *Expected:* opening the site's name
+to editors, by letting the gate into `site.config.js`. *Did something else
+first:* the gate knew which files an editor may write and not what was in
+them, and the words live in files that are code. An invited editor should
+not have to be trusted with more than words. Now the server compares before
+and after at every place where a branch can move. *Proven:* a test that
+tries some fifteen ways round it, on real git objects; every text and number in
+every content module changed and let through; all four pages edited in the
+real Studio behind the gate, saved and merged; the one edit to these files
+made from the Studio so far passes as well. *Found on the way:* restoring an
+old version of a site page would have put the old code back too. It brings
+back the words now. *Costs:* three to five extra questions to GitHub a save.
+*Not proven:* how long that takes on the real thing; the imitation answers
+at once. *Learnt:* check what comes out, not what goes in. The first plan
+was to look at the files as they are sent, and there is more than one way to
+make a commit.

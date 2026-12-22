@@ -509,6 +509,16 @@ posts on each commit.
   Function) stores nothing; it lets through only the GitHub calls the
   Studio makes, on this repository, on the files the Studio edits, and
   never a forced overwrite of a branch.
+- **Words, never code.** The site's words live in JavaScript files, and the
+  build runs some of them. So before a branch moves, the server compares
+  every file as it was and as it would be: only files the Studio edits, all
+  of them ordinary files, and in the content modules only the values the
+  Studio shows as fields (`core/onlyWords.js`). It looks at the outcome, not
+  at what was sent, and only the Studio's own change requests can be merged.
+  In the toolbox's folder only pages, pictures, video, sound and documents
+  are taken. *Restore this version* follows the same rule: it brings back
+  the words and leaves the code as it is now. Someone who signs in with
+  GitHub works with their own rights there, and none of this applies.
 - With the session the server hands the browser a small profile: her
   name, her Google picture and Google's opaque number for the account.
   The picture is fetched once by the server and handed over as data, so

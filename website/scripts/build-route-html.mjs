@@ -425,6 +425,8 @@ function redirects(pages) {
 
   const rule = (from, target) => {
     if (target !== '' && !pages[target]) problems.push(`${from} → /toolbox/${target}: no such page`);
+    // One rule a line, split on spaces: an address with either would be another rule.
+    if (/\s/.test(from)) problems.push(`${JSON.stringify(from)}: an address has no spaces`);
     const key = from.toLowerCase();
     if (seen.has(key)) {
       if (seen.get(key) !== target) problems.push(`${from}: two different destinations`);
