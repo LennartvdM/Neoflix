@@ -11,7 +11,13 @@ export const LESSONS_PAGE = {
   formHeading: 'Share a lesson',
   formLede: 'A few paragraphs are enough. We read every lesson before it appears here, and write to you if something is unclear.',
   thanks: 'Thank you. We’ll read it, and put it on this page if it fits.',
+  answerButton: 'We tried this too',
+  answerLede: 'Tell what happened with you. That it went differently is worth just as much.',
+  answerThanks: 'Thank you. We’ll read it, and put it under this lesson if it fits.',
 };
 
 /** Newest first. */
 export const LESSONS = [];
+
+/** Answers to them, oldest first; `to` is the id of the lesson. */
+export const LESSON_ANSWERS = [];

@@ -6,7 +6,7 @@
  * A visitor's browser posts to CONTRIBUTE_PATH; the Studio reads the list
  * and clears it through the gate (gate.js, /studio-api/contributions),
  * editors only. One document each, in Netlify Blobs, under the day it came
- * in: { id, kind, on, item, email, taken }. `item` is what may go on the
+ * in: { id, kind, on, to, item, email, taken }. `to` is what an answer answers, `item` is what may go on the
  * page. The address is only there when someone gave it, is shown to editors
  * alone, and goes when the rest does. No IP address, browser or cookie is
  * kept or asked for.
@@ -33,7 +33,7 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
   const keys = async () => ((await store.list({ prefix: PREFIX }))?.blobs || []).map((b) => b.key);
   const newId = (one) => `${one.toLowerCase().replace(/[^a-z]+/g, '-')}-${[...random(10)].map((b) => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('')}`;
 
-  /** POST { kind, item, email, agreed, website } → 200 { ok }, or why not. */
+  /** POST { kind, item, email, agreed, website, to } → 200 { ok }, or why not. */
   async function send(req) {
     if (!kinds.length) return json(404, { message: 'Nothing can be sent in here.' });
     if (req.method !== 'POST') return json(405, { message: 'POST only.' });
@@ -52,7 +52,7 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
     if (!kind) return json(400, { message: 'That can’t be sent in here.' });
     // A field people don't see. Whoever fills it in is told all went well.
     if (body.website) return json(200, { ok: true });
-    const { item, email, faults } = checkSent(kind, body);
+    const { item, email, faults, to } = checkSent(kind, body);
     if (Object.keys(faults).length) return json(400, { message: 'Something isn’t right yet.', faults });
     try {
       const day = dayOf(now());
@@ -62,7 +62,7 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
         return json(503, { message: 'So much has come in that nothing more fits right now. Try again tomorrow.' });
       }
       const id = newId(kind.one);
-      await store.setJSON(`${PREFIX}${day}/${id}`, { id, kind: kind.id, on: day, item, ...(email && { email }) }, { onlyIfNew: true });
+      await store.setJSON(`${PREFIX}${day}/${id}`, { id, kind: kind.id, on: day, ...(to && { to }), item, ...(email && { email }) }, { onlyIfNew: true });
       return json(200, { ok: true });
     } catch (e) {
       log(`contributions: couldn't keep one: ${e.message}`);

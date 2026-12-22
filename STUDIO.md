@@ -234,6 +234,11 @@ page's editor before that. Then the kind has a page with a form, and the Studio 
 - A date, a long number or an e-mail address in the text is pointed out: it
   could lead to a patient. It is a hint. It doesn't know a name when it sees one.
 
+A kind can have **answers** (`answers` in `site.contributions.js`), such as another
+hospital that tried the same. They are switched on apart from it, the button and the
+form stand under each one on the page, and an answer waits under *Sent in* like
+everything else. Whoever removes what was answered removes the answers with it.
+
 What waits is kept in Netlify Blobs (`server/contributions.js`), readable by
 the editors alone. Once it is on the live site, or turned down, the waiting copy is
 deleted; after a year without an answer as well. Nothing is kept about the

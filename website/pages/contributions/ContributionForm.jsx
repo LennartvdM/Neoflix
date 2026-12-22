@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from '../../site.config.js';
 import { checkSent, inWords, tooLong, worries } from '../../shared/contributions.js';
 import { PREVIEW_WINDOW, isSideWindow } from '../toolbox/previewChannel.js';
 
-const written = new Map(); // kind → what is filled in, while the site stays open
+const written = new Map(); // form → what is filled in, while the site stays open
 const blank = { item: {}, email: '', agreed: [], website: '' };
 
 async function post(body) {
@@ -28,8 +28,10 @@ async function post(body) {
   }
 }
 
-export default function ContributionForm({ kind, thanks, send = post, onPrivacy }) {
-  const [form, setForm] = useState(() => written.get(kind.id) || blank);
+/** `to`: the id of what is answered, for a kind that answers another. */
+export default function ContributionForm({ kind, to, thanks, send = post, onPrivacy }) {
+  const key = to ? `answer-${to}` : `send-${kind.id}`; // there can be more than one form on the page
+  const [form, setForm] = useState(() => written.get(key) || blank);
   const [faults, setFaults] = useState({});
   const [state, setState] = useState('writing'); // writing | sending | sent
   const [failed, setFailed] = useState(null);
@@ -38,8 +40,8 @@ export default function ContributionForm({ kind, thanks, send = post, onPrivacy 
   const busy = Object.values(form.item).some(Boolean);
 
   useEffect(() => {
-    written.set(kind.id, form);
-  }, [kind.id, form]);
+    written.set(key, form);
+  }, [key, form]);
   useEffect(() => {
     if (!busy) return undefined;
     const ask = (e) => e.preventDefault();
@@ -67,12 +69,12 @@ export default function ContributionForm({ kind, thanks, send = post, onPrivacy 
   const submit = async (e) => {
     e.preventDefault();
     if (state === 'sending') return;
-    const checked = checkSent(kind, { ...form, agreed: kind.agree.every((_, i) => form.agreed[i]) });
+    const checked = checkSent(kind, { ...form, to, agreed: kind.agree.every((_, i) => form.agreed[i]) });
     if (Object.keys(checked.faults).length) return show(checked.faults);
     const found = worries(kind, checked.item);
     if (found.length && !doubt) return setDoubt(found);
     setState('sending');
-    const said = await send({ kind: kind.id, item: checked.item, email: checked.email, agreed: true, website: form.website });
+    const said = await send({ kind: kind.id, ...(to && { to }), item: checked.item, email: checked.email, agreed: true, website: form.website });
     if (said.ok) {
       setForm(blank);
       setDoubt(null);
@@ -90,15 +92,17 @@ export default function ContributionForm({ kind, thanks, send = post, onPrivacy 
     return (
       <div className="contributions__thanks" ref={root} tabIndex={-1} role="status">
         <p>{thanks}</p>
-        <button type="button" className="contributions__button contributions__button--quiet" onClick={() => setState('writing')}>
-          Write another
-        </button>
+        {!to && (
+          <button type="button" className="contributions__button contributions__button--quiet" onClick={() => setState('writing')}>
+            Write another
+          </button>
+        )}
       </div>
     );
 
   const field = (f, value, onValue, extra) => {
     const Tag = f.type === 'long' ? 'textarea' : 'input';
-    const id = `send-${f.at}`;
+    const id = `${key}-${f.at}`;
     const fault = faults[f.at];
     const left = f.max - value.length;
     return (
@@ -134,8 +138,8 @@ export default function ContributionForm({ kind, thanks, send = post, onPrivacy 
       {kind.fields.map((f) => field(f, form.item[f.at] || '', (v) => change({ item: { [f.at]: v } }, f.at)))}
       {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: 'Only so we can write back to you. It never appears on the site.' }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
       <div className="contributions__trap" aria-hidden="true">
-        <label htmlFor="send-website">Leave this empty</label>
-        <input id="send-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />
+        <label htmlFor={`${key}-website`}>Leave this empty</label>
+        <input id={`${key}-website`} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />
       </div>
       <fieldset className="contributions__agree">
         <legend>Before you send it</legend>
@@ -147,13 +151,13 @@ export default function ContributionForm({ kind, thanks, send = post, onPrivacy 
               checked={!!form.agreed[i]}
               onChange={(e) => change({ agreed: kind.agree.map((_, k) => (k === i ? e.target.checked : !!form.agreed[k])) }, 'agree')}
               aria-invalid={(faults.agree && !form.agreed[i]) || undefined}
-              aria-describedby={faults.agree ? 'send-agree-fault' : undefined}
+              aria-describedby={faults.agree ? `${key}-agree-fault` : undefined}
             />
             <span>{line}</span>
           </label>
         ))}
         {faults.agree && (
-          <p className="contributions__fault" id="send-agree-fault">
+          <p className="contributions__fault" id={`${key}-agree-fault`}>
             {faults.agree}
           </p>
         )}

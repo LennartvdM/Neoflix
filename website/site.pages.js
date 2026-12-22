@@ -50,6 +50,9 @@
  *            Optional: `add`, a blank item, which also lets items be added
  *            and removed; `last`, ids that stay at the end; `showId`;
  *            `badges`, { id: { icon, text } }.
+ *            `under: { list, by }` for items that belong to one of another
+ *            list on the page, whose id they keep in `by`: they are removed
+ *            together with it.
  *
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
  *            `max` counts characters), 'email', 'long' (several lines),
@@ -142,7 +145,7 @@ export const SITE_PAGES = [
     desc: 'The lessons on the site, and the words around them',
     keys: 'contributions stories experiences sent in form share community',
     files: {
-      'website/pages/lessons/content.js': { label: 'Lessons', names: ['LESSONS_PAGE', 'LESSONS'] },
+      'website/pages/lessons/content.js': { label: 'Lessons', names: ['LESSONS_PAGE', 'LESSONS', 'LESSON_ANSWERS'] },
     },
     edit: {
       blocks: [
@@ -164,6 +167,14 @@ export const SITE_PAGES = [
           ],
         },
         {
+          label: 'Answers to a lesson',
+          fields: [
+            { at: 'LESSONS_PAGE.answerButton', type: 'text', max: 40, needed: true, label: 'Button under each lesson' },
+            { at: 'LESSONS_PAGE.answerLede', type: 'long', label: 'Above the form for an answer' },
+            { at: 'LESSONS_PAGE.answerThanks', type: 'long', label: 'After someone sent an answer' },
+          ],
+        },
+        {
           list: 'LESSONS',
           one: 'lesson',
           label: 'Lessons',
@@ -175,6 +186,18 @@ export const SITE_PAGES = [
             { at: 'changed', type: 'long', label: 'What changed' },
             { at: 'advice', type: 'long', label: 'For a team that starts tomorrow' },
             { at: 'centre', type: 'text', max: 120, label: 'Hospital and department' },
+            { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
+          ],
+        },
+        {
+          list: 'LESSON_ANSWERS',
+          under: { list: 'LESSONS', by: 'to' },
+          one: 'answer',
+          label: 'Answers',
+          title: 'centre',
+          fields: [
+            { at: 'text', type: 'long', label: 'What happened when they tried it' },
+            { at: 'centre', type: 'text', max: 120, needed: true, label: 'Hospital and department' },
             { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
           ],
         },

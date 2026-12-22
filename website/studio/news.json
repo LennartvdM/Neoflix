@@ -1,4 +1,5 @@
 [
+  { "id": "answers", "on": "2026-12-22", "what": "Visitors can answer what someone else sent in, if your site switches that on under Site details. You read each answer first, and it appears under what it answers." },
   { "id": "pages-stay", "on": "2026-12-22", "what": "When a page gets another address, whoever was invited to look after it keeps it." },
   { "id": "parts-switch", "on": "2026-12-22", "what": "An admin can switch a part of the site on or off under Site details, such as a page with stories from visitors, if your site has such parts. Its words can be ready before it goes live." },
   { "id": "changes-in-words", "on": "2026-12-22", "what": "When you look at what changed, a callout, a picture or a row of cards is named in words instead of code." },

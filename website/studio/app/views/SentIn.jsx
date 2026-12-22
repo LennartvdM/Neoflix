@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
-import { kindById, usedKinds } from '../../../shared/contributions.js';
+import { kindById, pageKindOf, usedKinds } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
 import SentInCard from '../components/SentInCard.jsx';
@@ -61,20 +61,24 @@ export default function SentIn() {
 
 function OfKind({ kind: { id }, waiting }) {
   const kind = kindById(id);
-  const page = SITE_PAGES.find((p) => p.part === id && !p.off); // none while it is switched off
+  const of = kindById(pageKindOf(kind)); // what it answers, or itself
+  const page = SITE_PAGES.find((p) => kind.on && p.part === of.id && !p.off); // none while it is switched off
   const file = useJsFile(kind.file);
   const ask = useAsk();
   const me = useWs((s) => s.user?.name || null);
   const here = new Set(file.items(kind.list).map((x) => x?.id));
 
+  const about = (x) => (kind.answers ? file.items(of.list).find((y) => y?.id === x.to)?.[of.title] || null : undefined);
+
   const put = (x) => {
-    if (!file.insert(kind.list, 0, { id: x.id, on: x.on, ...x.item })) return;
+    // The newest first; answers in the order in which they came.
+    if (!file.insert(kind.list, kind.answers ? file.items(kind.list).length : 0, { id: x.id, on: x.on, ...(kind.answers && { to: x.to }), ...x.item })) return;
     markTaken(x.id, me).catch(() => {});
     toast(`Added to ${page.nav}. It goes live when you publish this change.`, { tone: 'success' });
   };
   const down = async (x) => {
     const ok = await ask.confirm({
-      title: `Turn down “${x.item[kind.title]}”?`,
+      title: kind.answers ? `Turn down the answer from “${x.item[kind.title]}”?` : `Turn down “${x.item[kind.title]}”?`,
       message: `This deletes it for good${x.email ? ', with the address it came from. Write to them first if you want to' : ''}. They don’t get a message about it.`,
       confirmLabel: 'Turn down',
       tone: 'danger',
@@ -82,6 +86,6 @@ function OfKind({ kind: { id }, waiting }) {
     if (ok) await turnDown(x.id).catch((e) => toast(e.message, { tone: 'error' }));
   };
   return waiting.map((x) => (
-    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
+    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} about={about(x)} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
   ));
 }

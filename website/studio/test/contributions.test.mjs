@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
-import { checkSent, inWords, lastSwitched, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
+import { answersTo, checkSent, pageKindOf, inWords, lastSwitched, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
 import { CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
@@ -50,16 +50,22 @@ test('every kind a site declares has its file, its list, its title and its place
     const file = new URL(`../../../${k.file}`, import.meta.url);
     assert.ok(existsSync(file), k.file);
     assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.list)), `${k.file} has no list ${k.list}`);
-    assert.ok(ROUTE_META[k.at], `${k.at} has no title in routeMeta.js`);
+    const main = CONTRIBUTIONS.find((x) => x.id === pageKindOf(k)); // whose page it is on
+    assert.ok(main && !main.answers, `${k.id} answers ${k.answers}, which has no page`);
+    if (k.answers) {
+      assert.ok(!k.at && k.file === main.file, `${k.id} stands on the page of ${main.id}`);
+      assert.ok(main.on || !k.on, `${k.id} is on while ${main.id} is off`);
+    }
+    assert.ok(ROUTE_META[main.at], `${main.at} has no title in routeMeta.js`);
     assert.ok(put.includes(`'${k.file}':`), `add ${k.file} to PUT in pages/draftWords.js`);
     assert.ok(k.fields.some((f) => f.at === k.title && f.needed), `${k.id}: the title has to be a needed field`);
-    for (const f of k.fields) assert.ok(f.at !== 'id' && f.at !== 'on' && f.max && f.ask, `${k.id}.${f.at}`);
+    for (const f of k.fields) assert.ok(!['id', 'on', 'to'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
     assert.ok(k.agree.length);
     // The site has the page, and the Studio its editor, exactly while it is on.
-    assert.equal(staticRoutePaths().includes(k.at), !!k.on);
-    const page = SITE_PAGES.find((p) => p.part === k.id);
-    assert.equal(!!page && !page.off, !!k.on, `${k.id}: its entry in site.pages.js`);
-    if (page) assert.ok(page.files[k.file]);
+    assert.equal(staticRoutePaths().includes(main.at), !!main.on);
+    const page = SITE_PAGES.find((p) => p.part === main.id);
+    assert.equal(!!page && !page.off, !!main.on, `${k.id}: its entry in site.pages.js`);
+    if (page) assert.ok(page.files[k.file]?.names.includes(k.list), `${k.list} isn’t among the values of its page`);
   }
 });
 
@@ -68,6 +74,19 @@ test('what was on may still wait to be read, and the privacy page takes the day 
   assert.deepEqual(usedKinds(kinds).map((k) => k.id), ['b', 'c']);
   assert.equal(lastSwitched('2026-12-07', kinds), '2027-01-05');
   assert.equal(lastSwitched('2027-02-01', kinds), '2027-02-01');
+});
+
+test('an answer says what it answers, and is kept with that', async () => {
+  const answers = { ...KIND, id: 'replies', at: undefined, answers: 'stories', one: 'answer' };
+  assert.equal(answersTo('stories', [KIND, answers]).id, 'replies');
+  assert.equal(answersTo('stories', [KIND, { ...answers, on: false }]), undefined);
+  assert.equal(checkSent(KIND, { ...good, to: 'x' }).to, undefined); // only an answer has it
+  for (const to of [undefined, '', '../x', 'a b', 'x'.repeat(65), { toString: () => 'x' }]) assert.ok(checkSent(answers, { ...good, to }).faults.to, String(to));
+  const { c, store } = make({ kinds: [KIND, answers] });
+  assert.equal((await c.send(post({ ...good, kind: 'replies' }))).status, 400);
+  assert.equal((await c.send(post({ ...good, kind: 'replies', to: 'short-story-abc' }))).status, 200);
+  const [doc] = store.docs.values();
+  assert.deepEqual([doc.kind, doc.to, doc.item], ['replies', 'short-story-abc', good.item]);
 });
 
 test('text is kept as typed, without what can’t be seen', () => {

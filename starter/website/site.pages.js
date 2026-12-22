@@ -51,6 +51,9 @@
  *            Optional: `add`, a blank item, which also lets items be added
  *            and removed; `last`, ids that stay at the end; `showId`;
  *            `badges`, { id: { icon, text } }.
+ *            `under: { list, by }` for items that belong to one of another
+ *            list on the page, whose id they keep in `by`: they are removed
+ *            together with it.
  *
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
  *            `max` counts characters), 'email', 'long' (several lines),
@@ -118,7 +121,7 @@ export const SITE_PAGES = [
     desc: 'The stories on the site, and the words around them',
     keys: 'contributions experiences sent in form share community',
     files: {
-      'website/pages/stories/content.js': { label: 'Stories', names: ['STORIES_PAGE', 'STORIES'] },
+      'website/pages/stories/content.js': { label: 'Stories', names: ['STORIES_PAGE', 'STORIES', 'STORY_ANSWERS'] },
     },
     edit: {
       blocks: [
@@ -140,6 +143,14 @@ export const SITE_PAGES = [
           ],
         },
         {
+          label: 'Answers to a story',
+          fields: [
+            { at: 'STORIES_PAGE.answerButton', type: 'text', max: 40, needed: true, label: 'Button under each story' },
+            { at: 'STORIES_PAGE.answerLede', type: 'long', label: 'Above the form for an answer' },
+            { at: 'STORIES_PAGE.answerThanks', type: 'long', label: 'After someone sent an answer' },
+          ],
+        },
+        {
           list: 'STORIES',
           one: 'story',
           label: 'Stories',
@@ -150,6 +161,17 @@ export const SITE_PAGES = [
             { at: 'text', type: 'long', label: 'What happened' },
             { at: 'advice', type: 'long', label: 'For someone else' },
             { at: 'by', type: 'text', max: 120, label: 'Name', hint: 'Empty when they would rather not be named.' },
+          ],
+        },
+        {
+          list: 'STORY_ANSWERS',
+          under: { list: 'STORIES', by: 'to' },
+          one: 'answer',
+          label: 'Answers',
+          title: 'by',
+          fields: [
+            { at: 'text', type: 'long', label: 'What they say' },
+            { at: 'by', type: 'text', max: 120, needed: true, label: 'Name' },
           ],
         },
       ],
@@ -204,6 +226,13 @@ export const SITE_PAGES = [
               type: 'switch',
               label: 'Stories from visitors',
               hint: 'A page where visitors read each other’s stories and send in their own. You read each one first, under Sent in, and decide what goes on the page. Switched off, the page disappears and the stories on it are kept.',
+            },
+            {
+              at: 'PARTS.storyAnswers.on',
+              since: 'PARTS.storyAnswers.since',
+              type: 'switch',
+              label: 'Answers to those stories',
+              hint: 'Visitors can answer a story, and their answer appears under it once you put it there. This does something only while the stories are on.',
             },
           ],
         },

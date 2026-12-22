@@ -20,6 +20,12 @@ export const usedKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on || k.si
 /** The later of `day` and the days a kind was last switched: the privacy page says what happens to what is sent, so then it changed. */
 export const lastSwitched = (day, all = CONTRIBUTIONS) => all.reduce((d, k) => (k.since > d ? k.since : d), day);
 
+/** The kind whose page this kind stands on: its own, or that of what it answers. */
+export const pageKindOf = (kind) => kind.answers || kind.id;
+
+/** The switched-on kind that answers the ones of kind `id`, or undefined. */
+export const answersTo = (id, all = CONTRIBUTIONS) => all.find((k) => k.on && k.answers === id);
+
 /** Is this the address of a kind that is switched off? Then the site has no such page. */
 export const isClosed = (path) => CONTRIBUTIONS.some((k) => !k.on && k.at === path);
 
@@ -47,9 +53,9 @@ const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"
  * What someone filled in → { item, email, faults }. `item` holds the kind's
  * own fields and nothing else; `faults` a sentence per field that isn't
  * right yet ('email' and 'agree' beside the kind's own), and is empty when
- * it can be sent.
+ * it can be sent. An answer also has `to`, the id of what it answers.
  */
-export function checkSent(kind, { item: given, email: from, agreed } = {}) {
+export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
   const item = {};
   const faults = {};
   for (const f of kind.fields) {
@@ -63,7 +69,9 @@ export function checkSent(kind, { item: given, email: from, agreed } = {}) {
   const email = tidy(from);
   if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
   if (agreed !== true) faults.agree = 'Please confirm this first.';
-  return { item, email, faults };
+  if (!kind.answers) return { item, email, faults };
+  if (typeof to !== 'string' || !/^[A-Za-z0-9][\w-]{0,63}$/.test(to)) faults.to = 'It isn’t clear what this answers.';
+  return { item, email, faults, to };
 }
 
 const MONTH = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mrt|mei|okt)[a-z]*';

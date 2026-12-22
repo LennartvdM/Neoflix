@@ -68,6 +68,15 @@
 .contribution__part p { margin: 0; max-width: 66ch; font-size: 16px; font-weight: 460; line-height: 1.7; white-space: pre-line; }
 .contribution__part p + p { margin-top: 10px; }
 
+.contribution__answers { display: grid; justify-items: start; gap: 18px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--co-rule); }
+.contribution__answer { padding-left: 18px; border-left: 2px solid var(--co-rule); scroll-margin-top: 96px; }
+.contribution__answer p { margin: 4px 0 0; max-width: 62ch; font-size: 16px; font-weight: 460; line-height: 1.65; white-space: pre-line; }
+.contribution__answer .contribution__by { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.contribution__answer strong { color: var(--co-navy); font-weight: 660; }
+.contribution__reply { width: 100%; }
+.contribution__reply > p { margin: 0 0 20px; font-size: 16px; line-height: 1.6; }
+.contribution__reply form { display: grid; gap: 22px; }
+
 .contributions__form { margin-top: 40px; scroll-margin-top: 92px; }
 .contributions__form h2 { margin: 0; color: var(--co-navy); font-size: 24px; font-weight: 720; letter-spacing: -0.015em; }
 .contributions__form-lede { margin: 8px 0 26px; max-width: 60ch; font-size: 16px; line-height: 1.6; }
@@ -102,7 +111,7 @@
 
 .contributions__doubt { margin: 0; padding: 14px 16px; border-radius: 10px; background: #fdf3df; color: #5b4312; font-size: 15px; line-height: 1.55; }
 .contributions__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.contributions__form a { color: var(--co-link); font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.contributions :is(.contributions__form, .contribution__reply) a { color: var(--co-link); font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .contributions__doubt a { font-size: inherit; color: inherit; }
 .contributions__thanks { display: grid; justify-items: start; gap: 16px; outline: none; }
 .contributions__thanks p { margin: 0; color: var(--co-navy); font-size: 17px; font-weight: 560; line-height: 1.6; }

@@ -13,4 +13,5 @@
  */
 export const PARTS = {
   lessons: { on: false, since: '' },
+  lessonAnswers: { on: false, since: '' }, // answers under a lesson; only while Lessons is on
 };

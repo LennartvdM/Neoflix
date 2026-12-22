@@ -1,11 +1,12 @@
 /**
  * A page of what visitors sent in (site.contributions.js): what an editor
- * put on it, newest first, and under that the form. One tree for every
+ * put on it, newest first, each with the answers to it, and under that the form. One tree for every
  * width: a document, like /privacy.
  */
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useContentVersion } from '../../lib/contentVersion';
+import { answersTo } from '../../shared/contributions.js';
 import ContributionForm from './ContributionForm';
 import './contributions.css';
 
@@ -14,7 +15,7 @@ const paragraphs = (text) => String(text).split(/\n\s*\n/).filter((p) => p.trim(
 const month = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`)) : null);
 
 /** One of them as visitors see it; the Studio shows a waiting one with it too. */
-export function Contribution({ kind, item, as: Heading = 'h2' }) {
+export function Contribution({ kind, item, as: Heading = 'h2', children }) {
   const byline = kind.fields.filter((f) => f.byline && item[f.at]).map((f) => item[f.at]);
   return (
     <article className="contribution" id={item.id}>
@@ -38,14 +39,49 @@ export function Contribution({ kind, item, as: Heading = 'h2' }) {
             ))}
           </section>
         ))}
+      {children}
     </article>
   );
 }
 
+/** What was answered to one of them, and the button that opens the form for another answer. */
+function Answers({ kind, to, items, words, send, onPrivacy }) {
+  const [open, setOpen] = useState(false);
+  const form = useRef(null);
+  const start = () => {
+    setOpen(true);
+    requestAnimationFrame(() => form.current?.querySelector('textarea, input')?.focus());
+  };
+  return (
+    <div className="contribution__answers">
+      {items.map((item) => (
+        <div key={item.id} className="contribution__answer" id={item.id}>
+          <p className="contribution__by">
+            <strong>{item[kind.title]}</strong>
+            {[...kind.fields.filter((f) => f.byline && f.at !== kind.title).map((f) => item[f.at]), month(item.on)].filter(Boolean).map((x) => ` · ${x}`)}
+          </p>
+          {kind.fields.filter((f) => f.show && item[f.at]).flatMap((f) => paragraphs(item[f.at]).map((p, i) => <p key={f.at + i}>{p}</p>))}
+        </div>
+      ))}
+      {open ? (
+        <div className="contribution__reply" ref={form}>
+          <p>{words.answerLede}</p>
+          <ContributionForm kind={kind} to={to} thanks={words.answerThanks} send={send} onPrivacy={onPrivacy} />
+        </div>
+      ) : (
+        <button type="button" className="contributions__button contributions__button--quiet" onClick={start}>
+          {words.answerButton}
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** `send` is for a page that shows how it works without a server behind it. */
-export default function ContributionsPage({ kind, words, items, send }) {
+export default function ContributionsPage({ kind, words, items, answers = [], send }) {
   useContentVersion();
   const navigate = useTransitionNavigate();
+  const answerKind = answersTo(kind.id);
   const form = useRef(null);
   const toForm = () => {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -67,7 +103,9 @@ export default function ContributionsPage({ kind, words, items, send }) {
         {items.length > 0 ? (
           <div className="contributions__list">
             {items.map((item) => (
-              <Contribution key={item.id} kind={kind} item={item} />
+              <Contribution key={item.id} kind={kind} item={item}>
+                {answerKind && <Answers kind={answerKind} to={item.id} items={answers.filter((a) => a.to === item.id)} words={words} send={send} onPrivacy={() => navigate('/privacy')} />}
+              </Contribution>
             ))}
           </div>
         ) : (

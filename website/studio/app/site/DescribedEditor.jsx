@@ -22,7 +22,7 @@ import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
 import { offPageOf } from '../../core/sitePages.js';
 import { href } from '../lib/router.js';
-import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, staysLast, switchTo } from '../../core/describedPage.js';
+import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, standingUnder, staysLast, switchTo } from '../../core/describedPage.js';
 
 /** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
 export default function DescribedEditor({ page, extras }) {
@@ -36,7 +36,7 @@ export default function DescribedEditor({ page, extras }) {
   const fileFor = (at) => files[fileOf(page, at)];
   // For a picture: its page's folder, and whether an address still stands anywhere on the page.
   const pictures = { folder: page.pictures, inUse: (address) => all.some((f) => usesText(f, address)) };
-  const lists = blocks.filter((b) => b.list);
+  const lists = blocks.filter((b) => b.list && !b.under);
   const main = (
     <div className="st-site-main">
       {intro && (
@@ -44,7 +44,7 @@ export default function DescribedEditor({ page, extras }) {
           <p>{intro}</p>
         </div>
       )}
-      {blocks.map((b, i) => (b.list ? <Items key={b.list} block={b} file={fileFor(b.list)} pictures={pictures} extras={extras} /> : <Single key={i} block={b} fileFor={fileFor} pictures={pictures} />))}
+      {blocks.map((b, i) => (b.list ? <Items key={b.list} page={page} block={b} file={fileFor(b.list)} pictures={pictures} extras={extras} /> : <Single key={i} block={b} fileFor={fileFor} pictures={pictures} />))}
     </div>
   );
   if (!lists.length) return main;
@@ -79,7 +79,7 @@ function Single({ block, fileFor, pictures }) {
 }
 
 /** A list: a card per item. */
-function Items({ block, file, pictures, extras }) {
+function Items({ page, block, file, pictures, extras }) {
   const ask = useAsk();
   const items = file.items(block.list);
   const add = () => {
@@ -93,18 +93,27 @@ function Items({ block, file, pictures, extras }) {
   };
   const remove = async (item) => {
     const title = itemTitle(block, item);
-    if (!(await ask.confirm({ title: `Remove “${title}”?`, message: 'It disappears from the page when this change is published. Until then you can discard the change to get it back.', confirmLabel: 'Remove', tone: 'danger' }))) return;
+    const under = standingUnder(page, block, item.id, file.items);
+    const n = under.reduce((sum, u) => sum + u.ids.length, 0);
+    const too = n ? `${n === 1 ? `The ${under[0].block.one}` : `The ${n} ${under[0].block.label.toLowerCase()}`} under it ${n === 1 ? 'goes' : 'go'} too. ` : '';
+    if (!(await ask.confirm({ title: `Remove “${title}”?`, message: `${too}It disappears from the page when this change is published. Until then you can discard the change to get it back.`, confirmLabel: 'Remove', tone: 'danger' }))) return;
     // By id: the list may have changed while the question was open.
     file.update((src) => {
-      const i = getItems(src, block.list).findIndex((x) => x?.id === item.id);
-      return i < 0 ? src : removeItem(src, block.list, i);
+      const without = (text, list, id) => {
+        const i = getItems(text, list).findIndex((x) => x?.id === id);
+        return i < 0 ? text : removeItem(text, list, i);
+      };
+      return under.reduce((text, u) => u.ids.reduce((t, id) => without(t, u.block.list, id), text), without(src, block.list, item.id));
     });
   };
   return (
     <>
+      {block.under && items.length > 0 && <h2 className="st-list-head">{block.label}</h2>}
       {items.map((item, i) => {
         const badge = block.badges?.[item?.id];
         const BadgeIcon = badge && pageIcon(badge);
+        const over = block.under && file.items(block.under.list).find((x) => x?.id === item?.[block.under.by]);
+        const overBlock = block.under && page.edit.blocks.find((b) => b.list === block.under.list);
         return (
         <article key={item?.id || i} className="st-pair st-site-article" id={anchor(block, item)}>
           <header className="st-pair-head">
@@ -117,7 +126,8 @@ function Items({ block, file, pictures, extras }) {
             ) : (
               block.showId && <Badge>#{item?.id}</Badge>
             )}
-            {block.add && !staysLast(block, item) && (
+            {over && <span className="st-under">under “{itemTitle(overBlock, over)}”</span>}
+            {(block.add || block.under) && !staysLast(block, item) && (
               <>
                 <span className="st-spacer" />
                 <IconButton icon={Trash2} size="sm" label={`Remove ${itemTitle(block, item)}`} onClick={() => remove(item)} />

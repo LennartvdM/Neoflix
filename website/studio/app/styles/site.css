@@ -39,6 +39,8 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-pair-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--st-border); flex-wrap: wrap; }
 .st-pair-head h3 { margin: 0; font-size: 15px; font-weight: 600; flex: 1; min-width: 200px; letter-spacing: -0.005em; }
 .st-pair-n { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--st-bg-sunken); color: var(--st-text-2); flex: none; }
+.st-list-head { margin: 26px 0 0; font-size: 16px; letter-spacing: -0.01em; }
+.st-under { font-size: 13px; color: var(--st-text-2); }
 .st-pair-head .st-badge { display: inline-flex; align-items: center; gap: 4px; }
 
 .st-pair-stage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 22px 28px; padding: 22px 20px 16px; background:

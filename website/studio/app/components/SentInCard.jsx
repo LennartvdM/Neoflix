@@ -7,15 +7,16 @@ import { Button } from './ui.jsx';
 
 const day = (d) => (d ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : null);
 
-/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). Without `pageName` its page is switched off: it can only be answered or turned down. */
-export default function SentInCard({ kind, sent, state, pageName, editHref, disabled, onPut, onTurnDown }) {
+/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). Without `pageName` its page is switched off: it can only be answered or turned down. `about` is for an answer: the title of what it answers, or null when that is no longer on the page. */
+export default function SentInCard({ kind, sent, state, pageName, about, editHref, disabled, onPut, onTurnDown }) {
   const { item, email, on, taken } = sent;
+  const gone = !!kind.answers && !about;
   const found = worries(kind, item);
   const byline = kind.fields.filter((f) => f.byline && item[f.at]).map((f) => item[f.at]);
   return (
     <article className="st-card-panel st-sent-card">
       <header>
-        <h2>{item[kind.title]}</h2>
+        <h2>{!kind.answers ? item[kind.title] : gone ? 'An answer' : `Answer to “${about}”`}</h2>
         <p>
           {[...byline, `sent on ${day(on)}`].join(' · ')}
         </p>
@@ -46,8 +47,9 @@ export default function SentInCard({ kind, sent, state, pageName, editHref, disa
         ) : (
           <>
             {state === 'elsewhere' && <span className="st-sent-state">{taken.by || 'Someone'} put this in another change{taken.on && ` on ${day(taken.on)}`}.</span>}
-            {!pageName && <span className="st-sent-state">Its page is switched off, so it can’t go on the site.</span>}
-            {pageName && <Button variant={state === 'waiting' ? 'primary' : undefined} icon={Check} disabled={disabled} onClick={onPut}>
+            {!pageName && <span className="st-sent-state">{kind.answers ? 'Answers are' : 'Its page is'} switched off, so it can’t go on the site.</span>}
+            {pageName && gone && <span className="st-sent-state">What it answers is no longer on {pageName}.</span>}
+            {pageName && !gone && <Button variant={state === 'waiting' ? 'primary' : undefined} icon={Check} disabled={disabled} onClick={onPut}>
               Put it on {pageName}
             </Button>}
             {email && (

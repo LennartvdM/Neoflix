@@ -11,7 +11,13 @@ export const STORIES_PAGE = {
   formHeading: 'Share your story',
   formLede: 'We read every story before it appears here, and write to you if something is unclear.',
   thanks: 'Thank you. We’ll read it, and put it on this page if it fits.',
+  answerButton: 'Answer',
+  answerLede: 'We read every answer before it appears under the story.',
+  answerThanks: 'Thank you. We’ll read it, and put it under this story if it fits.',
 };
 
 /** Newest first. */
 export const STORIES = [];
+
+/** Answers to them, oldest first; `to` is the id of the story. */
+export const STORY_ANSWERS = [];

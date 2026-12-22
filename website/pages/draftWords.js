@@ -12,7 +12,7 @@ import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { PHONE_INTRO, sections as neoflixSections } from './neoflix/content';
-import { LESSONS, LESSONS_PAGE } from './lessons/content';
+import { LESSONS, LESSONS_PAGE, LESSON_ANSWERS } from './lessons/content';
 import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
 import { publicationRecords, publicationOrder } from './publications/records';
 
@@ -28,9 +28,10 @@ export const PUT = {
     if (intro) assignInto(PHONE_INTRO, intro);
     if (v) assignInto(neoflixSections, v);
   },
-  'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v }) => {
+  'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v, LESSON_ANSWERS: answers }) => {
     if (words) assignInto(LESSONS_PAGE, words);
     if (v) assignInto(LESSONS, v);
+    if (answers) assignInto(LESSON_ANSWERS, answers);
   },
   'website/pages/publications/records.js': ({ publicationRecords: v, publicationOrder: order }) => {
     if (v) assignInto(publicationRecords, v);

@@ -18,6 +18,9 @@
  *           `type` is 'text' (one line) or 'long'; `show` is the heading over
  *           the answer on the page, `byline` puts it under the title
  *   agree   what someone confirms before sending, a sentence each
+ *   answers  for a kind that answers another: that kind's id. It has no page
+ *           (`at`) of its own: the form opens under the one it answers, and so
+ *           does what an editor puts on the page
  *
  * To add a kind: describe it here and in site.parts.js; make its page in
  * pages/<kind>/, as pages/stories/ is; then its route in App.jsx, its title
@@ -41,6 +44,21 @@ export const CONTRIBUTIONS = [
       { at: 'text', type: 'long', max: 3000, needed: true, ask: 'What happened?', hint: 'A few paragraphs are enough.', show: 'What happened' },
       { at: 'advice', type: 'long', max: 1500, ask: 'What would you tell someone else?', show: 'For someone else' },
       { at: 'by', type: 'text', max: 120, ask: 'Your name', hint: 'As it should appear with the story. Leave it empty to share it without a name.', byline: true },
+    ],
+    agree: ['Nobody in it can be recognised who hasn’t agreed to that.', 'This may be published on this site.'],
+  },
+  {
+    id: 'storyAnswers',
+    ...PARTS.storyAnswers,
+    on: PARTS.stories.on && PARTS.storyAnswers.on,
+    answers: 'stories',
+    one: 'answer',
+    file: 'website/pages/stories/content.js',
+    list: 'STORY_ANSWERS',
+    title: 'by',
+    fields: [
+      { at: 'text', type: 'long', max: 1200, needed: true, ask: 'What would you like to say?', show: 'What they say' },
+      { at: 'by', type: 'text', max: 120, needed: true, ask: 'Your name', hint: 'As it should appear with your answer. A first name is enough.', byline: true },
     ],
     agree: ['Nobody in it can be recognised who hasn’t agreed to that.', 'This may be published on this site.'],
   },

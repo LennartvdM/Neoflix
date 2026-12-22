@@ -59,6 +59,13 @@ export function newItem(block, items, random = Math.random) {
 /** 'person' → 'a person', 'article' → 'an article'. */
 export const aOne = (one) => `${/^[aeiou]/i.test(one) ? 'an' : 'a'} ${one}`;
 
+/** The items of `page`'s other lists that stand under item `id` of `block` (`under` in site.pages.js): [{ block, ids }]. `itemsOf(list)` reads a list. */
+export const standingUnder = (page, block, id, itemsOf) =>
+  page.edit.blocks
+    .filter((b) => b.under?.list === block.list)
+    .map((b) => ({ block: b, ids: itemsOf(b.list).filter((x) => x?.[b.under.by] === id).map((x) => x.id) }))
+    .filter((u) => u.ids.length);
+
 /** What an item is called in the Studio: its title, else 'New person'. */
 export const itemTitle = (block, item) => String(item?.[block.title] || '').trim() || `New ${block.one}`;
 
@@ -110,6 +117,7 @@ export function problemsWith(page, valueAt) {
       for (const k of ['label', 'one', 'title']) if (!block[k]) say(`the list ${block.list} has no \`${k}\``);
       if (block.list !== rootOf(block.list)) say(`the list ${block.list} has to be an exported value by itself`);
       if (!fileOf(page, block.list)) say(`no file of the page names ${block.list}`);
+      if (block.under && !(block.under.by && page.edit.blocks.some((b) => b.list === block.under.list) && fileOf(page, block.under.list) === fileOf(page, block.list))) say(`${block.list} is \`under\` a list that isn't on the page and in the same file`);
       const items = valueAt(block.list);
       if (!Array.isArray(items)) {
         say(`${block.list} isn't a list`);

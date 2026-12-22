@@ -4,7 +4,7 @@
 //   node --test studio/test/described-page.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith, switchTo } from '../core/describedPage.js';
+import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith, standingUnder, switchTo } from '../core/describedPage.js';
 import { fitWithin, isPictureFolder, isPictureIn, pictureAddress, pictureFile, pictureName } from '../core/pictures.js';
 import { summarize } from '../core/changeSummary.js';
 import { getField, getItems, insertItem, moveItem, removeItem, setField, setFields } from '../core/jsfields.js';
@@ -42,6 +42,17 @@ export const TEAM = [
 ];
 `;
 const valueAt = (src) => (at) => getField(src, at);
+
+test('what stands under an item is found, and has to be on the same page', () => {
+  const notes = { list: 'NOTES', under: { list: 'TEAM', by: 'to' }, one: 'note', label: 'Notes', title: 'text', fields: [{ at: 'text', type: 'long', label: 'Text' }] };
+  const page = { ...PAGE, files: { [PATH]: { label: 'Text', names: ['ABOUT', 'TEAM', 'NOTES'] } }, edit: { blocks: [...PAGE.edit.blocks, notes] } };
+  const src = `${SRC}export const NOTES = [{ id: 'n1', to: 'ada', text: 'x' }, { id: 'n2', to: 'office', text: 'y' }, { id: 'n3', to: 'ada', text: 'z' }];\n`;
+  assert.deepEqual(problemsWith(page, valueAt(src)), []);
+  assert.deepEqual(standingUnder(page, TEAM, 'ada', (list) => getItems(src, list)).map((u) => [u.block.one, u.ids]), [['note', ['n1', 'n3']]]);
+  assert.deepEqual(standingUnder(page, TEAM, 'nobody', (list) => getItems(src, list)), []);
+  const lost = { ...page, edit: { blocks: [notes] } };
+  assert.match(problemsWith(lost, valueAt(src)).join(), /NOTES is `under` a list/);
+});
 
 test('a sound description has nothing wrong with it; a wrong one is told what', () => {
   assert.deepEqual(problemsWith(PAGE, valueAt(SRC)), []);

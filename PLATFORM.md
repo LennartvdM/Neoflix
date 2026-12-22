@@ -71,8 +71,12 @@ What ties it to Neoflix, largest first:
 - [x] Somewhere for the hospitals' own pages to stand: a chapter of the
       toolbox, whose front page lists them by itself (`{% pages %}`).
 - [x] Someone's page that moves to another address stays theirs. See the log.
-- [ ] Accounts for contributors, replies, following: that needs sign-up, a
-      database and someone who moderates. A part of its own, if it comes.
+- [x] Answers to what someone sent in, read by an editor first. See the log.
+- [ ] Subjects that gather what was sent in and who works on it.
+- [ ] An overview of a chapter's pages that shows what is new on each: a line
+      its keeper writes, and the newest thing they sent in.
+- [ ] Accounts for contributors, following, direct conversation: that needs
+      sign-up, a database and someone who moderates. A part of its own, if it comes.
 - [x] Two people who changed the same sentence: she sees both and chooses.
 - [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
@@ -127,7 +131,7 @@ Decisions that aren't the code's to take. Until they are taken, the
 default applies.
 
 - **Lessons on Neoflix.** `on: true` in `website/site.parts.js` opens the
-  page and its form; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
+  page and its form, and `lessonAnswers` the answers under each lesson; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
   proposal. Default: off.
 - **The canonical address points at a redirect.** `SITE_URL` says
   `https://www.neoflix.care`, and that host answers with a 301 to
@@ -563,3 +567,16 @@ live in one change request. *Learnt:* between publishing and the new build the
 Studio still thinks the page is off; it says that the page is on its way.
 *Neoflix:* its list still leaves Lessons out while that is off, so the Studio
 looks the same.
+
+**2026-12-22, answers.** *Expected:* an answer is one more kind of thing visitors
+send in, so the form, the server, *Sent in* and the privacy page need little new.
+*Built:* that. A kind can say what it `answers`; it has no page of its own, and
+carries the id of the one it belongs to. The form opens under that one, and so
+does the answer once an editor has put it there. It has a switch of its own,
+apart from the page's. *Proven:* on a new site a visitor answers a story, on a
+laptop and on a phone, an editor reads it, puts it under the story and publishes
+it. *Learnt:* removing a story would have left the answers to it in the file,
+unseen on the site but public in its source. So a list can now stand `under`
+another: whoever removes the one is told how many go with it. *Not done:* the
+one who is answered hears nothing of it; that takes mail or an account.
+*Neoflix:* Lessons and its answers are both off, so nothing changes.

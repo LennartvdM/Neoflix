@@ -61,7 +61,7 @@ the phone version, that page's words and that page's styles, side by side.
 |---|---|
 | Whether the page exists | `site.parts.js` (`on: true`, and the day in `since`; the privacy page's date follows) |
 | The form's questions and what a sender confirms | `site.contributions.js` |
-| The words around the lessons, and the lessons | `pages/lessons/content.js` |
+| The words around the lessons, the lessons, and the answers to them | `pages/lessons/content.js` |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
 ## /privacy — `pages/privacy/`
