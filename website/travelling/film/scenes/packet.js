@@ -276,7 +276,7 @@ export default function packet({ scene }) {
       [11.95, 12.65, { x: -2.15, z: -1.15, turn: 1.2 }, { steps: 1 }], [12.95, 13.27, { ...seat[2] }, { high: 0.32 }],
     ]),
     ways(seat[3], [
-      [6.5, SITS, TOP, { high: 0.95 }], [8.7, 9.1, seat[3], { high: 0.5 }], [10.75, 10.95, { turn: 1.75 }], [11.45, 11.7, { turn: 2.55 }], [11.9, 12.3, {}, { high: 0.5 }], [13.4, 13.7, { turn: seat[3].turn }],
+      [6.5, SITS, TOP, { high: 0.95 }], [8.7, 9.1, seat[3], { high: 0.5 }], [10.75, 10.95, { turn: 1.75 }], [11.45, 11.7, { turn: 2.55 }], [11.9, 12.3, {}, { high: 0.18 }], [13.4, 13.7, { turn: seat[3].turn }],
     ]),
     ways(seat[4], [[4.22, 4.56, {}, { high: 0.3 }], [4.95, 5.2, {}, { high: 0.12 }]]),
   ];
@@ -575,7 +575,7 @@ export default function packet({ scene }) {
           const takes = span(u, from - 0.25, from, lets, lets + 0.2);
           const still = 1 - seg(u, from, from + 0.3); // behind the box first, over its edge
           const firm = [-1, 1].map((side_) => taken[n](side_).map((v, m) => v + [0, 0.3, -0.3][m] * still));
-          const swaps = i === 2 ? seg(t, 11.15, 11.4) : seg(u, 13.0, 13.3); // turned away from us, their left is its right
+          const swaps = i === 2 ? seg(t, 10.95, 11.55) : seg(u, 13.0, 13.3); // turned away from us, their left is its right
           const either = (n) => firm[n].map((v, m) => mix(v, firm[1 - n][m], swaps));
           l = hold(l, [[takes, g(i, either(0))]]);
           r = hold(r, [[takes, g(i, either(1))]]);
