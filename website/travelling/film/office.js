@@ -13,7 +13,9 @@
  *   room.draw({ at, chair: { x, z, turn }, ink, more, pen, clock })   at: how far off, along x; ink: how much is drawn on the board;
  *                                                                     more: what a colleague asked about, over it; pen: where that is
  *                                                                     guest: the colleague who is there too: { x, y, z, turn, … }
+ *                                                                     grip: 0 it lies on the ledge … 1 held; spin: turned in the air
  *   room.mark(k, out)                                                 where on the board the pen is, in the room
+ *   room.onBoard(x, y, out)                                           any place on it; room.ledge(out): where the pen lies
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, clay, glow, grow, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
@@ -25,7 +27,8 @@ export const MONITOR = { x: DESK.x, y: DESK.y + 0.86, z: DESK.z - 0.1, rx: 0, ry
 /** Where they sit: beside it, so that we can see what they see. */
 export const SEAT = { x: 1.25, y: 0.3, z: 0.05, turn: 3.98 };
 export const PAD = { x: 0.98, y: DESK.y + 0.06, z: DESK.z + 0.36 };
-const BOARD = { x: 2.95, y: 1.95, z: -0.75, turn: -0.5, w: 1.9, h: 1.55 };
+export const BOARD = { x: 2.95, y: 1.72, z: -0.75, turn: -0.5, w: 1.9, h: 1.55 };
+const LEDGE = { x: -0.5, y: -BOARD.h / 2 + 0.03, z: 0.11 };
 const DRAWN = { x: 0.02, y: -0.02, sx: 1.05, sy: 1.25 }; // the way the hand goes, on the board
 /** The part of it the colleague did not get (`peer`), of the way round. */
 export const MISSED = [0.58, 0.94];
@@ -206,7 +209,9 @@ function make() {
   g.add(mate);
   const pen = pill(0.026, 0.2, clay(INK.teal));
   g.add(pen);
-  board.add(edge, plate, drawn, more, ...legs);
+  const ledge = slab(1.0, 0.05, 0.14, clay(INK.sky), { r: 0.02, bevel: 0.01 });
+  ledge.position.set(-0.35, LEDGE.y - 0.045, 0.1);
+  board.add(edge, plate, drawn, more, ledge, ...legs);
   at(board, BOARD.x, BOARD.y, BOARD.z, BOARD.turn);
 
   // ── the chair ──
@@ -225,21 +230,34 @@ function make() {
 
   const e = new THREE.Euler();
   const PEN = v3(0.05, 0.06, 0.08);
+  const lies = v3();
+  const lying = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, BOARD.turn, Math.PI / 2, 'YXZ'));
+  const inHand = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.9, 0, 0.5));
+  const turned = new THREE.Quaternion();
+  const across = v3(0, 0, 1);
+  const put = (o) => o.applyEuler(e.set(0, BOARD.turn, 0)).add(v3(BOARD.x, BOARD.y, BOARD.z));
+  // Whoever comes in takes the chair from where it was.
+  const sat = { x: SEAT.x, z: SEAT.z, turn: SEAT.turn, from: null, since: 0 };
   let shown = 0;
   return {
     group: g,
     take(group) {
-      if (g.parent !== group) group.add(g);
+      if (g.parent === group) return;
+      group.add(g);
+      sat.from = { x: sat.x, z: sat.z, turn: sat.turn };
+      sat.since = null;
     },
     holds: (group) => g.parent === group,
+    onBoard: (x, y, out) => put(out.set(x, y, 0.06)),
+    ledge: (out) => put(out.set(LEDGE.x, LEDGE.y, LEDGE.z)),
     /** Where on the board the pen is, `k` of the way round. */
     mark(k, out) {
       path(k, out);
-      return out.set(out.x * DRAWN.sx + DRAWN.x, (out.y - 0.25) * DRAWN.sy + DRAWN.y, 0.09).applyEuler(e.set(0, BOARD.turn, 0)).add(v3(BOARD.x, BOARD.y, BOARD.z));
+      return put(out.set(out.x * DRAWN.sx + DRAWN.x, (out.y - 0.25) * DRAWN.sy + DRAWN.y, 0.09));
     },
     /** How much of it was drawn, when last seen. */
     drawn: () => shown,
-    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, guest = null, clock }) {
+    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, grip = 1, spin = 0, guest = null, clock }) {
       shown = ink;
       if (guest) {
         const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1 } = guest;
@@ -252,15 +270,22 @@ function make() {
       if (!g.visible) return;
       g.position.x = x;
       view.draw(clock, x + (g.parent?.position.x || 0));
-      chair.position.set(c.x, 0, c.z);
-      chair.rotation.y = c.turn;
+      sat.since ??= clock;
+      const came = sat.from ? Math.min((clock - sat.since) / 0.6, 1) : 1;
+      const soft = came * came * (3 - 2 * came);
+      const f = sat.from || c;
+      Object.assign(sat, { x: mix(f.x, c.x, soft), z: mix(f.z, c.z, soft), turn: f.turn + Math.atan2(Math.sin(c.turn - f.turn), Math.cos(c.turn - f.turn)) * soft });
+      if (came >= 1) sat.from = null;
+      chair.position.set(sat.x, 0, sat.z);
+      chair.rotation.y = sat.turn;
       drawn.show(0, ink, ink > 0.004 ? 1 : 0, 0);
       more.show(0, k, k > 0.004 ? 1 : 0, 0);
-      pen.visible = !!held;
-      if (held) {
-        pen.position.copy(held).add(PEN);
-        pen.rotation.set(0.9, 0, 0.5);
-      }
+      put(lies.set(LEDGE.x, LEDGE.y, LEDGE.z));
+      const has = held ? grip : 0;
+      pen.position.copy(lies);
+      if (held) pen.position.lerp(lies.copy(held).add(PEN), has);
+      pen.position.y += spin * 0.9;
+      pen.quaternion.slerpQuaternions(lying, inHand, has).multiply(turned.setFromAxisAngle(across, (1 - has) * (spin > 0 ? Math.PI * 6 : 0)));
       steam.forEach((o, i) => {
         const k = ((((clock * 0.28 + i / 3) % 1) + 1) % 1);
         o.position.set(mug.position.x + 0.05 * Math.sin(clock * 1.2 + i * 2), DESK.y + 0.24 + k * 0.5, mug.position.z);

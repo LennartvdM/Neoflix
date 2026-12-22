@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3 } from './kit.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
+import { wide } from './acting.js';
 
 export const REST = {
   x: 0, y: 0, z: 0, turn: 0, roll: 0, size: 1,
@@ -28,6 +29,7 @@ export const REST = {
   cam: 0, // the camera on their forehead
   lit: 1, // and its light
   mask: 0, // at the table they wear one
+  tall: 1, // stretched, or squashed (acting.js)
 };
 /** A place in the room, from where they stand (`x`, `y`, `z`, `turn`): what their hands want. */
 export const reach = ({ x, y = 0, z, turn = 0 }, [tx, ty, tz]) => {
@@ -178,7 +180,8 @@ function make(scene) {
       shown = s;
       seen = clock;
       one.visible = s.size > 0.004;
-      one.scale.setScalar(Math.max(s.size, 0.001));
+      const slim = s.size * wide(s.tall);
+      one.scale.set(Math.max(slim, 0.001), Math.max(s.size * s.tall, 0.001), Math.max(slim, 0.001));
       one.position.set(s.x, s.y, s.z);
       one.look(s.look, s.down).lean(s.lean).hands([s.lx, s.ly, s.lz], [s.rx, s.ry, s.rz]).bob(clock, 3).mask(s.mask);
       one.rotation.y = s.turn;

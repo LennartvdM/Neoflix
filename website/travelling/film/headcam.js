@@ -34,9 +34,10 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { INK, ROLE, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
+import { INK, ROLE, breath, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
+import { handiwork, lingers } from './handiwork.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
 
@@ -55,6 +56,7 @@ const TAKES = [
   { cuff: ROLE.guide, tempo: 9, start: 0.1, path: (a, o) => o.set(-Math.sin(a) * 0.5 + 0.18 * Math.sin(3 * a), 0.3 + 0.27 * Math.cos(a) + 0.1 * Math.cos(3 * a), 0.22 + 0.12 * Math.sin(2 * a)), mate: ROLE.nurse, side: -1, tall: 0.03 },
 ];
 /** What they see in their head is the first, before anyone filmed it. It hangs in a cloud: circles x, y, r, in half screens high. */
+const HANDS = TAKES.length;
 export const THOUGHT = TAKES.push({ ...TAKES[0], thought: true }) - 1;
 export const CLOUD = [[0, 0, 0.72], [-0.6, 0, 0.66], [0.6, 0, 0.66], ...Array.from({ length: 11 }, (_, i) => {
   const a = (i / 11) * Math.PI * 2 + 0.2;
@@ -203,19 +205,11 @@ function recorder(outer) {
 
   // The table, the child, the thread and their own two hands: the same ones as always.
   const work = makeHero();
-  const { left, right } = work.parts;
-  // From in here the hands are on arms, and those come from your own shoulders.
+  // From in here they are seen up close, on arms that come from your own shoulders (handiwork.js).
   const cloth = clay(INK.iris);
-  const PAST = 1.6;
-  const arms = [left, right].map((h, i) => {
-    h.parts.sleeve.visible = false;
-    const arm = mesh(new THREE.CylinderGeometry(0.15, 0.24, 1, 28), cloth);
-    const cuff = mesh(new THREE.TorusGeometry(0.15, 0.04, 14, 36), cloth);
-    work.parts.doing.add(arm, cuff);
-    // Where the elbow is, in the space the hands are in.
-    const elbow = v3((i ? 1 : -1) * 0.46, 0.86, 0.86).sub(v3(0, TABLE.y, 0)).divideScalar(TABLE.s).sub(work.parts.doing.position);
-    return { h, arm, cuff, elbow, side: i ? 1 : -1 };
-  });
+  const hands = handiwork(cloth);
+  work.parts.doing.remove(work.parts.left, work.parts.right);
+  work.parts.doing.add(hands.group);
   const post = slab(0.26, 0.6, 0.26, clay(INK.mist), { r: 0.1 });
   post.position.y = 0.3;
   const top = slab(1.02, 0.62, 0.07, clay('#c3d0ee'), { r: 0.16 });
@@ -341,7 +335,6 @@ function recorder(outer) {
   });
 
   const [eye, gaze, tip, way, nail, low] = [v3(), v3(), v3(), v3(), v3(), v3()];
-  const [down, ahead] = [v3(0, -1, 0), v3(0, 0, 1)];
   const m = new THREE.Matrix4();
   let size = '';
   let drawn = -1; // whose way the thread has now
@@ -401,8 +394,9 @@ function recorder(outer) {
     const u = t > ROUNDS.from ? (t - ROUNDS.from) % ROUNDS.every : -1;
     const asks = span(u, 5.0, 5.15, 6.0, 6.25);
     // ── the work ──
+    const on = lingers(clock / who.tempo + who.start);
     const comes = seg(t, TAKE.hands, TAKE.works + 0.2);
-    work.draw({ ...HOME, box: 0, glass: 0, light: 0, s: TABLE.s, y: TABLE.y, keep: seg(t, TAKE.works, TAKE.works + 2.6) }, (clock / who.tempo + who.start) * ROUND);
+    work.draw({ ...HOME, box: 0, glass: 0, light: 0, s: TABLE.s, y: TABLE.y, keep: seg(t, TAKE.works, TAKE.works + 2.6) }, on * ROUND);
     if (drawn !== n) {
       drawn = n;
       work.parts.line.children.forEach((o, i) => ['position', 'normal'].forEach((k, j) => {
@@ -414,32 +408,7 @@ function recorder(outer) {
       mate.position.set(who.side * 0.5, 0, -0.95);
       mate.rotation.y = -0.35 * who.side;
     }
-    const on = clock / who.tempo + who.start;
-    for (const { h, arm, cuff, elbow, side } of arms) {
-      h.visible = arm.visible = cuff.visible = comes > 0.01;
-      if (!h.visible) continue;
-      // The fingers are where the work has them; the rest follows from the arm.
-      way.set(0, 0, -1).applyEuler(h.rotation);
-      nail.copy(h.position).addScaledVector(way, 0.7);
-      if (side > 0) {
-        who.path(on * Math.PI * 2, nail);
-        nail.y += 0.62;
-      }
-      nail.lerp(low.set(side * 0.7, -0.75, 1.7), 1 - comes);
-      way.copy(nail).sub(elbow).normalize();
-      way.y -= 0.32;
-      way.normalize();
-      const roll = h.rotation.z;
-      h.rotation.set(Math.asin(way.y), Math.atan2(-way.x, -way.z), roll, 'YXZ');
-      h.position.copy(nail).addScaledVector(way, -0.7);
-      nail.copy(h.position).addScaledVector(way, -0.14); // the wrist
-      cuff.position.copy(nail);
-      way.copy(elbow).sub(nail).multiplyScalar(PAST); // on past the elbow: a high window shows that far down
-      arm.position.copy(nail).addScaledVector(way, 0.5);
-      arm.scale.y = way.length();
-      arm.quaternion.setFromUnitVectors(down, way.normalize());
-      cuff.quaternion.setFromUnitVectors(ahead, way);
-    }
+    hands.draw({ n: n % HANDS, on, u, clock, comes, path: who.path, quiet: !n && now.wants, breath: breath(on * ROUND) });
     const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
     work.parts.line.visible = ring > 0.01;
     who.path((on - 0.03) * Math.PI * 2, tip);

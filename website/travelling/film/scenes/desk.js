@@ -13,18 +13,28 @@
  * this time there is a window, a city, and it is day. They put it on the
  * desk, take the camera off, sit down.
  * PLACE. They watch, alone. Stop it; run it back; watch that again, slowly.
- * Then they wheel over to the empty board and draw it: the way the hand
- * went. And they write down what they want to ask, and stick it on the edge
- * of the screen. After three they have what they want, and look out of the
- * window now and then. Nothing leaves this room until they say so.
+ * And then they have it. (The owner: "He should physically draw his practice
+ * curve on the white board, and physically pick the notes and place them
+ * from the whiteboard on the screen … sophisticated pixar manoeuvres".)
+ * They kick off from the desk, whirl across the room on their chair, hop
+ * off; the chair rolls away. They take the pen and draw it with all of them:
+ * on their toes for what is high, down on their knees for what is low. The
+ * pen flies back to its ledge. A step back, head to one side: yes. Three
+ * notes, slapped on beside it, where the questions are. Then they want them
+ * on the screen: one in the one hand, one in the other, and there is a
+ * third. It goes on the forehead, where the camera was. They look at us with
+ * it. A jump for the highest, and they drop into the chair they pull up.
+ * After that they look out of the window now and then. Nothing leaves this
+ * room until they say so.
  */
 import * as THREE from 'three';
-import { clamp, grow, mix, seg, span, v3 } from '../kit.js';
+import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
+import { grasp, hold, poses } from '../acting.js';
 import { NOTE, NOTES, OPEN, headcam, note } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
 import { playback } from '../playback.js';
-import { BOARD_TURN, DESK, MONITOR, PAD, SEAT, office } from '../office.js';
-import { reach, thinker } from '../thinker.js';
+import { BOARD, DESK, MONITOR, SEAT, office } from '../office.js';
+import { BROW, reach, thinker } from '../thinker.js';
 import { STAND } from './onfilm.js';
 import { enters } from './peer.js';
 
@@ -32,13 +42,72 @@ const WALK = [0.45, 4.9];
 const DOWN = [5.0, 6.1];
 const JOURNEY = 7.6;
 /** How fast it runs, from which second after sitting down on. */
-const SPEEDS = [[0, 1], [1.5, 0], [1.9, -1.7], [2.7, 0], [2.9, 0.5], [4.0, 0], [11.4, 1], [13.6, 0], [16.6, 1], [18.8, 0], [21.8, 1]];
-const STOPS = [[1.5, 1.7], [4.0, 11.2], [13.6, 16.4], [18.8, 21.6]];
-/** At the board: over there, drawing, back again. */
-const DRAWS = [4.2, 5.1, 8.0, 8.8];
-/** When they begin to write each of the three. */
-const WRITES = [8.7, 13.8, 19.0];
-const DONE = 22;
+const SPEEDS = [[0, 1], [1.5, 0], [1.9, -1.7], [2.7, 0], [2.9, 0.5], [4.0, 0], [25.2, 1]];
+const STOPS = [[1.5, 1.7], [4.0, 25.0]];
+const MARKED = [0.24, 0.46, 0.71]; // of the way along it: where the three questions are
+
+// ── the piece ──
+const ACT = [4.0, 25.1];
+const DONE = 25.5;
+/** On the floor before the board: `a` along it, `b` off it. */
+const before = (a, b) => {
+  const [c, s] = [Math.cos(BOARD.turn), Math.sin(BOARD.turn)];
+  return { x: BOARD.x + a * c + b * s, z: BOARD.z - a * s + b * c };
+};
+const TO = 2.1 + Math.PI * 2; // turned to the board, once round on the chair
+const FLAT_ON = Math.PI + BOARD.turn + Math.PI * 2; // straight at it
+const AT_SCREEN = { x: 1.42, z: -0.16, turn: 3.93 };
+const DRAW = [7.25, 10.9];
+const [NOTED, PICKED, STUCK] = [[13.5, 14.7, 15.9], [17.5, 18.3, 19.54], [22.15, 22.92, 23.78]];
+/** Where on the board they are. */
+const SPOTS = [[-0.68, 0.5], [0.6, 0.5], [-0.34, -0.45]];
+const { out: quick, in: falls, io, sine } = ease;
+const body = poses([
+  [4.0, { x: SEAT.x, y: SEAT.y, z: SEAT.z, turn: SEAT.turn, lean: 0.06, roll: 0, tall: 1, look: 0.03, down: 0.05 }],
+  // That's it!
+  [4.3, { tall: 1.12, lean: -0.35, down: -0.4 }, quick], [4.6, { tall: 1.08, lean: -0.3, down: -0.35, x: SEAT.x, z: SEAT.z, turn: SEAT.turn }],
+  // They gather; and off.
+  [4.95, { tall: 0.84, lean: 1.0, down: 0.2, x: SEAT.x - 0.08, z: SEAT.z - 0.06 }], [5.02, { turn: SEAT.turn - 0.12 }],
+  [5.2, { tall: 1.08, lean: -1.0, down: -0.2, look: 0 }, quick], [5.75, { lean: -0.5 }],
+  [5.95, { x: 2.0, z: 0.5, turn: TO + 0.1, tall: 0.84, lean: 0.4, y: SEAT.y }, quick],
+  // Hop.
+  [6.2, { y: 0.78, tall: 1.17, lean: 0.1, down: 0 }, quick], [6.45, { ...before(-0.95, 0.9), y: 0, turn: TO, tall: 1.1 }, falls],
+  [6.54, { tall: 0.78, lean: 0.3 }, quick], [6.8, { tall: 1.06, lean: 0.1 }], [7.0, { tall: 1, lean: 0.35, down: 0.5 }], [7.2, { lean: 0.15, down: 0 }],
+  // (Here they draw: see `drawing`.)
+  [11.0, { ...before(-0.95, 0.9), turn: TO, y: 0, roll: 0, look: 0, tall: 1 }], [11.2, { lean: -0.2 }],
+  // A step back. The pen finds its own way.
+  [11.85, { ...before(-0.3, 1.5), turn: TO + 0.35, lean: -0.15, look: 0 }, io],
+  [12.05, { roll: 0 }], [12.3, { roll: 0.17 }], [12.45, { roll: 0.17 }], [12.7, { roll: -0.13, down: 0 }], [12.85, { roll: -0.13 }], [13.0, { roll: 0, down: 0.45, turn: TO + 0.35, ...before(-0.3, 1.5) }], [13.15, { down: 0 }],
+  // One. Two. Three.
+  [13.5, { ...before(-1.05, 0.88), turn: TO, tall: 0.92, lean: 0 }, io], [13.82, { tall: 1.13, y: 0.05, lean: 0.4 }, quick], [14.4, { tall: 1.1, y: 0.05, lean: 0.35, turn: TO, ...before(-1.05, 0.88) }],
+  [14.75, { ...before(-0.2, 0.86), turn: TO + 0.2, tall: 0.88, y: 0, lean: 0 }, io], [15.02, { tall: 1.16, y: 0.08, lean: 0.4 }, quick], [15.6, { tall: 1.12, y: 0.08, lean: 0.35, turn: TO + 0.2, ...before(-0.2, 0.86) }],
+  [15.95, { ...before(-0.95, 0.88), turn: TO + 0.2, tall: 1.05, y: 0, lean: 0 }, io], [16.22, { tall: 0.82, lean: 0.9, down: 0.35 }, quick], [16.85, { tall: 0.84, lean: 0.85, down: 0.35, turn: TO + 0.2 }],
+  // And off with them. The first sticks.
+  [17.1, { ...before(-1.02, 0.86), turn: TO, tall: 1.12, y: 0.05, lean: 0.4, down: -0.1, look: 0 }, io], [17.35, { tall: 1.12, lean: 0.4 }], [17.49, { tall: 1.16, lean: -0.3 }], [17.62, { tall: 0.94, lean: -0.7, y: 0, ...before(-1.02, 0.86) }, quick],
+  [18.02, { ...before(-0.2, 0.84), turn: TO + 0.2, tall: 1.15, y: 0.08, lean: 0.4 }, io], [18.28, { tall: 1.16, lean: 0.1 }], [18.42, { tall: 0.96, lean: -0.5, y: 0, look: 0 }, quick],
+  // A hand full. The other hand full. Hm.
+  [18.6, { look: -0.95, down: 0.25, lean: 0, tall: 1 }, quick], [18.78, { look: -0.95 }], [18.95, { look: 0.95 }, quick], [19.08, { look: 0.95, down: 0.25, ...before(-0.2, 0.84), turn: TO + 0.2 }],
+  [19.3, { look: 0, down: 0, lean: -0.7, tall: 1.06, ...before(-0.36, 0.68), turn: FLAT_ON }, io],
+  [19.52, { lean: 0.78, tall: 1 }, falls], [19.62, { lean: 0.8, tall: 0.95 }], [19.85, { lean: -0.6, tall: 1.12 }, quick], [20.05, { lean: 0, tall: 1, turn: FLAT_ON, ...before(-0.36, 0.68), down: 0 }],
+  // They look at us; then up, at what is there.
+  [20.5, { ...before(-0.4, 1.2), turn: Math.PI * 2 + 0.12, down: 0, roll: 0, tall: 0.96 }, io], [20.65, { tall: 1.02 }], [20.75, { down: 0 }], [20.92, { down: -0.55, roll: 0.09, lean: -0.1 }, quick], [21.2, { down: -0.5, roll: 0.09, turn: Math.PI * 2 + 0.12, ...before(-0.4, 1.2), tall: 1 }],
+  [21.85, { ...AT_SCREEN, down: 0, roll: 0, lean: 0.1 }, io],
+  // The highest: up!
+  [21.98, { tall: 0.8, lean: 0.2, down: -0.3, y: 0 }, quick], [22.13, { tall: 1.18, y: 0.42, lean: 0.5 }, quick], [22.19, { y: 0.42, tall: 1.14 }], [22.38, { y: 0, tall: 1.06, lean: 0.2 }, falls], [22.46, { tall: 0.8, down: 0 }, quick], [22.66, { tall: 1.03, lean: 0 }],
+  [22.9, { lean: 0.6, tall: 1.02 }, falls], [23.12, { lean: 0.05, tall: 1 }],
+  // And the one on the forehead: it holds on.
+  [23.3, { lean: 0 }], [23.44, { lean: -0.6, tall: 1.13, down: -0.3 }], [23.55, { lean: 0.15, tall: 0.95, down: 0 }, quick], [23.76, { lean: 0.55, tall: 0.94, down: 0.2 }], [24.12, { lean: 0.5, tall: 0.95, down: 0.2, ...AT_SCREEN, y: 0 }],
+  // The chair, please.
+  [24.4, { y: 0.55, tall: 1.12, lean: 0, down: 0 }, quick], [24.64, { x: SEAT.x, y: SEAT.y, z: SEAT.z, turn: SEAT.turn, tall: 1.05 }, falls], [24.72, { tall: 0.8 }, quick], [24.92, { tall: 1.05, lean: -0.1 }], [25.1, { tall: 1, lean: 0.06, down: 0.05, look: 0.03 }],
+]);
+/** The chair: with them, off by itself, and back under them just in time. */
+const AWAY = { x: 0.35, z: 1.15 };
+const chairs = poses([
+  [5.95, { x: 2.0, z: 0.5, turn: TO + 0.1 }], [7.7, { ...AWAY, turn: TO + 6.4 }, quick],
+  [24.14, { ...AWAY, turn: TO + 6.4 }], [24.6, { x: SEAT.x, z: SEAT.z, turn: SEAT.turn + Math.PI * 4 }, sine],
+]);
+/** How the line comes: it dwells, it runs. */
+const lines = poses([[DRAW[0], { ink: 0 }], [8.1, { ink: 0.2 }], [8.75, { ink: 0.48 }, io], [9.4, { ink: 0.6 }], [10.45, { ink: 0.95 }, io], [DRAW[1], { ink: 1 }, quick]]);
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export default function desk({ scene }) {
@@ -54,7 +123,11 @@ export default function desk({ scene }) {
     group.add(o);
     return o;
   });
-  const [held, spot, tip] = [v3(), v3(), v3()];
+  const [spot, tip, pen, from] = [v3(), v3(), v3(), v3()];
+  const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, BOARD.turn, 0));
+  const [turned, roll] = [new THREE.Quaternion(), new THREE.Quaternion()];
+  const ahead = v3(0, 0, 1);
+  const across = v3(1, 0, 0);
   let gone = 0;
 
   return {
@@ -63,7 +136,7 @@ export default function desk({ scene }) {
     waits: 0.25,
     arrive: WALK[1] - 0.25,
     journey: JOURNEY,
-    still: JOURNEY + 7.2,
+    still: JOURNEY + 9.9,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side: they are done, and still there
       const now = t - JOURNEY + (again ? DONE : 0);
@@ -74,24 +147,15 @@ export default function desk({ scene }) {
       const desk = walked || seg(t, 4.3, 5.4);
       const down = walked || seg(t, ...DOWN);
       const sits = walked || seg(t, 6.1, 7.2);
-      const rolls = span(now, DRAWS[0], DRAWS[1], DRAWS[2], DRAWS[3]);
       const dreams = now > DONE ? span((now - DONE) % 14, 5, 6.2, 11.5, 12.6) : 0;
-      // Which of the three they are at, and how far with it.
-      const n = Math.max(0, WRITES.filter((w) => now >= w).length - 1);
-      const beat = now - WRITES[n];
-      const at = beat > 0 && beat < 3.4 && !again ? 1 : 0;
-      const writes = at * span(beat, 0, 0.3, 1.1, 1.35);
-      const holds = at * seg(beat, 0.95, 1.25) * (1 - seg(beat, 2.35, 2.6));
-      const puts = at * seg(beat, 1.5, 2.3);
-      const leans = at * span(beat, 1.3, 1.9, 2.4, 3.0); // over to the screen with it
+      const acts = !again && now > ACT[0] && now < ACT[1];
       const one = {
-        x: mix(mix(STAND.x, MONITOR.x, desk), SEAT.x, sits) + 0.62 * rolls - 0.12 * leans,
+        x: mix(mix(STAND.x, MONITOR.x, desk), SEAT.x, sits),
         y: f.y * (1 - down) + SEAT.y * seg(sits, 0.55, 1),
-        z: mix(mix(mix(STAND.z, 1.0, seg(t, 0.2, 1.2)), -0.3, desk), SEAT.z, sits) + 0.1 * rolls - 0.2 * leans,
+        z: mix(mix(mix(STAND.z, 1.0, seg(t, 0.2, 1.2)), -0.3, desk), SEAT.z, sits),
         turn: mix(mix(mix(0, Math.PI / 2, seg(t, 0.1, 0.8)), Math.PI, seg(t, 4.3, 5.1)), SEAT.turn, sits),
       };
       if (walked) one.turn = SEAT.turn;
-      one.turn = mix(one.turn, SEAT.turn + near(BOARD_TURN - SEAT.turn), rolls);
       one.turn = mix(one.turn, 3.35, dreams);
       const screen = blend(overhead(one, { tilt: f.tilt }), MONITOR, down);
       Object.assign(hero, placed(screen));
@@ -99,10 +163,34 @@ export default function desk({ scene }) {
       // ── the room comes up ──
       if (!left) room.take(group);
       const offset = left ? 0 : away; // (left behind, the stage moves all of it)
-      const ink = again ? 1 : seg(now, DRAWS[1], DRAWS[2] - 0.1, (k) => k);
-      const draws = again ? 0 : span(now, DRAWS[1] - 0.3, DRAWS[1], DRAWS[2], DRAWS[2] + 0.3);
+      const ink = again || now > DRAW[1] ? 1 : now > DRAW[0] ? lines(now).ink : 0;
       room.mark(ink, tip);
-      if (room.holds(group)) room.draw({ at: offset, chair: sits > 0.6 ? { x: one.x, z: one.z, turn: one.turn } : SEAT, ink: left && !again ? room.drawn() : ink, pen: draws > 0.5 && !left ? tip : null, guest: again && e < 1.8 ? enters(1 - seg(e, 0, 1.8), true) : null, clock });
+      if (acts) {
+        Object.assign(one, body(now));
+        // The line, with all of them: along with it, up to it, down to it.
+        const drawing = span(now, 7.05, 7.4, 10.9, 11.2);
+        const [aside, high] = [clamp((tip.x - BOARD.x) / 0.8, -1, 1), clamp((tip.y - 1.68) / 0.42, -1, 1)];
+        const goes = before(-0.95 + 0.5 * (aside + 1), 0.88 - 0.05 * high);
+        one.x = mix(one.x, goes.x, drawing);
+        one.z = mix(one.z, goes.z, drawing);
+        one.y += drawing * 0.13 * Math.max(high, 0);
+        one.tall = mix(one.tall, 1 + (high > 0 ? 0.13 : 0.17) * high, drawing);
+        one.lean = mix(one.lean, 0.3 - 0.25 * high, drawing);
+        one.roll = mix(one.roll, -0.13 * aside, drawing);
+        const sees = near(Math.atan2(tip.x - one.x, tip.z - one.z) - one.turn);
+        one.look = mix(one.look, clamp(sees, -1, 1), drawing);
+        one.down = mix(one.down, -0.35 * high, drawing);
+        // They walk on two feet, though nobody has ever seen them.
+        const walks = Math.max(span(now, 13.15, 13.25, 13.4, 13.5), span(now, 14.42, 14.5, 14.65, 14.74), span(now, 15.62, 15.7, 15.85, 15.94), span(now, 20.05, 20.2, 20.4, 20.5), span(now, 21.2, 21.35, 21.7, 21.84), span(now, 11.25, 11.4, 11.7, 11.85));
+        one.y += walks * 0.07 * Math.abs(Math.sin(now * 14));
+        one.roll += walks * 0.06 * Math.sin(now * 14);
+      }
+      // The pen: from its ledge, and when they are done with it, through the air back to it.
+      const flies = seg(now, 11.12, 11.86, (k) => k);
+      const grip = acts ? Math.min(seg(now, 6.98, 7.12), 1 - flies) : 0;
+      if (now < 11.12) pen.copy(tip);
+      const seat = acts && now > 5.95 ? chairs(now) : sits > 0.6 ? one : SEAT;
+      if (room.holds(group)) room.draw({ at: offset, chair: seat, ink: left && !again ? room.drawn() : ink, pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest: again && e < 1.8 ? enters(1 - seg(e, 0, 1.8), true) : null, clock });
 
       // ── what is on ──
       const came = left ? 0 : inner.take(group);
@@ -110,39 +198,64 @@ export default function desk({ scene }) {
       const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)), seg(clock - gone, 0, 0.5));
       film.put(group, { e, now, left, clock });
       lens.on = inner.holds(group) && melt < 0.995 && out < 0.99;
-      const stuck = again ? 3 : WRITES.filter((w) => now > w + 2.35).length;
+      const stuck = again ? 3 : STUCK.filter((at) => now > at).length;
       if (lens.on) {
         const stops = Math.max(...STOPS.map(([a, b]) => span(now, a, a + 0.15, b, b + 0.2)));
-        const marks = WRITES.map((w, i) => (again || now > w ? film.mark([4.0, 13.6, 18.8][i]) : -1));
+        const marks = MARKED.map((at, i) => (again || now > STUCK[i] ? at : -1));
         inner.show({ melt, lit: 0, says: 1 - stops, stops, bar: seg(t, 6.6, 7.4), marks, noted: stuck });
       }
 
-      // ── they write it down, and stick it on ──
+      // ── their hands ──
       const click = Math.max(...STOPS.map(([a]) => span(now, a - 0.35, a - 0.15, a, a + 0.3)));
-      const mouse = [DESK.x + 1.5, DESK.y + 0.08, DESK.z + 0.42];
       // At rest: one hand on the desk, at the thing that stops it.
-      const seated = { lx: -0.34, ly: 0.62, lz: 0.42, rx: 0.34, ry: 0.62, rz: 0.42 };
-      const want = (to, k) => {
-        const h = reach(one, to);
-        ['rx', 'ry', 'rz'].forEach((d, i) => (seated[d] = mix(seated[d], h[i], k)));
+      let [l, r] = [[-0.34, 0.62, 0.42], [0.34, 0.62, 0.42]];
+      r = hold(r, [[(1 - dreams) * 0.98, reach(one, [DESK.x + 1.5, DESK.y + 0.08 - 0.05 * click, DESK.z + 0.42])]]);
+      if (dreams) [l, r] = [hold(l, [[dreams, [-0.36, 1.16, -0.2]]]), hold(r, [[dreams, [0.36, 1.16, -0.2]]])];
+      const onScreen = (i) => {
+        spot.copy(inner.noteAt(i)).multiplyScalar(MONITOR.s / OPEN.s);
+        return spot.set(spot.x + MONITOR.x, spot.y + MONITOR.y, MONITOR.z + 0.62 * MONITOR.s + 0.1);
       };
-      want([mouse[0], mouse[1] - 0.05 * click, mouse[2]], (1 - dreams) * 0.98 * (1 - rolls));
-      want([tip.x + 0.02, tip.y - 0.03, tip.z + 0.1], draws);
-      want([PAD.x + 0.05 * Math.sin(clock * 13), PAD.y + 0.07, PAD.z + 0.03 * Math.sin(clock * 9)], writes);
-      spot.copy(inner.noteAt(n)).multiplyScalar(MONITOR.s / OPEN.s);
-      spot.set(spot.x + MONITOR.x, spot.y + MONITOR.y, MONITOR.z + 0.62 * MONITOR.s + 0.1);
-      // Before them on the way, and then up against the screen.
-      held.set(one.x + Math.sin(one.turn) * 0.55, one.y + 0.95, one.z + Math.cos(one.turn) * 0.55).lerp(spot, puts);
-      want([held.x + 0.04, held.y - 0.08, held.z + 0.05], holds);
-      if (dreams) Object.assign(seated, { lx: mix(seated.lx, -0.36, dreams), ly: mix(seated.ly, 1.16, dreams), lz: mix(seated.lz, -0.2, dreams), rx: mix(seated.rx, 0.36, dreams), ry: mix(seated.ry, 1.16, dreams), rz: mix(seated.rz, -0.2, dreams) });
-      slips.forEach((o, i) => {
-        o.visible = !!at && i === n && beat <= 2.36 && !left;
-        if (!o.visible) return;
-        const lifts = seg(beat, 1.05, 1.4);
-        o.position.set(PAD.x, PAD.y + 0.01, PAD.z).lerp(held, lifts);
-        o.rotation.set(mix(-Math.PI / 2, 0, lifts), 0, NOTES[i].roll * puts + 0.1 * Math.sin(beat * 9) * (1 - puts));
-        grow(o, seg(beat, 0.1, 0.5), mix(1, (NOTE.on * MONITOR.s) / OPEN.s, puts));
-      });
+      if (acts) {
+        const it = (to, dx = 0, dy = 0, dz = 0.05) => grasp(one, [to.x + dx, to.y + dy, to.z + dz]);
+        const board = (i, dx, dy) => it(room.onBoard(...SPOTS[i], from), dx, dy, 0.08);
+        const [free, has] = [(x) => [x * 0.42, 0.56, 0.14], (x) => [x * 0.56, 0.98 + 0.03 * Math.sin(now * 5 + x), 0.24]];
+        const loose = seg(now, 4.1, 4.4);
+        const wheels = span(now, 5.05, 5.25, 6.1, 6.4);
+        // The pen in it, and what they write with it: small, and fast.
+        const n = NOTED.filter((at) => now > at - 0.3).length - 1;
+        const s = NOTED[n] ?? 99;
+        const scribbles = span(now, s + 0.42, s + 0.5, s + 0.95, s + 1.0);
+        const pats = Math.max(0, Math.sin((now - 23.8) * 18)) * span(now, 23.8, 23.85, 24.1, 24.15);
+        r = hold(r, [
+          [loose, free(1)],
+          [span(now, 4.2, 4.35, 4.55, 4.75), [0.32, 1.52, 0.2]], // that's it
+          [span(now, 4.68, 4.9, 5.02, 5.12), grasp(one, [1.12, DESK.y + 0.07, -0.86])],
+          [wheels, [0.62, 1.12 + 0.05 * Math.sin(now * 20), -0.1]],
+          [span(now, 6.75, 6.98, 7.02, 7.24), it(room.ledge(from))],
+          [span(now, 7.04, 7.25, 10.9, 11.08), it(tip, 0.02, -0.03, 0.1)],
+          [span(now, 10.92, 11.12, 11.25, 11.7), [0.62, 1.5, 0.1]],
+          [n >= 0 ? span(now, s - 0.3, s - 0.1, s, s + 0.12) : 0, [0.24, 0.55, -0.44]],
+          [n >= 0 ? seg(now, s + 0.04, s + 0.32, falls) * (1 - seg(now, s + 1.0, s + 1.2)) : 0, n >= 0 ? board(n, 0.07 * scribbles * Math.sin(now * 31), 0.05 * scribbles * Math.sin(now * 17) - 0.03) : null],
+          [span(now, 17.82, 18.06, 18.3, 18.42), board(1)],
+          [span(now, 18.28, 18.45, 22.6, 22.75), has(1)],
+          [seg(now, 22.68, 22.92, falls) * (1 - seg(now, 22.98, 23.12)), it(onScreen(1))],
+          [span(now, 23.08, 23.28, 23.46, 23.58), [0.08, 1.35 + 0.05 * seg(now, 23.3, 23.44), 0.46 + 0.1 * seg(now, 23.3, 23.44)]],
+          [seg(now, 23.5, 23.78) * (1 - seg(now, 24.14, 24.3)), it(onScreen(2), 0, 0, 0.05 + 0.09 * pats)],
+          [seg(now, 24.85, 25.1), reach(one, [DESK.x + 1.5, DESK.y + 0.08, DESK.z + 0.42])],
+        ]);
+        l = hold(l, [
+          [loose, free(-1)],
+          [span(now, 4.68, 4.9, 5.02, 5.12), grasp(one, [0.82, DESK.y + 0.07, -0.84])],
+          [wheels, [-0.62, 1.12 + 0.05 * Math.sin(now * 20 + 1), -0.1]],
+          [span(now, 7.3, 7.6, 10.8, 11.1), [-0.5, 0.7 + 0.12 * Math.sin(now * 3), -0.05]], // for balance
+          [span(now, 11.8, 12.1, 12.95, 13.2), [-0.05, 0.93, 0.4]], // hm
+          [span(now, 17.02, 17.26, 17.5, 17.66), board(0)],
+          [span(now, 17.48, 17.68, 21.95, 22.08), has(-1)],
+          [seg(now, 21.98, 22.15, falls) * (1 - seg(now, 22.2, 22.36)), it(onScreen(0))],
+          [seg(now, 24.85, 25.1), [-0.34, 0.62, 0.42]],
+        ]);
+      }
+      const seated = { lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] };
 
       if (!left) who.take(group, clock, 0.6);
       if (who.holds(group)) {
@@ -150,20 +263,69 @@ export default function desk({ scene }) {
         const g = walked ? 0 : 1 - seg(t, 6.0, 6.35);
         const hands = {};
         for (const k in h) hands[k] = mix(mix({ lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 }[k], seated[k], seg(sits, 0.6, 1)), h[k], g);
-        const eyes = near(Math.atan2(MONITOR.x - one.x, MONITOR.z - one.z) - one.turn) * sits * (1 - rolls) * (1 - dreams);
-        const close = Math.max(span(now, 2.7, 3.1, 3.9, 4.2), writes);
+        const eyes = near(Math.atan2(MONITOR.x - one.x, MONITOR.z - one.z) - one.turn) * sits * (1 - dreams);
+        const close = span(now, 2.7, 3.1, 3.7, 4.0);
         who.put({
-          ...one, ...hands, roll: f.roll * (1 - down), size: 1 - clamp(out * 1.4), bubble: 0, cam: walked ? 0 : 1 - seg(t, 6.2, 6.6),
-          look: eyes + 0.5 * writes, down: 0.05 * sits + 1.0 * writes - 0.25 * dreams - 0.15 * draws, lean: 0.06 + 0.3 * close + 0.3 * leans + 0.15 * draws - 0.28 * dreams - 0.1 * sits * (1 - close),
+          look: eyes, down: 0.05 * sits - 0.25 * dreams, lean: 0.06 + 0.3 * close - 0.28 * dreams - 0.1 * sits * (1 - close), roll: f.roll * (1 - down),
+          ...one, ...hands, size: 1 - clamp(out * 1.4), bubble: 0, cam: walked ? 0 : 1 - seg(t, 6.2, 6.6),
         }, clock);
       }
 
+      // ── three notes: out of nowhere, on the board, and then on the screen ──
+      slips.forEach((o, i) => {
+        o.visible = acts && !left && who.holds(group) && now > NOTED[i] - 0.06 && now < STUCK[i];
+        if (!o.visible) return;
+        const { left: lh, right: rh, head } = who.one.parts;
+        const inHand = (h) => {
+          h.getWorldPosition(o.position).sub(group.position);
+          o.position.y += 0.04;
+          turned.setFromAxisAngle(across, 0.25 * Math.sin(now * 5 + i));
+          return o.quaternion.identity().premultiply(turned);
+        };
+        const [on, off] = [NOTED[i] + 0.32, PICKED[i]];
+        if (now < on) {
+          inHand(rh);
+          room.onBoard(...SPOTS[i], from);
+          const k = seg(now, on - 0.12, on);
+          o.position.lerp(from, k);
+          o.quaternion.slerp(flat, k);
+        } else if (now < off) {
+          room.onBoard(...SPOTS[i], o.position);
+          roll.setFromAxisAngle(ahead, NOTES[i].roll);
+          o.quaternion.copy(flat).multiply(roll);
+          // It does not want to.
+          const tug = seg(now, off - 0.16, off, falls);
+          if (i < 2) o.position.addScaledVector(from.set(Math.sin(BOARD.turn), 0.25, Math.cos(BOARD.turn)), 0.16 * tug);
+        } else if (i === 2 && now < 23.46) {
+          // On the forehead, where the camera was.
+          head.updateWorldMatrix(true, false);
+          head.localToWorld(o.position.set(0.02, BROW.y - 0.03, BROW.z + 0.01)).sub(group.position);
+          head.getWorldQuaternion(o.quaternion);
+          o.quaternion.multiply(turned.setFromAxisAngle(across, -0.35)).multiply(roll.setFromAxisAngle(ahead, 0.12));
+        } else {
+          inHand(i ? rh : lh);
+          const k = seg(now, STUCK[i] - 0.1, STUCK[i]);
+          o.position.lerp(onScreen(i), k);
+          o.quaternion.slerp(roll.setFromAxisAngle(ahead, NOTES[i].roll), k);
+        }
+        grow(o, seg(now, NOTED[i] - 0.06, NOTED[i] + 0.1), (NOTE.on * MONITOR.s) / OPEN.s);
+        // What it says comes as they write it.
+        o.children.slice(1).forEach((line, j) => {
+          const k = seg(now, NOTED[i] + 0.45 + j * 0.17, NOTED[i] + 0.64 + j * 0.17);
+          line.visible = k > 0.01;
+          line.scale.x = Math.max(k, 0.01);
+          line.position.x = -0.12 + (line.geometry.parameters.width * k) / 2;
+        });
+      });
+
       const near_ = walked || seg(t, 4.2, 6.6);
+      // The camera goes along to the board, and back to the screen.
+      const along = again ? 0 : span(now, 4.9, 6.9, 20.9, 22.6);
       Object.assign(cam, {
-        x: mix(0.3, 1.1, near_) + 0.12 * Math.sin(now > 0 ? now * 0.16 : 0),
+        x: mix(0.3, 1.1, near_) + 0.62 * along + 0.12 * Math.sin(now > 0 ? now * 0.16 : 0),
         y: mix(2.2, 3.0, near_),
-        z: mix(10.9, 10.2, near_),
-        tx: mix(0.2, 0.25, near_),
+        z: mix(10.9, 10.2, near_) - 0.5 * along,
+        tx: mix(0.2, 0.25, near_) + 0.62 * along,
         ty: mix(1.85, 1.75, near_),
         tz: mix(0, -1, near_),
       });
