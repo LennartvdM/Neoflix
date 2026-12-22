@@ -91,7 +91,7 @@ working in; they're short, and GitHub renders them when browsing too.
   hubs along the story's spine, threads per unit, cross-links where two
   questions rest on the same source. There is no intro: the visit opens
   on a station, and the story (why, said to the one who is good at the
-  work) is the first eleven stations of the path, on a track that leads to
+  work) is the first twelve stations of the path, on a track that leads to
   the first question; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
   one station), staying goes deeper. One step past the last question a closing station hands it over and goes on to the

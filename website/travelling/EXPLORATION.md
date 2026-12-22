@@ -7,6 +7,10 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **More footage** (50), one to a scene, only where someone does the very same
+  thing: writing "session #20" on the wall chart at `plan` (p013), the
+  recording on a desk's screen at `desk` (p032), the GoPro being set at the
+  questions. With the film's own file: moving, and more of its beginning.
 - **First person at the questions.** The recording itself is on the screen
   in the story and at five of the eight questions (37 to 46). The family's say,
   the staff's say and the first look still have the porcelain box. "Who sees it
@@ -27,6 +31,10 @@ is in `README.md`; this file is why they were tried.
 
 ## For the owner
 
+- **The researcher's film as a file** (an .mp4): then its own shots can be used,
+  moving. From here the player's page is refused.
+- Real people are recognisable in the footage (50), if in blue: is that agreed
+  with them for this too?
 - The new sentences of the story (round 47) are Claude's, on your outline.
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
   among the eight questions; the researcher's film spends much of its time on
@@ -51,6 +59,27 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 50. "Would you wear this?" (2026-12-22)
+
+**Asked** (the owner): a beat in which the camera is put on, "the most
+important step"; not found but offered, by "the character that can't see the
+operation at the start". And snippets of the researcher's film "as
+impressionistic additions … to prove that humans are already doing it".
+**Now** a step of its own between the wish and the corridors (`offer`; the
+story has twelve). The pale one gets a thought of their own, small and sharp:
+a camera. It drops into their hands, they bring it, the other puts it on,
+and the great thought goes in behind it. Same people as in `beside`, simply
+going on (`company.js`). They come back at the end: it is the pale one who
+sets the phone upright (`yours`). And behind them the doctor from the
+toolbox's own clip puts on the glasses, in the same second, large, without an
+edge, in the film's four inks (`broll.js`). **Kept**, all of it: in those
+inks someone of flesh and blood and the figures are in one world.
+The camera is deep blue now; white on white nobody saw it.
+**Footage there is**: three clips of the toolbox (GoPro on, glasses on,
+glasses seen from inside), eighteen stills of the film. The film itself
+cannot be fetched from here (its host refuses, 401), and the montage of its
+beginning is here only blurred.
 
 ### 49. Half a cartoon (2026-12-22)
 

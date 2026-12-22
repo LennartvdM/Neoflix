@@ -70,6 +70,12 @@
  * film moment is shown as the evidence; its line is the film's own
  * subtitle (`film`: the moment itself, when no answer has it).
  *
+ * The camera is not found, it is offered (2026-12-22): "the character that
+ * can't see the operation at the start is the one who offers it. Now
+ * there's an actual character development arc for the extra at the start."
+ * So the pale one behind that back (`moment`) has the idea (`offer`), and
+ * sets the phone upright at the end (`yours`).
+ *
  * From the desk on it follows the owner's outline of 2026-12-22: first you
  * watch it yourself, then one colleague says whether it can be followed,
  * then a time has to be found ("he doesn't have a group of fans waiting
@@ -98,11 +104,18 @@ export const STORY = [
     turn: "They can’t. Not yet.",
   },
   {
+    id: "offer",
+    tag: "An idea",
+    mark: "Here",
+    h: "The next best thing is simple.",
+    turn: "“Would you wear this?”",
+  },
+  {
     id: "rounds",
     tag: "A camera on",
     mark: "See",
-    h: "The next best thing is simple.",
-    turn: "Show what you see.",
+    h: "Show what you see.",
+    turn: "No more looking at your back.",
     on: "Take a door",
   },
   {

@@ -1,8 +1,8 @@
 /**
  * Rounds: "The next best thing is simple. Show what you see."
  *
- * JOURNEY. The thought goes back into the head it came from, and
- * there, on the forehead, is a camera. They walk on; what it sees goes
+ * JOURNEY. The camera is on (`offer`), and the thought went in behind it.
+ * They start it, and walk on; what it sees goes
  * ahead of them as a pyramid of light. We go after them, into the back of
  * their head, and out through the lens.
  * PLACE. The corridors, as they see them. They walk about, left, right,
@@ -79,12 +79,11 @@ export default function rounds({ scene }) {
       const has = who.holds(group);
       if (has && !outside) who.put({ size: 0, bubble: 0 }, clock + 9);
       if (has && outside) {
-        // The thought goes back into their head, and out of it comes a camera.
+        // One press, and it runs.
         const walk = steps(t, 0.8, 9, { every: 0.4 });
         const go = seg(t, 0.75, 2.3, ease.sine);
         const on = seg(t, 0.7, 1.0);
         const swing = walk.x * 0.2;
-        const into = seg(t, 0.05, 0.65, (k) => k * k);
         const [side, down] = jumps(t, [[0, [0, 0]], [0.8, [-0.3, 0.05]], [1.25, [0.45, 0.1]], [1.8, [-0.3, 0.15]], [2.3, [0, 0.1]]], { pace: 8 });
         const press = span(t, 0.3, 0.6, 0.75, 1.05);
         who.put({
@@ -92,8 +91,8 @@ export default function rounds({ scene }) {
           turn: mix(0, Math.PI / 2, seg(t, 0.75, 1.7)), roll: walk.roll * 0.035 * on, lean: 0.16 * on,
           look: side, down, size: 1 - clamp(out * 1.4),
           lx: -0.38, ly: 0.56 + 0.72 * press, lz: 0.1 + swing * on, rx: 0.38, ry: 0.56 + 0.72 * press, rz: 0.1 - swing * on,
-          bx: MIDDLE.bx * (1 - into), by: mix(MIDDLE.by, HEAD.y + 0.2, into), bz: mix(MIDDLE.bz, 0.3, into), bubble: MIDDLE.bubble * (1 - into) * (1 - out),
-          cam: seg(t, 0.55, 0.85, ease.out),
+          bubble: 0,
+          cam: 1,
         }, clock);
       }
       sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - clamp(out * 3) : 0);

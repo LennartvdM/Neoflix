@@ -12,38 +12,27 @@
  * then tries again.
  */
 import * as THREE from 'three';
-import { HEAD, ROLE, clamp, ease, grow, mix, person, seg, span } from '../kit.js';
+import { HEAD, clamp, ease, grow, mix, seg, span } from '../kit.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps, steps } from '../handheld.js';
+import { company } from '../company.js';
 import { thinker } from '../thinker.js';
 
-/** Student, colleague, resident: where they stand, turned a little to us. `onfilm` knows them by their colours. */
-export const BESIDE = [
-  { x: -2.45, z: 1.0, turn: 1.15, tone: ROLE.other },
-  { x: 1.95, z: 1.35, turn: -0.95, tone: ROLE.nurse },
-  { x: 3.15, z: 0.3, turn: -1.05, tone: ROLE.doctor },
-];
 const JOURNEY = 4.6;
 const LOOP = 13;
 /** Where what they hear ends up, how large it is there, and when it is said. */
 const HEARD = [[-2.5, 2.3, 1.0], [2.0, 2.02, 1.35], [3.3, 2.32, 0.3]];
 const SMALL = 0.36;
 const SAID = [0.8, 2.3, 3.0];
-/** Where the one in the middle stands; `onfilm` begins from there. */
+/** Where the one in the middle stands; `offer` and `rounds` begin from there. */
 export const MIDDLE = { x: 0, z: 0.3, bx: 0.1, by: 2.92, bz: -0.5, bubble: 0.8 };
 
 export default function beside({ scene }) {
   const group = new THREE.Group();
   const who = thinker(scene);
   const lens = who.lens('beside');
-  const people = BESIDE.map(({ x, z, turn, tone }, i) => {
-    const p = person({ tone });
-    p.position.set(x, 0, z);
-    p.rotation.y = turn;
-    const heard = who.same();
-    group.add(p, heard);
-    return { p, heard };
-  });
+  const them = company(scene);
+  let had = false;
   return {
     group,
     lens,
@@ -80,15 +69,15 @@ export default function beside({ scene }) {
       } else lens.on = false;
 
       // ── and this is what comes out ──
-      people.forEach(({ p, heard }, i) => {
-        const come = (again ? 1 : seg(t, 2.3 + i * 0.25, 3.3 + i * 0.25)) * seg(e, 0.2 + i * 0.1, 1.0 + i * 0.1);
-        grow(p, come * (1 - seg(out, i * 0.12, 0.76 + i * 0.12)));
+      if (!left && !them.holds(group)) had = them.take(group, clock);
+      if (!them.holds(group)) return; // the next scene has them now
+      them.heard.forEach((heard, i) => {
+        const come = had ? 1 : (again ? 1 : seg(t, 2.3 + i * 0.25, 3.3 + i * 0.25)) * seg(e, 0.2 + i * 0.1, 1.0 + i * 0.1);
         const eyes = i ? -1 : 1;
         const said = there * seg(beat, SAID[i], SAID[i] + 1.9, ease.sine);
         // At who speaks; at what they got; at each other.
         const [side, dip] = jumps(beat, [[0, [0.1 * eyes, 0]], [SAID[i] + 1.6, [0.05 * eyes, -0.95]], [5.6 + i * 0.3, [[0.35, -0.9, 0.7][i], 0]], [8.0 + i * 0.2, [0.1 * eyes, 0]]], { pace: 6 });
-        p.look(there * side, there * dip).lean(0.1).bob(clock, i);
-        p.rotation.z = there * [0.13, -0.12, 0.12][i] * span(beat, SAID[i] + 2.2, SAID[i] + 2.7, 7.6, 8.2);
+        them.put(i, { size: come * (1 - seg(out, i * 0.12, 0.76 + i * 0.12)), look: there * side, down: there * dip, roll: there * [0.13, -0.12, 0.12][i] * span(beat, SAID[i] + 2.2, SAID[i] + 2.7, 7.6, 8.2) }, clock);
         // Out of the mouth, up in a bow, and on the way it loses its edges.
         const [hx, hy, hz] = HEARD[i];
         const lets = seg(beat, 9.8 + i * 0.15, 10.4 + i * 0.15);

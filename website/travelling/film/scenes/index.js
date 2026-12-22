@@ -1,6 +1,7 @@
 /** Every scene, by its name (the names: SCENES in world.js). */
 import moment from './moment.js';
 import beside from './beside.js';
+import offer from './offer.js';
 import rounds from './rounds.js';
 import onfilm from './onfilm.js';
 import desk from './desk.js';
@@ -20,4 +21,4 @@ import room from './room.js';
 import changed from './changed.js';
 import yours from './yours.js';
 
-export const FILM = { moment, beside, rounds, onfilm, desk, peer, plan, together, packet, wider, units, recorded, family, staff, shown, kept, firstlook, room, changed, yours };
+export const FILM = { moment, beside, offer, rounds, onfilm, desk, peer, plan, together, packet, wider, units, recorded, family, staff, shown, kept, firstlook, room, changed, yours };

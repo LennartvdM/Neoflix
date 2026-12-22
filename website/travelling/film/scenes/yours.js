@@ -30,11 +30,12 @@ const JOURNEY = 4.2;
 const SWAP = 1.1; // from here the walls are ours, not the hero's (the same walls, in the same place)
 const PHONE = { x: 1.24, y: 0.66, z: 2.3, rx: -0.12, ry: 0.3, w: 0.36, h: 0.3, d: 0.07 }; // w, h, d: of the box
 
-/** The same three as at the beginning (`moment`): where they stand, and which way; the second sets the phone upright. */
+/** The same three as at the beginning (`moment`): where they stand, and which way. The second is the one who
+ * stood behind that back, and gave them the camera (`offer`): who else would set the phone upright. */
 const PEOPLE = [
   { x: 1.12, z: 0.1, turn: -1.0, tone: ROLE.guide, up: 2.3 },
-  { x: 2.5, z: 1.3, turn: -1.05, tone: ROLE.nurse, up: 2.28 },
-  { x: -2.5, z: 0.9, turn: 1.15, tone: ROLE.other, up: 2.3 },
+  { x: 2.5, z: 1.3, turn: -1.05, tone: ROLE.other, up: 2.28 },
+  { x: -2.5, z: 0.9, turn: 1.15, tone: ROLE.nurse, up: 2.3 },
 ];
 const KEEPER = 1;
 const SMALL = 0.44; // how large a thought is when four people have it

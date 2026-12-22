@@ -139,22 +139,25 @@ no call: **the visit opens on a station**, on the map, with the track
 running on and the next station at the window's edge. The first scroll
 is already a hop. By the time the questions come, hopping is a habit.
 
-The story is eleven stations on one track that leads to the first
+The story is twelve stations on one track that leads to the first
 question's hub (`STORY` in `places.js`; Claude's words after the owner's
 outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
 
 1. The best of what you know happens in your head. Nobody else can see it.
 2. If only they could read your mind. They can't. Not yet.
-3. The next best thing is simple. Show what you see.
-4. Explain what you do. Now it's out of your head.
-5. You see it first. What goes further is up to you.
-6. Then show one colleague. Can they follow it?
-7. Nobody is waiting for it. So find a time that suits everyone.
-8. Then watch it together. They ask. Now they see it too.
-9. Pack up what you learned. So others can use it too.
-10. It isn't only about surgery. Film what you want to pass on.
-11. Who may see it? How long is it kept? Four neonatal units had to decide.
+3. The next best thing is simple. "Would you wear this?" (The one who only
+   ever saw your back offers a camera; the same one sets the phone upright at
+   the end.)
+4. Show what you see. No more looking at your back.
+5. Explain what you do. Now it's out of your head.
+6. You see it first. What goes further is up to you.
+7. Then show one colleague. Can they follow it?
+8. Nobody is waiting for it. So find a time that suits everyone.
+9. Then watch it together. They ask. Now they see it too.
+10. Pack up what you learned. So others can use it too.
+11. It isn't only about surgery. Film what you want to pass on.
+12. Who may see it? How long is it kept? Four neonatal units had to decide.
     Ask them how.
 
 Meeting protocol is left out (the owner: the researcher's film "focussed a
@@ -164,12 +167,12 @@ They are stations like any other: dark when you are on them, one gesture
 one step, the same keys and wheel, the hover that aims
 (`data-goto="s:k"`). What they mean is told by the film.
 
-- **The third is a place to stay** (the owner, 2026-12-22: "the doctor can
+- **The fourth is a place to stay** (the owner, 2026-12-22: "the doctor can
   roam the corridors at random in a loop until the user scrolls forwards,
   then the doctor finds the closest door where miraculously the operating
   floor is and he can start"). It has no end of its own; the button says
   "Take a door" (`on`).
-- **Under the fourth** a film moment is tucked (under = what it rests
+- **Under the fifth** a film moment is tucked (under = what it rests
   on), and the station comes apart along its seams: your hands, your
   words, your way with a patient (the units stress it is every practical
   intervention, not hands alone). The moment is the one `STORY.proof`

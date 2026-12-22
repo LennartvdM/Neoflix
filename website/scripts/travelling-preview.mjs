@@ -14,7 +14,7 @@
  *
  * Not part of build.sh; nothing on the site uses it.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -29,7 +29,7 @@ if (!out) {
 }
 
 // Everything it shows from public/, as data URIs under its path.
-const TYPES = { '.webp': 'image/webp' };
+const TYPES = { '.webp': 'image/webp', '.mp4': 'video/mp4' };
 const media = {};
 const take = (path) => {
   const file = resolve(site, 'public', path);
@@ -37,6 +37,7 @@ const take = (path) => {
   media[path] = `data:${TYPES[extname(path)]};base64,${readFileSync(file).toString('base64')}`;
 };
 QUESTIONS.flatMap((question) => question.cells).forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`/videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 
 const shims = {
   react: 'module.exports = window.React;',

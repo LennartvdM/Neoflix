@@ -31,8 +31,9 @@ first in a thought, then on a screen: it is the same picture
 2. They try to put it into words. In their head it stays sharp; what comes
    out of their mouth, and is over the others' heads then, is the same
    picture **out of focus**. (`beside`)
-3. The thought goes back into the head, and there, on the forehead, is a
-   camera. Through it we walk the corridors with them, for as long as we
+3. The pale one, who only ever saw that back, has an idea: a camera. They
+   bring it, the other puts it on, and the thought goes in behind it.
+   (`offer`) Through it we walk the corridors with them, for as long as we
    like. (`rounds`)
 4. We go on: they take the nearest door, and there is the table. They tell
    what they do (the voice along the foot of the picture), and it becomes a
@@ -52,7 +53,7 @@ first in a thought, then on a screen: it is the same picture
    in it, who it belongs to, who may stop it, who may see it, how long it
    lasts, who opens it, who sits round it, what comes out of it again.
 7. It ends where it began, at the same table (`work.js`), with a phone
-   beside it; and then the thought that was over one head is over four.
+   beside it, set upright by that same pale one; and then the thought that was over one head is over four.
    (`yours`)
 
 ## Where it takes place
@@ -219,7 +220,26 @@ Ends: the thought over their head, bright.
 - Ends: the thought over their head, bright. No box: the hero is out of
   sight until `onfilm` needs a screen.
 
-### rounds: "The next best thing is simple. Show what you see."
+### offer: "The next best thing is simple. 'Would you wear this?'" (done)
+
+The turning point (the owner, 2026-12-22: "that's the most important step …
+it shouldn't be found, the character that can't see the operation at the
+start is the one who offers it"). What they heard, out of focus, dissolves.
+Over the pale one, who stood behind that back, comes a thought of their
+own, small and sharp: a camera. It drops into their hands, they bring it,
+hold it out. The other takes it, puts it on with both hands; the great
+thought goes in behind it, and its light goes on. Behind them a doctor of
+flesh and blood does the same, in the same second (`broll.js`).
+
+### Footage of real people (`broll.js`)
+
+Snippets of the researcher's film and of the toolbox's own clips, large,
+behind the actors, without an edge, in the film's four inks. "Mainly there to
+prove that humans are already doing it": so only where someone in the scene
+does the very same thing, and in time with them. Never sound, never skin
+tones, one to a scene.
+
+### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is
   a camera. They walk on, what it sees going ahead of them as a pyramid of
   light. We go after them and into the back of their head.
