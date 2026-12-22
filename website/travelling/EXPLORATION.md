@@ -12,8 +12,6 @@ is in `README.md`; this file is why they were tried.
   the staff's say and the first look still have the porcelain box. "Who sees it
   first?" is next: the box comes back there after two screens. In Leiden the
   people in it step out of it, so what is on the screen has to be them.
-- At the closing station the phone shows the thread and the child, not the
-  recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - **Vienna's three changes** come one after another in the same spot: the
@@ -53,6 +51,19 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 48. It ends with those it began with (2026-12-22)
+
+**Expected:** since 47 the film opens on a whole team, and the closing
+station still had its own three, one of them in the colour of the one it is
+about. And the phone showed an icon of the work (a thread, a small child)
+where the whole story says: it is the same picture.
+
+**Now** the same three as at the beginning stand there, and the phone films
+what is over their head (`filmed` in `thinker.js`: the picture of the thought,
+square, with its corners and light; nothing extra is recorded for it).
+**Kept.** A phone on a stand would see it from the front, not through their
+eyes; the likeness says more here than being right.
 
 ### 47. The whole story, on the owner's outline (2026-12-22)
 

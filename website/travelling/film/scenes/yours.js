@@ -10,7 +10,8 @@
  * them come and stand round, and nod, one after another: agreed.
  * PLACE. And the phone, set up with such care, slowly tips over. Nobody
  * moves. Then one of them sets it upright, lets go, and gives it one more
- * small nudge. Its light comes on, and it begins.
+ * small nudge. Its light comes on, and it begins: on it is what was over
+ * their head.
  * Now the thread stays. The great thought grows small; and there it is
  * again, over the second head, the third, the fourth: the same picture.
  * What was in one head is in four.
@@ -18,22 +19,22 @@
  * It does not loop: what has been passed on is not taken back.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, infant, mesh, mix, person, pill, rim, seg, slab, span, thread, v3, wave } from '../kit.js';
-import { BOX, ROUND, path } from '../hero.js';
+import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
+import { BOX } from '../hero.js';
 import { LEAVE } from '../stage.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
-import { bake, ringed, together } from './changed-bits.js';
+import { bake, together } from './changed-bits.js';
 
 const JOURNEY = 4.2;
 const SWAP = 1.1; // from here the walls are ours, not the hero's (the same walls, in the same place)
 const PHONE = { x: 1.24, y: 0.66, z: 2.3, rx: -0.12, ry: 0.3, w: 0.36, h: 0.3, d: 0.07 }; // w, h, d: of the box
 
-/** Where they stand, and which way; the second sets the phone upright. */
+/** The same three as at the beginning (`moment`): where they stand, and which way; the second sets the phone upright. */
 const PEOPLE = [
-  { x: 1.12, z: 0.1, turn: -1.0, tone: ROLE.other, up: 2.3 },
+  { x: 1.12, z: 0.1, turn: -1.0, tone: ROLE.guide, up: 2.3 },
   { x: 2.5, z: 1.3, turn: -1.05, tone: ROLE.nurse, up: 2.28 },
-  { x: -2.5, z: 0.9, turn: 1.15, tone: ROLE.doctor, up: 2.3 },
+  { x: -2.5, z: 0.9, turn: 1.15, tone: ROLE.other, up: 2.3 },
 ];
 const KEEPER = 1;
 const SMALL = 0.44; // how large a thought is when four people have it
@@ -54,16 +55,10 @@ export default function yours({ scene }) {
   const back = slab(w - 0.02, h - 0.02, 0.07, clay(INK.mist), { r: 0.3 });
   const front = new THREE.Group(); // what is on it
   const pane = slab(w - 0.2, h - 0.2, 0.5, clay('#bccbe8'), { r: 0.22, bevel: 0.01 });
-  const mini = ringed(thread({ r: 0.05, closed: true, steps: 120 }));
-  mini.run(Array.from({ length: 40 }, (_, i) => path(i / 40)));
-  const bed = slab(1.62, 0.78, 0.14, clay(INK.sky), { r: 0.3, bevel: 0.05 });
-  bed.rotation.x = -Math.PI / 2;
-  const small = infant();
-  small.position.y = 0.05;
-  small.parts.heart.visible = false;
-  const child = bake(together(bed, small));
-  const beat = ball(0.13, glow(INK.mint, 0.9));
-  front.add(pane, mini, child, beat);
+  // What it films is what they see: the same picture as over their head.
+  const film = who.filmed(((w - 0.2) * PHONE.w) / ((h - 0.2) * PHONE.h));
+  film.scale.set(w - 0.2, h - 0.2, 1);
+  front.add(pane, film);
   const on = ball(0.09, glow(INK.indigo, 1));
   phone.add(walls, back, front, on);
   const stand = new THREE.Group();
@@ -137,16 +132,8 @@ export default function yours({ scene }) {
       pane.position.y = (-(h - 0.2) / 2) * (1 - plate);
       pane.scale.z = 0.4 * flat;
       const face = (d / 2) * flat - 0.02;
-      const at = ((clock / ROUND) % 1 + 1) % 1;
-      const seen = seg(t, ON + 0.1, ON + 0.6);
-      mini.position.set(0, 0.0, face + 0.03);
-      mini.scale.set(1.35, 1.35, 0.03);
-      mini.ring(at, mix(0.4, 1, seg(t, ON + 0.2, ON + 1.2)), seen * enter);
-      child.position.set(0, -0.62, face);
-      child.scale.set(1.15 * Math.max(seen, 0.001), 1.15 * Math.max(seen, 0.001), 0.05);
-      beat.position.set(0.02, -0.23, face + 0.02);
-      beat.scale.set(seen * (0.75 + 0.35 * breath(clock)), seen * (0.75 + 0.35 * breath(clock)), 0.05);
-      child.visible = beat.visible = seen > 0.01;
+      film.position.z = face + 0.03;
+      film.melt(1 - seg(t, ON + 0.1, ON + 0.8) * enter);
       on.position.set(w / 2 - 0.36, h / 2 - 0.36, face + 0.02);
       const lamp = seg(t, ON, ON + 0.3);
       grow(on, lamp * (0.85 + 0.15 * wave(clock, 1.8)));

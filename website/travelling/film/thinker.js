@@ -137,6 +137,25 @@ function make(scene) {
       o.blur = (k) => (blur.value = k);
       return o;
     },
+    /** The same picture once more, as something that films it has it: with corners and a light, 1 by 1, on a surface `ratio` times as wide as high. `.melt(k)`: how far it is not there. */
+    filmed(ratio) {
+      const { vertexShader, fragmentShader } = film.panes[1].material;
+      const { uniforms } = film.panes[1].material;
+      const tall = SCREEN.w / SCREEN.h / ratio; // what of its height fits
+      const melt = { value: 1 };
+      const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+        transparent: true, vertexShader, fragmentShader,
+        uniforms: { ...uniforms, map: film.thought.material.uniforms.map, melt, says: { value: 0 }, lit: { value: 1 }, ratio: { value: ratio }, halfOf: { value: new THREE.Vector2(0.5, tall / 2) } },
+      }));
+      const uv = o.geometry.attributes.uv;
+      for (let i = 0; i < uv.count; i += 1) uv.setY(i, 0.5 + (uv.getY(i) - 0.5) * tall);
+      o.renderOrder = 5;
+      o.melt = (k) => {
+        melt.value = k;
+        o.visible = k < 0.996;
+      };
+      return o;
+    },
     holds: (group) => holder === group,
     put(how, clock) {
       const k = clamp((clock - since) / takes);
