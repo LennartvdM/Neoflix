@@ -33,6 +33,31 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 20. On the way, only one card moves (2026-12-22)
+
+**Expected:** with the film as the thing to look at, a step would be calm.
+Every picture so far was of a station at rest, so nobody had seen the step
+itself.
+
+**Seen**, on a sheet of one step in twelve moments: the film was calm, the
+left was not. In a second and a half five or six white cards, two hubs and
+a web of lines shot past behind the caption, and the new card came out
+from under the veil with one half missing.
+
+**Tried:** while you are on the way the rest of the map is gone, and comes
+back once the new card lies in its place. The one that comes is whole, and
+appears only when it is past the film's picture. First it took the card in
+your hand along (it too is `.here`), which no picture at rest would have
+shown.
+
+**What it taught:** look at the way, not only at the places. For that there
+is now `scripts/travelling-hop.mjs`: it takes over the page's clock and
+paints a step at exact moments, which a software-drawn film otherwise
+never allows.
+
+**Kept.** The hop over the map is still what moves the camera; one just
+doesn't see the crowd any more. Stepping back ("All four") still shows it.
+
 ### 19. A film, and the card is its caption (2026-12-22)
 
 **The owner:** "Maybe the problem is that the block of text is the only

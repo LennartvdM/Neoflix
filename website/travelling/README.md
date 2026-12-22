@@ -181,8 +181,12 @@ Three things keep the words legible, all found by
 `scripts/travelling-sweep.mjs` (run it after changing type, cards or
 words): a headline does not break inside a hyphenated word (`whole`),
 where an answer comes from is said once, in the panel, and why two
-questions are tied is on the track during a hop and on the signpost at
-rest.
+questions are tied is on the signpost.
+
+A step itself is looked at with `scripts/travelling-hop.mjs <out.png>
+<address> <key>`: twelve exact moments of it on one sheet. While the film
+plays, the map is out of sight during a step and only the new card is seen
+(`.is-veiled .is-hopping` in the CSS).
 
 ## A film moment's still
 

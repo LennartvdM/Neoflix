@@ -205,12 +205,15 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    the caption, and gives way to the void (--veil: how much of it is left).
    Stepped back, the veil goes. The world moves under it. */
 @property --veil { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --clear { syntax: '<length>'; inherits: false; initial-value: 400px; }
 .trv-map {
   position: absolute;
   inset: 0;
   --veil: 1;
-  transition: --veil 0.7s ease-in-out;
-  --to-right: linear-gradient(to right, #000 400px, rgba(0, 0, 0, var(--veil)) 620px);
+  --clear: 400px;
+  /* Back only when the card that came has gone over the one you held. */
+  transition: --veil 0.7s ease-in-out, --clear 0.5s 0.75s ease-in-out;
+  --to-right: linear-gradient(to right, #000 var(--clear), rgba(0, 0, 0, var(--veil)) calc(var(--clear) + 220px));
   --to-foot: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
   -webkit-mask-image: var(--to-right), var(--to-foot);
   mask-image: var(--to-right), var(--to-foot);
@@ -218,6 +221,19 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   mask-composite: intersect;
 }
 .is-veiled .trv-map { --veil: 0; }
+/* ON THE WAY, while the film plays, the map holds its breath: a step used
+   to send every card, hub and line past behind the caption. Now the one
+   that is coming is all there is to follow, and it comes whole, not from
+   under the veil. The rest is back once it lies in its place. */
+.is-veiled .trv-map:has(.is-hopping) { --clear: 1000px; transition: --veil 0.7s ease-in-out, --clear 0.01s 0.25s; }
+.is-veiled .trv-st:not(.here):not(.carried),
+.is-veiled .trv-hub,
+.is-veiled .trv-tracks { transition: opacity 0.6s 1.2s ease-in-out; }
+.is-veiled .is-hopping .trv-st:not(.here):not(.carried),
+.is-veiled .is-hopping .trv-hub,
+.is-veiled .is-hopping .trv-tracks { opacity: 0; transition: opacity 0.22s ease-out; }
+/* It comes over the film from far off: seen only when it is past it. */
+.is-veiled .is-hopping .trv-st.here:not(.carried) { animation: trv-appear calc(var(--hop) * 0.2) calc(var(--hop) * 0.68) ease-out both; }
 .trv-shield { position: absolute; left: 420px; right: 0; top: 0; bottom: 0; }
 /* What is said over the film: signposts, where it stops, the pile laid out. */
 .trv-glass { position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none; }
