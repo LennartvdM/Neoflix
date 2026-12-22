@@ -34,6 +34,9 @@ const DONE = 9.2;
 /** The box, once it stands on the table; `wider` takes it along. */
 const S = 0.5;
 export const SET = { x: -0.32, y: TABLE.y + (BOX.h * S) / 2, z: TABLE.z + 0.1, rx: 0, ry: 0, rz: 0, s: S };
+/** Was it shut and tied when last seen? If not, `wider` has it come up. */
+let tiedUp = true;
+export const packed = () => tiedUp;
 const SMALL = 0.2;
 const GROUP = { x: -3.45, z: -2.3 };
 const WORLD = { x: 0, y: 3.95, z: -3.2, r: 0.58 };
@@ -407,6 +410,7 @@ export default function packet({ scene }) {
         return [tape, y, mix(mix(z + side * 0.05, LIES.z + side * 0.12, lifts), LIES.z - side * 0.02 + side * 0.42 * tight, seg(t, 7.8, 7.95))];
       });
       const tied = again || t >= KNOT;
+      if (!left) tiedUp = again || t >= KNOT + 0.3;
       const ties = !tied && !left && t > 7.48;
       if (ties) {
         // The one side we see, and the two over the lid.

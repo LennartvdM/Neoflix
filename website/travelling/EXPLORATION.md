@@ -69,6 +69,9 @@ fits. **Packet:** the screen turned over is a case; it springs open twice;
 whoever had to be convinced sits on it and ties the bow. Then it is carried,
 thrown and put away. **Seen:** aligning is not everyone nodding, it is one
 person who turns theirs a little: that is now what one sees.
+Whoever goes on before the box is tied sees the parcel come up out of the
+open case (`packed()`), instead of it being there at once. The sweeps `desk`
+(64 places) and, by the sessions themselves, `tale` (32) are good.
 
 ### 56. The colleague and the calendar, acted (2026-12-22)
 

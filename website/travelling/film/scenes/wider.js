@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import { clamp, clay, ease, mix, rim, seg, slab } from '../kit.js';
 import { poses, wide } from '../acting.js';
 import { BOX } from '../hero.js';
-import { SET, parcel } from './packet.js';
+import { SET, packed, parcel } from './packet.js';
 import { bake, together } from './changed-bits.js';
 import { ENDS, bedside, holding, walking } from './wider-acts.js';
 
@@ -97,7 +97,9 @@ export default function wider() {
       Object.assign(hero, at, { ry: 0.12 * floats * Math.sin(clock * 0.9), rz: -0.05 * floats, deep: 1, box: 1, lid: 1, glass: 0, light: 0, doing: 0, hands: 0, s: at.s * (1 - 0.16 * gives) * (1 - clamp(out * 2)) });
       sent.position.set(at.x, at.y + low, at.z);
       sent.rotation.set(0, hero.ry, hero.rz);
-      const size = at.s * 1.015 * (1 - clamp(out * 2));
+      // Whoever went on before it was tied sees it come up round what is there.
+      const comes = again || packed() ? 1 : seg(t, 0, 0.35, ease.out);
+      const size = at.s * 1.015 * comes * (1 - clamp(out * 2));
       sent.visible = size > 0.002;
       sent.scale.set(Math.max(size * wide(tall), 0.001), Math.max(size * tall, 0.001), Math.max(size * wide(tall), 0.001));
 
