@@ -337,3 +337,8 @@ and found a fault we had missed on Neoflix itself: between 600 and 768 pixels
 the site's bar lay over the toolbox's own, so an upright iPad Mini had no menu
 and no search. Fixed. *Learnt:* let somebody new do a real task now and then;
 it finds more than reading our own rules again.
+
+Checking that repair turned up another: a link to a heading
+(`/toolbox/…#some-heading`) opened at the top of the page, at every width,
+because the jump came before the text did. It now jumps when the text
+arrives.

@@ -81,19 +81,19 @@ export default function DocsPage() {
   useLayoutEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
-    const hash = location.hash.slice(1);
-    let top = 0;
-    if (hash) {
-      const el = container.querySelector(`#${CSS.escape(hash)}`);
-      if (el) {
-        const navbarOffset = 96;
-        const containerTop = container.getBoundingClientRect().top;
-        const elTop = el.getBoundingClientRect().top;
-        top = elTop - containerTop + container.scrollTop - navbarOffset;
-      }
-    }
-    container.scrollTo({ top, behavior: 'instant' });
+    container.scrollTo({ top: headingAt(container, location.hash) ?? 0, behavior: 'instant' });
   }, [slug, location.hash]);
+
+  // On a visitor's first page the text comes after the page itself, so a
+  // link to a heading has nothing to go to until then.
+  const hasText = !!page;
+  useLayoutEffect(() => {
+    const container = scrollRef.current;
+    if (!hasText || !container || container.scrollTop > 0) return;
+    const top = headingAt(container, location.hash);
+    if (top !== null) container.scrollTo({ top, behavior: 'instant' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the text arrives
+  }, [hasText]);
 
   const handleBodyClick = useCallback((e) => {
     const link = e.target.closest('a[data-internal]');
@@ -294,6 +294,14 @@ function crumbsFor(slug) {
   return trailOf(topology, slug).map((t) => ({ title: t.title, href: t.slug != null ? hrefOf(t.slug) : null }));
 }
 const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
+
+/** How far to scroll for the heading an address names (#some-heading), or null when it isn't there. */
+function headingAt(container, hash) {
+  const el = hash.length > 1 ? container.querySelector(`#${CSS.escape(hash.slice(1))}`) : null;
+  if (!el) return null;
+  const clear = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; // what the bars above cover (docs.css)
+  return el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - clear;
+}
 
 function useMedia(query) {
   return useSyncExternalStore(

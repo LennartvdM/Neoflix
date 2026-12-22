@@ -660,7 +660,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   color: var(--docs-navy);
   font-weight: 700;
   line-height: 1.25;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 96px; /* ToolboxPage.jsx scrolls by it */
   text-wrap: balance;
 }
 .docs-body :where(h1:not(.docs-worldmap-embed *)) { margin: 52px 0 16px; font-size: var(--docs-30); letter-spacing: -0.018em; }
