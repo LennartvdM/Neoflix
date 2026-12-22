@@ -19,6 +19,10 @@
  * one on either side, and turn it. It takes two goes. What was drawn comes
  * down into it, and fits. They look; they look at the other; they nod. And
  * they throw it back up over their head.
+ *   AFTER THAT they stay, and it is never the same (improv.js): most of the
+ * time they watch, or look at one another, and now and then one of them does
+ * something (`LIVES`). Everyone stays who they are: the one who was wrong looks
+ * now and then whether what is over their head is still the right way up.
  *
  * How to run a session is not told here (the owner: "half of veerles film is
  * about how to handle that meeting which isn't fun").
@@ -33,17 +37,17 @@ import { playback } from '../playback.js';
 import { STOOL, TABLE, meeting, over } from '../meeting.js';
 import { notion, thinker } from '../thinker.js';
 import { LEFT_AT, PLANNER } from './plan.js';
-import { bump, cast, gaze, ways } from './round.js';
+import { glances, improv } from '../improv.js';
+import { bump, cast, feels, ways } from './round.js';
 
 const LIFT = [0.5, 1.4];
 const WALK = [1.0, 4.9];
 const DOWN = [4.7, 5.8];
 const JOURNEY = 7.2;
 const DONE = 19;
-const LOOP = 13;
 /** The screen, at the head of the table; `packet` takes it from there. */
 export const STANDS = { x: 0, y: 2.95, z: -2.0, rx: 0, ry: 0, rz: 0, s: 1.12 };
-const SPEEDS = [[0, 1], [1.4, 0], [4.5, -1.7], [5.6, 0.5], [6.6, 0], [16.6, 1]];
+const SPEEDS = [[0, 1], [1.4, 0], [4.5, -1.4], [5.6, 0.5], [6.6, 0], [16.6, 1]];
 /** What each makes of it at first: how it is turned, how large, how much of it. */
 const MAKES = [null, [0.5, 0.95, 1], [-1.9, 0.8, 0.72], [2.7, 1, 0.9], [1.2, 0.7, 0.6]];
 /** And when they see it. The one who has it upside down has to turn it over. */
@@ -106,8 +110,8 @@ const acts = [
   ]),
   // Who is new.
   poses([
-    [4.4, { tall: 1, lean: 0.12, roll: 0 }], [4.9, { lean: 0.75, roll: 0.1 }], [5.4, { roll: 0.1 }], [5.7, { roll: -0.1 }], [6.7, { lean: 0.8, roll: -0.06, tall: 1 }], [6.95, { lean: -0.1, roll: 0, tall: 1.1 }, quick], [7.15, { tall: 1.06 }], [7.35, { tall: 0.86 }],
-    [7.6, { tall: 1.12 }, quick], [8.15, { tall: 1.06, roll: 0 }], [8.4, { tall: 1, roll: 0.13 }, quick], [8.75, { roll: 0.13 }], [8.95, { roll: 0 }], [11.5, { lean: 0 }], [12.2, { lean: 0.45 }], [13.9, { lean: 0.5 }], [14.5, { lean: 0.12 }],
+    [4.4, { tall: 1, lean: 0.12, roll: 0 }], [4.9, { lean: 0.75, roll: 0.1 }], [5.4, { roll: 0.1 }], [5.7, { roll: -0.1 }], [6.7, { lean: 0.8, roll: -0.06, tall: 1 }], [7.0, { lean: -0.1, roll: 0, tall: 1.07 }], [7.35, { tall: 0.88 }],
+    [7.78, { tall: 1.1 }], [8.25, { tall: 1.06, roll: 0 }], [8.6, { tall: 1, roll: 0.13 }], [8.88, { roll: 0.13 }], [9.15, { roll: 0 }], [11.5, { lean: 0 }], [12.2, { lean: 0.45 }], [13.9, { lean: 0.5 }], [14.5, { lean: 0.12 }],
   ]),
 ];
 /** Where it happens, for who only watches. */
@@ -117,6 +121,18 @@ const focus = poses([
   [9.1, { x: -2.1, y: 1.5, z: 1.2 }], [10.2, { x: -2.1, y: 1.9, z: 1.2 }], [THUMP, { x: ON.x, y: 1.1, z: ON.z }], [SHOVE[0], { x: ON.x, y: 1.1, z: ON.z }], [SHOVE[1], { x: MID.x, z: MID.z }], [14.2, { x: MID.x, y: 1.1, z: MID.z }],
   [14.6, { x: -2.1, y: 1.4, z: 1.2 }], [15.6, { x: -1.6, y: 1.3, z: 1.0 }], [16.2, { x: -2.2, y: 2.4, z: 1.2 }], [17.0, { x: -2.2, y: 2.2, z: 1.2 }], [17.6, { x: 0, y: 2.8, z: -2 }],
 ]);
+// ── and on it goes ──
+/** One thing at a time, and long rests between. */
+const LIVES = improv({
+  asks: [5.6, 7.4], // a hand goes up, and there is an answer
+  almost: [3.8, 4.8], // a hand goes up; but no. They only wanted to scratch their head
+  drums: [4.2, 5.6], // on the table, until someone looks at that hand
+  swivels: [4.6, 6.2], // on their stool, until someone looks at them
+  checks: [4.8, 6.4], // is it still the right way up?
+  traces: [6.2, 8.4], // one follows it with a finger, and then two do
+  stretches: [6.0, 7.2], // one does, and it is catching
+}, { seed: 11, pause: [3, 7.5] });
+const BEATS = [0, 1.7, 3.3, 5.7, 7.3, 8.9, 10.6, 12.0, 14.0, 15.8, 17.6];
 const thumps = (now) => bump(now, THUMP, 0.13);
 
 export default function together({ scene }) {
@@ -154,8 +170,8 @@ export default function together({ scene }) {
   const spun = seat[4].turn - Math.PI * 4; // once and a half round, and on to where they sat
   const going = [
     ways(seat[0], [
-      [3.45, 3.7, { x: 2.5, y: 0, z: 0.75, turn: -3.5 }, { high: 0.3 }], [3.72, 4.45, FRONT, { steps: 6, via: { x: 3.4, z: -2.2 } }],
-      [16.75, 16.97, { turn: 1.25 }], [16.95, 17.75, { x: 2.5, y: 0, z: 0.75, turn: -0.5 }, { steps: 6, via: { x: 3.4, z: -2.2 } }], [17.85, 18.15, seat[0], { high: 0.32 }],
+      [3.45, 3.7, { x: 2.5, y: 0, z: 0.75, turn: -3.5 }, { high: 0.3 }], [3.7, 4.5, FRONT, { steps: 2, via: { x: 3.4, z: -2.2 } }],
+      [16.75, 16.97, { turn: 1.25 }], [16.95, 17.75, { x: 2.5, y: 0, z: 0.75, turn: -0.5 }, { steps: 2, via: { x: 3.4, z: -2.2 } }], [17.85, 18.15, seat[0], { high: 0.32 }],
     ]),
     ways(seat[1], [[16.55, 16.8, {}, { high: 0.12 }]]),
     ways(seat[2], [
@@ -163,7 +179,7 @@ export default function together({ scene }) {
       [4.15, 4.5, seat[2], { high: 0.34 }], [6.85, 7.1, {}, { high: 0.2 }], [16.45, 16.75, {}, { high: 0.22 }],
     ]),
     ways(seat[3], [[9.9, 10.05, { turn: 2.0 }], [15.76, 16.0, {}, { high: 0.16 }], [16.9, 17.3, { turn: seat[3].turn }]]),
-    ways(seat[4], [[7.42, 8.25, { turn: -Math.PI * 4 + 0.1 }], [8.75, 9.2, { turn: spun }], [16.7, 16.95, {}, { high: 0.1 }]]),
+    ways(seat[4], [[7.42, 8.42, { turn: -Math.PI * 4 + 0.1 }], [8.95, 9.45, { turn: spun }], [16.7, 16.95, {}, { high: 0.1 }]]),
   ];
   /** How number i stands or sits at that second. */
   const stands = (i, now) => {
@@ -221,12 +237,13 @@ export default function together({ scene }) {
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       const here = 1 - out;
-      // Later on someone else has a question.
-      const later = now > DONE + 3 ? (now - DONE - 3) % LOOP : -1;
-      const turn = later < 0 ? 2 : [4, 1, 2, 3][Math.floor((now - DONE - 3) / LOOP) % 4];
-      const s = later >= 0 && later < 7 ? later : -1; // seconds into a question
-      const asks = span(s, 0.7, 1.1, 2.2, 2.6);
-      const answers = span(s, 2.2, 2.6, 4.4, 4.9);
+      const act = LIVES(Math.max(now - DONE, 0));
+      const T = act.lasts;
+      /** Of what they do now, if it is `is`: on from a to b, off from c to d. */
+      const does = (is, ...when) => (now > DONE && act.is === is ? span(act.k, ...when) : 0);
+      const turn = now > DONE && act.is === 'asks' ? 1 + Math.floor(act.r(1) * 3.99) : 2; // who has a question
+      const asks = does('asks', 0.5, 1.0, 2.2, 2.7);
+      const answers = does('asks', 2.4, 3.0, T - 1.0, T - 0.3);
       const at = left || again ? 0 : away;
 
       // ── they carry it over ──
@@ -239,17 +256,20 @@ export default function together({ scene }) {
       const round = Math.sin(Math.PI * sits);
       let one = {
         x: bend(mix(PLANNER.x, 0, off), 3.4, 2.5, sits),
-        y: f.y * (1 - down) + 0.06 * Math.abs(Math.sin(sits * Math.PI * 6)) * round,
+        y: f.y * (1 - down) + 0.1 * Math.sin(sits * Math.PI * 2) ** 2,
         z: bend(mix(PLANNER.z, -1.3, off), -2.6, 0.75, sits),
         turn: mix(mix(mix(PLANNER.turn, Math.PI / 2, seg(t, 0.7, 1.3)), 0, seg(t, 4.4, 5.1) * (1 - seg(t, 5.75, 6.0))), -0.4, seg(t, 6.2, 6.7)),
-        roll: f.roll * (1 - down) + 0.06 * Math.sin(sits * Math.PI * 6) * round,
+        roll: f.roll * (1 - down) + 0.055 * Math.sin(sits * Math.PI * 2) * round,
         lean: 0.4 * round,
         // They gather for it, heave, and it is up; at the pole they are on their toes. And hop onto the stool.
         tall: 1 - 0.16 * span(t, 0.35, 0.6, 0.62, 0.95) + 0.12 * span(t, 0.95, 1.3, 1.35, 1.7) - 0.1 * span(t, 4.75, 5.0, 5.05, 5.4) + 0.16 * span(t, 5.2, 5.6, 5.75, 6.0)
           - 0.16 * span(t, 6.5, 6.7, 6.72, 6.8) + 0.12 * span(t, 6.74, 6.84, 6.95, 7.05) - 0.2 * span(t, 7.03, 7.12, 7.13, 7.35),
       };
       if (onto > 0) Object.assign(one, { x: mix(2.5, mine.x, onto), y: STOOL * onto + 0.32 * 4 * onto * (1 - onto), z: mix(0.75, mine.z, onto), turn: mix(-0.4, mine.turn, ease.sine(onto)) });
-      if (now > 0) one = stands(0, now);
+      if (now > 0) {
+        const is = stands(0, now);
+        one = { ...is, tall: is.tall * (again ? 1 : one.tall), lean: is.lean * (again ? 1 : seg(now, 0, 0.5)) };
+      }
       let screen = blend(LEFT_AT, overhead(one, { tilt: f.tilt }), up);
       screen = blend(screen, STANDS, down);
       // It is up: it still sways a little; and it feels it when someone jumps at it.
@@ -290,8 +310,13 @@ export default function together({ scene }) {
       const it = their(now, seen);
       const table = it.down; // how far what they made of it is off their head
       const piece = now > 0.3 && now < DONE - 0.6; // else there is only the screen
+      // Is it still the right way up? A little to the one side, a little to the other; yes.
+      const tilts = now > DONE && act.is === 'checks' ? poses([[1.3, { a: 0 }], [2.0, { a: 0.34 }], [2.5, { a: 0.34 }], [3.1, { a: -0.12 }], [T - 1.1, { a: 0 }]])(act.k).a : 0;
+      const tilted = (dx) => [seen.x + dx * Math.cos(tilts), seen.y + dx * Math.sin(tilts) - 0.12, seen.z + 0.16];
       const pats = (a, b, fast) => span(now, a, a + 0.12, b - 0.12, b) * Math.sin(now * fast);
 
+      /** They take hold of it at `a`, twice: a quarter round, and once more. */
+      const grip = (a) => TURNS.map(([p, q], n) => [span(now, p - (n ? 0.22 : 0.3), p - 0.04, q, q + (n ? 0.25 : 0.12)), a - (Math.PI / 2) * seg(now, p, q)]);
       people.forEach(({ x, z, own }, i) => {
         const me = people_[i];
         let [l, r] = [[-0.38, 0.6, 0.2], [0.38, 0.6, 0.2]];
@@ -304,19 +329,18 @@ export default function together({ scene }) {
         // To who asks; to who answers.
         sees.push([0.8 * asks * (i === turn ? 0 : 1), eye(turn)], [0.8 * answers * (own ? 0 : 1), eye(0)], [0.7 * answers * (own ? 1 : 0), eye(turn)]);
         let shakes = 0;
+        let spins = 0; // while they go round they look straight ahead
         if (own) {
           drawn(line(now).ink, tip);
           const draws = [AIR.x + tip.x, AIR.y + tip.y, AIR.z + tip.z + 0.05];
           const open = span(now, 5.8, 6.0, 6.6, 7.1);
-          const takes = TURNS.map(([a, b]) => span(now, a - 0.3, a - 0.05, b, b + 0.2));
-          const turnsIt = 0.35 - (Math.PI / 2) * (now < TURNS[0][1] + 0.18 ? seg(now, ...TURNS[0]) : seg(now, ...TURNS[1]));
           const w = clock * 4.4;
           sees.push([span(now, 1.0, 1.2, 1.35, 1.6), [0, 2.8, -2]], [span(now, 3.3, 3.5, 3.6, 3.8), eye(2)], [span(now, 5.75, 6.0, 6.2, 6.5), eye(4)], [span(now, 7.0, 7.3, 8.5, 8.8), eye(4)]);
           sees.push([span(now, 11.6, 11.8, 14.2, 14.5), [it.x, it.y, it.z]], [span(now, 14.5, 14.8, 16.2, 16.5), eye(3)]);
           r = hold(r, [
             [span(now, 1.12, 1.3, 1.6, 1.95), [0.42, 1.38, 0.42]], // stop
             [open, [0.66, 1.12, 0.3]],
-            [Math.max(...takes), g(rim(turnsIt, 0.05))],
+            ...grip(0.35).map(([k, a]) => [k, g(rim(a, 0.05))]),
             [span(now, 16.3, 16.5, 16.75, 17.0), [0.12, 1.42, 0.36]], // phew
             [answers, [0.26 + 0.12 * Math.sin(w), 0.86 - 0.09 * Math.sin(w * 2), 0.55]],
           ]);
@@ -356,48 +380,86 @@ export default function together({ scene }) {
           const crossed = again ? 0 : seg(t, 5.3, 5.8) * (1 - seg(now, 9.65, 9.85));
           const edge = [x * 0.72, TABLE.y + 0.06, z - 0.12];
           const [a, b] = [span(now, PLUCK - 0.22, PLUCK, 10.8, 10.98), span(now, 10.95, 11.1, SHOVE[1], 11.75)]; // plucked; shoved
-          const nears = span(now, 15.25, 15.42, THROW[0] + 0.1, THROW[0] + 0.24);
-          const takes = TURNS.map(([p, q]) => span(now, p - 0.3, p - 0.05, q, q + 0.2));
-          const turnsIt = Math.PI + 0.3 - (Math.PI / 2) * (now < TURNS[0][1] + 0.18 ? seg(now, ...TURNS[0]) : seg(now, ...TURNS[1]));
+          const nears = span(now, 14.95, 15.4, THROW[0] + 0.3, THROW[0] + 0.4);
           const palms = (d) => g([it.x - 0.26, it.y - 0.02, it.z + d]);
           const own_ = [it.x, it.y, it.z];
           sees.push([span(now, 0.6, 0.85, 1.3, 1.6), own_], [span(now, 7.3, 7.6, 7.9, 8.2), own_], [span(now, 8.8, 9.0, 9.4, 9.7), eye(0)], [span(now, 9.7, 9.9, 15.0, 15.2) * (1 - span(now, 14.6, 14.75, 15.05, 15.2)), own_], [span(now, 14.6, 14.8, 15.1, 15.35), eye(0)], [span(now, 15.4, 15.5, 16.9, 17.2), own_]);
-          shakes = 0.42 * pats(9.05, 9.75, 13);
+          shakes = 0.42 * pats(8.95, 9.85, 11);
           l = hold(l, [
             [drums, [grasp(me, edge)[0], grasp(me, edge)[1] + 0.05 * Math.max(0, Math.sin(clock * 9)), grasp(me, edge)[2]]],
             [crossed, [0.13, 0.7, 0.38]],
             [a, palms(0.18)], [b, palms(0.18)],
-            [Math.max(...takes), g(rim(turnsIt, 0.05))],
+            ...grip(Math.PI + 0.3).map(([k, a]) => [k, g(rim(a, 0.05))]),
             [nears, palms(0.18)],
-            [span(now, THROW[0] + 0.15, THROW[0] + 0.25, 16.2, 16.5), [-0.4, 1.6, 0.2]],
+            [span(now, THROW[0] + 0.08, THROW[0] + 0.26, 16.25, 16.8), [-0.4, 1.6, 0.2]],
           ]);
           r = hold(r, [
             [crossed, [-0.13, 0.62, 0.42]],
             [a, palms(-0.18)], [b, palms(-0.18)],
             [span(now, 11.75, 11.98, 13.5, 13.8), g([-1.15, TABLE.y + 0.06, 0.1])],
             [nears, palms(-0.18)],
-            [span(now, THROW[0] + 0.15, THROW[0] + 0.25, 16.2, 16.5), [0.4, 1.6, 0.2]],
+            [span(now, THROW[0] + 0.08, THROW[0] + 0.26, 16.25, 16.8), [0.4, 1.6, 0.2]],
           ]);
         }
         if (i === 4) {
           const swivels = again ? 0 : 1 - seg(t, 4.6, 5.4);
           me.turn += 0.55 * swivels * Math.sin(clock * 1.5);
-          const spins = span(now, 7.35, 7.55, 8.2, 8.4);
-          sees.push([span(now, 6.8, 6.95, 7.1, 7.35), above(4, me, spot).toArray()], [span(now, 7.5, 7.8, 8.7, 8.9), [0.6, 3.0, 12]]);
+          spins = span(now, 7.3, 7.5, 8.2, 8.5);
+          sees.push([span(now, 6.7, 7.0, 7.2, 7.75), above(4, me, spot).toArray()], [span(now, 7.3, 7.6, 8.85, 9.1), [0.6, 3.0, 12]]);
           l = hold(l, [[spins, [-0.68, 1.12, 0]]]);
           r = hold(r, [[spins, [0.68, 1.12, 0]]]);
         }
-        const [look, down_] = sees.reduce(([a, b], [k, to]) => {
-          if (k < 0.001) return [a, b];
-          const [c, d] = gaze(me, to);
-          return [mix(a, c, k), mix(b, d, k)];
-        }, [0, 0.03]);
-        // Later on, whose turn it is has a hand up; and the others nod.
-        const n = 5.0 + i * 0.1;
-        const nods = span(s, n, n + 0.2, n + 0.25, n + 0.5) + (i === 3 ? 1.5 * (span(now, 14.98, 15.1, 15.12, 15.24) + span(now, 15.24, 15.34, 15.36, 15.46)) : 0) + (i && i !== 3 ? 0.8 * span(now, 13.9 + i * 0.12, 14.02 + i * 0.12, 14.05 + i * 0.12, 14.25 + i * 0.12) : 0) + (i === 3 ? 0.7 * span(now, 1.3, 1.42, 1.45, 1.6) : 0);
+        if (now > DONE) {
+          const at_ = act.k;
+          if (i === 1) {
+            const c = at_ * 1.9 - 2.2;
+            const two = does('traces', 2.2, 2.9, T - 1.5, T - 0.9);
+            r = hold(r, [[two, [0.24 - 0.2 * Math.sin(c), 1.02 + 0.09 * Math.sin(c * 2), 0.5]]]);
+            sees.push([does('traces', 1.3, 1.7, 2.5, 3.0), eye(2)], [does('traces', T - 1.6, T - 1.3, T - 0.6, T - 0.1), eye(2)]);
+          }
+          if (i === 2) {
+            const c = at_ * 1.9;
+            const [half, head] = [does('almost', 0.3, 0.65, 1.2, 1.7), does('almost', 1.4, 1.8, T - 0.9, T - 0.4)];
+            l = hold(l, [[half, [-0.38, 1.4, 0.14]], [head, [-0.3, 1.43 + 0.025 * Math.sin(at_ * 9), -0.02]], [does('traces', 0.4, 0.9, T - 1.4, T - 0.8), [-0.24 + 0.2 * Math.sin(c), 1.02 + 0.09 * Math.sin(c * 2), 0.5]]]);
+            me.tall *= 1 + 0.07 * half;
+            sees.push([half, eye(0)], [head, [0, 1.0, 0.6]], [does('traces', 0.3, 0.8, T - 1.7, T - 1.4), [0, 2.8, -2]], [does('traces', T - 1.5, T - 1.2, T - 0.5, T - 0.1), eye(1)], [does('drums', 1.5, 1.9, T - 1.2, T - 0.8), [people[3].x * 0.72, TABLE.y, people[3].z]]);
+          }
+          if (i === 3) {
+            const taps = does('drums', 0.3, 0.7, T - 1.9, T - 1.5);
+            const feelsIt = does('checks', 0.9, 1.3, T - 0.9, T - 0.4);
+            l = hold(l, [[taps, g([x * 0.72, TABLE.y + 0.06 + 0.05 * Math.max(0, Math.sin(clock * 9)) * taps, z - 0.12])], [feelsIt, g(tilted(0.36))]]);
+            me.tall *= 1 + 0.08 * feelsIt;
+            sees.push([does('drums', T - 2.0, T - 1.7, T - 0.9, T - 0.5), eye(2)], [does('checks', 0.2, 0.7, T - 0.7, T - 0.2), above(3, me, spot).toArray()]);
+          }
+          if (i === 4) {
+            const on = does('swivels', 0.2, 1.4, T - 2.0, T - 1.2);
+            me.turn += 0.6 * on * Math.sin(at_ * 2.1);
+            me.tall *= 1 + 0.05 * does('swivels', T - 1.6, T - 1.3, T - 0.8, T - 0.3);
+            sees.push([does('swivels', T - 1.7, T - 1.4, T - 0.8, T - 0.3), eye(0)]);
+          }
+          if (own) sees.push([does('swivels', 2.0, 2.4, T - 1.1, T - 0.7), eye(4)], [does('stretches', T - 1.8, T - 1.5, T - 1.2, T - 0.9), eye(4)], [does('stretches', T - 1.2, T - 0.9, T - 0.6, T - 0.2), eye(3)]);
+          // One does it, and the next, and the next.
+          const nth = [-1, 0, -1, 2, 1][i];
+          if (nth >= 0) {
+            const from_ = 0.1 + nth * 1.45;
+            const wide_ = 0.42 + 0.2 * act.r(5 + i);
+            const up = does('stretches', from_, from_ + 0.7, from_ + 1.2, from_ + 1.8);
+            l = hold(l, [[up, [-wide_, 1.78 - 0.4 * wide_, -0.08]]]);
+            r = hold(r, [[up, [wide_, 1.78 - 0.4 * wide_, -0.08]]]);
+            me.tall *= 1 + 0.12 * up;
+            me.lean -= 0.45 * up;
+            sees.push([up, [me.x * 1.6, 3.6, me.z - 2]], [nth ? does('stretches', from_ - 1.0, from_ - 0.6, from_ - 0.2, from_ + 0.2) : 0, eye(nth === 1 ? 1 : 4)]);
+          }
+        }
+        const others_ = [1, 2, 3, 4, 0].filter((n) => n !== i);
+        const free = now > DONE ? glances(now - DONE, [[0, 0.03], feels(me, [[1, eye(others_[0])]]), [0, 0.1], feels(me, [[1, eye(others_[1])]]), feels(me, [[1, eye(others_[3])]]), [0.12, 0.4]], { seed: 40 + i, every: [3.5, 10], takes: 0.7 }) : undefined;
+        const [look, down_] = feels(me, sees, free);
+        // Whose turn it is has a hand up; and the others nod.
+        const n = T - 1.3 + i * 0.12;
+        const nods = does('asks', n, n + 0.2, n + 0.25, n + 0.5) + (i === 3 ? 1.5 * span(now, 14.9, 15.08, 15.1, 15.32) + 1.1 * span(now, 15.3, 15.46, 15.48, 15.7) : 0) + (i && i !== 3 ? 0.8 * span(now, 13.9 + i * 0.12, 14.02 + i * 0.12, 14.05 + i * 0.12, 14.25 + i * 0.12) : 0) + (i === 3 ? 0.7 * span(now, 1.3, 1.42, 1.45, 1.6) : 0);
         if (i === turn && !own && asks) [r] = [hold(r, [[asks, [0.42, 1.5, 0.16]]])];
         me.lean += 0.05 * Math.sin(clock * 0.45 + i * 2) + (i === turn ? 0.12 * asks : 0) + (own ? 0.15 * answers : 0);
-        const how = { ...me, look: look + shakes, down: down_ + 0.6 * nods };
+        const how = { ...me, look: look * (1 - spins) + shakes, down: down_ + 0.6 * nods };
         if (own) {
           if (!who.holds(group)) return;
           const g_ = again ? 0 : seg(t, 0.35, 0.6) * (1 - seg(t, DOWN[1] - 0.05, DOWN[1] + 0.35));
@@ -416,7 +478,7 @@ export default function together({ scene }) {
         const late = stands(i, now - 0.1); // it comes after them
         above(i, late, mind.o.position).add(spot.set(at, (late.y - STOOL) * 0.8 + 0.03 * Math.sin(clock * 1.3 + i), 0));
         if (i === 3) mind.o.position.lerp(spot.set(it.x + at, it.y, it.z), now > PLUCK && now < THROW[1] ? 1 : 0);
-        mind.o.rotation.z = 0.03 * Math.sin(clock + i) * (1 - (i === 3 ? table : 0)) + (i === 3 && !again ? it.turned : 0);
+        mind.o.rotation.z = 0.03 * Math.sin(clock + i) * (1 - (i === 3 ? table : 0)) + (i === 3 ? (again ? 0 : it.turned) + tilts : 0);
         // (Over by half a turn is right again; and thrown up it goes round, and what is in it stays as it is.)
         mind.inside.rotation.z = i === 3 && !again ? rolled * (1 - clamp(-it.turned / Math.PI)) - it.turned : rolled * (1 - same);
         mind.inside.scale.setScalar(mix(size, 1, same));
@@ -444,7 +506,7 @@ export default function together({ scene }) {
 
       // ── who has the word ──
       const first = span(now, 3.35, 3.6, 4.0, 4.2);
-      const asker = people_[now < DONE ? 2 : turn];
+      const asker = people_[turn];
       ask.position.set(asker.x + at, asker.y + HEAD.y, asker.z);
       ask.rotation.y = facing([asker.x, asker.z], now < DONE ? [2.1, 1.1] : [mine.x, mine.z]);
       ask.translateZ(0.42);
@@ -459,6 +521,7 @@ export default function together({ scene }) {
         tx: 0,
         ty: mix(1.85, 1.95, back) - 0.12 * close,
         tz: 0,
+        beat: now > DONE ? 40 + act.n : BEATS.filter((at) => now > at).length,
       });
     },
   };

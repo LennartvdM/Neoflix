@@ -6,6 +6,7 @@
  *                          `high`: they jump, and so they gather first, stretch, land and settle; `steps`: they walk
  *   gaze(s, [x, y, z])     how someone like `s` turns their head to look there: [look, down]
  *   strip(o, a, b)         a ribbon between two points, one behind the other
+ *   feels(s, rows, rest)   a head that looks at several things, one after the other: [[k, [x, y, z]], …], on from `rest`
  *   bump(t, at)            something heavy came down at second `at`: what stands about hops
  *   cast(scene)
  *     .take(group, clock)  this scene has them now
@@ -42,9 +43,10 @@ export function ways(from, rows) {
       s.y = mix(f.y, to.y, k) + high * 4 * k * (1 - k);
       s.turn = mix(f.turn, to.turn, ease.sine(k));
       if (steps && k < 1) {
+        // Long strides: more than three a second is a tremble (scripts/travelling-motion.mjs).
         const w = Math.PI * steps * k;
-        s.y += 0.07 * Math.abs(Math.sin(w));
-        s.roll += 0.06 * Math.sin(w) * Math.sin(Math.PI * k) ** 0.5;
+        s.y += 0.1 * Math.sin(w) ** 2;
+        s.roll += 0.055 * Math.sin(w) * Math.sin(Math.PI * k);
         // They lean into it, and against it to stop.
         s.lean += 0.5 * span(k, 0, 0.2, 0.55, 0.75) - 0.35 * span(k, 0.72, 0.88, 0.92, 1);
       }
@@ -56,8 +58,15 @@ export function ways(from, rows) {
 export function gaze({ x, y = 0, z, turn = 0, tall = 1, lean = 0 }, [tx, ty, tz]) {
   const [dx, dz] = [tx - x, tz - z];
   const dips = Math.atan2(y + 1.2 * tall - ty, Math.hypot(dx, dz));
-  return [clamp(near(Math.atan2(dx, dz) - turn), -1.25, 1.25), clamp((dips - lean * 0.3) * 1.7, -1.0, 1.1)];
+  // What is right behind them they let be: over the one shoulder or the other, that would be a leap.
+  const by = near(Math.atan2(dx, dz) - turn);
+  return [clamp(by, -1.25, 1.25) * clamp((Math.PI - Math.abs(by)) / 0.9), clamp((dips - lean * 0.3) * 1.7, -1.0, 1.1)];
 }
+export const feels = (s, rows, rest = [0, 0.03]) => rows.reduce(([a, b], [k, to]) => {
+  if (k < 0.001) return [a, b];
+  const [c, d] = gaze(s, to);
+  return [mix(a, c, k), mix(b, d, k)];
+}, rest);
 export const bump = (t, at, high = 0.08) => {
   const k = clamp((t - at) / 0.3);
   return high * 4 * k * (1 - k);
