@@ -1484,7 +1484,7 @@ export default function Travelling() {
               w={stageW}
               h={stageH}
               scale={scale}
-              frame={filmFrame()}
+              frame={filmFrame(onStory)}
               onNone={() => setNoFilm(true)}
             />
           )}

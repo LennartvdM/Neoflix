@@ -13,6 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * It is loaded when the map is there, not with it. Without WebGL there is
  * no film and `onNone` says so. `still`: one picture per scene, no motion.
  */
+const GLIDE = 1.6;
 const MOST = 2; // device pixels per pixel, at most
 export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
   const canvasRef = useRef(null);
@@ -49,13 +50,32 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
-  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * (window.devicePixelRatio || 1)) * ratioRef.current, { x, y, tall });
+  // In the same window the picture glides to another place in it (`GLIDE`
+  // seconds, with the journey); in another window it is simply there.
+  const glideRef = useRef(null);
+  const placed = () => {
+    const g = glideRef.current;
+    const k = g ? Math.min(1, (timeRef.current - g.from) / GLIDE) : 1;
+    if (k >= 1) glideRef.current = null;
+    const e = k * k * (3 - 2 * k);
+    const at = (f) => (k < 1 ? g.was[f] + ({ x, y, tall }[f] - g.was[f]) * e : { x, y, tall }[f]);
+    return { x: at('x'), y: at('y'), tall: at('tall') };
+  };
+  const placedRef = useRef(placed);
+  placedRef.current = placed;
+  const wasRef = useRef(null);
+  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * (window.devicePixelRatio || 1)) * ratioRef.current, placed());
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
   // Told in the same breath as the camera: the journey begins with the hop.
   useEffect(() => {
     if (!ready) return;
+    const was = wasRef.current;
+    if (was && was.w === w && was.h === h && was.scale === scale && !still) {
+      if (was.y !== y || was.tall !== tall || was.x !== x) glideRef.current = { was: was.at(), from: timeRef.current };
+    } else glideRef.current = null;
+    wasRef.current = { w, h, scale, x, y, tall, at: placed };
     fit();
     if (still) stageRef.current.still(scene, unit);
     else {
@@ -85,6 +105,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       timeRef.current += step * flightRef.current.pace;
+      if (glideRef.current) stageRef.current.look(placedRef.current());
       stageRef.current.draw(timeRef.current);
       // A machine that cannot keep up gets fewer pixels, then no shadows.
       slow = Math.max(0, slow + (step > 0.03 ? 1 : -1));

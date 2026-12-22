@@ -350,10 +350,11 @@ export const SCENES = {
 };
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
 /** The film's frame on the stage: its middle, and how high it is (5.6 units, with room for 8.1 across, or people at the side fall out of the window). */
-export function filmFrame() {
+export function filmFrame(story = true) {
   if (STAGE.upright) {
-    const [top, foot] = [64, VIEW.top + CAPTION.top - 26];
-    return { x: Math.round(STAGE.w / 2), y: Math.round((top + foot) / 2), tall: Math.round(Math.min((STAGE.w / 7.6) * 5.6, (foot - top) * 1.04)) };
+    // Among the questions the panel hangs over its top.
+    const [top, foot] = [story ? 64 : 122, VIEW.top + CAPTION.top - 46];
+    return { x: Math.round(STAGE.w / 2), y: Math.round((top + foot) / 2), tall: Math.round(Math.min((STAGE.w / 7.6) * 5.6, (foot - top) * (story ? 1.04 : 1.1))) };
   }
   const room = STAGE.w - CAPTION.right;
   return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 8.1) * 5.6)) };
@@ -411,7 +412,9 @@ export const PILE = {
   get tab() {
     return STAGE.upright ? 58 : 124; // upright only its name: the film is above it
   },
-  edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 140, overMs: 800,
+  get edge() {
+    return STAGE.upright ? 11 : 22;
+  }, inset: 16, shown: 3, gap: 30, waitMs: 140, overMs: 800,
 };
 /** How far a pile of `n` cards shows above the station it lies under. */
 export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
@@ -718,7 +721,13 @@ export function signposts(q, u) {
     return { ...way, box };
   });
 }
-export const edgeBox = () => ({ x: STAGE.w - 40 - 290, y: 30, w: 290, h: 120 });
+export const edgeBox = () => {
+  if (!STAGE.upright) return glassEdge();
+  // Upright the film is above, and people stand there: beside the caption.
+  const x = CAPTION.x + STATION.w / 2 + 14;
+  return { x, y: CAPTION.top + 6, w: STAGE.w - x - 16, h: 170 };
+};
+const glassEdge = () => ({ x: STAGE.w - 40 - 290, y: 30, w: 290, h: 120 });
 
 /**
  * THE PILE, LAID OUT. At the closing station there is no next card to

@@ -88,6 +88,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
     },
+    /** Only another place in the window for the same picture. */
+    look(at) {
+      Object.assign(frame, at);
+    },
     shadows(yes) {
       if (key.castShadow === yes) return;
       key.castShadow = yes;

@@ -130,11 +130,16 @@ function check(h) {
   });
   // 5. On the glass: the signposts are a row at the foot of the film, clear
   //    of the caption and of where it stops, which is above it.
-  const film = filmFrame();
+  const films = [filmFrame(true), filmFrame(false)];
   const window = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
-  if (film.y - film.tall / 2 < 0 || film.y + film.tall / 2 > STAGE.h) problems.push('the film does not fit the stage');
+  if (films.some((film) => film.y - film.tall / 2 < 0 || film.y + film.tall / 2 > STAGE.h)) problems.push('the film does not fit the stage');
   places.forEach(([q, u]) => {
     const signs = signposts(q, u);
+    // Where it stops is said clear of the card and what lies under it.
+    const cam = cameraAt(q, u);
+    [stationAt(q, u), ...around(q, u, DEPTHS.length).map((a) => a.box)].forEach((box) => {
+      if (overlap(edgeBox(), { ...inWindow(cam, box), w: box.w * cam.s, h: box.h * cam.s }, 8)) problems.push(`${name(q, u)}: where it stops runs into the card`);
+    });
     signs.forEach(({ name: to, box }, n) => {
       if (box.x < CAPTION.right + 20 || box.x + box.w > window.w || box.y + box.h > window.h) problems.push(`${name(q, u)}: no room for the signpost to "${to}"`);
       if (signs.slice(n + 1).some((other) => overlap(box, other.box))) problems.push(`${name(q, u)}: signposts overlap`);

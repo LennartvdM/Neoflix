@@ -167,6 +167,9 @@ async function visit(n) {
     if (await more.count()) await more.click();
     await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
+    // On a busy machine the cards are still sliding out by then.
+    const slides = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && a.effect.target?.closest?.('.trv-view .trv-sat, .trv-view .trv-st'));
+    await page.waitForFunction(slides, null, { timeout: 15000 }).catch(() => found.push(`${at}: does not come to rest`));
     const view = await windowOf(page);
     for (const what of await page.evaluate(measure, { ...view, least: screen.least })) found.push(`${at}: ${what}`);
     visited += 1;

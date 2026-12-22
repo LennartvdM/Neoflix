@@ -444,7 +444,8 @@ follows the reader with `replaceState`, so Back leaves the interface.
 - **Two coordinate systems.** The stage is 1440×900 to 1800×800
   design units, 1120 wide in a narrower window (`.snug`) and 700×1180 to
   1000×1600 in one that is higher than wide (`.upright`: the film above, the
-  caption at the foot), by the window's shape (`SHAPE`, `UPRIGHT`, `shapeStage` in
+  caption at the foot; among the questions it sits lower, clear of the
+  panel: `filmFrame(story)`), by the window's shape (`SHAPE`, `UPRIGHT`, `shapeStage` in
   `world.js`), scaled to the window as one piece (console, route). Never
   write 1440 or 900 in the CSS or keep `STAGE` or `VIEW` in a constant:
   they change when the window does. `travelling-check.mjs` checks the map

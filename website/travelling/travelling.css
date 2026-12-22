@@ -703,6 +703,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-route__stop:focus-visible .trv-route__lab { opacity: 1; }
 .upright .trv-route:has(.trv-route__stop:not(.on):hover) .trv-route__stop.on .trv-route__lab { opacity: 0; }
 .upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 236px; }
+.upright .trv-edge { padding: 12px 13px 13px; }
+.upright .trv-edge .trv-st__hd { font-size: 15.5px; }
 .upright .trv-docs { grid-template-columns: 210px 1fr; }
 .upright .trv-docs__page { padding: 32px 30px; }
 .trv-section.tower .trv-section__nr { align-self: center; }

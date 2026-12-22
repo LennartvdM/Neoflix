@@ -153,6 +153,7 @@ function recorder(outer) {
   const { left, right } = work.parts;
   // From in here the hands are on arms, and those come from your own shoulders.
   const cloth = clay(INK.iris);
+  const PAST = 1.6;
   const arms = [left, right].map((h, i) => {
     h.parts.sleeve.visible = false;
     const arm = mesh(new THREE.CylinderGeometry(0.15, 0.24, 1, 28), cloth);
@@ -364,7 +365,7 @@ function recorder(outer) {
       h.position.copy(nail).addScaledVector(way, -0.7);
       nail.copy(h.position).addScaledVector(way, -0.14); // the wrist
       cuff.position.copy(nail);
-      way.copy(elbow).sub(nail);
+      way.copy(elbow).sub(nail).multiplyScalar(PAST); // on past the elbow: a high window shows that far down
       arm.position.copy(nail).addScaledVector(way, 0.5);
       arm.scale.y = way.length();
       arm.quaternion.setFromUnitVectors(down, way.normalize());
@@ -481,6 +482,8 @@ function recorder(outer) {
       look.ink.value = ink;
       look.lit.value = lit;
       pane.visible = melt < 0.995;
+      // Past its edges it is over everything: the floor would cut it off.
+      pane.material.depthTest = all < 0.01;
     },
     /** Second `t` of it, the work where it is at `own`; the film itself is at `clock`. */
     at(t, own, clock = own) {

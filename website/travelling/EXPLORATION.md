@@ -43,6 +43,27 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 39. All sixteen stops, upright (2026-12-22)
+
+**Expected:** the film was composed for a wide window, so beside a
+conversation some of the pictures would be covered.
+
+**Seen**, going past every stop at 560x880: "Nobody has said" lay over the
+people in the film at every question; the panel hung over the film's top (the
+screen in "Who is in the room?" was cut off); the pile reached the feet; and
+the recording that fills the window (round 37) stopped halfway down, with
+sleeves that ended in the air.
+
+**Now** the note stands beside the caption, where nobody stands. Among the
+questions the film sits lower, clear of the panel, and it glides there with
+the journey (`GLIDE` in `Film.jsx`, `filmFrame(story)`). The recording fills
+the whole window: up close it is no longer cut by the floor, and the sleeves
+run on past the elbow. **Kept.**
+
+**Learnt:** a picture that "fills the window" was only ever tried in a wide
+one. `film-strip.mjs --upright` draws a scene as the narrow pane shows it; use
+it for anything that goes past its frame.
+
 ### 38. No breakpoint (2026-12-22, the owner)
 
 **The owner:** "The site has an awkward breakpoint that requires me to move

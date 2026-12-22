@@ -3,12 +3,13 @@
  * a scene (or of the passage from one to the next) on the stage's own
  * grey, as one contact sheet.
  *
- *   node scripts/film-strip.mjs <out.png> <scene[:unit]>[@seconds] ... [--at 0,0.5,1,…] [--cols 4] [--size 640x400]
+ *   node scripts/film-strip.mjs <out.png> <scene[:unit]>[@seconds] ... [--at 0,0.5,1,…] [--cols 4] [--size 640x400] [--upright]
  *
  *   node scripts/film-strip.mjs a.png moment beside@3 --at 0,1,2,3,3.5,4,5,6
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
+ * `--upright`: as in an upright window, the film at the top (try --size 370x600).
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
@@ -27,7 +28,7 @@ const opt = (name, other) => {
 const at = opt('at', '0,0.6,1.2,1.8,2.4,3,3.6,4.2,5,6,7.5,9').split(',').map(Number);
 const cols = Number(opt('cols', 4));
 const [w, h] = opt('size', '640x400').split('x').map(Number);
-const only = opt('scenes', '');
+const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
   const end = s.endsWith('!') ? 'end' : 'start';
@@ -43,7 +44,7 @@ const result = await build({
       const SCENES = { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} };
       const canvas = document.createElement('canvas');
       const stage = makeStage(canvas, SCENES, { shadows: 1024 });
-      stage.size(${w}, ${h});
+      stage.size(${w}, ${h}, 1${upright ? `, { x: ${w / 2}, y: ${h * 0.22}, tall: ${h * 0.26} }` : ''});
       window.shoot = (plan, times) => {
         const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
         let next = 0; const took = [];
