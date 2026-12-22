@@ -174,6 +174,33 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-route button:focus-visible,
 .trv-st:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* STEPPING BACK: the building in cross-section (CrossSection.jsx). */
+.trv-section { position: absolute; z-index: 3; display: grid; opacity: 0; visibility: hidden; transform: scale(3.2); transition: transform 0.75s var(--fold), opacity 0.3s 0.3s, visibility 0s 0.75s; --fold: cubic-bezier(0.65, 0, 0.2, 1); }
+.trv-section.shown { opacity: 1; visibility: visible; transform: none; transition: transform 0.9s var(--fold), opacity 0.35s, visibility 0s; }
+.trv-view { transition: opacity 0.4s 0.3s; }
+.trv-view.is-outside { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.trv-view.is-outside * { pointer-events: none !important; }
+.trv-section__nr { align-self: center; text-align: center; font: 500 20px/1 var(--display); color: #8b9ce0; }
+.trv-section__nr.on { font-size: 34px; color: var(--accent); }
+.trv-section .floor-0 { --tone: #cdd5f9; }
+.trv-section .floor-1 { --tone: #c6e4e8; }
+.trv-section .floor-2 { --tone: #d3dcef; }
+.trv-section .floor-3 { --tone: #c3cbe0; }
+.trv-section__unit { align-self: end; padding: 0 0 12px 4px; font: 600 13px var(--text); color: var(--ink-soft); border-bottom: 8px solid var(--tone); }
+/* A room: the wall round it, what is open in it, the floor under it. */
+.trv-section__room { position: relative; border: 0; margin: 0; padding: 12px 6px 16px; background: linear-gradient(#d3dff5, #d3dff5); border-bottom: 8px solid var(--tone); font: 500 13.5px/1.25 var(--display); color: var(--ink-soft); cursor: pointer; }
+.trv-section__room > span { display: grid; place-content: center; width: 100%; height: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 10px; background: #f3f7fd; box-shadow: inset 0 0 0 3px #fff, inset 0 6px 14px rgba(40, 60, 120, 0.08); text-align: center; text-wrap: balance; transition: background-color 0.2s, color 0.2s; }
+.trv-section__room.been > span { color: var(--brand); }
+.trv-section__room.none > span { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9); color: #6c7296; }
+.trv-section__room.open { padding: 10px 16px 12px; font-size: 25px; line-height: 1.12; color: var(--brand); }
+.trv-section__room.open > span { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 10px 20px; }
+.trv-section__room.open.none > span { background: rgba(255, 255, 255, 0.35); box-shadow: inset 0 0 0 1.5px #fff; font-size: 19px; }
+.trv-section__room.here > span { background: var(--night); color: #fff; }
+.trv-section__room.here { cursor: zoom-in; }
+.trv-section__room:not(.here):hover > span { background: #fff; color: var(--accent); }
+.trv-section__room:focus-visible { outline: none; }
+.trv-section__room:focus-visible > span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* The whole, small: every place a dot, unanswered ones hollow. */
 .trv-console__whole { right: 26px; top: 13px; width: 48px; height: 80px; }
 /* The view switch and the whole in small come after the first step. */

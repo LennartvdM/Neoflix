@@ -95,8 +95,9 @@ coherent to focus on and it makes the site feel more calmer."
   same size, whatever comes up round it. The camera no longer leans or
   makes room.
 - **The map is veiled where the film plays** (`.trv-map`, `--veil`): it
-  shows round the caption and gives way to the void. Stepping back
-  ("All four") takes the veil and the film away; so does "As published".
+  shows round the caption and gives way to the void. "All four"
+  takes the film away and shows the building in cross-section; "As
+  published" takes it away too.
   Under the veil the map cannot be pressed or aimed at (`.trv-shield`).
 - **What is said over the film is on the glass** (`.trv-glass`): the
   signposts along its foot, where it stops in its upper right corner, the
@@ -192,8 +193,8 @@ THE BUILDING (`film/building.js`): while the film plays you travel in the
 film, not over the map: a corridor goes by and opens at every place, another
 unit is another floor. The page only keeps the old card in view and puts the
 new one down at the end (`FLIGHT.from`). The map's lines and nodes
-(`.trv-ground`, under the cards, same camera) are there only when you step
-back or there is no film.
+(`.trv-ground`, under the cards, same camera) are there only when
+there is no film.
 
 A step itself is looked at with `scripts/travelling-hop.mjs <out.png>
 <address> <key>`: twelve exact moments of it on one sheet. While the film
@@ -218,12 +219,16 @@ pages. It has its own small stylesheet because those pages don't load
 
 ## Stepping back
 
-Pressing the hub you are at, or "All four" beside the units, moves the
-camera back until the question's four answers are in the window
-(`wideCamera`; `wide` in `Travelling.jsx`). It is a way of looking, not
-a step: nothing is added to the trail or the pile. Every card of the
-question then shows its other face (`.trv-st__wide`). Going to an
-answer, Esc, Space or your own card ends it.
+"All four" beside the units takes you out of the building and shows it in
+cross-section (`CrossSection.jsx`): eight questions side by side, four units
+on top of each other, the question you are at open. Every room is a way
+there. It is a way of looking, not a step: nothing is added to the trail or
+the pile. Going to an answer, Esc, or your own room ends it.
+
+Without the film (no WebGL) there is no building to step out of: then it is
+the map, with the camera back until the question's four answers are in the
+window (`wideCamera`, `overMap`), and every card of the question shows its
+other face (`.trv-st__wide`).
 
 ## The tracks from here
 

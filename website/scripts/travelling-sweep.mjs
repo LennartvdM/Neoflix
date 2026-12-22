@@ -167,16 +167,27 @@ async function visit(n) {
     const view = await windowOf(page);
     for (const what of await page.evaluate(measure, { ...view, least: screen.least })) found.push(`${at}: ${what}`);
     visited += 1;
-    // Stepped back, once per question: four faces, whole and in the window.
+    // Stepped back, once per question: every room, whole and in the window.
     if (unit === UNITS[0]) {
-      await page.locator('.trv-hub.on').dispatchEvent('click');
-      await page.waitForTimeout(2400);
-      const wide = await page.evaluate(measure, { ...view, least: screen.wide });
-      const out = await page.evaluate((v) => {
-        const faces = [...document.querySelectorAll('.is-wide .trv-st__wide')].map((e) => e.getBoundingClientRect());
-        return faces.length !== 4 || faces.some((r) => r.top < v.top - 8 || r.bottom > v.bottom + 8 || r.left < v.left || r.right > v.right);
-      }, view);
-      if (out) wide.push('not all four answers are in the window');
+      await page.locator('.trv-console__units .all').dispatchEvent('click');
+      await page.waitForTimeout(1600);
+      const wide = [];
+      const out = await page.evaluate(() => {
+        const bad = [];
+        const foot = document.querySelector('.trv-route').getBoundingClientRect().top;
+        const top = document.querySelector('.trv-console').getBoundingClientRect().bottom;
+        const rooms = [...document.querySelectorAll('.trv-section.shown .trv-section__room > span')];
+        if (rooms.length !== 32) bad.push(`${rooms.length} rooms`);
+        for (const room of rooms) {
+          const box = room.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(room);
+          if (box.top < top || box.bottom > foot || box.left < 0 || box.right > innerWidth) bad.push(`a room outside the window: ${room.textContent}`);
+          if ([...range.getClientRects()].some((r) => r.left < box.left + 3 || r.right > box.right - 3 || r.top < box.top + 2 || r.bottom > box.bottom - 2)) bad.push(`does not fit its room: ${room.textContent}`);
+        }
+        return bad;
+      });
+      wide.push(...out);
       for (const what of wide) found.push(`${at}, stepped back: ${what}`);
     }
   }

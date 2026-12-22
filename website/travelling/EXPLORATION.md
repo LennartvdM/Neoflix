@@ -7,9 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **"All four" in the building**: stepping back shows the drawn map, while
-  the units are floors now. Could the four floors be seen at once, each with
-  its answer? The map would stay for the ways between questions.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - On film: the card with the evidence hangs over the student at 1440.
@@ -20,6 +17,11 @@ is in `README.md`; this file is why they were tried.
   line, one way) that it may be fine.
 
 ## For the owner
+
+- **The drawn map is out of sight** since round 29: with the film, stepping
+  back shows the building. The network of the prototype (threads per unit,
+  links where two questions share a source) now only shows without WebGL. The
+  signposts still carry those links. To bring it back, or let it go.
 
 - "Who sees it first?", Leiden: the answer says people watch it with
   "the coordinator". The sources say the chair (paper 4). Not rewritten;
@@ -35,6 +37,24 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 29. Stepping back out of the building (2026-12-22)
+
+**Expected:** "All four" took you out of a building into a network of lines:
+two worlds. If the journey goes through a building, stepping back should
+show that building.
+
+**Now** a cross-section: the eight questions side by side, the four units as
+floors, Leiden on the ground floor as in the film. The question you are at
+stands open with its four answers large; the other rooms say theirs small,
+so all 32 are in one window. The picture comes out of the room you are in
+and goes back into it. Every room is a way there.
+
+**Seen:** what the long corridor was for. Two and a half windows of walking
+turn out to be the room next door ("magical distances that travel further
+than they seem in retrospect"). And one sees at once who did not say what.
+**The price:** the drawn map is no longer in sight (For the owner).
+**Kept.**
 
 ### 28. A link opens where it arrives (2026-12-22)
 

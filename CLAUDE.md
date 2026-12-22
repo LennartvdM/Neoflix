@@ -102,7 +102,8 @@ working in; they're short, and GitHub renders them when browsing too.
   building (`film/building.js`): a corridor that opens at every place,
   another unit is another floor, and it is as long as the journey needs
   ("magical distances", the owner);
-  the map itself shows when you step back. A step takes as long as
+  stepping back ("All four") shows that building in cross-section, all 32
+  answers (`CrossSection.jsx`); the drawn map is there only without a film. A step takes as long as
   the film's journey, and the card lands with its arrival ("in-flight
   entertainment", the owner). Open-ended rounds are logged in `travelling/EXPLORATION.md`. The card you leave comes along: it
   stays in view through the hop, over everything on the map (near never

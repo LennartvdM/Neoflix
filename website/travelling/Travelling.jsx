@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import CrossSection from './CrossSection.jsx';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
@@ -1232,11 +1233,14 @@ export default function Travelling() {
   // The film is on, and the map veiled where it plays, unless you have
   // stepped back to look at the map itself.
   const filmed = !flow && !published && !wide && !noFilm;
+  // With the film you step back out of its building; without it, over the map.
+  const outside = wide && !noFilm;
+  const overMap = wide && noFilm;
   const onWide = () => {
     setPublished(false);
     setWideAt(wide ? null : place);
   };
-  const rest = onStory ? storyCamera(s) : wide ? wideCamera(q) : cameraAt(q, u);
+  const rest = onStory ? storyCamera(s) : overMap ? wideCamera(q) : cameraAt(q, u);
   // The station comes over the card you brought a moment after it landed:
   // `tucked` is "the pile lies under *this* place".
   const [tuckedAt, setTuckedAt] = useState(place);
@@ -1445,7 +1449,7 @@ export default function Travelling() {
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
           {published || flow ? null : (
-            <div className={`trv-ground${wide ? ' is-wide' : ''}${filmed ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+            <div className={`trv-ground${overMap ? ' is-wide' : ''}${filmed || outside ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={groundRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
                 <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} trail={trail} arriving={arriving} />
                 <Places />
@@ -1475,9 +1479,10 @@ export default function Travelling() {
               onNone={() => setNoFilm(true)}
             />
           )}
+          {flow || published || noFilm || onStory ? null : <CrossSection shown={outside} q={q} u={u} seen={seen} whole={whole} onGo={go} onIn={onWide} />}
           {published ? <AsPublished question={question} onLeave={onLeave} /> : null}
           {!published ? (
-            <div className={`trv-view${wide ? ' is-wide' : ''}${filmed ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+            <div className={`trv-view${overMap ? ' is-wide' : ''}${filmed || outside ? ' is-veiled' : ''}${outside ? ' is-outside' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-map">
                 <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
                   {flow ? null : <StoryAround s={s} lit={lit} />}
