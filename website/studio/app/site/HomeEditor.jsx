@@ -9,13 +9,14 @@
  * and offers to carry the laptop wording across (CLAUDE.md, rule 3).
  */
 import React, { useMemo } from 'react';
-import { ArrowRightLeft, Sparkles, MessageSquareQuote, Accessibility, MousePointerClick } from 'lucide-react';
+import { ArrowRightLeft, Sparkles, MessageSquareQuote, Accessibility, MousePointerClick, PanelBottom } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
-import { TextField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, TabletPreview, TabletStoryPreview, IntroScreen, SyncBadge } from './fields.jsx';
+import { TextField, NumberField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, TabletPreview, TabletStoryPreview, IntroScreen, SyncBadge } from './fields.jsx';
 import {
   HOME_FILES, HOME_STORIES, publicFile, stillFor, sentenceOf, headerText, linesText, sameWords,
   linesFromHeader, linesFromMarkup, labelFor, phoneLinesFromSentence,
 } from './homeModel.js';
+import { yearsSince } from '../../../lib/utils/yearsSince.js';
 import { Button, Badge } from '../components/ui.jsx';
 import { SiteLoading, SiteSection, FileProblem } from './common.jsx';
 
@@ -79,6 +80,19 @@ export default function HomeEditor() {
           ))}
         </SiteSection>
       ))}
+
+      <SiteSection icon={PanelBottom} title="Footer" sub="At the end of the page, on laptops and tablets">
+        <div className="st-card-panel st-card-panel-body">
+          <TextField file={content} path="FOOTER.line" label="Under the site’s name" max={80} />
+          <NumberField file={content} path="FOOTER.since" label="Copyright since" min={1901} max={new Date().getFullYear()} hint={`The footer says © ${yearsSince(content.get('FOOTER.since'))}. The last year follows the calendar by itself.`} />
+          <TextField file={content} path="FOOTER.maker" label="Created by" hint="Leads to the contact address. Empty, and the line is left out." />
+          <div className="st-site-grid-3">
+            <TextField file={content} path="FOOTER.supportedBy" label="Before the supporter" />
+            <TextField file={content} path="FOOTER.supporter" label="Supporter" hint="Empty, and the line is left out." />
+            <TextField file={content} path="FOOTER.supporterLink" label="Link to the supporter" hint="A full address, with https://" />
+          </div>
+        </div>
+      </SiteSection>
 
       <SiteSection icon={Accessibility} title="Video descriptions" sub="Read by screen readers in place of each laptop video" collapsible>
         <div className="st-card-panel st-card-panel-body">

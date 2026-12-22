@@ -28,14 +28,15 @@ the phone version, that page's words and that page's styles, side by side.
 | Phone panel videos/posters | `public/videos/mobile/` |
 | The showcase video slide | `pages/home/VimeoSection.jsx` |
 | The world map slide | `shared/worldmap/` (shared with the Toolbox) |
-| Footer names, credits, KNAW funding line | `shared/Footer.jsx` |
+| Footer: its sentence, first year, "Created by", supporter and link | `FOOTER` in `pages/home/content.js` (the last year follows the calendar) |
+| Footer: links to pages, "Developed by" | `shared/Footer.jsx` |
 
 ## /neoflix (and /contact, which is the same page) — `pages/neoflix/`
 
 | What you see | Where it lives |
 |---|---|
 | All section prose + titles (both desktop and phone) | `pages/neoflix/content.js` |
-| Phone-only hero ("Record. Reflect. Refine." + subtitle, intro band) | `pages/neoflix/NeoflixPhone.jsx` — search the file for the sentence you want to change |
+| Phone-only hero ("Record. Reflect. Refine." + subtitle, intro band) | `PHONE_INTRO` in `pages/neoflix/content.js` |
 | Section backdrop videos / accent colours | `pages/neoflix/backdrop.js` (desktop); map at the top of `NeoflixPhone.jsx` (phone) |
 
 ## /publications — `pages/publications/`
@@ -117,7 +118,7 @@ things here to alter how Toolbox pages look, not what they say.
 |---|---|
 | The links in the top bar and in the phone's dock, and their order | `site.nav.js` |
 | The top navigation bar | `shared/Navbar.jsx` |
-| The footer | `shared/Footer.jsx` |
+| The footer | `shared/Footer.jsx` (its words: `FOOTER` in `pages/home/content.js`) |
 | The bar along the bottom on phones | `shared/MobileDock.jsx` |
 | The video playing behind everything | `shared/backdrop/` |
 | The way pages slide when you navigate | `shared/motion/` |

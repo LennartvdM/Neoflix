@@ -184,3 +184,15 @@ test('a chapter that moves is one move: not links edited, nor contents taken out
   assert.match(summary, /Contents: renamed “Consent” to “Asking first”/);
   assert.doesNotMatch(summary, /added “|removed “|Edited|<a /);
 });
+
+test('the footer and the introduction on phones are named for what they are', () => {
+  const home = 'website/pages/home/content.js';
+  const footer = summarize([{ path: home, before: real(home), after: setField(setField(real(home), 'FOOTER.supporter', 'Another fund'), 'FOOTER.since', 2023) }]);
+  assert.equal(footer.title, 'Homepage: edit the footer');
+  assert.match(footer.summary, /The footer, the supporter: .*Another fund/);
+  assert.match(footer.summary, /The footer, the first year: .*2023/);
+  const neo = 'website/pages/neoflix/content.js';
+  const intro = summarize([{ path: neo, before: real(neo), after: setField(real(neo), 'PHONE_INTRO.button', 'Read on') }]);
+  assert.match(intro.title + intro.summary, /Read on/);
+  assert.doesNotMatch(intro.title + intro.summary, /PHONE_INTRO/);
+});

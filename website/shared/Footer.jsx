@@ -1,10 +1,14 @@
 import React from 'react';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
+import { useContentVersion } from '../lib/contentVersion';
+import { yearsSince } from '../lib/utils/yearsSince';
+import { FOOTER } from '../pages/home/content';
 import { CONTACT_EMAIL, SITE_NAME } from '../site.config.js';
 
 /**
  * Site-wide footer: teal → dark-blue gradient, nav columns, signature +
- * funding line, back-to-top button.
+ * funding line, back-to-top button. Its words are FOOTER in
+ * pages/home/content.js, edited in the Studio with the homepage.
  *
  * Navigation goes through useTransitionNavigate so the direction-aware
  * slide fires on Footer clicks the same way it does on Navbar clicks.
@@ -13,6 +17,8 @@ import { CONTACT_EMAIL, SITE_NAME } from '../site.config.js';
  * slot order and slide direction.
  */
 export default function Footer() {
+  // The Studio's preview can change the words (lib/contentVersion.js).
+  useContentVersion();
   const transitionNavigate = useTransitionNavigate();
   const handleNav = (to) => (e) => {
     e.preventDefault();
@@ -55,10 +61,10 @@ export default function Footer() {
               className="text-white font-bold"
               style={{ fontSize: 22, letterSpacing: '-0.05em' }}
             >
-              Neoflix
+              {SITE_NAME}
             </div>
             <p className="text-[13px] leading-5 text-white/60 mt-2 max-w-xs">
-              Revolutionizing reflection in medical care.
+              {FOOTER.line}
             </p>
           </div>
 
@@ -91,23 +97,25 @@ export default function Footer() {
               onClick={handleNav('/contact')}
               className="hover:text-white underline-offset-2 hover:underline transition-colors"
             >
-              © 2024–2026 {SITE_NAME}
+              © {yearsSince(FOOTER.since)} {SITE_NAME}
             </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="hover:text-white underline-offset-2 hover:underline transition-colors"
-            >
-              Created by <strong>Veerle Heesters</strong>
-            </a>
-            <a
-              href="https://www.knaw.nl/en/funds-and-prizes/knaw-van-walree-fund"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white underline-offset-2 hover:underline transition-colors"
-            >
-              <span style={{ fontWeight: 400 }}>Supported by the </span>
-              <span style={{ fontWeight: 700 }}>KNAW Van Walree Fund</span>
-            </a>
+            {FOOTER.maker && (
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="hover:text-white underline-offset-2 hover:underline transition-colors"
+              >
+                Created by <strong>{FOOTER.maker}</strong>
+              </a>
+            )}
+            {FOOTER.supporter && (
+              <a
+                {...(/^https?:\/\//.test(FOOTER.supporterLink) && { href: FOOTER.supporterLink, target: '_blank', rel: 'noopener noreferrer' })}
+                className="hover:text-white underline-offset-2 hover:underline transition-colors"
+              >
+                <span style={{ fontWeight: 400 }}>{FOOTER.supportedBy} </span>
+                <span style={{ fontWeight: 700 }}>{FOOTER.supporter}</span>
+              </a>
+            )}
             <a
               href="mailto:lennartvandermolen@gmail.com"
               className="hover:text-white underline-offset-2 hover:underline transition-colors"

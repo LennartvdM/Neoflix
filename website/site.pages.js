@@ -77,11 +77,11 @@ export const SITE_PAGES = [
     sub: 'Headlines for laptop, tablet and phone',
     desc: 'Homepage headlines, on laptop, tablet and phone',
     editor: 'home',
-    keys: 'homepage landing headline tagline hero front tablet ipad',
+    keys: 'homepage landing headline tagline hero front tablet ipad footer copyright credits',
     files: {
       'website/pages/home/story/story.data.js': { label: 'Laptop headlines', names: ['STORIES'] },
       'website/pages/home/HomePhone.jsx': { label: 'Phone panels', names: ['MOBILE_PANELS'] },
-      'website/pages/home/content.js': { label: 'Tagline', names: ['TAGLINE'] },
+      'website/pages/home/content.js': { label: 'Tagline and footer', names: ['TAGLINE', 'FOOTER'] },
       'website/pages/home/intro/RecordReflectRefine.jsx': { label: 'Record, Reflect, Refine', names: ['WORDS'] },
     },
   },
@@ -97,12 +97,21 @@ export const SITE_PAGES = [
     editor: 'neoflix',
     keys: 'about project video',
     files: {
-      'website/pages/neoflix/content.js': { label: 'Sections', names: ['sections'] },
+      'website/pages/neoflix/content.js': { label: 'Text', names: ['PHONE_INTRO', 'sections'] },
     },
     edit: {
       intro:
-        'The Neoflix page tells the story behind the homepage, one section per sentence. Laptops and phones show the same text, so each change here appears on both. Links in bold usually lead into the toolbox.',
+        'The Neoflix page tells the story behind the homepage, one section per sentence. Laptops and phones show the same text, so each change to a section appears on both. Only phones open with an introduction of their own. Links in bold usually lead into the toolbox.',
       blocks: [
+        {
+          label: 'Introduction, on phones',
+          fields: [
+            { at: 'PHONE_INTRO.heading', type: 'text', max: 40, needed: true, label: 'Heading' },
+            { at: 'PHONE_INTRO.lede', type: 'long', label: 'Under the heading' },
+            { at: 'PHONE_INTRO.button', type: 'text', max: 24, needed: true, label: 'Button to the first section' },
+            { at: 'PHONE_INTRO.idea', type: 'long', label: 'Between the introduction and the first section' },
+          ],
+        },
         {
           list: 'sections',
           one: 'section',

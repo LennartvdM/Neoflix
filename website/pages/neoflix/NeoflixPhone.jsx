@@ -9,7 +9,8 @@ import { decorativeVideoProps } from '../../lib/utils/decorativeVideoProps';
 import { prefersReducedMedia, stillFor } from '../../lib/utils/reducedMedia';
 import './neoflix-phone.css';
 import { useContentVersion } from '../../lib/contentVersion';
-import { CONTACT_EMAIL } from '../../site.config.js';
+import { CONTACT_EMAIL, SITE_NAME } from '../../site.config.js';
+import { PHONE_INTRO } from './content';
 
 const NEOFLIX_MEDIA_BY_SECTION = {
   'time-sensitive': {
@@ -170,17 +171,15 @@ export default function MobileNeoflixPage({ sections, scrollTo }) {
         </video>
         <div className="mobile-neoflix__hero-shade" aria-hidden="true" />
         <div className="mobile-neoflix__hero-copy">
-          <p className="mobile-neoflix__eyebrow">Neoflix</p>
-          <h1>Record. Reflect. Refine.</h1>
-          <p>
-            A practical guide for turning high-pressure clinical moments into shared learning.
-          </p>
+          <p className="mobile-neoflix__eyebrow">{SITE_NAME}</p>
+          <h1>{PHONE_INTRO.heading}</h1>
+          <p>{PHONE_INTRO.lede}</p>
           <button
             type="button"
             className="mobile-neoflix__hero-button"
             onClick={() => scrollToSection(sections[0]?.id)}
           >
-            Start reading
+            {PHONE_INTRO.button}
             <ArrowDown aria-hidden="true" size={17} strokeWidth={2.3} />
           </button>
         </div>
@@ -201,10 +200,7 @@ export default function MobileNeoflixPage({ sections, scrollTo }) {
       </nav>
 
       <div className="mobile-neoflix__intro-band">
-        <p>
-          Neoflix is built around one simple idea: objective footage gives teams a calmer,
-          more complete way to learn from care that happened under pressure.
-        </p>
+        <p>{PHONE_INTRO.idea}</p>
       </div>
 
       {sections.map((section, index) => {

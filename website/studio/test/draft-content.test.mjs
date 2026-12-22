@@ -37,7 +37,7 @@ const bundled = await build({
       export { WORDS } from './pages/home/intro/RecordReflectRefine.jsx';
       export { STORIES } from './pages/home/story/story.data.js';
       export { MOBILE_PANELS } from './pages/home/HomePhone.jsx';
-      export { sections as neoflixSections } from './pages/neoflix/content.js';
+      export { PHONE_INTRO, sections as neoflixSections } from './pages/neoflix/content.js';
       export { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, partsInOrder, sections as publicationSections } from './pages/publications/content.js';
       export { publicationRecords, publicationOrder } from './pages/publications/records.js';
     `,
@@ -112,6 +112,8 @@ test('draft content: an edit lands where the page reads it, and only there', asy
   };
   const SOURCES_EDITED = { ...SOURCES };
   edit('website/pages/home/content.js', 'TAGLINE', 'A new tagline.');
+  edit('website/pages/home/content.js', 'FOOTER.supporter', 'Another fund');
+  edit('website/pages/neoflix/content.js', 'PHONE_INTRO.button', 'Read on');
   edit('website/pages/home/story/story.data.js', 'STORIES.pressure.header.line1', 'A new first line');
   const neoflixId = getField(SOURCES['website/pages/neoflix/content.js'], 'sections[0].id');
   edit('website/pages/neoflix/content.js', `sections[id=${neoflixId}].title`, 'A new section title');
@@ -124,6 +126,8 @@ test('draft content: an edit lands where the page reads it, and only there', asy
   m.showDraftContent(filesFrom(SOURCES_EDITED));
 
   assert.equal(m.home.TAGLINE, 'A new tagline.');
+  assert.equal(m.home.FOOTER.supporter, 'Another fund');
+  assert.equal(m.PHONE_INTRO.button, 'Read on', 'the introduction on phones too');
   assert.equal(m.STORIES.pressure.header.line1, 'A new first line');
   assert.equal(m.STORIES.reflection, story, 'the other story keeps its identity');
   assert.equal(m.MOBILE_PANELS[0], firstPanel, 'the phone panels are untouched');

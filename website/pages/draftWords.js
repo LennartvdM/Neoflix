@@ -7,21 +7,27 @@
  *   'website/pages/about/content.js': ({ ABOUT: v }) => v && assignInto(ABOUT, v),
  */
 import { assignInto } from '../lib/draftMerge';
-import { setTagline } from './home/content';
+import { FOOTER, setTagline } from './home/content';
 import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
-import { sections as neoflixSections } from './neoflix/content';
+import { PHONE_INTRO, sections as neoflixSections } from './neoflix/content';
 import { LESSONS, LESSONS_PAGE } from './lessons/content';
 import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
 import { publicationRecords, publicationOrder } from './publications/records';
 
 export const PUT = {
-  'website/pages/home/content.js': ({ TAGLINE }) => typeof TAGLINE === 'string' && setTagline(TAGLINE),
+  'website/pages/home/content.js': ({ TAGLINE, FOOTER: v }) => {
+    if (typeof TAGLINE === 'string') setTagline(TAGLINE);
+    if (v) assignInto(FOOTER, v);
+  },
   'website/pages/home/intro/RecordReflectRefine.jsx': ({ WORDS: v }) => v && assignInto(WORDS, v),
   'website/pages/home/story/story.data.js': ({ STORIES: v }) => v && assignInto(STORIES, v),
   'website/pages/home/HomePhone.jsx': ({ MOBILE_PANELS: v }) => v && assignInto(MOBILE_PANELS, v),
-  'website/pages/neoflix/content.js': ({ sections: v }) => v && assignInto(neoflixSections, v),
+  'website/pages/neoflix/content.js': ({ PHONE_INTRO: intro, sections: v }) => {
+    if (intro) assignInto(PHONE_INTRO, intro);
+    if (v) assignInto(neoflixSections, v);
+  },
   'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v }) => {
     if (words) assignInto(LESSONS_PAGE, words);
     if (v) assignInto(LESSONS, v);

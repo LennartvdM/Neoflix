@@ -530,3 +530,15 @@ against what the privacy page promises, so *Sent in* stays until nothing waits.
 The privacy page's date had to be set by hand; now it follows the day of the
 switch, and trying the switch out and back leaves no trace. *Neoflix:* the file is
 there, Lessons is off, and the Studio shows no switch, so nothing changes.
+
+**2026-12-22, the footer and the introduction on phones.** *Expected:* the last
+sentences on Neoflix that sat in the code instead of in the words become as
+editable as the rest, without changing how the pages look. *Built:* `FOOTER` with
+the homepage's words and `PHONE_INTRO` with the Neoflix page's; the first is a
+section of the homepage's editor, the second only a description in
+`site.pages.js`. *Learnt:* the description was enough for the second, preview and
+gate included; an editor of its own costs more each time. A copyright year is not
+a word but a fact about today, so only the first year is asked. And the homepage's editor
+travels to every site though only Neoflix uses it: what it took from Neoflix's
+words broke a new site's build until it moved to `lib/`. *Neoflix:* the
+pages read the same as before; the Studio has the new fields.

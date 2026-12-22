@@ -490,7 +490,10 @@ function titleById(ctx, listName, id) {
  * one of those, plainly.
  */
 const SAY = {
-  'website/pages/home/content.js': (c) => ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
+  'website/pages/home/content.js': (c) => c.path[0] === 'FOOTER' ? ({
+    area: 'Homepage', link: '/', head: 'edit the footer',
+    line: `The footer, ${{ line: 'the sentence under the name', since: 'the first year', maker: 'who made the site', supportedBy: 'the words before the supporter', supporter: 'the supporter', supporterLink: 'the link to the supporter' }[c.path[1]] || humanKey(c.path[1])}: ${how(c)}`,
+  }) : ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
   'website/pages/home/intro/RecordReflectRefine.jsx': (c) => ({ area: 'Homepage', link: '/', line: `The opening words (Record · Reflect · Refine): ${how(c)}`, head: 'edit the opening words' }),
   'website/pages/home/story/story.data.js': (c) => {
     const story = step(c.path[1]);

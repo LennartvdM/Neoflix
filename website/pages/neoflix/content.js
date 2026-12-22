@@ -8,6 +8,14 @@
  */
 import { assetUrl } from '../../lib/utils/assetUrl';
 
+/** What phones show above the sections: over the video (heading, lede, button), and the sentence under it. */
+export const PHONE_INTRO = {
+  heading: 'Record. Reflect. Refine.',
+  lede: 'A practical guide for turning high-pressure clinical moments into shared learning.',
+  button: 'Start reading',
+  idea: 'Neoflix is built around one simple idea: objective footage gives teams a calmer, more complete way to learn from care that happened under pressure.',
+};
+
 // Section definitions with real content
 export const sections = [
   {

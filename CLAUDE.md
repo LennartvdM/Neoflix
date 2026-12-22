@@ -125,7 +125,7 @@ working in; they're short, and GitHub renders them when browsing too.
    Phone panels (same sentences, different shape):
    `pages/home/HomePhone.jsx` (`MOBILE_PANELS`). The files
    carry warning comments. `/neoflix` shares section data between
-   surfaces, but its phone file has its own hero strings near the top.
+   surfaces; what only phones open with is `PHONE_INTRO` in the same file.
    `/publications` has one tree, so its words exist once.
 4. **The tagline has one home**: `TAGLINE` in `pages/home/content.js`.
    Never retype the sentence elsewhere.
@@ -276,16 +276,16 @@ working in; they're short, and GitHub renders them when browsing too.
     The previews show the site's own words as she has them, too:
     `pages/draftContent.js` (loaded only there) merges the Studio's values
     into the content modules and bumps `lib/contentVersion.js`. So a
-    component that draws `TAGLINE`, `WORDS`, `STORIES`, `MOBILE_PANELS`,
-    the neoflix `sections` or the publications content **calls
+    component that draws `TAGLINE`, `FOOTER`, `WORDS`, `STORIES`, `MOBILE_PANELS`,
+    the neoflix `PHONE_INTRO` and `sections` or the publications content **calls
     `useContentVersion()`** (a hook that memoises from them lists the
     version as a dependency), and reads them when it renders — the same
     rule as above. `TAGLINE` is an `export let` for this; keep it one.
 
 13. **The Studio edits content modules by path — keep their shapes.**
-    `studio/app/site/*` addresses values by name: `TAGLINE`, `WORDS`
+    `studio/app/site/*` addresses values by name: `TAGLINE`, `FOOTER`, `WORDS`
     (RecordReflectRefine), `STORIES.<story>.{header,headlines,mainVideos}`,
-    `MOBILE_PANELS[id=…|target=…]`, neoflix `sections[id=…]`, publications
+    `MOBILE_PANELS[id=…|target=…]`, neoflix `PHONE_INTRO` / `sections[id=…]`, publications
     `PUBLICATIONS_INTRO.{heading,lede}` / `PUBLICATIONS_PAPERS.{heading,note}` / `PUBLICATIONS_PARTS` /
     `baseSections[id=…]` / `publicationRecords.<id>.<field>` /
     `publicationOrder` (the last two orders are dragged in the Studio),

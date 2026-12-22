@@ -22,3 +22,18 @@ export let TAGLINE = 'Improve patient care through video reflection.';
 export function setTagline(value) {
   TAGLINE = value;
 }
+
+/**
+ * The footer (shared/Footer.jsx), at the end of the homepage on laptops and
+ * tablets. The site's name and contact address in it are site.config.js's;
+ * the last year of the copyright is always this one. An empty `maker` or
+ * `supporter` leaves that line out.
+ */
+export const FOOTER = {
+  line: 'Revolutionizing reflection in medical care.',
+  since: 2024,
+  maker: 'Veerle Heesters',
+  supportedBy: 'Supported by the',
+  supporter: 'KNAW Van Walree Fund',
+  supporterLink: 'https://www.knaw.nl/en/funds-and-prizes/knaw-van-walree-fund',
+};

@@ -339,7 +339,7 @@ page's date follows the switch.
 
 ### Still done by a developer (or by asking the AI assistant)
 
-The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos
+The navigation, the footer's links to pages and its developer's credit, the 404 page, the showcase video, replacing videos
 (see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
 adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives on Neoflix; on other sites, `website/RULES.md` does.
 
