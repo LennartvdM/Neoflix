@@ -41,12 +41,12 @@ That is most of the Studio's 29,000 lines.
 
 What ties it to Neoflix, largest first:
 
-1. **The site's own pages are wired in by hand.** One editable page is
-   described in about eight places: `PAGES` (SitePage), the sidebar, the
+1. ~~The site's own pages are wired in by hand.~~ Done, see the log. One
+   editable page was described in eleven places, among them `PAGES` (SitePage), the sidebar, the
    command palette, `SITE_FILES` (changeSummary), `PREVIEW_CONTENT`,
    `PUT` (draftContent), `EDITABLE_FILES` (gate), `SITE_LABELS`
-   (watchRun). Adding a page to a new site means a developer visiting all
-   of them.
+   (watchRun). What is left of it: each page still needs an editor
+   written for it.
 2. **Nothing starts from empty.** There is no site without Neoflix's
    pages, videos and world map to begin from.
 3. **Setting up is a developer's afternoon**: Google client, GitHub App,
@@ -62,11 +62,13 @@ What ties it to Neoflix, largest first:
 
 ## Open, most valuable first
 
-- [ ] One description per editable page, which all eight places read.
-- [ ] *Who holds what*, in the Studio: the table above for this very site,
+- [ ] An editor that builds itself from a description of the page's
+      fields, so an ordinary page needs no code in the Studio at all.
+- [ ] (under way, branch `claude/studio-handover-1797898101`)
+      *Who holds what*, in the Studio: the table above for this very site,
       with what can be checked checked (who owns the repository, whether
       sign-in runs on the owner's client, when the token expires).
-- [ ] A move-out guide that is run, not just read: each step says what to
+- [ ] (under way, same branch) A move-out guide that is run, not just read: each step says what to
       do, then a script or the Studio confirms it.
 - [ ] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -115,3 +117,14 @@ find that key in the Studio itself.
 *Left alone on purpose:* the `neoflix-studio-…` keys in the browser's
 storage. They are never seen, and renaming them would sign editors out
 and lose their unsaved drafts.
+
+**2026-12-22, one description per page.** Expected: eight lists could
+become one without the Studio looking any different. There were eleven,
+and it could. `website/site.pages.js` names each page, its address, its
+files and the values edited in them; the sidebar, palette, page screens,
+thumbnails, preview, change requests, Site health and the gate read it.
+The gate's list of writable files comes from it as well, and a test keeps
+that list to content modules, so an editor can't widen it from the
+Studio. A page nobody wrote wording for still gets a readable change
+request ("About: edit “Sections”"). Still by hand for a new page: its
+editor, and one line in `draftContent.js` for the preview.

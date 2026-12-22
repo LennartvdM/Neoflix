@@ -2,10 +2,8 @@
  * SitePage.jsx — the site's own pages (#/site/<which>): the words that
  * live in the site's code rather than in the toolbox.
  *
- *   home          homepage, laptop/tablet/phone     site/HomeEditor.jsx
- *   neoflix       /neoflix and /contact             site/NeoflixEditor.jsx
- *   publications  /publications + paper pages       site/PublicationsEditor.jsx
- *   seo           titles, descriptions, sharing     site/SeoEditor.jsx
+ * Which pages there are: website/site.pages.js. The editor each one opens:
+ * site/editors.js.
  *
  * Beside the editor (unless she closes it): the real page, in a frame,
  * with her working words in it as she types (components/SiteFrame.jsx).
@@ -17,31 +15,24 @@
 import React, { Suspense, useEffect } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import PreviewDock from '../components/PreviewDock.jsx';
-import { Home, Clapperboard, BookOpen, Share2, ExternalLink, AppWindow } from 'lucide-react';
+import { ExternalLink, AppWindow } from 'lucide-react';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { openPathInTab } from '../lib/tabPreview.js';
 import { IconButton } from '../components/ui.jsx';
-import HomeEditor from '../site/HomeEditor.jsx';
-import NeoflixEditor from '../site/NeoflixEditor.jsx';
-import PublicationsEditor from '../site/PublicationsEditor.jsx';
-import SeoEditor from '../site/SeoEditor.jsx';
+import { SITE_PAGES } from '../../../site.pages.js';
+import { EDITORS } from '../site/editors.js';
+import { pageIcon } from '../site/pageIcons.js';
 import '../styles/site.css';
 
 const SiteFrame = lazyView(() => import('../components/SiteFrame.jsx'));
 
-const PAGES = {
-  home: { title: 'Homepage', icon: Home, live: '/', sub: 'Headlines for laptop, tablet and phone', Editor: HomeEditor },
-  neoflix: { title: 'Neoflix page', icon: Clapperboard, live: '/neoflix', sub: 'The story behind each homepage sentence', Editor: NeoflixEditor },
-  publications: { title: 'Publications', icon: BookOpen, live: '/publications', sub: 'The papers, their text and their citations', Editor: PublicationsEditor },
-  seo: { title: 'Search & sharing', icon: Share2, live: null, sub: 'How pages look in Google and when shared', Editor: SeoEditor },
-};
-
-export default function SitePage({ which = 'home' }) {
-  const page = PAGES[which] || PAGES.home;
-  const { Editor, icon: Icon } = page;
+export default function SitePage({ which }) {
+  const page = SITE_PAGES.find((p) => p.id === which) || SITE_PAGES[0];
+  const Editor = EDITORS[page.id];
+  const Icon = pageIcon(page);
   const preview = useSettings((s) => s.sitePreview);
   const device = useSettings((s) => s.frameSite);
   const framed = preview === 'split' && page.live;
@@ -51,18 +42,18 @@ export default function SitePage({ which = 'home' }) {
   }, []);
   return (
     <>
-      <TopBar title={page.title} crumbs={[{ label: 'Site pages' }]} sitePath={page.live} />
+      <TopBar title={page.name} crumbs={[{ label: 'Site pages' }]} sitePath={page.live} />
       <ChangeRequestStrip />
       <div className="st-panes" data-preview={docked}>
         <div className="st-pane">
           <div className="st-scroll">
-            <div className="st-site-page" data-which={which} data-beside={framed || undefined}>
+            <div className="st-site-page" data-which={page.id} data-beside={framed || undefined}>
               <div className="st-site-hero">
                 <span className="st-site-hero-icon">
                   <Icon size={22} />
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <h1>{page.title}</h1>
+                  <h1>{page.name}</h1>
                   <p>{page.sub}</p>
                 </div>
                 {page.live && (
@@ -71,7 +62,7 @@ export default function SitePage({ which = 'home' }) {
                   </a>
                 )}
               </div>
-              <Editor key={which} />
+              <Editor key={page.id} />
             </div>
           </div>
         </div>
@@ -82,7 +73,7 @@ export default function SitePage({ which = 'home' }) {
                 <SiteFrame
                   key={which}
                   path={page.live}
-                  title={`Preview — ${page.title.toLowerCase()}, with your words`}
+                  title={`Preview — ${page.name.toLowerCase()}, with your words`}
                   device={device}
                   devices={['laptop', 'tablet', 'phone']}
                   onDevice={(v) => setSetting('frameSite', v)}

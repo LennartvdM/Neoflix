@@ -17,6 +17,7 @@ phone version, its words and its styles, side by side.
 | `scripts/` | The four build steps — see `scripts/README.md` |
 | `framer-map/` | The world map, exported from Framer — vendored, see its README |
 | `site.config.js` | Whose site this is: name, address, contact, repository. The only place these are typed |
+| `site.pages.js` | The pages the Studio edits, each described once |
 | `studio/` | Neoflix Studio, the site's editor at `/studio/` — see `studio/README.md` and `../STUDIO.md` |
 | `generated/` | Build output. Not in git, never edit. |
 | `App.jsx` | The route table: which URL renders which page |

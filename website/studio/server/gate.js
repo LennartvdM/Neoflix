@@ -75,6 +75,7 @@
  *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@ the site's domain
  */
 import { REPO, SITE_HOST } from '../../site.config.js';
+import { SITE_FILES } from '../../site.pages.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
@@ -101,20 +102,11 @@ const PICTURE_MS = 2500; // signing in never waits longer than this for a pictur
 const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
 const SHA = '[0-9a-f]{40}';
 
-// The files the Studio writes: the toolbox, and the site's content modules
-// (the paths the editors in app/site/ declare; gate.test.mjs keeps the two
-// lists in step).
+// The files the Studio writes: the toolbox, and the files website/site.pages.js
+// lists for the site's own pages. That list is outside what it allows, so
+// nobody can widen it from the Studio (gate.test.mjs).
 export const EDITABLE_PREFIX = 'docs-content/';
-export const EDITABLE_FILES = [
-  'website/pages/home/story/story.data.js',
-  'website/pages/home/HomePhone.jsx',
-  'website/pages/home/content.js',
-  'website/pages/home/intro/RecordReflectRefine.jsx',
-  'website/pages/neoflix/content.js',
-  'website/pages/publications/content.js',
-  'website/pages/publications/records.js',
-  'website/shared/routeMeta.js',
-];
+export const EDITABLE_FILES = Object.keys(SITE_FILES);
 // The papers' PDFs, which the publications editor can replace: one level
 // deep, a plain lower-case name ending in .pdf — nothing else in public/.
 export const PAPERS_PREFIX = 'website/public/papers/';

@@ -138,9 +138,11 @@ test('the gate knows the same repository and files as the Studio', async () => {
   assert.match(config, /repo: REPO,/, 'the Studio takes its repository from site.config.js, as the gate does');
   assert.equal(DEFAULT_REPO, `${REPO.owner}/${REPO.name}`);
   assert.equal(EDITABLE_PREFIX, `${/docsRoot:\s*'([^']+)'/.exec(config)[1]}/`);
-  await import('./support/register.mjs');
-  const { SITE_FILE_PATHS } = await import('../app/lib/describePath.js');
-  assert.deepEqual([...EDITABLE_FILES].sort(), [...SITE_FILE_PATHS].sort(), 'EDITABLE_FILES in server/gate.js lists the files the site editors write');
+  // What an editor may write besides the toolbox: pages' own content modules.
+  // Never the list itself, whose site this is, the Studio, the build or the config.
+  assert.ok(EDITABLE_FILES.length);
+  for (const f of EDITABLE_FILES) assert.match(f, /^website\/(pages|shared)\/[\w/.-]+\.jsx?$/, `${f} can't be open to editors`);
+  for (const f of EDITABLE_FILES) assert.ok(!f.includes('..'), f);
 });
 
 test('the header format matches what github.js writes and reads', () => {

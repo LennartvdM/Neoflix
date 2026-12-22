@@ -135,3 +135,17 @@ test('every site file the Studio edits has words in the summary', () => {
   const missing = [...seen].filter((p) => !known.has(p));
   assert.deepEqual(missing, [], 'add these to SITE_FILES in core/changeSummary.js');
 });
+
+test('a page added to site.pages.js is described without words of its own', async () => {
+  const { SITE_FILES } = await import('../../site.pages.js');
+  const path = 'website/pages/about/content.js';
+  SITE_FILES[path] = { page: { id: 'about', name: 'About', live: '/about' }, label: 'Sections', names: ['ABOUT'] };
+  try {
+    const { title, summary } = summarize([{ path, before: "export const ABOUT = { heading: 'Us' };\n", after: "export const ABOUT = { heading: 'Who we are' };\n" }], { siteUrl: SITE });
+    assert.equal(title, 'About: edit “Sections”');
+    assert.match(summary, /\*\*About\*\* — .*\/about/);
+    assert.match(summary, /Sections, the heading: .*Who we are/);
+  } finally {
+    delete SITE_FILES[path];
+  }
+});

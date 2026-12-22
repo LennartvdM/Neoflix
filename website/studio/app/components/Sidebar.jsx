@@ -22,6 +22,8 @@ import {
 } from '../state/tree.js';
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
+import { SITE_PAGES } from '../../../site.pages.js';
+import { pageIcon } from '../site/pageIcons.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { outline } from '../../core/summary.js';
@@ -163,18 +165,11 @@ export default function Sidebar() {
         <div className="st-nav-section">
           <span>Site pages</span>
         </div>
-        <NavLink icon={Home} to={href('site', 'home')} active={route.view === 'site' && route.rest === 'home'} peek="site:home">
-          Home
-        </NavLink>
-        <NavLink icon={Clapperboard} to={href('site', 'neoflix')} active={route.view === 'site' && route.rest === 'neoflix'} peek="site:neoflix">
-          Neoflix
-        </NavLink>
-        <NavLink icon={BookOpen} to={href('site', 'publications')} active={route.view === 'site' && route.rest === 'publications'} peek="site:publications">
-          Publications
-        </NavLink>
-        <NavLink icon={Share2} to={href('site', 'seo')} active={route.view === 'site' && route.rest === 'seo'} peek="site:seo">
-          Search &amp; sharing
-        </NavLink>
+        {SITE_PAGES.map((p) => (
+          <NavLink key={p.id} icon={pageIcon(p)} to={href('site', p.id)} active={route.view === 'site' && route.rest === p.id} peek={`site:${p.id}`}>
+            {p.nav}
+          </NavLink>
+        ))}
         </div>
 
         <div data-tour="tree">

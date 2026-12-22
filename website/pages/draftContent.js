@@ -4,7 +4,7 @@
  * (toolbox/draftPreview.js imports it when the Studio sends words); no
  * visitor's page loads it.
  *
- * The Studio sends, for each file in PREVIEW_CONTENT (previewChannel.js),
+ * The Studio sends, for each file in website/site.pages.js,
  * the values it edits as studio/core/jsfields.js reads them: plain data,
  * with markers where the source is code rather than data —
  * { $call: 'assetUrl', args: ['/v.mp4'] }, { $ref: 'NAME' },

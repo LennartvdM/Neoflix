@@ -28,6 +28,7 @@
  */
 import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
+import { SITE_FILES } from '../../site.pages.js';
 
 const DOCS = 'docs-content/';
 const CONTENTS = 'docs-content/SUMMARY.md';
@@ -168,7 +169,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
       const b = read(f.after, name);
       if (same(a, b)) continue;
       for (const change of diffValue(a, b, [name])) {
-        const line = spec.say(change, { a, b, before: f.before, after: f.after });
+        const line = (SAY[f.path] || sayPlainly(spec))(change, { a, b, before: f.before, after: f.after });
         if (!line) continue;
         const g = group(line.area, line.link ? url(line.link) : '');
         g.lines.push(line.line);
@@ -456,79 +457,64 @@ function titleById(ctx, listName, id) {
   return id;
 }
 
-const SITE_FILES = {
-  'website/pages/home/content.js': {
-    names: ['TAGLINE'],
-    say: (c) => ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
+/** How a change in each of the site's own files reads. A file without an entry gets sayPlainly. */
+const SAY = {
+  'website/pages/home/content.js': (c) => ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
+  'website/pages/home/intro/RecordReflectRefine.jsx': (c) => ({ area: 'Homepage', link: '/', line: `The opening words (Record · Reflect · Refine): ${how(c)}`, head: 'edit the opening words' }),
+  'website/pages/home/story/story.data.js': (c) => {
+    const story = step(c.path[1]);
+    const part = c.path[2];
+    const what = part === 'headlines' ? `a headline` : part ? humanKey(part) : 'the story';
+    return { area: 'Homepage', link: '/', line: `The “${story}” story, ${what} (laptop): ${how(c)}`, head: `edit the “${story}” story` };
   },
-  'website/pages/home/intro/RecordReflectRefine.jsx': {
-    names: ['WORDS'],
-    say: (c) => ({ area: 'Homepage', link: '/', line: `The opening words (Record · Reflect · Refine): ${how(c)}`, head: 'edit the opening words' }),
+  'website/pages/home/HomePhone.jsx': (c) => ({ area: 'Homepage', link: '/', line: c.kind === 'order' ? 'The phone panels: reordered' : `A phone panel${c.path[1] != null ? ` (“${step(c.path[1])}”)` : ''}: ${how(c)}`, head: 'edit the phone panels' }),
+  'website/pages/neoflix/content.js': (c, ctx) => {
+    if (c.kind === 'order') return { area: 'Neoflix', link: '/neoflix', line: `The order of the sections: ${c.b.map((id) => titleById(ctx, 'sections', id)).join(', ')}`, head: 'reorder the sections' };
+    const title = titleById(ctx, 'sections', step(c.path[1]));
+    if (c.path.length === 2) return { area: 'Neoflix', link: '/neoflix', line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a section` };
+    return { area: 'Neoflix', link: '/neoflix', line: `“${title}”, ${humanKey(c.path[2])}: ${how(c)}`, head: `edit “${title}”` };
   },
-  'website/pages/home/story/story.data.js': {
-    names: ['STORIES'],
-    say: (c) => {
-      const story = step(c.path[1]);
-      const part = c.path[2];
-      const what = part === 'headlines' ? `a headline` : part ? humanKey(part) : 'the story';
-      return { area: 'Homepage', link: '/', line: `The “${story}” story, ${what} (laptop): ${how(c)}`, head: `edit the “${story}” story` };
-    },
+  'website/pages/publications/content.js': (c, ctx) => {
+    const area = 'Publications';
+    const link = '/publications';
+    const name = c.path[0];
+    const PART = { heading: 'Page heading', preface: 'Preface', papers: 'The papers' };
+    if (name === 'PUBLICATIONS_PARTS') return { area, link, line: `The order of the page: ${(c.b || []).map((p) => PART[p] || p).join(', ')} (was ${(c.a || []).map((p) => PART[p] || p).join(', ')})`, head: 'reorder the page' };
+    if (name === 'PUBLICATIONS_INTRO') return { area, link, line: `Page heading, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the page heading' };
+    if (name === 'PUBLICATIONS_PAPERS') return { area, link, line: `Above the papers, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the heading above the papers' };
+    if (c.kind === 'order') return null; // the papers' order is publicationOrder's (records.js)
+    const title = titleById(ctx, 'baseSections', step(c.path[1]));
+    if (c.path.length === 2) return { area, link, line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} “${title}”` };
+    const what = c.path[2] === 'content' ? (step(c.path[1]) === 'preface' ? 'the text' : 'the summary') : humanKey(c.path[2]);
+    return { area, link, line: `“${title}”, ${what}: ${how(c)}`, head: `edit “${title}”` };
   },
-  'website/pages/home/HomePhone.jsx': {
-    names: ['MOBILE_PANELS'],
-    say: (c) => ({ area: 'Homepage', link: '/', line: c.kind === 'order' ? 'The phone panels: reordered' : `A phone panel${c.path[1] != null ? ` (“${step(c.path[1])}”)` : ''}: ${how(c)}`, head: 'edit the phone panels' }),
+  'website/pages/publications/records.js': (c, ctx) => {
+    const area = 'Publications';
+    const link = '/publications';
+    if (c.path[0] === 'publicationOrder') {
+      const records = read(ctx.after, 'publicationRecords') || {};
+      return { area, link, line: `The order (and numbering) of the papers: ${(c.b || []).map((x, i) => `${i + 1}. ${paperName(records[x], x)}`).join('; ')}`, head: 'reorder the papers' };
+    }
+    const id = paperName((isObj(ctx.b) && ctx.b[step(c.path[1])]) || (isObj(ctx.a) && ctx.a[step(c.path[1])]), step(c.path[1]));
+    if (c.path.length === 2) return { area, link, line: `Paper “${id}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a paper` };
+    const field = humanKey(c.path[2]);
+    const short = ['abstract', 'authors', 'keywords'].includes(c.path[2]) ? (c.kind === 'changed' && typeof c.a === 'string' ? how(c) : 'changed') : how(c);
+    return { area, link, line: `Citation details of “${id}”, ${field}: ${short}`, head: `edit the details of “${id}”` };
   },
-  'website/pages/neoflix/content.js': {
-    names: ['sections'],
-    say: (c, ctx) => {
-      if (c.kind === 'order') return { area: 'Neoflix', link: '/neoflix', line: `The order of the sections: ${c.b.map((id) => titleById(ctx, 'sections', id)).join(', ')}`, head: 'reorder the sections' };
-      const title = titleById(ctx, 'sections', step(c.path[1]));
-      if (c.path.length === 2) return { area: 'Neoflix', link: '/neoflix', line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a section` };
-      return { area: 'Neoflix', link: '/neoflix', line: `“${title}”, ${humanKey(c.path[2])}: ${how(c)}`, head: `edit “${title}”` };
-    },
-  },
-  'website/pages/publications/content.js': {
-    names: ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'],
-    say: (c, ctx) => {
-      const area = 'Publications';
-      const link = '/publications';
-      const name = c.path[0];
-      const PART = { heading: 'Page heading', preface: 'Preface', papers: 'The papers' };
-      if (name === 'PUBLICATIONS_PARTS') return { area, link, line: `The order of the page: ${(c.b || []).map((p) => PART[p] || p).join(', ')} (was ${(c.a || []).map((p) => PART[p] || p).join(', ')})`, head: 'reorder the page' };
-      if (name === 'PUBLICATIONS_INTRO') return { area, link, line: `Page heading, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the page heading' };
-      if (name === 'PUBLICATIONS_PAPERS') return { area, link, line: `Above the papers, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the heading above the papers' };
-      if (c.kind === 'order') return null; // the papers' order is publicationOrder's (records.js)
-      const title = titleById(ctx, 'baseSections', step(c.path[1]));
-      if (c.path.length === 2) return { area, link, line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} “${title}”` };
-      const what = c.path[2] === 'content' ? (step(c.path[1]) === 'preface' ? 'the text' : 'the summary') : humanKey(c.path[2]);
-      return { area, link, line: `“${title}”, ${what}: ${how(c)}`, head: `edit “${title}”` };
-    },
-  },
-  'website/pages/publications/records.js': {
-    names: ['publicationRecords', 'publicationOrder'],
-    say: (c, ctx) => {
-      const area = 'Publications';
-      const link = '/publications';
-      if (c.path[0] === 'publicationOrder') {
-        const records = read(ctx.after, 'publicationRecords') || {};
-        return { area, link, line: `The order (and numbering) of the papers: ${(c.b || []).map((x, i) => `${i + 1}. ${paperName(records[x], x)}`).join('; ')}`, head: 'reorder the papers' };
-      }
-      const id = paperName((isObj(ctx.b) && ctx.b[step(c.path[1])]) || (isObj(ctx.a) && ctx.a[step(c.path[1])]), step(c.path[1]));
-      if (c.path.length === 2) return { area, link, line: `Paper “${id}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a paper` };
-      const field = humanKey(c.path[2]);
-      const short = ['abstract', 'authors', 'keywords'].includes(c.path[2]) ? (c.kind === 'changed' && typeof c.a === 'string' ? how(c) : 'changed') : how(c);
-      return { area, link, line: `Citation details of “${id}”, ${field}: ${short}`, head: `edit the details of “${id}”` };
-    },
-  },
-  'website/shared/routeMeta.js': {
-    names: ['ROUTE_META', 'OG_IMAGE_ALT'],
-    say: (c) => {
-      if (c.path[0] === 'OG_IMAGE_ALT') return { area: 'Search & sharing', line: `The shared image’s description: ${how(c)}`, head: 'edit the image description' };
-      const route = step(c.path[1]);
-      return { area: 'Search & sharing', line: `${route}, ${c.path[2] ? humanKey(c.path[2]) : 'its entry'}: ${how(c)}`, head: `edit ${route}` };
-    },
+  'website/shared/routeMeta.js': (c) => {
+    if (c.path[0] === 'OG_IMAGE_ALT') return { area: 'Search & sharing', line: `The shared image’s description: ${how(c)}`, head: 'edit the image description' };
+    const route = step(c.path[1]);
+    return { area: 'Search & sharing', line: `${route}, ${c.path[2] ? humanKey(c.path[2]) : 'its entry'}: ${how(c)}`, head: `edit ${route}` };
   },
 };
+
+/** For a file without words of its own above: its page, its label, what changed. */
+const sayPlainly = ({ page, label }) => (c) => ({
+  area: page.name,
+  link: page.live || undefined,
+  line: `${label}${typeof c.path[c.path.length - 1] === 'string' && c.path.length > 1 ? `, ${humanKey(c.path[c.path.length - 1])}` : ''}: ${c.kind === 'order' ? 'reordered' : how(c)}`,
+  head: `edit “${label}”`,
+});
 
 /** A paper by the first words of its title ("Video recording emergency care…"), else its id. */
 function paperName(record, id) {

@@ -619,10 +619,10 @@ Traps:
   `readVersion()`'s sha back to `writeText`, page creation passes
   `{ baseSha: null }`. Defaulting to "whatever the branch has now" is how a
   stale tab silently overwrites a colleague.
-- **A new value the Studio edits needs a line in `changeSummary.js`** (`SITE_FILES`), or its change requests
-  say only “edited <file>”. `change-summary.test.mjs` fails on a file the Studio
-  writes that has no entry there; a new value in a file that has one needs a
-  labeler added by hand (its change shows as “outside the words the Studio edits”).
+- **A new value the Studio edits goes in its page's `names` in `website/site.pages.js`**, or its change
+  shows in change requests as “outside the words the Studio edits”. How the
+  change is worded is `SAY` in `changeSummary.js`; a file without an entry
+  there is worded plainly (the page, the file's label, the value).
 - **Load a view on demand with `lazyView`, never bare `React.lazy`** (`lib/staleChunk.js`).
   Every deploy replaces the Studio's hashed files, and merging a change request
   starts one, so a tab opened earlier asks for files that are gone. `lazyView`
@@ -664,8 +664,8 @@ Traps:
   breakage would only show for her. `gate.test.mjs` fails when `github.js`
   calls something the gate doesn't list (so give `#repoPath()` a literal
   path). The same goes for **a new file a site editor writes**: add it to
-  `EDITABLE_FILES` in `gate.js` as well as `describePath.js`, or her save
-  is refused. The gate also signs her work — keep the `studio:` header
+  its page in `website/site.pages.js`, which the gate reads too, or her
+  save is refused. The gate also signs her work — keep the `studio:` header
   format in step with `github.js`.
 - **A refused session is not a sign-out.** A 401 from the gate goes to
   `lostSignIn` (`workspace.js`): the Studio stays mounted, saving and
@@ -743,7 +743,7 @@ Traps:
   site's code shows only once it is deployed.
 - **The site's own words in the preview** come over the same channel
   (`{ type: 'content', files }`, before the toolbox). The Studio reads each
-  file in `PREVIEW_CONTENT` (`previewChannel.js`) from her working copy
+  file `website/site.pages.js` lists from her working copy
   with jsfields and sends the named values; `pages/draftContent.js`, loaded
   only in a preview, merges them into the live modules — `TAGLINE` is an
   `export let` with a setter for this, `WORDS` and `MOBILE_PANELS` are
@@ -753,7 +753,7 @@ Traps:
   visitor; the number never moves outside a preview). Values jsfields
   can't read as data (a `$ref`, JSX, a template string with `${…}`) keep
   what the site has. Adding a name the Studio edits means adding it to
-  `PREVIEW_CONTENT` and to `PUT` in `draftContent.js`; a new component
+  its page in `site.pages.js` and to `PUT` in `draftContent.js`; a new component
   that draws one of them calls `useContentVersion()`. Tested over the real
   files in `draft-content.test.mjs`.
 - **The tree's page thumbnail draws the site's article** (`TreePeek.jsx`).
@@ -781,6 +781,6 @@ Traps:
   called while a transaction is applied (the placeholder text) sees
   `editor.state` from *before* it, so positions from the new document
   must not be resolved in it.
-- The save card names files with `lib/describePath.js`, which lists the
-  site files the editors write; `overlay-geometry.test.mjs` fails when a
+- The save card names files with `lib/describePath.js`, which knows the
+  site files from `website/site.pages.js`; `overlay-geometry.test.mjs` fails when a
   site editor starts writing a file that list doesn't know.

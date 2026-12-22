@@ -33,6 +33,8 @@ import { useSummary, addPage, findByPath } from '../state/tree.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
 import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
+import { pageIcon } from '../site/pageIcons.js';
 import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
 import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui.jsx';
@@ -180,13 +182,6 @@ function score(q, title, keys = '') {
 // ---------------------------------------------------------------------------
 // Things the palette can do
 // ---------------------------------------------------------------------------
-
-const SITE_PAGES = [
-  { which: 'home', title: 'Home', icon: Home, desc: 'Homepage headlines, on laptop, tablet and phone', keys: 'homepage landing headline tagline hero front tablet ipad' },
-  { which: 'neoflix', title: 'Neoflix', icon: Clapperboard, desc: 'The page about the Neoflix project', keys: 'about project video' },
-  { which: 'publications', title: 'Publications', icon: BookOpen, desc: 'Papers and articles', keys: 'papers research articles studies references' },
-  { which: 'seo', title: 'Search & sharing', icon: Share2, desc: 'How pages appear in Google and when shared', keys: 'seo google meta social share preview title description' },
-];
 
 const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const editorRoot = () => document.querySelector('.st-editor .ProseMirror');
@@ -428,7 +423,7 @@ export default function CommandPalette() {
   }, [branch, live, pending, crs]);
 
   const siteItems = useMemo(
-    () => SITE_PAGES.map((s) => ({ key: `site:${s.which}`, group: 'site', icon: s.icon, title: s.title, desc: s.desc, keys: s.keys, run: () => go('site', s.which) })),
+    () => SITE_PAGES.map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
     [],
   );
 

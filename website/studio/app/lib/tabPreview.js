@@ -16,7 +16,7 @@
  * the Studio moves the tab to it.
  *
  * The site's own words (homepage, /neoflix, /publications) go the same
- * way: for each file in PREVIEW_CONTENT, the values the Studio edits, read
+ * way: for each file in site.pages.js, the values the Studio edits, read
  * from her working copy with jsfields, sent before the toolbox so that a
  * page drawn from both never shows half of each.
  *
@@ -34,7 +34,8 @@ import { parseHash, go } from './router.js';
 import { toast } from '../components/toast.js';
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
-import { PREVIEW_CHANNEL, PREVIEW_WINDOW, PREVIEW_CONTENT } from '../../../pages/toolbox/previewChannel.js';
+import { PREVIEW_CHANNEL, PREVIEW_WINDOW } from '../../../pages/toolbox/previewChannel.js';
+import { SITE_FILES, pageAt } from '../../../site.pages.js';
 
 let channel = null;
 const listeners = new Set(); // ids of the tabs and frames listening
@@ -79,13 +80,13 @@ async function assemble() {
 
 /** The site's words as she has them: { file: { NAME: value } }. */
 async function content() {
-  const files = Object.keys(PREVIEW_CONTENT);
+  const files = Object.keys(SITE_FILES).filter((f) => SITE_FILES[f].preview !== false);
   const texts = await readMany(files);
   const out = {};
   for (const file of files) {
     if (texts[file] == null) continue;
     const values = {};
-    for (const name of PREVIEW_CONTENT[file]) {
+    for (const name of SITE_FILES[file].names) {
       try {
         const v = getField(texts[file], name);
         if (v !== undefined) values[name] = v;
@@ -131,9 +132,8 @@ async function send(full) {
 /** A link clicked in the frame beside the editor: open that page here instead. */
 function openInStudio(raw) {
   const path = raw.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
-  if (path === '/') return go('site', 'home');
-  if (path === '/neoflix' || path === '/contact') return go('site', 'neoflix');
-  if (path === '/publications' || path.startsWith('/publications/')) return go('site', 'publications');
+  const page = pageAt(path);
+  if (page) return go('site', page.id);
   if (path === '/toolbox' || path.startsWith('/toolbox/')) {
     const slug = decodeURIComponent(path.slice('/toolbox/'.length));
     const page = Object.values(pagesIndex.get().pages).find((p) => p.slug === slug);
