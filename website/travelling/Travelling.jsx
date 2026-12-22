@@ -318,6 +318,9 @@ function useFitText(dark) {
 // The answer's size follows its length: a two-word answer fills the card.
 const headlineSize = (text) => (text.length <= 12 ? 80 : text.length <= 20 ? 62 : text.length <= 27 ? 50 : 42);
 
+/** A headline never breaks inside a word: "opt-out" stays whole. */
+const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
+
 /**
  * One station: one place on the map. The one you are on is the one dark
  * object; the ways on (a step away) are white and can be taken; further
@@ -367,11 +370,11 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, carried, read })
       onClick={here ? undefined : () => onGo(i, j)}
     >
       <span className="trv-st__city">{unit.name}</span>
-      <span className="trv-st__src">{cell ? 'from the unit’s own page' : 'an open place'}</span>
+      {cell ? null : <span className="trv-st__src">an open place</span>}
       <span className="trv-st__tag">
         {here ? `${unit.name} · ${unit.where}` : `${unit.name} · ${question.short}`}
       </span>
-      <span className="trv-st__hd">{headline}</span>
+      <span className="trv-st__hd">{whole(headline)}</span>
       {here && dark && cell?.parts ? (
         // One surface, cut where the answer has parts. Staying opens the
         // seams; what holds for every part stays fused beneath them.
@@ -710,13 +713,17 @@ function Tracks({ s, led, closed, q, u, lit, depth, trail, arriving }) {
             ))}
         </g>
       ) : null}
-      {edges
-        .filter((t) => t.why)
-        .map((t) => (
-          <text key={`${t.key}-why`} className="trv-tracks__why" x={t.mid.x} y={t.mid.y}>
-            {t.why}
-          </text>
-        ))}
+      {/* Why two questions are tied. On a hop it is written on the track;
+          standing somewhere, the signposts say it. */}
+      <g className={`trv-tracks__whys${resting ? ' at-rest' : ''}`}>
+        {edges
+          .filter((t) => t.why)
+          .map((t) => (
+            <text key={`${t.key}-why`} className="trv-tracks__why" x={t.mid.x} y={t.mid.y}>
+              {t.why}
+            </text>
+          ))}
+      </g>
       {SIGHTS.map((a) => (
         <g key={a.sight} className="sight">
           <path d={a.sight} />

@@ -14,8 +14,9 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 - **The line under the name in the panel** ("A design study. Answers are
-  shortened ...") has to be there, but it is three lines of small print
-  beside the first question.
+  shortened ...") is now the only place that says so, and still three
+  lines of small print beside the first question. It may deserve a
+  better place, not a smaller one.
 
 ## For the owner
 
@@ -27,6 +28,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 6. The words measured, not the cards (2026-12-22)
+
+**Expected:** the checks know where every card is, so what is still
+wrong must be inside them. Walking the path again there was: a headline
+broken as "An opt- / out.", "from the unit's own page" running into the
+unit's name, a link's reason lying across a question's name.
+
+**Tried:** measuring the words in a real browser at all 32 places, after
+staying to the bottom (`scripts/travelling-sweep.mjs`, by hand, half a
+minute). It found those three, and one nobody had seen: the slips
+underneath let their last line hang out at three questions.
+
+Most of the repair was taking away. The line on every card repeated what
+the panel says for all of them; the reasons on the map repeat the
+signposts, so they are there on a hop only, when there are none.
+
+The first version of the measurement cried wolf 35 times (the unit's
+name, huge behind the card, is *meant* to be cut off). A check is worth
+something once it is silent on what is right.
+
+**Kept.** Run it after anything that changes type, cards or words.
 
 ### 5. The panel arrives in parts (2026-12-22)
 

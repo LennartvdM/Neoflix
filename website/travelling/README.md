@@ -132,6 +132,13 @@ the last answer you read to each question, in the questions' order. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
 back in the hand when the reader moves on.
 
+Three things keep the words legible, all found by
+`scripts/travelling-sweep.mjs` (run it after changing type, cards or
+words): a headline does not break inside a hyphenated word (`whole`),
+where an answer comes from is said once, in the panel, and why two
+questions are tied is on the track during a hop and on the signpost at
+rest.
+
 ## The tracks from here
 
 At rest the tracks that start where the reader stands (`waysFrom`) are
