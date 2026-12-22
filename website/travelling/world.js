@@ -348,11 +348,11 @@ export const CAPTION = {
   },
 };
 export const SCENES = {
-  story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'peer', 'plan', 'together', 'packet', 'wider', 'units', 'yours'],
+  story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'],
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
 };
 /** What happens in a room we were in already: nobody walks there. */
-export const roomOf = (scene) => ({ offer: 'beside', peer: 'desk', packet: 'together' })[scene] || scene;
+export const roomOf = (scene) => ({ offer: 'beside', notes: 'desk', peer: 'desk', packet: 'together' })[scene] || scene;
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
 /** Where the camera is when the middle `c` of a card is in the caption's spot. */
 const captioned = (c) => ({ x: c.x + (VIEW_MID.x - CAPTION.x) / CAMERA.here, y: c.y - CAPTION.down / CAMERA.here, s: CAMERA.here });

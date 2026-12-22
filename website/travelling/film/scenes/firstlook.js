@@ -15,11 +15,15 @@
  * back, for a while; the one in the picture stays as crooked as ever.
  * Vienna: someone comes, stops, stands there a little too long, and goes
  * away again. Philadelphia: the seat is taken.
+ *
+ * None of it goes round (improv.js): now it lasts longer, now they wait, now
+ * the lid stays down, and nobody looks the same way twice.
  */
 import * as THREE from 'three';
-import { INK, ROLE, breath, clamp, ease, hoop, mix, rnd, seg, span, veil, voice, v3, wave } from '../kit.js';
+import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, voice, v3 } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { CAMERA_HOME } from '../stage.js';
+import { glances, improv, settles } from '../improv.js';
 import { copies, crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 4.5;
@@ -37,6 +41,23 @@ const HALF = 0.45;
 const SLOTS = 27;
 /** Nine more pairs, small and pale, behind the first: ten talks so far. */
 const PAIRS = [[-2.6, -2.7], [2.6, -2.7], [-4.15, -2.3], [4.15, -2.3], [-3.5, -5], [3.5, -5], [0, -7.4], [-4.9, -7], [4.9, -7]];
+/** One time of what a unit shows, and then the next: never as long, with a pause between. `b`: how far in it, as if it always took `lasts`. */
+const times = (lasts, how, [from, to] = [0, lasts]) => {
+  const goes = improv({ once: [lasts * 0.94, lasts * 1.24] }, how);
+  return (L) => {
+    const it = goes(Math.max(L, 0));
+    // What is longer or shorter is between `from` and `to`; before and after they walk as they walk.
+    const slow = (it.lasts - lasts) / (to - from) + 1;
+    const b = it.k < from ? it.k : it.k < from + (to - from) * slow ? from + (it.k - from) / slow : it.k - it.lasts + lasts;
+    return { b: it.is ? b : 0, n: it.n, r: it.r, on: !!it.is };
+  };
+};
+const LOOKS = times(13.4, { seed: 4, pause: [0.4, 3.5] });
+const COMES = times(13, { seed: 6, pause: [1, 5] });
+const ALONE = times(15, { seed: 9, pause: [0.2, 4] }, [3, 12]);
+const TALKS = improv({ one: [2.9, 5.2], other: [2.9, 5.2], both: [2.4, 3.2] }, { seed: 14, pause: [0.4, 1.8] });
+/** Small life of who only sits there: where they look, and how far down. */
+const idle = (L, i) => (L > 0 ? glances(L, [[0, 0], [0.4, 0], [0, 0.35], [-0.4, 0], [0, 0.1]], { seed: 160 + i, every: [2.5, 8], takes: 0.6 }) : [0, 0]);
 const NONE = { hero: {}, cam: {}, dusk: 0, light: null, cast: [], minis: [] };
 
 /** How it is when the journey has gone dark, before anyone has come. */
@@ -51,8 +72,9 @@ const leiden = (t, since, prev) => {
   const s = since - 0.3;
   const L = Math.max(running(t, since) - 3.9, 0);
   const go = seg(since, 4, 4.6);
-  const beat = L % 13.4;
-  const open = Math.floor(L / 13.4) % 2 === 0; // one round it goes on to the others, the next it does not
+  const it = LOOKS(L);
+  const beat = it.b;
+  const open = it.n === 0 || it.r(1) < 0.5; // now it goes on to the others, now it does not
   const ask = go * span(beat, 5.9, 6.4, 6.9, 7.5);
   const yes = go * span(beat, 6.8, 7.6, 11, 12.2);
   // Do I really stand like that? A look at the picture, down at oneself, at
@@ -91,46 +113,48 @@ const leiden = (t, since, prev) => {
     };
   });
   const comes = seg(since, 0.5, 2.4);
-  const guide = { x: mix(5.6, 3.5, comes), z: mix(1.2, -0.35, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 7.4, 7.7, 7.9, 8.4) * go };
+  const [aside, nods] = idle(L, 0);
+  const guide = { look: aside * (1 - ask), x: mix(5.6, 3.5, comes), z: mix(1.2, -0.35, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 7.4, 7.7, 7.9, 8.4) * go + 0.6 * nods * (1 - ask) };
   const row = [-2, -1, 0, 1, 2].map((n, i) => ({ x: 0.3 + n * 1.06, z: 4.1 - Math.abs(n) * 0.16, turn: Math.PI + n * 0.12, on: 0, size: 0.92, seat: seg(show, 0.08 * i, 0.68 + 0.08 * i) }));
   return { hero, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, dusk: 1 - lit, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
 };
 
 const vienna = (t, since) => ({
-  hero: { lid: 0.5 + 0.03 * wave(t, 9), light: 0.9 + 0.25 * breath(t) },
-  cam: { x: 3.6 - 1.3 * wave(t, 28), y: 1.15, z: 11.4, tx: -0.35, tz: 0.8, ty: 1.3 },
+  hero: { lid: 0.5 + 0.02 * settles(Math.max(since, 0), { seed: 71, every: [3, 7], takes: 2.4 })[0], light: 0.9 + 0.25 * breath(t) },
+  cam: { x: 2.95, y: 1.15, z: 11.4, tx: -0.35, tz: 0.8, ty: 1.3 },
   dusk: 0.35,
   light: { x: 0, z: 1.9, w: 2.7 + 0.12 * breath(t), d: 2.2 + 0.1 * breath(t), k: 0.95 },
   cast: Object.assign([], { 26: { x: -0.15, z: 3.0, turn: Math.PI - 0.2, on: 0, seat: seg(since, 0.9, 2) } }),
   minis: [],
 });
 
-const ROUND = 15;
 /** The one who finds the seat taken: they come to it, and later go round behind it all to the group. */
 const FINDS = new THREE.CatmullRomCurve3([v3(-5.4, 0, 3.3), v3(-3.6, 0, 3), v3(-2.3, 0, 2.5)]);
 const GOES = new THREE.CatmullRomCurve3([v3(-2.3, 0, 2.5), v3(-3.1, 0, 1), v3(-3, 0, -1.2), v3(-1, 0, -2.4), v3(1.95, 0, -2.25)]);
 const philadelphia = (t, since) => {
   const L = Math.max(running(t, since), 0);
-  const [n, b] = [Math.floor(L / ROUND), L % ROUND];
-  const [come, sit, leave] = [seg(b, 0, 2.3), span(b, 2.1, 3, 11.4, 12.2), seg(b, 12.2, 14.8)];
+  const { n, b, r } = ALONE(L);
+  const [come, sit, leave] = [seg(b, 0, 2.3), span(b, 2.1, 3, 11.4, 12.2), seg(b, 12.1, 14.95)];
   const open = span(b, 2.7, 4, 12.2, 13.8);
   const one = {
-    x: mix(mix(-5.3, -1.15, come), 5.4, leave), z: mix(mix(3.4, 2.9, come), 3.3, leave),
+    on: b > 0 && b < 14.98 ? 1 : 0,
+    x: mix(mix(-6.6, -1.15, come), 7.6, leave), z: mix(mix(3.4, 2.9, come), 3.3, leave),
     turn: swing(swing(1.7, Math.PI - 0.12, seg(b, 1.7, 2.6)), 1.4, seg(b, 12, 12.8)),
-    look: 1.15 * span(b, 9.1, 9.5, 10.3, 10.8), // they feel it, and look; and look back
+    look: 1.15 * span(b, 9.1, 9.5, 10.3, 10.8) + 0.3 * (r(4) - 0.5) * span(b, 5.6, 6.2, 7, 7.6), // they feel it, and look; and look back
     tone: [TONE.nurse, TONE.doctor, TONE.other][n % 3], size: [0.98, 1.04, 0.92][n % 3],
-    sit, lean: 0.6 * span(b, 4.6, 5.4, 7.4, 8.2), nod: 0, walk: 5 * come + 5 * leave,
+    sit, lean: (0.35 + 0.45 * r(5)) * span(b, 4.4 + r(6), 5.4 + r(6), 7.2, 8.2), nod: 0.4 * span(b, 3.6, 4.2, 8.4, 9.0), walk: 3 * come + 4 * leave,
   };
   // The group, further on: two who are there, two who come and go.
   const at = [1.95, 2.8, 3.62, 4.38].map((x, i) => ({ x, z: [-2.25, -1.9, -1.9, -2.2][i] }));
-  const seated = at.map((p, i) => ({ ...p, turn: facing(p.x, p.z, 3.1, -4.6), size: 0.74, tone: [TONE.doctor, TONE.nurse, TONE.other][i % 3], on: seg(since, 0.3 + i * 0.1, 1.2 + i * 0.1), sit: 1, nod: 0.5 * span((b + i * 2.6) % 6.5, 1, 1.3, 1.5, 1.9) }));
+  const seated = at.map((p, i) => ({ ...p, turn: facing(p.x, p.z, 3.1, -4.6), size: 0.74, tone: [TONE.doctor, TONE.nurse, TONE.other][i % 3], on: seg(since, 0.3 + i * 0.1, 1.2 + i * 0.1), sit: 1, look: idle(L, 10 + i)[0], nod: 0.9 * idle(L, 10 + i)[1] }));
   [[1, 3.2], [0, 9.8]].forEach(([i, from]) => {
     if (n === 0 && b <= from) return (seated[i] = null); // nobody has gone there yet
-    const goes = seg(b, from, from + 3.2);
-    const off = seg(b, 0.2, 2.2);
+    if (i && n > 0 && r(7) < 0.45) return seated[i]; // they stay a little longer
+    const goes = seg(b, from, from + 4.2);
+    const [behind, off] = [seg(b, 0.35, 1.05), seg(b, 0.8, 3.4)]; // a step back, and round behind the others
     const there = goes > 0 ? 1 : 0;
     const p = at[i];
-    seated[i] = { ...seated[i], on: seated[i].on, x: there ? mix(-6.2, p.x, goes) : mix(p.x, 6.8, off), z: p.z, turn: there ? swing(Math.PI / 2, seated[i].turn, seg(goes, 0.85, 1)) : swing(seated[i].turn, Math.PI / 2, seg(off, 0, 0.2)), sit: there ? seg(b, from + 2.9, from + 3.7) : 1 - seg(b, -0.6, 0.4), walk: there ? goes * 9 : off * 4 };
+    seated[i] = { ...seated[i], on: seated[i].on, x: there ? mix(-8.6, p.x, goes) : mix(p.x, 9.6, off), z: p.z - (there ? 0 : 0.95 * behind), turn: there ? swing(Math.PI / 2, seated[i].turn, seg(goes, 0.85, 1)) : swing(seated[i].turn, Math.PI / 2, seg(off, 0, 0.2)), look: there ? 0 : seated[i].look * (1 - seg(b, 0, 0.5)), sit: there ? seg(b, from + 3.9, from + 4.7) : 1 - seg(b, 0.05, 0.7), walk: there ? goes * 4.5 : off * 3 };
     return seated[i];
   });
   if (b > 6) {
@@ -143,7 +167,7 @@ const philadelphia = (t, since) => {
     seated[0] = {
       x: p.x, z: p.z, size: mix(0.98, 0.74, went), tone: TONE.doctor, sit: seg(b, 13, 13.8), on: 1,
       turn: went > 0 ? swing(swing(near, ahead, seg(b, 10.2, 10.9)), seat, seg(b, 12.8, 13.4)) : swing(ahead, near, seg(b, 7.3, 8)),
-      nod: 0.8 * span(b, 7.9, 8.3, 9.5, 9.9), walk: came * 3.4 + went * 9,
+      nod: 0.8 * span(b, 7.9, 8.3, 9.5, 9.9), walk: came * 2.4 + went * 5.2,
     };
   }
   return {
@@ -159,14 +183,16 @@ const philadelphia = (t, since) => {
 const melbourne = (t, since, prev) => {
   const L = Math.max(running(t, since) - 1.8, 0);
   const s = since - 0.2;
-  const beat = L % 9;
+  const it = TALKS(L);
   const open = prev === 0 || prev === 2 ? 1 : seg(s, 1.6, 2.8);
-  const [a, b] = [span(beat, 0.4, 1, 2.8, 3.6), span(beat, 4.4, 5, 6.8, 7.6)];
+  // Now the one talks, now the other, now both at once, and then neither: after you.
+  const says = L > 0 && it.is ? span(it.k, 0, 0.6, it.lasts - 0.8, it.lasts) : 0;
+  const [a, b] = [it.is === 'other' ? 0 : says, it.is === 'one' ? 0 : says * (it.is === 'both' ? 0.8 : 1)];
   const pair = [-1, 1].map((side, i) => {
     const there = prev === 0 || (prev === 2 && !i); // was here already
     const come = there ? 1 : seg(s, i * 0.35, 1.9 + i * 0.35);
     const [mine, theirs] = i ? [b, a] : [a, b];
-    return { x: mix(side * 5.4, side * 2.05, come), z: mix(2.6, 1.55, come), turn: swing(-side * 1.75, facing(side * 2.05, 1.55, side * -0.5, 0.9), there ? 1 : seg(s, 1.4 + i * 0.35, 2.3 + i * 0.35)), tone: i ? TONE.guide : TONE.doctor, size: 1.02, sit: there ? seg(since, 0.4, 1.8) : seg(s, 1.8 + i * 0.35, 2.7 + i * 0.35), lean: 0.35 * mine, nod: 0.55 * span(beat, i ? 2.2 : 6.2, i ? 2.5 : 6.5, i ? 2.7 : 6.7, i ? 3.1 : 7.1) * theirs, walk: come * 4 };
+    return { x: mix(side * 5.4, side * 2.05, come), z: mix(2.6, 1.55, come), turn: swing(-side * 1.75, facing(side * 2.05, 1.55, side * -0.5, 0.9), there ? 1 : seg(s, 1.4 + i * 0.35, 2.3 + i * 0.35)), tone: i ? TONE.guide : TONE.doctor, size: 1.02, sit: there ? seg(since, 0.4, 1.8) : seg(s, 1.8 + i * 0.35, 2.7 + i * 0.35), lean: 0.35 * mine, look: idle(L, 20 + i)[0] * 0.8 * (1 - Math.max(mine, theirs)), nod: 0.55 * (it.is === 'both' || !it.is ? 0 : span(it.k, it.lasts * 0.6, it.lasts * 0.6 + 0.3, it.lasts * 0.6 + 0.4, it.lasts * 0.6 + 0.8)) * (theirs > mine ? 1 : 0) + 0.5 * idle(L, 20 + i)[1] * (1 - Math.max(mine, theirs)), walk: come * 4 };
   });
   const cast = [pair[0], null, pair[1]];
   const minis = PAIRS.map(([x, z], n) => {
@@ -174,13 +200,13 @@ const melbourne = (t, since, prev) => {
     const small = 0.56;
     [-1, 1].forEach((side, i) => {
       const px = x + side * 0.55;
-      cast[8 + n * 2 + i] = { x: px, z: z + 0.3, turn: facing(px, z + 0.3, x - side * 0.1, z + 0.12), tone: TONE.pale, size: small, on: k, sit: 1, seat: k, nod: 0.4 * wave(t, 5 + rnd(n), rnd(n + i * 7)) };
+      cast[8 + n * 2 + i] = { x: px, z: z + 0.3, turn: facing(px, z + 0.3, x - side * 0.1, z + 0.12), tone: TONE.pale, size: small, on: k, sit: 1, seat: k, nod: idle(L, 30 + n * 2 + i)[1] * 1.2, look: idle(L, 30 + n * 2 + i)[0] * 0.8 };
     });
     return { x, y: 0.66, z: z - 0.25, ry: 0, s: 0.2 * k };
   });
   return {
     hero: { s: 0.94, y: 1.42, z: -0.35, lid: HALF * (1 - open), light: 0.8 * open },
-    cam: { x: -0.4 + 0.8 * wave(t, 24), y: 5.2, z: 12.4, ty: 1.05, tz: -0.4 },
+    cam: { x: 0, y: 5.2, z: 12.4, ty: 1.05, tz: -0.4 },
     dusk: 1 - open,
     light: { x: 0, z: 1.3, w: 2.9, d: 1.3, k: 0.7 * open },
     cast, minis,
@@ -241,6 +267,10 @@ export default function firstlook() {
       // A lid that is down faces the light: a shade under porcelain, or it burns out.
       hero.tone = 1 - 0.4 * seg(hero.lid, 0, 0.6, ease.sine);
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, w));
+      // What happens is what whoever holds the camera goes along with.
+      const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
+      const { n, b: at } = [LOOKS, COMES, ALONE][unit]?.(L) ?? { n: Math.floor(TALKS(L).n / 3), b: 0 };
+      cam.beat = 4 * n + [[0.2, 3.4, 6.8], [0.2, 7.4], [0.2, 6, 10.2], []][unit].filter((s) => at > s).length;
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;
 
@@ -269,14 +299,14 @@ export default function firstlook() {
 
       // Footsteps: someone comes, and there is nobody to see yet. In Vienna
       // they come again: up to the seat, stop, and in the end go away.
-      const again = unit === 1 ? running(t, since) - 4.5 : -1;
+      const again = unit === 1 ? running(t, since) - 4.5 : -1; // (`COMES`)
       const [fromX, toX, toZ] = [[3.9, 2.6, 1.3], [-3.9, -0.95, 2.9], [-3.9, -1.3, 2.9], [-3.9, -2, 2.2]][unit];
       steps.forEach((h, i) => {
         const waits = again > 0 && i > 4;
         const u = waits ? 0.92 : i / (steps.length - 1);
         let [k, stands] = [clamp((t - 1.5 - i * 0.34) / 1.7), false];
         if (again > 0) {
-          const b = again % 13;
+          const { b } = COMES(again);
           const [came, left] = [b - i * 0.45, b - 7.4 - (6 - i) * 0.45];
           k = clamp((left > 0 ? left : came) / 1.7);
           // The last two stand still, side by side, until it has been too long.

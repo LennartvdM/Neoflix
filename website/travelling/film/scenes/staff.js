@@ -14,14 +14,28 @@
  * And, late in each: the one who is asked for the third time; two who both
  * begin to speak, and both stop; the last to be told, who looks round; a
  * signature that turns out not to be finished.
+ * It is told again, but not on the beat (`reel` in life.js): in between it stays
+ * where the answer is to be seen, and those who stand there only stand there.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, clamp, clay, ease, mesh, mix, person, seg, span, thread, v3, voice, wave } from '../kit.js';
+import { HEAD, INK, ROLE, clamp, clay, ease, mesh, mix, person, seg, span, thread, v3, voice } from '../kit.js';
 import { ROUND, path } from '../hero.js';
+import { idly, life, reel } from '../life.js';
 import { GATE, ONE, SMALL, TURN, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
 
 const JOURNEY = 5.2;
 const EVERY = 14;
+/** Where it stays for a while, per unit: all three open; through; past everybody; past the second. */
+const TOLD_AGAIN = [
+  reel((n, r) => (isNo(n, r) ? [[0, EVERY, mix(3, 6, r(1))]] : [[0, 9.65, mix(7, 13, r(1))], [9.65, EVERY, mix(2, 5, r(2))]]), { seed: 3 }),
+  reel((n, r) => [[0, 8.2, mix(8, 15, r(1))], [8.2, EVERY, mix(2, 5, r(2))]], { seed: 4 }),
+  reel((n, r) => [[0, 7.7, mix(7, 13, r(1))], [7.7, EVERY, mix(2, 5, r(2))]], { seed: 5 }),
+  reel((n, r) => [[0, 13.55, mix(8, 14, r(1))], [13.55, EVERY + 2.2, mix(2, 5, r(2))]], { seed: 6 }),
+];
+/** In some rounds somebody in Leiden does not. */
+const isNo = (n, r) => n === 1 || (n > 2 && r(5) < 0.33);
+/** For the camera: what there is to see in a round. */
+const BEATS = [[0.4, 2.7, 5.6, 7.4, 9.7], [0.6, 2.2, 4.8, 7.8, 9.3, 10.9], [0.6, 2.6, 4.6, 7.6, 9.4], [0.4, 2.3, 4.2, 7.4, 9.4, 11.8]];
 const DEPTHS = [-4.3, -1.95, 0.4]; // the three gates
 const WAY = [-5.5, -3.1, -0.8, 1.65]; // where the recording waits, between them
 const BOX0 = { x: 0, y: SMALL.y, z: WAY[2], s: SMALL.s, ry: 0, doing: 1, keep: 1 };
@@ -51,9 +65,9 @@ const NONE = { word: 0, wrote: 0, wash: 0, told: 0, ground: 0, gone: 0, from: 0,
 
 const PLACES = [
   // Leiden: three times
-  (p, n) => {
-    const no = n % 3 === 1;
-    const stop = no ? (n % 6 === 1 ? 2 : 1) : 3; // at which of the three it ends (3: at none)
+  ({ p, n, r }) => {
+    const no = isNo(n, r);
+    const stop = no ? (n === 1 || r(6) < 0.5 ? 2 : 1) : 3; // at which of the three it ends (3: at none)
     const at = [0.4, 2.7, no ? 5.6 : 7.0];
     const way = [...WAY.slice(0, 3), 1.45];
     const asked = at[stop] ?? 99;
@@ -94,7 +108,7 @@ const PLACES = [
     };
   },
   // Vienna: two voices
-  (p) => {
+  ({ p }) => {
     const go = seg(p, 5.0, 7.6) - seg(p, 9.6, 12.2);
     const [one, two] = [span(p, 0.6, 1.1, 2.6, 3.4), span(p, 2.2, 2.7, 4.2, 5.0)];
     // Afterwards both begin at once, and both stop. After you. No, after you.
@@ -115,7 +129,7 @@ const PLACES = [
     };
   },
   // Philadelphia: told
-  (p) => {
+  ({ p }) => {
     const go = seg(p, 4.4, 7.2) - seg(p, 10.8, 13.4);
     const told = clamp((p - 0.6) / 4.2);
     const hear = (i) => ((k) => span(p, k, k + 0.5, k + 0.9, k + 1.6))(0.75 + TOLD.indexOf(i) * 0.6);
@@ -131,8 +145,9 @@ const PLACES = [
       cam: { ...CAM, x: 1.2, y: 4.3, z: 14.0, ty: 1.05, tz: -0.4 },
     };
   },
-  // Melbourne: a word, then a signature
-  (p) => {
+  // Melbourne: a word, then a signature (written at half the speed: a hand is no engine)
+  ({ p: q }) => {
+    const p = q < 4.2 ? q : q < 8.6 ? 4.2 + (q - 4.2) / 2 : q - 2.2;
     const say = span(p, 0.4, 0.9, 2.0, 2.8);
     // Written. The other one is about to draw the curtain aside. No: there is more.
     const wrote = 0.724 * clamp((p - 4.2) / 2.2) + 0.276 * seg(p, 7.4, 9.3, ease.sine);
@@ -148,8 +163,8 @@ const PLACES = [
       box: { ...BOX0, z: mix(z, WAY[1], seg(p, 11.7, 13.8, ease.sine)) },
       gates: [
         gateAt(0),
-        gateAt(1, { up: 1 - seg(p, 10.9, 12.0) + seg(p, 12.7, 14), open: seg(p, 1.7, 2.8) - seg(p, 11.9, 12.5), light: mix(0.45, 1, 1 - seg(p, 3.2, 4.2) + seg(p, 12.9, 14)), a: ring(p, 0.9, -1.7, 1.4, 2.6) }),
-        gateAt(2, { up: 1 - seg(p, 10.9, 12.0) + seg(p, 12.7, 14), open: open2, light: mix(0.45, 1, seg(p, 3.2, 4.2) - seg(p, 12.9, 14)), a: ring(p, 9.0, 0.9, 1, 2) }),
+        gateAt(1, { up: 1 - seg(p, 11.4, 12.2) + seg(p, 12.7, 14), open: seg(p, 1.7, 2.8) - seg(p, 11.9, 12.5), light: mix(0.45, 1, 1 - seg(p, 3.2, 4.2) + seg(p, 12.9, 14)), a: ring(p, 0.9, -1.7, 1.4, 2.6) }),
+        gateAt(2, { up: 1 - seg(p, 11.4, 12.2) + seg(p, 12.7, 14), open: open2, light: mix(0.45, 1, seg(p, 3.2, 4.2) - seg(p, 12.9, 14)), a: ring(p, 9.0, 0.9, 1, 2) }),
       ],
       staff: [
         touch({ ...front, x: front.x + 0.15 * pen }, 'r', tip.x, tip.y, tip.z + 0.06, pen, TALL[0]), touch(beside(1, { x: 2.55 - 0.25 * helps, z: DEPTHS[2] + 0.9, lean: 0.2 * helps }), 'l', mix(1.0, 1.4, seg(p, 9.4, 10.4)), 1.25, DEPTHS[2] + 0.32, helps, TALL[1]),
@@ -169,6 +184,10 @@ const written = new THREE.CatmullRomCurve3(SIGNED, false, 'centripetal');
 function sign(k) {
   return written.getPoint(clamp(k));
 }
+
+const NOTHING = { p: 0, n: 0, r: () => 0, rest: 0, k: 0, beat: 0 };
+/** The recording, the one across from them, the gate, us; to the left and to the right. */
+const LOOKS = [1, -1].map((s) => [[0, 0.1], [0.35 * s, 0], [0, 0.25], [-0.5 * s, 0.05], [0.15 * s, -0.12]]);
 
 export default function staff() {
   const group = new THREE.Group();
@@ -218,12 +237,13 @@ export default function staff() {
     turn: TURN,
     still: 13,
     update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
-      const [p, n] = round(t, since, JOURNEY, EVERY);
-      const [q, m] = prev === null ? [p, n] : round(t, prevSince, JOURNEY, EVERY);
-      const own = (u) => (unit === u ? [p, n] : [q, m]); // each unit in its own round
+      const run = (u, s) => (([p, n]) => TOLD_AGAIN[u](p + n * EVERY))(round(t, s, JOURNEY, EVERY));
+      const now = run(unit, since);
+      const old = prev === null ? now : run(prev, prevSince);
+      const own = (u) => (unit === u ? now : prev === u ? old : NOTHING); // each unit in its own round
       const k = prev === null ? 1 : seg(since, 0, TURN, ease.sine);
-      const to = PLACES[unit](p, n);
-      const from = prev === null ? to : PLACES[prev](q, m);
+      const to = PLACES[unit](now);
+      const from = prev === null ? to : PLACES[prev](old);
       let s = blend(from, to, k);
       if (k < 1) s = { ...s, gates: s.gates.map((_, i) => {
         const g = blendGate(from.gates[i], to.gates[i], k);
@@ -247,12 +267,20 @@ export default function staff() {
       }
       Object.assign(hero, s.box);
       Object.assign(cam, s.cam);
-      cam.x += (wave(clock, 26) - 0.5) * 0.3 * seg(t, 1, 3);
+      cam.beat = 40 * unit + now.beat * 10 + BEATS[unit].filter((at) => now.p > at).length;
 
       gates.forEach((g, i) => g.draw({ ...s.gates[i], up: s.gates[i].up * stay, light: s.gates[i].light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock));
       people.forEach((one, i) => {
         const late = i < 2 ? 1.9 + i * 0.35 : 3.2 + i * 0.2;
-        drawOne(one, { ...s.staff[i], k: s.staff[i].k * seg(t, late, late + 1.2) * seg(again, 0.1 + i * 0.1, 1.2 + i * 0.1) }, TALL[i], clock, i + 11, clamp((gone - (i % 3) * 0.08) / 0.84));
+        // Whoever has nothing to do has a life of their own; whoever has, does that.
+        const who = s.staff[i];
+        const busy = Math.abs(who.side) + Math.abs(who.down) + Math.abs(who.lean) + [0, 1, 2].reduce((sum, d) => sum + Math.abs(who.l[d] - ONE.l[d]) + Math.abs(who.r[d] - ONE.r[d]), 0);
+        const free = (1 - clamp(busy * 2.5)) * settle;
+        const own_ = life(t, 300 + i, { at: LOOKS[i % 2], pause: [4, 12], every: [2.5, 7] });
+        const [l, r] = idly(who.l, who.r, own_, free);
+        drawOne(one, { ...who, side: who.side + own_.look * free, down: who.down + own_.down * free, lean: who.lean + own_.lean * free, l, r, k: who.k * seg(t, late, late + 1.2) * seg(again, 0.1 + i * 0.1, 1.2 + i * 0.1) }, TALL[i], clock, i + 11, clamp((gone - (i % 3) * 0.08) / 0.84));
+        one.rotation.z = own_.roll * free;
+        one.scale.y *= 1 + (own_.tall - 1) * free;
       });
 
       // Round the hands, and on to whose they are.
@@ -278,15 +306,15 @@ export default function staff() {
       });
 
       const k3 = (unit === 3 ? k : 0) + (prev === 3 ? 1 - k : 0);
-      pen.show(0, PLACES[3](...own(3)).wrote, s.wrote > 0.001 ? k3 * stay * (1 - s.wash) : 0, 0.02);
+      pen.show(0, PLACES[3](own(3)).wrote, s.wrote > 0.001 ? k3 * stay * (1 - s.wash) : 0, 0.02);
       const k2 = ((unit === 2 ? k : 0) + (prev === 2 ? 1 - k : 0)) * stay;
-      const told = PLACES[2](...own(2)).told;
+      const told = PLACES[2](own(2)).told;
       light.show(told * 1.3 - 0.3, told * 1.05, told > 0.001 && told < 0.999 ? k2 : 0, 0.22);
 
       ground.visible = s.ground * stay > 0.004;
       ground.scale.set(Math.max(s.ground * stay, 0.001), 1, Math.max(s.ground * stay, 0.001) * 0.92);
       ground.position.set(0, -0.085, -0.6);
-      dust.draw({ x: 0, y: SMALL.y, z: PLACES[0](...own(0)).from }, s.gone, stay);
+      dust.draw({ x: 0, y: SMALL.y, z: PLACES[0](own(0)).from }, s.gone, stay);
     },
   };
 }

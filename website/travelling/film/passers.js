@@ -18,14 +18,20 @@
  * hands (`bake`), and what they push is one mesh: there can be many. What
  * swings, rolls or is set down on its own is a mesh of its own.
  *
+ * And nobody does the same thing every so many metres (the owner: "keep doing
+ * their own thing, not looping"): each kind has a few things it does under way
+ * (`HABITS`), on the time that belongs to that one person (`T`), so two of a kind
+ * are never up to the same, and who comes by again finds them at something else.
+ *
  *   const who = passer('bed', material, { shade: true })   see `KINDS`
  *   who.act({ d, clock, look })   metres gone; seconds; which way they look, from ahead (radians)
  *           wall                  which side of them the wall is, 1 their +x … -1: who goes along with someone keeps to the open side
  *   KINDS.bed.pace                metres a second; `long`: half of its length
  */
 import * as THREE from 'three';
-import { HAIR, HEAD, INK, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, person, seg, span, v3 } from './kit.js';
+import { HAIR, HEAD, INK, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, person, rnd, seg, span, v3 } from './kit.js';
 import { wide } from './acting.js';
+import { improv, settles, whole } from './improv.js';
 import { ball, hoop, pill, plain, put, slab } from './light.js';
 import { bake, together } from './scenes/changed-bits.js';
 
@@ -107,8 +113,25 @@ const pole = (o, a, b) => {
 };
 /** Along the way `d` they come to a stop every `every` metres, and go on: how far they are now. */
 const rests = (d, every) => d - (every / TAU) * Math.sin((d / every) * TAU);
-/** And how much they rest, there: 1 when they stand. */
-const still = (d, every) => (0.5 + 0.5 * Math.cos((d / every) * TAU)) ** 3;
+
+/** What each does under way, and for how many seconds; and how long nothing at all. */
+const HABITS = {
+  doctor: [{ sips: [1.9, 2.4], nods: [1.4, 2], thinks: [2, 3.2], turns: [1.2, 1.6] }, [1.5, 5]],
+  duo: [{ tells: [5.5, 7.5], whispers: [3.2, 4.6], answers: [3, 5] }, [1.2, 4]],
+  bed: [{ eases: [1.6, 2.4], bends: [2.2, 3.4], heaves: [1.5, 2.2] }, [2.5, 6]],
+  wheelchair: [{ points: [2.6, 3.4], hands: [1.8, 2.6], back: [2.6, 3.6] }, [2, 6]],
+  drip: [{ breathes: [2.6, 4], checks: [2, 3], shakes: [1.8, 2.4] }, [2.5, 6]],
+  rollator: [{ breathes: [3, 4.4], waves: [2, 2.8], chats: [2.6, 4] }, [2, 5]],
+  janitor: [{ dips: [4.4, 5], leans: [3, 5.5], rubs: [2.6, 4] }, [5, 10]],
+  kids: [{ turns: [1.5, 2.2], leaps: [1.6, 2.2], shows: [2, 3] }, [1.5, 4.5]],
+};
+const doing = Object.fromEntries(Object.entries(HABITS).map(([who, [moves, pause]], i) => [who, improv(moves, { seed: 40 + i * 3, pause })]));
+/** What this one is at: `it(name)` 0..1. */
+const habit = (who, T, up_ = 0.5) => {
+  const act = doing[who](Math.max(T, 0));
+  const w = whole(act, up_);
+  return Object.assign((name) => (act.is === name ? w : 0), { act, is: act.is, k: act.k, lasts: act.lasts });
+};
 const flat = -Math.PI / 2;
 const wheel = (x, z, r = 0.06) => put(mesh(new THREE.CylinderGeometry(r, r, 0.05, 16), clay(INK.slate)), x, r, z, 0, 0, flat);
 
@@ -130,13 +153,15 @@ const MADE = {
     const cup = one(put(mesh(new THREE.CylinderGeometry(0.062, 0.048, 0.15, 14), clay('#ffffff')), 0, 0, 0), put(mesh(new THREE.CylinderGeometry(0.064, 0.064, 0.05, 14), clay(INK.mint)), 0, 0, 0), put(mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.025, 14), clay('#a9bbdf')), 0, 0.08, 0));
     p.add(board, cup);
     return [[p], ({ d, clock, look }) => {
-      const sips = span(d % 5.2, 3.3, 3.9, 4.5, 5.0);
-      const up_ = Math.max(clamp(Math.abs(look) * 4), sips);
+      const it = habit('doctor', d / KINDS.doctor.pace);
+      const [sips, thinks, turns] = [it('sips'), it('thinks'), it('turns')];
+      const nods = it('nods') * Math.sin(it.k * 7);
+      const up_ = Math.max(clamp(Math.abs(look) * 4), sips, thinks);
       const s = Math.sin((d / 0.56) * Math.PI);
       const bump = 0.03 * s * s;
       const at = blend([0.4, 0.74 - bump, 0.3], [0.1, 1.13, 0.4], sips);
-      p.go(d, clock, { step: 0.56, lift: 0.06, look: look * (1 - sips), down: mix(0.75, -0.02, up_) - 0.5 * sips, lean: 0.3 - 0.35 * sips, held: [[-0.24, 0.7 - bump, 0.4], [at[0] + 0.03, at[1] - 0.05, at[2] - 0.01]] });
-      put(board, -0.07, 0.78 - bump, 0.42, -0.95 - 0.25 * up_);
+      p.go(d, clock, { step: 0.56, lift: 0.06, look: look * (1 - sips) + 0.3 * thinks, down: mix(0.75, -0.02, up_) - 0.5 * sips - 0.2 * thinks + 0.14 * nods, lean: 0.3 - 0.35 * sips - 0.15 * thinks, held: [[-0.24, 0.7 - bump + 0.07 * turns, 0.4], [at[0] + 0.03, at[1] - 0.05, at[2] - 0.01]] });
+      put(board, -0.07, 0.78 - bump + 0.07 * turns, 0.42, -0.95 - 0.25 * up_ + 0.55 * turns); // (to the light)
       put(cup, at[0], at[1] + 0.05, at[2] + 0.05, -0.03 - 0.55 * sips, 0, -s * 0.035);
     }];
   },
@@ -144,20 +169,22 @@ const MADE = {
   duo(fig) {
     const [a, b] = [fig({ tone: ROLE.nurse }), fig({ tone: ROLE.guide })];
     return [[a, b], ({ d, clock, look }) => {
-      const k = clock % 9;
-      const tells = span(k, 0.3, 1.2, 4.6, 5.2);
-      const large = span(k, 2.8, 3.3, 3.9, 4.5); // this large!
-      const laughs = span(k, 4.4, 4.9, 6.6, 7.6);
+      const it = habit('duo', d / KINDS.duo.pace);
+      const [L, whispers, answers] = [it.lasts, it('whispers'), it('answers')];
+      const story = it.is === 'tells' ? 1 : 0;
+      const tells = story * span(it.k, 0, 0.8, L - 2.8, L - 2.2);
+      const large = story * span(it.k, L - 4.4, L - 3.9, L - 3.4, L - 2.8); // this large!
+      const laughs = Math.max(story * span(it.k, L - 2.9, L - 2.4, L - 1.0, L), 0.6 * whispers * span(it.k, 1.6, 2, L - 0.8, L));
       const shakes = laughs * Math.sin(clock * 11);
       const w = Math.sin(clock * 4.2);
       const free = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
       a.go(d, clock, {
-        x: -0.37 + 0.03 * laughs, turn: 0.22 * tells, look: mix(look, 0.75, Math.max(tells, 0.7 * laughs)), n: 1, lift: 0.055, tall: 1 + 0.06 * large, lean: 0.12 - 0.3 * large, roll: 0.08 * laughs, swing: 0,
-        held: [blend(blend(free[0], [-0.3, 0.8 + 0.09 * w, 0.4], tells), [-0.62, 1.1, 0.22], large), blend(blend(free[1], [0.28, 0.84 - 0.09 * w, 0.42], tells), [0.6, 1.14, 0.24], large)],
+        x: -0.37 + 0.03 * laughs + 0.05 * whispers, turn: 0.22 * tells + 0.2 * whispers, look: mix(look, 0.75, Math.max(tells, 0.7 * laughs, whispers, 0.8 * answers)), n: 1, lift: 0.055, tall: 1 + 0.06 * large, lean: 0.12 - 0.3 * large, roll: 0.08 * laughs - 0.09 * whispers, swing: 0,
+        held: [blend(blend(free[0], [-0.3, 0.8 + 0.09 * w, 0.4], tells), [-0.62, 1.1, 0.22], large), blend(blend(blend(free[1], [0.28, 0.84 - 0.09 * w, 0.42], tells), [0.6, 1.14, 0.24], large), [0.3, 1.16, 0.34], whispers)],
       });
       b.go(d, clock, {
-        x: 0.37, z: -0.1, turn: -0.12 * tells, look: mix(look, -0.8, Math.max(tells, 0.4 * laughs)), down: 0.05 + 0.5 * laughs + 0.22 * tells * Math.max(0, Math.sin(clock * 3)), lean: 0.12 + 0.6 * laughs, n: 1.35, y: 0.012 * shakes, tall: 1 - 0.03 * laughs + 0.012 * shakes, roll: 0.05 * laughs,
-        held: laughs > 0.001 ? [blend(free[0], [-0.12, 0.98, 0.4], laughs), blend(free[1], [0.2, 0.62, 0.36], laughs)] : null,
+        x: 0.37, z: -0.1, turn: -0.12 * tells, look: mix(look, -0.8, Math.max(tells, 0.4 * laughs, answers)), down: 0.05 + 0.5 * laughs + 0.22 * tells * Math.max(0, Math.sin(clock * 3)), lean: 0.12 + 0.6 * laughs, n: 1.35, y: 0.012 * shakes, tall: 1 - 0.03 * laughs + 0.012 * shakes, roll: 0.05 * laughs,
+        held: laughs + answers > 0.001 ? [blend(blend(free[0], [-0.3, 0.82 - 0.08 * w, 0.42], answers), [-0.12, 0.98, 0.4], laughs), blend(blend(free[1], [0.28, 0.76 + 0.08 * w, 0.4], answers), [0.2, 0.62, 0.36], laughs)] : null, swing: 0,
       });
     }];
   },
@@ -186,8 +213,9 @@ const MADE = {
       // They wave from under the blanket at who looks at them.
       const waves = clamp(Math.abs(look) * 3 - 0.3);
       put(palm, mix(0.2, 0.34, waves) + 0.07 * waves * Math.sin(clock * 5), mix(0.97, 1.16, waves), mix(0.02, -0.3, waves));
-      const eases = span(d % 6, 4.2, 4.8, 5.3, 5.8); // it rolls by itself now
-      p.go(d, clock, { z: -1.64 - 0.02 * s * s, step: 0.46, lift: 0.03, give: 0.045, sway: 0.06, look: look * 0.8, down: 0.3 * (1 - eases), lean: 0.8 - 0.5 * eases, tall: 0.96 + 0.05 * eases, grip: [[-0.26, 0.99, -1.14], [0.26, 0.99, -1.14]] });
+      const it = habit('bed', d / KINDS.bed.pace);
+      const [eases, bends, heaves] = [it('eases'), it('bends'), it('heaves')]; // it rolls by itself now; are you all right there?; and on
+      p.go(d, clock, { z: -1.64 - 0.02 * s * s, step: 0.46, lift: 0.03, give: 0.045, sway: 0.06, look: look * 0.8 * (1 - bends), down: 0.3 * (1 - eases) + 0.45 * bends + 0.1 * bends * Math.sin(it.k * 5), lean: 0.8 - 0.5 * eases + 0.3 * heaves + 0.12 * bends, tall: 0.96 + 0.05 * eases - 0.05 * heaves, grip: [[-0.26, 0.99, -1.14], [0.26, 0.99, -1.14]] });
     }];
   },
   /** Taken along by someone of their own; the one who sits says where to. */
@@ -205,12 +233,14 @@ const MADE = {
     const p = fig({ tone: ROLE.other, hair: HAIR.dark });
     return [[things, wheels, sits, p], ({ d, clock, look }) => {
       put(wheels, 0, 0.325, -0.08, d / 0.325);
-      const points = span(d % 5, 1.2, 1.7, 2.9, 3.5); // there, on the left
-      const asks = span(d % 5, 1.6, 2.2, 3.0, 3.6); // where?
+      const it = habit('wheelchair', d / KINDS.wheelchair.pace);
+      const points = it('points'); // there, on the left
+      const asks = Math.max(points * seg(it.k, 0.4, 1), it('back')); // where?
+      const [cheers, back_] = [it('hands'), it('back')]; // faster!; and something to say, over the shoulder
       const nods = 0.2 * points * Math.sin(clock * 4);
       sits.go(0, clock, {
-        y: 0.22, look: mix(look, 0.35, points), down: nods * 0.6, lean: 0.75 * points, n: 2, give: 0, lift: 0, sway: 0,
-        grip: [[-0.31, 0.75, 0.12], blend([0.31, 0.75, 0.12], [0.36, 1.08 + 0.1 * nods, 0.72], points)],
+        y: 0.22, look: mix(mix(look, 0.35, points), 0.95, back_), down: nods * 0.6 - 0.2 * cheers - 0.15 * back_, lean: 0.75 * points - 0.2 * cheers, tall: 1 + 0.05 * cheers, n: 2, give: 0, lift: 0, sway: 0,
+        grip: [blend([-0.31, 0.75, 0.12], [-0.42, 1.52 + 0.05 * Math.sin(it.k * 7), 0.16], cheers), blend(blend([0.31, 0.75, 0.12], [0.36, 1.08 + 0.1 * nods, 0.72], points), [0.42, 1.52 + 0.05 * Math.sin(it.k * 7 + 1), 0.16], cheers)],
       });
       // The first push of every step is the hard one; and to hear them they bend over.
       p.go(d, clock, { z: -0.92, step: 0.48, look: mix(look * 0.7, 0.3, asks), down: 0.1 + 0.55 * asks, lean: 0.4 + 0.45 * asks, roll: -0.09 * asks, give: 0.035, sway: 0.045, grip: [[-0.24, 1.0, -0.56], [0.24, 1.0, -0.56]] });
@@ -228,12 +258,13 @@ const MADE = {
       const u = (d / every) * TAU;
       const goes = rests(d, every) - d; // they
       const first = 0.05 * Math.sin(u); // and it, ahead of them
-      const rest = still(d, every * 4);
+      const it = habit('drip', d / KINDS.drip.pace, 0.7);
+      const [rest, checks, shakes] = [it('breathes'), it('checks'), it('shakes')]; // a breath; is there still something in it?; and the shoulders
       stand.position.set(0.45, 0, 0.42 + first);
       hangs.position.set(0.1, 1.76, 0);
       hangs.rotation.set(-0.13 * Math.cos(u - 0.9), 0, 0.03 * Math.sin(clock * 1.9));
       p.go(d + goes, clock, {
-        z: goes, step: every / 2, lift: 0.025, sway: 0.05, look, down: 0.25 - 0.45 * rest, lean: 0.45 + 0.25 * Math.sin(u) - 0.4 * rest, tall: 1 - 0.015 + 0.05 * rest,
+        z: goes, step: every / 2, lift: 0.025, sway: 0.05, look: mix(look, 0.5, checks), down: 0.25 - 0.45 * rest - 0.75 * checks, lean: 0.45 + 0.25 * Math.sin(u) - 0.4 * rest - 0.25 * checks, tall: 0.985 + 0.05 * rest + 0.03 * shakes, roll: 0.05 * shakes * Math.sin(it.k * 5),
         grip: [[-0.21, 0.68, 0.48 + first], [0.45, 0.98, 0.4 + first]],
       });
       return goes;
@@ -253,22 +284,22 @@ const MADE = {
       const u = (d / every) * TAU;
       const goes = rests(d, every) - d;
       const push = 0.05 * Math.sin(u) + 0.03;
-      const rest = still(d, every * 3);
+      const it = habit('rollator', d / KINDS.rollator.pace, 0.6);
+      const [rest, waves, chats] = [it('breathes'), it('waves'), it('chats')]; // that hand is not needed, thank you
       things.position.z = push;
       old.go(d + goes, clock, {
-        z: goes - 0.1, step: every / 2, lift: 0.02, sway: 0.07 * (1 - rest), give: 0.03, look: look * 0.6, down: 0.45 - 0.55 * rest, lean: 0.95 + 0.25 * Math.sin(u) - 0.8 * rest, tall: 0.95 + 0.07 * rest,
-        grip: [[-0.27, 0.87, 0.3 + push], [0.27, 0.87, 0.3 + push]],
+        z: goes - 0.1, step: every / 2, lift: 0.02, sway: 0.07 * (1 - rest), give: 0.03, look: mix(look * 0.6, -0.8, Math.max(chats, waves)), down: 0.45 - 0.55 * rest - 0.4 * Math.max(chats, waves), lean: 0.95 + 0.25 * Math.sin(u) - 0.8 * rest, tall: 0.95 + 0.07 * rest,
+        grip: [blend([-0.27, 0.87, 0.3 + push], [-0.42, 0.98 + 0.05 * Math.sin(it.k * 8), 0.24], waves), [0.27, 0.87, 0.3 + push]],
       });
       // Where they lean, there the hands go.
       const near = 0.05 * Math.sin(u / 2);
-      const back = Math.sqrt(Math.max(1 - wall * wall, 0));
+      const [up, back] = [Math.max(rest, waves), Math.sqrt(Math.max(1 - wall * wall, 0))];
       const mine = Math.sin(clock * 0.5) > 0.4 ? mix(0.6 * wall, look, seg(Math.sin(clock * 0.5), 0.4, 0.7)) : 0.6 * wall;
-      const reach = [blend([-0.2, 0.8 + near, 0.44], [-0.12, 0.66, 0.38], rest), blend([0.3, 0.82 + near, 0.42], [0.12, 0.68, 0.4], rest)];
-      const there = blend(reach.map(([x, y, z]) => [-x, y, z]).reverse()[0], reach[0], (1 + wall) / 2);
-      const other = blend(reach.map(([x, y, z]) => [-x, y, z]).reverse()[1], reach[1], (1 + wall) / 2);
+      const [near_, far_] = [blend([-0.2, 0.8 + near, 0.44], [-0.12, 0.66, 0.38], up), blend([0.3, 0.82 + near, 0.42], [0.12, 0.68, 0.4], up)];
+      const other = ([x, y, z]) => [-x, y, z];
       helps.go(d, clock, {
-        x: -0.71 * wall, z: -0.12 - 0.72 * back, turn: 0.45 * wall, step: 0.3, lift: 0.03, sway: 0.05, look: mine * (1 - back), down: 0.25 + 0.12 * rest * Math.sin(clock * 5), lean: 0.4 - 0.4 * rest, n: 1,
-        held: [there, other],
+        x: -0.71 * wall, z: -0.12 - 0.72 * back, turn: 0.45 * wall, step: 0.3, lift: 0.03, sway: 0.05, look: mine * (1 - back), down: 0.25 + 0.12 * Math.max(rest, chats) * Math.sin(it.k * 5), lean: 0.4 - 0.4 * up, n: 1,
+        held: [blend(other(far_), near_, (1 + wall) / 2), blend(other(near_), far_, (1 + wall) / 2)],
       });
     }];
   },
@@ -285,18 +316,22 @@ const MADE = {
     const sign = one(put(slab(0.34, 0.6, 0.04, clay('#c3cdfb'), { r: 0.05 }), 0, 0.3, 0.09, -0.26), put(slab(0.34, 0.6, 0.04, clay('#c3cdfb'), { r: 0.05 }), 0, 0.3, -0.09, 0.26));
     sign.position.set(0.95, 0, 0.25);
     return [[p, stick, pad, wet, cart, sign], ({ clock, look }) => {
-      const k = clock % 16;
-      // Six strokes from left to right and back; then into the bucket, twice down; and a moment to look at it.
-      const mops = 1 - span(k, 9.4, 9.9, 14.6, 15.4);
-      const dips = span(k, 10.2, 11.2, 13.0, 13.9);
-      const dunk = Math.max(span(k, 11.3, 11.6, 11.65, 12.0), span(k, 12.1, 12.4, 12.45, 12.8));
+      // Stroke after stroke, until: into the bucket, twice down; or lean on it for a moment; or there is a spot.
+      const it = habit('janitor', clock + 3, 0.01);
+      const [K, L] = [it.k, it.lasts];
+      const on = (name, up_, down_) => (it.is === name ? span(K, 0, up_, L - down_, L) : 0);
+      const [dipping, leans, rubs] = [on('dips', 0.5, 0.7), on('leans', 0.7, 0.7), on('rubs', 0.6, 0.6)];
+      const mops = 1 - Math.max(dipping, leans, rubs);
+      const dip = (...t) => (it.is === 'dips' ? span(K, ...t) : 0);
+      const dips = dip(0.4, 1.4, L - 1.8, L - 0.9);
+      const dunk = Math.max(dip(1.45, 1.75, 1.8, 2.15), dip(2.2, 2.5, 2.55, 2.9));
       const w = clock * 1.9;
       const s = Math.sin(w) * mops;
       const late = Math.sin(w - 0.45) * mops; // the pad comes after the stick
-      const lifts = Math.max(span(k, 10.1, 10.6, 10.9, 11.3), span(k, 12.8, 13.2, 13.5, 13.95));
-      const foot = blend([0.12 + 0.44 * late, 0, 0.88 + 0.07 * Math.cos(2 * w) * mops], [-0.85, 0.54 - 0.14 * dunk, -0.3], dips);
+      const lifts = Math.max(dip(0.3, 0.8, 1.05, 1.45), dip(L - 2.0, L - 1.5, L - 1.2, L - 0.85));
+      const foot = blend([0.12 + 0.44 * late + 0.2 * rubs + 0.055 * rubs * Math.sin(K * 9), 0, 0.88 + 0.07 * Math.cos(2 * w) * mops], [-0.85, 0.54 - 0.14 * dunk, -0.3], dips);
       foot[1] += 0.32 * lifts;
-      const top = blend([0.12 + 0.2 * s, 1.2, 0.6], [-0.66, 1.75 - 0.14 * dunk, 0.1], dips);
+      const top = blend([0.12 + 0.2 * s + 0.12 * rubs, 1.2, 0.6 - 0.02 * leans], [-0.66, 1.75 - 0.14 * dunk, 0.1], dips);
       top[1] += 0.3 * lifts;
       pole(stick, foot, top);
       put(pad, ...foot, 0, -0.45 * Math.cos(w - 0.45) * mops, 0);
@@ -307,12 +342,12 @@ const MADE = {
       const grip = (h) => [foot[0] + aim.x * h, foot[1] + aim.y * h, foot[2] + aim.z * h];
       const sees = clamp(Math.abs(look) * 4 - 0.6) * (0.5 + 0.5 * Math.sin(clock * 0.4));
       p.go(0, clock, {
-        x: 0.1 * s - 0.12 * dips, turn: 0.22 * s - 0.75 * dips, look: mix(0.45 * late - 0.2 * dips, look, sees), down: 0.5 * (1 - sees), lean: 0.3 + 0.08 * Math.cos(2 * w) * mops + 0.2 * dunk, roll: -0.09 * s, tall: 1 + 0.05 * lifts - 0.1 * dunk, lift: 0, give: 0, sway: 0,
-        grip: [grip(0.8 - 0.22 * dips), grip(1.12 - 0.26 * dips)],
+        x: 0.1 * s - 0.12 * dips, turn: 0.22 * s - 0.75 * dips, look: mix(0.45 * late - 0.2 * dips + 0.5 * leans * Math.sin(K * 0.9), look, sees), down: (0.5 + 0.3 * rubs) * (1 - sees) * (1 - 0.9 * leans), lean: 0.3 + 0.08 * Math.cos(2 * w) * mops + 0.2 * dunk + 0.2 * rubs + 0.1 * leans, roll: -0.09 * s + 0.05 * leans, tall: 1 + 0.05 * lifts - 0.1 * dunk - 0.04 * rubs, lift: 0, give: 0, sway: 0,
+        grip: [grip(0.8 - 0.22 * dips + 0.32 * leans), grip(1.12 - 0.26 * dips + 0.08 * leans)],
       });
       put(wet, 0.12, 0.016, 0.88);
-      const shine = seg(k, 0.6, 5) * (1 - seg(k, 14.8, 15.9));
-      wet.scale.set(0.74 * Math.max(shine, 0.001), 1, 0.24 * Math.max(shine, 0.001));
+      const [dries] = settles(clock, { seed: 77, every: [5, 9], takes: 3 });
+      wet.scale.set(0.68 + 0.08 * dries, 1, 0.22 + 0.03 * dries);
     }];
   },
   /** Grandchildren. They were told not to run. The small one is held by the hand, and skips. */
@@ -326,23 +361,26 @@ const MADE = {
       // A skip: a small one and a high one, by turns.
       const skip = (u) => Math.abs(Math.sin(u)) * (0.62 + 0.38 * Math.sin(u + 0.6));
       // The big one runs ahead, turns round to see where they are, and runs on.
-      const m = d % 6;
-      const ahead = 0.4 * Math.sin((d / 6) * TAU);
-      const turns = span(m, 2.2, 2.6, 3.6, 4.0);
-      const ua = ((d + ahead) / 0.42) * Math.PI;
-      const ax = 0.27 + 0.13 * Math.sin((d / 6) * TAU * 2);
-      a.go(d + ahead, clock, { x: ax, y: 0.13 * Math.abs(Math.sin(ua)), z: 0.8 + ahead, turn: Math.PI * turns, look: mix(look, 0.3, turns), step: 0.42, lift: 0, give: 0.07, sway: 0.1, lean: 0.75 - 0.75 * turns, tall: 1 + 0.05 * Math.sin(ua * 2), swing: 0.3, held: [null, [0.42, 1.0, 0.16]] });
+      const it = habit('kids', d / KINDS.kids.pace, 0.45);
+      const [runs, aside] = settles(d, { seed: 61, every: [2.4, 4.5], takes: 2.2, many: 2 });
+      const ahead = 0.42 * runs;
+      const turns = it('turns');
+      const leaps = it('leaps');
+      const ua = ((d + ahead) / 0.54) * Math.PI;
+      const ax = 0.27 + 0.13 * aside;
+      a.go(d + ahead, clock, { x: ax, y: (0.13 + 0.12 * leaps) * Math.abs(Math.sin(ua)), z: 0.8 + ahead, turn: Math.PI * turns, look: mix(look, 0.3, turns), step: 0.54, lift: 0, give: 0.07, sway: 0.1, lean: 0.75 - 0.75 * turns, tall: 1 + 0.05 * Math.sin(ua * 2), swing: 0.3, held: [null, [0.42, 1.0, 0.16]] });
       a.updateMatrix();
       const hand = aim.set(0.42, 1.0, 0.16).applyMatrix4(a.matrix);
       // It is pulled along, and comes after.
-      put(balloon, hand.x, hand.y, hand.z, -0.34 - 0.16 * Math.cos((d / 6) * TAU) + 0.07 * Math.sin(ua * 2 - 1), 0, 0.12 * Math.sin(clock * 1.2));
+      put(balloon, hand.x, hand.y, hand.z, -0.36 - 0.1 * leaps + 0.07 * Math.sin(ua * 2 - 1), 0, 0.12 * Math.sin(clock * 1.2));
       const ub = (d / 0.5) * Math.PI;
-      const hop = skip(ub);
+      const proper = it('shows'); // for once they walk as they should, and show what they have
+      const hop = skip(ub) * (1 - 0.8 * proper);
       const by = 0.2 * hop;
       const bz = -0.28 + 0.07 * Math.sin(ub * 2 - 0.6);
       // One hand in the other: it goes up with each hop, and takes an arm along.
       const both = [-0.13, 0.63 + 0.55 * by, bz + 0.12];
-      b.go(d, clock, { x: -0.42, y: by, z: bz, turn: 0.1, look: mix(look, 0.7, 0.5 + 0.5 * Math.sin(clock * 0.7)), down: -0.25, step: 0.5, lift: 0, give: 0, tall: 0.93 + 0.2 * hop, sway: 0.13, lean: 0.4 - 0.5 * hop, held: [[-0.5, 0.62 + 0.5 * hop, -0.1 + 0.2 * Math.sin(ub)], null], grip: [null, [both[0] - 0.03, both[1], both[2]]] });
+      b.go(d, clock, { x: -0.42, y: by, z: bz, turn: 0.1, look: mix(look, 0.7, 0.5 + 0.5 * Math.sin(clock * 0.7)), down: -0.25 - 0.2 * proper, step: 0.5, lift: 0, give: 0, tall: 0.93 + 0.2 * hop, sway: 0.13, lean: 0.4 - 0.5 * hop, held: [blend([-0.5, 0.62 + 0.5 * hop, -0.1 + 0.2 * Math.sin(ub)], [-0.2, 1.15, 0.5], proper), null], grip: [null, [both[0] - 0.03, both[1], both[2]]] });
       p.go(d, clock, { x: 0.24, z: -0.62, look: mix(look * 0.5, -0.5, 0.5 + 0.5 * Math.sin(clock * 0.45 + 1)), down: 0.35, lean: 0.2 + 0.25 * hop, roll: 0.05 * hop + 0.02, n: 0.6, held: [null, [0.28, 0.66, 0.36]], grip: [[both[0] + 0.03, both[1] + 0.02, both[2]], null] });
     }];
   },
@@ -355,9 +393,12 @@ const MADE = {
       const every = 1.9;
       const goes = rests(d, every) - d;
       const m = ((d / every + 0.5) % 1) - 0.5; // 0 where they stand
-      const smells = span(m, -0.3, -0.2, -0.13, -0.06);
-      const seeks = span(m, -0.05, 0.02, 0.1, 0.18);
-      const stands = still(d, every);
+      // At every stop something else: are they still fresh? Is this the door? Or both; or only a breath.
+      const stop = Math.floor(d / every + 0.5);
+      const what = rnd(stop * 3.1 + 8);
+      const smells = what < 0.65 ? span(m, -0.38, -0.22, -0.13, -0.02) : 0;
+      const seeks = what > 0.35 ? span(m, -0.05, 0.02, 0.1, 0.18) : 0;
+      const stands = (0.5 + 0.5 * Math.cos(m * TAU)) ** 3;
       const s = Math.sin(((d + goes) / 0.5) * Math.PI);
       const at = blend([0.2, 0.74 - 0.02 * s * s, 0.46], [0.05, 0.86, 0.47], smells);
       flowers.position.set(...at);

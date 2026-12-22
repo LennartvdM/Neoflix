@@ -14,6 +14,8 @@
  * papers down, sits down, and then sits lower, until their eyes are level.
  * One walks backwards before someone who is learning to walk again, hands
  * out, not touching. One shows a parent how to hold their child, and lets go.
+ * AFTER THAT now something happens in the one, now in the other, and never the
+ * same: a stool that gives way, a hand that wants its papers back, on one foot.
  */
 import * as THREE from 'three';
 import { clamp, clay, ease, mix, rim, seg, slab } from '../kit.js';
@@ -21,7 +23,8 @@ import { poses, wide } from '../acting.js';
 import { BOX } from '../hero.js';
 import { SET, packed, parcel } from './packet.js';
 import { bake, together } from './changed-bits.js';
-import { ENDS, bedside, holding, walking } from './wider-acts.js';
+import { improv } from '../improv.js';
+import { ENDS, LIVES, bedside, holding, walking } from './wider-acts.js';
 
 const JOURNEY = 5.6;
 const LANDS = [3.85, 4.35];
@@ -36,6 +39,11 @@ const PLACES = [
 /** When each begins, after arriving: while the one before still settles. */
 const BEGINS = [0.2, 10.2, 21];
 const DONE = BEGINS[2] + ENDS.holding + 1;
+/** What goes on in there afterwards: one thing at a time, in one of the three. */
+const after = improv(Object.fromEntries(Object.entries(LIVES).flatMap(([where, all]) => Object.entries(all).map(([is, lasts]) => [`${where} ${is}`, lasts]))), { seed: 6, pause: [2.2, 6] });
+const WHERE = Object.keys(LIVES);
+/** What there is to see, second by second after arriving: for whoever holds the camera. */
+const BEATS = [2.4, 5.2, 7.6, 11.5, 14.8, 19.0, 22.0, 24.6, 27.2, 31.0, 34.4];
 /** Out of the box, one by one: when they come, and when they stand. */
 const HOPS = [4.74, 4.98, 5.22].map((at) => [at, at + 0.92]);
 /** How high the box stands on itself: it lands, it gathers, and it gives with each that leaves. */
@@ -103,6 +111,8 @@ export default function wider() {
       sent.visible = size > 0.002;
       sent.scale.set(Math.max(size * wide(tall), 0.001), Math.max(size * tall, 0.001), Math.max(size * wide(tall), 0.001));
 
+      const it = after(Math.max(now - DONE, 0));
+      const [where, is] = it.is ? it.is.split(' ') : [];
       acts.forEach(({ g, play, at: p }, i) => {
         // Out of the box to where they stand: a jump, thin on the way, and broad when they are there.
         const [from, till] = HOPS[i];
@@ -119,10 +129,10 @@ export default function wider() {
         g.scale.set(Math.max(large * wide(high), 0.001), Math.max(large * high, 0.001), Math.max(large, 0.001));
         // Who is in there comes down a moment after it.
         const jolt = since > 0 && since < 0.5 ? Math.sin((Math.PI * since) / 0.5) * 0.8 : 0;
-        if (g.visible) play(now - BEGINS[i], clock, jolt);
+        if (g.visible) play(now - BEGINS[i], clock, jolt, where === WHERE[i] ? { ...it, is } : null);
       });
       const back = again ? 1 : seg(t, 2.6, 5.4);
-      Object.assign(cam, { x: 0.25 * Math.sin(clock * 0.15) * back, y: mix(3.0, 3.1, back), z: mix(12.6, 13.0, back), tx: 0, ty: mix(1.9, 1.95, back), tz: 0 });
+      Object.assign(cam, { beat: now > DONE ? 20 + 2 * it.n + (it.is ? 1 : 0) : BEATS.filter((at_) => now > at_).length, x: 0, y: mix(3.0, 3.1, back), z: mix(12.6, 13.0, back), tx: 0, ty: mix(1.9, 1.95, back), tz: 0 });
     },
   };
 }

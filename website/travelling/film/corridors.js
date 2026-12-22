@@ -342,7 +342,7 @@ export function corridors({ near, end }) {
           p.userData.wall = how === 'toward' ? at_ : -at_;
           const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
           const wide = Math.max(...corners(p).map(([a, b]) => at_ * (-dz * (a * cos + b * sin) + dx * (b * cos - a * sin))));
-          off = at_ * Math.min(1.3, W - 0.03 - wide);
+          off = at_ * Math.min(1.24, W - 0.06 - wide);
         }
         // `off`: to the right of where they are going.
         p.position.set(x + dx * far - dz * off, 0, z + dz * far + dx * off);

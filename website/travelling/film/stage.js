@@ -214,9 +214,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
       inner?.record(renderer, cel, frame, renderer.getPixelRatio(), key.castShadow, t);
-      const c = by.sees({ ...shown.cam, beat: spare.cam.beat }, t);
-      lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       const whole = inner?.whole && now.name === inner.of;
+      // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
+      if (whole) by.cuts();
+      const c = whole ? shown.cam : by.sees({ ...shown.cam, beat: spare.cam.beat }, t);
+      lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       hero.draw(shown.hero, t);
       building.group.visible = !whole;
       floor.visible = !whole && key.castShadow;
