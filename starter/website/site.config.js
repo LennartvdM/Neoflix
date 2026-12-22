@@ -4,6 +4,9 @@
  * Read by the site, the Studio, the build scripts and the Netlify
  * Functions, so it must stay plain data that Node can load: no
  * import.meta.env and no imports. All of it is public.
+ *
+ * The name, contact, organisation and ABOUT are edited in the Studio, under
+ * Site details, by the site's admins.
  */
 
 /** The site's name, as it stands in titles and on shared links. */

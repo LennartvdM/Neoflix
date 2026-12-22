@@ -23,6 +23,7 @@ import {
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { hasPeek, mayEdit } from '../../core/sitePages.js';
 import { OWNER_GITHUB, STATED } from '../../../holders.config.js';
 import { pageIcon } from '../site/pageIcons.js';
 import { href, go, useRoute } from '../lib/router.js';
@@ -174,8 +175,8 @@ export default function Sidebar() {
         <div className="st-nav-section">
           <span>Site pages</span>
         </div>
-        {SITE_PAGES.map((p) => (
-          <NavLink key={p.id} icon={pageIcon(p)} to={href('site', p.id)} active={route.view === 'site' && route.rest === p.id} peek={`site:${p.id}`}>
+        {SITE_PAGES.filter((p) => mayEdit(p, role)).map((p) => (
+          <NavLink key={p.id} icon={pageIcon(p)} to={href('site', p.id)} active={route.view === 'site' && route.rest === p.id} peek={hasPeek(p) ? `site:${p.id}` : undefined}>
             {p.nav}
           </NavLink>
         ))}

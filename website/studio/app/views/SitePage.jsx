@@ -23,6 +23,8 @@ import { useSettings, setSetting } from '../state/settings.js';
 import { openPathInTab } from '../lib/tabPreview.js';
 import { IconButton } from '../components/ui.jsx';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { mayEdit } from '../../core/sitePages.js';
+import { useWs } from '../state/workspace.js';
 import { editorFor } from '../site/editors.js';
 import { pageIcon } from '../site/pageIcons.js';
 import '../styles/site.css';
@@ -31,6 +33,7 @@ const SiteFrame = lazyView(() => import('../components/SiteFrame.jsx'));
 
 export default function SitePage({ which }) {
   const page = SITE_PAGES.find((p) => p.id === which) || SITE_PAGES[0];
+  const allowed = mayEdit(page, useWs((s) => s.user?.role));
   const Editor = editorFor(page);
   const Icon = pageIcon(page);
   const preview = useSettings((s) => s.sitePreview);
@@ -62,7 +65,13 @@ export default function SitePage({ which }) {
                   </a>
                 )}
               </div>
-              <Editor key={page.id} page={page} />
+              {allowed ? (
+                <Editor key={page.id} page={page} />
+              ) : (
+                <div className="st-site-intro">
+                  <p>Only the site’s admins can change this. Ask one of them if something here is wrong.</p>
+                </div>
+              )}
             </div>
           </div>
         </div>

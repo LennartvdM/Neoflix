@@ -39,7 +39,8 @@ const OTHER = '…'; // server/visits.js: names past a day's limit
 // Names
 // ===========================================================================
 
-const stripSite = (t) => t.replace(new RegExp(`\\s*\\|\\s*${SITE_NAME}$`), '');
+const TAIL = ` | ${SITE_NAME}`;
+const stripSite = (t) => (t.endsWith(TAIL) ? t.slice(0, -TAIL.length) : t);
 const FIXED_PAGES = {
   ...Object.fromEntries(Object.entries(ROUTE_META).map(([path, m]) => [path, stripSite(m.title || path)])),
   '/': 'Homepage',

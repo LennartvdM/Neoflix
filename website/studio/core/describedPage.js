@@ -9,13 +9,21 @@
 import { isPictureFolder } from './pictures.js';
 
 /** What a field can be. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it. */
-export const FIELD_TYPES = ['text', 'long', 'markdown', 'number', 'strings', 'picture', 'video'];
+export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'picture', 'video'];
 
 /** 'TEAM[id=x].name' → 'TEAM', the exported value a path starts from. */
 export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';
 
 /** The file of `page` that holds the value `at` starts from, or undefined. */
 export const fileOf = (page, at) => Object.keys(page.files).find((path) => page.files[path].names.includes(rootOf(at)));
+
+/** What is wrong with a text for this field, as a sentence, or null. Only `email` and `needed` fields can be wrong. */
+export function fault(field, text) {
+  const t = text.trim();
+  if (!t) return field.needed ? 'This can’t be empty.' : null;
+  if (field.type === 'email' && !/^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:.]{2,}$/.test(t)) return 'This isn’t an e-mail address yet.';
+  return null;
+}
 
 const isId = (v) => typeof v === 'string' && v !== '';
 

@@ -16,13 +16,12 @@ import { usePagesIndex } from '../state/pages.js';
 import { href } from '../lib/router.js';
 import { STUDIO } from '../config.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { CHIP, NAME_CHIP, NAME_TOKEN as TOKEN } from './nameToken.js';
 import { areaOf } from '../../core/sitePages.js';
 import { Badge } from '../components/ui.jsx';
 
 export const ROUTES_FILE = 'website/shared/routeMeta.js';
 export const OG_IMAGE = 'website/public/og-preview.png';
-const TOKEN = '${SITE_NAME}';
-const CHIP = '{site name}';
 
 // A page's own title without the site's name, unless the Studio has a name for it.
 const nameOf = (path, title) => {
@@ -71,8 +70,7 @@ export default function SeoEditor() {
                   path={`${base}.title`}
                   label="Title"
                   max={60}
-                  display={(v) => v.split(TOKEN).join(CHIP)}
-                  store={(v) => v.split(CHIP).join(TOKEN)}
+                  {...NAME_CHIP}
                   hint={String(r.title || '').includes(TOKEN) ? `${CHIP} is filled in with “${siteName}”.` : undefined}
                 />
                 <TextField file={file} path={`${base}.description`} label="Description" multiline max={158} />

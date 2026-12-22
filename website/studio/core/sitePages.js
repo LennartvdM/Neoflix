@@ -13,6 +13,12 @@ export const pageNameAt = (address) => {
   return page ? areaOf(page) : address;
 };
 
+/** Is there something to show of this page when the mouse rests on it? Its live address, or how the pages look in Google. */
+export const hasPeek = (page) => !!page.live || page.editor === 'seo';
+
+/** May someone with this role (server/accounts.js) change this page? Without a role she signed in with GitHub, and has her own rights there. */
+export const mayEdit = (page, role) => !(page.admins && role === 'moderator');
+
 /** Every file of every page: { path: { page, label, names, preview } }. */
 export const SITE_FILES = Object.fromEntries(SITE_PAGES.flatMap((page) => Object.entries(page.files).map(([path, f]) => [path, { page, ...f }])));
 

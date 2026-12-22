@@ -83,10 +83,8 @@ What ties it to Neoflix, largest first:
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
 - [x] What an editor sends is checked for being words, on the server.
-- [ ] The site's name and contact, set from the Studio. They are in
-      `site.config.js`, which the sign-in gate refuses to editors. Now that
-      it can tell a word from anything else, it could open those two values
-      and keep the repository and the address shut.
+- [x] The site's name, contact and organisation, set from the Studio by its
+      admins.
 - [x] A second pair of eyes before publishing, chosen for each person and
       kept by the server.
 - [ ] How much the Studio explains, as one setting she turns down.
@@ -309,3 +307,15 @@ back the words now. *Costs:* three to five extra questions to GitHub a save.
 at once. *Learnt:* check what comes out, not what goes in. The first plan
 was to look at the files as they are sent, and there is more than one way to
 make a commit.
+
+**2026-12-22, site details.** *Expected:* one more described page would do
+it, now that the gate can tell words from code. It did: a list entry, a field
+that checks itself, and a mark for "admins only" that the gate holds
+moderators to. *Proven:* renamed in the real Studio behind the gate to a name
+with an ampersand, quotes and plus signs, merged, and the site built from
+the result: titles, search data, footer address, manifest and the Studio's own
+name all follow, and every test passes under the new name. *Found:* the
+Visitors page put the site's name in a pattern unescaped, and a name with
+brackets would have broken it. *Learnt:* a name being retyped is empty for a
+moment, and autosave doesn't wait. What isn't right yet stays in the box and
+doesn't reach the file.

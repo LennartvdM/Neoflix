@@ -196,6 +196,14 @@ below it):
   that order. A part dropped in the middle of the papers goes to the
   nearer end of them. (The order of the parts is `PUBLICATIONS_PARTS` in
   `content.js`; the papers' is `publicationOrder` in `records.js`.)
+- **Site details** (admins only) — the site's name, its contact address, the
+  organisation behind it, and the few sentences AI assistants find at
+  `/llms.txt`. Changed once, they change everywhere: titles, footer, contact
+  and privacy pages, search data, and the Studio's own name. A name can't be
+  left empty and an address has to be one: until it is right the site keeps
+  the last good one. The web address and the repository aren't here; those
+  move with the hosting (`MOVING-OUT.md`). The preview beside the editor
+  doesn't show these, the change request's own preview does.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 
@@ -403,8 +411,8 @@ decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
 
 **Admins and moderators.** Admins (`STUDIO_EDITORS`) can invite people
 from *Settings → People*; whoever they invite is a **moderator**, who can
-edit like an admin, but can never invite or remove anyone or
-see that list, and nothing in the Studio can make one an admin — no code
+edit like an admin except for *Site details*, but can never invite or
+remove anyone or see that list, and nothing in the Studio can make one an admin — no code
 writes `STUDIO_EDITORS`. The rules are the server's (`server/accounts.js`,
 `gate.js`; `test/accounts.test.mjs`), so they hold whatever a browser sends.
 They are built for an admin's Google account falling into the wrong hands:

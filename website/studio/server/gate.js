@@ -81,7 +81,7 @@
  */
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
-import { SITE_FILES } from '../core/sitePages.js';
+import { SITE_FILES, mayEdit } from '../core/sitePages.js';
 import { ADDRESS_FILES } from '../core/addresses.js';
 import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
@@ -441,13 +441,15 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
    * (core/onlyWords.js). It looks at the files as they would be, not at what
    * was sent, so it doesn't matter how the commit came about.
    */
-  async function objection(from, to) {
+  async function objection(from, to, who) {
     if (from === to) return null;
     const [was, is] = await Promise.all([filesAt(from), filesAt(to)]);
     if (!was || !is) return 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
     const changed = [...new Set([...was.keys(), ...is.keys()])].filter((p) => was.get(p)?.sha !== is.get(p)?.sha || was.get(p)?.mode !== is.get(p)?.mode);
     for (const p of changed) {
       if (!editable(p) || (is.has(p) && is.get(p).mode !== PLAIN_FILE)) return `The Studio doesn't edit ${p.slice(0, 120)}.`;
+      const page = Object.hasOwn(SITE_FILES, p) && SITE_FILES[p].page;
+      if (page && !mayEdit(page, who.role)) return `Only the site’s admins can change ${page.name}.`;
     }
     const checks = await Promise.all(
       changed.filter(namesIn).map(async (p) => {
@@ -460,18 +462,18 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   }
 
   /** The same for every way of moving a branch. */
-  async function mayMove(method, sub, body) {
+  async function mayMove(method, sub, body, who) {
     const no = 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
     const isSha = (x) => new RegExp(`^${SHA}$`).test(String(x || ''));
     if (method === 'PATCH' && sub.startsWith('/git/refs/heads/')) {
       const now = (await repoGet(`/git/ref/heads/${sub.slice('/git/refs/heads/'.length)}`))?.object?.sha;
-      return isSha(now) && isSha(body.sha) ? objection(now, body.sha) : no;
+      return isSha(now) && isSha(body.sha) ? objection(now, body.sha, who) : no;
     }
     if (method === 'POST' && sub === '/git/refs') {
       // A new branch starts from the live site, now or earlier.
       const main = await liveBranch();
       const base = main && isSha(body.sha) && (await repoGet(`/compare/${encodeURIComponent(main)}...${body.sha}`))?.merge_base_commit?.sha;
-      return isSha(base) ? objection(base, body.sha) : no;
+      return isSha(base) ? objection(base, body.sha, who) : no;
     }
     if (method === 'POST' && sub === '/merges') return body.head === (await liveBranch()) ? null : 'The Studio only brings live changes into a change request this way.';
     if (method === 'PUT' && /\/merge$/.test(sub)) {
@@ -684,7 +686,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
 
     let no;
     try {
-      no = await mayMove(method, sub, body);
+      no = await mayMove(method, sub, body, who);
     } catch (e) {
       return json(502, { message: `The Studio's server couldn't reach GitHub: ${e.message}` }, renewed);
     }

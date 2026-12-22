@@ -34,6 +34,7 @@ import { go, parseHash, useRoute } from '../lib/router.js';
 import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { mayEdit } from '../../core/sitePages.js';
 import { pageIcon } from '../site/pageIcons.js';
 import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
@@ -410,9 +411,10 @@ export default function CommandPalette() {
     return list.map((v) => ({ ...v, group: 'versions' }));
   }, [branch, live, pending, crs]);
 
+  const role = useWs((s) => s.user?.role);
   const siteItems = useMemo(
-    () => SITE_PAGES.map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
-    [],
+    () => SITE_PAGES.filter((s) => mayEdit(s, role)).map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
+    [role],
   );
 
   const pageItem = useCallback(

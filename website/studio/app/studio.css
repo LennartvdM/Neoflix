@@ -434,11 +434,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .st-input:focus, .st-textarea:focus, .st-select:focus { border-color: var(--st-accent); box-shadow: 0 0 0 3px var(--st-focus); }
 .st-textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
-.st-input[data-invalid], .st-textarea[data-invalid] { border-color: var(--st-danger); }
+.st-input[data-invalid], .st-input[aria-invalid='true'], .st-textarea[data-invalid] { border-color: var(--st-danger); }
 
 .st-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .st-field > label, .st-label { font-size: 12px; font-weight: 600; color: var(--st-text-2); }
 .st-hint-text { font-size: 12px; color: var(--st-muted); }
+.st-hint-text[data-wrong] { color: var(--st-danger); }
 .st-counter { font-size: 11px; color: var(--st-faint); text-align: right; }
 .st-counter[data-over] { color: var(--st-danger); font-weight: 600; }
 

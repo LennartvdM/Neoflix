@@ -28,6 +28,8 @@ import TopBar, { MergeDialog, MirrorBanner, ChangeRequestStrip } from '../compon
 import { Term } from '../components/glossary.jsx';
 import { AutoTextarea, Avatar, Badge, Button, IconButton, Empty, Menu, Segmented, Spinner, useAsk, toast, timeAgo, useTick } from '../components/ui.jsx';
 import Diff, { ImageDiff, DiffStat, isImagePath, isBinaryPath, isProsePath, useDiffModel } from '../components/Diff.jsx';
+import { SITE_FILES } from '../../core/sitePages.js';
+import { ADDRESS_FILES } from '../../core/addresses.js';
 import '../styles/review.css';
 
 const STATUS = {
@@ -754,6 +756,8 @@ function describeFile(f, pages, text) {
   if (f.path === STUDIO.summaryPath) return { title: 'Table of contents', icon: ListTree };
   if (isImagePath(f.path) || isBinaryPath(f.path)) return { title: name, icon: ImageIcon };
   if (isDocPath(f.path)) return { title: page?.title || titleFromText(text) || name.replace(/\.md$/, '').replace(/[-_]+/g, ' '), emoji: page?.icon, icon: FileText };
+  if (SITE_FILES[f.path]) return { title: `${SITE_FILES[f.path].page.name} · ${SITE_FILES[f.path].label}`, icon: FileCode };
+  if (ADDRESS_FILES.includes(f.path)) return { title: 'Old addresses', icon: FileCode };
   if (f.path.startsWith('website/')) return { title: `Site copy · ${name}`, icon: FileCode };
   return { title: name, icon: FileCode };
 }

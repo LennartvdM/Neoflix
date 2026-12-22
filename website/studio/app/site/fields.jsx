@@ -49,6 +49,50 @@ export function TextField({ file, path, label, hint, max, multiline, placeholder
   );
 }
 
+/**
+ * A text the site can't do without, or an address: what is typed goes into
+ * the file only while it is right, so a name being retyped never leaves
+ * the site without one.
+ */
+export function CheckedField({ file, path, label, hint, max, type, fault }) {
+  const kept = String(file.get(path) ?? '');
+  const [typed, setTyped] = useState(null); // what stands in the box while it isn't what the file has
+  const value = typed ?? kept;
+  const wrong = typed == null ? null : fault(typed);
+  const id = `f-${file.path}-${path}`.replace(/[^a-z0-9-]/gi, '-');
+  const onChange = (v) => {
+    if (fault(v)) return setTyped(v);
+    setTyped(v === v.trim() ? null : v); // a space at the end may be on its way to a next word
+    return file.set(path, v.trim());
+  };
+  return (
+    <div className="st-field st-site-field">
+      <label htmlFor={id}>
+        {label}
+        {max && (
+          <span className="st-counter" data-over={count(value) > max || undefined}>
+            {count(value)}/{max}
+          </span>
+        )}
+      </label>
+      <input
+        id={id}
+        className="st-input"
+        inputMode={type === 'email' ? 'email' : undefined}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={() => !wrong && setTyped(null)}
+        aria-invalid={!!wrong}
+        aria-describedby={`${id}-hint`}
+        spellCheck={type !== 'email'}
+      />
+      <div id={`${id}-hint`} className="st-hint-text" data-wrong={!!wrong || undefined} aria-live="polite">
+        {wrong ? `${wrong} Until it is right, the site keeps “${kept}”.` : hint}
+      </div>
+    </div>
+  );
+}
+
 export function NumberField({ file, path, label, hint, min, max }) {
   const v = file.get(path);
   return (

@@ -45,7 +45,7 @@ import { clampDescription, canonicalUrl } from '../../../shared/pageMeta.js';
 import { assetUrl } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
 import { SITE_PAGES } from '../../../site.pages.js';
-import { areaOf, pageOfFile } from '../../core/sitePages.js';
+import { areaOf, hasPeek, pageOfFile } from '../../core/sitePages.js';
 import '../styles/site.css';
 
 // Baked by scripts/bake-site-peeks.mjs; a page without one opens live.
@@ -55,7 +55,7 @@ const SHOTS = import.meta.glob('../assets/site-peeks/*.jpg', { eager: true, impo
 // built site answers /neoflix with a redirect to /neoflix/ — a round trip
 // saved).
 export const SITE_PEEKS = Object.fromEntries(
-  SITE_PAGES.map((p) => [p.id, { title: areaOf(p), live: p.live, frame: p.live && `${p.live.replace(/\/$/, '')}/`, shot: SHOTS[`../assets/site-peeks/${p.id}.jpg`] }]),
+  SITE_PAGES.filter(hasPeek).map((p) => [p.id, { title: areaOf(p), live: p.live, frame: p.live && `${p.live.replace(/\/$/, '')}/`, shot: SHOTS[`../assets/site-peeks/${p.id}.jpg`] }]),
 );
 const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live);
 

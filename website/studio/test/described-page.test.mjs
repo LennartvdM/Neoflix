@@ -172,3 +172,14 @@ test('a change of picture and of its description read as that', () => {
     delete SITE_FILES[PATH];
   }
 });
+
+test('a field that can be wrong says how', async () => {
+  const { fault } = await import('../core/describedPage.js');
+  const mail = { type: 'email', needed: true };
+  for (const ok of ['a@b.org', ' info@my-site.co.uk ', 'first.last+tag@x.museum']) assert.equal(fault(mail, ok), null, ok);
+  for (const no of ['a', 'a@', 'a@b', 'a@b.', 'a b@c.org', 'A <a@b.org>', 'a@b.org, c@d.org', 'mailto:a@b.org']) assert.match(fault(mail, no), /address/, no);
+  assert.match(fault(mail, '  '), /empty/);
+  assert.equal(fault({ type: 'email' }, ''), null);
+  assert.match(fault({ type: 'text', needed: true }, ''), /empty/);
+  assert.equal(fault({ type: 'text' }, ''), null);
+});

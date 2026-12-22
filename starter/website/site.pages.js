@@ -25,6 +25,8 @@
  *   sub      one line under its title
  *   desc     one line in the palette
  *   keys     words it is found by
+ *   admins   true when only the site's admins may change it; the gate
+ *            holds moderators to that
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
@@ -48,13 +50,15 @@
  *            `badges`, { id: { icon, text } }.
  *
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
- *            `max` counts characters), 'long' (several lines), 'markdown',
+ *            `max` counts characters), 'email', 'long' (several lines),
+ *            'markdown',
  *            'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
  *            'video' (which paragraph of the text `within` a clip comes
- *            after, kept in `after`). test/site-pages.test.mjs checks every
+ *            after, kept in `after`). `needed: true` on a text or an address:
+ *            it can't be left empty. test/site-pages.test.mjs checks every
  *            description against the files.
  */
 export const SITE_PAGES = [
@@ -108,6 +112,38 @@ export const SITE_PAGES = [
     keys: 'seo google meta social share preview title description',
     files: {
       'website/shared/routeMeta.js': { label: 'Titles and descriptions', names: ['ROUTE_META', 'OG_IMAGE_ALT'], preview: false },
+    },
+  },
+  {
+    id: 'site',
+    name: 'Site details',
+    nav: 'Site details',
+    icon: 'site',
+    live: null,
+    admins: true,
+    sub: 'What the site is called, and how people reach you',
+    desc: 'The site’s name, contact address and organisation',
+    keys: 'name title brand contact email address organisation organization about owner',
+    files: {
+      'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
+    },
+    edit: {
+      intro:
+        'These are used all over the site, so you change them once, here. You see them in the change request’s own preview, and everywhere once it is live. The Studio takes its own name from the site’s.',
+      blocks: [
+        {
+          label: 'Name and contact',
+          fields: [
+            { at: 'SITE_NAME', type: 'text', max: 30, needed: true, label: 'Name of the site', hint: 'In titles, in search results and on shared links.' },
+            { at: 'CONTACT_EMAIL', type: 'email', needed: true, label: 'Contact address', hint: 'On the homepage, in the footer and on the privacy page. Visitors’ mail goes there, so check that it arrives.' },
+            { at: 'PARENT_ORGANIZATION', type: 'text', label: 'Organisation behind it', hint: 'On the privacy page, and for search engines. It can stay empty.' },
+          ],
+        },
+        {
+          label: 'For AI assistants',
+          fields: [{ at: 'ABOUT', type: 'long', label: 'What the site is', hint: 'A few plain sentences of fact. Assistants that read the site find them at /llms.txt; visitors don’t see them.' }],
+        },
+      ],
     },
   },
 ];

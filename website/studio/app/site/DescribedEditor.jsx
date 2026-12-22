@@ -7,19 +7,20 @@
  * `extras` is for the little a page has that a description can't say:
  * `foot(block, item)` is drawn under an item (NeoflixEditor.jsx).
  */
-import React from 'react';
+import React, { useRef } from 'react';
 import { Film, GripVertical, Plus, Trash2 } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
-import { TextField, MarkdownField, NumberField, StringListField, LaptopPreview } from './fields.jsx';
+import { TextField, CheckedField, MarkdownField, NumberField, StringListField, LaptopPreview } from './fields.jsx';
 import { pageIcon } from './pageIcons.js';
 import { stillFor } from './homeModel.js';
 import PictureField from './PictureField.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, IconButton, useAsk } from '../components/ui.jsx';
+import { NAME_CHIP, NAME_TOKEN } from './nameToken.js';
 import { placeDrop } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
-import { aOne, fileOf, itemTitle, newItem, placeForNew, staysLast } from '../../core/describedPage.js';
+import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, staysLast } from '../../core/describedPage.js';
 
 /** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
 export default function DescribedEditor({ page, extras }) {
@@ -147,7 +148,15 @@ function DescribedField({ field: f, file, path, item, base, altPath, pictures })
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
   if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
-  return <TextField file={file} path={path} label={f.label} hint={f.hint} max={f.max} multiline={f.type === 'long'} />;
+  if (f.needed || f.type === 'email') return <CheckedField file={file} path={path} label={f.label} hint={f.hint} max={f.max} type={f.type} fault={(t) => fault(f, t)} />;
+  return <PlainField field={f} file={file} path={path} />;
+}
+
+/** A text; where it was written with the site's name filled in, she sees that as {site name}. */
+function PlainField({ field: f, file, path }) {
+  const named = useRef(false);
+  named.current ||= String(file.get(path) ?? '').includes(NAME_TOKEN);
+  return <TextField file={file} path={path} label={f.label} hint={f.hint} max={f.max} multiline={f.type === 'long'} {...(named.current && NAME_CHIP)} />;
 }
 
 const paragraphs = (md) => String(md || '').split(/\n\s*\n/).filter((p) => p.trim()).length;

@@ -55,7 +55,9 @@ working in; they're short, and GitHub renders them when browsing too.
   public repository.
 - **Whose site this is** → `website/site.config.js`: name, address, contact,
   organisation, repository. Never type one of those anywhere else in the
-  code; `studio/test/site-identity.test.mjs` fails on it. Like
+  code; `studio/test/site-identity.test.mjs` fails on it. Admins change its
+  words in the Studio (*Site details*); a page of `site.pages.js` with
+  `admins: true` is closed to moderators, by the gate as well. Like
   `routeMeta.js` it must stay Node-safe, and it imports nothing.
 - **Who holds what** → the Studio's page `#/holders` (admins only):
   `studio/server/holders.js` says what the server can check,

@@ -139,9 +139,15 @@ test('the gate knows the same repository and files as the Studio', async () => {
   assert.equal(DEFAULT_REPO, `${REPO.owner}/${REPO.name}`);
   assert.equal(EDITABLE_PREFIX, `${/docsRoot:\s*'([^']+)'/.exec(config)[1]}/`);
   // What an editor may write besides the toolbox: pages' own content modules.
-  // Never the list itself, whose site this is, the Studio, the build or the config.
+  // Never the list itself, the Studio, the build or the config; and of whose site
+  // this is only what it says, not where it lives.
   assert.ok(EDITABLE_FILES.length);
-  for (const f of EDITABLE_FILES) assert.match(f, /^website\/(pages|shared)\/[\w/.-]+\.jsx?$/, `${f} can't be open to editors`);
+  for (const f of EDITABLE_FILES) assert.match(f, /^website\/((pages|shared)\/[\w/.-]+\.jsx?|site\.config\.js)$/, `${f} can't be open to editors`);
+  const { namesIn, onlyWords } = await import('../core/onlyWords.js');
+  const IDENTITY = 'website/site.config.js';
+  for (const name of ['REPO', 'SITE_URL', 'SITE_HOST', 'WORLD_MAP']) assert.ok(!namesIn(IDENTITY)?.includes(name), `${name} isn't a word`);
+  const src = readFileSync(new URL('../../site.config.js', import.meta.url), 'utf8');
+  assert.ok(!onlyWords(IDENTITY, src, src.replace(REPO.owner, 'someone-else')));
   for (const f of EDITABLE_FILES) assert.ok(!f.includes('..'), f);
 });
 
@@ -520,6 +526,28 @@ test('only the Studio’s own calls on its own repository get through', async ()
   const blob = '{ "content":"aGk=",   "encoding" : "base64" }';
   await get(gate, `/studio-api/gate${R}/git/blobs`, { method: 'POST', headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: blob });
   assert.equal(Buffer.from(calls.at(-1).body).toString(), blob);
+});
+
+test('what only admins may change, the gate keeps from moderators', async (t) => {
+  const IDENTITY = 'website/site.config.js';
+  const src = "export const SITE_NAME = 'Old';\nexport const REPO = { owner: 'a', name: 'b' };\n";
+  const gh = await startFakeGitHub({ owner: 'LennartvdM', repo: 'Neoflix', files: { 'docs-content/README.md': '# Hi\n', [IDENTITY]: src } });
+  t.after(() => gh.close());
+  gh.refs.set('refs/heads/studio/a', gh.head('main'));
+  const moderator = async (email) => (email === HER ? { name: 'Ada' } : null);
+  const flat = gh.flatten(gh.objects.get(gh.head('main')).tree);
+  const to = (text) => {
+    flat.set(IDENTITY, { sha: gh.putBlob(Buffer.from(text)), mode: '100644' });
+    return gh.putCommit({ tree: gh.buildTree(flat), parents: [gh.head('studio/a')], message: 'x', author: { name: 'x' } });
+  };
+  const move = async (editors, text) => {
+    const gate = createGate({ env: { ...ENV, STUDIO_EDITORS: editors, STUDIO_GITHUB_TOKEN: gh.token }, now: () => T0, accounts: () => ({ moderator }), fetch: googleFetch({}, (url, init) => fetch(`${gh.apiBase}${String(url).slice('https://api.github.com'.length)}`, init)) });
+    const res = await get(gate, `/studio-api/gate${R}/git/refs/heads/studio/a`, { method: 'PATCH', headers: { authorization: `Bearer ${await signIn(gate)}`, 'content-type': 'application/json' }, body: JSON.stringify({ sha: to(text), force: false }) });
+    return [res.status, (await res.json()).message];
+  };
+  assert.deepEqual(await move('dev@example.com', src.replace('Old', 'New')), [403, 'Only the site’s admins can change Site details.']);
+  assert.equal((await move(HER, src.replace("owner: 'a'", "owner: 'x'")))[0], 403, 'not even an admin sends the site to another repository');
+  assert.equal((await move(HER, src.replace('Old', 'New')))[0], 200);
 });
 
 test('a branch moves only to words: whatever is sent, and however it came about', async (t) => {
