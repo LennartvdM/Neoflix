@@ -72,7 +72,7 @@ function useExpanded() {
 
 // "Who holds what" is listed once someone has filled in holders.config.js;
 // before that it could only say "not known". #/holders opens it either way.
-const SENT_IN = openKinds().length > 0; // can visitors send something in? (site.contributions.js)
+const SENT_IN = openKinds().length > 0; // can visitors send something in? (site.contributions.js) Switched off, the entry stays while something waits.
 const HOLDERS_KNOWN = !!OWNER_GITHUB || Object.values(STATED).some(Boolean);
 
 export default function Sidebar() {
@@ -194,7 +194,7 @@ export default function Sidebar() {
           Change requests
         </NavLink>
 
-        {SENT_IN && (
+        {(SENT_IN || sentIn > 0) && (
           <NavLink icon={Inbox} to={href('sent-in')} active={route.view === 'sent-in'} badge={sentIn || null}>
             Sent in
           </NavLink>

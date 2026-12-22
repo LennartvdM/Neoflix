@@ -4,10 +4,10 @@
 //   node --test studio/test/described-page.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith } from '../core/describedPage.js';
+import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith, switchTo } from '../core/describedPage.js';
 import { fitWithin, isPictureFolder, isPictureIn, pictureAddress, pictureFile, pictureName } from '../core/pictures.js';
 import { summarize } from '../core/changeSummary.js';
-import { getField, getItems, insertItem, moveItem, removeItem, setField } from '../core/jsfields.js';
+import { getField, getItems, insertItem, moveItem, removeItem, setField, setFields } from '../core/jsfields.js';
 import { SITE_FILES } from '../core/sitePages.js';
 
 const PATH = 'website/pages/about/content.js';
@@ -54,6 +54,21 @@ test('a sound description has nothing wrong with it; a wrong one is told what', 
   assert.match(wrong({ ...TEAM, add: { id: 'x', name: '' } }), /can't have an id/);
   assert.match(problemsWith(PAGE, valueAt(SRC.replace("id: 'office'", "id: 'ada'"))).join(), /needs an `id` of its own/);
   assert.match(problemsWith({ ...PAGE, edit: undefined }, valueAt(SRC)).join(), /nothing to edit/);
+});
+
+test('a switch keeps the day it was switched, and back again is as if nobody touched it', () => {
+  const field = { at: 'PARTS.stories.on', since: 'PARTS.stories.since', type: 'switch', label: 'Stories' };
+  const src = "export const PARTS = {\n  stories: { on: false, since: '' },\n};\n";
+  const page = { id: 'site', files: { x: { names: ['PARTS'] } }, edit: { blocks: [{ label: 'Parts', fields: [field] }] } };
+  assert.deepEqual(problemsWith(page, valueAt(src)), []);
+  assert.match(problemsWith({ ...page, edit: { blocks: [{ label: 'Parts', fields: [{ ...field, since: undefined }] }] } }, valueAt(src)).join(), /needs `since`/);
+  const first = { on: false, since: '' };
+  const on = setFields(src, switchTo(field, true, first, '2026-12-22'));
+  assert.equal(on, src.replace('false', 'true').replace("''", "'2026-12-22'"));
+  assert.equal(setFields(on, switchTo(field, false, first, '2026-12-23')), src);
+  // Off again after it was live: that day counts.
+  assert.deepEqual(switchTo(field, false, { on: true, since: '2026-12-22' }, '2027-01-05'), { 'PARTS.stories.on': false, 'PARTS.stories.since': '2027-01-05' });
+  assert.equal(describedAt(page, ['PARTS', 'stories', 'since']).field, field);
 });
 
 test('a new item is blank, has an id of its own, and goes before the ones that stay last', () => {

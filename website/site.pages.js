@@ -12,7 +12,7 @@
  * preview.) A page that needs more than fields gets an editor of its own
  * in studio/app/site/editors.js.
  *
- * The gate and the build scripts read it in Node: plain data, no imports.
+ * The gate and the build scripts read it in Node: plain data.
  *
  *   id       in the Studio's address, #/site/<id>; also names its
  *            thumbnail, studio/app/assets/site-peeks/<id>.jpg
@@ -55,6 +55,8 @@
  *            `max` counts characters), 'email', 'long' (several lines),
  *            'markdown',
  *            'number' (`min`, `max`), 'strings' (a list of short texts),
+ *            'switch' (on or off; `since` is where the day it was switched is
+ *            kept),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or

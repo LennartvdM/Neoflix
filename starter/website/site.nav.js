@@ -3,7 +3,8 @@
  * (NAV, after the logo, which goes home) and the dock on phones (DOCK).
  *
  * The order is also the direction pages slide in (lib/hooks/useNavIndex.js).
- * Plain data, no imports.
+ * Plain data; an entry of a page that can be switched off (site.parts.js)
+ * is only there when it is on.
  *
  *   to      the entry's address
  *   strong  drawn as the dark button
@@ -12,9 +13,15 @@
  *   covers  other addresses that belong to it ('/x/*' is everything under /x)
  *   near    addresses without an entry, which slide as if they were here
  */
-export const NAV = [{ label: 'Toolbox', to: '/toolbox', covers: ['/toolbox/*'], strong: true }];
+import { takes } from './shared/contributions.js';
+
+export const NAV = [
+  ...(takes('stories') ? [{ label: 'Stories', to: '/stories' }] : []),
+  { label: 'Toolbox', to: '/toolbox', covers: ['/toolbox/*'], strong: true },
+];
 
 export const DOCK = [
   { label: 'Open Home', to: '/', icon: 'home' },
+  ...(takes('stories') ? [{ label: 'Open Stories', to: '/stories', icon: 'people' }] : []),
   { label: 'Open Toolbox', to: '/toolbox', icon: 'book', covers: ['/toolbox/*'] },
 ];

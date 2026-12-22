@@ -8,6 +8,7 @@ import ErrorBoundary from './shared/ErrorBoundary';
 import { countView } from './lib/visits';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
+import { takes } from './shared/contributions.js';
 
 // Every page is its own chunk. A new page: a line here and in the routes
 // below, its title in shared/routeMeta.js, its fields in site.pages.js, their
@@ -15,6 +16,7 @@ import useDocumentMeta from './lib/hooks/useDocumentMeta';
 const Home = lazy(() => import('./pages/home/Home'));
 const ToolboxPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
+const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
 const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 
 function AppShell() {
@@ -48,6 +50,7 @@ function AppShell() {
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
+                  {takes('stories') && <Route path="/stories" element={<StoriesPage />} />}
                   <Route path="/toolbox/*" element={<ToolboxPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>

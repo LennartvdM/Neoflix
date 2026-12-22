@@ -7,11 +7,12 @@
  * Everything follows from this list: the page and its form
  * (pages/contributions/), what the server takes (studio/server/contributions.js),
  * the Studio's waiting list, and what the privacy page says about it. The
- * build, the server and the Studio read it: plain data, no imports.
+ * build, the server and the Studio read it: plain data.
  *
  *   id      what it is called in the code, and in site.pages.js
- *   on      false: the site is as if it weren't here. No page, no form, and
- *           the server takes nothing.
+ *   ...PARTS.<id>   whether it is on, and since when (site.parts.js). Off, the
+ *           site is as if it weren't here: no page, no form, and the server
+ *           takes nothing.
  *   at      its page's address; its title is in shared/routeMeta.js
  *   one     what one of them is ('lesson')
  *   file    the module that holds the ones on the page,
@@ -23,14 +24,15 @@
  *           a field with `byline: true` stands under the title instead.
  *   agree   what someone confirms before sending, a sentence each
  *
- * To switch one on: `on: true` here. Its page, its words and its entries in
- * site.pages.js, site.nav.js and routeMeta.js are already in place. Set the date in pages/privacy/ours.js
- * in the same commit: the privacy page says what happens to what is sent.
+ * To switch one on: site.parts.js. Its page, its words and its entries in
+ * site.pages.js, site.nav.js and routeMeta.js are already in place.
  */
+import { PARTS } from './site.parts.js';
+
 export const CONTRIBUTIONS = [
   {
     id: 'lessons',
-    on: false,
+    ...PARTS.lessons,
     at: '/lessons',
     one: 'lesson',
     file: 'website/pages/lessons/content.js',

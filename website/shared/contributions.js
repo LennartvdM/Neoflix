@@ -14,6 +14,12 @@ export const kindById = (id, all = CONTRIBUTIONS) => all.find((k) => k.id === id
 /** Is this kind switched on? */
 export const takes = (id) => !!kindById(id)?.on;
 
+/** The kinds that are or were on: something may still wait to be read. */
+export const usedKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on || k.since);
+
+/** The later of `day` and the days a kind was last switched: the privacy page says what happens to what is sent, so then it changed. */
+export const lastSwitched = (day, all = CONTRIBUTIONS) => all.reduce((d, k) => (k.since > d ? k.since : d), day);
+
 /** Is this the address of a kind that is switched off? Then the site has no such page. */
 export const isClosed = (path) => CONTRIBUTIONS.some((k) => !k.on && k.at === path);
 

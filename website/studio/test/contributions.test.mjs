@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
-import { checkSent, inWords, openKinds, tidy, worries } from '../../shared/contributions.js';
+import { checkSent, inWords, lastSwitched, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
 import { CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
@@ -61,6 +61,13 @@ test('every kind a site declares has its file, its list, its title and its place
     assert.equal(!!page, !!k.on, `${k.id}: its entry in site.pages.js`);
     if (page) assert.ok(page.files[k.file]);
   }
+});
+
+test('what was on may still wait to be read, and the privacy page takes the day of the last switch', () => {
+  const kinds = [{ id: 'a', on: false, since: '' }, { id: 'b', on: false, since: '2027-01-05' }, { id: 'c', on: true }];
+  assert.deepEqual(usedKinds(kinds).map((k) => k.id), ['b', 'c']);
+  assert.equal(lastSwitched('2026-12-07', kinds), '2027-01-05');
+  assert.equal(lastSwitched('2027-02-01', kinds), '2027-02-01');
 });
 
 test('text is kept as typed, without what can’t be seen', () => {

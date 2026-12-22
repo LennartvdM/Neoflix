@@ -7,7 +7,7 @@ import { Button } from './ui.jsx';
 
 const day = (d) => (d ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : null);
 
-/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). */
+/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). Without `pageName` its page is switched off: it can only be answered or turned down. */
 export default function SentInCard({ kind, sent, state, pageName, editHref, disabled, onPut, onTurnDown }) {
   const { item, email, on, taken } = sent;
   const found = worries(kind, item);
@@ -34,7 +34,7 @@ export default function SentInCard({ kind, sent, state, pageName, editHref, disa
         </p>
       )}
       <footer>
-        {state === 'here' ? (
+        {state === 'here' && pageName ? (
           <>
             <span className="st-sent-state">
               <Check size={15} /> On {pageName}, in this change. Not live yet.
@@ -46,9 +46,10 @@ export default function SentInCard({ kind, sent, state, pageName, editHref, disa
         ) : (
           <>
             {state === 'elsewhere' && <span className="st-sent-state">{taken.by || 'Someone'} put this in another change{taken.on && ` on ${day(taken.on)}`}.</span>}
-            <Button variant={state === 'waiting' ? 'primary' : undefined} icon={Check} disabled={disabled} onClick={onPut}>
+            {!pageName && <span className="st-sent-state">Its page is switched off, so it can’t go on the site.</span>}
+            {pageName && <Button variant={state === 'waiting' ? 'primary' : undefined} icon={Check} disabled={disabled} onClick={onPut}>
               Put it on {pageName}
-            </Button>
+            </Button>}
             {email && (
               <a className="st-btn" href={`mailto:${email}?subject=${encodeURIComponent(`Your ${kind.one} for ${STUDIO.siteName}`)}`} title={email}>
                 <Mail size={14} /> Write to them

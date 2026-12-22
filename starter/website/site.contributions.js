@@ -1,34 +1,47 @@
 /**
- * site.contributions.js — what visitors of this site may send in: a story,
- * a lesson, an event. Each kind is described once, and everything follows
- * from that: a page with a form, what the server takes, the list in the
- * Studio where you read it and put it on the page (*Sent in*), and what the
- * privacy page says. Nothing appears on the site by itself. This site takes
- * nothing yet.
+ * site.contributions.js — what visitors of this site may send in, each kind
+ * described once. Everything follows from that: a page with a form, what
+ * the server takes, the list in the Studio where you read it and put it on
+ * the page (*Sent in*), and what the privacy page says. Nothing appears on
+ * the site by itself.
  *
- * To add a kind: describe it here; make its page in pages/<kind>/, a
- * content.js with its words and the empty list, and a component that draws
- * ContributionsPage (pages/contributions/); then its route in App.jsx, its
- * title in shared/routeMeta.js, its entry in site.pages.js (with `part`, its
- * id) and in site.nav.js, its line in pages/draftWords.js, and the date in
- * pages/privacy/ours.js. The build, the server and the Studio read this
- * file: plain data, no imports.
+ * Whether a kind is on stands in site.parts.js; an admin switches it in the
+ * Studio, under Site details. Off, the site is as if it weren't here.
  *
- *   {
- *     id: 'stories',      its name in the code, and `part` in site.pages.js
- *     on: true,           false: the site is as if it weren't here
- *     at: '/stories',     its page
- *     one: 'story',       what one of them is
- *     file: 'website/pages/stories/content.js',
- *     list: 'STORIES',    the array in that file, newest first
- *     title: 'title',     the field that is its title
- *     fields: [           the questions, in order; `type` is 'text' or 'long'
- *       { at: 'title', type: 'text', max: 120, needed: true, ask: 'In one sentence' },
- *       { at: 'text', type: 'long', max: 2000, needed: true, ask: 'What happened?', show: 'What happened' },
- *       { at: 'by', type: 'text', max: 120, ask: 'Your name', byline: true },
- *     ],                  `show` is the heading over the answer on the page;
- *                         `byline` puts it under the title
- *     agree: ['This may be published on this site.'],
- *   }
+ *   id      its name in the code, and `part` in site.pages.js
+ *   at      its page
+ *   one     what one of them is
+ *   file    the module that holds the ones on the page,
+ *   list    and the array in it, newest first
+ *   title   the field that is its title
+ *   fields  the questions, in order. { at, type, max, needed, ask, hint }:
+ *           `type` is 'text' (one line) or 'long'; `show` is the heading over
+ *           the answer on the page, `byline` puts it under the title
+ *   agree   what someone confirms before sending, a sentence each
+ *
+ * To add a kind: describe it here and in site.parts.js; make its page in
+ * pages/<kind>/, as pages/stories/ is; then its route in App.jsx, its title
+ * in shared/routeMeta.js, its entry and its switch in site.pages.js, its
+ * place in site.nav.js and its line in pages/draftWords.js. The build, the
+ * server and the Studio read this file: plain data.
  */
-export const CONTRIBUTIONS = [];
+import { PARTS } from './site.parts.js';
+
+export const CONTRIBUTIONS = [
+  {
+    id: 'stories',
+    ...PARTS.stories,
+    at: '/stories',
+    one: 'story',
+    file: 'website/pages/stories/content.js',
+    list: 'STORIES',
+    title: 'title',
+    fields: [
+      { at: 'title', type: 'text', max: 140, needed: true, ask: 'Your story in one sentence', hint: 'This becomes the title.' },
+      { at: 'text', type: 'long', max: 3000, needed: true, ask: 'What happened?', hint: 'A few paragraphs are enough.', show: 'What happened' },
+      { at: 'advice', type: 'long', max: 1500, ask: 'What would you tell someone else?', show: 'For someone else' },
+      { at: 'by', type: 'text', max: 120, ask: 'Your name', hint: 'As it should appear with the story. Leave it empty to share it without a name.', byline: true },
+    ],
+    agree: ['Nobody in it can be recognised who hasn’t agreed to that.', 'This may be published on this site.'],
+  },
+];

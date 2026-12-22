@@ -32,6 +32,8 @@ rules by number, as "CLAUDE.md rule 8"; that is why some numbers are skipped.
 | `website/site.config.js` | Name, address, contact, organisation, repository. Never type one of those anywhere else |
 | `website/site.pages.js` | The pages the Studio edits, each described once |
 | `website/site.nav.js` | The bar at the top and the dock on phones |
+| `website/site.contributions.js` | What visitors can send in, each kind described once |
+| `website/site.parts.js` | Which of those is on. An admin switches it in the Studio, under *Site details* |
 | `website/App.jsx` | Which address shows which page |
 | `website/pages/<page>/` | A page: its component, its words (`content.js`), its styles |
 | `website/shared/routeMeta.js` | Title and description of every page outside the toolbox |

@@ -12,7 +12,7 @@
  * preview.) A page that needs more than fields gets an editor of its own
  * in studio/app/site/editors.js.
  *
- * The gate and the build scripts read it in Node: plain data, no imports.
+ * The gate and the build scripts read it in Node: plain data.
  *
  *   id       in the Studio's address, #/site/<id>; also names its
  *            thumbnail, studio/app/assets/site-peeks/<id>.jpg
@@ -27,6 +27,8 @@
  *   keys     words it is found by
  *   admins   true when only the site's admins may change it; the gate
  *            holds moderators to that
+ *   part     a kind of site.contributions.js: the page is only there while
+ *            that is switched on (site.parts.js)
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
@@ -53,6 +55,8 @@
  *            `max` counts characters), 'email', 'long' (several lines),
  *            'markdown',
  *            'number' (`min`, `max`), 'strings' (a list of short texts),
+ *            'switch' (on or off; `since` is where the day it was switched is
+ *            kept),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
@@ -61,6 +65,8 @@
  *            it can't be left empty. test/site-pages.test.mjs checks every
  *            description against the files.
  */
+import { takes } from './shared/contributions.js';
+
 export const SITE_PAGES = [
   {
     id: 'home',
@@ -101,6 +107,54 @@ export const SITE_PAGES = [
     },
   },
   {
+    id: 'stories',
+    part: 'stories',
+    name: 'Stories',
+    nav: 'Stories',
+    icon: 'people',
+    live: '/stories',
+    sub: 'What visitors sent in and you put on the page',
+    desc: 'The stories on the site, and the words around them',
+    keys: 'contributions experiences sent in form share community',
+    files: {
+      'website/pages/stories/content.js': { label: 'Stories', names: ['STORIES_PAGE', 'STORIES'] },
+    },
+    edit: {
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'STORIES_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'STORIES_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'STORIES_PAGE.button', type: 'text', max: 40, needed: true, label: 'Button to the form' },
+            { at: 'STORIES_PAGE.empty', type: 'text', max: 120, label: 'While there are no stories' },
+          ],
+        },
+        {
+          label: 'The form',
+          fields: [
+            { at: 'STORIES_PAGE.formHeading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'STORIES_PAGE.formLede', type: 'long', label: 'Under the title' },
+            { at: 'STORIES_PAGE.thanks', type: 'long', label: 'After someone sent a story' },
+          ],
+        },
+        {
+          list: 'STORIES',
+          one: 'story',
+          label: 'Stories',
+          title: 'title',
+          add: { title: '', text: '', advice: '', by: '' },
+          fields: [
+            { at: 'title', type: 'text', max: 140, needed: true, label: 'The story in one sentence' },
+            { at: 'text', type: 'long', label: 'What happened' },
+            { at: 'advice', type: 'long', label: 'For someone else' },
+            { at: 'by', type: 'text', max: 120, label: 'Name', hint: 'Empty when they would rather not be named.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: 'seo',
     name: 'Search & sharing',
     nav: 'Search & sharing',
@@ -123,9 +177,10 @@ export const SITE_PAGES = [
     admins: true,
     sub: 'What the site is called, and how people reach you',
     desc: 'The site’s name, contact address and organisation',
-    keys: 'name title brand contact email address organisation organization about owner',
+    keys: 'parts stories switch name title brand contact email address organisation organization about owner',
     files: {
       'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
+      'website/site.parts.js': { label: 'Parts of the site', names: ['PARTS'], preview: false },
     },
     edit: {
       intro:
@@ -140,10 +195,22 @@ export const SITE_PAGES = [
           ],
         },
         {
+          label: 'Parts of the site',
+          fields: [
+            {
+              at: 'PARTS.stories.on',
+              since: 'PARTS.stories.since',
+              type: 'switch',
+              label: 'Stories from visitors',
+              hint: 'A page where visitors read each other’s stories and send in their own. You read each one first, under Sent in, and decide what goes on the page. Once this is live, its page is under Site pages here, where you can change its words. Switched off, the page disappears and the stories on it are kept.',
+            },
+          ],
+        },
+        {
           label: 'For AI assistants',
           fields: [{ at: 'ABOUT', type: 'long', label: 'What the site is', hint: 'A few plain sentences of fact. Assistants that read the site find them at /llms.txt; visitors don’t see them.' }],
         },
       ],
     },
   },
-];
+].filter((page) => !page.part || takes(page.part));

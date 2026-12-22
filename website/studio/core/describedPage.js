@@ -8,8 +8,8 @@
  */
 import { isPictureFolder } from './pictures.js';
 
-/** What a field can be. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it. */
-export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'picture', 'video'];
+/** What a field can be. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
+export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'picture', 'video'];
 
 /** 'TEAM[id=x].name' → 'TEAM', the exported value a path starts from. */
 export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';
@@ -24,6 +24,16 @@ export function fault(field, text) {
   if (field.type === 'email' && !/^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:.]{2,}$/.test(t)) return 'This isn’t an e-mail address yet.';
   return null;
 }
+
+/**
+ * What switching a `switch` field writes: { path: value }. `first` is how
+ * it stood when she came to it, { on, since }: back to that is as if nobody
+ * touched it.
+ */
+export const switchTo = (field, on, first, today) => ({
+  [field.at]: on,
+  [field.since]: first && !!first.on === on ? first.since : today,
+});
 
 const isId = (v) => typeof v === 'string' && v !== '';
 
@@ -66,7 +76,7 @@ export function describedAt(page, path) {
       return { block, id, field: block.fields.find((f) => third !== undefined && [f.at, f.after, f.alt].includes(third)) };
     }
     const at = path.filter((s) => typeof s === 'string').join('.');
-    const field = block.fields.find((f) => at === f.at || at === f.alt || at.startsWith(`${f.at}.`));
+    const field = block.fields.find((f) => at === f.at || at === f.alt || at === f.since || at.startsWith(`${f.at}.`));
     if (field) return { block, field };
   }
   return null;
@@ -83,6 +93,7 @@ export function problemsWith(page, valueAt) {
     if (!FIELD_TYPES.includes(f.type)) say(`“${f.at}” has the type ${f.type}, which isn't one of ${FIELD_TYPES.join(', ')}`);
     if (f.type !== 'video' && !f.label) say(`“${f.at}” has no label`);
     if (f.type === 'video' && !(f.after && f.within)) say(`the video “${f.at}” needs \`after\` and \`within\``);
+    if (f.type === 'switch' && !f.since) say(`the switch “${f.at}” needs \`since\`, where the day it was switched is kept`);
     if (f.type === 'picture') {
       if (!isPictureFolder(page.pictures)) say(`“${f.at}” is a picture, so the page needs \`pictures\`: a folder of its own in website/public/`);
       if (!f.alt && f.alt !== false) say(`the picture “${f.at}” needs \`alt\`, where its description is kept (or false, for one that is only decoration)`);
@@ -113,7 +124,7 @@ export function problemsWith(page, valueAt) {
     } else {
       if (!block.label) say('a block of single fields has no `label`');
       for (const f of block.fields || []) checkField(f, () => {
-        for (const at of [f.at, f.alt].filter(Boolean)) {
+        for (const at of [f.at, f.alt, f.since].filter(Boolean)) {
           if (!fileOf(page, at)) say(`no file of the page names ${rootOf(at)}`);
           else if (valueAt(at) === undefined) say(`there is no “${at}”`);
         }

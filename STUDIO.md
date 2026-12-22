@@ -218,8 +218,10 @@ with still frames for the videos.
 ### What visitors send in
 
 A site can let visitors send something in: a lesson, a story. Each kind is
-described in `website/site.contributions.js`, and is off until `on: true`
-stands there. Then the kind has a page with a form, and the Studio a page
+described in `website/site.contributions.js`, and is off until it is switched
+on: by an admin, with a switch under *Site details*, where the site offers it
+(a `switch` field in `site.pages.js`), else in `website/site.parts.js`. It goes
+live like every change. Then the kind has a page with a form, and the Studio a page
 **Sent in**, with the number that waits in the sidebar.
 
 - **Put it on the page** adds it to that page, as an unsaved edit. Read it
@@ -236,6 +238,11 @@ the editors alone. Once it is on the live site, or turned down, the waiting copy
 deleted; after a year without an answer as well. Nothing is kept about the
 sender's browser or IP address. Five a minute from one address is the limit,
 counted by Netlify; forty a day in all.
+
+Switched off again, the page and its form are gone and the server takes nothing.
+What was on the page stays in its file. What still waited can be read, answered
+and turned down under *Sent in*, which stays until nothing waits. The privacy
+page's date follows the switch.
 
 ### Also
 

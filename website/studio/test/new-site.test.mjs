@@ -19,8 +19,9 @@ const covers = (entry, file) => (entry.endsWith('/') ? file.startsWith(entry) : 
 
 test('every file listed as a site’s own exists here, and the starter has one', () => {
   const own = OWN.filter((entry) => entry !== RECORD); // new-site.mjs writes that one
-  const elsewhere = '.github/workflows/update.yml'; // updates come from here: this repository has nowhere to take them from
-  for (const entry of [...own, ...NEOFLIX].filter((e) => e !== elsewhere)) assert.ok(files.some((f) => covers(entry, f)), `${entry} is listed, but there is no such file`);
+  // Updates come from here, so this repository has nowhere to take them from; and its visitors would send lessons, not stories.
+  const elsewhere = ['.github/workflows/update.yml', 'website/pages/stories/'];
+  for (const entry of [...own, ...NEOFLIX].filter((e) => !elsewhere.includes(e))) assert.ok(files.some((f) => covers(entry, f)), `${entry} is listed, but there is no such file`);
   for (const entry of own) assert.ok(files.some((f) => covers(`starter/${entry}`, f)), `starter/ has no ${entry}`);
 });
 

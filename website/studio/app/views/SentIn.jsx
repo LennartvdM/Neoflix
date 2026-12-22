@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
-import { kindById, openKinds } from '../../../shared/contributions.js';
+import { kindById, usedKinds } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
 import SentInCard from '../components/SentInCard.jsx';
@@ -24,7 +24,7 @@ export default function SentIn() {
   React.useEffect(() => {
     refreshSentIn();
   }, []);
-  const kinds = openKinds().filter((k) => waiting.some((x) => x.kind === k.id));
+  const kinds = usedKinds().filter((k) => waiting.some((x) => x.kind === k.id));
   return (
     <>
       <TopBar title="Sent in" />
@@ -61,7 +61,7 @@ export default function SentIn() {
 
 function OfKind({ kind: { id }, waiting }) {
   const kind = kindById(id);
-  const page = SITE_PAGES.find((p) => p.part === id);
+  const page = SITE_PAGES.find((p) => p.part === id); // none while it is switched off
   const file = useJsFile(kind.file);
   const ask = useAsk();
   const me = useWs((s) => s.user?.name || null);
@@ -82,6 +82,6 @@ function OfKind({ kind: { id }, waiting }) {
     if (ok) await turnDown(x.id).catch((e) => toast(e.message, { tone: 'error' }));
   };
   return waiting.map((x) => (
-    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page.nav} editHref={href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
+    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
   ));
 }

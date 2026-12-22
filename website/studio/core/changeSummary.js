@@ -538,6 +538,11 @@ const sayDescribed = (spec) => (c, ctx) => {
   const at = describedAt(spec.page, c.path);
   if (!at) return sayPlainly(spec)(c);
   const { block, id, field } = at;
+  if (field?.type === 'switch') {
+    if (c.path.join('.') === field.since) return null; // the day comes with the switch itself
+    const did = c.b ? 'switched on' : 'switched off';
+    return { area: areaOf(spec.page), line: `${field.label}: ${did}`, head: `${did.replace('ed ', ' ')} “${field.label}”` };
+  }
   const here = { area: areaOf(spec.page), link: spec.page.live || undefined };
   const last = c.path[c.path.length - 1];
   // "Short text" → "the short text"; "LinkedIn page" keeps its capital.

@@ -8,7 +8,7 @@
  */
 import { createStore, useStore } from './store.js';
 import { getBackend, ws } from './workspace.js';
-import { openKinds } from '../../../shared/contributions.js';
+import { usedKinds } from '../../../shared/contributions.js';
 import { getItems } from '../../core/jsfields.js';
 
 const AGAIN = 5 * 60 * 1000;
@@ -19,7 +19,7 @@ export const useSentIn = (selector) => useStore(sentIn, selector);
 
 async function liveIds() {
   const ids = new Set();
-  for (const kind of openKinds()) {
+  for (const kind of usedKinds()) {
     const file = await getBackend().readFile(ws.get().live, kind.file);
     for (const item of getItems(file?.content || '', kind.list) || []) if (item?.id) ids.add(item.id);
   }
@@ -28,7 +28,7 @@ async function liveIds() {
 
 export async function refreshSentIn() {
   const backend = getBackend();
-  if (!openKinds().length || ws.get().user?.pages || typeof backend?.readSentIn !== 'function') return sentIn.set({ status: 'none' });
+  if (!usedKinds().length || ws.get().user?.pages || typeof backend?.readSentIn !== 'function') return sentIn.set({ status: 'none' });
   if (sentIn.get().status === 'loading') return undefined;
   sentIn.set((s) => ({ status: s.status === 'ready' ? 'ready' : 'loading', error: null }));
   try {
@@ -46,7 +46,7 @@ export async function refreshSentIn() {
 
 let started = false;
 export function startSentIn() {
-  if (started || !openKinds().length) return;
+  if (started || !usedKinds().length) return;
   started = true;
   refreshSentIn();
   setInterval(() => document.visibilityState === 'visible' && refreshSentIn(), AGAIN);

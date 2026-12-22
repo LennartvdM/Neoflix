@@ -17,11 +17,12 @@
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { CONTACT_EMAIL, SITE_NAME } from '../../site.config.js';
-import { openKinds } from '../../shared/contributions.js';
-import { AUTHORITY, CONTACT_PAGE, PAPERS, PUBLIC_SOURCE, UNTIL_TAB_CLOSES, UPDATED, VIMEO_FILM, WHO } from './ours.js';
+import { lastSwitched, openKinds } from '../../shared/contributions.js';
+import { AUTHORITY, CONTACT_PAGE, PAPERS, PUBLIC_SOURCE, UNTIL_TAB_CLOSES, UPDATED as OURS, VIMEO_FILM, WHO } from './ours.js';
 import './privacy.css';
 
 const CONTACT = CONTACT_EMAIL;
+const UPDATED = lastSwitched(OURS);
 const KINDS = openKinds(); // what visitors can send in (site.contributions.js)
 
 export default function PrivacyPage() {

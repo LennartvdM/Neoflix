@@ -63,7 +63,10 @@ What ties it to Neoflix, largest first:
 
 - [x] Visitors can send something in, an editor puts it on its page. Off
       until a site switches it on. See the log.
-- [ ] Switch such a kind on in the Studio, instead of in the code.
+- [x] Switch such a kind on in the Studio, instead of in the code. A new site
+      comes with a page for stories, off. See the log.
+- [ ] Its words before it is live: the page is in the Studio only once it is on,
+      so until then it says what the starter says.
 - [x] Pages kept by someone who can change those and nothing else, such as
       a hospital's own page. The gate holds them to it. See the log.
 - [x] Somewhere for the hospitals' own pages to stand: a chapter of the
@@ -125,8 +128,8 @@ What ties it to Neoflix, largest first:
 Decisions that aren't the code's to take. Until they are taken, the
 default applies.
 
-- **Lessons on Neoflix.** `on: true` in `website/site.contributions.js` opens
-  the page and its form. The questions and what a sender confirms are a
+- **Lessons on Neoflix.** `on: true` in `website/site.parts.js` opens the
+  page and its form; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
   proposal. Default: off.
 - **The canonical address points at a redirect.** `SITE_URL` says
   `https://www.neoflix.care`, and that host answers with a 301 to
@@ -513,3 +516,17 @@ there is shown as it is, and so is a change the words would hide, such as a
 picture's width. *Proven:* in tests, and by clicking through the real editor
 and the real before-and-after view at three sizes. *Neoflix:* no page has a
 cover or uses the block, so the site is the same; what changed reads easier.
+
+**2026-12-22, a part switched on in the Studio.** *Expected:* one yes or no in a
+file the Studio may write, and everything else follows, since it already follows
+from the list of kinds. *Built:* `site.parts.js`, a `switch` field for any page
+described in `site.pages.js`, and a page for stories in every new site, off.
+*Proven:* a new site made from the starter; an admin behind the real gate
+switches it on and publishes; the site rebuilt from exactly that has the page,
+the entry in the bar, the form and the paragraph on the privacy page; a visitor
+sends a story; switched off, all of it is gone. *Learnt:* off is harder than on.
+A story that still waited would have become invisible and never been deleted,
+against what the privacy page promises, so *Sent in* stays until nothing waits.
+The privacy page's date had to be set by hand; now it follows the day of the
+switch, and trying the switch out and back leaves no trace. *Neoflix:* the file is
+there, Lessons is off, and the Studio shows no switch, so nothing changes.

@@ -58,7 +58,8 @@ the phone version, that page's words and that page's styles, side by side.
 
 | What | Where |
 |---|---|
-| Whether the page exists; the form's questions and what a sender confirms | `site.contributions.js` (`on: true` opens it; set the date in `pages/privacy/ours.js` too) |
+| Whether the page exists | `site.parts.js` (`on: true`, and the day in `since`; the privacy page's date follows) |
+| The form's questions and what a sender confirms | `site.contributions.js` |
 | The words around the lessons, and the lessons | `pages/lessons/content.js` |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 

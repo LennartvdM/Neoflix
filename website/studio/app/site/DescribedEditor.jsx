@@ -15,12 +15,12 @@ import { pageIcon } from './pageIcons.js';
 import { stillFor } from './homeModel.js';
 import PictureField from './PictureField.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
-import { Badge, Button, IconButton, useAsk } from '../components/ui.jsx';
+import { Badge, Button, IconButton, Toggle, useAsk } from '../components/ui.jsx';
 import { NAME_CHIP, NAME_TOKEN } from './nameToken.js';
 import { placeDrop } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
-import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, staysLast } from '../../core/describedPage.js';
+import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, staysLast, switchTo } from '../../core/describedPage.js';
 
 /** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
 export default function DescribedEditor({ page, extras }) {
@@ -147,9 +147,25 @@ function DescribedField({ field: f, file, path, item, base, altPath, pictures })
   if (f.type === 'markdown') return <MarkdownField file={file} path={path} label={f.label} minRows={f.rows} />;
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
+  if (f.type === 'switch') return <SwitchField field={f} file={file} />;
   if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
   if (f.needed || f.type === 'email') return <CheckedField file={file} path={path} label={f.label} hint={f.hint} max={f.max} type={f.type} fault={(t) => fault(f, t)} />;
   return <PlainField field={f} file={file} path={path} />;
+}
+
+const localDay = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
+
+/** On or off, and the day it was switched. */
+function SwitchField({ field: f, file }) {
+  const on = !!file.get(f.at);
+  const first = useRef(null);
+  first.current ||= { on, since: file.get(f.since) };
+  return (
+    <div className="st-field st-site-field">
+      <Toggle checked={on} label={f.label} onChange={(v) => file.setMany(switchTo(f, v, first.current, localDay()))} />
+      {f.hint && <div className="st-hint-text">{f.hint}</div>}
+    </div>
+  );
 }
 
 /** A text; where it was written with the site's name filled in, she sees that as {site name}. */
