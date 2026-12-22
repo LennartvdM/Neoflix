@@ -8,10 +8,10 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
-  Eye, AppWindow, MessageSquare, History, ExternalLink, RefreshCw, X, Save, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
+  Eye, AppWindow, MessageSquare, History, ExternalLink, RefreshCw, X, Save, Send, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
 } from 'lucide-react';
 import {
-  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview,
+  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview, mayPublish,
 } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
@@ -23,6 +23,7 @@ import { Button, IconButton, Menu, Dialog, Badge, Spinner, timeAgo, useTick, use
 import { usePagesIndex } from '../state/pages.js';
 import { describePath } from '../lib/describePath.js';
 import { Term } from './glossary.jsx';
+import AskToPublish from './AskToPublish.jsx';
 
 export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null, sitePath = null }) {
   const sidebar = useUi((s) => s.sidebar);
@@ -218,7 +219,9 @@ function PrimaryAction() {
   const branch = useWs((s) => s.branch);
   const count = useWs((s) => Object.keys(s.drafts).length);
   const status = useWs((s) => s.save.status);
-  const mode = useSettings((s) => s.publishMode);
+  const may = useWs(mayPublish);
+  const chosen = useSettings((s) => s.publishMode);
+  const mode = may ? chosen : 'change-requests';
   const cr = useWs(currentCR);
   const [merging, setMerging] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -242,8 +245,8 @@ function PrimaryAction() {
         </Button>
       )}
       {!isLive && cr && (
-        <Button variant="primary" icon={GitMerge} onClick={() => setMerging(true)}>
-          <span className="st-hide-narrow">Merge</span>
+        <Button variant="primary" icon={may ? GitMerge : Send} onClick={() => setMerging(true)}>
+          <span className="st-hide-narrow">{may ? 'Merge' : 'Ask to publish'}</span>
         </Button>
       )}
       <MergeDialog open={merging} onClose={() => setMerging(false)} cr={cr} />
@@ -252,8 +255,14 @@ function PrimaryAction() {
   );
 }
 
-/** Review + merge a change request: what changed, then publish. */
-export function MergeDialog({ open, onClose, cr }) {
+/** Review + merge a change request, or, for someone whose work an admin puts live, how to ask. */
+export function MergeDialog(props) {
+  const may = useWs(mayPublish);
+  return may ? <MergeNow {...props} /> : <AskToPublish {...props} />;
+}
+
+/** What changed, then publish. */
+function MergeNow({ open, onClose, cr }) {
   const live = useWs((s) => s.live);
   const drafts = useWs((s) => s.drafts);
   const kind = useWs((s) => s.kind);

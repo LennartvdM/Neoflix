@@ -74,6 +74,11 @@ export const useWs = (selector) => useStore(ws, selector);
 let backend = null;
 export const getBackend = () => backend;
 
+/** Whether this person's work goes live by their own hand; else an admin merges it (server/accounts.js). */
+export const mayPublish = (s = ws.get()) => s.user?.publishes !== false;
+/** Do edits made on live start a change request? Always, for someone who can't publish. */
+const viaChangeRequests = () => !mayPublish() || settings.get().publishMode === 'change-requests';
+
 // path → { content?, base64?, sha } for the current branch (outside React state)
 let cache = new Map();
 let inflight = new Map();
@@ -699,7 +704,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   let { branch, live } = ws.get();
   let list = Object.values(ws.get().drafts);
   if (!list.length) return null;
-  const crMode = settings.get().publishMode === 'change-requests';
+  const crMode = viaChangeRequests();
   let opened = null; // a change request this save started
 
   // A change request someone already merged or closed takes no more edits:
@@ -973,7 +978,15 @@ export async function mergeChangeRequest(cr) {
   // meanwhile, the merge is refused rather than publishing it unseen.
   const sha = editing ? ws.get().head : cr.headSha;
   // The commit on live says what changed, as the change request did.
-  const merged = asCR(await backend.mergeChangeRequest(cr.id, { message: `${cr.title} (#${cr.number ?? cr.id})${cr.summary ? `\n\n${cr.summary}` : ''}`, sha }));
+  const message = `${cr.title} (#${cr.number ?? cr.id})${cr.summary ? `\n\n${cr.summary}` : ''}`;
+  const merged = asCR(
+    await backend.mergeChangeRequest(cr.id, { message, sha }).catch((e) => {
+      // An admin changed this since the Studio was opened.
+      if (e.detail?.github?.reason !== 'asks-first') throw e;
+      ws.set((s) => ({ user: { ...s.user, publishes: false } }));
+      throw new StudioError('invalid', 'An admin of this site puts your work live now. Your change request is saved and waiting for them.');
+    })
+  );
   ws.set((s) => ({ crs: s.crs.map((c) => (c.id === merged.id ? merged : c)) }));
   if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
   else if (ws.get().branch === ws.get().live) {

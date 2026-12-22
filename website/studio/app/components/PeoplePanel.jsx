@@ -10,7 +10,7 @@
  */
 import React, { useEffect, useId, useState } from 'react';
 import { Users, UserPlus, UserMinus, ShieldCheck, LogIn, History, Copy } from 'lucide-react';
-import { getBackend, useWs } from '../state/workspace.js';
+import { getBackend, mayPublish, useWs } from '../state/workspace.js';
 import { startGoogleSignIn, isGateSession } from '../lib/googleSignIn.js';
 import { loadToken, isRemembered } from '../../core/backends/githubAuth.js';
 import { loadProfile } from '../lib/profile.js';
@@ -22,9 +22,13 @@ const STUDIO_URL = `${STUDIO.siteUrl}/studio/`;
 const when = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const day = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 
+// The log's words (server/accounts.js), each followed by the address.
+const DID = { invited: 'invited', removed: 'removed', 'may-publish': 'let publish their own work:', 'asks-first': 'chose that an admin publishes the work of' };
+
 /** The role line for everyone, in the Account panel. */
 export function RoleLine() {
   const role = useWs((s) => s.user?.role);
+  const may = useWs(mayPublish);
   if (!role) return null;
   return role === 'admin' ? (
     <>
@@ -37,7 +41,7 @@ export function RoleLine() {
     <>
       <dt>Role</dt>
       <dd>
-        <strong>Moderator</strong> <span className="st-muted">— you can edit; the site’s admins decide who else can sign in</span>
+        <strong>Moderator</strong> <span className="st-muted">{may ? '— you can edit and publish; the site’s admins decide who else can sign in' : '— you can edit; an admin of the site puts your work live'}</span>
       </dd>
     </>
   );
@@ -49,6 +53,7 @@ export default function PeoplePanel() {
   const [state, setState] = useState({ status: 'loading', data: null, error: null });
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
+  const [publishes, setPublishes] = useState(true);
   const [busy, setBusy] = useState(null); // 'invite' | an email being removed
   const [justInvited, setJustInvited] = useState(null);
   const [showLog, setShowLog] = useState(false);
@@ -75,14 +80,30 @@ export default function PeoplePanel() {
     e.preventDefault();
     setBusy('invite');
     try {
-      const data = await backend.inviteAccount(email.trim(), name.trim());
+      const data = await backend.inviteAccount(email.trim(), name.trim(), publishes);
       setState({ status: 'ready', data, error: null });
       setJustInvited(email.trim().toLowerCase());
       setEmail('');
       setName('');
+      setPublishes(true);
     } catch (err) {
       if (err?.detail?.reason === 'fresh-sign-in') setState((s) => ({ ...s, data: { ...s.data, you: { ...s.data.you, fresh: false } } }));
       else toast(err?.message || String(err), { tone: 'danger' });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function letPublish(m, may) {
+    setBusy(m.email);
+    try {
+      setState({ status: 'ready', data: await backend.setAccountPublishes(m.email, may), error: null });
+      toast(may ? `${m.name || m.email} publishes their own work now` : `An admin puts ${m.name || m.email}’s work live now`);
+    } catch (err) {
+      if (err?.detail?.reason === 'fresh-sign-in') {
+        const ok = await ask.confirm({ title: 'Confirm it’s you first', message: 'Letting someone publish needs a Google sign-in from the last few minutes, as inviting does. It brings you straight back here.', confirmLabel: 'Sign in again' });
+        if (ok) return freshAgain();
+      } else toast(err?.message || String(err), { tone: 'danger' });
     } finally {
       setBusy(null);
     }
@@ -146,7 +167,7 @@ export default function PeoplePanel() {
             <h3>
               <Users size={14} aria-hidden="true" /> Moderators
             </h3>
-            <p className="st-people-note">Can edit and publish, but can never invite or remove anyone, or see this list.</p>
+            <p className="st-people-note">Can edit, but can never invite or remove anyone, or see this list. For each of them you choose who puts their work live.</p>
             {d.moderators.length ? (
               <ul className="st-people-list">
                 {d.moderators.map((m) => (
@@ -155,6 +176,16 @@ export default function PeoplePanel() {
                     <span className="st-muted st-people-mail">
                       {m.name ? `${m.email} · ` : ''}invited by {m.by} on {day(m.at)}
                     </span>
+                    <select
+                      className="st-select st-people-publishes"
+                      aria-label={`Who puts the work of ${m.name || m.email} live`}
+                      value={m.publishes === false ? 'admin' : 'self'}
+                      disabled={!!busy}
+                      onChange={(e) => letPublish(m, e.target.value === 'self')}
+                    >
+                      <option value="self">Publishes their own work</option>
+                      <option value="admin">An admin puts it live</option>
+                    </select>
                     <Button size="sm" variant="ghost" icon={UserMinus} loading={busy === m.email} onClick={() => remove(m)}>
                       Remove
                     </Button>
@@ -206,6 +237,12 @@ export default function PeoplePanel() {
                 <Field label="Their name" hint="Optional. Shown on their work; otherwise their Google name is used." htmlFor={`${id}-name`}>
                   <input id={`${id}-name`} className="st-input" type="text" autoComplete="off" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
                 </Field>
+                <Field label="Who puts their work live" hint="You can change this at any time." htmlFor={`${id}-pub`}>
+                  <select id={`${id}-pub`} className="st-select" value={publishes ? 'self' : 'admin'} onChange={(e) => setPublishes(e.target.value === 'self')}>
+                    <option value="self">They do it themselves</option>
+                    <option value="admin">An admin, after looking at it</option>
+                  </select>
+                </Field>
                 <div className="st-people-actions">
                   <Button type="submit" variant="primary" icon={UserPlus} loading={busy === 'invite'} disabled={!email.trim()}>
                     Invite as moderator
@@ -221,13 +258,13 @@ export default function PeoplePanel() {
           {d.log.length > 0 && (
             <div className="st-people-group">
               <button type="button" className="st-people-logtoggle" aria-expanded={showLog} onClick={() => setShowLog((v) => !v)}>
-                <History size={14} aria-hidden="true" /> {showLog ? 'Hide' : 'Show'} who invited and removed whom ({d.log.length})
+                <History size={14} aria-hidden="true" /> {showLog ? 'Hide' : 'Show'} what the admins changed ({d.log.length})
               </button>
               {showLog && (
                 <ol className="st-people-log">
                   {d.log.map((e, i) => (
                     <li key={i}>
-                      <span className="st-muted">{when(e.at)}</span> {e.by} {e.what === 'invited' ? 'invited' : 'removed'} <strong>{e.email}</strong>
+                      <span className="st-muted">{when(e.at)}</span> {e.by} {DID[e.what] || e.what} <strong>{e.email}</strong>
                     </li>
                   ))}
                 </ol>

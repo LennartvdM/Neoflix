@@ -220,3 +220,58 @@ test('the owner signed in with GitHub manages accounts too; strangers get nothin
   assert.equal((await t.ask('/studio-api/accounts')).status, 401);
   assert.equal((await t.accounts('nfs1.forged.token')).status, 401);
 });
+
+const REPO = '/studio-api/gate/repos/LennartvdM/Neoflix';
+const SHA = 'a'.repeat(40);
+
+test('a moderator whose work an admin puts live can do everything but change the live site', async () => {
+  const t = setup();
+  const admin = await t.signIn(ADMIN);
+  await t.accounts(admin, 'POST', { email: 'mod@example.com', publishes: false });
+  const mod = await t.signIn('mod@example.com');
+  assert.equal((await (await t.me(mod)).json()).studio_publishes, false);
+  const call = async (token, method, path, body = {}) => (await t.ask(REPO + path, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) })).status;
+
+  const live = [
+    ['PUT', '/pulls/7/merge', { merge_method: 'squash' }],
+    ['PATCH', '/git/refs/heads/main', { sha: SHA }],
+    ['PATCH', '/git/refs/heads/studio/../main', { sha: SHA }],
+    ['PATCH', '/git/refs/heads/studio/%2e%2e/main', { sha: SHA }],
+    ['PATCH', '/git/refs/heads/studio%2fx', { sha: SHA }],
+    ['POST', '/merges', { base: 'main', head: 'studio/x' }],
+    ['POST', '/git/refs', { ref: 'refs/heads/main', sha: SHA }],
+  ];
+  for (const [method, path, body] of live) assert.equal(await call(mod, method, path, body), 403, `${method} ${path}`);
+  const own = [
+    ['POST', '/git/refs', { ref: 'refs/heads/studio/x', sha: SHA }],
+    ['PATCH', '/git/refs/heads/studio/x', { sha: SHA }],
+    ['POST', '/pulls', { head: 'studio/x', base: 'main', title: 'x' }],
+    ['PATCH', '/pulls/7', { title: 'y' }],
+    ['POST', '/merges', { base: 'studio/x', head: 'main' }],
+  ];
+  for (const [method, path, body] of own) assert.equal(await call(mod, method, path, body), 200, `${method} ${path}`);
+  assert.equal(await call(admin, 'PUT', '/pulls/7/merge', {}), 200, 'an admin merges');
+});
+
+test('who publishes is an admin’s to change: taking it back at once, giving it after a fresh sign-in', async () => {
+  const t = setup();
+  const admin = await t.signIn(ADMIN);
+  await t.accounts(admin, 'POST', { email: 'mod@example.com' });
+  const mod = await t.signIn('mod@example.com');
+  assert.equal((await (await t.me(mod)).json()).studio_publishes, true, 'as every moderator before this could');
+  assert.equal((await t.accounts(mod, 'PATCH', { email: 'mod@example.com', publishes: true })).status, 403);
+
+  t.tick(20 * MIN);
+  const back = await (await t.accounts(admin, 'PATCH', { email: 'mod@example.com', publishes: false })).json();
+  assert.equal(back.moderators[0].publishes, false);
+  assert.equal((await (await t.me(mod)).json()).studio_publishes, false, 'in the session that was already open');
+  assert.equal((await (await t.accounts(admin, 'PATCH', { email: 'mod@example.com', publishes: true })).json()).reason, 'fresh-sign-in');
+  const again = await t.signIn(ADMIN);
+  const given = await (await t.accounts(again, 'PATCH', { email: 'mod@example.com', publishes: true })).json();
+  assert.equal(given.moderators[0].publishes, undefined);
+  assert.deepEqual(given.log.map((e) => e.what), ['may-publish', 'asks-first', 'invited']);
+
+  assert.equal((await t.accounts(again, 'PATCH', { email: OWNER, publishes: false })).status, 409, 'an admin always can');
+  assert.equal((await t.accounts(again, 'PATCH', { email: 'nobody@example.com', publishes: false })).status, 409);
+  assert.equal((await t.accounts(again, 'PATCH', { email: 'mod@example.com' })).status, 400);
+});

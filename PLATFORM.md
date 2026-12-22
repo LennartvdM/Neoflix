@@ -83,8 +83,11 @@ What ties it to Neoflix, largest first:
 - [x] A guided start for a blank site: from the first headline to live.
 - [ ] The site's name, address and contact, set from the Studio. They are
       in `site.config.js`, which the sign-in gate rightly refuses to editors.
-- [ ] Hand-holding as a setting: how much the Studio explains, and whether
-      publishing asks for a second pair of eyes. The owner turns it down.
+- [x] A second pair of eyes before publishing, chosen for each person and
+      kept by the server.
+- [ ] How much the Studio explains, as one setting she turns down.
+- [ ] An admin hears that something waits for them. Now the writer copies a
+      message; the Studio has no way of sending one.
 - [x] A way for other sites to take updates, and to decline them:
       `scripts/update.mjs`.
 - [ ] Updates without a terminal: a button that puts one on a branch, as a
@@ -257,3 +260,15 @@ says is the better question. A test holds the steps against the starter's
 words, or a changed sentence there would tick a step by itself. The walk
 also showed two clumsy lines in change summaries ("the under the headline",
 "edit /"), fixed for every site.
+
+**2026-12-22, a second pair of eyes.** *Expected:* people let go of each
+other in steps, so "may edit" and "may publish" have to be two things. An
+admin now chooses for each moderator who puts their work live. The gate holds
+it: a call that can change the live branch is refused for someone whose work
+waits for an admin, whatever their browser sends. Everyone invited before
+this publishes as they did. *Proven:* the built Studio with the real gate
+against an imitation GitHub: invited, edited, asked, a merge sent by hand
+refused, merged by the admin. *Not proven:* on Netlify with a real Google
+sign-in. *Limit:* it holds for people who sign in with Google. Whoever signs
+in with GitHub has GitHub's own rights, and a protected branch there is the
+way to say the same.

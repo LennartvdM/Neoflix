@@ -10,7 +10,9 @@
  *   moderator   an address an admin invited here. Edits like an admin, but
  *               can never invite, remove or list anyone, and nothing in the
  *               Studio can make one an admin: there is no code that writes
- *               STUDIO_EDITORS.
+ *               STUDIO_EDITORS. An admin chooses for each whether what
+ *               they write goes live by their own hand, or waits in its
+ *               change request until an admin merges it (`publishes: false`).
  *
  * So an admin whose Google account is taken over can let others in, but
  * only as moderators, and every one of them can be shown the door from
@@ -66,7 +68,7 @@ export function createAccounts({ store, now = () => Date.now(), sleep = (ms) => 
   }
 
   /** An admin (`by`, how the log names them) invites `email`. */
-  function invite({ email, name, by }) {
+  function invite({ email, name, by, publishes = true }) {
     const at = new Date(now()).toISOString();
     const day = dayOf(now());
     return change((d) => {
@@ -74,8 +76,22 @@ export function createAccounts({ store, now = () => Date.now(), sleep = (ms) => 
       if (Object.keys(d.moderators).length >= MAX_MODERATORS) throw new AccountsError('full', `There are already ${MAX_MODERATORS} moderators. Remove someone first.`);
       const today = d.log.filter((e) => e.what === 'invited' && e.by === by && dayOf(Date.parse(e.at)) === day).length;
       if (today >= INVITES_PER_DAY) throw new AccountsError('limit', `That’s ${INVITES_PER_DAY} invitations today, the most one person can send in a day. Try again tomorrow.`);
-      d.moderators[email] = { name: name || null, by, at };
+      d.moderators[email] = { name: name || null, by, at, ...(publishes ? {} : { publishes: false }) };
       d.log.push({ at, what: 'invited', email, by });
+      return d;
+    });
+  }
+
+  /** An admin (`by`) decides whether the moderator `email` may put work live. */
+  function setPublishes({ email, by, publishes }) {
+    const at = new Date(now()).toISOString();
+    return change((d) => {
+      const m = d.moderators[email];
+      if (!m) throw new AccountsError('missing', `${email} isn’t a moderator.`);
+      if ((m.publishes !== false) === publishes) return d;
+      if (publishes) delete m.publishes;
+      else m.publishes = false;
+      d.log.push({ at, what: publishes ? 'may-publish' : 'asks-first', email, by });
       return d;
     });
   }
@@ -91,5 +107,5 @@ export function createAccounts({ store, now = () => Date.now(), sleep = (ms) => 
     });
   }
 
-  return { read, moderator, invite, remove };
+  return { read, moderator, invite, setPublishes, remove };
 }

@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
-import { useWs, save, switchBranch, openChangeRequest } from '../state/workspace.js';
+import { useWs, mayPublish, save, switchBranch, openChangeRequest } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useSummary, findByPath } from '../state/tree.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
@@ -246,7 +246,8 @@ export default function CommandPalette() {
   const pending = useWs((s) => s.pending);
   const draftCount = useWs((s) => Object.keys(s.drafts).length);
   const preview = useSettings((s) => s.preview);
-  const publishMode = useSettings((s) => s.publishMode);
+  const chosenMode = useSettings((s) => s.publishMode);
+  const publishMode = useWs(mayPublish) ? chosenMode : 'change-requests';
   const sidebar = useUi((s) => s.sidebar);
   const ask = useAsk();
   const newPage = useNewPage();

@@ -393,18 +393,26 @@ decide it yourself, write the entry as `Jane Smith <jane@example.com>` in
 
 **Admins and moderators.** Admins (`STUDIO_EDITORS`) can invite people
 from *Settings → People*; whoever they invite is a **moderator**, who can
-edit and publish like an admin, but can never invite or remove anyone or
+edit like an admin, but can never invite or remove anyone or
 see that list, and nothing in the Studio can make one an admin — no code
 writes `STUDIO_EDITORS`. The rules are the server's (`server/accounts.js`,
 `gate.js`; `test/accounts.test.mjs`), so they hold whatever a browser sends.
 They are built for an admin's Google account falling into the wrong hands:
 
+- **Who puts their work live.** For each moderator an admin chooses:
+  *Publishes their own work* (the default), or *An admin puts it live*.
+  With the second, their *Merge* is *Ask to publish*, which gives them a
+  message with the link to send an admin (the Studio sends no mail), and
+  saving on live always starts a change request. The server refuses any call
+  of theirs that would change the live branch, so it isn't only a hidden
+  button. Taking it back works at once, in a Studio that is already open too;
+  letting someone publish needs a fresh sign-in, as inviting does.
 - **A fresh sign-in to invite.** An invitation needs a Google sign-in
   from the last 15 minutes (the Studio offers *Confirm it's you*), so a
   stolen session alone lets nobody in.
 - **Caps.** Five invitations a day per admin, 25 moderators in all.
-- **A log.** Every invitation and removal is kept with who did it and
-  when, under *Show who invited and removed whom*; nothing in the Studio
+- **A log.** Every invitation, removal and change of who publishes is kept
+  with who did it and when, under *Show what the admins changed*; nothing in the Studio
   edits it.
 - **Removal is immediate.** Any admin can remove any moderator; within a
   minute their open Studio stops working and they can't sign back in.
@@ -419,7 +427,7 @@ never in the public repository. Signed in with GitHub, anyone who can push
 to the repository counts as an admin here.
 
 **Treat that list like the repository's collaborator list.** Whoever can
-sign in can publish, and what the Studio publishes includes the site's JS
+sign in can publish (unless an admin chose otherwise for them), and what the Studio publishes includes the site's JS
 content modules, which the build and every visitor's browser run. The
 server narrows a session to what the Studio does (files under
 `docs-content/` and those content modules, a paper's PDF directly under

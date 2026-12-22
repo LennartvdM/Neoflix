@@ -24,6 +24,7 @@
  *   POST /studio-api/diary { findings } → add what the watch saw on the live site
  *   GET  /studio-api/accounts           → who may sign in, and the log (admins only)
  *   POST /studio-api/accounts { email, name } → invite a moderator (admins, fresh sign-in)
+ *   PATCH /studio-api/accounts { email, publishes } → whether a moderator may put work live (admins)
  *   DELETE /studio-api/accounts { email } → remove a moderator (admins)
  *   GET  /studio-api/holders            → who holds the repository, the credential, the settings
  *                                         (holders.js; admins only, and never a value)
@@ -60,7 +61,9 @@
  * Who is on that list: the admins in STUDIO_EDITORS, and the moderators
  * they invited from the Studio (accounts.js, which says why the two differ).
  * Both are asked for on every call, not just at sign-in, so a moderator who
- * is removed is out within ROLE_CACHE_MS.
+ * is removed is out within ROLE_CACHE_MS. A moderator whose work waits for
+ * an admin (`publishes: false`) can do everything here but change the live
+ * branch: PUBLISHES below names the calls that do.
  *
  * Settings, all Netlify environment variables (STUDIO.md, "Sign in with
  * Google"):
@@ -155,6 +158,11 @@ export const ROUTES = [
   ['GET', /^\/issues\/\d+\/comments$/],
   ['POST', /^\/issues\/\d+\/comments$/],
 ];
+
+// Of those, the ones that change the live site. Everything else the Studio
+// writes lands on a change request's own branch, under studio/ (`gate` below).
+const PUBLISHES = (method, sub) =>
+  (method === 'PUT' && /\/merge$/.test(sub)) || (method === 'PATCH' && sub.startsWith('/git/refs/') && !sub.startsWith('/git/refs/heads/studio/'));
 
 // Response headers worth passing back to the Studio.
 const PASS_HEADERS = ['content-type', 'etag', 'last-modified', 'retry-after', 'x-ratelimit-limit', 'x-ratelimit-remaining', 'x-ratelimit-reset', 'x-github-request-id'];
@@ -339,16 +347,16 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   // --- who may sign in --------------------------------------------------------
   const accountsStore = () => (typeof accounts === 'function' ? accounts() : accounts);
   const known = new Map(); // email → { who, until }
-  /** { role: 'admin' | 'moderator', name } for an address allowed in, else null. */
+  /** { role: 'admin' | 'moderator', name, publishes } for an address allowed in, else null. */
   async function roleOf(email) {
-    if (cfg.editors.has(email)) return { role: 'admin', name: cfg.editors.get(email) };
+    if (cfg.editors.has(email)) return { role: 'admin', name: cfg.editors.get(email), publishes: true };
     if (!cfg.invites) return null;
     const a = accountsStore();
     if (!a) return null;
     const hit = known.get(email);
     if (hit && hit.until > now()) return hit.who;
     const m = await a.moderator(email);
-    const who = m ? { role: 'moderator', name: m.name || null } : null;
+    const who = m ? { role: 'moderator', name: m.name || null, publishes: m.publishes !== false } : null;
     known.set(email, { who, until: now() + ROLE_CACHE_MS });
     return who;
   }
@@ -559,7 +567,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
 
     const method = req.method.toUpperCase();
     if (method === 'GET' && rest === '/user') {
-      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role }, renewed);
+      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role, studio_publishes: who.publishes }, renewed);
     }
 
     // /repos/{owner}/{repo}… on this repository only, one of the routes above.
@@ -570,6 +578,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (!(lower === repoPrefix || lower.startsWith(`${repoPrefix}/`))) return json(403, { message: 'The Studio only works on its own repository.' });
     const sub = rest.slice(repoPrefix.length);
     if (!ROUTES.some(([m, re]) => m === method && re.test(sub))) return json(403, { message: `The Studio doesn't use ${method} ${sub || '/'}.` });
+    if (!who.publishes && PUBLISHES(method, sub)) return json(403, { reason: 'asks-first', message: 'An admin of this site puts your work live.' }, renewed);
 
     // File contents (up to megabytes of base64) go through untouched and unparsed.
     const raw = method === 'POST' && sub === '/git/blobs' ? await req.arrayBuffer() : null;
@@ -798,7 +807,13 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
         if (!me.fresh) return json(403, { reason: 'fresh-sign-in', message: 'To invite someone, sign in with Google again first. It keeps a stolen sign-in from letting others in.' });
         if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin already.` });
         const name = typeof body.name === 'string' ? plainName(body.name).slice(0, 80) || null : null;
-        await a.invite({ email, name, by: me.by });
+        await a.invite({ email, name, by: me.by, publishes: body.publishes !== false });
+      } else if (req.method === 'PATCH') {
+        if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin, and admins can always publish.` });
+        if (typeof body.publishes !== 'boolean') return json(400, { reason: 'publishes', message: 'Say whether they may publish.' });
+        // Giving someone more needs a fresh sign-in, as inviting does; taking it back never waits.
+        if (body.publishes && !me.fresh) return json(403, { reason: 'fresh-sign-in', message: 'To let someone publish, sign in with Google again first.' });
+        await a.setPublishes({ email, by: me.by, publishes: body.publishes });
       } else {
         if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin: only the site’s owner can change that, in Netlify.` });
         await a.remove({ email, by: me.by });
@@ -849,7 +864,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
       if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
-      if (p === '/studio-api/accounts' && ['GET', 'POST', 'DELETE'].includes(req.method)) return await accountsPage(req);
+      if (p === '/studio-api/accounts' && ['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) return await accountsPage(req);
       if (p === '/studio-api/holders' && req.method === 'GET') return await holdersPage(req);
       return json(404, { message: 'Not found.' });
     } catch (e) {

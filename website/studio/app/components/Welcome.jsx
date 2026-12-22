@@ -80,7 +80,7 @@ export default function Welcome() {
               </span>
               <div>
                 <strong>Nothing goes live by accident</strong>
-                <span>Your edits collect in a change request. Visitors see them when you merge it — and History can bring back any earlier version.</span>
+                <span>Your edits collect in a change request. Visitors see them once it is merged — and History can bring back any earlier version.</span>
               </div>
             </li>
             <li>
@@ -147,7 +147,7 @@ const STOPS = [
     side: 'bottom-end',
     sidebar: false,
     title: 'Live, or a change request',
-    body: 'This says what you’re looking at. Your first save starts a change request; visitors only see it once you merge it.',
+    body: 'This says what you’re looking at. Your first save starts a change request; visitors only see it once that is merged.',
   },
   {
     target: 'account',

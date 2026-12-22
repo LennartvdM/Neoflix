@@ -15,7 +15,7 @@ import {
 import TopBar from '../components/TopBar.jsx';
 import { FIRST_STEPS } from '../../../site.start.js';
 import { useSettings, setSetting, settings, applyTheme, DEFAULT_SETTINGS } from '../state/settings.js';
-import { useWs } from '../state/workspace.js';
+import { mayPublish, useWs } from '../state/workspace.js';
 import { useSignOut, useSessionFacts } from '../components/account.jsx';
 import { ui } from '../state/ui.js';
 import { STUDIO } from '../config.js';
@@ -185,6 +185,8 @@ const INTERVALS = [5, 10, 30, 60, 120, 300];
 const secondsLabel = (n) => (n < 60 ? `${n} seconds` : n === 60 ? '1 minute' : `${n / 60} minutes`);
 
 function Saving({ s, kind }) {
+  const may = useWs(mayPublish);
+  const viaRequests = !may || s.publishMode === 'change-requests';
   const name = useId();
   const fallback = kind === 'local' ? 4 : 30;
   const choices = [
@@ -204,7 +206,8 @@ function Saving({ s, kind }) {
   ];
   return (
     <Panel icon={UploadCloud} title="Saving & publishing">
-      <Row stack label="When you save on the live version" desc="Inside a change request, saving always stays in that change request — this choice is about edits made to the live version.">
+      {!may && <Row label="An admin puts your work live" desc="What you save waits in a change request, where you can see it, share it and keep changing it. Visitors see it once an admin of this site merges it." />}
+      {may && <Row stack label="When you save on the live version" desc="Inside a change request, saving always stays in that change request — this choice is about edits made to the live version.">
         <div className="st-choice-group" role="radiogroup" aria-label="When you save on the live version">
           {choices.map((c) => {
             const Icon = c.icon;
@@ -222,7 +225,7 @@ function Saving({ s, kind }) {
             );
           })}
         </div>
-      </Row>
+      </Row>}
       <Row
         inline
         label="Save automatically"
@@ -230,7 +233,7 @@ function Saving({ s, kind }) {
           <>
             <p>
               Saves a little while after you stop typing
-              {s.publishMode === 'change-requests' ? '; on the live version, the first automatic save starts a change request for you' : ''}.
+              {viaRequests ? '; on the live version, the first automatic save starts a change request for you' : ''}.
             </p>
             <p>Even with this off nothing is lost: unsaved edits are kept in this browser until you save or discard them.</p>
           </>

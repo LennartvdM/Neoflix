@@ -218,7 +218,7 @@ export class GitHubBackend {
     return {
       // Through the gate, `login` is an opaque id and the address comes
       // separately: it is for showing her, never for anything sent to GitHub.
-      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github', role: u.studio_role || null, ...(u.studio_via ? { email: u.email || null } : {}) },
+      user: { login: u.login, name: u.name || u.login, avatarUrl: u.avatar_url || null, via: u.studio_via || 'github', role: u.studio_role || null, publishes: u.studio_publishes !== false, ...(u.studio_via ? { email: u.email || null } : {}) },
       repo: { owner: r.owner?.login || this.#owner, name: r.name, defaultBranch: r.default_branch, htmlUrl: r.html_url },
     };
   }
@@ -283,8 +283,13 @@ export class GitHubBackend {
   }
 
   /** Invite a moderator. Needs a recent Google sign-in (detail.reason 'fresh-sign-in'). */
-  inviteAccount(email, name) {
-    return this.#ownServer('/accounts', { method: 'POST', body: { email, name }, ok: (d) => Array.isArray(d.moderators) });
+  inviteAccount(email, name, publishes = true) {
+    return this.#ownServer('/accounts', { method: 'POST', body: { email, name, publishes }, ok: (d) => Array.isArray(d.moderators) });
+  }
+
+  /** Whether a moderator puts their own work live, or an admin does. Letting them needs a recent sign-in. */
+  setAccountPublishes(email, publishes) {
+    return this.#ownServer('/accounts', { method: 'PATCH', body: { email, publishes }, ok: (d) => Array.isArray(d.moderators) });
   }
 
   /** Remove a moderator. */

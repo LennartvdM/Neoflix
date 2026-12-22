@@ -47,7 +47,9 @@ working in; they're short, and GitHub renders them when browsing too.
   the GitHub work for editors without a GitHub account and lets through
   only the calls `github.js` makes (`ROUTES`; `gate.test.mjs` checks).
   Admins are `STUDIO_EDITORS` (Netlify); the moderators they invite
-  (`server/accounts.js`) can edit but never invite, and nothing may let
+  (`server/accounts.js`) can edit but never invite. An admin chooses for
+  each whether their work goes live by their own hand; a call that can
+  change the live branch belongs in `PUBLISHES` in the gate. Nothing may let
   the Studio write the admin list: that line is the defence against a
   stolen admin account (`accounts.test.mjs`). Addresses stay out of the
   public repository.

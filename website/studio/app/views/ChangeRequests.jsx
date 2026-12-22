@@ -17,7 +17,7 @@ import {
   CheckCircle2, Check, Send, FoldVertical, UnfoldVertical, Eye, FileDiff, CircleDot, XCircle, ArrowRightLeft,
 } from 'lucide-react';
 import {
-  ws, useWs, getBackend, switchBranch, refreshChangeRequests, refreshThreads, openChangeRequest, discardPending, updateChangeRequest,
+  ws, useWs, getBackend, switchBranch, refreshChangeRequests, refreshThreads, openChangeRequest, discardPending, mayPublish, updateChangeRequest,
   closeChangeRequest, updateFromLive, replyThread, resolveThread,
 } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -416,6 +416,7 @@ function CRDetail({ cr }) {
   const touchesDocs = files.some((f) => f.path.startsWith(`${STUDIO.docsRoot}/`));
   const nothingToMerge = cmp.status === 'ready' && files.length === 0 && !unsaved;
 
+  const may = useWs(mayPublish);
   const [merging, setMerging] = useState(false);
   const [busy, setBusy] = useState(null);
 
@@ -527,12 +528,12 @@ function CRDetail({ cr }) {
                 />
                 <Button
                   variant="primary"
-                  icon={GitMerge}
+                  icon={may ? GitMerge : Send}
                   onClick={() => setMerging(true)}
                   disabled={nothingToMerge || busy === 'close'}
-                  title={nothingToMerge ? 'Nothing to merge yet — no changes compared with live' : 'Publish these changes to the live site'}
+                  title={nothingToMerge ? 'Nothing to merge yet — no changes compared with live' : may ? 'Publish these changes to the live site' : 'An admin puts these changes on the live site'}
                 >
-                  Merge
+                  {may ? 'Merge' : 'Ask to publish'}
                 </Button>
               </>
             )}
