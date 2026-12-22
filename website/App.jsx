@@ -8,6 +8,7 @@ import { TransitionProvider } from './shared/motion/TransitionContext';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import ErrorBoundary from './shared/ErrorBoundary';
+import WalkCard from './travelling/WalkCard';
 
 // Every page is its own chunk. Before this, one bundle carried all five
 // pages (each with both its desktop and mobile tree) plus the docs
@@ -162,6 +163,9 @@ export default function App() {
     <Router basename={import.meta.env.BASE_URL?.replace(/\/$/, '') || ''}>
       <TransitionProvider>
         <AppShell />
+        {/* Outside every page: it comes along from the travelling
+            interface to the page of a source, and leads back. */}
+        <WalkCard />
       </TransitionProvider>
     </Router>
   );

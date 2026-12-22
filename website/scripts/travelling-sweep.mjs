@@ -4,7 +4,8 @@
 // falls. This opens the built page (dist/) at every place, stays until
 // everything is up, and reports text lying over text, text cut off or
 // hanging out of its card, a headline word broken over two lines, and, in a narrow window, anything
-// that sticks out of it. Not part of the build: it needs a browser.
+// that sticks out of it. It also walks a few steps, opens a source and
+// comes back. Not part of the build: it needs a browser.
 //
 //   bash build.sh && node website/scripts/travelling-sweep.mjs
 
@@ -156,7 +157,35 @@ async function narrow() {
   await page.close();
 }
 
-await Promise.all([visit(), visit(), visit(), visit(), narrow()]);
+/** A walk by the keys: cards pile up, a source opens, and its card leads back. */
+async function walk() {
+  const page = await browser.newPage({ viewport: { width: STAGE.w, height: STAGE.h } });
+  page.on('pageerror', (e) => found.push(`walk: ${e.message}`));
+  page.setDefaultTimeout(8000);
+  const state = () => page.evaluate(() => [window.location.search, ...[...document.querySelectorAll('.trv-pile__hd')].map((e) => e.textContent)].join(' | '));
+  try {
+    await page.goto(`${base}${addressOf(0, 0)}`);
+    await page.waitForTimeout(1500);
+    for (const key of ['ArrowDown', 'ArrowRight', 'ArrowDown']) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(1900);
+    }
+    const before = await state();
+    if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
+    await page.locator('.trv-console__depth button').nth(2).click();
+    await page.waitForTimeout(1000);
+    await page.locator('a.trv-sat.slip[href^="/"]').first().click({ position: { x: 50, y: 90 } });
+    await page.locator('.walk-card__back').click();
+    await page.waitForTimeout(1500);
+    if ((await state()) !== before) found.push(`walk: back from a source is not where it left: ${await state()}`);
+    if (await page.locator('.walk-card').count()) found.push('walk: the card is still there after coming back');
+  } catch (e) {
+    found.push(`walk: ${e.message.split('\n')[0]}`);
+  }
+  await page.close();
+}
+
+await Promise.all([visit(), visit(), visit(), visit(), narrow(), walk()]);
 await browser.close();
 server.close();
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
+import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
   STAGE,
   HUB,
@@ -108,13 +109,6 @@ function init(start, onStory) {
     pile: [],
   };
 }
-
-/**
- * The walk, kept while the reader is off reading a source on this site,
- * so that Back finds the same station with the same pile and trail. In
- * memory only: a reload starts from the address, as any link does.
- */
-let away = null;
 
 function reducer(state, action) {
   switch (action.type) {
@@ -550,9 +544,7 @@ function Pile({ pile, lit, tucked, apart, base, side, pileRef, held, onGo, onSto
         const level = n + (tucked ? 1 : 0);
         const [a, b] = name.split(':');
         const story = a === 's';
-        const card = story
-          ? { tag: STORY[b].tag, headline: tabLine(STORY[b]) }
-          : { tag: `${UNITS[b].name} · ${QUESTIONS[a].short}`, headline: cellOf(Number(a), Number(b))?.h || 'Not said.' };
+        const card = tabOf(name);
         return (
           <div key={name} className={`trv-pile__card level-${Math.min(level, PILE.shown + 1)}${n === 0 && aside !== name ? ' fresh' : ''}`} style={{ '--n': Math.max(level - 1, 0) }}>
             {level <= 1 ? (
@@ -584,6 +576,12 @@ function Pile({ pile, lit, tucked, apart, base, side, pileRef, held, onGo, onSto
 // A tab has two lines. A sentence with its turn that would not fit them
 // shows without the turn, not cut off in the middle of it.
 const tabLine = (beat) => (beat.turn && `${beat.h} ${beat.turn}`.length <= 64 ? `${beat.h} ${beat.turn}` : beat.h);
+/** What a carried card's tab says: `s:k` is a story card, `q:u` a station. */
+const tabOf = (name) => {
+  const [a, b] = name.split(':');
+  if (a === 's') return { tag: STORY[b].tag, headline: tabLine(STORY[b]) };
+  return { tag: `${UNITS[b].name} · ${QUESTIONS[a].short}`, headline: cellOf(Number(a), Number(b))?.h || 'Not said.' };
+};
 const sizeOfCard = (name) => {
   const [a, b] = name.split(':');
   return a === 's' ? storyBox(Number(b)) : stationAt(Number(a), Number(b));
@@ -1121,10 +1119,11 @@ function useReducedMotion() {
 export default function Travelling() {
   const [linked] = useState(() => placeAt(window.location.search));
   // Back from a source: the walk as it was left.
-  const [back] = useState(() => (away && linked && away.q === linked.q && away.u === linked.u ? away : null));
-  useEffect(() => {
-    away = null;
-  }, []);
+  const [back] = useState(() => {
+    const left = leftWalk()?.state;
+    return left && linked && left.q === linked.q && left.u === linked.u ? left : null;
+  });
+  useEffect(endWalk, []);
   const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && window.innerWidth - 32 >= 900));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
@@ -1192,7 +1191,9 @@ export default function Travelling() {
   idleRef.current = published || flow;
 
   const onLeave = () => {
-    away = stateRef.current;
+    const here = stateRef.current;
+    const name = here.s != null ? `s:${here.s}` : `${here.q}:${here.u}`;
+    leaveWalk(here, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu) => {
     // Moving on while the tracks are still being laid: they are simply there.

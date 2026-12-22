@@ -18,9 +18,6 @@ is in `README.md`; this file is why they were tried.
   lines of small print beside the first question. It may deserve a
   better place, not a smaller one.
 
-- **On a source's page nothing says you came from a walk.** Back works
-  (round 9), but only the browser's button knows it.
-
 ## For the owner
 
 - The clip "skills" has some red and orange in it (the curtain, the
@@ -35,6 +32,24 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 10. The card comes along to the source (2026-12-22)
+
+**Expected:** after round 9 a reader on a paper's page had left the walk
+without a sign of it. On the map the card you leave travels with you; it
+should not stop doing that at the edge of the map.
+
+**Tried:** the card stands at the bottom right of the source's page and
+leads back to the same station, depth and pile. At first it stayed there
+whole, and lay over a third of the text. Now it does what cards do here:
+it lands, and then sinks until only its top is left. Under the pointer
+it comes up again; × puts it away. It stays while you go from source to
+source, and is gone on the site's other pages.
+
+**Kept.** **Learned:** tidying up for this, I broke the pile, and both
+the build and the sweep called it good, because the sweep only ever
+opened places, never walked between them. It now walks three steps, opens
+a source and comes back.
 
 ### 9. Under a station is the source itself (2026-12-22)
 
