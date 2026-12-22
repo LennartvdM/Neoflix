@@ -293,15 +293,19 @@ Parts: your hands, your words, your way with a patient.
 - *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
   colleague belongs to `office.js` (`guest`), so that they are still there
   when the screen is carried out.
-- *Place.* What they make of it is the thread with a gap (`MISSED`). They
-  tilt their head and point; the gap is drawn on the board, thicker, the film
-  runs back, and it closes over the other head too.
+- *Place.* What they make of it is the thread with a gap (`MISSED`). The
+  doctor watches them, not the film. They tilt their head and tap the glass;
+  "oh, that!", and the gap is drawn on the board, thicker; the film runs back,
+  they follow it with a hand through the air, and it closes over their head
+  too. They clap hands on it.
 
 ### plan: "Nobody is waiting for it. So find a time that suits everyone."
 - *Journey.* Up with the screen, out of the office (the building waits until
   they have it: `waits`). They look left and right. Nobody.
-- *Place.* A calendar: a column per day, a row per person. Along the days;
-  one thing moves over to the next day; the session goes in; they nod.
+- *Place.* Four empty stools, and a calendar: a column per day, a row per
+  person. The session is a tile out of the screen. Along the days with it; one
+  thing is in the way and takes two hands, so the session goes on the head;
+  then up it goes, past everyone, and each of them nods.
 
 ### together: "Then watch it together. They ask. Now they see it too."
 - *Journey.* Four are waiting round a table with one stool free. The table

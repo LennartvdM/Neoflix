@@ -60,6 +60,19 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 56. The colleague and the calendar, acted (2026-12-22)
+
+From the second of the four sessions. **Peer:** a head round the corner; the
+doctor watches the colleague instead of the film; their head tilts further and
+further, they tap the glass and shrug; off to the board on the chair, the
+missing piece, back in time; the colleague follows it with a hand in the air
+and the gap closes with it; they clap hands and the chair spins home.
+**Plan:** the first heave fails; "here it is!" to four empty stools; the
+session is a small tile that is carried along the days, on the head when two
+hands are needed, and pushed up through everyone's row into a jump.
+**Left:** a frame there costs up to 687,000 triangles over all passes; what
+that does on a real graphics card is still to be seen.
+
 ### 55. Not only surgery, acted (2026-12-22)
 
 The owner: "You're allowed to be an orchestrator that spins up multiple
