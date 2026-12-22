@@ -12,18 +12,42 @@
  * with people round it. It goes on being as restless as it was; it is we
  * who stand still by then.
  *
- *   const cam = headcam({ scene })
- *   cam.pane                     the picture, to hang in the real scene
- *   cam.fit(frame, ratio)        the same frame as the stage's (stage.size)
- *   cam.at(t, clock)             second t of the recording
+ * There are four of them, one for each unit: the same work in the same
+ * light, by other hands, in another way (`TAKES`). They take turns being
+ * recorded (`record`), so four screens cost hardly more than one.
+ *
+ * It is one recorder for the whole film: the next scene takes over the
+ * picture that is on, and it does not so much as blink.
+ *
+ *   const cam = headcam(scene)
+ *   cam.take(group)              from here on the first picture hangs in this scene
+ *   cam.hang(box)                on the front of the box (the hero), wherever that goes
+ *   cam.panes[1..3]              the others', each as large as a screen
+ *   cam.at(t, clock)             second t of the recording; cam.on(clock): it just goes on
  *   cam.show({ all, melt, ink }) all: past the edges of the screen; melt: gone; ink: still in the dark
- *   cam.roll(renderer)           records this moment
+ *   cam.record(renderer, …)      records what is due
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { INK, ROLE, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
-import { ROUND, makeHero, HOME, path } from './hero.js';
+import { INK, ROLE, clamp, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
+import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
+
+/** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
+export const OPEN = { s: 1.24, y: 1.62 };
+export const SCREEN = { w: (BOX.w - 0.2) * OPEN.s, h: (BOX.h - 0.2) * OPEN.s, z: (BOX.d / 2) * OPEN.s + 0.05 };
+/** How far off it is when it lets go of our eyes: near, with its whole edge in view. */
+const LOOSE = 1.16;
+export const CLOSE = { fov: 26, reach: (LOOSE * SCREEN.h) / 2 / Math.tan((13 * Math.PI) / 180) };
+
+/** The same work, done differently: the way the hand goes, how fast, whose hands, who is with them. */
+const TAKES = [
+  { cuff: INK.iris, tempo: ROUND, start: 0, path: (a, o) => path(a / (Math.PI * 2), o), mate: ROLE.nurse, side: 1, tall: 0 },
+  { cuff: ROLE.nurse, tempo: 8, start: 0.3, path: (a, o) => o.set(Math.sin(a) * 0.62 + 0.02, 0.3 + 0.3 * Math.cos(a), 0.2 + 0.16 * Math.sin(a)), mate: ROLE.doctor, side: -1, tall: 0.08 },
+  { cuff: ROLE.other, tempo: 7.2, start: 0.6, path: (a, o) => o.set(Math.sin(a) * 0.6 + 0.24 * Math.sin(2 * a), 0.3 + 0.28 * Math.sin(a * 2 + 0.4) * Math.cos(a * 0.5) ** 2 + 0.16 * Math.cos(a), 0.22 + 0.14 * Math.cos(a)), mate: ROLE.guide, side: 1, tall: -0.05 },
+  { cuff: ROLE.guide, tempo: 9, start: 0.1, path: (a, o) => o.set(-Math.sin(a) * 0.5 + 0.18 * Math.sin(3 * a), 0.3 + 0.27 * Math.cos(a) + 0.1 * Math.cos(3 * a), 0.22 + 0.12 * Math.sin(2 * a)), mate: ROLE.nurse, side: -1, tall: 0.03 },
+];
+const SMALL = [512, Math.round((512 * SCREEN.h) / SCREEN.w)];
 
 const LENS = 64; // wide, as they are
 const TABLE = { s: 0.42, y: 1.06 };
@@ -90,7 +114,13 @@ function place() {
   return g;
 }
 
-export function headcam({ scene: outer, screen }) {
+const made = new WeakMap();
+export function headcam(outer) {
+  if (!made.has(outer)) made.set(outer, recorder(outer));
+  return made.get(outer);
+}
+
+function recorder(outer) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#d9e4f5');
   scene.environment = outer.environment;
@@ -131,8 +161,6 @@ export function headcam({ scene: outer, screen }) {
 
   const mate = person({ tone: ROLE.nurse });
   const passer = person({ tone: ROLE.other });
-  mate.position.set(0.5, 0, -0.95);
-  mate.rotation.y = -0.35;
   passer.position.set(-1.2, 0, 4.7);
   passer.rotation.y = 0.5;
   scene.add(mate, passer);
@@ -140,25 +168,26 @@ export function headcam({ scene: outer, screen }) {
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
 
-  const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
-  const look = {
+  const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
+  const seen = (target) => ({
     map: { value: target.texture },
     mid: { value: new THREE.Vector2(0.5, 0.5) }, // the middle of the screen in the picture
     halfOf: { value: new THREE.Vector2(0.5, 0.5) }, // half of what the screen holds of it
-    ratio: { value: 1 },
+    ratio: { value: SCREEN.w / SCREEN.h },
     roundOf: { value: 0.07 },
-    all: { value: 1 },
+    all: { value: 0 },
     melt: { value: 0 },
     ink: { value: 0 },
     dark: { value: new THREE.Color(INK.iris) },
     red: { value: new THREE.Color(INK.mint) },
     lit: { value: 1 },
-  };
-  const pane = new THREE.Mesh(
+  });
+  const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
+  const panes = targets.map((target) => new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.ShaderMaterial({
       transparent: true,
-      uniforms: look,
+      uniforms: seen(target),
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
       fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit; uniform vec3 dark,red; varying vec2 vU;
@@ -178,36 +207,171 @@ export function headcam({ scene: outer, screen }) {
           #include <colorspace_fragment>
         }`,
     })
-  );
-  pane.frustumCulled = false;
-  pane.renderOrder = 5;
+  ));
+  panes.forEach((o, i) => {
+    o.frustumCulled = false;
+    o.renderOrder = 5;
+    if (i) o.scale.set(SCREEN.w, SCREEN.h, 1);
+  });
+  const pane = panes[0];
+  const look = pane.material.uniforms;
+  const hung = new THREE.Group();
+  const front = new THREE.Group();
+  front.add(pane);
+  hung.add(front);
+  const lines = TAKES.map(({ path: goes }) => {
+    work.parts.line.run(Array.from({ length: 40 }, (_, i) => goes((i / 40) * Math.PI * 2, v3())));
+    return work.parts.line.children.map((o) => ['position', 'normal'].map((k) => o.geometry.attributes[k].array.slice()));
+  });
 
   const [eye, gaze, tip, way, nail, low] = [v3(), v3(), v3(), v3(), v3(), v3()];
   const [down, ahead] = [v3(0, -1, 0), v3(0, 0, 1)];
   const m = new THREE.Matrix4();
   let size = '';
+  let drawn = -1; // whose way the thread has now
+  let holder = null;
+  let came = 1; // how far gone the picture was when this scene took it over
+  let turn4 = 0;
+  const last = [-9, -9, -9, -9]; // when each was recorded
+  const now = { t: 20, clock: 0 }; // where the first recording is
+
+  /** Puts everything where it is at second `t` of recording `n`. */
+  const pose = (n, t, clock) => {
+    const who = TAKES[n];
+    const u = t > ROUNDS.from ? (t - ROUNDS.from) % ROUNDS.every : -1;
+    const asks = span(u, 5.0, 5.15, 6.0, 6.25);
+    // ── the work ──
+    const comes = seg(t, TAKE.hands, TAKE.works + 0.2);
+    work.draw({ ...HOME, box: 0, glass: 0, light: 0, s: TABLE.s, y: TABLE.y, keep: seg(t, TAKE.works, TAKE.works + 2.6) }, (clock / who.tempo + who.start) * ROUND);
+    if (drawn !== n) {
+      drawn = n;
+      work.parts.line.children.forEach((o, i) => ['position', 'normal'].forEach((k, j) => {
+        o.geometry.attributes[k].array.set(lines[n][i][j]);
+        o.geometry.attributes[k].needsUpdate = true;
+      }));
+      cloth.color.set(who.cuff);
+      mate.tone(who.mate);
+      mate.position.set(who.side * 0.5, 0, -0.95);
+      mate.rotation.y = -0.35 * who.side;
+    }
+    const on = clock / who.tempo + who.start;
+    for (const { h, arm, cuff, elbow, side } of arms) {
+      h.visible = arm.visible = cuff.visible = comes > 0.01;
+      if (!h.visible) continue;
+      // The fingers are where the work has them; the rest follows from the arm.
+      way.set(0, 0, -1).applyEuler(h.rotation);
+      nail.copy(h.position).addScaledVector(way, 0.7);
+      if (side > 0) {
+        who.path(on * Math.PI * 2, nail);
+        nail.y += 0.62;
+      }
+      nail.lerp(low.set(side * 0.7, -0.75, 1.7), 1 - comes);
+      way.copy(nail).sub(elbow).normalize();
+      way.y -= 0.32;
+      way.normalize();
+      const roll = h.rotation.z;
+      h.rotation.set(Math.asin(way.y), Math.atan2(-way.x, -way.z), roll, 'YXZ');
+      h.position.copy(nail).addScaledVector(way, -0.7);
+      nail.copy(h.position).addScaledVector(way, -0.14); // the wrist
+      cuff.position.copy(nail);
+      way.copy(elbow).sub(nail);
+      arm.position.copy(nail).addScaledVector(way, 0.5);
+      arm.scale.y = way.length();
+      arm.quaternion.setFromUnitVectors(down, way.normalize());
+      cuff.quaternion.setFromUnitVectors(ahead, way);
+    }
+    const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
+    work.parts.line.visible = ring > 0.01;
+    who.path((on - 0.03) * Math.PI * 2, tip);
+    tip.set(tip.x, tip.y + 0.62 - 1.075 + 0.12, tip.z - 0.2).multiplyScalar(TABLE.s);
+    tip.y += TABLE.y;
+
+    // ── who is there ──
+    const nods = span(t, 4.9, 5.15, 5.2, 5.5) + span(t, 5.45, 5.7, 5.75, 6.1) + span(u, 5.6, 5.85, 5.9, 6.2) + 0.7 * span(u, 6.15, 6.4, 6.45, 6.8);
+    const up = span(t, 1.5, 1.9, 2.9, 3.3) + span(t, 4.4, 4.7, 5.9, 6.4) + span(u, 4.6, 5.0, 6.8, 7.3);
+    mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
+    mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
+    passer.look(mix(0.2, -0.3, seg(t, 0.3, 1.1)), -0.05).bob(clock, 2);
+
+    // ── the head it is on ──
+    const foot = steps(t, 0, TAKE.walk);
+    const [ex, ey, ez] = jumps(t, [
+      [0, [0.1, EYE, 0]],
+      [TAKE.there + 0.2, [0.02, 1.5, 0], 6], // bends over it
+      [TAKE.works + 1.0, [-0.05, 1.42, 0], 4],
+      [TAKE.works + 2.7, [0.03, 1.49, 0], 4],
+    ], { loose: 0.8 });
+    // It walks, slows down for the table, and is there.
+    const k = Math.min(t / TAKE.there, 1);
+    const z = 8.6 - (8.6 - 0.86) * (1 - (1 - Math.max(k, 0)) ** 1.55) + ez;
+    eye.set(ex + foot.x * 0.05 + sway(clock, 1 + n * 7) * 0.018, ey + who.tall + foot.y * 0.06 + sway(clock, 2 + n * 7) * 0.014, z + sway(clock, 3 + n * 7) * 0.012);
+    const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, [who.side * 0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
+      [0, [0.3, 1.25, 1.5]],
+      [0.25, [-0.85, 1.2, 4.4], 6], // someone in the corridor
+      [0.9, [0.1, 1.15, -0.6], 6.5],
+      [1.55, [who.side * 0.5, 1.22, -0.95], 11], // the one who is waiting
+      [2.15, [-0.02, 0.92, -0.04], 8], // the child
+      [4.55, [who.side * 0.42, 1.16, -0.9], 12], // "all right?"
+      [5.25, [0, 0.9, -0.03], 10],
+    ]);
+    // Their eyes go along with their hand, a moment behind.
+    const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(t, 4.5, 4.65, 5.2, 5.45)) * (1 - asks);
+    gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
+    camera.position.copy(eye);
+    m.lookAt(eye, gaze, camera.up);
+    camera.rotation.setFromRotationMatrix(m);
+    const turn = jumps(t, [[0, 0], [0.25, 0.05], [0.85, -0.03], [1.55, 0.03], [2.15, -0.045], [4.55, 0.05], [5.25, -0.03]], { pace: 6 }) + (u >= 0 ? jumps(u, [[0, 0], [2.2, 0.05], [5.0, 0.07], [6.0, -0.02], [9.5, 0.03], [11.4, 0]], { pace: 5 }) : 0);
+    camera.rotation.x += foot.nod * 0.03 + sway(clock, 5 + n * 7) * 0.021;
+    camera.rotation.y += foot.x * 0.02 + sway(clock, 6 + n * 7) * 0.025;
+    camera.rotation.z += turn + foot.roll * 0.028 + sway(clock, 7 + n * 7) * 0.021;
+  };
+  /** The first is seen as large as the window, and has the stage's own frame; the others are only a screen. */
+  const aim = (n, { w, h, x, y, tall }, ratio) => {
+    if (n) {
+      camera.clearViewOffset();
+      camera.aspect = SCREEN.w / SCREEN.h;
+      camera.fov = (Math.atan(Math.tan((LENS * Math.PI) / 360) / LOOSE) * 360) / Math.PI;
+      camera.updateProjectionMatrix();
+      return;
+    }
+    const s = [Math.max(4, Math.round(w * ratio)), Math.max(4, Math.round(h * ratio))];
+    if (size !== s.join()) {
+      size = s.join();
+      targets[0].setSize(...s);
+    }
+    const wide = tall * 1.55;
+    camera.fov = LENS;
+    camera.aspect = wide / tall;
+    camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
+    const unit = (2 * CLOSE.reach * Math.tan((CLOSE.fov * Math.PI) / 360)) / tall; // of one pixel, there
+    pane.scale.set(w * unit, h * unit, 1);
+    pane.position.set((w / 2 - x) * unit, (y - h / 2) * unit, 0);
+    look.mid.value.set(x / w, 1 - y / h);
+    look.halfOf.value.set(SCREEN.w / 2 / (w * unit), SCREEN.h / 2 / (h * unit));
+  };
+  let frame = null;
 
   return {
-    pane,
     scene,
     camera,
-    target,
-    /** `reach`: how far off the stage's own camera is when the screen fills the frame; `fov` its lens. */
-    fit({ w, h, x, y, tall }, ratio, { reach, fov }) {
-      const s = [Math.max(4, Math.round(w * ratio)), Math.max(4, Math.round(h * ratio))];
-      if (size !== s.join()) {
-        size = s.join();
-        target.setSize(...s);
+    target: targets[0],
+    panes,
+    /** From here on it hangs in `group`; gives how far gone it was. */
+    take(group) {
+      if (holder !== group) {
+        came = holder ? look.melt.value : 1;
+        holder = group;
+        group.add(hung);
       }
-      const wide = tall * 1.55;
-      camera.aspect = wide / tall;
-      camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
-      const unit = (2 * reach * Math.tan((fov * Math.PI) / 360)) / tall; // of one pixel, there
-      pane.scale.set(w * unit, h * unit, 1);
-      pane.position.set((w / 2 - x) * unit, (y - h / 2) * unit, 0);
-      look.mid.value.set(x / w, 1 - y / h);
-      look.halfOf.value.set(screen.w / 2 / (w * unit), screen.h / 2 / (h * unit));
-      look.ratio.value = screen.w / screen.h;
+      return came;
+    },
+    holds: (group) => holder === group,
+    hang(box) {
+      const k = Math.max(box.s / OPEN.s, 0.001);
+      hung.position.set(box.x - holder.position.x, box.y, box.z);
+      hung.rotation.set(box.rx, box.ry, box.rz);
+      front.position.z = SCREEN.z * k;
+      front.scale.setScalar(k);
     },
     show({ all = 0, melt = 0, ink = 0, lit = 1 }) {
       look.all.value = all;
@@ -215,96 +379,47 @@ export function headcam({ scene: outer, screen }) {
       look.ink.value = ink;
       look.lit.value = lit;
       pane.visible = melt < 0.995;
-      return pane.visible;
     },
     at(t, clock) {
-      const u = t > ROUNDS.from ? (t - ROUNDS.from) % ROUNDS.every : -1;
-      const asks = span(u, 5.0, 5.15, 6.0, 6.25);
-      // ── the work ──
-      const comes = seg(t, TAKE.hands, TAKE.works + 0.2);
-      work.draw({ ...HOME, box: 0, glass: 0, light: 0, s: TABLE.s, y: TABLE.y, keep: seg(t, TAKE.works, TAKE.works + 2.6) }, clock);
-      for (const { h, arm, cuff, elbow, side } of arms) {
-        h.visible = arm.visible = cuff.visible = comes > 0.01;
-        if (!h.visible) continue;
-        // The fingers are where the work has them; the rest follows from the arm.
-        way.set(0, 0, -1).applyEuler(h.rotation);
-        nail.copy(h.position).addScaledVector(way, 0.7).lerp(low.set(side * 0.7, -0.75, 1.7), 1 - comes);
-        way.copy(nail).sub(elbow).normalize();
-        way.y -= 0.32;
-        way.normalize();
-        const roll = h.rotation.z;
-        h.rotation.set(Math.asin(way.y), Math.atan2(-way.x, -way.z), roll, 'YXZ');
-        h.position.copy(nail).addScaledVector(way, -0.7);
-        nail.copy(h.position).addScaledVector(way, -0.14); // the wrist
-        cuff.position.copy(nail);
-        way.copy(elbow).sub(nail);
-        arm.position.copy(nail).addScaledVector(way, 0.5);
-        arm.scale.y = way.length();
-        arm.quaternion.setFromUnitVectors(down, way.normalize());
-        cuff.quaternion.setFromUnitVectors(ahead, way);
-      }
-      const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
-      work.parts.line.visible = ring > 0.01;
-      const on = (clock / ROUND) % 1;
-      path(on - 0.03, tip);
-      tip.set(tip.x, tip.y + 0.62 - 1.075 + 0.12, tip.z - 0.2).multiplyScalar(TABLE.s);
-      tip.y += TABLE.y;
-
-      // ── who is there ──
-      const nods = span(t, 4.9, 5.15, 5.2, 5.5) + span(t, 5.45, 5.7, 5.75, 6.1) + span(u, 5.6, 5.85, 5.9, 6.2) + 0.7 * span(u, 6.15, 6.4, 6.45, 6.8);
-      const up = span(t, 1.5, 1.9, 2.9, 3.3) + span(t, 4.4, 4.7, 5.9, 6.4) + span(u, 4.6, 5.0, 6.8, 7.3);
-      mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
-      mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
-      passer.look(mix(0.2, -0.3, seg(t, 0.3, 1.1)), -0.05).bob(clock, 2);
-
-      // ── the head it is on ──
-      const foot = steps(t, 0, TAKE.walk);
-      const [ex, ey, ez] = jumps(t, [
-        [0, [0.1, EYE, 0]],
-        [TAKE.there + 0.2, [0.02, 1.5, 0], 6], // bends over it
-        [TAKE.works + 1.0, [-0.05, 1.42, 0], 4],
-        [TAKE.works + 2.7, [0.03, 1.49, 0], 4],
-      ], { loose: 0.8 });
-      // It walks, slows down for the table, and is there.
-      const k = Math.min(t / TAKE.there, 1);
-      const z = 8.6 - (8.6 - 0.86) * (1 - (1 - Math.max(k, 0)) ** 1.55) + ez;
-      eye.set(ex + foot.x * 0.05 + sway(clock, 1) * 0.018, ey + foot.y * 0.06 + sway(clock, 2) * 0.014, z + sway(clock, 3) * 0.012);
-      const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, [0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
-        [0, [0.3, 1.25, 1.5]],
-        [0.25, [-0.85, 1.2, 4.4], 6], // someone in the corridor
-        [0.9, [0.1, 1.15, -0.6], 6.5],
-        [1.55, [0.5, 1.22, -0.95], 11], // the one who is waiting
-        [2.15, [-0.02, 0.92, -0.04], 8], // the child
-        [4.55, [0.42, 1.16, -0.9], 12], // "all right?"
-        [5.25, [0, 0.9, -0.03], 10],
-      ]);
-      // Their eyes go along with their hand, a moment behind.
-      const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(t, 4.5, 4.65, 5.2, 5.45)) * (1 - asks);
-      gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
-      camera.position.copy(eye);
-      m.lookAt(eye, gaze, camera.up);
-      camera.rotation.setFromRotationMatrix(m);
-      const turn = jumps(t, [[0, 0], [0.25, 0.05], [0.85, -0.03], [1.55, 0.03], [2.15, -0.045], [4.55, 0.05], [5.25, -0.03]], { pace: 6 }) + (u >= 0 ? jumps(u, [[0, 0], [2.2, 0.05], [5.0, 0.07], [6.0, -0.02], [9.5, 0.03], [11.4, 0]], { pace: 5 }) : 0);
-      camera.rotation.x += foot.nod * 0.03 + sway(clock, 5) * 0.021;
-      camera.rotation.y += foot.x * 0.02 + sway(clock, 6) * 0.025;
-      camera.rotation.z += turn + foot.roll * 0.028 + sway(clock, 7) * 0.021;
+      Object.assign(now, { t, clock });
     },
-    /** Where on the pane the hand is right now. */
+    on(clock) {
+      now.t += clamp(clock - now.clock, 0, 1);
+      now.clock = clock;
+    },
+    /** Where on the screen the hand is right now. */
     spot(out) {
+      if (!frame) return out.set(0, 0, 0);
+      aim(0, frame, frame.ratio);
+      pose(0, now.t, now.clock);
       camera.updateMatrixWorld();
       out.copy(tip).project(camera);
       const [x, y] = [out.x * 0.5 * pane.scale.x + pane.position.x, out.y * 0.5 * pane.scale.y + pane.position.y];
-      return out.set(Math.max(-0.42, Math.min(0.42, x / screen.w)) * screen.w, Math.max(-0.42, Math.min(0.42, y / screen.h)) * screen.h, 0);
+      return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
     },
-    roll(renderer, shadows) {
+    /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
+    record(renderer, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
+      frame = { ...stage, ratio };
       key.castShadow = shadows;
-      renderer.setRenderTarget(target);
-      renderer.clear();
-      renderer.render(scene, camera);
+      turn4 += 1;
+      TAKES.forEach((who, n) => {
+        if (!need[n]) return;
+        const due = n === 0 && first ? true : n % 2 === turn4 % 2;
+        if (!due && Math.abs(clock - last[n]) < 0.12) return;
+        last[n] = clock;
+        aim(n, stage, ratio);
+        if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
+        else pose(0, now.t, clock);
+        renderer.setRenderTarget(targets[n]);
+        renderer.clear();
+        renderer.render(scene, camera);
+      });
       renderer.setRenderTarget(null);
     },
     dispose() {
-      target.dispose();
+      made.delete(outer);
+      targets.forEach((o) => o.dispose());
+      panes.forEach((o) => o.material.dispose());
       scene.traverse((o) => {
         o.geometry?.dispose();
         [o.material].flat().forEach((mat) => mat?.dispose());

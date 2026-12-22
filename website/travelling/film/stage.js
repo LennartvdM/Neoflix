@@ -184,10 +184,9 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // there is to see, the rest need not be there.
       const inner = [now, ...leaving].map((o) => on(o.name).lens).find((l) => l?.on);
       if (inner) {
-        inner.fit(frame, renderer.getPixelRatio());
-        inner.roll(renderer, key.castShadow);
+        inner.record(renderer, frame, renderer.getPixelRatio(), key.castShadow, t);
+        inner.hang(shown.hero);
       }
-      inner?.hang(shown.hero);
       const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
       building.group.visible = !whole;

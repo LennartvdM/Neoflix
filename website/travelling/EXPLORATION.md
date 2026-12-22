@@ -7,9 +7,8 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First person in more places.** From "Four units" on, the recordings are
-  the doll's house again: hands without arms, seen from the front. The head
-  camera's picture could be on those screens too. And "What is recorded" is
+- **First person at the questions.** There the recording is the porcelain
+  box again: hands without arms, seen from the front. "What is recorded" is
   where the units differ in who carries the camera (Vienna glasses,
   Philadelphia from above, Melbourne on magnets): each could be stepped into.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -42,6 +41,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 32. Four head cameras (2026-12-22)
+
+**Expected:** after round 31 the next sentence fell back: "Four neonatal
+units film their care", and on the four screens was the doll's house. With
+their own footage on them it says what it says.
+
+**Now** each screen runs what that unit's head camera sees: the same work
+with other sleeves, another colleague, another path for the hand. The first
+is the picture from "On film", which just goes on while we step back; there
+is no longer a change of picture between the two. One recorder makes all
+four in turn, two a frame, so they run at half the film's speed.
+
+**Seen:** the four small pictures tell more apart by sleeve and colleague
+than by how the hand goes. And black screens give the white rooms the one
+dark thing they needed.
+**Kept.**
 
 ### 31. A camera of its own (2026-12-22)
 

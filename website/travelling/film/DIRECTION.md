@@ -203,8 +203,8 @@ Parts: your hands, your words, your way with a patient.
 - *Place.* They look, and their lines of sight go along with the hand in
   the picture. The one who made it, camera still on, starts back; looks at
   their own hands, at the film, and carefully tries it.
-- Ends with the recording as `units` knows it: on leaving, the screen pales
-  and is the box again.
+- Ends with the recording still running: `units` takes the picture over as
+  it is. After that, at the questions, the box is the porcelain one again.
 
 ### units: "Four neonatal units film their care and watch it back together. Ask them how."
 - *Journey.* The recording goes back from us, and it turns out it was one
@@ -213,8 +213,9 @@ Parts: your hands, your words, your way with a patient.
   work done differently). The camera draws back to take them in.
 - *Place.* Four boxes in an arc, each with a small crowd of two or three
   people before it. Threads go from one to the other between them: they
-  watch each other's. (You will need three light copies of the hero; build
-  them small and cheap in your own file.) At intervals one of the four
+  watch each other's. On each runs
+  what that unit's own head camera sees (`TAKES` in `headcam.js`): other
+  sleeves, another colleague, another way for the hand to go. At intervals one of the four
   turns a little toward us, as if to be asked.
 - Ends: four boxes, the hero one of them (middle left, smaller).
 

@@ -4,8 +4,8 @@
  *
  * JOURNEY. The recording and those before it go back from us, and more
  * room comes into view: another recording beside it, and another, and
- * another. It was one of four. In each the hands do the same work, each
- * in its own way: another order, another tempo, another shape.
+ * another. It was one of four. On each a unit's own head camera, all still
+ * running: the same work, each in its own way, other hands, another tempo.
  * PLACE. The four stand round one floor. A thread leaves one of them,
  * crosses to the next, and that one's leaves for the third: they watch
  * each other's, until the circle is closed. Then one of the four, each
@@ -13,10 +13,10 @@
  * other three, recordings and all, lean over to see how those do it.
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { HEAD, INK, ROLE, capGeometry, breath, clamp, clay, ease, glow, hand, infant, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { HEAD, INK, ROLE, capGeometry, clamp, clay, ease, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
-import { OPEN, WATCHERS, facing } from './onfilm.js';
+import { OPEN, SCREEN, headcam } from '../headcam.js';
+import { WATCHERS, facing } from './onfilm.js';
 
 const JOURNEY = 5;
 const LOOP = 14;
@@ -34,91 +34,8 @@ const COMES = [1.8, 0, 1.2, 2.3];
 /** Whose thread goes to whom, in turn; together they go all the way round. */
 const VISITS = [[1, 2], [2, 0], [0, 3], [3, 1]];
 
-/** The same work, done differently: the way the hand goes, how fast, whose hands. */
-const WAYS = {
-  0: { cuff: ROLE.nurse, tempo: 8, start: 0.3, path: (a, o) => o.set(Math.sin(a) * 0.62 + 0.02, 0.3 + 0.3 * Math.cos(a), 0.2 + 0.16 * Math.sin(a)) },
-  2: { cuff: ROLE.other, tempo: 7.2, start: 0.6, path: (a, o) => o.set(Math.sin(a) * 0.6 + 0.24 * Math.sin(2 * a), 0.3 + 0.28 * Math.sin(a * 2 + 0.4) * Math.cos(a * 0.5) ** 2 + 0.16 * Math.cos(a), 0.22 + 0.14 * Math.cos(a)) },
-  3: { cuff: ROLE.guide, tempo: 9, start: 0.1, path: (a, o) => o.set(-Math.sin(a) * 0.5 + 0.18 * Math.sin(3 * a), 0.3 + 0.27 * Math.cos(a) + 0.1 * Math.cos(3 * a), 0.22 + 0.12 * Math.sin(2 * a)) },
-};
-
-/** Bakes a small actor into one mesh, with fewer facets: a copy need not cost what the hero costs. */
-function bake(root, material) {
-  root.updateMatrixWorld(true);
-  const parts = [];
-  root.traverse((o) => {
-    if (!o.isMesh) return;
-    const { parameters: q, type } = o.geometry;
-    let g;
-    if (type === 'CapsuleGeometry') g = new THREE.CapsuleGeometry(q.radius, q.height ?? q.length, 4, 10);
-    else if (type === 'SphereGeometry') g = new THREE.SphereGeometry(q.radius, 20, 14, q.phiStart, q.phiLength, q.thetaStart, q.thetaLength);
-    else if (type === 'LatheGeometry') g = new THREE.LatheGeometry(q.points.filter((_, i) => i % 3 === 0 || i === q.points.length - 1), 18);
-    else g = o.geometry.clone();
-    if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
-    g.applyMatrix4(o.matrixWorld);
-    const c = o.material.color;
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => [c.r, c.g, c.b][i % 3]), 3));
-    parts.push(g);
-  });
-  const m = new THREE.Mesh(mergeGeometries(parts), material);
-  m.castShadow = m.receiveShadow = true;
-  return m;
-}
-
-/** Another unit's recording: the hero in small, in eight meshes. */
-function copy(way, stuff) {
-  const g = new THREE.Group();
-  const { w, h, d } = BOX;
-  const shell = new THREE.Group();
-  const back = slab(w - 0.02, h - 0.02, 0.07, clay(INK.mist), { r: 0.3 });
-  back.position.z = -d / 2 + 0.04;
-  shell.add(rim(w, h, d, 0.11, clay('#eef3fb'), { r: 0.3 }), back);
-  const box = bake(shell, stuff);
-
-  const calm = new THREE.Group();
-  const bed = slab(1.62, 0.78, 0.14, clay(INK.mist), { r: 0.3, bevel: 0.05 });
-  bed.rotation.x = -Math.PI / 2;
-  bed.position.y = 0.09;
-  const child = infant();
-  child.position.y = 0.14;
-  child.remove(child.parts.heart);
-  calm.add(bed, child);
-  const lying = bake(calm, stuff);
-  const heart = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), glow(INK.mint, 0.9));
-  heart.position.set(0.02, 0.44, 0);
-
-  const [left, right] = [-1, 1].map((side) => bake(hand({ side, cuff: way.cuff, size: 1.2 }).pose(side > 0 ? { curl: 0.38, spread: 0.35, pinch: 0.8 } : { curl: 0.32, spread: 0.45, pinch: 0.15 }), stuff));
-  const line = thread({ r: 0.036, steps: 110 });
-  const points = Array.from({ length: 33 }, () => v3());
-  const doing = new THREE.Group();
-  doing.position.set(0, -h / 2 + 0.12, -0.2);
-  doing.add(lying, heart, left, right, line);
-  g.add(box, doing);
-
-  const [tip, next, dir] = [v3(), v3(), v3()];
-  const where = (k, o) => {
-    way.path(k * Math.PI * 2, o);
-    o.y += 0.62;
-    return o;
-  };
-  const reach = (m, at, turn, dip, roll) => {
-    m.rotation.set(-dip, turn, roll, 'YXZ');
-    m.position.copy(at).addScaledVector(dir.set(0, 0, -1).applyEuler(m.rotation), -0.7);
-  };
-  g.live = (clock) => {
-    const at = (((clock / way.tempo + way.start) % 1) + 1) % 1;
-    where(at, tip);
-    where(at + 0.03, next);
-    const [dx, dy] = [next.x - tip.x, next.y - tip.y];
-    reach(right, tip, 0.86 + dx * 1.2, 0.6 - dy * 1.3, 0.2 + dx);
-    reach(left, tip.set(-0.28, 0.47 + 0.02 * Math.sin(clock * 1.1 + way.start * 9), 0.24), -0.86, 0.42 + 0.03 * Math.sin(clock * 0.8), -0.2);
-    points.forEach((p, i) => where(at + (i - 32) / 32, p));
-    line.run(points).show(0, 1, 1);
-    heart.scale.setScalar(0.75 + 0.35 * breath(clock + way.start * 5));
-    return g;
-  };
-  return g;
-}
-
+/** Whose recording is on which: the second goes on from the scene before. */
+const TAKE = [1, 0, 2, 3];
 /** Many people in few meshes. */
 function crowd(who) {
   const g = new THREE.Group();
@@ -185,12 +102,21 @@ const SMALL = 0.66; // people, beside the recordings
 /** The short way round. */
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export default function units() {
+export default function units({ scene }) {
   const group = new THREE.Group();
-  const stuff = clay('#ffffff', { vertexColors: true });
+  const film = headcam(scene);
+  const lens = { ...film, of: 'units', on: false, record: (...all) => film.record(...all, wanted) };
+  const wanted = { need: [true, false, false, false], first: true };
+  const black = clay(INK.night, { envMapIntensity: 0.25 });
   const boxes = PLACES.map((_, i) => {
     if (i === HERO) return null;
-    const b = copy(WAYS[i], stuff);
+    const b = new THREE.Group();
+    const back = slab(BOX.w - 0.02, BOX.h - 0.02, 0.07, black, { r: 0.3 });
+    back.position.z = -BOX.d / 2 + 0.04;
+    const pane = film.panes[TAKE[i]];
+    pane.scale.set(SCREEN.w / OPEN.s, SCREEN.h / OPEN.s, 1);
+    pane.position.z = SCREEN.z / OPEN.s;
+    b.add(rim(BOX.w, BOX.h, BOX.d, 0.11, black, { r: 0.3 }), back, pane);
     group.add(b);
     return b;
   });
@@ -208,6 +134,7 @@ export default function units() {
 
   return {
     group,
+    lens,
     along: 'onfilm',
     journey: JOURNEY,
     still: 13.5,
@@ -259,11 +186,22 @@ export default function units() {
           b.position.set(o.x, o.y, o.z);
           b.rotation.set(0, o.turn, o.tilt);
           b.scale.setScalar(o.s);
-          if (b.visible) b.live(clock);
+          wanted.need[TAKE[i]] = b.visible;
         }
       });
       const h = now4[HERO];
-      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0.7, light: 0.35 });
+      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0, light: 0.35, tone: 0, hands: 0 });
+      // The picture that was on, goes on.
+      const came = out ? 0 : film.take(group);
+      const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)), clamp(out * 3));
+      const holds = film.holds(group);
+      lens.on = out < 0.99;
+      wanted.need[0] = holds && melt < 0.995;
+      wanted.first = go < 1;
+      if (holds) {
+        film.on(clock);
+        film.show({ melt, lit: 0.5 + 0.5 * Math.sin(clock * 3.6) });
+      }
       // It drifts while the threads go round, and stands still when one is asked.
       Object.assign(cam, {
         x: mix(-0.05, 0, wide) + 0.5 * Math.sin(seg(beat, 0, 8.4, ease.sine) * Math.PI * 2),

@@ -17,8 +17,8 @@
  */
 import * as THREE from 'three';
 import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mix, person, seg, slab, span, thread, v3 } from '../kit.js';
-import { BOX, ROUND, path } from '../hero.js';
-import { headcam } from '../headcam.js';
+import { ROUND, path } from '../hero.js';
+import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
 import { jumps, steps, sway } from '../handheld.js';
 import { BESIDE } from './beside.js';
 
@@ -28,12 +28,6 @@ const IN = [1.95, 2.6];
 const FRAME = [8.5, 8.95];
 const BACK = [8.75, 10.4];
 const JOURNEY = 10.4;
-/** How the recording stands once it is open. */
-export const OPEN = { s: 1.24, y: 1.62 };
-/** What of it is screen, and how far off it is when it lets go: near, with its whole edge in view. */
-const SCREEN = { w: (BOX.w - 0.2) * OPEN.s, h: (BOX.h - 0.2) * OPEN.s, z: (BOX.d / 2) * OPEN.s + 0.05 };
-const CLOSE = { fov: 26, reach: (1.16 * SCREEN.h) / 2 / Math.tan((13 * Math.PI) / 180) };
-
 /** Who stands where at the end of this scene; `units` takes them over from here. */
 export const WATCHERS = [
   { from: [-5.4, 1.9], to: [-3.0, 1.35], tone: BESIDE[0].tone, start: 9.0 },
@@ -98,7 +92,6 @@ function worn(p) {
 
 export default function onfilm({ scene }) {
   const group = new THREE.Group();
-  const { d } = BOX;
 
   // The one with the camera on, and what it sees.
   const maker = person({ tone: ROLE.doctor });
@@ -107,19 +100,8 @@ export default function onfilm({ scene }) {
   maker.parts.head.add(sees);
   sees.position.set(0, 0.17, 0.37);
   group.add(maker);
-  const inner = headcam({ scene, screen: SCREEN });
-  inner.pane.position.z = 0;
-  const hung = new THREE.Group();
-  hung.add(inner.pane);
-  group.add(hung);
-  const lens = { ...inner, of: 'onfilm', on: false, whole: false, fit: (frame, ratio) => inner.fit(frame, ratio, CLOSE),
-    // It is on the front of the box, wherever that goes.
-    hang(box) {
-      const k = box.s / OPEN.s;
-      hung.scale.setScalar(Math.max(k, 0.001));
-      hung.position.set(box.x - group.position.x, box.y, box.z + SCREEN.z * k);
-    },
-  };
+  const inner = headcam(scene);
+  const lens = { ...inner, of: 'onfilm', on: false, whole: false };
 
   const people = WATCHERS.map((who) => {
     const p = person({ tone: who.tone });
@@ -173,13 +155,15 @@ export default function onfilm({ scene }) {
       sees.show(1.9 * seg(t, 0.35, 0.9), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), 1 - clamp(out * 3));
 
       // ── what it records ──
-      const melt = Math.max(again ? 1 - seg(e, 0.4, 1.2) : 0, clamp(out * 1.6));
+      const came = out ? 0 : inner.take(group);
+      const melt = Math.max(again ? came * (1 - seg(e, 0.4, 1.2)) : 0, clamp(out * 1.6));
       const edge = seg(t, ...FRAME);
-      lens.on = !outside && melt < 0.995;
+      lens.on = inner.holds(group) && !outside && melt < 0.995;
       lens.whole = lens.on && t < FRAME[0];
-      inner.pane.visible = lens.on;
+      if (outside && inner.holds(group)) inner.show({ melt: 1 });
       if (lens.on) {
-        inner.at(t - IN[1], clock);
+        if (again) inner.on(clock);
+        else inner.at(t - IN[1], clock);
         inner.show({ all: again ? 0 : 1 - Math.max(edge, clamp(out * 4)), melt, ink: 1 - seg(t, IN[1], IN[1] + 0.32), lit: (0.5 + 0.5 * Math.sin(clock * 3.6)) * (1 - melt) });
       }
 
