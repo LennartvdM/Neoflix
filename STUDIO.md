@@ -74,7 +74,7 @@ in.
 **A page's web address** comes from where its file sits, and that follows
 the course too: `/toolbox/in-action/record/recording-equipment/mobile-cameras`,
 no numbers. A new page is filed under the page it is made in, named after
-its title. After that the address stays put: renaming a page or dragging
+its title: the Studio asks for the name first and shows the address it gives. After that the address stays put: renaming a page or dragging
 it elsewhere changes its title and its number, never its link, so nothing
 anyone has printed or shared breaks. (The addresses GitBook gave the
 pages — `/toolbox/level-2-in-action/6.-recording-equipment/6.2-mobile-cameras`

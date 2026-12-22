@@ -33,6 +33,13 @@ test('new page paths follow the tree', () => {
   assert.equal(pathForNewPage(t, 'Getting Started!', { inside: qs.node.id }, all), 'welcome/quick-start/getting-started.md');
   assert.equal(pathForNewPage(t, 'Sub', { inside: faqs.node.id }, all), 'welcome/quick-start/faqs/sub.md');
   assert.equal(pathForNewPage(t, 'FAQs', { after: faqs.node.id }, [...all, 'welcome/quick-start/faqs.md']), 'welcome/quick-start/faqs-2.md');
+  // An address never carries a typed number, a dot or a name that only differs by capitals.
+  const at = (title, taken = all) => pathForNewPage(t, title, { inside: qs.node.id }, taken);
+  assert.equal(at('5.2 Consent'), 'welcome/quick-start/5-2-consent.md');
+  assert.equal(at('5. Consent'), 'welcome/quick-start/consent.md');
+  assert.equal(at('10 tips e.g. for nurses…'), 'welcome/quick-start/10-tips-e-g-for-nurses.md');
+  assert.equal(at('Readme'), 'welcome/quick-start/readme-2.md');
+  assert.equal(at('???'), 'welcome/quick-start/page.md');
   const t2 = insertNode(t, newPageNode('X', 'welcome/x.md'), { inside: qs.node.id });
   assert.ok(serializeSummary(t2).includes("    * [X](welcome/x.md)"));
   // A new page's address follows the course: a level's chapter in the level's folder, a phase's in the phase's.

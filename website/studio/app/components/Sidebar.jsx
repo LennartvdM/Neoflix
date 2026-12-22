@@ -18,7 +18,7 @@ import { useWs, ws, currentCR } from '../state/workspace.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
-  useSummary, addPage, addLevel, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, duplicatePage, deletePage,
+  useSummary, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, deletePage,
 } from '../state/tree.js';
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
@@ -29,6 +29,7 @@ import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { outline } from '../../core/summary.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
+import { useNewPage } from './newPage.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
 
@@ -87,6 +88,7 @@ export default function Sidebar() {
   if (iconFor) iconLast.current = iconFor;
   const iconShown = iconFor || iconLast.current;
   const ask = useAsk();
+  const newPage = useNewPage();
   const currentRel = route.view === 'docs' ? route.rest : null;
 
   useEffect(() => {
@@ -128,11 +130,10 @@ export default function Sidebar() {
     currentRel, expanded, toggleExpanded, drag, setDrag, drop, setDrop, renaming, setRenaming, pages, drafts,
     openIcon: (rel, anchor) => setIconFor({ rel, anchor }),
     async onAdd(where) {
-      const rel = await addPage({ where, title: 'Untitled' });
-      if (where.inside) toggleExpanded(tree && findPath(tree, where.inside), true);
-      go('docs', rel);
-      setTimeout(() => document.querySelector('.st-title-input')?.select(), 120);
+      const rel = await newPage.page(where);
+      if (rel && where.inside) toggleExpanded(tree && findPath(tree, where.inside), true);
     },
+    onCopy: newPage.copy,
     async onDelete(node) {
       const n = countNodes(node);
       const ok = await ask.confirm({
@@ -186,21 +187,11 @@ export default function Sidebar() {
               placement="bottom-end"
               trigger={(p) => <IconButton {...p} icon={Plus} size="sm" label="Add" />}
               items={[
-                { label: 'New page', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: tree.groups[tree.groups.length - 1].id }) },
+                { label: 'New page…', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: tree.groups[tree.groups.length - 1].id }) },
                 {
-                  label: 'New level',
+                  label: 'New level…',
                   icon: Layers,
-                  onSelect: async () => {
-                    const title = await ask.prompt({
-                      title: 'New level',
-                      message: 'Only its name: the level’s number, and its chapters’ numbers, are counted for you.',
-                      placeholder: 'e.g. Mastery',
-                      confirmLabel: 'Create',
-                    });
-                    if (!title?.trim()) return;
-                    const rel = await addLevel(title.trim());
-                    go('docs', rel);
-                  },
+                  onSelect: () => tree && newPage.level({ group: tree.groups.find((g) => g.title == null)?.id }),
                 },
               ]}
             />
@@ -521,16 +512,13 @@ function TreeItem({ node, depth, ctx }) {
             onOpenChange={setMenuOpen}
             trigger={(p) => <IconButton {...p} icon={MoreHorizontal} size="sm" label="Page options" />}
             items={() => [
-              { label: 'Add sub-page', icon: FilePlus2, onSelect: () => ctx.onAdd({ inside: node.id }) },
+              { label: 'Add sub-page…', icon: FilePlus2, onSelect: () => ctx.onAdd({ inside: node.id }) },
               { label: 'Rename', icon: Pencil, shortcut: 'F2', onSelect: () => ctx.setRenaming(node.id) },
               { label: meta?.icon ? 'Change icon' : 'Add icon', icon: Smile, onSelect: () => ctx.openIcon(node.path, ref.current) },
               {
-                label: 'Duplicate',
+                label: 'Duplicate…',
                 icon: Copy,
-                onSelect: async () => {
-                  const rel = await duplicatePage(node.id);
-                  if (rel) go('docs', rel);
-                },
+                onSelect: () => ctx.onCopy(node),
               },
               ...(info?.canBeLevel
                 ? [

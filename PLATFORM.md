@@ -72,9 +72,10 @@ What ties it to Neoflix, largest first:
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
-- [ ] **A new toolbox page is filed as `untitled`**, and keeps that address
-      after it gets its name. On every site, Neoflix included. The file
-      should take the page's name as long as the page isn't live yet.
+- [x] A new toolbox page is filed under its name, not as `untitled`.
+- [ ] Change a page's address from the Studio, with the redirect written
+      for her. Until then a page renamed after it was made keeps the
+      address of its first name, live or not.
 - [ ] The papers (`/publications`) as a part a site can switch on. The
       records, citations and Scholar tags are shared; the page isn't.
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
@@ -205,3 +206,16 @@ change request forgot the old text; fixed, with a test that fails on the
 old code. New pages keep the address `untitled`; that is next. The privacy
 page is shared on purpose: it says what the code does, so an update to the
 code brings its text along.
+
+**2026-12-22, a page gets its name before its address.** *Expected:*
+moving the file once the page has a title. *Dropped before building:* the
+editor is made afresh for each file, so a move while she types would cost
+her the cursor and the undo history. *Kept:* the Studio asks for the name
+first and shows the address under it as she types (new page, sub-page,
+copy, level). An address carries no typed number, no dot, no "and" for
+"&", and a name that differs from another only by capitals gets `-2`.
+*Proven* in a trial site's Studio: made, cancelled, copied, saved. *Learnt
+on the way:* "new page" typed in the palette opened any page holding those
+words before the action of that name; an action typed out in full comes
+first now. And a change request that added a page was titled "add “X”,
+reorder contents"; only a real reordering says so now.

@@ -552,7 +552,12 @@ export function DialogProvider({ children }) {
               if (shown.required === false || String(value).trim()) done(value);
             }}
           >
-            <input className="st-input" data-autofocus value={value} placeholder={shown.placeholder} onChange={(e) => setValue(e.target.value)} />
+            <input className="st-input" data-autofocus value={value} placeholder={shown.placeholder} aria-label={shown.title} aria-describedby={shown.hint ? 'st-ask-hint' : undefined} onChange={(e) => setValue(e.target.value)} />
+            {shown.hint && (
+              <p id="st-ask-hint" className="st-ask-hint">
+                {shown.hint(String(value))}
+              </p>
+            )}
           </form>
         )}
       </Dialog>

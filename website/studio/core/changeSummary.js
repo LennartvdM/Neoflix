@@ -152,7 +152,9 @@ export function summarize(files, { siteUrl = '' } = {}) {
     const g = group('Toolbox', url('/toolbox'));
     const lines = contentsDiff(contents.before, contents.after);
     g.lines.push(...lines.map((l) => `Contents: ${l}`));
-    if (lines.length) g.heads.push('reorder contents');
+    // A page that came or went is in the contents too; that is no reordering.
+    const comeOrGone = pages.filter((f) => f.before == null || f.after == null).map((f) => pageTitle(f.after ?? f.before, f.path));
+    if (lines.some((l) => !comeOrGone.some((t) => l.startsWith(`added “${t}”`) || l.startsWith(`removed “${t}”`)))) g.heads.push('reorder contents');
   }
 
   // ── the redirect tables a page move writes: part of the move, not a headline ──

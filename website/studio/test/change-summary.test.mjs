@@ -54,6 +54,14 @@ test('the table of contents: reordered, renamed, added', () => {
   assert.ok(out.some((l) => /renamed “FAQ's” to “Questions”/.test(l)), out.join(' | '));
 });
 
+test('a new page is not called a reordering, a real one beside it is', () => {
+  const src = '* [A](a.md)\n* [B](b.md)\n';
+  const page = { path: 'docs-content/c.md', before: null, after: '# C\n' };
+  const contents = (after) => ({ path: 'docs-content/SUMMARY.md', before: src, after });
+  assert.equal(summarize([page, contents(`${src}* [C](c.md)\n`)]).title, 'Toolbox: add “C”');
+  assert.match(summarize([page, contents('* [B](b.md)\n* [A](a.md)\n* [C](c.md)\n')]).title, /add “C”, reorder contents/);
+});
+
 test('site words are named for what they are, with short texts before → after', () => {
   const content = real('website/pages/publications/content.js');
   const records = real('website/pages/publications/records.js');

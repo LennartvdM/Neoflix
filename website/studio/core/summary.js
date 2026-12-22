@@ -216,13 +216,13 @@ export function newGroup(title) {
 
 export function slugify(title) {
   return String(title || 'page')
+    .replace(/^\s*\d+(\.\d+)*[.)]\s+/, '') // "5. Consent": a typed number is never part of an address
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9.]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80) || 'page';
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 80)
+    .replace(/^-+|-+$/g, '') || 'page';
 }
 
 /**
@@ -259,7 +259,8 @@ export function pathForNewPage(tree, title, where, existing) {
   const base = dir ? `${dir}/` : '';
   let candidate = `${base}${slug}.md`;
   let n = 2;
-  const taken = new Set(existing || []);
-  while (taken.has(candidate)) candidate = `${base}${slug}-${n++}.md`;
+  // Without regard to case: "Summary" would land on SUMMARY.md on a Mac.
+  const taken = new Set((existing || []).map((p) => p.toLowerCase()));
+  while (taken.has(candidate.toLowerCase())) candidate = `${base}${slug}-${n++}.md`;
   return candidate;
 }

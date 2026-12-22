@@ -29,7 +29,7 @@ import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import { useWs, save, switchBranch, openChangeRequest } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
-import { useSummary, addPage, findByPath } from '../state/tree.js';
+import { useSummary, findByPath } from '../state/tree.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
 import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
@@ -39,6 +39,7 @@ import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
 import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui.jsx';
 import { usePresenceState } from './overlay.jsx';
+import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -219,19 +220,6 @@ function jumpToHeading(rel, text) {
   tick();
 }
 
-/** After creating a page: select its "Untitled" title so typing replaces it. */
-function selectNewTitle() {
-  const deadline = Date.now() + 4000;
-  const tick = () => {
-    const el = document.querySelector('.st-title-input');
-    if (el && el.value === 'Untitled') {
-      el.focus();
-      el.select();
-    } else if (Date.now() < deadline) setTimeout(tick, 60);
-  };
-  setTimeout(tick, 60);
-}
-
 // ---------------------------------------------------------------------------
 // The palette
 // ---------------------------------------------------------------------------
@@ -261,6 +249,7 @@ export default function CommandPalette() {
   const publishMode = useSettings((s) => s.publishMode);
   const sidebar = useUi((s) => s.sidebar);
   const ask = useAsk();
+  const newPage = useNewPage();
 
   useEffect(() => {
     ensurePagesIndex().catch(() => {});
@@ -306,16 +295,14 @@ export default function CommandPalette() {
       {
         key: 'a:new-page',
         icon: FilePlus2,
-        title: 'New page',
+        title: 'New page…',
         desc: currentRel ? 'Added right after the page you are on' : 'Added at the end of the toolbox',
         keys: 'add create page document write',
         run: async () => {
           const t = tree;
           if (!t) return;
           const at = currentRel && findByPath(t, currentRel);
-          const rel = await addPage({ where: at ? { after: at.node.id } : { group: t.groups[t.groups.length - 1].id }, title: 'Untitled' });
-          go('docs', rel);
-          selectNewTitle();
+          await newPage.page(at ? { after: at.node.id } : { group: t.groups[t.groups.length - 1].id });
         },
       },
       {
@@ -398,7 +385,7 @@ export default function CommandPalette() {
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },
     ];
     return list.map((a) => ({ ...a, group: 'actions' }));
-  }, [branch, live, publishMode, draftCount, preview, sidebar, currentRel, tree, ask]);
+  }, [branch, live, publishMode, draftCount, preview, sidebar, currentRel, tree, ask, newPage]);
 
   const versions = useMemo(() => {
     const list = [];
@@ -491,6 +478,9 @@ export default function CommandPalette() {
       add('site', 'Site pages', siteItems);
       add('versions', 'Versions', versions);
     } else {
+      // An action typed out by its name comes before pages that hold those words.
+      const named = filter(actions).find((a) => a.title.replace(/…$/, '').toLowerCase() === q.toLowerCase());
+      if (named) add('named', 'Actions', [named]);
       const ready = Object.keys(pages).length > 0;
       if (ready) {
         const { docs, heads } = getIndexes(pages);
@@ -524,7 +514,7 @@ export default function CommandPalette() {
       }
       addRanked([
         ['site', 'Site pages', filter(siteItems)],
-        ['actions', 'Actions', filter(actions)],
+        ['actions', 'Actions', filter(actions).filter((a) => a.key !== named?.key)],
         ['versions', 'Versions', filter(versions)],
       ]);
     }

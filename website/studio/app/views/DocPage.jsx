@@ -31,7 +31,6 @@ import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../compo
 import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, useAsk, Field } from '../components/ui.jsx';
 import EmojiPicker from '../components/EmojiPicker.jsx';
 import CommentsPanel from '../components/CommentsPanel.jsx';
-import { addPage } from '../state/tree.js';
 
 const Preview = lazyView(() => import('../components/Preview.jsx'));
 const HistoryPanel = lazyView(() => import('../components/HistoryPanel.jsx'));

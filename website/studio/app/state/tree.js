@@ -88,7 +88,14 @@ function takenPaths() {
   return [...listFiles().map((f) => docRel(f.path)), ...redirected.map((slug) => `${slug}.md`)];
 }
 
-export async function addPage({ where, title = 'Untitled' }) {
+/** Where a page made at `where` would be filed, by its title. Asked while she types its name. */
+export async function newPagePath(where) {
+  const tree = await currentTree();
+  const existing = takenPaths();
+  return (title) => pathForNewPage(tree, title, where, existing);
+}
+
+export async function addPage({ where, title }) {
   const tree = await currentTree();
   const existing = takenPaths();
   const rel = pathForNewPage(tree, title, where, existing);
@@ -173,12 +180,11 @@ export async function movePage(id, where) {
   if (next !== tree) await writeTree(next);
 }
 
-export async function duplicatePage(id) {
+export async function duplicatePage(id, title) {
   const tree = await currentTree();
   const e = findById(tree, id);
   if (!e) return null;
   const raw = await readText(docAbs(e.node.path));
-  const title = `${e.node.title} (copy)`;
   const existing = takenPaths();
   const rel = pathForNewPage(tree, title, { after: id }, existing);
   await writeText(docAbs(rel), raw ?? `# ${title}\n`, { baseSha: null });
