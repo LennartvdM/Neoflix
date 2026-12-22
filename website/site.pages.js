@@ -213,23 +213,27 @@ export const SITE_PAGES = [
     live: '/session',
     sub: 'The worksheet for the chair of a session, on the screen and on paper',
     desc: 'The questions, rules and forms for a session',
-    keys: 'chair worksheet print form consent feedback programme',
+    keys: 'chair worksheet print form consent feedback programme dutch nederlands',
     files: {
       'website/pages/session/content.js': {
         label: 'Prepare a session',
-        names: ['SESSION_PAGE', 'SESSION_STEPS', 'SESSION_CONSENT', 'SESSION_QUESTIONS', 'SESSION_RULES', 'SESSION_PROGRAMME', 'SESSION_KINDS', 'SESSION_FEEDBACK'],
+        names: ['SESSION_PAGE', 'SESSION_STEPS', 'SESSION_CONSENT', 'SESSION_QUESTIONS', 'SESSION_RULES', 'SESSION_PROGRAMME', 'SESSION_KINDS', 'SESSION_FEEDBACK', 'SESSION_LABELS'],
       },
     },
     edit: {
-      intro: 'What the chair of a session fills in and prints. The toolbox explains the same steps, so change both when one changes.',
+      intro: 'What the chair of a session fills in and prints. The toolbox explains the same steps, so change both when one changes. Each text has its Dutch below it: change that too.',
       blocks: [
         {
           label: 'The page',
           fields: [
             { at: 'SESSION_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'SESSION_PAGE.headingNl', type: 'text', max: 60, needed: true, label: 'Title (Dutch)' },
             { at: 'SESSION_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'SESSION_PAGE.ledeNl', type: 'long', label: 'Under the title (Dutch)' },
             { at: 'SESSION_PAGE.private', type: 'long', label: 'What happens with what they fill in' },
+            { at: 'SESSION_PAGE.privateNl', type: 'long', label: 'What happens with what they fill in (Dutch)' },
             { at: 'SESSION_PAGE.invitation', type: 'long', label: 'Invitation to send round', hint: '{date}, {time}, {what} and {place} are filled in for them.' },
+            { at: 'SESSION_PAGE.invitationNl', type: 'long', label: 'Invitation to send round (Dutch)' },
           ],
         },
         {
@@ -239,7 +243,9 @@ export const SITE_PAGES = [
           title: 'title',
           fields: [
             { at: 'title', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'titleNl', type: 'text', max: 60, needed: true, label: 'Title (Dutch)' },
             { at: 'text', type: 'long', label: 'Under the title' },
+            { at: 'textNl', type: 'long', label: 'Under the title (Dutch)' },
           ],
         },
         {
@@ -247,9 +253,10 @@ export const SITE_PAGES = [
           one: 'consent',
           label: 'What has to be ticked before the recording is shown',
           title: 'text',
-          add: { text: '' },
+          add: { text: '', textNl: '' },
           fields: [
             { at: 'text', type: 'text', needed: true, label: 'Text' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Text (Dutch)' },
           ],
         },
         {
@@ -257,9 +264,10 @@ export const SITE_PAGES = [
           one: 'question',
           label: 'Questions for the people in the recording',
           title: 'text',
-          add: { text: '' },
+          add: { text: '', textNl: '' },
           fields: [
             { at: 'text', type: 'text', needed: true, label: 'Text' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Text (Dutch)' },
           ],
         },
         {
@@ -267,9 +275,10 @@ export const SITE_PAGES = [
           one: 'rule',
           label: 'Feedback rules',
           title: 'text',
-          add: { text: '' },
+          add: { text: '', textNl: '' },
           fields: [
             { at: 'text', type: 'text', needed: true, label: 'Text' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Text (Dutch)' },
           ],
         },
         {
@@ -279,8 +288,10 @@ export const SITE_PAGES = [
           title: 'title',
           fields: [
             { at: 'title', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'titleNl', type: 'text', max: 60, needed: true, label: 'Title (Dutch)' },
             { at: 'minutes', type: 'number', min: 1, max: 120, label: 'Minutes' },
             { at: 'text', type: 'long', label: 'What the chair does' },
+            { at: 'textNl', type: 'long', label: 'What the chair does (Dutch)' },
           ],
         },
         {
@@ -290,7 +301,9 @@ export const SITE_PAGES = [
           title: 'title',
           fields: [
             { at: 'title', type: 'text', max: 40, needed: true, label: 'Name' },
+            { at: 'titleNl', type: 'text', max: 40, needed: true, label: 'Name (Dutch)' },
             { at: 'text', type: 'long', label: 'What happens with it' },
+            { at: 'textNl', type: 'long', label: 'What happens with it (Dutch)' },
           ],
         },
         {
@@ -298,7 +311,20 @@ export const SITE_PAGES = [
           one: 'question',
           label: 'Feedback form',
           title: 'text',
-          fields: [{ at: 'text', type: 'text', needed: true, label: 'Question' }],
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Question' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Question (Dutch)' },
+          ],
+        },
+        {
+          list: 'SESSION_LABELS',
+          one: 'text',
+          label: 'Labels, buttons and small texts',
+          title: 'text',
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Text' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Text (Dutch)' },
+          ],
         },
       ],
     },

@@ -27,6 +27,10 @@
 .worksheet__head > .worksheet__said { margin: 0; color: var(--ws-navy); font-size: 15px; font-weight: 560; }
 .worksheet__head > .worksheet__said:not(:empty) { margin-top: 14px; }
 
+.worksheet__head > .worksheet__langs { display: flex; gap: 4px; margin: 0 0 10px -10px; font-size: 15px; }
+.worksheet__langs button { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--ws-link); font: 560 15px/1 Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.worksheet__langs button[aria-pressed='true'] { color: var(--ws-navy); font-weight: 700; text-decoration: none; }
+
 .worksheet__buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .worksheet__button {
   min-height: 44px;
@@ -140,7 +144,8 @@
 .worksheet-paper :is(th, td) { padding: 6px 8px; border: 1px solid #b7b4bb; text-align: left; vertical-align: top; }
 .worksheet-paper th { font-size: 13px; font-weight: 660; }
 .worksheet-paper__programme th:first-child { width: 104px; }
-.worksheet-paper__found th:first-child { width: 36%; }
+.worksheet-paper__found th:first-child { width: 31%; }
+.worksheet-paper__found th:nth-child(3) { width: 21%; } /* room for “Verpleegkundigen” */
 .worksheet-paper__others { font-size: 0.92em; }
 .worksheet-paper__others th:first-child { width: 17%; }
 .worksheet-paper__who th:last-child { width: 80px; }

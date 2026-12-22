@@ -1,13 +1,15 @@
 /** What a worksheet is made of: a question, a tick, a choice, a text to take along. */
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { inWords, worries } from '../../shared/contributions.js';
+import React, { useContext, useEffect, useId, useRef, useState } from 'react';
+import { worries } from '../../shared/contributions.js';
 import { LINE, LONG } from './file.js';
+import { Lang, SHEET_WORDS } from './words.js';
 
 const FREE = { fields: [{ at: 'text' }] }; // worries() reads fields
 
 /** One question: its label, what it needs, and (`watch`) what might point to a patient. */
 export function Field({ label, hint, value, onChange, long, type = 'text', max = LINE, watch, ...box }) {
   const id = useId();
+  const t = SHEET_WORDS[useContext(Lang)];
   const doubt = watch ? worries(FREE, { text: value }) : [];
   const said = [hint && `${id}-h`, doubt.length && `${id}-d`].filter(Boolean).join(' ') || undefined;
   const Box = long ? 'textarea' : 'input';
@@ -16,7 +18,7 @@ export function Field({ label, hint, value, onChange, long, type = 'text', max =
       <label htmlFor={id}>{label}</label>
       {hint && <p id={`${id}-h`}>{hint}</p>}
       <Box id={id} {...(long ? { rows: 2 } : { type })} value={value} maxLength={type === 'text' ? (long ? LONG : max) : undefined} autoComplete="off" aria-describedby={said} onChange={(e) => onChange(e.target.value)} {...box} />
-      {doubt.length > 0 && <p id={`${id}-d`} className="worksheet__doubt">There is {inWords(doubt)} in this. Could it point to a patient?</p>}
+      {doubt.length > 0 && <p id={`${id}-d`} className="worksheet__doubt">{t.doubt(doubt)}</p>}
     </div>
   );
 }
@@ -46,14 +48,15 @@ export function Choice({ label, value, onChange, children }) {
 export function ToCopy({ label, text }) {
   const [said, setSaid] = useState('');
   const box = useRef(null);
+  const t = SHEET_WORDS[useContext(Lang)];
   useEffect(() => setSaid(''), [text]);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setSaid('Copied');
+      setSaid(t.copied);
     } catch {
       box.current?.select();
-      setSaid('Selected. Copy it with Ctrl or ⌘ and C.');
+      setSaid(t.selected);
     }
   };
   return (
@@ -61,7 +64,7 @@ export function ToCopy({ label, text }) {
       <textarea ref={box} readOnly value={text} aria-label={label} rows={text.split('\n').length + 2} />
       <p>
         <button type="button" className="worksheet__button worksheet__button--quiet" onClick={copy}>
-          Copy the text
+          {t.copy}
         </button>
         <span role="status">{said}</span>
       </p>

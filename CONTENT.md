@@ -69,7 +69,7 @@ the phone version, that page's words and that page's styles, side by side.
 | What | Where |
 |---|---|
 | Whether the page exists | `site.parts.js` (`session`). Once on, link to it from the toolbox: it has no tab |
-| Everything it asks, the rules, the programme, the feedback form | `pages/session/content.js`. The toolbox explains the same steps: keep the two the same |
+| Everything it asks, the rules, the programme, the feedback form, each with its Dutch beside it (`text`, `textNl`: change both) | `pages/session/content.js`. The toolbox explains the same steps: keep the two the same |
 | What follows from what is filled in (times, invitation, the next session, the saved file) | `pages/session/plan.js` |
 | The form; the printed sheets | `SessionPage.jsx`; `SessionPaper.jsx` |
 

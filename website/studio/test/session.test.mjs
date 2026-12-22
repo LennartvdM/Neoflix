@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as words from '../../pages/session/content.js';
 import {
-  addFragment, addPoint, blankPlan, fileName, invitationText, missingConsent, newsText, nextPlan, readPlan, sayDate, seconds, timesFault, videoLength, withTimes, writePlan,
+  VIDEO_MAX, addFragment, addPoint, blankPlan, fileName, inLang, invitationText, labelsIn, missingConsent, newsText, nextPlan, readPlan, sayDate, seconds, timesFault, videoLength, withTimes, writePlan,
 } from '../../pages/session/plan.js';
 
 const point = (p) => ({ id: 'x', text: '', kind: '', staff: 'both', who: '', when: '', ...p });
@@ -12,8 +12,8 @@ test('times in a recording', () => {
   assert.deepEqual(['1:20', ' 0:05 ', '75:00', '1:02:20', '1:75', '80', '', 'x', '1:60:00'].map(seconds), [80, 5, 4500, 3740, null, null, null, null, null]);
   assert.equal(timesFault({ from: '', to: '' }), null);
   assert.equal(timesFault({ from: '1:00', to: '' }), null);
-  assert.match(timesFault({ from: '1.20', to: '2:00' }), /such as 1:20/);
-  assert.match(timesFault({ from: '2:00', to: '1:00' }), /ends before/);
+  assert.equal(timesFault({ from: '1.20', to: '2:00' }), 'badTime');
+  assert.equal(timesFault({ from: '2:00', to: '1:00' }), 'endsFirst');
   assert.equal(videoLength([{ from: '1:00', to: '3:30' }, { from: '4:00', to: '' }, { from: '9:00', to: '8:00' }, { from: '10:00', to: '10:30' }]), 180);
 });
 
@@ -43,9 +43,10 @@ test('the invitation fills in what is known and leaves the rest open', () => {
 });
 
 test('the message for the team sorts the points by kind and names nobody', () => {
+  const t = labelsIn(words.SESSION_LABELS, 'en');
   const plan = { ...blankPlan(), what: 'intubation', found: [point({ text: 'Say the number aloud', kind: 'tips', who: 'Sam' }), point({ text: 'Move the monitor', kind: 'protocol' }), point({ text: 'Loose end', kind: 'gone' }), point({ text: ' ' })] };
-  assert.equal(newsText(plan, words.SESSION_KINDS), 'What we learned from watching together (intubation)\n\nProtocol or equipment\n- Move the monitor\n\nTip or good example\n- Say the number aloud\n\nAlso\n- Loose end');
-  assert.equal(newsText(blankPlan(), words.SESSION_KINDS), '');
+  assert.equal(newsText(plan, words.SESSION_KINDS, t), 'What we learned from watching together (intubation)\n\nProtocol or equipment\n- Move the monitor\n\nTip or good example\n- Say the number aloud\n\nAlso\n- Loose end');
+  assert.equal(newsText(blankPlan(), words.SESSION_KINDS, t), '');
 });
 
 test('the next session takes along what is still open, and nothing about the last recording', () => {
@@ -80,4 +81,30 @@ test('rows keep ids of their own after a file was opened', () => {
 
 test('every list of the page has ids that differ', () => {
   for (const [name, list] of Object.entries(words)) if (Array.isArray(list)) assert.equal(new Set(list.map((x) => x.id)).size, list.length, name);
+});
+
+test('every text has its Dutch, with the same blanks to fill in', () => {
+  const blanks = (s) => (s.match(/\{\w+\}/g) || []).sort();
+  for (const [name, value] of Object.entries(words)) {
+    for (const item of [value].flat()) {
+      for (const [key, text] of Object.entries(item)) {
+        if (typeof text !== 'string' || ['id', 'kind'].includes(key) || key.endsWith('Nl')) continue;
+        const nl = item[`${key}Nl`];
+        assert.ok(nl, `${name} ${item.id || ''} ${key} has no Dutch`);
+        assert.deepEqual(blanks(nl), blanks(text), `${name} ${key}`);
+      }
+    }
+  }
+  assert.ok(words.SESSION_LABELS.find((l) => l.id === 'tooLong').textNl.includes(String(VIDEO_MAX / 60)));
+});
+
+test('a plan in Dutch stays in Dutch: in the file, the invitation and the next session', () => {
+  const plan = { ...blankPlan(), lang: 'nl', what: 'intubatie', date: '2027-01-14', start: '15:30' };
+  assert.equal(readPlan(writePlan(plan)).lang, 'nl');
+  assert.equal(readPlan(writePlan({ ...plan, lang: 'xx' })).lang, 'en');
+  assert.equal(nextPlan(plan).lang, 'nl');
+  const page = inLang(words.SESSION_PAGE, 'nl');
+  assert.equal(page.heading, 'Een sessie voorbereiden');
+  assert.match(invitationText(page.invitation, plan), /^Hallo allemaal,\n\nOp donderdag 14 januari 2027 om 15:30 /);
+  assert.equal(inLang({ text: 'Only English' }, 'nl').text, 'Only English');
 });

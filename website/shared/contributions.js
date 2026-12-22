@@ -75,7 +75,7 @@ export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
   return { item, email, faults, to };
 }
 
-const MONTH = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mrt|mei|okt)[a-z]*';
+const MONTH = '(?:jan|feb|mar|maart|apr|may|jun|jul|aug|sep|oct|nov|dec|mrt|mei|okt)[a-z]*';
 const WORRIES = [
   { what: 'an exact date', re: new RegExp(`\\b\\d{1,2}[-/. ]\\d{1,2}[-/. ](?:19|20)?\\d{2}\\b|\\b(?:19|20)\\d{2}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)?(?: of)? ${MONTH}\\b|\\b${MONTH} \\d{1,2}(?:st|nd|rd|th)?\\b(?!\\d)`, 'i') },
   { what: 'a long number', re: /\b\d(?:[ .-]?\d){6,}\b/ },

@@ -616,3 +616,16 @@ officer finds it enough; one should read it. *Neoflix:* the page is off, nothing
 changes. *Seen, left alone:* the toolbox's sample protocol says patient consent is
 "not mandatory for quality improvement (GDPR guidelines followed)". That is one
 hospital's answer, and a reader elsewhere can take it for a rule.
+
+**2026-12-22, in the language of the ward.** *Found:* everything on the site is in
+English, and so were the invitation and the feedback form that a chair hands to
+colleagues who speak Dutch all day. *Built:* `/session` in English and Dutch: the
+form, the printed sheets, the invitation, the message for the team. It can be
+switched halfway without losing anything, the saved file remembers it, and
+`/session?lang=nl` opens in Dutch. *Chosen:* the Dutch stands beside each English
+text in the same file (`text`, `textNl`), so whoever changes one sees the other, and
+the Studio shows both; a test fails when a text has no Dutch. The terms are those
+of the thesis's Dutch summary. *Taught:* this is a small form of a second
+language. For whole pages it would double every editor; that needs something
+else when a site asks for it. *Not proven:* the Dutch hasn't been read by someone
+from the ward. *Neoflix:* the page is still off.

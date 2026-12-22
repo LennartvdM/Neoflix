@@ -4,11 +4,15 @@
  * buttons, the form, and the printed sheets, which are always in the page so
  * that the browser's own Print gives the same.
  *
+ * A plan with a `lang` can be filled in in two languages (words.js); a page
+ * that has the words for both passes `langs`.
+ *
  * What is filled in stays in the tab: no server, no browser storage (hospital
  * computers are shared). `kept` only lets it survive a look at another page
  * of the site. Someone who wants to keep it saves a file.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { Lang, SHEET_WORDS } from './words.js';
 import './worksheet.css';
 
 const kept = {}; // a sheet's id → { plan, saved }, while the tab is open
@@ -25,6 +29,7 @@ export function useSheet(sheet, { start, canKeep = true } = {}) {
   const page = useRef(null);
   const fresh = useRef(null); // the list that just got a row: its first field gets the cursor
   const changed = plan !== saved;
+  const t = SHEET_WORDS[plan.lang || 'en'];
 
   useEffect(() => {
     if (!start) kept[sheet.id] = { plan, saved };
@@ -44,7 +49,7 @@ export function useSheet(sheet, { start, canKeep = true } = {}) {
   }, [plan]);
 
   const top = () => requestAnimationFrame(() => page.current?.scrollTo({ top: 0 }));
-  const sure = () => !canKeep || !changed || window.confirm('What you filled in isn’t saved to a file. Replace it?');
+  const sure = () => !canKeep || !changed || window.confirm(t.replace);
   /** Another plan in its place, once they agree. */
   const replace = (made, words) => {
     if (!sure()) return;
@@ -56,6 +61,13 @@ export function useSheet(sheet, { start, canKeep = true } = {}) {
 
   return {
     plan, page, canKeep, said, replace, top,
+    /** The other language. Not a change to what they filled in, so there is nothing new to save. */
+    speak: (lang) => {
+      const made = { ...plan, lang };
+      setPlan(made);
+      if (!changed) setSaved(made);
+      setSaid('');
+    },
     set: (at) => (value) => setPlan((p) => ({ ...p, [at]: value })),
     setIn: (at, key) => (value) => setPlan((p) => ({ ...p, [at]: { ...p[at], [key]: value } })),
     setRow: (at, id, key) => (value) => setPlan((p) => ({ ...p, [at]: p[at].map((r) => (r.id === id ? { ...r, [key]: value } : r)) })),
@@ -72,19 +84,24 @@ export function useSheet(sheet, { start, canKeep = true } = {}) {
       Object.assign(document.createElement('a'), { href: url, download: sheet.fileName(plan) }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
       setSaved(plan);
-      setSaid(`Saved as ${sheet.fileName(plan)}, where your browser puts downloads.`);
+      setSaid(t.saved(sheet.fileName(plan)));
     },
     open: async (file) => {
       const read = file.size < 500_000 ? sheet.read(await file.text()) : null;
-      if (read) replace(read, `Opened ${file.name}.`);
-      else setSaid('That isn’t a file that was saved here.');
+      if (read) replace(read, SHEET_WORDS[read.lang || 'en'].opened(file.name));
+      else setSaid(t.notOurs);
     },
   };
 }
 
-/** @param words  { heading, lede, private }: private says what happens with what they fill in */
-export default function Worksheet({ sheet, words, paper: Paper, children }) {
-  const { plan, page, canKeep, said, top, save, open } = sheet;
+/**
+ * @param words  { heading, lede, private }: private says what happens with what they fill in
+ * @param langs  { en: 'English', nl: 'Nederlands' } when it can be filled in in each
+ */
+export default function Worksheet({ sheet, words, langs, paper: Paper, children }) {
+  const { plan, page, canKeep, said, top, save, open, speak } = sheet;
+  const lang = plan.lang || 'en';
+  const t = SHEET_WORDS[lang];
   const [paper, setPaper] = useState(false);
   const picker = useRef(null);
   const see = (on) => {
@@ -94,27 +111,37 @@ export default function Worksheet({ sheet, words, paper: Paper, children }) {
   const quiet = 'worksheet__button worksheet__button--quiet';
 
   return (
-    <div className="worksheet" ref={page} data-paper={paper || undefined}>
+    <Lang.Provider value={lang}>
+    <div className="worksheet" ref={page} data-paper={paper || undefined} lang={lang}>
       <div className="worksheet__inner">
         <header className="worksheet__head">
+          {langs && (
+            <p className="worksheet__langs">
+              {Object.entries(langs).map(([id, name]) => (
+                <button key={id} type="button" lang={id} aria-pressed={id === lang} onClick={() => speak(id)}>
+                  {name}
+                </button>
+              ))}
+            </p>
+          )}
           <h1>{words.heading}</h1>
           {!paper && <p>{words.lede}</p>}
           {!paper && <p className="worksheet__private">{words.private}</p>}
           <div className="worksheet__buttons">
             <button type="button" className="worksheet__button" onClick={() => see(!paper)}>
-              {paper ? 'Back to filling in' : 'See it on paper'}
+              {paper ? t.back : t.paper}
             </button>
             {canKeep && (
               <>
                 <button type="button" className={quiet} onClick={() => window.print()}>
-                  Print
+                  {t.print}
                 </button>
                 <button type="button" className={quiet} onClick={save}>
-                  Save to a file
+                  {t.save}
                 </button>
                 {!paper && (
                   <button type="button" className={quiet} onClick={() => picker.current?.click()}>
-                    Open a file
+                    {t.open}
                   </button>
                 )}
               </>
@@ -141,5 +168,6 @@ export default function Worksheet({ sheet, words, paper: Paper, children }) {
         </div>
       </div>
     </div>
+    </Lang.Provider>
   );
 }
