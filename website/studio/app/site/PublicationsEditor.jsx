@@ -12,20 +12,26 @@
  * The PDF tab replaces the paper's file in website/public/papers/ under
  * the same name (its address is public); its page count and size are read
  * from the file, by the site's build as well as here.
+ *
+ * A new paper starts from its DOI (AddPaper.jsx). Until it is live it can be
+ * taken off again; after that its address is out in the world and it stays.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical, Library } from 'lucide-react';
+import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical, Library, Plus, Trash2 } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, StringListField } from './fields.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
-import { Badge, Button, Segmented } from '../components/ui.jsx';
+import { Badge, Button, Segmented, useAsk } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
-import { useWs, getBackend, writeBinary, discard } from '../state/workspace.js';
-import { paperPath, shortAuthors, doiUrl, formatDate, yearOf } from '../../../pages/publications/paper.js';
+import { useWs, getBackend, writeBinary, deleteFile, discard } from '../state/workspace.js';
+import { shortAuthors, doiUrl, formatDate, yearOf, licenceInfo } from '../../../pages/publications/paper.js';
 import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { formatBytes } from '../lib/assets.js';
 import { lookupDoi, suggestions } from './crossref.js';
+import AddPaper from './AddPaper.jsx';
+import { getField } from '../../core/jsfields.js';
+import { takeRecord, takeSection } from '../../core/newPaper.js';
 import { committedFacts, factsFromBase64, fileToBase64, pdfFacts, PDF_MAX_BYTES } from './paperPdf.js';
 import { STUDIO } from '../config.js';
 
@@ -35,7 +41,32 @@ const PAPERS_DIR = 'website/public/papers';
 
 const nullable = { display: (v) => v ?? '', store: (v) => (v.trim() ? v : null) };
 
+/** The papers on the live site, { id: address }; null while that isn't known. */
+function useLivePapers() {
+  const live = useWs((s) => s.live);
+  const crs = useWs((s) => s.crs); // a merge changes it
+  const [slugs, setSlugs] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const file = await getBackend().readFile(live, RECORDS_FILE);
+        const now = getField(file.content, 'publicationSlugs');
+        if (alive) setSlugs(now || null);
+      } catch {
+        /* offline: nothing is said about what is live */
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [live, crs]);
+  return slugs;
+}
+
 export default function PublicationsEditor() {
+  const live = useLivePapers();
+  const ask = useAsk();
   const pubs = useJsFile(PUBS_FILE);
   const records = useJsFile(RECORDS_FILE);
   const [sel, setSel] = useState('intro');
@@ -47,20 +78,46 @@ export default function PublicationsEditor() {
   const sections = pubs.items('baseSections');
   if (sel === 'intro') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
   if (sel === 'papers') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><PapersHeadEditor pubs={pubs} /></Shell>;
+  if (sel === 'new') {
+    const open = (id) => {
+      setSel(id);
+      setTab('text');
+    };
+    return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><AddPaper pubs={pubs} records={records} onAdded={open} onOpen={open} /></Shell>;
+  }
   const current = sections.find((s) => s?.id === sel) || sections[0];
   const id = current?.id;
   const record = id ? records.get(`publicationRecords.${id}`) : null;
   const tabs = [{ value: 'text', label: record ? 'Summary' : 'Page text', icon: FileText }];
   if (record) tabs.push({ value: 'citation', label: 'Citation', icon: BookMarked }, { value: 'pdf', label: 'PDF', icon: Paperclip });
   const activeTab = tabs.some((t) => t.value === tab) ? tab : 'text';
-  const ownPage = id && record && paperPath(id);
+  const slug = record && records.get(`publicationSlugs.${id}`);
+  const ownPage = slug && `/publications/${slug}`;
+  const isNew = Boolean(record && live && !live[id]);
+
+  const remove = async () => {
+    const ok = await ask.confirm({ title: `Take “${current.title}” off?`, message: 'It isn’t live yet. What you wrote about it and its PDF go too.', confirmLabel: 'Take it off', tone: 'danger' });
+    if (!ok) return;
+    if (record.pdf) await deleteFile(`website/public${record.pdf}`).catch(() => {});
+    records.update((src) => takeRecord(src, id));
+    pubs.update((src) => takeSection(src, id));
+    setSel('papers');
+  };
 
   return (
     <Shell pubs={pubs} records={records} sections={sections} sel={id} setSel={setSel}>
         <article className="st-pair st-site-article">
           <header className="st-pair-head">
             <h3>{current?.title}</h3>
-            {ownPage && (
+            {isNew && (
+              <>
+                <Badge>Not live yet</Badge>
+                <Button size="sm" variant="ghost" icon={Trash2} onClick={remove}>
+                  Take it off
+                </Button>
+              </>
+            )}
+            {ownPage && !isNew && (
               <a href={`${STUDIO.siteUrl}${ownPage}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
                 <Badge tone="success">
                   <Globe size={11} /> {ownPage} <ExternalLink size={10} />
@@ -105,7 +162,7 @@ export default function PublicationsEditor() {
               </>
             )}
             {activeTab === 'citation' && record && <CitationTab records={records} id={id} record={record} />}
-            {activeTab === 'pdf' && record && <PdfTab key={id} records={records} id={id} record={record} />}
+            {activeTab === 'pdf' && record && <PdfTab key={id} records={records} id={id} record={record} slug={slug} />}
           </div>
         </article>
     </Shell>
@@ -152,9 +209,20 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
       return `${titleOf(t)} moved to place ${to + 1} on the page.`;
     },
   });
+  // Where the list is a row, what she opened may be past its edge.
+  const list = useRef(null);
+  useEffect(() => {
+    const row = list.current;
+    const at = row?.querySelector('[aria-current]:not(.st-add-row)');
+    if (!at || row.scrollWidth <= row.clientWidth) return;
+    const cover = row.querySelector('.st-add-row')?.offsetWidth || 0;
+    const [r, a] = [row.getBoundingClientRect(), at.getBoundingClientRect()];
+    if (a.left < r.left) row.scrollLeft += a.left - r.left;
+    else if (a.right > r.right - cover) row.scrollLeft += a.right - (r.right - cover) + 12;
+  }, [sel]);
   return (
     <div className="st-site-split">
-      <nav className="st-site-toc" aria-label="Sections" data-sortable={sort.dragging || undefined}>
+      <nav ref={list} className="st-site-toc" aria-label="Sections" data-sortable={sort.dragging || undefined}>
         <div className="st-rail-title">Sections</div>
         {tabs.map((t, i) => (
           <button
@@ -171,6 +239,12 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
             {t.kind !== 'papers' && <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />}
           </button>
         ))}
+        <button type="button" className="st-add-row" aria-current={sel === 'new' || undefined} onClick={() => setSel('new')}>
+          <span className="st-pair-n">
+            <Plus size={12} />
+          </span>
+          <span className="st-truncate">Add a paper</span>
+        </button>
         <span className="st-sr" aria-live="polite">
           {sort.announce}
         </span>
@@ -355,19 +429,20 @@ function CrossrefCheck({ records, id, record }) {
   );
 }
 
-/** The paper's PDF: what is there, and replacing it. */
-function PdfTab({ records, id, record }) {
+/** The paper's PDF: what is there, adding it, and replacing it. */
+function PdfTab({ records, id, record, slug }) {
   const branch = useWs((s) => s.branch);
-  const src = record.pdf || '';
-  const path = src ? `website/public${src}` : null;
-  const draft = useWs((s) => (path ? s.drafts[path] : null));
+  // A paper that has none yet: the name its file will get, and keep.
+  const has = Boolean(record.pdf);
+  const src = record.pdf || `/papers/${[slug || id, yearOf(record)].filter(Boolean).join('-').toLowerCase()}.pdf`;
+  const path = `website/public${src}`;
+  const draft = useWs((s) => s.drafts[path]);
   const [committed, setCommitted] = useState({ status: 'loading' });
   const [staged, setStaged] = useState(null);
   const [dragging, setDragging] = useState(false);
   const input = useRef(null);
 
   useEffect(() => {
-    if (!path) return undefined;
     let alive = true;
     (async () => {
       try {
@@ -403,12 +478,14 @@ function PdfTab({ records, id, record }) {
     const facts = await pdfFacts(new Uint8Array(await file.arrayBuffer()));
     if (!facts.pages) return toast(`${file.name} doesn’t read as a PDF.`, { tone: 'error' });
     await writeBinary(path, await fileToBase64(file), { baseSha: committed.sha ?? null });
+    if (!has) records.set(`publicationRecords.${id}.pdf`, src);
     toast(`New PDF ready: ${facts.pages} pages, ${facts.size} — published with your next save`);
   };
 
-  if (!path) {
-    return <div className="st-hint-text">This paper has no PDF in its record.</div>;
-  }
+  const undo = () => {
+    discard(path);
+    if (committed.status !== 'ready') records.set(`publicationRecords.${id}.pdf`, null);
+  };
 
   const name = src.split('/').pop();
   const now = staged || (committed.status === 'ready' ? committed : null);
@@ -434,15 +511,23 @@ function PdfTab({ records, id, record }) {
           <FileText size={26} strokeWidth={1.6} />
         </div>
         <div className="st-pub-pdf-text">
-          <a className="st-pub-pdf-name" href={`${STUDIO.siteUrl}${src}`} target="_blank" rel="noopener noreferrer" title="Open the file on the site">
-            {name}
-            <ExternalLink size={12} aria-hidden="true" />
-          </a>
+          {committed.status === 'ready' ? (
+            <a className="st-pub-pdf-name" href={`${STUDIO.siteUrl}${src}`} target="_blank" rel="noopener noreferrer" title="Open the file on the site">
+              {name}
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="st-pub-pdf-name">{has ? name : 'No PDF yet'}</span>
+          )}
           <span>
             {now
               ? `${now.pages ? `${now.pages} pages · ` : ''}${now.size || formatBytes(now.bytes)}`
               : committed.status === 'loading'
               ? 'Reading the file…'
+              : !has
+              ? licenceInfo(record)
+                ? `Its licence, ${record.licence}, lets you share it here.`
+                : 'Check first whether the publisher allows it. Without a PDF, the paper’s page links to the publisher.'
               : committed.status === 'missing'
               ? 'Not in the repository yet'
               : committed.error || ''}
@@ -451,7 +536,7 @@ function PdfTab({ records, id, record }) {
             <span className="st-pub-pdf-staged">
               <UploadCloud size={14} aria-hidden="true" />
               <span>
-                New version — replaces the current file when you save
+                {committed.status === 'ready' ? 'New version — replaces the current file when you save' : 'New — added when you save'}
                 {committed.status === 'ready' && ` (was ${committed.pages} pages · ${committed.size})`}
               </span>
             </span>
@@ -459,12 +544,12 @@ function PdfTab({ records, id, record }) {
         </div>
         <div className="st-pub-pdf-actions">
           {staged && (
-            <Button size="sm" variant="ghost" icon={Undo2} onClick={() => discard(path)}>
-              Keep the current one
+            <Button size="sm" variant="ghost" icon={Undo2} onClick={undo}>
+              {committed.status === 'ready' ? 'Keep the current one' : 'Take it off'}
             </Button>
           )}
           <Button size="sm" icon={UploadCloud} onClick={() => input.current?.click()}>
-            {staged ? 'Choose another' : 'Replace PDF…'}
+            {staged ? 'Choose another' : has ? 'Replace PDF…' : 'Add the PDF…'}
           </Button>
           <input
             ref={input}
@@ -479,7 +564,7 @@ function PdfTab({ records, id, record }) {
         </div>
       </div>
       <div className="st-hint-text">
-        Drop a PDF here or choose one. It keeps the address {src}, so links to it keep working; the page count and size on the site are read from the file. Up to {formatBytes(PDF_MAX_BYTES)}.
+        Drop a PDF here or choose one. {has ? <>It keeps the address {src}, so links to it keep working; the</> : <>Its address will be {src}; the</>} page count and size on the site are read from the file. Up to {formatBytes(PDF_MAX_BYTES)}.
       </div>
       {committed.status === 'error' && (
         <div className="st-site-warning">

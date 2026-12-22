@@ -9,6 +9,8 @@
 .st-site-page[data-beside] .st-site-toc .st-rail-title { display: none; }
 .st-site-page[data-beside] .st-site-tocs { position: static; gap: 4px; }
 .st-site-page[data-beside] .st-site-toc a, .st-site-page[data-beside] .st-site-toc button { flex: none; max-width: 220px; }
+/* In a row, the button at its end stays in sight. */
+.st-site-page[data-beside] .st-site-toc .st-add-row { position: sticky; right: 0; margin: 0 0 0 auto; background: var(--st-bg); box-shadow: -10px 0 10px var(--st-bg); }
 
 .st-site-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .st-site-hero h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
@@ -133,6 +135,21 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-paper-cite strong { color: var(--st-text); font-size: 13.5px; line-height: 1.4; }
 .st-paper-cite a { color: var(--st-accent); display: inline-flex; align-items: center; gap: 4px; width: fit-content; }
 
+/* --- publications: adding a paper ---------------------------------------- */
+
+.st-site-toc .st-add-row { margin-top: 6px; color: var(--st-accent); }
+.st-add-doi { display: flex; align-items: flex-start; gap: 10px; }
+.st-add-doi .st-field { flex: 1; min-width: 0; }
+.st-add-doi > button { margin-top: 21px; flex: none; }
+@media (max-width: 600px) {
+  .st-add-doi { flex-direction: column; align-items: stretch; gap: 0; margin-bottom: 14px; }
+  .st-add-doi > button { margin-top: 0; align-self: flex-start; }
+}
+.st-add-note { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.st-add-check { margin: 4px 0 16px; padding-top: 16px; border-top: 1px solid var(--st-border); }
+.st-add-check a { display: inline-flex; align-items: center; gap: 4px; color: var(--st-accent); }
+.st-add-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
 /* --- publications: grouped citation fields, Crossref check, PDF ---------- */
 
 .st-pub-group { margin: 0 0 6px; padding: 16px 0 4px; border-top: 1px solid var(--st-border); }
@@ -223,6 +240,7 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
   .st-site-toc .st-rail-title { display: none; }
   .st-site-tocs { position: static; gap: 4px; }
   .st-site-toc a, .st-site-toc button { flex: none; max-width: 220px; }
+  .st-site-toc .st-add-row { position: sticky; right: 0; margin: 0 0 0 auto; background: var(--st-bg); box-shadow: -10px 0 10px var(--st-bg); }
 }
 
 @media (max-width: 860px) {

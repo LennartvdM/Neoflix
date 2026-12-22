@@ -187,6 +187,15 @@ below it):
   4 MB); it keeps its address, and the site's page count and size are
   read from the file.
 
+  **Add a paper** starts from its DOI, or the address of the paper at its
+  publisher. What the publisher registered is filled in, to read over; a
+  paper Crossref doesn't have yet is typed in. It gets a short name, and its
+  address follows from that (`/publications/parents-perspective`) and stays.
+  It comes last in the order. An abstract is only copied when the licence is
+  open. Then come the summary, the PDF (the Studio says when the licence
+  lets you share it) and the rest of the citation. Until it is live it can be
+  taken off again; after that it stays, because its address may be in use.
+
   The papers are headed by a row of their own (*The papers*): the
   heading over the list of papers and the sentence under it. That row leads the papers
   and doesn't move by itself; drag the heading or preface past it.
@@ -346,7 +355,7 @@ page's date follows the switch.
 ### Still done by a developer (or by asking the AI assistant)
 
 The navigation, the footer's links to pages and its developer's credit, the 404 page, the showcase video, replacing videos
-(see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
+(see CLAUDE.md rule 7), the picture of a paper's page at its publisher, a paper PDF over 4 MB, and
 adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives on Neoflix; on other sites, `website/RULES.md` does.
 
 ---

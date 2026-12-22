@@ -10,6 +10,8 @@
  * netlify.toml) because the site's CSP only allows its own origin.
  */
 
+import { doiIn } from '../../core/newPaper.js';
+
 const decode = (s) => {
   if (!s) return '';
   const el = document.createElement('textarea');
@@ -40,24 +42,48 @@ function licenceOf(list = []) {
   return null;
 }
 
+/**
+ * The abstract as the publisher registered it, with its labelled parts in
+ * the text ("Aim: … Methods: …"), as records.js keeps them.
+ */
+function abstractOf(xml) {
+  if (!xml) return null;
+  return (
+    decode(
+      String(xml)
+        .replace(/<jats:title>\s*(abstract|summary)\s*<\/jats:title>/gi, '')
+        .replace(/<jats:title>([^<]*?)[:.]?\s*<\/jats:title>/gi, ' $1: ')
+        .replace(/<\/jats:(p|sec)>/gi, ' '),
+    ) || null
+  );
+}
+
 /** → a partial record (only what Crossref knows), or throws a readable Error. */
 export async function lookupDoi(doi) {
-  const clean = String(doi || '').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
-  if (!/^10\.\d{4,9}\/\S+$/.test(clean)) throw new Error('That doesn’t look like a DOI (they start with “10.”).');
+  const clean = doiIn(doi);
+  if (!clean) throw new Error('That doesn’t look like a DOI (they start with “10.”).');
   let res;
-  try {
-    res = await fetch(`/studio-api/crossref/works/${clean.split('/').map(encodeURIComponent).join('/')}`, {
+  const get = () =>
+    fetch(`/studio-api/crossref/works/${clean.split('/').map(encodeURIComponent).join('/')}`, {
       headers: { accept: 'application/json' },
     });
+  try {
+    res = await get();
+    // Crossref turns people away for a moment when many ask at once.
+    for (const wait of [1500, 4000]) {
+      if (res.status !== 429 && res.status < 500) break;
+      await new Promise((r) => setTimeout(r, wait));
+      res = await get();
+    }
   } catch {
     throw new Error('Crossref couldn’t be reached. Check the connection and try again.');
   }
   if (res.status === 404) throw new Error('Crossref has no record of this DOI. Check it for typos.');
-  if (!res.ok) throw new Error(`Crossref answered ${res.status}. Try again in a minute.`);
+  if (!res.ok) throw new Error('Crossref is too busy to answer. Try again in a minute.');
   const m = (await res.json()).message || {};
   const out = {
     title: decode(m.title?.[0]),
-    authors: (m.author || []).map((a) => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean),
+    authors: (m.author || []).map((a) => [a.given, a.family].filter(Boolean).join(' ') || a.name).filter(Boolean),
     journal: decode(m['container-title']?.[0]),
     journalAbbrev: decode(m['short-container-title']?.[0]).replace(/\./g, ''),
     publisher: decode(m.publisher),
@@ -67,7 +93,9 @@ export async function lookupDoi(doi) {
     published: dateOf(m['published-online']) || dateOf(m.issued),
     licence: licenceOf(m.license),
   };
-  for (const k of Object.keys(out)) if (out[k] === '' || (Array.isArray(out[k]) && !out[k].length)) delete out[k];
+  // Only an open licence lets the site reprint it.
+  if (out.licence) out.abstract = abstractOf(m.abstract);
+  for (const k of Object.keys(out)) if (out[k] == null || out[k] === '' || (Array.isArray(out[k]) && !out[k].length)) delete out[k];
   return out;
 }
 
@@ -92,6 +120,7 @@ export function suggestions(record, found) {
     ['pages', 'Pages or article number', 'different'],
     ['published', 'Published', 'different'],
     ['licence', 'Licence', 'different'],
+    ['abstract', 'Abstract', 'empty'],
   ];
   const out = [];
   for (const [key, label, rule] of FIELDS) {

@@ -678,3 +678,21 @@ on an import that only Neoflix's own file could answer; that is what the trial
 is for. *Proven:* tests, and a rehearsal on a new site with a keeper, an admin
 and a visitor, at three sizes. *Not proven:* whether hospitals keep the line
 up. *Neoflix:* no page has that list yet, so nothing changes.
+
+**2026-12-22, a paper added from the Studio.** *Expected:* everything about a
+paper could be edited except that there is a new one, so the first time the
+site needed its maintainer would be the day the next paper comes out. *Built:*
+*Add a paper*: paste the DOI, read over what the publisher registered, give it
+a short name. The Studio writes its record, its address, its place in the
+order and a place for the summary as one change; the PDF can follow. *Chosen:*
+nothing is added until the page, the citations and the Scholar tags can all be
+made from it, because the build stops on a paper without them. A paper that
+isn't live can be taken off again; a live one can't, since its address may
+stand in someone's reference list. An abstract is only copied under an open
+licence. *Found on the way:* with the preview open the list of sections is a
+row, and a button at its end is out of sight; it now stays at the edge. *Proven:*
+on a copy of the site, with a real paper from Crossref: added, taken off, added
+again, published, built, and looked at on three sizes. *Not done:* the picture of the
+paper's page at its publisher (those sites turn robots away) and the PubMed
+number, which stays a field to fill in. *Neoflix:* new in the editor; the
+live pages are the same.

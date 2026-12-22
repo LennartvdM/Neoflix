@@ -422,7 +422,7 @@ function PaperEntry({ section, open, lead }) {
 
       <header className="pi-piece pi-entry__head">
         <p className="pi-art__kind">
-          <span>{record.type}</span>
+          <span>{record.type || 'Article'}</span>
           {licence && (
             <span className="pi-art__open">
               <Out href={licence.url} rel="license" title={licence.name}>

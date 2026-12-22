@@ -56,7 +56,7 @@ the record's `preview`. On /publications its top 120 pixels are the band
 across the top of the paper's entry (so capture with the publisher's
 header in view, scrolled to the top); on the paper's own
 page `PublisherGround.jsx` lays it as a band across the top of the
-masthead, with the cover straddling its edge. Both print it in the site's navy, not its own colours: untreated it reads as a menu bar of this site. A new paper needs one taken by hand: the
+masthead, with the cover straddling its edge. Both print it in the site's navy, not its own colours: untreated it reads as a menu bar of this site. A paper is added in the Studio (*Add a paper*, `studio/core/newPaper.js`) and looks finished without one (`preview: null`); a new paper needs one taken by hand: the
 publishers turn automated browsers away.
 
 `records.js`, `citations.js` and `pdfPages.js` are also read by build

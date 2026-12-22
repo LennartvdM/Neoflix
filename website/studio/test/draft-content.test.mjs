@@ -13,6 +13,7 @@
  * The site's modules are JSX and import the browser, so they are bundled
  * for Node with esbuild with React, components, hooks and CSS stubbed.
  */
+import { newRecord, putRecord, putSection } from '../core/newPaper.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,7 +40,7 @@ const bundled = await build({
       export { MOBILE_PANELS } from './pages/home/HomePhone.jsx';
       export { PHONE_INTRO, sections as neoflixSections } from './pages/neoflix/content.js';
       export { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, partsInOrder, sections as publicationSections } from './pages/publications/content.js';
-      export { publicationRecords, publicationOrder } from './pages/publications/records.js';
+      export { publicationRecords, publicationSlugs, publicationOrder } from './pages/publications/records.js';
     `,
     loader: 'js',
   },
@@ -175,4 +176,20 @@ test('draft content: papers dragged into a new order are numbered by it, and the
   m.showDraftContent(filesFrom(SOURCES));
   assert.deepEqual([...m.publicationOrder], order, 'and back again');
   assert.deepEqual(m.partsInOrder(), published);
+});
+
+test('draft content: a paper just added is on the page, last and numbered, and gone when it is taken off', async () => {
+  const m = await load();
+  const RECORDS = 'website/pages/publications/records.js';
+  const CONTENT = 'website/pages/publications/content.js';
+  const before = [...m.publicationSections];
+  const record = newRecord('10.1/x', { title: 'How parents see it', authors: ['Ada Example'], journal: 'Other', published: '2026-11-02' }, {});
+  const content = setField(putSection(SOURCES[CONTENT], 'parents', 'Parents'), 'baseSections[id=parents].content', 'They want to see it.\n\nMore.');
+  m.showDraftContent(filesFrom({ ...SOURCES, [RECORDS]: putRecord(SOURCES[RECORDS], 'parents', 'parents-view', record), [CONTENT]: content }));
+  const last = m.publicationSections.at(-1);
+  assert.deepEqual([last.id, last.number, last.path, last.teaser, last.pdf], ['parents', before.length, '/publications/parents-view', 'They want to see it.', null]);
+  assert.equal(last.paper.title, 'How parents see it');
+  m.showDraftContent(filesFrom(SOURCES));
+  assert.deepEqual([...m.publicationSections], before);
+  assert.ok(!('parents' in m.publicationSlugs));
 });

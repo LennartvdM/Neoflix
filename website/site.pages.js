@@ -521,7 +521,7 @@ export const SITE_PAGES = [
     keys: 'papers research articles studies references',
     files: {
       'website/pages/publications/content.js': { label: 'Text', names: ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'] },
-      'website/pages/publications/records.js': { label: 'Citations', names: ['publicationRecords', 'publicationOrder'] },
+      'website/pages/publications/records.js': { label: 'Citations', names: ['publicationRecords', 'publicationSlugs', 'publicationOrder'] },
     },
     uploads: 'website/public/papers/',
   },

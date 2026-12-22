@@ -237,7 +237,7 @@ export function openingParagraph(markdown) {
 // Each paper's section carries its record, its place in the series, its
 // own address and its PDF; the preface carries none of these. Papers are
 // in publicationOrder, whatever their order above (orderSections).
-export const sections = baseSections.map((section) => {
+export function sectionOf(section) {
   const record = publicationRecords[section.id];
   if (!record) return section;
   return {
@@ -248,7 +248,8 @@ export const sections = baseSections.map((section) => {
     pdf: pdfFor(section.id),
     teaser: openingParagraph(section.content),
   };
-});
+}
+export const sections = baseSections.map(sectionOf);
 orderSections(sections);
 
 /** Put the papers in publicationOrder and number them from it, in place. */

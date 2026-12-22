@@ -189,11 +189,12 @@ export function summarize(files, { siteUrl = '' } = {}) {
   // ── the site's own words ──
   for (const f of site) {
     const spec = SITE_FILES[f.path];
-    let said = 0;
+    let words = false;
     for (const name of spec.names) {
       const a = read(f.before, name);
       const b = read(f.after, name);
       if (same(a, b)) continue;
+      words = true; // even when another file's line tells it
       for (const change of diffValue(a, b, [name])) {
         const line = (spec.page.edit ? sayDescribed(spec) : SAY[f.path] || sayPlainly(spec))(change, { a, b, before: f.before, after: f.after });
         if (!line) continue;
@@ -201,20 +202,23 @@ export function summarize(files, { siteUrl = '' } = {}) {
         g.lines.push(line.line);
         if (line.head) g.heads.push(line.head);
         if (line.noun && line.head) g.nouns = { ...g.nouns, [line.head]: line.noun };
-        said++;
       }
     }
     // Changed, but not in a value it knows by name (a comment, the code).
-    if (!said) group('Site', '').lines.push(`Edited ${f.path.replace(/^website\//, '')} (outside the words the Studio edits)`);
+    if (!words) group('Site', '').lines.push(`Edited ${f.path.replace(/^website\//, '')} (outside the words the Studio edits)`);
   }
 
   // ── files ──
+  const [papersWere, papersAre] = ['before', 'after'].map((k) => site.reduce((all, f) => read(f[k], 'publicationRecords') || all, {}));
+  const newPapers = new Set(Object.keys(papersAre).filter((id) => !(id in papersWere) && papersAre[id]?.pdf).map((id) => papersAre[id].pdf.split('/').pop()));
   for (const f of other) {
     const name = f.path.split('/').pop();
     const paper = /^website\/public\/papers\//.test(f.path);
     const page = !paper && pageOfFile(f.path); // a picture of one of the site's pages
     const g = group(page ? areaOf(page) : paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', page?.live ? url(page.live) : paper ? url('/publications') : '');
     const verb = f.before == null ? 'Added' : f.after == null ? 'Removed' : f.binary ? 'Replaced' : 'Edited';
+    // A new paper's own PDF is told with the paper.
+    if (paper && f.before == null && newPapers.has(name)) continue;
     g.lines.push(`${verb} ${paper ? 'the PDF ' : page ? 'the picture ' : ''}${name}`);
     g.heads.push(`${verb.toLowerCase()} ${paper ? 'a PDF' : page ? 'a picture' : name}`);
   }
@@ -529,6 +533,11 @@ const SAY = {
     if (name === 'PUBLICATIONS_PAPERS') return { area, link, line: `Above the papers, ${humanKey(c.path[1])}: ${how(c)}`, head: 'edit the heading above the papers' };
     if (c.kind === 'order') return null; // the papers' order is publicationOrder's (records.js)
     const title = titleById(ctx, 'baseSections', step(c.path[1]));
+    // A paper that comes or goes is told by its record (records.js); here, only what was written about it.
+    if (c.path.length === 2 && step(c.path[1]) !== 'preface') {
+      const n = String(c.b?.content || '').split(/\s+/).filter(Boolean).length;
+      return n ? { area, link, line: `“${title}”, the summary: ${n} words` } : null;
+    }
     if (c.path.length === 2) return { area, link, line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} “${title}”` };
     const what = c.path[2] === 'content' ? (step(c.path[1]) === 'preface' ? 'the text' : 'the summary') : humanKey(c.path[2]);
     return { area, link, line: `“${title}”, ${what}: ${how(c)}`, head: `edit “${title}”` };
@@ -536,12 +545,18 @@ const SAY = {
   'website/pages/publications/records.js': (c, ctx) => {
     const area = 'Publications';
     const link = '/publications';
+    if (c.path[0] === 'publicationSlugs') return null; // told with the paper
     if (c.path[0] === 'publicationOrder') {
+      // One that came or went is told below; the order is news only when the others changed places.
+      const [was, now] = [c.a || [], c.b || []];
+      const stay = (list, other) => list.filter((x) => other.includes(x)).join();
+      if (stay(was, now) === stay(now, was)) return null;
       const records = read(ctx.after, 'publicationRecords') || {};
       return { area, link, line: `The order (and numbering) of the papers: ${(c.b || []).map((x, i) => `${i + 1}. ${paperName(records[x], x)}`).join('; ')}`, head: 'reorder the papers' };
     }
     const id = paperName((isObj(ctx.b) && ctx.b[step(c.path[1])]) || (isObj(ctx.a) && ctx.a[step(c.path[1])]), step(c.path[1]));
-    if (c.path.length === 2) return { area, link, line: `Paper “${id}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a paper` };
+    const slug = c.path.length === 2 && c.kind === 'added' && read(ctx.after, 'publicationSlugs')?.[step(c.path[1])];
+    if (c.path.length === 2) return { area, link, line: `Paper “${id}” ${c.kind}${slug ? `, at ${link}/${slug}` : ''}${c.b?.pdf ? ', with its PDF' : ''}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a paper` };
     const field = humanKey(c.path[2]);
     const short = ['abstract', 'authors', 'keywords'].includes(c.path[2]) ? (c.kind === 'changed' && typeof c.a === 'string' ? how(c) : 'changed') : how(c);
     return { area, link, line: `Citation details of “${id}”, ${field}: ${short}`, head: `edit the details of “${id}”` };
