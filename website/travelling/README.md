@@ -151,6 +151,14 @@ beside it waits until the film has stopped.
 A film moment's still is laid so that the one who speaks is in the
 corner that shows (`face`, `wide`; `stillOf`). A new one needs both.
 
+## Down to the source
+
+The slips under a station (`under` in `places.js`) are links. `SOURCES`
+says where each is read: a page of this site, or the publisher's by DOI.
+A new name in `under` needs an entry there; `smoke-check.mjs` checks both.
+Leaving for a page of ours keeps the walk in memory (`away` in
+`Travelling.jsx`), and the browser's Back restores it.
+
 ## Stepping back
 
 Pressing the hub you are at, or "All four" beside the units, moves the

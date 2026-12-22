@@ -13,6 +13,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTE_META, SITE_URL } from '../shared/routeMeta.js';
+import { QUESTIONS, SOURCES, STORY } from '../travelling/places.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outArg = process.argv.indexOf('--out');
@@ -61,6 +62,14 @@ await check('every film and path of the library emitted an HTML file', async () 
 await check('every paper has its own page', async () => {
   const { papersWithPages, paperPath } = await import('../pages/publications/records.js');
   for (const id of papersWithPages()) await mustExist(`${paperPath(id).slice(1)}/index.html`, 500);
+});
+
+await check('every source and way on of the travelling interface has a page', async () => {
+  for (const [name] of QUESTIONS.flatMap((question) => question.under)) {
+    if (!SOURCES[name]?.to && !SOURCES[name]?.doi) throw new Error(`no address for "${name}"`);
+  }
+  const pages = [...Object.values(SOURCES), ...STORY.map((beat) => beat.leads)].map((x) => x?.to).filter(Boolean);
+  for (const to of pages) await mustExist(`${to.slice(1)}/index.html`);
 });
 
 await check('sitemap.xml exists and lists this site', async () => {

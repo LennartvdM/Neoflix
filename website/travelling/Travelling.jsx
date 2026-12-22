@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
 import {
   STAGE,
   HUB,
@@ -108,6 +108,13 @@ function init(start, onStory) {
     pile: [],
   };
 }
+
+/**
+ * The walk, kept while the reader is off reading a source on this site,
+ * so that Back finds the same station with the same pile and trail. In
+ * memory only: a reload starts from the address, as any link does.
+ */
+let away = null;
 
 function reducer(state, action) {
   switch (action.type) {
@@ -637,8 +644,35 @@ function StoryAround({ s, lit }) {
   );
 }
 
+/**
+ * A source, tucked under the station that rests on it: the way down to
+ * the paper or the page itself. One of ours opens here (Back returns to
+ * the walk); somebody else's, at the publisher, in a tab of its own.
+ */
+function Slip({ source: [name, short], onLeave, style }) {
+  const { to, doi, title } = SOURCES[name];
+  const face = (
+    <>
+      <span>Rests on</span>
+      <i aria-hidden="true">{to ? '→' : '↗'}</i>
+      <b>{name}</b>
+      {short}
+    </>
+  );
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `Rests on ${name}: ${title}` };
+  return to ? (
+    <Link to={to} onClick={onLeave} {...props}>
+      {face}
+    </Link>
+  ) : (
+    <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer" {...props}>
+      {face}
+    </a>
+  );
+}
+
 /** What comes up around the station you are on while you stay. */
-function Satellites({ q, u, depth }) {
+function Satellites({ q, u, depth, onLeave }) {
   if (depth < 3) return null;
   const question = QUESTIONS[q];
   const cell = cellOf(q, u);
@@ -647,10 +681,7 @@ function Satellites({ q, u, depth }) {
   return (
     <>
       {question.under.slice(0, at.slips.length).map((source, i) => (
-        <div key={`s${q}:${u}:${i}`} className="trv-sat slip" style={{ ...box(at.slips[i]), '--d': `${i * 90}ms` }}>
-          Rests on<b>{source[0]}</b>
-          {source[1]}
-        </div>
+        <Slip key={`s${q}:${u}:${i}`} source={source} onLeave={onLeave} style={{ ...box(at.slips[i]), '--d': `${i * 90}ms` }} />
       ))}
       {cell?.film ? (
         <div
@@ -1089,10 +1120,15 @@ function useReducedMotion() {
  */
 export default function Travelling() {
   const [linked] = useState(() => placeAt(window.location.search));
-  const [state, dispatch] = useReducer(reducer, null, () => init(linked || START, !linked && window.innerWidth - 32 >= 900));
+  // Back from a source: the walk as it was left.
+  const [back] = useState(() => (away && linked && away.q === linked.q && away.u === linked.u ? away : null));
+  useEffect(() => {
+    away = null;
+  }, []);
+  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && window.innerWidth - 32 >= 900));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
-  const [arriving, setArriving] = useState(true);
+  const [arriving, setArriving] = useState(!back);
   const [published, setPublished] = useState(false);
   const { scale, flow } = useFit();
   const reduced = useReducedMotion();
@@ -1155,6 +1191,9 @@ export default function Travelling() {
   const idleRef = useRef(published || flow);
   idleRef.current = published || flow;
 
+  const onLeave = () => {
+    away = stateRef.current;
+  };
   const go = (nq, nu) => {
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
@@ -1344,7 +1383,7 @@ export default function Travelling() {
                 {stations.map(([i, j]) => (
                   <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} />
                 ))}
-                {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} /> : null}
+                {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} onLeave={onLeave} /> : null}
                 {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
               {apart ? <LaidOut pile={pile} onGo={go} /> : null}
@@ -1367,7 +1406,7 @@ export default function Travelling() {
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>
               {closing ? (
-                <Link className="trv-wayin__on first" to={STORY[CLOSING].leads.to}>
+                <Link className="trv-wayin__on first" to={STORY[CLOSING].leads.to} onClick={onLeave}>
                   <span>{STORY[CLOSING].leads.label}</span>
                   <i aria-hidden="true">→</i>
                 </Link>

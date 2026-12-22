@@ -349,6 +349,30 @@ export const QUESTIONS = [
 ];
 
 // The published toolbox's own tree, as far as these questions touch it.
+/**
+ * Where each source named in `under` can be read: a page of this site
+ * (`to`), or the publisher's when it is not one of ours (`doi`; both den
+ * Boer papers are cited by the toolbox, at 3.2 and 3.1). The papers are
+ * numbered in the order of /publications. smoke-check.mjs fails the
+ * build when a page is not there.
+ */
+export const SOURCES = {
+  "Paper 1": { to: "/publications/narrative-review", title: "Video recording emergency care and video-reflection to improve patient care" },
+  "Paper 2": { to: "/publications/providers-perspective", title: "Using the providers’ perspective on video review of neonatal procedures to create a roadmap" },
+  "Paper 3": { to: "/publications/record-reflect-refine", title: "Record, reflect and refine" },
+  "Paper 4": { to: "/publications/practical-guidance", title: "Implementing and redefining video review of real-time neonatal procedures using action research" },
+  "Paper 6": { to: "/publications/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
+  "Toolbox 3.1": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe", title: "Safe" },
+  "Toolbox 3.2": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple", title: "Simple" },
+  "Toolbox 6": { to: "/toolbox/level-2-in-action/6.-recording-equipment", title: "Recording equipment" },
+  "Toolbox 10.1": { to: "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing", title: "Questions to ask during previewing" },
+  "Toolbox 11.1": { to: "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session", title: "Getting the most out of your Neoflix session" },
+  "Toolbox 13.3": { to: "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices", title: "Learning from variety or best practices" },
+  FAQ: { to: "/toolbox/welcome/quick-start/faqs", title: "Frequently asked questions" },
+  "den Boer 2018": { doi: "10.1136/archdischild-2017-314191", title: "Ethical dilemmas of recording and reviewing neonatal resuscitation" },
+  "den Boer 2021": { doi: "10.1136/archdischild-2020-320059", title: "Reviewing recordings of neonatal resuscitation with parents" },
+};
+
 export const TOOLBOX_TREE = [
   {"level": "Welcome"},
   {"id": "w-quick", "label": "Quick-start", "sub": false},

@@ -18,6 +18,9 @@ is in `README.md`; this file is why they were tried.
   lines of small print beside the first question. It may deserve a
   better place, not a smaller one.
 
+- **On a source's page nothing says you came from a walk.** Back works
+  (round 9), but only the browser's button knows it.
+
 ## For the owner
 
 - The clip "skills" has some red and orange in it (the curtain, the
@@ -32,6 +35,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 9. Under a station is the source itself (2026-12-22)
+
+**Expected:** "Rests on Paper 4" names the evidence and stops there,
+while the paper has its own page on this same site. A depth called
+"Underneath" ought to have something underneath.
+
+**Tried:** each slip is a way down: it slides out a little under the
+pointer and opens the paper or the toolbox page. The two den Boer papers
+are not ours; they open at the publisher (their DOIs looked up, not
+remembered) in a tab of their own, with another arrow.
+
+Going to read a source must not cost the walk. The walk is kept in
+memory while you are away, and Back finds the station as you left it:
+depth, pile, trail. The same now holds for the Quick-start at the end.
+
+**Kept.** The build fails when a source has no page.
 
 ### 8. The one sentence about film is on film (2026-12-22)
 
