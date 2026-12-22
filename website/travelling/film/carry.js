@@ -12,17 +12,33 @@
  *   placed(how)                    the same words for a screen that stands somewhere
  *   blend(a, b, k)                 from the one to the other
  *   grips(one, screen, wide)       where their hands are, for `who.put`
+ *   screenOf(film, n)              another such screen, with recording `n` on it (headcam.js: ask for it with `need[n]`)
  *   strides(t, from, to)           walking with it: how it goes up and down and over
  */
-import { mix } from './kit.js';
+import * as THREE from 'three';
+import { clay, mix, rim, slab } from './kit.js';
+import { OPEN, SCREEN } from './headcam.js';
 import { BOX, SCREEN_DEEP } from './hero.js';
 import { steps, sway } from './handheld.js';
 import { reach } from './thinker.js';
 
 export const CARRIED = 0.9; // how large it is then
 const ABOVE = 1.7; // its lower edge, over the floor they walk on
-const FLAT = { deep: SCREEN_DEEP, box: 1, tone: 1, doing: 0, hands: 0, lid: 0, rec: 0, glass: 0, light: 0 };
+export const FLAT = { deep: SCREEN_DEEP, box: 1, tone: 1, doing: 0, hands: 0, lid: 0, rec: 0, glass: 0, light: 0 };
 
+export function screenOf(film, n) {
+  const g = new THREE.Group();
+  const white = clay('#eef3fb');
+  const back = slab(BOX.w - 0.02, BOX.h - 0.02, 0.07, white, { r: 0.3 });
+  back.position.z = BOX.d / 2 - BOX.d * SCREEN_DEEP + 0.04;
+  const edge = rim(BOX.w, BOX.h, BOX.d, 0.11, white, { r: 0.3 });
+  edge.scale.z = SCREEN_DEEP;
+  edge.position.z = (BOX.d / 2) * (1 - SCREEN_DEEP);
+  const pane = film.panes[n].clone();
+  pane.scale.set(SCREEN.w / OPEN.s, SCREEN.h / OPEN.s, 1);
+  pane.position.z = SCREEN.z / OPEN.s;
+  return g.add(edge, back, pane);
+}
 /** The hero for a screen whose own middle is at x, y, z. */
 export function placed({ x, y, z, rx = 0, ry = 0, rz = 0, s }) {
   const off = (BOX.d / 2) * (1 - SCREEN_DEEP) * s;

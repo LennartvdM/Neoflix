@@ -2,9 +2,9 @@
  * What changed: "What changed because of it?"
  *
  * JOURNEY. What they said rises from the seats, strand by strand, winds
- * into one and goes into the recording. It lights up. And then the thread
- * does what it never did before: it comes out of the front, over the
- * edge, down to the floor, into the world.
+ * into one and goes into the recording (the one they were watching). It
+ * lights up. And then the thread does what it never did before: it comes
+ * out of the picture, down to the floor, into the world.
  *
  * Leiden         It runs through three things and each of them changes: the
  *                gloves move away from the water, three shapes of a word
@@ -30,7 +30,9 @@
 import * as THREE from 'three';
 import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3, veil, wave } from '../kit.js';
 import { path } from '../hero.js';
-import { bake, figure, reach, recording, together } from './changed-bits.js';
+import { headcam } from '../headcam.js';
+import { FLAT, screenOf } from '../carry.js';
+import { bake, figure, reach, together } from './changed-bits.js';
 
 const JOURNEY = 5.2;
 const BEGINS = 2; // seconds after a unit was chosen its loop starts: everything is there then
@@ -505,9 +507,9 @@ function drape() {
   return g;
 }
 
-function vienna() {
+function vienna(film) {
   const g = new THREE.Group();
-  const theirs = recording({ cuff: '#74bcc6' });
+  const theirs = screenOf(film, 1); // the same work, by others
   g.add(theirs);
   const things = [detectors(), ultrasound(), drape()];
   g.add(...things);
@@ -529,7 +531,6 @@ function vienna() {
     theirs.position.set(-h.x, h.y, h.z);
     theirs.rotation.y = -h.ry;
     grow(theirs, h.s * seg(k, 0, 0.8, ease.out));
-    if (theirs.visible) theirs.draw(clock + 2.1);
     ties.forEach(({ tie, i }) => {
       const on = seg(k, 0.35 + i * 0.1, 0.7 + i * 0.1);
       tie.show(0, on, 0.62 + 0.25 * wave(clock, 7, i / 5), 0.02);
@@ -581,9 +582,12 @@ function curious({ walk, see, us, tone }) {
 }
 
 // ── together ─────────────────────────────────────────────────────────
-export default function changed() {
+export default function changed({ scene }) {
   const group = new THREE.Group();
-  const places = [leiden(), vienna()];
+  const film = headcam(scene);
+  const wanted = { need: [true, false, false, false], first: false };
+  const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
+  const places = [leiden(), vienna(film)];
   const someone = [
     curious({ tone: ROLE.other, us: -0.26, walk: [v3(-1.7, 0, 1.85), v3(-0.5, 0, 1.75), v3(0.7, 0, 1.25), v3(1.55, 0, 0.98)] }),
     curious({ tone: ROLE.doctor, us: 0.08, walk: [v3(0.86, 0, 0.2), v3(0.9, 0, 0.32)], see: [v3(-0.1, 0.3, 0.7), v3(0.4, 0, 1.4), v3(1.9, 0, 1.8), v3(2.7, 0, 1.2), v3(2.4, 0, 0.6), v3(1.6, 0, 0.7)] }),
@@ -632,10 +636,11 @@ export default function changed() {
 
   return {
     group,
+    lens,
     journey: JOURNEY,
     still: 12.4,
     turn: 1.75,
-    update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
+    update({ t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam }) {
       // Back from the other side it is there at once; it then comes up softly.
       const enter = t - entered > 0.01 ? seg(entered, 0.1, 1.4) : 1;
       const turn = prev === null ? 1 : seg(since, 0, 1.6);
@@ -648,14 +653,21 @@ export default function changed() {
         return Math.max(t - s < 0 ? s - 60 - 1.2 : s - BEGINS, 0);
       };
 
-      // The hero: a screen, that becomes a recording again.
+      // The hero: the screen they were watching.
       const g = seg(t, 2.9, 4.8);
       const of = (list, f) => list.reduce((sum, h, i) => sum + h[f] * W[i], 0);
       for (const f of ['x', 'y', 'z', 'ry', 's']) hero[f] = mix(START[f], of(HERO, f), g);
       const full = span(t, 1.0, 2.1, 2.6, 4.2);
       hero.s *= 1 + 0.03 * full;
-      hero.light = 0.5 + 0.9 * full;
-      hero.glass = 1 - seg(t, 0.2, 1.4);
+      Object.assign(hero, { ...FLAT, glass: 0, light: 0 });
+      const came = left ? 0 : film.take(group);
+      const melt = Math.max(came * (1 - seg(entered, 0.2, 0.9)), clamp(out * 3));
+      lens.on = film.holds(group) && melt < 0.995;
+      if (film.holds(group)) {
+        if (!left) film.on(clock);
+        film.show({ melt, lit: 0, ink: 0.2 * full, pale: true });
+      }
+      wanted.need[1] = here(1) > 0.002;
       for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = mix(cam[f], of(CAM, f), g);
       // In Leiden the picture goes along with what happens, and close.
       const v = own(0) % LEIDEN;

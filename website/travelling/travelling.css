@@ -669,7 +669,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    upright, with the film above and its caption at the foot. The same
    things in the same order (UPRIGHT in world.js). ─────────────────── */
 .snug .line .trv-console__ask { left: 154px; width: 314px; }
-.snug .line .trv-console__ask h2 { font-size: 19px; }
+.snug .line .trv-console__ask h2 { font-size: 17.5px; }
 .snug .line .trv-console__units { left: 474px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }

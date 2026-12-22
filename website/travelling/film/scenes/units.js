@@ -13,9 +13,10 @@
  * other three, recordings and all, lean over to see how those do it.
  */
 import * as THREE from 'three';
-import { HEAD, ROLE, capGeometry, clamp, clay, ease, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
-import { BOX, SCREEN_DEEP } from '../hero.js';
-import { OPEN, SCREEN, headcam } from '../headcam.js';
+import { HEAD, ROLE, capGeometry, clamp, clay, ease, mix, person, seg, span, thread, v3 } from '../kit.js';
+import { SCREEN_DEEP } from '../hero.js';
+import { OPEN, headcam } from '../headcam.js';
+import { screenOf } from '../carry.js';
 import { WATCHERS, facing } from './together.js';
 
 const JOURNEY = 5;
@@ -107,19 +108,9 @@ export default function units({ scene }) {
   const film = headcam(scene);
   const lens = { ...film, of: 'units', on: false, record: (...all) => film.record(...all, wanted) };
   const wanted = { need: [true, false, false, false], first: true };
-  const white = clay('#eef3fb');
   const boxes = PLACES.map((_, i) => {
     if (i === HERO) return null;
-    const b = new THREE.Group();
-    const back = slab(BOX.w - 0.02, BOX.h - 0.02, 0.07, white, { r: 0.3 });
-    back.position.z = BOX.d / 2 - BOX.d * SCREEN_DEEP + 0.04;
-    const pane = film.panes[TAKE[i]];
-    pane.scale.set(SCREEN.w / OPEN.s, SCREEN.h / OPEN.s, 1);
-    pane.position.z = SCREEN.z / OPEN.s;
-    const edge = rim(BOX.w, BOX.h, BOX.d, 0.11, white, { r: 0.3 });
-    edge.scale.z = SCREEN_DEEP;
-    edge.position.z = (BOX.d / 2) * (1 - SCREEN_DEEP);
-    b.add(edge, back, pane);
+    const b = screenOf(film, TAKE[i]);
     group.add(b);
     return b;
   });

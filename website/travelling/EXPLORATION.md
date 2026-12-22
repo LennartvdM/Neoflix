@@ -7,12 +7,14 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First person at the questions.** Into the first (round 37), and to
-  Vienna there (round 40), and on the screens of "Who is in the room?"
-  (round 41). At the others the recording is still the porcelain box: hands
-  without arms, seen from the front. "What changed" is next (it comes from
-  the room), then "Can the family see it?" (they get a small copy).
-  Melbourne's camera on its magnets could be stepped into as well.
+- **First person at the questions.** The recording itself is on the screen
+  in the story, on the way into the first question and to Vienna there
+  (37, 40), and at the last two (41, 42). Questions two to six still have the
+  porcelain box: hands without arms, seen from the front. "Can the family see
+  it?" is next (they get a small copy), then "How long is it kept?" (copies
+  that fall apart: the hardest).
+- At the closing station the phone shows the thread and the child, not the
+  recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - With the others: the card with the evidence hangs over the student at 1440.
@@ -43,6 +45,25 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 42. The thread comes out of the picture (2026-12-22)
+
+**Expected:** from the room to "What changed because of it?" the recording
+turned back into the porcelain box at once. If the screen simply goes on, the
+thread that comes out of it comes out of what they were all watching.
+
+**Now** what they said winds into the picture, it lights up, and the thread
+comes out of the glass and goes into the world. In Vienna the two recordings
+that see each other are two recordings, by other hands. Leiden's three small
+boxes stay boxes: there a thing is being recorded, not watched. **Kept.**
+
+Seen on the way: in a window of 1000 wide the panel cut this question off
+("What changed because of i…"). Smaller there now, and the sweep looks for it.
+
+**Learnt:** nothing about the thread had to change. It began inside the box;
+now the picture hangs before that, so it is first seen where it goes through
+the glass. A second screen is one line now (`screenOf` in `carry.js`; the
+four units, the room and this use it).
 
 ### 41. The room watches the recording (2026-12-22)
 

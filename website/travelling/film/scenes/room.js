@@ -19,8 +19,9 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
-import { OPEN, SCREEN as PICTURE, headcam } from '../headcam.js';
-import { BOX, HOME, SCREEN_DEEP, makeHero } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { screenOf } from '../carry.js';
+import { BOX, HOME, SCREEN_DEEP } from '../hero.js';
 import { CAMERA_HOME } from '../stage.js';
 import { crowd, facing, pool, returning, swing, word } from './seat.js';
 
@@ -249,13 +250,8 @@ export default function room({ scene }) {
   const people = crowd(TOTAL);
   const light = pool('#ffffff');
   const said = word({ from: INK.indigo, to: INK.teal, r: 0.03, arch: 0.75 });
-  // Melbourne's second screen. Its lamp stays out: a lamp more or less would cost every material a new shader.
-  const twin = makeHero();
-  twin.children.filter((o) => o.isPointLight).forEach((o) => twin.remove(o));
-  const theirs = film.panes[1].clone(); // the same work by others
-  theirs.scale.set(PICTURE.w / OPEN.s, PICTURE.h / OPEN.s, 1);
-  theirs.position.z = PICTURE.z / OPEN.s;
-  twin.add(theirs);
+  // Melbourne's second screen.
+  const twin = screenOf(film, 1); // the same work by others
   const pulse = [0, 1].map(() => {
     const h = hoop(1, 0.02, veil(INK.teal, 0.9));
     h.rotation.x = -Math.PI / 2;
@@ -332,7 +328,10 @@ export default function room({ scene }) {
       const k2 = (unit === 3 || before === 3 ? two : 0) * (1 - seg(out, 0, 0.8)) * back;
       if (k2 > 0.02) {
         const e = clamp(two);
-        twin.draw({ ...HOME, x: mix(0, SCREEN[1].x, e), y: hero.y, z: mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)), ry: -0.1 * e, s: hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, light: 0, deep: SCREEN_DEEP, doing: 0, hands: 0, glass: 0 }, clock);
+        twin.visible = true;
+        twin.position.set(mix(0, SCREEN[1].x, e), hero.y, mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)));
+        twin.rotation.y = -0.1 * e;
+        twin.scale.setScalar(Math.max(hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, 0.001));
         wanted.need[1] = true;
       } else twin.visible = wanted.need[1] = false;
 

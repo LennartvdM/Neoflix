@@ -6,8 +6,7 @@
  * 2,000. Given two poses it can go from one to the other (`.open(k)`).
  */
 import * as THREE from 'three';
-import { INK, capGeometry, clay, hand, infant, mix, breath, person, rim, slab, thread, v3 } from '../kit.js';
-import { BOX, ROUND, path } from '../hero.js';
+import { capGeometry, clay, hand, mix, person, thread, v3 } from '../kit.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
 function lighter(geo) {
@@ -138,47 +137,6 @@ export function reach(h, at, turn, dip, roll, long = 0.7) {
   way.set(0, 0, -1).applyEuler(h.rotation);
   h.position.copy(at).addScaledVector(way, -long);
   return h;
-}
-
-/** A light copy of the recording, somebody else's: `.draw(t)`. */
-export function recording({ cuff = INK.sky } = {}) {
-  const { w, h, d } = BOX;
-  const g = new THREE.Group();
-  const back = slab(w - 0.02, h - 0.02, 0.07, clay(INK.mist), { r: 0.3 });
-  back.position.z = -d / 2 + 0.04;
-  const shell = bake(together(rim(w, h, d, 0.11, clay('#eef3fb'), { r: 0.3 }), back));
-  const doing = new THREE.Group();
-  doing.position.set(0, -h / 2 + 0.12, -0.2);
-  const bed = slab(1.62, 0.78, 0.14, clay(INK.mist), { r: 0.3, bevel: 0.05 });
-  bed.rotation.x = -Math.PI / 2;
-  bed.position.y = 0.09;
-  const child = infant();
-  child.position.y = 0.14;
-  const [left, right] = [-1, 1].map((side) => {
-    const one = bake(hand({ side, cuff }).pose({ curl: 0.36, spread: 0.4, pinch: side > 0 ? 0.8 : 0.15 }));
-    one.scale.setScalar(1.2);
-    return one;
-  });
-  const line = ringed(thread({ r: 0.036, closed: true, steps: 120 }));
-  line.run(Array.from({ length: 40 }, (_, i) => path(i / 40)));
-  line.position.y = 0.62;
-  doing.add(bed, child, left, right, line);
-  g.add(shell, doing);
-  const tip = v3();
-  const near = v3();
-  g.draw = (t) => {
-    const at = (((t / ROUND) % 1) + 1) % 1;
-    path(at, tip);
-    path(at + 0.03, near);
-    tip.y += 0.62;
-    const [dx, dy] = [near.x - tip.x, near.y + 0.62 - tip.y];
-    reach(right, tip, 0.86 + dx * 1.2, 0.6 - dy * 1.3, 0.2 + dx);
-    reach(left, tip.set(-0.28, 0.47 + 0.02 * Math.sin(t * 1.1), 0.24), -0.86, 0.42 + 0.03 * Math.sin(t * 0.8), -0.2);
-    line.ring(at, 1, 1);
-    child.breathe(breath(t));
-    return g;
-  };
-  return g;
 }
 
 /** Mixes two lists of points into `into`. */

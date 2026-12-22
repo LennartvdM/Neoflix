@@ -60,6 +60,8 @@ function measure(view) {
   });
   const texts = [];
   const panel = document.querySelector('.trv-console');
+  const asks = panel.querySelector('h2');
+  if (asks.scrollWidth > asks.clientWidth) wrong.push('the question is cut off');
   const edge = panel.getBoundingClientRect();
   // Where the film plays the map fades out: from here on nobody sees it.
   const veil = view.left + (document.querySelector('.trv-view').getBoundingClientRect().width / document.querySelector('.trv-view').offsetWidth) * (document.querySelector('.trv.upright') ? 1e4 : 540);
