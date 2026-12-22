@@ -13,13 +13,18 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
+import { makeBuilding } from './building.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
-export const LEAVE = 1.1;
+export const LEAVE = 1.7;
+const STAY = 0.35; // the part of it in which they are still simply there, left behind
 export const HANDOVER = 1.0;
 /** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
 export const TURN = 1.5;
+/** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
+export const ARRIVE = 0.68;
+export const BACK = 2.4;
 
 export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -51,6 +56,9 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   scene.add(hero);
+  const building = makeBuilding();
+  scene.add(building.group);
+  renderer.localClippingEnabled = true;
 
   const built = {};
   const on = (name) => {
@@ -104,6 +112,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (now?.name === name) {
         now.next = null;
         if (now.unit === unit) return;
+        building.lift(unit, t, t <= now.since ? TURN : (on(name).turn ?? TURN) * 0.95);
         // Not there yet: simply arrive at the other one. In the middle of a
         // passage: finish it first (`draw` goes on to the next).
         if (t <= now.since) now = { ...now, unit };
@@ -117,12 +126,16 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       }
       const s = on(name);
       const end = at === 'end';
+      if (now) {
+        building.lift(unit, t, TURN);
+        building.go(name, t, end ? BACK * 0.9 : s.journey * ARRIVE);
+      } else building.put(name, unit);
       now = { name, unit, prev: null, from: t, start: end ? t - s.journey : t, since: end ? t - 60 : t + s.journey * 0.6 };
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at) {
       if (!now) return 0;
-      if (now.name !== name) return at === 'end' ? 0 : on(name).journey;
+      if (now.name !== name) return at === 'end' ? BACK : on(name).journey;
       const turn = on(name).turn ?? TURN;
       return turn + (t > now.since ? Math.max(0, turn - (t - now.since)) : 0);
     },
@@ -135,6 +148,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       leaving = [];
       caught = null;
       now = { name, unit, prev: null, from: 0, start: 0, since: s.journey * 0.6 };
+      building.put(name, unit);
       api.draw(t);
     },
     draw(t) {
@@ -142,14 +156,20 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const s = on(now.name);
       if (now.next != null && t - now.since >= (s.turn ?? TURN)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
+      building.draw(t);
       s.group.visible = true;
+      s.group.position.x = 0;
       s.update({ t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {
-        const out = clamp((t - old.left) / LEAVE);
+        // Left behind; or, where the next scene goes on with them, they come along.
+        const along = s.along === old.name;
+        const wait = along ? 0 : LEAVE * STAY;
+        const out = clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
         const was = on(old.name);
         was.group.visible = out < 1;
+        was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
         if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });

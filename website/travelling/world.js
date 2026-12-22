@@ -293,44 +293,10 @@ export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700
 /**
  * A flight is a hop on which the film has something to tell (useCamera): as
  * long as that takes. From `long` on it can be cut short, landing within
- * `hurryMs`; the new card is seen for the last `landMs` of it.
+ * `hurryMs`; the new card is seen for the last `landMs` of it,
+ * put down from `from` px off. The travelling itself is in the film (film/building.js).
  */
-export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800 };
-
-/**
- * THE ROAD (the owner, 2026-12-22: "There's just not enough distance to
- * cover, but you're working in code, you can also create magical distances
- * that travel further than they seem in retrospect").
- *
- * While the film plays you do not travel over the map: on it everything
- * lies close together. You travel along a road of its own: a next question
- * is `long` px further on, another unit is the next road, `lane` px below.
- * Every stretch is drawn the same, so it goes on for ever. The map is what
- * you see when you step back, and there it all turns out to lie close by.
- *
- * `leg` is how many stretches a step is: on or back along the road (never
- * more than two, however far it is on the map), or across to a unit's.
- */
-export const ROAD = { long: 3600, lane: 900 };
-const alongRoad = (name) => {
-  const [a, b] = name.split(':');
-  if (a !== 's') return Number(a) + LED_IN;
-  return Number(b) === CLOSING ? LED_IN + LAST + 1 : Number(b);
-};
-export function leg(from, to) {
-  const on = alongRoad(to) - alongRoad(from);
-  if (on) return { x: Math.sign(on) * Math.min(2, Math.abs(on)), y: 0 };
-  return { x: 0, y: Math.sign(((Number(to.split(':')[1]) - Number(from.split(':')[1]) + 6) % 4) - 2 || 1) };
-}
-/** One stretch, from a place (behind the caption) to the next: down, along under the film, and up again. */
-export function stretch(x, y) {
-  const at = VIEW_MID.y + CAPTION.down;
-  const low = (VIEW.bottom - VIEW.top) * 0.85;
-  const p = (dx, py) => `${Math.round(x + dx)} ${Math.round(y + py)}`;
-  const L = ROAD.long;
-  return `M ${p(0, at)} C ${p(300, at)} ${p(250, low)} ${p(620, low)} S ${p(1000, low - 46)} ${p(1250, low - 46)} S ${p(1550, low)} ${p(1850, low)} S ${p(2200, low - 60)} ${p(2450, low - 60)} S ${p(2750, low)} ${p(2950, low)} C ${p(L - 260, low)} ${p(L - 330, at)} ${p(L, at)}`;
-}
-export const roadStart = () => ({ x: CAPTION.x, y: VIEW_MID.y + CAPTION.down });
+export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, from: 64 };
 
 /**
  * THE FILM AND ITS CAPTION (the owner, 2026-12-22: "the block of text is

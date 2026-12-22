@@ -244,7 +244,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 :where(.trv-world > *) { pointer-events: auto; }
 /* THE GROUND: the map's tracks, questions and a spot for every place, seen
    through the same camera as the cards, under them. It is what you see when
-   you step back. While the film plays there is THE ROAD instead (world.js). */
+   you step back. While the film plays you are in its building instead (film/building.js). */
 .trv-ground {
   position: absolute;
   left: 0;
@@ -254,16 +254,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 }
 .trv-ground { transition: opacity 0.6s; }
 .trv-ground.is-veiled { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
-.trv-road { position: absolute; left: 0; right: 0; overflow: clip; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
-.trv-road.shown { opacity: 1; transition: opacity 0.8s; }
-.trv-road svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; }
-.trv-road path { fill: none; stroke: #fff; stroke-width: 12; stroke-linecap: round; stroke-dasharray: 34 38; }
-.trv-road .under { stroke: #5b6fae; stroke-opacity: 0.22; transform: translateY(6px); }
-.trv-road .under,
-.trv-road .dash { opacity: calc(1 - var(--blur, 0)); }
-.trv-road .fast { stroke-dasharray: none; opacity: calc(var(--blur, 0) * 0.6); }
-.trv-road circle { fill: #fff; stroke: rgba(255, 255, 255, 0.4); stroke-width: 14; }
-/* Both fade out over their top and foot: the stage's own colour laid over
+/* It fades out over its top and foot: the stage's own colour laid over
    them, in a layer that never changes. (A mask on something that moves is
    worked out anew for every frame.) */
 .trv-haze { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 70% 8%, var(--bg0) 0%, var(--bg1) 58%, var(--bg2) 100%); }

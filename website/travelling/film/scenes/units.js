@@ -208,6 +208,7 @@ export default function units() {
 
   return {
     group,
+    along: 'onfilm',
     journey: JOURNEY,
     still: 13.5,
     update({ t, entered: e, out, clock, hero, cam }) {

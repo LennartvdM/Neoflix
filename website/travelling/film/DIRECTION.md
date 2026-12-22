@@ -29,6 +29,16 @@ the last (`hero.js`), and it is the thing the eye never has to let go of.
 6. It ends with a phone in your own unit, and the thread passing from your
    hands into those beside you. (`yours`)
 
+## Where it takes place
+
+One long building (`building.js`, round 26 in EXPLORATION.md). The recording
+travels along its corridor; every place is an opening in the wall, with a
+ring on the floor. The stage does this for every scene: at 68% of the journey
+(`ARRIVE`) you are there, so what a scene asks comes under way and what it
+answers comes in the place. The wall stands at z = -6.6 and is open from
+-5.5 to 5.5. When a visitor moves on, a scene's own things stay behind with
+the place, unless the next one says it goes on with them (`along: '<name>'`).
+
 ## What it looks like
 
 - **Porcelain toys in a pale void.** Matte, soft, rounded, heavy enough to
@@ -39,7 +49,7 @@ the last (`hero.js`), and it is the thing the eye never has to let go of.
   child's breath.
 - **No faces, letters, numbers, logos, ticks, crosses or question marks.**
   A "no" is something that closes, stops or turns away. A number is a
-  count of things.
+  count of things. (Only the building has numbers: the questions', on its walls.)
 - **The child is always well.** Never still, never dropped, never alone in
   an alarming way; it breathes in every shot it is in.
 - Nobody is a villain. A unit that answers "no" has its reasons: show the
@@ -151,7 +161,7 @@ arguments alone** (no state kept between frames, no `Math.random`, no
 The frame: about 1.55 wide to 1 high. At z = 0 the camera at home sees x
 from -4.3 to 4.3 and y from -1.4 to 4.2, floor at y = 0. The outer tenth is feathered
 away on every side, so nothing that matters goes there; things may come
-in and go out through it. There is no wall and no horizon.
+in and go out through it.
 
 Cost: under 160 draw calls and 350,000 triangles in any frame, and no new
 geometry or material inside `update` (use `motes` for many small things,

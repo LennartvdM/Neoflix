@@ -153,6 +153,7 @@ export default function onfilm() {
 
   return {
     group,
+    along: 'beside', // those round the box come along with it
     journey: JOURNEY,
     still: 9.8,
     update({ t, entered: e, out, clock, hero, cam }) {

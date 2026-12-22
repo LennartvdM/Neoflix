@@ -33,6 +33,41 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 26. The building (2026-12-22)
+
+**The owner:** "Right but now it's just following a sine wave without
+arriving anywhere in between the steps. I'm probably micro-managing you,
+feel free to take stock and come up with a whole, not necessarily new, but
+something where you got full creative license."
+
+**Taking stock:** the road was decoration beside the film. You passed
+nothing and got nowhere. What had been there all along: every scene has the
+same hero, one recording, and the questions are in the order in which a
+hospital meets it. So the whole is the journey of that recording, and it
+travels through a hospital.
+
+**Now:** the travelling is in the film (`film/building.js`). A corridor goes
+by, with doors, windows and a handrail, and people who look up as the
+recording passes. Then its number is on the wall, the wall opens, the line
+on the floor runs into a ring, and you are there. The question's picture
+takes shape in that place, and the card is put down as the last thing.
+- The people of the last place stay behind there. In the story, those round
+  the box walk along with it (`along`).
+- Another unit is another floor: the building moves up or down past you,
+  and each floor has its own cold tone.
+- A long jump passes the doors of the questions in between, numbered.
+- Going back is the same corridor the other way, in 2.4 s. The card always
+  lands on the free side now; going back it used to come from outside.
+- The corridor is laid out as you set off. The distance is what the journey
+  needs, and the map ("All four") still shows it was round the corner.
+
+**Dropped:** the road (round 25).
+
+**What it taught:** distance is not length, it is what you pass and where it
+stops. A place needs an edge to arrive through.
+**Kept.** Not measured: a real graphics card (20 ms a frame in software here,
+the road took 30).
+
 ### 25. A distance that isn't on the map (2026-12-22)
 
 **The owner:** "hmm messy, cramped", and then: "There's just not enough
