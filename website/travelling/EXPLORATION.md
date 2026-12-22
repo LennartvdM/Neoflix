@@ -7,8 +7,9 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **The pile only grows.** At the closing station it could be laid out:
-  the cards you carried, as what you take home.
+- **A question you skipped is nowhere at the end.** What you read is
+  laid out; that there were questions you passed over is not said.
+  Maybe it should not be.
 - The tracks on the light stage are faint next to the cards.
 
 ## For the owner
@@ -21,6 +22,26 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 3. The pile is laid out at the end (2026-12-22)
+
+**Expected:** the pile keeps the last card in reach, but by the eighth
+question it holds everything you read and shows one line of it. At the
+closing station no next card will cover it, so it can come apart.
+
+**Tried:** staying there deals the cards out to the left of the station:
+one per question (the last answer you read to it), in the questions'
+order, each going back to its answer. Under it the station still says
+"Film something you do well". The answers now read as a list of
+decisions a unit has to take, made of the four units' choices: the
+visitor's own mix. Nobody planned that; it comes from walking.
+
+Dealt in a straight line the cards slid over the station's headline
+while it was being read. They now leave past its corner. Unread
+questions were first going to be dashed slots, but dashed already means
+"this unit has not answered".
+
+**Kept.**
 
 ### 2. "Further on" is a signpost (2026-12-22)
 

@@ -127,6 +127,11 @@ it at the wall. `LED_IN` counts the sentences on the way in; don't use
 `STORY.length` for that. On a narrow window there is no story, so no way
 out either (`ends` on the panel).
 
+Staying at the closing station lays the pile out (`laidOut`, `LAID`):
+the last answer you read to each question, in the questions' order. The
+pile itself is hidden while they lie there (`.trv-pile.apart`), and is
+back in the hand when the reader moves on.
+
 ## The signposts
 
 The second depth, "Further on", says where the tracks go that leave the

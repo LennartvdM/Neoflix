@@ -29,6 +29,8 @@ import {
   tracks,
   SIGN,
   signposts,
+  LAID,
+  laidOut,
   satellites,
   walked,
   stepsBetween,
@@ -452,7 +454,7 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
  * Only then (`tucked`) does the card slide under the new one and become
  * the tab, and every card below goes one deeper.
  */
-function Pile({ pile, lit, tucked, base, side, pileRef, held, onGo, onStory }) {
+function Pile({ pile, lit, tucked, apart, base, side, pileRef, held, onGo, onStory }) {
   // In the hand the pile is as wide as the card on top of it; lying
   // under a station, as wide as that.
   const top = pile[0] && sizeOfCard(pile[0]);
@@ -465,7 +467,8 @@ function Pile({ pile, lit, tucked, base, side, pileRef, held, onGo, onStory }) {
   }, [pile[0]]);
   return (
     <div
-      className={`trv-pile${tucked ? '' : ' in-hand'}`}
+      className={`trv-pile${tucked ? '' : ' in-hand'}${apart ? ' apart' : ''}`}
+      inert={apart ? '' : undefined}
       ref={pileRef}
       style={{
         transform: laid(held),
@@ -589,6 +592,37 @@ function Satellites({ q, u, depth }) {
         </div>
       ) : null}
     </>
+  );
+}
+
+/**
+ * The pile laid out at the closing station: what you read, to take with
+ * you. Each card goes back to its answer.
+ */
+function LaidOut({ pile, onGo }) {
+  const { title, cards } = laidOut(pile);
+  if (!cards.length) return null;
+  return (
+    <div className="trv-laid" role="group" aria-label="What you read">
+      <p className="trv-laid__title" style={{ left: title.x, top: title.y }}>
+        What you read
+      </p>
+      {cards.map(({ q, u, box, from, by }, n) => (
+        <button
+          key={`${q}:${u}`}
+          type="button"
+          className="trv-laid__card"
+          style={{ left: box.x, top: box.y, width: box.w, height: box.h, '--fx': `${from.x}px`, '--fy': `${from.y}px`, '--bx': `${by.x}px`, '--by': `${by.y}px`, '--d': `${n * 70}ms` }}
+          data-goto={`${q}:${u}`}
+          onClick={() => onGo(q, u)}
+        >
+          <span className="trv-st__tag">
+            {UNITS[u].name} · {QUESTIONS[q].short}
+          </span>
+          <b>{cellOf(q, u)?.h || 'Not said.'}</b>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -989,6 +1023,8 @@ export default function Travelling() {
     return () => clearTimeout(timer);
   }, [lit, tucked, place, reduced, carrying]);
   const side = hand ? hand.x - base.x : 0;
+  // At the closing station the pile comes apart, if there is an answer in it.
+  const apart = closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -1181,8 +1217,9 @@ export default function Travelling() {
                   <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} />
                 ))}
                 {lit && !onStory ? <Satellites q={q} u={u} depth={depth} /> : null}
-                {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
+                {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
+              {apart ? <LaidOut pile={pile} onGo={go} /> : null}
               {lit && !onStory && !flow && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}

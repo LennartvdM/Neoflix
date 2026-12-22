@@ -7,7 +7,7 @@
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera, signposts } from '../travelling/world.js';
+import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -136,6 +136,20 @@ places.forEach(([q, u]) => {
     signposts(q, u, n, beside).forEach((sign) => {
       if (!sign.box) problems.push(`${name(q, u)}: no room at the window's edge for the signpost to "${sign.name}"`);
     });
+  });
+});
+// 6. The pile laid out at the closing station: with an answer to every
+//    question in it, clear of the station and the people round it, on
+//    either side the reader came from.
+sides.forEach(([side, from]) => {
+  const box = storyBox(CLOSING);
+  const cam = storyCamera(CLOSING, PILE.shown, besideBox(box, card, from));
+  const round = [{ kind: 'station', box }, ...storyAround(CLOSING)].map((a) => ({ ...a, box: { ...inWindow(cam, a.box), w: a.box.w * cam.s, h: a.box.h * cam.s } }));
+  laidOut(QUESTIONS.map((_, q) => `${q}:0`)).cards.forEach(({ q, box: b }) => {
+    round.forEach((a) => {
+      if (overlap(b, a.box, 10)) problems.push(`the closing station, coming from the ${side}: the laid-out card of "${QUESTIONS[q].short}" runs into the ${a.kind}`);
+    });
+    if (b.x < 0 || b.y < 0 || b.x + b.w > STAGE.w || b.y + b.h > VIEW.bottom - VIEW.top - fade) problems.push(`the closing station: the laid-out card of "${QUESTIONS[q].short}" is outside the window`);
   });
 });
 STORY.forEach((beat, k) => {

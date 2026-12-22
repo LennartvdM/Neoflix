@@ -732,6 +732,37 @@ export function signposts(q, u, pile = 0, beside = null) {
   });
 }
 
+/**
+ * THE PILE, LAID OUT. At the closing station there is no next card to
+ * go under, so the pile comes apart: the answers you carried, one per
+ * question (the last one you read), in the questions' order. The story's
+ * own sentences stay out of it. Window pixels, like the signposts, in
+ * the part of the window left of the station. `from` is where they lay:
+ * the pile's top; `by` the point they pass on their way, left of the
+ * station and just above its top, so that none of them slides over the
+ * sentence the reader has just begun.
+ */
+export const LAID = { from: 2, w: 295, h: 84, gap: 14, right: 636, top: 244, rows: 4, title: 34 };
+export function laidOut(pile) {
+  const cards = pile
+    .map((name) => name.split(':'))
+    .filter(([a]) => a !== 's')
+    .map(([a, b]) => ({ q: Number(a), u: Number(b) }))
+    .filter((card, n, all) => all.findIndex((other) => other.q === card.q) === n)
+    .sort((a, b) => a.q - b.q);
+  const cols = Math.ceil(cards.length / LAID.rows);
+  const x0 = LAID.right - cols * LAID.w - (cols - 1) * LAID.gap;
+  const cam = storyCamera(CLOSING, pile.length, pile.length ? besideBox(storyBox(CLOSING), STATION, storyAt(CLOSING)) : null);
+  const from = inWindow(cam, pileBox(storyBox(CLOSING), pile.length));
+  return {
+    title: { x: x0, y: LAID.top - LAID.title },
+    cards: cards.map((card, n) => {
+      const box = { x: x0 + Math.floor(n / LAID.rows) * (LAID.w + LAID.gap), y: LAID.top + (n % LAID.rows) * (LAID.h + LAID.gap), w: LAID.w, h: LAID.h };
+      return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: LAID.right - LAID.w - box.x, y: LAID.top - LAID.h - 20 - box.y } };
+    }),
+  };
+}
+
 /** Is (i, j) one of the ways on from (q, u) at this depth? For the matrix. */
 export function isNeighbour(i, j, q, u, depth) {
   const dj = Math.abs(j - u);
