@@ -39,6 +39,7 @@ import {
   edgeBox,
   filmFrame,
   sceneOf,
+  FLIGHT,
   goesBack,
   LAID,
   laidOut,
@@ -100,6 +101,8 @@ const nameOf = (state) => (state.s != null ? `s:${state.s}` : `${state.q}:${stat
 // A card is in one place only: the one you go to is not in the pile.
 // Passing over a place without landing leaves the pile as it was.
 const carry = (state, to, landed) => [...(landed ? [nameOf(state)] : []), ...state.pile].filter((name, n, all) => name !== to && all.indexOf(name) === n);
+// What the film showed where you landed has been told: it is not told again.
+const toldBy = (state, landed) => (landed ? { ...state.told, [sceneOf(state.s, state.q)]: true } : state.told);
 
 function init(start, onStory) {
   return {
@@ -112,6 +115,7 @@ function init(start, onStory) {
     held: false, // the reader set the depth by hand; staying no longer raises it
     step: 0,
     trail: onStory ? [] : [[start.q, start.u]],
+    told: {}, // the scenes of the film that have been seen
     seen: onStory ? {} : { [`${start.q}:${start.u}`]: true },
     pile: [],
   };
@@ -134,6 +138,7 @@ function reducer(state, action) {
         step: state.step + 1,
         trail: [...state.trail, [q, u]],
         seen: { ...state.seen, [`${q}:${u}`]: true },
+        told: toldBy(state, action.landed),
         pile: carry(state, `${q}:${u}`, action.landed),
       };
     }
@@ -142,7 +147,7 @@ function reducer(state, action) {
       const s = Math.max(0, Math.min(STORY.length - 1, action.s));
       if (s === state.s) return state;
       const end = s === CLOSING;
-      return { ...state, s, led: end ? state.led : Math.max(state.led, s), closed: end && state.s == null && state.q === LAST ? state.u : state.closed, depth: 1, held: false, step: state.step + 1, pile: carry(state, `s:${s}`, action.landed) };
+      return { ...state, s, led: end ? state.led : Math.max(state.led, s), closed: end && state.s == null && state.q === LAST ? state.u : state.closed, depth: 1, held: false, step: state.step + 1, told: toldBy(state, action.landed), pile: carry(state, `s:${s}`, action.landed) };
     }
     case 'depth': {
       // `only: 'raise'` is staying (never takes anything away again).
@@ -191,11 +196,19 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  * camera goes on to `rest`, the card still held where it is, and so the
  * station comes over it (`onOver`). Your eyes can stay where they are.
  *
+ * THE FLIGHT (the owner, 2026-12-22: "it should be more like in-flight
+ * entertainment during the journey"). Where the film has something to tell
+ * on the way, the hop takes as long as that takes: the question is asked
+ * at take-off, the film plays, and the card comes in with its arrival.
+ * `flightRef` is the clock both keep: `lasts()` the film's length in
+ * seconds, `pace` how fast time goes, `hurry()` lands within
+ * `FLIGHT.hurryMs` (null when there is nothing to hurry).
+ *
  * `onTurn` is called once, `CAMERA.turn` of the way into a hop: from
  * there the station you are going to is the dark one, turning dark as
  * the camera comes down on it.
  */
-function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn) {
+function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn, flightRef) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
   const overRef = useRef(onOver);
@@ -223,6 +236,9 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
     const reshaped = shapeRef.current !== shape;
     shapeRef.current = shape;
     cancelAnimationFrame(rafRef.current);
+    const flight = flightRef.current;
+    flight.pace = 1;
+    flight.hurry = null;
     if (!el) {
       camRef.current = rest;
       heldRef.current = heldAt(rest, inWindow(rest, under));
@@ -239,7 +255,7 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
       camRef.current = rest;
       el.style.transform = lens(rest);
       hold(rest, down);
-      el.classList.remove('is-hopping');
+      el.classList.remove('is-hopping', 'is-landing');
       landRef.current(true);
       overRef.current();
       return undefined;
@@ -277,20 +293,37 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
     }
     const top = hopTop(from, to);
     const dip = Math.log(Math.min(from.s, to.s) / top);
-    const ms = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
-    const t0 = performance.now();
+    const hop = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
+    const ms = Math.max(hop, stayed ? 0 : flight.lasts() * 1000);
+    // The new card is seen when it is past the film's picture, coming down.
+    const landing = Math.min(FLIGHT.landMs, ms * 0.32);
+    // The dot on the route is where you are: under way as long as you are.
+    // (Set on the animation: by now it has begun, at its length in the CSS.)
+    const onRoute = (change) => el.closest('.trv-stage').querySelector('.trv-route')?.getAnimations({ subtree: true }).filter((a) => ['left', 'width'].includes(a.transitionProperty)).forEach(change);
+    onRoute((a) => a.effect.updateTiming({ duration: ms }));
+    if (ms >= FLIGHT.long) {
+      flight.hurry = () => {
+        const pace = Math.max(1, (ms - gone) / FLIGHT.hurryMs);
+        if (pace <= flight.pace) return;
+        flight.pace = pace;
+        onRoute((a) => a.updatePlaybackRate(pace));
+      };
+    }
+    let gone = 0;
+    let last = performance.now();
     // Where the pile is in the window now: the map leaves, it stays.
     const up = { ...inWindow(from, heldRef.current), k: heldRef.current.k * from.s };
-    // What happens in the course of the hop, in CSS (the card in the
-    // hand moving aside, the role passing from it to the new station),
-    // is timed in parts of it.
-    el.style.setProperty('--hop', `${Math.round(ms)}ms`);
     let turned = false;
+    el.classList.remove('is-landing');
     el.classList.add('is-hopping');
     // Taking off: no station is lit until the camera comes down.
     landRef.current(false);
     const frame = (now) => {
-      const t = Math.min(1, (now - t0) / ms);
+      // As the film counts: a long frame, or a tab that was away, is no flying time.
+      gone += Math.max(0, Math.min(now - last, 100)) * flight.pace;
+      last = now;
+      const t = Math.min(1, gone / ms);
+      if (gone >= ms - landing) el.classList.add('is-landing');
       const e = easeInOut(t);
       const ls = Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * e - dip * Math.sin(Math.PI * t);
       const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: Math.exp(ls) };
@@ -304,7 +337,9 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
       }
       if (t < 1) rafRef.current = requestAnimationFrame(frame);
       else {
-        el.classList.remove('is-hopping');
+        el.classList.remove('is-hopping', 'is-landing');
+        flight.pace = 1;
+        flight.hurry = null;
         landRef.current(true);
         if (aside) settle(PILE.waitMs);
         else overRef.current();
@@ -1124,7 +1159,7 @@ export default function Travelling() {
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
-  const { s, led, closed, q, u, depth, held, step, trail, seen, pile } = state;
+  const { s, led, closed, q, u, depth, held, step, trail, seen, told, pile } = state;
   const pileRef = useRef(null);
   const onStory = s != null;
   const closing = s === CLOSING;
@@ -1167,10 +1202,13 @@ export default function Travelling() {
   const [tuckedAt, setTuckedAt] = useState(place);
   const tucked = tuckedAt === place;
   const aside = hand ? hand.x - base.x : 0;
+  // The clock the camera and the film share while you are on the way.
+  const flightRef = useRef({ lasts: () => 0, pace: 1, hurry: null });
+  const headingRef = useRef(null); // the step you are on the way with
   // The place the card in your hand came from is empty while you hold it,
   // and fills again when it is put down.
   const fromPlace = (name) => (name !== pile[0] ? '' : tucked ? 'refill' : 'gone');
-  const [camRef, heldRef] = useCamera(worldRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place));
+  const [camRef, heldRef] = useCamera(worldRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place), flightRef);
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
@@ -1188,12 +1226,14 @@ export default function Travelling() {
     leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu) => {
+    headingRef.current = null;
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
     setWideAt(null);
     dispatch({ type: 'go', q: nq, u: nu, landed: litRef.current });
   };
   const toStory = (k) => {
+    headingRef.current = null;
     setArriving(false);
     setPublished(false);
     setWideAt(null);
@@ -1204,8 +1244,20 @@ export default function Travelling() {
   // question, and up from the first question is the last sentence again.
   // Down from the last question is the closing sentence, and up from
   // that the answer you came from.
+  //
+  // During a flight the same step again is not one further: it lands you
+  // now. The other way turns you round.
   const step1 = (axis, d) => {
     const here = stateRef.current;
+    const heading = `${axis}:${d}`;
+    if (flightRef.current.hurry && (!headingRef.current || headingRef.current === heading)) {
+      flightRef.current.hurry();
+      return;
+    }
+    take(axis, d, here);
+    headingRef.current = heading;
+  };
+  const take = (axis, d, here) => {
     if (here.s === CLOSING) {
       if (d < 0) go(here.q, here.u);
     } else if (here.s != null) {
@@ -1270,8 +1322,9 @@ export default function Travelling() {
       else if (event.key === 'Escape' && wideRef.current) setWideAt(null);
       else if (event.key === 'Escape' && here.s != null) here.s === CLOSING ? go(here.q, here.u) : go(START.q, START.u);
       else if (event.key === ' ' && !onButton) {
-        // Space brings the next depth now; stepped back, it goes in again.
-        if (wideRef.current) setWideAt(null);
+        // Space lands you, brings the next depth now, or, stepped back, goes in again.
+        if (flightRef.current.hurry) flightRef.current.hurry();
+        else if (wideRef.current) setWideAt(null);
         else dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
       } else return;
       event.preventDefault();
@@ -1353,7 +1406,8 @@ export default function Travelling() {
             <Film
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
-              back={!!pile.length && goesBack(pile[0], place)}
+              back={!!told?.[sceneOf(s, q)]}
+              flightRef={flightRef}
               next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}
               shown={filmed}
               still={reduced || prefersReducedMedia()}
@@ -1385,7 +1439,7 @@ export default function Travelling() {
                 </div>
               </div>
               {/* Where the film is, the map under it is out of reach. */}
-              {filmed ? <div className="trv-shield" /> : null}
+              {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
             </div>
           ) : null}
           {!published && !flow ? (

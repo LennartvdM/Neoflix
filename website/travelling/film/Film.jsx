@@ -3,13 +3,17 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * The film: one canvas over the whole stage, behind the caption and the
  * glass. It plays the scene it is told to (`scene`, `unit`); `back` says
- * the visitor came to it from further on, so it has already been told.
+ * it has been told already: it is there at once.
+ *
+ * `flightRef` is the clock it shares with the camera (Travelling.jsx,
+ * useCamera): `lasts` tells the camera how long the flight is, `pace` how
+ * much faster time goes for who is in a hurry.
  *
  * It is loaded when the map is there, not with it. Without WebGL there is
  * no film and `onNone` says so. `still`: one picture per scene, no motion.
  */
 const MOST = 2; // device pixels per pixel, at most
-export default function Film({ scene, unit, back, next, shown, still, w, h, scale, frame, onNone }) {
+export default function Film({ scene, unit, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -33,6 +37,14 @@ export default function Film({ scene, unit, back, next, shown, still, w, h, scal
     };
   }, []);
 
+  // Asked when a flight begins, before the scene is told to play.
+  const lastedRef = useRef(0);
+  flightRef.current.lasts = () => {
+    const s = ready && shown && !still && stageRef.current;
+    lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start') : 0;
+    return lastedRef.current;
+  };
+
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
   const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * (window.devicePixelRatio || 1)) * ratioRef.current, { x, y, tall });
@@ -53,7 +65,7 @@ export default function Film({ scene, unit, back, next, shown, still, w, h, scal
   // The scene that is likely next is built while nothing moves.
   useEffect(() => {
     if (!ready || !next) return undefined;
-    const timer = setTimeout(() => stageRef.current?.prepare(next), 2600);
+    const timer = setTimeout(() => stageRef.current?.prepare(next), 2600 + lastedRef.current * 1000);
     return () => clearTimeout(timer);
   }, [ready, next]);
 
@@ -67,7 +79,7 @@ export default function Film({ scene, unit, back, next, shown, still, w, h, scal
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      timeRef.current += step;
+      timeRef.current += step * flightRef.current.pace;
       stageRef.current.draw(timeRef.current);
       // A machine that cannot keep up gets fewer pixels, then no shadows.
       slow = Math.max(0, slow + (step > 0.03 ? 1 : -1));

@@ -17,7 +17,7 @@ import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [, , out = 'hop.png', address = '', key = 'ArrowDown', at = '0.1,0.3,0.5,0.7,0.9,1,1.1,1.25,1.4,1.7,2,2.5', size = '1200x750'] = process.argv;
+const [, , out = 'hop.png', address = '', key = 'ArrowDown', at = '0.3,1,2,3,4,4.5,4.8,5.1,5.4,5.8,6.3,7.5', size = '1200x750'] = process.argv;
 const [width, height] = size.split('x').map(Number);
 const moments = at.split(',').map(Number);
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');

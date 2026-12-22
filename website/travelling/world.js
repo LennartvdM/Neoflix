@@ -291,6 +291,13 @@ const VIEW_MID = {
 export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700, turn: 0.15 };
 
 /**
+ * A flight is a hop on which the film has something to tell (useCamera): as
+ * long as that takes. From `long` on it can be cut short, landing within
+ * `hurryMs`; the new card is seen for the last `landMs` of it.
+ */
+export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800 };
+
+/**
  * THE FILM AND ITS CAPTION (the owner, 2026-12-22: "the block of text is
  * the only thing we're giving the user to focus on. But it should be the
  * role of a caption to the real slide. And the real slide would be some

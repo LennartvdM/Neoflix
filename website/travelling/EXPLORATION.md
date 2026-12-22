@@ -33,6 +33,34 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 21. In-flight entertainment (2026-12-22)
+
+**The owner:** "It should be more like in-flight entertainment during the
+journey, which means the distances or at least the speed with which they
+cross it should accomodate for the animation length."
+
+**Was:** the card landed after a second and a half, the film's journey took
+four to six. The answer was on the table before its story had been told.
+
+**Now:** the hop takes as long as the film's journey (the scene says how
+long). The question is asked at take-off, the film plays, the card comes in
+for the last 0.85 s and lands as the film arrives. The dot on the route is
+under way just as long: the little map on the seat in front of you.
+
+- The same step again, Space, or a click on the film lands you within
+  0.8 s: film, map and dot go faster together. The other way turns you
+  round. Between two units a second step still goes one further.
+- What has been told is not told again: back at a place you saw, the hop is
+  short. A place you jumped past is told when you do come there.
+
+**What it taught:** the text became the punchline. "Can the family see it?"
+... they walk up, they sit down ... "Yes." The box closes in front of the
+bystanders, and then: "Not how." The films were made for this order; the
+card had been giving them away. **Kept.**
+
+**Watch:** eight questions at about five seconds is forty seconds of film
+for who never skips. The held card still says the last answer meanwhile.
+
 ### 20. On the way, only one card moves (2026-12-22)
 
 **Expected:** with the film as the thing to look at, a step would be calm.

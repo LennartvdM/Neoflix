@@ -95,6 +95,9 @@ faces. What we do learn from it:
   or back while it is being looked at.
 - **The journey tells something too.** 3.5 to 5.5 seconds in which the
   last question turns into this one. It must make sense without words.
+  The visitor flies as long as it lasts (`journey`), with the question in
+  view and the answer not yet: it lands with the film. So the journey asks
+  and shows, and the card is the last word.
 - **The place breathes.** After the journey a loop of 8 to 14 seconds that
   keeps telling the answer, quietly, with stillness in it.
 - **Spectacular is the idea made visible**, large and beautifully lit, not

@@ -183,6 +183,11 @@ words): a headline does not break inside a hyphenated word (`whole`),
 where an answer comes from is said once, in the panel, and why two
 questions are tied is on the signpost.
 
+A step lasts as long as the film's journey (`FLIGHT` in `world.js`,
+`useCamera`, `lasts` in `film/stage.js`): the question at take-off, the
+card with the landing. The same step again lands at once; a scene already
+told gets a short hop.
+
 A step itself is looked at with `scripts/travelling-hop.mjs <out.png>
 <address> <key>`: twelve exact moments of it on one sheet. While the film
 plays, the map is out of sight during a step and only the new card is seen

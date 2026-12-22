@@ -205,7 +205,10 @@ async function walk() {
     await page.waitForTimeout(1500);
     for (const key of ['ArrowDown', 'ArrowRight', 'ArrowDown']) {
       await page.keyboard.press(key);
-      await page.waitForTimeout(1900);
+      await page.waitForTimeout(300);
+      await page.keyboard.press(' '); // down now, if the film has a flight to fill
+      await page.waitForFunction(() => !document.querySelector('.is-hopping'));
+      await page.waitForTimeout(900);
     }
     const before = await state();
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);

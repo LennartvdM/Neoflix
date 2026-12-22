@@ -119,6 +119,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const end = at === 'end';
       now = { name, unit, prev: null, from: t, start: end ? t - s.journey : t, since: end ? t - 60 : t + s.journey * 0.6 };
     },
+    /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
+    lasts(name, t, at) {
+      if (!now) return 0;
+      if (now.name !== name) return at === 'end' ? 0 : on(name).journey;
+      const turn = on(name).turn ?? TURN;
+      return turn + (t > now.since ? Math.max(0, turn - (t - now.since)) : 0);
+    },
     /** The one picture of a scene that tells it best, for who wants no motion. */
     still(name, unit) {
       leaving.forEach((s) => (on(s.name).group.visible = false));

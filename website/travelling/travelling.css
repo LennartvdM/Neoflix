@@ -233,7 +233,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .is-veiled .is-hopping .trv-hub,
 .is-veiled .is-hopping .trv-tracks { opacity: 0; transition: opacity 0.22s ease-out; }
 /* It comes over the film from far off: seen only when it is past it. */
-.is-veiled .is-hopping .trv-st.here:not(.carried) { animation: trv-appear calc(var(--hop) * 0.2) calc(var(--hop) * 0.68) ease-out both; }
+.is-veiled .is-hopping:not(.is-landing) .trv-st.here:not(.carried) { opacity: 0; }
+.is-veiled .is-landing .trv-st.here:not(.carried) { animation: trv-appear 0.35s ease-out both; }
 .trv-shield { position: absolute; left: 420px; right: 0; top: 0; bottom: 0; }
 /* What is said over the film: signposts, where it stops, the pile laid out. */
 .trv-glass { position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none; }
