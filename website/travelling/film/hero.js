@@ -28,14 +28,13 @@ export const HOME = {
   child: 1,
   heads: 0, // faces in the picture: two heads bent over the bed
   keep: 1, // the thread: 0 gone behind the hand at once, 1 it stays
-  still: 0, // 1 frozen (a paused recording)
   light: 0.5, // light inside
 };
 
 /** Where the working hand goes, `k` of the way round (0..1, closed). */
 export const path = (k, out = v3()) => {
   const a = k * Math.PI * 2;
-  return out.set(Math.sin(a) * 0.66 - 0.06, 0.28 + 0.24 * Math.sin(a * 2 + 0.7) + 0.16 * Math.cos(a), 0.22 + Math.sin(a * 2) * 0.24);
+  return out.set(Math.sin(a) * 0.66 - 0.06, 0.25 + 0.17 * Math.sin(a * 2 + 0.7) + 0.12 * Math.cos(a), 0.22 + Math.sin(a * 2) * 0.24);
 };
 const LOOP = Array.from({ length: 40 }, (_, i) => path(i / 40));
 /** One round of the work, in seconds. */
@@ -111,7 +110,7 @@ export function makeHero() {
     shell.color.copy(night).lerp(pale, clamp(s.tone));
     shell.envMapIntensity = back.material.envMapIntensity = mix(0.25, 0.6, clamp(s.tone));
     back.material.color.copy(night).lerp(new THREE.Color(INK.mist), clamp(s.tone));
-    walls.scale.set(mix(2.6, 1, b), mix(2.6, 1, b), Math.max(b, 0.02));
+    walls.scale.set(mix(1.9, 1, b), mix(1.9, 1, b), Math.max(b, 0.02));
     walls.position.z = mix(d, 0, b);
     // The back wall rises from the floor.
     const up = ease.io(clamp((b - 0.4) / 0.6));
@@ -131,10 +130,10 @@ export function makeHero() {
     const hands = s.hands * (b > 0.5 ? 1 - ease.io(clamp((s.lid - 0.3) / 0.45)) : 1);
     grow(doing, s.doing);
     if (s.lid > 0.985 && b > 0.985) doing.visible = false;
-    const at = ((t * (1 - s.still)) / ROUND) % 1;
+    const at = (t / ROUND) % 1;
     grow(child, s.child);
     grow(bed, s.child);
-    child.breathe(breath(t * (1 - s.still)));
+    child.breathe(breath(t));
     heads.forEach((p, i) => {
       grow(p, s.heads, 0.92);
       p.lean(0.5).look(i ? -0.7 : 0.7, 0.8).bob(t, i + 3);

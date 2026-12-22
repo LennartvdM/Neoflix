@@ -18,6 +18,8 @@ export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov:
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.1;
 export const HANDOVER = 1.0;
+/** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
+export const TURN = 1.5;
 
 export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -87,13 +89,26 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     prepare(name) {
       if (built[name]) return;
       const s = on(name);
-      s.update({ t: s.journey + 1, unit: 0, prev: null, since: 60, out: 0, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
-      renderer.compile(s.group, camera, scene);
+      s.update({ t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+      // Some scenes bring a light, and every material is made for the lights
+      // there are: with the scene that is on beside it, and without.
+      s.group.visible = true;
+      renderer.compile(scene, camera);
+      if (now) on(now.name).group.visible = false;
+      renderer.compile(scene, camera);
+      if (now) on(now.name).group.visible = true;
+      s.group.visible = false;
     },
     /** Goes to scene `name` at second `t`. `at` 'end': comes back to it, already arrived. */
     go(name, unit, t, at = 'start') {
       if (now?.name === name) {
-        if (now.unit !== unit) now = { ...now, prev: now.unit, unit, since: t };
+        now.next = null;
+        if (now.unit === unit) return;
+        // Not there yet: simply arrive at the other one. In the middle of a
+        // passage: finish it first (`draw` goes on to the next).
+        if (t <= now.since) now = { ...now, unit };
+        else if (t - now.since < (on(name).turn ?? TURN)) now.next = unit;
+        else now = { ...now, prev: now.unit, prevSince: now.since, unit, since: t };
         return;
       }
       if (now) {
@@ -118,16 +133,17 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     draw(t) {
       if (!now) return;
       const s = on(now.name);
+      if (now.next != null && t - now.since >= (s.turn ?? TURN)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       s.group.visible = true;
-      s.update({ t: t - now.start, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), out: 0, clock: t, ...state });
+      s.update({ t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {
         const out = clamp((t - old.left) / LEAVE);
         const was = on(old.name);
         was.group.visible = out < 1;
-        if (out < 1) was.update({ t: t - old.start, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
       hero.draw(shown.hero, t);

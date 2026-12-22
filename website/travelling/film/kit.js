@@ -120,6 +120,23 @@ export function fade(obj, k) {
 }
 
 // ── people ───────────────────────────────────────────────────────────
+/** A head: large for its body, right on the shoulders. */
+export const HEAD = { r: 0.31, y: 1.2 };
+/**
+ * The cap everyone on a ward wears, round the origin of a head that looks
+ * along +z. It leaves the front free, and so a head without a face still
+ * shows which way it looks. In the tone of the body.
+ */
+export function capGeometry(steps = 14, sides = 40, r = HEAD.r) {
+  const points = [];
+  const [out, end] = [r * 1.055, Math.PI * 0.53];
+  for (let i = 0; i <= steps; i += 1) points.push(new THREE.Vector2(Math.sin((i / steps) * end) * out, Math.cos((i / steps) * end) * out));
+  // A soft edge, back onto the head.
+  for (const [k, a] of [[1.05, 0.04], [1.02, 0.065], [0.97, 0.06]]) points.push(new THREE.Vector2(Math.sin(end + a) * r * k, Math.cos(end + a) * r * k));
+  // The lathe wants to go up: from the edge to the crown.
+  return new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92);
+}
+
 /**
  * A person: a head over a rounded body, two hands that float beside it.
  * No face. What they do is in where they look, how they lean and what
@@ -129,8 +146,10 @@ export function fade(obj, k) {
  *   .hands(l, r)  two [x, y, z], from the person's own middle
  *   .bob(t, n)    small life, never the same for two people
  */
-export function person({ tone = ROLE.other, size = 1 } = {}) {
+export function person({ tone = ROLE.other, size = 1, cap = true } = {}) {
   const g = new THREE.Group();
+  // Turned first, then leaning: forward is where they look.
+  g.rotation.order = 'YXZ';
   const stuff = clay(tone);
   const body = mesh(
     new THREE.LatheGeometry(
@@ -139,17 +158,21 @@ export function person({ tone = ROLE.other, size = 1 } = {}) {
     ),
     stuff
   );
-  const head = ball(0.235, clay(new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.55)));
-  head.position.y = 1.24;
+  const head = ball(HEAD.r, clay(new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.72)));
+  head.rotation.order = 'YXZ';
+  const hat = mesh(capGeometry(), stuff);
+  hat.visible = cap;
+  head.add(hat);
   const [left, right] = [ball(0.085, head.material), ball(0.085, head.material)];
   const upper = new THREE.Group();
   upper.add(head, left, right);
   g.add(body, upper);
   g.scale.setScalar(size);
   Object.assign(g, {
-    parts: { body, head, left, right, upper },
+    parts: { body, head, cap: hat, left, right, upper },
     look(x = 0, y = 0) {
-      head.position.set(Math.sin(x) * 0.07, 1.24 - y * 0.05, Math.cos(x) * 0.03 + y * 0.09);
+      head.position.set(Math.sin(x) * 0.05, HEAD.y - y * 0.04, Math.cos(x) * 0.03 + y * 0.09);
+      head.rotation.set(y * 0.5, x, 0);
       return g;
     },
     lean(k = 0) {
@@ -169,7 +192,7 @@ export function person({ tone = ROLE.other, size = 1 } = {}) {
     },
     tone(color) {
       stuff.color.set(color);
-      head.material.color.set(color).lerp(new THREE.Color('#ffffff'), 0.55);
+      head.material.color.set(color).lerp(new THREE.Color('#ffffff'), 0.72);
       return g;
     },
   });

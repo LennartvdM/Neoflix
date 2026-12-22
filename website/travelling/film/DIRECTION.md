@@ -45,6 +45,43 @@ the last (`hero.js`), and it is the thing the eye never has to let go of.
 - Nobody is a villain. A unit that answers "no" has its reasons: show the
   arrangement, not a judgement.
 
+## The tone: recognisable, and dry
+
+The owner, 2026-12-22, asked for something of the spirit of the web comic
+Work Chronicles, "without stealing the actual style"; and then: it "does
+have faces but the style works without faces (and that's probably better
+for a sterile corporate medical environment) but the rest of the style is
+good reference". So none of its characters, lines, words or jokes, and no
+faces. What we do learn from it:
+
+- **What people at work recognise** is the subject, with the relief of "so
+  it is not just us".
+- **Large heads on small, plain bodies.** A head is most of what one sees,
+  so a small turn of it is an event. Ours wear a theatre cap in their own
+  tone (`person`, `capGeometry` in `kit.js`), which leaves the front free:
+  without a face one still sees at once who looks where. Parents and
+  visitors wear none (`cap: false`).
+- **The picture holds still and one thing changes.** During a dry beat the
+  camera, the frame and everybody else stand still.
+- **Nothing in the background**, two or three people, side by side, turned
+  a little towards us. Someone leaning into the picture from its edge.
+- **The silent panel**: the moment in which nobody does anything comes
+  just before the reaction, and it is what makes it funny.
+
+- **One dry beat per scene, or per unit.** Something small that everyone
+  on a ward has seen: the last one in, three people who nod at what they
+  did not see, the one who is asked for the third time, a camera that
+  gives up and everybody waits.
+- **It is in the timing**: something happens, nothing happens (a second
+  of stillness, a little too long), and then a small reaction, a head that
+  turns, one look at us. No slapstick, no bouncing, nothing that shouts.
+  Who misses it misses no information.
+- **We laugh at ourselves.** At being human at work: hierarchy, habits,
+  meetings, equipment. Never at the child, the parents, someone who says
+  no, or how a unit has arranged it. Nothing goes wrong with the care.
+- It comes late in the loop, after the answer has been told, and it is
+  the first thing to go if it makes the answer less clear.
+
 ## How it moves
 
 - **Calm.** One thing happens at a time and there is one place to look.
@@ -77,7 +114,8 @@ A scene is a function that returns
 { group,        // THREE.Group with everything of its own, added to the stage
   journey: 4.5, // seconds from the start until the place is reached
   still: 9,     // the second at which one single picture tells it best
-  update({ t, unit, prev, since, out, clock, hero, cam }) {} }
+  turn: 1.5,    // the longest passage from one unit to another, if not this
+  update({ t, entered, unit, prev, since, out, clock, hero, cam }) {} }
 ```
 
 `update` is called every frame and must draw the moment **from its
@@ -87,11 +125,16 @@ arguments alone** (no state kept between frames, no `Math.random`, no
 - `t` seconds since this scene began (the journey is `t < journey`). It
   can start beyond `journey` when the visitor comes back from the other
   side, so everything must also be right when it begins there.
+- `entered` seconds since the visitor came to this scene, from either
+  side: coming back, `t` begins past the journey and `entered` at 0. Let
+  actors grow in on this one.
 - `unit` 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne; `prev` the unit
   before it in this same scene, or null; `since` seconds since this unit
-  was chosen. Going round a question is a change **within** the scene: go
+  was chosen, `prevSince` the same for the one before. Let a unit's loop
+  run on its own `since`, so that it begins at its beginning. Going round a question is a change **within** the scene: go
   from `prev`'s picture to `unit`'s in about 1.5 seconds. On arrival
-  `since` starts running at 60% of the journey, `prev` null.
+  `since` starts running at 60% of the journey, `prev` null. A step that
+  comes in the middle of a passage waits until it is over (`turn`).
 - `out` 0 to 1 when the visitor has moved on: by 1 everything in `group`
   must be gone, gracefully (shrink, sink, slide out). Actors' own loops
   go on meanwhile.
