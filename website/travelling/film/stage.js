@@ -10,13 +10,14 @@
  * and nothing is ever cut.
  */
 import * as THREE from 'three';
+import { operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeBuilding } from './building.js';
 import { drawn } from './cel.js';
 
-export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0 };
+export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, beat: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
@@ -75,6 +76,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let now = null; // { name, unit, prev, start, since, from }: who is on, and since when
   let leaving = []; // the same, each with `left`: when it was told to go
   const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
+  const by = operator();
   let caught = null; // what `shown` was when the visitor moved on
   let frame = { x: 0, y: 0, h: 1 };
 
@@ -182,6 +184,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       building.put(name, unit);
       // Twice: whoever is taken over from another scene needs a moment to be there.
       api.draw(Math.max(t - 1.5, 0));
+      by.cuts();
       api.draw(t);
     },
     draw(t) {
@@ -211,13 +214,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
       inner?.record(renderer, cel, frame, renderer.getPixelRatio(), key.castShadow, t);
-      lenses.forEach((l) => l.hang(shown.hero, shown.cam)); // also one that is dissolving stays in its frame
+      const c = by.sees({ ...shown.cam, beat: spare.cam.beat }, t);
+      lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
       building.group.visible = !whole;
       floor.visible = !whole && key.castShadow;
       if (whole) hero.visible = false;
-      const c = shown.cam;
       camera.position.set(c.x, c.y, c.z);
       camera.lookAt(c.tx, c.ty, c.tz);
       if (c.roll) camera.rotateZ(c.roll);

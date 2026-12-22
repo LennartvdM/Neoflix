@@ -29,7 +29,7 @@ export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mix = (a, b, k) => a + (b - a) * k;
 export const ease = {
   io: (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2),
-  out: (k) => 1 - (1 - k) ** 3,
+  out: (k) => 1 - (1 - (k - 0.14 * (1 - Math.exp(-k / 0.14))) / 0.86011) ** 3, // quick, but nobody is at full speed at once
   in: (k) => k * k * k,
   sine: (k) => 0.5 - 0.5 * Math.cos(Math.PI * k),
   /** Arrives a little too far and settles: for things that land. */
@@ -236,6 +236,8 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   upper.add(head, left, right);
   g.add(body, upper);
   g.scale.setScalar(size);
+  // (What has a name is followed by scripts/travelling-motion.mjs.)
+  [g.name, body.name, head.name, left.name, right.name] = ['person', 'body', 'head', 'hand l', 'hand r'];
   Object.assign(g, {
     parts: { body, head, cap: hat, left, right, upper },
     look(x = 0, y = 0) {

@@ -205,9 +205,9 @@ export default function units({ scene }) {
         film.on(clock);
         film.show({ melt, lit: 0, noted: 3 * (1 - clamp(out * 3)) });
       }
-      // It drifts while the threads go round, and stands still when one is asked.
+      // (Whoever holds the camera: operator.js.)
       Object.assign(cam, {
-        x: mix(-0.05, 0, wide) + 0.5 * Math.sin(seg(beat, 0, 8.4, ease.sine) * Math.PI * 2),
+        x: mix(-0.05, 0, wide),
         y: mix(2.55, 3.9, wide),
         z: mix(11.7, 14.9, wide),
         ty: mix(1.4, 1.7, wide),

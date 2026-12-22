@@ -479,7 +479,7 @@ export default function plan({ scene }) {
       const over_ = goes || seg(t, 0.3, 2.4);
       const back = goes || seg(t, 5.2, 7.8);
       Object.assign(cam, {
-        x: mix(mix(0.5, 0.3, over_), 0.1, back) + 0.12 * Math.sin(clock * 0.2) * back,
+        x: mix(mix(0.5, 0.3, over_), 0.1, back),
         y: mix(mix(3.0, 2.2, over_), 2.6, back),
         z: mix(mix(10.2, 10.9, over_), 11.9, back),
         tx: mix(0.2, 0, back),

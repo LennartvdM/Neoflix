@@ -196,7 +196,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
-      Object.assign(cam, at.cam, { x: at.cam.x + 0.35 * Math.sin(clock * 0.16) * come });
+      Object.assign(cam, at.cam, { x: at.cam.x });
 
       // Stones go by under it.
       const gone = 5.6 * (t < 2.9 ? 1 - (1 - clamp(t / 2.9)) ** 2 : 1);

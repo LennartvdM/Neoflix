@@ -25,13 +25,19 @@
  * looked up, nobody said what. The ring? No. The other thing, then. And when
  * it is done with, the hand comes back with it, and trusts that there will be
  * a tray. There is, just.
- * After that they work, and the others look now here, now there.
+ *
+ * AFTER THAT it goes on, and never the same (improv.js). The pale one does
+ * not give up (the owner: "the character trying to see shouldn't give up, it
+ * can have a randomised set of moves"): `TRIES`. And whatever they come up
+ * with, that back is in the way of it, without ever knowing. Every so often
+ * the hand comes out over the table again.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, thread, v3 } from '../kit.js';
+import { INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps } from '../handheld.js';
+import { glances, improv } from '../improv.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
 import { EASY, from, since, springs, stands, toward } from './troupe.js';
@@ -74,7 +80,6 @@ function scope() {
 
 const JOURNEY = 2.4;
 const DONE = 17.4;
-const LOOP = 12;
 const { out: quick, in: falls, land } = ease;
 /** Who stands there. One looks across the table, one has what is needed, one is behind that back. */
 const [ACROSS, HOLDS, BEHIND] = [
@@ -93,7 +98,7 @@ const LONG = 0.165; // from the middle of the instrument to where a hand has it
 const back = poses([
   [2.0, { tall: 1, roll: 0, lean: 0 }], [2.45, { tall: 1.1, lean: -0.15 }, quick], [2.95, { tall: 1.09, lean: -0.12 }],
   [3.4, { tall: 0.88, lean: 0.35 }], [3.95, { tall: 0.89, lean: 0.3 }], [4.4, { tall: 1, lean: 0 }],
-  [9.4, { roll: 0 }], [9.95, { roll: -0.07, lean: 0.12 }], [12.3, { roll: -0.07, lean: 0.12 }], [12.9, { roll: 0, lean: 0.05 }],
+  [9.4, { roll: 0, lean: 0 }], [9.95, { roll: -0.07, lean: 0.12 }], [12.3, { roll: -0.07, lean: 0.12 }], [12.9, { roll: 0, lean: 0.05 }],
   [14.8, { roll: 0 }], [15.2, { roll: -0.07, lean: 0.12 }], [16.1, { roll: -0.07, lean: 0.12 }], [16.7, { roll: 0, lean: 0 }],
 ]);
 const NEAR = { x: -1.56, z: 0.42, turn: 1.5 };
@@ -125,6 +130,87 @@ const holder = poses([
   [16.85, { tall: 1.05, lean: -0.1 }], [17.2, { tall: 1, lean: 0.12 }],
 ]);
 
+// ── and on it goes ──
+/** How the pale one stands when nothing is going on. */
+const IDLE = { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0, perch: 0, crouch: 0, winds: 0, shrugs: 0, waves: 0, copies: 0, stool: 0 };
+const STOOL = 0.4;
+/**
+ * What they come up with: `they` do that, and `he` is in the way (a little
+ * later: he has no idea). Rows as for `poses`, from second 0; `r` is chance.
+ */
+const TRIES = {
+  // On their toes, over the shoulder. Which goes up.
+  peeks: [[4.2, 5.4], (r, T) => ({
+    they: [[0.25, { tall: 0.94, lean: 0.2 }], [0.6, { ...NEAR, y: 0, tall: 0.88 }], [0.85, { tall: 0.85, perch: 0.2 }], [1.2, { tall: 1.17, y: 0.09, lean: 0.12, down: 0.4, look: 0.22, perch: 1 }, quick],
+      [1.9 + r(1), { look: 0.24, y: 0.12, tall: 1.2 }], [2.2 + r(1), { look: -0.25, tall: 1.19 }], [T - 0.9, { look: -0.1, y: 0.1, down: 0.3, tall: 1.15, perch: 1 }], [T - 0.6, { y: 0, tall: 0.93, perch: 0 }, falls], [T - 0.3, { tall: 1.02 }], [T, IDLE]],
+    he: [[1.05, { tall: 1, lean: 0 }], [1.6, { tall: 1.1, lean: -0.15 }], [T - 1.0, { tall: 1.09, lean: -0.12 }], [T - 0.4, { tall: 1, lean: 0 }]],
+  })],
+  // Under the elbow. Which comes down.
+  ducks: [[3.4, 4.4], (r, T) => ({
+    they: [[0.3, { tall: 1.06, lean: -0.05 }], [0.8, { x: -1.74, z: 0.5, tall: 0.72, lean: 0.78, down: -0.1, look: -0.35, crouch: 1 }], [1.7, { look: -0.2, tall: 0.7, lean: 0.86 }], [1.9 + 0.5 * r(1), { look: 0.18, x: -1.62 }], [T - 0.9, { look: 0.05, tall: 0.72, lean: 0.8, crouch: 1 }], [T - 0.4, { tall: 1.07, lean: 0, crouch: 0, down: 0 }, quick], [T, IDLE]],
+    he: [[0.8, { tall: 1, lean: 0 }], [1.5, { tall: 0.88, lean: 0.35 }], [T - 1.0, { tall: 0.89, lean: 0.3 }], [T - 0.3, { tall: 1, lean: 0 }]],
+  })],
+  // Up! Once, or as often as it takes; the last one highest.
+  jumps: [[3.6, 5.0], (r, T) => {
+    const n = 1 + Math.floor(r(1) * 3.6);
+    const each = Math.min((T - 1.5) / n, 0.95);
+    const they = [[0.4, { x: NEAR.x - 0.05, z: NEAR.z, turn: NEAR.turn }]];
+    for (let i = 0; i < n; i += 1) {
+      const a = 0.5 + i * each;
+      const h = 0.34 + 0.32 * ((i + 1) / n) + 0.1 * r(i + 2);
+      they.push([a + 0.05, { tall: 0.8, winds: 1, down: 0 }, quick], [a + 0.17, { tall: 0.74, lean: 0.25, winds: 1 }], [a + 0.2, { y: 0 }], [a + 0.42, { tall: 1.22, y: h, lean: 0.08, down: 0.5, winds: 0 }, quick], [a + 0.5, { y: h, tall: 1.17 }], [a + 0.75, { y: 0, tall: 1.08 }, falls], [a + 0.83, { tall: 0.8, down: 0.1 }, quick]);
+    }
+    const e = 0.5 + n * each;
+    return { they: [...they, [e + 0.2, { tall: 1.04, lean: 0.05 }], [e + 0.4, { tall: 0.98 }], [T, IDLE]], he: [] };
+  }],
+  // Something to stand on. That ought to do it. He straightens his back.
+  climbs: [[7.4, 8.8], (r, T) => ({
+    they: [[0.35, { turn: -0.7, look: -0.4, down: 0.35 }], [0.7, { stool: 1, lean: 0.35 }], [1.2, { turn: 1.2, look: 0, lean: 0.1, down: 0.55 }], [1.5, { tall: 0.8, y: 0, winds: 1 }], [1.85, { x: NEAR.x - 0.14, z: NEAR.z + 0.02, y: STOOL + 0.12, tall: 1.12, winds: 0 }, quick], [2.02, { y: STOOL, tall: 0.88, down: 0.2 }, falls], [2.25, { tall: 1.03 }],
+      // It wobbles.
+      [2.5, { roll: 0.12, turn: NEAR.turn, perch: 0.5 }], [2.85, { roll: -0.1 }], [3.2, { roll: 0.05 }], [3.5, { roll: 0, down: 0.45, lean: 0.14 }],
+      [3.8, { tall: 1.1, y: STOOL, perch: 1, look: 0.2 }], [4.5 + r(1), { look: -0.2, tall: 1.16 }], [T - 2.2, { look: 0.05, tall: 1.15, y: STOOL, perch: 1 }], [T - 1.9, { tall: 0.84, perch: 0, winds: 0.5 }], [T - 1.65, { x: BEHIND.x, z: BEHIND.z, y: STOOL + 0.08, tall: 1.1 }, quick], [T - 1.35, { y: 0, tall: 1.05, winds: 0 }, falls], [T - 1.25, { tall: 0.8 }, quick], [T - 0.95, { tall: 1.02, stool: 1, down: 0.4, look: -0.35, turn: 0.9 }], [T - 0.5, { stool: 0 }], [T, IDLE]],
+    he: [[3.6, { tall: 1, lean: 0 }], [4.3, { tall: 1.19, lean: -0.25 }], [T - 2.0, { tall: 1.18, lean: -0.22 }], [T - 1.2, { tall: 1, lean: 0 }]],
+  })],
+  // Round the front, then, on tiptoe. He turns his shoulder to it.
+  rounds: [[5.0, 6.2], (r, T) => ({
+    they: [[0.35, { tall: 0.92, turn: 0.6 }], [0.7, { x: -1.72, z: 0.95, y: 0.07, tall: 1.05, turn: 0.95 }], [1.0, { y: 0, tall: 0.95 }], [1.35, { x: -1.5, z: 1.32, y: 0.07, tall: 1.05, turn: 1.6 }], [1.65, { y: 0, tall: 0.9, lean: 0.4 }], [2.1, { tall: 1.06, lean: 0.62, turn: 1.75, down: 0.35, look: 0.15, perch: 0.6 }], [2.8 + 0.6 * r(1), { look: -0.2, lean: 0.72 }], [T - 1.7, { lean: 0.7, tall: 1.05, perch: 0.6, look: 0 }], [T - 1.4, { lean: 0, tall: 0.94, perch: 0, turn: 0.4 }], [T - 1.0, { x: -1.76, z: 0.9, y: 0.06, tall: 1.04, turn: 0.3 }], [T - 0.7, { y: 0, tall: 0.97 }], [T, IDLE]],
+    he: [[1.9, { roll: 0, lean: 0 }], [2.6, { roll: -0.1, lean: 0.4, tall: 0.95 }], [T - 1.8, { roll: -0.1, lean: 0.36, tall: 0.95 }], [T - 0.9, { roll: 0, lean: 0, tall: 1 }]],
+  })],
+  // A small wave: hello? Nobody has a hand free, or an eye.
+  waves: [[3.0, 3.8], (r, T) => ({
+    they: [[0.3, { tall: 0.95 }], [0.7, { tall: 1.08, waves: 1, look: 0.35, down: -0.1 }, quick], [T - 1.1, { tall: 1.05, waves: 1, look: 0.35 }], [T - 0.6, { waves: 0, tall: 0.93, down: 0.3, look: 0 }], [T, IDLE]],
+    he: [],
+  })],
+  // What they can see of it is an elbow. They try what that does.
+  copies: [[4.6, 6.2], (r, T) => ({
+    they: [[0.6, { down: 0.35, lean: 0.16, look: 0.12 }], [1.1, { copies: 1, tall: 1.02 }], [T - 1.4, { copies: 1, look: 0.05 }], [T - 0.9, { copies: 0, down: 0.7, look: -0.1 }], [T - 0.5, { down: 0.7 }], [T, IDLE]],
+    he: [],
+  })],
+  // To us: well?
+  shrugs: [[2.6, 3.2], (r, T) => ({
+    they: [[0.6, { turn: 0.62, look: -0.45, down: 0 }], [0.75, { tall: 0.97 }], [1.0, { tall: 1.05, roll: 0.06, shrugs: 1 }, quick], [1.35, { tall: 1.05, roll: 0.06, shrugs: 1 }], [1.65, { tall: 1, roll: 0, shrugs: 0 }], [1.9, { turn: 0.62, look: -0.45 }], [T, IDLE]],
+    he: [],
+  })],
+};
+const tries = improv(Object.fromEntries(Object.entries(TRIES).map(([is, [lasts]]) => [is, lasts])), { seed: 4, pause: [0.5, 2.2] });
+const plans = new Map();
+/** What `it` looks like, second by second. */
+const plan = (it) => {
+  if (!it.is) return null;
+  if (!plans.has(it.n)) {
+    const { they, he } = TRIES[it.is][1]((j) => it.r(j), it.lasts);
+    plans.set(it.n, { they: poses([[0, IDLE], ...they]), he: poses([[0, { tall: 1, lean: 0, roll: 0 }], ...he]) });
+  }
+  return plans.get(it.n);
+};
+/** The hand comes out over the table again: where in its piece (9.4 to 17.4) that is. Now they work with it for long, now hardly. */
+const wants = improv({ all: [9, 13] }, { seed: 9, pause: [7, 15] });
+const piece = ({ is, k, lasts }) => {
+  if (!is) return DONE;
+  const more = lasts - 8;
+  return k < 4.2 ? 9.4 + k : k < 4.2 + more ? 13.6 : 13.6 + (k - 4.2 - more);
+};
+
 export default function moment({ scene }) {
   const group = new THREE.Group();
   const place = new THREE.Group(); // what stays in this room
@@ -145,7 +231,17 @@ export default function moment({ scene }) {
   const grip = pill(0.034, 0.14, clay(INK.indigo));
   grip.position.y = 0.075;
   tool.add(pill(0.021, 0.33, clay(INK.sky)), grip);
-  place.add(table.group, screen, tray, ring, tool, ...team);
+  const stool = new THREE.Group();
+  const seat = slab(0.62, 0.62, 0.08, clay(INK.sky), { r: 0.2 });
+  seat.rotation.x = -Math.PI / 2;
+  seat.position.y = STOOL - 0.05;
+  stool.add(seat);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => {
+    const leg = pill(0.035, STOOL - 0.14, clay('#ffffff'));
+    leg.position.set(x * 0.2, STOOL / 2 - 0.05, z * 0.2);
+    stool.add(leg);
+  });
+  place.add(table.group, screen, tray, ring, tool, stool, ...team);
   group.add(place, cable);
   const lens = who.lens('moment');
   const line = [v3(), v3(), v3(), v3()];
@@ -158,12 +254,14 @@ export default function moment({ scene }) {
     still: JOURNEY + 2.6,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
-      Object.assign(cam, { x: -0.5 + 0.5 * Math.sin(clock * 0.25), y: 2.05, z: 9.6, tx: 0.1, ty: 1.72, tz: 0 });
+      Object.assign(cam, { x: -0.4, y: 2.05, z: 9.6, tx: 0.1, ty: 1.72, tz: 0 });
       const here = seg(e, 0, 1) * (1 - out);
       const again = t - e > 0.5;
       const now = t - JOURNEY + (again ? DONE : 0);
-      const beat = Math.max(now - DONE, 0) % LOOP;
       const rest = now > DONE;
+      const [act, plays] = [tries(Math.max(now - DONE, 0)), plan(tries(Math.max(now - DONE, 0)))];
+      const hand = rest ? piece(wants(now - DONE)) : now; // where in the hand's piece they are
+      cam.beat = rest ? 20 + 3 * act.n + (act.is ? 1 : 0) : [1.9, 3.1, 4.9, 6.2, 7.6, 9.6, 12.4, 15.4].filter((at) => now > at).length;
       const there = left || !again ? 0 : away; // back again: they stand where they stood
       place.position.x = there;
       const comes = (i) => {
@@ -179,7 +277,11 @@ export default function moment({ scene }) {
       rests.set(pose.x + pose.rx * c + pose.rz * s, pose.ry, pose.z - pose.rx * s + pose.rz * c);
       // With all of them: they go where the hand goes.
       const [far, high] = [(tip.x - 0.1) / 0.36, (tip.y - 1.13) / 0.16];
-      const adds = back(now);
+      const adds = back(rest ? hand : now);
+      if (rest && plays) {
+        const { tall, lean, roll } = plays.he(act.k);
+        Object.assign(adds, { tall, lean: adds.lean + lean, roll: adds.roll + roll });
+      }
       const first = comes(-1);
       // Back again: they wait before the table until it has come, and then go round it.
       const waits = again ? 1 - seg(e, 1.95, 2.5) : 0;
@@ -187,11 +289,11 @@ export default function moment({ scene }) {
         ...pose, x: pose.x - 0.45 * Math.sin(Math.PI * waits), z: pose.z + 1.4 * waits, size: first.size, tall: first.in * adds.tall + 0.022 * high, lean: pose.lean + 0.14 * far + adds.lean, roll: adds.roll,
         look: toward(pose, tip.x, tip.z) * 0.8, down: 0.85 - 0.12 * high - 0.6 * waits,
       };
-      // The other hand: with the child; and now and then it wants something.
-      const asks = Math.max(span(now, 9.5, 9.98, 12.5, 13.0), span(now, 14.75, 15.2, 16.2, 16.75));
-      const works = span(now, 12.5, 13.0, 14.75, 15.2);
-      const beckons = Math.max(0, Math.sin((now - 10.0) * 11)) * span(now, 9.98, 10.05, 10.75, 10.86) + 0.5 * Math.max(0, Math.sin((now - 15.2) * 11)) * span(now, 15.2, 15.25, 15.75, 15.85);
-      const wags = Math.sin((now - 11.2) * 20) * span(now, 11.2, 11.28, 11.58, 11.68);
+      // The other hand: with the child; and hand and then it wants something.
+      const asks = Math.max(span(hand, 9.5, 9.98, 12.5, 13.0), span(hand, 14.75, 15.2, 16.2, 16.75));
+      const works = span(hand, 12.5, 13.0, 14.75, 15.2);
+      const beckons = Math.max(0, Math.sin((hand - 10.0) * 11)) * span(hand, 9.98, 10.05, 10.75, 10.86) + 0.5 * Math.max(0, Math.sin((hand - 15.2) * 11)) * span(hand, 15.2, 15.25, 15.75, 15.85);
+      const wags = Math.sin((hand - 11.2) * 20) * span(hand, 11.2, 11.28, 11.58, 11.68);
       off.copy(rests);
       if (works > 0 || asks > 0) {
         spot.set(WORKS.x + 0.07 * Math.sin(now * 2.6), WORKS.y + 0.025 * Math.sin(now * 5.2), WORKS.z + 0.03 * Math.cos(now * 2.6));
@@ -221,73 +323,83 @@ export default function moment({ scene }) {
       // The one behind: see `pale`. After that, on their toes once in a while; and then there is only the screen.
       {
         const p = { ...BEHIND, ...pale(now) };
-        const tries = rest ? span(beat, 1.2, 1.9, 4.4, 5.1) : 0;
+        const m = rest ? { ...IDLE, ...(plays ? plays.they(act.k) : {}) } : { perch: span(now, 1.9, 2.15, 2.95, 3.15), crouch: span(now, 3.05, 3.25, 3.75, 3.95), winds: Math.max(span(now, 3.9, 4.0, 4.05, 4.15), span(now, 4.56, 4.7, 4.76, 4.88)), shrugs: span(now, 6.45, 6.7, 6.95, 7.2), waves: 0, copies: 0, stool: 0 };
         if (rest) {
-          const [look, down] = jumps(beat, [[0, [0, 0.05]], [1.4, [0.15, 0.3]], [3.0, [-0.2, 0.3]], [4.6, at(p, SCOPE)], [10, [0, 0.05]]], { pace: 5 });
-          Object.assign(p, { look, down, tall: 1 + 0.1 * tries, y: 0.07 * tries });
+          // In between: the hands, the screen, the others; and what they will try next.
+          const [look, down] = glances(now, [[0, 0.05], at(p, SCOPE), at(p, HOLDS), [0.15, 0.3]], { seed: 12, every: [1.4, 3.6] });
+          const idle = plays ? 1 - span(act.k, 0, 0.4, act.lasts - 0.4, act.lasts) : seg(now, DONE, DONE + 0.7);
+          Object.assign(p, m, { look: mix(m.look, look, idle), down: mix(m.down, down, idle) });
         }
+        const there_ = clamp(m.stool);
+        stool.position.set(mix(-3.1, NEAR.x - 0.14, seg(m.stool, 0, 1)), 0, NEAR.z + 0.02);
+        stool.rotation.set(0, 0.3, p.roll * 0.5 * (p.y > 0.3 && there_ > 0.99 ? 1 : 0));
+        grow(stool, seg(m.stool, 0, 0.5));
         const { size, in: k } = comes(2);
-        const air = seg(p.y, 0.14, 0.4);
-        const shrugs = span(now, 6.45, 6.7, 6.95, 7.2);
-        const perch = Math.max(rest ? tries : 0, span(now, 1.9, 2.15, 2.95, 3.15));
+        const air = seg(p.y, 0.14, 0.4) * (1 - there_);
+        const says = Math.sin(clock * 9) * m.waves;
+        const turns = clock * 2.2;
         const both = (x) => hold([x * 0.4, 0.55, 0.12], [
-          [perch, [x * 0.3, 0.92, 0.3]],
-          [span(now, 3.05, 3.25, 3.75, 3.95), [x * 0.46, 0.5, 0.34]],
-          [Math.max(span(now, 3.9, 4.0, 4.05, 4.15), span(now, 4.56, 4.7, 4.76, 4.88)), [x * 0.42, 0.45, -0.32]],
+          [m.perch, [x * 0.3, 0.92, 0.3]],
+          [m.crouch, [x * 0.46, 0.5, 0.34]],
+          [m.winds, [x * 0.42, 0.45, -0.32]],
           [air, [x * 0.45, 1.4, 0.06]],
-          [shrugs, [x * 0.58, 0.86, 0.26]],
+          [m.shrugs, [x * 0.58, 0.86, 0.26]],
+          [x < 0 ? 0 : m.waves, [0.46 + 0.1 * says, 1.52, 0.18]],
+          [m.copies, x < 0 ? [-0.26, 0.66, 0.42] : [0.24 + 0.13 * Math.sin(turns), 0.82 + 0.07 * Math.sin(turns * 2), 0.44]],
         ]);
         stands(team[2], { ...p, size, tall: p.tall * k, lean: p.lean + breathes(2) * 0.6, tilt: wonders, l: both(-1), r: both(1) }, clock, 3);
       }
 
       // The one with the tray.
-      const h = { ...HOLDS, ...holder(now) };
-      const ready = Math.max(span(now, 10.5, 10.75, 13.2, 13.7), span(now, 15.5, 15.75, 16.8, 17.2));
-      const under = span(now, 15.6, 15.9, 16.4, 16.85);
+      const h = { ...HOLDS, ...holder(hand) };
+      const ready = Math.max(span(hand, 10.5, 10.75, 13.2, 13.7), span(hand, 15.5, 15.75, 16.8, 17.2));
+      const under = span(hand, 15.6, 15.9, 16.4, 16.85);
       {
-        const [look, down] = rest
-          ? jumps((beat + 3) % LOOP, [[0, at(h, SCOPE)], [4.2, [0, 0.7]], [6.4, at(h, SCOPE)]], { pace: 5 })
-          : jumps(now, [[0, [0, 0.7]], [1.6, at(h, SCOPE)], [4.3, at(h, NEAR, -0.1)], [6.2, [0, 0.6]], [7.3, at(h, SCOPE)], [10.4, at(h, ASKS, 0)], [10.72, [0, 0.8]], [11.0, at(h, ASKS, 0)], [11.85, [0.1, 0.8]], [12.15, at(h, ASKS, 0)], [12.9, at(h, ACROSS)], [14.3, at(h, SCOPE)], [15.5, at(h, ASKS, 0)], [16.95, at(h, ACROSS)], [17.3, at(h, SCOPE)]], { pace: 10, loose: 0.7 });
+        const acted = jumps(hand, [[0, [0, 0.7]], [1.6, at(h, SCOPE)], [4.3, at(h, NEAR, -0.1)], [6.2, [0, 0.6]], [7.3, at(h, SCOPE)], [10.4, at(h, ASKS, 0)], [10.72, [0, 0.8]], [11.0, at(h, ASKS, 0)], [11.85, [0.1, 0.8]], [12.15, at(h, ASKS, 0)], [12.9, at(h, ACROSS)], [14.3, at(h, SCOPE)], [15.5, at(h, ASKS, 0)], [16.95, at(h, ACROSS)], [17.3, at(h, SCOPE)]], { pace: 10, loose: 0.7 });
+        // Between times: the screen mostly, what is on the tray, and the one who is up to something.
+        const freely = rest ? glances(now, [at(h, SCOPE), [0, 0.7], at(h, NEAR, 0), at(h, SCOPE), at(h, ACROSS)], { seed: 21, every: [2, 5.5] }) : acted;
+        const off_ = rest ? Math.min(1 - span(hand, 9.9, 10.4, 16.95, 17.35), seg(now, DONE, DONE + 0.7)) : 0;
+        const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)];
         const { size, in: k } = comes(1);
         const me = { ...h, look, down, size, tall: h.tall * k, lean: h.lean + breathes(1) * 0.5, tilt: wonders };
         // Where the tray is: before them; or, just in time, where it is wanted.
         from(me, [0, mix(0.8, UP, ready), 0.52], plateAt);
-        plateAt.lerp(spot.set(ASKS.x + LONG, ASKS.y - 0.22 - 0.05 * span(now, 16.05, 16.12, 16.18, 16.4), ASKS.z - 0.02), under);
+        plateAt.lerp(spot.set(ASKS.x + LONG, ASKS.y - 0.22 - 0.05 * span(hand, 16.05, 16.12, 16.18, 16.4), ASKS.z - 0.02), under);
         const onTray = (dx, dz, o) => o.set(plateAt.x + dx * Math.cos(h.turn) + dz * Math.sin(h.turn), plateAt.y + 0.045, plateAt.z - dx * Math.sin(h.turn) + dz * Math.cos(h.turn));
         tray.position.copy(plateAt);
         tray.rotation.y = h.turn;
         grow(tray, size);
 
         // One hand holds it, the other gives: the ring first, and then what it was.
-        const takes = now < 11.98 ? [10.78, 10.9, 11.12, 11.7, 11.94] : [12.0, 12.08, 12.36, 12.6, 12.9];
+        const takes = hand < 11.98 ? [10.72, 10.88, 11.12, 11.55, 11.82] : [12.0, 12.08, 12.36, 12.6, 12.9];
         const [a, b, c2, d, f] = takes;
-        const isRing = now < 11.98;
+        const isRing = hand < 11.98;
         onTray(isRing ? -0.02 : 0.29, isRing ? 0 : 0.03, has);
-        gives.copy(has).lerp(spot.set(ASKS.x + (isRing ? 0.31 : 2 * LONG), ASKS.y, ASKS.z), span(now, b, c2, d, isRing ? f - 0.06 : f));
-        gives.y += 0.12 * Math.sin(Math.PI * span(now, b, c2, d, f));
-        const gets = isRing ? span(now, a, b, f, 11.98) : span(now, 11.98, b, d, f);
+        gives.copy(has).lerp(spot.set(ASKS.x + (isRing ? 0.31 : 2 * LONG), ASKS.y, ASKS.z), span(hand, b, c2, d, isRing ? f - 0.06 : f));
+        gives.y += 0.12 * Math.sin(Math.PI * span(hand, b, c2, d, f));
+        const gets = isRing ? span(hand, a, b, f, 11.98) : span(hand, 11.98, b, d, f);
         const edge = (x) => grasp(me, onTray(x * 0.35, 0.02, spot).toArray());
         stands(team[1], { ...me, l: edge(-1), r: hold(edge(1), [[gets, grasp(me, gives.toArray())]]) }, clock, 2);
 
         // The two things.
         grow(ring, size);
-        const isUp = seg(now, b, b + 0.12) * (1 - seg(now, f - 0.12, f - 0.04));
+        const isUp = seg(hand, b, b + 0.12) * (1 - seg(hand, f - 0.12, f - 0.04));
         onTray(-0.17, 0, ring.position);
         ring.rotation.set(Math.PI / 2, 0, 0);
-        if (isRing && now > b) {
+        if (isRing && hand > b) {
           ring.position.lerp(spot.set(gives.x - 0.13, gives.y + 0.01, gives.z + 0.02), isUp);
           ring.rotation.x = (Math.PI / 2) * (1 - 0.8 * isUp);
         }
-        const mine = now > 12.36 && now < 15.98; // it is in the hand that asked
+        const mine = hand > 12.36 && hand < 15.98; // it is in the hand that asked
         grow(tool, mine && (left || !who.holds(group)) ? 0 : size);
         const lies = onTray(0.12, 0.03, tool.position);
         let slant = Math.PI / 2;
-        if (now > 12.08 && now <= 12.36) lies.set(gives.x - LONG, gives.y, gives.z);
+        if (hand > 12.08 && hand <= 12.36) lies.set(gives.x - LONG, gives.y, gives.z);
         else if (mine) {
           slant = mix(Math.PI / 2, 0.3 + 0.12 * Math.sin(now * 2.6), works);
           lies.set(off.x + Math.sin(slant) * LONG, off.y - Math.cos(slant) * LONG, off.z);
-        } else if (now >= 15.98 && now < 16.12) lies.lerp(spot.set(ASKS.x + LONG, ASKS.y, ASKS.z), 1 - seg(now, 15.98, 16.1, falls));
-        tool.rotation.set(0, mine || (now > 12.08 && now < 12.36) ? 0 : h.turn * (now > 12.36 ? seg(now, 16.0, 16.4) : 1), slant);
+        } else if (hand >= 15.98 && hand < 16.12) lies.lerp(spot.set(ASKS.x + LONG, ASKS.y, ASKS.z), 1 - seg(hand, 15.98, 16.1, falls));
+        tool.rotation.set(0, mine || (hand > 12.08 && hand < 12.36) ? 0 : h.turn * (hand > 12.36 ? seg(hand, 16.0, 16.4) : 1), slant);
       }
 
       // Across the table. They look for it in the hands, in the face, on the screen. It is in none of them.
@@ -295,14 +407,16 @@ export default function moment({ scene }) {
         const p = ACROSS;
         const hands = at(p, { x: 0.1, z: 0.7 }, 0.75);
         const face = at(p, pose, -0.1);
-        const [look, down] = rest
-          ? jumps(beat, [[0, hands], [2.8, at(p, SCOPE)], [5.4, hands], [7.6, face], [9.4, hands]], { pace: 5 })
-          : jumps(now, [[0, hands], [1.2, face], [2.5, hands], [4.15, at(p, NEAR, -0.15)], [4.5, at(p, NEAR, 0.1)], [4.95, at(p, NEAR, -0.4)], [5.4, at(p, NEAR, 0.1)], [6.3, hands], [7.15, at(p, SCOPE)], [9.5, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 });
+        const him = at(p, NEAR, plays ? 0.1 - 0.5 * plays.they(act.k).y : 0.1);
+        const acted = rest ? jumps(hand, [[9.4, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 }) : jumps(now, [[0, hands], [1.2, face], [2.5, hands], [4.15, at(p, NEAR, -0.15)], [4.5, at(p, NEAR, 0.1)], [4.95, at(p, NEAR, -0.4)], [5.4, at(p, NEAR, 0.1)], [6.3, hands], [7.15, at(p, SCOPE)], [9.5, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 });
+        const freely = rest ? glances(now, [hands, at(p, SCOPE), him, face, hands, him], { seed: 33, every: [1.8, 5] }) : acted;
+        const off_ = rest ? Math.min(1 - span(hand, 9.5, 10.0, 16.9, 17.35), seg(now, DONE, DONE + 0.7)) : 0;
+        const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)];
         const { size, in: k } = comes(0);
         // (How would I know?)
-        const shrugs = span(now, 13.2, 13.45, 13.85, 14.15);
+        const shrugs = span(hand, 13.2, 13.45, 13.85, 14.15);
         const both = (x) => hold([x * 0.34, 0.66, 0.3], [[shrugs, [x * 0.56, 0.9, 0.24]]]);
-        const leaps = span(now, 10.0, 10.3, 15.9, 16.5);
+        const leaps = span(hand, 10.0, 10.3, 15.9, 16.5);
         stands(team[0], { ...p, size, look, down, tilt: wonders, tall: k * (1 + 0.06 * shrugs), lean: p.lean + breathes(0) + 0.1 * leaps, l: both(-1), r: both(1) }, clock, 1);
       }
     },

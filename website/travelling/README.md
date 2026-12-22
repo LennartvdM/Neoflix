@@ -119,7 +119,8 @@ coherent to focus on and it makes the site feel more calmer."
   machine that cannot keep up. Reduced motion, Save-Data and little memory
   get one still picture per scene (`still`). Without WebGL there is no
   film and no veil: the page as it was.
-- Look at it without the site: `node scripts/film-strip.mjs`.
+- Look at it without the site: `node scripts/film-strip.mjs`. And measure how
+  it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
 
 ## The way in: the story is the first stretch of the path
 

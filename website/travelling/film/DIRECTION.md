@@ -148,13 +148,37 @@ faces. What we do learn from it:
 - **Spectacular is the idea made visible**, large and beautifully lit, not
   more things on the stage.
 
+## It lives on, it is held by hand, and it is measured
+
+The owner, 2026-12-22, about three things at once. They hold for every scene.
+
+- **Nobody loops, nobody gives up.** After its piece a scene goes on by
+  itself, never the same: no `% LOOP`. Everyone gets a handful of things they
+  do, and `improv.js` picks: `improv` for whole acts, `glances` for where one
+  looks, `settles` for what is held and moves on. The example is
+  `scenes/moment.js` (`TRIES`, from "and on it goes"). Whoever wanted
+  something still wants it: the fun is in what they come up with next, and in
+  the others who don't notice. Long rests in between; one thing at a time.
+- **Somebody holds the camera** (`operator.js`). It holds a picture, and hops
+  to the next: on a beat, or when it has seen enough. A scene only says where
+  the picture should be (`cam`), without any drifting of its own (no
+  `Math.sin(clock)` in it), and counts its beats: `cam.beat`, a number that
+  goes up when something happens.
+- **Nothing trembles and nothing leaps.** That is not to be seen on a contact
+  sheet. `node scripts/travelling-motion.mjs <scene> --from 2 --for 60` plays
+  a scene, follows everyone in it and says who leaps, who shakes, and who
+  does the same again. The usual cause: `sin(t * fast)` where `fast` changes.
+  One tempo; let how MUCH vary. The other one: `on ? a : b` where `a` and `b`
+  are not in the same place at that moment.
+
 ## How it is made
 
 `kit.js` cast, stuff, timing · `hero.js` the hero · `carry.js` the hero as a thing one carries · `stage.js` light,
 camera, who is on · `acting.js` how to act (keyframes, exact grips, squash) ·
 `scenes/<name>.js` one file per scene; `troupe.js`, `round.js` and
 `wider-acts.js` help several people act in one ·
-`scripts/film-strip.mjs` draws a contact sheet. Read `kit.js`, `hero.js`
+`improv.js` going on without a loop; `operator.js` who holds the camera ·
+`scripts/film-strip.mjs` draws a contact sheet, `scripts/travelling-motion.mjs` measures. Read `kit.js`, `hero.js`
 and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
 their level is the standard).
 
@@ -278,9 +302,12 @@ Parts: your hands, your words, your way with a patient.
   being restless on the screen. Ours stands still by then. That difference
   is how one sees that it is a recording; never ease the one or shake the
   other.
-- *The hands* (`hands.js`, `handiwork.js`): big white gloves
-  on arms like a hose, as in the first cartoons (never slender, never an
-  elbow: "creepy like Tim Burton"), with habits. Not fast; sure, and unlike anyone else's. The little finger is up.
+- *The hands* (`hands.js`, `handiwork.js`): surgical gloves,
+  thin and tight, no creases drawn on them ("a bit too literal", the owner,
+  of white cartoon gloves). The arms are sturdy ("creepy like Tim Burton", of
+  thin ones) and have an elbow, in the picture, with folds on the inside of
+  it. They put the gloves on first: two tugs, one far too long, and it snaps;
+  everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's. The little finger is up.
 - *Place.* It has a weight: it leans over, they go after it.
 
 ### desk: "You see it first. What goes further is up to you."

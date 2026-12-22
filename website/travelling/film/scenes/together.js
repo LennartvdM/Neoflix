@@ -453,7 +453,7 @@ export default function together({ scene }) {
       const back = goes || seg(t, 3.6, 6.4);
       const close = again ? 0 : span(now, 3.2, 5.0, 16.6, 18.6); // a little nearer, while they are at it
       Object.assign(cam, {
-        x: mix(0.1, 0.15, back) + 0.25 * Math.sin(clock * 0.16) * back * (1 - 0.6 * close),
+        x: mix(0.1, 0.15, back),
         y: mix(2.4, 3.55, back) - 0.1 * close,
         z: mix(11.4, 12.6, back) - 0.7 * close,
         tx: 0,

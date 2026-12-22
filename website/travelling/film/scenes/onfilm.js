@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { clamp, mix, seg, span } from '../kit.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { CLOSE, OPEN, SCREEN, TAKE, headcam } from '../headcam.js';
+import { DRESSES } from '../handiwork.js';
 import { blend, grips, overhead, placed } from '../carry.js';
 import { steps, sway } from '../handheld.js';
 import { thinker } from '../thinker.js';
@@ -24,10 +25,11 @@ import { thinker } from '../thinker.js';
 /** They are at the table; from there on the seconds below count. How long the door takes them is another matter (`ready`). */
 const THERE = 5.55;
 /** When: the picture gets an edge, we step back, it goes up. */
-const FRAME = [8.95, 9.4];
-const BACK = [9.2, 10.9];
-const HOIST = [10.5, 11.6];
-const JOURNEY = 11.8;
+const G = DRESSES - 0.6; // first the gloves
+const FRAME = [8.95 + G, 9.4 + G];
+const BACK = [9.2 + G, 10.9 + G];
+const HOIST = [10.5 + G, 11.6 + G];
+const JOURNEY = 11.8 + G;
 const LOOP = 9;
 /** Where they stand with it; `desk` goes on from here. */
 export const STAND = { x: 0.1, z: 0.35 };
@@ -67,7 +69,7 @@ export default function onfilm({ scene }) {
       if (lens.on) {
         if (left || again) inner.on(clock);
         else inner.at(t - THERE + TAKE.there, clock);
-        inner.show({ all: again ? 0 : 1 - Math.max(edge, clamp(out * 4)), melt, lit: (0.5 + 0.5 * Math.sin(clock * 3.6)) * (1 - melt), says: seg(t, THERE + 0.8, THERE + 1.4) });
+        inner.show({ all: again ? 0 : 1 - Math.max(edge, clamp(out * 4)), melt, lit: (0.5 + 0.5 * Math.sin(clock * 3.6)) * (1 - melt), says: seg(t, THERE + G + 0.8, THERE + G + 1.4) });
       }
 
       // ── who holds it ──
@@ -78,7 +80,7 @@ export default function onfilm({ scene }) {
       const feet = steps(beat, 5.1, 6.1, { every: 0.3 });
       const calm = steps(beat, 7.2, 8.5, { every: 0.42 });
       const one = { x: STAND.x + 0.55 * after, y: Math.max(feet.y + calm.y, 0) * 0.05, z: STAND.z, turn: 0 };
-      const heft = span(t, 10.2, 10.5, 10.6, 11.0);
+      const heft = span(t, HOIST[0] - 0.3, HOIST[0], HOIST[0] + 0.1, HOIST[0] + 0.5);
       const screen = blend(before, overhead(one, { tilt: -0.13 * tips + sway(clock, 3) * 0.022, dip: sway(clock, 4) * 0.015 }), up);
       screen.y -= 0.16 * heft;
       const there = again || t > FRAME[0] - 0.6;

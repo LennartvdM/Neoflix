@@ -48,12 +48,18 @@ const cruise = (k, a = 0.32) => {
   return (k - a / 2) / all;
 };
 
+/** Not as if on rails: from beat to beat, faster and slower, a good second each. (`k` stays the same at both ends.) */
+const strides = (k, secs) => {
+  const n = Math.max(Math.round(secs / 1.15), 1);
+  return k - (0.42 * Math.sin(2 * Math.PI * n * k)) / (2 * Math.PI * n);
+};
+
 /** One thing that moves along one axis, and can be sent elsewhere under way without a jolt. */
 function traveller(at = 0) {
   let [from, to, t0, secs, v0] = [at, at, 0, 1, 0];
   const where = (t) => {
     const k = clamp((t - t0) / secs);
-    return from + (to - from) * cruise(k) + v0 * secs * k * (1 - k) ** 2;
+    return from + (to - from) * strides(cruise(k), secs) + v0 * secs * k * (1 - k) ** 2;
   };
   return {
     where,

@@ -60,6 +60,28 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 59. Hands, an operator, and nobody gives up (2026-12-22, the owner)
+
+**The hands** were "a jittery mess that you probably aren't catching from the
+screenshots alone". True. The motion logger the owner asked for
+(`scripts/travelling-motion.mjs`) showed it at once: fingertips trembling
+eleven times a second, a minute in. The cause was one line, a tempo that
+changed while the clock ran on. Written anew, with one tempo each.
+**Also found by it, and by nobody before:** every quick move in the whole film
+began at full speed within one picture (`ease.out`); every footstep in the
+recording was a jolt; the forehead camera had a tremor put in on purpose.
+**The gloves** are surgical now, and are put on: bunched up in the palm, two
+tugs, one far too long, snap. The room jumps. That one second does more for
+"this is a person with a routine" than all their skill after it.
+**Elbows** (the owner: "his arms need elbows to make the first point of view
+work"): a real upper arm and forearm, sturdy, with the folds on the inside.
+It reads as your own arms now; a hose never did.
+**The camera** hops from beat to beat, held still in between (about four
+fifths of the time). Travelling goes in strides too.
+**The pale one** never gives up: eight things they try, always in another
+order, and a back that is always in the way. The stool is the best of them.
+**Dropped:** cartoon-white gloves with creases.
+
 ### 58. The opening, acted; all four sessions are in (2026-12-22)
 
 **Moment:** the pale one tries to see past that back, over the shoulder,

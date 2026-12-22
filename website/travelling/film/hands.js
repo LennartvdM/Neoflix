@@ -1,18 +1,17 @@
 /**
  * hands.js — the hands it is all about, as their owner sees them: in
- * gloves, with every joint they need, on arms like a hose.
+ * gloves, with every joint they need.
  *
  * The owner, 2026-12-22: "let's improve his recorded hands, make it
  * cartoonishly skillful, that doesn't mean rapid, but … eccentric and
- * distinct … may require new hand models or better articulated ones, and
- * better arms". The first ones were slender, with an elbow ("weird and
- * creepy like Tim Burton"), the next as thick as a thigh ("rather binary. How
- * about making them like Mickey Mouse"). So: the hands of the very first
- * cartoons. A big white glove with a rolled cuff, three fingers and a thumb,
- * three stitches on its back, on an arm like a piece of hose: as wide
- * everywhere, in one supple bend.
+ * distinct". Slender ones with an elbow were "weird and creepy like Tim
+ * Burton", a thick arm "rather binary", and white gloves with a rolled cuff,
+ * three fingers and three stitches "a bit too literal" a mouse. So: what is
+ * worn there. A surgical glove, of the same stuff as the masks, thin enough
+ * to have four real fingers in it, full and round as everything here, with
+ * a fine bead round its edge; and an arm with an elbow in it.
  *
- * The hand is one skin over thirteen bones. Its shape is a sum of soft
+ * The hand is one skin over sixteen bones. Its shape is a sum of soft
  * rods (where two meet they flow into each other), turned into a surface
  * once, for the right hand; the left is its mirror image. As everywhere:
  * palm down, fingers toward -z.
@@ -22,21 +21,22 @@
  *   h.pinch(out)                  between thumb and forefinger, in the hand's own space
  *   h.place(at, turn, dip, roll)  so that the pinch is at `at`
  *   h.wrist(out)                  where the arm begins, in the space the hand is in
- *   const a = sleeve(cloth); a.reach(shoulder, wrist, back)    `back`: away from the fingers
+ *   const a = sleeve(cloth, -1); a.reach(shoulder, wrist, back)    `back`: away from the fingers
  */
 import * as THREE from 'three';
-import { INK, clamp, clay, mix, pill, v3 } from './kit.js';
+import { clamp, clay, mix, v3 } from './kit.js';
 
 // ── the shape ────────────────────────────────────────────────────────
 /** From the knuckle: where, how far to the side it points, how long its three parts are, how thick. Forefinger to little one. */
 const FINGERS = [
-  { at: [-0.128, 0.012, -0.12], fan: 0.2, long: [0.135, 0.09, 0.07], r: [0.066, 0.07] },
-  { at: [0.004, 0.022, -0.15], fan: 0.0, long: [0.15, 0.098, 0.072], r: [0.068, 0.072] },
-  { at: [0.13, 0.006, -0.115], fan: -0.24, long: [0.12, 0.08, 0.064], r: [0.062, 0.066] },
+  { at: [-0.142, 0.01, -0.115], fan: 0.13, long: [0.14, 0.088, 0.066], r: [0.056, 0.047] },
+  { at: [-0.046, 0.02, -0.142], fan: 0.03, long: [0.158, 0.1, 0.07], r: [0.057, 0.048] },
+  { at: [0.052, 0.016, -0.134], fan: -0.07, long: [0.148, 0.094, 0.068], r: [0.055, 0.046] },
+  { at: [0.142, 0.002, -0.1], fan: -0.19, long: [0.116, 0.074, 0.058], r: [0.05, 0.042] },
 ];
-const THUMB = { at: [-0.1, -0.025, 0.075], way: [-0.74, -0.2, -0.64], long: [0.12, 0.1, 0.075], r: [0.088, 0.076] };
+const THUMB = { at: [-0.112, -0.022, 0.07], way: [-0.72, -0.2, -0.66], long: [0.12, 0.1, 0.07], r: [0.074, 0.056] };
 const LAST = FINGERS.length; // the thumb's number
-const WRIST = 0.3; // where the roll of the cuff is
+const WRIST = 0.33; // where the edge of the glove is
 
 /** The bones as they are at rest: where each begins, and how it is turned (along its own -z; it bends toward its own -y). */
 const chains = [...FINGERS.map(({ at, fan, long, r }) => {
@@ -71,17 +71,17 @@ function rod(x, y, z, a, way, long, r0, r1) {
 }
 function solid(x, y, z) {
   // The palm: a cushion, hollow underneath, with the ball of the thumb on it.
-  const [px, py, pz] = [Math.abs(x) - 0.105, Math.abs(y - 0.004) - 0.012, Math.abs(z - 0.0) - 0.095];
-  let d = Math.hypot(Math.max(px, 0), Math.max(py, 0), Math.max(pz, 0)) + Math.min(Math.max(px, py, pz), 0) - 0.096;
-  d = smin(d, Math.hypot((x + 0.085) * 0.9, (y + 0.03) * 1.1, (z - 0.05) * 0.8) - 0.074, 0.05);
-  d = smin(d, Math.hypot(x * 0.92, y * 1.12, Math.max(Math.abs(z - 0.22) - 0.1, 0)) - 0.1, 0.12);
-  d = smin(d, Math.hypot(Math.hypot(x, y) - 0.125, z - WRIST) - 0.062, 0.02);
+  let d = 0.1 * ((Math.abs(x / (0.196 - 0.05 * clamp((z + 0.02) / 0.2))) ** 2.5 + Math.abs((y - 0.002) / 0.088) ** 2.1 + Math.abs((z + 0.005) / 0.19) ** 2.6) ** 0.42 - 1);
+  d = smin(d, Math.hypot((x + 0.092) * 0.9, (y + 0.028) * 1.1, (z - 0.05) * 0.78) - 0.068, 0.06);
+  // Over the wrist, a little wider toward its edge; and there a fine bead.
+  d = smin(d, Math.hypot(x * 0.94, y * 1.06, Math.max(Math.abs(z - 0.24) - 0.1, 0)) - mix(0.094, 0.106, clamp((z - 0.16) / 0.17)), 0.12);
+  d = smin(d, Math.hypot(Math.hypot(x * 0.94, y * 1.06) - 0.106, z - WRIST) - 0.0125, 0.012);
   const at = chains[LAST];
-  d = smin(d, rod(x, y, z, at.at, at.way, at.all, ...at.r), 0.05);
+  d = smin(d, rod(x, y, z, at.at, at.way, at.all, ...at.r), 0.06);
   let f = 9;
   for (let i = 0; i < LAST; i += 1) f = Math.min(f, rod(x, y, z, chains[i].at, chains[i].way, chains[i].all, ...chains[i].r));
-  d = smin(d, f, 0.035);
-  return Math.max(d, z - WRIST - 0.07);
+  d = smin(d, f, 0.04);
+  return Math.max(d, z - WRIST - 0.014);
 }
 
 /** A surface where `f` is 0: a point in every cell it goes through, and those joined up. */
@@ -138,7 +138,7 @@ let skins = null;
 /** The two skins, right and left, each with who pulls at every point of it. */
 function skin(side) {
   if (!skins) {
-    const { pos, nor, idx } = surface(solid, [-0.46, -0.24, -0.58], [0.32, 0.22, 0.42], 0.0165);
+    const { pos, nor, idx } = surface(solid, [-0.46, -0.22, -0.56], [0.32, 0.2, 0.42], 0.0145);
     const [index, weight] = [[], []];
     for (let i = 0; i < pos.length; i += 3) {
       const [x, y, z] = [pos[i], pos[i + 1], pos[i + 2]];
@@ -150,7 +150,7 @@ function skin(side) {
       const c = chains[who];
       const s = (x - c.at.x) * c.way.x + (y - c.at.y) * c.way.y + (z - c.at.z) * c.way.z;
       // From the palm into the first part, and from every part into the next, over a stretch.
-      const wide = who === LAST ? 0.06 : 0.034;
+      const wide = who === LAST ? 0.055 : 0.032;
       const base = 1 + who * 3;
       const cuts = [0, c.long[0], c.long[0] + c.long[1]];
       // (A later part takes from the one before it only.)
@@ -184,37 +184,91 @@ function skin(side) {
 }
 
 // ── how it is held ───────────────────────────────────────────────────
-/** Forefinger, middle, little one: how far each part is bent, and spread; then the thumb. */
+/** Forefinger, middle, ring, little one: how far each part is bent, and spread; then the thumb. */
 const pose = (...parts) => parts.flat();
 export const POSES = {
   /** Nothing to do. */
-  rest: pose([0.3, 0.32, 0.2, 0], [0.38, 0.4, 0.24, 0], [0.46, 0.44, 0.28, 0], [0.1, 0.16, 0.12, 0]),
-  /** Ta-da. */
-  wide: pose([-0.1, 0.06, 0.02, 0.2], [-0.14, 0.05, 0.02, 0], [-0.16, 0.06, 0.02, -0.28], [-0.2, -0.08, -0.1, 0]),
-  /** Between two fingers, the little one up: this one is from a good family. */
-  fine: pose([0.74, 0.8, 0.42, 0.02], [0.42, 0.44, 0.26, 0], [-0.22, 0.18, 0.12, -0.2], [0.36, 0.32, 0.26, 0]),
+  rest: pose([0.3, 0.32, 0.2, 0], [0.36, 0.38, 0.22, 0], [0.42, 0.42, 0.26, 0], [0.48, 0.46, 0.28, 0], [0.1, 0.16, 0.12, 0]),
+  /** Open. */
+  wide: pose([-0.04, 0.1, 0.05, 0.14], [-0.08, 0.08, 0.04, 0.03], [-0.06, 0.1, 0.05, -0.08], [-0.02, 0.12, 0.06, -0.2], [-0.12, -0.02, -0.04, 0]),
+  /** Between two fingers, the others one after the other out of the way. */
+  fine: pose([0.8, 0.74, 0.4, 0.03], [0.44, 0.44, 0.26, 0.02], [0.1, 0.3, 0.18, -0.06], [-0.24, 0.24, 0.14, -0.22], [0.38, 0.32, 0.26, 0]),
   /** All right: a fist, and the thumb up. */
-  up: pose([1.15, 1.35, 0.8, -0.1], [1.15, 1.35, 0.8, 0], [1.15, 1.35, 0.8, 0.12], [-0.42, -0.22, -0.2, 0]),
+  up: pose([1.2, 1.4, 0.8, -0.06], [1.2, 1.4, 0.8, 0], [1.2, 1.4, 0.8, 0], [1.2, 1.4, 0.8, 0.08], [-0.4, -0.22, -0.2, 0]),
   /** Flat, on something that breathes. */
-  flat: pose([0.14, 0.16, 0.1, 0.05], [0.14, 0.18, 0.1, 0], [0.16, 0.18, 0.1, -0.08], [0.06, 0.06, 0.04, 0]),
+  flat: pose([0.14, 0.18, 0.1, 0.06], [0.15, 0.2, 0.1, 0.01], [0.16, 0.2, 0.1, -0.04], [0.18, 0.2, 0.1, -0.1], [0.06, 0.06, 0.04, 0]),
   /** Two legs, to walk on. */
-  legs: pose([0.6, 0.28, 0.12, 0.04], [0.6, 0.28, 0.12, 0], [1.15, 1.2, 0.7, 0], [0.45, 0.55, 0.4, 0]),
+  legs: pose([0.62, 0.28, 0.12, 0.02], [0.62, 0.28, 0.12, 0], [1.15, 1.2, 0.7, 0], [1.2, 1.25, 0.7, 0], [0.45, 0.55, 0.4, 0]),
   /** A dial, or something as small. */
-  dial: pose([0.68, 0.6, 0.3, 0.1], [0.68, 0.62, 0.32, 0], [0.3, 0.36, 0.24, -0.16], [0.36, 0.28, 0.2, 0]),
+  dial: pose([0.72, 0.6, 0.3, 0.06], [0.64, 0.6, 0.32, 0], [0.32, 0.42, 0.24, -0.05], [0.06, 0.32, 0.2, -0.17], [0.38, 0.28, 0.2, 0]),
   /** One. */
-  one: pose([0.02, 0.04, 0.02, 0], [1.1, 1.2, 0.8, 0], [1.12, 1.2, 0.8, 0], [0.55, 0.62, 0.5, 0]),
+  one: pose([0.02, 0.06, 0.03, 0], [1.1, 1.25, 0.8, 0], [1.15, 1.25, 0.8, 0], [1.2, 1.25, 0.8, 0], [0.55, 0.62, 0.5, 0]),
+  /** A stroke, with the backs of the fingers. */
+  soft: pose([0.5, 0.7, 0.4, 0.02], [0.55, 0.75, 0.42, 0], [0.6, 0.78, 0.42, 0], [0.62, 0.78, 0.42, -0.02], [0.3, 0.3, 0.2, 0]),
 };
 export const blend = (a, b, k) => (k <= 0 ? a : k >= 1 ? b : a.map((v, i) => mix(v, b[i], k)));
 
-const GLOVE = '#e6edf9';
+/** How far its edge is from the middle of the hand, `on` of the way. */
+const EDGE = (on) => mix(0.12, WRIST, on);
+/** Rubber: from the palm to its edge it can be pushed up and drawn out, and where it is thin it is paler. */
+function stretchy(material) {
+  const u = { on: { value: 1 }, pull: { value: v3() }, wave: { value: new THREE.Vector2() } };
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.gOn = u.on;
+    shader.uniforms.gPull = u.pull;
+    shader.uniforms.gWave = u.wave;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float gOn; uniform vec3 gPull; uniform vec2 gWave; varying float vThin;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        {
+          float g = clamp((position.z + 0.02) / ${(WRIST + 0.02).toFixed(3)}, 0., 1.);
+          float far = length(gPull);
+          float heap = (1. - gOn) * g;
+          transformed.z = mix(transformed.z, mix(-0.02, 0.12, g), step(0., position.z + 0.02) * (1. - gOn));
+          // It lies over what is wider than its edge, in folds.
+          transformed.xy *= mix(vec2(1.), vec2(1.62, 1.12) + 0.07 * sin(g * 24.), smoothstep(0., 0.5, heap));
+          // Most where it is held, and it takes the rest along.
+          float near = exp(-dot(position.xy - vec2(sign(gPull.x + 1e-6) * 0.09, 0.05), position.xy - vec2(sign(gPull.x + 1e-6) * 0.09, 0.05)) * 22.);
+          float k = g * g * mix(0.42, 1., near);
+          transformed += gPull * k;
+          transformed.xy *= 1. - min(far * 0.55, 0.3) * g * (1. - g) * 2.;
+          transformed.xy *= 1. + gWave.x * g * sin(g * 11. - gWave.y);
+          vThin = clamp(far * 1.5, 0., 0.75) * g;
+        }`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vThin;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.95, 1.0), vThin);');
+  };
+  material.customProgramCacheKey = () => 'glove';
+  return { material, ...u };
+}
+/** The same hand without it: a little less of everything, and a plain wrist. */
+const bares = {};
+function bare(side) {
+  if (bares[side]) return bares[side];
+  const g = skin(side).clone();
+  const [p, n] = [g.attributes.position, g.attributes.normal];
+  for (let i = 0; i < p.count; i += 1) {
+    let [x, y] = [p.getX(i) - n.getX(i) * 0.009, p.getY(i) - n.getY(i) * 0.009];
+    const z = p.getZ(i) - n.getZ(i) * 0.009;
+    const most = mix(1, 0.092, clamp((z - 0.12) / 0.1)) / Math.max(Math.hypot(x, y), 1e-6);
+    if (most < 1) [x, y] = [x * most, y * most];
+    p.setXYZ(i, x, y, z);
+  }
+  return (bares[side] = g);
+}
+
+const GLOVE = '#8ecbd8'; // as the masks; deeper, for it is right under the lamp
 export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
   const g = new THREE.Group();
   g.rotation.order = 'YXZ';
+  g.name = side > 0 ? 'glove r' : 'glove l';
   const bones = [new THREE.Bone()];
   const flip = (q) => (side > 0 ? q.clone() : new THREE.Quaternion(q.x, -q.y, -q.z, q.w));
-  const fingers = chains.map((c) => {
+  const fingers = chains.map((c, f) => {
     const joints = [0, 1, 2].map((n) => {
       const b = new THREE.Bone();
+      if (n === 2) b.name = f === LAST ? 'thumb' : `finger ${f + 1}`;
       if (n) {
         b.position.set(0, 0, -c.long[n - 1]);
         bones[bones.length - 1].add(b);
@@ -228,23 +282,37 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
     });
     return { joints, home: flip(c.turn), pad: v3(0, -c.r[1] * 0.92, -c.long[2] * 0.86) };
   });
-  const m = new THREE.SkinnedMesh(skin(side), clay(tone, { roughness: 0.48 }));
+  const rubber = stretchy(clay(tone, { roughness: 0.42 }));
+  const m = new THREE.SkinnedMesh(skin(side), rubber.material);
   m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;
   m.add(bones[0]);
   g.add(m);
-  // Three stitches on its back.
-  const ink = clay(INK.iris);
-  [-0.075, 0.005, 0.085].forEach((x, i) => {
-    const o = pill(0.014, i === 1 ? 0.12 : 0.1, ink);
-    o.castShadow = false;
-    o.rotation.set(Math.PI / 2 + 0.05, 0, 0);
-    o.position.set(x * side, i === 1 ? 0.121 : 0.114, 0.01);
-    g.add(o);
-  });
   g.scale.setScalar(size);
   g.updateMatrixWorld(true);
   m.bind(new THREE.Skeleton(bones));
+  // Whoever it belongs to is in it; to be seen only while it is being put on.
+  let own = null;
+  /** The glove as rubber: `on` 0 bunched up in the palm, 1 where it belongs; `pull` its edge drawn out that far, [x, y, z]; `wave` it shivers from the snap. `flesh`: the tone of the hand in it. */
+  g.rubber = ({ on = 1, pull = null, wave = 0, clock = 0, flesh = null } = {}) => {
+    rubber.on.value = on;
+    if (pull) rubber.pull.value.fromArray(pull).multiply(v3(side, 1, 1));
+    else rubber.pull.value.setScalar(0);
+    rubber.wave.value.set(wave, clock);
+    if (on < 1 && !own) {
+      own = new THREE.SkinnedMesh(bare(side), clay(flesh));
+      own.castShadow = false;
+      own.receiveShadow = true;
+      own.frustumCulled = false;
+      g.add(own);
+      own.bind(m.skeleton, m.bindMatrix);
+    }
+    if (own) own.visible = on < 0.995;
+    if (own && flesh) own.material.color.set(flesh);
+    return g;
+  };
+  /** The edge of it, on the side of the thumb, where another hand takes hold: in the hand's own space. */
+  g.edge = (out) => out.set(-0.1 * side * mix(1.5, 1, rubber.on.value), 0.05, 0).add(v3(0, 0, EDGE(rubber.on.value))).add(v3(rubber.pull.value.x, rubber.pull.value.y, rubber.pull.value.z));
   const [bend, tilt, q] = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
   const [X, Y] = [v3(1, 0, 0), v3(0, 1, 0)];
   const [a, b] = [v3(), v3()];
@@ -264,10 +332,11 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
   };
   g.thumb = (out) => g.tip(LAST, out);
   g.pinch = (out) => out.copy(g.tip(0, a)).add(g.tip(LAST, b)).multiplyScalar(0.5);
-  g.place = (at, turn, dip, roll, by = null) => {
+  g.place = (at, turn, dip, roll, by = null) => { // `by`: with which finger it is there; 'palm': with the middle of the hand
     g.rotation.set(-dip, turn, roll);
     q.setFromEuler(g.rotation);
     if (by == null) g.pinch(g.position);
+    else if (by === 'palm') g.position.set(0, 0, 0);
     else g.tip(by, g.position);
     g.position.multiplyScalar(-g.scale.x).applyQuaternion(q).add(at);
     return g;
@@ -278,14 +347,39 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
 }
 
 // ── the arm it is on ─────────────────────────────────────────────────
-const [ALONG, ROUND] = [30, 26];
-/** A piece of hose: it leaves the glove the way the glove points, and bends once. */
-export function sleeve(cloth) {
+/** An upper arm and a forearm (the owner: "his arms need elbows to make the first point of view work"). Sturdy: a thin one is creepy. */
+const [UPPER, FORE] = [1.2, 0.7];
+const BEND = 0.17; // so far before and after the elbow the sleeve is round
+const PARTS = [7, 9, 24, 9]; // rings: out of the glove, forearm, elbow, upper arm
+const ALONG = PARTS.reduce((a, b) => a + b);
+const ROUND = 32;
+const [d3, pole] = [v3(), v3()];
+/** Where the elbow is, for a hand that is there: out to the side and a little down, as with anyone who works at a table. `back`: where the hand comes from. */
+export function elbow(side, shoulder, wrist, back, out) {
+  d3.copy(wrist).sub(shoulder);
+  const far = d3.length();
+  d3.divideScalar(far);
+  // Who has to reach further has longer arms: it is a cartoon.
+  const more = Math.max(1, far / ((UPPER + FORE) * 0.955));
+  const [u, f] = [UPPER * more, FORE * more];
+  const a = (u * u - f * f + far * far) / (2 * far);
+  pole.set(side, -0.12, -0.1);
+  // With a hand held up it hangs under it.
+  if (back) pole.addScaledVector(back, 0.2 + 2.4 * Math.max(-back.y - 0.25, 0));
+  pole.addScaledVector(d3, -pole.dot(d3)).normalize();
+  return out.copy(shoulder).addScaledVector(d3, a).addScaledVector(pole, Math.sqrt(Math.max(u * u - a * a, 0)));
+}
+const bezier = (a, b, c, k, o, t) => {
+  const f = 1 - k;
+  o.set(0, 0, 0).addScaledVector(a, f * f).addScaledVector(b, 2 * f * k).addScaledVector(c, k * k);
+  t.set(0, 0, 0).addScaledVector(a, -f).addScaledVector(b, f - k).addScaledVector(c, k).normalize();
+};
+/** A sleeve: out of the glove, along the forearm, round the elbow, up to the shoulder. It pulls tight over the outside of the bend, and folds on the inside. */
+export function sleeve(cloth, side = 1) {
   const geo = new THREE.BufferGeometry();
   const n = (ALONG + 1) * (ROUND + 1);
-  const [pos, nor] = [new Float32Array(n * 3), new Float32Array(n * 3)];
+  const pos = new Float32Array(n * 3);
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3).setUsage(THREE.DynamicDrawUsage));
   const idx = [];
   for (let i = 0; i < ALONG; i += 1) for (let j = 0; j < ROUND; j += 1) {
     const a = i * (ROUND + 1) + j;
@@ -295,31 +389,62 @@ export function sleeve(cloth) {
   const m = new THREE.Mesh(geo, cloth);
   m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;
-  // As wide everywhere to the eye: what is nearer to it is a little less.
-  const outline = Array.from({ length: ALONG + 1 }, (_, i) => [i / ALONG, mix(0.125, 0.062, i / ALONG)]);
-  const [side, up, p, tan, bent, end] = Array.from({ length: 6 }, () => v3());
+  m.name = side < 0 ? 'elbow l' : 'elbow r';
+  const at = (m.elbow = v3());
+  const [w0, w1, f0, e0, e1, flat, over, p, tan, dir] = Array.from({ length: 10 }, () => v3());
   m.reach = (shoulder, wrist, back) => {
-    const far = end.copy(shoulder).sub(wrist).length();
-    // It leaves the hand the way the hand points, and that is all the bend there is.
-    bent.copy(wrist).addScaledVector(back, far * 0.5);
-    outline.forEach(([k, r], i) => {
-      const f = 1 - k;
-      p.copy(wrist).multiplyScalar(f * f).addScaledVector(bent, 2 * f * k).addScaledVector(shoulder, k * k);
-      tan.copy(bent).sub(wrist).multiplyScalar(f).addScaledVector(end.copy(shoulder).sub(bent), k).normalize();
-      side.set(0, 1, 0).cross(tan).normalize();
-      up.crossVectors(tan, side);
-      for (let j = 0; j <= ROUND; j += 1) {
-        const q = (j / ROUND) * Math.PI * 2;
-        const [c, s] = [Math.cos(q), Math.sin(q)];
-        const o = (i * (ROUND + 1) + j) * 3;
-        [side.x * c + up.x * s, side.y * c + up.y * s, side.z * c + up.z * s].forEach((v, d) => {
-          nor[o + d] = v;
-          pos[o + d] = p.getComponent(d) + v * r;
-        });
+    elbow(side, shoulder, wrist, back, at);
+    w0.copy(wrist).addScaledVector(back, -0.05);
+    w1.copy(wrist).addScaledVector(back, 0.12);
+    dir.copy(at).sub(w1);
+    const fore = dir.length();
+    dir.divideScalar(fore);
+    f0.copy(w1).addScaledVector(dir, 0.16);
+    e0.copy(at).addScaledVector(dir, -BEND);
+    flat.copy(shoulder).sub(at).normalize();
+    e1.copy(at).addScaledVector(flat, BEND);
+    // The plane it bends in; `over` is the outside of it.
+    flat.cross(dir).normalize();
+    let i = 0;
+    PARTS.forEach((many, part) => {
+      for (let q = part ? 1 : 0; q <= many; q += 1, i += 1) {
+        const k = q / many;
+        if (part === 0) bezier(w0, w1, f0, k, p, tan);
+        else if (part === 1) p.copy(f0).lerp(e0, k), tan.copy(dir);
+        else if (part === 2) bezier(e0, at, e1, k, p, tan);
+        else p.copy(e1).lerp(shoulder, k), tan.copy(shoulder).sub(e1).normalize();
+        // From the wrist (thin), over the belly of the forearm, to the elbow; and the upper arm.
+        const f = part === 0 ? 0.25 * k : part === 1 ? 0.25 + 0.6 * k : 1;
+        let r = part < 2 ? 0.118 + 0.05 * Math.sin(Math.PI * Math.min(f * 0.72, 1)) : part === 2 ? mix(0.143, 0.158, k) : mix(0.158, 0.17, k);
+        if (part === 1) r = mix(r, 0.143, clamp((k - 0.6) / 0.4) ** 2 * (3 - 2 * clamp((k - 0.6) / 0.4)));
+        const s = part === 2 ? (k - 0.5) * 2 : part < 2 ? -1 - (part === 1 ? 1 - k : 2) * 1.2 : 1 + k * 3; // -1..1 round the elbow
+        const [point, folds] = [0.036 * Math.exp(-((s / 0.42) ** 2)), 0.017 * Math.exp(-((s / 0.85) ** 2)) * Math.cos(s * 9.5)];
+        side_.copy(flat).addScaledVector(tan, -flat.dot(tan)).normalize();
+        over.crossVectors(side_, tan);
+        for (let j = 0; j <= ROUND; j += 1) {
+          const a = (j / ROUND) * Math.PI * 2;
+          const [c, z] = [Math.cos(a), Math.sin(a)];
+          const rr = r + (c > 0 ? point * c * c : folds * c * c - 0.012 * Math.exp(-((s / 0.6) ** 2)) * c * c);
+          const o = (i * (ROUND + 1) + j) * 3;
+          pos[o] = p.x + (over.x * c + side_.x * z) * rr;
+          pos[o + 1] = p.y + (over.y * c + side_.y * z) * rr;
+          pos[o + 2] = p.z + (over.z * c + side_.z * z) * rr;
+        }
       }
     });
-    geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = true;
+    geo.attributes.position.needsUpdate = true;
+    geo.computeVertexNormals();
+    // One seam, and nobody needs to see it.
+    const nor = geo.attributes.normal;
+    for (let r = 0; r <= ALONG; r += 1) {
+      const [a, b] = [r * (ROUND + 1), r * (ROUND + 1) + ROUND];
+      p.set(nor.getX(a) + nor.getX(b), nor.getY(a) + nor.getY(b), nor.getZ(a) + nor.getZ(b)).normalize();
+      nor.setXYZ(a, p.x, p.y, p.z);
+      nor.setXYZ(b, p.x, p.y, p.z);
+    }
+    nor.needsUpdate = true;
     return m;
   };
   return m;
 }
+const side_ = v3();

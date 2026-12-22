@@ -37,7 +37,8 @@ import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
-import { handiwork, lingers } from './handiwork.js';
+import { DRESSES, SNAPS, handiwork, lingers, minds } from './handiwork.js';
+import { settles, whole } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
 
@@ -83,10 +84,12 @@ const SMALL = [512, Math.round((512 * SCREEN.h) / SCREEN.w)];
 
 const LENS = 64; // wide, as they are
 const TABLE = { s: 0.42, y: 1.06 };
-/** When, in seconds of the recording: at the table, the hands come, the work goes on. */
-export const TAKE = { there: 2.5, hands: 2.75, works: 3.5 };
-/** From here on it goes round, as long as anyone is looking. */
-const ROUNDS = { from: 6.6, every: 13 };
+/** When, in seconds of the recording: at the table, the hands come and get their gloves, the work goes on. */
+export const TAKE = { there: 2.5, hands: 2.65, works: 2.65 + DRESSES };
+/** What comes after that counts from here. */
+const [WORKS, SNAP] = [TAKE.works - 3.5, TAKE.hands + SNAPS];
+/** From here on they do now this, now that, as long as anyone is looking. (Watched back, the line at its foot is as long as `every`.) */
+const ROUNDS = { from: 6.6 + WORKS, every: 13 };
 const EYE = 1.42;
 
 /** Who else is there: x (toward `side`), z, which way they face (then x, z of what), and what they look at in turn. */
@@ -344,7 +347,9 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
-  const now = { t: 20, clock: 0, last: 0, roams: false, alone: 0, wants: 0 }; // where the first recording is
+  const plans = TAKES.map((_, n) => minds(n % HANDS));
+  const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
+  const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
   const parts = (clock) => {
     const d = clamp(clock - now.last, 0, 1) / 1.8;
@@ -393,11 +398,16 @@ function recorder(outer) {
   /** Puts everything where it is at second `t` of recording `n`. */
   const pose = (n, t, clock) => {
     const who = TAKES[n];
-    const u = t > ROUNDS.from ? (t - ROUNDS.from) % ROUNDS.every : -1;
-    const asks = span(u, 5.0, 5.15, 6.0, 6.25);
+    const lone = !n && now.wants;
+    let act = t > ROUNDS.from ? plans[n](t - ROUNDS.from) : { is: null };
+    if (act.is === 'asks' && lone) act = { is: null }; // there is nobody to ask
+    const asks = act.is === 'asks' ? act.k : -1;
+    // They look up at whoever they ask; and back.
+    const sees = asks < 0 ? 0 : span(asks, 0.3, 0.85, act.lasts - 1.05, act.lasts - 0.4);
     // ── the work ──
     const on = lingers(clock / who.tempo + who.start);
-    const comes = seg(t, TAKE.hands, TAKE.works + 0.2);
+    const dress = t < TAKE.works ? t - TAKE.hands : null;
+    const comes = seg(t, TAKE.hands, TAKE.hands + 0.05);
     work.draw({ ...HOME, box: 0, glass: 0, light: 0, s: TABLE.s, y: TABLE.y, keep: seg(t, TAKE.works, TAKE.works + 2.6) }, on * ROUND);
     if (drawn !== n) {
       drawn = n;
@@ -410,7 +420,7 @@ function recorder(outer) {
       mate.position.set(who.side * 0.5, 0, -0.95);
       mate.rotation.y = -0.35 * who.side;
     }
-    hands.draw({ n: n % HANDS, on, u, clock, comes, path: who.path, quiet: !n && now.wants, breath: breath(on * ROUND) });
+    hands.draw({ n: n % HANDS, on, act, clock, comes, dress, path: who.path, breath: breath(on * ROUND), flesh: skinOf.set(who.cuff).lerp(white, 0.72) });
     const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
     work.parts.line.visible = ring > 0.01;
     who.path((on - 0.03) * Math.PI * 2, tip);
@@ -418,8 +428,11 @@ function recorder(outer) {
     tip.y += TABLE.y;
 
     // ── who is there ──
-    const nods = span(t, 4.9, 5.15, 5.2, 5.5) + span(t, 5.45, 5.7, 5.75, 6.1) + span(u, 5.6, 5.85, 5.9, 6.2) + 0.7 * span(u, 6.15, 6.4, 6.45, 6.8);
-    const up = span(t, 1.5, 1.9, 2.9, 3.3) + span(t, 4.4, 4.7, 5.9, 6.4) + span(u, 4.6, 5.0, 6.8, 7.3);
+    const s = t - WORKS;
+    const nods = span(s, 4.9, 5.2, 5.25, 5.6) + span(s, 5.55, 5.85, 5.9, 6.3) + span(asks, 0.95, 1.25, 1.3, 1.65) + 0.7 * span(asks, 1.55, 1.85, 1.9, 2.3);
+    const jumps_ = span(t, SNAP + 0.03, SNAP + 0.13, SNAP + 0.14, SNAP + 0.36); // the glove!
+    const up = Math.max(span(t, 1.5, 1.9, 2.9, 3.4), span(t, SNAP, SNAP + 0.25, SNAP + 0.9, SNAP + 1.4), span(s, 4.4, 4.8, 5.9, 6.4), asks < 0 ? 0 : span(asks, 0.1, 0.6, act.lasts - 0.7, act.lasts - 0.1));
+    mate.position.y = 0.09 * jumps_;
     mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
     mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
 
@@ -431,10 +444,10 @@ function recorder(outer) {
       p.visible = mate.visible;
       if (!p.visible) return;
       const at = who.side * x;
-      p.position.set(at + Math.sign(at) * 2.4 * alone, 0, z);
+      p.position.set(at + Math.sign(at) * 2.4 * alone, 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z);
       p.rotation.y = Math.atan2(who.side * tx - at, tz - z);
       // Down to the child; now and then up, to the one it is about.
-      const glance = span((clock + i * 2.3 + n) % 8.5, 5, 5.3, 6.5, 6.9);
+      const glance = Math.max(ease.sine(clamp(settles(clock, { seed: 40 + i * 3 + n * 17, every: [1.6, 5.5], takes: 0.45 })[0] * 4 - 0.6)), span(t, SNAP + 0.05, SNAP + 0.35, SNAP + 0.9, SNAP + 1.4));
       const us = Math.atan2(-at, END - z) - p.rotation.y;
       p.look(mix(0, clamp(Math.atan2(Math.sin(us), Math.cos(us)), -1.1, 1.1), glance), mix(eyes[1], -0.05, glance)).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2));
     });
@@ -457,7 +470,7 @@ function recorder(outer) {
     const foot = enters ? steps(clock, -10, clock + entry.T - e - 0.2, STRIDE) : steps(0, 5, 6);
     const [ex, ey, ez] = jumps(t, [
       [0, [0, EYE, 0]],
-      [TAKE.there + 0.2, [0.02, 1.5, 0], 6], // bends over it
+      [TAKE.there + 0.2, [0.02, 1.5, 0], 4], // bends over it
       [TAKE.works + 1.0, [-0.05, 1.42, 0], 4],
       [TAKE.works + 2.7, [0.03, 1.49, 0], 4],
     ], { loose: 0.8 });
@@ -466,18 +479,24 @@ function recorder(outer) {
       eye.x += walk.at.x - walk.ahead.z * foot.x * 0.05;
       eye.z += walk.at.z - END + walk.ahead.x * foot.x * 0.05;
     }
-    const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, now.wants && !n ? [0.04, 0.94, -0.06] : [who.side * 0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
+    let [gx, gy, gz] = jumps(t, [
       [0, [0.1, 1.15, -0.6]],
-      [1.55, [who.side * 0.5, 1.22, -0.95], 11], // the one who is waiting
-      [2.15, [-0.02, 0.92, -0.04], 8], // the child
-      [4.55, [who.side * 0.42, 1.16, -0.9], 12], // "all right?"
-      [5.25, [0, 0.9, -0.03], 10],
-    ]);
+      [1.55, [who.side * 0.5, 1.22, -0.95], 7], // the one who is waiting
+      [2.15, [-0.02, 0.92, -0.04], 6], // the child
+      [TAKE.hands + 0.2, [-0.05, 1.12, 0.1], 5], // the gloves
+      [TAKE.works - 0.9, [0, 0.9, -0.03], 4.5],
+      [WORKS + 4.55, [who.side * 0.42, 1.16, -0.9], 7], // "all right?"
+      [WORKS + 5.35, [0, 0.9, -0.03], 6],
+    ], { loose: 0.85 });
+    if (act.r) {
+      const [a, b] = settles(t, { seed: 5 + n * 9, every: [1.8, 4.5], takes: 0.7, many: 2 });
+      [gx, gy, gz] = [mix(gx + 0.09 * a, who.side * 0.42, sees), mix(gy + 0.03 * b, 1.16, sees), mix(gz, -0.9, sees)];
+    }
     // Their eyes go along with their hand, a moment behind.
-    const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(t, 4.5, 4.65, 5.2, 5.45)) * (1 - asks);
+    const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(s, 4.4, 4.8, 5.2, 5.7)) * (1 - sees);
     gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
     if (enters) gaze.lerp(ahead3(low).lerp(nail.set(0, 1.15, NEAR - 1.4), walk.aims), 1 - seg(t, 1.0, 1.7));
-    turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [4.55, 0.05], [5.25, -0.03]], { pace: 6 }) + (u >= 0 ? jumps(u, [[0, 0], [2.2, 0.05], [5.0, 0.07], [6.0, -0.02], [9.5, 0.03], [11.4, 0]], { pace: 5 }) : 0), foot);
+    turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [WORKS + 4.55, 0.03], [WORKS + 5.35, -0.01]], { pace: 5, loose: 0.85 }) + 0.045 * settles(t, { seed: 8 + n * 9, every: [2.5, 6], takes: 0.9 })[0] * seg(t, ROUNDS.from, ROUNDS.from + 1), foot);
   };
   /** The first is seen as large as the window, and has the stage's own frame; the others are only a screen. */
   const aim = (n, { w, h, x, y, tall }, ratio) => {
@@ -588,7 +607,8 @@ function recorder(outer) {
       panes.forEach((o, i) => (o.material.uniforms.voice.value = i ? clock : now.clock));
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
-        const due = n === 0 && first ? true : n % 2 === turn4 % 2;
+        // With one or two of them there is time for every picture; more take turns.
+        const due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
         if (!due && Math.abs(clock - last[n]) < 0.12) return;
         last[n] = clock;
         aim(n, stage, ratio);

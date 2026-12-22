@@ -322,7 +322,7 @@ export default function desk({ scene }) {
       // The camera goes along to the board, and back to the screen.
       const along = again ? 0 : span(now, 4.9, 6.9, 20.9, 22.6);
       Object.assign(cam, {
-        x: mix(0.3, 1.1, near_) + 0.62 * along + 0.12 * Math.sin(now > 0 ? now * 0.16 : 0),
+        x: mix(0.3, 1.1, near_) + 0.62 * along,
         y: mix(2.2, 3.0, near_),
         z: mix(10.9, 10.2, near_) - 0.5 * along,
         tx: mix(0.2, 0.25, near_) + 0.62 * along,

@@ -7,7 +7,7 @@
  *
  *   jumps(t, [[at, value], …], { pace, loose })   goes from value to value like that
  *   steps(t, from, to, { every })                 walking: down on each foot, over to it
- *   sway(t, n)                                    the rest: breath and tremor, about -1..1
+ *   sway(t, n)                                    the rest: breath, about -1..1 (no tremor: from a chair that is a jitter)
  */
 import { clamp, seg } from './kit.js';
 
@@ -39,12 +39,12 @@ export function steps(t, from, to, { every = 0.46 } = {}) {
   const k = (t - from) / every;
   const land = ((k % 1) + 1) % 1; // since the last foot came down
   return {
-    y: on * (Math.sin(Math.PI * land) - 0.6),
+    y: on * (-0.1 - 0.5 * Math.cos(2 * Math.PI * land)), // (round at the bottom too: a kink there is a jolt in every step)
     x: on * Math.sin(Math.PI * k),
     roll: on * Math.sin(Math.PI * k + 0.4),
-    nod: on * Math.exp(-land * 7) * Math.sin(land * 22),
+    nod: -0.3 * on * Math.cos(2 * Math.PI * land + 0.9),
   };
 }
 
 const s = (t, n, f, p) => Math.sin(t * f + n * p);
-export const sway = (t, n = 0) => 0.5 * s(t, n, 1.13, 1.7) + 0.3 * s(t, n, 2.37, 4.1) + 0.14 * s(t, n, 5.3, 2.3) + clamp(0.5 + s(t, n, 0.7, 3)) * 0.07 * s(t, n, 23, 5.9);
+export const sway = (t, n = 0) => 0.6 * s(t, n, 0.83, 1.7) + 0.32 * s(t, n, 1.71, 4.1) + 0.08 * s(t, n, 3.1, 2.3);

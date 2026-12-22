@@ -207,7 +207,7 @@ const PLACES = [
     const other = Math.floor(b / LAP) % 2; // whose turn it is to be kept
     return {
       hero: { x: 1.28, y: 2.2, z: 0, ry: 0, s: 0.76 },
-      cam: { ...CAM, x: 0.25 * Math.sin(b * 0.22), y: 2.9, z: 14.2, ty: 1.95 },
+      cam: { ...CAM, x: 0, y: 2.9, z: 14.2, ty: 1.95 },
       copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap < 11.5 ? 1 : seg(lap, 11.6, 13)), gone: other || lap >= 11.5 ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k) },
       few: { x: -1.98, y: 1.78, r: 1.13 },
       many: { x: 1.28, y: 2.2, r: 1.82 },
