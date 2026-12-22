@@ -33,6 +33,25 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 22. Sitting through the flights (2026-12-22)
+
+**Expected:** films made as an opening to a place might give the answer
+away, or be too thin, now that they are watched with nothing beside them.
+
+**Seen**, the five flights not looked at in round 21 (kept, first look,
+room, changed, yours; from Leiden): all ask first and answer last. The
+thinnest, "How long is it kept?" (a sun going round a waiting picture for
+four seconds), is one of the best.
+
+**Mended:** at the closing station "How to start" stood there from
+take-off; it now comes with the landing. In "Who is in the room?" the
+signposts lay over the front row; the camera stands further back, at all
+four units.
+
+**Left:** for about a second the landing card lies over the left of the
+film's last picture (in "What changed" over the washbasin). It goes by
+itself, and landing beside the old card is the owner's.
+
 ### 21. In-flight entertainment (2026-12-22)
 
 **The owner:** "It should be more like in-flight entertainment during the

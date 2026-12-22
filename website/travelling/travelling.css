@@ -121,6 +121,9 @@
 .trv-wayin__on:hover { background: #fff; }
 /* At the closing station the pile lies along the foot; the way on is under the caption. */
 .trv-wayin.closing .trv-wayin__on { left: 226px; bottom: 60px; }
+/* What to do next comes with the landing, not with the take-off. */
+.trv-wayin.shown .trv-wayin__on.later { opacity: 0; visibility: hidden; }
+.trv-wayin.closing .trv-wayin__on { transition: opacity 0.5s 0.5s, visibility 0s 0.5s, background-color 0.2s; }
 .trv-wayin__on i { font-style: normal; opacity: 0.7; }
 /* Before the first step it is the one dark thing besides the station. */
 .trv-wayin__on.first { background: var(--night); color: #fff; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); }

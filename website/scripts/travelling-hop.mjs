@@ -57,7 +57,7 @@ await page.clock.install();
 await page.goto(`http://127.0.0.1:${server.address().port}/travelling${address}`);
 await page.waitForFunction(() => document.querySelector('.trv-film canvas, canvas'));
 await page.waitForTimeout(2500);
-await page.clock.pauseAt(Date.now() + 1500);
+await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 5000); // ahead of a busy machine
 await page.evaluate(() => { window.painting = false; });
 const go = async (ms, step = 50) => {
   for (let left = ms; left > 0.5; left -= step) {

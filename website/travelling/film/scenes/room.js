@@ -231,10 +231,10 @@ const PLACE = [
 ];
 /** The screen and the camera in each. */
 const VIEW = [
-  () => ({ hero: { s: 1.4, y: 2.75, z: -1.7 }, cam: { x: 1.7, y: 7, z: 16.6, ty: 1.15, tz: 0.3 }, light: { x: 0, z: 0.4, w: 3.6, d: 2, k: 0.7 } }),
-  () => ({ hero: { s: 1.4, y: 2.75, z: -1.9 }, cam: { x: -1.6, y: 6.4, z: 17, ty: 1.2, tz: 0 }, light: { x: 0, z: 0.4, w: 4.6, d: 2, k: 0.7 } }),
-  () => ({ hero: { s: 1.4, y: 3, z: -1.7 }, cam: { x: -1.2, y: 7, z: 16.6, ty: 1.2, tz: 0.3 }, light: { x: 0, z: 0.6, w: 3.6, d: 1.6, k: 0.9 } }),
-  () => ({ hero: { s: 0.98, x: SCREEN[0].x, y: 2.1, z: SCREEN[0].z - 0.3, ry: 0.1 }, cam: { x: 0, y: 6.6, z: 18, ty: 1.1, tz: 0.4 }, light: { x: 0, z: 0.6, w: 5.6, d: 1.6, k: 0.7 } }),
+  () => ({ hero: { s: 1.4, y: 2.75, z: -1.7 }, cam: { x: 1.7, y: 7.3, z: 18.2, ty: 0.8, tz: 0.3 }, light: { x: 0, z: 0.4, w: 3.6, d: 2, k: 0.7 } }),
+  () => ({ hero: { s: 1.4, y: 2.75, z: -1.9 }, cam: { x: -1.6, y: 6.7, z: 18.6, ty: 0.85, tz: 0 }, light: { x: 0, z: 0.4, w: 4.6, d: 2, k: 0.7 } }),
+  () => ({ hero: { s: 1.4, y: 3, z: -1.7 }, cam: { x: -1.2, y: 7.3, z: 18.2, ty: 0.85, tz: 0.3 }, light: { x: 0, z: 0.6, w: 3.6, d: 1.6, k: 0.9 } }),
+  () => ({ hero: { s: 0.98, x: SCREEN[0].x, y: 2.1, z: SCREEN[0].z - 0.3, ry: 0.1 }, cam: { x: 0, y: 6.9, z: 19.6, ty: 0.75, tz: 0.4 }, light: { x: 0, z: 0.6, w: 5.6, d: 1.6, k: 0.7 } }),
 ];
 
 export default function room() {

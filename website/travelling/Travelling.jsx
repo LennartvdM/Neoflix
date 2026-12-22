@@ -1465,7 +1465,7 @@ export default function Travelling() {
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>
               {closing ? (
-                <Link className="trv-wayin__on first" to={STORY[CLOSING].leads.to} onClick={onLeave}>
+                <Link className={`trv-wayin__on first${lit ? '' : ' later'}`} to={STORY[CLOSING].leads.to} onClick={onLeave}>
                   <span>{STORY[CLOSING].leads.label}</span>
                   <i aria-hidden="true">→</i>
                 </Link>
