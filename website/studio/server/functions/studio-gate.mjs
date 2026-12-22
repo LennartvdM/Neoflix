@@ -2,7 +2,7 @@
 // GitHub work, the editors' view of the visitor numbers and of Site
 // health's diary, and the admins' list of who may sign in. All the logic,
 // and why, is in ../gate.js (and ../visits.js, ../diary.js, ../accounts.js,
-// ../holders.js); STUDIO.md ("Sign in with
+// ../holders.js, ../news.js); STUDIO.md ("Sign in with
 // Google") lists the environment variables it reads.
 import { getStore } from '@netlify/blobs';
 import { createGate } from '../gate.js';
@@ -22,5 +22,5 @@ const gate = createGate({
 export default (req) => gate.handle(req);
 
 export const config = {
-  path: ['/studio-api/google/*', '/studio-api/gate/*', '/studio-api/visits', '/studio-api/diary', '/studio-api/accounts', '/studio-api/holders'],
+  path: ['/studio-api/google/*', '/studio-api/gate/*', '/studio-api/visits', '/studio-api/diary', '/studio-api/accounts', '/studio-api/holders', '/studio-api/news'],
 };

@@ -21,6 +21,7 @@ import { ui } from '../state/ui.js';
 import { STUDIO } from '../config.js';
 import { Segmented, Toggle, Avatar, Button, Badge, Kbd, modKey, isMac, useAsk, toast } from '../components/ui.jsx';
 import PeoplePanel, { RoleLine } from '../components/PeoplePanel.jsx';
+import { NewsPanel } from '../components/News.jsx';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -48,6 +49,7 @@ export default function Settings() {
           <EditorPrefs s={s} />
           <Account />
           <PeoplePanel />
+          <NewsPanel />
           <MirrorInfo />
 
           <div className="st-set-foot">

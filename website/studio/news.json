@@ -1,0 +1,6 @@
+[
+  { "id": "setup-guide", "on": "2026-12-22", "what": "The sign-in page helps to set up signing in, and to find out what is wrong with it." },
+  { "id": "same-words", "on": "2026-12-22", "what": "When two people changed the same sentence, you see both versions and choose." },
+  { "id": "ask-and-answer", "on": "2026-12-22", "what": "Someone can ask an admin to publish their work, and the admin can answer “not yet” with a note." },
+  { "id": "newest-studio", "on": "2026-12-22", "what": "A new version of the Studio can be fetched with a button at GitHub." }
+]

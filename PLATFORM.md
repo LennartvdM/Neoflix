@@ -99,7 +99,7 @@ What ties it to Neoflix, largest first:
       `scripts/update.mjs`.
 - [x] Updates without a terminal: *Get the newest Studio*, a button at
       GitHub.
-- [ ] An admin sees in the Studio that there is a new version, with the way to
+- [x] An admin sees in the Studio that there is a new version, with the way to
       that button.
 - [x] A `CLAUDE.md` for new sites, and the shared rules it points to
       (`website/RULES.md`).
@@ -423,3 +423,18 @@ that is filled in can be read from it (a test looks). On a site that works
 nothing changes: the guide isn't asked for. *Learnt:* a setting that is present
 says little; the old check called a wrong secret "enabled". *Not proven:* with
 real accounts. That needs the rehearsal further up.
+
+**2026-12-22, hearing of a new version.** *Expected:* counting commits would
+nag about things nobody notices, in words nobody outside this repository
+understands. So the news is a short list written for people (`studio/news.json`)
+that travels with the Studio; what is in it at the source and not on the site
+is what a new version brings. *Proven:* in a real browser behind the gate: an
+admin of a site that takes updates sees it on the overview with the way to the
+button, puts it away until something newer comes, and finds it in
+Settings. A moderator sees nothing, and neither does Neoflix, which has nowhere to
+take updates from. *Learnt:* a test with odd input found that an entry without
+an id got through, because JavaScript reads "nothing" as the word `undefined`.
+*Left out:* pressing the button from the Studio. The server would need the right
+to run workflows, and with it more than words. *Not proven:* whether the App of
+one site may read the public list of another at GitHub; if not, the server asks
+again without its credential.

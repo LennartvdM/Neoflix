@@ -69,6 +69,8 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The Studio as a product** → `PLATFORM.md`: the work of making the
   Studio serve other sites, and of letting a site move into its owner's
   hands. Neoflix is the reference site and gets every improvement.
+  Something in the Studio that an editor would notice gets a line at the top
+  of `studio/news.json`: that is how the admins of other sites hear of it.
 - **A new site** → `starter/` holds the first version of a site's own
   files, and `website/scripts/new-site.mjs` puts the shared code around
   them. Which files are a site's own and which are shared is one list,

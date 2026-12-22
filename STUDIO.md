@@ -299,6 +299,14 @@ with still frames for the videos.
   (`/studio-api/holders` in `gate.js`): it says which settings are filled
   in, never what is in them. `MOVING-OUT.md` is the guide to moving it all.
 
+- **New version of the Studio** — for admins, on the overview and in
+  Settings, on a site that takes its updates from elsewhere: what the
+  newest Studio brings that this one hasn't, and the way to the button at
+  GitHub that fetches it (*Get the newest Studio*). It comes from
+  `studio/news.json`, which travels with the Studio; the server reads the
+  newest one once an hour (`server/news.js`). *Not now* puts it away until
+  something newer comes.
+
 ### Still done by a developer (or by asking the AI assistant)
 
 The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos

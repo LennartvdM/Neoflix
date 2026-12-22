@@ -28,6 +28,7 @@
  *   PATCH /studio-api/accounts { email, publishes } → whether a moderator may put work live (admins)
  *   DELETE /studio-api/accounts { email } → remove a moderator (admins)
  *   GET  /studio-api/holders            → who holds the repository, the credential, the settings
+ *   GET  /studio-api/news               → what is new in the Studio where updates come from (news.js)
  *                                         (holders.js; admins only, and never a value)
  *
  * The session never travels in a URL. The browser keeps a random verifier
@@ -89,6 +90,7 @@ import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';
+import { readNews } from './news.js';
 import { readSetup } from './setup.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
@@ -959,6 +961,39 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     );
   }
 
+  // --- a newer Studio -----------------------------------------------------------
+  let news = null; // kept an hour: it changes seldom, and every admin asks
+  async function newsPage(req) {
+    const me = await adminOf(req);
+    if (me instanceof Response) return me;
+    if (!news || news.until < now()) {
+      const headers = { accept: 'application/vnd.github.raw+json' };
+      const own = !!cfg.token || !!key;
+      const read = async (repo, path) => {
+        const p = `/repos/${repo}/contents/${path}`;
+        const res = own ? await github('GET', p, { headers }) : await fetch(GITHUB_API + p, { headers: { ...headers, 'x-github-api-version': '2022-11-28', 'user-agent': 'neoflix-studio-gate', authorization: req.headers.get('authorization') } });
+        if (res.ok) return res.text();
+        // A credential kept to this site's repository may not reach another; a public one answers anybody.
+        if (repo !== `${owner}/${repoName}`) {
+          const open = await fetch(GITHUB_API + p, { headers: { ...headers, 'x-github-api-version': '2022-11-28', 'user-agent': 'neoflix-studio-gate' } });
+          if (open.ok) return open.text();
+        }
+        if (res.status === 404) return null;
+        throw new Error(`GitHub answered ${res.status}`);
+      };
+      const asked = { until: now() + 60 * 60 * 1000, said: readNews({ repo: `${owner}/${repoName}`, read }) };
+      news = asked;
+      asked.said.catch(() => {
+        if (news === asked) news = null;
+      });
+    }
+    try {
+      return json(200, await news.said);
+    } catch {
+      return json(502, { message: 'What is new couldn’t be fetched just now.' });
+    }
+  }
+
   // --- setting up -------------------------------------------------------------
   // Asked by anyone, so what it asks Google and GitHub in turn is kept a while.
   let setup = null;
@@ -1009,6 +1044,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
       if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
       if (p === '/studio-api/accounts' && ['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) return await accountsPage(req);
+      if (p === '/studio-api/news' && req.method === 'GET') return await newsPage(req);
       if (p === '/studio-api/holders' && req.method === 'GET') return await holdersPage(req);
       return json(404, { message: 'Not found.' });
     } catch (e) {

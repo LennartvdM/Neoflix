@@ -300,6 +300,11 @@ export class GitHubBackend {
     return this.#ownServer('/accounts', { method: 'DELETE', body: { email }, ok: (d) => Array.isArray(d.moderators) });
   }
 
+  /** What is new in the Studio where this site's updates come from (server/news.js). Admins only. */
+  readNews() {
+    return this.#ownServer('/news', { ok: (d) => 'news' in d });
+  }
+
   /** What the server can check about who holds the site (server/holders.js). Admins only. */
   readHolders() {
     return this.#ownServer('/holders', { ok: (d) => !!d.settings && !!d.repository });

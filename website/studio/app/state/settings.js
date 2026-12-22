@@ -22,6 +22,7 @@ export const DEFAULT_SETTINGS = {
   spellcheck: true,
   outline: true,
   firstSteps: true,           // the first steps on a new site's overview; 'started' once shown, false when put away
+  newsAway: null,             // the newest news about the Studio that was put away on the overview (components/News.jsx)
   peeks: true,                // a small copy of a page when the mouse rests on it in the tree
 };
 

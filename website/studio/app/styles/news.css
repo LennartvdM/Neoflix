@@ -1,0 +1,9 @@
+/* News.jsx — a newer Studio (overview and Settings, admins). */
+.st-news { margin-bottom: 20px; }
+.st-news p { margin: 0 0 8px; max-width: 68ch; color: var(--st-text-2); line-height: 1.55; }
+.st-news-list { margin: 0 0 12px; padding: 0 0 0 18px; max-width: 68ch; line-height: 1.55; }
+.st-news-list li + li { margin-top: 4px; }
+.st-news-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.st-news-actions a { text-decoration: none; }
+.st-news .st-news-none { display: flex; align-items: center; gap: 8px; margin: 0; }
+.st-news-none svg { color: var(--st-success); }
