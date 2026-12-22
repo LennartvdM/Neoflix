@@ -70,6 +70,7 @@ request. Click it, look at the page, and merge when you're happy.
 | `CONTENT.md` | You — "I want to change X" → the file it's in |
 | `CLAUDE.md` | The AI assistant — the rules and traps it must respect |
 | `AUDIT.md` | Developers — the 2026-08 review of the codebase and what's still open |
+| `MOVING-OUT.md` | The site's owner — moving the domain, hosting, repository and keys into their own hands, step by step |
 | `STUDIO.md` | Everyone — the Studio: using it, setting up sign-in, how GitBook was retired |
 
 ---

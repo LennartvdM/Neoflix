@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3,
+  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
@@ -23,6 +23,7 @@ import {
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { OWNER_GITHUB, STATED } from '../../../holders.config.js';
 import { pageIcon } from '../site/pageIcons.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
@@ -61,6 +62,10 @@ function useExpanded() {
   }, []);
   return [set, toggle];
 }
+
+// "Who holds what" is listed once someone has filled in holders.config.js;
+// before that it could only say "not known". #/holders opens it either way.
+const HOLDERS_KNOWN = !!OWNER_GITHUB || Object.values(STATED).some(Boolean);
 
 export default function Sidebar() {
   const route = useRoute();
@@ -111,6 +116,7 @@ export default function Sidebar() {
   const [treeEl, setTreeEl] = useState(null);
   const [peeks, setPeeks] = useState(false);
   const wantsPeeks = useSettings((x) => x.peeks);
+  const role = useWs((x) => x.user?.role);
   useEffect(() => {
     if (!window.matchMedia?.('(hover: hover) and (pointer: fine) and (min-width: 861px)').matches) return undefined;
     const t = setTimeout(() => setPeeks(true), 1200);
@@ -222,6 +228,11 @@ export default function Sidebar() {
         <NavLink icon={BarChart3} to={href('visitors')} active={route.view === 'visitors'}>
           Visitors
         </NavLink>
+        {HOLDERS_KNOWN && role !== 'moderator' && (
+          <NavLink icon={KeyRound} to={href('holders')} active={route.view === 'holders'}>
+            Who holds what
+          </NavLink>
+        )}
         <NavLink icon={SettingsIcon} to={href('settings')} active={route.view === 'settings'}>
           Settings
         </NavLink>

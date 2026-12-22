@@ -64,12 +64,10 @@ What ties it to Neoflix, largest first:
 
 - [ ] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
-- [ ] (under way, branch `claude/studio-handover-1797898101`)
-      *Who holds what*, in the Studio: the table above for this very site,
-      with what can be checked checked (who owns the repository, whether
-      sign-in runs on the owner's client, when the token expires).
-- [ ] (under way, same branch) A move-out guide that is run, not just read: each step says what to
-      do, then a script or the Studio confirms it.
+- [x] *Who holds what*, in the Studio (`#/holders`), and a move-out guide
+      with a script that checks the steps (`MOVING-OUT.md`,
+      `scripts/moving-out.mjs`). See the log for what isn't proven.
+- [ ] Rehearse the move with a throwaway site and two accounts.
 - [ ] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
 - [ ] A guided start for a blank site: name, first page, first publish.
@@ -95,6 +93,14 @@ default applies.
   it was.
 - **The licence.** Wording needs a decision and a lawyer. Default: none
   in force, no licence file added.
+- **Who holds what on Neoflix.** `website/holders.config.js` takes the
+  owner's GitHub account and, for the domain, hosting, Google project and
+  updates, `owner` or `other` with a date. The file is public. Default:
+  empty, and then the Studio's sidebar doesn't list the page.
+- **A rehearsal of the move** needs two GitHub accounts, two Netlify teams
+  and a throwaway site. Worth doing before anyone relies on steps 7 and 8.
+- **An old key.** The retired GitBook workflow could write to this
+  repository. If its token or deploy key still exists, delete it.
 - **Where the shared code lives** once a second site exists: here, or in
   a repository of its own that both sites take from. Default: here.
 
@@ -128,3 +134,20 @@ that list to content modules, so an editor can't widen it from the
 Studio. A page nobody wrote wording for still gets a readable change
 request ("About: edit “Sections”"). Still by hand for a new page: its
 editor, and one line in `draftContent.js` for the preview.
+
+**2026-12-22, who holds what, and moving out** (done in a session of its
+own). The page says for seven parts who holds them and how that is known:
+checked just now, written down by someone, or not known. A statement is
+never shown as a check. The guide has ten steps, each with a way back until
+the old keys go. *Proven:* who gets an answer from the server and that it
+holds no value, id or address (tests); the page with the real gate before
+a stand-in for GitHub; the script against this site and against a copy with
+a made-up owner. *Not proven:* the endpoint on Netlify, a real GitHub App,
+and the move itself. *Learnt:* the hosting has to move before the keys,
+because the keys are settings there. The owner's GitHub App has to work
+before the repository moves, or saving breaks. Netlify and Google don't
+show a secret again, so the old one must be kept as the way back.
+Netlify's documentation doesn't say whether visitor numbers, the diary and
+the moderators survive a transfer, so the guide copies them first. Mail
+forwarding and the homepage film sit in two more accounts; they are in the
+guide, not on the page.

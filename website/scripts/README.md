@@ -17,6 +17,7 @@ Not part of the build:
 | Script | Does |
 |---|---|
 | `bake-site-peeks.mjs` | Snapshots of Home, Neoflix and Publications for the Studio (`studio/app/assets/site-peeks/`): what the thumbnail of a site page shows until the live page has loaded behind it. Run by hand after a page's first screen changes visibly — `npm run bake:site-peeks -- --base http://localhost:5173` with the site running. Needs Playwright, which the site does not depend on. |
+| `moving-out.mjs` | Goes through the steps of `MOVING-OUT.md` and says for each: done, not yet, or can't be checked from here. Only looks. `node website/scripts/moving-out.mjs`, or with `--offline`. |
 
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML
 Vite emits.

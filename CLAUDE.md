@@ -55,6 +55,13 @@ working in; they're short, and GitHub renders them when browsing too.
   organisation, repository. Never type one of those anywhere else in the
   code; `studio/test/site-identity.test.mjs` fails on it. Like
   `routeMeta.js` it must stay Node-safe, and it imports nothing.
+- **Who holds what** → the Studio's page `#/holders` (admins only):
+  `studio/server/holders.js` says what the server can check,
+  `website/holders.config.js` what a person wrote down, and
+  `studio/core/holders.js` words both. Never show a statement as a check,
+  and never let a secret, an id or an address into the server's answer
+  (`holders.test.mjs`). `MOVING-OUT.md` and `scripts/moving-out.mjs` have
+  the same steps in the same order; a test compares them.
 - **The Studio as a product** → `PLATFORM.md`: the work of making the
   Studio serve other sites, and of letting a site move into its owner's
   hands. Neoflix is the reference site and gets every improvement.

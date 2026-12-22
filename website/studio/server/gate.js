@@ -25,6 +25,8 @@
  *   GET  /studio-api/accounts           → who may sign in, and the log (admins only)
  *   POST /studio-api/accounts { email, name } → invite a moderator (admins, fresh sign-in)
  *   DELETE /studio-api/accounts { email } → remove a moderator (admins)
+ *   GET  /studio-api/holders            → who holds the repository, the credential, the settings
+ *                                         (holders.js; admins only, and never a value)
  *
  * The session never travels in a URL. The browser keeps a random verifier
  * and sends only its SHA-256 (the challenge) along to Google and back; the
@@ -77,6 +79,7 @@
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_FILES } from '../../site.pages.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
+import { readHolders } from './holders.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_REPO = `${REPO.owner}/${REPO.name}`;
@@ -805,6 +808,32 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return answer();
   }
 
+  // --- who holds what -----------------------------------------------------------
+  async function holdersPage(req) {
+    const me = await adminOf(req);
+    if (me instanceof Response) return me;
+    const has = (k) => (missing.some((m) => m.startsWith(`${k} (`) || m === k) && v(k) ? 'unusable' : v(k) ? 'set' : 'missing');
+    const kind = cfg.token ? 'token' : key ? 'app' : null;
+    // Without a credential of its own the server asks as the admin who is
+    // signed in with GitHub (nobody else can be, then).
+    const theirs = (path) => fetch(GITHUB_API + path, { method: 'GET', headers: { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'neoflix-studio-gate', authorization: req.headers.get('authorization') } });
+    const names = ['STUDIO_GOOGLE_CLIENT_ID', 'STUDIO_GOOGLE_CLIENT_SECRET', 'STUDIO_EDITORS', 'STUDIO_SESSION_SECRET', 'STUDIO_GITHUB_APP_ID', 'STUDIO_GITHUB_APP_PRIVATE_KEY', 'STUDIO_GITHUB_TOKEN'];
+    return json(
+      200,
+      await readHolders({
+        kind,
+        repo: `${owner}/${repoName}`,
+        settings: Object.fromEntries(names.map((k) => [k, has(k)])),
+        onNetlify: !!v('SITE_ID'),
+        admins: cfg.editors.size,
+        accounts: accountsStore(),
+        github: kind ? (path) => github('GET', path) : theirs,
+        app: () => appCall('GET', '/app'),
+        now,
+      })
+    );
+  }
+
   async function handle(req) {
     const url = new URL(req.url);
     const p = url.pathname;
@@ -817,6 +846,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
       if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
       if (p === '/studio-api/accounts' && ['GET', 'POST', 'DELETE'].includes(req.method)) return await accountsPage(req);
+      if (p === '/studio-api/holders' && req.method === 'GET') return await holdersPage(req);
       return json(404, { message: 'Not found.' });
     } catch (e) {
       return json(500, { message: `The Studio's server failed: ${e.message}` });

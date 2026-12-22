@@ -271,6 +271,15 @@ with still frames for the videos.
   the rest not measured. The totals say "since counting began" while that
   is so, and the watch judges a drop only from measured days.
 
+- **Who holds what** — for admins: per part of the site (domain,
+  repository, hosting, Google sign-in, GitHub App or token, admins, updates)
+  who holds it, how that is known, and what moving it to the owner takes.
+  *Checked* was asked of GitHub or the server just now, a token's end date
+  included; *Written down* comes from `website/holders.config.js`; the rest
+  is *Not known*. The server's part is `server/holders.js`
+  (`/studio-api/holders` in `gate.js`): it says which settings are filled
+  in, never what is in them. `MOVING-OUT.md` is the guide to moving it all.
+
 ### Still done by a developer (or by asking the AI assistant)
 
 The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos
