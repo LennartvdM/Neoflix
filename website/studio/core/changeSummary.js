@@ -28,7 +28,7 @@
  */
 import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
-import { SITE_FILES } from '../../site.pages.js';
+import { SITE_FILES, pageOfFile } from '../../site.pages.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 
 const DOCS = 'docs-content/';
@@ -187,10 +187,11 @@ export function summarize(files, { siteUrl = '' } = {}) {
   for (const f of other) {
     const name = f.path.split('/').pop();
     const paper = /^website\/public\/papers\//.test(f.path);
-    const g = group(paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', paper ? url('/publications') : '');
+    const page = !paper && pageOfFile(f.path); // a picture of one of the site's pages
+    const g = group(page ? page.nav : paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', page?.live ? url(page.live) : paper ? url('/publications') : '');
     const verb = f.before == null ? 'Added' : f.after == null ? 'Removed' : f.binary ? 'Replaced' : 'Edited';
-    g.lines.push(`${verb} ${paper ? 'the PDF ' : ''}${name}`);
-    g.heads.push(`${verb.toLowerCase()} ${paper ? 'a PDF' : name}`);
+    g.lines.push(`${verb} ${paper ? 'the PDF ' : page ? 'the picture ' : ''}${name}`);
+    g.heads.push(`${verb.toLowerCase()} ${paper ? 'a PDF' : page ? 'a picture' : name}`);
   }
 
   // ── put together ──
@@ -517,7 +518,7 @@ const sayDescribed = (spec) => (c, ctx) => {
   const last = c.path[c.path.length - 1];
   // "Short text" → "the short text"; "LinkedIn page" keeps its capital.
   const label = field?.label && (/^[A-Z][a-z]*(\s|$)/.test(field.label) ? field.label.charAt(0).toLowerCase() + field.label.slice(1) : field.label);
-  const what = field?.after === last ? 'where the video sits' : label ? `the ${label}` : humanKey(last);
+  const what = field?.after === last ? 'where the video sits' : field?.alt && (field.alt === last || field.alt === c.path.join('.')) ? `the description of ${label ? `the ${label}` : 'the picture'}` : label ? `the ${label}` : humanKey(last);
   if (!block.list) return { ...here, line: `${block.label}, ${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${block.label}”` };
   const named = (x) => itemTitle(block, [ctx.b, ctx.a].map((v) => (Array.isArray(v) ? v.find((y) => String(y?.id) === String(x)) : null)).find((y) => y?.[block.title]));
   const many = { ...here, noun: block.label.toLowerCase() };

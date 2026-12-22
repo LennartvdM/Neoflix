@@ -719,3 +719,24 @@ test('her work carries her name and never her address', async (t) => {
   await backend.head('main');
   assert.equal(sent.at(-1), `Bearer ${stored[0]}`);
 });
+
+test('a page that names a folder for its pictures opens that folder, for pictures only', async () => {
+  const { SITE_PAGES } = await import('../../site.pages.js');
+  const { gate } = setup();
+  const session = await signIn(gate);
+  const sha = 'a'.repeat(40);
+  const write = async (path) =>
+    (await get(gate, `/studio-api/gate${R}/git/trees`, { method: 'POST', headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: JSON.stringify({ base_tree: sha, tree: [{ path, mode: '100644', type: 'blob', sha }] }) })).status;
+  const picture = 'website/public/about/ada-1f3c.webp';
+  assert.equal(await write(picture), 403, 'closed while no page names it');
+  SITE_PAGES.push({ id: 'about', files: {}, pictures: 'website/public/about/' });
+  try {
+    assert.equal(await write(picture), 200);
+    for (const no of ['a.svg', 'a.html', 'a.js', 'A.png', 'sub/a.png', '../a.png', '.png']) assert.equal(await write(`website/public/about/${no}`), 403, no);
+    // a description that names too much opens nothing
+    SITE_PAGES.at(-1).pictures = 'website/public/';
+    assert.equal(await write('website/public/og-preview.png'), 403);
+  } finally {
+    SITE_PAGES.pop();
+  }
+});

@@ -77,8 +77,9 @@
  *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@ the site's domain
  */
 import { REPO, SITE_HOST } from '../../site.config.js';
-import { SITE_FILES } from '../../site.pages.js';
+import { SITE_FILES, SITE_PAGES } from '../../site.pages.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
+import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
@@ -114,11 +115,13 @@ export const EDITABLE_FILES = Object.keys(SITE_FILES);
 // deep, a plain lower-case name ending in .pdf — nothing else in public/.
 export const PAPERS_PREFIX = 'website/public/papers/';
 const isPaperPdf = (path) => path.startsWith(PAPERS_PREFIX) && /^[a-z0-9][a-z0-9-]*\.pdf$/.test(path.slice(PAPERS_PREFIX.length));
+// The pictures of a page that names a folder for them: webp, jpg or png, never svg.
+const isPagePicture = (path) => SITE_PAGES.some((p) => p.pictures && isPictureIn(p.pictures, path));
 const editable = (path) =>
   typeof path === 'string' &&
   !/[\\\0]/.test(path) &&
   !path.split('/').some((seg) => seg === '' || seg === '.' || seg === '..') &&
-  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path) || isPaperPdf(path));
+  (path.startsWith(EDITABLE_PREFIX) || EDITABLE_FILES.includes(path) || isPaperPdf(path) || isPagePicture(path));
 
 // What github.js calls, relative to /repos/{owner}/{repo}. Anything else is refused.
 export const ROUTES = [

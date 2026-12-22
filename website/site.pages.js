@@ -30,6 +30,8 @@
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
  *            values aren't seen on the page itself.
  *   uploads  a folder whose files belong to the page
+ *   pictures a folder of the page's own in website/public/, ending in '/',
+ *            where the Studio puts the pictures of its `picture` fields
  *   edit     { intro, blocks }: what can be edited, top to bottom, and a
  *            sentence above it. Two kinds of block:
  *
@@ -45,7 +47,10 @@
  *
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
  *            `max` counts characters), 'long' (several lines), 'markdown',
- *            'number' (`min`, `max`), 'strings' (a list of short texts), or
+ *            'number' (`min`, `max`), 'strings' (a list of short texts),
+ *            'picture' (its address on the site; `alt` is where the words
+ *            for people who can't see it are kept; the page draws it with
+ *            lib/utils/assetUrl.js), or
  *            'video' (which paragraph of the text `within` a clip comes
  *            after, kept in `after`). test/site-pages.test.mjs checks every
  *            description against the files.
@@ -142,4 +147,4 @@ export const pageAt = (address) =>
   SITE_PAGES.find((p) => p.live && (p.live === address || p.also?.includes(address) || (p.below && address.startsWith(`${p.live}/`))));
 
 /** The page a file belongs to, its uploads included, or undefined. */
-export const pageOfFile = (path) => SITE_FILES[path]?.page || SITE_PAGES.find((p) => p.uploads && path.startsWith(p.uploads));
+export const pageOfFile = (path) => SITE_FILES[path]?.page || SITE_PAGES.find((p) => [p.uploads, p.pictures].some((folder) => folder && path.startsWith(folder)));

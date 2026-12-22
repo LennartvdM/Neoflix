@@ -4,11 +4,12 @@
  * (app/site/DescribedEditor.jsx) and for the wording of a change request
  * (changeSummary.js). The format is explained in site.pages.js.
  *
- * Pure, and free of imports: test/described-page.test.mjs.
+ * Pure: test/described-page.test.mjs.
  */
+import { isPictureFolder } from './pictures.js';
 
-/** What a field can be. `video` is a clip that sits after a paragraph of a text beside it. */
-export const FIELD_TYPES = ['text', 'long', 'markdown', 'number', 'strings', 'video'];
+/** What a field can be. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it. */
+export const FIELD_TYPES = ['text', 'long', 'markdown', 'number', 'strings', 'picture', 'video'];
 
 /** 'TEAM[id=x].name' → 'TEAM', the exported value a path starts from. */
 export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';
@@ -54,10 +55,10 @@ export function describedAt(page, path) {
     if (block.list) {
       if (block.list !== root) continue;
       const id = second && typeof second === 'object' ? second.id : undefined;
-      return { block, id, field: block.fields.find((f) => third !== undefined && (f.at === third || f.after === third)) };
+      return { block, id, field: block.fields.find((f) => third !== undefined && [f.at, f.after, f.alt].includes(third)) };
     }
     const at = path.filter((s) => typeof s === 'string').join('.');
-    const field = block.fields.find((f) => at === f.at || at.startsWith(`${f.at}.`));
+    const field = block.fields.find((f) => at === f.at || at === f.alt || at.startsWith(`${f.at}.`));
     if (field) return { block, field };
   }
   return null;
@@ -74,6 +75,10 @@ export function problemsWith(page, valueAt) {
     if (!FIELD_TYPES.includes(f.type)) say(`“${f.at}” has the type ${f.type}, which isn't one of ${FIELD_TYPES.join(', ')}`);
     if (f.type !== 'video' && !f.label) say(`“${f.at}” has no label`);
     if (f.type === 'video' && !(f.after && f.within)) say(`the video “${f.at}” needs \`after\` and \`within\``);
+    if (f.type === 'picture') {
+      if (!isPictureFolder(page.pictures)) say(`“${f.at}” is a picture, so the page needs \`pictures\`: a folder of its own in website/public/`);
+      if (!f.alt && f.alt !== false) say(`the picture “${f.at}” needs \`alt\`, where its description is kept (or false, for one that is only decoration)`);
+    }
     holds?.(f);
   };
   if (!page.edit?.blocks?.length) say('nothing to edit is described');
@@ -95,14 +100,45 @@ export function problemsWith(page, valueAt) {
       if (!ids.every(isId) || new Set(ids).size !== ids.length) say(`every item of ${block.list} needs an \`id\` of its own`);
       if (block.add && 'id' in block.add) say(`\`add\` of ${block.list} can't have an id: each new item gets its own`);
       for (const f of block.fields || []) checkField(f, () => {
-        if (items.length && !items.some((x) => x && f.at in x) && !(block.add && f.at in block.add)) say(`no item of ${block.list} has “${f.at}”`);
+        for (const key of [f.at, f.alt].filter(Boolean)) if (items.length && !items.some((x) => x && key in x) && !(block.add && key in block.add)) say(`no item of ${block.list} has “${key}”`);
       });
     } else {
       if (!block.label) say('a block of single fields has no `label`');
       for (const f of block.fields || []) checkField(f, () => {
-        if (!fileOf(page, f.at)) say(`no file of the page names ${rootOf(f.at)}`);
-        else if (valueAt(f.at) === undefined) say(`there is no “${f.at}”`);
+        for (const at of [f.at, f.alt].filter(Boolean)) {
+          if (!fileOf(page, at)) say(`no file of the page names ${rootOf(at)}`);
+          else if (valueAt(at) === undefined) say(`there is no “${at}”`);
+        }
       });
+    }
+  }
+  return out;
+}
+
+/**
+ * The page's exported values with every picture's address passed through
+ * `swap` (the preview shows a picture that isn't on the site yet).
+ * `values`: { NAME: value }; returned anew where something changed.
+ */
+export function mapPictures(page, values, swap) {
+  const out = { ...values };
+  const put = (holder, keys) => {
+    const [key, ...rest] = keys;
+    const v = holder?.[key];
+    if (rest.length) {
+      if (!v || typeof v !== 'object') return holder;
+      const next = put(v, rest);
+      return next === v ? holder : { ...holder, [key]: next };
+    }
+    const next = typeof v === 'string' && v ? swap(v) : v;
+    return next === v ? holder : { ...holder, [key]: next };
+  };
+  for (const block of page.edit?.blocks || []) {
+    for (const f of (block.fields || []).filter((x) => x.type === 'picture')) {
+      if (!block.list) {
+        const [root, ...rest] = f.at.split('.');
+        if (out[root] !== undefined) out[root] = rest.length ? put(out[root], rest) : put({ v: out[root] }, ['v']).v;
+      } else if (Array.isArray(out[block.list])) out[block.list] = out[block.list].map((item) => (item && typeof item === 'object' ? put(item, [f.at]) : item));
     }
   }
   return out;

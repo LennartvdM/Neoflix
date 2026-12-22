@@ -103,6 +103,7 @@ export function useJsFile(path) {
       insert: (p, i, value) => commit((src) => insertItem(src, p, i, value)),
       move: (p, from, to) => commit((src) => moveItem(src, p, from, to)),
       update: (fn) => commit(fn),
+      latest: () => textRef.current, // what the next edit builds on, drawn or not
     };
   }, [state, path, commit]);
 

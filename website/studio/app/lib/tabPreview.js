@@ -28,6 +28,8 @@
  */
 import { ws, listFiles, readMany, assetUrl, currentCR, flushEdits } from '../state/workspace.js';
 import { getField } from '../../core/jsfields.js';
+import { mapPictures } from '../../core/describedPage.js';
+import { pictureFile } from '../../core/pictures.js';
 import { pagesIndex } from '../state/pages.js';
 import { STUDIO, docRel } from '../config.js';
 import { parseHash, go } from './router.js';
@@ -78,6 +80,13 @@ async function assemble() {
   return assembleToolbox({ files: text, assetMap, assetUrl: (name) => assetUrl(assets + name), cache, onError: () => {} });
 }
 
+/** A picture that the site may not have yet, from where the Studio can show it. */
+function pictureAsSheHasIt(folder, address) {
+  const file = pictureFile(folder, address);
+  const { drafts, branch, live } = ws.get();
+  return file && (drafts[file]?.base64 || branch !== live) ? assetUrl(file) : address;
+}
+
 /** The site's words as she has them: { file: { NAME: value } }. */
 async function content() {
   const files = Object.keys(SITE_FILES).filter((f) => SITE_FILES[f].preview !== false);
@@ -94,7 +103,8 @@ async function content() {
         /* mid-edit and not valid JavaScript for a moment: the frame keeps what it had */
       }
     }
-    out[file] = values;
+    const { page } = SITE_FILES[file];
+    out[file] = page.pictures ? mapPictures(page, values, (address) => pictureAsSheHasIt(page.pictures, address)) : values;
   }
   return out;
 }

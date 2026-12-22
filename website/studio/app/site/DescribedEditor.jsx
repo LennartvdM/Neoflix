@@ -13,6 +13,7 @@ import { useJsFile } from './useJsFile.js';
 import { TextField, MarkdownField, NumberField, StringListField, LaptopPreview } from './fields.jsx';
 import { pageIcon } from './pageIcons.js';
 import { stillFor } from './homeModel.js';
+import PictureField from './PictureField.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, IconButton, useAsk } from '../components/ui.jsx';
 import { placeDrop } from './sortTabs.js';
@@ -30,6 +31,8 @@ export default function DescribedEditor({ page, extras }) {
 
   const { intro, blocks } = page.edit;
   const fileFor = (at) => files[fileOf(page, at)];
+  // For a picture: its page's folder, and whether an address still stands anywhere on the page.
+  const pictures = { folder: page.pictures, inUse: (address) => all.some((f) => usesText(f, address)) };
   const lists = blocks.filter((b) => b.list);
   const main = (
     <div className="st-site-main">
@@ -38,7 +41,7 @@ export default function DescribedEditor({ page, extras }) {
           <p>{intro}</p>
         </div>
       )}
-      {blocks.map((b, i) => (b.list ? <Items key={b.list} block={b} file={fileFor(b.list)} extras={extras} /> : <Single key={i} block={b} fileFor={fileFor} />))}
+      {blocks.map((b, i) => (b.list ? <Items key={b.list} block={b} file={fileFor(b.list)} pictures={pictures} extras={extras} /> : <Single key={i} block={b} fileFor={fileFor} pictures={pictures} />))}
     </div>
   );
   if (!lists.length) return main;
@@ -51,10 +54,13 @@ export default function DescribedEditor({ page, extras }) {
   );
 }
 
+/** Does the newest text of `file` (not the one last drawn) hold this address? */
+const usesText = (file, address) => !!file.latest()?.includes(address);
+
 const anchor = (block, item) => `sec-${block.list}-${item?.id}`;
 
 /** Fields that exist once: a card with the block's name. */
-function Single({ block, fileFor }) {
+function Single({ block, fileFor, pictures }) {
   return (
     <article className="st-pair st-site-article">
       <header className="st-pair-head">
@@ -62,7 +68,7 @@ function Single({ block, fileFor }) {
       </header>
       <div className="st-site-article-body">
         {block.fields.map((f) => (
-          <DescribedField key={f.at} field={f} file={fileFor(f.at)} path={f.at} />
+          <DescribedField key={f.at} field={f} file={fileFor(f.at)} path={f.at} altPath={f.alt} pictures={pictures} />
         ))}
       </div>
     </article>
@@ -70,7 +76,7 @@ function Single({ block, fileFor }) {
 }
 
 /** A list: a card per item. */
-function Items({ block, file, extras }) {
+function Items({ block, file, pictures, extras }) {
   const ask = useAsk();
   const items = file.items(block.list);
   const add = () => {
@@ -117,7 +123,7 @@ function Items({ block, file, extras }) {
           </header>
           <div className="st-site-article-body">
             {block.fields.map((f) => (
-              <DescribedField key={f.at} field={f} file={file} path={`${block.list}[id=${item?.id}].${f.at}`} item={item} base={`${block.list}[id=${item?.id}]`} />
+              <DescribedField key={f.at} field={f} file={file} path={`${block.list}[id=${item?.id}].${f.at}`} item={item} base={`${block.list}[id=${item?.id}]`} altPath={f.alt && `${block.list}[id=${item?.id}].${f.alt}`} pictures={pictures} />
             ))}
             {extras?.foot?.(block, item)}
           </div>
@@ -135,7 +141,8 @@ function Items({ block, file, extras }) {
   );
 }
 
-function DescribedField({ field: f, file, path, item, base }) {
+function DescribedField({ field: f, file, path, item, base, altPath, pictures }) {
+  if (f.type === 'picture') return <PictureField file={file} path={path} altPath={altPath} label={f.label} hint={f.hint} {...pictures} />;
   if (f.type === 'markdown') return <MarkdownField file={file} path={path} label={f.label} minRows={f.rows} />;
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;

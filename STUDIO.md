@@ -639,7 +639,12 @@ Traps:
   top of `site.pages.js`; the logic is `core/describedPage.js`, and
   `site-pages.test.mjs` says in words what is wrong with a description.
   /neoflix is described this way (`NeoflixEditor.jsx` only adds the line
-  about the homepage under a section). Home, Publications and Search &
+  about the homepage under a section). A page that names a folder for them
+  (`pictures`) can have pictures: `app/site/PictureField.jsx` makes an
+  upload at most 2000 pixels wide or high and drops what the camera wrote
+  into it, `core/pictures.js` says what a picture may be called, and the
+  gate lets those names into that folder and nothing else. No SVG: it can
+  carry a script. Home, Publications and Search &
   sharing have editors of their own (`app/site/editors.js`).
 - **Load a view on demand with `lazyView`, never bare `React.lazy`** (`lib/staleChunk.js`).
   Every deploy replaces the Studio's hashed files, and merging a change request

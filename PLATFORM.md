@@ -64,8 +64,9 @@ What ties it to Neoflix, largest first:
 
 - [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
-- [ ] A field for a picture, chosen or uploaded in the editor. Most
-      ordinary pages have one, and the description can't say it yet.
+- [x] A field for a picture, chosen or uploaded in the editor.
+- [ ] Pictures nothing shows any more stay in the page's folder. Site
+      health could list them.
 - [x] *Who holds what*, in the Studio (`#/holders`), and a move-out guide
       with a script that checks the steps (`MOVING-OUT.md`,
       `scripts/moving-out.mjs`). See the log for what isn't proven.
@@ -166,3 +167,15 @@ preview followed. Its changes are worded with the names on its fields.
 page that reads that list then crashed. Nothing on Neoflix could be added,
 so it had never shown; fixed in `draftContent.js`. *Missing:* a field for a
 picture.
+
+**2026-12-22, pictures.** *Expected:* a described page can have pictures
+without the sign-in gate opening more than that page's folder. *Proven,* in
+the copy with the made-up About page: a 12-megapixel photo with a location
+in it was stored upright, at 1500 by 2000 pixels, without the location; the
+preview showed it before it was saved; the same picture could be used
+twice; an upload that was replaced before saving wasn't saved. The gate
+takes only webp, jpg and png with a plain name, in a folder a page names
+(tests). Neoflix names none, so nothing opened there. *Not proven:* Safari,
+which may not write WebP; it then stores a JPG. *Learnt:* a new picture
+has to clear the old one's description, or a screen reader describes a
+picture that is gone.

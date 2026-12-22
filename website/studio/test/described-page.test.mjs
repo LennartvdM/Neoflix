@@ -4,7 +4,8 @@
 //   node --test studio/test/described-page.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aOne, describedAt, fileOf, itemTitle, newItem, placeForNew, problemsWith } from '../core/describedPage.js';
+import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith } from '../core/describedPage.js';
+import { fitWithin, isPictureFolder, isPictureIn, pictureAddress, pictureFile, pictureName } from '../core/pictures.js';
 import { summarize } from '../core/changeSummary.js';
 import { getField, getItems, insertItem, moveItem, removeItem, setField } from '../core/jsfields.js';
 import { SITE_FILES } from '../../site.pages.js';
@@ -99,6 +100,74 @@ test('its changes are worded with the names its editor shows', () => {
     assert.equal(added.title, 'About: add a person');
     assert.match(say(removeItem(SRC, 'TEAM', 0)).summary, /Person “Ada” removed/);
     assert.match(say(moveItem(SRC, 'TEAM', 0, 1)).summary, /The order of the people: Office, Ada/);
+  } finally {
+    delete SITE_FILES[PATH];
+  }
+});
+
+// --- pictures ------------------------------------------------------------------
+
+const FOLDER = 'website/public/about/';
+
+test('a picture is a plain webp, jpg or png in the folder of its page, and nothing else', () => {
+  for (const ok of [FOLDER, 'website/public/pages/about-us/']) assert.ok(isPictureFolder(ok), ok);
+  for (const no of ['website/public/', 'website/public/about', 'website/public/papers/', 'website/public/../', 'website/studio/', '', undefined]) assert.ok(!isPictureFolder(no), String(no));
+  assert.ok(isPictureIn(FOLDER, `${FOLDER}ada-1f3c.webp`));
+  for (const no of ['ada.svg', 'ada.html', 'Ada.png', '.png', 'sub/ada.png', '../ada.png', 'ada.png.js', 'ada']) assert.ok(!isPictureIn(FOLDER, FOLDER + no), no);
+  assert.equal(pictureFile(FOLDER, '/about/ada.jpg'), `${FOLDER}ada.jpg`);
+  assert.equal(pictureAddress(`${FOLDER}ada.jpg`), '/about/ada.jpg');
+  for (const no of ['/previews/x.png', 'https://example.org/a.png', '', null]) assert.equal(pictureFile(FOLDER, no), null);
+});
+
+test('an uploaded picture gets a plain name no other has, and a size that fits', () => {
+  assert.equal(pictureName('Équipe & co (1).HEIC', 'webp', new Set(), () => 0), 'equipe-co-1-0000.webp');
+  assert.equal(pictureName('照片.png', 'png', new Set(), () => 0), 'picture-0000.png');
+  let n = 0;
+  assert.notEqual(pictureName('a.png', 'png', new Set(['a-0000.png']), () => (n++ ? 0.5 : 0)), 'a-0000.png');
+  assert.ok(isPictureIn(FOLDER, FOLDER + pictureName(`${'x'.repeat(39)}-${'y'.repeat(30)}.jpg`, 'jpg')));
+  assert.deepEqual(fitWithin(4032, 3024), { w: 2000, h: 1500 });
+  assert.deepEqual(fitWithin(300, 200), { w: 300, h: 200 });
+  assert.deepEqual(fitWithin(10000, 2), { w: 2000, h: 1 });
+});
+
+const ILLUSTRATED = {
+  ...PAGE,
+  pictures: FOLDER,
+  edit: {
+    blocks: [
+      { label: 'Opening', fields: [{ at: 'ABOUT.photo', alt: 'ABOUT.photoAlt', type: 'picture', label: 'Photo' }] },
+      { ...TEAM, fields: [{ at: 'face', alt: 'faceAlt', type: 'picture', label: 'Portrait' }] },
+    ],
+  },
+};
+const PICS = `export const ABOUT = { photo: '/about/a.webp', photoAlt: '' };
+export const TEAM = [{ id: 'ada', name: 'Ada', face: '', faceAlt: '' }, { id: 'bo', name: 'Bo', face: '/about/b.jpg', faceAlt: 'Bo' }];
+`;
+
+test('a picture needs a folder and a place for its description', () => {
+  assert.deepEqual(problemsWith(ILLUSTRATED, valueAt(PICS)), []);
+  assert.match(problemsWith({ ...ILLUSTRATED, pictures: undefined }, valueAt(PICS)).join(), /needs `pictures`/);
+  const bare = (alt) => problemsWith({ ...ILLUSTRATED, edit: { blocks: [{ label: 'X', fields: [{ at: 'ABOUT.photo', alt, type: 'picture', label: 'P' }] }] } }, valueAt(PICS)).join();
+  assert.match(bare(undefined), /needs `alt`/);
+  assert.match(bare('ABOUT.nope'), /there is no “ABOUT.nope”/);
+  assert.equal(bare(false), '');
+});
+
+test('the preview is given pictures it can show, and everything else untouched', () => {
+  const values = { ABOUT: getField(PICS, 'ABOUT'), TEAM: getField(PICS, 'TEAM') };
+  const out = mapPictures(ILLUSTRATED, values, (a) => (a === '/about/b.jpg' ? 'data:x' : a));
+  assert.equal(out.ABOUT, values.ABOUT);
+  assert.equal(out.TEAM[0], values.TEAM[0], 'an empty one stays empty');
+  assert.equal(out.TEAM[1].face, 'data:x');
+  assert.equal(values.TEAM[1].face, '/about/b.jpg', 'her own values are not changed');
+});
+
+test('a change of picture and of its description read as that', () => {
+  SITE_FILES[PATH] = { page: ILLUSTRATED, ...PAGE.files[PATH] };
+  try {
+    const { summary } = summarize([{ path: PATH, before: PICS, after: setField(setField(PICS, 'ABOUT.photoAlt', 'Our house'), 'TEAM[id=bo].faceAlt', 'Bo at work') }]);
+    assert.match(summary, /Opening, the description of the photo: .*“Our house”/);
+    assert.match(summary, /“Bo”, the description of the portrait: “Bo” → “Bo at work”/);
   } finally {
     delete SITE_FILES[PATH];
   }
