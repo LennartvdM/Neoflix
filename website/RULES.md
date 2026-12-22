@@ -29,7 +29,7 @@ rules by number, as "CLAUDE.md rule 8"; that is why some numbers are skipped.
 | | |
 |---|---|
 | `docs-content/` | The toolbox: a markdown file per page, ordered by `SUMMARY.md` |
-| `website/site.config.js` | Name, address, contact, organisation, repository. Never type one of those anywhere else |
+| `website/site.config.js` | Name, address, contact, organisation, repository. Never type one of those anywhere else. While the address and the repository hold the starter's stand-ins, the build takes them from Netlify (`scripts/fill-in.mjs`) |
 | `website/site.pages.js` | The pages the Studio edits, each described once |
 | `website/site.nav.js` | The bar at the top and the dock on phones |
 | `website/site.contributions.js` | What visitors can send in, each kind described once |

@@ -13,6 +13,9 @@ cd website
 # Strict install: if the lockfile and package.json disagree, fail loudly
 # instead of silently resolving fresh versions on a production build.
 npm ci --prefer-offline
+# A new site that hasn't written down its address and repository gets them
+# from the host, for this build only. Does nothing once they are filled in.
+node scripts/fill-in.mjs
 # Transform docs-content/ → compiled AST JSON + assets
 node scripts/build-docs.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest

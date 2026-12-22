@@ -198,7 +198,9 @@ Saving in the Studio may fail until number 3 is done.
 3. In `website/site.config.js`, change `REPO` to the new owner and name.
    You can do that on GitHub itself, with the pencil. If Netlify has a
    setting `STUDIO_REPO`, change that as well. The site then builds, and the
-   Studio works at the new address.
+   Studio works at the new address. If `REPO` says `your-account` and
+   `your-site`, leave it: the build takes the name from Netlify, and all you
+   do is *Trigger deploy* there.
 4. Don't let the holder make a new repository at the old address: GitHub
    forwards the old address only as long as nothing else is there.
 

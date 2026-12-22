@@ -21,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { BLANK } from '../studio/core/blankSite.js';
 
 const HERE = fileURLToPath(new URL('../../', import.meta.url));
 const DAY = 86400000;
@@ -265,9 +266,17 @@ async function main() {
       return '';
     }
   };
+  // A site that never wrote these down gets them from its host (fill-in.mjs).
+  const site = { ...(await load('site.config.js')) };
+  if (site.SITE_URL === BLANK.url) {
+    console.error('Write the address of the site in website/site.config.js first (SITE_URL). Then run this again.');
+    process.exit(2);
+  }
+  const [owner, name] = (repoOfRemote(git('remote', 'get-url', 'origin')) || '').split('/');
+  if (name && site.REPO.owner === BLANK.repo.owner && site.REPO.name === BLANK.repo.name) site.REPO = { owner, name };
   const steps = await inspect({
     root: HERE,
-    site: await load('site.config.js'),
+    site,
     holders: await load('holders.config.js'),
     fetch: args.includes('--offline') ? null : globalThis.fetch,
     token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || null,

@@ -8,8 +8,9 @@
  *     --name "My site" --url https://my-site.org \
  *     --email hello@my-site.org --repo my-account/my-site
  *
- * Only --to is needed; the rest can be filled in later, in the new site's
- * website/site.config.js. It writes in that one folder, which has to be
+ * Only --to is needed. Without --url and --repo the site takes those from
+ * Netlify when it is built there (fill-in.mjs), and the name and the contact
+ * address are the first thing the Studio asks for. It writes in that one folder, which has to be
  * new or empty, and changes nothing anywhere else.
  */
 import { execFileSync } from 'node:child_process';
@@ -76,4 +77,4 @@ writeFileSync(path.join(to, RECORD), serializeRecord(record));
 
 console.log(`[new-site] ${to}: ${shared.length} shared files, ${own.length} of its own`);
 const open = [['name', '--name'], ['url', '--url'], ['email', '--email'], ['repo', '--repo']].filter(([k]) => !given[k]).map(([, f]) => f);
-if (open.length) console.log(`[new-site] still to fill in, in website/site.config.js: ${open.join(', ')}`);
+if (open.length) console.log(`[new-site] left open: ${open.join(', ')}. Netlify fills in the address and the repository, the Studio asks for the rest.`);

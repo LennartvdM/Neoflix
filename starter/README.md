@@ -3,6 +3,26 @@
 A website and the Studio, its editor. The words are edited at `/studio/`;
 nobody has to touch this repository for that.
 
+## Putting it online
+
+In the browser, with an account at [GitHub](https://github.com) and one at
+[Netlify](https://www.netlify.com), both free to make. You need this
+repository in your own GitHub account; if it isn't there yet, *Use this
+template* at the top of this page makes one there.
+
+1. At Netlify, choose **Add new project**, then **Import a Git repository**,
+   then GitHub. It asks to be allowed in: give it only this repository.
+2. Change nothing in the settings it shows, and publish. A few minutes later
+   the site is up, at an address Netlify made up.
+3. Open that address with `/studio/` behind it. The Studio takes it from
+   there: first how to let people sign in, step by step, then what to write.
+
+An address of your own comes later, at Netlify under **Domain management**.
+The site follows it by itself with the next deploy, but Google has to know the
+new address too: add it where the old one stands, under *Clients*.
+
+## What is where
+
 - **Whose site it is** (name, address, contact): `website/site.config.js`
 - **Its pages, and what can be edited on them:** `website/site.pages.js`
 - **The bar at the top and the dock on phones:** `website/site.nav.js`
@@ -31,5 +51,4 @@ do so: it has the rules of this code and room for your own.
 
 `bash build.sh` makes the whole site in `dist/` and checks it. How the
 Studio works is in `STUDIO.md`; how to take everything into your own accounts,
-in `MOVING-OUT.md`. Setting up signing in is the first thing the Studio shows
-you, at `/studio/`.
+in `MOVING-OUT.md`.

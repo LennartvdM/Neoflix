@@ -107,8 +107,9 @@ What ties it to Neoflix, largest first:
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
 - [x] Setting up signing in, step by step at the Studio's own door.
-- [ ] The same for the start before that: from nothing to a repository and a
-  project at Netlify, without a terminal.
+- [x] The same for the start before that: from a repository to a site that is up,
+  without a terminal. See the log. What is left is a repository to start
+  from; see *For the owner*.
 - [x] What an editor sends is checked for being words, on the server.
 - [x] The site's name, contact and organisation, set from the Studio by its
       admins.
@@ -162,6 +163,12 @@ default applies.
   empty, and then the Studio's sidebar doesn't list the page.
 - **A rehearsal of the move** needs two GitHub accounts, two Netlify teams
   and a throwaway site. Worth doing before anyone relies on steps 7 and 8.
+- **A repository to start from.** A new site can start in the browser once
+  `new-site.mjs`, run with only `--to`, has filled a repository that is marked
+  as a *template* at GitHub. Whoever may see it presses *Use this template* and
+  has their own. It can be private, and then only people who were let in can
+  use it. The licence comes first: this hands the code to someone. Default: no
+  such repository.
 - **An old key.** The retired GitBook workflow could write to this
   repository. If its token or deploy key still exists, delete it.
 - **Where the shared code lives** once a second site exists: here, or in
@@ -738,3 +745,21 @@ everything else, and it is what people look for first; it has a line of its own.
 *Proven:* on a copy, from opening a session to the message that passes a
 request on, on a laptop, tablet and phone. *Not done:* a day that is changed in the Studio
 doesn't change how long the hospital's address is kept. *Neoflix:* off.
+
+**2026-12-22, a new site without a terminal.** *Expected:* a repository made from a
+template and an account at Netlify are enough, if nobody has to type the address
+and the repository into a file first. Netlify tells every build both.
+*Built:* `scripts/fill-in.mjs` puts them in place of the starter's stand-ins, for
+that build only. The file in the repository keeps the stand-ins, so a site that gets
+a domain of its own, or moves to another account, follows with the next deploy. What
+a site wrote down is never touched. The Studio's first step asks for the name
+and the contact address, and the starter's README says how to put it online.
+*Found on the way:* the guide for signing in proposed the site's name for its App at
+GitHub, where no two Apps may have the same one. Every new site is called "New
+site", so only the first would have got through; it is named after the
+repository until the site has a name. *Proven:* a site made with nothing filled in, built
+with Netlify's variables set, had its own address in its pages and sitemap and
+its own repository in the guide, and the first step ticked itself off. *Not
+proven:* at Netlify itself. There the functions have to be put together after
+the build has run, as they are for Neoflix today. *Neoflix:* the same; its values are written
+down.

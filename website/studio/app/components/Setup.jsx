@@ -7,11 +7,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowUpRight, Check, Copy, KeyRound, RefreshCw } from 'lucide-react';
 import { appForm, newSecret, returnAddresses, sayState } from '../../core/setupSteps.js';
+import { studioName } from '../../core/blankSite.js';
 import { STUDIO } from '../config.js';
 import { Button } from './ui.jsx';
 import '../styles/setup.css';
 
 const REPO = `${STUDIO.repo.owner}/${STUDIO.repo.name}`;
+const NAME = studioName(STUDIO);
 const ORDER = ['google', 'github', 'admins', 'secret'];
 
 export async function readSetup() {
@@ -57,7 +59,7 @@ function GoogleStep() {
   return (
     <ol>
       <li>
-        At <Out href="https://console.cloud.google.com/auth/overview">Google Cloud</Out>, make a project and choose <em>Get started</em>. Give it the name “{STUDIO.name}”, and <em>External</em> as its audience.
+        At <Out href="https://console.cloud.google.com/auth/overview">Google Cloud</Out>, make a project and choose <em>Get started</em>. Give it the name “{NAME}”, and <em>External</em> as its audience.
       </li>
       <li>
         Under <Out href="https://console.cloud.google.com/auth/audience">Audience</Out>, choose <em>Publish app</em>. Otherwise only people on Google’s test list get in.
@@ -78,7 +80,7 @@ function GoogleStep() {
 }
 
 function GitHubStep() {
-  const form = { name: STUDIO.name, studioUrl: `${STUDIO.siteUrl}/studio/` };
+  const form = { name: NAME, studioUrl: `${STUDIO.siteUrl}/studio/` };
   return (
     <ol>
       <li>

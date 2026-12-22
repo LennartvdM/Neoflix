@@ -16,8 +16,19 @@
  * An empty list, and the overview shows none.
  */
 const HOME = 'website/pages/home/content.js';
+const SITE = 'website/site.config.js';
 
 export const FIRST_STEPS = [
+  {
+    title: 'Give your site its name',
+    hint: 'And the address people can write to. Both are used all over the site, so you fill them in once.',
+    to: '/site/site',
+    button: 'Open Site details',
+    words: [
+      { file: SITE, at: 'SITE_NAME', is: 'New site' },
+      { file: SITE, at: 'CONTACT_EMAIL', is: 'hello@example.org' },
+    ],
+  },
   {
     title: 'Say what your site is for',
     hint: 'The headline of the homepage, and two or three sentences under it. The page beside it follows as you type.',

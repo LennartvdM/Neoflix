@@ -1,10 +1,11 @@
 # app/scripts/
 
-The four steps `build.sh` runs, in order. Each is plain Node — no bundler, no
+The steps `build.sh` runs, in order. Each is plain Node — no bundler, no
 framework — so any of them can be run on its own while debugging.
 
 | Script | Does |
 |---|---|
+| `fill-in.mjs` | Only on Netlify, and only in a new site that hasn't written down its address and repository: takes them from the host, for that build. |
 | `build-docs.mjs` | Turns the GitBook-dialect markdown in `docs-content/` into the Toolbox's compiled pages, and copies across **only the images and attachments a page actually links to** |
 | `build-publications-zip.mjs` | Bundles the paper PDFs into the single archive the Publications page offers |
 | `build-route-html.mjs` | Gives every route its own HTML file with the right title, description and link-preview tags, then writes the sitemap, `robots.txt`, `404.html` and the redirects for old URLs. Driven by `shared/routeMeta.js`. |

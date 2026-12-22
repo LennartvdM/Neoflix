@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { OWN, NEOFLIX, isShared } from '../../scripts/lib/site-files.mjs';
 import { RECORD } from '../../scripts/lib/update-plan.mjs';
 import { filesOf, progress } from '../core/firstSteps.js';
+import { BLANK } from '../core/blankSite.js';
 import { getField } from '../core/jsfields.js';
 import { pageAt, pageOfFile } from '../core/sitePages.js';
 
@@ -38,6 +39,12 @@ test('Neoflix: an address and a file lead to their page', () => {
   assert.equal(pageOfFile('website/public/papers/a.pdf').id, 'publications');
   assert.equal(pageOfFile('website/shared/routeMeta.js').id, 'seo');
   assert.equal(pageOfFile('website/site.pages.js'), undefined);
+});
+
+test('the starter’s config holds the stand-ins the code knows', () => {
+  const text = readFileSync(`${ROOT}starter/website/site.config.js`, 'utf8');
+  const at = { SITE_NAME: BLANK.name, SITE_URL: BLANK.url, CONTACT_EMAIL: BLANK.email, 'REPO.owner': BLANK.repo.owner, 'REPO.name': BLANK.repo.name };
+  for (const [path, value] of Object.entries(at)) assert.equal(getField(text, path), value, path);
 });
 
 test('a new site starts with every first step still to do', async () => {

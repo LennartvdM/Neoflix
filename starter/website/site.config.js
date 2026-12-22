@@ -12,7 +12,12 @@
 /** The site's name, as it stands in titles and on shared links. */
 export const SITE_NAME = 'New site';
 
-/** The address that serves the site, not one that redirects to it. No slash at the end. */
+/**
+ * The address that serves the site, not one that redirects to it. No slash at
+ * the end. As long as this says example.org, and REPO your-account/your-site,
+ * the build takes both from Netlify (scripts/fill-in.mjs): leave them, or
+ * write down your own.
+ */
 export const SITE_URL = 'https://example.org';
 
 /** Where visitors write to. */
