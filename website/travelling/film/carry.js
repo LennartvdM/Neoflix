@@ -13,6 +13,7 @@
  *   blend(a, b, k)                 from the one to the other
  *   grips(one, screen, wide)       where their hands are, for `who.put`
  *   screenOf(film, n)              another such screen, with recording `n` on it (headcam.js: ask for it with `need[n]`)
+ *                                  (0: the one that is on; then `.follow()` every frame)
  *   strides(t, from, to)           walking with it: how it goes up and down and over
  */
 import * as THREE from 'three';
@@ -37,6 +38,14 @@ export function screenOf(film, n) {
   const pane = film.panes[n].clone();
   pane.scale.set(SCREEN.w / OPEN.s, SCREEN.h / OPEN.s, 1);
   pane.position.z = SCREEN.z / OPEN.s;
+  // The first recording is a picture as large as the window (headcam.js): what of it is screen is cut out there.
+  g.follow = () => {
+    if (n) return g;
+    pane.scale.copy(film.panes[0].scale).multiplyScalar(1 / OPEN.s).setZ(1);
+    pane.position.x = film.panes[0].position.x / OPEN.s;
+    pane.position.y = film.panes[0].position.y / OPEN.s;
+    return g;
+  };
   return g.add(edge, back, pane);
 }
 /** The hero for a screen whose own middle is at x, y, z. */

@@ -339,6 +339,10 @@ Parts: your hands, your words, your way with a patient.
 - Ends: HOME.
 
 ### shown: "Can the family see it?"
+
+(Since round 45 it is the recording itself, on a screen: the box becomes one
+as it sets off. Hands and child only, no voice, as Leiden's parents get it.
+What they say winds round the screen's edge.)
 - *Journey.* The staff's gate is behind us. The recording goes on past the
   place where the parents wait, a little apart, on two seats. It slows
   down. Will it turn round?

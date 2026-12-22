@@ -29,6 +29,7 @@
  *   cam.time()                   where it is; cam.at(t, its clock, clock) can stop it and run it back
  *   cam.show({ …, bar, stops, marks, notes }) being watched back: a line with where we are, stopped, what was marked, notes stuck on it
  *   cam.show({ all, melt, ink, pale }) all: past the edges of the screen; melt: gone; ink: still in the dark (`pale`: in the light)
+ *   cam.show({ alone })          hands and child only: who was with them has stepped out of the picture
  *   cam.record(renderer, …)      records what is due
  *   cam.spot(out)                where in the picture the hand is
  */
@@ -285,7 +286,7 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
-  const now = { t: 20, clock: 0, last: 0, roams: false }; // where the first recording is
+  const now = { t: 20, clock: 0, last: 0, roams: false, alone: 0 }; // where the first recording is
   let entry = null; // through which door they came in
   const walk = { at: v3(), ahead: v3(), yaw: 0, dip: 0, aims: 0, turned: 0, inside: 1 };
   const beside = v3();
@@ -383,6 +384,10 @@ function recorder(outer) {
     mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
     mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
 
+    const alone = n ? 0 : now.alone;
+    mate.visible = alone < 0.99;
+    mate.position.x = who.side * (0.5 + 1.7 * alone);
+
     // ── the head it is on ──
     // The first may still be on its way in, through a door.
     const e = n || !entry ? Infinity : t - TAKE.there + entry.T;
@@ -407,7 +412,7 @@ function recorder(outer) {
       eye.x += walk.at.x - walk.ahead.z * foot.x * 0.05;
       eye.z += walk.at.z - END + walk.ahead.x * foot.x * 0.05;
     }
-    const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, [who.side * 0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
+    const [gx, gy, gz] = u >= 0 ? jumps(u, [[0, [0, 0.9, -0.03]], [2.2, [-0.12, 0.93, -0.05]], [3.6, [0.05, 0.9, 0]], [5.0, now.alone && !n ? [0.04, 0.94, -0.06] : [who.side * 0.42, 1.16, -0.9], 12], [6.0, [0, 0.9, -0.03], 10]]) : jumps(t, [
       [0, [0.1, 1.15, -0.6]],
       [1.55, [who.side * 0.5, 1.22, -0.95], 11], // the one who is waiting
       [2.15, [-0.02, 0.92, -0.04], 8], // the child
@@ -469,7 +474,8 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0 }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, alone = 0 }) {
+      now.alone = alone;
       look.rails.value = bar * (1 - melt);
       look.stops.value = stops * (1 - melt);
       look.gone.value = progress(now.t);

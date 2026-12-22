@@ -8,11 +8,11 @@ is in `README.md`; this file is why they were tried.
 ## Next
 
 - **First person at the questions.** The recording itself is on the screen
-  in the story, on the way into the first question and to Vienna there
-  (37, 40), and at the last two (41, 42). Questions two to six still have the
-  porcelain box: hands without arms, seen from the front. "Can the family see
-  it?" is next (they get a small copy), then "How long is it kept?" (copies
-  that fall apart: the hardest).
+  in the story, at the first question, and at "Can the family see it?" (45)
+  and the last two (41, 42). The family's say, the staff's say, how long it is
+  kept and the first look still have the porcelain box. "How long is it kept?"
+  is next, because it follows a screen now and the box comes back there: the
+  hardest one (copies that fall apart).
 - At the closing station the phone shows the thread and the child, not the
   recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -49,6 +49,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 45. The family sees the recording itself (2026-12-22)
+
+**Expected:** "Can the family see it?" showed the porcelain box: hands without
+arms. What the parents are given should be the footage, and the small copy in
+their hands most of all.
+
+**Now** the picture comes on as it sets off, the box becomes a screen, and it
+goes past the parents playing. In Leiden the copy that lands in their lap is
+playing the same moment as the large one. What they say winds round the edge
+of the screen; it used to go round the thread inside the box. In Melbourne we
+see a plain back. **Kept.**
+
+Leiden's parents get the hands-only recording, without sound. So nobody else
+is in this picture and there is no voice in it (`show({ alone, says: 0 })`).
+Who comes from a question where the nurse is in the picture sees them step out
+of it.
+
+**Learnt:** a strip of the film by film seconds shows what one still
+does not. It found an empty frame: on a slow machine the film took fewer
+pixels just after it had drawn, and that empties the canvas. Two flashes in a
+minute here; none since it is done before drawing.
 
 ### 44. Each part said at its own thing (2026-12-22)
 

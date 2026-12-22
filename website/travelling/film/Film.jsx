@@ -110,9 +110,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       timeRef.current += step * flightRef.current.pace;
-      if (glideRef.current) stageRef.current.look(placedRef.current());
-      stageRef.current.draw(timeRef.current);
       // A machine that cannot keep up gets fewer pixels, then no shadows.
+      // Before it is drawn: another size empties the canvas.
       slow = Math.max(0, slow + (step > 0.03 ? 1 : -1));
       if (slow > 50) {
         slow = 0;
@@ -121,6 +120,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
           fitRef.current();
         } else stageRef.current.shadows(false);
       }
+      if (glideRef.current) stageRef.current.look(placedRef.current());
+      stageRef.current.draw(timeRef.current);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);

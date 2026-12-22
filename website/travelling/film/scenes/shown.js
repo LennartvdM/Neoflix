@@ -1,12 +1,14 @@
 /**
  * The family sees it: "Can the family see it?"
  *
- * JOURNEY. The recording goes on, over stepping stones, and comes past two
+ * JOURNEY. The picture comes on in the box, and it is a screen: the recording
+ * itself (headcam.js), hands and child only, as Leiden's parents get to see
+ * it. It goes on, over stepping stones, and comes past two
  * seats where the parents wait with their child. It slows down there, and
  * all but turns its head. Will it turn round?
  * LEIDEN. It turns to them and its light falls on them. A small copy comes
  * loose, lands in their hands, and in the end goes with them, to the heart.
- * What they say goes back into the box and winds round the thread.
+ * What they say goes back to the screen and winds round its edge.
  * VIENNA. It turns to them, and we sit behind them: they watch together.
  * PHILADELPHIA. It goes past with its plain back to them. They have the
  * child itself.
@@ -23,7 +25,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { INK, ROLE, breath, capGeometry, clamp, clay, ease, grow, hand, infant, mesh, mix, person, rim, seg, slab, span, thread, v3, voice, wave } from '../kit.js';
-import { BOX, HOME, ROUND, path } from '../hero.js';
+import { BOX, HOME, ROUND, SCREEN_DEEP, path } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { screenOf } from '../carry.js';
 
 // ── a light copy of the recording ────────────────────────────────────
 const LOOP = Array.from({ length: 40 }, (_, i) => path(i / 40).add(v3(0, -BOX.h / 2 + 0.74, -0.2)));
@@ -166,8 +170,22 @@ export function loop({ t, unit, prev, since, prevSince }, n, journey, wait = 1.4
 }
 const only = (unit, n) => (unit === n ? 1 : 0);
 
-export default function shown() {
+const SHOWS = [0.15, 1.0]; // the picture comes on
+/** Once round the edge of the screen, from its upper right corner: point `k` (0..1), in the box's own space. */
+function rimAt(k, out) {
+  const [w, h] = [BOX.w / 2 - 0.05, BOX.h / 2 - 0.05];
+  let d = ((k % 1) + 1) % 1 * 4 * (w + h);
+  const z = BOX.d / 2 + 0.03;
+  if (d < 2 * w) return out.set(w - d, h, z);
+  if ((d -= 2 * w) < 2 * h) return out.set(-w, h - d, z);
+  if ((d -= 2 * h) < 2 * w) return out.set(-w + d, -h, z);
+  return out.set(w, -h + d - 2 * w, z);
+}
+
+export default function shown({ scene }) {
   const group = new THREE.Group();
+  const film = headcam(scene);
+  const lens = { ...film, of: 'shown', on: false, whole: false };
 
   // The stones it goes along.
   const STONES = 12;
@@ -211,8 +229,7 @@ export default function shown() {
   group.add(lamp, lamp.target, pool);
 
   // Leiden: the copy, their voices, and what comes of them.
-  const copy = recording();
-  copy.traverse((o) => o.isMesh && (o.receiveShadow = false));
+  const copy = screenOf(film, 0);
   const says = [0, 1].map(() => voice({ color: INK.teal, r: 0.26 }));
   const said = thread({ r: 0.03, from: INK.teal, to: INK.mint, steps: 200 });
   const box = new THREE.Object3D();
@@ -221,11 +238,12 @@ export default function shown() {
 
   return {
     group,
+    lens,
     journey: 4.5,
     turn: 1.9,
     still: 13.4,
     update(now) {
-      const { t, unit, prev, since, out, clock, hero, cam } = now;
+      const { t, entered, unit, prev, since, out, left, clock, hero, cam } = now;
       const here = present(now);
       // Where everything is: on the way in, round the question, or there.
       const come = seg(t, 2.7, 4.5, ease.sine);
@@ -250,8 +268,19 @@ export default function shown() {
         ry: ry * start + 0.22 * doubt,
         rz: -0.035 * start * going,
         s,
-        light: 0.5 + 0.1 * at.light,
       });
+      // The picture comes on, and behind it the box becomes thin. Where it was on already it simply stays.
+      const came = left ? 0 : film.take(group);
+      const was = t - entered < 0.01 && !left ? 1 - came : 0;
+      const pic = Math.max(seg(t, ...SHOWS), was);
+      const flat = Math.max(seg(t, SHOWS[1], SHOWS[1] + 0.7), was);
+      Object.assign(hero, { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat) });
+      const melt = Math.max(1 - pic, t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
+      lens.on = film.holds(group) && melt < 0.995;
+      if (film.holds(group)) {
+        if (!left) film.on(clock);
+        film.show({ melt, lit: 0, says: 0, alone: seg(entered, 0, was ? 2 : 0.01) });
+      }
       Object.assign(cam, at.cam, { x: at.cam.x + 0.35 * Math.sin(clock * 0.16) * come });
 
       // Stones go by under it.
@@ -343,7 +372,7 @@ export default function shown() {
         copy.position.copy(c);
         copy.rotation.set(-0.35 * k, mix(ry, at.pair.f * DEG + 0.3, k), 0);
         copy.scale.setScalar(Math.max(mix(0.34, 0.27, k) * seg(loose, 0, 0.16) * (1 - tuck) * L * here, 0.001));
-        copy.play(clock);
+        copy.follow();
       }
 
       // What they say.
@@ -362,11 +391,11 @@ export default function shown() {
       if (wound > 0.004) {
         const mouth = parents[0].p;
         mouth.updateWorldMatrix(true, false);
-        const points = [mouth.localToWorld(v3(0, 1.16, 0.36)), mouth.localToWorld(v3(-0.1, 1.5, 1)), box.localToWorld(v3(0.55, 0.55, 1.0))];
-        for (let i = 0; i <= 26; i += 1) {
-          const q = path(0.12 - i / 26).add(v3(0, -BOX.h / 2 + 0.74, -0.2));
-          const turn = (i / 26) * Math.PI * 14;
-          points.push(box.localToWorld(q.add(v3(Math.cos(turn) * 0.085, Math.sin(turn) * 0.085, 0))));
+        const points = [mouth.localToWorld(v3(0, 1.16, 0.36)), mouth.localToWorld(v3(-0.1, 1.5, 1)), box.localToWorld(v3(1.2, 0.95, 1.2))];
+        const LAPS = 56;
+        for (let i = 0; i <= LAPS; i += 1) {
+          const turn = (i / LAPS) * Math.PI * 16;
+          points.push(box.localToWorld(rimAt(i / LAPS, v3()).add(v3(Math.cos(turn) * 0.045, Math.sin(turn) * 0.045, 0.04))));
         }
         // Its beginning follows: in the end all of it is inside.
         said.run(points).show(seg(lap, 8.6, 10.2) * 0.34, flow, wound, 0.08);
