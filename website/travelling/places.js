@@ -84,7 +84,10 @@
  * community and documentation, which is where the questions about data and
  * consent come from (`units` asks them, and leads into the eight). In
  * between, what the LUMC and the researcher want said: surgery is only the
- * example, it is about every kind of care (`wider`). How a session is run is not told here: "that isn't
+ * example, it is about every kind of care (`wider`). And whoever began by
+ * keeping it all in their head ends up teaching others how to get it out
+ * (`teach`; the owner: "a meta joke/lesson … that's when the whole thing
+ * starts again"). How a session is run is not told here: "that isn't
  * fun" (the questions have it).
  *
  * The last one (`closes`) is not on the way in but at the other end:
@@ -132,6 +135,14 @@ export const STORY = [
     tag: "Your desk",
     mark: "First",
     h: "You see it first.",
+    turn: "And now?",
+    on: "Take notes",
+  },
+  {
+    id: "notes",
+    tag: "Your notes",
+    mark: "Why",
+    h: "Write down what you see.",
     turn: "What goes further is up to you.",
     on: "Show a colleague",
   },
@@ -176,6 +187,13 @@ export const STORY = [
     h: "It isn’t only about surgery.",
     turn: "Film what you want to pass on.",
     parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
+  },
+  {
+    id: "teach",
+    tag: "Your turn to teach",
+    mark: "Again",
+    h: "Then others want to do it too.",
+    turn: "Show them how. And it starts again.",
   },
   {
     id: "units",
