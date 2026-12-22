@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { DOCK } from '../../site.nav.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, pageAt, pageOfFile } from '../core/sitePages.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
@@ -57,4 +58,12 @@ test('an address and a file lead to their page', () => {
   }
   assert.equal(pageAt('/toolbox'), undefined);
   assert.equal(pageOfFile('website/site.pages.js'), undefined);
+});
+
+test('the dock’s entries have an icon, and lead to a page', () => {
+  const [, icons] = read('website/shared/MobileDock.jsx').match(/^const ICONS = \{(.*)\};$/m);
+  for (const d of DOCK) {
+    assert.match(icons, new RegExp(`\\b${d.icon}: `), `no icon called ${d.icon} in the dock`);
+    assert.ok(ROUTE_META[d.to], `the dock leads to ${d.to}, which isn’t a page`);
+  }
 });

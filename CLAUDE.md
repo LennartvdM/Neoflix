@@ -76,6 +76,9 @@ working in; they're short, and GitHub renders them when browsing too.
   only Neoflix has** (a page, a deck, a paper) and has no Neoflix words
   in it; what differs per site goes in a file on that list, with a
   version in `starter/`. CI builds a site from it on every pull request.
+  Those sites get these rules too, in short and under the same numbers:
+  `website/RULES.md`. **A hard rule about shared code that changes here changes
+  there** (a test compares the numbers, not the wording).
 - **SEO surface** → `shared/routeMeta.js` (the words) and
   `shared/pageMeta.js` (how a page's meta follows from them), consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`

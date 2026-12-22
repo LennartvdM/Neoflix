@@ -21,6 +21,9 @@ New versions of the Studio don't come by themselves, and the site works
 without them. `node website/scripts/update.mjs` shows what is new; with
 `--take` it brings that in, and leaves your own files and changes alone.
 
+Changing more than words? Read `CLAUDE.md` first, or let your AI assistant
+do so: it has the rules of this code and room for your own.
+
 `bash build.sh` makes the whole site in `dist/` and checks it. How the
 Studio works and how to set up signing in is in `STUDIO.md`; how to take
 everything into your own accounts, in `MOVING-OUT.md`.

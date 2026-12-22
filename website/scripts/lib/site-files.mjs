@@ -15,6 +15,7 @@
 
 /** A site has its own version of these; starter/ holds the first one. */
 export const OWN = [
+  'CLAUDE.md',
   'README.md',
   'docs-content/',
   'website/App.jsx',
@@ -42,7 +43,6 @@ export const NEOFLIX = [
   'starter/',
   '.github/workflows/starter.yml',
   'AUDIT.md',
-  'CLAUDE.md',
   'CONTENT.md',
   'PLATFORM.md',
   'website/README.md',

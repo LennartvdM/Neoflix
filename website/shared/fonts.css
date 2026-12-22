@@ -3,7 +3,7 @@
  * Self-hosting keeps visitor IPs away from Google (GDPR) and removes
  * two third-party connections from the critical rendering path.
  * Regenerate by re-fetching the css2 URL in a browser UA and re-running
- * the subset/download step (see AUDIT.md §6.4). */
+ * the subset/download step. */
 
 /* latin-ext */
 @font-face {

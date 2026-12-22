@@ -94,8 +94,8 @@ What ties it to Neoflix, largest first:
       `scripts/update.mjs`.
 - [ ] Updates without a terminal: a button that puts one on a branch, as a
       change request with its own preview.
-- [ ] A `CLAUDE.md` for new sites. Neoflix's own describes Neoflix, so a new
-      site has none, and an AI assistant working there starts without rules.
+- [x] A `CLAUDE.md` for new sites, and the shared rules it points to
+      (`website/RULES.md`).
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -319,3 +319,21 @@ Visitors page put the site's name in a pattern unescaped, and a name with
 brackets would have broken it. *Learnt:* a name being retyped is empty for a
 moment, and autosave doesn't wait. What isn't right yet stays in the box and
 doesn't reach the file.
+
+**2026-12-22, rules for whoever comes after us.** *Expected:* an assistant on
+a new site goes wrong without the rules, since shared code points to them
+in some thirty places and the file wasn't there. *Tried:* two fresh sites and
+two assistants with the same request (a page she can edit, a new address for
+the toolbox's front page, "how many people come back?"), one with the rules
+and one without. *Result:* hardly any difference. Both made the page editable
+in every place it has to be, kept the old address working and left the
+visitor count alone because of what the privacy page promises. The notes in the
+files themselves had done the work. One request, one run each: that says the
+site can be handed over, not that rules never matter. They stay, because the
+code and Site health point to them. *What the trial was worth instead:* both
+had to change shared code for a dock icon, and for the front page's address
+(now said: that one stays `/toolbox`). And one of them looked at 768 pixels
+and found a fault we had missed on Neoflix itself: between 600 and 768 pixels
+the site's bar lay over the toolbox's own, so an upright iPad Mini had no menu
+and no search. Fixed. *Learnt:* let somebody new do a real task now and then;
+it finds more than reading our own rules again.

@@ -7,7 +7,8 @@
  *
  *   to      the entry's address
  *   strong  drawn as the dark button
- *   icon    in the dock: a name from shared/MobileDock.jsx
+ *   icon    in the dock: book, calendar, home, image, mail, news, page,
+ *           people or video (shared/MobileDock.jsx)
  *   covers  other addresses that belong to it ('/x/*' is everything under
  *           /x); in the dock they light it up too
  *   near    addresses without an entry of their own, which only slide as

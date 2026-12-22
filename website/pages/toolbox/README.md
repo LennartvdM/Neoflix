@@ -21,7 +21,7 @@ here shows up there too.
 | `docsIndex.js` | The navigation tree and the page loader. Its exports are live bindings: in the editor's preview tab `showDraft` replaces the toolbox with her working version, and `watchToolbox`/`toolboxVersion` tell the components to redraw |
 | `previewChannel.js`, `draftPreview.js` | The editor's preview tab: how the Studio and a `/toolbox` tab find each other and what they say (`previewChannel.js`), and the site's half of it (`draftPreview.js`, loaded only in a tab the Studio opened — never by a visitor) |
 | `docs.css` | Everything the reader looks like |
-| `movedPages.js` | Where a page used to live → where it lives now. A page's address is its file path, so **moving or renaming a file in `docs-content/` means adding a row here**; the build writes the table out as 301s and refuses a row that leads nowhere. All 66 of GitBook's numbered addresses are in it |
+| `movedPages.js` | Where a page used to live → where it lives now. A page's address is its file path, so **moving or renaming a file in `docs-content/` means adding a row here**; the build writes the table out as 301s and refuses a row that leads nowhere |
 | `legacySlugMap.js`, `legacyGitbookUrls.js` | The two generations of Toolbox URLs before that (Framer, the iframe), so those links still work too. No new rows — but when a page moves, the row that points at it moves with it, so no link is redirected twice |
 
 ## The look, in one paragraph

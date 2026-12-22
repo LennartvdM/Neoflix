@@ -49,3 +49,18 @@ test('a new site starts with every first step still to do', async () => {
   }
   assert.ok(progress(FIRST_STEPS, texts, texts).every((s) => !s.done));
 });
+
+test('a new site has every rule its code points to', () => {
+  const numbers = (text) => new Set([...text.matchAll(/^(\d+)\. \*\*/gm)].map((m) => Number(m[1])));
+  const rules = numbers(readFileSync(`${ROOT}website/RULES.md`, 'utf8'));
+  const here = numbers(readFileSync(`${ROOT}CLAUDE.md`, 'utf8').split('## Hard rules')[1]);
+  for (const n of rules) assert.ok(here.has(n), `CLAUDE.md has no rule ${n}`);
+  // Only Neoflix's homepage has two versions, and only its editor speaks of them.
+  const NOT_THERE = new Set([3]);
+  for (const f of files.filter((x) => isShared(x) && /\.(m?jsx?|css|md|toml|sh|html)$/.test(x) && x !== 'website/RULES.md')) {
+    const text = readFileSync(`${ROOT}${f}`, 'utf8');
+    if (!text.includes('CLAUDE.md')) continue;
+    for (const [, n] of text.matchAll(/\brules? (\d+)\b/g)) assert.ok(rules.has(Number(n)) || NOT_THERE.has(Number(n)), `${f} points to rule ${n}, which a new site doesn't have`);
+  }
+  assert.match(readFileSync(`${ROOT}starter/CLAUDE.md`, 'utf8'), /^@website\/RULES\.md$/m);
+});

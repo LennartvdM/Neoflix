@@ -302,7 +302,7 @@ with still frames for the videos.
 
 The footer and navigation, the phone-only introduction on the Neoflix page, the 404 page, the showcase video, replacing videos
 (see CLAUDE.md rule 7), adding a new paper, a paper PDF over 4 MB, and
-adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives.
+adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives on Neoflix; on other sites, `website/RULES.md` does.
 
 ---
 

@@ -1527,6 +1527,15 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   .docs-nav[data-variant='sheet'] .docs-nav-tab::before,
   .docs-nav[data-variant='sheet'] .docs-nav-tab::after { content: none; }
 }
+/* From 600px the site's own bar is there too (App.jsx, Navbar.jsx), and this
+   one goes below it, and so does the menu it opens. Without this an upright
+   iPad Mini had no menu and no search in the toolbox. */
+@media (min-width: 600px) and (max-width: 768px) {
+  .docs-bar { top: 60px; margin-top: 60px; padding-top: 8px; }
+  .docs-sheet { top: 60px; }
+  .docs-body :where(:is(h1, h2, h3, h4, h5, h6):not(.docs-worldmap-embed *)) { scroll-margin-top: 140px; }
+}
+
 @keyframes docs-sheet-in {
   from { opacity: 0; transform: translateY(12px); }
 }

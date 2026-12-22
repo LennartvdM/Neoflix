@@ -10,7 +10,8 @@ import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 
 // Every page is its own chunk. A new page: a line here and in the routes
-// below, its title in shared/routeMeta.js, its fields in site.pages.js.
+// below, its title in shared/routeMeta.js, its fields in site.pages.js, their
+// place in pages/draftWords.js, and its entry in site.nav.js (website/RULES.md).
 const Home = lazy(() => import('./pages/home/Home'));
 const ToolboxPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));

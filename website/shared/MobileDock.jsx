@@ -1,12 +1,13 @@
 import React from 'react';
-import { BookOpen, Home, Newspaper, Video } from 'lucide-react';
+import { BookOpen, CalendarDays, FileText, Home, Image, Mail, Newspaper, Users, Video } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
 import { isCovered } from '../lib/hooks/useNavIndex';
 import { DOCK } from '../site.nav.js';
 import './mobile-dock.css';
 
-const ICONS = { book: BookOpen, home: Home, news: Newspaper, video: Video };
+// A new name goes in site.nav.js's list as well (test/site-pages.test.mjs).
+const ICONS = { book: BookOpen, calendar: CalendarDays, home: Home, image: Image, mail: Mail, news: Newspaper, page: FileText, people: Users, video: Video };
 
 function MobileDockButton({ icon: Icon, label, active = false, onClick }) {
   return (
@@ -40,7 +41,7 @@ export default function MobileDock() {
         return (
           <MobileDockButton
             key={item.to}
-            icon={ICONS[item.icon] || BookOpen}
+            icon={ICONS[item.icon] || FileText}
             label={home && active ? 'Back to first slide' : item.label}
             active={active}
             onClick={home ? goHome : () => !active && transitionNavigate(item.to)}

@@ -6,7 +6,7 @@
  * Every sentence here describes what the code does, so it changes when
  * the code does, not when the words want polishing: the beacon and its
  * totals (lib/visits.js, studio/server/visits.js, CLAUDE.md rule 8), the
- * Vimeo player (pages/home/VimeoSection.jsx), what is kept in the
+ * Vimeo player (when ours.js says there is one), what is kept in the
  * browser (toolbox checklists, Navbar/ScrollSnap, useDownloadGuard), and
  * the Studio's Google sign-in (studio/server/gate.js, accounts.js). Change
  * one of those in a way a reader would care about, and change this page
