@@ -1,0 +1,398 @@
+/**
+ * kit.js — what every scene of the film is made of: the palette, the
+ * light on it, the cast and the timing. See DIRECTION.md for what they
+ * mean. Nothing here knows about a scene.
+ *
+ * Every actor is a THREE.Group with a few plain methods that take
+ * numbers. No actor keeps time: a scene tells it, every frame, what it
+ * looks like at second `t`. So any moment can be drawn on its own, a
+ * visitor can leave in the middle, and a test can look at frame 3.2.
+ */
+import * as THREE from 'three';
+
+export const INK = {
+  porcelain: '#f6f8fc',
+  mist: '#dde6f3',
+  sky: '#b9c8e4',
+  slate: '#5d698a',
+  night: '#070d22',
+  indigo: '#3b5bdb',
+  iris: '#8296f0',
+  mint: '#8fdbe0',
+  teal: '#2b9aa0',
+};
+/** Who is who: two tones for the two professions, white for the family, night for the one who guides. */
+export const ROLE = { doctor: INK.iris, nurse: '#74bcc6', family: INK.porcelain, guide: INK.slate, other: INK.sky };
+
+// ── time ─────────────────────────────────────────────────────────────
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const mix = (a, b, k) => a + (b - a) * k;
+export const ease = {
+  io: (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2),
+  out: (k) => 1 - (1 - k) ** 3,
+  in: (k) => k * k * k,
+  sine: (k) => 0.5 - 0.5 * Math.cos(Math.PI * k),
+  /** Arrives a little too far and settles: for things that land. */
+  land: (k) => 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2,
+};
+/** 0 before second `a`, 1 after `b`, eased in between. */
+export const seg = (t, a, b, e = ease.io) => e(clamp((t - a) / (b - a || 1e-6)));
+/** Up between a and b, down between c and d. */
+export const span = (t, a, b, c, d) => Math.min(seg(t, a, b), 1 - seg(t, c, d));
+/** A slow wave, 0..1, `every` seconds long. */
+export const wave = (t, every = 4, shift = 0) => 0.5 - 0.5 * Math.cos(((t / every + shift) % 1) * Math.PI * 2);
+/** Breathing: in, a little slower out. */
+export const breath = (t, every = 3.4) => {
+  const k = (((t / every) % 1) + 1) % 1;
+  return k < 0.42 ? ease.sine(k / 0.42) : 1 - ease.sine((k - 0.42) / 0.58);
+};
+/** A number that is always the same for the same n. */
+export const rnd = (n) => {
+  const s = Math.sin(n * 127.1 + 11.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+export const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+
+// ── stuff ────────────────────────────────────────────────────────────
+/** Matte porcelain with a soft sheen. */
+export const clay = (color = INK.porcelain, more = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0, envMapIntensity: 0.6, ...more });
+/** Gives off its own light (still pale: no neon). */
+export const glow = (color = INK.mint, power = 0.7) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: power, roughness: 0.6 });
+/** Barely there. */
+export const veil = (color = INK.sky, opacity = 0.35) => new THREE.MeshStandardMaterial({ color, roughness: 0.3, transparent: true, opacity, depthWrite: false });
+
+export function mesh(geometry, material, { cast = true, take = true } = {}) {
+  const m = new THREE.Mesh(geometry, material);
+  m.castShadow = cast;
+  m.receiveShadow = take;
+  return m;
+}
+export const ball = (r, material) => mesh(new THREE.SphereGeometry(r, 40, 28), material);
+export const pill = (r, length, material) => mesh(new THREE.CapsuleGeometry(r, length, 10, 24), material);
+function roundRect(w, h, r, Kind = THREE.Shape) {
+  const s = new Kind();
+  const [x, y] = [-w / 2, -h / 2];
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y);
+  s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x + w, y + h - r);
+  s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+  s.lineTo(x + r, y + h);
+  s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r);
+  s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+}
+const soft = (depth, bevel) => ({ depth: Math.max(depth - 2 * bevel, 0.001), bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5, curveSegments: 18 });
+/** A slab with round corners and soft edges, centred. */
+export function slab(w, h, d, material, { r = Math.min(w, h) * 0.16, bevel = Math.min(0.04, d * 0.4) } = {}) {
+  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, Math.max(r - bevel, 0.001)), soft(d, bevel));
+  g.center();
+  return mesh(g, material);
+}
+/** The same with a window in it: a rim `rim` wide. */
+export function rim(w, h, d, thick, material, { r = Math.min(w, h) * 0.16, bevel = 0.03 } = {}) {
+  const shape = roundRect(w - 2 * bevel, h - 2 * bevel, r - bevel);
+  shape.holes.push(roundRect(w - 2 * thick + 2 * bevel, h - 2 * thick + 2 * bevel, Math.max(r - thick + bevel, 0.02), THREE.Path));
+  const g = new THREE.ExtrudeGeometry(shape, soft(d, bevel));
+  g.center();
+  return mesh(g, material);
+}
+export const hoop = (r, thick, material) => mesh(new THREE.TorusGeometry(r, thick, 20, 96), material);
+
+/** Shows an actor `k` of the way: grows from nothing, so nothing pops. */
+export function grow(obj, k, size = 1) {
+  const s = Math.max(k, 0) * size;
+  obj.visible = s > 0.002;
+  obj.scale.setScalar(Math.max(s, 0.001));
+  return obj;
+}
+/** For actors made of `veil` or `glow`: their opacity. */
+export function fade(obj, k) {
+  obj.visible = k > 0.004;
+  obj.traverse((o) => {
+    if (!o.material) return;
+    o.material.userData.full ??= o.material.opacity;
+    o.material.transparent = true;
+    o.material.opacity = o.material.userData.full * clamp(k);
+  });
+  return obj;
+}
+
+// ── people ───────────────────────────────────────────────────────────
+/**
+ * A person: a head over a rounded body, two hands that float beside it.
+ * No face. What they do is in where they look, how they lean and what
+ * their hands do. Feet at y = 0, facing +z; about 1.5 high at size 1.
+ *   .look(x, y)   head turned (radians) sideways and down
+ *   .lean(k)      the whole body, forward
+ *   .hands(l, r)  two [x, y, z], from the person's own middle
+ *   .bob(t, n)    small life, never the same for two people
+ */
+export function person({ tone = ROLE.other, size = 1 } = {}) {
+  const g = new THREE.Group();
+  const stuff = clay(tone);
+  const body = mesh(
+    new THREE.LatheGeometry(
+      new THREE.SplineCurve([[0, 0], [0.2, 0.005], [0.33, 0.04], [0.365, 0.16], [0.345, 0.42], [0.28, 0.7], [0.19, 0.88], [0.08, 0.955], [0, 0.965]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48),
+      48
+    ),
+    stuff
+  );
+  const head = ball(0.235, clay(new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.55)));
+  head.position.y = 1.24;
+  const [left, right] = [ball(0.085, head.material), ball(0.085, head.material)];
+  const upper = new THREE.Group();
+  upper.add(head, left, right);
+  g.add(body, upper);
+  g.scale.setScalar(size);
+  Object.assign(g, {
+    parts: { body, head, left, right, upper },
+    look(x = 0, y = 0) {
+      head.position.set(Math.sin(x) * 0.07, 1.24 - y * 0.05, Math.cos(x) * 0.03 + y * 0.09);
+      return g;
+    },
+    lean(k = 0) {
+      g.rotation.x = k * 0.3;
+      return g;
+    },
+    hands(l = [-0.4, 0.55, 0.12], r = [0.4, 0.55, 0.12]) {
+      left.position.set(...l);
+      right.position.set(...r);
+      return g;
+    },
+    bob(t, n = 0) {
+      const k = Math.sin(t * (0.9 + rnd(n) * 0.5) + n * 2.1);
+      upper.position.y = k * 0.018;
+      body.scale.y = 1 + k * 0.008;
+      return g;
+    },
+    tone(color) {
+      stuff.color.set(color);
+      head.material.color.set(color).lerp(new THREE.Color('#ffffff'), 0.55);
+      return g;
+    },
+  });
+  return g.look().hands();
+}
+
+/** A small child, wrapped, on its back along x, head to the left. `.breathe(k)`. */
+export function infant({ size = 1 } = {}) {
+  const g = new THREE.Group();
+  const wrap = pill(0.2, 0.42, clay(INK.porcelain));
+  wrap.rotation.z = Math.PI / 2;
+  wrap.scale.set(1, 1, 0.92);
+  wrap.position.set(0.16, 0.2, 0);
+  const head = ball(0.18, clay('#ffffff'));
+  head.position.set(-0.34, 0.21, 0);
+  const cap = mesh(new THREE.SphereGeometry(0.187, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.42), clay(INK.mint));
+  cap.position.copy(head.position);
+  cap.rotation.z = Math.PI / 2;
+  const heart = ball(0.13, glow(INK.mint, 0.9));
+  heart.position.set(0.02, 0.3, 0);
+  g.add(wrap, head, cap, heart);
+  g.scale.setScalar(size);
+  g.parts = { wrap, head, cap, heart };
+  g.breathe = (k) => {
+    wrap.scale.set(1 + 0.07 * k, 1, 0.92 + 0.08 * k);
+    heart.scale.setScalar(0.75 + 0.35 * k);
+    heart.material.emissiveIntensity = 0.35 + 0.7 * k;
+    return g;
+  };
+  return g.breathe(0);
+}
+
+/**
+ * A hand, palm down, fingers toward -z, at the end of a cuff.
+ *   .pose({ curl, spread, pinch })  each 0..1
+ */
+export function hand({ side = 1, cuff = INK.iris, size = 1 } = {}) {
+  const g = new THREE.Group();
+  const skin = clay(INK.porcelain);
+  const palm = ball(0.2, skin);
+  palm.scale.set(1, 0.52, 1.08);
+  const fingers = [-1.5, -0.5, 0.5, 1.5].map((n) => {
+    const root = new THREE.Group();
+    const len = [0.17, 0.21, 0.2, 0.15][side > 0 ? Math.round(n + 1.5) : 3 - Math.round(n + 1.5)];
+    root.position.set(n * 0.088, 0.0, -0.17);
+    const a = pill(0.046, len, skin);
+    a.rotation.x = Math.PI / 2;
+    a.position.z = -len / 2;
+    const joint = new THREE.Group();
+    joint.position.z = -len;
+    const b = pill(0.042, len * 0.72, skin);
+    b.rotation.x = Math.PI / 2;
+    b.position.z = -len * 0.36;
+    joint.add(b);
+    root.add(a, joint);
+    g.add(root);
+    return { root, joint, n };
+  });
+  const thumb = new THREE.Group();
+  thumb.position.set(-side * 0.15, -0.02, -0.02);
+  const pad = pill(0.052, 0.19, skin);
+  pad.rotation.x = Math.PI / 2;
+  pad.position.z = -0.12;
+  thumb.add(pad);
+  // A short sleeve with a soft end: the rest of the person is not the point.
+  const sleeve = mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[0.13, 0], [0.165, 0.03], [0.185, 0.14], [0.19, 0.26], [0.15, 0.35], [0, 0.385]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(36), 40), clay(cuff));
+  sleeve.rotation.x = Math.PI / 2;
+  sleeve.position.z = 0.15;
+  g.add(palm, thumb, sleeve);
+  g.scale.setScalar(size);
+  g.parts = { sleeve, palm };
+  g.pose = ({ curl = 0.3, spread = 0.3, pinch = 0 } = {}) => {
+    fingers.forEach(({ root, joint, n }) => {
+      const first = n * side === -1.5 ? 1 : 0; // the one next to the thumb
+      const c = mix(curl, 0.62, first * pinch);
+      root.rotation.set(-c * 0.95, -n * spread * 0.16, 0);
+      joint.rotation.x = -c * 1.15;
+    });
+    thumb.rotation.set(-0.35 - pinch * 0.55, side * mix(0.75, 0.12, pinch), 0);
+    return g;
+  };
+  return g.pose();
+}
+
+// ── the thread: the skill itself ─────────────────────────────────────
+/**
+ * A line of light along points that may be other points every frame.
+ *   .run(points)        array of Vector3 (a smooth curve goes through them)
+ *   .show(from, to, k)  the part that is there, 0..1 along it, soft at its
+ *                       tail; k its strength
+ */
+export function thread({ r = 0.03, from = INK.indigo, to = INK.mint, steps = 140, closed = false } = {}) {
+  const sides = 10;
+  const g = new THREE.Group();
+  const uniforms = { a: { value: 0 }, b: { value: 1 }, k: { value: 1 }, c1: { value: new THREE.Color(from) }, c2: { value: new THREE.Color(to) }, tail: { value: 0.25 } };
+  const layer = (radius, alpha, halo) => {
+    const geo = new THREE.BufferGeometry();
+    const n = (steps + 1) * (sides + 1);
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+    const along = new Float32Array(n);
+    const index = [];
+    for (let i = 0; i <= steps; i += 1)
+      for (let j = 0; j <= sides; j += 1) {
+        along[i * (sides + 1) + j] = i / steps;
+        if (i < steps && j < sides) {
+          const p = i * (sides + 1) + j;
+          index.push(p, p + sides + 1, p + 1, p + 1, p + sides + 1, p + sides + 2);
+        }
+      }
+    geo.setAttribute('u', new THREE.BufferAttribute(along, 1));
+    geo.setIndex(index);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { ...uniforms, alpha: { value: alpha } },
+      transparent: true,
+      depthWrite: !halo,
+      side: halo ? THREE.FrontSide : THREE.DoubleSide,
+      vertexShader: 'attribute float u; varying float vU; varying vec3 vN; varying vec3 vV; void main(){ vU=u; vec4 p=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-p.xyz; gl_Position=projectionMatrix*p; }',
+      fragmentShader: `uniform float a,b,k,alpha,tail; uniform vec3 c1,c2; varying float vU; varying vec3 vN; varying vec3 vV;
+        void main(){ float w=smoothstep(a,a+tail+1e-4,vU)*(1.-smoothstep(b-.004,b+.004,vU)); float f=max(dot(normalize(vN),normalize(vV)),0.);
+        vec3 c=mix(c1,c2,smoothstep(0.,1.,vU)); ${halo ? 'float o=alpha*pow(f,2.2);' : 'c=mix(c,vec3(1.),.22*pow(f,3.)); float o=alpha;'}
+        o*=w*k; if(o<.004) discard; gl_FragColor=vec4(c,o);
+        #include <colorspace_fragment>
+        }`,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.frustumCulled = false;
+    m.renderOrder = halo ? 3 : 2;
+    m.userData.radius = radius;
+    g.add(m);
+    return m;
+  };
+  const layers = [layer(r, 1, false), layer(r * 4.2, 0.3, true)];
+  const [p, q, tan, nor, bin, up] = [v3(), v3(), v3(), v3(), v3(), v3(0, 1, 0)];
+  g.run = (points) => {
+    const curve = new THREE.CatmullRomCurve3(points, closed, 'centripetal');
+    const pts = curve.getPoints(steps);
+    nor.set(0, 0, 0);
+    for (let i = 0; i <= steps; i += 1) {
+      p.copy(pts[i]);
+      q.copy(pts[Math.min(i + 1, steps)]);
+      tan.copy(q).sub(i === steps ? pts[steps - 1] : pts[Math.max(i - 1, 0)]).normalize();
+      if (i === 0) nor.crossVectors(tan, Math.abs(tan.y) > 0.9 ? v3(1, 0, 0) : up).normalize();
+      else nor.addScaledVector(tan, -nor.dot(tan)).normalize();
+      bin.crossVectors(tan, nor);
+      for (let j = 0; j <= sides; j += 1) {
+        const w = (j / sides) * Math.PI * 2;
+        const [c, s] = [Math.cos(w), Math.sin(w)];
+        const at = (i * (sides + 1) + j) * 3;
+        const n = [nor.x * c + bin.x * s, nor.y * c + bin.y * s, nor.z * c + bin.z * s];
+        layers.forEach((m) => {
+          const [pos, no, rad] = [m.geometry.attributes.position.array, m.geometry.attributes.normal.array, m.userData.radius];
+          for (let d = 0; d < 3; d += 1) {
+            pos[at + d] = p.getComponent(d) + n[d] * rad;
+            no[at + d] = n[d];
+          }
+        });
+      }
+    }
+    layers.forEach((m) => {
+      m.geometry.attributes.position.needsUpdate = true;
+      m.geometry.attributes.normal.needsUpdate = true;
+    });
+    return g;
+  };
+  g.show = (a = 0, b = 1, k = 1, tail = 0.25) => {
+    uniforms.a.value = a <= 0 ? -tail - 0.01 : a;
+    uniforms.b.value = b >= 1 ? 1.1 : b;
+    uniforms.k.value = k;
+    uniforms.tail.value = tail;
+    g.visible = k > 0.004 && b > a;
+    return g;
+  };
+  g.tint = (one, two = one) => {
+    uniforms.c1.value.set(one);
+    uniforms.c2.value.set(two);
+    return g;
+  };
+  return g;
+}
+
+/** A cloud of small beads. `.set((i, out) => size)` places bead i in `out` and says how large it is. */
+export function motes(n, color = INK.iris, r = 0.035) {
+  const m = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 14, 10), clay(color), n);
+  m.castShadow = true;
+  m.frustumCulled = false;
+  const [o, p] = [new THREE.Object3D(), v3()];
+  m.set = (fn) => {
+    let any = false;
+    for (let i = 0; i < n; i += 1) {
+      const s = fn(i, p.set(0, 0, 0));
+      any ||= s > 0.002;
+      o.position.copy(p);
+      o.scale.setScalar(Math.max(s, 0.0001));
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    }
+    m.instanceMatrix.needsUpdate = true;
+    m.visible = any;
+    return m;
+  };
+  return m;
+}
+
+/** A voice: rings that spread from a mouth. `.say(t, k)`, facing +z. */
+export function voice({ color = INK.teal, rings = 3, r = 0.5 } = {}) {
+  const g = new THREE.Group();
+  const all = Array.from({ length: rings }, () => {
+    const h = hoop(1, 0.028, veil(color, 0.9));
+    h.castShadow = false;
+    h.material.depthWrite = false;
+    g.add(h);
+    return h;
+  });
+  g.say = (t, k = 1) => {
+    all.forEach((h, i) => {
+      const p = (((t * 0.7 - i / rings) % 1) + 1) % 1;
+      h.scale.set(r * (0.15 + p), r * (0.15 + p), 1);
+      h.position.z = p * 0.25;
+      h.material.opacity = 0.9 * k * Math.sin(Math.PI * p);
+      h.visible = h.material.opacity > 0.01;
+    });
+    return g;
+  };
+  return g.say(0, 0);
+}

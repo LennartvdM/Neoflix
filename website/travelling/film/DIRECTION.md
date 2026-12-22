@@ -1,0 +1,314 @@
+# The film
+
+The owner, 2026-12-22: "Maybe the problem is that the block of text is the
+only thing we're giving the user to focus on. But it should be the role of
+a caption to the real slide. And the real slide would be some spectacular
+animated abstract cartoon that tells the story. And you can do that for
+each transition (not just the destination but the transition itself has a
+story). […] That gives the user something stable and coherent to focus on
+and it makes the site feel more calmer."
+
+So: one film, in a fixed spot in the window, that never cuts. The visitor
+scrolls; the film travels on (**the journey**) and arrives (**the place**).
+The card is its caption.
+
+## The one story
+
+The hero is **what you do well**: two hands round a child, and the
+**thread** of light they draw. It is one object from the first second to
+the last (`hero.js`), and it is the thing the eye never has to let go of.
+
+1. The hands draw it and it is lost behind them. (`moment`)
+2. Without anyone noticing, it is shut in a **black box**. (`beside`)
+3. The box turns out to have a front that opens: it becomes a
+   **recording**, and now the thread stays. (`onfilm`)
+4. There are four of them, in four units. (`units`)
+5. Eight questions are eight things that happen to that recording: what is
+   in it, who it belongs to, who may stop it, who may see it, how long it
+   lasts, who opens it, who sits round it, what comes out of it again.
+6. It ends with a phone in your own unit, and the thread passing from your
+   hands into those beside you. (`yours`)
+
+## What it looks like
+
+- **Porcelain toys in a pale void.** Matte, soft, rounded, heavy enough to
+  have a shadow. Abstract, a little funny, never cute for its own sake.
+- **Cold palette only** (`INK`, `ROLE` in kit.js). No red, orange, yellow,
+  pink, brown, beige. The thread (indigo to mint) is the one thing that
+  shines; anything else that glows must have to do with it or with the
+  child's breath.
+- **No faces, letters, numbers, logos, ticks, crosses or question marks.**
+  A "no" is something that closes, stops or turns away. A number is a
+  count of things.
+- **The child is always well.** Never still, never dropped, never alone in
+  an alarming way; it breathes in every shot it is in.
+- Nobody is a villain. A unit that answers "no" has its reasons: show the
+  arrangement, not a judgement.
+
+## How it moves
+
+- **Calm.** One thing happens at a time and there is one place to look.
+  No shake, flash, flicker, spin for its own sake, or fast zoom. A thing
+  that crosses the picture takes at least a second. Rest between beats.
+- **The hero holds the middle.** It may turn, open, grow, shrink, lift,
+  but the eye must be able to stay near the centre. If it has to go
+  somewhere, the camera goes with it.
+- **Never a cut, never a pop.** Things grow, slide, rise, close, come from
+  outside. Colours blend slowly, and nothing large goes from dark to light
+  or back while it is being looked at.
+- **The journey tells something too.** 3.5 to 5.5 seconds in which the
+  last question turns into this one. It must make sense without words.
+- **The place breathes.** After the journey a loop of 8 to 14 seconds that
+  keeps telling the answer, quietly, with stillness in it.
+- **Spectacular is the idea made visible**, large and beautifully lit, not
+  more things on the stage.
+
+## How it is made
+
+`kit.js` cast, stuff, timing · `hero.js` the hero · `stage.js` light,
+camera, who is on · `scenes/<name>.js` one file per scene ·
+`scripts/film-strip.mjs` draws a contact sheet. Read `kit.js`, `hero.js`
+and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
+their level is the standard).
+
+A scene is a function that returns
+
+```js
+{ group,        // THREE.Group with everything of its own, added to the stage
+  journey: 4.5, // seconds from the start until the place is reached
+  still: 9,     // the second at which one single picture tells it best
+  update({ t, unit, prev, since, out, clock, hero, cam }) {} }
+```
+
+`update` is called every frame and must draw the moment **from its
+arguments alone** (no state kept between frames, no `Math.random`, no
+`Date`): the same arguments give the same picture.
+
+- `t` seconds since this scene began (the journey is `t < journey`). It
+  can start beyond `journey` when the visitor comes back from the other
+  side, so everything must also be right when it begins there.
+- `unit` 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne; `prev` the unit
+  before it in this same scene, or null; `since` seconds since this unit
+  was chosen. Going round a question is a change **within** the scene: go
+  from `prev`'s picture to `unit`'s in about 1.5 seconds. On arrival
+  `since` starts running at 60% of the journey, `prev` null.
+- `out` 0 to 1 when the visitor has moved on: by 1 everything in `group`
+  must be gone, gracefully (shrink, sink, slide out). Actors' own loops
+  go on meanwhile.
+- `hero`, `cam`: plain numbers, handed over fresh every frame at `HOME`
+  and `CAMERA_HOME`; change what differs. The stage blends from the scene
+  before in the first second, so at `t = 0` start from about where the
+  last scene left the hero (see the storyboard) and take it from there.
+  When leaving, what you do to them is ignored.
+- `clock` runs on for ever: use it for idle life (`bob`), so nothing jumps.
+
+The frame: about 1.55 wide to 1 high. At z = 0 the camera at home sees x
+from -4.3 to 4.3 and y from -1.4 to 4.2, floor at y = 0. The outer tenth is feathered
+away on every side, so nothing that matters goes there; things may come
+in and go out through it. There is no wall and no horizon.
+
+Cost: under 160 draw calls and 350,000 triangles in any frame, and no new
+geometry or material inside `update` (use `motes` for many small things,
+share materials). Only `three` and the kit; no pictures, no text.
+
+Do not change `kit.js`, `hero.js` or `stage.js`: seven people build on
+them. A helper you need goes in your own file.
+
+## The storyboards
+
+`HOME` = the porcelain box, open, glass over it, hands and child and the
+whole thread inside. A question scene begins and ends there unless it says
+otherwise, so that any two fit together.
+
+### moment: "What you do well, you do without thinking." (done)
+
+### beside: "Those beside you see that it goes well. Not how." (done)
+Ends: the hero black and shut (`tone 0, lid 1, s 1.12, y 1.26`), three
+people round it.
+
+### onfilm: "On film, they see how. So do you."
+Parts: your hands, your words, your way with a patient.
+- *Journey.* From the shut black box. A thin line of light runs along the
+  edge of the lid. The lid lifts by itself, slowly, and the light inside
+  falls out over the floor. As it opens, the black turns to porcelain
+  (slowly, from the inside out if it can be done), and for the first time
+  the thread **stays**: round after round it remains hanging in the air,
+  a whole shape. Now one can see what the hands have been drawing.
+- *Place.* The three who stood outside stand before it and their lines of
+  sight go in and follow the thread. The one whose hands they are is a
+  fourth, who comes and looks too, and leans in, surprised: so do you.
+  Then the thread shows its three strands, one at a time: the hands; a
+  voice (soft rings); and the other hand's way with the child (it rests
+  by the head, the child's breath answers in mint).
+- Ends about at HOME.
+
+### units: "Four neonatal units film their care and watch it back together. Ask them how."
+- *Journey.* The recording goes back from us, and it turns out it was one
+  of four. The others rise out of the void round it, each a little
+  different in how the hands move (another order, tempo or tilt: the same
+  work done differently). The camera draws back to take them in.
+- *Place.* Four boxes in an arc, each with a small crowd of two or three
+  people before it. Threads go from one to the other between them: they
+  watch each other's. (You will need three light copies of the hero; build
+  them small and cheap in your own file.) At intervals one of the four
+  turns a little toward us, as if to be asked.
+- Ends: four boxes, the hero one of them (middle left, smaller).
+
+### recorded: "What do you record?"
+- *Journey.* Out of the four, one comes forward, **empty**: a bare frame,
+  a viewfinder, floating over a whole delivery room of plain unpainted
+  porcelain: the bed with the child, three or four people round it, a
+  monitor, a cart. It searches over the scene: what is inside the frame
+  takes on colour and life, what is outside stays pale and dim. Then it
+  finds the hands and settles there.
+- *Leiden: "Every birth, hands only."* Two frames, from two fixed arms,
+  close on hands and child; the heads stay outside, pale. (Beat: now and
+  then a wider frame with the heads in it, for the other procedures.)
+- *Vienna: "The longest list."* A calm procession: one piece of the work
+  after another comes under the frame, lights up, and goes on.
+- *Philadelphia: "The bed, from above."* The camera rises, all the way,
+  and looks straight down: a bird's eye. The bed, the hands from all
+  sides, the monitor. Slow and grand.
+- *Melbourne: "One camera, on magnets."* One small camera drifts near the
+  warmer's upright and is caught: it swings and snaps on (a tiny settle).
+  Its view opens wide enough to take in the monitor. It overheats: it
+  puffs up very slightly, a few pale wisps, cools, and goes on.
+- Ends: HOME, with the last thing it recorded.
+
+### family: "Does the family have to agree?"
+- *Journey.* In the picture is the child. From its breath a soft thread
+  goes out of the box, past the frame, and finds who it belongs to: two
+  parents, in white, who come out of the void close together.
+- The recording wants to go on, to the right. Between is a **gate** (a
+  slim porcelain arch with a door of light). Whose hand is on it?
+- *Leiden: "Not asked."* There is no gate for hands only: it goes past the
+  parents, who are not turned to. But when a parent's head comes into the
+  picture, it stops and turns to them before it goes on to be watched.
+- *Vienna: "An opt-out."* The gate stands open. A slip of paper floats to
+  the parents. They may close it: now and then one does, and that one
+  recording goes no further, and quietly dissolves.
+- *Philadelphia: "Inside admission consent."* One larger arch, the way
+  into the hospital: parents and child come in through it, and the small
+  door for the recording is part of the same arch. A ring of beads runs
+  down; when it is out, the recording comes back to the parents and asks
+  again.
+- *Melbourne: "Waived."* The gate is lifted out of the way. Further on
+  stand two more (research, conferences), closed: those are asked apart.
+- Ends: HOME, with the parents gone.
+
+### staff: "Do the staff have to agree?"
+- *Journey.* The thread that ran to the parents is drawn in again and
+  winds round the hands in the box. Whose are they? Their owners rise
+  behind the box, one for each pair: doctors and nurses.
+- *Leiden: "Three times."* Three gates one behind the other in depth. At
+  each the staff open it together; the recording goes through, once,
+  twice, three times. In one round in three, somebody does not, at one of
+  the three: and the recording dissolves into beads. No blame, no drama.
+- *Vienna: "Verbally."* A voice from one, a voice from another: where the
+  rings meet, the gate opens.
+- *Philadelphia: "They are told."* No gate. A soft light passes along the
+  staff, one after the other, and the recording goes on by itself. Only at
+  the far edge, where the ground of the unit ends, a gate stands: outside
+  they must be asked.
+- *Melbourne: "A word, then a signature."* First a voice opens the first
+  gate. At the second the thread itself writes: a flowing signature in the
+  air (not letters), and it opens.
+- Ends: HOME.
+
+### shown: "Can the family see it?"
+- *Journey.* The staff's gate is behind us. The recording goes on past the
+  place where the parents wait, a little apart, on two seats. It slows
+  down. Will it turn round?
+- *Leiden: "Yes, and they keep a copy."* It turns to them, and its light
+  falls on them. They lean in, one hand on the other's. A small copy comes
+  loose and settles in their hands. What they say (soft rings) goes back
+  into the box and colours the thread.
+- *Vienna: "Yes."* It turns to them, and they watch together.
+- *Philadelphia, Melbourne: "No."* It keeps its back to them (its plain
+  porcelain back), and goes on a little. The parents have the child
+  itself: it is with them, breathing. Give the two a different angle or
+  distance so a step from one to the other is a movement.
+- Ends: HOME.
+
+### kept: "How long is it kept?"
+- *Journey.* The light goes round: shadows wheel slowly over the floor,
+  a day, another day (you may add a light of your own that moves). The
+  recording stands still in it.
+- *Leiden: "Until the session."* Two recordings side by side: one with
+  heads in it, one with hands only. Some people come, watch, and go. The
+  one with heads lets go of itself, bead by bead, upward. The other
+  slides into a drawer of a slim white cabinet (the medical record).
+- *Vienna: not said.* A dial of empty places round the recording, with
+  nothing going round. It waits. Beautiful, open, unanswered.
+- *Philadelphia: "28 days, or 45."* Two recordings, each in a ring of
+  beads: exactly 28 and exactly 45. A light goes round and takes a bead at
+  every step; when a ring is out, its recording dissolves. In some rounds
+  the parents lay a bead of their own and it goes on.
+- *Melbourne: "Seven years."* Seven great slow rings, like a tree's, grow
+  round it one by one; it stays the same.
+- Ends: HOME.
+
+### firstlook: "Who sees it first?"
+- *Journey.* It is dark in the box now (the light inside goes out, the lid
+  comes half down; the porcelain stays). Nobody has looked yet. Footsteps:
+  someone comes.
+- *Leiden: "The people in it."* The two whose heads were in the picture
+  step out of the box, turn round, and look at themselves. The one who
+  guides stands beside them, a little back. Then they decide: they open
+  the lid wide to a waiting row of seats, or they close it.
+- *Vienna: not said.* The lid half down, light under it, an empty spot
+  before it.
+- *Philadelphia: "Whoever wants to."* Several come and go: one sits down
+  before it alone, in his own time; others walk on to a group.
+- *Melbourne: "One to one."* Two seats, two people, the recording between
+  them. A quiet talk, rings to and fro. Behind them, small and pale, the
+  same two seats again and again: ten in all.
+- Ends: HOME, one person before it.
+
+### room: "Who is in the room?"
+- *Journey.* The one who looks alone is not alone: a second chair, a
+  third, and the box grows into a screen while rows of seats fill with
+  people coming from both sides.
+- *Leiden: "Doctors and nurses, together."* Seventeen people in curved
+  rows, the two tones mixed all through. (They come at the nurses'
+  handover: one shift comes in as the other goes.) Threads go from one to
+  another, never one to all.
+- *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
+  of people, the rows running out into the void on both sides: how often
+  is not said, how many neither.
+- *Philadelphia: "The fellows run it."* A few of the younger ones step out
+  of the rows and stand at the front; from them the talk starts. Six slow
+  pulses in a round: six times a year.
+- *Melbourne: "Doctors and nurses, apart."* The rows part and drift to
+  two sides, each round its own screen, tone by tone. Now and then a few
+  cross over and sit mixed.
+- Ends: the box as a screen (`s` 1.4, higher), people before it.
+
+### changed: "What changed because of it?"
+- *Journey.* What they said gathers: threads rise from the seats, wind
+  into one, and go into the box. And then the thread does something new:
+  it comes **out of the front**, down to the floor, into the world.
+- *Leiden: "Gloves, words, a time-out."* Three small stages, one after the
+  other, the thread running through all three. A box of gloves slides away
+  from a basin (drops splash where it stood). Three voices in three
+  different shapes become one shape. All hands halt for one breath,
+  together, and go on. After each, a small new recording looks at it: seen.
+- *Vienna: "What it saw in Leiden."* Two recordings facing each other. The
+  thread crosses from one to the other and carries, one after another: a
+  small detector that lights up mint with the breath; a fan of ultrasound
+  that finds the tip of a line; a sheet that folds itself neatly.
+- *Philadelphia, Melbourne: not said.* The thread comes out, down to the
+  floor, and ends there, open, its end breathing.
+- Ends: HOME.
+
+### yours: "Film something you do well. Watch it with those beside you."
+Parts: agree on it first; a routine procedure; a phone will do.
+- *Journey.* The great box grows small, and thinner, until it is a phone.
+  It comes to stand on the floor in a plain place: yours. Your hands are
+  there, and the child, as at the very beginning.
+- *Place.* The three from the second scene are there again. They nod (they
+  agree); the phone's light comes on. Your hands draw, and the thread
+  stays, and it goes on: out of your hands, past the phone, to the first,
+  the second, the third. In front of each a small thread of their own
+  begins to draw itself. Hold on that. It is the last picture: let it be
+  the most beautiful one.
