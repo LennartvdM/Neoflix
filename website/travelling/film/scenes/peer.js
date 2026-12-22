@@ -29,7 +29,7 @@ import { headcam } from '../headcam.js';
 import { placed } from '../carry.js';
 import { path } from '../hero.js';
 import { playback } from '../playback.js';
-import { BOARD, DESK, MISSED, MONITOR, SEAT, office } from '../office.js';
+import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, office } from '../office.js';
 import { notion, reach, thinker } from '../thinker.js';
 import { glances, settles } from '../improv.js';
 import { repertoire } from './repertoire.js';
@@ -162,9 +162,9 @@ const lives = repertoire({ own: OWN, mate: MATE }, {
     own: [[0.9, { lean: 0.6, tall: 0.97 }, 0.9], [2.0, { lean: 0.85 }, 0.8], [to_ - 1.55, { look: 0.6 }, 0.35], [to_ - 1.0, { lean: -0.05, look: 0.03, tall: 1.03 }, 0.35]],
   })],
   // There is coffee. It isn't theirs. Nobody did anything.
-  sneaks: [[5.2, 6], () => ({
-    mate: [[0.2, { turn: 2.82, down: 0.3 }, 0.6], [1.2, { mug: 1, x: -2.02, z: -0.24, lean: 0.4 }, 0.9], [2.75, { mug: 0, tall: 1.05, lean: 0 }, 0.3, quick], [2.9, { behind: 1, turn: 2.45, look: 0.3, down: -0.35 }, 0.45], [2.9, { x: AT.x, z: AT.z }, 0.6]],
-    own: [[2.3, { turn: T + 0.7, look: 0.12 }, 0.4], [4.0, { roll: 0.08 }, 0.4]],
+  sneaks: [[7.6, 8.4], () => ({
+    mate: [[0.2, { turn: 2.3, down: 0.2 }, 0.6], [0.5, { x: -0.25, z: -0.2 }, 1.9], [2.2, { turn: 2.6, down: 0.4 }, 0.5], [2.4, { mug: 1, lean: 0.4 }, 1.0], [3.95, { mug: 0, tall: 1.05, lean: 0 }, 0.3, quick], [4.1, { behind: 1, turn: 2.95, look: 0.3, down: -0.35 }, 0.45], [5.4, { x: AT.x, z: AT.z }, 1.8]],
+    own: [[3.5, { turn: T + 0.3, look: 0.12 }, 0.4], [5.4, { roll: 0.08 }, 0.4]],
   })],
   // The view. One gets used to it, but not quite.
   dreams: [[6.5, 9], (r, to_) => ({
@@ -291,7 +291,7 @@ export default function peer({ scene }) {
         [guest.behind, [-0.33, 0.62, -0.26]],
         [guest.hm, [-0.1, 0.95, 0.42]],
         [guest.air, grab([air.x, air.y, air.z])],
-        [guest.mug, grab([DESK.x - 1.32, DESK.y + 0.17, DESK.z + 0.42])],
+        [guest.mug, grab([CUP.desk[0] - 0.04, CUP.desk[1] + 0.05, CUP.desk[2] + 0.1])],
         [guest.five, [-0.3, 1.5, 0.42]],
       ]);
       guest.right = hold([0.38, 0.6, 0.18 - swings], [

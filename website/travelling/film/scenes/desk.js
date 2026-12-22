@@ -100,16 +100,11 @@ export default function desk({ scene }) {
       // ── who carries it, sits down, and does not know ──
       if (!left) who.take(group, clock, 0.6);
       if (who.holds(group)) {
-        // They turn round under it: their hands change places there.
         const at = grips(one, screen, down);
-        const sides = walked || seg(t, 4.2, 4.8);
-        const was = Math.cos(one.turn) < -0.01 ? ['r', 'l'] : ['l', 'r'];
         const g = walked ? 0 : 1 - seg(t, 6.0, 6.35);
         const rest = { lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 };
         const hands = {};
-        if (!lives) for (const k of 'xyz') for (const [h, a, b] of [['l', 0, 1], ['r', 1, 0]]) {
-          hands[h + k] = mix(mix(rest[h + k], life.one[h + k], seg(sits, 0.6, 1)), mix(at[was[a] + k], at[was[b] + k], sides), g);
-        }
+        if (!lives) for (const h in rest) hands[h] = mix(mix(rest[h], life.one[h], seg(sits, 0.6, 1)), at[h], g);
         who.put({ ...one, ...hands, size: 1 - clamp(out * 1.4), bubble: 0, cam: walked ? 0 : 1 - seg(t, 6.2, 6.6) }, clock);
         if (lives) {
           who.one.parts.head.rotation.z = life.tilt;

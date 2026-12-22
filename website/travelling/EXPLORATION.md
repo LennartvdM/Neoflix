@@ -70,7 +70,12 @@ from beginning to end), and that it ends with him, drawn, at a whiteboard on
 which it begins again. That is three deep, and one gets it without a word.
 First the class stood in front of him: the one it is about was not to be seen.
 Now they sit, low and to the right.
-**The desk in two steps.** First he has no idea; the notes come one scroll later.
+**The desk in two steps.** First he has no idea: watches, is bored, spins, stands
+at the window, finds his coffee cold, fetches a fresh one. The cup is wherever he
+left it, and only a cold one is replaced. The notes come one scroll later, from
+wherever he is by then. The first five things come in a set order, so that
+whoever stays a minute has seen them all; after that chance decides.
+The colleague steals a sip of that same mug now, from under his nose.
 **Everybody goes on now, and nobody repeats themselves** (three sessions beside
 this one, one per part of the story): beside, onfilm, desk, peer, plan,
 together, packet, the questions, and the people in the corridors.
