@@ -494,7 +494,8 @@ function recorder(outer) {
     ], { loose: 0.85 });
     if (act.r) {
       const [a, b] = settles(t, { seed: 5 + n * 9, every: [1.8, 4.5], takes: 0.7, many: 2 });
-      [gx, gy, gz] = [mix(gx + 0.09 * a, who.side * 0.42, sees), mix(gy + 0.03 * b, 1.16, sees), mix(gz, -0.9, sees)];
+      const wanders = seg(t, ROUNDS.from, ROUNDS.from + 1);
+      [gx, gy, gz] = [mix(gx + 0.09 * a * wanders, who.side * 0.42, sees), mix(gy + 0.03 * b * wanders, 1.16, sees), mix(gz, -0.9, sees)];
     }
     // Their eyes go along with their hand, a moment behind.
     const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(s, 4.4, 4.8, 5.2, 5.7)) * (1 - sees);
