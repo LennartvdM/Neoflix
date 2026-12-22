@@ -24,7 +24,7 @@ export const useSentIn = (selector) => useStore(sentIn, selector);
 /** What is on the live site, per kind; null when it can't be read. */
 async function readLive() {
   const live = {};
-  for (const kind of usedKinds()) {
+  for (const kind of usedKinds().filter((k) => k.list)) {
     const file = await getBackend().readFile(ws.get().live, kind.file);
     const items = file && getItems(file.content, kind.list);
     if (!items) return null;
@@ -83,8 +83,8 @@ export async function forget(id) {
   await refreshSentIn();
 }
 
-/** Turned down: its last copy goes. */
-export async function turnDown(id) {
+/** Turned down, or passed on: its last copy goes. */
+export async function letGo(id) {
   await getBackend().clearSentIn(id, 'remove');
   sentIn.set((s) => ({ waiting: s.waiting.filter((x) => x.id !== id) }));
 }

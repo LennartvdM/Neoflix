@@ -47,6 +47,12 @@ export const ROUTE_META = {
     description:
       'What hospital teams learned when they started recording and reviewing their own care, in their own words. Share a lesson from your unit.',
   },
+  // Only a page once PARTS.openSessions is on.
+  '/watch-together': {
+    title: `Watch together with other hospitals | ${SITE_NAME}`,
+    description:
+      'Video review sessions that a hospital has opened to colleagues from elsewhere. See what they will look at and ask to join, or open a session of your own.',
+  },
   // Only a page once PARTS.session is on (site.parts.js).
   '/session': {
     title: `Prepare a video review session | ${SITE_NAME}`,

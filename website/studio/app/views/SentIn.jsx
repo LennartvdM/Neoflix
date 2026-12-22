@@ -13,11 +13,13 @@ import SentInCard from '../components/SentInCard.jsx';
 import { ToldCard, WhoAsked } from '../components/ToldCard.jsx';
 import TopBar from '../components/TopBar.jsx';
 import { whosePage } from '../../core/describedPage.js';
+import { mailto, passOn } from '../../core/writeBack.js';
+import { STUDIO } from '../config.js';
 import { listedPages, usePagesIndex } from '../state/pages.js';
 import { useSummary } from '../state/tree.js';
 import { useJsFile } from '../site/useJsFile.js';
 import { useWs } from '../state/workspace.js';
-import { forget, markTaken, markTold, refreshSentIn, turnDown, useSentIn } from '../state/sentIn.js';
+import { forget, letGo, markTaken, markTold, refreshSentIn, useSentIn } from '../state/sentIn.js';
 import { href } from '../lib/router.js';
 import '../styles/sent-in.css';
 
@@ -69,7 +71,7 @@ export default function SentIn() {
           )}
           {status === 'ready' && !waiting.length && !news.length && <p className="st-card-panel st-sent-note">Nothing is waiting. When someone sends something, it appears here.</p>}
           {kinds.map((k) => (
-            <OfKind key={k.id} kind={k} waiting={waiting.filter((x) => x.kind === k.id)} />
+            <OfKind key={k.id} kind={k} asked={asked} waiting={waiting.filter((x) => x.kind === k.id)} />
           ))}
           {news.length > 0 && (
             <>
@@ -86,7 +88,7 @@ export default function SentIn() {
   );
 }
 
-function OfKind({ kind: { id }, waiting }) {
+function OfKind({ kind: { id }, asked, waiting }) {
   const kind = kindById(id);
   const of = kindById(pageKindOf(kind)); // what it answers, or itself
   const page = SITE_PAGES.find((p) => kind.on && p.part === of.id && !p.off); // none while it is switched off
@@ -95,9 +97,14 @@ function OfKind({ kind: { id }, waiting }) {
   const pages = usePagesIndex((s) => s.pages);
   const ask = useAsk();
   const me = useWs((s) => s.user?.name || null);
-  const here = new Set(file.items(kind.list).map((x) => x?.id));
+  const here = new Set((kind.list ? file.items(kind.list) : []).map((x) => x?.id));
 
-  const about = (x) => (kind.answers ? file.items(of.list).find((y) => y?.id === x.to)?.[of.title] || null : undefined);
+  const over = (x) => file.items(of.list).find((y) => y?.id === x.to); // what it answers
+  const about = (x) => (kind.answers ? over(x)?.[of.title] || null : undefined);
+  const passing = (x) => {
+    const to = asked.find((a) => a.id === x.to)?.email;
+    return to && over(x) ? { to, href: mailto(to, passOn(x, over(x), { from: me, siteName: STUDIO.siteName, siteUrl: STUDIO.siteUrl })) } : null;
+  };
 
   const subject = (x) => (kind.subjects ? file.items(kind.subjects).find((s) => s?.id === x.item.about)?.name : undefined);
 
@@ -110,14 +117,14 @@ function OfKind({ kind: { id }, waiting }) {
   };
   const down = async (x) => {
     const ok = await ask.confirm({
-      title: kind.answers ? `Turn down the answer from “${x.item[kind.title]}”?` : `Turn down “${x.item[kind.title]}”?`,
+      title: kind.answers ? `Turn down the ${kind.one} from “${x.item[kind.title]}”?` : `Turn down “${x.item[kind.title]}”?`,
       message: `This deletes it for good${x.email ? ', with the address it came from. Write to them first if you want to' : ''}. They don’t get a message about it.`,
       confirmLabel: 'Turn down',
       tone: 'danger',
     });
-    if (ok) await turnDown(x.id).catch((e) => toast(e.message, { tone: 'error' }));
+    if (ok) await letGo(x.id).catch((e) => toast(e.message, { tone: 'error' }));
   };
   return waiting.map((x) => (
-    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} about={about(x)} subject={subject(x)} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
+    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} about={about(x)} subject={subject(x)} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} passing={kind.passedOn && passing(x)} onPassed={() => letGo(x.id).catch((e) => toast(e.message, { tone: 'error' }))} />
   ));
 }

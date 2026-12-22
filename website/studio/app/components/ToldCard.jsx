@@ -6,7 +6,7 @@
 import React from 'react';
 import { Check, Mail, UserX } from 'lucide-react';
 import { answersTo, kindById } from '../../../shared/contributions.js';
-import { letter, nameOf } from '../../core/writeBack.js';
+import { letter, mailto, nameOf } from '../../core/writeBack.js';
 import { STUDIO } from '../config.js';
 import { Button } from './ui.jsx';
 
@@ -14,7 +14,7 @@ export function ToldCard({ news, from, onTold, onForget }) {
   const { item, email, onSite, answers } = news;
   const kind = kindById(news.kind);
   const more = answersTo(news.kind);
-  const { subject, body } = letter(news, { from, siteName: STUDIO.siteName, siteUrl: STUDIO.siteUrl });
+  const mail = letter(news, { from, siteName: STUDIO.siteName, siteUrl: STUDIO.siteUrl });
   const name = nameOf(kind, item);
   const [busy, setBusy] = React.useState(false);
   return (
@@ -25,11 +25,11 @@ export function ToldCard({ news, from, onTold, onForget }) {
         </h2>
         <p>
           {answers.length > 0 && `Answered by ${answers.map((a) => a[more.title]).join(', ')}. `}
-          Whoever sent it asked to hear about it.
+          Whoever sent it {kind.reach ? 'expects' : 'asked'} to hear about it.
         </p>
       </header>
       <footer>
-        <a className="st-btn" data-variant="primary" href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`} title={email}>
+        <a className="st-btn" data-variant="primary" href={mailto(email, mail)} title={email}>
           <Mail size={14} /> Write to them
         </a>
         <Button
@@ -57,7 +57,7 @@ export function WhoAsked({ asked, onForget }) {
       <summary>
         {asked.length} {asked.length === 1 ? 'person hears' : 'people hear'} from you about what they sent
       </summary>
-      <p>They asked for it when they sent it in. Their address goes a year after theirs went on the site, or now, when they ask you to stop.</p>
+      <p>They know this from the form. An address goes by itself after a year, or two weeks after the day it was for. Forget it now when they ask you to.</p>
       <ul>
         {asked.map((a) => {
           const name = nameOf(kindById(a.kind), a.item);

@@ -66,6 +66,15 @@ the phone version, that page's words and that page's styles, side by side.
 | Whose page of the toolbox a lesson belongs to (its newest is named beside it, `{% pages %}`) | `page` of the lesson, the page's address |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
+## /watch-together — `pages/watch-together/` (switched off)
+
+| What | Where |
+|---|---|
+| Whether the page exists | `site.parts.js` (`openSessions`). Once on, link to it from the toolbox: it has no tab |
+| The questions, for opening a session and for asking to join, and what a sender confirms | `site.contributions.js` (`openSessions`, `joins`) |
+| The words around the sessions, and the sessions | `pages/watch-together/content.js`. A session leaves the page by itself after its `day`. Never a link to a recording or a call |
+| Layout of the page and the form | `pages/contributions/` |
+
 ## /session — `pages/session/` (switched off)
 
 | What | Where |

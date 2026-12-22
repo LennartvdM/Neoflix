@@ -25,6 +25,7 @@ const DocsPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PaperPage = lazy(() => import('./pages/publications/PaperPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
 const LessonsPage = lazy(() => import('./pages/lessons/LessonsPage'));
+const WatchTogetherPage = lazy(() => import('./pages/watch-together/WatchTogetherPage'));
 const SessionPage = lazy(() => import('./pages/session/SessionPage'));
 const ParentsPage = lazy(() => import('./pages/parents/ParentsPage'));
 const ProposalPage = lazy(() => import('./pages/proposal/ProposalPage'));
@@ -114,6 +115,7 @@ function AppShell() {
                   <Route path="/contact" element={<NeoflixPage scrollTo="contact" />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   {takes('lessons') && <Route path="/lessons" element={<LessonsPage />} />}
+                  {takes('openSessions') && <Route path="/watch-together" element={<WatchTogetherPage />} />}
                   {PARTS.session.on && <Route path="/session" element={<SessionPage />} />}
                   {PARTS.parents.on && <Route path="/parents" element={<ParentsPage />} />}
                   {PARTS.proposal.on && <Route path="/proposal" element={<ProposalPage />} />}

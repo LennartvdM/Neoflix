@@ -255,6 +255,13 @@ with the link in it, in your own mail program: the Studio sends no mail. *I've
 written* takes it off the list. Under that is everyone who asked, so that an address
 can go the moment they say stop.
 
+Some things aren't for the site but for whoever wrote what they are about, such as a
+request to join a hospital's session (`passedOn` in `site.contributions.js`). *Sent
+in* has **Pass it on** for those: the message to that hospital, ready in your own
+mail program, with the sender's name and address. *I've passed it on* then deletes
+the request. The hospital's address is kept for this until two weeks after the day of
+the session (`until`), after which the session is off the page by itself.
+
 What waits is kept in Netlify Blobs (`server/contributions.js`), readable by
 the editors alone. Once it is on the live site, or turned down, the waiting copy is
 deleted; after a year without an answer as well. Only the address of someone who

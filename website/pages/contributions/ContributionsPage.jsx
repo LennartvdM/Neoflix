@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useContentVersion } from '../../lib/contentVersion';
-import { answersTo } from '../../shared/contributions.js';
+import { answersTo, bylineOf, onPage } from '../../shared/contributions.js';
 import { CONTACT_EMAIL } from '../../site.config.js';
 import ContributionForm from './ContributionForm';
 import './contributions.css';
@@ -20,13 +20,15 @@ const month = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? new Intl.DateTimeForma
 
 /** One of them as visitors see it; the Studio shows a waiting one with it too. */
 export function Contribution({ kind, item, as: Heading = 'h2', children }) {
-  const byline = kind.fields.filter((f) => f.byline && item[f.at]).map((f) => item[f.at]);
+  const byline = bylineOf(kind, item, true);
+  const when = bylineOf(kind, item, 'when');
   return (
     <article className="contribution" id={item.id}>
       <Heading className="contribution__title">{item[kind.title]}</Heading>
+      {when.length > 0 && <p className="contribution__when">{when.join(' · ')}</p>}
       <p className="contribution__by">
         {byline.join(' · ')}
-        {month(item.on) && (
+        {!kind.until && month(item.on) && (
           <>
             {byline.length > 0 && ' · '}
             <time dateTime={item.on}>{month(item.on)}</time>
@@ -132,10 +134,11 @@ function Subject({ subject, words }) {
 }
 
 /** `send` is for a page that shows how it works without a server behind it. */
-export default function ContributionsPage({ kind, words, items: all, answers = [], subjects: given = [], send }) {
+export default function ContributionsPage({ kind, words, items: everything, answers = [], subjects: given = [], send }) {
   useContentVersion();
   const navigate = useTransitionNavigate();
   const { search, hash } = useLocation();
+  const all = onPage(kind, everything);
   const subjects = given.filter((s) => s?.id && s.name?.trim());
   const subject = subjects.find((s) => s.id === new URLSearchParams(search).get('about'));
   const items = subject ? all.filter((x) => x.about === subject.id) : all;

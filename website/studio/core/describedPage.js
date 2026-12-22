@@ -8,9 +8,9 @@
  */
 import { isPictureFolder } from './pictures.js';
 
-/** What a field can be. `choice` keeps the id of an item of another list on the page. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
+/** What a field can be. `day` keeps a date as 2027-01-14. `choice` keeps the id of an item of another list on the page. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
 /** `page` keeps the address of a page of the toolbox, one that stands on a list of pages. */
-export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'choice', 'page', 'picture', 'video'];
+export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'day', 'number', 'strings', 'switch', 'choice', 'page', 'picture', 'video'];
 
 /**
  * Whose page of the toolbox belongs to what someone sent in: the page whose

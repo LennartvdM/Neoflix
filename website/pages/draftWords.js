@@ -13,6 +13,7 @@ import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { PHONE_INTRO, sections as neoflixSections } from './neoflix/content';
 import { LESSONS, LESSONS_PAGE, LESSON_ANSWERS, LESSON_SUBJECTS } from './lessons/content';
+import { OPEN_SESSIONS, WATCH_PAGE } from './watch-together/content';
 import * as session from './session/content';
 import * as proposal from './proposal/content';
 import * as parents from './parents/content';
@@ -36,6 +37,10 @@ export const PUT = {
     if (v) assignInto(LESSONS, v);
     if (answers) assignInto(LESSON_ANSWERS, answers);
     if (subjects) assignInto(LESSON_SUBJECTS, subjects);
+  },
+  'website/pages/watch-together/content.js': ({ WATCH_PAGE: words, OPEN_SESSIONS: v }) => {
+    if (words) assignInto(WATCH_PAGE, words);
+    if (v) assignInto(OPEN_SESSIONS, v);
   },
   'website/pages/session/content.js': (values) => {
     for (const [name, v] of Object.entries(values)) if (v && session[name]) assignInto(session[name], v);

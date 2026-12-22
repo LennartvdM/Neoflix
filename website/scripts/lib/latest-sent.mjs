@@ -11,8 +11,8 @@ import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { MOVED_PAGES } from '../../pages/toolbox/movedPages.js';
 import { getField } from '../../studio/core/jsfields.js';
 
-/** The kinds that have a page of their own and are switched on. */
-export const kindsWithPage = (all = CONTRIBUTIONS) => all.filter((k) => k.on && k.at);
+/** The kinds that have a page of their own and are switched on. What is over after a day is no news. */
+export const kindsWithPage = (all = CONTRIBUTIONS) => all.filter((k) => k.on && k.at && !k.until);
 
 /**
  * { page's slug: { one, title, to, on } }. `textOf(file)` gives a file's text, or

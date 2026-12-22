@@ -161,6 +161,7 @@ function Items({ page, block, file, pictures, extras }) {
 function DescribedField({ field: f, file, path, item, base, altPath, pictures }) {
   if (f.type === 'picture') return <PictureField file={file} path={path} altPath={altPath} label={f.label} hint={f.hint} {...pictures} />;
   if (f.type === 'markdown') return <MarkdownField file={file} path={path} label={f.label} minRows={f.rows} />;
+  if (f.type === 'day') return <DayField field={f} file={file} path={path} />;
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
   if (f.type === 'switch') return <SwitchField field={f} file={file} />;
@@ -192,6 +193,18 @@ function PageField({ field: f, file, path }) {
           </option>
         ))}
       </select>
+      {f.hint && <div className="st-hint-text">{f.hint}</div>}
+    </div>
+  );
+}
+
+/** A date. Half a date isn't kept: the browser gives '' until it is whole. */
+function DayField({ field: f, file, path }) {
+  const id = useId();
+  return (
+    <div className="st-field st-site-field">
+      <label htmlFor={id}>{f.label}</label>
+      <input id={id} type="date" className="st-input" value={file.get(path) || ''} onChange={(e) => (e.target.value || !f.needed) && file.set(path, e.target.value)} />
       {f.hint && <div className="st-hint-text">{f.hint}</div>}
     </div>
   );

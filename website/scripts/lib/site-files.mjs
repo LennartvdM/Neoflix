@@ -70,6 +70,7 @@ export const NEOFLIX = [
   'website/pages/parents/',
   'website/pages/proposal/',
   'website/pages/session/',
+  'website/pages/watch-together/',
   'website/pages/worksheet/',
   'website/scripts/new-site.mjs',
   'website/shared/BlogPage.jsx',

@@ -53,6 +53,31 @@ const isId = (v) => typeof v === 'string' && /^[A-Za-z0-9][\w-]{0,63}$/.test(v);
 /** Is this the address of a kind, or of another part, that is switched off? Then the site has no such page. */
 export const isClosed = (path) => [...CONTRIBUTIONS, ...Object.values(PARTS)].some((p) => !p.on && p.at === path);
 
+/** Today, as the days in this file are written, where this runs. */
+export const today = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
+
+/** '2027-01-14' → 'Thursday 14 January 2027', or null when it isn't a day. */
+export function dayInWords(day) {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T12:00:00Z`) : null;
+  if (!d || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== day) return null; // no 31 February
+  return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d).replace(',', '');
+}
+
+/** What stands under the title, a text per answer; `line` leaves only those of that line (`byline` in site.contributions.js). */
+export const bylineOf = (kind, item, line) => kind.fields.filter((f) => (line ? f.byline === line : f.byline) && item[f.at]).map((f) => (f.type === 'day' && dayInWords(item[f.at])) || item[f.at]);
+
+/** The ones a page shows: for a kind that is over after a day (`until`) those still to come, the nearest first. */
+export const onPage = (kind, items, now = today()) => (kind.until ? items.filter((x) => x?.[kind.until] >= now).sort((a, b) => a[kind.until].localeCompare(b[kind.until])) : items);
+
+/** What isn't right about a day someone filled in, or undefined. A day of leeway: it can still be yesterday where they are. */
+function dayFault(day, now) {
+  const t = new Date(`${now}T12:00:00Z`).getTime();
+  const at = (n) => new Date(t + n * 86400000).toISOString().slice(0, 10);
+  if (!dayInWords(day)) return 'This isn’t a day yet.';
+  if (day < at(-1)) return 'This day has passed.';
+  return day > at(366) ? 'This is more than a year away.' : undefined;
+}
+
 const MAX_LINKS = 2; // across all answers: more than that is nearly always advertising
 const MAX_EMAIL = 200;
 
@@ -79,15 +104,18 @@ const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"
  * right yet ('email' and 'agree' beside the kind's own), and is empty when
  * it can be sent. An answer also has `to`, the id of what it answers. For a
  * kind with subjects, `item.about` is the id of the one that was chosen, if any.
- * `tell` is there, true, when they want to hear what becomes of it.
+ * `tell` is there, true, when they want to hear what becomes of it. For a kind
+ * that needs an address (`reach`) they always do, unless it is passed on.
  */
-export function checkSent(kind, { item: given, email: from, agreed, to, tell } = {}) {
+export function checkSent(kind, { item: given, email: from, agreed, to, tell: wants } = {}, now = today()) {
+  const tell = kind.reach ? !kind.passedOn : wants === true;
   const item = {};
   const faults = {};
   for (const f of kind.fields) {
     const text = tidy(given?.[f.at], f.type === 'long');
     if (text) item[f.at] = text;
     if (!text && f.needed) faults[f.at] = 'This can’t be empty.';
+    else if (text && f.type === 'day' && dayFault(text, now)) faults[f.at] = dayFault(text, now);
     else if (text.length > f.max) faults[f.at] = `This is ${tooLong(text.length - f.max)}.`;
   }
   if (kind.subjects && isId(given?.about)) item.about = given.about;
@@ -95,9 +123,9 @@ export function checkSent(kind, { item: given, email: from, agreed, to, tell } =
   if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= `Use at most ${MAX_LINKS} web addresses in all.`;
   const email = tidy(from);
   if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
-  if (!email && tell === true) faults.email = 'We need your address to write to you.';
+  if (!email && (tell || kind.reach)) faults.email = 'We need your address to write to you.';
   if (agreed !== true) faults.agree = 'Please confirm this first.';
-  const more = tell === true ? { tell } : {};
+  const more = tell ? { tell } : {};
   if (!kind.answers) return { item, email, faults, ...more };
   if (!isId(to)) faults.to = 'It isn’t clear what this answers.';
   return { item, email, faults, to, ...more };
@@ -116,9 +144,9 @@ const WORRIES = [
  * number stands for, and misses a name.
  */
 export function worries(kind, item) {
-  const text = kind.fields.map((f) => (item?.[f.at] || '').replace(/https?:\/\/\S+/g, '')).join('\n');
+  const text = kind.fields.filter((f) => f.type !== 'day').map((f) => (item?.[f.at] || '').replace(/https?:\/\/\S+/g, '')).join('\n');
   return WORRIES.filter((w) => w.re.test(text)).map((w) => w.what);
 }
 
 /** 'a, b and c' */
-export const inWords = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+export const inWords = (list, and = 'and') => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} ${and} ${list.at(-1)}`);

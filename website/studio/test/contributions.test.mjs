@@ -8,11 +8,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
-import { answersTo, checkSent, pageKindOf, inWords, lastSwitched, newsFor, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
-import { CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
+import { answersTo, bylineOf, checkSent, dayInWords, onPage, pageKindOf, inWords, lastSwitched, newsFor, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
+import { AFTER_DAYS, CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
-import { letter } from '../core/writeBack.js';
+import { letter, passOn } from '../core/writeBack.js';
 import { diffValue } from '../core/changeSummary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 
@@ -50,7 +50,9 @@ test('every kind a site declares has its file, its list, its title and its place
   for (const k of CONTRIBUTIONS) {
     const file = new URL(`../../../${k.file}`, import.meta.url);
     assert.ok(existsSync(file), k.file);
-    assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.list)), `${k.file} has no list ${k.list}`);
+    if (k.passedOn) assert.ok(k.answers && k.reach && !k.list, `${k.id} is passed on: it answers something, needs an address and has no list`);
+    else assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.list)), `${k.file} has no list ${k.list}`);
+    if (k.until) assert.ok(k.fields.some((f) => f.at === k.until && f.type === 'day' && f.needed), `${k.id}: until`);
     const main = CONTRIBUTIONS.find((x) => x.id === pageKindOf(k)); // whose page it is on
     assert.ok(main && !main.answers, `${k.id} answers ${k.answers}, which has no page`);
     if (k.answers) {
@@ -60,14 +62,14 @@ test('every kind a site declares has its file, its list, its title and its place
     assert.ok(ROUTE_META[main.at], `${main.at} has no title in routeMeta.js`);
     assert.ok(put.includes(`'${k.file}':`), `add ${k.file} to PUT in pages/draftWords.js`);
     assert.ok(k.fields.some((f) => f.at === k.title && f.needed), `${k.id}: the title has to be a needed field`);
-    for (const f of k.fields) assert.ok(!['id', 'on', 'to', 'about', 'page'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
+    for (const f of k.fields) assert.ok(!['id', 'on', 'to', 'about', 'page'].includes(f.at) && (f.max || f.type === 'day') && f.ask, `${k.id}.${f.at}`);
     if (k.subjects) assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.subjects)), `${k.file} has no list ${k.subjects}`);
     assert.ok(k.agree.length);
     // The site has the page, and the Studio its editor, exactly while it is on.
     assert.equal(staticRoutePaths().includes(main.at), !!main.on);
     const page = SITE_PAGES.find((p) => p.part === main.id);
     assert.equal(!!page && !page.off, !!main.on, `${k.id}: its entry in site.pages.js`);
-    if (page) assert.ok(page.files[k.file]?.names.includes(k.list), `${k.list} isn’t among the values of its page`);
+    if (page && k.list) assert.ok(page.files[k.file]?.names.includes(k.list), `${k.list} isn’t among the values of its page`);
   }
 });
 
@@ -227,6 +229,50 @@ test('the address goes when nothing more can come, when they say stop, and when 
   assert.equal(store.docs.size, 1);
   assert.equal(await c.told(reply, [reply]), true); // an answer isn't answered: that was all
   assert.equal(store.docs.size, 0);
+});
+
+const OPEN = {
+  id: 'open', on: true, at: '/open', one: 'session', file: 'x.js', list: 'OPEN', title: 'title', until: 'day', reach: 'Why.',
+  fields: [{ at: 'title', type: 'text', max: 40, needed: true, ask: 'Title' }, { at: 'day', type: 'day', needed: true, ask: 'Day', byline: true }],
+  agree: ['Yes.'],
+};
+const JOIN = { id: 'joins', on: true, answers: 'open', passedOn: true, one: 'request', file: 'x.js', title: 'by', reach: 'Why.', fields: [{ at: 'by', type: 'text', max: 40, needed: true, ask: 'Name', byline: true }, { at: 'text', type: 'long', max: 90, ask: 'Why' }], agree: ['Yes.'] };
+
+test('something with a day: a real day to come, the nearest first, and gone after it', () => {
+  const day = (d) => checkSent(OPEN, { item: { title: 'A', day: d }, email: 'a@site.example', agreed: true }, '2026-12-22').faults.day;
+  for (const d of ['2026-12-21', '2026-12-22', '2027-12-23']) assert.equal(day(d), undefined, d);
+  for (const d of ['', '2026-12-20', '2027-12-24', '2027-02-30', '14 January', '<b>']) assert.ok(day(d), d);
+  assert.equal(dayInWords('2027-01-14'), 'Thursday 14 January 2027');
+  assert.deepEqual(bylineOf(OPEN, { day: '2027-01-14' }), ['Thursday 14 January 2027']);
+  const items = [{ id: 'c', day: '2027-02-01' }, { id: 'a', day: '2026-12-21' }, { id: 'b', day: '2026-12-22' }, { id: 'd', day: '' }, { id: 'e' }];
+  assert.deepEqual(onPage(OPEN, items, '2026-12-22').map((x) => x.id), ['b', 'c']);
+  assert.equal(onPage(KIND, items), items);
+  assert.deepEqual(worries(OPEN, { title: 'A', day: '2027-01-14' }), []);
+});
+
+test('who opens a session can be reached until two weeks after it, and a request is passed on with its own address', async () => {
+  const kinds = [OPEN, JOIN];
+  const { c, store, at } = make({ kinds });
+  const session = { kind: 'open', item: { title: 'Placing a line', day: '2027-01-14' }, agreed: true };
+  assert.deepEqual(Object.keys((await (await c.send(post(session))).json()).faults), ['email']);
+  await c.send(post({ ...session, email: 'host@site.example' }));
+  const [{ id }] = await c.list();
+  await c.live(id);
+  assert.equal((await c.asked())[0].until, '2027-01-14');
+  const request = { kind: 'joins', to: id, item: { by: 'Noor, nurse', text: 'We start in spring.' }, agreed: true };
+  assert.equal((await c.send(post(request))).status, 400);
+  await c.send(post({ ...request, email: 'noor@site.example' }));
+  const [join] = await c.list();
+  assert.equal(join.tell, undefined);
+  const mail = passOn(join, { id, title: 'Placing a line' }, { from: 'Ada', siteName: 'Site', siteUrl: 'https://site.example' }, kinds);
+  for (const part of ['“Placing a line”', `/open#${id}`, 'Noor, nurse\nnoor@site.example', 'We start in spring.', 'Ada']) assert.ok(mail.body.includes(part), part);
+  assert.match(letter({ kind: 'open', item: { id, title: 'Placing a line' }, onSite: true, answers: [] }, { from: '', siteName: 'Site', siteUrl: 'https://site.example' }, kinds).body, /pass it on to you/);
+  await c.remove(join.id);
+  await c.told(id, [id]);
+  at(Date.UTC(2027, 0, 14 + AFTER_DAYS, 12));
+  assert.equal((await c.asked()).length, 1);
+  at(Date.UTC(2027, 0, 15 + AFTER_DAYS, 12));
+  assert.deepEqual([await c.asked(), store.docs.size], [[], 0]);
 });
 
 test('only the site’s editors get to see or clear the list', async () => {

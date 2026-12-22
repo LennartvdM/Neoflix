@@ -58,7 +58,7 @@
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
  *            `max` counts characters), 'email', 'long' (several lines),
  *            'markdown',
- *            'number' (`min`, `max`), 'strings' (a list of short texts),
+ *            'day' (a date), 'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'switch' (on or off; `since` is where the day it was switched is
  *            kept),
  *            'choice' (one of another list on the page, `from`; the item's id

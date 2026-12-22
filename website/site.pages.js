@@ -57,7 +57,7 @@
  *            A field: { at, type, label, hint }. `type`: 'text' (one line;
  *            `max` counts characters), 'email', 'long' (several lines),
  *            'markdown',
- *            'number' (`min`, `max`), 'strings' (a list of short texts),
+ *            'day' (a date), 'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'switch' (on or off; `since` is where the day it was switched is
  *            kept),
  *            'choice' (one of another list on the page, `from`; the item's id
@@ -227,6 +227,67 @@ export const SITE_PAGES = [
           fields: [
             { at: 'text', type: 'long', label: 'What happened when they tried it' },
             { at: 'centre', type: 'text', max: 120, needed: true, label: 'Hospital and department' },
+            { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'watch-together',
+    part: 'openSessions',
+    name: 'Watch together',
+    nav: 'Watch together',
+    icon: 'people',
+    live: '/watch-together',
+    sub: 'The review sessions other hospitals can join',
+    desc: 'The open sessions, and the words around them',
+    keys: 'join guest visit review session open hospital community sent in',
+    files: {
+      'website/pages/watch-together/content.js': { label: 'Watch together', names: ['WATCH_PAGE', 'OPEN_SESSIONS'] },
+    },
+    edit: {
+      intro: 'A session leaves the page by itself after its day. Never put a link to a recording or to a call here: the hospital sends that itself.',
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'WATCH_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'WATCH_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'WATCH_PAGE.button', type: 'text', max: 40, needed: true, label: 'Button to the form' },
+            { at: 'WATCH_PAGE.empty', type: 'text', max: 120, label: 'While no session is open' },
+          ],
+        },
+        {
+          label: 'The form',
+          fields: [
+            { at: 'WATCH_PAGE.formHeading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'WATCH_PAGE.formLede', type: 'long', label: 'Under the title' },
+            { at: 'WATCH_PAGE.thanks', type: 'long', label: 'After someone sent a session' },
+          ],
+        },
+        {
+          label: 'Asking to join',
+          fields: [
+            { at: 'WATCH_PAGE.answerButton', type: 'text', max: 40, needed: true, label: 'Button under each session' },
+            { at: 'WATCH_PAGE.answerLede', type: 'long', label: 'Above the form' },
+            { at: 'WATCH_PAGE.answerThanks', type: 'long', label: 'After someone asked' },
+          ],
+        },
+        {
+          list: 'OPEN_SESSIONS',
+          one: 'session',
+          label: 'Sessions',
+          title: 'title',
+          add: { title: '', day: '', time: '', place: '', aim: '', guests: '', centre: '', by: '' },
+          fields: [
+            { at: 'title', type: 'text', max: 140, needed: true, label: 'What they will look at' },
+            { at: 'day', type: 'day', needed: true, label: 'Day', hint: 'After this day it is no longer on the page.' },
+            { at: 'time', type: 'text', max: 60, label: 'From when to when' },
+            { at: 'place', type: 'text', max: 120, label: 'Where, or online' },
+            { at: 'aim', type: 'long', label: 'What they hope to find out' },
+            { at: 'guests', type: 'long', label: 'Who they would like to have there' },
+            { at: 'centre', type: 'text', max: 120, label: 'Hospital and department' },
             { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
           ],
         },

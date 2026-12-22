@@ -8,7 +8,7 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_EMAIL } from '../../site.config.js';
-import { answersTo, checkSent, inWords, tooLong, worries } from '../../shared/contributions.js';
+import { answersTo, checkSent, inWords, today, tooLong, worries } from '../../shared/contributions.js';
 import { PREVIEW_WINDOW, isSideWindow } from '../toolbox/previewChannel.js';
 
 const written = new Map(); // form → what is filled in, while the site stays open
@@ -117,6 +117,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
           name={f.at}
           value={value}
           rows={f.type === 'long' ? 5 : undefined}
+          {...(f.type === 'day' && { type: 'date', min: today() })}
           onChange={(e) => onValue(e.target.value)}
           required={f.needed}
           aria-invalid={fault ? true : undefined}
@@ -152,11 +153,13 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
         </div>
       )}
       {kind.fields.map((f) => field(f, form.item[f.at] || '', (v) => change({ item: { [f.at]: v } }, f.at)))}
-      {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: 'Only so we can write back to you. It never appears on the site.' }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
-      <label className="contributions__tell">
-        <input type="checkbox" name="tell" checked={form.tell} onChange={(e) => change({ tell: e.target.checked }, 'email')} />
-        <span>Write to me when it is on the site{answersTo(kind.id) && ', and when someone answers it'}.</span>
-      </label>
+      {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: kind.reach || 'Only so we can write back to you. It never appears on the site.', needed: !!kind.reach }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
+      {!kind.reach && (
+        <label className="contributions__tell">
+          <input type="checkbox" name="tell" checked={form.tell} onChange={(e) => change({ tell: e.target.checked }, 'email')} />
+          <span>Write to me when it is on the site{answersTo(kind.id) && ', and when someone answers it'}.</span>
+        </label>
+      )}
       <div className="contributions__trap" aria-hidden="true">
         <label htmlFor={`${key}-website`}>Leave this empty</label>
         <input id={`${key}-website`} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />

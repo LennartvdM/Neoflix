@@ -17,14 +17,16 @@
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { CONTACT_EMAIL, SITE_NAME } from '../../site.config.js';
-import { lastSwitched, openKinds } from '../../shared/contributions.js';
+import { inWords, lastSwitched, openKinds } from '../../shared/contributions.js';
 import { AUTHORITY, CONTACT_PAGE, PAPERS, PUBLIC_SOURCE, UNTIL_TAB_CLOSES, UPDATED as OURS, VIMEO_FILM, WHO } from './ours.js';
 import './privacy.css';
 
 const CONTACT = CONTACT_EMAIL;
 const UPDATED = lastSwitched(OURS);
 const KINDS = openKinds(); // what visitors can send in (site.contributions.js)
-const ANSWERED = KINDS.some((k) => k.answers);
+const ANSWERED = KINDS.some((k) => k.answers && !k.passedOn);
+const REACHED = KINDS.filter((k) => k.reach && !k.passedOn); // sent with an address, and over after a day
+const PASSED_ON = KINDS.filter((k) => k.passedOn);
 
 export default function PrivacyPage() {
   const transitionNavigate = useTransitionNavigate();
@@ -133,18 +135,25 @@ export default function PrivacyPage() {
           </section>
 
           {KINDS.length > 0 && <section aria-labelledby="privacy-sending">
-            <h2 id="privacy-sending">If you send us a {KINDS.map((k) => k.one).join(' or ')}</h2>
+            <h2 id="privacy-sending">If you send us a {inWords(KINDS.map((k) => k.one), 'or')}</h2>
             <p>
               What you fill in is kept privately on our host, where only the site’s editors can read it. They put it on the site, possibly after
               correcting it, or turn it down. Either way the copy that waited is then deleted, and so is anything nobody dealt with within a year.
             </p>
             <p>
-              Your e-mail address is optional. We use it to write to you about what you sent, never show it on the site, and delete it together
+              {REACHED.length + PASSED_ON.length < KINDS.length && `Your e-mail address is optional${REACHED.length ? `, except with a ${inWords([...REACHED, ...PASSED_ON].map((k) => k.one), 'or')}` : ''}. `}We use it to write to you about what you sent, never show it on the site, and delete it together
               with the waiting copy. If you ask us to write when it is on the site{ANSWERED && ' or someone answers it'}, we keep the address for
               that until {ANSWERED ? 'at most a year after it went on the site' : 'we have'}, or until you tell us to stop. To stop floods of
               messages, our host counts how often one IP address sends something in a minute; we don’t
               see or keep that address. What is on the site is public{PUBLIC_SOURCE && ', and so is its history in the site’s source'}. If you want something of yours corrected or taken off, write to us.
             </p>
+            {REACHED.length > 0 && (
+              <p>
+                With a {inWords(REACHED.map((k) => k.one), 'or')} we need your address, to pass on what others write to you about it. We keep it until two
+                weeks after the day itself, or until you tell us to stop. A {inWords(PASSED_ON.map((k) => k.one), 'or')} never comes on the site: we
+                send it, with your name and address, to whoever it is for, and then delete it.
+              </p>
+            )}
           </section>}
 
           <section aria-labelledby="privacy-editors">

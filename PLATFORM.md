@@ -77,6 +77,8 @@ What ties it to Neoflix, largest first:
       its keeper writes, and the newest thing they sent in. See the log.
 - [x] Someone who sent something in hears that it is on the site, and that it was
       answered: an editor writes to them, with the message ready. See the log.
+- [x] Watching together: a hospital opens a session, others ask to join, an editor
+      passes that on. See the log.
 - [ ] A worksheet to fill in, print and keep, for any site with a guide. Neoflix
       has one of its own (`pages/session/`); make it shared when a second site
       wants one, not before.
@@ -141,6 +143,11 @@ default applies.
 - **The subjects of the lessons.** `LESSON_SUBJECTS` in
   `website/pages/lessons/content.js` holds five as a proposal, with nobody
   listed as working on them. Default: they wait with the page, which is off.
+- **Watching together on Neoflix.** `openSessions` in `website/site.parts.js` opens
+  `/watch-together`. Someone from another hospital then sees a recording of a
+  patient, so a privacy officer has to say first whether the parents'
+  permission, as hospitals ask it now, covers that. The form asks the hospital
+  to confirm that it does. Default: off.
 - **The canonical address points at a redirect.** `SITE_URL` says
   `https://www.neoflix.care`, and that host answers with a 301 to
   `https://neoflix.care`. Search engines are told that the real page is
@@ -714,3 +721,20 @@ before the page is drawn. It now goes to the lesson. *Proven:* on a copy, from t
 form to the second message. *Not done:* an editor has to look in the Studio to see it; the
 number in the sidebar is the only signal. *Neoflix:* nothing changes while Lessons
 is off.
+
+**2026-12-22, watching together.** *Expected:* the fastest way to learn how a review
+session goes is to sit in on one, and nobody outside knows when there is one.
+*Built:* `/watch-together`: a hospital says what it will look at, when and where; a
+colleague asks to join; an editor passes that on, and the two settle it between
+them. It is a kind of contribution like a lesson, with three new properties any site
+can use: a day after which it is over, an address that is needed, and an answer
+that is passed on instead of shown. *Chosen:* no video, no link to a call and no
+address on the page, because what is on it is public and stays in the history of
+the source. The hospital says that the parents gave permission for
+others to watch, the guest that nothing is recorded; neither can be sent without.
+An editor stands in between, so that nobody has to put an address on the site to be
+reached. *Found on the way:* the day stood in the grey line under the title with
+everything else, and it is what people look for first; it has a line of its own.
+*Proven:* on a copy, from opening a session to the message that passes a
+request on, on a laptop, tablet and phone. *Not done:* a day that is changed in the Studio
+doesn't change how long the hospital's address is kept. *Neoflix:* off.

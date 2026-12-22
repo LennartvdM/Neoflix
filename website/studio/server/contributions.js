@@ -14,7 +14,8 @@
  * Unless they asked to hear what becomes of it (`tell`). Then the address
  * stays once it is on the site: { id, kind, on, email, told }, `on` the day
  * that was, `told` the ids of what an editor wrote to them about. It goes
- * when nothing more can come, when they ask, or after KEEP_DAYS. Nothing is
+ * when nothing more can come, when they ask, or after KEEP_DAYS; for
+ * something with a day (`until`), AFTER_DAYS after that day. Nothing is
  * mailed from here: an editor writes, from their own mail.
  *
  * The site itself never reads this: what is on a page is in the
@@ -27,6 +28,7 @@ import { dayOf } from './visits.js';
 
 export const CONTRIBUTE_PATH = '/api/contribute';
 export const KEEP_DAYS = 365; // unanswered after a year: gone
+export const AFTER_DAYS = 14;
 export const MAX_WAITING = 300;
 export const MAX_A_DAY = 40;
 const MAX_BODY = 40 * 1024;
@@ -86,7 +88,9 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
     const old = all.filter((k) => k.slice(prefix.length, prefix.length + 10) < oldest);
     await Promise.all(old.map((k) => store.delete(k)));
     const docs = await Promise.all(all.filter((k) => !old.includes(k)).map((k) => store.get(k, { type: 'json' })));
-    return docs.filter((d) => d?.id).sort((a, b) => b.on.localeCompare(a.on) || a.id.localeCompare(b.id));
+    const over = docs.filter((d) => d?.until && d.until < dayOf(now() - AFTER_DAYS * 86400000));
+    await Promise.all(over.map((d) => store.delete(`${prefix}${d.on}/${d.id}`)));
+    return docs.filter((d) => d?.id && !over.includes(d)).sort((a, b) => b.on.localeCompare(a.on) || a.id.localeCompare(b.id));
   }
 
   /** Everything that waits. */
@@ -110,7 +114,8 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
     const doc = key && (await store.get(key, { type: 'json' }));
     if (!doc) return false;
     const on = dayOf(now());
-    if (doc.tell && doc.email) await store.setJSON(`${ASKED}${on}/${id}`, { id, kind: doc.kind, on, email: doc.email, told: [] }, { onlyIfNew: true });
+    const until = doc.item[kinds.find((k) => k.id === doc.kind)?.until];
+    if (doc.tell && doc.email) await store.setJSON(`${ASKED}${on}/${id}`, { id, kind: doc.kind, on, email: doc.email, ...(until && { until }), told: [] }, { onlyIfNew: true });
     await store.delete(key);
     return true;
   }
@@ -132,7 +137,7 @@ export function createContributions({ store, kinds = openKinds(), now = () => Da
     return !!key;
   }
 
-  /** It was turned down: nothing of it stays here. */
+  /** It was turned down, or passed on: nothing of it stays here. */
   async function remove(id) {
     const key = await keyOf(id);
     if (key) await store.delete(key);
