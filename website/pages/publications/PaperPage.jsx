@@ -93,7 +93,7 @@ export default function PaperPage() {
   ].filter(Boolean);
 
   return (
-    <main className="paper-page">
+    <div className="paper-page">
       <div className="paper-page__inner">
         <nav className="paper-page__crumbs" aria-label="Breadcrumb">
           <a href="/publications" onClick={(e) => go(e, '/publications')}>
@@ -298,7 +298,7 @@ export default function PaperPage() {
           Please cite the version of record{doi ? ' through its DOI' : ''}.
         </p>
       </div>
-    </main>
+    </div>
   );
 }
 

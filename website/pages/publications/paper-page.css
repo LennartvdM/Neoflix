@@ -17,7 +17,7 @@
   color: #383437;
   --pp-navy: #0e1c31;
   --pp-ink: #383437;
-  --pp-muted: rgba(56, 52, 55, 0.6);
+  --pp-muted: rgba(56, 52, 55, 0.75); /* readable down to the page's darkest ground */
   --pp-faint: rgba(56, 52, 55, 0.12);
   --pp-link: #2f6f6f;
   --pp-radius: 14px;
@@ -229,7 +229,7 @@ a.paper-page__author:focus-visible,
 .paper-page__panel-title,
 .paper-page__series > h2 {
   margin: 0 0 16px;
-  color: rgba(56, 52, 55, 0.56);
+  color: var(--pp-muted);
   font-size: 12px;
   font-weight: 780;
   letter-spacing: 0.09em;

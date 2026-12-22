@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { renderMapInto } from '../../framer-map/bootstrap.mjs';
+import { moves, useStill } from '../../lib/stillness';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 
 /**
@@ -117,11 +118,27 @@ export default function WorldMap({
   // simplest guarantee.) The patched `delay` in chunk-5swt4qjj.mjs
   // polls this flag after each setTimeout, so any state we publish here
   // takes effect on the next tick.
+  const still = useStill();
   if (typeof globalThis !== 'undefined') {
-    globalThis.__FRMR_AUTOCYCLE_PAUSED__ = paused;
+    globalThis.__FRMR_AUTOCYCLE_PAUSED__ = paused || still;
   }
 
   const mountRef = useRef(null);
+
+  // A map that travels, in view: the visitor gets a way to stop it.
+  useEffect(() => {
+    if (paused || !mountRef.current) return undefined;
+    let done = null;
+    const seen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !done) done = moves();
+      else if (!e.isIntersecting && done) done = done();
+    });
+    seen.observe(mountRef.current);
+    return () => {
+      seen.disconnect();
+      done?.();
+    };
+  }, [paused]);
   const cleanupRef = useRef(null);
   const transitionNavigate = useTransitionNavigate();
   const navigateRef = useRef(transitionNavigate);
@@ -153,6 +170,24 @@ export default function WorldMap({
       }
     };
   }, [variant]);
+
+  // Framer draws the pin of the city on show as a link around an empty box:
+  // nothing for a screen reader to say, and it leads nowhere (href="./").
+  useEffect(() => {
+    const node = mountRef.current;
+    if (!node) return undefined;
+    const name = () => {
+      for (const a of node.querySelectorAll('a[href]:not([aria-label])')) {
+        if (a.textContent.trim()) continue;
+        const city = cityFromName(a.getAttribute('data-framer-name') || '') || currentCityRef.current;
+        a.setAttribute('aria-label', city ? `NICU ${city}` : 'World map');
+      }
+    };
+    name();
+    const changed = new MutationObserver(name);
+    changed.observe(node, { childList: true, subtree: true });
+    return () => changed.disconnect();
+  }, []);
 
   useEffect(() => {
     const node = mountRef.current;

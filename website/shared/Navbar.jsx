@@ -115,7 +115,7 @@ export default function Navbar() {
           type="button"
           aria-expanded={open}
           onClick={toggle}
-          className={`flex items-center justify-center rounded-full border-0 cursor-pointer ${active ? 'bg-[#529c9c] text-white' : 'bg-transparent text-[#232324]'}`}
+          className={`flex items-center justify-center rounded-full border-0 cursor-pointer ${active ? 'bg-[#3a7f7f] text-white' : 'bg-transparent text-[#232324]'}`}
           style={{ fontFamily: NAV_FONT, fontWeight: 500, fontSize: isMobile ? 16 : 18, padding: isMobile ? '0 10px' : '0 24px', height: navCellHeight }}
         >
           More
@@ -237,7 +237,7 @@ export default function Navbar() {
   if (isCompactMobile) return null;
 
   return (
-    <nav ref={navRef} data-app-navbar className="fixed inset-x-0 top-0 z-40 bg-white flex items-center justify-between" style={{ height: 60, borderBottom: '1px solid rgba(28, 54, 100, 0.08)', boxShadow: '0 1px 2px rgba(28, 54, 100, 0.05), 0 2px 8px -2px rgba(28, 54, 100, 0.06)' }}>
+    <nav ref={navRef} data-app-navbar aria-label="Pages of the site" className="fixed inset-x-0 top-0 z-40 bg-white flex items-center justify-between" style={{ height: 60, borderBottom: '1px solid rgba(28, 54, 100, 0.08)', boxShadow: '0 1px 2px rgba(28, 54, 100, 0.05), 0 2px 8px -2px rgba(28, 54, 100, 0.06)' }}>
       {/* Logo */}
       <div className="flex items-center h-full pl-6 pr-4">
         <FaviconLogo onClick={() => {
@@ -313,7 +313,7 @@ export default function Navbar() {
                   {active && (
                     <motion.span
                       key="active-pill"
-                      className="absolute inset-0 z-20 rounded-full bg-[#529c9c]"
+                      className="absolute inset-0 z-20 rounded-full bg-[#3a7f7f]"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}

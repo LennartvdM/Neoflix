@@ -517,20 +517,30 @@ const ScrollSnap = ({ children }) => {
           70% { transform: scale(1.35); opacity: 0; }
           100% { transform: scale(1.35); opacity: 0; }
         }
+        .arrow-dot-hit {
+          width: 24px;
+          height: 24px;
+          padding: 0;
+          border: 0;
+          background: none;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          cursor: pointer;
+        }
         .arrow-dot {
           width: 8px;
           height: 8px;
           border-radius: 50%;
           background: rgba(255,255,255,0.25);
           transition: all 0.35s ease;
-          cursor: pointer;
         }
         .arrow-dot.active {
           background: #fff;
           box-shadow: 0 0 8px rgba(255,255,255,0.5);
           transform: scale(1.3);
         }
-        .arrow-dot:hover:not(.active) {
+        .arrow-dot-hit:hover .arrow-dot:not(.active) {
           background: rgba(255,255,255,0.5);
         }
         @media (max-width: 599px) {
@@ -546,6 +556,7 @@ const ScrollSnap = ({ children }) => {
 
       <nav
         ref={dotNavRef}
+        aria-label="Sections of this page"
         className="scrollsnap-dotnav fixed right-7 z-50 flex flex-col items-center"
         style={{
           gap: '12px',
@@ -566,17 +577,18 @@ const ScrollSnap = ({ children }) => {
           <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
         </button>
 
-        <div className="flex flex-col items-center" style={{ gap: '8px' }}>
+        <div className="flex flex-col items-center">
           {Array.from({ length: sectionCount }, (_, i) => (
-            <div
+            <button
               key={i}
-              className={`arrow-dot${i === currentIndex ? ' active' : ''}`}
+              type="button"
+              className="arrow-dot-hit"
               onClick={() => scrollToIndex(i)}
-              role="button"
-              tabIndex={0}
               aria-label={`Go to section ${i + 1}`}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') scrollToIndex(i); }}
-            />
+              aria-current={i === currentIndex ? 'true' : undefined}
+            >
+              <span className={`arrow-dot${i === currentIndex ? ' active' : ''}`} />
+            </button>
           ))}
         </div>
 

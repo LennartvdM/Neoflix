@@ -21,3 +21,8 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - name: Build the site (same script Netlify runs)
         run: bash build.sh
+      # A page can compile and still stop while it draws. The runner has Chrome.
+      - name: Open every page in a browser
+        run: |
+          npm install --global playwright-core@1.56.0
+          NODE_PATH="$(npm root -g)" BROWSER_CHANNEL=chrome node website/scripts/open-check.mjs

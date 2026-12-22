@@ -203,12 +203,12 @@ export default function BlogPage({ sections, scrollTo, pageTitle }) {
                 ? '#ffffff'
                 : isHovered
                 ? '#c4ccd6'
-                : '#666f7c';
+                : '#7d8793';
               const textColor = isActive
                 ? '#ffffff'
                 : isHovered
                 ? '#c4ccd6'
-                : '#666f7c';
+                : '#7d8793';
               // Divider above the Contact pin in the /neoflix index.
               const dividerAbove = s.id === 'contact' && idx > 0;
               return (
@@ -457,7 +457,7 @@ export default function BlogPage({ sections, scrollTo, pageTitle }) {
         }
         .blog-body p { margin: 0 0 1.35em 0; }
         .blog-body p:last-child { margin-bottom: 0; }
-        .blog-body a { color: #529c9c; text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
+        .blog-body a { color: #3a7f7f; text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
         .blog-body a:hover { color: #48c1c4; }
         .blog-body strong { font-weight: 700; color: #383437; }
         .blog-body em { font-style: italic; }

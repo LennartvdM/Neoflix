@@ -39,6 +39,9 @@ working in; they're short, and GitHub renders them when browsing too.
   (persistent video backdrop), `ScrollSnap` + `SectionManager` +
   `ScrollSection` (desktop home), `TransitionContext` (shared direction
   state). It is deliberate and documented in-file; read before changing.
+  **What moves by itself can be stopped by the visitor** (`lib/stillness.js`,
+  `shared/PauseButton.jsx`; WCAG 2.2.2). A video needs nothing for it;
+  anything else that moves or changes on a timer asks `useStill()`.
 - **The Studio** → `website/studio/`, served at `/studio/`: the GitBook-style
   editor the owner's client uses (toolbox, homepage both surfaces, /neoflix,
   /publications, SEO). `STUDIO.md` documents it; read rule 13 before
@@ -359,7 +362,9 @@ working in; they're short, and GitHub renders them when browsing too.
 
 ## Verifying changes
 
-- `bash build.sh` must pass (includes smoke checks).
+- `bash build.sh` must pass (includes smoke checks). It compiles; it opens
+  nothing. After a change to a component, `cd website && npm run check:pages`
+  opens every page in a browser. CI does too.
 - Touched `website/studio/`, a content module, or `docs-content/` parsing?
   `cd website && npm run test:studio` too.
 - For visual changes, screenshot with Playwright against a static server on

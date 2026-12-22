@@ -149,7 +149,7 @@ export default function MobileNeoflixPage({ sections, scrollTo }) {
   }, [transitionNavigate]);
 
   return (
-    <main ref={scrollRef} className="mobile-neoflix" aria-label="Neoflix">
+    <div ref={scrollRef} className="mobile-neoflix">
       <section
         className="mobile-neoflix__hero"
         aria-label="Neoflix introduction"
@@ -285,6 +285,6 @@ export default function MobileNeoflixPage({ sections, scrollTo }) {
       })}
 
       <div className="mobile-neoflix__bottom-spacer" aria-hidden="true" />
-    </main>
+    </div>
   );
 }

@@ -188,7 +188,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
           </div>
         </aside>
 
-        <main className="pi-main">
+        <div className="pi-main">
           {parts.map((part) =>
             part === 'heading' ? (
               <React.Fragment key="heading">
@@ -256,7 +256,7 @@ export default function PublicationsIndex({ sections, bundle, scrollTo }) {
               version.
             </p>
           </footer>
-        </main>
+        </div>
       </div>
     </div>
   );

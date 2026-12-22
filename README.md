@@ -110,6 +110,13 @@ Run the post-build assertions on their own:
 node website/scripts/smoke-check.mjs --out dist
 ```
 
+Open every page of that build in a browser (needs Playwright; GitHub does this on every
+pull request):
+
+```bash
+cd website && npm run check:pages
+```
+
 **Run `bash build.sh` before pushing anything non-trivial.** It compiles
 everything, regenerates the per-route HTML, and runs nine assertions that catch
 the structural breakage a compile can't see (missing share image, a route with

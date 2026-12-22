@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './shared/Navbar';
 import MobileDock from './shared/MobileDock';
+import PauseButton from './shared/PauseButton';
 import RouteSlider from './shared/motion/RouteSlider';
 import BackdropProvider from './shared/backdrop/BackdropProvider';
 import { TransitionProvider } from './shared/motion/TransitionContext';
@@ -77,6 +78,7 @@ function AppShell() {
         Skip to content
       </a>
       <Navbar />
+      <PauseButton />
       {/* The pages render position:fixed inside RouteSlider, so this
           <main> contributes no layout of its own — it exists as the
           landmark and focus target for the skip link and for the

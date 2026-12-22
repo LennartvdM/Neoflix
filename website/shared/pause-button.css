@@ -1,0 +1,32 @@
+/* Quiet on purpose: it has to be there, not to be noticed. */
+.pause-button {
+  position: fixed;
+  left: 16px;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(14, 28, 49, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.pause-button:hover { color: #fff; background: rgba(14, 28, 49, 0.85); }
+.pause-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 599px) {
+  /* Level with the dock. */
+  .pause-button { left: 14px; bottom: calc(max(18px, calc(env(safe-area-inset-bottom) + 12px)) + 12px); }
+}
+@media (max-width: 768px) {
+  /* The toolbox stands alone here: its page covers the film, so nothing is seen to move. */
+  :root:has(.docs-main) .pause-button { display: none; }
+}
+@media print { .pause-button { display: none; } }
+
+:root[data-still] *, :root[data-still] *::before, :root[data-still] *::after { animation-iteration-count: 1 !important; }

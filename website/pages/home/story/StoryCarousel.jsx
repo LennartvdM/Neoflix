@@ -79,8 +79,9 @@ const MedicalCarousel = memo(function MedicalCarousel({ current, hoveredIndex, i
       }}
       onMouseEnter={() => interactionsEnabled && setVideoHover?.(true)}
       onMouseLeave={() => interactionsEnabled && setVideoHover?.(false)}
+      // A shortcut for the mouse. The sentences beside it are buttons that lead
+      // to the same place, for a keyboard and a screen reader.
       onClick={onCarouselClick ? () => onCarouselClick(current) : undefined}
-      role={onCarouselClick ? 'link' : undefined}
     >
       {/* Static base video (focus) as persistent background */}
       <div

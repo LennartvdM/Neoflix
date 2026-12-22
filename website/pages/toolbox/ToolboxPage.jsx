@@ -170,7 +170,7 @@ export default function DocsPage() {
             </aside>
           )}
 
-          <main className="docs-main">
+          <div className="docs-main">
             {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
             <article className="docs-article" key={slug} data-printed-from={`From the ${SITE_NAME} toolbox · ${SITE_HOST}/toolbox`}>
               <ArticleHead crumbs={crumbs} number={number} title={title} description={description} />
@@ -209,7 +209,7 @@ export default function DocsPage() {
             </article>
 
             {page ? <DocsTocRail ast={page.ast} scrollContainerRef={scrollRef} /> : null}
-          </main>
+          </div>
         </div>
       </div>
 

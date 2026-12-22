@@ -97,7 +97,7 @@ const VimeoSection = ({ inView }) => {
       >
         <iframe
           ref={iframeRef}
-          title="vimeo-player"
+          title="Film, played by Vimeo"
           src={VIMEO_SRC}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"

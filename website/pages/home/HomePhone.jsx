@@ -473,7 +473,7 @@ export default function MobileHome() {
           />
         )}
         {panel.logo && (
-          <div className="mobile-home__brand" aria-label="Neoflix">
+          <div className="mobile-home__brand">
             <img
               className="mobile-home__logo"
               src={panel.logo}
@@ -500,10 +500,9 @@ export default function MobileHome() {
   };
 
   return (
-    <main
+    <div
       ref={scrollRef}
       className="mobile-home"
-      aria-label="Neoflix mobile introduction"
       onScroll={handleScroll}
     >
       <div
@@ -532,6 +531,6 @@ export default function MobileHome() {
       {MOBILE_PANELS.slice(INTRO_SEQUENCE_COUNT).map((panel, index) => (
         renderPanel(panel, index + INTRO_SEQUENCE_COUNT)
       ))}
-    </main>
+    </div>
   );
 }

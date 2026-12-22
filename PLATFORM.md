@@ -100,6 +100,8 @@ What ties it to Neoflix, largest first:
 - [x] Nothing an editor writes can stop the site from being built. See the log.
 - [x] The day this goes live, rehearsed with two editors in the middle of
       something. See the log.
+- [x] The site passes the automatic accessibility rules a public institution goes by. See
+      the log.
 - [x] Words an editor typed are not lost when a tab, a browser or the internet stops. See
       the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
@@ -151,6 +153,9 @@ What ties it to Neoflix, largest first:
   is writing in the Studio, and ask editors to reload it afterwards: the version that is live
   now can reload itself while someone types, shortly after any publish. Change requests,
   unsaved words, sign-ins and invited people all come through. No new setting is needed.
+- **Accessibility, for a public institution.** The automatic rules pass (see the log), but they
+  find only part of it. If the hospital counts this site as one of its own, it will want an
+  audit by a person and a statement on the site. That is its call; no statement is on the site.
 
 Decisions that aren't the code's to take. Until they are taken, the
 default applies.
@@ -900,3 +905,19 @@ once; ninety words typed in a field without a letter out of place. *Learned:* to
 Studio first asked GitHub for the page's old text; a tab that is closing doesn't
 get that answer. Keep first, ask after. *Not proven:* in Safari and
 Firefox; only Chromium was at hand. *Neoflix:* all of its editors have this.
+
+**2026-12-22, can everybody use the site?** *Expected:* a hospital's checks would find a lot.
+*Measured:* all 84 pages, as a laptop and as a phone, against the automatic rules of WCAG 2.2 at A
+and AA; the keyboard alone; 400% zoom. *Good already:* zoom, the keyboard, the reading
+pages. *Found and fixed:* films nobody could stop (now a small button, for everything that moves
+by itself); the bar's active name, the Neoflix page's contents and small print on the
+papers, too faint by up to a third; dots of 8 pixels to hit; links on the map without a
+name, and pictures on the homepage that called themselves a link without one; two "main"
+parts on a page. *Proven:* none of those rules fails any more; the button
+stops and restarts everything on a laptop, a phone and an iPad both ways up. *Looks
+different:* the teal behind the active name is darker, and the button. *Mine:*
+one hook in the wrong place took down /neoflix, and the build passed all the same: it opens
+no page. So now a check does, on every pull request; with the bug put back it fails. *Left:*
+headings that skip a level (17 pages) are an editor's words, and Site health names them
+already; whether white text over a moving film is readable, a machine can't tell. *Not proven:* with a screen reader,
+or by someone who needs one; and the check has yet to run at GitHub itself.

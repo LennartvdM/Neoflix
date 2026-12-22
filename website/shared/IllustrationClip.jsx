@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useStill } from '../lib/stillness';
 import { prefersReducedMedia, stillFor } from '../lib/utils/reducedMedia';
 
 /**
@@ -75,7 +76,7 @@ function armUnlockListener() {
 
 export default function IllustrationClip({
   src,                     // clip URL, or undefined to load nothing yet
-  play = false,            // caller owns the decode budget
+  play: wanted = false,    // caller owns the decode budget
   playbackRate = 1,
   preload = 'metadata',
   onReady,                 // first frame is up (or the clip failed) — once per src
@@ -83,6 +84,8 @@ export default function IllustrationClip({
   style,
   ...rest                  // spread onto the video (draggable, data-*)
 }) {
+  const still = useStill(); // the visitor may have stopped what moves
+  const play = wanted && !still;
   const videoRef = useRef(null);
   const playRef = useRef(play);
   const rateRef = useRef(playbackRate);
@@ -179,11 +182,11 @@ export default function IllustrationClip({
   // styling, none of the decoders. Evaluated once per mount — these
   // signals don't change mid-visit in practice.
   const [reduced] = useState(prefersReducedMedia);
-  const still = reduced ? stillFor(src) : null;
-  if (still) {
+  const picture = reduced ? stillFor(src) : null;
+  if (picture) {
     return (
       <img
-        src={still}
+        src={picture}
         alt=""
         className={className}
         style={{ ...SURFACE_STYLE, ...style }}
@@ -202,6 +205,7 @@ export default function IllustrationClip({
 
   return (
     <video
+      data-clip=""
       ref={attachVideo}
       className={className}
       style={{ ...SURFACE_STYLE, ...style }}

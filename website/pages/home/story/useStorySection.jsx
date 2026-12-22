@@ -1,3 +1,4 @@
+import { useStill } from '../../../lib/stillness';
 import { useState, useRef, useEffect, useLayoutEffect, useMemo, useCallback, useReducer } from 'react';
 import React from 'react';
 import { useSectionLifecycle } from '../../../lib/hooks/useSectionLifecycle';
@@ -116,6 +117,7 @@ export function useMedicalSection({ inView, story = 'pressure' }) {
     captionTop, headerHeight, videoTop,
     collectionTop, videoAndCaptionTop, navbarHeight,
   } = measurements;
+  const still = useStill();
   const { isPaused, hoveredIndex, videoHover, interactionsEnabled: revealInteractionsEnabled } = interaction;
   // The entrance ceremony flips revealInteractionsEnabled once the reveal has
   // played; the exported flag also requires the videos to actually be ready, so
@@ -309,13 +311,13 @@ export function useMedicalSection({ inView, story = 'pressure' }) {
     if (sectionState !== 'entering' && sectionState !== 'active') return;
 
     const id = setInterval(() => {
-      if (!isPaused) {
+      if (!isPaused && !still) {
         setBarKey((k) => k + 1);
         setCurrentVideo((c) => (c + 1) % 3);
       }
     }, TABLET_AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [isTabletLayout, isLandscapeTablet, isPaused, sectionState]);
+  }, [isTabletLayout, isLandscapeTablet, isPaused, still, sectionState]);
 
   useEffect(() => {
     if (isTabletLayout || isLandscapeTablet) {
