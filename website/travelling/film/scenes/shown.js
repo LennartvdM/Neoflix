@@ -17,17 +17,20 @@
  *
  * Going from one unit to another is going round the recording: the pair is
  * placed by an angle and a distance from the middle, so it never crosses it.
- * Every unit's loop runs from when it was chosen (`loop`), also the one
- * that is being left.
+ * What there is to tell runs from when a unit was chosen (`loop`), also in the
+ * one that is being left; and it is told again, but not on the beat (`reel`): in
+ * between they sit there with it, and with each other.
  *
  * `melt`, `blend`, `present` and `loop` are used by other scenes too.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice, wave } from '../kit.js';
+import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
+import { improv, settles, whole } from '../improv.js';
+import { life, reel } from '../life.js';
 
 /** Everything in `group` in one mesh per colour, a little coarser (for what never moves in itself). */
 export function melt(group) {
@@ -64,7 +67,15 @@ export function blend(a, b, k) {
 
 // ── the places ───────────────────────────────────────────────────────
 const DEG = Math.PI / 180;
-const LAP = 13; // seconds of a loop
+const LAP = 13; // seconds in which it is told
+const AGAIN = [
+  reel((n, r) => [[0, 10.3, mix(6, 12, r(1))], [10.3, LAP, mix(2.5, 5.5, r(2))]], { seed: 11 }), // it lies in their hands
+  reel((n, r) => [[0, 8.6, mix(9, 16, r(1))], [8.6, LAP, mix(2.5, 5, r(2))]], { seed: 12 }), // they watch it
+];
+/** One of them looks up after it, now and then; or the one looks at the other. */
+const LOOKS = [2, 3].map((n) => improv({ looks: [3, 4.8] }, { seed: 20 + n, pause: [4.5, 11] }));
+const PAIR = improv({ asks: [3, 4.6] }, { seed: 24, pause: [4, 10] });
+const BEATS = [[0.6, 2.0, 4.4, 6.4, 8.6, 10.5], [1.6, 4.4, 8.6, 9.5]];
 /**
  * pair: where the parents are, `a` degrees round the middle (0 = right,
  *   90 = towards us) at distance `r`, facing `f` (degrees, 0 = towards us)
@@ -178,7 +189,8 @@ export default function shown({ scene }) {
       const at = step(WAIT, round < 1 ? step(from, PLACES[unit], round) : PLACES[unit], come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
-      const lapOf = (n) => loop(now, n, 4.5) % LAP;
+      const turnOf = (n) => AGAIN[n](loop(now, n, 4.5));
+      const lapOf = (n) => turnOf(n).p;
       const lap = lapOf(0); // Leiden's
 
       // The recording: on its way, slower, all but a turn of the head.
@@ -186,7 +198,7 @@ export default function shown({ scene }) {
       const going = 1 - seg(t, 1.2, 2.8);
       const { x, y, z, ry, s } = at.hero;
       const start = seg(t, 0, 1.4);
-      const on = 0.16 * wave(clock, 11) * (P + M);
+      const on = 0.09 * settles(clock, { seed: 25, every: [5, 10], takes: 2.4 })[0] * (P + M);
       Object.assign(hero, {
         x: mix(HOME.x, x, start) + on,
         y: y + 0.035 * Math.sin(clock * 0.8),
@@ -196,7 +208,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
-      Object.assign(cam, at.cam, { x: at.cam.x });
+      Object.assign(cam, at.cam, { beat: 100 * unit + (unit < 2 ? turnOf(unit).beat * 10 + BEATS[unit].filter((s_) => lapOf(unit) > s_).length : LOOKS[unit - 2](loop(now, unit, 4.5)).n) });
 
       // Stones go by under it.
       const gone = 5.6 * (t < 2.9 ? 1 - (1 - clamp(t / 2.9)) ** 2 : 1);
@@ -227,9 +239,9 @@ export default function shown({ scene }) {
       const talk = span(lap, 6.2, 6.8, 8.6, 9.4);
       // Vienna: one turns to the other, and the child is lifted to see.
       const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
-      const aside = span(lapOf(1), 4.2, 5.4, 6.8, 8) * V;
+      const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, 4.5)), 0.9) * turnOf(1).rest) * V;
       // No: once a round one of them looks up after it, and back to the child.
-      const looks = (n) => span(lapOf(n), 5.2, 6.4, 7.6, 8.8);
+      const looks = (n) => whole(LOOKS[n - 2](loop(now, n, 4.5)), 1.1);
       const up = looks(2) * P + looks(3) * M;
       const down = at.down;
       const wide = at.pair.wide;
@@ -240,7 +252,11 @@ export default function shown({ scene }) {
         one.rotation.y = -side * (0.16 + 0.12 * down) + (i ? -0.1 : 0.1) * V;
         const turn = i ? -0.9 * aside - 0.75 * down * (1 - up) + 0.5 * up : 0.55 * gaze * L + 0.35 * aside + 0.2 * down;
         const bow = i ? 0.95 * gaze * L + 0.75 * down * (1 - up) : 0.55 * gaze * L + 0.95 * down;
-        p.look(turn, bow).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
+        // And small things: how one sits, where one looks. The hands have the child.
+        const own = life(t, 400 + i, { at: [[0, 0], [0.12, 0.1], [-0.1, 0], [0.05, 0.18], [-0.05, -0.08]], every: [2.5, 6.5] });
+        p.rotation.z = own.roll * come;
+        p.scale.y = 1 + (own.tall - 1) * 0.7 * come;
+        p.look(turn + own.look * come, bow + own.down * 0.6 * come).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
       });
       const rock = 0.05 * Math.sin(clock * 0.7);
       child.position.set(0.04 + rock, 0.5 + 0.26 * lift + 0.015 * b1, 0.34 + 0.04 * lift);
