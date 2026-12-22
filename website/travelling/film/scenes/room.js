@@ -2,7 +2,8 @@
  * The room: "Who is in the room?"
  *
  * JOURNEY. The one who looks alone is not alone: a second beside them, a
- * third; the box grows into a screen and the rows fill from both sides.
+ * third; the box grows into a screen, with the recording on it as it was
+ * made, and the rows fill from both sides.
  * PLACE. Leiden: seventeen, the two tones mixed all through; what is said
  * goes from one to one other; and it is the nurses' handover: some get up
  * and go, others come. Vienna: every tone, size and shape, the rows run
@@ -18,11 +19,13 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
-import { BOX, HOME, makeHero } from '../hero.js';
+import { OPEN, SCREEN as PICTURE, headcam } from '../headcam.js';
+import { BOX, HOME, SCREEN_DEEP, makeHero } from '../hero.js';
 import { CAMERA_HOME } from '../stage.js';
 import { crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 5.2;
+const SHOWS = [1.5, 2.6]; // the recording comes on
 const START = 0.6 * J; // when `since` starts running on arrival
 const MOVE = 1.9; // seconds in which one arrangement becomes the next
 const col = (c) => new THREE.Color(c);
@@ -237,14 +240,22 @@ const VIEW = [
   () => ({ hero: { s: 0.98, x: SCREEN[0].x, y: 2.1, z: SCREEN[0].z - 0.3, ry: 0.1 }, cam: { x: 0, y: 6.9, z: 19.6, ty: 0.75, tz: 0.4 }, light: { x: 0, z: 0.6, w: 5.6, d: 1.6, k: 0.7 } }),
 ];
 
-export default function room() {
+export default function room({ scene }) {
   const group = new THREE.Group();
+  // What they are all looking at: the recording itself.
+  const film = headcam(scene);
+  const wanted = { need: [true, false, false, false], first: false };
+  const lens = { ...film, of: 'room', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(TOTAL);
   const light = pool('#ffffff');
   const said = word({ from: INK.indigo, to: INK.teal, r: 0.03, arch: 0.75 });
   // Melbourne's second screen. Its lamp stays out: a lamp more or less would cost every material a new shader.
   const twin = makeHero();
   twin.children.filter((o) => o.isPointLight).forEach((o) => twin.remove(o));
+  const theirs = film.panes[1].clone(); // the same work by others
+  theirs.scale.set(PICTURE.w / OPEN.s, PICTURE.h / OPEN.s, 1);
+  theirs.position.z = PICTURE.z / OPEN.s;
+  twin.add(theirs);
   const pulse = [0, 1].map(() => {
     const h = hoop(1, 0.02, veil(INK.teal, 0.9));
     h.rotation.x = -Math.PI / 2;
@@ -280,10 +291,11 @@ export default function room() {
 
   return {
     group,
+    lens,
     journey: J,
     turn: MOVE,
     still: 17,
-    update({ t, entered = t, unit, prev, since, prevSince = 60, out, clock, hero, cam }) {
+    update({ t, entered = t, unit, prev, since, prevSince = 60, out, left, clock, hero, cam }) {
       const before = prev ?? 0;
       // On arrival everyone comes into one room first; then it becomes this unit's.
       const s = prev === null ? since - GATHER : since;
@@ -297,6 +309,16 @@ export default function room() {
       const big = seg(t, 1.4, 3.7);
       const [h, c] = [view('hero', HOME), view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
+      // The hands let go, the picture comes on, and behind it the box becomes thin and empty.
+      const flat = seg(t, SHOWS[1], SHOWS[1] + 0.8);
+      Object.assign(hero, { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - seg(t, SHOWS[0] - 0.4, SHOWS[0] + 0.1), glass: 1 - flat, light: 0.5 * (1 - flat) });
+      const came = left ? 0 : film.take(group);
+      const melt = Math.max(1 - seg(t, ...SHOWS), t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
+      lens.on = film.holds(group) && melt < 0.995;
+      if (film.holds(group)) {
+        if (!left) film.on(clock);
+        film.show({ melt, lit: 0 });
+      }
       for (const f in c) cam[f] = mix(CAMERA_HOME[f], c[f], seg(t, 0.5, 3.2));
       cam.x += seg(t, J, J + 3) * 0.7 * Math.sin(clock * 0.2);
       // Coming back to it from the other side, it is not there all at once.
@@ -310,8 +332,9 @@ export default function room() {
       const k2 = (unit === 3 || before === 3 ? two : 0) * (1 - seg(out, 0, 0.8)) * back;
       if (k2 > 0.02) {
         const e = clamp(two);
-        twin.draw({ ...HOME, x: mix(0, SCREEN[1].x, e), y: hero.y, z: mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)), ry: -0.1 * e, s: hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, light: 0 }, clock + 2.6);
-      } else twin.visible = false;
+        twin.draw({ ...HOME, x: mix(0, SCREEN[1].x, e), y: hero.y, z: mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)), ry: -0.1 * e, s: hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, light: 0, deep: SCREEN_DEEP, doing: 0, hands: 0, glass: 0 }, clock);
+        wanted.need[1] = true;
+      } else twin.visible = wanted.need[1] = false;
 
       // Each unit's own clock. A room they only pass through on arrival has none.
       const L = resting(unit, t, since);

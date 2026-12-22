@@ -8,8 +8,10 @@ is in `README.md`; this file is why they were tried.
 ## Next
 
 - **First person at the questions.** Into the first (round 37), and to
-  Vienna there (round 40). From the second question on the recording is
-  the porcelain box again: hands without arms, seen from the front.
+  Vienna there (round 40), and on the screens of "Who is in the room?"
+  (round 41). At the others the recording is still the porcelain box: hands
+  without arms, seen from the front. "What changed" is next (it comes from
+  the room), then "Can the family see it?" (they get a small copy).
   Melbourne's camera on its magnets could be stepped into as well.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
@@ -41,6 +43,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 41. The room watches the recording (2026-12-22)
+
+**Expected:** the story teaches what the footage looks like: from someone's
+eyes, with sleeves and four corners. In "Who is in the room?" some twenty
+people sat watching a porcelain box with loose hands in it. If that is a
+screen with the recording itself, it is one piece of footage from the first
+sentence to here.
+
+**Now** on the way in the hands let go, the picture comes on, and behind it
+the box becomes as thin as the screen that was carried. In Melbourne the two
+groups watch two recordings, by other hands. Voice, corners and glances go on
+as they do in the story. **Kept.** It costs about the same: the box is empty,
+the recording is drawn on its own (which the strip's count leaves out).
+
+**Learnt:** the picture has to come after the hands, not with them: they reach
+out of the box, through anything hung on its front.
 
 ### 40. To Vienna through the glasses (2026-12-22)
 
