@@ -60,6 +60,48 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 54. Hands that are somebody's (2026-12-22)
+
+**Asked** (the owner): "let's improve his recorded hands, make it
+cartoonishly skillful, that doesn't mean rapid, but … eccentric and distinct
+… new hand models or better articulated ones, and better arms". **Before:**
+two mittens on tubes. **Now** (`hands.js`) one skin over nineteen bones: a
+sum of soft rods turned into a surface once, in gloves, on sleeves with an
+elbow and folds. What they do (`handiwork.js`): the right one leads the thread
+with an instrument between two fingers, the little one up; where the way turns
+it lingers and lets the instrument go round between its fingers. The left one
+feels the child breathe, drums, walks over the blanket on two fingers, counts
+the breaths, and says "all right" to whoever stands across.
+
+**Seen:** at true size the arms were all there was; larger hands and elbows
+that come from below gave the child back. Both hands wanted to be at the head
+at once: the left one now makes room. **Each of the four units has habits of
+its own**, so "the same work, by other hands" is now something you can see.
+
+### 53. Someone who really acts (2026-12-22)
+
+**Asked** (the owner): "He should physically draw his practice curve on the
+white board, and physically pick the notes and place them from the whiteboard
+on the screen. Let's not be mean and meagre about the animations". **Now**
+the desk is a piece of twenty seconds: that's it! / off from the desk, once
+round on the chair, hop / the curve drawn with all of them, on their toes and
+down again / the pen spins back to its ledge / three notes slapped on where
+the questions are, and written / one in the one hand, one in the other, and
+the third on the forehead, where the camera was / a look at us / a jump for
+the highest / and into the chair they pull up. `acting.js` is for whoever does
+this next: gather, stretch, squash, settle; hands that really hold it.
+
+**Seen:** the board ran out of the window; the camera now goes along to it.
+
+### 52. Masks, strings, hair, and a full team (2026-12-22)
+
+**Asked** (the owner): masks at the table; little strings at the back of every
+cap, in its colour; no cap for patients and who is not medical; more than one
+assistant where the head camera goes; the camera just sits on the forehead.
+**Now** all of that: `mask`, the bow in `capGeometry`, and `hair` in `kit.js`;
+`CREW` in `headcam.js`, with a tray, and a monitor that keeps going. A newborn
+keeps its little hat.
+
 ### 51. Not a ghost hospital (2026-12-22)
 
 **Asked** (the owner): "The hospital corridors should have more NPCs …

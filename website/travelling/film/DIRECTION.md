@@ -101,8 +101,10 @@ faces. What we do learn from it:
 - **Large heads on small, plain bodies.** A head is most of what one sees,
   so a small turn of it is an event. Ours wear a theatre cap in their own
   tone (`person`, `capGeometry` in `kit.js`), which leaves the front free:
-  without a face one still sees at once who looks where. Parents and
-  visitors wear none (`cap: false`).
+  without a face one still sees at once who looks where. It is tied at the
+  back with two strings of its colour. **A cap is for who is medical**:
+  patients, families, the janitor have hair (`hair`); a newborn has its own
+  little hat. **A mask is for the table**, nowhere else.
 - **The picture holds still and one thing changes.** During a dry beat the
   camera, the frame and everybody else stand still.
 - **Nothing in the background**, two or three people, side by side, turned
@@ -267,6 +269,8 @@ Parts: your hands, your words, your way with a patient.
   being restless on the screen. Ours stands still by then. That difference
   is how one sees that it is a recording; never ease the one or shake the
   other.
+- *The hands* (`hands.js`, `handiwork.js`): every joint, and habits. Not
+  fast; sure, and unlike anyone else's. The little finger is up.
 - *Place.* It has a weight: it leans over, they go after it.
 
 ### desk: "You see it first. What goes further is up to you."
@@ -278,8 +282,10 @@ Parts: your hands, your words, your way with a patient.
 - *Place.* It is day, and the board is empty (the owner: "an opportunity
   where he can draw on the white board, write notes and then stick to the
   screen which he takes further"). Watch, stop, run it back, watch that
-  slowly; wheel over and draw it; then three times: write it down, stick it
-  on the screen's edge. After that they look out of the window now and then.
+  slowly. Then it is acted out ("He should physically draw … sophisticated
+  pixar manouvres"): off on the chair, the curve on the board with all of
+  them, three notes beside it, and those carried to the screen's edge, the
+  third on the forehead. After that they look out of the window now and then.
   Who comes back finds them there, with all of it done.
 
 ### peer: "Then show one colleague. Can they follow it?"

@@ -201,7 +201,7 @@ export const POSES = {
 };
 export const blend = (a, b, k) => (k <= 0 ? a : k >= 1 ? b : a.map((v, i) => mix(v, b[i], k)));
 
-const GLOVE = '#cdeef4';
+const GLOVE = '#bfe7f1';
 export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
   const g = new THREE.Group();
   g.rotation.order = 'YXZ';
@@ -263,9 +263,9 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
 }
 
 // ── the arm it is on ─────────────────────────────────────────────────
-const [ALONG, ROUND] = [34, 20];
+const [ALONG, ROUND] = [64, 22];
 /** A sleeve: tight at the glove, wide at the elbow, in folds where it bends. */
-export function sleeve(cloth, { fore = 1.12, upper = 1.15, thick = 1 } = {}) {
+export function sleeve(cloth, { fore = 1.3, upper = 1.35, thick = 1 } = {}) {
   const geo = new THREE.BufferGeometry();
   const n = (ALONG + 1) * (ROUND + 1);
   const [pos, nor] = [new Float32Array(n * 3), new Float32Array(n * 3)];
@@ -311,8 +311,8 @@ export function sleeve(cloth, { fore = 1.12, upper = 1.15, thick = 1 } = {}) {
       side.addScaledVector(tan, -side.dot(tan)).normalize();
       up.crossVectors(tan, side);
       const cuff = clamp(u / 0.045);
-      const folds = 0.012 * Math.sin(u * 95) * Math.max(clamp(1 - Math.abs(u - 0.5) / 0.16) * bent * 1.5, clamp(1 - Math.abs(u - 0.1) / 0.07) * 0.8);
-      const r = thick * (mix(0.088, 0.125, cuff) + 0.075 * clamp(u / 0.42) + 0.03 * clamp((u - 0.5) * 2) + folds);
+      const folds = 0.013 * Math.sin(u * 62) * Math.max(clamp(1 - Math.abs(u - 0.5) / 0.16) * bent * 1.5, clamp(1 - Math.abs(u - 0.1) / 0.07) * 0.8);
+      const r = thick * (mix(0.118, 0.158, cuff) + 0.045 * clamp(u / 0.42) + 0.03 * clamp((u - 0.5) * 2) + folds);
       for (let j = 0; j <= ROUND; j += 1) {
         const q = (j / ROUND) * Math.PI * 2;
         const [c, s] = [Math.cos(q), Math.sin(q)];
@@ -321,7 +321,7 @@ export function sleeve(cloth, { fore = 1.12, upper = 1.15, thick = 1 } = {}) {
         pos[o] = p.x + nx * r;
         pos[o + 1] = p.y + ny * r;
         pos[o + 2] = p.z + nz * r;
-        const lean = i < 2 ? -0.5 : -Math.cos(u * 95) * Math.max(clamp(1 - Math.abs(u - 0.5) / 0.16) * bent * 0.9, clamp(1 - Math.abs(u - 0.1) / 0.07) * 0.5); // the folds
+        const lean = i < 2 ? -0.5 : -Math.cos(u * 62) * Math.max(clamp(1 - Math.abs(u - 0.5) / 0.16) * bent * 0.9, clamp(1 - Math.abs(u - 0.1) / 0.07) * 0.5); // the folds
         nor[o] = nx + tan.x * lean;
         nor[o + 1] = ny + tan.y * lean;
         nor[o + 2] = nz + tan.z * lean;

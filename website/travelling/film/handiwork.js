@@ -25,10 +25,10 @@ export const lingers = (on, much = 0.72) => on - (much / (TURN * 2)) * Math.sin(
 
 /** What someone does with their hands: how they hold it, how far the wrist rolls, how high they carry the elbow, how the instrument turns, and in what order the left one goes about it. */
 const HABITS = [
-  { hold: POSES.fine, roll: 0.42, high: 0.1, dip: 0.62, twirls: 1, waves: 0.2, shifts: 0, fan: 1 },
-  { hold: POSES.dial, roll: 0.85, high: 0.5, dip: 0.85, twirls: -2, waves: 0.08, shifts: 4.1, fan: 0.4 },
-  { hold: blend(POSES.fine, POSES.wide, 0.35), roll: 0.25, high: -0.2, dip: 0.42, twirls: 2, waves: 0.34, shifts: 8.2, fan: 1.2 },
-  { hold: blend(POSES.dial, POSES.fine, 0.5), roll: 0.6, high: 0.25, dip: 0.72, twirls: -1, waves: 0.14, shifts: 10.6, fan: 0.8 },
+  { hold: POSES.fine, roll: 0.42, high: 0, dip: 0.4, twirls: 1, waves: 0.2, shifts: 0, fan: 1 },
+  { hold: POSES.dial, roll: 0.85, high: 0.45, dip: 0.6, twirls: -2, waves: 0.08, shifts: 4.1, fan: 0.4 },
+  { hold: blend(POSES.fine, POSES.wide, 0.35), roll: 0.25, high: -0.2, dip: 0.28, twirls: 2, waves: 0.34, shifts: 8.2, fan: 1.2 },
+  { hold: blend(POSES.dial, POSES.fine, 0.5), roll: 0.6, high: 0.2, dip: 0.5, twirls: -1, waves: 0.14, shifts: 10.6, fan: 0.8 },
 ];
 const EVERY = 13; // the left one goes round with the recording
 
@@ -41,13 +41,13 @@ const ripple = (p, k, at, thumb = 0) => p.map((v, i) => {
 
 export function handiwork(cloth) {
   const group = new THREE.Group();
-  const [left, right] = [gloved({ side: -1, size: 1.02 }), gloved({ side: 1, size: 1.02 })];
-  const arms = [left, right].map(() => sleeve(cloth));
+  const [left, right] = [-1, 1].map((side) => gloved({ side, size: 1.38 }));
+  const arms = [left, right].map(() => sleeve(cloth, { thick: 0.88 }));
   // The instrument: slim, with a grip.
   const tool = new THREE.Group();
-  const [stem, grip, end] = [pill(0.014, 0.5, clay(INK.sky, { roughness: 0.3 })), pill(0.03, 0.2, clay(INK.indigo)), pill(0.022, 0.03, clay(INK.mint))];
+  const [stem, grip, end] = [pill(0.02, 0.62, clay(INK.sky, { roughness: 0.3 })), pill(0.042, 0.26, clay(INK.indigo)), pill(0.034, 0.04, clay(INK.mint))];
   grip.position.y = 0.06;
-  end.position.y = 0.27;
+  end.position.y = 0.34;
   stem.position.y = 0.02;
   tool.add(stem, grip, end);
   group.add(left, right, tool, ...arms);
@@ -57,7 +57,7 @@ export function handiwork(cloth) {
   const UP = v3(0, 1, 0);
   const arm = (i, h, high) => {
     const s = i ? 1 : -1;
-    arms[i].reach(shoulder.set(s * 0.98, 0.72, 2.75), h.wrist(wrist), out.set(s, high - 0.25, 0.15), h.back(back));
+    arms[i].reach(shoulder.set(s * 1.15, 0.35, 2.5), h.wrist(wrist), out.set(s, high - 0.85, -0.1), h.back(back));
   };
 
   const mind = (n, u, clock, quiet, breath) => {
@@ -157,6 +157,11 @@ export function handiwork(cloth) {
 
       // ── left ──
       const m = mind(n, u < 0 ? 1.9 - HABITS[n].shifts + EVERY : u, clock, quiet || u < 0, breath);
+      // Two hands, one child: it makes room when the other comes over to its side.
+      const yields = ease.sine(clamp(1 - (next.x - at.x - 0.12) / 0.62));
+      at.x -= 0.28 * yields;
+      at.y += 0.06 * Math.sin(Math.PI * yields);
+      at.z += 0.2 * yields;
       arrives(at, -1);
       left.shape(blend(ripple(POSES.wide, 0.3, clock * 9 + 1, 1), m.p, ready));
       left.place(at, m.turn, m.dip, m.roll, m.by);
