@@ -41,9 +41,9 @@ first in a thought, then on a screen: it is the same picture
    where the thought was. (`onfilm`)
 5. It has to be carried. First to their own desk, high over the city, where
    they watch it alone and do not know yet what to do with it. (`desk`) Then
-   they do: they draw it on an empty board, and stick three questions on the
-   screen. (`notes`) Then one colleague: can they follow it? A piece is
-   missing in what they make of it, and it is drawn once more. (`peer`)
+   they do: they draw it on an empty board (almost right), and stick three questions on
+   the screen. (`notes`) Then one colleague: can they follow it? They
+   can't, for the drawing was wrong; it is drawn once more. (`peer`)
    Then nobody is waiting; a time has to be found that suits everyone.
    (`plan`) Then a round table, questions, and the same thread over every
    head. (`together`) What came of it is packed and goes on, to another
@@ -344,9 +344,14 @@ Parts: your hands, your words, your way with a patient.
 - *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
   colleague belongs to `office.js` (`guest`), so that they are still there
   when the screen is carried out.
-- *Place.* What they make of it is the thread with a gap (`MISSED`). The
+- *Place.* What they make of it is what is on the board, and that is wrong at
+  one end (the owner: "His first drawing on the whiteboard should be flawed,
+  almost but not quite. And then when his colleague can't figure it out he
+  realises he has to redraw it but this time the right way so they both get
+  it"). `almost` and `crosses` in `office.js`, `MISSED` is where they differ. The
   doctor watches them, not the film. They tilt their head and tap the glass;
-  "oh, that!", and the gap is drawn on the board, thicker; the film runs back,
+  "oh! it's the drawing!", all of it off with a sleeve (and out of the cloud),
+  and once more, the end of it in another colour; the film runs back,
   they follow it with a hand through the air, and it closes over their head
   too. They clap hands on it.
 

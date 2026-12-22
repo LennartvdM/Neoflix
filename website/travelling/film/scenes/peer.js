@@ -10,14 +10,18 @@
  * JOURNEY. Nobody goes anywhere: someone comes in. A head round the corner,
  * a hand: may I? Oh yes. Come, come; look!
  * PLACE. The one watches the film, the other watches the one: well? Over the
- * colleague's head comes what they make of it: the thread, but there is a
- * piece missing. Their head tilts. They tap on the glass, here, and hold up
+ * colleague's head comes what they make of it: what is on the board. And that
+ * is almost it, but not quite (the owner: "His first drawing on the whiteboard
+ * should be flawed … And then when his colleague can't figure it out he
+ * realises he has to redraw it but this time the right way so they both get
+ * it"). Their head tilts. They tap on the glass, here, and hold up
  * their hands: what do you do here? Two heads, tilted the same way; one of
- * them looks at us. Oh! That! Off from the desk, on their chair to the board;
- * they draw that piece once more, thick, throw the pen over their shoulder
+ * them looks at us. Oh! It's the drawing! Off from the desk, on their chair to
+ * the board; all of it off with a sleeve, and all of it once more, with
+ * what it was about in another colour. They throw the pen over their shoulder
  * (it knows its place) and come whirling back in time to run the film back.
  * And now the colleague goes along with it, with a hand, through the air: all
- * the way round, and the piece that was missing too. Yes! They clap their
+ * the way round, and where it was wrong too. Yes! They clap their
  * hands together over the desk, so hard that the chair goes whirling home by itself.
  * Now it can be shown to others.
  * AND ON IT GOES. It is still on, and they still like it: see `lives`.
@@ -29,7 +33,7 @@ import { headcam } from '../headcam.js';
 import { placed } from '../carry.js';
 import { path } from '../hero.js';
 import { playback } from '../playback.js';
-import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, office } from '../office.js';
+import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, almost, crosses, office } from '../office.js';
 import { notion, reach, thinker } from '../thinker.js';
 import { glances, settles } from '../improv.js';
 import { repertoire } from './repertoire.js';
@@ -39,6 +43,13 @@ const [STOP, BACK, DONE] = [2.0, 7.15, 13.4];
 const SPEEDS = [[0, 1], [STOP, 0], [BACK, -1.7], [BACK + 0.8, 0], [BACK + 1.0, 0.6], [10.2, 1]];
 const DRAW = [4.95, 6.15];
 const FLIES = [6.4, 7.05]; // the pen
+/**
+ * All seconds here are those of a story in which they draw one piece. For the
+ * sleeve it stands still, and for the whole of the line it goes slower.
+ */
+const [WIPES, DRAWS] = [1.35, 2.35];
+const EXTRA = WIPES + DRAWS - (DRAW[1] - DRAW[0]);
+const story = (s) => (s < DRAW[0] ? s : s < DRAW[0] + WIPES ? DRAW[0] : s < DRAW[0] + WIPES + DRAWS ? mix(...DRAW, (s - DRAW[0] - WIPES) / DRAWS) : s - EXTRA);
 const FOLLOWS = [8.2, 9.9]; // the hand, through the air
 const CLAP = 11.05;
 const STEP = 7.8; // of who walks, in turns a second times two pi: half of it is a foot
@@ -191,15 +202,18 @@ export default function peer({ scene }) {
   const lens = { ...inner, of: 'peer', on: false, whole: false };
   // What they make of it: the way the hand went, and the piece they did not get.
   const mark = new THREE.Group();
-  const small = (o) => o.set(o.x * 0.85, (o.y - 0.3) * 0.85, o.z * 0.2);
+  const small = (o) => o.set(o.x * 1.08, (o.y - 0.27) * 1.08, o.z * 0.2);
   const got = thread({ r: 0.05, steps: 80 });
   got.run(Array.from({ length: 30 }, (_, i) => small(path((MISSED[1] + (i / 29) * (1 - MISSED[1] + MISSED[0])) % 1))));
   const missing = thread({ r: 0.05, from: INK.teal, to: INK.teal, steps: 50 });
-  missing.run(Array.from({ length: 16 }, (_, i) => small(path(mix(...MISSED, i / 15)))));
-  mark.add(got, missing);
+  missing.run(Array.from({ length: 28 }, (_, i) => small(crosses(mix(...MISSED, i / 27), v3()))));
+  // Until then it is what was on the board.
+  const wrong = thread({ r: 0.05, from: '#a9b3d6', to: '#a9b3d6', steps: 50 });
+  wrong.run(Array.from({ length: 24 }, (_, i) => small(almost(mix(...MISSED, i / 23), v3()))));
+  mark.add(got, missing, wrong);
   const thought = notion(mark);
   group.add(thought);
-  const [tip, pen, from, air] = [v3(), v3(), v3(), v3()];
+  const [tip, pen, from, air, cloth] = [v3(), v3(), v3(), v3(), v3()];
   let had = [0, 0]; // drawn and noted, when we came in
 
   return {
@@ -210,27 +224,33 @@ export default function peer({ scene }) {
     still: JOURNEY + 2.95,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
-      const now = t - JOURNEY + (again ? DONE : 0);
+      const real = t - JOURNEY + (again ? DONE + EXTRA : 0);
+      const now = story(real);
+      const wiped = seg(real, DRAW[0], DRAW[0] + WIPES - 0.15, (x) => x);
       const there = left ? 0 : away; // the room comes; whoever sits there rides along on their chair
       const on = lives(now - DONE);
       const rests = now > DONE;
 
       // ── the same room ──
       if (!left && !room.holds(group)) {
-        had = [again ? 1 : room.drawn(), again ? 3 : inner.noted()];
+        had = [again ? 0 : room.drawn(), again ? 3 : inner.noted()];
         room.take(group);
       }
       const adds = seg(now, ...DRAW, sine);
       const one = rests ? { ...on.own } : { ...OWN, desk: 0, ...own(now) };
-      room.mark(mix(...MISSED, adds), tip);
-      // The piece, with all of them: out along it, and back.
-      const drawing = span(now, DRAW[0] - 0.1, DRAW[0] + 0.2, DRAW[1] - 0.15, DRAW[1]);
-      const [aside, high] = [clamp((tip.x - 2.45) / 0.2, -1, 1), clamp((tip.y - 1.7) / 0.14, -1, 1)];
-      one.x += 0.14 * aside * drawing;
-      one.turn -= 0.16 * aside * drawing;
-      one.tall += 0.1 * high * drawing;
-      one.lean += 0.2 * (1 - high) * drawing;
-      one.roll -= 0.1 * aside * drawing;
+      // With all of them: along with the sleeve, and then along the line, and back.
+      const wiping = span(real, DRAW[0] - 0.15, DRAW[0] + 0.1, DRAW[0] + WIPES - 0.25, DRAW[0] + WIPES + 0.05);
+      const drawing = span(real, DRAW[0] + WIPES - 0.1, DRAW[0] + WIPES + 0.25, DRAW[0] + WIPES + DRAWS - 0.25, DRAW[0] + WIPES + DRAWS);
+      const drawn_ = Math.max(wiping, drawing);
+      room.wipes(wiped, cloth);
+      room.mark(adds, tip);
+      const at_ = from.copy(cloth).lerp(tip, wiping + drawing > 0 ? drawing / (wiping + drawing) : 1);
+      const [aside, high] = [clamp((at_.x - 2.75) / 0.6, -1, 1), clamp((at_.y - 1.7) / 0.2, -1, 1) * (drawn_ > 0 ? drawing / (wiping + drawing) : 0)];
+      one.x += (0.12 + 0.34 * aside) * drawn_;
+      one.turn -= 0.16 * aside * drawn_;
+      one.tall += 0.1 * high * drawn_;
+      one.lean += 0.2 * (1 - high) * drawn_;
+      one.roll -= 0.1 * aside * drawn_;
       if (rests) {
         const [side, down] = glances(now - DONE, ITS, { seed: 3, every: [3, 8] });
         const quiet = (1 - on.on) * seg(now, DONE, DONE + 1);
@@ -257,6 +277,10 @@ export default function peer({ scene }) {
       guest.roll += walks * 0.07 * Math.sin(now * STEP);
       const nods = span(now, 12.1, 12.24, 12.28, 12.45) + span(now, 12.45, 12.6, 12.64, 12.85);
       guest.down += 0.55 * nods;
+      // Off with it? But they had only just …
+      const startles = span(real, DRAW[0] + 0.05, DRAW[0] + 0.2, DRAW[0] + 0.5, DRAW[0] + 1.0);
+      guest.tall += 0.07 * startles;
+      guest.lean -= 0.35 * startles;
       if (rests) {
         const [side, down] = glances(now - DONE, THEIRS, { seed: 8, every: [3.5, 9] });
         const [sways] = settles(now - DONE, { seed: 2, every: [4, 9], takes: 1.1 });
@@ -269,7 +293,7 @@ export default function peer({ scene }) {
       // With a hand through the air: what they knew, and what they know now.
       const k = mix(MISSED[1] - 1, MISSED[1], seg(now, ...FOLLOWS, sine));
       const goes = rests ? 0.02 + on.k * 0.34 : k; // later on: as often as they like
-      path(((goes % 1) + 1) % 1, air).set(-1.14 + air.x * 0.62, 1.42 + (air.y - 0.25) * 1.15, 0.85);
+      crosses(((goes % 1) + 1) % 1, air).set(-1.14 + air.x * 0.62, 1.42 + (air.y - 0.25) * 1.15, 0.85);
       const whole = again ? 1 : clamp((k - MISSED[0]) / (MISSED[1] - MISSED[0]));
       const grab = (at, dx = 0, dy = 0, dz = 0) => grasp(guest, [at[0] + dx, at[1] + dy, at[2] + dz]);
       const glass = [MONITOR.x - 0.72, MONITOR.y - 0.12, MONITOR.z + 0.62 * MONITOR.s + 0.12];
@@ -301,16 +325,16 @@ export default function peer({ scene }) {
         [guest.behind, [0.33, 0.62, -0.26]],
       ]);
       if (room.holds(group)) {
-        if (!left) seen = Object.assign(guest, { drew: adds });
+        if (!left) seen = Object.assign(guest, { drew: adds, wiped: again ? 1 : wiped });
         const flies = seg(now, ...FLIES, (x) => x);
         const holds_ = seg(now, DRAW[0] - 0.17, DRAW[0] - 0.02);
         const grip = again ? 0 : Math.min(holds_, 1 - flies);
-        pen.copy(tip);
+        pen.copy(tip).lerp(from.set(one.x + 0.4, 1.03, one.z + 0.05), wiping);
         // From where they let it go, behind them.
         const thrown = seg(now, FLIES[0] - 0.12, FLIES[0], quick);
         if (thrown) pen.lerp(from.set(one.x + 0.42, 1.75, one.z + 0.25), now < FLIES[0] ? thrown : 1);
         room.draw({
-          at: there, chair: { x: one.x - there, z: one.z, turn: one.turn }, ink: Math.max(had[0], seg(e, 0, 1)), more: again ? 1 : adds,
+          at: there, chair: { x: one.x - there, z: one.z, turn: one.turn }, ink: again ? 0 : Math.max(had[0], seg(e, 0, 1)), wiped: again ? 1 : wiped, right: again ? 1 : adds,
           pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
         });
       }
@@ -323,6 +347,7 @@ export default function peer({ scene }) {
       grow(thought, seg(now, 0.2, 1.0, ease.out) * (1 - clamp(out * 6)), 0.6 * (1 + 0.12 * lights));
       got.show(0, seg(now, 0.6, 1.7, ease.sine), 1, 0);
       missing.show(0, whole, whole > 0.004 ? 1 : 0, 0);
+      wrong.show(0, seg(now, 1.2, 1.8, ease.sine), again ? 0 : 1 - wiped, 0); // and off it goes, there too
 
       // ── and the one whose film it is ──
       if (!left) who.take(group, clock, 0.6);
@@ -345,6 +370,7 @@ export default function peer({ scene }) {
           [span(now, 3.62, 3.88, 4.02, 4.6), [0.3, 1.45, 0.3]], // oh, that!
           [span(now, 4.6, DRAW[0] - 0.18, DRAW[0] - 0.17, DRAW[0] - 0.02), it(...lies)],
           [seg(now, DRAW[0] - 0.17, DRAW[0] - 0.02) * (1 - seg(now, FLIES[0] - 0.12, FLIES[0], quick)), it(tip.x + 0.02, tip.y - 0.03, tip.z + 0.1)],
+          [wiping, it(one.x + 0.42, 1.0, one.z + 0.1)], // the pen waits
           [span(now, FLIES[0] - 0.12, FLIES[0], FLIES[0] + 0.03, FLIES[0] + 0.12), it(one.x + 0.4, 1.68, one.z + 0.22)],
           [whirls, [0.62, 1.15, -0.05]],
           [span(now, 8.3, 8.7, 9.95, 10.1), [0.1, 0.86, 0.42]],
@@ -362,7 +388,8 @@ export default function peer({ scene }) {
           [wait, [-0.13, 0.78, 0.44]],
           [span(now, 4.06, 4.22, 4.28, 4.42), it(0.82, DESK.y + 0.07, -0.8)],
           [rides, [-0.6, 1.1, -0.1]],
-          [span(now, DRAW[0], DRAW[0] + 0.3, 6.2, 6.4), [-0.5, 0.75 + 0.06 * Math.sin(now * 5), 0.0]],
+          [wiping, it(cloth.x, cloth.y, cloth.z + 0.05)],
+          [span(real, DRAW[0] + WIPES, DRAW[0] + WIPES + 0.35, 6.2 + EXTRA, 6.4 + EXTRA), [-0.5, 0.75 + 0.06 * Math.sin(now * 5), 0.0]],
           [span(now, 6.32, 6.44, 6.5, 6.6), it(lies[0] + 0.3, lies[1], lies[2] - 0.12)], // off from the ledge
           [whirls, [-0.62, 1.15, -0.05]],
           [span(now, 8.3, 8.7, 9.95, 10.1), [-0.1, 0.86, 0.42]],

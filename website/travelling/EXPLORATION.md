@@ -61,6 +61,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 62. Almost, but not quite (2026-12-22, the owner)
+
+His first drawing is wrong at one end: the line goes up and round where it should
+cross itself. He is happy with it. His colleague has that same wrong loop in
+their head, and it does not fit the film. So it isn't the colleague; it's the
+drawing. Off with a sleeve, and all of it again. Now `peer` is no longer "they
+missed a bit" but the reason why one shows it to one person first.
+Dead end: the real way of the hand has so narrow a loop there that, drawn thick,
+it is a blob. On the board that end is opened up; one has to see it cross.
+
 ### 61. And then he has to teach it (2026-12-22, the owner)
 
 **A whiteboard, near the end.** The whole story once more, drawn with a marker,

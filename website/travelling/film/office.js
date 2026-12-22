@@ -23,7 +23,7 @@
  *   room.onBoard(x, y, out)                                           any place on it; room.ledge(out): where the pen lies
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, person, pill, rnd, slab, thread, v3 } from './kit.js';
+import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, seg, person, pill, rnd, slab, thread, v3 } from './kit.js';
 import { wide } from './acting.js';
 import { path } from './hero.js';
 
@@ -36,8 +36,38 @@ export const PAD = { x: 0.98, y: DESK.y + 0.06, z: DESK.z + 0.36 };
 export const BOARD = { x: 2.95, y: 1.72, z: -0.75, turn: -0.5, w: 1.9, h: 1.55 };
 const LEDGE = { x: -0.5, y: -BOARD.h / 2 + 0.03, z: 0.11 };
 const DRAWN = { x: 0.02, y: -0.02, sx: 1.05, sy: 1.25 }; // the way the hand goes, on the board
-/** The part of it the colleague did not get (`peer`), of the way round. */
-export const MISSED = [0.58, 0.94];
+/** The part of it that is wrong in the first drawing (`notes`), and that the colleague does not get (`peer`), of the way round. */
+export const MISSED = [0.5, 0.97];
+/**
+ * The first drawing (the owner, 2026-12-22: "His first drawing on the
+ * whiteboard should be flawed, almost but not quite"): all of it is right but
+ * for the end. There it goes up and round, and never crosses itself.
+ */
+const almost = (k, out) => {
+  path(k, out);
+  const s = (k - MISSED[0]) / (MISSED[1] - MISSED[0]);
+  if (s <= 0 || s >= 1) return out;
+  const [a, b] = MISSED.map((m) => path(m).y);
+  out.y += 2 * (mix(a, b, s) - out.y) * seg(s, 0, 0.25) * (1 - seg(s, 0.75, 1));
+  return out;
+};
+/** And the second (`peer`): the way it goes, with that end opened up, so that one sees it cross itself. */
+const crosses = (k, out) => {
+  path(k, out);
+  const s = (k - MISSED[0]) / (MISSED[1] - MISSED[0]);
+  if (s <= 0 || s >= 1) return out;
+  const w = seg(s, 0, 0.4) * (1 - seg(s, 0.6, 1));
+  const [x, y] = [-0.26, 0.245]; // where it crosses
+  const end = path(0.72);
+  const long = Math.hypot(end.x - x, end.y - y);
+  const [ux, uy] = [(end.x - x) / long, (end.y - y) / long];
+  const along = ((out.x - x) * ux + (out.y - y) * uy) * (1 + 0.08 * w);
+  const aside = ((out.y - y) * ux - (out.x - x) * uy) * (1 + 1.8 * w);
+  out.x = x + along * ux - aside * uy;
+  out.y = y + along * uy + aside * ux;
+  return out;
+};
+export { almost, crosses };
 /** Where their coffee stands, by the middle of the cup: on the desk, on the sill, under the machine. */
 export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], sill: [1.56, 0.92, -6.24], tray: [2.12, 0.96, -5.62] };
 const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
@@ -233,13 +263,24 @@ function make() {
     return [leg, wheel];
   });
   const drawn = thread({ r: 0.05, closed: true, steps: 90 });
-  drawn.run(Array.from({ length: 32 }, (_, i) => path(i / 32)));
+  drawn.run(Array.from({ length: 48 }, (_, i) => crosses(i / 48, v3())));
   drawn.children[1].visible = false; // no glow: it is a marker
   drawn.scale.set(DRAWN.sx, DRAWN.sy, 0.03);
   drawn.position.set(DRAWN.x, DRAWN.y - 0.25 * DRAWN.sy, 0.05);
-  // What was not clear, once more, in another colour (`peer`).
-  const more = thread({ r: 0.075, from: INK.teal, to: INK.teal, steps: 60 });
-  more.run(Array.from({ length: 16 }, (_, i) => path(mix(...MISSED, i / 15))));
+  // What they drew first: almost. A sleeve takes it off, from the left to the right.
+  const attempt = thread({ r: 0.05, closed: true, steps: 90 });
+  attempt.run(Array.from({ length: 48 }, (_, i) => almost(i / 48, v3())));
+  attempt.children[1].visible = false;
+  attempt.scale.copy(drawn.scale);
+  attempt.position.copy(drawn.position);
+  const sleeve = { value: -9 };
+  const chalk = attempt.children[0].material;
+  chalk.uniforms.sleeve = sleeve;
+  chalk.vertexShader = chalk.vertexShader.replace('varying float vU;', 'varying float vU; varying vec2 vAt;').replace('vU=u;', 'vU=u; vAt=position.xy;');
+  chalk.fragmentShader = chalk.fragmentShader.replace('varying float vU;', 'varying float vU; varying vec2 vAt; uniform float sleeve;').replace('void main(){', 'void main(){ if(vAt.x<sleeve+.05*sin(vAt.y*21.)) discard;');
+  // What it was all about, in another colour (`peer`).
+  const more = thread({ r: 0.056, from: INK.teal, to: INK.teal, steps: 60 });
+  more.run(Array.from({ length: 28 }, (_, i) => crosses(mix(...MISSED, i / 27), v3())));
   more.children[1].visible = false;
   more.scale.copy(drawn.scale);
   more.position.copy(drawn.position).z += 0.012;
@@ -249,7 +290,7 @@ function make() {
   g.add(pen);
   const ledge = slab(1.0, 0.05, 0.14, clay(INK.sky), { r: 0.02, bevel: 0.01 });
   ledge.position.set(-0.35, LEDGE.y - 0.045, 0.1);
-  board.add(edge, plate, drawn, more, ledge, ...legs);
+  board.add(edge, plate, attempt, drawn, more, ledge, ...legs);
   at(board, BOARD.x, BOARD.y, BOARD.z, BOARD.turn);
 
   // ── the chair ──
@@ -276,7 +317,8 @@ function make() {
   const put = (o) => o.applyEuler(e.set(0, BOARD.turn, 0)).add(v3(BOARD.x, BOARD.y, BOARD.z));
   // Whoever comes in takes the chair from where it was.
   const sat = { x: SEAT.x, z: SEAT.z, turn: SEAT.turn, from: null, since: 0 };
-  let shown = 0;
+  let shown = { ink: 0, right: 0 };
+  let before = null; // what was on the board when somebody took over
   // The cup is somewhere, whoever is on. In between two scenes it goes over; or, if that is far, it is gone here and there it is.
   const put_ = { x: CUP.desk[0], y: CUP.desk[1], z: CUP.desk[2], pitch: 0, turn: 0, warm: 0, level: 0.8, held: 0 };
   let cupWas = null;
@@ -288,21 +330,24 @@ function make() {
       sat.from = { x: sat.x, z: sat.z, turn: sat.turn };
       sat.since = null;
       cupWas = { ...put_ };
+      before = { ...shown };
     },
     /** Where the coffee is, and how warm. */
     cup: () => ({ ...put_ }),
     holds: (group) => g.parent === group,
     onBoard: (x, y, out) => put(out.set(x, y, 0.06)),
     ledge: (out) => put(out.set(LEDGE.x, LEDGE.y, LEDGE.z)),
-    /** Where on the board the pen is, `k` of the way round. */
-    mark(k, out) {
-      path(k, out);
+    /** Where on the board the pen is, `k` of the way round; `first`: of the first drawing. */
+    mark(k, out, first_ = false) {
+      (first_ ? almost : crosses)(k, out);
       return put(out.set(out.x * DRAWN.sx + DRAWN.x, (out.y - 0.25) * DRAWN.sy + DRAWN.y, 0.09));
     },
-    /** How much of it was drawn, when last seen. */
-    drawn: () => shown,
-    draw({ at: x = 0, chair: c = SEAT, ink = 1, more: k = 0, pen: held = null, grip = 1, spin = 0, guest = null, fades = 1, cup: has = null, pours = 0, clock }) {
-      shown = ink;
+    /** How much of the first one was drawn, when last seen. */
+    drawn: () => shown.ink,
+    /** Where the sleeve is, `k` of the way over the board: to and fro, and up and down. */
+    wipes: (k, out) => put(out.set(mix(-0.85, 0.85, k), 0.02 + 0.3 * Math.cos(k * Math.PI * 5), 0.12)),
+    draw({ at: x = 0, chair: c = SEAT, ink = 0, right = 0, wiped = 0, pen: held = null, grip = 1, spin = 0, guest = null, fades = 1, cup: has = null, pours = 0, clock }) {
+      shown = { ink: ink * (wiped < 1 ? 1 : 0), right };
       if (guest) {
         const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1, tall = 1 } = guest;
         mate.position.set(gx, y, z);
@@ -324,8 +369,15 @@ function make() {
       if (came >= 1) sat.from = null;
       chair.position.set(sat.x, 0, sat.z);
       chair.rotation.y = sat.turn;
-      drawn.show(0, ink, ink > 0.004 ? fades : 0, 0);
-      more.show(0, k, k > 0.004 ? fades : 0, 0);
+      // Who goes back to before the second drawing finds the first: the one goes, the other comes.
+      const back_ = came < 1 && before && before.right > 0.9 && right === 0 ? soft : 1;
+      if (came >= 1) before = null;
+      sleeve.value = wiped > 0 ? (mix(-0.85, 0.85, wiped) - DRAWN.x) / DRAWN.sx : -9;
+      attempt.show(0, ink, ink > 0.004 && wiped < 1 ? fades * back_ : 0, 0);
+      const second = back_ < 1 ? 1 : right;
+      const k = clamp((second - MISSED[0]) / (MISSED[1] - MISSED[0]));
+      drawn.show(0, second, second > 0.004 ? (back_ < 1 ? 1 - back_ : fades) : 0, 0);
+      more.show(0, k, k > 0.004 ? (back_ < 1 ? 1 - back_ : fades) : 0, 0);
       put(lies.set(LEDGE.x, LEDGE.y, LEDGE.z));
       const holds = held ? grip : 0;
       pen.position.copy(lies);

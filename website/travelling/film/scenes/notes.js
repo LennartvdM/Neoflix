@@ -250,7 +250,7 @@ export default function notes({ scene }) {
       // ── the room ──
       if (!left) room.take(group);
       const ink = again || now > DRAW[1] ? 1 : now > DRAW[0] ? lines(now).ink : 0;
-      room.mark(ink, tip);
+      room.mark(ink, tip, true); // almost: see `peer`
       if (acts) {
         Object.assign(one, body(now));
         // The line, with all of them: along with it, up to it, down to it.
@@ -322,7 +322,7 @@ export default function notes({ scene }) {
           [act.mimes, [x * 0.5 + 0.16 * Math.sin(u + (x < 0 ? 0.9 : 0)), 1.2 + 0.1 * Math.sin(u * 2 + (x < 0 ? 0.5 : 0)), 0.3]],
           [x < 0 ? act.chin : 0, [-0.05, 0.93, 0.4]],
           [x > 0 ? act.taps : 0, noted && grasp(one, [noted[0], noted[1], noted[2] + 0.1 - 0.07 * pushes])],
-          [x > 0 ? act.traces : 0, act.traces ? grasp(one, room.mark(traced, spot).add(from.set(0, 0, 0.06)).toArray()) : null],
+          [x > 0 ? act.traces : 0, act.traces ? grasp(one, room.mark(traced, spot, true).add(from.set(0, 0, 0.06)).toArray()) : null],
         ];
         [l, r] = [hold(l, both(-1)), hold(r, both(1))];
       }

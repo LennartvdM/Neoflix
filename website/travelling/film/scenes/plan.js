@@ -384,7 +384,7 @@ export default function plan({ scene }) {
           guest.turn = had.turn + Math.atan2(Math.sin(guest.turn - had.turn), Math.cos(guest.turn - had.turn)) * k;
           for (const n of ['left', 'right']) guest[n] = guest[n].map((v, i) => mix(had[n][i], v, k));
         }
-        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: 1, more: mix(had?.drew ?? 1, 1, k), guest, clock });
+        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: had?.drew < 1 ? 1 : 0, wiped: mix(had?.wiped ?? 1, 1, k), right: mix(had?.drew ?? 1, 1, k), guest, clock });
       }
 
       const came = left ? 0 : inner.take(group);
