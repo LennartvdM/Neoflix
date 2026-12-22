@@ -1,0 +1,15 @@
+/**
+ * draftWords.js — where each value the Studio edits goes on this site's
+ * pages, for the preview (draftContent.js). One entry per file in
+ * website/site.pages.js; they run in this order.
+ */
+import { assignInto } from '../lib/draftMerge';
+import { HOME, POINTS, setTagline } from './home/content';
+
+export const PUT = {
+  'website/pages/home/content.js': ({ TAGLINE, HOME: home, POINTS: points }) => {
+    if (typeof TAGLINE === 'string') setTagline(TAGLINE);
+    if (home) assignInto(HOME, home);
+    if (points) assignInto(POINTS, points);
+  },
+};

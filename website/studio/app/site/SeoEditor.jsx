@@ -10,11 +10,13 @@ import { Search, Share2, Info, ArrowRight } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField } from './fields.jsx';
 import { SiteLoading, FileProblem, SiteSection } from './common.jsx';
-import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
+import { clampDescription, canonicalUrl } from '../../../shared/pageMeta.js';
 import { assetUrl } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
 import { href } from '../lib/router.js';
 import { STUDIO } from '../config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
+import { areaOf } from '../../core/sitePages.js';
 import { Badge } from '../components/ui.jsx';
 
 export const ROUTES_FILE = 'website/shared/routeMeta.js';
@@ -22,13 +24,11 @@ export const OG_IMAGE = 'website/public/og-preview.png';
 const TOKEN = '${SITE_NAME}';
 const CHIP = '{site name}';
 
-const NAMES = {
-  '/': 'Homepage',
-  '/neoflix': 'Neoflix',
-  '/publications': 'Publications',
-  '/contact': 'Contact',
-  '/privacy': 'Privacy',
-  '/toolbox': 'Toolbox (front page)',
+// A page's own title without the site's name, unless the Studio has a name for it.
+const nameOf = (path, title) => {
+  if (path === '/toolbox') return 'Toolbox (front page)';
+  const page = SITE_PAGES.find((p) => p.live === path);
+  return page ? areaOf(page) : String(title || path).split(` | ${TOKEN}`)[0];
 };
 
 export default function SeoEditor() {
@@ -58,7 +58,7 @@ export default function SeoEditor() {
         return (
           <article key={path} className="st-pair">
             <header className="st-pair-head">
-              <h3>{NAMES[path] || path}</h3>
+              <h3>{nameOf(path, r.title)}</h3>
               <Badge>
                 <span className="st-mono">{path}</span>
               </Badge>

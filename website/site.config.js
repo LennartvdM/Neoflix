@@ -31,11 +31,20 @@ export const REPO = { owner: 'LennartvdM', name: 'Neoflix' };
 /** The organisation it belongs to (homepage JSON-LD). */
 export const PARENT_ORGANIZATION = 'Department of Neonatology, Leiden University Medical Center';
 
+/** The world map block of the toolbox: this site's own map (shared/worldmap). */
+export const WORLD_MAP = true;
+
 /** What the site is, for llms.txt: one short paragraph of facts. */
 export const ABOUT = `Neoflix is interprofessional video review of real neonatal procedures:
 recording care as it happens, then reviewing it together to find what
 routine hides. Developed at the Department of Neonatology, Leiden
 University Medical Center.`;
+
+/** Where to start reading, for llms.txt: [name, address, what it is]. */
+export const GUIDES = [
+  ['Toolbox', '/toolbox', 'practical guidance for running video review in a unit — consent and privacy, equipment, running sessions, acting on what you find.'],
+  ['How video review works', '/neoflix', 'why acute care is hard to see clearly, and what review changes.'],
+];
 
 // Worked out from the above.
 /** 'neoflix.care': the address as people say it, and the domain for mail. */

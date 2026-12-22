@@ -333,7 +333,7 @@ export function Arrival() {
           <Avatar user={{ name: a.name, avatarUrl: a.picture }} size={76} />
         ) : (
           <span className="st-space-logo" aria-hidden="true">
-            N
+            {STUDIO.initial}
           </span>
         )}
       </span>

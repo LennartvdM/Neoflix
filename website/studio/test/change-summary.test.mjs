@@ -137,7 +137,7 @@ test('every site file the Studio edits has words in the summary', () => {
 });
 
 test('a page added to site.pages.js is described without words of its own', async () => {
-  const { SITE_FILES } = await import('../../site.pages.js');
+  const { SITE_FILES } = await import('../core/sitePages.js');
   const path = 'website/pages/about/content.js';
   SITE_FILES[path] = { page: { id: 'about', name: 'About', live: '/about' }, label: 'Sections', names: ['ABOUT'] };
   try {

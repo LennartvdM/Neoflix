@@ -34,7 +34,7 @@
  *   work:      { drafts: [{ path, label, updatedAt }], crs: [{ id, title, status, createdAt }] }
  * }
  */
-import { toolboxRouteMeta } from '../../../shared/routeMeta.js';
+import { toolboxRouteMeta } from '../../../shared/pageMeta.js';
 import { TOOLBOX_NAME } from '../../../site.config.js';
 
 // ---------------------------------------------------------------------------

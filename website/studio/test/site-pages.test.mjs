@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { SITE_PAGES, SITE_FILES, pageAt, pageOfFile } from '../../site.pages.js';
+import { SITE_PAGES } from '../../site.pages.js';
+import { SITE_FILES, pageAt, pageOfFile } from '../core/sitePages.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { getField } from '../core/jsfields.js';
 import { fileOf, problemsWith } from '../core/describedPage.js';
@@ -44,17 +45,16 @@ test('every file is there, with the values the Studio edits in it', () => {
 
 test('the preview can show every value it is sent', () => {
   // pages/draftContent.js puts the words in place; a file it doesn't know stays as published.
-  const put = read('website/pages/draftContent.js');
-  for (const [path, f] of Object.entries(SITE_FILES)) if (f.preview !== false) assert.ok(put.includes(`'${path}':`), `add ${path} to PUT in pages/draftContent.js`);
+  const put = read('website/pages/draftWords.js');
+  for (const [path, f] of Object.entries(SITE_FILES)) if (f.preview !== false) assert.ok(put.includes(`'${path}':`), `add ${path} to PUT in pages/draftWords.js`);
 });
 
 test('an address and a file lead to their page', () => {
-  assert.equal(pageAt('/').id, 'home');
-  assert.equal(pageAt('/contact').id, 'neoflix');
-  assert.equal(pageAt('/publications/some-paper').id, 'publications');
-  assert.equal(pageAt('/neoflix/deeper'), undefined);
+  for (const page of SITE_PAGES) {
+    if (page.live) assert.equal(pageAt(page.live), page);
+    for (const path of Object.keys(page.files)) assert.equal(pageOfFile(path), page);
+    if (page.pictures) assert.equal(pageOfFile(`${page.pictures}a.webp`), page);
+  }
   assert.equal(pageAt('/toolbox'), undefined);
-  assert.equal(pageOfFile('website/public/papers/a.pdf').id, 'publications');
-  assert.equal(pageOfFile('website/shared/routeMeta.js').id, 'seo');
   assert.equal(pageOfFile('website/site.pages.js'), undefined);
 });

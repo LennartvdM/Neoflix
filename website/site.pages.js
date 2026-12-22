@@ -8,7 +8,7 @@
  * thumbnail, the preview, the names of files in a change request, Site
  * health, and which files the sign-in gate lets an editor write. To add a
  * page, add it here and describe its fields in `edit`: the Studio draws
- * the editor from that. (Then one line in pages/draftContent.js, for the
+ * the editor from that. (Then one line in pages/draftWords.js, for the
  * preview.) A page that needs more than fields gets an editor of its own
  * in studio/app/site/editors.js.
  *
@@ -32,6 +32,8 @@
  *   uploads  a folder whose files belong to the page
  *   pictures a folder of the page's own in website/public/, ending in '/',
  *            where the Studio puts the pictures of its `picture` fields
+ *   editor   the name of an editor written for it (studio/app/site/editors.js);
+ *            without one the Studio draws the editor from `edit`
  *   edit     { intro, blocks }: what can be edited, top to bottom, and a
  *            sentence above it. Two kinds of block:
  *
@@ -64,6 +66,7 @@ export const SITE_PAGES = [
     live: '/',
     sub: 'Headlines for laptop, tablet and phone',
     desc: 'Homepage headlines, on laptop, tablet and phone',
+    editor: 'home',
     keys: 'homepage landing headline tagline hero front tablet ipad',
     files: {
       'website/pages/home/story/story.data.js': { label: 'Laptop headlines', names: ['STORIES'] },
@@ -81,6 +84,7 @@ export const SITE_PAGES = [
     also: ['/contact'],
     sub: 'The story behind each homepage sentence',
     desc: 'The page about the Neoflix project',
+    editor: 'neoflix',
     keys: 'about project video',
     files: {
       'website/pages/neoflix/content.js': { label: 'Sections', names: ['sections'] },
@@ -117,6 +121,7 @@ export const SITE_PAGES = [
     below: true,
     sub: 'The papers, their text and their citations',
     desc: 'Papers and articles',
+    editor: 'publications',
     keys: 'papers research articles studies references',
     files: {
       'website/pages/publications/content.js': { label: 'Text', names: ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'] },
@@ -132,19 +137,10 @@ export const SITE_PAGES = [
     live: null,
     sub: 'How pages look in Google and when shared',
     desc: 'How pages appear in Google and when shared',
+    editor: 'seo',
     keys: 'seo google meta social share preview title description',
     files: {
       'website/shared/routeMeta.js': { label: 'Titles and descriptions', names: ['ROUTE_META', 'OG_IMAGE_ALT'], preview: false },
     },
   },
 ];
-
-/** Every file of every page: { path: { page, label, names, preview } }. */
-export const SITE_FILES = Object.fromEntries(SITE_PAGES.flatMap((page) => Object.entries(page.files).map(([path, f]) => [path, { page, ...f }])));
-
-/** The page an address on the site belongs to, or undefined. */
-export const pageAt = (address) =>
-  SITE_PAGES.find((p) => p.live && (p.live === address || p.also?.includes(address) || (p.below && address.startsWith(`${p.live}/`))));
-
-/** The page a file belongs to, its uploads included, or undefined. */
-export const pageOfFile = (path) => SITE_FILES[path]?.page || SITE_PAGES.find((p) => [p.uploads, p.pictures].some((folder) => folder && path.startsWith(folder)));

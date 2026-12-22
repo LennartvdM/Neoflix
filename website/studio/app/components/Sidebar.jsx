@@ -276,7 +276,7 @@ function SpaceHeader() {
   return (
     <div className="st-space">
       <div className="st-space-logo" aria-hidden="true">
-        N
+        {STUDIO.initial}
       </div>
       <div style={{ minWidth: 0, flex: 1 }}>
         <div className="st-space-name">{STUDIO.name}</div>

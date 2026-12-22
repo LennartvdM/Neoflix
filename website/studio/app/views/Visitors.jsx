@@ -20,7 +20,8 @@ import { getBackend, useWs } from '../state/workspace.js';
 import { useSummary, flatten } from '../state/tree.js';
 import { Button, IconButton, Segmented, Spinner, timeAgo, useTick } from '../components/ui.jsx';
 import TopBar from '../components/TopBar.jsx';
-import { ROUTE_META, SITE_NAME } from '../../../shared/routeMeta.js';
+import { ROUTE_META } from '../../../shared/routeMeta.js';
+import { SITE_NAME } from '../../../site.config.js';
 import { publicationRecords, publicationSlugs } from '../../../pages/publications/records.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { STUDIO } from '../config.js';
@@ -40,11 +41,8 @@ const OTHER = '…'; // server/visits.js: names past a day's limit
 
 const stripSite = (t) => t.replace(new RegExp(`\\s*\\|\\s*${SITE_NAME}$`), '');
 const FIXED_PAGES = {
+  ...Object.fromEntries(Object.entries(ROUTE_META).map(([path, m]) => [path, stripSite(m.title || path)])),
   '/': 'Homepage',
-  '/neoflix': stripSite(ROUTE_META['/neoflix']?.title || 'How video review works'),
-  '/publications': 'Publications',
-  '/contact': 'Contact',
-  '/toolbox': 'Toolbox',
   '/404': 'Page not found',
 };
 

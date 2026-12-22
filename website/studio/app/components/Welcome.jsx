@@ -16,6 +16,7 @@ import { useWs } from '../state/workspace.js';
 import { ui, useUi } from '../state/ui.js';
 import { settings } from '../state/settings.js';
 import { STUDIO } from '../config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
 import { callName, wasWelcomed, markWelcomed } from '../lib/profile.js';
 import { Avatar, Button, Dialog, Kbd, modKey, useFloating } from './ui.jsx';
 import { useLayer } from './overlay.jsx';
@@ -111,6 +112,10 @@ export default function Welcome() {
 // The tour
 // ---------------------------------------------------------------------------
 
+// ", the Neoflix and Publications pages"
+const others = SITE_PAGES.filter((p) => p.live && p.live !== '/').map((p) => p.nav);
+const OTHERS = others.length ? `, the ${others.join(', ').replace(/, ([^,]*)$/, ' and $1')} page${others.length > 1 ? 's' : ''}` : '';
+
 const STOPS = [
   {
     target: 'search',
@@ -128,7 +133,7 @@ const STOPS = [
     side: 'right',
     sidebar: true,
     title: 'The site’s own pages',
-    body: 'The homepage, the Neoflix and Publications pages, and how the site looks in search results and when it’s shared.',
+    body: `The homepage${OTHERS}, and how the site looks in search results and when it’s shared.`,
   },
   {
     target: 'tree',

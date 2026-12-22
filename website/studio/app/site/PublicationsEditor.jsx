@@ -21,7 +21,7 @@ import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, Segmented } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { useWs, getBackend, writeBinary, discard } from '../state/workspace.js';
-import { paperPath, shortAuthors, doiUrl, formatDate, yearOf } from '../../../pages/publications/records.js';
+import { paperPath, shortAuthors, doiUrl, formatDate, yearOf } from '../../../pages/publications/paper.js';
 import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { formatBytes } from '../lib/assets.js';

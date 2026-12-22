@@ -30,19 +30,11 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROUTE_META } from '../shared/routeMeta.js';
+import { resolveRouteMeta, canonicalUrl, staticRoutePaths } from '../shared/pageMeta.js';
+import { ABOUT, CONTACT_EMAIL, GUIDES, PARENT_ORGANIZATION, SITE_NAME, SITE_URL } from '../site.config.js';
+import { publicationRecords, publicationOrder, publicationSlugs } from '../pages/publications/records.js';
 import {
-  SITE_URL,
-  SITE_NAME,
-  ROUTE_META,
-  resolveRouteMeta,
-  canonicalUrl,
-  staticRoutePaths,
-} from '../shared/routeMeta.js';
-import { ABOUT, CONTACT_EMAIL, PARENT_ORGANIZATION } from '../site.config.js';
-import {
-  publicationRecords,
-  publicationOrder,
-  publicationSlugs,
   papersWithPages,
   recordForSlug,
   paperPath,
@@ -53,7 +45,7 @@ import {
   pubmedUrl,
   pmcUrl,
   publisherUrl,
-} from '../pages/publications/records.js';
+} from '../pages/publications/paper.js';
 import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
@@ -255,10 +247,7 @@ function siteJsonLd() {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/web-app-manifest-512x512.png`,
         email: CONTACT_EMAIL,
-        parentOrganization: {
-          '@type': 'Organization',
-          name: PARENT_ORGANIZATION,
-        },
+        ...(PARENT_ORGANIZATION && { parentOrganization: { '@type': 'Organization', name: PARENT_ORGANIZATION } }),
       },
     ],
   };
@@ -302,26 +291,25 @@ function llmsTxt() {
 > ${ROUTE_META['/'].description}
 
 ${ABOUT}
-
+${papers && `
 ## Publications
 
 The peer-reviewed work behind the method. Cite the publisher's copy of
 record via the DOI.
 
 ${papers}
-
+`}
 ## Guides
 
-- [Toolbox](${canonicalUrl('/toolbox')}): practical guidance for running video review in a unit — consent and privacy, equipment, running sessions, acting on what you find.
-- [How video review works](${canonicalUrl('/neoflix')}): why acute care is hard to see clearly, and what review changes.
+${GUIDES.map(([name, address, what]) => `- [${name}](${canonicalUrl(address)}): ${what}`).join('\n')}
 
 ## Notes
 
-- Author copies of the papers are available on the publications page as
+${papers && `- Author copies of the papers are available on the publications page as
   PDFs. They are excluded from crawling in robots.txt because they are
   large and their text extracts poorly; the metadata above and the
   publisher DOI are the better source.
-- Contact: ${CONTACT_EMAIL}
+`}- Contact: ${CONTACT_EMAIL}
 `;
 }
 
@@ -514,6 +502,12 @@ async function main() {
   await fs.writeFile(path.join(outDir, '_redirects'), redirects(pages));
 
   await fs.writeFile(path.join(outDir, 'llms.txt'), llmsTxt());
+
+  // Browsers fetch the installable-app manifest as a plain file, so it
+  // can't import the site's name.
+  const manifestPath = path.join(outDir, 'site.webmanifest');
+  const app = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  await fs.writeFile(manifestPath, `${JSON.stringify({ ...app, name: SITE_NAME, short_name: SITE_NAME }, null, 2)}\n`);
 
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), sitemap(sitemapPaths));
   // /papers/ is disallowed for bandwidth, not secrecy. The PDFs already

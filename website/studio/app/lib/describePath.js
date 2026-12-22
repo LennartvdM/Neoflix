@@ -7,7 +7,7 @@
  */
 import { STUDIO, isDocPath, docRel } from '../config.js';
 import { href } from './router.js';
-import { SITE_FILES, pageOfFile } from '../../../site.pages.js';
+import { SITE_FILES, pageOfFile } from '../../core/sitePages.js';
 
 /** → { kind: 'doc'|'site'|'file'|'other', label, sub, href } */
 export function describePath(path, pages = {}) {

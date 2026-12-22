@@ -577,10 +577,30 @@ function scheduleAutosave() {
 
 const BINARY = /\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|pdf|woff2?)$/i;
 
+/**
+ * The files these drafts were edited from: path → { content, sha }. What
+ * isn't in memory (another version was opened, or the drafts were kept
+ * from last time) is read from `branch`.
+ */
+async function basesOf(drafts, branch) {
+  const bases = new Map();
+  await Promise.all(
+    drafts.map(async (d) => {
+      const known = cache.get(d.path);
+      if (known) return bases.set(d.path, known);
+      if (d.baseSha == null) return null; // a new file
+      if (d.base64 != null || BINARY.test(d.path)) return bases.set(d.path, { content: null, sha: d.baseSha });
+      const read = await backend.readFile(branch, d.path).catch(() => null);
+      return read && bases.set(d.path, read);
+    }),
+  );
+  return bases;
+}
+
 /** What these drafts change, read against the versions they were edited from. */
-function summaryOf(drafts) {
+function summaryOf(drafts, bases) {
   const files = drafts.map((d) => {
-    const was = cache.get(d.path);
+    const was = bases.get(d.path);
     const binary = d.base64 != null || BINARY.test(d.path);
     const before = was ? (was.content ?? (was.sha ? 'binary' : null)) : null;
     const after = d.delete ? null : binary ? 'binary' : d.content;
@@ -590,8 +610,8 @@ function summaryOf(drafts) {
 }
 
 /** A title for these drafts (a commit's first line, a new change request's title). */
-function describe(drafts) {
-  return summaryOf(drafts).title;
+async function describe(drafts, branch) {
+  return summaryOf(drafts, await basesOf(drafts, branch)).title;
 }
 
 /**
@@ -691,7 +711,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     if (cr && cr.status !== 'open') {
       toast(`${quote(cr.title)} was already ${cr.status === 'merged' ? 'merged' : 'closed'} — ${crMode ? 'your edits go into a new change request' : 'saving your edits to live'}`);
       if (crMode) {
-        opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
+        opened = await openChangeRequest(crTitle || (await describe(list, branch)), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
         branch = opened.branch;
       }
       else {
@@ -703,7 +723,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   }
 
   if (branch === live && crMode) {
-    opened = await openChangeRequest(crTitle || describe(list), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
+    opened = await openChangeRequest(crTitle || (await describe(list, branch)), { carryDrafts: true, fromSave: true, autoTitle: !crTitle });
     branch = opened.branch;
     list = Object.values(ws.get().drafts);
   }
@@ -713,7 +733,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
   );
   // Read against the versions they were edited from, before the save replaces them.
-  const sum = summaryOf(list);
+  const sum = summaryOf(list, await basesOf(list, branch));
   const msg = message || (sum.summary ? `${sum.title}\n\n${sum.summary}` : sum.title);
   inSave = new Map(list.map((d) => [d.path, d]));
   try {

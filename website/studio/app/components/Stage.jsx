@@ -81,7 +81,7 @@ export default function Stage({ state = 'open', children }) {
       <div className="st-stage-inner">
         <div className="st-stage-brand">
           <span className="st-space-logo" aria-hidden="true">
-            N
+            {STUDIO.initial}
           </span>
           <span>{STUDIO.name}</span>
         </div>
@@ -105,7 +105,7 @@ export function ShellSkeleton() {
       <aside className="st-sidebar">
         <div className="st-space">
           <div className="st-space-logo" aria-hidden="true">
-            N
+            {STUDIO.initial}
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="st-space-name">{STUDIO.name}</div>

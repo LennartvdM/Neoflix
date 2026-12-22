@@ -3,13 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../lib/utils/assetUrl';
+import { NAV as NAV_LINKS } from '../site.nav.js';
 
-const NAV_LINKS = [
-  { label: 'Neoflix', to: '/neoflix' },
-  { label: 'Publications', to: '/publications' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Toolbox', to: '/toolbox' },
-];
 
 const BLOB_HEIGHT_FULL = 32;
 const BLOB_HEIGHT_FLAT = 8;
@@ -89,15 +84,7 @@ export default function Navbar() {
   const prevBlob = useRef({ left: null, width: null });
   const navCellHeight = isMobile ? 26 : NAV_CELL_HEIGHT;
 
-  const isActive = (to) => {
-    if (to === '/neoflix') {
-      return location.pathname === '/neoflix' && location.hash !== '#collab';
-    }
-    if (to === '/contact') {
-      return location.pathname === '/contact';
-    }
-    return location.pathname === to;
-  };
+  const isActive = (to) => location.pathname === to;
 
   const handleMouseEnter = (idx) => {
     const el = linkRefs.current[idx];
@@ -273,7 +260,7 @@ export default function Navbar() {
           {/* Nav link items */}
           {NAV_LINKS.map((link, idx) => {
             const active = isActive(link.to);
-            const isToolbox = link.label === 'Toolbox';
+            const strong = link.strong;
             return (
               <div
                 key={link.to}
@@ -309,8 +296,8 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, link.to, link.section)}
                   className={`relative z-30 flex items-center justify-center rounded-full transform-gpu transition duration-200 ease-out
                     hover:scale-105 focus:scale-105
-                    ${active ? 'text-white' : isToolbox ? 'text-white' : 'text-[#232324]'}
-                    ${isToolbox && !active ? 'bg-[#232324] ring-1 ring-white/20' : ''}
+                    ${active ? 'text-white' : strong ? 'text-white' : 'text-[#232324]'}
+                    ${strong && !active ? 'bg-[#232324] ring-1 ring-white/20' : ''}
                   `}
                   style={{
                     pointerEvents: 'auto',

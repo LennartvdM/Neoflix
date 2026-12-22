@@ -1,5 +1,5 @@
 import React from 'react';
-import { yearOf } from './records';
+import { yearOf } from './paper';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import './paper-cover.css';
 

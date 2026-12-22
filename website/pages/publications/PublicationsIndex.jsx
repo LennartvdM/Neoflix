@@ -35,7 +35,7 @@ import {
   publisherUrl,
   pubmedUrl,
   yearOf,
-} from './records';
+} from './paper';
 import { vancouver } from './citations';
 import { pdfMeta } from './pdfPages';
 import './publications-index.css';

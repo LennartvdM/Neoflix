@@ -4,7 +4,8 @@
   bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
   z-index: 70;
   display: grid;
-  grid-template-columns: repeat(4, 48px);
+  grid-auto-flow: column;
+  grid-auto-columns: 48px;
   height: 56px;
   padding: 4px;
   border-radius: 999px;

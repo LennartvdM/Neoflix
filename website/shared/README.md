@@ -5,9 +5,10 @@ it goes in that page's folder instead.
 
 | | |
 |---|---|
-| `Navbar.jsx`, `Footer.jsx` | The chrome at the top and bottom of every page |
-| `MobileDock.jsx` | The bar along the bottom on phones |
+| `Navbar.jsx`, `Footer.jsx` | The chrome at the top and bottom of every page. The bar's links are in `../site.nav.js` |
+| `MobileDock.jsx` | The bar along the bottom on phones; its links too |
 | `routeMeta.js` | Browser tab titles, search snippets and link-preview cards, per page. Adding a route here is what makes the build emit its HTML file and sitemap entry. |
+| `pageMeta.js` | How a page's title, description and share image follow from those words |
 | `BlogPage.jsx` | The long-form article layout of `/neoflix` (`/publications` has its own since 2026-12) |
 | `IllustrationClip.jsx` | The video player used for decorative clips, with the still-image fallback |
 | `ErrorBoundary.jsx` | Catches a crash and shows a page instead of a blank screen |

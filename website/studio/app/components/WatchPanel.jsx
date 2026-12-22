@@ -10,6 +10,7 @@ import { useWatch, refreshWatch, markSeen, snooze, isSnoozed, setIntroduced } fr
 import { href } from '../lib/router.js';
 import { promptFor, canPrompt, LEVEL_MEANS } from '../lib/watchPrompt.js';
 import { STUDIO } from '../config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, timeAgo, toast } from './ui.jsx';
 import '../styles/watch.css';
 
@@ -75,7 +76,7 @@ export function targetHref(t) {
     case 'page':
       return { href: href('docs', t.rel), label: 'Open page' };
     case 'site':
-      return { href: href('site', t.which), label: t.which === 'seo' ? 'Open Search & sharing' : t.which === 'publications' ? 'Open Publications' : 'Open' };
+      return { href: href('site', t.which), label: SITE_PAGES.some((p) => p.id === t.which) ? `Open ${SITE_PAGES.find((p) => p.id === t.which).nav}` : 'Open' };
     case 'media':
       return { href: t.file ? `${href('media')}?file=${encodeURIComponent(t.file)}` : href('media'), label: 'Open Files & media' };
     case 'changes':

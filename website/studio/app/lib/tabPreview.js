@@ -37,7 +37,7 @@ import { toast } from '../components/toast.js';
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { PREVIEW_CHANNEL, PREVIEW_WINDOW } from '../../../pages/toolbox/previewChannel.js';
-import { SITE_FILES, pageAt } from '../../../site.pages.js';
+import { SITE_FILES, pageAt } from '../../core/sitePages.js';
 
 let channel = null;
 const listeners = new Set(); // ids of the tabs and frames listening

@@ -47,7 +47,8 @@ the phone version, that page's words and that page's styles, side by side.
 | The layout of `/publications`: contents, masthead, the preface, each paper's entry and its tiles (which facts show where: `PaperEntry`, and `about` in it) | `pages/publications/PublicationsIndex.jsx`, `publications-index.css` |
 | A paper's cover (on its own page) | `pages/publications/PaperCover.jsx` — drawn from the record: number, year, short name, journal |
 | Every fact about a paper: type, title, authors, journal, volume/issue/pages, dates, DOI, licence, keywords, abstract (feeds the index, the paper pages, citations and search-engine data) | `pages/publications/records.js` |
-| Where a fact links to — an author (ORCID, else PubMed), the journal, the publisher, a keyword, the paper's PubMed and PubMed Central records | also `records.js`: `orcids`, each record's `journalUrl` / `pmid` / `pmcid`, `PUBLISHERS`; the table in `pages/publications/README.md` says which goes where |
+| Where a fact links to — an author (ORCID, else PubMed), the journal, the publisher, a keyword, the paper's PubMed and PubMed Central records | also `records.js`: `orcids`, each record's `journalUrl` / `pmid` / `pmcid`; `PUBLISHERS` in `paper.js`; the table in `pages/publications/README.md` says which goes where |
+| What is worked out from those facts: addresses, dates, names, licences | `pages/publications/paper.js` |
 | Citation formats, Google Scholar tags (generated — don't type citations) | `pages/publications/citations.js` |
 | A paper's own page (`/publications/<paper>`) | `pages/publications/PaperPage.jsx`, `paper-page.css` |
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
@@ -84,6 +85,13 @@ address, move the file *and* add the old → new pair to
 blocks that render GitBook's callouts, tabs, cards and file links. Change
 things here to alter how Toolbox pages look, not what they say.
 
+## /privacy — `pages/privacy/`
+
+| What you see | Where it lives |
+|---|---|
+| What is particular to this site: who is behind it, the Vimeo film, the date | `pages/privacy/ours.js` |
+| Everything else, which describes what the code does | `pages/privacy/PrivacyPage.jsx` (every site shares it) |
+
 ## Browser tab titles, search snippets, link previews
 
 | What | Where |
@@ -96,6 +104,7 @@ things here to alter how Toolbox pages look, not what they say.
 
 | What you see | Where it lives |
 |---|---|
+| The links in the top bar and in the phone's dock, and their order | `site.nav.js` |
 | The top navigation bar | `shared/Navbar.jsx` |
 | The footer | `shared/Footer.jsx` |
 | The bar along the bottom on phones | `shared/MobileDock.jsx` |
@@ -106,5 +115,5 @@ things here to alter how Toolbox pages look, not what they say.
 
 Add the route in `App.jsx`, an entry in `shared/routeMeta.js` (this also
 puts it in the sitemap and gives it its own HTML file), a folder for it under
-`pages/`, and a link in `shared/Navbar.jsx` or `shared/Footer.jsx` if it should be
+`pages/`, and a link in `site.nav.js` or `shared/Footer.jsx` if it should be
 reachable from the chrome.

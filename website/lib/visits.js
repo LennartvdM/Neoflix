@@ -14,7 +14,7 @@
  * site (deploy previews, local copies), inside a frame (the Studio's page
  * thumbnails), in the Studio's preview tab, and in automated browsers.
  */
-import { SITE_URL } from '../shared/routeMeta.js';
+import { SITE_URL } from '../site.config.js';
 import { PREVIEW_WINDOW } from '../pages/toolbox/previewChannel.js';
 
 const ENDPOINT = '/api/visit';

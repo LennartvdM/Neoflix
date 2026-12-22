@@ -9,6 +9,7 @@ import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { openPalette } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
 import { STUDIO, docRel } from '../config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Badge, Button, Avatar, timeAgo, useTick, modKey, Kbd } from '../components/ui.jsx';
 import { callName, greeting as greet } from '../lib/profile.js';
@@ -141,7 +142,7 @@ export default function Overview() {
               <h2>Jump in</h2>
             </div>
             <div className="st-card-panel-body st-grid-3">
-              <Quick icon={Home} title="Edit the homepage" desc="Headlines on laptop, tablet and phone" to={href('site', 'home')} />
+              <Quick icon={Home} title="Edit the homepage" desc={SITE_PAGES[0].sub} to={href('site', 'home')} />
               <Quick icon={ImageIcon} title="Files & media" desc="Upload, find where a file is used" to={href('media')} />
               <Quick icon={HeartPulse} title="Site health" desc={status === 'ready' && stats.noDesc ? `${stats.noDesc} pages without a description` : 'Broken links, missing images, SEO'} to={href('health')} />
             </div>

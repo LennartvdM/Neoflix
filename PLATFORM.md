@@ -46,9 +46,8 @@ What ties it to Neoflix, largest first:
    command palette, `SITE_FILES` (changeSummary), `PREVIEW_CONTENT`,
    `PUT` (draftContent), `EDITABLE_FILES` (gate), `SITE_LABELS`
    (watchRun). An ordinary page's editor is drawn from a
-   description now; one line in `draftContent.js` is still by hand.
-2. **Nothing starts from empty.** There is no site without Neoflix's
-   pages, videos and world map to begin from.
+   description now; one line in `draftWords.js` is still by hand.
+2. ~~Nothing starts from empty.~~ Done: `starter/`, see the log.
 3. **Setting up is a developer's afternoon**: Google client, GitHub App,
    Netlify variables, from a page of instructions. That is also the list a
    departing owner has to go through, and nothing checks it for them.
@@ -71,12 +70,20 @@ What ties it to Neoflix, largest first:
       with a script that checks the steps (`MOVING-OUT.md`,
       `scripts/moving-out.mjs`). See the log for what isn't proven.
 - [ ] Rehearse the move with a throwaway site and two accounts.
-- [ ] A starter site: a homepage, a toolbox of one page, privacy, and the
+- [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
+- [ ] **A new toolbox page is filed as `untitled`**, and keeps that address
+      after it gets its name. On every site, Neoflix included. The file
+      should take the page's name as long as the page isn't live yet.
+- [ ] The papers (`/publications`) as a part a site can switch on. The
+      records, citations and Scholar tags are shared; the page isn't.
+- [ ] The editors of Neoflix's homepage and /neoflix still travel with the
+      Studio to every site, unused.
 - [ ] A guided start for a blank site: name, first page, first publish.
 - [ ] Hand-holding as a setting: how much the Studio explains, and whether
       publishing asks for a second pair of eyes. The owner turns it down.
-- [ ] A way for other sites to take updates, and to decline them.
+- [ ] A way for other sites to take updates, and to decline them. The list
+      of shared files it needs exists: `scripts/lib/site-files.mjs`.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -179,3 +186,22 @@ takes only webp, jpg and png with a plain name, in a folder a page names
 which may not write WebP; it then stores a JPG. *Learnt:* a new picture
 has to clear the old one's description, or a screen reader describes a
 picture that is gone.
+
+**2026-12-22, a starter site.** *Expected:* a new site is the shared code
+plus a small folder of its own files, if the shared code stops importing
+Neoflix's. It did so in eight places. Data and code were taken apart there
+(`records.js`/`paper.js`, `routeMeta.js`/`pageMeta.js`, `draftWords.js`,
+`site.nav.js`, `privacy/ours.js`), and what was left of Neoflix in the
+Studio's own wording comes from the site's settings now. `new-site.mjs`
+makes a site of 246 shared files and 28 of its own. *Proven:* a made-up
+site was made, built and tested; its homepage was edited in its Studio
+with the preview following, a toolbox page added, both saved, and the
+result built again. Neoflix came out the same: every HTML file apart from
+script names, and on eight pages at two widths the bar, the dock and the
+text. *Not proven:* a new site on Netlify, with sign-in. *Learnt:* using
+the Studio on an empty site showed two old faults. The first save of every
+new change request described edited words as "added", because opening the
+change request forgot the old text; fixed, with a test that fails on the
+old code. New pages keep the address `untitled`; that is next. The privacy
+page is shared on purpose: it says what the code does, so an update to the
+code brings its text along.

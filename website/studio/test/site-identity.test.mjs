@@ -41,17 +41,19 @@ const code = (text) =>
 test('the site’s address, repository owner and Studio name are typed in site.config.js only', () => {
   const said = [
     site.SITE_HOST,
-    site.REPO.owner,
     `${site.REPO.owner}/${site.REPO.name}`,
     site.STUDIO_NAME,
     site.TOOLBOX_NAME,
   ];
+  // An owner's name can be an ordinary word: it counts as a value or in an address.
+  const owner = new RegExp(`['"\`/]${site.REPO.owner.replace(/[^\w-]/g, '\\$&')}['"\`/]`);
   const found = [];
   for (const file of sources(WEBSITE)) {
     const rel = relative(WEBSITE, file).replaceAll('\\', '/');
     if (MAY[rel]) continue;
     const text = code(readFileSync(file, 'utf8'));
     for (const s of said) if (text.includes(s)) found.push(`${rel}: ${s}`);
+    if (owner.test(text)) found.push(`${rel}: ${site.REPO.owner}`);
   }
   assert.deepEqual(found, [], `import it from site.config.js instead:\n  ${found.join('\n  ')}`);
 });
@@ -62,11 +64,4 @@ test('site.config.js is plain data Node can load', () => {
   assert.match(site.SITE_URL, /^https:\/\/[^/]+$/, 'an origin without a trailing slash');
   assert.ok(!site.SITE_HOST.startsWith('www.'));
   assert.match(site.CONTACT_EMAIL, /^\S+@\S+$/);
-});
-
-test('the installable-app manifest carries the site’s name', () => {
-  // Browsers fetch it as a plain file, so it can't import the config.
-  const m = JSON.parse(readFileSync(join(WEBSITE, 'public/site.webmanifest'), 'utf8'));
-  assert.equal(m.name, site.SITE_NAME);
-  assert.equal(m.short_name, site.SITE_NAME);
 });

@@ -65,11 +65,19 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The Studio as a product** → `PLATFORM.md`: the work of making the
   Studio serve other sites, and of letting a site move into its owner's
   hands. Neoflix is the reference site and gets every improvement.
-- **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
+- **A new site** → `starter/` holds the first version of a site's own
+  files, and `website/scripts/new-site.mjs` puts the shared code around
+  them. Which files are a site's own and which are shared is one list,
+  `scripts/lib/site-files.mjs`. **Shared code never imports something
+  only Neoflix has** (a page, a deck, a paper) and has no Neoflix words
+  in it; what differs per site goes in a file on that list, with a
+  version in `starter/`. CI builds a site from it on every pull request.
+- **SEO surface** → `shared/routeMeta.js` (the words) and
+  `shared/pageMeta.js` (how a page's meta follows from them), consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
-  (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only
+  (build). Both must stay **Node-safe**: no `import.meta.env`, no Vite-only
   imports. Same constraint for `pages/publications/records.js`,
-  `citations.js` and `pdfPages.js` (the build writes each paper's page and
+  `paper.js`, `citations.js` and `pdfPages.js` (the build writes each paper's page and
   Scholar tags from them) and `shared/cardTones.js` (the toolbox compiler
   reads it).
 
@@ -271,7 +279,7 @@ working in; they're short, and GitHub renders them when browsing too.
     (sidebar, palette, preview, gate and Site health all read it; `edit`
     describes a page's fields, and the Studio draws the editor from it, as
     for /neoflix: give a new page that, not an editor) — and
-    `PUT` in `pages/draftContent.js`, which puts them into the Studio's
+    `PUT` in `pages/draftWords.js`, which puts them into the Studio's
     preview — and `SAY` in `studio/core/changeSummary.js`, which words
     each change in a change request (without an entry it is worded from
     the page's `edit`, or plainly) — then `npm run test:studio`. Edits go through

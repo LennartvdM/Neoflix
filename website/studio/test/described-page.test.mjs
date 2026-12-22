@@ -8,7 +8,7 @@ import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew
 import { fitWithin, isPictureFolder, isPictureIn, pictureAddress, pictureFile, pictureName } from '../core/pictures.js';
 import { summarize } from '../core/changeSummary.js';
 import { getField, getItems, insertItem, moveItem, removeItem, setField } from '../core/jsfields.js';
-import { SITE_FILES } from '../../site.pages.js';
+import { SITE_FILES } from '../core/sitePages.js';
 
 const PATH = 'website/pages/about/content.js';
 const TEAM = {

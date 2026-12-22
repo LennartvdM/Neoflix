@@ -11,7 +11,8 @@
  */
 import { assetUrl } from '../../lib/utils/assetUrl';
 import bundleManifest from '../../generated/publications-bundle.json';
-import { publicationRecords, publicationOrder, paperPath } from './records';
+import { publicationRecords, publicationOrder } from './records';
+import { paperPath } from './paper';
 
 // The "all the papers at once" archive, built from public/papers/
 // by scripts/build-publications-zip.mjs. Null when there is nothing to

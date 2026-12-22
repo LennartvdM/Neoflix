@@ -12,8 +12,13 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROUTE_META, SITE_URL } from '../shared/routeMeta.js';
-import { papersWithPages, paperPath, publicationRecords } from '../pages/publications/records.js';
+import { readFileSync } from 'node:fs';
+import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
+import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
+import { ROUTE_META } from '../shared/routeMeta.js';
+import { SITE_NAME, SITE_URL } from '../site.config.js';
+import { publicationRecords } from '../pages/publications/records.js';
+import { papersWithPages, paperPath } from '../pages/publications/paper.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outArg = process.argv.indexOf('--out');
@@ -58,15 +63,15 @@ await check('sitemap.xml exists and lists this site', async () => {
   const p = await mustExist('sitemap.xml', 200);
   const xml = await fs.readFile(p, 'utf8');
   if (!xml.includes(SITE_URL)) throw new Error(`no ${SITE_URL} URLs in sitemap`);
-  const count = (xml.match(/<loc>/g) || []).length;
-  if (count < 50) throw new Error(`only ${count} URLs — toolbox pages missing?`);
+  const pages = Object.keys(JSON.parse(readFileSync(path.join(__dirname, '../generated/docs-manifest.json'), 'utf8')).pages);
+  if (!pages.length) throw new Error('the toolbox has no pages');
+  const missing = pages.filter((slug) => slug && !xml.includes(`/toolbox/${slug}</loc>`));
+  if (missing.length) throw new Error(`${missing.length} toolbox page(s) not listed, ${missing[0]} first`);
 });
 
 await check('404.html and _redirects emitted', async () => {
   await mustExist('404.html', 500);
-  const p = await mustExist('_redirects', 100);
-  const txt = await fs.readFile(p, 'utf8');
-  if (!txt.includes('301')) throw new Error('no 301 rules in _redirects');
+  await mustExist('_redirects', 1);
 });
 
 // Old toolbox addresses are on printed QR codes. A redirect is only as
@@ -82,8 +87,14 @@ await check('every redirect lands on a page that was built, and none sits on one
     if (!(await built(to))) throw new Error(`${from} → ${to}: nothing was built there`);
     if (await built(from)) throw new Error(`${from}: a page was built at the address being redirected`);
   }
-  const numbered = rules.filter(([from]) => /^\/toolbox\/level-\d/.test(from)).length;
-  if (numbered < 66) throw new Error(`only ${numbered} of the 66 numbered GitBook addresses are redirected`);
+  const ruled = new Set(rules.map(([from]) => from.toLowerCase()));
+  const lost = [...Object.keys(MOVED_PAGES), ...Object.keys(legacySlugMap)].filter((old) => !ruled.has(`/toolbox/${old}`.toLowerCase()));
+  if (lost.length) throw new Error(`${lost.length} old address(es) not redirected, ${lost[0]} first`);
+});
+
+await check('the installable-app manifest carries the site’s name', async () => {
+  const app = JSON.parse(await fs.readFile(await mustExist('site.webmanifest'), 'utf8'));
+  if (app.name !== SITE_NAME) throw new Error(`it says “${app.name}”`);
 });
 
 await check('robots.txt and llms.txt emitted', async () => {

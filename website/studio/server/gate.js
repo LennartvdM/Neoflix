@@ -77,7 +77,8 @@
  *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@ the site's domain
  */
 import { REPO, SITE_HOST } from '../../site.config.js';
-import { SITE_FILES, SITE_PAGES } from '../../site.pages.js';
+import { SITE_PAGES } from '../../site.pages.js';
+import { SITE_FILES } from '../core/sitePages.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';

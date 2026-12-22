@@ -11,6 +11,7 @@ import { REPO, SITE_HOST, SITE_NAME, SITE_URL, STUDIO_NAME, TOOLBOX_NAME } from 
 export const STUDIO = {
   name: STUDIO_NAME,
   siteName: SITE_NAME,
+  initial: SITE_NAME.slice(0, 1).toUpperCase(), // on its badge
   spaceName: TOOLBOX_NAME,
   siteUrl: SITE_URL,
   siteHost: SITE_HOST, // the address as people say it, without www

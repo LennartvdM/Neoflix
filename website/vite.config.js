@@ -3,14 +3,24 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { studioDevApi } from './studio/server/devApi.js'
 import { SITE_NAME, SITE_URL, STUDIO_NAME } from './site.config.js'
+import { OG_IMAGE_ALT, ROUTE_META } from './shared/routeMeta.js'
 
-// The two HTML shells take the site's name and address from site.config.js.
-const names = { SITE_NAME, SITE_URL, STUDIO_NAME }
+// The two HTML shells take the site's name and address from site.config.js,
+// and the homepage's title and description from shared/routeMeta.js.
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const names = {
+  SITE_NAME,
+  SITE_URL,
+  STUDIO_NAME,
+  HOME_TITLE: ROUTE_META['/'].title,
+  HOME_DESCRIPTION: ROUTE_META['/'].description,
+  OG_IMAGE_ALT,
+}
 const siteNames = () => ({
   name: 'site-names',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) => html.replace(/%(SITE_NAME|SITE_URL|STUDIO_NAME)%/g, (_, k) => names[k]),
+    handler: (html) => html.replace(/%([A-Z_]+)%/g, (all, k) => (k in names ? escape(names[k]) : all)),
   },
 })
 

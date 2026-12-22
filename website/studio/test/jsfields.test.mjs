@@ -513,16 +513,17 @@ test('routeMeta.js: editing a title keeps ${SITE_NAME} a live expression', () =>
 
 test('routeMeta.js: only known or module-scope ${…} stay live; everything else is escaped', () => {
   const path = "ROUTE_META['/neoflix'].title";
+  const SOURCE = `const SITE_URL = '';\n${ROUTES}\nfunction clampDescription() {}\n`;
   // SITE_URL is declared above ROUTE_META, clampDescription is a hoisted
   // function; price/UNKNOWN are not bound and would throw at load time.
-  const out = setField(ROUTES, path, 'A ${SITE_URL} ${price} ${UNKNOWN} ${clampDescription} ${SITE_NAME} `x`');
+  const out = setField(SOURCE, path, 'A ${SITE_URL} ${price} ${UNKNOWN} ${clampDescription} ${SITE_NAME} `x`');
   assert.ok(out.includes('title: `A ${SITE_URL} \\${price} \\${UNKNOWN} ${clampDescription} ${SITE_NAME} \\`x\\``,'));
   assert.deepEqual(
     findTemplate(out, 'A ').expressions.map((e) => e.name),
     ['SITE_URL', 'clampDescription', 'SITE_NAME']
   );
   // Removing the expression keeps the template a template.
-  const plain = checkEdit(ROUTES, path, 'How video review works');
+  const plain = checkEdit(SOURCE, path, 'How video review works');
   assert.ok(plain.includes('    title: `How video review works`,\n'));
 });
 

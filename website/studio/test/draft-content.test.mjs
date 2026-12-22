@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { getField, setField, moveItem } from '../core/jsfields.js';
-import { SITE_FILES } from '../../site.pages.js';
+import { SITE_FILES } from '../core/sitePages.js';
 
 const PREVIEW_CONTENT = Object.fromEntries(Object.entries(SITE_FILES).filter(([, f]) => f.preview !== false).map(([path, f]) => [path, f.names]));
 import { partsInOrder as studioPartsInOrder } from '../app/site/sortTabs.js';

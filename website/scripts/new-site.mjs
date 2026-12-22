@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+/**
+ * new-site.mjs — a new site, ready to build: the shared code (the Studio,
+ * the toolbox, the build) and the files of starter/, which are the new
+ * site's own from then on. Which is which: lib/site-files.mjs.
+ *
+ *   node website/scripts/new-site.mjs --to ../my-site \
+ *     --name "My site" --url https://my-site.org \
+ *     --email hello@my-site.org --repo my-account/my-site
+ *
+ * Only --to is needed; the rest can be filled in later, in the new site's
+ * website/site.config.js. It writes in that one folder, which has to be
+ * new or empty, and changes nothing anywhere else.
+ */
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { setField } from '../studio/core/jsfields.js';
+import { isShared } from './lib/site-files.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const stop = (message) => {
+  console.error(`[new-site] ${message}`);
+  process.exit(1);
+};
+
+const FLAGS = ['to', 'name', 'url', 'email', 'repo'];
+const given = {};
+for (let i = 2; i < process.argv.length; i += 2) {
+  const flag = process.argv[i].replace(/^--/, '');
+  const value = process.argv[i + 1];
+  if (!FLAGS.includes(flag) || value === undefined) stop(`usage: --to <folder> [--name …] [--url https://…] [--email …] [--repo account/name]`);
+  given[flag] = value;
+}
+if (!given.to) stop('say where: --to <folder>');
+if (given.url && !/^https:\/\/[^/\s]+$/.test(given.url)) stop('--url is the address alone: https://my-site.org');
+if (given.repo && !/^[\w.-]+\/[\w.-]+$/.test(given.repo)) stop('--repo is account/name');
+
+const to = path.resolve(given.to);
+if (!path.relative(ROOT, to).startsWith('..')) stop('the new site goes outside this repository');
+if (existsSync(to) && readdirSync(to).length) stop(`${to} is not empty`);
+
+// What git knows about, plus new files not committed yet.
+const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
+  .split('\0')
+  .filter((f) => f && existsSync(path.join(ROOT, f)));
+const copy = (from, rel) => {
+  mkdirSync(path.dirname(path.join(to, rel)), { recursive: true });
+  cpSync(path.join(ROOT, from), path.join(to, rel));
+};
+const shared = files.filter(isShared);
+const own = files.filter((f) => f.startsWith('starter/')).map((f) => f.slice('starter/'.length));
+for (const f of shared) copy(f, f);
+for (const f of own) copy(`starter/${f}`, f);
+
+const config = path.join(to, 'website/site.config.js');
+let text = readFileSync(config, 'utf8');
+const [account, repo] = (given.repo || '').split('/');
+for (const [at, value] of [['SITE_NAME', given.name], ['SITE_URL', given.url], ['CONTACT_EMAIL', given.email], ['REPO.owner', account], ['REPO.name', repo]]) {
+  if (value) text = setField(text, at, value);
+}
+writeFileSync(config, text);
+
+console.log(`[new-site] ${to}: ${shared.length} shared files, ${own.length} of its own`);
+const open = [['name', '--name'], ['url', '--url'], ['email', '--email'], ['repo', '--repo']].filter(([k]) => !given[k]).map(([, f]) => f);
+if (open.length) console.log(`[new-site] still to fill in, in website/site.config.js: ${open.join(', ')}`);

@@ -1,6 +1,6 @@
 /**
- * The editors written for one page, by its id in website/site.pages.js.
- * A page that isn't here is drawn from its description (`edit`, there) by
+ * The editors written for one page, by the name its `editor` has in
+ * website/site.pages.js. A page without one is drawn from its description (`edit`, there) by
  * DescribedEditor.jsx; an ordinary page needs nothing more.
  */
 import HomeEditor from './HomeEditor.jsx';
@@ -16,4 +16,4 @@ const EDITORS = {
   seo: SeoEditor,
 };
 
-export const editorFor = (page) => EDITORS[page.id] || DescribedEditor;
+export const editorFor = (page) => EDITORS[page.editor] || DescribedEditor;

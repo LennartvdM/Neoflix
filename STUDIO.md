@@ -660,7 +660,7 @@ Traps:
   `sectionTarget` ⟷ phone panel `target`; chapter header ⟷ phone panel
   `id` (`site/homeModel.js`). Renaming one side breaks the pair — the
   Studio's sync badges will show it.
-- `shared/routeMeta.js` and `pages/publications/{records,citations,pdfPages}.js`
+- `shared/{routeMeta,pageMeta}.js` and `pages/publications/{records,paper,citations,pdfPages}.js`
   stay Node-safe (CLAUDE.md); the Studio imports helpers from them.
 - **Floating UI goes through the kit** rather than a hand-rolled portal
   (the command palette and the editor's slash menu are the exceptions,
@@ -776,7 +776,7 @@ Traps:
   visitor; the number never moves outside a preview). Values jsfields
   can't read as data (a `$ref`, JSX, a template string with `${…}`) keep
   what the site has. Adding a name the Studio edits means adding it to
-  its page in `site.pages.js` and to `PUT` in `draftContent.js`; a new component
+  its page in `site.pages.js` and to `PUT` in `draftWords.js`; a new component
   that draws one of them calls `useContentVersion()`. Tested over the real
   files in `draft-content.test.mjs`.
 - **The tree's page thumbnail draws the site's article** (`TreePeek.jsx`).

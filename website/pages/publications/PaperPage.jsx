@@ -7,6 +7,7 @@ import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import { sections, pdfFor } from './content';
+import { publicationRecords } from './records';
 import {
   recordForSlug,
   doiUrl,
@@ -21,9 +22,8 @@ import {
   licenceInfo,
   abstractParts,
   papersWithPages,
-  publicationRecords,
   paperPath,
-} from './records';
+} from './paper';
 import { vancouver, apa, apaText, bibtex, ris, citeKey } from './citations';
 import { pdfMeta } from './pdfPages';
 import PaperCover from './PaperCover';

@@ -28,7 +28,8 @@
  */
 import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
-import { SITE_FILES, pageOfFile } from '../../site.pages.js';
+import { SITE_PAGES } from '../../site.pages.js';
+import { SITE_FILES, areaOf, pageOfFile } from './sitePages.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 
 const DOCS = 'docs-content/';
@@ -170,7 +171,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
       const b = read(f.after, name);
       if (same(a, b)) continue;
       for (const change of diffValue(a, b, [name])) {
-        const line = (SAY[f.path] || (spec.page.edit ? sayDescribed(spec) : sayPlainly(spec)))(change, { a, b, before: f.before, after: f.after });
+        const line = (spec.page.edit ? sayDescribed(spec) : SAY[f.path] || sayPlainly(spec))(change, { a, b, before: f.before, after: f.after });
         if (!line) continue;
         const g = group(line.area, line.link ? url(line.link) : '');
         g.lines.push(line.line);
@@ -188,7 +189,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
     const name = f.path.split('/').pop();
     const paper = /^website\/public\/papers\//.test(f.path);
     const page = !paper && pageOfFile(f.path); // a picture of one of the site's pages
-    const g = group(page ? page.nav : paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', page?.live ? url(page.live) : paper ? url('/publications') : '');
+    const g = group(page ? areaOf(page) : paper ? 'Publications' : f.path.startsWith(DOCS) || /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(name) ? 'Files' : 'Site', page?.live ? url(page.live) : paper ? url('/publications') : '');
     const verb = f.before == null ? 'Added' : f.after == null ? 'Removed' : f.binary ? 'Replaced' : 'Edited';
     g.lines.push(`${verb} ${paper ? 'the PDF ' : page ? 'the picture ' : ''}${name}`);
     g.heads.push(`${verb.toLowerCase()} ${paper ? 'a PDF' : page ? 'a picture' : name}`);
@@ -196,7 +197,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
   // ── put together ──
   const all = [...groups.values()].filter((g) => g.lines.length);
-  const order = ['Homepage', 'Neoflix', 'Publications', 'Toolbox', 'Search & sharing', 'Files', 'Site'];
+  const order = [...SITE_PAGES.filter((p) => p.live).map(areaOf), 'Toolbox', 'Search & sharing', 'Files', 'Site'];
   all.sort((x, y) => (order.indexOf(x.area) + 99) % 99 - (order.indexOf(y.area) + 99) % 99);
   let budget = MAX_LINES;
   const out = [];
@@ -514,7 +515,7 @@ const sayDescribed = (spec) => (c, ctx) => {
   const at = describedAt(spec.page, c.path);
   if (!at) return sayPlainly(spec)(c);
   const { block, id, field } = at;
-  const here = { area: spec.page.nav, link: spec.page.live || undefined };
+  const here = { area: areaOf(spec.page), link: spec.page.live || undefined };
   const last = c.path[c.path.length - 1];
   // "Short text" → "the short text"; "LinkedIn page" keeps its capital.
   const label = field?.label && (/^[A-Z][a-z]*(\s|$)/.test(field.label) ? field.label.charAt(0).toLowerCase() + field.label.slice(1) : field.label);

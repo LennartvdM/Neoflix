@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { pageMeta, resolveSlug, getPage, loadPage, hasPage, watchToolbox, toolboxVersion } from '../../pages/toolbox/docsIndex';
-import { resolveRouteMeta } from '../../shared/routeMeta';
-import { recordForSlug } from '../../pages/publications/records';
+import { resolveRouteMeta } from '../../shared/pageMeta';
+import { recordForSlug } from '../../pages/publications/paper';
 
 /**
  * Keeps <title> and the head's meta tags in step with the current route.

@@ -1,6 +1,7 @@
 import toolboxPages from '../../pages/toolbox/legacyGitbookUrls';
 import legacySlugMap from '../../pages/toolbox/legacySlugMap';
 import { pageMeta } from '../../pages/toolbox/docsIndex';
+import { ROUTE_META } from '../../shared/routeMeta';
 
 /**
  * Render markdown text to HTML.
@@ -112,7 +113,8 @@ export function renderMarkdown(text) {
   return blocks.join('\n');
 }
 
-const SITE_PAGE = /^\/(?:neoflix|publications|contact|privacy)(?:[/#?]|$)/;
+// The app's own pages, which open inside it. (The toolbox is handled above.)
+const SITE_PAGE = new RegExp(`^/(?:${Object.keys(ROUTE_META).map((p) => p.slice(1)).filter((p) => p && p !== 'toolbox').join('|')})(?:[/#?]|$)`);
 
 function renderInline(str) {
   return str

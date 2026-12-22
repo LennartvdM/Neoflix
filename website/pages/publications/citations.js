@@ -8,7 +8,7 @@
  * writes the Scholar tags into each paper's HTML) and the paper page runs
  * it in the browser (the "Cite" box).
  */
-import { splitName, yearOf, doiUrl, licenceInfo, shortAuthors } from './records.js';
+import { splitName, yearOf, doiUrl, licenceInfo, shortAuthors } from './paper.js';
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

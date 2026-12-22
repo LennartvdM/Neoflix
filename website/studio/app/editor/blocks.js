@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { pickMedia } from '../components/pickers.jsx';
 import { assetRef } from '../lib/assets.js';
+import { SITE_NAME, WORLD_MAP } from '../../../site.config.js';
 
 const p = (text) => (text ? { type: 'paragraph', content: [{ type: 'text', text }] } : { type: 'paragraph' });
 
@@ -106,7 +107,7 @@ export const BLOCKS = [
   { id: 'embed', group: 'Media', title: 'Embed a URL', desc: 'Link card for an article or video', icon: Globe2, keys: 'embed url link video youtube vimeo article', run: insert({ type: 'embed', attrs: { url: '' } }) },
   { id: 'contentRef', group: 'Media', title: 'Page link', desc: 'A card linking to another page', icon: FileText, keys: 'page link content ref reference', run: insert({ type: 'contentRef', attrs: { url: '' } }) },
   { id: 'button', group: 'Media', title: 'Button', desc: 'A call-to-action button', icon: MousePointerClick, keys: 'button cta action', run: insert({ type: 'button', attrs: { label: 'Read more', href: '', kind: 'primary' } }) },
-  { id: 'worldmap', group: 'Media', title: 'World map', desc: 'Where Neoflix is used', icon: Map, keys: 'world map neoflix locations cities', run: insert({ type: 'worldmap' }) },
+  ...(WORLD_MAP ? [{ id: 'worldmap', group: 'Media', title: 'World map', desc: `Where ${SITE_NAME} is used`, icon: Map, keys: 'world map neoflix locations cities', run: insert({ type: 'worldmap' }) }] : []),
   { id: 'html', group: 'Advanced', title: 'HTML', desc: 'Raw HTML, kept verbatim', icon: Code, keys: 'html raw embed code advanced', run: insert({ type: 'htmlBlock', attrs: { html: '<div>\n\n</div>' } }) },
 ];
 

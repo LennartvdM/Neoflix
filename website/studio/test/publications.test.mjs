@@ -9,9 +9,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { countPdfPages, humanSize, pdfMeta } from '../../pages/publications/pdfPages.js';
+import { publicationRecords as R, publicationOrder, orcids } from '../../pages/publications/records.js';
 import {
-  publicationRecords as R,
-  publicationOrder,
   papersWithPages,
   paperPath,
   recordForSlug,
@@ -27,8 +26,7 @@ import {
   pmcUrl,
   keywordUrl,
   publisherUrl,
-  orcids,
-} from '../../pages/publications/records.js';
+} from '../../pages/publications/paper.js';
 import { vancouver, apaText, bibtex, ris, scholarMeta, shortCitation } from '../../pages/publications/citations.js';
 import { suggestions } from '../app/site/crossref.js';
 
