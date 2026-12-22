@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3,
+  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
@@ -109,6 +109,7 @@ export default function Sidebar() {
   const [treeEl, setTreeEl] = useState(null);
   const [peeks, setPeeks] = useState(false);
   const wantsPeeks = useSettings((x) => x.peeks);
+  const role = useWs((x) => x.user?.role);
   useEffect(() => {
     if (!window.matchMedia?.('(hover: hover) and (pointer: fine) and (min-width: 861px)').matches) return undefined;
     const t = setTimeout(() => setPeeks(true), 1200);
@@ -227,6 +228,11 @@ export default function Sidebar() {
         <NavLink icon={BarChart3} to={href('visitors')} active={route.view === 'visitors'}>
           Visitors
         </NavLink>
+        {role !== 'moderator' && (
+          <NavLink icon={KeyRound} to={href('holders')} active={route.view === 'holders'}>
+            Who holds what
+          </NavLink>
+        )}
         <NavLink icon={SettingsIcon} to={href('settings')} active={route.view === 'settings'}>
           Settings
         </NavLink>

@@ -292,6 +292,11 @@ export class GitHubBackend {
     return this.#ownServer('/accounts', { method: 'DELETE', body: { email }, ok: (d) => Array.isArray(d.moderators) });
   }
 
+  /** What the server can check about who holds the site (server/holders.js). Admins only. */
+  readHolders() {
+    return this.#ownServer('/holders', { ok: (d) => !!d.settings && !!d.repository });
+  }
+
   // ===========================================================================
   // files
   // ===========================================================================
