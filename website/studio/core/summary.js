@@ -225,6 +225,14 @@ export function slugify(title) {
     .replace(/^-+|-+$/g, '') || 'page';
 }
 
+/** The folder the pages under `node` are filed in: a README's own, or one named after a leaf. */
+export function folderInside(node) {
+  const p = node.path;
+  // The front page's file (README.md) doesn't say its name, so its
+  // pages go in a folder named after its title: welcome/.
+  return /^README\.md$/i.test(p) ? slugify(node.title) : /\/README\.md$/i.test(p) ? p.replace(/\/README\.md$/i, '') : p.replace(/\.md$/i, '');
+}
+
 /**
  * Where a new page's file goes — which is also its address on the site,
  * so it follows the course: under a page that fronts a folder (a
@@ -242,10 +250,7 @@ export function pathForNewPage(tree, title, where, existing) {
   let dir = '';
   const ref = where.inside ? findById(tree, where.inside) : where.before || where.after ? findById(tree, where.before || where.after) : null;
   if (where.inside && ref) {
-    const p = ref.node.path;
-    // The front page's file (README.md) doesn't say its name, so its
-    // pages go in a folder named after its title: welcome/.
-    dir = /^README\.md$/i.test(p) ? slugify(ref.node.title) : /\/README\.md$/i.test(p) ? p.replace(/\/README\.md$/i, '') : p.replace(/\.md$/i, '');
+    dir = folderInside(ref.node);
   } else if (ref) {
     const p = ref.node.path;
     const parentDir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';

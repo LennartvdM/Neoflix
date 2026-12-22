@@ -305,6 +305,7 @@ export function Menu({ trigger, items, placement = 'bottom-start', onOpenChange,
   }, [onOpenChange]);
   const toggle = (e) => {
     e?.stopPropagation?.();
+    e?.preventDefault?.(); // a menu inside a link (the page tree) opens the menu, not the page
     setOpen((o) => {
       onOpenChange?.(!o);
       return !o;

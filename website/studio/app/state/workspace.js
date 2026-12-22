@@ -41,6 +41,7 @@ import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startG
 import { loadProfile, callName } from '../lib/profile.js';
 import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
+import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
 
 export const ws = createStore({
   phase: 'boot', // 'boot' | 'signin' | 'ready' | 'fatal'
@@ -697,9 +698,35 @@ export function onBeforeSave(fn) {
   return () => beforeSave.delete(fn);
 }
 
+/** The toolbox files visitors have now, or null when that can't be read. */
+export async function liveDocs() {
+  const { branch, live, files } = ws.get();
+  const list = branch === live ? files : await backend.listTree(live, STUDIO.docsRoot).catch(() => null);
+  return list && new Set(list.map((f) => f.path));
+}
+
+/** A page was made, moved or deleted: leave no redirect the build would refuse, and no public address unanswered. */
+async function settleAddresses() {
+  const drafts = Object.values(ws.get().drafts);
+  const isPage = (d) => d.path.startsWith(`${STUDIO.docsRoot}/`) && d.path.endsWith('.md');
+  if (!drafts.some((d) => ADDRESS_FILES.includes(d.path) || (isPage(d) && (d.delete || d.baseSha == null)))) return;
+  const [movedText, legacyText, live] = [await readText(MOVED), await readText(LEGACY), await liveDocs()];
+  if (movedText == null || legacyText == null) return;
+  const rel = (path) => path.slice(STUDIO.docsRoot.length + 1);
+  const next = settle({
+    movedText,
+    legacyText,
+    pages: listFiles().map((f) => rel(f.path)),
+    gone: drafts.filter((d) => d.delete && isPage(d) && (!live || live.has(d.path))).map((d) => rel(d.path)),
+  });
+  if (next.movedText !== movedText) await writeText(MOVED, next.movedText);
+  if (next.legacyText !== legacyText) await writeText(LEGACY, next.legacyText);
+}
+
 async function doSave({ message, auto = false, crTitle } = {}) {
   clearTimeout(autosaveTimer);
   await flushEditors();
+  await settleAddresses();
   await flushPersist();
   let { branch, live } = ws.get();
   let list = Object.values(ws.get().drafts);
@@ -1022,10 +1049,24 @@ export const currentCR = (s = ws.get()) =>
 
 export async function refreshThreads() {
   try {
-    ws.set({ threads: await backend.listThreads() });
+    const threads = await backend.listThreads();
+    ws.set({ threads: await threadsNow(threads) });
   } catch (e) {
     console.warn('[studio] comments', e);
   }
+}
+
+/** Comments name the page's file as it was when they were written; a page that moved keeps them. */
+async function threadsNow(threads) {
+  const here = new Map(listFiles().map((f) => [slugOf(f.path), f.path]));
+  if (threads.every((t) => !t.path?.startsWith(`${STUDIO.docsRoot}/`) || here.has(slugOf(t.path)))) return threads;
+  const moved = readMoved((await readText(MOVED)) ?? '');
+  const top = `${STUDIO.docsRoot}/`;
+  return threads.map((t) => {
+    if (!t.path?.startsWith(top) || here.has(slugOf(t.path))) return t;
+    const to = moved[slugOf(t.path.slice(top.length))];
+    return { ...t, path: (to && here.get(top + to)) || t.path };
+  });
 }
 
 function upsertThread(t) {
@@ -1038,10 +1079,10 @@ export async function createThread(input) {
   return upsertThread(await backend.createThread({ ...input, cr: input.cr ?? cr?.id ?? null }));
 }
 export async function replyThread(id, body) {
-  return upsertThread(await backend.reply(id, body));
+  return upsertThread(...(await threadsNow([await backend.reply(id, body)])));
 }
 export async function resolveThread(id, resolved = true) {
-  return upsertThread(await backend.setResolved(id, resolved));
+  return upsertThread(...(await threadsNow([await backend.setResolved(id, resolved)])));
 }
 
 // ---------------------------------------------------------------------------

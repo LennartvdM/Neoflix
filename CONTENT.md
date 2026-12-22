@@ -78,8 +78,10 @@ its file — change both (the Studio does).
 
 **A page's address** is its file path: `docs-content/in-action/record/creating-footage/lighting.md`
 is `/toolbox/in-action/record/creating-footage/lighting`. To change an
-address, move the file *and* add the old → new pair to
-`pages/toolbox/movedPages.js`, so the old link redirects (CLAUDE.md rule 14).
+address, use the Studio (**⋯** → *Change address…*), which does all of it.
+By hand: move the file, correct the links to it, *and* add the old → new pair
+to `pages/toolbox/movedPages.js`, so the old link redirects (CLAUDE.md rule 14).
+Deleting a page needs a row too, to the page above it.
 
 `pages/toolbox/` is the *reader* — the sidebar, the page layout, and the
 blocks that render GitBook's callouts, tabs, cards and file links. Change

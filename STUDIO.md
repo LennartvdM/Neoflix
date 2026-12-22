@@ -61,8 +61,8 @@ them for the next time you sign in.
 The page tree on the left is the toolbox's table of contents, and it is the
 course itself: **levels**, the **phases** of a level, chapters, pages.
 Drag pages to reorder or nest them; hover for **+** (add a sub-page) and
-**⋯** (rename, icon, duplicate, make it a level or a phase, copy link,
-open on the site, history, delete).
+**⋯** (rename, icon, duplicate, make it a level or a phase, change its address,
+copy link, open on the site, history, delete).
 
 **Numbers are counted, never typed.** The tree shows each page's number
 beside its title — Level 2, chapter 5, page 5.1 — and the site shows the
@@ -79,6 +79,16 @@ it elsewhere changes its title and its number, never its link, so nothing
 anyone has printed or shared breaks. (The addresses GitBook gave the
 pages — `/toolbox/level-2-in-action/6.-recording-equipment/6.2-mobile-cameras`
 — all redirect to the new ones; `pages/toolbox/movedPages.js`.)
+
+**⋯** → *Change address…* gives a page another one: she types the last
+part, the rest is where the page stands in the tree now, and both addresses
+are shown before anything happens. The pages under it move along, links
+between pages follow, comments stay with their page, and the old addresses
+lead to the new ones. **A deleted page's address** leads to the page above
+it. The Studio writes the redirects itself and goes over them before every
+save (`core/addresses.js`), because the build refuses to deploy a redirect
+to a page that isn't there. *Page history* of a moved page starts at the
+move; what came before stands under its old name on GitHub.
 
 Pages are edited as blocks. Type <kbd>/</kbd> for the block menu, select
 text for formatting and links, and use the handle at the left of any block

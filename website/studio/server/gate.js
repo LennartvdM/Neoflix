@@ -82,6 +82,7 @@
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES } from '../core/sitePages.js';
+import { ADDRESS_FILES } from '../core/addresses.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';
@@ -114,7 +115,8 @@ const SHA = '[0-9a-f]{40}';
 // lists for the site's own pages. That list is outside what it allows, so
 // nobody can widen it from the Studio (gate.test.mjs).
 export const EDITABLE_PREFIX = 'docs-content/';
-export const EDITABLE_FILES = Object.keys(SITE_FILES);
+// Plus the two tables that keep a moved or deleted page's address answered.
+export const EDITABLE_FILES = [...Object.keys(SITE_FILES), ...ADDRESS_FILES];
 // The papers' PDFs, which the publications editor can replace: one level
 // deep, a plain lower-case name ending in .pdf — nothing else in public/.
 export const PAPERS_PREFIX = 'website/public/papers/';

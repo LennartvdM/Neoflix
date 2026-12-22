@@ -123,7 +123,7 @@ test('a page move names the move, not the redirect table it wrote', () => {
     { siteUrl: SITE }
   );
   assert.equal(title, 'Toolbox: move “Obtain consent”');
-  assert.match(summary, /Old addresses forward to the new ones \(1 redirect added\)/);
+  assert.match(summary, /Old addresses keep working \(1 redirect added\)/);
   assert.doesNotMatch(summary, /movedPages/);
 });
 
@@ -164,4 +164,23 @@ test('a page’s search text is named after the page, not its address', () => {
   const { title, summary } = summarize([{ path, before: meta('Old.'), after: meta('New.') }]);
   assert.equal(title, 'Search & sharing: edit Homepage');
   assert.match(summary, /- Homepage, the description: “Old\.” → “New\.”/);
+});
+
+test('a chapter that moves is one move: not links edited, nor contents taken out and put in', () => {
+  const contents = (dir) => `# Table of contents\n\n* [Welcome](README.md)\n* [Consent](${dir}/README.md)\n  * [Forms](${dir}/forms.md)\n`;
+  const table = (rows) => `export const MOVED_PAGES = {${rows}};\n`;
+  const { title, summary } = summarize([
+    { path: 'docs-content/README.md', before: '# Welcome\n\n## Start <a href="#start" id="start"></a>\n\n[forms](consent/forms.md)\n', after: '# Welcome\n\n## Start <a href="#start" id="start"></a>\n\n[forms](asking/forms.md)\n' },
+    { path: 'docs-content/consent/README.md', before: '# Consent\n', after: null },
+    { path: 'docs-content/consent/forms.md', before: '# Forms\n', after: null },
+    { path: 'docs-content/asking/README.md', before: null, after: '# Asking first\n' },
+    { path: 'docs-content/asking/forms.md', before: null, after: '# Forms\n' },
+    { path: 'docs-content/SUMMARY.md', before: contents('consent'), after: contents('asking').replace('[Consent]', '[Asking first]') },
+    { path: 'website/pages/toolbox/movedPages.js', before: table(''), after: table("\n  'consent': 'asking',\n  'consent/forms': 'asking/forms',\n") },
+  ]);
+  assert.equal(title, 'Toolbox: move 2 pages');
+  assert.match(summary, /Moved Asking first from \/toolbox\/consent\n/);
+  assert.match(summary, /Links follow in “Welcome”/);
+  assert.match(summary, /Contents: renamed “Consent” to “Asking first”/);
+  assert.doesNotMatch(summary, /added “|removed “|Edited|<a /);
 });

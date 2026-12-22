@@ -73,9 +73,10 @@ What ties it to Neoflix, largest first:
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
 - [x] A new toolbox page is filed under its name, not as `untitled`.
-- [ ] Change a page's address from the Studio, with the redirect written
-      for her. Until then a page renamed after it was made keeps the
-      address of its first name, live or not.
+- [x] Change a page's address from the Studio, with the redirect written
+      for her.
+- [ ] A moved page's history starts at the move. It could go on under the
+      old name.
 - [ ] The papers (`/publications`) as a part a site can switch on. The
       records, citations and Scholar tags are shared; the page isn't.
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
@@ -272,3 +273,19 @@ refused, merged by the admin. *Not proven:* on Netlify with a real Google
 sign-in. *Limit:* it holds for people who sign in with Google. Whoever signs
 in with GitHub has GitHub's own rights, and a protected branch there is the
 way to say the same.
+
+**2026-12-22, addresses.** *Expected:* the last thing about a page she
+couldn't do herself. A page's menu now changes its address: files, links,
+comments and redirects follow. *Found on the way, and worse:* deleting a
+page in the Studio left the redirects that led to it pointing at nothing,
+and the build refuses that, so one deleted page would have stopped every
+later change from going live. That held for every page Neoflix has.
+Now a deleted page's addresses lead to the page above it, and the Studio
+goes over both redirect tables before each save, so a change taken back
+leaves nothing behind either. *Proven:* every page of the real toolbox moved
+once and deleted once, on paper; a chapter moved and a page deleted by
+clicking through the real gate, merged in an imitation GitHub, and the result
+built, with all old addresses answered. The same deletion as it was before
+stops the build. *Not proven:* two people moving the same page at once.
+*Learnt:* a rule the build enforces needs somebody who keeps it for the
+editor; else it is a trap that only springs after she has pressed Merge.

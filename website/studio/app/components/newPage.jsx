@@ -1,15 +1,51 @@
 /**
- * newPage.jsx — making a toolbox page, asking what it is called first.
+ * newPage.jsx — making a toolbox page, asking what it is called first, and
+ * giving one another address.
  *
  * A page's file is named after it, and the file is its web address. That
  * address stays when the page gets another name, so the name has to be
  * there before the page is: pages made as "Untitled" were all filed as
- * /toolbox/untitled, for good.
+ * /toolbox/untitled. Changing the address is a step of its own, because
+ * other people have it.
  */
-import { addPage, addLevel, duplicatePage, newPagePath } from '../state/tree.js';
+import { addPage, addLevel, changeAddress, duplicatePage, newPagePath, planAddress } from '../state/tree.js';
 import { liveUrlFor } from '../state/pages.js';
+import { STUDIO } from '../config.js';
 import { go } from '../lib/router.js';
 import { toast, useAsk } from './ui.jsx';
+
+const shown = (rel) => liveUrlFor(rel).replace(/^https?:\/\/(www\.)?/, '');
+
+/** Asks for the last part of a page's address, and moves the page there. `current` is the page that is open, which may be one that moves. */
+export function useChangeAddress() {
+  const ask = useAsk();
+  return async (node, current) => {
+    const plan = await planAddress(node.id);
+    const subs = [...plan('').files.keys()].filter((f) => f.endsWith('.md') && f !== node.path).length;
+    const word = await ask.prompt({
+      title: `The address of “${node.title}”`,
+      message: `Links and printed codes with the old address keep working: they lead to the new one.${subs ? ` Its ${subs === 1 ? 'sub-page moves' : `${subs} sub-pages move`} along.` : ''}`,
+      defaultValue: node.title,
+      confirmLabel: 'Change address',
+      hint: (w) => {
+        const { files } = plan(w.trim() || node.title);
+        return files.size ? `From ${shown(node.path)} to ${shown(files.get(node.path))}` : `This is its address already: ${shown(node.path)}`;
+      },
+    });
+    if (!word?.trim()) return null;
+    try {
+      const moved = await changeAddress(node.id, word.trim());
+      const rel = moved.get(node.path);
+      if (!rel) return null;
+      if (moved.has(current)) go('docs', moved.get(current));
+      toast(`“${node.title}” is at ${shown(rel).replace(STUDIO.siteHost, '')} once this is live`, { tone: 'success' });
+      return rel;
+    } catch (e) {
+      toast(e.message, { tone: 'error' });
+      return null;
+    }
+  };
+}
 
 /** Open a page that was just made, ready for its first sentence. */
 function openNew(rel, title) {
@@ -32,7 +68,7 @@ export function useNewPage() {
       placeholder: 'e.g. Getting started',
       confirmLabel: 'Create',
       ...question,
-      hint: (title) => (title.trim() ? `Its address: ${liveUrlFor(pathFor(title.trim())).replace(/^https?:\/\/(www\.)?/, '')}` : 'Its address follows from its name.'),
+      hint: (title) => (title.trim() ? `Its address: ${shown(pathFor(title.trim()))}` : 'Its address follows from its name.'),
     });
     const title = name?.trim();
     if (!title) return null;
@@ -46,7 +82,7 @@ export function useNewPage() {
     }
   };
   return {
-    page: (where) => make({ where, title: 'New page', message: 'What is it called? You can change the name later; the address stays.', create: (title) => addPage({ where, title }) }),
+    page: (where) => make({ where, title: 'New page', message: 'What is it called? You can change the name later; the address stays, unless you change it too.', create: (title) => addPage({ where, title }) }),
     copy: (node) => make({ where: { after: node.id }, title: `Copy “${node.title}”`, message: 'What is the copy called?', defaultValue: `${node.title} (copy)`, create: (title) => duplicatePage(node.id, title) }),
     level: (where) =>
       make({

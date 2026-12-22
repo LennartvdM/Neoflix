@@ -317,7 +317,9 @@ working in; they're short, and GitHub renders them when browsing too.
     it inside the app, and the build fails on a redirect that points at
     nothing or sits on a live page. Rows are never removed, and every
     row points straight at today's address (retarget the older rows,
-    and `legacySlugMap.js`, when a page moves again). Reordering in the
+    and `legacySlugMap.js`, when a page moves again; a deleted page's rows
+    lead to the page above it). The Studio does all of this
+    (`studio/core/addresses.js`); by hand, do the same. Reordering in the
     tree renumbers a page but does not move its file: don't chase the
     tree with renames, move a file only when its address is wrong.
     The first such move (2026-12) retired GitBook's numbered paths

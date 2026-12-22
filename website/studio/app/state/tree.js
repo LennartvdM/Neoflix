@@ -4,20 +4,20 @@
  * The tree IS docs-content/SUMMARY.md (core/summary.js says how it is
  * written, levels and phases included). Moving a page edits only that file
  * (URLs come from file paths, so they never change). Creating, renaming,
- * duplicating and deleting also touch the page files themselves. All of
+ * duplicating and deleting also touch the page files themselves, and
+ * giving a page another address moves its file (core/addresses.js). All of
  * it goes through workspace drafts, so it is undoable until saved and
  * lands in the same commit as the rest of the edits.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { ws, useWs, readText, writeText, deleteFile, listFiles, flushEdits } from './workspace.js';
+import { ws, useWs, readText, readMany, writeText, deleteFile, listFiles, liveDocs, flushEdits, refreshThreads } from './workspace.js';
 import { STUDIO, docAbs, docRel } from '../config.js';
 import {
   parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
   renameNode, newPageNode, newGroup, pathForNewPage, setKind,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
-import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
-import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
+import { MOVED, LEGACY, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 
 let parsedFor = null;
@@ -46,7 +46,7 @@ export function useSummary() {
   }, [text]);
 }
 
-async function currentTree() {
+export async function currentTree() {
   const text = (await readText(STUDIO.summaryPath)) ?? '';
   if (parsedFor !== text) {
     parsed = parseSummary(text);
@@ -76,6 +76,12 @@ export async function editPageFile(path, fn) {
   await writeText(path, out);
 }
 
+async function addressTables() {
+  const movedText = (await readText(MOVED)) ?? '';
+  const legacyText = (await readText(LEGACY)) ?? '';
+  return { movedText, legacyText, moved: readMoved(movedText), legacy: readLegacy(legacyText) };
+}
+
 /**
  * Paths a new page may not take: the files there are, and every address
  * that redirects somewhere (a page that moved, or one of the older
@@ -83,21 +89,22 @@ export async function editPageFile(path, fn) {
  * page filed on one of those would be a page and a redirect at once, and
  * the build refuses that.
  */
-function takenPaths() {
-  const redirected = [...Object.keys(MOVED_PAGES), ...Object.keys(legacySlugMap).map((k) => k.toLowerCase())];
+async function takenPaths() {
+  const { moved, legacy } = await addressTables();
+  const redirected = [...Object.keys(moved), ...Object.keys(legacy)];
   return [...listFiles().map((f) => docRel(f.path)), ...redirected.map((slug) => `${slug}.md`)];
 }
 
 /** Where a page made at `where` would be filed, by its title. Asked while she types its name. */
 export async function newPagePath(where) {
   const tree = await currentTree();
-  const existing = takenPaths();
+  const existing = await takenPaths();
   return (title) => pathForNewPage(tree, title, where, existing);
 }
 
 export async function addPage({ where, title }) {
   const tree = await currentTree();
-  const existing = takenPaths();
+  const existing = await takenPaths();
   const rel = pathForNewPage(tree, title, where, existing);
   await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null }); // a new file: an existing one is a conflict
   await writeTree(insertNode(tree, newPageNode(title, rel), where));
@@ -118,7 +125,7 @@ export async function addLevel(title) {
     list = newGroup(null);
     tree = { ...structuredClone(tree), groups: [list, ...tree.groups] };
   }
-  const existing = takenPaths();
+  const existing = await takenPaths();
   const rel = pathForNewPage(tree, title, { group: list.id }, existing);
   await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null });
   await writeTree(insertNode(tree, { ...newPageNode(title, rel), kind: 'level' }, { group: list.id }));
@@ -174,6 +181,47 @@ export async function setPageIcon(rel, icon) {
   await editPageFile(docAbs(rel), (cur) => ({ ...cur, frontmatter: { ...cur.frontmatter, icon: icon || undefined } }));
 }
 
+/** What giving the page `id` another address comes to, by its last word: (word) → planMove's answer. */
+export async function planAddress(id) {
+  const { node, parent } = findById(await currentTree(), id);
+  const { moved, legacy } = await addressTables();
+  const files = listFiles().map((f) => docRel(f.path));
+  return (word) => planMove({ node, parent, word, files, moved, legacy });
+}
+
+/**
+ * Give a page, and the pages filed under it, another address: the files
+ * move, links between pages follow, and the addresses visitors know lead
+ * to the new ones. → Map(old path → new), empty when nothing changed.
+ */
+export async function changeAddress(id, word) {
+  await flushEdits();
+  const tree = structuredClone(await currentTree());
+  const { files } = (await planAddress(id))(word);
+  if (!files.size) return files;
+  const live = await liveDocs();
+  const { movedText, legacyText } = await addressTables();
+  const pages = listFiles().map((f) => docRel(f.path)).filter((rel) => rel.endsWith('.md') && docAbs(rel) !== STUDIO.summaryPath);
+  const texts = await readMany(pages.map(docAbs));
+  // Nothing is written until everything is read: half a move is worse than none.
+  const missing = pages.find((rel) => texts[docAbs(rel)] == null);
+  if (missing) throw new Error(`“${missing}” couldn’t be read, so nothing was moved. Try again.`);
+  const next = recordMoves({ movedText, legacyText, files, isLive: (rel) => !live || live.has(docAbs(rel)) });
+
+  for (const rel of pages) {
+    const to = files.get(rel) || rel;
+    const text = relink(texts[docAbs(rel)], rel, to, files);
+    if (to !== rel || text !== texts[docAbs(rel)]) await writeText(docAbs(to), text);
+  }
+  for (const rel of files.keys()) await deleteFile(docAbs(rel));
+  if (next.movedText !== movedText) await writeText(MOVED, next.movedText);
+  if (next.legacyText !== legacyText) await writeText(LEGACY, next.legacyText);
+  for (const e of flatten(tree)) e.node.path = files.get(e.node.path) || e.node.path;
+  await writeTree(tree);
+  refreshThreads();
+  return files;
+}
+
 export async function movePage(id, where) {
   const tree = await currentTree();
   const next = moveNode(tree, id, where);
@@ -185,7 +233,7 @@ export async function duplicatePage(id, title) {
   const e = findById(tree, id);
   if (!e) return null;
   const raw = await readText(docAbs(e.node.path));
-  const existing = takenPaths();
+  const existing = await takenPaths();
   const rel = pathForNewPage(tree, title, { after: id }, existing);
   await writeText(docAbs(rel), raw ?? `# ${title}\n`, { baseSha: null });
   await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));

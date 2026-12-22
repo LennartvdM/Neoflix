@@ -48,8 +48,7 @@ test('the 66 numbered GitBook addresses are all still answered', () => {
   // The move of 2026-12. Rows are never removed (movedPages.js).
   const gitbook = Object.keys(MOVED_PAGES).filter((s) => /^level-[123]-/.test(s));
   assert.equal(gitbook.length, 66);
-  assert.equal(MOVED_PAGES['level-2-in-action/6.-recording-equipment/6.2-mobile-cameras'], 'in-action/record/recording-equipment/mobile-cameras');
-  assert.equal(MOVED_PAGES['level-1-fundamentals/level-1-fundamentals'], 'fundamentals');
+  // (Where to is the editor's to change: the test above holds each row to a page that exists.)
 });
 
 test('the older PascalDash names go straight to today\'s addresses', () => {

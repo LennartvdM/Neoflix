@@ -31,11 +31,11 @@ import { parseSummary, flatten } from './summary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
+import { ADDRESS_FILES, MOVED, readMoved, relink, slugOf } from './addresses.js';
 
 const DOCS = 'docs-content/';
 const CONTENTS = 'docs-content/SUMMARY.md';
-// Written when a page moves (CLAUDE.md rule 14); the move itself is the news.
-const REDIRECT_FILES = ['website/pages/toolbox/movedPages.js', 'website/pages/toolbox/legacySlugMap.js'];
+// ADDRESS_FILES are written when a page moves or goes (CLAUDE.md rule 14); that itself is the news.
 const MAX_LINES = 40;
 
 // =============================================================================
@@ -90,28 +90,44 @@ export function summarize(files, { siteUrl = '' } = {}) {
   const pages = list.filter((f) => f.path.startsWith(DOCS) && f.path.endsWith('.md') && f.path !== CONTENTS && !f.binary);
   const contents = list.find((f) => f.path === CONTENTS);
   const site = list.filter((f) => SITE_FILES[f.path] && !f.binary);
-  const redirects = list.filter((f) => REDIRECT_FILES.includes(f.path));
+  const redirects = list.filter((f) => ADDRESS_FILES.includes(f.path));
   const other = list.filter((f) => !pages.includes(f) && f !== contents && !site.includes(f) && !redirects.includes(f));
+
+  const relOf = (path) => path.slice(DOCS.length);
+  const movedTo = new Map(); // relative path → where that page is now
 
   // ── toolbox pages ──
   if (pages.length) {
     const g = group('Toolbox', url('/toolbox'));
     const did = { add: [], delete: [], edit: [], move: [] };
     // A page that went from one address to another: by the rename GitHub
-    // reported, or a deleted and an added page with the same title.
+    // reported, by the redirect the move left, or a deleted and an added
+    // page with the same title.
     const moves = new Map(); // added f → old path
     for (const f of pages) if (f.previousPath) moves.set(f, f.previousPath);
     const gone = pages.filter((f) => f.after == null);
+    let table = {};
+    try {
+      table = readMoved(redirects.find((f) => f.path === MOVED)?.after || '');
+    } catch {
+      /* not readable: titles will do */
+    }
     for (const f of pages.filter((x) => x.before == null && !x.previousPath)) {
-      const twin = gone.find((o) => !o.matched && pageTitle(o.before, o.path) === pageTitle(f.after, f.path));
+      const twin = gone.find((o) => !o.matched && table[slugOf(relOf(o.path))] === slugOf(relOf(f.path))) || gone.find((o) => !o.matched && pageTitle(o.before, o.path) === pageTitle(f.after, f.path));
       if (twin) {
         twin.matched = true;
         moves.set(f, twin.path);
         f.movedFrom = twin;
       }
     }
+    for (const [f, from] of moves) movedTo.set(relOf(from), relOf(f.path));
+    const follow = []; // pages where only the links to a moved page changed
     for (const f of pages) {
       if (f.matched) continue; // shown as its move
+      if (movedTo.size && f.before != null && f.after != null && !moves.has(f) && relink(f.before, relOf(f.path), relOf(f.path), movedTo) === f.after) {
+        follow.push(pageTitle(f.after, f.path));
+        continue;
+      }
       const name = pageTitle(f.after ?? f.before, f.path);
       const link = url(pageAddress(f.path));
       const named = link ? `[${name}](${link})` : name;
@@ -141,6 +157,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
         did.edit.push(name);
       }
     }
+    if (follow.length) g.lines.push(`Links follow in ${follow.length > 4 ? `${follow.length} pages` : follow.map((n) => `“${n}”`).join(', ')}`);
     for (const [verb, names] of Object.entries(did)) {
       if (names.length === 1) g.heads.push(`${verb} “${names[0]}”`);
       else if (names.length > 1) g.heads.push(`${verb} ${names.length} pages`);
@@ -150,18 +167,19 @@ export function summarize(files, { siteUrl = '' } = {}) {
   // ── the table of contents ──
   if (contents) {
     const g = group('Toolbox', url('/toolbox'));
-    const lines = contentsDiff(contents.before, contents.after);
+    const lines = contentsDiff(contents.before, contents.after, movedTo);
     g.lines.push(...lines.map((l) => `Contents: ${l}`));
     // A page that came or went is in the contents too; that is no reordering.
     const comeOrGone = pages.filter((f) => f.before == null || f.after == null).map((f) => pageTitle(f.after ?? f.before, f.path));
-    if (lines.some((l) => !comeOrGone.some((t) => l.startsWith(`added “${t}”`) || l.startsWith(`removed “${t}”`)))) g.heads.push('reorder contents');
+    // …nor is a new name, which the page's own line has told.
+    if (lines.some((l) => !(pages.length && l.startsWith('renamed ')) && !comeOrGone.some((t) => l.startsWith(`added “${t}”`) || l.startsWith(`removed “${t}”`)))) g.heads.push('reorder contents');
   }
 
   // ── the redirect tables a page move writes: part of the move, not a headline ──
   if (redirects.length) {
     const rows = (t) => (t || '').match(/^\s*['"][^'"\n]+['"]\s*:/gm)?.length || 0;
     const n = redirects.reduce((sum, f) => sum + Math.max(0, rows(f.after) - rows(f.before)), 0);
-    group('Toolbox', url('/toolbox')).lines.push(n ? `Old addresses forward to the new ones (${n} redirect${n === 1 ? '' : 's'} added)` : 'Redirects for moved pages updated');
+    group('Toolbox', url('/toolbox')).lines.push(n ? `Old addresses keep working (${n} redirect${n === 1 ? '' : 's'} added)` : 'Old addresses keep working');
   }
 
   // ── the site's own words ──
@@ -302,7 +320,7 @@ function sectionsOf(text) {
     const m = /^#{2,4}\s+(.+?)\s*$/.exec(line);
     if (m) {
       flush();
-      head = m[1].replace(/[*_`]/g, '');
+      head = m[1].replace(/<[^>]+>/g, '').replace(/[*_`]/g, '').trim();
       buf = [];
     } else if (!/^#\s/.test(line)) buf.push(line);
   }
@@ -310,8 +328,8 @@ function sectionsOf(text) {
   return out;
 }
 
-/** The table of contents before → after, as sentences. */
-export function contentsDiff(before, after) {
+/** The table of contents before → after, as sentences. `movedTo`: pages whose file moved, which are the same pages. */
+export function contentsDiff(before, after, movedTo = new Map()) {
   const entries = (src) => {
     try {
       return flatten(parseSummary(String(src || ''))).filter((e) => e.node.path).map((e) => ({ path: e.node.path, title: e.node.title, parent: e.parent?.path || '', index: e.index }));
@@ -319,7 +337,8 @@ export function contentsDiff(before, after) {
       return [];
     }
   };
-  const a = entries(before);
+  const now = (path) => movedTo.get(path) || path;
+  const a = entries(before).map((e) => ({ ...e, path: now(e.path), parent: now(e.parent) }));
   const b = entries(after);
   const byA = new Map(a.map((e) => [e.path, e]));
   const byB = new Map(b.map((e) => [e.path, e]));
@@ -342,8 +361,8 @@ export function contentsDiff(before, after) {
   const sa = siblings(a);
   for (const [parent, kids] of siblings(b)) {
     const was = (sa.get(parent) || []).filter((p) => kids.includes(p));
-    const now = kids.filter((p) => was.includes(p));
-    if (was.join() !== now.join()) out.push(`reordered the pages ${parent ? `under “${titleOf(parent, byB)}”` : 'at the top level'}`);
+    const kept = kids.filter((p) => was.includes(p));
+    if (was.join() !== kept.join()) out.push(`reordered the pages ${parent ? `under “${titleOf(parent, byB)}”` : 'at the top level'}`);
   }
   return out;
 }

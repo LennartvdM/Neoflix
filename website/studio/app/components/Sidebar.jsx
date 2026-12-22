@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Laptop, Layers, Milestone, BarChart3, KeyRound,
+  ArrowUp, ArrowDown, FilePlus2, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
@@ -29,7 +29,7 @@ import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { outline } from '../../core/summary.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
-import { useNewPage } from './newPage.jsx';
+import { useChangeAddress, useNewPage } from './newPage.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
 
@@ -89,6 +89,7 @@ export default function Sidebar() {
   const iconShown = iconFor || iconLast.current;
   const ask = useAsk();
   const newPage = useNewPage();
+  const changeAddressOf = useChangeAddress();
   const currentRel = route.view === 'docs' ? route.rest : null;
 
   useEffect(() => {
@@ -134,11 +135,12 @@ export default function Sidebar() {
       if (rel && where.inside) toggleExpanded(tree && findPath(tree, where.inside), true);
     },
     onCopy: newPage.copy,
+    onAddress: (node) => changeAddressOf(node, currentRel),
     async onDelete(node) {
       const n = countNodes(node);
       const ok = await ask.confirm({
         title: `Delete “${node.title}”?`,
-        message: n > 1 ? `This also deletes its ${n - 1} sub-page${n > 2 ? 's' : ''}. You can undo by discarding the change before it is saved.` : 'You can undo by discarding the change before it is saved.',
+        message: n > 1 ? `This also deletes its ${n - 1} sub-page${n > 2 ? 's' : ''}. ${AFTER_DELETE}` : AFTER_DELETE,
         confirmLabel: 'Delete',
         tone: 'danger',
       });
@@ -256,6 +258,7 @@ function findPath(tree, id) {
   return out;
 }
 
+const AFTER_DELETE = 'Links and printed codes that lead here will open the page above it. You can undo by discarding the change before it is saved.';
 function countNodes(n) {
   return 1 + n.children.reduce((a, c) => a + countNodes(c), 0);
 }
@@ -537,6 +540,7 @@ function TreeItem({ node, depth, ctx }) {
                   ]
                 : []),
               'sep',
+              ...(/^README\.md$/i.test(node.path) ? [] : [{ label: 'Change address…', icon: Globe, onSelect: () => ctx.onAddress(node) }]),
               {
                 label: 'Copy link to live page',
                 icon: Link2,
