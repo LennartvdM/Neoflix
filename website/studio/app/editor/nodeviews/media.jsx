@@ -21,6 +21,9 @@ function safeHost(url) {
   }
 }
 
+/** The website a picture stands on when it isn't this one: the site shows only its own. */
+const elsewhere = (src) => (/^(https?:)?\/\//i.test(src || '') ? safeHost(String(src).replace(/^\/\//, 'https://')) || 'another website' : null);
+
 function embedKind(url) {
   const h = safeHost(url);
   if (/youtube\.com|youtu\.be/.test(h)) return { label: 'YouTube video', icon: Youtube };
@@ -117,21 +120,32 @@ export function FigureView({ node, updateAttributes, selected, editor }) {
     const n = await pickMedia({ accept: 'image', title: 'Choose an image' });
     if (n) updateAttributes({ src: assetRef(pageRel(editor), n) });
   };
-  useEffect(() => {
-    if (!src && editor.isEditable) replace();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const editable = editor.isEditable;
+  const away = elsewhere(src);
   return (
     <NodeViewWrapper className="st-block" data-drag-handle>
       <figure className="st-figure" contentEditable={false}>
         <div className="st-figure-frame" style={width ? { width: `${width}px`, maxWidth: '100%' } : undefined}>
-          {src && !broken ? (
+          {src && !broken && !away ? (
             <img src={url} alt={alt || ''} onError={() => setBroken(true)} draggable={false} />
           ) : (
             <div className="st-figure-missing">
               <ImageOff size={28} />
-              {src ? <span>Can’t load {assetName(src) || src}</span> : <span>No image chosen</span>}
+              {away ? (
+                <span>
+                  Visitors don’t see this picture: it stands on{' '}
+                  <a href={src} target="_blank" rel="noopener noreferrer">
+                    {away}
+                  </a>
+                  , and the site shows only its own. If you may use it, save it from there and choose it here.
+                </span>
+              ) : src ? (
+                <span>Can’t load {assetName(src) || src}</span>
+              ) : (
+                <span>
+                  A picture goes here{alt ? <>: “{alt}”</> : ''}. {editable && 'Copy it and paste it here, or choose a file. '}Visitors don’t see this empty place.
+                </span>
+              )}
               {editable && (
                 <button type="button" className="st-btn" data-size="sm" onClick={replace}>
                   Choose image
@@ -179,9 +193,14 @@ export function FigureView({ node, updateAttributes, selected, editor }) {
 export function InlineImageView({ node, selected }) {
   useAssetTick();
   const url = displayUrl(node.attrs.src);
+  const away = elsewhere(node.attrs.src);
   return (
     <NodeViewWrapper as="span" style={{ display: 'inline-block', outline: selected ? '2px solid var(--st-accent)' : 'none', borderRadius: 4 }}>
-      <img src={url} alt={node.attrs.alt || ''} style={{ maxWidth: '100%', verticalAlign: 'middle', borderRadius: 4 }} draggable={false} />
+      {away ? (
+        <span className="st-small st-muted">[Picture on {away}: visitors don’t see it]</span>
+      ) : (
+        <img src={url} alt={node.attrs.alt || ''} style={{ maxWidth: '100%', verticalAlign: 'middle', borderRadius: 4 }} draggable={false} />
+      )}
     </NodeViewWrapper>
   );
 }

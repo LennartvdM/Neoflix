@@ -297,6 +297,15 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **Pictures in pasted text.** A web page, Google Docs and Word copy only the
+  address of a picture, and the site shows no picture from another website
+  (`img-src 'self'`). Until 2026-12-22 such pictures vanished without a word. Now
+  one that is inside the paste, as in many mails, is added to the library and put
+  where it stood; so is one copied from this site. Any other leaves an empty picture
+  block: visitors see nothing there, *Site health* lists it, and a picture
+  pasted onto it fills it. The address it came from is not kept: it can hold a key to
+  someone's document, and the repository can be public. In a table there is no
+  room for such a block, so there it is only said (`core/pastedPictures.js`).
 - **A copy of the site** (*Settings*): one download with everything written on
   it. `Open this.html` holds every text in order, opens in any browser without
   a connection and prints as a book. `files/` beside it holds the pages as

@@ -70,6 +70,13 @@ export const CHECKS = [
     clear: 'Every file a page uses is in the library.',
   },
   {
+    id: 'external-images',
+    severity: 'error',
+    title: 'Pictures visitors don’t see',
+    blurb: 'The site shows only its own pictures. One that stands on another website stays invisible, and so does a place where a picture still has to go. Choose a file for it, or delete the block.',
+    clear: 'Every picture is the site’s own.',
+  },
+  {
     id: 'alt-text',
     severity: 'warning',
     title: 'Images without alt text',
@@ -131,13 +138,6 @@ export const CHECKS = [
     title: 'Empty or very short pages',
     blurb: `Pages with no content, or fewer than ${SHORT_PAGE_WORDS} words and nothing else. Readers who land here may not find what they came for.`,
     clear: 'Every page has real content.',
-  },
-  {
-    id: 'external-images',
-    severity: 'suggestion',
-    title: 'Images from other websites',
-    blurb: 'These images load from someone else’s site: they can change or disappear without notice, and every visitor’s browser contacts that site. Upload a copy instead.',
-    clear: 'Every image is hosted with the site.',
   },
   {
     id: 'unused-files',
@@ -506,12 +506,14 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
         items['insecure-links'].push({ ...page, key, kind, quote, detail: ref.url, target: ref.url });
       }
       if ((ref.kind === 'image' || ref.kind === 'figure') && (c.type === 'external' || c.type === 'insecure')) {
-        items['external-images'].push({ ...page, key: `${key}x`, kind, quote: null, detail: `Loaded from ${c.host || 'another website'}.`, target: ref.url });
+        items['external-images'].push({ ...page, key: `${key}x`, kind, quote: null, detail: `Stands on ${c.host || 'another website'}.`, target: ref.url });
+      } else if (ref.kind === 'figure' && !ref.url) {
+        items['external-images'].push({ ...page, key: `${key}x`, kind, quote: null, detail: ref.text ? `Still to be chosen: “${ref.text}”.` : 'Still to be chosen.' });
       }
     });
 
     r.images.forEach((img, i) => {
-      if (img.alt.trim()) return;
+      if (img.alt.trim() || !img.src) return;
       const c = classifyRef(img.src, { pageSlugs, assets });
       const name = c.name || String(img.src).split(/[?#]/)[0].split('/').pop();
       items['alt-text'].push({ ...page, key: `${r.rel}#img${i}`, kind: KIND_LABEL[img.kind] || 'Image', quote: null, detail: name, asset: c.type === 'asset' ? c.name : null });

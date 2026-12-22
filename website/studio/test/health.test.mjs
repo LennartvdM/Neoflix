@@ -90,7 +90,7 @@ test('missing files, images without alt text, images from other sites, unused fi
   assert.deepEqual(group(res, 'missing-files').items.map((i) => i.asset), ['gone.pdf']);
   assert.deepEqual(group(res, 'alt-text').items.map((i) => i.detail), ['photo (1).png', 'x.png']);
   assert.equal(group(res, 'alt-text').items[0].asset, 'photo (1).png');
-  assert.deepEqual(group(res, 'external-images').items.map((i) => i.detail), ['Loaded from example.org.']);
+  assert.deepEqual(group(res, 'external-images').items.map((i) => i.detail), ['Stands on example.org.']);
   assert.deepEqual(group(res, 'unused-files').items.map((i) => i.asset), ['spare.mp4']);
 });
 

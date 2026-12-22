@@ -41,7 +41,7 @@ export function blocksHtml(node, ctx) {
     case 'thematicBreak': return '<hr>';
     case 'link': return link(node.href, kids());
     case 'image': return `<img src="${esc(node.src)}" alt="${esc(node.alt)}">`;
-    case 'figure': return `<figure><img src="${esc(node.src)}" alt="${esc(node.alt)}">${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>`;
+    case 'figure': return !node.src ? '' : `<figure><img src="${esc(node.src)}" alt="${esc(node.alt)}">${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>`;
     case 'list': return node.ordered ? `<ol${node.start > 1 ? ` start="${Number(node.start)}"` : ''}>${kids()}</ol>` : `<ul>${kids()}</ul>`;
     case 'listItem': return node.checked == null ? `<li>${kids()}</li>` : `<li class="task">${kids()}</li>`;
     case 'blockquote': return `<blockquote>${kids()}</blockquote>`;

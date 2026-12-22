@@ -25,6 +25,11 @@ import SlashMenu from './SlashMenu.jsx';
 import { filterBlocks, runBlock } from './blocks.js';
 import { uploadFiles } from '../components/pickers.jsx';
 import { assetRef } from '../lib/assets.js';
+import { fromEditor, insidePaste, leftBehind, picturesIn, placePictures, wordsIn } from '../../core/pastedPictures.js';
+import { slugifyAssetName } from '../../../scripts/lib/compile-docs.mjs';
+import { listFiles } from '../state/workspace.js';
+import { STUDIO } from '../config.js';
+import { toast } from '../components/toast.js';
 import { isImagePath } from '../lib/gitsha.js';
 
 const lowlight = createLowlight(common);
@@ -144,33 +149,85 @@ function stripBids(node) {
   return out;
 }
 
+/** The library's file for a picture copied from the site itself (/docs-assets/…), or null. */
+function siteOwn(src) {
+  const at = src.match(/^https?:\/\/(?:www\.)?([^/]+)\/docs-assets\/([^?#]+)/i);
+  if (!at || (at[1] !== STUDIO.siteHost && at[1] !== window.location.host)) return null;
+  const folder = `${STUDIO.assetsDir}/`;
+  const names = listFiles().filter((f) => f.path.startsWith(folder)).map((f) => f.path.slice(folder.length));
+  return names.find((n) => slugifyAssetName(n) === decodeURIComponent(at[2])) || null;
+}
+
 const PasteAndDrop = Extension.create({
   name: 'pasteAndDrop',
   addProseMirrorPlugins() {
     const editor = this.editor;
-    const insertFiles = async (files, pos) => {
+    const refTo = (name) => assetRef(editor.storage.studioMeta?.rel, name);
+    const insertFiles = async (files, pos, alt = '') => {
       const names = await uploadFiles(files);
       const rel = editor.storage.studioMeta?.rel;
       const nodes = names.map((n) =>
-        isImagePath(n) ? { type: 'figure', attrs: { src: assetRef(rel, n), alt: '' } } : { type: 'fileBlock', attrs: { src: assetRef(rel, n) } },
+        isImagePath(n) ? { type: 'figure', attrs: { src: assetRef(rel, n), alt } } : { type: 'fileBlock', attrs: { src: assetRef(rel, n) } },
       );
       if (!nodes.length) return;
+      // Pasted onto a marked place: that place gets the picture and keeps its words.
+      const place = editor.state.selection.node;
+      if (pos == null && place?.type.name === 'figure' && !place.attrs.src && nodes[0].type === 'figure') {
+        editor.commands.updateAttributes('figure', { src: nodes.shift().attrs.src });
+        if (!nodes.length) return;
+        pos = editor.state.selection.to;
+      }
       if (pos != null) editor.chain().insertContentAt(pos, nodes).run();
       else editor.chain().focus().insertContent(nodes).run();
+    };
+    /** Text with pictures inside it (a mail): upload those first, then paste it with their files. */
+    const pasteWithPictures = async (view, html, inside) => {
+      const files = [];
+      for (const p of inside) {
+        const pic = insidePaste(p.src, p.alt);
+        files.push(new File([Uint8Array.from(atob(pic.base64), (c) => c.charCodeAt(0))], pic.name, { type: pic.type }));
+      }
+      const names = await uploadFiles(files);
+      const byAddress = names.length === files.length ? new Map(inside.map((p, i) => [p.src, refTo(names[i])])) : new Map(); // one was too large: better all marked than one in the wrong place
+      if (view.isDestroyed) return;
+      view.pasteHTML(html.replace(/\bsrc\s*=\s*(["'])(data:[^"']+)\1/gi, (all, q, src) => (byAddress.has(src) ? `src="${byAddress.get(src)}"` : all)));
     };
     return [
       new Plugin({
         key: new PluginKey('pasteAndDrop'),
         props: {
+          // Every way in for text with pictures passes here: pasted or dropped.
+          transformPastedHTML(html) {
+            if (fromEditor(html)) return html;
+            const behind = [];
+            const out = placePictures(html, (p) => {
+              if (/\.gitbook\/assets\//.test(p.src)) return p.inTable ? null : p.src;
+              const own = siteOwn(p.src);
+              if (own && !p.inTable) return refTo(own);
+              behind.push(p);
+              return p.inTable ? null : '';
+            });
+            if (behind.length) toast(leftBehind(behind), { timeout: 12000 });
+            return out;
+          },
           handlePaste(view, event) {
             const dt = event.clipboardData;
             if (!dt) return false;
-            if (dt.files?.length) {
+            const html = dt.getData('text/html');
+            // Word and Excel add a picture of the text to the text: then the text is what was meant.
+            if (dt.files?.length && !wordsIn(html)) {
               event.preventDefault();
-              insertFiles([...dt.files]);
+              insertFiles([...dt.files], null, picturesIn(html)[0]?.alt);
               return true;
             }
-            const html = dt.getData('text/html');
+            if (html && !fromEditor(html)) {
+              const inside = [...new Map(picturesIn(html).filter((p) => !p.inTable && insidePaste(p.src)).map((p) => [p.src, p])).values()];
+              if (inside.length) {
+                event.preventDefault();
+                pasteWithPictures(view, html, inside);
+                return true;
+              }
+            }
             const text = dt.getData('text/plain');
             if (html || !text || !looksLikeMarkdown(text)) return false;
             if (editor.isActive('codeBlock')) return false;

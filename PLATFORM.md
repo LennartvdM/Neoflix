@@ -95,6 +95,7 @@ What ties it to Neoflix, largest first:
       `scripts/moving-out.mjs`). See the log for what isn't proven.
 - [x] A copy of the whole site to take home, for someone without a GitHub
       account. See the log.
+- [x] Pictures in pasted text no longer vanish without a word. See the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -807,8 +808,25 @@ what is not in it. Made in the browser, from what the Studio already has; no
 new call in the gate. *Proven:* on a copy of Neoflix, through the real gate with a
 stand-in for GitHub: 128 MB in about 4 seconds from a server on the same machine, so
 longer over a real line. Opened without a connection: every page there, no dead
-link, one picture missing. *That picture:* a toolbox page shows it from another
-website. The copy now lists such pictures by name. *Not done:* the words of a page
+link, one picture missing. *That picture:* a toolbox page asks for it at another
+website. The copy now lists such pictures by name. (Visitors don't see it either; see the
+next entry.) *Not done:* the words of a page
 built in code, such as `/privacy`. *On the way:* the line about staying signed in
 ran out of its box in Settings; it wraps now. *Neoflix:* a new panel in the Studio's
 settings; the site itself is the same.
+
+**2026-12-22, pictures in pasted text.** *Found:* the picture the copy missed is one
+no visitor sees. The site's own rules (`img-src 'self'`) refuse pictures from another
+website, and have since August; Site health called it a suggestion and said the
+picture loads. *Expected:* that pasting makes more of them. *It was worse:* pasted
+from a web page, Google Docs, Word or a mail, the text came and every picture vanished
+without a word. *Built:* a picture that is inside the paste is added and put where
+it stood. Any other leaves an empty picture block to fill, and a notice. *Chosen:* the server
+doesn't fetch the picture for her. That would let anyone with an account send the server to
+any address, and whether she may use someone's picture is hers to judge. Nor is the
+address kept: Google's holds a key to the document. *Also:* text from Excel or Word that
+comes with a picture of itself is now pasted as text. *Proven:* seven kinds of
+paste in a browser, through the real gate with a stand-in for GitHub. *Not proven:* with
+Word, Excel and Google Docs themselves; what they put on the clipboard is imitated here.
+*Neoflix:* editors notice it when they paste, and Site health shows one error more. The
+website is the same.
