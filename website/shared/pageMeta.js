@@ -137,7 +137,7 @@ export function normalizePath(pathname) {
 function withDefaults(meta, path) {
   return {
     path,
-    title: meta.title,
+    title: meta.title || SITE_NAME, // someone emptied it in the Studio
     description: clampDescription(meta.description),
     canonical: canonicalUrl(meta.canonicalPath || path),
     image: `${SITE_URL}${meta.image || DEFAULT_OG_IMAGE}`,

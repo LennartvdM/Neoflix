@@ -97,6 +97,7 @@ What ties it to Neoflix, largest first:
       account. See the log.
 - [x] Pictures in pasted text no longer vanish without a word. See the log.
 - [x] After publishing: it is on the site, or it didn't get there. See the log.
+- [x] Nothing an editor writes can stop the site from being built. See the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -844,3 +845,18 @@ computer whose clock is off would call its own publish late at once; that is tim
 from the click now. *Not proven:* at Netlify itself. It starts with the first build that
 has the file; until then the Studio says nothing. *Neoflix:* editors see it when they
 publish. The website gets one small file more.
+
+**2026-12-22, can an editor's words stop the build?** *Expected:* yes, somewhere: the
+build has a lot of checks, and with one that fails nothing goes live, for a reason an editor can't
+see. *Tried:* a copy of the site with all 297 of its editable words emptied, then full of
+odd characters, then 400 words longer each, with every list emptied, and with 21 toolbox pages damaged in
+different ways; each built and opened on a laptop and a phone. *Found and
+fixed:* a paper whose DOI was emptied stopped everything; so did a PDF its publisher
+locked, which the Studio also refused, with a reason that wasn't true; and a title with
+`$'` in it put pieces of the page into itself (all 297 at once ran out of memory).
+The code that writes a page's head is a file of its own now, with a
+test. *Held:* the toolbox, whatever was in its files, and every page, also at phone width.
+*Chosen:* what is wrong with one paper is for Site health to say, not a reason to
+stop the whole site. *Left:* a file that isn't a PDF at all still stops it; the
+Studio refuses those. Emptying the site's own name leaves titles empty. *Neoflix:* its
+87 pages are the same as before but for the names of the scripts.

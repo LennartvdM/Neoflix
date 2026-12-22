@@ -191,11 +191,12 @@ const RECIPES = {
   },
 };
 for (const k of ['site-desc-none', 'site-desc-long', 'site-desc-short', 'site-title-long']) RECIPES[k] = RECIPES.site;
-for (const k of ['paper-abstract', 'paper-keywords', 'paper-licence', 'paper-final', 'paper-inpress', 'paper-pdf']) RECIPES[k] = RECIPES.paper;
+for (const k of ['paper-abstract', 'paper-keywords', 'paper-doi', 'paper-licence', 'paper-final', 'paper-inpress', 'paper-pdf']) RECIPES[k] = RECIPES.paper;
 
 const PAPER_STEP = {
   'paper-abstract': 'Find each paper’s abstract on the publisher’s page or in Crossref and copy it word for word into `abstract`.',
   'paper-keywords': 'Take each paper’s keywords as the authors published them (the publisher’s page or PubMed) into `keywords`.',
+  'paper-doi': 'Find each paper’s DOI on the publisher’s page or in Crossref and record it in `doi`, without “https://doi.org/”.',
   'paper-licence': 'Find each paper’s licence on the publisher’s page (for example “CC BY 4.0”, or that it isn’t open) and record it in `licence`.',
   'paper-final': 'Fill in each paper’s volume, issue and pages from Crossref.',
   'paper-inpress': 'Check whether each paper has been published. If it has, fill in the date it was published, the volume and the pages from Crossref.',
@@ -204,6 +205,7 @@ const PAPER_STEP = {
 const PAPER_FIELD = {
   'paper-abstract': 'abstract',
   'paper-keywords': 'keywords',
+  'paper-doi': 'DOI',
   'paper-licence': 'licence',
   'paper-final': 'volume and pages',
   'paper-inpress': 'publication date, volume and pages (or is confirmed still in press)',

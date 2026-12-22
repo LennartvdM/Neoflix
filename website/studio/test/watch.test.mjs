@@ -114,13 +114,13 @@ test('a site that starts sending visitors is good news', () => {
 });
 
 test('papers: missing PDF (when the licence allows it), abstract, keywords, licence, final citation', () => {
-  const base = { id: 'p', path: '/publications/p', title: 'A paper: with a subtitle', abstract: 'a'.repeat(300), keywords: ['x'], pdf: '/papers/p.pdf', licence: 'CC BY', published: '2024-01-10', accepted: '2023-11-01', volume: '1', pages: '1-9' };
+  const base = { id: 'p', path: '/publications/p', title: 'A paper: with a subtitle', abstract: 'a'.repeat(300), keywords: ['x'], doi: '10.1000/p', pdf: '/papers/p.pdf', licence: 'CC BY', published: '2024-01-10', accepted: '2023-11-01', volume: '1', pages: '1-9' };
   assert.deepEqual(watch({ papers: [base] }), []);
   const out = watch({
     papers: [
       { ...base, id: 'a', pdf: null },
       { ...base, id: 'b', pdf: null, licence: null, abstract: '', keywords: [] },
-      { ...base, id: 'c', volume: null },
+      { ...base, id: 'c', volume: null, doi: null },
       { ...base, id: 'd', published: null, accepted: '2026-08-01' },
     ],
   });
@@ -128,6 +128,7 @@ test('papers: missing PDF (when the licence allows it), abstract, keywords, lice
   assert.equal(byId(out, 'paper-abstract').count, 1);
   assert.equal(byId(out, 'paper-keywords').count, 1);
   assert.equal(byId(out, 'paper-licence').count, 1);
+  assert.equal(byId(out, 'paper-doi').count, 1);
   assert.equal(byId(out, 'paper-final').count, 1);
   assert.equal(byId(out, 'paper-inpress').count, 1);
   assert.equal(byId(out, 'paper-pdf').items[0].label, 'A paper');

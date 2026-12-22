@@ -27,6 +27,7 @@
  * Run after `vite build` — by `npm run postbuild` and by build.sh, which
  * passes its own --out because it builds to the repo root.
  */
+import { addToHead, escapeAttr, replaceCanonical, replaceMeta, replaceTitle } from './lib/head.mjs';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -78,36 +79,6 @@ function parseOutDir() {
    Replaces the tags index.html already ships with, rather than
    appending, so a route never ends up with two canonicals. Each helper
    is a no-op when the tag isn't in the template. */
-
-function escapeAttr(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function replaceTitle(html, title) {
-  return html.replace(
-    /<title>[\s\S]*?<\/title>/i,
-    `<title>${escapeAttr(title).replace(/&quot;/g, '"')}</title>`
-  );
-}
-
-function replaceMeta(html, attr, key, value) {
-  const pattern = new RegExp(
-    `<meta\\s+${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`,
-    'i'
-  );
-  const tag = `<meta ${attr}="${key}" content="${escapeAttr(value)}" />`;
-  return pattern.test(html) ? html.replace(pattern, tag) : html;
-}
-
-function replaceCanonical(html, href) {
-  const pattern = /<link\s+rel="canonical"[^>]*>/i;
-  const tag = `<link rel="canonical" href="${escapeAttr(href)}" />`;
-  return pattern.test(html) ? html.replace(pattern, tag) : html;
-}
 
 function applyMeta(template, meta) {
   let html = replaceTitle(template, meta.title);
@@ -243,9 +214,7 @@ function withScholarMeta(html, id) {
   })
     .map(([name, content]) => `    <meta name="${name}" content="${escapeAttr(content)}" />`)
     .join('\n');
-  return html
-    .replace(/<meta\s+property="og:type"[^>]*>/i, '<meta property="og:type" content="article" />')
-    .replace('</head>', `${tags}\n  </head>`);
+  return addToHead(replaceMeta(html, 'property', 'og:type', 'article'), tags);
 }
 
 /* The homepage names the organization behind the site. Kept to facts
@@ -271,10 +240,7 @@ function withJsonLd(html, data) {
   // </script> inside JSON would close the tag early; escaping the slash
   // is the standard way to keep the payload inert.
   const json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
-  return html.replace(
-    '</head>',
-    `  <script type="application/ld+json">\n${json}\n  </script>\n  </head>`
-  );
+  return addToHead(html, `  <script type="application/ld+json">\n${json}\n  </script>`);
 }
 
 /* ── llms.txt ───────────────────────────────────────────────────────
@@ -408,7 +374,7 @@ function notFoundHtml(template) {
     image: `${SITE_URL}/og-preview.png`,
     imageAlt: SITE_NAME,
   });
-  return html.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
+  return addToHead(html, '  <meta name="robots" content="noindex" />');
 }
 
 /* ── Redirects ──────────────────────────────────────────────────────

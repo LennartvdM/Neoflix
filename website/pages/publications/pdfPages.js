@@ -76,15 +76,17 @@ function splitStreams(text) {
   return { plain, streams };
 }
 
+/** Is this a PDF at all? One its publisher locked is, and opens for anyone, though its pages can't be counted. */
+export const isPdf = (bytes) => Boolean(bytes) && bytes.length >= 8 && latin1(bytes.subarray(0, 5)) === '%PDF-';
+
 /**
  * @param {Uint8Array} bytes  the whole file
  * @param {(data: Uint8Array) => Promise<Uint8Array>} inflate
- * @returns {Promise<number|null>} pages, or null if this isn't a PDF we can read
+ * @returns {Promise<number|null>} pages, or null when they can't be counted
  */
 export async function countPdfPages(bytes, inflate) {
-  if (!bytes || bytes.length < 8) return null;
+  if (!isPdf(bytes)) return null;
   const text = latin1(bytes);
-  if (!text.startsWith('%PDF-')) return null;
   const { plain, streams } = splitStreams(text);
   let count = rootCount(plain);
   if (count) return count;

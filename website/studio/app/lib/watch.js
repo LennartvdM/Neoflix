@@ -245,6 +245,7 @@ export const PAPER = {
   pdf: ask('The full text (PDF) is on the site', (x) => x.pdf, null, ask('Its licence allows sharing it (CC)', (x) => /^CC/i.test(x.licence || ''), say(() => ({ level: 'soon', group: 'paper-pdf' })))),
   abstract: ask('Has its abstract', (x) => (x.abstract || '').length >= 200, null, say(() => ({ level: 'soon', group: 'paper-abstract' }))),
   keywords: ask('Has keywords', (x) => x.keywords?.length > 0, null, say(() => ({ level: 'later', group: 'paper-keywords' }))),
+  doi: ask('Its DOI is recorded', (x) => x.doi, null, say(() => ({ level: 'soon', group: 'paper-doi' }))),
   licence: ask('Its licence is recorded', (x) => x.licence, null, say(() => ({ level: 'later', group: 'paper-licence' }))),
   final: ask(
     'Has a publication date',
@@ -307,6 +308,7 @@ const GROUPS = {
   'paper-pdf': { title: (k) => `${n(k, 'paper')} without the PDF on the site`, detail: 'The licence allows it, and Google Scholar indexes papers with full text far better.', target: { kind: 'site', which: 'publications' } },
   'paper-abstract': { title: (k) => `${n(k, 'paper')} without an abstract`, detail: 'Search engines and Scholar read it; “Fill from DOI” may find it.', target: { kind: 'site', which: 'publications' } },
   'paper-keywords': { title: (k) => `${n(k, 'paper')} without keywords`, detail: 'Keywords feed the paper page and its search tags.', target: { kind: 'site', which: 'publications' } },
+  'paper-doi': { title: (k) => `${n(k, 'paper')} without a DOI`, detail: 'It is how readers and Google Scholar find the publisher’s own copy. It stands on the paper’s first page.', target: { kind: 'site', which: 'publications' } },
   'paper-licence': { title: (k) => `${n(k, 'paper')} without a licence recorded`, detail: 'Readers can’t tell whether they may share it.', target: { kind: 'site', which: 'publications' } },
   'paper-final': { title: (k) => `${n(k, 'paper')} missing volume or pages`, detail: 'Published a while ago; “Fill from DOI” can complete the citation.', target: { kind: 'site', which: 'publications' } },
   'paper-inpress': { title: (k) => `${n(k, 'paper')} still in press`, detail: 'Accepted months ago; check whether it has been published and fill in the date.', target: { kind: 'site', which: 'publications' } },

@@ -27,7 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import JSZip from 'jszip';
-import { countPdfPages, humanSize } from '../pages/publications/pdfPages.js';
+import { countPdfPages, humanSize, isPdf } from '../pages/publications/pdfPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -71,7 +71,9 @@ async function main() {
     // deflating 12MB again buys under a percent for real build seconds.
     zip.file(name, buf, { compression: 'STORE', date: ENTRY_DATE });
     const pages = await countPdfPages(new Uint8Array(buf), async (data) => inflateSync(data));
-    if (!pages) throw new Error(`${name} doesn't read as a PDF (no page tree found)`);
+    if (!isPdf(buf)) throw new Error(`${name} isn't a PDF`);
+    // A PDF its publisher locked opens for anyone, but its pages can't be counted.
+    if (!pages) console.warn(`[publications-zip] ${name}: the number of pages can't be read; the site leaves it out`);
     entries.push({ name, bytes: buf.length, size: humanSize(buf.length), pages });
     bytes += buf.length;
   }

@@ -476,10 +476,10 @@ function PdfTab({ records, id, record, slug }) {
       return toast(`${file.name} is ${formatBytes(file.size)}. The Studio uploads PDFs up to ${formatBytes(PDF_MAX_BYTES)} — export it smaller (most PDF tools have “reduce file size”), or ask Lennart to add it.`, { tone: 'error', timeout: 10000 });
     }
     const facts = await pdfFacts(new Uint8Array(await file.arrayBuffer()));
-    if (!facts.pages) return toast(`${file.name} doesn’t read as a PDF.`, { tone: 'error' });
+    if (!facts.pdf) return toast(`${file.name} isn’t really a PDF, whatever its name says. Download it again from the publisher.`, { tone: 'error' });
     await writeBinary(path, await fileToBase64(file), { baseSha: committed.sha ?? null });
     if (!has) records.set(`publicationRecords.${id}.pdf`, src);
-    toast(`New PDF ready: ${facts.pages} pages, ${facts.size} — published with your next save`);
+    toast(`New PDF ready: ${facts.pages ? `${facts.pages} pages, ` : ''}${facts.size} — published with your next save`);
   };
 
   const undo = () => {
@@ -537,7 +537,7 @@ function PdfTab({ records, id, record, slug }) {
               <UploadCloud size={14} aria-hidden="true" />
               <span>
                 {committed.status === 'ready' ? 'New version — replaces the current file when you save' : 'New — added when you save'}
-                {committed.status === 'ready' && ` (was ${committed.pages} pages · ${committed.size})`}
+                {committed.status === 'ready' && ` (was ${committed.pages ? `${committed.pages} pages · ` : ''}${committed.size})`}
               </span>
             </span>
           )}

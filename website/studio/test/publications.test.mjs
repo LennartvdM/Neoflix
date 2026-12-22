@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { countPdfPages, humanSize, pdfMeta } from '../../pages/publications/pdfPages.js';
+import { countPdfPages, humanSize, isPdf, pdfMeta } from '../../pages/publications/pdfPages.js';
 import { publicationRecords as R, publicationOrder, orcids } from '../../pages/publications/records.js';
 import {
   papersWithPages,
@@ -42,6 +42,11 @@ test('every PDF reads as a PDF with pages, and every record points at one that e
   }
   for (const id of publicationOrder) assert.ok(names.includes(R[id].pdf.split('/').pop()), `${id} → ${R[id].pdf}`);
   assert.equal(await countPdfPages(new TextEncoder().encode('not a pdf at all'), inflate), null);
+  assert.equal(isPdf(new TextEncoder().encode('<html>please sign in</html>')), false);
+  const locked = new TextEncoder().encode('%PDF-2.0\n1 0 obj <</Type/ObjStm/Filter/FlateDecode>> stream\nlocked\nendstream');
+  assert.equal(isPdf(locked), true, 'one the publisher locked still opens for everyone');
+  assert.equal(await countPdfPages(locked, inflate), null, 'its pages can’t be counted');
+  assert.equal(pdfMeta({ pages: null, size: '1.8 MB' }), '1.8 MB');
   assert.equal(humanSize(1928971), '1.8 MB');
   assert.equal(humanSize(12233560), '12 MB');
 });

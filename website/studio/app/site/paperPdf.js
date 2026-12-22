@@ -6,7 +6,7 @@
  * (pages/publications/pdfPages.js), so the number the editor sees before
  * saving is the number the site will print under the download.
  */
-import { countPdfPages, humanSize } from '../../../pages/publications/pdfPages.js';
+import { countPdfPages, humanSize, isPdf } from '../../../pages/publications/pdfPages.js';
 import { base64ToBytes, bytesToBase64, gitBlobSha } from '../lib/gitsha.js';
 
 /** Inflate a zlib stream in the browser. PDF streams often carry a byte
@@ -39,10 +39,10 @@ async function inflate(data) {
   return out;
 }
 
-/** { pages, bytes, size } — pages is null when the file isn't a readable PDF. */
+/** { pdf, pages, bytes, size } — pages is null when they can't be counted (a PDF its publisher locked). */
 export async function pdfFacts(bytes) {
   const pages = await countPdfPages(bytes, inflate);
-  return { pages, bytes: bytes.length, size: humanSize(bytes.length) };
+  return { pdf: isPdf(bytes), pages, bytes: bytes.length, size: humanSize(bytes.length) };
 }
 
 export async function factsFromBase64(base64) {

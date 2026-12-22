@@ -148,7 +148,10 @@ await check('every paper has its page, with Scholar tags, JSON-LD and its PDF', 
     const record = publicationRecords[id];
     const p = await mustExist(`${paperPath(id).slice(1)}/index.html`, 500);
     const html = await fs.readFile(p, 'utf8');
-    for (const tag of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_journal_title', 'citation_doi']) {
+    // Only for what the paper has. One without a DOI yet is no reason to keep
+    // the whole site from its visitors; the Studio's Site health names it.
+    const has = { citation_title: record.title, citation_author: record.authors?.length, citation_publication_date: record.published, citation_journal_title: record.journal, citation_doi: record.doi };
+    for (const tag of Object.keys(has).filter((t) => has[t])) {
       if (!html.includes(`name="${tag}"`)) throw new Error(`${paperPath(id)} has no ${tag}`);
     }
     if (!html.includes('"ScholarlyArticle"')) throw new Error(`${paperPath(id)} has no ScholarlyArticle JSON-LD`);
