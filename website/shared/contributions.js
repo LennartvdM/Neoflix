@@ -5,6 +5,7 @@
  * build reads this too: no browser, no Vite, no Node built-ins.
  */
 import { CONTRIBUTIONS } from '../site.contributions.js';
+import { PARTS } from '../site.parts.js';
 
 /** The kinds that are switched on. */
 export const openKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on);
@@ -26,8 +27,8 @@ export const pageKindOf = (kind) => kind.answers || kind.id;
 /** The switched-on kind that answers the ones of kind `id`, or undefined. */
 export const answersTo = (id, all = CONTRIBUTIONS) => all.find((k) => k.on && k.answers === id);
 
-/** Is this the address of a kind that is switched off? Then the site has no such page. */
-export const isClosed = (path) => CONTRIBUTIONS.some((k) => !k.on && k.at === path);
+/** Is this the address of a kind, or of another part, that is switched off? Then the site has no such page. */
+export const isClosed = (path) => [...CONTRIBUTIONS, ...Object.values(PARTS)].some((p) => !p.on && p.at === path);
 
 const MAX_LINKS = 2; // across all answers: more than that is nearly always advertising
 const MAX_EMAIL = 200;

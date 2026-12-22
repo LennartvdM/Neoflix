@@ -64,6 +64,15 @@ the phone version, that page's words and that page's styles, side by side.
 | The words around the lessons, the lessons, and the answers to them | `pages/lessons/content.js` |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
+## /session — `pages/session/` (switched off)
+
+| What | Where |
+|---|---|
+| Whether the page exists | `site.parts.js` (`session`). Once on, link to it from the toolbox: it has no tab |
+| Everything it asks, the rules, the programme, the feedback form | `pages/session/content.js`. The toolbox explains the same steps: keep the two the same |
+| What follows from what is filled in (times, invitation, the next session, the saved file) | `pages/session/plan.js` |
+| The form; the printed sheets | `SessionPage.jsx`; `SessionPaper.jsx` |
+
 ## /privacy — `pages/privacy/`
 
 | What | Where |

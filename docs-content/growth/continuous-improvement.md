@@ -2,7 +2,7 @@
 
 ## Debriefing and Continuous Improvement
 
-Regularly organized video review sessions, with findings that are translated into action, will ultimately result in a [continuous learning and improvement process](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/4.-record-reflect-and-refine) within your unit. However, the process itself must continually evolve. Here are key considerations:
+Regularly organized video review sessions, with findings that are translated into action, will ultimately result in a [continuous learning and improvement process](/publications/record-reflect-refine) within your unit. However, the process itself must continually evolve. Here are key considerations:
 
 ### Tracking Progress Over Time
 

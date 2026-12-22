@@ -27,7 +27,7 @@ However, audio also raises significant privacy concerns:
 * **Selective audio recording:** Consider recording audio only when essential for learning objectives and delete it afterwards if not strictly necessary.
 * **Strict consent:** Obtain explicit consent from providers for audio recording.
 * **Legal questions:** What are the specific privacy laws in your hospital regarding audio recordings in healthcare settings? Do they differ from video recording regulations?
-* **Provider concerns:** How do you anticipate healthcare providers might feel about audio recording compared to video recording alone? For more information, [click here](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/3.-providers-perspective).
+* **Provider concerns:** How do you anticipate healthcare providers might feel about audio recording compared to video recording alone? For more information, [click here](/publications/providers-perspective).
 * **Benefits:** Consider what the value of audio is. If you are recording communication and teamwork, it is invaluable!
 
 ### **Technical and Logistical Considerations**

@@ -25,5 +25,5 @@ Action research cycles were used to implement interventions, observe their effec
 * **Step 2: Strategy and Implementation:** The appropriate strategy was followed. Due to rotating staff, protocol adjustments required discussion at a larger staff meeting. Best practices were shared via email, newsletters, or posters. Training needs were addressed in training or educational material was developed. Sessions could also prompt expert consultations or research questions.
 * **Step 3: Evaluation:** Subsequent video review sessions on the same procedure evaluated the implemented strategies. If no new findings arose, the cycle was closed. If changes were insufficient or discussions remained focused on the same aspects, the area of improvement was addressed in another cycle.
 
-For more information regarding the Neoflix approach, [click here](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/4.-record-reflect-and-refine).&#x20;
+For more information regarding the Neoflix approach, [click here](/publications/record-reflect-refine).&#x20;
 

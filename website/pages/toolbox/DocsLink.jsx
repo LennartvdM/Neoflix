@@ -1,9 +1,12 @@
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 
+/** Another page of the site ('/publications/…'): not a file, another host or the Studio. */
+const isSitePage = (href) => /^\/(?!\/|studio(?:\/|$))[^.]*$/.test(href || '');
+
 export default function DocsLink({ href, internal, external, children }) {
   const transitionNavigate = useTransitionNavigate();
-  if (internal) {
+  if (internal || isSitePage(href)) {
     return (
       <a
         href={href}

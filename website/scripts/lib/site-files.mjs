@@ -67,6 +67,7 @@ export const NEOFLIX = [
   'website/pages/publications/publication-bundle.css',
   'website/pages/publications/publications-index.css',
   'website/pages/publications/publisher-ground.css',
+  'website/pages/session/',
   'website/scripts/new-site.mjs',
   'website/shared/BlogPage.jsx',
   'website/shared/Footer.jsx',
@@ -83,7 +84,7 @@ export const NEOFLIX = [
 
 /** Tests that read Neoflix's own pages, papers or toolbox. They guard the shared code, here. */
 NEOFLIX.push(
-  ...['accounts', 'change-summary', 'diary', 'draft-content', 'gate', 'gitbook-fuzz', 'gitbook-roundtrip', 'home-model', 'jsfields', 'new-site', 'overlay-geometry', 'publications', 'sort-tabs', 'summary', 'toolbox-addresses', 'toolbox-cards', 'toolbox-peek', 'toolbox-search', 'toolbox-topology', 'visits', 'workspace-safety'].map(
+  ...['accounts', 'change-summary', 'diary', 'draft-content', 'gate', 'gitbook-fuzz', 'gitbook-roundtrip', 'home-model', 'jsfields', 'new-site', 'overlay-geometry', 'publications', 'session', 'sort-tabs', 'summary', 'toolbox-addresses', 'toolbox-cards', 'toolbox-peek', 'toolbox-search', 'toolbox-topology', 'visits', 'workspace-safety'].map(
     (name) => `website/studio/test/${name}.test.mjs`,
   ),
   'website/studio/test/workspace/',

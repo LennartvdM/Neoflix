@@ -1,0 +1,199 @@
+/* /session. The materials of /privacy and /lessons (privacy.css,
+   contributions.css): the pale paper ground, white sheets, navy headings. */
+
+.session {
+  --se-navy: #0e1c31;
+  --se-muted: rgba(56, 52, 55, 0.74);
+  --se-rule: rgba(56, 52, 55, 0.14);
+  --se-link: #2f6f6f;
+  --se-fault: #a83232;
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, var(--paper, #f4f6f8), #e9edf2);
+  color: #383437;
+  font: 460 16px/1.6 Inter, sans-serif;
+}
+.session__inner { max-width: 820px; margin: 0 auto; padding: 112px 32px 120px; }
+.session :is(h1, h2, h3, h4) { margin: 0; color: var(--se-navy); }
+.session p { margin: 0; }
+.session [tabindex='-1']:focus { outline: none; }
+
+.session__head { margin-bottom: 32px; }
+.session h1 { font-size: clamp(30px, 4.4vw, 42px); font-weight: 740; line-height: 1.12; letter-spacing: -0.025em; }
+.session__head > p { margin-top: 14px; max-width: 60ch; font-size: 18px; }
+.session__head > .session__private { max-width: 66ch; color: var(--se-muted); font-size: 15.5px; }
+.session__head > .session__said { margin: 0; color: var(--se-navy); font-size: 15px; font-weight: 560; }
+.session__head > .session__said:not(:empty) { margin-top: 14px; }
+
+.session__buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.session__button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--se-navy);
+  color: #fff;
+  font: 620 15.5px/1.2 Inter, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.session__button:hover { background: #1d3557; }
+.session__button--quiet { background: transparent; color: var(--se-navy); box-shadow: inset 0 0 0 1px rgba(14, 28, 49, 0.28); }
+.session__button--quiet:hover { background: rgba(14, 28, 49, 0.06); }
+.session :is(button, summary, select, input[type='checkbox']):focus-visible { outline: 2px solid var(--se-link); outline-offset: 2px; }
+
+.session__form { display: grid; gap: 20px; }
+.session__step {
+  display: grid;
+  gap: 20px;
+  padding: 30px 36px 34px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(14, 28, 49, 0.06), 0 12px 32px rgba(14, 28, 49, 0.07);
+}
+.session__step h2 { font-size: 23px; font-weight: 720; line-height: 1.3; letter-spacing: -0.015em; }
+.session__step > .session__lede { margin-top: -14px; max-width: 62ch; }
+.session__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: end; }
+.session__row--times { grid-template-columns: 88px 88px minmax(0, 1fr); gap: 14px; }
+
+.session__field { min-width: 0; }
+.session__field label { display: block; color: var(--se-navy); font-size: 15.5px; font-weight: 660; line-height: 1.4; }
+.session__field > p { margin-top: 2px; color: var(--se-muted); font-size: 14.5px; line-height: 1.5; }
+.session__field :is(input, textarea, select), .session__copy textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 7px;
+  padding: 10px 13px;
+  border: 1px solid rgba(56, 52, 55, 0.45);
+  border-radius: 9px;
+  background: #fff;
+  color: #262325;
+  font: 460 16px/1.5 Inter, sans-serif;
+}
+.session__field textarea { resize: vertical; field-sizing: content; max-height: 50vh; }
+.session__field :is(input, textarea, select):focus-visible, .session__copy textarea:focus-visible { outline: 2px solid var(--se-link); outline-offset: 0; border-color: transparent; }
+.session .session__fault { color: var(--se-fault); font-size: 14.5px; font-weight: 560; }
+.session .session__doubt { margin-top: 8px; padding: 9px 12px; border-radius: 8px; background: #fdf3df; color: #5b4312; font-size: 14.5px; }
+
+.session__ticks, .session__again { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.session__tick { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 11px; cursor: pointer; overflow-wrap: anywhere; }
+.session__tick input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--se-link); }
+.session__tick small { display: block; color: var(--se-muted); font-size: 14.5px; }
+.session__state { padding: 12px 16px; border-radius: 10px; background: #fdf3df; color: #5b4312; font-weight: 560; }
+.session__state[data-ready] { background: #e4f1ee; color: #1d4f4f; }
+
+.session__rows { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.session__rows:empty { display: none; }
+.session__rows > li { display: grid; gap: 14px; }
+.session__rows > li + li { padding-top: 26px; border-top: 1px solid var(--se-rule); }
+.session__what-next { color: #1d4f4f; font-weight: 560; }
+.session__remove { justify-self: start; min-height: 32px; padding: 0; border: 0; background: none; color: var(--se-muted); font: 560 14.5px/1 Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.session__remove:hover { color: var(--se-fault); }
+.session__under { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.session__under p[data-long] { color: var(--se-fault); font-weight: 560; }
+
+.session__programme { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.session__programme li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+.session__programme span { color: var(--se-navy); font-weight: 660; font-variant-numeric: tabular-nums; }
+.session__programme h3 { font-size: 16px; font-weight: 700; line-height: 1.6; }
+
+.session__more summary { width: fit-content; color: var(--se-link); font-weight: 620; cursor: pointer; padding-block: 6px; }
+.session__copy textarea { background: #f7f9fb; resize: vertical; }
+.session__copy p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.session__next { display: grid; justify-items: start; gap: 14px; padding-top: 24px; border-top: 1px solid var(--se-rule); }
+
+/* ---- On paper --------------------------------------------------------- */
+
+.session-paper { display: none; }
+.session[data-paper] .session-paper { display: grid; gap: 28px; }
+.session-paper__sheet {
+  padding: 52px 56px;
+  background: #fff;
+  color: #1b1b1f;
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 2px rgba(14, 28, 49, 0.1), 0 14px 36px rgba(14, 28, 49, 0.12);
+}
+.session-paper h2 { font-size: 24px; font-weight: 720; line-height: 1.25; letter-spacing: -0.015em; }
+.session-paper h3 { font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+.session-paper h4 { margin-top: 10px; font-size: 14.5px; font-weight: 700; }
+.session-paper ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
+.session-paper__facts { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; margin: 14px 0 0; }
+.session-paper__facts dt { color: #55525a; font-size: 13px; }
+.session-paper__facts dd { margin: 0; font-weight: 600; }
+.session-paper .session-paper__goal { margin-top: 14px; }
+.session-paper__line { display: block; height: 26px; border-bottom: 1px solid #8b8890; }
+.session-paper__stop { margin-top: 18px; padding: 14px 18px; border: 2px solid #1b1b1f; }
+.session-paper__stop li { list-style: none; }
+.session-paper__stop li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin: 0 9px -1px -18px; border: 1.5px solid #1b1b1f; }
+.session-paper__programme { display: grid; gap: 14px; margin: 22px 0 24px; padding: 0; list-style: none; }
+.session-paper__programme > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+.session-paper__programme > li > span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.session-paper table { width: calc(100% - 1px); margin-top: 10px; border-collapse: collapse; table-layout: fixed; }
+.session-paper :is(th, td) { padding: 6px 8px; border: 1px solid #b7b4bb; text-align: left; vertical-align: top; }
+.session-paper th { font-size: 13px; font-weight: 660; }
+.session-paper__programme th:first-child { width: 104px; }
+.session-paper__found th:first-child { width: 36%; }
+.session-paper__room td { height: 42px; }
+.session-paper .session-paper__small { margin-top: 10px; color: #55525a; font-size: 13px; }
+.session-paper__note { margin-top: 20px; }
+.session-paper__note p { white-space: pre-line; }
+.session-paper__question { margin-top: 26px; }
+.session-paper .session-paper__options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 8px; }
+.session-paper__options i { display: inline-block; width: 14px; height: 14px; margin: 0 5px -2px 0; border: 1.5px solid #1b1b1f; border-radius: 50%; }
+.session-paper__options small { color: #55525a; font-size: 13px; }
+
+@media (max-width: 600px) {
+  /* No navbar on a phone; room for the dock below. */
+  .session__inner { padding: 48px 16px 132px; }
+  .session__head > p { font-size: 17px; }
+  .session__step { padding: 24px 20px 26px; border-radius: 12px; }
+  .session__row { grid-template-columns: minmax(0, 1fr); }
+  .session__row--times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .session__row--times > :last-child { grid-column: 1 / -1; }
+  .session__form :is(input, textarea, select, button) { scroll-margin-bottom: 112px; }
+  .session-paper__sheet { padding: 28px 20px; }
+  .session-paper__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .session-paper__programme > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .session-paper .session-paper__options { gap: 8px 13px; }
+  .session-paper__found { min-width: 640px; }
+  .session-paper__sheet { overflow-x: auto; }
+}
+
+/* The site's frame gets out of the way, as for the toolbox (docs.css). Every
+   rule outside this page hangs on :has(.session): the sheet stays loaded. */
+@media print {
+  @page { margin: 14mm 15mm; }
+  html:has(.session), html:has(.session) body, html:has(.session) #root, html:has(.session) #root > div {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  html:has(.session) :is([data-app-navbar], .mobile-dock, .skip-link), #main-content:has(.session) > .pointer-events-none { display: none !important; }
+  #main-content:has(.session) > div, [data-route-slide]:has(.session), .session {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    opacity: 1 !important;
+    background: none !important;
+  }
+  .session__head, .session__form { display: none; }
+  .session__inner { max-width: none; margin: 0; padding: 0; }
+  .session .session-paper { display: block; }
+  .session-paper__sheet { padding: 0; box-shadow: none; font-size: 10.5pt; overflow: visible; }
+  .session-paper__sheet + .session-paper__sheet { break-before: page; }
+  .session-paper__found { min-width: 0; }
+  .session-paper__programme > li { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .session-paper .session-paper__options { gap: 8px 26px; }
+  .session-paper__facts { grid-template-columns: 1.5fr 1fr 1fr; }
+  .session-paper :is(tr, .session-paper__question, .session-paper__stop) { break-inside: avoid; }
+  .session-paper :is(h2, h3, h4) { break-after: avoid; }
+}

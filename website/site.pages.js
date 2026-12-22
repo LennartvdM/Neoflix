@@ -27,8 +27,8 @@
  *   keys     words it is found by
  *   admins   true when only the site's admins may change it; the gate
  *            holds moderators to that
- *   part     a kind of site.contributions.js: the page is only there while
- *            that is switched on
+ *   part     a part of site.parts.js: the page is only there while that is
+ *            switched on
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
@@ -68,7 +68,7 @@
  *            it can't be left empty. test/site-pages.test.mjs checks every
  *            description against the files.
  */
-import { takes } from './shared/contributions.js';
+import { PARTS } from './site.parts.js';
 
 export const SITE_PAGES = [
   {
@@ -205,6 +205,105 @@ export const SITE_PAGES = [
     },
   },
   {
+    id: 'session',
+    part: 'session',
+    name: 'Prepare a session',
+    nav: 'Prepare a session',
+    icon: 'people',
+    live: '/session',
+    sub: 'The worksheet for the chair of a session, on the screen and on paper',
+    desc: 'The questions, rules and forms for a session',
+    keys: 'chair worksheet print form consent feedback programme',
+    files: {
+      'website/pages/session/content.js': {
+        label: 'Prepare a session',
+        names: ['SESSION_PAGE', 'SESSION_STEPS', 'SESSION_CONSENT', 'SESSION_QUESTIONS', 'SESSION_RULES', 'SESSION_PROGRAMME', 'SESSION_KINDS', 'SESSION_FEEDBACK'],
+      },
+    },
+    edit: {
+      intro: 'What the chair of a session fills in and prints. The toolbox explains the same steps, so change both when one changes.',
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'SESSION_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'SESSION_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'SESSION_PAGE.private', type: 'long', label: 'What happens with what they fill in' },
+            { at: 'SESSION_PAGE.invitation', type: 'long', label: 'Invitation to send round', hint: '{date}, {time}, {what} and {place} are filled in for them.' },
+          ],
+        },
+        {
+          list: 'SESSION_STEPS',
+          one: 'part',
+          label: 'Parts of the page',
+          title: 'title',
+          fields: [
+            { at: 'title', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'text', type: 'long', label: 'Under the title' },
+          ],
+        },
+        {
+          list: 'SESSION_CONSENT',
+          one: 'consent',
+          label: 'What has to be ticked before the recording is shown',
+          title: 'text',
+          add: { text: '' },
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Text' },
+          ],
+        },
+        {
+          list: 'SESSION_QUESTIONS',
+          one: 'question',
+          label: 'Questions for the people in the recording',
+          title: 'text',
+          add: { text: '' },
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Text' },
+          ],
+        },
+        {
+          list: 'SESSION_RULES',
+          one: 'rule',
+          label: 'Feedback rules',
+          title: 'text',
+          add: { text: '' },
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Text' },
+          ],
+        },
+        {
+          list: 'SESSION_PROGRAMME',
+          one: 'part',
+          label: 'Programme',
+          title: 'title',
+          fields: [
+            { at: 'title', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'minutes', type: 'number', min: 1, max: 120, label: 'Minutes' },
+            { at: 'text', type: 'long', label: 'What the chair does' },
+          ],
+        },
+        {
+          list: 'SESSION_KINDS',
+          one: 'kind',
+          label: 'Kinds of points that come up',
+          title: 'title',
+          fields: [
+            { at: 'title', type: 'text', max: 40, needed: true, label: 'Name' },
+            { at: 'text', type: 'long', label: 'What happens with it' },
+          ],
+        },
+        {
+          list: 'SESSION_FEEDBACK',
+          one: 'question',
+          label: 'Feedback form',
+          title: 'text',
+          fields: [{ at: 'text', type: 'text', needed: true, label: 'Question' }],
+        },
+      ],
+    },
+  },
+  {
     id: 'publications',
     name: 'Publications',
     nav: 'Publications',
@@ -267,4 +366,4 @@ export const SITE_PAGES = [
       ],
     },
   },
-].filter((page) => !page.part || takes(page.part));
+].filter((page) => !page.part || PARTS[page.part].on);

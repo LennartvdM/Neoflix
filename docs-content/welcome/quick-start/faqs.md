@@ -19,7 +19,7 @@
 
 **Can parents see or have the video? How do you ensure they won't post it everywhere?**
 
-* **Considerations:** This may vary based on regulations and consent specifics. For example, in [neonatal care, parents value the review of a recording](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/dive-in-the-history-of-video-review-in-our-nicu).
+* **Considerations:** This may vary based on regulations and consent specifics. For example, in [neonatal care, parents value the review of a recording](/publications/narrative-review).
 * **Answer:** Discuss parental access with your team. If permitted, have clear usage agreements covering distribution and social media restrictions, while emphasizing the risk of de-identification failure.
 
 **How do you ask healthcare workers for consent?**

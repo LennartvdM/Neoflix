@@ -47,6 +47,12 @@ export const ROUTE_META = {
     description:
       'What hospital teams learned when they started recording and reviewing their own care, in their own words. Share a lesson from your unit.',
   },
+  // Only a page once PARTS.session is on (site.parts.js).
+  '/session': {
+    title: `Prepare a video review session | ${SITE_NAME}`,
+    description:
+      'A worksheet for the chair of a video review session: consent, which pieces to show, a programme by the clock, a feedback form to print, and what comes next.',
+  },
   '/privacy': {
     title: `Privacy | ${SITE_NAME}`,
     description:

@@ -23,7 +23,7 @@ export const NAV = [
   ...(takes('lessons') ? [{ label: 'Lessons', to: '/lessons' }] : []),
   // Privacy has no tab of its own; it sits with Contact, which links to it.
   { label: 'Contact', to: '/contact', near: ['/privacy'] },
-  { label: 'Toolbox', to: '/toolbox', covers: ['/toolbox/*'], strong: true },
+  { label: 'Toolbox', to: '/toolbox', covers: ['/toolbox/*', '/session'], strong: true },
 ];
 
 export const DOCK = [
@@ -31,5 +31,5 @@ export const DOCK = [
   { label: 'Open Articles', to: '/publications', icon: 'news' },
   { label: 'Open Home', to: '/', icon: 'home' },
   ...(takes('lessons') ? [{ label: 'Open Lessons', to: '/lessons', icon: 'people' }] : []),
-  { label: 'Open Toolbox', to: '/toolbox', icon: 'book', covers: ['/toolbox/*'] },
+  { label: 'Open Toolbox', to: '/toolbox', icon: 'book', covers: ['/toolbox/*', '/session'] },
 ];

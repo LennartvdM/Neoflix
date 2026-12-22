@@ -209,6 +209,7 @@ export function classifyRef(url, { pageSlugs, assets }) {
     return pageSlugs.has(slug) ? { type: 'page', slug } : { type: 'missing-page', slug };
   }
   if (/^http:\/\//i.test(u)) return { type: 'insecure', host: hostOf(u) };
+  if (/^https:\/\/app\.gitbook\.com(?:\/|$)/i.test(u)) return { type: 'gitbook-door' };
   if (/^https:\/\//i.test(u) || u.startsWith('//')) return { type: 'external', host: hostOf(u) };
   if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return { type: 'other' }; // mailto:, tel:
   if (u.startsWith('/')) return { type: 'site' }; // another route of neoflix.care
@@ -486,6 +487,8 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
         items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.slug || 'the toolbox home'}”, which isn’t a page.`, target: c.slug });
       } else if (c.type === 'gitbook-broken') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: 'GitBook marked this link as broken: the page it pointed to was moved or deleted. Link it to a page again.' });
+      } else if (c.type === 'gitbook-door') {
+        items['broken-links'].push({ ...page, key, kind, quote, detail: 'Goes to GitBook’s own editor, where visitors are asked to sign in. Link it to a page of this site.', target: ref.url });
       } else if (c.type === 'unresolved') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: `Doesn’t lead to a toolbox page: “${ref.url}”.`, target: ref.url });
       } else if (c.type === 'missing-asset') {

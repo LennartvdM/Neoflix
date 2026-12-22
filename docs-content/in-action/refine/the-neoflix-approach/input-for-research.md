@@ -6,7 +6,7 @@ description: LUMC example
 
 ## **Video Review as a Catalyst for Research and Practice Improvement**
 
-Building upon the work of van [Vonderen et al. (2014)](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/5.-springboard-for-research), which demonstrated the power of video review to uncover knowledge gaps in stabilization procedures, [Heesters et al. (2023)](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/5.-springboard-for-research) addressed this gap using an observational study using ultrasonography to visualize vocal cords. Here's how their work highlights the research-generating potential of video review:
+Building upon the work of van [Vonderen et al. (2014)](/publications/driving-research), which demonstrated the power of video review to uncover knowledge gaps in stabilization procedures, [Heesters et al. (2023)](/publications/driving-research) addressed this gap using an observational study using ultrasonography to visualize vocal cords. Here's how their work highlights the research-generating potential of video review:
 
 1. 1.**Identifying the Problem:** Video analysis pinpointed specific areas of neonatal stabilization where knowledge was lacking. These observations became the foundation for a targeted research question: do the vocal cords obstruct non-invasive ventilation when an infant <30 weeks is apneic at birth?
 2. 2.**Data-Driven Research Design** Heesters et al. designed their observational study to investigate the identified knowledge gaps. This data collection was directly informed by the insights gleaned from video review.

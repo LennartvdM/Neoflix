@@ -154,7 +154,7 @@ test('getItems and listKeys', () => {
     'drivingresearch',
     'internationalcollab',
   ]);
-  assert.deepEqual(listKeys(ROUTES, 'ROUTE_META'), ['/', '/neoflix', '/publications', '/contact', '/lessons', '/privacy', '/toolbox']);
+  assert.deepEqual(listKeys(ROUTES, 'ROUTE_META'), ['/', '/neoflix', '/publications', '/contact', '/lessons', '/session', '/privacy', '/toolbox']);
   assert.deepEqual(listKeys(STORY, 'STORIES.reflection.header'), [
     'line1',
     'line1suffix',

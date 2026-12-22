@@ -200,6 +200,8 @@ test('classifyRef mirrors how the site resolves references', () => {
   assert.equal(H.classifyRef('https://a.b', ctx).type, 'external');
   assert.equal(H.classifyRef('/publications', ctx).type, 'site');
   assert.equal(H.classifyRef('broken-reference/', ctx).type, 'gitbook-broken');
+  assert.equal(H.classifyRef('https://app.gitbook.com/s/abc/page', ctx).type, 'gitbook-door');
+  assert.equal(H.classifyRef('https://app.gitbook.community/x', ctx).type, 'external');
   assert.equal(H.classifyRef('mailto:x@y', ctx).type, 'other');
   assert.equal(H.classifyRef('#top', ctx).type, 'anchor');
   assert.equal(H.classifyRef('nope/', ctx).type, 'unresolved');

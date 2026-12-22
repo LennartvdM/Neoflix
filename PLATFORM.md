@@ -75,6 +75,9 @@ What ties it to Neoflix, largest first:
 - [ ] Subjects that gather what was sent in and who works on it.
 - [ ] An overview of a chapter's pages that shows what is new on each: a line
       its keeper writes, and the newest thing they sent in.
+- [ ] A worksheet to fill in, print and keep, for any site with a guide. Neoflix
+      has one of its own (`pages/session/`); make it shared when a second site
+      wants one, not before.
 - [ ] Accounts for contributors, following, direct conversation: that needs
       sign-up, a database and someone who moderates. A part of its own, if it comes.
 - [x] Two people who changed the same sentence: she sees both and chooses.
@@ -580,3 +583,20 @@ unseen on the site but public in its source. So a list can now stand `under`
 another: whoever removes the one is told how many go with it. *Not done:* the
 one who is answered hears nothing of it; that takes mail or an account.
 *Neoflix:* Lessons and its answers are both off, so nothing changes.
+
+**2026-12-22, something to work with.** *Asked:* what is missing. *Found, by
+reading the toolbox as the chair of a session:* it explains the work in about ten
+pages and has nothing to fill in. The published study measured what that costs
+(two to three hours to prepare one session), and the thesis names the challenge:
+to make it ordinary care instead of something that depends on a few dedicated
+people. *Built:* `/session`, a worksheet: consent, what the people in the
+recording said, which pieces to show, the programme by the clock, a feedback form
+on paper, and what came up, with who takes it further. What is still open goes
+along to the next session, the step of the method that is easiest to forget.
+*Chosen:* nothing is sent or kept in the browser, because hospital computers are
+shared; who wants to keep it saves a file. While a consent is missing, the
+printed sheet says so first. *Proven:* tests, and filled in, printed, saved,
+opened and carried over in a real browser at three sizes. *Not proven:* that it
+saves a chair any time; only a chair can say. *Neoflix:* the page is off. What
+does change: twelve links in the toolbox ended at GitBook's sign-in page and now
+go to the papers' own pages, and Site health finds such links.

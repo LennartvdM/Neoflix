@@ -15,7 +15,7 @@ Your video review program holds a wealth of valuable knowledge. Imagine the pote
 
 **Introduction:**
 
-[Multi-center video review ](https://app.gitbook.com/s/MdMcavmFWyJ3gxr9PXYq/summaries-articles/6.-multicenter-video-review)provides a fantastic opportunity to improve medical procedures across institutions. This manual outlines a simple process for collaboration between centers and fosters shared learning for better patient outcomes.
+[Multi-center video review ](/publications/international-collaboration)provides a fantastic opportunity to improve medical procedures across institutions. This manual outlines a simple process for collaboration between centers and fosters shared learning for better patient outcomes.
 
 #### **First, join our** [**Neoflix Network**](join-the-network.md) **to connect with centers worldwide.**&#x20;
 
