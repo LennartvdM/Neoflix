@@ -32,6 +32,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 14. "As published" can be opened (2026-12-22)
+
+**Seen:** the view said "a reader opens 10 pages and puts the pieces
+together", over ten names that were only text. It made its point by
+assertion.
+
+**Tried:** the names are links, in the list and in the toolbox's own
+menu beside it. Whoever doubts the ten pages can go and open them; the
+card comes along and leads back to this same view. The depths and "All
+four" are gone while it is open: there is no map to go deeper into, and
+buttons that do nothing look broken.
+
+**Kept.** **Learned:** checking the names against the pages' titles
+turned up one of my own from round 11: 2.3 is "Resources"; its address
+says tips and tricks.
+
 ### 13. All eight questions at the end (2026-12-22)
 
 **Expected:** the end laid out what you had read. After a short walk that

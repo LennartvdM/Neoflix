@@ -157,6 +157,7 @@ corner that shows (`face`, `wide`; `stillOf`). A new one needs both.
 The slips under a station (`under` in `places.js`) are links. `SOURCES`
 says where each is read: a page of this site, or the publisher's by DOI.
 A new name in `under` needs an entry there; `smoke-check.mjs` checks both.
+The pages listed under "As published" (`TOOLBOX_TREE`) open the same way.
 Leaving for a page of ours keeps the walk in memory (`walk.js`), and the
 browser's Back restores it. So does the card you left: `WalkCard.jsx`,
 mounted by `App.jsx` outside every page, shows it on toolbox and paper

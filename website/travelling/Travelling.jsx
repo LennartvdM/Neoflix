@@ -1015,7 +1015,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
             {unit.name}
           </button>
         ))}
-        {narrow ? null : (
+        {narrow || published ? null : (
           <button type="button" className="all" aria-pressed={wide} tabIndex={tab} onClick={onWide}>
             All four
           </button>
@@ -1029,7 +1029,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           As published
         </button>
       </div>
-      <div className="trv-console__depth" role="group" aria-label="Depth">
+      <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published ? '' : undefined}>
         <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
         {DEPTHS.map((level, i) => (
           <button
@@ -1090,7 +1090,7 @@ function Route({ q, u, seen, shown, onGo }) {
  * The control: the same question in the toolbox's own tree, with the
  * pages a reader has to open today to piece the answer together.
  */
-function AsPublished({ question }) {
+function AsPublished({ question, onLeave }) {
   const hit = new Set(question.pages);
   const pages = TOOLBOX_TREE.filter((entry) => hit.has(entry.id));
   return (
@@ -1102,9 +1102,14 @@ function AsPublished({ question }) {
               {entry.level}
             </div>
           ) : (
-            <div key={entry.id} className={`trv-docs__it${entry.sub ? ' sub' : ''}${hit.has(entry.id) ? ' hit' : ''}`}>
+            <Link
+              key={entry.id}
+              to={entry.to}
+              onClick={onLeave}
+              className={`trv-docs__it${entry.sub ? ' sub' : ''}${hit.has(entry.id) ? ' hit' : ''}`}
+            >
               {entry.label}
-            </div>
+            </Link>
           )
         )}
       </nav>
@@ -1118,7 +1123,9 @@ function AsPublished({ question }) {
         <ol>
           {pages.map((entry) => (
             <li key={entry.id}>
-              {entry.label}
+              <Link to={entry.to} onClick={onLeave}>
+                {entry.label}
+              </Link>
               {entry.id.startsWith('u-') ? <small>one unit’s answer</small> : null}
             </li>
           ))}
@@ -1160,7 +1167,7 @@ export default function Travelling() {
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
   const [arriving, setArriving] = useState(!back);
-  const [published, setPublished] = useState(false);
+  const [published, setPublished] = useState(() => !!back && leftWalk().published);
   const { scale, flow } = useFit();
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
@@ -1225,7 +1232,7 @@ export default function Travelling() {
   const onLeave = () => {
     const here = stateRef.current;
     const name = here.s != null ? `s:${here.s}` : `${here.q}:${here.u}`;
-    leaveWalk(here, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
+    leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu) => {
     // Moving on while the tracks are still being laid: they are simply there.
@@ -1401,7 +1408,7 @@ export default function Travelling() {
     <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
-          {published ? <AsPublished question={question} /> : null}
+          {published ? <AsPublished question={question} onLeave={onLeave} /> : null}
           {!published ? (
             <div className={`trv-view${wide ? ' is-wide' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
