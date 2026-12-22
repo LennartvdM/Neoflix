@@ -24,6 +24,10 @@
  * has brought a coffee mug; one sees the picture has become wide, and
  * stands up straight; one looks up into the camera above.
  *
+ * After that nobody does it over again: now and then it happens once more, not
+ * always to the same one and never as long (`LIFE`); in between they work,
+ * lean in, look at the monitor or at each other.
+ *
  * How the colour works: every stuff here is `painted`. Its shader looks
  * along the line from the camera through each frame, so whatever is seen
  * through a frame has colour, from wherever one looks.
@@ -32,6 +36,9 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
 import { SCREEN_DEEP } from '../hero.js';
+import { grasp, hold as lays } from '../acting.js';
+import { settles } from '../improv.js';
+import { repertoire } from './repertoire.js';
 import { HEAD, INK, ROLE, ball, capGeometry, clamp, clay, ease, grow, hand, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, voice } from '../kit.js';
 
 /** Into the recording: all of the window at `FULL`, letting go of us from `OUT[0]`. The seconds after `IN` are those of the search. */
@@ -42,10 +49,10 @@ const SEARCHED = 5.6;
 const JOURNEY = IN + SEARCHED;
 const FRAMES = 2;
 const RAD = Math.PI / 180;
-/** Every unit's loop runs on its own seconds. It begins `REST` in (that is when one has arrived), and `LOOP` goes four times into the 60 s at which one comes back to it, so then it begins too. */
+/** Every unit's piece runs on its own seconds. It begins `REST` in (that is when one has arrived) and is over after `PIECE`. */
 const REST = JOURNEY * 0.4;
-const LOOP = (60 - REST) / 4;
-const EVERY = (60 - REST) / 17; // Vienna: from one in the row to the next
+const PIECE = 14;
+const EVERY = 3.4; // Vienna: from one in the row to the next, about
 /** Vienna films with glasses: the way there is through them. On from `ON[0]`, off from `OFF[0]`, there at `WORN`; the room changes meanwhile. */
 const ON = [1.0, 1.6];
 const OFF = [3.2, 4.0];
@@ -299,6 +306,74 @@ const search = (t) => {
   return f;
 };
 
+// ── and on it goes ───────────────────────────────────────────────────
+/** What each of those round the bed does besides: added to how they work. */
+const AS = { side: 0, down: 0, lean: 0, tall: 1, roll: 0 };
+const NOD = (at) => [[at, { down: -0.12 }, 0.24], [at + 0.26, { down: -0.5 }, 0.3]];
+const SMALL_ACTS = {
+  // A look over the bed. Yes.
+  nods: [[3.4, 4.4], () => ({
+    a: [[0.2, { side: 0.85, down: -0.5 }, 0.55], ...NOD(1.4)],
+    b: [[0.6, { side: -0.85, down: -0.5 }, 0.55], ...NOD(1.9)],
+  })],
+  // Closer.
+  leans: [[4, 5.6], (r, T) => ({
+    [r(1) < 0.5 ? 'a' : 'b']: [[0.2, { lean: 0.3, down: 0.08 }, 0.9], [T - 1.8, { lean: 0.18 }, 0.5]],
+  })],
+  // What does the monitor say?
+  reads: [[3.6, 5], (r) => ({
+    a: [[0.2, { side: 0.95, down: -0.55 }, 0.6]],
+    [r(1) < 0.6 ? 'b' : 'c']: [[1.1, { side: 0.95, down: -0.55 }, 0.6]],
+  })],
+  // One's back.
+  straightens: [[3.4, 4.4], (r) => ({
+    [['a', 'b', 'c'][Math.floor(r(1) * 3)]]: [[0.2, { lean: -0.75, tall: 1.05, down: -0.55 }, 0.7], [1.5, { roll: 0.07 }, 0.45], [2.1, { roll: 0 }, 0.45]],
+  })],
+};
+const CREW = { a: AS, b: AS, c: AS, d: AS };
+const nobody = () => ({});
+/** What happens there after the piece, one thing at a time. */
+const LIFE = [
+  repertoire(CREW, { wide: [[10, 14], nobody], ...SMALL_ACTS }, { seed: 12, pause: [2.5, 6.5] }),
+  repertoire(CREW, { rests: [[5, 9], nobody] }, { seed: 2, pause: [3, 5] }),
+  repertoire(CREW, { looks: [[4, 6.5], nobody], ...SMALL_ACTS }, { seed: 21, pause: [2.5, 6] }),
+  repertoire(CREW, { hot: [[10, 14], nobody], ...SMALL_ACTS }, { seed: 7, pause: [3, 7] }),
+];
+/** From second `from` to `to` of the piece, with the time that is left over spent at `at`. */
+const replay = ({ k, lasts }, from, to, at) => {
+  const more = Math.max(lasts - (to - from), 0);
+  const p = from + k;
+  return p < at ? p : p < at + more ? at : p - more;
+};
+/**
+ * Vienna's row: `at` how far it has come (who stands before the picture is
+ * that, of nine), for how long, `to` where it goes then. The mug takes twice
+ * as long. After the first round they stand there now briefly, now long, and
+ * once in a while the row takes a step back: that one wants to be in it again.
+ */
+const who = (at) => ((at % 9) + 9) % 9;
+const stops = [{ from: 0, lasts: EVERY, at: 0, to: 1, mug: 0 }];
+const stopAt = (t) => {
+  while (stops.at(-1).from + stops.at(-1).lasts <= t) {
+    const n = stops.length;
+    const was = stops.at(-1);
+    const at = was.to;
+    const long = n < 9 ? 1 : mix(0.75, 2, rnd(n * 3.1) ** 1.6);
+    const again = n > 8 && was.to > was.at && ![at, at - 1].some((i) => who(i) === MUG) && rnd(n * 5.7) > 0.72;
+    stops.push({ from: was.from + was.lasts, lasts: EVERY * (who(at) === MUG ? 2 : long), at, to: again ? at - 1 : at + 1, mug: who(at) === MUG ? n : was.mug });
+  }
+  let n = stops.length - 1;
+  while (stops[n].from > t) n -= 1;
+  return { ...stops[n], n, q: t - stops[n].from };
+};
+/** How they show what they brought, once they stand there. */
+const SHOWS = [
+  (p, k) => (p.rotation.y += 0.42 * Math.sin(Math.PI * 2 * k) * Math.sin(Math.PI * k)), // to the left, to the right
+  (p, k) => (p.position.y += 0.16 * Math.sin(Math.PI * k) ** 2), // higher
+  (p, k) => (p.rotation.x += 0.2 * Math.sin(Math.PI * k) ** 2), // here you are
+  () => {},
+];
+
 export default function recorded({ scene }) {
   const group = new THREE.Group();
   const inner = headcam(scene);
@@ -387,9 +462,11 @@ export default function recorded({ scene }) {
   wisps.castShadow = false;
   const said = [voice({ r: 0.55 }), voice({ r: 0.55 })];
   group.add(...row, ...helping, small, view, wisps, ...said);
+  // By name, for scripts/travelling-motion.mjs.
+  [['bearer', row], ['helping hand', helping], ['frame', frames], ['small camera', [small]]].forEach(([name, them]) => them.forEach((it) => (it.name = name)));
 
   let goneAt = 0;
-  const [eye, mid, to, X, Y, Z] = [v3(), v3(), v3(), v3(), v3(), v3()];
+  const [eye, stands, mid, to, X, Y, Z] = Array.from({ length: 7 }, () => v3());
   const basis = new THREE.Matrix4();
   const o = new THREE.Object3D();
   const up = v3(0, 1, 0);
@@ -457,7 +534,11 @@ export default function recorded({ scene }) {
       const here = 1 - out;
       const from = prev ?? unit;
       const own = (u) => (u === unit ? since : u === prev ? prevSince : 0); // each unit's own seconds
-      const lap = (u) => Math.max(own(u) - REST, 0) % LOOP;
+      const secs = (u) => Math.max(own(u) - REST, 0);
+      const life = LIFE.map((lives, u) => lives(secs(u) - PIECE));
+      /** Where in unit `u`'s piece it is: once through; later on that part of it, when it happens again. */
+      const lap = (u, what, from_, to_, at) => (secs(u) < PIECE ? secs(u) : life[u].is === what ? replay(life[u], from_, to_, at) : 0);
+      const [ward, sky, hour] = [lap(0, 'wide', 4.6, 14, 10.4), lap(2, 'looks', 7.4, 11, 9.4), lap(3, 'hot', 4.8, 12.4, 9.4)];
       const comes = seg(entered, 0.1, 1.1); // for who comes back from the other side: nothing stands there at once
 
       // ── the hero: the work itself, out of its box ──
@@ -468,19 +549,23 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       // ── the camera ──
       const wide = { tx: 0, ty: 1.6, tz: 0, el: 8, az: 0, dist: 13.2 };
       // Leiden: now and then they film with the heads in it, from wider.
-      const heads = span(lap(0), 4.8, 6.6, 10.8, 12.6);
-      const leiden = blend(CAMS[0], wide, heads);
-      // It is hardly ever quite still, but it is while something small happens.
-      const sway = (u) => mix(-1, 1, span(lap(u), 0, 6.8, 11.8, LOOP));
-      const pose = (u) => ({ ...(u ? CAMS[u] : leiden), az: CAMS[u].az * sway(u) });
+      const heads = span(ward, 4.8, 6.6, 10.8, 12.6);
       const back = seg(t, 0.5, 3, ease.sine); // out of those eyes
-      const c = blend(blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there), EYES, near);
-      const el = c.el * RAD;
-      const az = c.az * RAD;
-      eye.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
+      const sees = (much, at) => {
+        const pose = (u) => (u ? CAMS[u] : blend(CAMS[0], wide, much));
+        const c = blend(blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there), EYES, near);
+        const [el, az] = [c.el * RAD, c.az * RAD];
+        at.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
+        return c;
+      };
+      // Ours steps back at once (operator.js); the frames open while we are there.
+      const c = sees(heads > 0.4 ? 1 : 0, stands);
+      sees(heads, eye);
       const fov = mix(mix(WIDE, CLOSE.fov, back), WIDE, near);
-      if (inside) Object.assign(cam, { x: eye.x, y: eye.y, z: eye.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
+      if (inside) Object.assign(cam, { x: stands.x, y: stands.y, z: stands.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
       else Object.assign(cam, { x: 0, y: OPEN.y, z: NEAR + SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0 });
+
+      cam.beat = 100 * unit + (secs(unit) < PIECE ? 0 : 1 + 2 * life[unit].n + (life[unit].is ? 1 : 0)) + (unit === 1 ? stopAt(secs(1)).n : 0);
 
       // ── the recording we go into ──
       const came = left || (!worn && (again || whole > FULL)) ? 0 : inner.take(group);
@@ -501,7 +586,6 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       // ── Melbourne's camera: comes, is caught, opens; gets warm and cools ──
       const come = clamp(own(3) / 2.8) * (prev === 3 ? 1 - clamp(since / 1.6) : 1);
       const open = seg(own(3), 2.7, 4.2);
-      const [hour, ward] = [lap(3), lap(0)];
       const warm = span(hour, 5, 6.6, 10.3, 11.1) * on[3];
 
       // ── the frames ──
@@ -547,23 +631,38 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         const waits = span(hour, wait[2], wait[2] + 0.6, 11.8, 12.3) * on[3];
         // Leiden: the first one sees that the picture has become wide (looks
         // at us), and a moment later stands up straight.
-        const sees = i ? 0 : span(ward, 7.6, 8, 13, 13.8) * on[0];
-        const proud = i ? 0 : span(ward, 9, 9.5, 13, 13.8) * on[0];
+        const notes = i ? 0 : span(ward, 7.6, 8, 13, 13.8) * on[0];
+        const again_ = secs(0) >= PIECE; // later on they don't always
+        const proud = i || (again_ && life[0].r(1) < 0.5) ? 0 : span(ward, 9, 9.5, 13, 13.8) * on[0];
         // Philadelphia: the one at the edge looks up into the camera.
-        const looks = i === 3 ? span(lap(2), 7.6, 8.2, 10.4, 10.8) * on[2] : 0;
+        const looker = secs(2) < PIECE ? 3 : [3, 0, 1, 2][Math.floor(life[2].r(1) * 4)];
+        const looks = i === looker ? span(sky, 7.6, 8.2, 10.4, 10.8) * on[2] : 0;
+        // What they do in between, in the one unit as in the other.
+        const more = { side: 0, down: 0, lean: 0, tall: 0, roll: 0 };
+        on.forEach((much, u) => {
+          const as = much > 0.001 && life[u]['abcd'[i]];
+          if (as) for (const f in more) more[f] += (as[f] - AS[f]) * much;
+        });
+        const [turns, bends, busy_] = settles(clock, { seed: 40 + i, every: [1.8, 5], takes: 0.8, many: 3 });
         const still = Math.max(waits, proud, looks);
-        const works = 1 - Math.max(still, sees);
+        const works = 1 - Math.max(still, notes);
         p.rotation.y = turn + wait[0] * 0.3 * waits;
-        p.lean((lean + 0.08 * Math.sin(clock * 0.7 + i * 2)) * works + lean * (sees - proud) * (i ? 0 : 1) - 0.12 * looks).bob(clock, i);
-        p.parts.body.scale.y += 0.04 * still;
-        const side = mix(0.25 * Math.sin(clock * 0.4 + i * 1.7) * works, wait[0], waits) - turn * sees;
-        const down = mix(mix(mix(0.55, wait[1], waits), -0.08, sees), -1.1, looks);
+        p.rotation.z = more.roll;
+        p.lean((lean + 0.12 * bends) * works + lean * (notes - proud) * (i ? 0 : 1) - 0.12 * looks + more.lean).bob(clock, i);
+        p.parts.body.scale.y += 0.04 * still + more.tall;
+        const side = mix(0.22 * turns * works, wait[0], waits) - turn * notes + more.side;
+        const down = mix(mix(mix(0.55, wait[1], waits), -0.08, notes), -1.1, looks) + more.down;
         p.look(side, down * 2);
-        p.parts.head.position.y += 0.05 * still - 0.06 * works;
+        p.parts.head.position.y += 0.05 * still - 0.06 * works + more.tall;
         p.parts.head.position.z += 0.16 * looks; // on its shoulders
-        const busy = Math.sin(clock * 0.9 + i * 1.9) * works;
+        const busy = 1.4 * busy_ * works;
         const [wx, wy, wz] = [mix(0.24, 0.4, waits) - 0.15 * proud, mix(0.66, 0.5, still), mix(0.37, 0.12, waits)];
-        p.hands([-wx, wy + busy * 0.03, wz], [wx, wy - busy * 0.03, wz + busy * 0.02]);
+        // Melbourne, not the first time: somebody tries whether air helps.
+        const fans = i === (life[3].r(2) < 0.5 ? 0 : 1) && secs(3) >= PIECE && life[3].is === 'hot' && life[3].r(1) > 0.35 ? span(life[3].k, 3.6, 4.4, life[3].lasts - 2.6, life[3].lasts - 1.9) * on[3] : 0;
+        const wind = 0.13 * Math.sin(life[3].k * 7);
+        const air = (s) => grasp({ x: p.position.x, z: p.position.z, turn: p.rotation.y, lean: p.rotation.x / 0.3 }, [DOCK.x - s * 0.62 + wind * 0.7, DOCK.y - 0.05, DOCK.z + 0.25 + wind]).map((v) => v / SIZE);
+        const [lh, rh] = [[-wx, wy + busy * 0.03, wz], [wx, wy - busy * 0.03, wz + busy * 0.02]];
+        p.hands(i === 1 ? lays(lh, [[fans, air(-1)]]) : lh, i === 0 ? lays(rh, [[fans, air(1)]]) : rh);
       });
 
       // ── Leiden: the arms ──
@@ -585,12 +684,12 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       }
 
       // ── Vienna: the row ──
-      // One stop is `EVERY` seconds, half of it still; the mug takes two.
-      const stop = Math.max(own(1) - REST, 0) / EVERY;
-      const [round, nth, part] = [Math.floor(stop / 10), Math.floor(stop % 10), stop % 1];
-      const goes = nth === MUG ? 0 : part;
-      const step = round * 9 + (nth > MUG ? nth - 1 : nth) + seg(goes, 0.5, 1, ease.sine);
-      const walking = Math.sin(Math.PI * clamp(goes * 2 - 1));
+      // Half of the time of a stop is still; the mug takes two.
+      const { n: nth, at: stands_, to: next, mug, q, lasts } = stopAt(secs(1));
+      const goes = clamp((q - lasts) / (EVERY * 0.5) + 1);
+      const step = mix(stands_, next, seg(goes, 0, 1, ease.sine));
+      const walking = Math.sin(Math.PI * goes);
+      const puts = mug < 9 || rnd(mug * 1.7) > 0.45; // whether they lower it, that time
       const n = row.length;
       let [middle, speaks] = [0, 0];
       row.forEach((p, i) => {
@@ -600,24 +699,26 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         p.position.z -= (1 - row1) * 5; // they come from afar
         const size = seg(row1, 0.1 + 0.08 * a, 0.65 + 0.08 * a) * (1 - seg(a, 3.1, 3.9)) * (1 - seg(out, 0.05 * a, 0.75)) * comes;
         grow(p, size, SIZE * 0.94);
-        p.position.y = Math.abs(Math.sin(stop * Math.PI * 4 + i)) * 0.05 * walking;
-        p.rotation.set(0.1 * (1 - seg(a, 0, 0.5)), -0.18 * u, Math.sin(stop * Math.PI * 4 + i) * 0.03 * walking);
+        p.position.y = Math.abs(Math.sin(goes * Math.PI * 2)) * 0.05 * walking;
+        p.rotation.set(0.1 * (1 - seg(a, 0, 0.5)), -0.18 * u, Math.sin(goes * Math.PI * 2) * 0.03 * walking);
+        if (i === who(stands_) && i !== MUG && nth) SHOWS[Math.floor(rnd(nth * 2.3) * 4)](p, clamp((q - 0.35) / 1.3));
         if (a < 0.5) {
           middle = i === MUG ? 0 : (1 - seg(a, 0, 0.2)) * seg(row1, 0.8, 1);
           speaks = p.position.x;
         }
         if (i === MUG) {
           // It stands there like the others. It looks up. It lowers the mug, and goes on.
-          const q = nth === MUG || nth === MUG + 1 ? (nth - MUG + part) * EVERY : u < 0 ? 99 : 0;
-          const up = 1 - seg(q, 3.6, 4.7);
-          p.hold(up, mix(-0.95 * seg(q, 1.9, 2.3), 0.5 * (1 - seg(q, 5.4, 6)), 1 - up));
+          // Or they don't: it is good coffee.
+          const s = who(stands_) === MUG ? q : u < 0 ? 99 : 0;
+          const up = puts ? 1 - seg(s, 3.6, 4.7) : 1;
+          p.hold(up, mix(-0.95 * seg(s, 1.9, 2.3) * (puts ? 1 : 1 - seg(s, 3.6, 4.0)), 0.5 * (1 - seg(s, 5.4, 6)), 1 - up));
         }
       });
 
       // ── Philadelphia: hands from all sides ──
       helping.forEach((h, i) => {
         const { turn, at } = HELPING[i];
-        const back = 0.22 * (0.5 - 0.5 * Math.cos(clock * 0.75 + i * 1.6)) + (1 - on[2]) * 1.3;
+        const back = 0.22 * (0.5 + 0.5 * settles(clock, { seed: 60 + i, every: [1.6, 4.4], takes: 1.1 })[0]) + (1 - on[2]) * 1.3;
         grow(h, seg(on[2], 0.6, 1) * comes * (1 - seg(out, 0, 0.6)));
         h.rotation.set(-0.5, turn * RAD, 0, 'YXZ');
         Z.set(0, 0, -1).applyEuler(h.rotation);

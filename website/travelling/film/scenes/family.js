@@ -15,14 +15,19 @@
  *     gate is part of it. 28 beads run out: it comes back and asks again.
  *   Melbourne: laid down flat, the recording floats over it. Two smaller
  *     ones, aside, stay shut until each is asked for on its own.
+ * It happens again and again there, but not by the clock: now this, now that
+ * (`KINDS`), and in between for a while nothing, but for two people who wait
+ * and have each other (`LIFE`).
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, mix, motes, person, seg, slab, span, thread, v3, wave } from '../kit.js';
+import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, mix, motes, person, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
 import { GATE, ONE, SMALL, TURN, arch, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
+import { settles } from '../improv.js';
+import { acted } from './repertoire.js';
 
 const JOURNEY = 5;
-const EVERY = 14; // one round of a place
+const EVERY = 14; // one round of a place, at most
 const X = -0.55; // the way it goes: a little left of the middle, the parents on the right
 const [BEFORE, AFTER] = [-1.0, 1.5];
 const BEADS = 28;
@@ -38,7 +43,17 @@ const TALL = [1.12, 1.2];
 /** Everything there is, at second `p` of round `n`, in one unit. */
 const PLACES = [
   // Leiden
-  (p, n) => {
+  (p, n, kind) => {
+    if (kind === 'bare') {
+      // Hands only: it goes on, and nobody is asked. They look after it.
+      const go = seg(p, 0.6, 3.0) - seg(p, 5.0, 7.4);
+      const after = span(p, 1.4, 2.2, 5.0, 6.0);
+      return {
+        ...PLACES[0](0, 0),
+        box: { ...BOX0, z: mix(BEFORE - 0.1, AFTER - 0.2, go) },
+        mum: { ...MUM, side: mix(0.35, -0.2, after) }, dad: { ...DAD, side: mix(-0.5, -0.15, after) },
+      };
+    }
     const face = seg(p, 4.6, 5.8) - seg(p, 12.6, 13.6);
     const go = seg(p, 0.6, 2.8) - seg(p, 4.1, 6.2) + seg(p, 9.3, 11.3) - seg(p, 12.0, 14);
     const ask = span(p, 6.8, 7.7, 9.0, 9.9);
@@ -54,8 +69,8 @@ const PLACES = [
     };
   },
   // Vienna
-  (p, n) => {
-    const no = n % 2;
+  (p, n, kind) => {
+    const no = kind === 'no' ? 1 : 0;
     const read = span(p, 2.4, 3.4, 8.2, 9.2);
     const gone = no * clamp((p - 6.6) / 5);
     const back = seg(p, 11.6, 13.4);
@@ -99,7 +114,7 @@ const PLACES = [
     };
   },
   // Melbourne
-  (p) => {
+  (p, n, kind) => {
     const go = seg(p, 0.8, 3.6) - seg(p, 10.8, 13.6);
     const box = { ...BOX0, z: mix(BEFORE, AFTER, go) };
     return {
@@ -110,14 +125,76 @@ const PLACES = [
       slip: 0, more: 0, slipAt: [X, 2.5, 0.6], slipTurn: 0, gone: 0,
       ones: [
         { ...LITTLE, ...SIDE[0], up: 1, open: span(p, 5.7, 6.7, 9.2, 10.2), a: ring(p, 5.0, 0.2, 2) },
-        { ...LITTLE, ...SIDE[1], up: 1, open: span(p, 8.9, 9.9, 11.8, 12.8), a: ring(p, 8.4, 0.2, 2) },
+        { ...LITTLE, ...SIDE[1], up: 1, open: kind === 'one' ? 0 : span(p, 8.9, 9.9, 11.8, 12.8), a: kind === 'one' ? ring(0, 8.4, 0.2, 2) : ring(p, 8.4, 0.2, 2) },
       ],
     };
   },
 ];
 
+/** What may happen there, and how long that takes: the first is what one sees first. Never the rare one twice in a row. */
+const KINDS = [
+  [['face', EVERY], ['bare', 7.6]],
+  [['yes', EVERY], ['no', EVERY]],
+  [['again', EVERY]],
+  [['both', EVERY], ['one', EVERY]],
+];
+/** How the two of them stand besides: added to what they do. */
+const AS = { side: 0, down: 0, lean: 0, turn: 0, roll: 0, x: 0, lays: 0 };
+const LIFE = [
+  // To one another. Yes?  Yes.
+  [4.6, () => ({
+    mum: [[0.2, { turn: 1.05, side: 0.75 }, 0.7], [1.9, { down: 0.4 }, 0.26], [2.2, { down: 0 }, 0.3]],
+    dad: [[0.5, { turn: -0.25, side: -0.4 }, 0.6], [2.5, { down: 0.4 }, 0.26], [2.8, { down: 0 }, 0.3]],
+  })],
+  // A hand on her shoulder.
+  [5.6, () => ({
+    dad: [[0.2, { x: -0.03, side: -0.35, down: 0.12 }, 0.7], [0.5, { lays: 1 }, 0.7], [3.8, { lays: 0 }, 0.7]],
+    mum: [[1.4, { side: 0.55, lean: -0.1 }, 0.6], [2.9, { side: 0 }, 0.6]],
+  })],
+  // At what they hold between them.
+  [5.4, () => ({
+    mum: [[0.2, { down: 0.75, lean: 0.25, side: 0.3 }, 0.9]],
+    dad: [[1.0, { down: 0.7, lean: 0.25, side: -0.25 }, 0.9]],
+  })],
+  // Closer together.
+  [5.2, () => ({
+    mum: [[0.2, { x: 0.02, roll: -0.07, down: 0.1 }, 1.0]],
+    dad: [[0.6, { x: -0.02, roll: 0.07, down: 0.15 }, 1.0]],
+  })],
+  // Where is it now?
+  [4.8, () => ({
+    mum: [[0.6, { lean: 0.5, turn: -0.45, side: -0.2 }, 0.8]],
+    dad: [[0.2, { lean: 0.65, turn: -0.5, side: -0.15 }, 0.8]],
+  })],
+];
+/** Round after round in unit `u`: which, what for, how long; and then for a while only the two of them. */
+const rounds = PLACES.map(() => []);
+const roundAt = (u, t) => {
+  const row = rounds[u];
+  while (!row.length || row.at(-1).until <= t) {
+    const n = row.length;
+    const was = row.at(-1);
+    const r = (j) => rnd(u * 23.3 + n * 5.9 + j * 2.7 + 4);
+    const other = n > 0 && KINDS[u].length > 1 && was.i !== 1 && (n === 1 || r(0) > 0.35);
+    const [kind, lasts] = KINDS[u][other ? 1 : 0];
+    const act = (Math.floor(r(1) * (LIFE.length - 1)) + 1 + (was?.act ?? 0)) % LIFE.length;
+    const at = lasts + mix(0.6, 1.8, r(2));
+    const [long, how] = LIFE[act];
+    const T = long * mix(0.95, 1.3, r(3));
+    const rows = how();
+    row.push({ n, i: other ? 1 : 0, kind, lasts, act, from: was?.until ?? 0, at, T, until: (was?.until ?? 0) + at + T + mix(0.8, 3.5, r(4)), mum: acted(AS, rows.mum || [], T), dad: acted(AS, rows.dad || [], T) });
+  }
+  let i = row.length - 1;
+  while (row[i].from > t) i -= 1;
+  const it = row[i];
+  const s = t - it.from;
+  return { ...it, s, p: Math.min(s, it.lasts) % it.lasts, k: s - it.at, mum: it.mum(s - it.at), dad: it.dad(s - it.at) };
+};
+/** Its beats, for whoever holds the camera. */
+const BEATS = [0.6, 4.6, 8.8, 11.8];
+
 /** Before anyone has answered: the gate stands there, shut, the parents beside it. */
-const ASKED = { ...PLACES[1](0, 0), gate: { ...GATE, x: X, up: 1 } };
+const ASKED = { ...PLACES[1](0, 0, 'yes'), gate: { ...GATE, x: X, up: 1 } };
 
 export default function family() {
   const group = new THREE.Group();
@@ -183,12 +260,12 @@ export default function family() {
     turn: TURN,
     still: 12.7,
     update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
-      const [p, n] = round(t, since, JOURNEY, EVERY);
-      const [q, m] = prev === null ? [p, n] : round(t, prevSince, JOURNEY, EVERY);
-      const own = (u) => (unit === u ? [p, n] : [q, m]); // each unit in its own round
+      const now = roundAt(unit, round(t, since, JOURNEY, Infinity)[0]);
+      const then = prev === null ? now : roundAt(prev, round(t, prevSince, JOURNEY, Infinity)[0]);
+      const own = (u) => (unit === u ? now : then); // each unit in its own round
       const k = prev === null ? 1 : seg(since, 0, TURN, ease.sine);
-      const to = PLACES[unit](p, n);
-      const from = prev === null ? to : PLACES[prev](q, m);
+      const to = PLACES[unit](now.p, now.n, now.kind);
+      const from = prev === null ? to : PLACES[prev](then.p, then.n, then.kind);
       let s = blend(from, to, k);
       if (prev !== null) {
         s.gate = blendGate(from.gate, to.gate, k);
@@ -211,7 +288,7 @@ export default function family() {
       }
       Object.assign(hero, s.box);
       Object.assign(cam, s.cam);
-      cam.x += (wave(clock, 26) - 0.5) * 0.3 * seg(t, 1, 3);
+      cam.beat = 100 * unit + 6 * now.n + (t < JOURNEY ? 0 : BEATS.filter((at) => now.s > at && at < now.lasts).length + (now.k > 0 ? 1 : 0));
 
       gate.draw({ ...s.gate, up: s.gate.up * stay, light: s.gate.light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock);
       ones.forEach((g, i) => g.draw({ ...s.ones[i], up: s.ones[i].up * stay, light: 1 - seg(gone, 0, 0.8, ease.sine) }, clock));
@@ -219,10 +296,33 @@ export default function family() {
       great.position.set(X + 1.08, (s.great * stay - 1) * 3.75, GATE.z);
 
       // The parents come close together, he a little after her.
-      const people = [s.mum, s.dad];
+      const people = [s.mum, s.dad].map((one, i) => {
+        // And what they do besides; in between units a little of the one, a little of the other.
+        const o = { ...one };
+        const add = (from_, much) => {
+          const as = from_[i ? 'dad' : 'mum'];
+          o.side += as.side * much;
+          o.down += as.down * much;
+          o.lean += as.lean * much;
+          o.ry += as.turn * much;
+          o.x += as.x * much;
+          o.roll = (o.roll || 0) + as.roll * much;
+          o.lays = (o.lays || 0) + as.lays * much;
+        };
+        add(now, prev === null ? settle : k);
+        if (prev !== null && k < 1) add(then, 1 - k);
+        const [turns, nods, bends] = settles(clock, { seed: 70 + i, every: [2.2, 6], takes: 0.9, many: 3 });
+        o.side += 0.1 * turns;
+        o.down += 0.08 * nods;
+        o.lean += 0.06 * bends;
+        return o;
+      });
+      const [mum, dad] = people;
+      if (dad.lays > 0.001) people[1] = touch(dad, 'l', mum.x + 0.27, 0.92, mum.z + 0.14, dad.lays, TALL[1]); // on her shoulder
       parents.forEach((one, i) => {
         const k1 = seg(t, 1.5 + i * 0.35, 2.7 + i * 0.35) * seg(again, 0.1 + i * 0.2, 1.3 + i * 0.2);
         drawOne(one, { ...people[i], k: k1, z: people[i].z - (1 - k1) * 0.8 }, TALL[i], clock, i + 4, clamp((gone - i * 0.1) / 0.9));
+        one.rotation.z = people[i].roll;
       });
 
       // A parent's face in the picture.
@@ -246,8 +346,8 @@ export default function family() {
       heart.material.emissiveIntensity = 0.4 + 0.6 * b;
 
       // Leave to use it, asked for at each small gate apart.
-      const [w] = own(3);
-      const asked = [clamp((w - 3.6) / 2.4), clamp((w - 7.0) / 2.4)];
+      const { p: w, kind } = own(3);
+      const asked = [clamp((w - 3.6) / 2.4), kind === 'one' ? 0 : clamp((w - 7.0) / 2.4)];
       const which = asked[1] > 0.001 ? 1 : 0;
       const said = asked[which];
       const heard = ((unit === 3 ? k : 0) + (prev === 3 ? 1 - k : 0)) * stay;
