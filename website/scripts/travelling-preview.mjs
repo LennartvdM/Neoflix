@@ -37,7 +37,7 @@ const take = (path) => {
   media[path] = `data:${TYPES[extname(path)]};base64,${readFileSync(file).toString('base64')}`;
 };
 QUESTIONS.flatMap((question) => question.cells).forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
-for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`/videos/broll/${name}`); // people of flesh and blood (film/broll.js)
+for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 
 const shims = {
   react: 'module.exports = window.React;',

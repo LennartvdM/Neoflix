@@ -60,9 +60,9 @@ export function broll(name, { h = 4, soft = 0.3 } = {}) {
   let wanted = 0;
   const fetch_ = () => {
     asked = true;
-    const picture = new THREE.TextureLoader().load(assetUrl(`/videos/broll/${name}.webp`), (t) => (uniforms.map.value ??= t));
+    const picture = new THREE.TextureLoader().load(assetUrl(`videos/broll/${name}.webp`), (t) => (uniforms.map.value ??= t));
     if (still || prefersReducedMedia()) return;
-    video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous', src: assetUrl(`/videos/broll/${name}.mp4`) });
+    video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous', src: assetUrl(`videos/broll/${name}.mp4`) });
     // Until it is where it should be there is the one picture, not its beginning.
     const on = () => {
       uniforms.map.value = new THREE.VideoTexture(video);
