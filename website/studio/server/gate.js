@@ -82,6 +82,7 @@
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, mayEdit } from '../core/sitePages.js';
+import { nextAsk } from '../core/asking.js';
 import { ADDRESS_FILES } from '../core/addresses.js';
 import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
@@ -699,14 +700,16 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       delete body.committer;
     } else if (method === 'POST' && (sub === '/issues' || sub === '/pulls' || /^\/issues\/\d+\/comments$/.test(sub))) {
       const { meta, text } = parseMeta(body.body);
-      body.body = formatMeta({ ...meta, by }, text);
+      // A new change request says who opened it and nothing else yet.
+      body.body = formatMeta(sub === '/pulls' ? { by } : { ...meta, by }, text);
     } else if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub) && typeof body.body === 'string') {
       // Editing a description keeps whoever opened the change request — and
       // doesn't put her name on one a GitHub-signed-in colleague opened.
       const cur = await github('GET', `/repos/${owner}/${repoName}${sub}`);
       const was = cur.ok ? parseMeta((await cur.json()).body).meta : {};
-      const { text } = parseMeta(body.body);
-      body.body = typeof was.by === 'string' && was.by ? formatMeta({ by: was.by }, text) : text;
+      const { meta: want, text } = parseMeta(body.body);
+      const meta = { ...(typeof was.by === 'string' && was.by && { by: was.by }), ...nextAsk(was, want, { by, now: new Date(now()).toISOString(), mayAnswer: who.publishes }) };
+      body.body = Object.keys(meta).length ? formatMeta(meta, text) : text;
     } else if ((method === 'PUT' && /\/merge$/.test(sub)) || (method === 'POST' && sub === '/merges')) {
       const t = trailer(by);
       body.commit_message = body.commit_message ? `${body.commit_message}\n\n${t}` : t;

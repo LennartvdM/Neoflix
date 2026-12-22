@@ -13,6 +13,7 @@ import { SITE_PAGES } from '../../../site.pages.js';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Badge, Button, Avatar, timeAgo, useTick, modKey, Kbd } from '../components/ui.jsx';
 import FirstSteps from '../components/FirstSteps.jsx';
+import { WaitingCard } from '../components/Waiting.jsx';
 import { callName, greeting as greet } from '../lib/profile.js';
 
 export default function Overview() {
@@ -66,6 +67,7 @@ export default function Overview() {
           </div>
 
           <FirstSteps />
+          <WaitingCard />
 
           <div className="st-grid-3" style={{ marginBottom: 20 }}>
             <Stat icon={FileText} label="Toolbox pages" value={status === 'ready' ? stats.pages : '…'} sub={status === 'ready' ? `${stats.words.toLocaleString()} words` : 'reading…'} />

@@ -88,8 +88,9 @@ What ties it to Neoflix, largest first:
 - [x] A second pair of eyes before publishing, chosen for each person and
       kept by the server.
 - [ ] How much the Studio explains, as one setting she turns down.
-- [ ] An admin hears that something waits for them. Now the writer copies a
-      message; the Studio has no way of sending one.
+- [x] An admin sees that something waits for them, and can answer "not yet".
+- [ ] The same by mail, for an admin who seldom opens the Studio. It needs a
+      mail service, and with it another account for the owner to hold.
 - [x] A way for other sites to take updates, and to decline them:
       `scripts/update.mjs`.
 - [x] Updates without a terminal: *Get the newest Studio*, a button at
@@ -360,3 +361,15 @@ site's own headline untouched, a broken one changed nothing and said so, and
 twice there was nothing to take. *Not proven:* a run at GitHub itself; that needs
 a second site. *Left out:* the workflow files, named in the report as something
 to do by hand.
+
+**2026-12-22, asking and answering.** *Expected:* a writer's question can live
+in the change request itself, in the line that already says who opened it, so
+it needs no mail service, no storage and no new right for the server. It could:
+*Ask to publish* puts it at the top of the admins' overview, an admin merges it
+or answers *Not yet…* with a note, and the writer finds that at the top of
+theirs. *Proven:* two people in the real Studio behind the gate, asking,
+answering, improving, asking again and publishing; a writer who sent an admin's
+answer by hand was ignored, and an answer with code in it came out as plain
+text. *Left out:* mail, for now. The message to copy stays, for a hurry.
+*Learnt:* an answer matters as much as the question; without "not yet" the
+question would have stood on the admins' screen until they published.

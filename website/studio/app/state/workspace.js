@@ -1025,7 +1025,8 @@ export async function mergeChangeRequest(cr) {
 }
 
 export async function closeChangeRequest(cr) {
-  const closed = await updateChangeRequest(cr.id, { status: 'closed' });
+  // (reopened later, it doesn't still ask to be published)
+  const closed = await updateChangeRequest(cr.id, { status: 'closed', ...((cr.asked || cr.back) && { ask: {} }) });
   if (ws.get().branch === cr.branch) await switchBranch(ws.get().live, { quiet: true });
   return closed;
 }

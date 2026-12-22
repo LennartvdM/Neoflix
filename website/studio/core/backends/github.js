@@ -44,6 +44,7 @@
  */
 
 import { StudioError, CR_PREFIX, textToBase64, base64ToText } from './contract.js';
+import { askOf, nextAsk } from '../asking.js';
 
 const COMMENT_LABEL = 'studio-comment';
 const META_RE = /^<!--\s*studio:(.*?)\s*-->[ \t]*(?:\r?\n)?/;
@@ -69,6 +70,7 @@ export class GitHubBackend {
   #rawBase;
   #fetch;
   #defaultBranch = null;
+  #name = null; // who is signed in
   #etags = new Map(); // url → { etag, text }
 
   /**
@@ -215,6 +217,7 @@ export class GitHubBackend {
   async init() {
     const [u, r] = await Promise.all([this.#get('/user'), this.#get(this.#repoPath())]);
     this.#defaultBranch = r.default_branch;
+    this.#name = u.name || u.login;
     return {
       // Through the gate, `login` is an opaque id and the address comes
       // separately: it is for showing her, never for anything sent to GitHub.
@@ -523,6 +526,7 @@ export class GitHubBackend {
       branch: pr.head.ref,
       status: pr.merged_at ? 'merged' : pr.state === 'closed' ? 'closed' : 'open',
       author: authorOf(meta, pr.user),
+      ...askOf(meta),
       createdAt: pr.created_at,
       updatedAt: pr.updated_at,
       url: pr.html_url,
@@ -552,13 +556,19 @@ export class GitHubBackend {
     return this.#toCR(data);
   }
 
-  async updateChangeRequest(id, { title, description, status } = {}) {
+  async updateChangeRequest(id, { title, description, status, ask } = {}) {
     const body = {};
     if (title !== undefined) body.title = title;
-    if (description !== undefined) {
-      // Keep the header naming who opened it (see the top of this file).
-      const { meta } = parseThreadBody((await this.#get(this.#repoPath(`/pulls/${prNumber(id)}`))).body);
-      body.body = meta.by ? formatThreadBody({ by: meta.by }, description) : description;
+    if (description !== undefined || ask !== undefined) {
+      // Keep the header naming who opened it (see the top of this file), and
+      // whether it waits for an admin (core/asking.js).
+      const { meta, text } = parseThreadBody((await this.#get(this.#repoPath(`/pulls/${prNumber(id)}`))).body);
+      const head = {
+        ...(meta.by && { by: meta.by }),
+        ...(ask === undefined ? askOf(meta) : nextAsk(meta, ask, { by: this.#name, now: new Date().toISOString(), mayAnswer: true })),
+      };
+      const words = description ?? text;
+      body.body = Object.keys(head).length ? formatThreadBody(head, words) : words;
     }
     if (status !== undefined) {
       if (status !== 'open' && status !== 'closed') {

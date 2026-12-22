@@ -75,14 +75,17 @@
  *   // --- change requests ----------------------------------------------------
  *   listChangeRequests(): Promise<CR[]>
  *   createChangeRequest({ title, description, branch }): Promise<CR>
- *   updateChangeRequest(id, { title?, description?, status? }): Promise<CR>
+ *   updateChangeRequest(id, { title?, description?, status?, ask? }): Promise<CR>
  *       status: 'open' | 'closed'   (merging goes through mergeChangeRequest)
+ *       ask: { asked: true } asks an admin to publish it, { back: { note } } is
+ *            an admin's "not yet", {} takes either away (core/asking.js)
  *   mergeChangeRequest(id, { message? }): Promise<CR>
  *   previewUrl(cr): Promise<string | null>
  *       the Netlify deploy preview for the CR's latest commit, if built
  *
  *   CR = { id, number?, title, description, branch, status: 'open'|'merged'|'closed',
- *          author: { name, login?, avatarUrl? }, createdAt, updatedAt, url? }
+ *          author: { name, login?, avatarUrl? }, createdAt, updatedAt, url?,
+ *          asked?: { by, at }, back?: { by, at, note, to } }
  *
  *   // --- comments -----------------------------------------------------------
  *   listThreads(): Promise<Thread[]>

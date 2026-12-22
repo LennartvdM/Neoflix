@@ -1,14 +1,14 @@
 /**
  * AskToPublish.jsx — what "Merge" is for someone whose work an admin puts
- * live (server/accounts.js): the change request is already where the
- * admins see it, so this gives her a message to send them, with the link.
- * The Studio sends no mail itself.
+ * live (server/accounts.js). Asking puts it at the top of the admins'
+ * overview (Waiting.jsx, core/asking.js). The Studio sends no mail, so for
+ * when it is urgent there is a message with the link to send them.
  */
 import React, { useState } from 'react';
-import { AlertTriangle, Copy, Save, Send } from 'lucide-react';
-import { useWs, save } from '../state/workspace.js';
+import { AlertTriangle, CheckCircle2, Copy, Save, Send } from 'lucide-react';
+import { useWs, save, updateChangeRequest } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
-import { Button, Dialog, toast } from './ui.jsx';
+import { Button, Dialog, timeAgo, toast } from './ui.jsx';
 import '../styles/people.css';
 
 export default function AskToPublish({ open, onClose, cr }) {
@@ -23,6 +23,16 @@ export default function AskToPublish({ open, onClose, cr }) {
       await save();
     } catch {
       /* the top bar shows the error */
+    } finally {
+      setBusy(false);
+    }
+  };
+  const askThem = async () => {
+    setBusy(true);
+    try {
+      await updateChangeRequest(cr.id, { ask: { asked: true } });
+    } catch (e) {
+      toast(e.message, { tone: 'error' });
     } finally {
       setBusy(false);
     }
@@ -44,16 +54,20 @@ export default function AskToPublish({ open, onClose, cr }) {
             <Button variant="primary" icon={Save} onClick={saveFirst} loading={busy} disabled={!unsaved}>
               Save first
             </Button>
-          ) : (
-            <Button variant="primary" icon={Copy} onClick={copy}>
+          ) : cr.asked ? (
+            <Button icon={Copy} onClick={copy}>
               Copy the message
+            </Button>
+          ) : (
+            <Button variant="primary" icon={Send} onClick={askThem} loading={busy}>
+              Ask to publish
             </Button>
           )}
         </>
       }
     >
       <p style={{ marginTop: 0, color: 'var(--st-text-2)' }}>
-        On this site an admin puts your work live. They can already see this change request in their Studio, but nobody is told about it, so let them know when it’s ready. You can keep changing it until then.
+        On this site an admin puts your work live. {cr.asked ? 'This one is at the top of their Studio now' : 'Ask when it’s ready, and it goes to the top of their Studio'}. You can keep changing it until they publish it.
       </p>
       {unsaved > 0 ? (
         <div className="st-banner" style={{ borderRadius: 8, border: 0 }}>
@@ -62,9 +76,15 @@ export default function AskToPublish({ open, onClose, cr }) {
             {unsaved} change{unsaved > 1 ? 's aren’t' : ' isn’t'} saved yet, so an admin can’t see {unsaved > 1 ? 'them' : 'it'}.
           </div>
         </div>
-      ) : link ? (
-        <blockquote className="st-ask-message">{message}</blockquote>
-      ) : (
+      ) : cr.asked ? (
+        <>
+          <p className="st-ask-done">
+            <CheckCircle2 size={16} /> Asked {timeAgo(cr.asked.at)}
+          </p>
+          <p className="st-muted">The Studio sends no mail, so they see it when they next open it. Is there a hurry? Then send them this:</p>
+          <blockquote className="st-ask-message">{message}</blockquote>
+        </>
+      ) : link ? null : (
         <p className="st-muted">Change something first; there is nothing to publish yet.</p>
       )}
     </Dialog>

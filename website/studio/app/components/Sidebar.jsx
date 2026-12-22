@@ -15,6 +15,7 @@ import {
   ArrowUp, ArrowDown, FilePlus2, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
+import { waitingForMe } from './Waiting.jsx';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
@@ -75,6 +76,7 @@ export default function Sidebar() {
   const pages = usePagesIndex((s) => s.pages);
   const drafts = useWs((s) => s.drafts);
   const branch = useWs((s) => s.branch);
+  const waiting = useWs((s) => waitingForMe(s).length);
   const crCount = useWs((s) => s.crs.filter((c) => c.status === 'open').length + Object.keys(s.pending).length);
   // The watch keeps looking in the background; the badge counts what is urgent and new to her.
   const watchBadge = useWatch((s) => unseenUrgent(s));
@@ -165,7 +167,7 @@ export default function Sidebar() {
         <NavLink icon={Home} to={href('home')} active={route.view === 'home'}>
           Overview
         </NavLink>
-        <NavLink icon={GitPullRequest} to={href('changes')} active={route.view === 'changes'} badge={crCount || null}>
+        <NavLink icon={GitPullRequest} to={href('changes')} active={route.view === 'changes'} badge={waiting ? `${waiting} to publish` : crCount || null}>
           Change requests
         </NavLink>
 

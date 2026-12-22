@@ -797,6 +797,13 @@ test('her work carries her name and never her address', async (t) => {
   assert.equal(touched.author.login, 'neoflix-studio[bot]');
   assert.equal(gh.pulls.get(theirs.number).body, 'Plain, but edited by her.');
 
+  // asking keeps the description, and a description edit keeps the question
+  const asked = await backend.updateChangeRequest(cr.id, { ask: { asked: true, by: 'Someone else' } });
+  assert.equal(asked.asked.by, 'Ada Editor');
+  assert.equal(asked.description, 'A warmer opening, take two.');
+  assert.deepEqual((await backend.updateChangeRequest(cr.id, { description: 'Take three.' })).asked, asked.asked);
+  assert.equal(gh.pulls.get(theirs.number).body, 'Plain, but edited by her.');
+
   // publishing
   await backend.mergeChangeRequest(cr.id, { message: 'New welcome' });
   const [onMain] = await backend.history('main');

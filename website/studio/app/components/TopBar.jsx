@@ -246,7 +246,7 @@ function PrimaryAction() {
       )}
       {!isLive && cr && (
         <Button variant="primary" icon={may ? GitMerge : Send} onClick={() => setMerging(true)}>
-          <span className="st-hide-narrow">{may ? 'Merge' : 'Ask to publish'}</span>
+          <span className="st-hide-narrow">{may ? 'Merge' : cr.asked ? 'Asked to publish' : 'Ask to publish'}</span>
         </Button>
       )}
       <MergeDialog open={merging} onClose={() => setMerging(false)} cr={cr} />

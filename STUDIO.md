@@ -419,9 +419,14 @@ They are built for an admin's Google account falling into the wrong hands:
 
 - **Who puts their work live.** For each moderator an admin chooses:
   *Publishes their own work* (the default), or *An admin puts it live*.
-  With the second, their *Merge* is *Ask to publish*, which gives them a
-  message with the link to send an admin (the Studio sends no mail), and
-  saving on live always starts a change request. The server refuses any call
+  With the second, their *Merge* is *Ask to publish*, and saving on live
+  always starts a change request. Asking puts it under *Waiting for you to
+  publish* on every admin's overview, and in the sidebar. An admin merges it,
+  or answers *Not yet…* with a note, which the writer finds on their own
+  overview; then they change it and ask again. The Studio sends no mail, so
+  for a hurry there is a message with the link to copy. It is all kept in the
+  change request itself (`core/asking.js`), and who asked or answered is
+  filled in by the server. The server refuses any call
   of theirs that would change the live branch, so it isn't only a hidden
   button. Taking it back works at once, in a Studio that is already open too;
   letting someone publish needs a fresh sign-in, as inviting does.

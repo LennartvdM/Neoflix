@@ -25,6 +25,7 @@ import { href, go } from '../lib/router.js';
 import { STUDIO, isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
 import TopBar, { MergeDialog, MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import { AskCallout } from '../components/Waiting.jsx';
 import { Term } from '../components/glossary.jsx';
 import { AutoTextarea, Avatar, Badge, Button, IconButton, Empty, Menu, Segmented, Spinner, useAsk, toast, timeAgo, useTick } from '../components/ui.jsx';
 import Diff, { ImageDiff, DiffStat, isImagePath, isBinaryPath, isProsePath, useDiffModel } from '../components/Diff.jsx';
@@ -83,6 +84,7 @@ function List() {
   const user = useWs((s) => s.user);
   const threads = useWs((s) => s.threads);
   const unsavedHere = useWs((s) => Object.keys(s.drafts).length);
+  const may = useWs(mayPublish);
   const ask = useAsk();
   const [tab, setTab] = useState('open');
   const [q, setQ] = useState('');
@@ -254,6 +256,12 @@ function List() {
                               <MessageSquare size={13} /> {comments}
                             </span>
                           )}
+                          {c.status === 'open' && c.asked && (
+                            <Badge tone="purple">
+                              <Send size={12} /> {may ? 'Waiting for you' : 'Waiting for an admin'}
+                            </Badge>
+                          )}
+                          {c.status === 'open' && c.back && <Badge tone="warning">Not yet</Badge>}
                           <StatusBadge status={c.status} />
                           <ChevronRight size={16} className="st-cr-chevron" />
                         </div>
@@ -535,7 +543,7 @@ function CRDetail({ cr }) {
                   disabled={nothingToMerge || busy === 'close'}
                   title={nothingToMerge ? 'Nothing to merge yet — no changes compared with live' : may ? 'Publish these changes to the live site' : 'An admin puts these changes on the live site'}
                 >
-                  {may ? 'Merge' : 'Ask to publish'}
+                  {may ? 'Merge' : cr.asked ? 'Asked to publish' : 'Ask to publish'}
                 </Button>
               </>
             )}
@@ -563,6 +571,7 @@ function CRDetail({ cr }) {
             )}
           </div>
 
+          <AskCallout cr={cr} />
           {cr.status === 'open' && cmp.status === 'ready' && cmp.behindBy > 0 && (
             <div className="st-cr-callout">
               <AlertTriangle size={16} color="var(--st-warning)" />
