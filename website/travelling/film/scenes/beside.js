@@ -1,65 +1,61 @@
 /**
- * Beside you: "Those beside you see that it goes well. Not how."
+ * Beside you: "If only they could read your mind. They can't. Not yet."
  *
- * JOURNEY. While the hands go on, unaware, walls come from wide and close
- * round them, and a lid comes down. The skill is in a black box.
- * PLACE. A student, a resident, a colleague stand round it. A soft ring of
- * light goes out from the box: it goes well. They look for how: a line of
- * sight goes to the wall, and stops there. Then another ring, and all
- * three nod, slowly, at the same time. Nothing happens. The student looks
- * at the resident. The resident looks at the colleague. The colleague
- * looks at us.
+ * JOURNEY. They walk on through the building with the thought still over
+ * their head. Three who work with them are waiting. And as they come up
+ * to them the thought goes dark: that is how it looks to anyone else.
+ * PLACE. They try it all the same. Hands to the temples, and rings go out
+ * from their head, over to the three. It flickers in there; it was so
+ * clear. The three get: a thought of their own, with a question mark.
+ * They look at each other. The one in the middle lets the hands drop.
+ * And then tries again.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, clamp, ease, hoop, veil, person, thread, seg, span, grow, mix, v3 } from '../kit.js';
+import { HEAD, INK, ROLE, ball, clamp, clay, ease, grow, hoop, mesh, person, pill, seg, span, veil } from '../kit.js';
+import { jumps, steps } from '../handheld.js';
+import { notion, thinker } from '../thinker.js';
 
-/** Student, colleague, resident: where they stand, turned a little to us, and where the box is from there. `onfilm` finds them here. */
+/** Student, colleague, resident: where they stand, turned a little to us. `onfilm` knows them by their colours. */
 export const BESIDE = [
-  { x: -3.15, z: 0.75, turn: 0.85, tone: ROLE.other, box: 0.9, hit: [-1.88, 1.35, 0.35] },
-  { x: 3.35, z: 1.2, turn: -0.95, tone: ROLE.nurse, box: -0.6, hit: [1.88, 1.15, 0.4] },
-  { x: 2.72, z: -0.45, turn: -0.85, tone: ROLE.doctor, box: -0.8, hit: [1.88, 1.6, -0.2] },
+  { x: -2.45, z: 1.0, turn: 1.15, tone: ROLE.other },
+  { x: 2.3, z: 1.35, turn: -1.0, tone: ROLE.nurse },
+  { x: 2.98, z: 0.2, turn: -1.05, tone: ROLE.doctor },
 ];
-const [STUDENT, COLLEAGUE, RESIDENT] = [0, 1, 2];
 const JOURNEY = 4.6;
-const LOOP = 14;
-/** When it shows that it goes well. */
-const SIGNS = [0, 4.1];
-/** Who looks at whom, and when; `x` how far the head turns for it. Each waits a little for the one before. */
-const LOOKS = [
-  { who: STUDENT, x: 0.95, from: 8.6 },
-  { who: RESIDENT, x: 1.2, from: 9.9 },
-  { who: COLLEAGUE, x: 0.79, from: 11.2 }, // at us
-];
+const LOOP = 13;
+/** Where the one in the middle stands; `onfilm` begins from there. */
+export const MIDDLE = { x: 0, z: 0.3, bx: 0.95, by: 2.55, bz: -0.5, bubble: 0.92 };
 
-export default function beside() {
+/** What they make of it. */
+function question() {
+  const ink = clay(INK.teal);
+  const mark = new THREE.Group();
+  const hook = mesh(new THREE.TorusGeometry(0.25, 0.078, 14, 40, Math.PI * 1.35), ink);
+  hook.rotation.z = -Math.PI * 0.42;
+  hook.position.y = 0.27;
+  const stem = pill(0.078, 0.15, ink);
+  stem.position.set(0.02, -0.1, 0);
+  const dot = ball(0.098, ink);
+  dot.position.set(0.02, -0.45, 0);
+  mark.add(hook, stem, dot);
+  return notion(mark);
+}
+
+export default function beside({ scene }) {
   const group = new THREE.Group();
-  const line = (points) => {
-    const l = thread({ r: 0.014, from: INK.teal, to: INK.teal, steps: 30 });
-    l.run(points);
-    group.add(l);
-    return l;
-  };
-  const people = BESIDE.map(({ x, z, turn, tone, box, hit }, i) => {
+  const who = thinker(scene);
+  const lens = who.lens('beside');
+  const people = BESIDE.map(({ x, z, turn, tone }, i) => {
     const p = person({ tone });
     p.position.set(x, 0, z);
     p.rotation.y = turn;
-    const eye = v3(x, HEAD.y, z);
-    const end = v3(...hit);
-    const sight = line([eye, eye.clone().lerp(end, 0.5).add(v3(0, 0.06, 0)), end]);
-    const stop = hoop(0.09, 0.016, veil(INK.teal, 0.9));
-    stop.castShadow = false;
-    stop.position.copy(end);
-    stop.lookAt(eye);
-    group.add(p, stop);
-    return { p, box, sight, stop, look: LOOKS.find((l) => l.who === i), i };
+    const huh = question();
+    huh.position.set(x + [0.12, -0.14, 0.1][i], 2.12, z);
+    group.add(p, huh);
+    return { p, huh };
   });
-  // The look that crosses the black front, and the one next door.
-  const goes = [
-    line([v3(-2.8, 1.22, 0.75), v3(-1.7, 1.42, 1.1), v3(1.5, 1.46, 1.1), v3(2.42, 1.26, -0.2)]),
-    line([v3(2.86, 1.2, -0.12), v3(3.02, 1.24, 0.35), v3(3.22, 1.2, 0.86)]),
-  ];
-  const well = [0, 1].map(() => {
-    const ring = hoop(1, 0.02, veil(INK.mint, 0.9));
+  const rings = Array.from({ length: 5 }, () => {
+    const ring = hoop(1, 0.016, veil(INK.teal, 0.9));
     ring.rotation.x = Math.PI / 2;
     ring.castShadow = false;
     group.add(ring);
@@ -67,51 +63,61 @@ export default function beside() {
   });
   return {
     group,
+    lens,
     journey: JOURNEY,
-    still: JOURNEY + 12.2,
-    update({ t, entered, out, clock, hero, cam }) {
-      const shut = seg(t, 0.5, 2.5);
-      const down = seg(t, 0, 2.4);
-      Object.assign(hero, { s: mix(1.45, 1.12, down), y: mix(1.62, 1.26, down), tone: 0, box: shut, lid: seg(t, 2.0, 3.2), keep: 0, glass: 0, light: 0.9 });
-      Object.assign(cam, { x: 1.5 * seg(t, 0.5, 6), y: 2.7, tx: 0.1 });
-
+    still: JOURNEY + 4.6,
+    update({ t, entered: e, out, left, clock, hero, cam }) {
+      Object.assign(hero, { box: 0, tone: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
+      Object.assign(cam, { x: 0.5 * seg(t, 0.5, 6), y: 2.2, z: 10.6, tx: 0.2, ty: 1.62, tz: 0 });
+      const again = t - e > 0.5;
       const there = t > JOURNEY ? 1 : 0;
       const beat = Math.max(t - JOURNEY, 0) % LOOP;
-      const sign = beat - (beat < SIGNS[1] ? SIGNS[0] : SIGNS[1]);
-      well.forEach((ring, i) => {
-        const k = clamp((sign - i * 0.35) / 2.2);
+
+      // ── they walk there, thinking ──
+      const walk = steps(t, 0.5, 3.4, { every: 0.42 });
+      const strides = again ? 0 : seg(t, 0.4, 0.9) * (1 - seg(t, 3.0, 3.6));
+      const tries = there * span(beat, 0.7, 1.3, 5.2, 5.8);
+      const sighs = there * span(beat, 8.0, 8.5, 9.4, 10.4);
+      const [look, down] = jumps(beat, [[0, [0, 0.05]], [5.5, [-0.75, 0.1]], [6.7, [0.8, 0.1]], [8.0, [0, 0.9]], [10.2, [0, 0]]], { pace: 6 });
+      if (!left) who.take(group, clock);
+      if (who.holds(group)) {
+        const swing = walk.x * 0.2 * strides;
+        const gone = 1 - seg(out, 0, 0.7);
+        const flicker = tries * (0.42 + 0.16 * Math.sin(clock * 9) * Math.sin(clock * 5.3));
+        const up = tries;
+        const on = who.put({
+          x: MIDDLE.x, z: MIDDLE.z, y: Math.max(walk.y, -0.2) * 0.07 * strides, roll: walk.roll * 0.035 * strides, size: gone,
+          turn: 1.45 * strides, look: there * look, down: there * down, lean: 0.12 * strides + 0.12 * up + 0.35 * sighs,
+          lx: -0.4 + 0.02 * up, ly: 0.55 + 0.72 * up, lz: 0.12 + swing + 0.06 * up,
+          rx: 0.4 - 0.02 * up, ry: 0.55 + 0.72 * up, rz: 0.12 - swing + 0.06 * up,
+          bx: MIDDLE.bx - 0.5 * strides, by: MIDDLE.by, bz: MIDDLE.bz, bubble: MIDDLE.bubble * gone * (1 + 0.05 * up),
+          dark: again && e < 0.9 ? 1 : seg(t, 3.1, 4.3) * (1 - flicker),
+        }, clock);
+        lens.on = on;
+      } else lens.on = false;
+
+      // ── it goes out to them ──
+      rings.forEach((ring, i) => {
+        const k = clamp((beat - 1.2 - i * 0.62) / 2.3);
         const on = there * Math.sin(Math.PI * k) * (1 - out);
         ring.visible = on > 0.01;
-        ring.position.y = 0.06;
-        ring.scale.set(1.9 + k * 2.2, 1.2 + k * 1.7, 1);
-        ring.material.opacity = on * 0.8;
+        ring.position.set(MIDDLE.x, HEAD.y + 0.12, MIDDLE.z);
+        ring.scale.set(0.4 + k * 2.5, 0.4 + k * 1.7, 1);
+        ring.material.opacity = on * 0.85;
       });
 
-      // Two slow nods, all three at once: yes. Quite.
-      const nod = there * (span(beat, 5.0, 5.55, 5.65, 6.25) + 0.7 * span(beat, 6.2, 6.65, 6.7, 7.2));
-      const home = 1 - seg(beat, 13.0, 13.9);
-      const calm = 1 - clamp(out * 6); // who goes on, takes them over as they stand
-      people.forEach(({ p, box, sight, stop, look, i }) => {
-        const come = seg(t, 2.5 + i * 0.35, 3.5 + i * 0.35) * seg(entered, 0.35 + i * 0.12, 1.2 + i * 0.12);
+      // ── and this is what they get ──
+      people.forEach(({ p, huh }, i) => {
+        const come = (again ? 1 : seg(t, 2.3 + i * 0.25, 3.3 + i * 0.25)) * seg(e, 0.2 + i * 0.1, 1.0 + i * 0.1);
         grow(p, come * (1 - seg(out, i * 0.12, 0.76 + i * 0.12)));
-        // One after another they lean in to see how.
-        const tries = span(beat, 1.4 + i * 0.4, 2.1 + i * 0.4, 3.4, 4.1) * there * calm;
-        const looks = seg(beat, look.from, look.from + 0.6) * home * there * calm;
-        // In between, their eyes are on the box; for the nod and the silence after it, on nothing.
-        const eyes = mix(1, seg(t, 3.4 + i * 0.35, 4.2 + i * 0.35) * (1 - there * seg(beat, 4.2, 5.0)) + there * seg(beat, 13.1, 13.95), calm);
-        p.look(box * eyes + look.x * looks, nod * calm * 0.95).lean(tries * 0.5 + nod * calm * 0.3).bob(clock, i);
-
-        sight.show(0, tries * 1.02, tries > 0.01 ? 0.75 : 0, 0.5);
-        const hit = seg(tries, 0.9, 1);
-        stop.visible = hit > 0.01;
-        stop.scale.setScalar(0.6 + hit * 0.9);
-        stop.material.opacity = 0.8 * hit;
-      });
-      // A look goes over, and is let go of before the next one begins.
-      goes.forEach((l, i) => {
-        const { from } = LOOKS[i];
-        const go = there * seg(beat, from + 0.15, from + 0.75, ease.sine);
-        l.show(0, go * 1.02, go > 0.01 ? 0.75 * (1 - seg(beat, from + 0.95, from + 1.45)) * (1 - clamp(out * 3)) : 0, 0.4);
+        const eyes = i ? -1 : 1;
+        // At the head, not the bubble: they don't know there is one. Then at each other.
+        const [side, dip] = jumps(beat, [[0, [0.1 * eyes, 0]], [3.9 + i * 0.2, [0.1 * eyes, -0.25]], [6.3 + i * 0.35, [[0.35, -0.9, 0.7][i], 0]], [8.4 + i * 0.2, [0.1 * eyes, 0]]], { pace: 6 });
+        p.look(there * side, there * dip).lean(0.1 + there * 0.25 * span(beat, 2.2, 3.2, 4.2, 5)).bob(clock, i);
+        const pop = there * seg(beat, 3.9 + i * 0.28, 4.35 + i * 0.28, ease.out) * (1 - seg(beat, 9.4 + i * 0.15, 9.7 + i * 0.15)) * (1 - clamp(out * 3));
+        grow(huh, pop, 0.36);
+        huh.position.y = [2.12, 2.0, 2.42][i] + 0.03 * Math.sin(clock * 1.4 + i * 2);
+        huh.rotation.z = 0.05 * Math.sin(clock * 1.1 + i);
       });
     },
   };

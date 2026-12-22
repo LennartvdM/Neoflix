@@ -177,7 +177,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
-        if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
       // A camera in the picture (headcam.js) records first; while that is all

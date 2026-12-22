@@ -54,6 +54,12 @@
  * sight of the people who learn from him, that it is in his black box,
  * and that he gains from opening it.
  *
+ * And (2026-12-22): the one who is good at it keeps it to themselves,
+ * not because they are selfish but because they lack the means to share
+ * it. It all happens inside their head. They will often wish for
+ * telepathy; that doesn't exist (yet), "but the next best thing is rather
+ * simple. Show what you see and explain what you do."
+ *
  * These are Claude's words after the owner's outline, NOT the
  * researcher's. `h` is the sentence, `turn` its last, short half.
  * `mark` is the word that stands huge and faint behind it. The film
@@ -65,27 +71,27 @@
  * subtitle.
  *
  * The last one (`closes`) is not on the way in but at the other end:
- * one step past the last question. It answers the first sentence ("what
- * you do well") with something to do. What it says to do is the
+ * one step past the last question. It answers the first sentence (what
+ * is in your head) with something to do. What it says to do is the
  * toolbox's own Quick-start (a familiar routine procedure, a phone,
  * watching it with those involved, privacy and support arranged
  * first), and `leads` is the page it goes on to.
  */
 export const STORY = [
-  { id: "moment", tag: "In the moment", mark: "You", h: "What you do well, you do without thinking." },
+  { id: "moment", tag: "In your head", mark: "You", h: "The best of what you know happens in your head.", turn: "Nobody else can see it." },
   {
     id: "beside",
     tag: "Beside you",
     mark: "They",
-    h: "Those beside you see that it goes well.",
-    turn: "Not how.",
+    h: "If only they could read your mind.",
+    turn: "They can’t. Not yet.",
   },
   {
     id: "film",
-    tag: "On film",
+    tag: "The next best thing",
     mark: "Film",
-    h: "On film, they see how.",
-    turn: "So do you.",
+    h: "Show what you see.",
+    turn: "Explain what you do.",
     parts: ["Your hands.", "Your words.", "Your way with a patient."],
     proof: { q: 7, u: 0 },
   },

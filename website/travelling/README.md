@@ -133,9 +133,9 @@ question's hub (`STORY` in `places.js`; Claude's words after the owner's
 outline, not the researcher's; `WAY_IN` in `world.js` lays them out on
 the side of the network with the most room):
 
-1. What you do well, you do without thinking.
-2. Those beside you see that it goes well. Not how.
-3. On film, they see how. So do you.
+1. The best of what you know happens in your head. Nobody else can see it.
+2. If only they could read your mind. They can't. Not yet.
+3. Show what you see. Explain what you do.
 4. Four neonatal units film their care and watch it back together. Ask
    them how.
 

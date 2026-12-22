@@ -14,15 +14,22 @@ The card is its caption.
 
 ## The one story
 
-The hero is **what you do well**: two hands round a child, and the
-**thread** of light they draw. It is one object from the first second to
-the last (`hero.js`), and it is the thing the eye never has to let go of.
+The hero is **what you know**: two hands round a child, and the
+**thread** of light they draw. The owner, 2026-12-22: the leading
+professional keeps it to themselves, "not because they're selfish but
+because they lack the means to share it", so it all happens "inside their
+head or in a thought bubble without anyone to access this". One picture,
+first in a thought, then on a screen: it is the same picture
+(`headcam.js`), and that is the whole argument.
 
-1. The hands draw it and it is lost behind them. (`moment`)
-2. Without anyone noticing, it is shut in a **black box**. (`beside`)
-3. The box turns out to be a camera on someone's forehead. Through it we
-   see what they see, and that becomes a **recording**: now the thread
-   stays. (`onfilm`)
+1. Someone works; above their head is all of it, bright. The one across the
+   table sees two hands. (`moment`)
+2. To anyone else that thought is **black**. They try to send it over;
+   what arrives is a question mark. (`beside`)
+3. The thought goes back into the head, and there, on the forehead, is a
+   camera. Through it we see what they see and they tell what they do (the
+   voice along the foot of the picture), and that becomes a **recording**.
+   In the thoughts of those who watch is now the same thread. (`onfilm`)
 4. There are four of them, in four units. (`units`)
 5. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
@@ -177,18 +184,22 @@ them. A helper you need goes in your own file.
 whole thread inside. A question scene begins and ends there unless it says
 otherwise, so that any two fit together.
 
-### moment: "What you do well, you do without thinking." (done)
+One person walks through the first three (`thinker.js`): the scene that is
+on takes them over where they are.
 
-### beside: "Those beside you see that it goes well. Not how." (done)
-Ends: the hero black and shut (`tone 0, lid 1, s 1.12, y 1.26`), three
-people round it.
+### moment: "The best of what you know happens in your head. Nobody else can see it." (done)
+Ends: the thought over their head, bright.
 
-### onfilm: "On film, they see how. So do you."
+### beside: "If only they could read your mind. They can't. Not yet." (done)
+Ends: the thought black, three people round it. No box: the hero is out of
+sight until `onfilm` needs a screen.
+
+### onfilm: "Show what you see. Explain what you do."
 Parts: your hands, your words, your way with a patient.
 - *Journey* (the owner, 2026-12-22: the sightlines of the camera they wear;
   we join them; first person; that becomes a screen others review). The
-  black box stays behind. Someone comes past us with a camera on their
-  forehead, what it sees going ahead of them as a pyramid of light. We go
+  black thought goes back into the head; on the forehead is a camera. They
+  walk on, what it sees going ahead of them as a pyramid of light. We go
   after them and into the back of their head: that fills the picture, and
   opens on what their camera records. A corridor, someone who looks up, a
   colleague who is waiting, a child, our own two hands. The colleague looks

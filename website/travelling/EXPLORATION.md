@@ -42,6 +42,29 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 33. In their head (2026-12-22, the owner's story)
+
+**The owner:** the leading professional keeps it all to themselves, not out
+of selfishness but for lack of the means; it happens in their head. They
+wish for telepathy. "Telepathy doesn't exist (yet) but the next best thing
+is rather simple. Show what you see and explain what you do."
+
+**Expected:** the black box was a riddle to be explained; a thought bubble
+explains itself. And if what is in the bubble is the very picture that is on
+the screen later, the argument needs no words.
+
+**Now** one person goes through the first three sentences. They work with
+the full picture over their head; to the others it goes black; they try to
+send it and three question marks come back; the thought goes into the head
+and a camera is where it went. On the screen the picture has a voice, and in
+the thoughts of those who watch hangs the same thread. New sentences for the
+three (places.js), close to the owner's own. The black box is gone from the
+story; the black thought does its work.
+
+**Seen:** two scenes that share a person fought over them for half a second
+(both still "on"); a scene is now told when it is being left (`left`).
+**Kept.**
+
 ### 32. Four head cameras (2026-12-22)
 
 **Expected:** after round 31 the next sentence fell back: "Four neonatal

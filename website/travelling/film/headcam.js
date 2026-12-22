@@ -23,6 +23,7 @@
  *   cam.take(group)              from here on the first picture hangs in this scene
  *   cam.hang(box)                on the front of the box (the hero), wherever that goes
  *   cam.panes[1..3]              the others', each as large as a screen
+ *   cam.thought                  the same, in the shape of a thought (thinker.js)
  *   cam.at(t, clock)             second t of the recording; cam.on(clock): it just goes on
  *   cam.show({ all, melt, ink }) all: past the edges of the screen; melt: gone; ink: still in the dark
  *   cam.record(renderer, …)      records what is due
@@ -47,6 +48,12 @@ const TAKES = [
   { cuff: ROLE.other, tempo: 7.2, start: 0.6, path: (a, o) => o.set(Math.sin(a) * 0.6 + 0.24 * Math.sin(2 * a), 0.3 + 0.28 * Math.sin(a * 2 + 0.4) * Math.cos(a * 0.5) ** 2 + 0.16 * Math.cos(a), 0.22 + 0.14 * Math.cos(a)), mate: ROLE.guide, side: 1, tall: -0.05 },
   { cuff: ROLE.guide, tempo: 9, start: 0.1, path: (a, o) => o.set(-Math.sin(a) * 0.5 + 0.18 * Math.sin(3 * a), 0.3 + 0.27 * Math.cos(a) + 0.1 * Math.cos(3 * a), 0.22 + 0.12 * Math.sin(2 * a)), mate: ROLE.nurse, side: -1, tall: 0.03 },
 ];
+/** What they see in their head is the first, before anyone filmed it. It hangs in a cloud: circles x, y, r, in half screens high. */
+export const THOUGHT = TAKES.push({ ...TAKES[0], thought: true }) - 1;
+export const CLOUD = [[0, 0, 0.72], [-0.6, 0, 0.66], [0.6, 0, 0.66], ...Array.from({ length: 11 }, (_, i) => {
+  const a = (i / 11) * Math.PI * 2 + 0.2;
+  return [Math.cos(a) * 1.16, Math.sin(a) * 0.62, 0.3 + 0.07 * Math.sin(i * 2.4)];
+})];
 const SMALL = [512, Math.round((512 * SCREEN.h) / SCREEN.w)];
 
 const LENS = 64; // wide, as they are
@@ -169,7 +176,9 @@ function recorder(outer) {
   camera.rotation.order = 'YXZ';
 
   const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
-  const seen = (target) => ({
+  const seen = (target, i) => ({
+    voice: { value: 0 },
+    puffs: { value: CLOUD.map((c) => v3(...c)) },
     map: { value: target.texture },
     mid: { value: new THREE.Vector2(0.5, 0.5) }, // the middle of the screen in the picture
     halfOf: { value: new THREE.Vector2(0.5, 0.5) }, // half of what the screen holds of it
@@ -178,30 +187,46 @@ function recorder(outer) {
     all: { value: 0 },
     melt: { value: 0 },
     ink: { value: 0 },
-    dark: { value: new THREE.Color(INK.iris) },
+    dark: { value: new THREE.Color(i === THOUGHT ? INK.night : INK.iris) },
     red: { value: new THREE.Color(INK.mint) },
     lit: { value: 1 },
   });
-  const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
-  const panes = targets.map((target) => new THREE.Mesh(
+  const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
+  const panes = targets.map((target, i) => new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.ShaderMaterial({
       transparent: true,
-      uniforms: seen(target),
+      uniforms: seen(target, i),
+      defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit; uniform vec3 dark,red; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,roundOf,all,melt,ink,lit,voice; uniform vec3 dark,red; varying vec2 vU;
+        #ifdef CLOUD
+          uniform vec3 puffs[CLOUD];
+        #endif
         float edge(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
         void main(){
           vec2 p=(vU-mid)/halfOf; p.x*=ratio; vec2 b=vec2(ratio,1.);
-          float d=edge(p,b,roundOf*2.); float w=fwidth(d);
+          #ifdef CLOUD
+            float d=9.; for(int i=0;i<CLOUD;i++) d=min(d,length(p-puffs[i].xy)-puffs[i].z);
+          #else
+            float d=edge(p,b,roundOf*2.);
+          #endif
+          float w=fwidth(p.y)*1.5;
           float in_=1.-smoothstep(-w,w,d);
           vec3 c=texture2D(map,vU).rgb;
+          #ifndef CLOUD
           // It is being recorded: four corners and a light.
           vec2 a=b-abs(p); float n=.012; float far=.09;
           float tick=(1.-smoothstep(n,n+w,min(abs(a.x-far),abs(a.y-far))))*step(far-n,min(a.x,a.y))*step(max(a.x,a.y),far+.13);
           float dot_=1.-smoothstep(.026,.026+w,length(p-vec2(b.x-.2,b.y-.2)));
           c=mix(c,vec3(1.),tick*.8*(1.-melt)); c=mix(c,red,dot_*lit);
+          // And they say what they do: a voice, along the foot.
+          float i=floor(p.x/.05+.5); float said=.35+.65*smoothstep(-.35,.25,sin(voice*1.1)+.6*sin(voice*2.7+1.));
+          float tall=(.012+.075*said*abs(sin(voice*7.+i*1.9)*sin(voice*4.3+i*.8)))*(1.-abs(i)/8.);
+          float bar=edge(vec2(p.x-i*.05,p.y+b.y-.17),vec2(.013,max(tall,.013)),.013);
+          c=mix(c,vec3(1.),(1.-smoothstep(0.,w,bar))*step(abs(i),6.5)*.95*(1.-melt));
+          #endif
           c=mix(c,dark,ink);
           gl_FragColor=vec4(c,mix(all,1.,in_)*(1.-melt));
           #include <colorspace_fragment>
@@ -232,7 +257,7 @@ function recorder(outer) {
   let holder = null;
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
-  const last = [-9, -9, -9, -9]; // when each was recorded
+  const last = TAKES.map(() => -9); // when each was recorded
   const now = { t: 20, clock: 0 }; // where the first recording is
 
   /** Puts everything where it is at second `t` of recording `n`. */
@@ -355,6 +380,7 @@ function recorder(outer) {
     scene,
     camera,
     target: targets[0],
+    thought: panes[THOUGHT],
     panes,
     /** From here on it hangs in `group`; gives how far gone it was. */
     take(group) {
@@ -402,6 +428,7 @@ function recorder(outer) {
       frame = { ...stage, ratio };
       key.castShadow = shadows;
       turn4 += 1;
+      panes.forEach((o) => (o.material.uniforms.voice.value = clock));
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
         const due = n === 0 && first ? true : n % 2 === turn4 % 2;
