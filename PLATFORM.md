@@ -61,6 +61,9 @@ What ties it to Neoflix, largest first:
 
 ## Open, most valuable first
 
+- [ ] Two people who changed the same sentence. *Bring in live changes* says
+      the two can't be combined and leaves it there: the change request can
+      then only be closed. She should see both sentences and choose.
 - [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
 - [x] A field for a picture, chosen or uploaded in the editor.
@@ -373,3 +376,17 @@ answer by hand was ignored, and an answer with code in it came out as plain
 text. *Left out:* mail, for now. The message to copy stays, for a hurry.
 *Learnt:* an answer matters as much as the question; without "not yet" the
 question would have stood on the admins' screen until they published.
+
+**2026-12-22, is this branch safe to merge?** *Expected:* visitors see no
+difference but the two faults mended in the toolbox. *Proven:* main and this
+branch built side by side. The HTML of all 86 pages is the same but for the
+order scripts load in; nine addresses on four devices, 36 pairs of pictures,
+differ only on a small upright tablet, where the toolbox now has its menu. The
+site's scripts grew by 0.7 KB, the Studio's by 8. Then the Studio: five
+edits begun in the version that is live, some saved in a change request and
+some not, with this branch merged under them while the tab stood open. All five
+arrived on live, one line changed in each file and nothing else. *Learnt:* the
+imitation GitHub the tests use called it a conflict whenever both sides had
+touched a file, and real git doesn't; it now lets git do the merging. The
+rehearsal also showed what is left when two people change the same sentence:
+nothing. That is the top of the list. *Not proven:* the deploy itself, at Netlify.

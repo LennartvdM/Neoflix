@@ -13,10 +13,9 @@
  * Behind it is a small but real git object store: blobs, nested trees and
  * commits are serialised the way git does and named by the SHA-1 of that, so
  * ids look (and behave) like the real thing and identical content dedupes.
- * Merges (POST /merges, squash-merging a pull) are a file-level three-way
- * merge: merge base found by walking parents; a file changed differently on
- * both sides is a conflict (real git would merge non-overlapping hunks within
- * the file — the fake is stricter, which is fine for tests).
+ * Merges (POST /merges, squash-merging a pull) are a three-way merge: merge
+ * base found by walking parents; a file changed on both sides is merged by
+ * git itself (git merge-file), so only the same lines conflict.
  *
  * Fidelity details the backend depends on, mirrored deliberately:
  *   - GETs send ETags and answer a matching If-None-Match with 304, which
@@ -39,7 +38,11 @@
  */
 
 import http from 'node:http';
+import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex');
 const toBuf = (v) => (typeof v === 'string' ? Buffer.from(v, 'utf8') : Buffer.from(v));
@@ -233,7 +236,24 @@ export class FakeGitHub {
     return null;
   }
 
-  /** File-level three-way merge of commits → { tree } or { conflicts: [paths] } */
+  /** A file both sides changed: git's own merge of it, or null for a conflict. */
+  #mergeFile(base, ours, theirs) {
+    if (!base || !ours || !theirs) return null;
+    const dir = mkdtempSync(join(tmpdir(), 'fake-github-'));
+    try {
+      const paths = [ours, base, theirs].map((x, i) => {
+        const p = join(dir, String(i));
+        writeFileSync(p, this.objects.get(x.sha).data);
+        return p;
+      });
+      const r = spawnSync('git', ['merge-file', '-p', ...paths], { maxBuffer: 1 << 28 });
+      return r.status === 0 ? { ...ours, sha: this.putBlob(r.stdout) } : null;
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  /** Three-way merge of commits → { tree } or { conflicts: [paths] } */
   threeWay(baseSha, oursSha, theirsSha) {
     const flat = (c) => (c ? this.flatten(this.objects.get(c).tree) : new Map());
     const [b, o, t] = [flat(baseSha), flat(oursSha), flat(theirsSha)];
@@ -246,8 +266,11 @@ export class FakeGitHub {
       else if (os === bs) pick = t.get(path);
       else if (ts === bs) pick = o.get(path);
       else {
-        conflicts.push(path);
-        continue;
+        pick = this.#mergeFile(b.get(path), o.get(path), t.get(path));
+        if (!pick) {
+          conflicts.push(path);
+          continue;
+        }
       }
       if (pick) out.set(path, pick);
     }
