@@ -270,7 +270,7 @@ export function corridors({ near, end }) {
           const gone = v * (clock - when(there));
           far = there - n * D + gone;
           if (Math.abs(gone) > 15) continue;
-          off = (how === 'toward' ? -side : side) * (kind === 'rollator' ? 1.0 + 0.36 * side : long > 1 && how !== 'along' ? 1.0 : 1.08);
+          off = (how === 'toward' ? -side : side) * (kind === 'rollator' ? 1.06 + 0.36 * side : long > 1 && how !== 'along' ? 1.12 : 1.22);
           turn = how === 'toward' ? Math.atan2(-dx, -dz) : kind === 'janitor' ? Math.atan2(dz * side, -dx * side) : Math.atan2(dx, dz);
         }
         // `off`: to the right of where they are going.

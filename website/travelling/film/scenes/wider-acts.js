@@ -21,7 +21,6 @@ const { out: quick, in: falls, io } = ease;
 const lerp = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 
 /** Grey, and still to be told from the face under it. */
-const OLD = '#b4c1dc';
 const REST = { x: 0, y: 0, z: 0, turn: 0, lean: 0, roll: 0, tall: 1, down: 0, size: 0.79 };
 const [FREE_L, FREE_R] = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
 /** Someone in there. `see`: which way they look, in the room and not from their own shoulders. */
@@ -106,7 +105,7 @@ export function bedside(into) {
   const [legs, knees] = [pill(0.2, 0.5, clay('#a9bbf2')), ball(0.22, clay('#a9bbf2'))];
   put(legs, 0.1, 0.6, BED.z, 0, 0, Math.PI / 2).scale.set(0.72, 1, 1.12);
   put(knees, 0.1, 0.63, BED.z).scale.set(1.3, 0.75, 1.02);
-  const patient = actor({ tone: '#b9dfe6', hair: OLD }, 2);
+  const patient = actor({ tone: '#b9dfe6', hair: HAIR.grey }, 2);
   const one = actor({ tone: ROLE.doctor }, 1);
   worn(one.p);
   const board = bake(together(slab(0.27, 0.36, 0.025, white, { r: 0.04 }), put(slab(0.11, 0.05, 0.05, clay(INK.indigo), { r: 0.02, bevel: 0.01 }), 0, 0.17, 0.01), ...[0.07, 0, -0.07].map((y, i) => put(slab(0.18 - 0.05 * (i === 2), 0.018, 0.012, clay(INK.sky), { r: 0.006, bevel: 0.003 }), -0.01, y, 0.016))));
@@ -237,7 +236,7 @@ export function walking(into) {
     ...[RAIL.from + 0.12, RAIL.to - 0.12].flatMap((x) => [put(pill(0.028, RAIL.y - 0.08, steel), x, RAIL.y / 2, z), put(slab(0.2, 0.12, 0.04, steel, { r: 0.04, bevel: 0.012 }), x, 0.03, z, flat)]),
   ]);
   const round = ball(BALL.r, clay('#8ea0ee'));
-  const walker = actor({ tone: '#b9cdf4', hair: OLD }, 2);
+  const walker = actor({ tone: '#b9cdf4', hair: HAIR.grey }, 2);
   const guide = actor({ tone: ROLE.nurse }, 5);
   worn(guide.p);
   into.add(bake(together(...bars)), round, walker.p, guide.p);

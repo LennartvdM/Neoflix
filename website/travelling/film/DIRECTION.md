@@ -324,7 +324,8 @@ Parts: your hands, your words, your way with a patient.
 - *Place.* Someone by a bed, listening to who lies in it. Someone walking
   backwards before a person who learns to walk again, hands out, not
   touching. Someone showing a parent how to hold their child, who then lets
-  go. All three wear the camera. These are what it is for, not cases that
+  go. One after the other, each a small acted piece (`wider-acts.js`); the
+  one who gives care learns something in it too. All three wear the camera. These are what it is for, not cases that
   took place: nobody outside a neonatal unit has described theirs yet.
 
 ### units: "Who may see it? How long is it kept? Four neonatal units had to decide. Ask them how."

@@ -185,7 +185,7 @@ function maskGeometry(r = HEAD.r) {
 }
 
 /** Who does not work in the ward has hair, and no cap (the owner, 2026-12-22: "patients and non-medical staff shouldn't wear caps"). */
-export const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#dfe6f2' };
+export const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#b9c6df' };
 /** Round the origin of a head, as a cap; `bun`: a knot at the back. */
 export function hair(tone, { bun = false } = {}) {
   const g = new THREE.Group();

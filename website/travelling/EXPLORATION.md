@@ -60,6 +60,18 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 55. Not only surgery, acted (2026-12-22)
+
+The owner: "You're allowed to be an orchestrator that spins up multiple
+sessions". Four sessions act out the other scenes; this is the first one in.
+**Now** three small pieces in `wider` (`wider-acts.js`): a doctor who reads
+while the patient tries to speak, puts the papers down, and sinks to eye
+level; someone who learns to walk and only then notices they have let go; a
+parent who is shown how, with empty arms first. And nine ways of walking in
+`passers.js`: hands that hold, a mop that leaves it wet, a child that skips.
+**Seen:** in the corridors people came so close that they filled the picture:
+they now keep further to the side. Grey hair was as white as a face.
+
 ### 54. Hands that are somebody's (2026-12-22)
 
 **Asked** (the owner): "let's improve his recorded hands, make it
