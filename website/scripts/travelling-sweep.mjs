@@ -54,12 +54,15 @@ function measure(view) {
     return [...range.getClientRects()].filter((r) => r.width > 2);
   };
   const wrong = [];
+  document.querySelectorAll(`.trv-view .trv-st:not(.here) ${behind}`).forEach((el) => {
+    if (el.getClientRects().length) wrong.push(`a white card shows its big name: "${el.textContent}"`);
+  });
   const texts = [];
   each(document.querySelector('.trv-view'), (node) => {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
     const lines = boxes(node).filter((r) => r.bottom > view.top && r.top < view.bottom && r.right > 0 && r.left < view.width);
-    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd') || el, lines });
+    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
   });
   texts.forEach((a, n) =>
     texts.slice(n + 1).forEach((b) => {
@@ -72,7 +75,7 @@ function measure(view) {
   );
   // Every line of a card's text stays inside the card, or whatever in
   // it clips.
-  document.querySelectorAll('.trv-view .trv-st.here, .trv-view .trv-sat').forEach((card) =>
+  document.querySelectorAll('.trv-view .trv-st.here, .trv-view .trv-sat, .is-wide .trv-st.mate').forEach((card) =>
     each(card, (node) => {
       const el = node.parentElement;
       if (el.closest(behind) || seen(el) < 0.15) return;
@@ -111,6 +114,18 @@ async function visit() {
     await page.waitForTimeout(2300);
     for (const what of await page.evaluate(measure, { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w })) found.push(`${at}: ${what}`);
     visited += 1;
+    // Stepped back, once per question: four faces, whole and in the window.
+    if (unit === UNITS[0]) {
+      await page.locator('.trv-hub.on').dispatchEvent('click');
+      await page.waitForTimeout(1300);
+      const wide = await page.evaluate(measure, { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w });
+      const out = await page.evaluate((v) => {
+        const faces = [...document.querySelectorAll('.is-wide .trv-st__wide')].map((e) => e.getBoundingClientRect());
+        return faces.length !== 4 || faces.some((r) => r.top < v.top || r.bottom > v.bottom || r.left < 0 || r.right > v.width);
+      }, { top: VIEW.top, bottom: VIEW.bottom, width: STAGE.w });
+      if (out) wide.push('not all four answers are in the window');
+      for (const what of wide) found.push(`${at}, stepped back: ${what}`);
+    }
   }
   await page.close();
 }

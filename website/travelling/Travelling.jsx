@@ -28,6 +28,7 @@ import {
   besideBox,
   tracks,
   waysFrom,
+  wideCamera,
   SIGN,
   signposts,
   LAID,
@@ -327,7 +328,7 @@ const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span k
  * off they fade with the distance, until you stay or hop, when the map
  * is legible everywhere.
  */
-function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, carried, read }) {
+function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, read }) {
   const question = QUESTIONS[i];
   const unit = UNITS[j];
   const cell = cellOf(i, j);
@@ -343,7 +344,7 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, carried, read })
   // The station you are going to is dark from the middle of the hop
   // (`coming`: turning dark while the camera comes down on it).
   const reach = here && dark ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
-  const classes = ['trv-st', reach, here && dark && !lit && 'coming', !cell && 'none', carried && 'carried', read && 'read'].filter(Boolean).join(' ');
+  const classes = ['trv-st', reach, here && dark && !lit && 'coming', !cell && 'none', carried && 'carried', read && 'read', s == null && i === q && !carried && 'mate'].filter(Boolean).join(' ');
   const ref = useFitText(reach === 'here');
   return (
     <Tag
@@ -364,13 +365,21 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, carried, read })
       // window. The next question is an arrow or a stop on the route away.
       tabIndex={carried ? undefined : reach === 'next' && (i === q || s != null) ? 0 : -1}
       aria-current={here && !carried ? 'true' : undefined}
-      aria-disabled={here && !carried ? 'true' : undefined}
+      aria-disabled={here && !carried && !onIn ? 'true' : undefined}
       aria-label={here ? undefined : `${question.short}, ${unit.name}: ${headline}`}
       data-goto={here ? undefined : `${i}:${j}`}
-      onClick={here ? undefined : () => onGo(i, j)}
+      onClick={here ? onIn : () => onGo(i, j)}
     >
       <span className="trv-st__city">{unit.name}</span>
       {cell ? null : <span className="trv-st__src">an open place</span>}
+      {s == null && i === q && !carried ? (
+        // Its face for when the reader steps back: who, and the answer in
+        // short, large enough to read from there.
+        <span className="trv-st__wide" aria-hidden="true" style={{ '--ws': `${!cell ? 52 : headline.length <= 12 ? 78 : headline.length <= 20 ? 66 : 56}px` }}>
+          <i>{unit.name}</i>
+          <b>{whole(headline)}</b>
+        </span>
+      ) : null}
       <span className="trv-st__tag">
         {here ? `${unit.name} · ${unit.where}` : `${unit.name} · ${question.short}`}
       </span>
@@ -744,9 +753,10 @@ function Tracks({ s, led, closed, q, u, lit, depth, trail, arriving }) {
 
 /**
  * The hubs: each question as a node of its own, its answers on spokes
- * around it. Taking a hub goes to that question in the unit you are in.
+ * around it. Taking a hub goes to that question in the unit you are in;
+ * the one you are at steps back to show all its answers, and in again.
  */
-function Hubs({ s, q, u, onGo }) {
+function Hubs({ s, q, u, wide, onGo, onWide }) {
   return QUESTIONS.map((question, i) => {
     const at = hubAt(i);
     const here = s == null && i === q;
@@ -758,8 +768,9 @@ function Hubs({ s, q, u, onGo }) {
         style={{ left: at.x - HUB.r, top: at.y - HUB.r, '--r': `${HUB.r}px` }}
         data-goto={here ? undefined : `${i}:${u}`}
         tabIndex={-1}
-        aria-label={question.question}
-        onClick={here ? undefined : () => onGo(i, u)}
+        aria-label={here ? `${question.question} All four answers` : question.question}
+        aria-pressed={here ? wide : undefined}
+        onClick={here ? onWide : () => onGo(i, u)}
       >
         <b>{String(i + 1).padStart(2, '0')}</b>
         <span>{question.short}</span>
@@ -827,7 +838,7 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * keys, the route and the signposts; only a narrow window, which has
  * neither of the last two, gets buttons for it.
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   return (
@@ -879,6 +890,11 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
             {unit.name}
           </button>
         ))}
+        {narrow ? null : (
+          <button type="button" className="all" aria-pressed={wide} tabIndex={tab} onClick={onWide}>
+            All four
+          </button>
+        )}
       </div>
       <div className="trv-console__switch" role="group" aria-label="View" inert={hasWalked ? undefined : ''}>
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
@@ -1040,7 +1056,17 @@ export default function Travelling() {
   // comes down beside it first (`hand`), and the camera keeps room for that.
   const base = onStory ? storyBox(s) : stationAt(q, u);
   const hand = pile.length ? besideBox(base, sizeOfCard(pile[0]), middleOfCard(pile[0])) : null;
-  const rest = onStory ? storyCamera(s, pile.length, hand) : cameraAt(q, u, depth, pile.length, hand);
+  // Stepped back from the place you are on, to see the question's four
+  // answers at once. Any move ends it.
+  const [wideAt, setWideAt] = useState(null);
+  const wide = wideAt === place && lit && !onStory && !flow && !published;
+  const wideRef = useRef(wide);
+  wideRef.current = wide;
+  const onWide = () => {
+    setPublished(false);
+    setWideAt(wide ? null : place);
+  };
+  const rest = onStory ? storyCamera(s, pile.length, hand) : wide ? wideCamera(q) : cameraAt(q, u, depth, pile.length, hand);
   const [camRef, heldRef] = useCamera(worldRef, place, rest, !flow && !published, reduced, setLit, pileRef, base, () => setTurned(place));
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
@@ -1068,11 +1094,13 @@ export default function Travelling() {
   const go = (nq, nu) => {
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
+    setWideAt(null);
     dispatch({ type: 'go', q: nq, u: nu, landed: litRef.current });
   };
   const toStory = (k) => {
     setArriving(false);
     setPublished(false);
+    setWideAt(null);
     dispatch({ type: 'story', s: k, landed: litRef.current });
   };
   // One step along the path, from wherever the reader is. On the way in
@@ -1103,14 +1131,14 @@ export default function Travelling() {
   // Staying goes deeper. The clock starts when the camera has come down,
   // and every move starts it again.
   useEffect(() => {
-    if (held || published || !lit) return undefined;
+    if (held || published || wide || !lit) return undefined;
     const timers = DEPTHS.map((level, i) =>
       i === 0
         ? null
         : setTimeout(() => dispatch({ type: 'depth', depth: i + 1, only: 'raise' }), level.after + (step ? 0 : 400))
     );
     return () => timers.forEach(clearTimeout);
-  }, [step, held, published, lit]);
+  }, [step, held, published, wide, lit]);
 
   // Landing with the keyboard on a station you have just left: the focus
   // comes along to the one you are on.
@@ -1143,10 +1171,12 @@ export default function Travelling() {
       else if (event.key === 'ArrowLeft') step1('round', -1);
       else if (event.key === 'ArrowDown') step1('along', 1);
       else if (event.key === 'ArrowUp') step1('along', -1);
+      else if (event.key === 'Escape' && wideRef.current) setWideAt(null);
       else if (event.key === 'Escape' && here.s != null) here.s === CLOSING ? go(here.q, here.u) : go(START.q, START.u);
       else if (event.key === ' ' && !onButton) {
-        // Space brings the next depth now.
-        dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
+        // Space brings the next depth now; stepped back, it goes in again.
+        if (wideRef.current) setWideAt(null);
+        else dispatch({ type: 'depth', depth: here.depth + 1, only: 'raise' });
       } else return;
       event.preventDefault();
     };
@@ -1237,10 +1267,10 @@ export default function Travelling() {
         <div className="trv-stage" ref={stageRef}>
           {published ? <AsPublished question={question} /> : null}
           {!published ? (
-            <div className="trv-view" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+            <div className={`trv-view${wide ? ' is-wide' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
                 {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} depth={depth} trail={trail} arriving={arriving} />}
-                {flow ? null : <Hubs s={s} q={q} u={u} onGo={go} />}
+                {flow ? null : <Hubs s={s} q={q} u={u} wide={wide} onGo={go} onWide={onWide} />}
                 {flow ? null : <StoryAround s={s} lit={lit} />}
                 {flow
                   ? null
@@ -1248,13 +1278,13 @@ export default function Travelling() {
                       <StoryStation key={beat.id} k={k} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onStory={toStory} />
                     ))}
                 {stations.map(([i, j]) => (
-                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} />
+                  <Station key={`${i}:${j}`} i={i} j={j} s={s} q={q} u={u} lit={lit} dark={dark} depth={depth} onGo={go} onIn={wide ? onWide : undefined} />
                 ))}
-                {lit && !onStory ? <Satellites q={q} u={u} depth={depth} /> : null}
+                {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} /> : null}
                 {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
               {apart ? <LaidOut pile={pile} onGo={go} /> : null}
-              {lit && !onStory && !flow && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !flow && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}
 
@@ -1296,8 +1326,13 @@ export default function Travelling() {
             onHome={() => toStory(0)}
             onGo={go}
             depth={depth}
-            held={held}
-            onDepth={(d) => dispatch({ type: 'depth', depth: d, hold: true })}
+            held={held || wide}
+            onDepth={(d) => {
+              setWideAt(null);
+              dispatch({ type: 'depth', depth: d, hold: true });
+            }}
+            wide={wide}
+            onWide={onWide}
             published={published}
             onPublished={setPublished}
           >

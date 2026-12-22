@@ -29,6 +29,33 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 7. Stepping back: all four answers at once (2026-12-22)
+
+**Expected:** four units, the same questions; that is what the site is
+made of, and nowhere did you see four answers to one question together.
+The hub you stand at (the question itself) was also the only thing on
+the map that did nothing when pressed.
+
+**Tried:** pressing it steps the camera back until the four are in the
+window; so does "All four" beside the units. Pressing an answer goes in
+to it, your own (or Esc, or the hub) back to where you were. It is not a
+step: the trail and the pile do not change, and the clock of staying
+waits.
+
+From there a card is some 180 px wide, too small for its text. Each has
+a second face for it, the unit and the headline, large, faded in over
+the first. Growing the type itself would have rewrapped every line on
+the way out.
+
+Side by side the headlines turn out to be the comparison: "28 days, or
+45." / "Until the session." / "Seven years." / "Not said."
+
+**Found on the way:** round 6 split the rule that hides the big unit
+name on the white cards, so since then each showed its name twice. The
+sweep had been told to ignore exactly that name. It looks for it now.
+
+**Kept.**
+
 ### 6. The words measured, not the cards (2026-12-22)
 
 **Expected:** the checks know where every card is, so what is still

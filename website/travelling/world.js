@@ -355,12 +355,25 @@ export function storyCamera(k, pile = 0, beside = null) {
   return rest(storyAt(k), next, CAMERA.towardNext, [box, ...under(box, pile), ...(beside ? [beside] : []), ...storyAround(k).map((a) => a.box)]);
 }
 
-/** How far a hop from camera a to camera b pulls out, at its top. */
+/**
+ * Stepped back from the question q: all four answers and their hub in
+ * the window at once. The room round them is wider in the map than at a
+ * station, because the window's soft edge is, from up here.
+ */
+export function wideCamera(q) {
+  const boxes = [hubBox(q), ...UNITS.map((_, j) => stationAt(q, j))].map((b) => ({ x: b.x - 20, y: b.y - 20, w: b.w + 40, h: b.h + 40 }));
+  return rest(hubAt(q), hubAt(q), 0, boxes);
+}
+
+/**
+ * How far a hop from camera a to camera b pulls out, at its top. One
+ * that starts stepped back is high enough already.
+ */
 export function hopTop(a, b) {
   const w = Math.abs(a.x - b.x) + STATION.w * 1.6;
   const h = Math.abs(a.y - b.y) + STATION.h * 1.6;
   const fit = Math.min(STAGE.w / w, (VIEW.bottom - VIEW.top) / h);
-  return Math.min(fit, Math.min(a.s, b.s) * CAMERA.out);
+  return Math.min(fit, a.s, b.s, Math.max(a.s, b.s) * CAMERA.out);
 }
 
 /**

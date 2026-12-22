@@ -7,7 +7,7 @@
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
+import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera, wideCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -162,6 +162,16 @@ STORY.forEach((beat, k) => {
       if (!within(cam, box)) problems.push(`the sentence "${beat.tag}", coming from the ${side}: the ${kind} is outside the window`);
       if (!['pile', 'card in the hand', 'sentence'].includes(kind) && overlap(pile, box, 20)) problems.push(`the sentence "${beat.tag}": the pile runs into the ${kind}`);
     });
+  });
+});
+
+// Stepped back from a question, its four answers are in the window and
+// still large enough for a unit's name and a headline.
+QUESTIONS.forEach((question, q) => {
+  const cam = wideCamera(q);
+  if (STATION.w * cam.s < 160) problems.push(`${question.short}, stepped back: a card is only ${Math.round(STATION.w * cam.s)} px wide`);
+  UNITS.forEach((unit, u) => {
+    if (!within(cam, stationAt(q, u))) problems.push(`${question.short}, stepped back: ${unit.name} is outside the window`);
   });
 });
 

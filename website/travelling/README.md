@@ -139,6 +139,15 @@ where an answer comes from is said once, in the panel, and why two
 questions are tied is on the track during a hop and on the signpost at
 rest.
 
+## Stepping back
+
+Pressing the hub you are at, or "All four" beside the units, moves the
+camera back until the question's four answers are in the window
+(`wideCamera`; `wide` in `Travelling.jsx`). It is a way of looking, not
+a step: nothing is added to the trail or the pile. Every card of the
+question then shows its other face (`.trv-st__wide`). Going to an
+answer, Esc, Space or your own card ends it.
+
 ## The tracks from here
 
 At rest the tracks that start where the reader stands (`waysFrom`) are
