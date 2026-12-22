@@ -53,6 +53,12 @@ export const ROUTE_META = {
     description:
       'A worksheet for the chair of a video review session: consent, which pieces to show, a programme by the clock, a feedback form to print, and what comes next.',
   },
+  // Only a page once PARTS.proposal is on.
+  '/proposal': {
+    title: `Ask for permission to start video review | ${SITE_NAME}`,
+    description:
+      'What a hospital asks before a unit may record and review its own care: consent, storage and deletion, next to what four hospitals arranged. Fill it in and print the proposal.',
+  },
   '/privacy': {
     title: `Privacy | ${SITE_NAME}`,
     description:

@@ -1,0 +1,81 @@
+/** What a worksheet is made of: a question, a tick, a choice, a text to take along. */
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { inWords, worries } from '../../shared/contributions.js';
+import { LINE, LONG } from './file.js';
+
+const FREE = { fields: [{ at: 'text' }] }; // worries() reads fields
+
+/** One question: its label, what it needs, and (`watch`) what might point to a patient. */
+export function Field({ label, hint, value, onChange, long, type = 'text', max = LINE, watch, ...box }) {
+  const id = useId();
+  const doubt = watch ? worries(FREE, { text: value }) : [];
+  const said = [hint && `${id}-h`, doubt.length && `${id}-d`].filter(Boolean).join(' ') || undefined;
+  const Box = long ? 'textarea' : 'input';
+  return (
+    <div className="worksheet__field">
+      <label htmlFor={id}>{label}</label>
+      {hint && <p id={`${id}-h`}>{hint}</p>}
+      <Box id={id} {...(long ? { rows: 2 } : { type })} value={value} maxLength={type === 'text' ? (long ? LONG : max) : undefined} autoComplete="off" aria-describedby={said} onChange={(e) => onChange(e.target.value)} {...box} />
+      {doubt.length > 0 && <p id={`${id}-d`} className="worksheet__doubt">There is {inWords(doubt)} in this. Could it point to a patient?</p>}
+    </div>
+  );
+}
+
+export function Tick({ checked, onChange, children }) {
+  return (
+    <label className="worksheet__tick">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>{children}</span>
+    </label>
+  );
+}
+
+export function Choice({ label, value, onChange, children }) {
+  const id = useId();
+  return (
+    <div className="worksheet__field">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+        {children}
+      </select>
+    </div>
+  );
+}
+
+/** A text to take along: it can be changed after it is pasted, not here. */
+export function ToCopy({ label, text }) {
+  const [said, setSaid] = useState('');
+  const box = useRef(null);
+  useEffect(() => setSaid(''), [text]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setSaid('Copied');
+    } catch {
+      box.current?.select();
+      setSaid('Selected. Copy it with Ctrl or ⌘ and C.');
+    }
+  };
+  return (
+    <div className="worksheet__copy">
+      <textarea ref={box} readOnly value={text} aria-label={label} rows={text.split('\n').length + 2} />
+      <p>
+        <button type="button" className="worksheet__button worksheet__button--quiet" onClick={copy}>
+          Copy the text
+        </button>
+        <span role="status">{said}</span>
+      </p>
+    </div>
+  );
+}
+
+/** A card of the form. `step`: { id, title, text } from the sheet's words. */
+export function Step({ step, children }) {
+  return (
+    <section className="worksheet__step" aria-labelledby={`step-${step?.id}`}>
+      <h2 id={`step-${step?.id}`}>{step?.title}</h2>
+      {step?.text && <p className="worksheet__lede">{step.text}</p>}
+      {children}
+    </section>
+  );
+}

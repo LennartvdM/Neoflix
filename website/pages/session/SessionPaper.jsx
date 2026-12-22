@@ -12,7 +12,7 @@ import { missingConsent, sayDate, withTimes } from './plan.js';
 const STAFF = { both: 'Nurses and doctors', nursing: 'Nurses', medical: 'Doctors' };
 const ROOM = 4; // rows on the sheet to write what comes up
 
-const Lines = ({ n }) => Array.from({ length: n }, (_, i) => <span key={i} className="session-paper__line" />);
+const Lines = ({ n }) => Array.from({ length: n }, (_, i) => <span key={i} className="worksheet-paper__line" />);
 
 export default function SessionPaper({ plan }) {
   const missing = missingConsent(plan, SESSION_CONSENT);
@@ -27,20 +27,20 @@ export default function SessionPaper({ plan }) {
   const notes = SESSION_QUESTIONS.filter((q) => plan.notes[q.id]?.trim());
 
   return (
-    <div className="session-paper">
-      <section className="session-paper__sheet" aria-label="The chair’s sheet">
+    <>
+      <section className="worksheet-paper__sheet" aria-label="The chair’s sheet">
         <h2>{plan.what.trim() || 'Video review session'}</h2>
-        <dl className="session-paper__facts">
+        <dl className="worksheet-paper__facts">
           {facts.map(([name, value]) => (
             <div key={name}>
               <dt>{name}</dt>
-              <dd>{value || <span className="session-paper__line" />}</dd>
+              <dd>{value || <span className="worksheet-paper__line" />}</dd>
             </div>
           ))}
         </dl>
-        {plan.goal.trim() && <p className="session-paper__goal">What we want to learn: {plan.goal.trim()}</p>}
+        {plan.goal.trim() && <p className="worksheet-paper__goal">What we want to learn: {plan.goal.trim()}</p>}
         {missing.length > 0 && (
-          <div className="session-paper__stop">
+          <div className="worksheet-paper__stop">
             <h3>Don’t show the recording before this is ticked</h3>
             <ul>
               {missing.map((c) => (
@@ -49,7 +49,7 @@ export default function SessionPaper({ plan }) {
             </ul>
           </div>
         )}
-        <ol className="session-paper__programme">
+        <ol className="worksheet-paper__programme">
           {withTimes(SESSION_PROGRAMME, plan.start).map((part) => (
             <li key={part.id}>
               <span>{part.time || `${part.minutes} min`}</span>
@@ -98,7 +98,7 @@ export default function SessionPaper({ plan }) {
           ))}
         </ol>
         <h3>What came up</h3>
-        <table className="session-paper__found">
+        <table className="worksheet-paper__found">
           <thead>
             <tr>
               <th>Point</th>
@@ -119,7 +119,7 @@ export default function SessionPaper({ plan }) {
               </tr>
             ))}
             {Array.from({ length: Math.max(0, ROOM - found.length) }, (_, i) => (
-              <tr key={`room${i}`} className="session-paper__room">
+              <tr key={`room${i}`} className="worksheet-paper__room">
                 <td />
                 <td />
                 <td />
@@ -129,15 +129,15 @@ export default function SessionPaper({ plan }) {
             ))}
           </tbody>
         </table>
-        <p className="session-paper__small">Kinds: {SESSION_KINDS.map((k) => k.title.toLowerCase()).join(', ')}.</p>
+        <p className="worksheet-paper__small">Kinds: {SESSION_KINDS.map((k) => k.title.toLowerCase()).join(', ')}.</p>
       </section>
 
       {plan.printNotes && notes.length > 0 && (
-        <section className="session-paper__sheet" aria-label="Notes from watching it first">
+        <section className="worksheet-paper__sheet" aria-label="Notes from watching it first">
           <h2>Notes from watching it first</h2>
           <p>For the chair only.</p>
           {notes.map((q) => (
-            <div key={q.id} className="session-paper__note">
+            <div key={q.id} className="worksheet-paper__note">
               <h3>{q.text}</h3>
               <p>{plan.notes[q.id]}</p>
             </div>
@@ -145,14 +145,14 @@ export default function SessionPaper({ plan }) {
         </section>
       )}
 
-      <section className="session-paper__sheet" aria-label="The feedback form">
+      <section className="worksheet-paper__sheet" aria-label="The feedback form">
         <h2>How was this session?</h2>
         <p>You don’t have to put your name on this. Hand it in before you leave.</p>
         {SESSION_FEEDBACK.map((q) => (
-          <div key={q.id} className="session-paper__question">
+          <div key={q.id} className="worksheet-paper__question">
             <h3>{q.text}</h3>
             {q.kind === 'role' && (
-              <p className="session-paper__options">
+              <p className="worksheet-paper__options">
                 {['Nurse', 'Doctor', 'Other'].map((x) => (
                   <span key={x}>
                     <i /> {x}
@@ -161,7 +161,7 @@ export default function SessionPaper({ plan }) {
               </p>
             )}
             {q.kind === 'scale' && (
-              <p className="session-paper__options">
+              <p className="worksheet-paper__options">
                 <small>Disagree</small>
                 {[1, 2, 3, 4, 5].map((x) => (
                   <span key={x}>
@@ -174,8 +174,8 @@ export default function SessionPaper({ plan }) {
             {q.kind === 'open' && <Lines n={4} />}
           </div>
         ))}
-        <p className="session-paper__small">From the {SITE_NAME} toolbox.</p>
+        <p className="worksheet-paper__small">From the {SITE_NAME} toolbox.</p>
       </section>
-    </div>
+    </>
   );
 }

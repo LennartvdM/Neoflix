@@ -304,6 +304,80 @@ export const SITE_PAGES = [
     },
   },
   {
+    id: 'proposal',
+    part: 'proposal',
+    name: 'Ask for permission',
+    nav: 'Ask for permission',
+    icon: 'people',
+    live: '/proposal',
+    sub: 'What a hospital asks before a unit may start, on the screen and on paper',
+    desc: 'The questions, the examples and the printed proposal',
+    keys: 'proposal permission privacy officer management legal consent storage worksheet',
+    files: {
+      'website/pages/proposal/content.js': {
+        label: 'Ask for permission',
+        names: ['PROPOSAL_PAGE', 'PROPOSAL_TEXT', 'PROPOSAL_PLAN', 'PROPOSAL_PRIVACY', 'PROPOSAL_PLACES', 'PROPOSAL_PEOPLE'],
+      },
+    },
+    edit: {
+      intro: 'What a unit fills in and prints to get permission. What four places arranged is taken from their pages in the toolbox, so change both when one changes.',
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'PROPOSAL_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'PROPOSAL_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'PROPOSAL_PAGE.private', type: 'long', label: 'What happens with what they fill in' },
+          ],
+        },
+        {
+          label: 'Printed on every proposal',
+          fields: [
+            { at: 'PROPOSAL_TEXT.about', type: 'long', label: 'What it is' },
+            { at: 'PROPOSAL_TEXT.evidence', type: 'long', label: 'What is known about it' },
+            { at: 'PROPOSAL_TEXT.source', type: 'text', label: 'Where that comes from' },
+          ],
+        },
+        {
+          list: 'PROPOSAL_PLAN',
+          one: 'question',
+          label: 'Questions about the plan',
+          title: 'ask',
+          fields: [
+            { at: 'ask', type: 'text', needed: true, label: 'Question' },
+            { at: 'hint', type: 'long', label: 'Help with it' },
+          ],
+        },
+        {
+          list: 'PROPOSAL_PRIVACY',
+          one: 'question',
+          label: 'What the privacy officer will ask',
+          title: 'short',
+          fields: [
+            { at: 'ask', type: 'text', needed: true, label: 'Question' },
+            { at: 'hint', type: 'long', label: 'Help with it' },
+            { at: 'short', type: 'text', max: 60, needed: true, label: 'Its name in the printed table' },
+            { at: 'leiden', type: 'long', label: 'In Leiden' },
+            { at: 'philadelphia', type: 'long', label: 'In Philadelphia' },
+            { at: 'vienna', type: 'long', label: 'In Vienna' },
+            { at: 'melbourne', type: 'long', label: 'In Melbourne' },
+          ],
+        },
+        {
+          list: 'PROPOSAL_PEOPLE',
+          one: 'person',
+          label: 'Who has to agree',
+          title: 'who',
+          add: { who: '', ask: '' },
+          fields: [
+            { at: 'who', type: 'text', needed: true, label: 'Who' },
+            { at: 'ask', type: 'long', label: 'What to ask them' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: 'publications',
     name: 'Publications',
     nav: 'Publications',

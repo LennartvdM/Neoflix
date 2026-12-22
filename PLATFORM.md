@@ -600,3 +600,19 @@ opened and carried over in a real browser at three sizes. *Not proven:* that it
 saves a chair any time; only a chair can say. *Neoflix:* the page is off. What
 does change: twelve links in the toolbox ended at GitBook's sign-in page and now
 go to the papers' own pages, and Site health finds such links.
+
+**2026-12-22, permission to start.** *Found:* the toolbox has a sample protocol to
+get permission, as one block of text, and what four places arranged stands on four
+pages. A unit has to put its own answers together from that, before anyone may
+press record. *Built:* `/proposal`: the plan, the hours, what a privacy officer asks
+with what each of the four does under it, and who has to agree. It prints a
+proposal, a page for the privacy officer and a comparison. *Chosen:* an empty
+answer is printed as something to decide together, so a half-filled form is a good
+start for a talk. Nothing in it says what the law is. *Taught:* a second worksheet
+showed what was shared, so saving, opening and printing are now
+`pages/worksheet/`; the words stayed with each page. *Proven:* tests, and filled in,
+saved and printed in a real browser at three sizes. *Not proven:* whether a privacy
+officer finds it enough; one should read it. *Neoflix:* the page is off, nothing
+changes. *Seen, left alone:* the toolbox's sample protocol says patient consent is
+"not mandatory for quality improvement (GDPR guidelines followed)". That is one
+hospital's answer, and a reader elsewhere can take it for a rule.

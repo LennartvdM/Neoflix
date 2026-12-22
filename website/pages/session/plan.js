@@ -6,11 +6,10 @@
  * their own computer. `readPlan` takes such a file back, and takes nothing
  * from it but what a plan has.
  */
+import { LONG, picked, planIn, rows, str, writeSheet } from '../worksheet/file.js';
+
 export const VIDEO_MAX = 15 * 60; // seconds of video in one session (Tasks of the chair)
 
-const LINE = 200;
-const LONG = 3000;
-const ROWS = 40;
 const STAFF = ['both', 'nursing', 'medical'];
 
 let count = 0;
@@ -116,23 +115,14 @@ export function nextPlan(plan) {
 export const fileName = (plan) => `video-review${/^\d{4}-\d{2}-\d{2}$/.test(plan.date) ? `-${plan.date}` : ''}.json`;
 
 const FILE_KIND = 'video-review-session';
-export const writePlan = (plan) => `${JSON.stringify({ kind: FILE_KIND, version: 1, plan }, null, 2)}\n`;
+export const writePlan = (plan) => writeSheet(FILE_KIND, plan);
 
-const str = (v, max = LINE) => (typeof v === 'string' ? v.slice(0, max) : '');
-const rows = (v, make) => (Array.isArray(v) ? v : []).filter((r) => r && typeof r === 'object').slice(0, ROWS).map((r, i) => ({ id: `f${i + 1}`, ...make(r) }));
-const picked = (v, make) => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).filter(([k]) => /^[a-z][\w-]{0,40}$/i.test(k)).slice(0, ROWS).map(([k, x]) => [k, make(x)]));
 const point = (r) => ({ text: str(r.text, LONG), kind: str(r.kind, 40), staff: STAFF.includes(r.staff) ? r.staff : 'both', who: str(r.who), when: str(r.when) });
 
 /** A saved file's text → its plan, or null when it isn't one. */
 export function readPlan(text) {
-  let file;
-  try {
-    file = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  const p = file?.plan;
-  if (file?.kind !== FILE_KIND || !p || typeof p !== 'object') return null;
+  const p = planIn(FILE_KIND, text);
+  if (!p) return null;
   const fragments = rows(p.fragments, (r) => ({ from: str(r.from, 12), to: str(r.to, 12), look: str(r.look, LONG), ask: str(r.ask, LONG) }));
   return {
     ...blankPlan(),

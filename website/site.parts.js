@@ -17,4 +17,6 @@ export const PARTS = {
   lessonAnswers: { on: false, since: '' }, // answers under a lesson; only while Lessons is on
   // Prepare a session. Once on, link to it from the toolbox (Tasks of the chair, Quick-start): it has no tab.
   session: { on: false, since: '', at: '/session' },
+  // Ask for permission to start. The same: link to it from Resources and Safe.
+  proposal: { on: false, since: '', at: '/proposal' },
 };

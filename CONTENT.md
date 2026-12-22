@@ -73,12 +73,15 @@ the phone version, that page's words and that page's styles, side by side.
 | What follows from what is filled in (times, invitation, the next session, the saved file) | `pages/session/plan.js` |
 | The form; the printed sheets | `SessionPage.jsx`; `SessionPaper.jsx` |
 
-## /privacy — `pages/privacy/`
+## /proposal — `pages/proposal/` (switched off)
 
 | What | Where |
 |---|---|
-| The whole privacy page: words and layout (it describes what the code does, so change it, and its date, in the same commit as anything it describes) | `pages/privacy/PrivacyPage.jsx`, `privacy.css` |
-| The links to it | the footer's bottom bar (`shared/Footer.jsx`) and the contact section (`pages/neoflix/content.js`) |
+| Whether the page exists | `site.parts.js` (`proposal`). Once on, link to it from the toolbox: it has no tab |
+| The questions, what four places arranged, the text on every proposal | `pages/proposal/content.js`. What a place arranged stands on its own page in the toolbox too: keep the two the same. No sentence about what the law says |
+| The hours it takes, the saved file | `pages/proposal/plan.js` |
+| The form; the printed pages | `ProposalPage.jsx`; `ProposalPaper.jsx` |
+| How a worksheet works (saving, opening, printing) and looks, for `/session` too | `pages/worksheet/` |
 
 ## /toolbox (the guide) — `pages/toolbox/`
 
@@ -111,7 +114,8 @@ things here to alter how Toolbox pages look, not what they say.
 | What you see | Where it lives |
 |---|---|
 | What is particular to this site: who is behind it, the Vimeo film, the date | `pages/privacy/ours.js` |
-| Everything else, which describes what the code does | `pages/privacy/PrivacyPage.jsx` (every site shares it) |
+| Everything else, which describes what the code does: change it, and the date, in the same commit as anything it describes | `pages/privacy/PrivacyPage.jsx` (every site shares it), `privacy.css` |
+| The links to it | the footer's bottom bar (`shared/Footer.jsx`) and the contact section (`pages/neoflix/content.js`) |
 
 ## Browser tab titles, search snippets, link previews
 

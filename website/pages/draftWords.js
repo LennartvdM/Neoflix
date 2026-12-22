@@ -14,6 +14,7 @@ import { MOBILE_PANELS } from './home/HomePhone';
 import { PHONE_INTRO, sections as neoflixSections } from './neoflix/content';
 import { LESSONS, LESSONS_PAGE, LESSON_ANSWERS } from './lessons/content';
 import * as session from './session/content';
+import * as proposal from './proposal/content';
 import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
 import { publicationRecords, publicationOrder } from './publications/records';
 
@@ -36,6 +37,9 @@ export const PUT = {
   },
   'website/pages/session/content.js': (values) => {
     for (const [name, v] of Object.entries(values)) if (v && session[name]) assignInto(session[name], v);
+  },
+  'website/pages/proposal/content.js': (values) => {
+    for (const [name, v] of Object.entries(values)) if (v && proposal[name]) assignInto(proposal[name], v);
   },
   'website/pages/publications/records.js': ({ publicationRecords: v, publicationOrder: order }) => {
     if (v) assignInto(publicationRecords, v);
