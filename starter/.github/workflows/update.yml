@@ -1,0 +1,134 @@
+# A new version of the Studio, without a terminal. It runs only when somebody
+# presses "Run workflow" on this page of the repository at GitHub:
+# Actions, "Get the newest Studio".
+#
+# It takes the new version, builds the site with it and runs the tests. Only
+# when all of that works does it put the result on a branch, with a link to
+# look at it. It never changes the site by itself.
+#
+# Two jobs on purpose: the one that runs the new code can't write to the
+# repository, and the one that can write runs none of it.
+name: Get the newest Studio
+
+on:
+  workflow_dispatch:
+
+concurrency: update
+
+permissions: {}
+
+jobs:
+  try:
+    name: Try it
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      new: ${{ steps.take.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Take the new version
+        id: take
+        # Files of the workflows stay out: a workflow may not change those.
+        run: |
+          mkdir -p "$RUNNER_TEMP/update"
+          set -o pipefail
+          node website/scripts/update.mjs --take --without .github/ | tee "$RUNNER_TEMP/update/report.txt"
+          git add -A
+          if git diff --cached --quiet -- . ':(exclude)website/shared-code.json'; then
+            {
+              echo '## There is nothing new to take'
+              echo
+              if grep -q '^Left as this site has it' "$RUNNER_TEMP/update/report.txt"; then
+                echo 'Some files stay as this site has them. That is fine; they are named here for whoever looks after the code.'
+                echo
+                echo '`````text'
+                cat "$RUNNER_TEMP/update/report.txt"
+                echo '`````'
+              else
+                echo 'You have the newest Studio.'
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            git diff --cached --binary > "$RUNNER_TEMP/update/update.patch"
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build the site with it
+        if: steps.take.outputs.new
+        run: bash build.sh
+      - name: Run the tests
+        if: steps.take.outputs.new
+        working-directory: website
+        run: npm run test:studio
+      - uses: actions/upload-artifact@v4
+        if: steps.take.outputs.new
+        with:
+          name: update
+          path: ${{ runner.temp }}/update
+          retention-days: 7
+      - name: Say that it didn't work
+        if: failure()
+        env:
+          WHAT: ${{ steps.take.outcome == 'failure' && 'The new version could not be fetched' || 'The new version does not work on this site yet' }}
+        run: |
+          {
+            echo "## $WHAT"
+            echo
+            echo 'Nothing has changed: your site and your Studio stay as they are.'
+            echo 'Send the address of this page to whoever looks after the code, or give it to an AI assistant that can read your repository.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  offer:
+    name: Put it on a branch
+    needs: try
+    if: needs.try.outputs.new
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: update
+          path: ${{ runner.temp }}/update
+      - name: Put it on a branch
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
+          PLACE: ${{ github.server_url }}/${{ github.repository }}
+          RUN: ${{ github.run_number }}
+        run: |
+          branch="studio-update-$(date -u +%F)-$RUN"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q -b "$branch"
+          git apply --index --whitespace=nowarn "$RUNNER_TEMP/update/update.patch"
+          git commit -q -m 'The newest version of the Studio'
+          git push -q origin "$branch"
+          link="$PLACE/compare/$BASE...$branch?quick_pull=1&title=The+newest+version+of+the+Studio&body=Taken+with+Get+the+newest+Studio.+The+site+was+built+with+it+and+the+tests+passed."
+          {
+            echo '## A new version is ready to look at'
+            echo
+            echo 'The site was built with it and the tests passed. Your site has not changed yet.'
+            echo
+            echo "1. **[Open the change]($link)** and press *Create pull request*."
+            echo '2. Wait for the preview your host puts there, and look around in it: the pages you care about, and `/studio/`.'
+            echo '3. Good? Press *Merge pull request*. Rather not? Press *Close pull request*, and everything stays as it was.'
+            echo
+            echo 'Undoing it later is the *Revert* button on the same page.'
+            echo
+            echo '<details><summary>What is in it</summary>'
+            echo
+            echo '`````text'
+            cat "$RUNNER_TEMP/update/report.txt"
+            echo '`````'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"

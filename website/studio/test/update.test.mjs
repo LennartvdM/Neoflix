@@ -78,6 +78,17 @@ test('a site takes an update, and keeps what is its own', () => {
     assert.match(run('--take').stderr, /not committed/);
     git(site, 'checkout', '-q', '.');
 
+    const partly = run('--take', '--without', 'website/');
+    assert.match(partly.stdout, /website\/site\.nav\.js \(new, not taken/);
+    assert.equal(has('a.js'), 'a2\n');
+    assert.ok(!existsSync(path.join(site, 'website/site.nav.js')));
+    git(site, 'commit', '-qam', 'a part of it');
+    const rest = run();
+    assert.match(rest.stdout, /website\/site\.nav\.js/, 'what was left out is offered again');
+    assert.doesNotMatch(rest.stdout, /  a\.js/);
+    git(site, 'reset', '-q', '--hard', 'HEAD~1');
+    git(site, 'clean', '-qfd');
+
     const took = run('--take');
     assert.equal(took.status, 0, took.stderr);
     assert.equal(has('a.js'), 'a2\n');

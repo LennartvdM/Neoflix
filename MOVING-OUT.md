@@ -245,10 +245,13 @@ signs people in without anything of the holder's.
   takes everything it needs from the public npm registry.
 - **Look after it.** Updates to the Studio don't arrive by themselves. The
   site keeps working without them, but the packages it is built from grow
-  old: have someone look at them once a year. If the site has a file
-  `website/shared-code.json`, `node website/scripts/update.mjs` shows what
-  is new, and with `--take` brings it in. It leaves alone what is yours and
-  what you changed, publishes nothing, and can be undone. The address after
+  old: have someone look at them once a year. If your repository at GitHub
+  has *Get the newest Studio* under **Actions**, that is a button: press *Run
+  workflow*, and after a few minutes the page of that run says what is new
+  and gives you a link to look at it. It leaves alone what is yours and what
+  you changed, and nothing changes on your site until you merge. In a
+  terminal, `node website/scripts/update.mjs` does the same. Both read
+  `website/shared-code.json`; a site without that file has no such button. The address after
   `"from"` in that file is where updates come from; it can be anyone's.
   `STUDIO.md` tells a developer or an AI assistant how the Studio is put
   together. Write down who does this: `STATED.updates`, where

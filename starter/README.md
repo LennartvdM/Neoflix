@@ -18,8 +18,11 @@ cd website && npm install && npm run studio
 ```
 
 New versions of the Studio don't come by themselves, and the site works
-without them. `node website/scripts/update.mjs` shows what is new; with
-`--take` it brings that in, and leaves your own files and changes alone.
+without them. To get one: **Actions** at the top of this page, *Get the newest
+Studio*, *Run workflow*. It builds your site with the new version, tests it,
+and gives you a link to look before anything changes. Your own files and
+changes are left alone. In a terminal, `node website/scripts/update.mjs` does
+the same.
 
 Changing more than words? Read `CLAUDE.md` first, or let your AI assistant
 do so: it has the rules of this code and room for your own.

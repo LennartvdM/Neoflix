@@ -15,6 +15,7 @@
 
 /** A site has its own version of these; starter/ holds the first one. */
 export const OWN = [
+  '.github/workflows/update.yml',
   'CLAUDE.md',
   'README.md',
   'docs-content/',

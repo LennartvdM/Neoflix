@@ -9,6 +9,10 @@
  *
  *   --from <address or folder>   where from; otherwise "from" in the record
  *   --version <branch, tag or commit>   otherwise the newest
+ *   --without <folder/>   leave what is in there, and name it
+ *
+ * Without a terminal: starter/.github/workflows/update.yml, which every new
+ * site has, runs this at GitHub when somebody presses the button.
  *
  * The site's own files (words, pages, pictures, settings) are never
  * touched, and neither is a shared file the site changed itself: where both
@@ -35,9 +39,9 @@ const args = process.argv.slice(2);
 const options = { take: false };
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--take') options.take = true;
-  else if (['--from', '--version'].includes(args[i]) && args[i + 1] && !args[i + 1].startsWith('-')) options[args[i].slice(2)] = args[++i];
+  else if (['--from', '--version', '--without'].includes(args[i]) && args[i + 1] && !args[i + 1].startsWith('-')) options[args[i].slice(2)] = args[++i];
   else {
-    console.error('usage: node website/scripts/update.mjs [--take] [--from <address or folder>] [--version <branch, tag or commit>]');
+    console.error('usage: node website/scripts/update.mjs [--take] [--from <address or folder>] [--version <branch, tag or commit>] [--without <folder/>]');
     process.exit(1);
   }
 }
@@ -92,14 +96,17 @@ async function update() {
 
   // Shared code may need a new file of the site's own: its first version is in starter/.
   const starter = [...tree.keys()].filter((f) => f.startsWith('starter/')).map((f) => f.slice('starter/'.length));
-  const first = starter.filter((f) => !record.starter.includes(f) && !existsSync(at(f)));
+  const leftOut = (f) => !!options.without && f.startsWith(options.without);
+  const toFill = starter.filter((f) => !record.starter.includes(f) && !existsSync(at(f)));
+  const first = toFill.filter((f) => !leftOut(f));
 
   const files = { ...record.files };
   const done = { take: [], new: [], remove: [], merge: [], first, keep: [] };
   const writes = [];
   for (const step of plan) {
     const { path: f } = step;
-    if (step.do === 'take') {
+    if (step.do !== 'keep' && leftOut(f)) done.keep.push(`${f} (new version not taken: to be done by hand)`);
+    else if (step.do === 'take') {
       writes.push([f, read(theirs[f]), tree.get(f).runs]);
       done[step.isNew ? 'new' : 'take'].push(f);
       files[f] = theirs[f];
@@ -116,6 +123,7 @@ async function update() {
       } else done.keep.push(`${f} (changed here and in the shared code, in the same lines)`);
     } else done.keep.push(`${f} (${step.why})`);
   }
+  for (const f of toFill.filter(leftOut)) done.keep.push(`${f} (new, not taken: to be done by hand)`);
   for (const f of first) writes.push([f, read(tree.get(`starter/${f}`).id), false]);
   // What this site already had, or what became its own, needs no work but is on record.
   for (const f of new Set([...Object.keys(files), ...Object.keys(theirs)])) {
@@ -151,8 +159,8 @@ async function update() {
     writeFileSync(at(f), content);
     if (runs) chmodSync(at(f), 0o755);
   }
-  writeFileSync(at(RECORD), serializeRecord({ ...record, version, files, starter: [...new Set([...record.starter, ...starter])] }));
-  if (writes.length) say('\nTaken, in this folder only. Now: bash build.sh, look at the site, and commit.\nTo undo it instead: git reset --hard && git clean -fd');
+  writeFileSync(at(RECORD), serializeRecord({ ...record, version, files, starter: [...new Set([...record.starter, ...starter.filter((f) => !toFill.includes(f) || first.includes(f))])] }));
+  if (writes.length && !process.env.GITHUB_ACTIONS) say('\nTaken, in this folder only. Now: bash build.sh, look at the site, and commit.\nTo undo it instead: git reset --hard && git clean -fd');
 
   /** Both changes in one file, or null when they touch the same lines (or it isn't text). */
   function together(mine, wasId, nowId) {

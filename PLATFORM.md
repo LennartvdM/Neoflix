@@ -92,8 +92,10 @@ What ties it to Neoflix, largest first:
       message; the Studio has no way of sending one.
 - [x] A way for other sites to take updates, and to decline them:
       `scripts/update.mjs`.
-- [ ] Updates without a terminal: a button that puts one on a branch, as a
-      change request with its own preview.
+- [x] Updates without a terminal: *Get the newest Studio*, a button at
+      GitHub.
+- [ ] An admin sees in the Studio that there is a new version, with the way to
+      that button.
 - [x] A `CLAUDE.md` for new sites, and the shared rules it points to
       (`website/RULES.md`).
 - [ ] Four traces of Neoflix the trial below still finds: the retired
@@ -342,3 +344,19 @@ Checking that repair turned up another: a link to a heading
 (`/toolbox/…#some-heading`) opened at the top of the page, at every width,
 because the jump came before the text did. It now jumps when the text
 arrives.
+
+**2026-12-22, updates without a terminal.** *Expected:* the updater is
+enough; it only needs somebody to press something. Every new site now has a
+workflow at GitHub that runs only when asked. It takes the new version, builds
+the site with it and runs its tests, and only then puts it on a branch and
+gives a link to look at it. *Chosen:* not from the Studio's server, which lets
+through words and nothing else; a door for code there would undo that. The job
+that runs the new code can't write, and the job that writes runs none of it. It
+ends at a link and not at a pull request, because GitHub doesn't let a
+workflow open one by default, and one that a person opens gets its checks and
+preview by itself. *Proven:* its steps, run as written against a stand-in
+repository with four kinds of news: a good version came on a branch with the
+site's own headline untouched, a broken one changed nothing and said so, and
+twice there was nothing to take. *Not proven:* a run at GitHub itself; that needs
+a second site. *Left out:* the workflow files, named in the report as something
+to do by hand.
