@@ -36,11 +36,16 @@ import { STUDIO, docAbs } from '../config.js';
 import { openKinds } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { mayEdit } from '../../core/sitePages.js';
+import { covers } from '../../core/grants.js';
+import { useGranted } from '../state/mine.js';
 import { pageIcon } from '../site/pageIcons.js';
 import { quote } from '../lib/quote.js';
 import { readRecent, pushRecent, routeKey } from '../lib/recent.js';
 import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui.jsx';
 import { usePresenceState } from './overlay.jsx';
+
+// What someone who keeps certain pages (core/grants.js) has no use for.
+const WHOLE_SITE = new Set(['a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in']);
 import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
@@ -240,7 +245,9 @@ export default function CommandPalette() {
 
   const route = useRoute();
   const tree = useSummary();
-  const pages = usePagesIndex((s) => s.pages);
+  const granted = useGranted();
+  const all = usePagesIndex((s) => s.pages);
+  const pages = useMemo(() => (granted ? Object.fromEntries(Object.entries(all).filter(([path]) => covers(granted, path))) : all), [all, granted]);
   const status = usePagesIndex((s) => s.status);
   const live = useWs((s) => s.live);
   const branch = useWs((s) => s.branch);
@@ -388,8 +395,8 @@ export default function CommandPalette() {
       { key: 'a:settings', icon: SettingsIcon, title: 'Open settings', keys: 'settings preferences options account theme autosave', run: () => go('settings') },
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },
     ];
-    return list.map((a) => ({ ...a, group: 'actions' }));
-  }, [branch, live, publishMode, draftCount, preview, sidebar, currentRel, tree, ask, newPage]);
+    return list.filter((a) => !granted || !WHOLE_SITE.has(a.key)).map((a) => ({ ...a, group: 'actions' }));
+  }, [granted, branch, live, publishMode, draftCount, preview, sidebar, currentRel, tree, ask, newPage]);
 
   const versions = useMemo(() => {
     const list = [];
@@ -415,8 +422,8 @@ export default function CommandPalette() {
 
   const role = useWs((s) => s.user?.role);
   const siteItems = useMemo(
-    () => SITE_PAGES.filter((s) => mayEdit(s, role)).map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
-    [role],
+    () => SITE_PAGES.filter((s) => !granted && mayEdit(s, role)).map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
+    [role, granted],
   );
 
   const pageItem = useCallback(

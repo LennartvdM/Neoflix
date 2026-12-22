@@ -41,6 +41,7 @@ import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startG
 import { loadProfile, callName } from '../lib/profile.js';
 import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
+import { mayTouch } from '../../core/grants.js';
 import { changesFor, combining } from '../../core/combining.js';
 import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
 
@@ -79,6 +80,13 @@ export const getBackend = () => backend;
 
 /** Whether this person's work goes live by their own hand; else an admin merges it (server/accounts.js). */
 export const mayPublish = (s = ws.get()) => s.user?.publishes !== false;
+/** What someone who keeps certain pages (core/grants.js) can't do, in words, or null. The gate refuses it anyway; this is before a word is typed for nothing. */
+function notTheirs(path, is) {
+  const pages = ws.get().user?.pages;
+  if (!pages) return null;
+  const was = ws.get().files.some((f) => f.path === path);
+  return mayTouch(pages, path, { was, is }) ? null : new StudioError('invalid', 'That isn’t one of the pages you keep. Ask an admin of the site.');
+}
 /** Do edits made on live start a change request? Always, for someone who can't publish. */
 const viaChangeRequests = () => !mayPublish() || settings.get().publishMode === 'change-requests';
 
@@ -475,6 +483,8 @@ function dropDraft(path) {
  *            something to overwrite). Default: the branch's current copy.
  */
 export async function writeText(path, content, { branch, baseSha } = {}) {
+  const no = notTheirs(path, true);
+  if (no) throw no;
   const target = () => (branch && carried && branch === carried.from && ws.get().branch === carried.to ? carried.to : branch);
   if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
   let loaded = null;
@@ -525,11 +535,15 @@ async function baseShaOf(path) {
  * listTree) — reading it here would download the whole file as text.
  */
 export async function writeBinary(path, base64, opts = {}) {
+  const no = notTheirs(path, true);
+  if (no) throw no;
   const baseSha = 'baseSha' in opts ? opts.baseSha : await baseShaOf(path);
   putDraft({ path, base64, baseSha, updatedAt: Date.now() });
 }
 
 export async function deleteFile(path) {
+  const no = !ws.get().drafts[path] && notTheirs(path, false);
+  if (no) throw no;
   const sha = await baseShaOf(path);
   if (sha == null) {
     // New, and being committed right now: dropping the draft wouldn't stop
@@ -627,6 +641,11 @@ async function describe(drafts, branch) {
  * own words; the summary the Studio writes after them on GitHub (see
  * core/changeSummary.js) is kept apart, with the title it gave.
  */
+/** Someone who keeps certain pages has no business in anyone else's. */
+const asCRs = (list) => {
+  const { user } = ws.get();
+  return list.map(asCR).filter((c) => !user?.pages || c.author?.name === user.name);
+};
 function asCR(cr) {
   if (!cr) return cr;
   const { description, summary, title } = splitSummary(cr.description);
@@ -739,7 +758,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   // A change request someone already merged or closed takes no more edits:
   // they'd sit on its branch and never reach the site.
   if (branch !== live && !ws.get().pending[branch]) {
-    const crs = (await backend.listChangeRequests().catch(() => null))?.map(asCR) ?? null;
+    const crs = await backend.listChangeRequests().then(asCRs, () => null);
     const cr = crs?.find((c) => c.branch === branch);
     if (crs) ws.set({ crs });
     if (cr && cr.status !== 'open') {
@@ -907,7 +926,7 @@ async function flushPersist() {
 
 export async function refreshChangeRequests() {
   try {
-    ws.set({ crs: (await backend.listChangeRequests()).map(asCR) });
+    ws.set({ crs: asCRs(await backend.listChangeRequests()) });
   } catch (e) {
     console.warn('[studio] change requests', e);
   }

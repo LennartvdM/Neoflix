@@ -122,7 +122,7 @@ export function refreshWatch({ force = false } = {}) {
 let started = false;
 /** Keep watching from now on (the Sidebar calls this once she is in). */
 export function startWatch() {
-  if (started) return;
+  if (started || ws.get().user?.pages) return; // the whole site isn't theirs to look after
   started = true;
   let timer = null;
   const later = (ms) => {

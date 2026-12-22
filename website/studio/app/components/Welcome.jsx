@@ -61,7 +61,7 @@ export default function Welcome() {
             <Avatar user={user} size={64} />
           </span>
           <h2 id={id}>Welcome to your Studio{first ? `, ${first}` : ''}</h2>
-          <p className="st-welcome-lead">Everything on {SITE} that’s made of words is here to edit. Three things worth knowing:</p>
+          <p className="st-welcome-lead">{user?.pages ? `Here you keep your own part of ${SITE} up to date.` : `Everything on ${SITE} that’s made of words is here to edit.`} Three things worth knowing:</p>
           <ul className="st-welcome-points">
             <li>
               <span className="st-welcome-icon">
@@ -70,7 +70,7 @@ export default function Welcome() {
               <div>
                 <strong>It writes like GitBook</strong>
                 <span>
-                  Type <Kbd>/</Kbd> for blocks, drag pages to reorder them, paste pictures straight in.
+                  Type <Kbd>/</Kbd> for blocks{user?.pages ? '' : ', drag pages to reorder them'}{user?.pages ? ' and' : ','} paste pictures straight in.
                 </span>
               </div>
             </li>
@@ -80,7 +80,7 @@ export default function Welcome() {
               </span>
               <div>
                 <strong>Nothing goes live by accident</strong>
-                <span>Your edits collect in a change request. Visitors see them once it is merged — and History can bring back any earlier version.</span>
+                <span>Your edits collect in a change request. Visitors see them once {user?.pages ? 'an admin has put it live' : 'it is merged'} — and History can bring back any earlier version.</span>
               </div>
             </li>
             <li>
@@ -158,6 +158,9 @@ const STOPS = [
   },
 ];
 
+// The same stop for someone who keeps certain pages (KeepsPages.jsx).
+const MY_STOP = { ...STOPS.find((s) => s.target === 'tree'), title: 'Your pages', body: 'These are the ones you keep up to date. Click one to open it.' };
+
 const find = (name) => document.querySelector(`[data-tour="${name}"]`);
 
 /** The part of `el` that is actually on screen (inside its scrolling parent), padded; null if none. */
@@ -193,7 +196,8 @@ function Tour() {
   const wasSidebar = useRef(ui.get().sidebar);
   const wasScroll = useRef(document.querySelector('.st-nav')?.scrollTop ?? 0);
   const dir = useRef(1);
-  const stop = STOPS[i];
+  const mine = useWs((s) => !!s.user?.pages);
+  const stop = mine && STOPS[i]?.target === 'tree' ? MY_STOP : STOPS[i];
 
   const end = useCallback(() => {
     if (narrow()) ui.set({ sidebar: wasSidebar.current });

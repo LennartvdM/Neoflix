@@ -470,11 +470,21 @@ They are built for an admin's Google account falling into the wrong hands:
   of theirs that would change the live branch, so it isn't only a hidden
   button. Taking it back works at once, in a Studio that is already open too;
   letting someone publish needs a fresh sign-in, as inviting does.
+- **What they may change.** The whole site (the default), or *certain pages*
+  of the toolbox: a hospital's own page, one co-author's chapter. A page that
+  fronts a folder brings the pages in it along. Their Studio then shows
+  those pages, their own change requests and Settings, and an admin always puts
+  their work live. The rule is `core/grants.js`; the gate holds them to it by
+  what their change request would make of the live site. They can change those
+  pages and add pictures, but not add, remove, move or rename a page, and they
+  can't read what visitors sent in. Giving someone more needs a fresh sign-in;
+  taking away works at once. When such a page gets another address, tick
+  it again.
 - **A fresh sign-in to invite.** An invitation needs a Google sign-in
   from the last 15 minutes (the Studio offers *Confirm it's you*), so a
   stolen session alone lets nobody in.
 - **Caps.** Five invitations a day per admin, 25 moderators in all.
-- **A log.** Every invitation, removal and change of who publishes is kept
+- **A log.** Every invitation, removal and change of who publishes or of their pages is kept
   with who did it and when, under *Show what the admins changed*; nothing in the Studio
   edits it.
 - **Removal is immediate.** Any admin can remove any moderator; within a

@@ -49,7 +49,9 @@ working in; they're short, and GitHub renders them when browsing too.
   Admins are `STUDIO_EDITORS` (Netlify); the moderators they invite
   (`server/accounts.js`) can edit but never invite. An admin chooses for
   each whether their work goes live by their own hand; a call that can
-  change the live branch belongs in `PUBLISHES` in the gate. Nothing may let
+  change the live branch belongs in `PUBLISHES` in the gate. Someone can also
+  be given certain toolbox pages and nothing else (`core/grants.js`): a new
+  call that writes something needs a line in the gate's `mayMoveTheirs`. Nothing may let
   the Studio write the admin list: that line is the defence against a
   stolen admin account (`accounts.test.mjs`). Addresses stay out of the
   public repository.

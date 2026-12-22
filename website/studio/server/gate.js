@@ -84,6 +84,7 @@
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, mayEdit } from '../core/sitePages.js';
+import { isGrantable, mayTouch, widens, MAX_PAGES } from '../core/grants.js';
 import { nextAsk } from '../core/asking.js';
 import { ADDRESS_FILES } from '../core/addresses.js';
 import { namesIn, onlyWords } from '../core/onlyWords.js';
@@ -360,16 +361,16 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   // --- who may sign in --------------------------------------------------------
   const accountsStore = () => (typeof accounts === 'function' ? accounts() : accounts);
   const known = new Map(); // email → { who, until }
-  /** { role: 'admin' | 'moderator', name, publishes } for an address allowed in, else null. */
+  /** { role: 'admin' | 'moderator', name, publishes, pages } for an address allowed in, else null. */
   async function roleOf(email) {
-    if (cfg.editors.has(email)) return { role: 'admin', name: cfg.editors.get(email), publishes: true };
+    if (cfg.editors.has(email)) return { role: 'admin', name: cfg.editors.get(email), publishes: true, pages: null };
     if (!cfg.invites) return null;
     const a = accountsStore();
     if (!a) return null;
     const hit = known.get(email);
     if (hit && hit.until > now()) return hit.who;
     const m = await a.moderator(email);
-    const who = m ? { role: 'moderator', name: m.name || null, publishes: m.publishes !== false } : null;
+    const who = m ? { role: 'moderator', name: m.name || null, publishes: m.publishes !== false && !m.pages, pages: m.pages || null } : null;
     known.set(email, { who, until: now() + ROLE_CACHE_MS });
     return who;
   }
@@ -468,6 +469,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (!editable(p) || (is.has(p) && is.get(p).mode !== PLAIN_FILE)) return `The Studio doesn't edit ${p.slice(0, 120)}.`;
       const page = Object.hasOwn(SITE_FILES, p) && SITE_FILES[p].page;
       if (page && !mayEdit(page, who.role)) return `Only the site’s admins can change ${page.name}.`;
+      if (!mayTouch(who.pages, p, { was: was.has(p), is: is.has(p) })) return `You keep certain pages of this site, and ${p.slice(0, 120)} isn’t one of them. Nothing was saved.`;
     }
     const checks = await Promise.all(
       changed.filter(namesIn).map(async (p) => {
@@ -479,8 +481,39 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return code ? `The Studio only changes the words in ${code}, and this changes more than that. Nothing was saved.` : null;
   }
 
+  /**
+   * For someone who keeps certain pages: why they may not touch this change
+   * request, or null. It is theirs when all it changes on the live site is
+   * those pages, so nobody else's work is ever theirs to add to, rename, close
+   * or delete. `sha` is what it would become.
+   */
+  async function notTheirs(sha, who) {
+    const base = sha && (await partedFromLive(sha));
+    return base ? objection(base, sha, who) : 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
+  }
+  const headOf = async (branch) => (await repoGet(`/git/ref/heads/${branch}`))?.object?.sha;
+  async function mayMoveTheirs(method, sub, body, who) {
+    const heads = '/git/refs/heads/';
+    if (method === 'PATCH' && sub.startsWith(heads)) return notTheirs(body.sha, who);
+    if (method === 'DELETE') return notTheirs(await headOf(sub.slice(heads.length)), who);
+    if (method === 'POST' && sub === '/pulls') return notTheirs(await headOf(body.head), who);
+    if (method === 'POST' && sub === '/merges') return notTheirs(await headOf(body.base), who);
+    if (method === 'PATCH' && /^\/pulls\/\d+$/.test(sub)) return notTheirs((await repoGet(sub))?.head?.sha, who);
+    // To GitHub a change request is an issue too, and this would close one.
+    if (method === 'PATCH' && /^\/issues\/\d+$/.test(sub)) {
+      const issue = await repoGet(sub);
+      return issue && !issue.pull_request ? null : 'This isn’t a comment.';
+    }
+    return null;
+  }
+
   /** The same for every way of moving a branch. */
   async function mayMove(method, sub, body, who) {
+    if (who.pages) {
+      const theirs = await mayMoveTheirs(method, sub, body || {}, who);
+      if (theirs) return theirs;
+      if (method === 'PATCH') who = { ...who, pages: null }; // held to their pages above, by what it makes of the live site
+    }
     const no = 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
     const isSha = (x) => new RegExp(`^${SHA}$`).test(String(x || ''));
     if (method === 'PATCH' && sub.startsWith('/git/refs/heads/')) {
@@ -665,7 +698,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
 
     const method = req.method.toUpperCase();
     if (method === 'GET' && rest === '/user') {
-      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role, studio_publishes: who.publishes }, renewed);
+      return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role, studio_publishes: who.publishes, ...(who.pages && { studio_pages: who.pages }) }, renewed);
     }
 
     // /repos/{owner}/{repo}… on this repository only, one of the routes above.
@@ -798,13 +831,14 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return 'push';
   }
 
-  /** null when she may read the editors' numbers and diary, else the answer to give. */
+  /** null when she may read the editors' numbers and diary, else the answer to give. Someone who keeps certain pages may not: what was sent in has addresses in it. */
   async function editorsOnly(req, what) {
     const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
     if (!m) return json(401, { message: `Sign in to the Studio to see ${what}.` });
     // 401 means "sign in again" to the Studio; 403 means signed in, but not an editor.
     const s = readSession(req);
-    const said = s ? ((await roleOf(s.email)) ? 'push' : 'no') : m[1].startsWith(SESSION_PREFIX) ? 'invalid' : await canPush(m[1]);
+    const who = s && (await roleOf(s.email));
+    const said = s ? (who && !who.pages ? 'push' : 'no') : m[1].startsWith(SESSION_PREFIX) ? 'invalid' : await canPush(m[1]);
     if (said === 'invalid') return json(401, { message: `Your sign-in has expired. Sign in again to see ${what}.` });
     if (said !== 'push') return json(403, { message: `Only the site’s editors can see ${what}.` });
     return null;
@@ -898,6 +932,10 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return { by: login ? `@${login} on GitHub` : 'GitHub', fresh: true };
   }
 
+  const NO_PAGES = `Choose at least one page of the site, and at most ${MAX_PAGES}.`;
+  /** The pages in a request: a list, null for the whole site, undefined when it is neither. */
+  const pagesIn = ({ pages = null }) => (pages === null ? null : Array.isArray(pages) && pages.length && pages.length <= MAX_PAGES && pages.every(isGrantable) ? pages : undefined);
+
   async function accountsPage(req) {
     const me = await adminOf(req);
     if (me instanceof Response) return me;
@@ -919,7 +957,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (req.method === 'GET') return answer();
 
     const text = await req.text();
-    if (text.length > 2000) return json(413, { message: 'Too much at once.' });
+    if (text.length > 10000) return json(413, { message: 'Too much at once.' });
     let body;
     try {
       body = JSON.parse(text);
@@ -934,9 +972,19 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
         if (!me.fresh) return json(403, { reason: 'fresh-sign-in', message: 'To invite someone, sign in with Google again first. It keeps a stolen sign-in from letting others in.' });
         if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin already.` });
         const name = typeof body.name === 'string' ? plainName(body.name).slice(0, 80) || null : null;
-        await a.invite({ email, name, by: me.by, publishes: body.publishes !== false });
+        const pages = pagesIn(body);
+        if (pages === undefined) return json(400, { reason: 'pages', message: NO_PAGES });
+        await a.invite({ email, name, by: me.by, publishes: body.publishes !== false, pages });
       } else if (req.method === 'PATCH') {
         if (cfg.editors.has(email)) return json(409, { reason: 'admin', message: `${email} is an admin, and admins can always publish.` });
+        if ('pages' in body) {
+          const pages = pagesIn(body);
+          if (pages === undefined) return json(400, { reason: 'pages', message: NO_PAGES });
+          const has = (await a.moderator(email))?.pages || null;
+          if (!me.fresh && widens(has, pages)) return json(403, { reason: 'fresh-sign-in', message: 'To let someone change more, sign in with Google again first.' });
+          await a.setPages({ email, by: me.by, pages });
+          return await answer();
+        }
         if (typeof body.publishes !== 'boolean') return json(400, { reason: 'publishes', message: 'Say whether they may publish.' });
         // Giving someone more needs a fresh sign-in, as inviting does; taking it back never waits.
         if (body.publishes && !me.fresh) return json(403, { reason: 'fresh-sign-in', message: 'To let someone publish, sign in with Google again first.' });

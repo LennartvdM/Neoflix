@@ -64,8 +64,12 @@ What ties it to Neoflix, largest first:
 - [x] Visitors can send something in, an editor puts it on its page. Off
       until a site switches it on. See the log.
 - [ ] Switch such a kind on in the Studio, instead of in the code.
-- [ ] A page for one centre, kept by someone of that centre who can change
-      that page and nothing else. The gate has to hold them to it.
+- [x] Pages kept by someone who can change those and nothing else, such as
+      a hospital's own page. The gate holds them to it. See the log.
+- [ ] Somewhere for the hospitals' own pages to stand: today that is a
+      chapter of the toolbox; an index of them (a list, a map) could come.
+- [ ] Someone's page that moves to another address drops out of what they
+      keep, until an admin ticks it again.
 - [ ] Accounts for contributors, replies, following: that needs sign-up, a
       database and someone who moderates. A part of its own, if it comes.
 - [x] Two people who changed the same sentence: she sees both and chooses.
@@ -466,3 +470,21 @@ an empty list was told in a change request as "the whole list changed"; now as
 one item, for every list. *Not proven:* the form on Netlify itself, with its
 store and its limit of five a minute per address. *Neoflix:* described and
 switched off (`/lessons`), so nothing on the site or in its Studio changes.
+
+**2026-12-22, someone who keeps certain pages.** *Expected:* a hospital that
+keeps its own page needs no new kind of account, only a list of pages on the
+one it has, and one rule in the gate that looks at the outcome: everything
+their change request makes of the live site has to be in those pages. *Proven:*
+in tests against a fake GitHub with real branches: another page, the page tree,
+the homepage, a new page, a deleted page and another's picture are each refused,
+on a branch of their own and as a next step on one; somebody else's change
+request can't be added to, renamed, closed or deleted. In a real browser behind the
+gate: invited for one chapter, they see that chapter's pages and nothing else,
+edit, save and ask; an admin publishes, and later gives them another page.
+*Learnt:* to GitHub a change request is an issue too, so the call that settles a
+comment could have closed anyone's; and judging each step instead of the outcome
+would have let them add to somebody else's work. *Chosen:* they never publish,
+since merging puts live whatever else is in there, and they don't see what
+visitors sent in, which has addresses in it. They can't add, move or rename
+pages: an admin makes the page, they fill it. *Neoflix:* an admin finds one more
+choice under *Settings → People*; for everyone there now nothing changes.

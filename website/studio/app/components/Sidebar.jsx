@@ -36,6 +36,8 @@ import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './
 import { useChangeAddress, useNewPage } from './newPage.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
+import { MyNav } from './KeepsPages.jsx';
+import { useGranted } from '../state/mine.js';
 
 // The small copy of a page that appears when the mouse rests on it in the
 // tree. Its own chunk, fetched once the Studio has settled (below).
@@ -128,6 +130,7 @@ export default function Sidebar() {
   const [peeks, setPeeks] = useState(false);
   const wantsPeeks = useSettings((x) => x.peeks);
   const role = useWs((x) => x.user?.role);
+  const granted = useGranted();
   useEffect(() => {
     if (!window.matchMedia?.('(hover: hover) and (pointer: fine) and (min-width: 861px)').matches) return undefined;
     const t = setTimeout(() => setPeeks(true), 1200);
@@ -159,15 +162,30 @@ export default function Sidebar() {
     },
   };
 
-  return (
-    <aside className="st-sidebar" aria-label="Studio navigation">
-      <SpaceHeader />
+  const search = (
       <button type="button" className="st-search-trigger" data-tour="search" onClick={() => openPalette('search')}>
         <Search size={15} />
         <span>Search</span>
         <Kbd>{modKey}</Kbd>
         <Kbd>K</Kbd>
       </button>
+  );
+  if (granted)
+    return (
+      <aside className="st-sidebar" aria-label="Studio navigation">
+        <SpaceHeader />
+        {search}
+        <nav className="st-nav" onClick={(e) => e.target.closest('a[href]') && closeSidebarOnNarrow()}>
+          <MyNav route={route} NavLink={NavLink} />
+        </nav>
+        <SidebarFoot />
+      </aside>
+    );
+
+  return (
+    <aside className="st-sidebar" aria-label="Studio navigation">
+      <SpaceHeader />
+      {search}
       <nav className="st-nav" data-peek-edge="" onClick={(e) => e.target.closest('a[href]') && closeSidebarOnNarrow()}>
         <NavLink icon={Home} to={href('home')} active={route.view === 'home'}>
           Overview
@@ -305,16 +323,17 @@ function SpaceHeader() {
   );
 }
 
-function NavLink({ icon: Icon, to, active, children, badge, peek }) {
+function NavLink({ icon: Icon, to, active, children, badge, peek, depth, dirty }) {
   // `peek`: this row shows a thumbnail of its page when the mouse rests on
   // it (TreePeek.jsx) — not the row she is already on.
   const peekAttr = peek ? (active ? { 'data-peek-quiet': '' } : { 'data-peek': peek }) : null;
   return (
-    <a className="st-nav-item" href={to} aria-current={active ? 'page' : undefined} {...peekAttr}>
+    <a className="st-nav-item" href={to} aria-current={active ? 'page' : undefined} style={depth ? { '--depth': depth } : undefined} {...peekAttr}>
       <span className="st-nav-emoji">
         <Icon size={15} />
       </span>
       <span className="st-nav-label">{children}</span>
+      {dirty && <span className="st-dirty-dot" title="Unsaved changes" />}
       {badge != null && <Badge tone="purple">{badge}</Badge>}
     </a>
   );

@@ -28,7 +28,7 @@ async function liveIds() {
 
 export async function refreshSentIn() {
   const backend = getBackend();
-  if (!openKinds().length || typeof backend?.readSentIn !== 'function') return sentIn.set({ status: 'none' });
+  if (!openKinds().length || ws.get().user?.pages || typeof backend?.readSentIn !== 'function') return sentIn.set({ status: 'none' });
   if (sentIn.get().status === 'loading') return undefined;
   sentIn.set((s) => ({ status: s.status === 'ready' ? 'ready' : 'loading', error: null }));
   try {

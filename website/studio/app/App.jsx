@@ -20,6 +20,10 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import SignIn, { Arrival } from './components/SignIn.jsx';
 import DocPage from './views/DocPage.jsx';
 import Overview from './views/Overview.jsx';
+import { MyOverview, NotYours } from './components/KeepsPages.jsx';
+import { useGranted } from './state/mine.js';
+import { covers } from '../core/grants.js';
+import { docAbs } from './config.js';
 
 const ChangeRequests = lazyView(() => import('./views/ChangeRequests.jsx'));
 const Media = lazyView(() => import('./views/Media.jsx'));
@@ -77,6 +81,7 @@ function Fatal() {
 
 function Frame({ viaStage }) {
   const route = useRoute();
+  const granted = useGranted();
   const [entering] = useState(!!viaStage); // came in through the door: rise into place as the stage clears
   const sidebar = useUi((s) => s.sidebar);
   const palette = useUi((s) => s.palette);
@@ -109,9 +114,13 @@ function Frame({ viaStage }) {
   }, []);
 
   let view;
-  switch (route.view) {
+  const home = granted ? <MyOverview /> : <Overview />;
+  const theirs = !granted || ['home', 'changes', 'settings'].includes(route.view);
+  const kept = granted && ['docs', 'history'].includes(route.view) && route.rest;
+  if (!theirs && !(kept && covers(granted, docAbs(route.rest)))) view = kept ? <NotYours rel={route.rest} /> : <NotYours />;
+  else switch (route.view) {
     case 'docs':
-      view = route.rest ? <DocPage rel={route.rest} /> : <Overview />;
+      view = route.rest ? <DocPage rel={route.rest} /> : home;
       break;
     case 'changes':
       view = <ChangeRequests id={route.rest || null} />;
@@ -141,7 +150,7 @@ function Frame({ viaStage }) {
       view = <HistoryView path={route.rest} />;
       break;
     default:
-      view = <Overview />;
+      view = home;
   }
 
   return (

@@ -23,6 +23,7 @@ import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
 import { setNavTitle } from '../state/tree.js';
+import { useGranted } from '../state/mine.js';
 import { liveUrlFor } from '../state/pages.js';
 import { docAbs } from '../config.js';
 import { displayUrl, assetRef } from '../lib/assets.js';
@@ -156,6 +157,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   const [iconOpen, setIconOpen] = useState(false);
   const preview = useSettings((s) => s.preview);
   const width = useSettings((s) => s.width);
+  const granted = !!useGranted(); // the title is in the tree as well, which isn't theirs
   const spellcheck = useSettings((s) => s.spellcheck);
   const outlineOn = useSettings((s) => s.outline);
   const rightPanel = useUi((s) => s.rightPanel);
@@ -329,6 +331,8 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
                 className="st-title-input"
                 value={title}
                 placeholder="Page title"
+                readOnly={granted}
+                title={granted ? 'An admin of the site names the pages' : undefined}
                 onChange={changeTitle}
                 onEnter={() => editor?.commands.focus('start')}
                 aria-label="Page title"
