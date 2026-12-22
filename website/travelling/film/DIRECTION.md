@@ -40,14 +40,16 @@ first in a thought, then on a screen: it is the same picture
    **recording**: a screen, that someone holds over their head, exactly
    where the thought was. (`onfilm`)
 5. It has to be carried. First to their own desk, high over the city, where
-   they watch it alone, draw it on an empty board, and stick three questions
-   on the screen. (`desk`) Then one colleague: can they follow it? A piece is
+   they watch it alone and do not know yet what to do with it. (`desk`) Then
+   they do: they draw it on an empty board, and stick three questions on the
+   screen. (`notes`) Then one colleague: can they follow it? A piece is
    missing in what they make of it, and it is drawn once more. (`peer`)
    Then nobody is waiting; a time has to be found that suits everyone.
    (`plan`) Then a round table, questions, and the same thread over every
    head. (`together`) What came of it is packed and goes on, to another
    group, the community, the cabinet. (`packet`) It isn't only about
-   surgery. (`wider`) And who may see it, and for how long? Four units had to
+   surgery. (`wider`) Then others want to do it too, and it all starts again,
+   this time drawn on a whiteboard. (`teach`) And who may see it, and for how long? Four units had to
    decide. (`units`)
 6. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
@@ -177,7 +179,7 @@ The owner, 2026-12-22, about three things at once. They hold for every scene.
 camera, who is on · `acting.js` how to act (keyframes, exact grips, squash) ·
 `scenes/<name>.js` one file per scene; `troupe.js`, `round.js` and
 `wider-acts.js` help several people act in one ·
-`improv.js` going on without a loop; `operator.js` who holds the camera ·
+`improv.js` going on without a loop, `life.js` and `lives.js` for one and for several, `marker.js` drawings on a whiteboard; `operator.js` who holds the camera ·
 `scripts/film-strip.mjs` draws a contact sheet, `scripts/travelling-motion.mjs` measures. Read `kit.js`, `hero.js`
 and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
 their level is the standard).
@@ -319,20 +321,24 @@ Parts: your hands, your words, your way with a patient.
   everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's. The little finger is up.
 - *Place.* It has a weight: it leans over, they go after it.
 
-### desk: "You see it first. What goes further is up to you."
+### desk: "You see it first. And now?"
 - *Journey* (the owner: "the doctor phsycially carries a large screen, and
   that screen still shows the recording as the screen moves through being
   carried"). Through the building with it over their head (`carry.js`).
   Where the wall opens there is a window this time, and a city (`office.js`;
   it is cut to the window in its shader, for the floor is transparent).
-- *Place.* It is day, and the board is empty (the owner: "an opportunity
-  where he can draw on the white board, write notes and then stick to the
-  screen which he takes further"). Watch, stop, run it back, watch that
-  slowly. Then it is acted out ("He should physically draw … sophisticated
-  pixar manouvres"): off on the chair, the curve on the board with all of
-  them, three notes beside it, and those carried to the screen's edge, the
-  third on the forehead. After that they look out of the window now and then.
-  Who comes back finds them there, with all of it done.
+- *Place.* It is day, the board is empty, and they have no idea yet (the owner:
+  "he watches it, gets bored, spins his chair, starts walking to the back, to
+  the window, gazing outside. Sips a cup of coffee, notices its cold gets a
+  fresh cup of coffee, arbitrarily repeats these motions in random order
+  because he's idle until the next scroll"). Never the same order twice.
+
+### notes: "Write down what you see. What goes further is up to you."
+- *Journey.* None: same room. From wherever they were idling, back to the desk.
+- *Place.* (The owner: "He should physically draw … sophisticated pixar
+  manouvres".) Off on the chair, the curve on the board with all of them,
+  three notes beside it, and those carried to the screen's edge, the third on
+  the forehead. Who comes back finds them there, with all of it done.
 
 ### peer: "Then show one colleague. Can they follow it?"
 - *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
@@ -379,6 +385,23 @@ Parts: your hands, your words, your way with a patient.
   go. One after the other, each a small acted piece (`wider-acts.js`); the
   one who gives care learns something in it too. All three wear the camera. These are what it is for, not cases that
   took place: nobody outside a neonatal unit has described theirs yet.
+
+### teach: "Then others want to do it too. Show them how. And it starts again."
+- *The joke, and the lesson* (the owner: "the doctor eventually has to teach
+  other staff the same procedure, so that's when the whole thing starts again
+  but as a 2D animation on a whiteboard"). The procedure is ours: record it,
+  watch it alone, then with one, then with all, pass it on. Not the medical one.
+- *The drawing* (`marker.js`; "not just slides, he somehow figured out how to
+  2D animate with a marker"). One drawing that goes on, never a next picture:
+  what is in their head goes into the camera, comes out on a screen, is packed
+  and sent. Ten drawings a second, every line put down anew and never quite
+  where it was. It ends with them at a whiteboard, on which it begins.
+- *Place.* Two taps with the marker and it goes. Nobody explains how. They point
+  along, write a note, stick it on, answer a question, wave back at the board,
+  and see themselves standing there. Then the cloth, with a jump at the top of
+  every stroke; one in the class was still writing, and the pale one has hands
+  before their eyes in good time. **This is the one place that loops**, because
+  that is the point; who asks and who still writes is another one each time.
 
 ### units: "Who may see it? How long is it kept? Four neonatal units had to decide. Ask them how."
 - *Journey.* The recording comes out of the box, large, goes back from us,

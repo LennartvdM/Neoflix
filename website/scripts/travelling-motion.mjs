@@ -157,6 +157,11 @@ export function read({ name, at, p }) {
   }
   return { name, n: p.length, way: moves.reduce((a, b) => a + b, 0) / (moves.length || 1), still: moves.filter((x) => x < 0.02).length / (moves.length || 1), snap, leaps, shakes, again };
 }
+/** What is nowhere at all (NaN) is not seen, and so not missed: a whole class of hands, once. */
+const nowhere = tracks.filter((t) => t.p.some((q) => q && !q.every(Number.isFinite))).map((t) => t.name);
+if (nowhere.length) {
+  console.log(`✗ nowhere (NaN): ${nowhere.join(', ')}`);
+}
 const all = tracks.filter((t) => t.p.length > 30).map(read);
 const wide = Math.min(52, Math.max(...all.map((r) => r.name.length)));
 const sec = (list) => [...new Set(list.map((t) => (from + t).toFixed(1)))].slice(0, 5).join(' ') + (list.length > 5 ? ' …' : '');
@@ -190,4 +195,4 @@ for n,t in enumerate(T):
 o.save(sys.argv[2])`, `${plot}.json`, plot]);
   fs.unlinkSync(`${plot}.json`);
 }
-process.exit(wrong ? 1 : 0);
+process.exit(wrong || nowhere.length ? 1 : 0);

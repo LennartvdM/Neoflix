@@ -87,7 +87,11 @@ export function grips(one, { x, y, z, rz = 0, s }, up = 0) {
     return reach(one, [x + px * c - py * n, y + px * n + py * c, z + 0.06]);
   };
   // Which hand is which: whoever has turned their back has them the other way round.
-  const [l, r] = Math.cos(one.turn ?? 0) >= -0.01 ? [at(-1), at(1)] : [at(1), at(-1)];
+  // While they turn round the two change places, one before the other: never at once.
+  const k = clamp((Math.cos(one.turn ?? 0) + 0.6) / 0.58);
+  const [a, b, fore] = [at(-1), at(1), 0.14 * Math.sin(Math.PI * k)];
+  const l = b.map((v, i) => mix(v, a[i], k) + (i === 2 ? fore : 0));
+  const r = a.map((v, i) => mix(v, b[i], k) - (i === 2 ? fore : 0));
   return { lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] };
 }
 export function strides(t, from, to, clock) {

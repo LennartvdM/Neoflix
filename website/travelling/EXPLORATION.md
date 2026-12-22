@@ -35,7 +35,8 @@ is in `README.md`; this file is why they were tried.
   moving. From here the player's page is refused.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
-- The new sentences of the story (round 47) are Claude's, on your outline.
+- The new sentences of the story (round 47, and `notes` and `teach` in 61) are
+  Claude's, on your outline.
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
   among the eight questions; the researcher's film spends much of its time on
   both.
@@ -59,6 +60,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 61. And then he has to teach it (2026-12-22, the owner)
+
+**A whiteboard, near the end.** The whole story once more, drawn with a marker,
+and it moves. Expected: a little film in a frame, with him beside it. What makes
+it work is that it is one drawing going on (the thread from their head is in it
+from beginning to end), and that it ends with him, drawn, at a whiteboard on
+which it begins again. That is three deep, and one gets it without a word.
+First the class stood in front of him: the one it is about was not to be seen.
+Now they sit, low and to the right.
+**The desk in two steps.** First he has no idea; the notes come one scroll later.
+**Everybody goes on now, and nobody repeats themselves** (three sessions beside
+this one, one per part of the story): beside, onfilm, desk, peer, plan,
+together, packet, the questions, and the people in the corridors.
+**Found on the way:** a whole class without hands. They were nowhere (NaN), and
+the motion logger did not miss them; it does now. Hands under a screen swapped
+sides in one picture when somebody turned round (`grips` in `carry.js`).
 
 ### 60. How does it look, and excuse me (2026-12-22, the owner)
 

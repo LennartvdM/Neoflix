@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, grow, mix, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
 import { grasp, hold, poses, wide } from '../acting.js';
 import { note } from '../headcam.js';
-import { life } from '../life.js';
+import { idly, life } from '../life.js';
 import { LASTS, SHEET, looks, marker } from '../marker.js';
 import { thinker } from '../thinker.js';
 
@@ -180,8 +180,8 @@ export default function teach({ scene }) {
         one.y = wiping * 0.5 * clamp((high - 0.55) / 0.45) ** 1.5;
         one.roll = -0.16 * wiping * (Math.floor(wipes * PASSES) % 2 ? -1 : 1) * Math.sin(Math.PI * ((wipes * PASSES) % 1)) ** 2;
         // They walk back; a step is a step.
-        one.y += 0.06 * Math.abs(Math.sin(back * Math.PI * 5)) * (back < 1 ? 1 : 0);
-        one.roll += 0.05 * Math.sin(back * Math.PI * 5);
+        one.y += 0.06 * Math.abs(Math.sin(back * Math.PI * 4)) * (back < 1 ? 1 : 0);
+        one.roll += 0.05 * Math.sin(back * Math.PI * 4);
       }
       // On their way in.
       const comes = again ? 1 : seg(t, 0.35, 2.0, io);
@@ -314,7 +314,7 @@ export default function teach({ scene }) {
           const sees = near(Math.atan2(CLASS[asker].x - x, CLASS[asker].z - z) - turned);
           pose.look = mix(pose.look, clamp(sees, -1.1, 1.1), 0.85 * span(s, F + 14.6 + i * 0.12, F + 14.9 + i * 0.12, F + 15.8, F + 16.2));
         }
-        let [hl, hr] = [calm.l || [-0.3, 0.52, 0.26], calm.r || [0.3, 0.52, 0.26]];
+        let [hl, hr] = idly([-0.3, 0.52, 0.26], [0.3, 0.52, 0.26], calm, 1 - hand);
         hr = hold(hr, [[hand, [0.46 + 0.04 * Math.sin(s * 5), 1.92, 0.05]], [says, [0.4, 0.92 + 0.1 * Math.sin(s * 7), 0.3]]]);
         if (i === writer) {
           const writing = (1 - oh) * (1 - sad) * span(s, 1.6, 2.2, ROUND, ROUND + 1);
@@ -352,8 +352,9 @@ export default function teach({ scene }) {
       // They know the words: they wave along, and a hand goes round with it.
       const along = span(s, F + 2.2, F + 2.6, F + 5, F + 5.4);
       const u_ = (s - F) * 1.7;
-      const l_ = hold([-0.36, 0.56, 0.18], [[braces, [-0.16 - 0.14 * peeks, 1.2 - 0.05 * peeks, 0.36]]]);
-      const r_ = hold([0.36, 0.56, 0.18], [[along, [0.34 + 0.13 * Math.sin(u_), 0.92 + 0.1 * Math.sin(u_ * 2), 0.32]], [waves, [0.46 + 0.1 * Math.sin(s * 9 + 1), 1.35, 0.1]], [braces, [0.16, 1.2, 0.36]]]);
+      const [il, ir] = idly([-0.36, 0.56, 0.18], [0.36, 0.56, 0.18], calm, 1 - Math.max(braces, along, waves));
+      const l_ = hold(il, [[braces, [-0.16 - 0.14 * peeks, 1.2 - 0.05 * peeks, 0.36]]]);
+      const r_ = hold(ir, [[along, [0.34 + 0.13 * Math.sin(u_), 0.92 + 0.1 * Math.sin(u_ * 2), 0.32]], [waves, [0.46 + 0.1 * Math.sin(s * 9 + 1), 1.35, 0.1]], [braces, [0.16, 1.2, 0.36]]]);
       pale.position.set(KNOWS.x + offset, 0, KNOWS.z);
       pale.rotation.set(0, KNOWS.turn, 0.05 * braces + (calm.roll || 0));
       pale.look(mix(-0.55 + (calm.look || 0) * 0.5, 0.1, braces), mix((calm.down || 0), 0.3, braces - peeks)).lean(0.05 - 0.15 * braces).hands(l_, r_).bob(clock, 8);

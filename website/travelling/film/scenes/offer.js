@@ -250,7 +250,7 @@ export default function offer({ scene }) {
         Object.assign(doc, { look: mix(to * 0.8 * asks, look, him.mine), down: mix(low * asks, him.down, him.mine), turn: doc.turn + him.turn, tall: doc.tall * him.tall });
       }
       const walks = again ? 0 : span(now, -1.0, -0.85, -0.4, -0.22);
-      const stride = Math.sin((now + 1) * 11);
+      const stride = Math.sin((now + 1) * 8);
       one.y += 0.08 * Math.abs(stride) * walks;
       one.roll += 0.07 * stride * walks;
       if (rest) {
@@ -342,7 +342,7 @@ export default function offer({ scene }) {
           [again ? 0 : span(now, -2.7, -2.52, -2.46, -2.3), [x * 0.44, 0.42, -0.3]],
           [has2 * (x > 0 ? 1 - wipes : 1), side(one, x)],
           // A wipe over the lens.
-          ...(x > 0 && wipes > 0 ? [[wipes, grasp(one, [held.x + 0.2 + 0.05 * Math.sin(now * 24), held.y + 0.02 + 0.05 * Math.cos(now * 24), held.z + 0.2])]] : []),
+          ...(x > 0 && wipes > 0 ? [[wipes, grasp(one, [held.x + 0.2 + 0.05 * Math.sin(now * 10), held.y + 0.02 + 0.05 * Math.cos(now * 10), held.z + 0.2])]] : []),
           [again ? 0 : span(now, THEIRS, THEIRS + 0.18, 4.7, 5.1), [x * 0.5, 0.92, 0.1]],
           [again ? 0 : span(now, 5.0, 5.27, 5.45, ON), [x * 0.3, 1.5, 0.22]], // with them
           [again ? 0 : span(now, 5.7, 5.95, 7.7, 7.9), [x * 0.13, 0.86, 0.34]], // fingers crossed

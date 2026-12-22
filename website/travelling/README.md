@@ -140,7 +140,7 @@ no call: **the visit opens on a station**, on the map, with the track
 running on and the next station at the window's edge. The first scroll
 is already a hop. By the time the questions come, hopping is a habit.
 
-The story is twelve stations on one track that leads to the first
+The story is fourteen stations on one track that leads to the first
 question's hub (`STORY` in `places.js`; Claude's words after the owner's
 outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
