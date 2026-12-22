@@ -27,6 +27,8 @@ import {
   PILE,
   besideBox,
   tracks,
+  SIGN,
+  signposts,
   satellites,
   walked,
   stepsBetween,
@@ -588,6 +590,34 @@ function Satellites({ q, u, depth }) {
       ) : null}
     </>
   );
+}
+
+/**
+ * Where the tracks go that leave the window: a signpost each, at its
+ * edge. Pressing one, or a tick of the wheel over it, goes there.
+ */
+function Signposts({ signs, onGo, onStory }) {
+  return signs
+    .filter((sign) => sign.box)
+    .map((sign, i) => {
+      const [a, b] = sign.goto.split(':');
+      return (
+        <button
+          key={sign.goto}
+          type="button"
+          className="trv-sign"
+          style={{ transform: `translate(${sign.box.x}px, ${sign.box.y}px)`, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
+          data-goto={sign.goto}
+          onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
+        >
+          <span className="trv-sign__face">
+            <span className="trv-sign__tag">{sign.tag}</span>
+            <b>{sign.name}</b>
+            <i aria-hidden="true" style={{ transform: `rotate(${sign.turn}deg)` }}>→</i>
+          </span>
+        </button>
+      );
+    });
 }
 
 // The network's edges do not change: worked out once. So are the lines
@@ -1153,6 +1183,7 @@ export default function Travelling() {
                 {lit && !onStory ? <Satellites q={q} u={u} depth={depth} /> : null}
                 {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
+              {lit && !onStory && !flow && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}
 

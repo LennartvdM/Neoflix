@@ -127,6 +127,16 @@ it at the wall. `LED_IN` counts the sentences on the way in; don't use
 `STORY.length` for that. On a narrow window there is no story, so no way
 out either (`ends` on the panel).
 
+## The signposts
+
+The second depth, "Further on", says where the tracks go that leave the
+window: the next question, and every question that rests on the same
+source (a cross-link, `LINKS`). `signposts` in `world.js` gives each one
+spot at the window's edge, near where its track runs out, clear of
+everything that is or can come up at any depth, so it never moves.
+They are on the glass (window pixels, outside `.trv-world`), not on the
+map. A walked cross-link is drawn on its own track (`walked`).
+
 ## The panel and the route
 
 - **On the way in there is almost no chrome**: the name, "Skip to the
@@ -362,14 +372,6 @@ follows the reader with `replaceState`, so Back leaves the interface.
 - **Where the map starts** moved to the first question ("What do you
   record?"), because the story ends in "ask them how". "What changed
   because of it?" is then the end of the route, not the door.
-
-- **"Further on" shows nothing at rest.** Two steps away is outside the
-  window at the resting zoom, so the second depth lights its pill and
-  changes nothing you can see. It waits on the owner's answer to the
-  larger question: whether the map should show more of the network at
-  rest (smaller nodes that open when you land, or tighter clusters).
-- **The cross-links are drawn, not walked.** No key or tick follows
-  one; a hub or a stop on the route gets you there as a jump.
 
 - **The camera's timings are guesses too:** the tracks laying
   themselves out (.9 s), the hop (`CAMERA` in `world.js`), how far the

@@ -7,12 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **"Further on" shows nothing at rest.** The second depth lights its
-  pill and changes nothing in the window. Either the camera eases out a
-  little at that depth so the next question comes into view, or the
-  depth goes.
-- **The cross-links are drawn, not walked.** Two questions that rest on
-  the same source are joined on the map; no gesture follows the line.
 - **The pile only grows.** At the closing station it could be laid out:
   the cards you carried, as what you take home.
 - The tracks on the light stage are faint next to the cards.
@@ -27,6 +21,27 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 2. "Further on" is a signpost (2026-12-22)
+
+**Expected:** the second depth lit its pill and showed nothing, because
+what is two steps on is a window away. And the cross-links (two
+questions on the same source) were drawn, but nothing followed them. One
+answer to both: at that depth, say at the window's edge where the tracks
+go that leave it.
+
+**Tried:** a small frosted sign per way on, with its reason ("Next",
+"Both rest on Paper 4") and an arrow. Two or three per place. Pressing
+it, or a tick of the wheel over it, goes there, and the way walked is
+drawn over the cross-link itself, not as a flight.
+
+First the sign moved along when the camera made room for the next
+depth; one of them crossed the whole window that way. A signpost that
+walks is not a signpost: each now has one spot that is clear at every
+depth, and stays there.
+
+**Kept.** Easing the camera out instead was not built: the station
+would shrink while someone is reading it.
 
 ### 1. The path ends somewhere (2026-12-22)
 

@@ -380,6 +380,18 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-stage.is-aimed .trv-pile__card.level-1 .trv-pile__tab:hover { box-shadow: 0 0 0 4px var(--accent), var(--shadow-hi); }
 .trv-pile__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* A signpost: where a track goes that leaves the window. It stands on
+   the glass at the window's edge, not on the map, so it is small, flat
+   and frosted: nothing you could take for a station, and it stays
+   where it is while the camera makes room behind it. */
+.trv-sign { position: absolute; left: 0; top: 0; z-index: 7; border: 0; margin: 0; padding: 0; background: none; text-align: left; cursor: pointer; }
+.trv-sign__face { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 100%; height: 100%; padding: 0 44px 0 18px; border-radius: 16px; background: rgba(248, 251, 255, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(28, 28, 110, 0.07), var(--shadow); animation: trv-appear 0.5s var(--d, 0s) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
+.trv-sign__tag { font: 600 10px/1.2 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+.trv-sign b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; }
+.trv-sign i { position: absolute; right: 16px; top: 50%; margin-top: -10px; width: 20px; height: 20px; font: 400 18px/20px var(--text); text-align: center; color: var(--accent); }
+.trv-sign:hover .trv-sign__face { background: #fff; }
+.trv-stage.is-aimed .trv-sign:hover .trv-sign__face { box-shadow: 0 0 0 2px var(--accent), var(--shadow-hi); }
+.trv-sign:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
 /* A sentence of the story: a station that says one thing. Its turn is
    the accent, on its own line. */
 .trv-st.story .trv-st__hd { font-size: 33px; line-height: 1.12; }
@@ -511,6 +523,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   .trv-st,
   .trv-sat,
   .trv-beside,
+  .trv-sign__face,
   .trv-tracks .sight,
   .trv-wayin__on i,
   .trv-hub,

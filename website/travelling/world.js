@@ -386,7 +386,7 @@ export const lens = (cam) => `translate(${VIEW_MID.x - cam.x * cam.s}px, ${VIEW_
  */
 export const DEPTHS = [
   { name: 'Next door', after: 0 }, // the ways on
-  { name: 'Further on', after: 1200 }, // two steps ahead
+  { name: 'Further on', after: 1200 }, // where the tracks go that leave the window (signposts)
   { name: 'Underneath', after: 3000 }, // what it rests on, the film moment
   { name: 'Where it stops', after: 5200 }, // what nobody has said
 ];
@@ -454,8 +454,8 @@ export function tracks() {
 }
 
 /**
- * The way you came. A step along a track (round the hub, or down or up
- * the unit's thread) is drawn on that track; a jump (a hub, a stop on
+ * The way you came. A step along a track (round the hub, down or up
+ * the unit's thread, or over a cross-link) is drawn on that track; a jump (a hub, a stop on
  * the route, a dot in the matrix) is drawn as the flight it was, straight
  * across, because nobody walked the stations in between. Every piece is
  * drawn once, in the track's own direction, however often it was
@@ -473,6 +473,10 @@ export function walked(trail) {
     } else if (u === bu && Math.abs(q - bq) === 1) {
       const from = Math.min(q, bq);
       onTracks.set(`thread${from}:${u}`, line(thread(from, u)));
+    } else if (u === bu && linkOf(q, bq)) {
+      [[q, u], [bq, u]].forEach(([i, j]) => onTracks.set(`spoke${i}:${j}`, line(spoke(i, j))));
+      const l = linkOf(q, bq);
+      onTracks.set(`link${l.a}:${l.b}`, line(link(l)));
     } else if (q !== bq || u !== bu) {
       const [A, B] = q < bq || (q === bq && u < bu) ? [[q, u], [bq, bu]] : [[bq, bu], [q, u]];
       flights.set(`${A}>${B}`, line(edge(centreOf(...A), centreOf(...B), 0.06)));
@@ -647,11 +651,92 @@ export const roundHub = (u, d) => (u + d + UNITS.length) % UNITS.length;
 export const inWorld = (q, u) => q >= 0 && q < QUESTIONS.length && u >= 0 && u < UNITS.length;
 export const cellOf = (q, u) => QUESTIONS[q].cells[u];
 
+/** The cross-link between two questions, if they rest on the same source. */
+export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l.b === q && l.a === i));
+
+/**
+ * FURTHER ON: where the tracks go that leave the window. The next
+ * question is a whole window away at the resting zoom, and so is every
+ * question that rests on the same source, so staying brings up a
+ * signpost for each at the window's edge, where its track runs out of
+ * it (or, when that track is not in view, in its direction). They are
+ * on the glass, not on the map: `box` is in the window's own pixels.
+ *
+ * A signpost never covers anything: it slides along the edge to the
+ * nearest spot clear of the stations, the hubs, the pile and all that
+ * can still come up round the station. It also never moves: the camera
+ * makes room as you stay, so the spot has to be clear wherever the
+ * camera will rest here (`beside` is the card in the hand, which that
+ * depends on). If there is no such spot `box` is null; travelling-check
+ * says so.
+ */
+export const SIGN = { h: 58, inset: 26, pad: 12, from: 2 };
+const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.2, name.length * 10.4));
+const sample = (e, n = 80) =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n;
+    const m = 1 - t;
+    const at = (k) => m * m * m * e.A[k] + 3 * m * m * t * e.c1[k] + 3 * m * t * t * e.c2[k] + t * t * t * e.B[k];
+    return { x: at('x'), y: at('y') };
+  });
+export function signposts(q, u, pile = 0, beside = null) {
+  const cams = DEPTHS.map((_, d) => cameraAt(q, u, d + 1, pile, beside)).slice(SIGN.from - 1);
+  const cam = cams[0];
+  const view = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
+  const seen = (p) => inWindow(cam, p);
+  const ways = [
+    q < LAST
+      ? { goto: `${q + 1}:${u}`, tag: 'Next', name: QUESTIONS[q + 1].short, to: centreOf(q + 1, u), track: sample(thread(q, u)) }
+      : { goto: `s:${CLOSING}`, tag: 'Next', name: STORY[CLOSING].tag, to: storyAt(CLOSING), track: sample(lead(CLOSING)) },
+    ...LINKS.filter((l) => l.a === q || l.b === q).map((l) => {
+      const other = l.a === q ? l.b : l.a;
+      const track = sample(link(l));
+      return { goto: `${other}:${u}`, tag: l.why, name: QUESTIONS[other].short, to: centreOf(other, u), track: l.a === q ? track : track.reverse() };
+    }),
+  ];
+  const taken = [
+    stationAt(q, u),
+    ...under(stationAt(q, u), pile),
+    ...around(q, u, DEPTHS.length).map((a) => a.box),
+    ...QUESTIONS.flatMap((_, i) => [hubBox(i), ...UNITS.map((__, j) => stationAt(i, j)).filter((___, j) => i !== q || j !== u)]),
+    storyBox(CLOSING),
+  ].flatMap((b) => cams.map((c) => ({ ...inWindow(c, b), w: b.w * c.s, h: b.h * c.s })));
+  const from = seen(centreOf(q, u));
+  return ways.map(({ goto, tag, name, to, track }) => {
+    const w = signWidth(tag, name);
+    const lo = { x: SIGN.inset, y: SIGN.inset };
+    const hi = { x: view.w - SIGN.inset - w, y: view.h - SIGN.inset - SIGN.h };
+    const target = seen(to);
+    // Where the track leaves the window, or the edge in its direction.
+    const inside = track.map(seen).filter((p) => p.x > 0 && p.x < view.w && p.y > 0 && p.y < view.h);
+    let aim = inside[inside.length - 1];
+    if (!aim) {
+      const d = { x: target.x - from.x, y: target.y - from.y };
+      const t = Math.min(1, ...['x', 'y'].map((k) => (d[k] ? ((d[k] > 0 ? (k === 'x' ? view.w : view.h) : 0) - from[k]) / d[k] : Infinity)));
+      aim = { x: from.x + d.x * t, y: from.y + d.y * t };
+    }
+    const spots = [];
+    for (let x = lo.x; x <= hi.x; x += 8) spots.push({ x, y: lo.y }, { x, y: hi.y });
+    for (let y = lo.y; y <= hi.y; y += 8) spots.push({ x: lo.x, y }, { x: hi.x, y });
+    let best = null;
+    spots.forEach((p) => {
+      const box = { x: Math.round(p.x), y: Math.round(p.y), w, h: SIGN.h };
+      const mid = { x: box.x + w / 2, y: box.y + SIGN.h / 2 };
+      // Near where the track leaves, and rather toward where it goes than away from it.
+      const far = Math.hypot(mid.x - aim.x, mid.y - aim.y) + 0.35 * Math.hypot(mid.x - target.x, mid.y - target.y);
+      if ((!best || far < best.far) && !taken.some((b) => overlap(box, b, SIGN.pad))) best = { far, box };
+    });
+    if (best) taken.push(best.box);
+    const middle = best && { x: best.box.x + w / 2, y: best.box.y + SIGN.h / 2 };
+    return { goto, tag, name, box: best && best.box, turn: best && Math.round((Math.atan2(target.y - middle.y, target.x - middle.x) * 180) / Math.PI) };
+  });
+}
+
 /** Is (i, j) one of the ways on from (q, u) at this depth? For the matrix. */
 export function isNeighbour(i, j, q, u, depth) {
   const dj = Math.abs(j - u);
   const di = Math.abs(i - q);
-  return (i === q && dj > 0) || (j === u && (di === 1 || (di === 2 && i > q && depth >= 2)));
+  return (i === q && dj > 0) || (j === u && (di === 1 || (depth >= SIGN.from && !!linkOf(q, i))));
 }
 
 // ── addresses: a place can be linked to ─────────────────────────────

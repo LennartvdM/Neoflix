@@ -7,7 +7,7 @@
 //
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
-import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera } from '../travelling/world.js';
+import { STAGE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, stationAt, hubBox, around, cameraAt, satellites, pileBox, besideBox, storyBox, storyAround, storyCamera, signposts } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -125,6 +125,16 @@ places.forEach(([q, u]) => {
         if (!within(cam, box)) problems.push(`${name(q, u)}, depth ${d + 1}, coming from the ${side}: the ${kind} is outside the window`);
         if (!['pile', 'card in the hand', 'station'].includes(kind) && overlap(pile, box, 10)) problems.push(`${name(q, u)}, depth ${d + 1}: the pile runs into the ${kind}`);
       });
+    });
+  });
+});
+// 5. The signposts at the window's edge: every way on has a clear spot,
+//    with and without a pile, wherever the reader came from.
+places.forEach(([q, u]) => {
+  const station = stationAt(q, u);
+  [[0, null], ...sides.map(([, from]) => [PILE.shown, besideBox(station, card, from)])].forEach(([n, beside]) => {
+    signposts(q, u, n, beside).forEach((sign) => {
+      if (!sign.box) problems.push(`${name(q, u)}: no room at the window's edge for the signpost to "${sign.name}"`);
     });
   });
 });
