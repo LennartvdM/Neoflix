@@ -123,7 +123,8 @@ faces. What we do learn from it:
   but the eye must be able to stay near the centre. If it has to go
   somewhere, the camera goes with it.
 - **Never a cut, never a pop.** Things grow, slide, rise, close, come from
-  outside. Colours blend slowly, and nothing large goes from dark to light
+  outside. Outside is further than it looks: a picture beside its words can
+  show 9 units to one side (`../captions.js`), more where the camera turns. Colours blend slowly, and nothing large goes from dark to light
   or back while it is being looked at.
 - **The journey tells something too.** 3.5 to 5.5 seconds in which the
   last question turns into this one. It must make sense without words.

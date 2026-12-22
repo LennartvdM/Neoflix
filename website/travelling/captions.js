@@ -51,14 +51,20 @@ const STORY = {
 const ANSWERS = {
   recorded: [{ ...LEFT, film: [0.665, 0.51, 0.76] }, OVER, { ...RIGHT, words: [0.69, 0.52, 0.27, 'middle'], edge: [0.69, 0.175, 0.24] }, LEFT],
   family: [RIGHT, RIGHT, LEFT, RIGHT],
-  staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-4.3, -1.95, 0.4].map((z) => [0, 2.8, z]), stalk: [58, 32, 6] }, LEFT, RIGHT, LEFT], // at the three gates
+  staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-4.3, -1.95, 0.4].map((z) => [0, 2.8, z]), stalk: [58, 32, 6] }, LEFT, RIGHT, { ...LEFT, on: [[-0.8, 2.55, -1.95], [0.8, 2.6, 0.4]], stalk: [18, 18] }], // at the gates
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
   shown: [{ ...RIGHT, film: [0.345, 0.5, 0.77] }, LEFT, RIGHT, RIGHT],
   // What is thrown away goes off to the left, what stays goes into the cabinet: there.
-  kept: [RIGHT, LEFT, OVER, OVER],
+  // Philadelphia's two hospitals each have their ring of days.
+  kept: [
+    { ...RIGHT, edge: [0.685, 0.175, 0.24], on: [[-2.05, 2.75, 0], [2.85, 3.05, -0.55]], stalk: [18, 18] },
+    LEFT,
+    { ...LEFT, film: [0.645, 0.56, 0.76], edge: [0.05, 0.175, 0.19], on: [[-1.98, 3, 0], [1.28, 4.1, 0]], stalk: [14, 14] },
+    OVER,
+  ],
   firstlook: [LEFT, RIGHT, OVER, LEFT],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
-  room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, LEFT],
+  room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], edge: null, on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   // Leiden's three things take the whole floor, each with its own words before it.
   changed: [
     { film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.12, 0, 2.12].map((x) => [x, 0.14, 1.3]) },

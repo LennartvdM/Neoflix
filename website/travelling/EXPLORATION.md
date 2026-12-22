@@ -17,9 +17,11 @@ is in `README.md`; this file is why they were tried.
   recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- **Words said at things** (43): only Leiden's gates and its three changes do
-  it. Vienna's three changes, the two hospitals of "28 days, or 45", hands,
-  words and patient in "On film" could too.
+- **Vienna's three changes** come one after another in the same spot: the
+  part that is said could light up while its thing is there (44).
+- **Who rises from the floor at "What changed"** (Philadelphia, Melbourne:
+  not said): the curious one grows out of nothing in the middle of the room.
+  Could walk in (44).
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -47,6 +49,29 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 44. Each part said at its own thing (2026-12-22)
+
+**Expected:** an answer in parts should not need a list, when the parts are
+standing there. "28 days, or 45." was a sentence over two rings, and which was
+which was left to the reader.
+
+**Now** four more answers do what Leiden's gates did: each hospital's days
+stand on its own ring, "deleted after use" hangs over the recording that
+falls apart and "stay in the medical record" over the cabinet it goes into,
+the two yeses over Melbourne's two gates, doctors and nurses over their own
+screens. When the camera follows a recording into the drawer, the words of
+what it leaves behind go before they are cut off. **Kept.**
+
+**Not:** Leiden's "hands only" (its second part is about cameras that are not
+there at the same time) and Vienna's three changes (one spot, one after
+another).
+
+**Learnt:** the picture sits elsewhere since 43, so the window sees further to
+one side, and people who came "from outside" were growing out of nothing in
+view. A script that follows everyone in the film for half a minute found it at
+two places; they come from further now. Whoever moves a picture in
+`captions.js` moves its edges too.
 
 ### 43. No more cards (2026-12-22, the owner)
 

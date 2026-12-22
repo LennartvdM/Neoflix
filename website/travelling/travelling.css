@@ -661,12 +661,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__label { padding-bottom: calc(var(--stalk, 0px) + 6px); }
 .trv-words__label::after { content: ''; position: absolute; left: 50%; bottom: 0; height: var(--stalk, 0px); border-left: 1.5px solid rgba(28, 28, 110, 0.35); }
 .trv-words__at.foot { text-align: left; }
-.trv-words__at.foot .trv-words__edge { position: relative; margin-top: 18px; }
+.trv-words__at .trv-words__edge { position: relative; margin-top: 22px; }
 .trv-words__at.foot > :first-child { margin-top: 0 !important; }
 .trv-words.middle .trv-words__at.foot .trv-words__under { justify-content: flex-start; }
 /* They come up where they stand, in their own time. */
 .trv-words__tag, .trv-words__h, .trv-words__turn, .trv-words__b, .trv-words__parts li, .trv-words__label { opacity: 0; }
 .trv-words .on, .trv-words__parts.on li, .trv-words__edge .trv-words__tag { opacity: 1; }
+.trv-words .trv-words__label.on { opacity: var(--seen, 1); }
 .trv-words__tag.on, .trv-words__h.on, .trv-words__turn.on, .trv-words__b.on, .trv-words__parts.on li, .trv-words__label.on { animation: trv-said 0.8s var(--d, 0s) cubic-bezier(0.2, 0.6, 0.3, 1) backwards; }
 @keyframes trv-said { from { opacity: 0; filter: blur(6px); } }
 .trv-words.gone * { animation: none !important; }

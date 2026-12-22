@@ -250,7 +250,8 @@ export default function kept({ scene } = {}) {
   const crowd = [
     { x: -2.95, from: -7, tone: ROLE.doctor },
     { x: -0.78, from: -6, tone: ROLE.other },
-    { x: 1.4, from: 7, tone: ROLE.nurse },
+    // On this side the window reaches far (captions.js): so a longer way, and more time for it.
+    { x: 1.4, from: 11, tone: ROLE.nurse, early: 1.1, late: 1.1 },
   ].map((one) => ({ ...one, p: person({ tone: one.tone, size: 0.92 }) }));
   const visitor = person({ tone: ROLE.nurse });
   const guard = person({ tone: ROLE.doctor });
@@ -413,8 +414,8 @@ export default function kept({ scene } = {}) {
 
       // Leiden.
       const lei = run(0) % DRAWER;
-      crowd.forEach(({ p, x, from }, i) => {
-        const k = seg(lei, 0.9 + i * 0.2, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2, ease.in));
+      crowd.forEach(({ p, x, from, early = 0, late = 0 }, i) => {
+        const k = seg(lei, 0.9 + i * 0.2 - early, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2 + late, ease.in));
         const looks = mix(1, -1, seg(lei, 3 + i * 0.1, 3.7 + i * 0.1)); // first the one, then the other
         const way = (from < 0 ? -1 : 1) * (lei < 3.5 ? 1 : -1); // towards their place, and back
         p.position.set(mix(from, x, k), 0, 2.35 - 0.25 * (i % 2));
@@ -425,13 +426,13 @@ export default function kept({ scene } = {}) {
       // The last one to go comes back for the drawer.
       if (lei > 11.2) {
         const { p } = crowd[2];
-        const near = seg(lei, 11.6, 12.8);
-        const off = seg(lei, 14.4, 15.8, ease.in);
+        const near = seg(lei, 11.25, 12.8);
+        const off = seg(lei, 14.4, 15.95, ease.in);
         const reach = span(lei, 12.5, 13, 13.6, 14.1);
         const turned = seg(lei, 14.1, 14.7);
-        p.position.set(mix(7.6, 4.08, near) + 4 * off, 0, 0.66 + 0.5 * off);
+        p.position.set(mix(10.6, 4.08, near) + 6.5 * off, 0, mix(3.2, 0.66, near) + 2.6 * off);
         stroll(p, mix(-Math.PI / 2 - 0.65 * seg(near, 0.7, 1), -Math.PI * 1.5, turned), p.position.x, 1 - seg(near, 0.8, 1) + clamp(off * 4));
-        grow(p, L * here * clamp(near * 5) * clamp((1 - off) * 4), 0.92);
+        grow(p, L * here * clamp(near * 12) * clamp((1 - off) * 12), 0.92);
         // One hand, on the grip, for as long as it takes; and then a look, whether it stays.
         p.lean(0.4 * reach).look(-0.1, 0.7 * seg(near, 0.7, 1) * (1 - turned));
         p.updateWorldMatrix(true, false);
@@ -451,7 +452,7 @@ export default function kept({ scene } = {}) {
       const vie = run(1) % LAP;
       visitor.visible = V * here > 0.01;
       if (visitor.visible) {
-        const x = mix(-4.9, -1.75, seg(vie, 1.6, 3.6, ease.out)) + 3.3 * seg(vie, 4.8, 7) + 3.4 * seg(vie, 12, 13.7, ease.in);
+        const x = mix(-10.3, -1.75, seg(vie, 0.2, 3.6, ease.out)) + 3.3 * seg(vie, 4.8, 7) + 5 * seg(vie, 12, 13.9, ease.in);
         const walks = Math.max(1 - seg(vie, 2.8, 3.6), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.8, 12.3));
         // Nothing. Then the head, over the shoulder; the rest hardly follows. And back, and off.
         const round = span(vie, 9.6, 10.1, 11.3, 11.8);
@@ -459,7 +460,7 @@ export default function kept({ scene } = {}) {
         stroll(visitor, Math.PI * (1 - 0.4 * walks) - 0.75 * round, x, walks);
         visitor.look(0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round, -0.75 * (1 - round) * (1 - seg(vie, 11.6, 12.3)) + 0.3 * round);
         visitor.hands([-0.075, 0.5, -0.42], [0.075, 0.46, -0.42]);
-        grow(visitor, V * here * clamp((x + 4.9) * 1.2) * clamp((4.9 - x) * 1.2), 1.04);
+        grow(visitor, V * here * clamp((x + 10.3) * 1.2) * clamp((6.5 - x) * 1.2), 1.04);
       }
 
       // Rings of places.

@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, SOURCES } from './places.js';
-import { SEAMS_OPEN_AT, DEPTHS, cellOf, sceneOf } from './world.js';
+import { STAGE, SEAMS_OPEN_AT, DEPTHS, cellOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 
 /**
@@ -102,7 +102,11 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       raf = requestAnimationFrame(tick);
       at.on.forEach((point, n) => {
         const p = flightRef.current.where?.(...point);
-        if (p && labelRef.current[n]) labelRef.current[n].style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
+        const el = labelRef.current[n];
+        if (!p || !el) return;
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
+        // The camera may leave a thing behind; its words go before they are cut off.
+        el.style.setProperty('--seen', Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - 100) / 60)).toFixed(2));
       });
     };
     tick();
