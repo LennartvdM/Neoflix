@@ -235,9 +235,12 @@ export const storyAt = (k) => shift(WAY[k]);
 // What a sentence's track leads to: the next one, the first question's
 // hub after the last on the way in; the closing one hangs on the last hub.
 const onward = (k) => (k === CLOSING ? hubAt(LAST) : k < LED_IN - 1 ? storyAt(k + 1) : hubAt(START.q));
+// A sentence with a film in its card (`reel`) is taller by that much.
+const REEL_H = 150;
 export const storyBox = (k) => {
   const c = storyAt(k);
-  return { x: c.x - STATION.w / 2, y: c.y - STATION.h / 2, w: STATION.w, h: STATION.h };
+  const h = STATION.h + (STORY[k].reel ? REEL_H : 0);
+  return { x: c.x - STATION.w / 2, y: c.y - h / 2, w: STATION.w, h };
 };
 // The whole map, in its own units.
 export const MAP = {

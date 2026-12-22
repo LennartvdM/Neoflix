@@ -139,6 +139,18 @@ where an answer comes from is said once, in the panel, and why two
 questions are tied is on the track during a hop and on the signpost at
 rest.
 
+## The film at "On film"
+
+One sentence has a film in its card (`reel` in `places.js`, `Reel` in
+`Travelling.jsx`): the clip plays once after landing, up to `until`, and
+stays on that frame. Visitors with reduced motion, Save-Data or little
+memory get the last frame as a still, and so does the card in the hand.
+If the clip changes, make both stills again (`first`, `last`). The quote
+beside it waits until the film has stopped.
+
+A film moment's still is laid so that the one who speaks is in the
+corner that shows (`face`, `wide`; `stillOf`). A new one needs both.
+
 ## Stepping back
 
 Pressing the hub you are at, or "All four" beside the units, moves the

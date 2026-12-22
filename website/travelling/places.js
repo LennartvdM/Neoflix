@@ -26,6 +26,10 @@
  * A `null` cell is a unit that has not answered. It is still a place:
  * it can be travelled to and renders "Not said."
  *
+ * `film`  = a moment with a line from the subtitles. `face` is where in
+ *           the still the one who says it is (0-1), `wide` how wide the
+ *           still is laid, so that the face is in the part of the card
+ *           that shows. The quote must never stand by somebody else.
  * `under` = what the question rests on, as [source, short name].
  * `edge`  = what nobody has said.
  * `pages` = ids in TOOLBOX_TREE where the published toolbox holds
@@ -86,6 +90,11 @@ export const STORY = [
     h: "On film, they see how.",
     turn: "So do you.",
     parts: ["Your hands.", "Your words.", "Your way with a patient."],
+    // The moment, dissolved into the card, the sentence under it: the
+    // owner's clip "skills" from the hands at work back to the one who
+    // watches them, stopped before its thought bubbles come in (`until`,
+    // seconds). The stills are its first frame and the one it stops on.
+    reel: { clip: "videos/skills.mp4", until: 3, first: "videos/stills/skills-hands.webp", last: "videos/stills/skills-watched.webp" },
     proof: { q: 7, u: 0 },
   },
   {
@@ -132,7 +141,7 @@ export const QUESTIONS = [
         h: "Every birth, hands only.",
         b: "Two fixed cameras film each stabilization: hands and infant, no sound. Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound.",
         parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound."],
-        film: { frame: "p003", at: "0:05", who: "Ruben", line: "Yes, it’s working." },
+        film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
       {
         h: "The longest list.",
@@ -267,7 +276,7 @@ export const QUESTIONS = [
       {
         h: "The people in it.",
         b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
-        film: { frame: "p023", at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
+        film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
       null,
       {
@@ -291,7 +300,7 @@ export const QUESTIONS = [
       {
         h: "Doctors and nurses, together.",
         b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
-        film: { frame: "p047", at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
+        film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
       {
         h: "Everyone who gives care.",
@@ -322,7 +331,7 @@ export const QUESTIONS = [
         b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
         parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
         all: "Each was checked on a later recording.",
-        film: { frame: "p131", at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
+        film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {
         h: "What it saw in Leiden.",

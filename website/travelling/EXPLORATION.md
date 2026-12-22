@@ -20,6 +20,10 @@ is in `README.md`; this file is why they were tried.
 
 ## For the owner
 
+- The clip "skills" has some red and orange in it (the curtain, the
+  hair), against "no warm colours". Left as it is: it is your own
+  illustration, and it is on screen for three seconds.
+
 - The closing sentence and its three parts are Claude's words after the
   toolbox's Quick-start (a familiar routine procedure, a smartphone,
   watching with those involved, privacy and support first). To rewrite
@@ -28,6 +32,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 8. The one sentence about film is on film (2026-12-22)
+
+**Expected:** the site is about filming your work, and nothing on it
+moved. One film, at the one sentence that is about it, would say more
+than the sentence.
+
+**Tried:** the owner's own clip "skills" turned out to *be* the sentence.
+It opens on a hand at work and draws back until you see that the hand is
+on a screen and someone is watching it: "On film, they see how. So do
+you." It plays once, dissolved into the card with the words under it,
+and stops at three seconds, before its thought bubbles come in. Then the
+session's quote comes up beside it, as the evidence.
+
+Once, not in a loop: a loop beside a sentence keeps asking to be looked
+at. And only here: film at every station would be wallpaper.
+
+**Found on the way:** the quote cards showed the middle of their still,
+and at two of the four the speaker was not in it. "Ruben" stood by a
+colleague's face. Each still now says where its speaker is.
+
+**Kept.**
 
 ### 7. Stepping back: all four answers at once (2026-12-22)
 

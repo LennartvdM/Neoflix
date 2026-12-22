@@ -1,5 +1,7 @@
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { prefersReducedMedia } from '../lib/utils/reducedMedia';
+import { assetUrl as media } from '../lib/utils/assetUrl';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY } from './places.js';
 import {
   STAGE,
@@ -405,6 +407,50 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, r
 }
 
 /**
+ * The film in a sentence's card: the moment, dissolved into the dark,
+ * with the words under it. It is there (still) one step before, plays
+ * once when the camera has come down, and stays on its last frame: it
+ * says one thing and then holds still, so there is something to read.
+ * Without motion, or if it cannot play, it is that last frame.
+ */
+function Reel({ reel, play, carried }) {
+  const ref = useRef(null);
+  const [still, setStill] = useState(() => carried || prefersReducedMedia());
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return undefined;
+    if (!play) {
+      video.pause();
+      video.currentTime = 0;
+      return undefined;
+    }
+    let raf = 0;
+    let live = true;
+    const watch = () => {
+      if (video.currentTime >= reel.until) video.pause();
+      else raf = requestAnimationFrame(watch);
+    };
+    video.play().then(
+      () => live && watch(),
+      () => live && setStill(true)
+    );
+    return () => {
+      live = false;
+      cancelAnimationFrame(raf);
+    };
+  }, [play, still, reel]);
+  return (
+    <span className="trv-reel" aria-hidden="true">
+      {still ? (
+        <img src={media(reel.last)} alt="" />
+      ) : (
+        <video ref={ref} src={media(reel.clip)} poster={media(reel.first)} muted playsInline preload="metadata" disablePictureInPicture onError={() => setStill(true)} />
+      )}
+    </span>
+  );
+}
+
+/**
  * A sentence of the story: a station like any other, on the way in. It
  * says one thing; its turn (the short second half) is the accent.
  */
@@ -421,7 +467,7 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
       ref={ref}
       type={carried ? undefined : 'button'}
       aria-hidden={carried ? 'true' : undefined}
-      className={`trv-st story ${reach}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${read ? ' read' : ''}`}
+      className={`trv-st story ${reach}${beat.reel ? ' reeled' : ''}${here && dark && !lit ? ' coming' : ''}${carried ? ' carried' : ''}${read ? ' read' : ''}`}
       style={{ left: at.x, top: at.y, width: at.w, height: at.h, '--hs': '46px', '--d': `${Math.min(d, 6) * 70}ms` }}
       tabIndex={carried ? undefined : reach === 'next' ? 0 : -1}
       aria-current={here && !carried ? 'true' : undefined}
@@ -429,6 +475,7 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
       data-goto={here ? undefined : `s:${k}`}
       onClick={here ? undefined : () => onStory(k)}
     >
+      {beat.reel && (here || (s != null && d === 1)) ? <Reel reel={beat.reel} play={here && !!lit && !carried} carried={carried} /> : null}
       <span className="trv-st__city">{beat.mark}</span>
       <span className="trv-st__tag">{beat.tag}</span>
       <span className="trv-st__hd">
@@ -540,6 +587,25 @@ const middleOfCard = (name) => {
 };
 
 /**
+ * A film moment's still, laid so that whoever says the line is in the
+ * corner of the card that is not under the station (right and above).
+ * `after`: seconds to wait, where the station has a film of its own to
+ * show first.
+ */
+const FACE_AT = { x: 0.71, y: 0.25 };
+const stillOf = (film, box, after = 0) => {
+  const w = film.wide;
+  const h = (w * 406) / 720;
+  const place = (want, size, room) => Math.round(Math.max(room - size, Math.min(0, want)));
+  return {
+    backgroundImage: `url(${media(`videos/session/${film.frame}.webp`)})`,
+    backgroundSize: `${w}px auto`,
+    backgroundPosition: `${place(box.w * FACE_AT.x - film.face[0] * w, w, box.w)}px ${place(box.h * FACE_AT.y - film.face[1] * h, h, box.h)}px`,
+    animationDelay: after ? `${after}s` : undefined,
+  };
+};
+
+/**
  * What stands round the story's stations: the people beside you (always
  * there, they are part of the map) and, under the station you are on,
  * the film moment it points at.
@@ -561,10 +627,9 @@ function StoryAround({ s, lit }) {
         <div
           key={`${beat.id}-film`}
           className="trv-sat film"
-          style={{ ...box, backgroundImage: `url(${import.meta.env.BASE_URL}videos/session/${cell.film.frame}.webp)` }}
+          style={{ ...box, ...stillOf(cell.film, a.box, beat.reel ? beat.reel.until + 0.4 : 0) }}
         >
-          <span className="trv-st__tag">On film · {cell.film.at}</span>
-          <span className="trv-sat__who">{cell.film.who}</span>
+          <span className="trv-st__tag">{cell.film.who} · {cell.film.at}</span>
           <span className="trv-sat__line">{cell.film.line}</span>
         </div>
       ) : null;
@@ -591,10 +656,9 @@ function Satellites({ q, u, depth }) {
         <div
           key={`f${q}:${u}`}
           className="trv-sat film"
-          style={{ ...box(at.film), backgroundImage: `url(${import.meta.env.BASE_URL}videos/session/${cell.film.frame}.webp)` }}
+          style={{ ...box(at.film), ...stillOf(cell.film, at.film) }}
         >
-          <span className="trv-st__tag">On film · {cell.film.at}</span>
-          <span className="trv-sat__who">{cell.film.who}</span>
+          <span className="trv-st__tag">{cell.film.who} · {cell.film.at}</span>
           <span className="trv-sat__line">{cell.film.line}</span>
         </div>
       ) : null}

@@ -85,6 +85,13 @@ function measure(view) {
       if (boxes(node).some((r) => r.left < c.left - 1 || r.right > c.right + 1 || r.top < c.top - 1 || r.bottom > c.bottom + 1)) wrong.push(`outside its card: "${node.data.trim().slice(0, 40)}"`);
     })
   );
+  // What lies under the station keeps its words clear of it.
+  const over = document.querySelector('.trv-view .trv-st.here:not(.carried)').getBoundingClientRect();
+  document.querySelectorAll('.trv-view .trv-sat').forEach((sat) =>
+    each(sat, (node) => {
+      if (boxes(node).some((r) => r.left < over.right - 2 && r.right > over.left + 2 && r.top < over.bottom - 3 && r.bottom > over.top)) wrong.push(`under the station: "${node.data.trim().slice(0, 40)}"`);
+    })
+  );
   each(document.querySelector('.trv-st.here .trv-st__hd'), (node) => {
     for (const word of node.data.matchAll(/\S+/g)) {
       const rows = new Set(boxes(node, word.index, word.index + word[0].length).map((r) => Math.round(r.top)));

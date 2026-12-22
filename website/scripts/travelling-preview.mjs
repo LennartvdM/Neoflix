@@ -6,7 +6,7 @@
  *
  * Built from the real source, not a copy of it, with three swaps:
  *   - React comes from a CDN instead of the bundle;
- *   - the film stills are data URIs in the file (`window.__FRAMES`);
+ *   - the stills and the clip are data URIs in the file (`window.__MEDIA`);
  *   - there is no router: a <Link> is an ordinary link to the live site.
  * The fonts come from Google here, because the file has no site next to
  * it to serve them. That is for the preview only: the site hosts its own
@@ -15,10 +15,10 @@
  * Not part of build.sh; nothing on the site uses it.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { QUESTIONS } from '../travelling/places.js';
+import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,15 +28,17 @@ if (!out) {
   process.exit(1);
 }
 
-const frames = {};
-for (const cell of QUESTIONS.flatMap((question) => question.cells)) {
-  if (!cell?.film) continue;
-  const file = resolve(site, `public/videos/session/${cell.film.frame}.webp`);
-  if (!existsSync(file)) throw new Error(`no still for ${cell.film.frame}`);
-  frames[cell.film.frame] = `data:image/webp;base64,${readFileSync(file).toString('base64')}`;
-}
+// Everything it shows from public/, as data URIs under its path.
+const TYPES = { '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const media = {};
+const take = (path) => {
+  const file = resolve(site, 'public', path);
+  if (!existsSync(file)) throw new Error(`not in public/: ${path}`);
+  media[path] = `data:${TYPES[extname(path)]};base64,${readFileSync(file).toString('base64')}`;
+};
+QUESTIONS.flatMap((question) => question.cells).forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+STORY.forEach(({ reel }) => reel && [reel.clip, reel.first, reel.last].forEach(take));
 
-const STILL = '${import.meta.env.BASE_URL}videos/session/${cell.film.frame}.webp';
 const shims = {
   react: 'module.exports = window.React;',
   'react-dom/client': 'module.exports = window.ReactDOM;',
@@ -64,8 +66,11 @@ const result = await build({
           return { path, namespace: 'shim' };
         });
         b.onLoad({ filter: /.*/, namespace: 'shim' }, ({ path }) => ({ contents: shims[path] }));
+        b.onLoad({ filter: /utils\/assetUrl\.js$/ }, () => ({
+          contents: "export const assetUrl = (path) => { if (!window.__MEDIA[path]) throw new Error('not packed: ' + path); return window.__MEDIA[path]; };",
+        }));
         b.onLoad({ filter: /Travelling\.jsx$/ }, ({ path }) => {
-          const contents = readFileSync(path, 'utf8').replaceAll(STILL, '${window.__FRAMES[cell.film.frame]}');
+          const contents = readFileSync(path, 'utf8');
           if (contents.includes('import.meta')) throw new Error('Travelling.jsx uses import.meta in a way the preview does not know');
           return { contents, loader: 'jsx' };
         });
@@ -93,9 +98,9 @@ ${text('.css')}
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>window.__FRAMES = ${JSON.stringify(frames)};</script>
+<script>window.__MEDIA = ${JSON.stringify(media)};</script>
 <script>${js}</script>
 `;
 mkdirSync(dirname(resolve(out)), { recursive: true });
 writeFileSync(out, page);
-console.log(`travelling-preview: ${out}, ${Math.round(page.length / 1024)} kB, ${Object.keys(frames).length} stills`);
+console.log(`travelling-preview: ${out}, ${Math.round(page.length / 1024)} kB, ${Object.keys(media).length} images and clips`);
