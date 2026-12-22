@@ -7,6 +7,7 @@
 //   node scripts/travelling-hop.mjs <out.png> <address> <key> [seconds,…] [WxH]
 //   node scripts/travelling-hop.mjs hop.png "?q=what-is-recorded&unit=leiden" ArrowDown
 //   node scripts/travelling-hop.mjs hop.png "" .trv-wayin__skip   (a jump: click that instead)
+//   node scripts/travelling-hop.mjs hop.png "" ArrowDown+ArrowDown   (the second step: twelve seconds after the first)
 //
 // Opens the built page (dist/, so: bash build.sh first), waits there for
 // six seconds, presses the key and puts the moments on one sheet.
@@ -68,8 +69,13 @@ const go = async (ms, step = 50) => {
   }
 };
 await go(6000, 100);
-if (/^[.[]/.test(key)) await page.evaluate((what) => document.querySelector(what).click(), key);
-else await page.keyboard.press(key);
+const press = (what) => (/^[.[]/.test(what) ? page.evaluate((s) => document.querySelector(s).click(), what) : page.keyboard.press(what));
+const keys = key.split('+');
+for (const before of keys.slice(0, -1)) {
+  await press(before);
+  await go(12000, 100);
+}
+await press(keys.at(-1));
 const shots = [];
 let now = 0;
 for (const moment of moments) {

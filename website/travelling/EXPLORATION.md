@@ -7,6 +7,10 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **First person in more places.** "What is recorded" is where the units
+  differ in who carries the camera (Vienna glasses, Philadelphia from above,
+  Melbourne on magnets): there each unit's own view could be stepped into
+  the same way.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - On film: the card with the evidence hangs over the student at 1440.
@@ -37,6 +41,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 30. Through the camera on their forehead (2026-12-22)
+
+**The owner:** "The surgeons are wearing go pros on their heads, or special
+recording glasses ... showing the sightlines of the go pro, then the camera
+joins the sightlines and you watch the character act in first person and
+then that first person becomes a screen that's reviewed by others."
+
+**Before:** the black box opened by itself, by magic. Nobody filmed. The
+story said "so we record it" and the picture skipped the recording.
+
+**Now** the way to "On film": the box shrinks onto a forehead, its sight
+opens over the hands, we go in, look through their eyes, and what we see
+gets a frame and turns out to be what the others are looking at. It takes
+nine seconds (was five and a half).
+
+**Seen:** the frame of light has to be exactly the edge of the first-person
+view, or it is two pictures instead of one. So one line of sight sets both
+(`AIM`, `FRAME`), and the way back follows it too. The true material agrees:
+Vienna and Leiden film with glasses, and the session film opens with a head
+camera being switched on.
+**Kept.**
 
 ### 29. Stepping back out of the building (2026-12-22)
 

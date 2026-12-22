@@ -20,8 +20,9 @@ the last (`hero.js`), and it is the thing the eye never has to let go of.
 
 1. The hands draw it and it is lost behind them. (`moment`)
 2. Without anyone noticing, it is shut in a **black box**. (`beside`)
-3. The box turns out to have a front that opens: it becomes a
-   **recording**, and now the thread stays. (`onfilm`)
+3. The box turns out to be a camera on someone's forehead. Through it we
+   see what they see, and that becomes a **recording**: now the thread
+   stays. (`onfilm`)
 4. There are four of them, in four units. (`units`)
 5. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
@@ -184,12 +185,19 @@ people round it.
 
 ### onfilm: "On film, they see how. So do you."
 Parts: your hands, your words, your way with a patient.
-- *Journey.* From the shut black box. A thin line of light runs along the
-  edge of the lid. The lid lifts by itself, slowly, and the light inside
-  falls out over the floor. As it opens, the black turns to porcelain
-  (slowly, from the inside out if it can be done), and for the first time
-  the thread **stays**: round after round it remains hanging in the air,
-  a whole shape. Now one can see what the hands have been drawing.
+- *Journey* (the owner, 2026-12-22: "showing the sightlines of the go pro,
+  then the camera joins the sightlines and you watch the character act in
+  first person and then that first person becomes a screen that's reviewed
+  by others"). The shut black box comes along the corridor, grows small and
+  lands on the forehead of someone at work: it is the camera they wear.
+  What it sees opens over their hands as a pyramid of light with a frame.
+  We go into it. From there that frame is exactly the edge of what we see:
+  their two hands, the child, and for the first time the thread **stays**.
+  Porcelain walls close round it on that same edge, we draw back along the
+  line we came in by, and it is a recording with others round it.
+- There is no cut in it. The hands on the table, the hands in
+  first person and the hands in the recording are the same hero, small and
+  then large, with the camera drawing back at the same rate.
 - *Place.* The three who stood outside stand before it and their lines of
   sight go in and follow the thread. The one whose hands they are is a
   fourth, who comes and looks too, and leans in, surprised: so do you.

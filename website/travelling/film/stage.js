@@ -131,7 +131,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const end = at === 'end';
       if (now) {
         building.lift(unit, t, TURN);
-        building.go(name, t, end ? BACK * 0.9 : s.journey * ARRIVE);
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE));
       } else building.put(name, unit);
       now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
@@ -162,7 +162,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       building.draw(t);
       s.group.visible = true;
       s.group.position.x = 0;
-      s.update({ t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, ...state });
+      s.update({ t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: building.away(now.name) ?? 0, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {

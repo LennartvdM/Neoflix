@@ -1,11 +1,15 @@
 /**
  * On film: "On film, they see how. So do you."
  *
- * JOURNEY. A line of light runs round the edge of the shut black lid. The
- * lid lifts, light falls out over the floor, and from the inside out the
- * black turns to porcelain. And the thread, that was always lost behind
- * the hand, stays: a whole shape, hanging in the air.
- * PLACE. Those who stood outside come round to the front; their lines of
+ * JOURNEY (the owner, 2026-12-22: "show the sightlines of the go pro, then
+ * the camera joins the sightlines and you watch the character act in first
+ * person and then that first person becomes a screen that's reviewed by
+ * others"). The shut black box glides along the corridor, grows small and
+ * lands on the forehead of someone at work: it is the camera they wear. What
+ * it sees opens out over their hands. We go into that line of sight and look
+ * through their eyes; and now the thread stays. Round what we see closes a
+ * frame, we draw back, and it is a recording that others are looking at.
+ * PLACE. They have come round to the front; their lines of
  * sight go in, and now they arrive. Then the one whose hands they are
  * comes too, looks, and starts back. The thread comes apart in its three
  * strands, one at a time: the hands (they look down at their own two; at
@@ -13,11 +17,20 @@
  * way with the child, that lies down round it and breathes.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hoop, mix, person, rim, seg, slab, span, thread, v3, veil, voice } from '../kit.js';
+import { HEAD, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hoop, mix, person, seg, slab, span, thread, v3, veil, voice } from '../kit.js';
 import { BOX, ROUND, path } from '../hero.js';
 import { BESIDE } from './beside.js';
 
-const JOURNEY = 5.5;
+const JOURNEY = 9;
+/** When: the camera lands, its sight opens, we are in it, the frame is closed, we are back. */
+const AT = { there: 3.4, lands: 3.6, sees: 4.2, in: [5.0, 6.4], frame: [6.9, 7.7], back: [7.3, 9.0] };
+/** The one at work, and the table: in the size of everyone else. */
+const WORK = { s: 0.4, y: 1.08, z: 1.08 };
+const BESIDE_IT = { x: 4.3, y: 1.95, z: 2.9, tx: 0.1, ty: 0.88, tz: 0.3, fov: 26 };
+/** What the camera on the forehead is aimed at. Through it: the same line, so what it frames is what we see. */
+const AIM = v3(0, 0.88, -0.04);
+const FRAME = { w: 0.7, h: 0.45 }; // half of it, at distance 1
+const THROUGH = { fov: 57 };
 const LOOP = ROUND * 2; // two rounds of the work, so the beats fall in with the hands
 /** How the recording stands once it is open. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -27,27 +40,39 @@ const IN = v3(0, -BOX.h / 2 + 0.12 + 0.62, -0.2);
 const stood = (i) => ({ from: [BESIDE[i].x, BESIDE[i].z], turn: BESIDE[i].turn, box: BESIDE[i].box, tone: BESIDE[i].tone });
 /** Who stands where at the end of this scene; `units` takes them over from here. */
 export const WATCHERS = [
-  { ...stood(0), to: [-3.0, 1.35], start: 3.7 },
-  { ...stood(1), to: [2.0, 2.6], start: 3.4 },
-  { ...stood(2), to: [3.05, 1.55], start: 4.1 },
-  { from: [-4.1, 3.9], to: [-1.9, 2.55], tone: ROLE.doctor, start: 5.6, own: true },
+  { ...stood(0), to: [-3.0, 1.35], start: 7.5 },
+  { ...stood(1), to: [2.0, 2.6], start: 7.3 },
+  { ...stood(2), to: [3.05, 1.55], start: 7.8 },
+  { from: [-4.1, 3.9], to: [-1.9, 2.55], tone: ROLE.doctor, start: 8.6, own: true },
 ];
 export const facing = ([x, z], [tx, tz] = [0, 0.3]) => Math.atan2(tx - x, tz - z);
 
-/** Porcelain that spreads over what it is on, from `middle` to `reach`, with a rim of light. */
-function coat(color, shared) {
-  const m = clay(color);
-  m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, shared);
-    s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\ncentroid varying vec3 vAt;')
-      .replace('#include <project_vertex>', '#include <project_vertex>\nvAt=(modelMatrix*vec4(transformed,1.)).xyz;');
-    s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\ncentroid varying vec3 vAt; uniform vec3 middle; uniform float reach;')
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat gone=reach-distance(vAt,middle)+.05*sin(vAt.x*2.1+vAt.y*1.3)*sin(vAt.y*1.9-vAt.z*1.7); if(gone<0.) discard;')
-      .replace('#include <opaque_fragment>', 'outgoingLight=mix(vec3(.62,.93,.95),outgoingLight,smoothstep(0.,.34,gone));\n#include <opaque_fragment>');
+/** What the camera on the forehead sees: four faces of light from the lens to a frame round the hands. */
+function beam() {
+  const g = new THREE.Group();
+  const corners = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => v3(x * FRAME.w, y * FRAME.h, 1));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, ...corners.flatMap((c) => c.toArray())], 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 1, ...corners.flatMap(() => [1, 1, 1, 0.25])], 4));
+  geo.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1]);
+  const sides = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: INK.mint, vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide }));
+  const [ink, edge] = [0, 1].map(() => new THREE.MeshBasicMaterial({ color: INK.teal, transparent: true }));
+  const rod = (a, b, r, ink) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 8), ink);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(v3(0, 1, 0), b.clone().sub(a).normalize());
+    return m;
   };
-  return m;
+  g.add(sides, ...corners.map((c) => rod(v3(), c, 0.005, ink)), ...corners.map((c, i) => rod(c, corners[(i + 1) % 4], 0.011, edge)));
+  g.show = (k, seen, framed) => {
+    g.visible = k > 0.01 && framed > 0.01;
+    g.scale.setScalar(Math.max(k, 0.001));
+    sides.visible = seen > 0.01;
+    sides.material.opacity = 0.42 * seen;
+    ink.opacity = 0.85 * seen;
+    edge.opacity = 0.85 * framed;
+  };
+  return g;
 }
 
 /** Light that falls out of the box over the floor. */
@@ -79,40 +104,33 @@ const small = (k, out) => {
 
 export default function onfilm() {
   const group = new THREE.Group();
-  const { w, h, d } = BOX;
+  const { d } = BOX;
+
+  // The one whose hands they are, at work, with the camera on their forehead.
+  const maker = person({ tone: ROLE.doctor });
+  maker.parts.left.visible = maker.parts.right.visible = false; // the hero's hands are theirs
+  const worn = new THREE.Group();
+  const dark = clay('#262b3d');
+  const strap = hoop(HEAD.r * 1.085, 0.02, dark);
+  strap.rotation.x = Math.PI / 2 - 0.2;
+  strap.position.y = 0.09;
+  const eyepiece = new THREE.Group();
+  eyepiece.position.set(0, 0.17, 0.325);
+  const body = slab(0.19, 0.125, 0.085, dark, { r: 0.035 });
+  const lens = ball(0.042, glow(INK.mint, 0.8));
+  lens.position.set(0.035, 0, 0.04);
+  lens.scale.z = 0.5;
+  eyepiece.add(body, lens);
+  worn.add(strap);
+  maker.parts.head.add(worn, eyepiece);
+  const sees = beam();
+  const post = slab(0.2, 0.7, 0.2, clay(INK.mist), { r: 0.09 });
+  group.add(maker, sees, post);
 
   // Everything that belongs to the box moves in its own space.
   const inbox = new THREE.Group();
   group.add(inbox);
 
-  const shared = { middle: { value: v3() }, reach: { value: 0 } };
-  const white = coat('#eef3fb', shared);
-  const skin = new THREE.Group();
-  const walls = rim(w + 0.024, h + 0.024, d + 0.024, 0.134, white, { r: 0.312 });
-  const back = slab(w - 0.02, h - 0.02, 0.07, coat(INK.mist, shared), { r: 0.3 });
-  back.position.z = -d / 2 + 0.048;
-  const lid = new THREE.Group();
-  const front = slab(w - 0.008, h - 0.008, 0.102, white, { r: 0.306 });
-  front.position.y = -h / 2;
-  lid.add(front);
-  lid.position.set(0, h / 2, d / 2 + 0.02);
-  skin.add(walls, back, lid);
-  skin.traverse((o) => { o.castShadow = false; });
-  inbox.add(skin);
-
-  // The line of light round the lid: from the middle of its foot, up both sides.
-  const seam = [-1, 1].map((side) => {
-    const line = thread({ r: 0.026, from: INK.iris, to: INK.mint, steps: 120 });
-    const [a, b, r, z] = [w / 2 + 0.012, h / 2 + 0.012, 0.3, d / 2 + 0.05];
-    const pts = [[0, -b], [a * 0.35, -b], [a * 0.7, -b]];
-    for (let i = 0; i <= 4; i += 1) pts.push([a - r + r * Math.sin((i / 4) * Math.PI / 2), -b + r - r * Math.cos((i / 4) * Math.PI / 2)]);
-    pts.push([a, -0.35], [a, 0.35]);
-    for (let i = 0; i <= 4; i += 1) pts.push([a - r + r * Math.cos((i / 4) * Math.PI / 2), b - r + r * Math.sin((i / 4) * Math.PI / 2)]);
-    pts.push([a * 0.7, b], [a * 0.35, b], [0, b]);
-    line.run(pts.map(([x, y]) => v3(x * side, y, z)));
-    inbox.add(line);
-    return line;
-  });
   const light = spill();
   group.add(light);
 
@@ -153,10 +171,10 @@ export default function onfilm() {
 
   return {
     group,
-    along: 'beside', // those round the box come along with it
+    arrive: AT.there,
     journey: JOURNEY,
     still: 9.8,
-    update({ t, entered: e, out, clock, hero, cam }) {
+    update({ t, entered: e, out, clock, hero, cam, away = 0 }) {
       const again = t - e > 0.5; // from the other side
       const here = 1 - out;
       const settled = seg(e, 1.3, 2.3) * (1 - clamp(out * 1.4));
@@ -164,45 +182,70 @@ export default function onfilm() {
       const beat = now > 0 ? now % LOOP : 0;
       const round = now > 0 ? 1 : 0;
 
-      // ── the box opens ──
-      // Heavy at first; over the top it goes by itself.
-      const open = seg(t, 1.7, 3.6, (k) => mix(1 - Math.cos((k * Math.PI) / 2), ease.sine(k), 0.3));
-      const up = seg(t, 1.5, 4.6);
-      const done = 5.45;
-      const pose = { s: mix(1.12, OPEN.s, up), y: mix(1.26, OPEN.y, up) };
-      Object.assign(hero, pose, {
-        lid: 1 - open,
-        tone: seg(t, done - 1.35, done - 0.2, ease.sine), // what is still bare pales as it comes near
-        keep: seg(t, 2.6, 4.7, ease.sine),
-        glass: 0.7 * seg(t, 5.0, 6.0),
-        light: mix(0.9, 0.35, seg(t, 3.2, 4.8)),
-      });
-      const draws = seg(t, 0.2, 5.4, ease.sine);
+      // ── the black box becomes the camera on a forehead ──
+      const near = seg(t, 2.1, AT.lands, ease.sine);
+      const landed = t >= AT.lands;
+      const back = seg(t, ...AT.back, ease.io);
+      const through = seg(t, ...AT.in, ease.io);
+      // The one at work stands at the place, and is there when we come.
+      const begins = seg(t, AT.lands - 0.1, AT.sees + 0.2);
+      maker.visible = t < AT.in[1] - 0.12 && out < 0.98 && Math.abs(away) < 14;
+      maker.position.set(away, 0, WORK.z);
+      maker.rotation.y = Math.PI;
+      const nudge = span(t, AT.lands, AT.lands + 0.12, AT.lands + 0.16, AT.lands + 0.5);
+      maker.look(0.12 * Math.sin(clock * 0.8) * begins, mix(0.1, 1.05, begins) - 0.35 * nudge).lean(0.2 * begins).bob(clock, 3);
+      maker.scale.setScalar(1 - clamp(out * 1.4));
+      worn.visible = eyepiece.visible = landed;
+      maker.updateMatrixWorld(true);
+      eyepiece.getWorldPosition(eye).sub(group.position);
+      post.visible = t < 7.2 && out < 0.98 && Math.abs(away) < 14;
+      post.position.set(away, 0.35, -0.08);
+      sees.position.copy(eye);
+      sees.lookAt(at.copy(AIM).add(group.position));
+      const reach = eye.distanceTo(AIM);
+      sees.show(seg(t, AT.sees, AT.sees + 0.9) * reach, (1 - seg(t, AT.in[0] + 0.3, AT.in[1] - 0.3)) * (1 - clamp(out * 2)), (1 - seg(t, AT.frame[0], AT.frame[1])) * (1 - clamp(out * 2)));
+      const inside = { x: eye.x, y: eye.y, z: eye.z, tx: AIM.x, ty: AIM.y, tz: AIM.z, fov: THROUGH.fov };
+
+      // ── the work, seen by them, then by us, then by everyone ──
+      const size = Math.exp(mix(Math.log(WORK.s), Math.log(OPEN.s), back));
+      const pose = landed ? { s: size, y: mix(WORK.y, OPEN.y, back) } : { s: mix(1.12, 0.055, near), y: mix(1.26, eye.y, near) + 0.55 * Math.sin(Math.PI * near) };
+      if (landed) {
+        Object.assign(hero, pose, {
+          box: seg(t, ...AT.frame, ease.sine),
+          doing: seg(t, AT.lands, AT.sees + 0.3),
+          tone: 1,
+          lid: 0,
+          rec: 1 - seg(t, 8.4, 9.4),
+          keep: seg(t, AT.sees, 7.4, ease.sine),
+          glass: 0.7 * seg(t, 8.2, 9),
+          light: 0.35 * seg(t, ...AT.frame),
+        });
+      } else Object.assign(hero, pose, { x: mix(0, eye.x, near ** 2), z: mix(0, eye.z, near), ry: Math.PI * near, lid: 1, tone: 0, glass: 0, light: 0 });
+
       // It stands still while they look at their hands, and drifts after that.
       const drift = now > 7.6 ? clamp(((now - 7.6) % LOOP) / 7.8) : 0;
-      Object.assign(cam, {
-        x: mix(1.5, -0.5, draws) + Math.sin(drift * Math.PI) ** 2 * 0.45,
-        y: mix(2.7, 2.55, draws),
-        z: mix(12.4, 11.7, draws),
-        tx: mix(0.1, 0, draws),
-        ty: mix(1.32, 1.4, draws),
-      });
+      const last = { x: -0.5 + Math.sin(drift * Math.PI) ** 2 * 0.45, y: 2.55, z: 11.7, tx: 0, ty: 1.4, tz: 0, fov: 26 };
+      if (back > 0) {
+        // Back out of it along one line, everything at one rate.
+        const [dx, dy, dz] = ['x', 'y', 'z'].map((f) => mix(inside[f] - inside[`t${f}`], (last[f] - last[`t${f}`]) / 14, back));
+        const long = Math.hypot(dx, dy, dz);
+        const far = Math.exp(mix(Math.log(reach), Math.log(Math.hypot(last.x, last.y - last.ty, last.z)), back)) / long;
+        const [tx, ty, tz] = ['tx', 'ty', 'tz'].map((f) => mix(inside[f], last[f], back));
+        Object.assign(cam, { tx, ty, tz, x: tx + dx * far, y: ty + dy * far, z: tz + dz * far, fov: mix(inside.fov, last.fov, back) });
+      } else {
+        const round = seg(t, 2.3, 4.0, ease.sine);
+        const start = { x: 1.5, y: 2.7, z: 12.4, tx: 0.1, ty: 1.32, tz: 0, fov: 26 };
+        const by = { x: 1.7, y: 1.75, z: 0.0 }; // past the side of the head, into the beam
+        for (const f in start) {
+          const a = mix(start[f], BESIDE_IT[f], round);
+          cam[f] = by[f] == null ? mix(a, inside[f], seg(through, 0, 0.75)) : (1 - through) ** 2 * a + 2 * through * (1 - through) * by[f] + through ** 2 * inside[f];
+        }
+      }
 
       inbox.position.set(0, pose.y, 0);
       inbox.scale.setScalar(pose.s);
-      skin.visible = t > 2.2 && t < done && out < 0.98;
-      shared.middle.value.set(0, pose.y - 0.35, -0.55 * pose.s);
-      shared.reach.value = seg(t, 2.9, done - 0.25, (k) => mix(k, Math.sin((k * Math.PI) / 2), 0.75)) * 3.35 * (1 - clamp(out * 1.5));
-      lid.rotation.x = -open * 1.9;
-      lid.scale.setScalar(clamp((1 - open) * 3, 0.001, 1));
-      lid.visible = 1 - open > 0.004;
-
-      const run = seg(t, 0.45, 2.0, ease.sine);
-      const line = seg(t, 0.4, 0.8) * (1 - seg(t, 3.2, 4.4)) * (1 - clamp(out * 1.6));
-      seam.forEach((s) => s.show(0, run, line, 0.3));
-
-      light.material.uniforms.far.value = seg(t, 1.9, 3.9, ease.sine);
-      light.material.uniforms.k.value = seg(t, 1.8, 2.8) * mix(0.95, 0.6 + 0.08 * breath(clock), seg(t, 3.8, 5.4)) * here * seg(e, 0.1, 1.2);
+      light.material.uniforms.far.value = seg(t, 7.7, 9, ease.sine);
+      light.material.uniforms.k.value = seg(t, 7.7, 8.8) * (0.6 + 0.08 * breath(clock)) * here * seg(e, 0.1, 1.2);
       light.scale.set(8.4, 3.4, 1);
       light.position.set(0, 0.006, (d / 2) * pose.s - 0.35 + 1.7);
       light.visible = light.material.uniforms.k.value > 0.004;
@@ -258,16 +301,14 @@ export default function onfilm() {
         const go = seg(t, start, start + 1.7, ease.sine);
         const step = Math.sin(Math.PI * go);
         const [x, z] = [mix(from[0], to[0], go), mix(from[1], to[1], go)];
-        // From the scene before they are simply still there; from elsewhere they rise.
-        const there = again ? seg(e, 0.55 + i * 0.12, 1.4 + i * 0.12) : seg(e, 0, 0.26, ease.out);
-        grow(p, (mine && t < start ? 0 : there) * (1 - seg(out, 0.02 + i * 0.04, 0.5 + i * 0.04)));
+        const there = again ? seg(e, 0.55 + i * 0.12, 1.4 + i * 0.12) : seg(t, start - 0.5, start + 0.3);
+        grow(p, there * (1 - seg(out, 0.02 + i * 0.04, 0.5 + i * 0.04)));
         const face = facing(to, mine ? [0.2, 1.5] : [0, 0.2]);
         const begin = turn ?? face;
         p.position.set(x, 0.035 * Math.abs(Math.sin(go * Math.PI * 4)) * step, z);
         p.rotation.y = mix(begin, face, seg(t, start - 0.2, start + 1.5));
 
-        // The light catches them before they come.
-        const drawn = seg(t, 2.4 + i * 0.1, 3.3 + i * 0.1) * 0.25;
+        const drawn = 0.25;
         let lean = drawn;
         let eyes = 0; // the owner's, on their own hands
         let [l, r] = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
