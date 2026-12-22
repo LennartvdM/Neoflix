@@ -4,35 +4,42 @@
  *
  * (The owner, 2026-12-22: "But he doesn't have a group of fans waiting with
  * bated breath for him to show his findings. He first has to schedule a
- * meeting".)
+ * meeting"; and: "it's fun to see these simple characters do sophisticated
+ * pixar manouvres".)
  *
- * JOURNEY. They get up, lift the screen over their head, notes and all, and
- * walk on through the building. And where they come, there is nobody. They
- * look left; they look right. They put it down.
+ * JOURNEY. Out of the chair; the screen is heavier than they thought; once
+ * more, and up it goes, over their head, notes and all, and out. And where
+ * they come they plant their feet and hold it up high: here it is! Four
+ * empty stools. They look left; they look right; they look at us. They put
+ * it down.
  * PLACE. A calendar on wheels: a column for every day, a row for everyone
- * who should be there, and it is full. They go along the days. This one
- * not; this one not; this one nearly. They push one thing over to the next
- * day, and there it is: a free column. They hang the session in it, and
- * everyone at the head of a row nods.
+ * who should be there, and it is full. They pull the session out of the
+ * screen, a small thing, and go along the days with it: they shove the frame
+ * on, and whoever cannot make it shakes their head. This day not; this one
+ * not; this one not. And here only one is taken. The session goes on their
+ * own head for a moment, for that takes two hands: they tug, it holds, they
+ * tug, and out it comes, and the session flies. One thing to the next day,
+ * a few quick steps, and they catch it. Then it goes in at the foot of the
+ * free column, and up, with all of them: from their knees to their toes and
+ * off the floor, past one row after the other, and everyone it passes nods.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { grasp, hold, poses, wide } from '../acting.js';
 import { BOX, path } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
 import { LONG } from '../building.js';
 import { MONITOR, SEAT, office } from '../office.js';
-import { reach, thinker } from '../thinker.js';
-import { TEAM } from '../meeting.js';
-import { enters } from './peer.js';
+import { thinker } from '../thinker.js';
+import { STOOL, TEAM } from '../meeting.js';
+import { colleague, enters, stretched } from './peer.js';
 
 const WAITS = 1.5; // the building stands still until they have it
-const LIFT = [0.75, 1.75];
-const WALK = [1.5, 5.4];
-const LOOKS = [5.4, 5.75, 6.15, 6.5, 6.9]; // left, and right
-const DOWN = [6.7, 7.6];
+const LIFT = [1.12, 1.62];
+const WALK = [1.6, 5.3];
+const DOWN = [7.46, 7.92];
 const JOURNEY = 8.0;
-const DONE = 9;
 /** Where they put it down, how large it is there, and where they stand then: `together` goes on from here. */
 export const LEFT_AT = { x: -2.62, y: (BOX.h * 0.62) / 2 + 0.03, z: 0.35, rx: 0, ry: 0.22, rz: 0, s: 0.62 };
 export const PLANNER = { x: -1.2, z: 0.75, turn: 2.35 };
@@ -41,11 +48,112 @@ export const PLANNER = { x: -1.2, z: 0.75, turn: 2.35 };
 const BOARD = { x: 1.05, y: 2.8, z: -0.55, w: 4.9, h: 2.9, turn: -0.12 };
 const [DAYS, ROWS] = [5, TEAM.length];
 const CELL = { w: 0.78, h: 0.44 };
-const cell = (day, row, o = v3()) => o.set(-1.32 + day * (CELL.w + 0.06), 0.72 - row * (CELL.h + 0.05), 0.075);
+const column = (day) => -1.32 + day * (CELL.w + 0.06);
+const cell = (day, row, o = v3()) => o.set(column(day), 0.72 - row * (CELL.h + 0.05), 0.075);
 /** Who is taken, and when: `day`s for every row. On the fourth only one is, and that can be moved to the fifth. */
 const BUSY = [[0, 2], [1, 2, 4], [0, 1], [1, 3], [0, 2, 4]];
 const FREE = 3;
 const MOVED = 3; // the row
+/** The session: low, as one brings it, and as high as everyone's rows together. */
+const LOW = CELL.h - 0.06;
+const HIGH = ROWS * (CELL.h + 0.05) - 0.06;
+const FOOT = cell(0, ROWS - 1).y - LOW / 2;
+/** Four empty stools. */
+const STOOLS = [[-0.05, 1.72], [0.95, 1.95], [1.95, 1.9], [2.87, 1.58]];
+
+// ── the way there, in seconds from setting off ──
+const { out: quick, in: falls, io, sine } = ease;
+const [TOOK, STOOD, PUT] = [{ x: MONITOR.x, z: -0.35 }, { x: -1.1, z: 0.55 }, { x: -2.45, z: -0.27 }];
+const comes = poses([
+  [0, { x: SEAT.x, y: SEAT.y, z: SEAT.z, turn: SEAT.turn, tall: 1, lean: 0.06, roll: 0, look: 0, down: 0.05, high: 0, tips: 0 }],
+  // Out of the chair.
+  [0.1, { tall: 0.84, lean: 0.4 }], [0.28, { tall: 1.14, y: 0.5, lean: 0.2 }, quick], [0.5, { ...TOOK, y: 0, turn: Math.PI, tall: 1.05 }], [0.58, { tall: 0.82, lean: 0.3 }, quick], [0.7, { tall: 0.98 }],
+  // Hup. No.
+  [0.76, { lean: 0.4, high: 0 }], [0.9, { tall: 1.09, lean: -0.3, high: 0.07 }, quick], [1.0, { tall: 0.93, lean: 0.2, high: 0 }, falls],
+  // And now with all of it.
+  [LIFT[0], { tall: 0.76, lean: 0.45, down: 0.2 }], [1.42, { tall: 1.17, lean: -0.35, down: -0.2 }, quick], [LIFT[1], { tall: 1.12, tips: 0, roll: 0, ...TOOK, turn: Math.PI }],
+  [1.76, { tall: 0.88 }], [1.86, { tips: 0.085, roll: -0.05 }], [1.95, { tall: 1.04, lean: 0.05, down: 0.02 }], [2.15, { tips: -0.05, roll: 0.03, tall: 1 }], [2.45, { tips: 0, roll: 0 }],
+  [2.3, { turn: Math.PI / 2 }], [2.6, { ...STOOD, lean: 0.14 }],
+  // In they come. Here it is!
+  [4.95, { turn: Math.PI / 2, lean: 0.14, tall: 1 }], [5.35, { turn: 0, lean: 0.05 }], [5.42, { high: 0 }], [5.56, { tall: 0.8, lean: 0.25, high: -0.2 }], [5.8, { tall: 1.15, lean: -0.3, high: 0.3, down: -0.1 }, quick],
+  [5.92, { tips: 0 }], [6.02, { tips: 0.045 }], [6.14, { tips: -0.045 }], [6.26, { tips: 0 }],
+  // …
+  [6.3, { look: 0, tall: 1.14, lean: -0.3, high: 0.28 }], [6.46, { look: -0.95, down: 0.05 }, io], [6.6, { look: -0.95 }], [6.82, { look: 0.95, tall: 1.09 }, io], [6.96, { look: 0.95, high: 0.2, lean: -0.15 }], [7.1, { look: 0 }, io],
+  [7.28, { tall: 0.92, lean: 0.05, high: -0.02, down: 0.08, ...STOOD, look: 0, turn: 0 }],
+  [DOWN[0], { ...PUT, tall: 1, high: 0 }, io], [DOWN[1], { tall: 0.8, lean: 0.35, down: 0.25 }, falls], [JOURNEY, { tall: 0.86 }],
+]);
+
+// ── and there, in seconds from arriving ──
+/** On the floor before the calendar: `a` along it, `b` off it. */
+const [CO, SI] = [Math.cos(BOARD.turn), Math.sin(BOARD.turn)];
+const before = (a, b) => ({ x: BOARD.x + a * CO + b * SI, z: BOARD.z - a * SI + b * CO });
+const P = { x: PLANNER.x, z: PLANNER.z };
+const pushes = (day, back = 0) => before(column(day) - 0.8 - back, 0.64);
+const POP = 1.4; // out of the screen
+const PUSHED = [[3.42, 3.8], [4.62, 4.98], [5.82, 6.26]];
+const days = poses([[PUSHED[0][0], { day: 0 }], [PUSHED[0][1], { day: 1 }, io], [PUSHED[1][0], { day: 1 }], [PUSHED[1][1], { day: 2 }, io], [PUSHED[2][0], { day: 2 }], [PUSHED[2][1], { day: 3.1 }, sine], [6.48, { day: FREE }]]);
+const [HAT, LOOSE, SLAP, CATCH, IN] = [8.12, 9.5, 10.36, 10.96, 12.12];
+/** How far the thing that is in the way gives. */
+const gives = poses([[8.6, { out: 0 }], [8.78, { out: 0.09 }, quick], [8.9, { out: 0 }], [9.0, { out: 0 }], [9.2, { out: 0.13 }, quick], [9.3, { out: 0.04 }], [LOOSE, { out: 0.2 }, falls]]);
+const CAUGHT = [-0.36, 1.5, 0.24];
+const LEAVES = 13.04; // their hands leave it, and it goes on by itself
+const highs = poses([[12.36, { h: LOW }], [12.76, { h: 0.8 }, falls], [LEAVES, { h: 1.5 }, (k) => k], [13.5, { h: HIGH + 0.09 }, quick], [13.72, { h: HIGH }]]);
+/** When it passes whose row: from the lowest up. */
+const PASSES = [13.3, 13.12, 12.96, 12.74, IN + 0.05];
+const DONE = 17.4;
+const SHUT = 4.31; // turned to the screen
+const [CAL, FLAT_ON] = [2.2, 2.75]; // to the calendar: so that we see something of them; and straight
+const acts = poses([
+  [0, { ...PUT, y: 0, turn: 0, tall: 0.86, lean: 0.35, roll: 0, look: 0, down: 0.25 }],
+  [0.2, { tall: 1.05, lean: -0.1, down: 0 }, quick], [0.3, { ...PUT, tall: 1, turn: 0 }], [0.45, { turn: 1.45 }], [0.66, { x: -1.08, z: -0.08, lean: 0.1, turn: 1.6 }, sine], [0.94, { ...P, turn: SHUT, lean: 0.1 }, sine],
+  // They get it out of there.
+  [1.06, { lean: 0.8, tall: 0.94, down: 0.25 }], [1.26, { lean: -0.5, tall: 1.05, ...P }], [1.32, { lean: -0.5 }], [POP, { lean: -1.0, tall: 1.12, x: P.x + 0.1 }, quick], [1.56, { tall: 0.95, lean: 0 }], [1.7, { ...P, tall: 1, down: 0.1 }], [1.42, { turn: SHUT }], [1.68, { turn: 5.3 }, io],
+  [2.0, { turn: 5.3, down: 0.1 }], [2.35, { turn: CAL, down: -0.5, lean: -0.1 }, io], [2.6, { ...pushes(0) }, io],
+  // Not this day.
+  [3.0, { look: 0 }], [3.08, { look: -0.35, down: -0.3 }], [3.2, { look: 0.3 }], [3.28, { look: 0, turn: CAL, lean: -0.1, tall: 1, down: -0.2 }],
+  [3.36, { tall: 0.9, lean: -0.35, turn: 1.95 }], [PUSHED[0][0], { lean: 0.5 }, falls], [3.6, { lean: 1.05, tall: 0.95 }], [3.84, { lean: 1.0, turn: 1.95 }], [4.0, { lean: -0.05, tall: 1.04, turn: CAL, down: -0.5 }],
+  // Nor this one.
+  [4.26, { look: 0 }], [4.34, { look: -0.35, down: -0.3 }], [4.44, { look: 0.3 }], [4.5, { look: 0, turn: CAL, lean: -0.05, tall: 1.02, down: -0.2 }],
+  [4.56, { tall: 0.88, lean: -0.4, turn: 1.95 }], [PUSHED[1][0], { lean: 0.5 }, falls], [4.8, { lean: 1.15, tall: 0.94 }], [5.0, { lean: 1.05, turn: 1.95 }], [5.14, { lean: -0.05, tall: 1.03, turn: CAL, down: -0.5 }],
+  // Nor this.
+  [5.42, { look: 0, tall: 1, down: -0.5, lean: -0.05 }], [5.54, { tall: 0.92, down: 0.1, lean: 0.1, turn: CAL }],
+  [5.72, { tall: 0.8, lean: -0.5, turn: 1.85, down: 0 }], [PUSHED[2][0], { lean: 0.6 }, falls], [6.0, { lean: 1.45, tall: 0.96 }], [6.26, { lean: 1.3, turn: 1.85 }], [6.48, { lean: -0.2, tall: 1.05, turn: CAL, down: -0.5 }],
+  // Here! Oh.
+  [6.6, { tall: 0.94 }], [6.74, { tall: 1.16, lean: -0.3 }, quick], [7.0, { tall: 1.14, down: -0.5 }], [7.36, { tall: 0.95, lean: 0, down: -0.35, roll: 0 }], [7.55, { roll: 0.16 }], [7.86, { roll: 0.16, tall: 0.95, turn: CAL, ...pushes(FREE) }],
+  // It takes two hands. That goes here for now.
+  [8.0, { roll: 0, down: 0.05, tall: 0.97 }], [HAT + 0.06, { tall: 0.92, down: 0 }, quick], [8.24, { tall: 1 }],
+  [8.5, { ...before(column(FREE), 0.72), turn: FLAT_ON, tall: 1.12, y: 0.06, lean: 0.35 }, io], [8.6, { lean: 0.3 }],
+  // It holds. It still does. And then it does not.
+  [8.78, { lean: -0.55, tall: 1.08 }, quick], [8.92, { lean: 0.35, tall: 1.12 }], [9.0, { lean: 0.35 }], [9.2, { lean: -0.8, tall: 1.05, y: 0.06 }, quick], [9.3, { lean: -0.2, tall: 1.12 }], [9.38, { ...before(column(FREE), 0.72), lean: 0.1 }],
+  [LOOSE, { lean: -0.9, tall: 1.05, y: 0.06 }, falls], [9.68, { ...before(column(FREE) + 0.06, 1.3), y: 0.14, tall: 1.18, lean: -1.1 }, quick], [9.82, { y: 0, tall: 0.8, lean: -0.3 }, falls], [9.94, { tall: 1, ...before(column(FREE) + 0.06, 1.3), turn: FLAT_ON }],
+  // To the next day with it.
+  [10.24, { ...before(column(FREE + 1) - 0.08, 0.86), tall: 0.95, y: 0.02, lean: -0.5 }, io], [SLAP, { ...before(column(FREE + 1) - 0.08, 0.72), lean: 0.65, tall: 1.12, y: 0.08 }, falls], [10.46, { tall: 0.86, y: 0, down: 0 }, quick], [10.56, { tall: 1, lean: 0, turn: FLAT_ON, look: 0 }],
+  // And where is …?
+  [10.68, { down: -0.65, look: -0.4, ...before(column(FREE + 1) - 0.08, 0.72), turn: FLAT_ON }, quick], [10.9, { ...before(column(FREE) + 0.12, 0.98), turn: 1.3, look: 0, tall: 1.06, lean: -0.1 }, io], [CATCH, { tall: 1.12, y: 0.06, turn: 1.3 }], [CATCH + 0.12, { tall: 0.82, y: 0, down: 0.05, lean: 0.15 }, quick],
+  // As if they do that every day.
+  [11.26, { tall: 1.06, turn: 0.8, look: -0.75, lean: -0.1 }, io], [11.62, { tall: 1.05, turn: 0.8, look: -0.75, lean: -0.1, ...before(column(FREE) + 0.12, 0.98) }],
+  // In it goes, at the foot; and up.
+  [11.9, { ...before(column(FREE), 0.72), turn: FLAT_ON, look: 0, tall: 1.02, lean: -0.4, down: 0 }, io], [IN, { lean: 0.6, tall: 0.86, down: -0.1 }, falls], [12.36, { tall: 0.72, lean: 0.4, down: -0.35, y: 0 }],
+  [12.76, { tall: 1.14, lean: 0.15, y: 0.06 }, falls], [LEAVES, { y: 0.6, tall: 1.24, down: -0.4 }, (k) => k], [13.2, { y: 0.68, tall: 1.16, lean: 0 }, quick], [13.46, { y: 0, tall: 1.1 }, falls], [13.56, { tall: 0.74, down: -0.5 }, quick], [13.8, { tall: 1.06 }], [13.95, { tall: 0.94, turn: FLAT_ON }],
+  // It suits everyone.
+  [14.12, { tall: 1.14, lean: -0.3, turn: 2.0 }, quick], [14.5, { tall: 1.1, lean: -0.3, turn: 2.0, down: -0.5, ...before(column(FREE), 0.72) }],
+  [14.7, { tall: 0.97, lean: 0.1, down: 0, turn: 3.4 }, io], [14.9, { turn: 4.6 }], [15.95, { ...P, turn: 4.45, lean: 0.1, tall: 1 }, sine],
+  // And you too, for a moment.
+  [16.2, { turn: 5.3, look: 0.75, tall: 1.03, lean: 0 }, io], [16.75, { turn: 5.3, look: 0.75 }], [17.0, { look: 0, tall: 1 }], [DONE, { turn: PLANNER.turn, down: -0.5, look: -0.38, lean: 0.2 }, io],
+]);
+/** Steps of someone in a hurry: from, to. */
+const WALKS = [[0.32, 0.92], [2.34, 2.6], [8.24, 8.5], [9.96, 10.22], [10.66, 10.9], [11.64, 11.9], [14.72, 15.92]];
+
+const body = new THREE.Object3D();
+body.rotation.order = 'YXZ';
+/** `grasp` the other way round: where in the room it is what they hold at `at`. */
+const held = ({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, at, out) => {
+  body.position.set(x, y, z);
+  body.rotation.set(lean * 0.3, turn, roll);
+  body.scale.set(wide(tall), tall, wide(tall));
+  body.updateMatrix();
+  return out.set(...at).applyMatrix4(body.matrix);
+};
 
 export default function plan({ scene }) {
   const group = new THREE.Group();
@@ -66,10 +174,9 @@ export default function plan({ scene }) {
     wheel.position.set(x, -BOARD.y + 0.08, -0.08);
     board.add(leg, wheel);
   });
-  const flat = { cast: false };
   const plate = (w, h, d, tone, r = 0.09) => {
     const o = slab(w, h, d, clay(tone), { r, bevel: 0.012 });
-    o.castShadow = flat.cast;
+    o.castShadow = false;
     return o;
   };
   // The days, over their columns; and an empty place for everyone, every day.
@@ -94,66 +201,133 @@ export default function plan({ scene }) {
     board.add(g);
     return g;
   });
-  let other = null;
+  let other = null; // what is in the way
   BUSY.forEach((days, row) => days.forEach((day) => {
     const o = plate(CELL.w - 0.05, CELL.h - 0.05, 0.05, new THREE.Color(TEAM[row]).lerp(new THREE.Color('#ffffff'), 0.25));
     cell(day, row, o.position);
-    board.add(o);
     if (row === MOVED && day === FREE) other = o;
+    else board.add(o);
   }));
   const frame = rim(CELL.w + 0.14, ROWS * (CELL.h + 0.05) + 0.1, 0.07, 0.045, clay(INK.teal), { r: 0.13, bevel: 0.012 });
   board.add(frame);
-  // The session: for everyone, and what it is about is on it.
+  // The session: for everyone, and what it is about is on it. It is low when they bring it.
   const session = new THREE.Group();
-  const tile = plate(CELL.w - 0.03, ROWS * (CELL.h + 0.05) - 0.06, 0.09, INK.mint, 0.12);
+  const tile = plate(CELL.w - 0.03, LOW, 0.09, INK.mint, 0.12);
   tile.castShadow = true;
+  tile.frustumCulled = false;
+  const points = tile.geometry.attributes.position;
+  const low = Float32Array.from({ length: points.count }, (_, i) => points.getY(i));
+  let was = LOW;
+  const stretch = (h) => {
+    if (h === was) return;
+    was = h;
+    low.forEach((y, i) => points.setY(i, y + (Math.sign(y) * (h - LOW)) / 2));
+    points.needsUpdate = true;
+  };
   const mark = thread({ r: 0.06, closed: true, steps: 70 });
   mark.run(Array.from({ length: 32 }, (_, i) => path(i / 32)).map((o) => o.set(o.x + 0.06, (o.y - 0.25) * 1.3, o.z * 0.1)));
-  mark.scale.setScalar(0.44);
+  mark.scale.setScalar(0.4);
   mark.position.z = 0.09;
+  mark.tint(INK.indigo, INK.iris);
   mark.show(0, 1, 1, 0);
   mark.children[1].visible = false;
   session.add(tile, mark);
-  board.add(session);
   board.position.set(BOARD.x, BOARD.y, BOARD.z);
   board.rotation.y = BOARD.turn;
-  group.add(board);
-  const middle = (day, o) => cell(day, (ROWS - 1) / 2, o);
-  const [hand, at, spare] = [v3(), v3(), v3()];
-  const before = v3(-2.05, -0.55, 0.9); // where the session is taken from
+  group.add(board, session, other);
+  // Nobody sits there.
+  const row = new THREE.Group();
+  const [cloth, white] = [clay('#c6d1f6'), clay('#ffffff')];
+  STOOLS.forEach(([x, z]) => {
+    const seat = mesh(new THREE.CylinderGeometry(0.4, 0.37, 0.1, 40), cloth);
+    const leg = pill(0.05, 0.1, white);
+    const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), white);
+    seat.position.set(x, STOOL - 0.03, z);
+    leg.position.set(x, 0.13, z);
+    base.position.set(x, 0.025, z);
+    row.add(seat, leg, base);
+  });
+  group.add(row);
+
+  const [at, spare, hatted] = [v3(), v3(), v3()];
+  const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, BOARD.turn, 0));
+  const [turned, other_] = [new THREE.Quaternion(), new THREE.Quaternion()];
+  const e_ = new THREE.Euler(0, 0, 0, 'YXZ');
+  let had = null; // the colleague, when we came in
 
   return {
     group,
     lens,
     waits: WAITS,
-    arrive: WALK[1] - WAITS,
+    arrive: WALK[1] + 0.1 - WAITS,
     journey: JOURNEY,
     still: JOURNEY + DONE,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
+      const rest = now > DONE ? (now - DONE) % 16 : 0;
+      const here = left ? 0 : away;
+      // Left behind, the calendar rolls off on its wheels, and what was still in the air is where it belongs.
+      const rolls = here + 9.5 * out ** 0.55;
+      const settles = left ? seg(out, 0, 0.25) : 0;
+      /** A place on the calendar, in the room. */
+      const on = (x, y, z, o = v3()) => o.set(x, y, z).applyQuaternion(flat).add(spare.set(BOARD.x + rolls, BOARD.y, BOARD.z));
 
       // ── they carry it out of the office ──
-      const f = strides(t, WALK[0], WALK[1], clock);
+      const f = strides(t, WALK[0] + 0.3, WALK[1], clock);
       const up = goes || seg(t, ...LIFT);
-      const down = goes || seg(t, ...DOWN);
-      const stood = goes || seg(t, 0.05, 0.6);
-      const off = goes || seg(t, 1.3, 2.5);
-      const last = goes || seg(t, 7.3, 8.1, ease.sine);
-      const one = {
-        x: mix(mix(mix(SEAT.x, MONITOR.x, stood), -1.1, off), PLANNER.x, last),
-        y: SEAT.y * (1 - stood) + f.y * (1 - down),
-        z: mix(mix(mix(SEAT.z, -0.35, stood), 0.55, off), PLANNER.z, last),
-        turn: mix(mix(mix(mix(SEAT.turn, Math.PI, stood), Math.PI / 2, seg(t, 1.3, 2.1)), 0, seg(t, 5.0, 5.5)), PLANNER.turn, last),
-      };
-      if (goes) one.turn = PLANNER.turn;
-      let screen = blend(MONITOR, overhead(one, { tilt: f.tilt }), up);
-      screen = blend(screen, LEFT_AT, down);
+      const down = goes || seg(t, ...DOWN, falls);
+      const { day } = days(now);
+      const one = now < 0 ? comes(t) : acts(now);
+      if (now > 2.6 && now < 7.8) {
+        // With the frame: they go as far as it goes.
+        const back = span(now, 3.28, 3.36, 3.37, 3.42) + span(now, 4.48, 4.56, 4.57, 4.62) + 1.4 * span(now, 5.5, 5.72, 5.74, 5.82);
+        Object.assign(one, pushes(day, 0.12 * back));
+      }
+      if (now < 0) {
+        one.y += f.y * (1 - down);
+        one.roll += f.roll * (1 - down);
+        const aside = span(t, 7.24, 7.3, 7.4, 7.46);
+        one.y += 0.05 * aside * Math.abs(Math.sin(t * 13));
+      } else {
+        const walks = Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.08, b - 0.08, b)));
+        one.y += walks * 0.075 * Math.abs(Math.sin(now * 13));
+        one.roll += walks * 0.06 * Math.sin(now * 13);
+      }
+      // Later on: still nobody, there on the stools. No matter.
+      const later = span(rest, 7, 7.7, 9.6, 10.4);
+      one.turn += (1.35 - PLANNER.turn) * later;
+      one.look += 0.38 * later + 0.35 * later * Math.sin(((rest - 7.7) / 1.9) * Math.PI);
+      one.down += 0.6 * later;
+
+      let screen = blend({ ...MONITOR, y: MONITOR.y + (one.high || 0) * (1 - up) }, overhead({ ...one, y: one.y + (one.high || 0) }, { tilt: (now < 0 ? f.tilt : 0) + (one.tips || 0) }), up);
+      // Forward first, clear of their own head, and only then down.
+      const ahead = goes || seg(t, 7.2, 7.5);
+      screen = { ...blend(screen, LEFT_AT, down), z: mix(screen.z, LEFT_AT.z, ahead), x: mix(screen.x, LEFT_AT.x, Math.max(down, ahead * 0.8)) };
       Object.assign(hero, placed(screen));
-      if (!left && !again) room.take(group);
-      const waves = span(t, 0.7, 1.1, 2.4, 2.8);
-      if (room.holds(group)) room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, turn: mix(SEAT.turn, 4.9, seg(t, 0.1, 1.0)) }, ink: 1, more: 1, guest: { ...enters(1), look: 0.5 * seg(t, 0.2, 0.7), right: [0.42, mix(0.6, 1.35, waves), mix(0.18, 0.25, waves)].map((v, i) => v + (i ? 0 : 0.1 * waves * Math.sin(clock * 9))) }, clock });
+      if (!left && !again && !room.holds(group)) {
+        had = colleague();
+        room.take(group);
+      }
+      const waves = span(t, 1.5, 1.8, 2.9, 3.2);
+      if (room.holds(group)) {
+        // From where they were: they watch it go. Careful! … Good luck!
+        const k = seg(t, 0, 0.7);
+        const fears = span(t, 0.8, 0.95, 1.5, 1.8);
+        const guest = { ...enters(1), y: 0, look: mix(-0.75, -0.55, seg(t, 0.4, 0.9)), roll: 0, down: 0.05 - 0.3 * seg(t, 1.2, 1.6), lean: 0.1 + 0.3 * fears, tall: 1 + 0.07 * waves - 0.05 * fears };
+        const swing = Math.sin(t * 10);
+        guest.right = hold([0.38, 0.6, 0.18], [[fears, [0.3, 1.0, 0.45]]]);
+        guest.left = hold([-0.38, 0.6, 0.18], [[fears, [-0.3, 1.0, 0.45]], [waves, [-0.48 - 0.1 * swing, 1.52, 0.2]]]);
+        guest.y += 0.05 * waves * Math.abs(Math.sin(t * 10));
+        if (had && k < 1) {
+          for (const n of ['x', 'y', 'z', 'look', 'roll', 'down', 'lean', 'tall']) guest[n] = mix(had[n], guest[n], k);
+          guest.turn = had.turn + Math.atan2(Math.sin(guest.turn - had.turn), Math.cos(guest.turn - had.turn)) * k;
+          for (const n of ['left', 'right']) guest[n] = guest[n].map((v, i) => mix(had[n][i], v, k));
+        }
+        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: 1, more: mix(had?.drew ?? 1, 1, k), guest, clock });
+        stretched(room, guest.tall);
+      }
 
       const came = left ? 0 : inner.take(group);
       const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)), clamp(out * 1.6));
@@ -163,53 +337,145 @@ export default function plan({ scene }) {
         inner.show({ melt, lit: 0, says: 0, noted: 3 });
       }
 
-      // ── along the days ──
-      board.position.x = BOARD.x + (left ? 0 : away);
-      board.visible = Math.abs(board.position.x) < 14 && out < 1;
-      const day = seg(now, 0.9, 1.25) + seg(now, 1.6, 1.95) + seg(now, 2.3, 2.65);
-      middle(day, frame.position).z = 0.1;
-      grow(frame, seg(now, 0.1, 0.5) * (1 - seg(now, 6.6, 7.2)));
-      const over = seg(now, 3.5, 4.3); // one thing can also be a day later
-      cell(FREE, MOVED, other.position).lerp(cell(FREE + 1, MOVED, spare), over).z += 0.1 * Math.sin(Math.PI * over);
-      const hangs = seg(now, 4.9, 5.7);
-      session.position.copy(before).lerp(middle(FREE, spare), hangs).z += 0.06 + 0.5 * Math.sin(Math.PI * hangs);
-      session.rotation.z = 0.12 * (1 - hangs) - 0.05 * Math.sin(Math.PI * hangs);
-      grow(session, seg(now, 4.3, 4.8, ease.out));
+      // ── the calendar, and four stools ──
+      board.position.x = BOARD.x + rolls;
+      row.position.x = here;
+      row.children.forEach((o) => grow(o, 1 - clamp(out * 1.4)));
+      board.visible = row.visible = Math.abs(here) < 14 && out < 1;
+      cell(day, (ROWS - 1) / 2, frame.position).z = 0.1;
+      const col = Math.round(day);
+      const asked = [2.55, 3.88, 5.05, 6.95][col]; // since when it is that day
+      const eased = span(now, asked, asked + 0.12, asked + 0.46, asked + 0.62);
       heads.forEach((o, i) => {
-        // They follow the search with their heads; and then: yes, that suits me.
-        const s = 6.0 + i * 0.16;
-        const nod = span(now, s, s + 0.16, s + 0.2, s + 0.4) + span(now, s + 0.4, s + 0.56, s + 0.6, s + 0.8);
-        o.rotation.set(0.12 + 0.55 * nod, mix(0.25, 0.75, day / 3) * (1 - seg(now, 6.9, 7.6)), 0);
+        // Not then: they shake their heads. And when it comes past: yes, that suits me.
+        const cannot = BUSY[i].includes(col) && now < 8 ? eased : 0;
+        const nod = (s) => span(now, s, s + 0.14, s + 0.18, s + 0.36);
+        const yes = nod(PASSES[i]) + nod(PASSES[i] + 0.36) + 0.8 * nod(14.2);
+        const follows = mix(0.25, 0.75, day / 3) * (1 - seg(now, 15.0, 16.0));
+        o.rotation.set(0.12 + 0.55 * yes, follows + 0.5 * cannot * Math.sin((now - asked) * 19), 0);
       });
+
+      // ── the thing that is in the way ──
+      const free = now >= LOOSE;
+      const stuck = seg(now, SLAP - 0.12, SLAP, falls);
+      other.visible = session.visible = board.visible;
+      other.quaternion.copy(flat);
+      if (!free) on(column(FREE), cell(FREE, MOVED, spare).y, 0.075 + gives(now).out, other.position);
+      else {
+        held(one, [0, 1.62 + 0.14 * seg(now, 9.55, 9.75), 0.5], other.position);
+        other.quaternion.setFromEuler(e_.set(-0.25, one.turn - Math.PI, 0));
+        other.quaternion.slerp(flat, 1 - seg(now, LOOSE, LOOSE + 0.12));
+        if (now < LOOSE + 0.12) other.position.lerp(on(column(FREE), cell(FREE, MOVED, spare).y, 0.075 + 0.2, at), 1 - seg(now, LOOSE, LOOSE + 0.12));
+        other.position.lerp(on(column(FREE + 1), cell(FREE + 1, MOVED, spare).y, 0.075, at), Math.max(stuck, settles));
+        other.quaternion.slerp(flat, Math.max(stuck, settles));
+      }
 
       // ── who looks for it ──
       if (!left) who.take(group, clock, 0.6);
-      if (who.holds(group)) {
-        board.updateMatrixWorld(true);
-        const world = (o) => o.applyMatrix4(board.matrixWorld).sub(group.position);
-        const slack = { lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 };
-        const want = (o, k) => reach(one, [o.x, o.y, o.z]).forEach((v, i) => (slack[['rx', 'ry', 'rz'][i]] = mix(slack[['rx', 'ry', 'rz'][i]], v, k)));
-        // As far as an arm is long: over there they only point.
-        const toward = (o, far) => {
-          at.set(one.x, 1.05, one.z);
-          const d = hand.copy(o).sub(at).length();
-          return hand.copy(at).addScaledVector(o.sub(at).normalize(), Math.min(d - 0.1, far));
-        };
-        const shows = span(now, 0.3, 0.7, 2.9, 3.3);
-        const shoves = span(now, 3.1, 3.5, 4.3, 4.6);
-        const puts = span(now, 4.4, 4.8, 5.8, 6.3);
-        want(toward(world(middle(day, spare)), 0.95), shows);
-        want(toward(world(spare.copy(other.position)), 2.4), shoves);
-        want(toward(world(spare.copy(session.position)), 2.4), puts);
-        const h = grips(one, screen, 1 - Math.min(up, 1 - down * 0.9));
-        const g = again ? 0 : seg(t, 0.4, 0.75) * (1 - seg(t, DOWN[1] - 0.15, DOWN[1] + 0.2));
-        for (const k in slack) slack[k] = mix(slack[k], h[k], g);
-        // Nobody on the left. Nobody on the right.
-        const looks = goes ? 0 : -0.95 * span(t, LOOKS[0], LOOKS[1], LOOKS[1] + 0.2, LOOKS[2]) + 0.95 * span(t, LOOKS[2], LOOKS[3], LOOKS[3] + 0.2, LOOKS[4]);
-        const back = span(now, 7.2, 7.8, 9.6, 10.4) * (1 - goes);
-        const reaches = Math.max(shoves, puts);
-        who.put({ ...one, ...slack, roll: f.roll * (1 - down), size: 1 - clamp(out * 1.4), bubble: 0, look: looks + (0.25 - 0.22 * day) * last * (1 - back) + 0.95 * back, down: mix(0.05, -0.55, last * (1 - back)), lean: 0.08 + 0.12 * last + 0.25 * reaches }, clock);
+      const mine = who.holds(group);
+      const it = (o, dx = 0, dy = 0, dz = 0) => grasp(one, [o.x + dx, o.y + dy, o.z + dz]);
+      let r = [0.4, 0.55, 0.12];
+      const swings = Math.max(...WALKS.map(([a, b]) => span(now, a, a + 0.1, b - 0.1, b))) * 0.18 * Math.sin(now * 13);
+      let l = [-0.4, 0.55, 0.12 + swings];
+      // Under it, or at its sides. (Two places in the room; which hand is at which depends on where they look.)
+      const g = again ? 0 : seg(t, 0.52, 0.72) * (1 - seg(now, 0.04, 0.24));
+      if (g) {
+        const h = grips({ x: 0, z: 0 }, screen, 1 - Math.min(up, 1 - down * 0.9));
+        const sides = [[h.lx, h.ly, h.lz], [h.rx, h.ry, h.rz]];
+        if (Math.cos(one.turn) < -0.01) sides.reverse();
+        l = hold(l, [[g, grasp(one, sides[0])]]);
+        r = hold(r, [[g, grasp(one, sides[1])]]);
       }
+      if (now > 0) {
+        const edge = on(column(day) - (CELL.w + 0.14) / 2, -1.02, 0.17, at).toArray();
+        const shoves = Math.max(...PUSHED.map(([a, b]) => span(now, a - 0.1, a, b, b + 0.14)));
+        const corner = (side) => grasp(one, held({ x: other.position.x, y: other.position.y, z: other.position.z, turn: BOARD.turn }, [side * 0.27, -0.12, 0.09], at).toArray());
+        const pulls = span(now, 8.36, 8.56, SLAP + 0.02, SLAP + 0.18);
+        const lifts = span(now, IN - 0.08, IN, LEAVES, LEAVES + 0.16);
+        const under = (side) => it(on(column(FREE) + side * 0.24, FOOT + Math.max(highs(now).h - 0.1, LOW / 2), 0.2, at));
+        const lets = span(now, LEAVES + 0.02, 13.2, 13.4, 13.6);
+        const cheers = span(now, 13.98, 14.14, 14.42, 14.68);
+        const pat = [LEFT_AT.x + 0.75, LEFT_AT.y * 2 - 0.02 + 0.07 * Math.abs(Math.sin(now * 9)), LEFT_AT.z - 0.12];
+        // Out of the picture with it.
+        const [c, n] = [Math.cos(LEFT_AT.ry), Math.sin(LEFT_AT.ry)];
+        const comesOut = 0.08 + 0.06 * seg(now, 1.06, 1.26, quick) + 0.34 * seg(now, 1.32, POP, falls);
+        // The hand that is nearest to us has the session; the other one does the work.
+        l = hold(l, [
+          [span(now, 0.9, 1.06, POP, POP + 0.14), it(at.set(LEFT_AT.x + 0.5 * c + comesOut * (n + 0.6), LEFT_AT.y + 0.12, LEFT_AT.z - 0.5 * n + comesOut * c))],
+          [seg(now, POP, POP + 0.14) * (1 - seg(now, 7.9, HAT)), [-0.5, 0.92, 0.26]],
+          [span(now, POP + 0.1, 1.68, 1.96, 2.2), [0.02, 1.2, 0.62]], // this
+          [span(now, 6.6, 6.76, 7.0, 7.3), [-0.5, 1.6, 0.2]], // here!
+          [span(now, 7.88, HAT, HAT + 0.02, HAT + 0.2), [-0.14, 1.6, 0.05]],
+          [pulls, corner(1)],
+          [span(now, 10.6, CATCH - 0.06, 11.62, 11.8), CAUGHT],
+          [span(now, 11.08, 11.28, 11.62, 11.8), [-0.47, 1.25, -0.32]],
+          [span(now, 11.62, 11.8, IN - 0.06, IN), [-0.14, 1.1, 0.5]],
+          [lifts, under(1)],
+          [lets, [-0.46, 1.4, 0.1]],
+          [cheers, [-0.46, 1.55, 0.1]],
+          [span(now, 15.95, 16.15, 16.7, 16.95), grasp(one, pat)],
+        ]);
+        r = hold(r, [
+          [shoves, grasp(one, edge)],
+          [span(now, 7.5, 7.7, 7.88, 8.05), [0.1, 0.93, 0.42]], // hm
+          [pulls, corner(-1)],
+          [span(now, 10.6, 10.8, 11.1, 11.3), [0.5, 1.2, 0.2]],
+          [span(now, 11.62, 11.8, IN - 0.06, IN), [0.14, 1.1, 0.5]],
+          [lifts, under(-1)],
+          [lets, [0.46, 1.4, 0.1]],
+          [cheers, [0.46, 1.55, 0.1]],
+        ]);
+      }
+      if (mine) who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
+
+      // ── the session: in their hand, on their head, in the air, on the calendar ──
+      const { h } = highs(now);
+      stretch(now > IN ? h : LOW);
+      const lands = Math.max(seg(now, IN - 0.16, IN, falls), settles);
+      const { head } = who.one.parts;
+      if (now >= IN) on(column(FREE), FOOT + h / 2, 0.075, session.position), session.quaternion.copy(flat);
+      else {
+        const inHand = () => {
+          held(one, l, session.position);
+          e_.set(-0.1, clamp(one.turn > 3.6 ? 0.35 : -0.1, -0.5, 0.5), 0.1 * Math.sin(now * 5) - 0.08);
+          session.position.y += 0.05;
+          session.position.z += 0.1;
+          return session.quaternion.setFromEuler(e_);
+        };
+        const onHead = () => {
+          if (!mine) {
+            held(one, [0, HEAD.y + HEAD.r + 0.09, -0.12], session.position);
+            return session.quaternion.setFromEuler(e_.set(-0.82, one.turn - Math.PI, Math.PI));
+          }
+          head.updateWorldMatrix(true, false);
+          head.localToWorld(session.position.set(0, HEAD.r + 0.09, -0.12)).sub(group.position);
+          head.getWorldQuaternion(session.quaternion);
+          return session.quaternion.multiply(turned.setFromEuler(e_.set(-Math.PI / 2 - 0.75, 0, 0.1)));
+        };
+        if (now < HAT) {
+          inHand();
+          const k = seg(now, HAT - 0.12, HAT);
+          if (k) {
+            hatted.copy(session.position);
+            other_.copy(session.quaternion);
+            onHead();
+            session.position.lerp(hatted, 1 - k);
+            session.quaternion.slerp(other_, 1 - k);
+          }
+        } else if (now < LOOSE + 0.04) onHead();
+        else if (now < CATCH) {
+          // Up it goes; and it comes down where they are by then.
+          const k = (now - LOOSE - 0.04) / (CATCH - LOOSE - 0.04);
+          held(acts(LOOSE + 0.04), [0, HEAD.y + HEAD.r + 0.09, -0.12], session.position);
+          held(acts(CATCH), CAUGHT, at).z += 0.1;
+          session.position.lerp(at, k).y += 1.75 * 4 * k * (1 - k);
+          session.quaternion.setFromEuler(e_.set(mix(-0.82, -0.1 - Math.PI * 2, k), (FLAT_ON - Math.PI) * (1 - k), Math.PI * (1 - k)));
+        } else inHand();
+        session.position.lerp(on(column(FREE), FOOT + LOW / 2, 0.075, at), lands);
+        session.quaternion.slerp(flat, lands);
+      }
+      grow(session, seg(now, 1.02, POP + 0.05), mix(0.6, 1, seg(now, IN - 0.22, IN)));
+      session.visible &&= board.visible;
 
       const over_ = goes || seg(t, 0.3, 2.4);
       const back = goes || seg(t, 5.2, 7.8);
