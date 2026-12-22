@@ -331,9 +331,12 @@ export default function teach({ scene }) {
           pose.tall += 0.05 * oh * (0.5 + luck(8 + i) * 0.5);
           pose.lean -= 0.25 * oh * luck(8 + i);
         }
-        p.position.set(x + offset, (pose.y || 0) - SITS, z);
+        p.position.set(x + offset, pose.y || 0, z);
         p.rotation.set(0, pose.turn, pose.roll);
         p.look(clamp(pose.look, -1.2, 1.2), pose.down).lean(pose.lean).hands(hl, hr).bob(clock, i + 2);
+        // They sit: shorter below, and not through the floor.
+        p.parts.upper.position.y -= SITS;
+        p.parts.body.scale.y *= 1 - SITS / 0.96;
         grow(p, (again ? 1 : seg(t, 0.5 + i * 0.18, 1.2 + i * 0.18, quick)) * here);
         p.scale.multiply(b.set(wide(pose.tall), pose.tall, wide(pose.tall)));
         if (i === writer) {
