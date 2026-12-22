@@ -76,6 +76,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let caught = null; // what `shown` was when the visitor moved on
   let frame = { x: 0, y: 0, h: 1 };
 
+  /** How long a passage between two units takes, there. */
+  const turnOf = (name, from, to) => {
+    const { turn = TURN } = on(name);
+    return typeof turn === 'function' ? turn(from, to) : turn;
+  };
   const api = {
     renderer,
     /**
@@ -123,11 +128,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (now?.name === name) {
         now.next = null;
         if (now.unit === unit) return;
-        building.lift(unit, t, t <= now.since ? TURN : (on(name).turn ?? TURN) * 0.95);
+        building.lift(unit, t, t <= now.since ? TURN : turnOf(name, now.unit, unit) * 0.95);
         // Not there yet: simply arrive at the other one. In the middle of a
         // passage: finish it first (`draw` goes on to the next).
         if (t <= now.since) now = { ...now, unit };
-        else if (t - now.since < (on(name).turn ?? TURN)) now.next = unit;
+        else if (t - now.since < turnOf(name, now.prev, now.unit)) now.next = unit;
         else now = { ...now, prev: now.unit, prevSince: now.since, unit, since: t };
         return;
       }
@@ -145,14 +150,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
-    lasts(name, t, at) {
+    lasts(name, t, at, unit) {
       if (!now) return 0;
       if (now.name !== name) {
         if (at !== 'end') on(name).ready?.(t);
         return at === 'end' ? BACK : on(name).journey;
       }
-      const turn = on(name).turn ?? TURN;
-      return turn + (t > now.since ? Math.max(0, turn - (t - now.since)) : 0);
+      return turnOf(name, now.unit, unit) + (t > now.since ? Math.max(0, turnOf(name, now.prev, now.unit) - (t - now.since)) : 0);
     },
     /** The one picture of a scene that tells it best, for who wants no motion. */
     still(name, unit) {
@@ -169,7 +173,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     draw(t) {
       if (!now) return;
       const s = on(now.name);
-      if (now.next != null && t - now.since >= (s.turn ?? TURN)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
+      if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       building.draw(t);
       s.group.visible = true;
@@ -193,7 +197,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
       inner?.record(renderer, frame, renderer.getPixelRatio(), key.castShadow, t);
-      lenses.forEach((l) => l.hang(shown.hero)); // also one that is dissolving stays in its frame
+      lenses.forEach((l) => l.hang(shown.hero, shown.cam)); // also one that is dissolving stays in its frame
       const whole = inner?.whole && now.name === inner.of;
       hero.draw(shown.hero, t);
       building.group.visible = !whole;

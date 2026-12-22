@@ -10,6 +10,8 @@
  * searches: what is seen through it takes on its colours, what is
  * outside stays pale. The monitor; the heads; and then it finds the hands,
  * and there it stays, and the thread is there again.
+ * BETWEEN UNITS. To Vienna it is through someone's glasses: the frame opens,
+ * we are behind their eyes, and when they come off we are there.
  * PLACE. Leiden: two arms, two frames, close on hands and child; now and
  * then it opens wide, with the heads and their voices. Vienna: everyone
  * brings another piece of the work, a long row out of the distance, each
@@ -44,6 +46,10 @@ const RAD = Math.PI / 180;
 const REST = JOURNEY * 0.4;
 const LOOP = (60 - REST) / 4;
 const EVERY = (60 - REST) / 17; // Vienna: from one in the row to the next
+/** Vienna films with glasses: the way there is through them. On from `ON[0]`, off from `OFF[0]`, there at `WORN`; the room changes meanwhile. */
+const ON = [1.0, 1.6];
+const OFF = [3.2, 4.0];
+const WORN = 5.4;
 const NEAR = 4.2; // where the recording comes to: before all the others
 const TAN = Math.tan((CLOSE.fov / 2) * RAD);
 /** What those eyes see (headcam.js), at the table as it is here. */
@@ -296,10 +302,20 @@ const search = (t) => {
 export default function recorded({ scene }) {
   const group = new THREE.Group();
   const inner = headcam(scene);
-  const pane = { x: 0, y: OPEN.y, z: NEAR, rx: 0, ry: 0, rz: 0, s: OPEN.s };
+  const [from_, ahead, UP, facing, turned] = [v3(), v3(), v3(0, 1, 0), new THREE.Matrix4(), new THREE.Euler()];
   const lens = {
     ...inner, of: 'recorded', on: false, whole: false,
-    hang: (box) => inner.hang(inner.holds(group) && lens.full ? pane : box),
+    hang(box, cam) {
+      if (!inner.holds(group) || !lens.full) return inner.hang(box);
+      // It stays right before our eyes, wherever they are and however wide they are open.
+      const q = 0.1;
+      const off = (q * CLOSE.reach * TAN) / Math.tan((cam.fov / 2) * RAD) + q * SCREEN.z;
+      from_.set(cam.x, cam.y, cam.z);
+      ahead.set(cam.tx, cam.ty, cam.tz);
+      turned.setFromRotationMatrix(facing.lookAt(from_, ahead, UP));
+      from_.addScaledVector(ahead.sub(from_).normalize(), off);
+      return inner.hang({ x: from_.x, y: from_.y, z: from_.z, rx: turned.x, ry: turned.y, rz: turned.z, s: OPEN.s * q });
+    },
     record: (...all) => inner.record(...all, { need: [true, lens.others, lens.others, lens.others], first: true }), // the other three go on too, while they are there
   };
   const stuff = painted(clay('#ffffff', { vertexColors: true }));
@@ -372,6 +388,7 @@ export default function recorded({ scene }) {
   const said = [voice({ r: 0.55 }), voice({ r: 0.55 })];
   group.add(...row, ...helping, small, view, wisps, ...said);
 
+  let goneAt = 0;
   const [eye, mid, to, X, Y, Z] = [v3(), v3(), v3(), v3(), v3(), v3()];
   const basis = new THREE.Matrix4();
   const o = new THREE.Object3D();
@@ -423,7 +440,7 @@ export default function recorded({ scene }) {
     group,
     lens,
     journey: JOURNEY,
-    turn: 2.4, // seconds the longest passage between two units takes
+    turn: (from, to) => (to === 1 ? WORN : 2.4), // seconds a passage between two units takes
     still: 10.2 + IN,
     update({ t: whole, entered = whole, unit, prev, since, prevSince = since, out, left, clock, hero, cam }) {
       const t = whole - IN;
@@ -432,7 +449,9 @@ export default function recorded({ scene }) {
       // Which unit's picture this is: `on[u]` 0..1, together never more than 1.
       const there = seg(t, SEARCHED * 0.72, SEARCHED);
       const pace = prev === 2 || unit === 2 ? 2.4 : 1.8;
-      const k = prev === null ? 1 : seg(since, 0, pace, ease.sine);
+      const worn = prev !== null && unit === 1 && since < WORN;
+      const k = prev === null ? 1 : worn ? seg(since, ON[1], OFF[0]) : seg(since, 0, pace, ease.sine);
+      const near = worn ? seg(since, 0, ON[1] - 0.2, ease.sine) * (1 - seg(since, OFF[0], WORN, ease.sine)) : 0; // behind those eyes
       const is = (u) => (u === unit ? k : u === prev ? 1 - k : 0);
       const on = [0, 1, 2, 3].map((u) => is(u) * there);
       const here = 1 - out;
@@ -443,7 +462,7 @@ export default function recorded({ scene }) {
 
       // ── the hero: the work itself, out of its box ──
       const work = seg(t, 4.1, 5.1); // ours go with the picture; these are there once it has found them
-if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work, light: 0.5 });
+if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (worn ? 1 - span(since, 0.5, ON[0], 4.2, 5) : 1), light: 0.5 });
       else Object.assign(hero, { z: NEAR, y: OPEN.y, s: OPEN.s, deep: SCREEN_DEEP, glass: 0, light: 0, doing: 0, hands: 0 });
 
       // ── the camera ──
@@ -455,31 +474,27 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work, ligh
       const sway = (u) => mix(-1, 1, span(lap(u), 0, 6.8, 11.8, LOOP));
       const pose = (u) => ({ ...(u ? CAMS[u] : leiden), az: CAMS[u].az * sway(u) });
       const back = seg(t, 0.5, 3, ease.sine); // out of those eyes
-      const c = blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there);
+      const c = blend(blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there), EYES, near);
       const el = c.el * RAD;
       const az = c.az * RAD;
       eye.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
-      const fov = mix(WIDE, CLOSE.fov, back);
+      const fov = mix(mix(WIDE, CLOSE.fov, back), WIDE, near);
       if (inside) Object.assign(cam, { x: eye.x, y: eye.y, z: eye.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
       else Object.assign(cam, { x: 0, y: OPEN.y, z: NEAR + SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0 });
 
       // ── the recording we go into ──
-      const came = left || again || whole > FULL ? 0 : inner.take(group);
+      const came = left || (!worn && (again || whole > FULL)) ? 0 : inner.take(group);
       const holds = inner.holds(group);
+      if (!left) goneAt = clock; // left while it is all there is: it dissolves at once, before the camera is away
       if (holds) {
-        if (came > 0.995 && entered < 0.1) inner.at(8, clock); // nobody was watching it
+        if (came > 0.995 && (worn ? since : entered) < 0.1) inner.at(8, clock); // nobody was watching it
         else inner.on(clock);
-        const melt = Math.max(came * (1 - seg(entered, 0.3, 0.9)), seg(whole, ...OUT), clamp(out * 3));
+        const melt = Math.max(worn ? 1 - span(since, ...ON, ...OFF) : Math.max(came * (1 - seg(entered, 0.3, 0.9)), seg(whole, ...OUT)), lens.full ? seg(clock - goneAt, 0, 0.3) : 0, clamp(out * 3));
         lens.on = melt < 0.995;
         lens.whole = lens.on && whole >= FULL && melt < 0.005;
         lens.full = whole >= FULL;
         lens.others = whole < FULL;
         inner.show({ all: seg(whole, 0.95, FULL - 0.05), melt, lit: 0, says: 1 - seg(whole, 0.95, FULL), noted: 3 * (1 - seg(whole, 0.4, 1)) });
-        // It stays right before our eyes, however wide they are open.
-        const q = 0.1;
-        const off = (q * CLOSE.reach * TAN) / Math.tan((fov / 2) * RAD) + q * SCREEN.z;
-        to.set(c.tx, c.ty, c.tz).sub(eye).normalize();
-        Object.assign(pane, { x: eye.x + to.x * off, y: eye.y + to.y * off, z: eye.z + to.z * off, rx: -el, s: OPEN.s * q });
       } else lens.on = lens.whole = lens.full = false;
       if (out > 0) eye.lerp(to.set(0, 2.5, 12.4), out);
 
@@ -498,8 +513,10 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work, ligh
       const line = inside ? 1 : 0;
       frames.forEach((f) => { f.material.opacity = comes * (1 - seg(out, 0.6, 0.98)); });
       const apart = clamp(close * 12);
-      hang(0, blend(blend(found, blend(third[from], third[unit], k), there), shut, out), line);
-      hang(1, blend(blend(found, blend(other[from], other[unit], k), there), shut, out), line * apart);
+      const open_ = search(0); // as wide as what those eyes see
+      const held = (of) => blend(blend(blend(found, blend(of[from], of[unit], k), there), open_, near), shut, out);
+      hang(0, held(third), line);
+      hang(1, held(other), line * apart);
 
       // ── the room ──
       seen.now.value = clock;

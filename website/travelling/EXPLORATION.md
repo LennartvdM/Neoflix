@@ -7,11 +7,10 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First person at the questions.** The first is entered through the
-  recording (round 37). After that the recording is the porcelain
-  box again: hands without arms, seen from the front. "What is recorded" is
-  where the units differ in who carries the camera (Vienna glasses,
-  Philadelphia from above, Melbourne on magnets): each could be stepped into.
+- **First person at the questions.** Into the first (round 37), and to
+  Vienna there (round 40). From the second question on the recording is
+  the porcelain box again: hands without arms, seen from the front.
+  Melbourne's camera on its magnets could be stepped into as well.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - With the others: the card with the evidence hangs over the student at 1440.
@@ -42,6 +41,28 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 40. To Vienna through the glasses (2026-12-22)
+
+**Expected:** at "What do you record?" the units differ in who carries the
+camera, but going from one to another only rearranged the room. Vienna films
+with glasses, so the way there can be through them.
+
+**Now**, from any unit: the frame opens until everything has its colours, we
+come up to the table and are behind someone's eyes, with their hands at work.
+Meanwhile the room changes. The glasses come off, the whole row of Vienna
+stands there, and the frame closes in on one of them. It takes 5.4 s (it was
+2.4), and the card waits for it. **Kept.**
+
+Leaving halfway, the picture now dissolves at once and hangs before the real
+camera (`lens.hang(box, cam)`); it used to stay behind as a loose pane, also
+on the way in from the story.
+
+**Learnt:** the best place to change a room is behind the visitor's own eyes:
+nothing has to walk off. And the way out of the recording (round 37) played
+backwards is the way in. A passage may now have its own length:
+`turn: (from, to) => seconds`. Only Vienna has this one: four times the same
+trick would be a trick.
 
 ### 39. All sixteen stops, upright (2026-12-22)
 

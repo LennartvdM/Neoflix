@@ -147,7 +147,7 @@ A scene is a function that returns
 { group,        // THREE.Group with everything of its own, added to the stage
   journey: 4.5, // seconds from the start until the place is reached
   still: 9,     // the second at which one single picture tells it best
-  turn: 1.5,    // the longest passage from one unit to another, if not this
+  turn: 1.5,    // the longest passage from one unit to another, if not this; or (from, to) => seconds
   update({ t, entered, unit, prev, since, out, clock, hero, cam }) {} }
 ```
 

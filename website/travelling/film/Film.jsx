@@ -44,7 +44,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const lastedRef = useRef(0);
   flightRef.current.lasts = () => {
     const s = ready && shown && !still && stageRef.current;
-    lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start') : 0;
+    lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start', unit) : 0;
     return lastedRef.current;
   };
 
