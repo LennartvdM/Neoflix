@@ -23,6 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slugifyAssetName } from "./lib/compile-docs.mjs";
 import { assembleToolbox } from "./lib/assemble-toolbox.mjs";
+import { kindsWithPage, latestSent } from "./lib/latest-sent.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, "..");
@@ -85,11 +86,15 @@ async function main() {
   const files = new Map();
   for (const relPath of mdFiles) files.set(relPath, await fs.readFile(path.join(DOCS_SRC, relPath), "utf8"));
 
+  const sentIn = new Map();
+  for (const { file } of kindsWithPage()) sentIn.set(file, await fs.readFile(path.join(REPO_ROOT, file), "utf8"));
+  const latest = latestSent((file) => sentIn.get(file));
+
   // 3. Compile them and read the course out of SUMMARY.md — the same
   // function the Studio runs in the browser for its tab preview
   // (lib/assemble-toolbox.mjs), so the two cannot disagree. usedAssets:
   // the .gitbook/assets files some page actually references.
-  const { manifest, pages: allPages, usedAssets: usedAssetNames, hasSummary } = assembleToolbox({ files, assetMap });
+  const { manifest, pages: allPages, usedAssets: usedAssetNames, hasSummary } = assembleToolbox({ files, assetMap, latest });
   const navSections = manifest.sections;
   if (!hasSummary) console.warn("[build-docs] no SUMMARY.md");
 

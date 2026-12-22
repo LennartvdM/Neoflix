@@ -9,7 +9,20 @@
 import { isPictureFolder } from './pictures.js';
 
 /** What a field can be. `choice` keeps the id of an item of another list on the page. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
-export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'choice', 'picture', 'video'];
+/** `page` keeps the address of a page of the toolbox, one that stands on a list of pages. */
+export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'choice', 'page', 'picture', 'video'];
+
+/**
+ * Whose page of the toolbox belongs to what someone sent in: the page whose
+ * name, up to a comma, stands in what they filled in about themselves. The
+ * longest name wins; null when there is none. `pages`: [{ slug, title }].
+ */
+export function whosePage(kind, item, pages) {
+  const said = kind.fields.filter((f) => f.byline).map((f) => item[f.at] || '').join('\n').toLowerCase();
+  const name = (p) => p.title.split(',')[0].trim().toLowerCase();
+  const fits = pages.filter((p) => name(p).length > 3 && said.includes(name(p)));
+  return fits.sort((a, b) => name(b).length - name(a).length)[0]?.slug || null;
+}
 
 /** 'TEAM[id=x].name' → 'TEAM', the exported value a path starts from. */
 export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';

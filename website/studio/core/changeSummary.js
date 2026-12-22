@@ -30,6 +30,8 @@ import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
+import { newsOf } from '../../pages/toolbox/news.js';
+import { parseFrontmatter, splitFrontmatter, writeFrontmatter } from './gitbook/frontmatter.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 import { ADDRESS_FILES, MOVED, readMoved, relink, slugOf } from './addresses.js';
 
@@ -145,10 +147,12 @@ export function summarize(files, { siteUrl = '' } = {}) {
         g.lines.push(`Deleted page “${name}”`);
         did.delete.push(name);
       } else {
-        const d = docDiff(before, f.after);
+        const d = docDiff(noNews(before), noNews(f.after));
+        const [news, hadNews] = [f.after, before].map((t) => newsOf(headerOf(t)));
         const was = pageTitle(before, f.path);
         const bits = [];
         if (was !== name) bits.push(`renamed from “${was}”`);
+        if (news?.text !== hadNews?.text) bits.push(news ? `what’s new: “${news.text}”` : 'its news taken off');
         if (d.added || d.removed) bits.push(`+${d.added} / −${d.removed} words`);
         if (d.sections.length) bits.push(`${d.sections.length === 1 ? 'under' : 'in'} ${d.sections.slice(0, 3).map((x) => `“${x}”`).join(', ')}${d.sections.length > 3 ? ` and ${d.sections.length - 3} more` : ''}`);
         for (const [what, n] of Object.entries(d.things)) if (n) bits.push(`${Math.abs(n)} ${Math.abs(n) === 1 ? what.replace(/s$/, '') : what} ${n > 0 ? 'added' : 'removed'}`);
@@ -313,6 +317,13 @@ export function docDiff(before, after) {
   };
   // The top section (before the first ## heading) is named after the page.
   return { added, removed, sections: sections.filter((s) => s !== ''), things };
+}
+
+const headerOf = (t) => parseFrontmatter(splitFrontmatter(t).fm);
+/** The page without its line of news, which is said in full. */
+function noNews(t) {
+  const { fm, body } = splitFrontmatter(t);
+  return fm == null ? String(t ?? '') : `${writeFrontmatter(fm, { ...parseFrontmatter(fm), news: null, newsOn: null })}${body}`;
 }
 
 const stripFront = (t) => String(t || '').replace(/^---\n[\s\S]*?\n---\n/, '');

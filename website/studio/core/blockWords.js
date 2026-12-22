@@ -51,6 +51,11 @@ export function blockWords(line) {
   }
   const summary = t.match(/^<summary>(.*)<\/summary>$/);
   if (summary) return `Expandable “${plain(summary[1])}”`;
+  // A page's line of news and its day (pages/toolbox/news.js).
+  const news = t.match(/^news: (.+)$/);
+  if (news) return `What’s new: ${news[1].replace(/^"(.*)"$/, '$1')}`;
+  const on = t.match(/^newsOn: (\d{4}-\d{2}-\d{2})$/);
+  if (on) return `News of ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${on[1]}T12:00:00Z`))}`;
   if (t === '</details>') return 'End of the expandable';
   return null;
 }

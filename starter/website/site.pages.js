@@ -64,6 +64,8 @@
  *            'choice' (one of another list on the page, `from`; the item's id
  *            is kept, `name` is the key it goes by, `none` stands for no
  *            choice),
+ *            'page' (the address of a page of the toolbox that stands under a
+ *            page with *Pages under this one*; `none` stands for no page),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
@@ -180,13 +182,14 @@ export const SITE_PAGES = [
           one: 'story',
           label: 'Stories',
           title: 'title',
-          add: { title: '', about: '', text: '', advice: '', by: '' },
+          add: { title: '', about: '', text: '', advice: '', by: '', page: '' },
           fields: [
             { at: 'title', type: 'text', max: 140, needed: true, label: 'The story in one sentence' },
             { at: 'about', type: 'choice', from: 'STORY_SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' },
             { at: 'text', type: 'long', label: 'What happened' },
             { at: 'advice', type: 'long', label: 'For someone else' },
             { at: 'by', type: 'text', max: 120, label: 'Name', hint: 'Empty when they would rather not be named.' },
+            { at: 'page', type: 'page', none: 'None', label: 'Their page in the toolbox', hint: 'This story is then named beside their page, where the page above lists it.' },
           ],
         },
         {

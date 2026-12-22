@@ -9,8 +9,10 @@
  */
 import { createStore, useStore } from './store.js';
 import { ws, readMany, listFiles, readText } from './workspace.js';
-import { STUDIO, docRel } from '../config.js';
+import { flatten } from '../../core/summary.js';
+import { STUDIO, docAbs, docRel } from '../config.js';
 import { splitFrontmatter, parseFrontmatter } from '../../core/gitbook/frontmatter.js';
+import { newsOf } from '../../../pages/toolbox/news.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 
 export const pagesIndex = createStore({ status: 'idle', pages: {}, builtFor: null });
@@ -28,6 +30,8 @@ export function analyzePage(path, text) {
     description: '',
     icon: '',
     cover: '',
+    news: null,
+    listsPages: false,
     hidden: false,
     headings: [],
     text: '',
@@ -42,6 +46,8 @@ export function analyzePage(path, text) {
   out.description = typeof data.description === 'string' ? data.description : '';
   out.icon = typeof data.icon === 'string' ? data.icon : '';
   out.cover = typeof data.cover === 'string' ? data.cover : '';
+  out.news = newsOf(data);
+  out.listsPages = /^\{%\s*pages\s*%\}/m.test(body);
   out.hidden = data.hidden === true;
 
   const lines = body.split('\n');
@@ -137,6 +143,13 @@ ws.subscribe(() => {
   lastDrafts = drafts;
   for (const p of changed) if (p.endsWith('.md') && p.startsWith(`${STUDIO.docsRoot}/`) && p !== STUDIO.summaryPath) reindexPage(p);
 });
+
+/** The pages of the toolbox that stand on a list of pages ({% pages %}), in the tree's order: [{ slug, title }]. */
+export function listedPages(tree, pages) {
+  return flatten(tree)
+    .filter((e) => e.node.path && e.parent && pages[docAbs(e.parent.path)]?.listsPages)
+    .map((e) => ({ slug: pageSlugFromRelPath(e.node.path), title: e.node.title }));
+}
 
 export const liveUrlFor = (rel) => {
   const slug = pageSlugFromRelPath(rel);

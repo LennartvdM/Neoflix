@@ -18,6 +18,9 @@ import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, IconButton, Toggle, useAsk } from '../components/ui.jsx';
 import { NAME_CHIP, NAME_TOKEN } from './nameToken.js';
 import { placeDrop } from './sortTabs.js';
+import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
+import { listedPages, usePagesIndex } from '../state/pages.js';
+import { useSummary } from '../state/tree.js';
 import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
 import { offPageOf } from '../../core/sitePages.js';
@@ -162,9 +165,36 @@ function DescribedField({ field: f, file, path, item, base, altPath, pictures })
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
   if (f.type === 'switch') return <SwitchField field={f} file={file} />;
   if (f.type === 'choice') return <ChoiceField field={f} file={file} path={path} />;
+  if (f.type === 'page') return <PageField field={f} file={file} path={path} />;
   if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
   if (f.needed || f.type === 'email') return <CheckedField file={file} path={path} label={f.label} hint={f.hint} max={f.max} type={f.type} fault={(t) => fault(f, t)} />;
   return <PlainField field={f} file={file} path={path} />;
+}
+
+/** One of the toolbox's pages that stand on a list of pages; nothing to choose while there are none. */
+function PageField({ field: f, file, path }) {
+  const tree = useSummary();
+  const all = usePagesIndex((s) => s.pages);
+  const kept = file.get(path) || '';
+  const now = MOVED_PAGES[kept] || kept;
+  const id = useId();
+  const pages = tree ? listedPages(tree, all) : [];
+  if (!pages.length && !now) return null;
+  return (
+    <div className="st-field st-site-field">
+      <label htmlFor={id}>{f.label}</label>
+      <select id={id} className="st-input" value={now} onChange={(e) => file.set(path, e.target.value)}>
+        <option value="">{f.none}</option>
+        {now && !pages.some((p) => p.slug === now) && <option value={now}>{now}</option>}
+        {pages.map((p) => (
+          <option key={p.slug} value={p.slug}>
+            {p.title}
+          </option>
+        ))}
+      </select>
+      {f.hint && <div className="st-hint-text">{f.hint}</div>}
+    </div>
+  );
 }
 
 /** One of the items of another list on the page. A choice whose item was removed counts as none. */

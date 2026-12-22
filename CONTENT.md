@@ -63,6 +63,7 @@ the phone version, that page's words and that page's styles, side by side.
 | The form's questions and what a sender confirms | `site.contributions.js` |
 | The words around the lessons, the lessons, and the answers to them | `pages/lessons/content.js` |
 | The subjects, and who works on each (`/lessons?about=<id>`) | `LESSON_SUBJECTS` in the same file. A lesson keeps the id in `about`, so never change an id |
+| Whose page of the toolbox a lesson belongs to (its newest is named beside it, `{% pages %}`) | `page` of the lesson, the page's address |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
 ## /session — `pages/session/` (switched off)

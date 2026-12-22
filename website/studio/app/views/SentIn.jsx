@@ -11,6 +11,9 @@ import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
 import SentInCard from '../components/SentInCard.jsx';
 import TopBar from '../components/TopBar.jsx';
+import { whosePage } from '../../core/describedPage.js';
+import { listedPages, usePagesIndex } from '../state/pages.js';
+import { useSummary } from '../state/tree.js';
 import { useJsFile } from '../site/useJsFile.js';
 import { useWs } from '../state/workspace.js';
 import { markTaken, refreshSentIn, turnDown, useSentIn } from '../state/sentIn.js';
@@ -64,6 +67,8 @@ function OfKind({ kind: { id }, waiting }) {
   const of = kindById(pageKindOf(kind)); // what it answers, or itself
   const page = SITE_PAGES.find((p) => kind.on && p.part === of.id && !p.off); // none while it is switched off
   const file = useJsFile(kind.file);
+  const tree = useSummary();
+  const pages = usePagesIndex((s) => s.pages);
   const ask = useAsk();
   const me = useWs((s) => s.user?.name || null);
   const here = new Set(file.items(kind.list).map((x) => x?.id));
@@ -73,8 +78,9 @@ function OfKind({ kind: { id }, waiting }) {
   const subject = (x) => (kind.subjects ? file.items(kind.subjects).find((s) => s?.id === x.item.about)?.name : undefined);
 
   const put = (x) => {
+    const whose = whosePage(kind, x.item, listedPages(tree, pages));
     // The newest first; answers in the order in which they came.
-    if (!file.insert(kind.list, kind.answers ? file.items(kind.list).length : 0, { id: x.id, on: x.on, ...(kind.answers && { to: x.to }), ...x.item })) return;
+    if (!file.insert(kind.list, kind.answers ? file.items(kind.list).length : 0, { id: x.id, on: x.on, ...(kind.answers && { to: x.to }), ...x.item, ...(page.edit?.blocks.some((b) => b.list === kind.list && b.fields.some((f) => f.type === 'page')) && whose && { page: whose }) })) return;
     markTaken(x.id, me).catch(() => {});
     toast(`Added to ${page.nav}. It goes live when you publish this change.`, { tone: 'success' });
   };

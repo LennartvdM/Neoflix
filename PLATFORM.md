@@ -73,8 +73,8 @@ What ties it to Neoflix, largest first:
 - [x] Someone's page that moves to another address stays theirs. See the log.
 - [x] Answers to what someone sent in, read by an editor first. See the log.
 - [x] Subjects that gather what was sent in and who works on it. See the log.
-- [ ] An overview of a chapter's pages that shows what is new on each: a line
-      its keeper writes, and the newest thing they sent in.
+- [x] An overview of a chapter's pages that shows what is new on each: a line
+      its keeper writes, and the newest thing they sent in. See the log.
 - [ ] A worksheet to fill in, print and keep, for any site with a guide. Neoflix
       has one of its own (`pages/session/`); make it shared when a second site
       wants one, not before.
@@ -662,3 +662,19 @@ site from the form to live. *Not proven:* whether five subjects are the right
 ones; that takes the people of the ward. *Neoflix:* the page is off, nothing
 changes there. In its Studio, a title that adds different kinds of things names
 them.
+
+**2026-12-22, what is new at each.** *Expected:* the hospitals' chapter says
+who takes part, not that anything happens there, and nobody comes back to a
+list that never changes. *Built:* a page that stands on a list of pages
+(`{% pages %}`) has a line *What's new?* in the Studio, which its own keeper can
+write. The list shows it with the month, and beside it the newest thing the
+people of that page sent in; with either of them the cards become rows. *Chosen:*
+the line lives in the page's own header, so a keeper who may change one page can
+write it. It is left out after a year, so an old line never has to be cleared
+away. What was sent in gets its page from the name the sender gave, and the
+editor sees it and can correct it: matching by name on the site itself would go
+wrong without anyone noticing. *Found on the way:* the trial site's build failed
+on an import that only Neoflix's own file could answer; that is what the trial
+is for. *Proven:* tests, and a rehearsal on a new site with a keeper, an admin
+and a visitor, at three sizes. *Not proven:* whether hospitals keep the line
+up. *Neoflix:* no page has that list yet, so nothing changes.

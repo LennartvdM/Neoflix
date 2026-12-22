@@ -59,7 +59,7 @@ test('every kind a site declares has its file, its list, its title and its place
     assert.ok(ROUTE_META[main.at], `${main.at} has no title in routeMeta.js`);
     assert.ok(put.includes(`'${k.file}':`), `add ${k.file} to PUT in pages/draftWords.js`);
     assert.ok(k.fields.some((f) => f.at === k.title && f.needed), `${k.id}: the title has to be a needed field`);
-    for (const f of k.fields) assert.ok(!['id', 'on', 'to', 'about'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
+    for (const f of k.fields) assert.ok(!['id', 'on', 'to', 'about', 'page'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
     if (k.subjects) assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.subjects)), `${k.file} has no list ${k.subjects}`);
     assert.ok(k.agree.length);
     // The site has the page, and the Studio its editor, exactly while it is on.

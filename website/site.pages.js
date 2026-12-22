@@ -63,6 +63,8 @@
  *            'choice' (one of another list on the page, `from`; the item's id
  *            is kept, `name` is the key it goes by, `none` stands for no
  *            choice),
+ *            'page' (the address of a page of the toolbox that stands under a
+ *            page with *Pages under this one*; `none` stands for no page),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
@@ -204,7 +206,7 @@ export const SITE_PAGES = [
           one: 'lesson',
           label: 'Lessons',
           title: 'title',
-          add: { title: '', about: '', tried: '', changed: '', advice: '', centre: '', by: '' },
+          add: { title: '', about: '', tried: '', changed: '', advice: '', centre: '', by: '', page: '' },
           fields: [
             { at: 'title', type: 'text', max: 140, needed: true, label: 'What they learned, in one sentence' },
             { at: 'about', type: 'choice', from: 'LESSON_SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' },
@@ -213,6 +215,7 @@ export const SITE_PAGES = [
             { at: 'advice', type: 'long', label: 'For a team that starts tomorrow' },
             { at: 'centre', type: 'text', max: 120, label: 'Hospital and department' },
             { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
+            { at: 'page', type: 'page', none: 'None', label: 'Their page in the toolbox', hint: 'This lesson is then named beside their page, where the page above lists it.' },
           ],
         },
         {

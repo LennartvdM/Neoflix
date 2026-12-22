@@ -642,6 +642,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .st-desc-input::placeholder { color: var(--st-faint); }
+.st-news { display: grid; gap: 6px; margin: 0 0 24px; font-size: 13.5px; font-weight: 600; color: var(--st-text-2); }
+.st-news .st-textarea { min-height: 0; font-weight: 400; }
+.st-news .st-hint-text { font-weight: 400; }
 
 .st-rail {
   position: sticky;

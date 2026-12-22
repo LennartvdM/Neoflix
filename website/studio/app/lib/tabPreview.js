@@ -35,6 +35,7 @@ import { STUDIO, docRel } from '../config.js';
 import { parseHash, go } from './router.js';
 import { toast } from '../components/toast.js';
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
+import { kindsWithPage, latestSent } from '../../../scripts/lib/latest-sent.mjs';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { PREVIEW_CHANNEL, PREVIEW_WINDOW } from '../../../pages/toolbox/previewChannel.js';
 import { SITE_FILES, pageAt } from '../../core/sitePages.js';
@@ -76,8 +77,10 @@ async function assemble() {
   const text = new Map();
   for (const p of pagePaths) if (texts[p] != null) text.set(docRel(p), texts[p]);
   const assetMap = new Map(files.filter((f) => f.path.startsWith(assets)).map((f) => [f.path.slice(assets.length), f.path.slice(assets.length)]));
+  const sentIn = await readMany(kindsWithPage().map((k) => k.file));
+  const latest = latestSent((file) => sentIn[file]);
   // A page that doesn't compile is left out rather than taking the preview down with it.
-  return assembleToolbox({ files: text, assetMap, assetUrl: (name) => assetUrl(assets + name), cache, onError: () => {} });
+  return assembleToolbox({ files: text, assetMap, assetUrl: (name) => assetUrl(assets + name), cache, latest, onError: () => {} });
 }
 
 /** A picture that the site may not have yet, from where the Studio can show it. */

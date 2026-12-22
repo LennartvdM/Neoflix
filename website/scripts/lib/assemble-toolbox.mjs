@@ -17,14 +17,16 @@
  * included. `cache` (optional, a Map the caller keeps) makes a second
  * call cheap: a page whose text hasn't changed is not compiled again —
  * and keeps its object identity, so a caller can tell what changed.
+ * `latest`: what the people of a page sent in last (latest-sent.mjs).
  */
 import { compilePage, normalizeAssetUrl, pageFileName, pageSlugFromRelPath, parseSummary } from "./compile-docs.mjs";
 import { buildTopology } from "../../pages/toolbox/topology.js";
+import { newsOf } from "../../pages/toolbox/news.js";
 
 const isSummary = (rel) => rel.toLowerCase() === "summary.md";
 const isPage = (rel) => rel.endsWith(".md") && !isSummary(rel) && !rel.startsWith(".gitbook/");
 
-export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, onError }) {
+export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, onError, latest = {} }) {
   const rels = [...files.keys()].filter(isPage);
   const pageSlugs = new Set(rels.map(pageSlugFromRelPath));
 
@@ -60,12 +62,15 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
     const { compiled } = hit;
     const file = pageFileName(compiled.slug);
     pages[file] = compiled;
+    const news = newsOf(compiled.frontmatter);
     pageMeta[compiled.slug] = {
       title: compiled.title,
       description: compiled.frontmatter.description || null,
       file,
       source: rel,
       ...(hit.cover ? { cover: hit.cover } : {}),
+      ...(news ? { news } : {}),
+      ...(latest[compiled.slug] ? { latest: latest[compiled.slug] } : {}),
     };
   }
 

@@ -22,9 +22,10 @@ import { ws, useWs, readVersion, writeText, discard, onBeforeSave } from '../sta
 import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
-import { setNavTitle } from '../state/tree.js';
+import { setNavTitle, useSummary, findByPath } from '../state/tree.js';
+import { NEWS_MAX, writeNews } from '../../../pages/toolbox/news.js';
 import { useGranted } from '../state/mine.js';
-import { liveUrlFor } from '../state/pages.js';
+import { liveUrlFor, usePagesIndex } from '../state/pages.js';
 import { docAbs } from '../config.js';
 import { displayUrl, assetRef } from '../lib/assets.js';
 import { pickMedia } from '../components/pickers.jsx';
@@ -143,6 +144,25 @@ function MissingPage({ rel }) {
     >
       The table of contents lists <span className="st-mono">{rel}</span>, but there is no such file on this version.
     </Empty>
+  );
+}
+
+const localDay = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
+
+/** A page that stands on a list of pages has a line for its news, which that list shows (pages/toolbox/news.js). */
+function NewsLine({ rel, fm, onChange }) {
+  const tree = useSummary();
+  const above = (tree && findByPath(tree, rel)?.parent) || null;
+  const listed = usePagesIndex((s) => !!above && !!s.pages[docAbs(above.path)]?.listsPages);
+  const first = useRef({ news: fm.news, newsOn: fm.newsOn });
+  const text = String(fm.news ?? '');
+  if (!listed && !text) return null;
+  return (
+    <label className="st-news">
+      <span>What’s new?</span>
+      <AutoTextarea className="st-textarea" value={text} maxLength={NEWS_MAX} placeholder="One sentence" onChange={(v) => onChange(writeNews(v, first.current, localDay()))} />
+      <span className="st-hint-text">{listed ? `It appears on “${above.title}”, with the month, and goes away by itself after a year.` : 'The page above this one doesn’t list its pages, so this isn’t shown anywhere.'}</span>
+    </label>
   );
 }
 
@@ -347,6 +367,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
                 aria-label="Page description"
                 spellCheck={spellcheck}
               />
+              <NewsLine rel={rel} fm={fm} onChange={changeFm} />
             </header>
             {editor ? (
               <div className="st-editor">

@@ -68,6 +68,7 @@ export function PageListView({ selected, editor }) {
                 <div className="st-card-body">
                   <strong>{n.title}</strong>
                   {pages[docAbs(n.path)]?.description && <p>{pages[docAbs(n.path)].description}</p>}
+                  {pages[docAbs(n.path)]?.news && <p>{pages[docAbs(n.path)].news.text}</p>}
                 </div>
               </div>
             ))}
@@ -75,7 +76,7 @@ export function PageListView({ selected, editor }) {
         )}
         <p className="st-pagelist-note">
           {under.length
-            ? 'A card for each page under this one. Add, move or rename a page and the cards follow; the picture is that page’s cover, the line under the title its description.'
+            ? 'A card for each page under this one. Add, move or rename a page and the cards follow; the picture is that page’s cover, the line under the title its description. Each of those pages has a line for its news, and that shows here too.'
             : tree && 'There are no pages under this one yet. Add one in the page tree and it gets a card here.'}
         </p>
       </div>
