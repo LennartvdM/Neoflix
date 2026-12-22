@@ -210,6 +210,8 @@ function recorder(outer) {
   const hands = handiwork(cloth);
   work.parts.doing.remove(work.parts.left, work.parts.right);
   work.parts.doing.add(hands.group);
+  // White hands on a white blanket are nobody's hands.
+  work.parts.child.parts.wrap.material.color.set('#a9c4f7');
   const post = slab(0.26, 0.6, 0.26, clay(INK.mist), { r: 0.1 });
   post.position.y = 0.3;
   const top = slab(1.02, 0.62, 0.07, clay('#c3d0ee'), { r: 0.16 });

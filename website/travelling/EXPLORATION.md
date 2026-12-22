@@ -65,16 +65,20 @@ is in `README.md`; this file is why they were tried.
 **Asked** (the owner): "let's improve his recorded hands, make it
 cartoonishly skillful, that doesn't mean rapid, but … eccentric and distinct
 … new hand models or better articulated ones, and better arms". **Before:**
-two mittens on tubes. **Now** (`hands.js`) one skin over nineteen bones: a
-sum of soft rods turned into a surface once, in gloves, on sleeves with an
-elbow and folds. What they do (`handiwork.js`): the right one leads the thread
+two mittens on tubes. **Now** (`hands.js`) one skin over thirteen bones: a
+sum of soft rods turned into a surface once. What they do (`handiwork.js`): the right one leads the thread
 with an instrument between two fingers, the little one up; where the way turns
 it lingers and lets the instrument go round between its fingers. The left one
 feels the child breathe, drums, walks over the blanket on two fingers, counts
-the breaths, and says "all right" to whoever stands across.
+the breaths, and gives a thumb up to whoever stands across.
 
-**Seen:** at true size the arms were all there was; larger hands and elbows
-that come from below gave the child back. Both hands wanted to be at the head
+**Three tries.** Slender gloves with four fingers on long sleeves with an
+elbow: "weird and creepy like Tim Burton". Arms as thick as they are round:
+"rather binary. How about making them like Mickey Mouse". So the oldest
+answer there is: a big white glove with a rolled cuff, three fingers and a
+thumb, three stitches on its back, an arm like a hose in one bend. What makes
+a hand creepy is length and joints; what makes it dear is the glove. White on
+a white blanket nobody saw the fingers: in the recording the blanket is blue. Both hands wanted to be at the head
 at once: the left one now makes room. **Each of the four units has habits of
 its own**, so "the same work, by other hands" is now something you can see.
 

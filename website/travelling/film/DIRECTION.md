@@ -269,8 +269,9 @@ Parts: your hands, your words, your way with a patient.
   being restless on the screen. Ours stands still by then. That difference
   is how one sees that it is a recording; never ease the one or shake the
   other.
-- *The hands* (`hands.js`, `handiwork.js`): every joint, and habits. Not
-  fast; sure, and unlike anyone else's. The little finger is up.
+- *The hands* (`hands.js`, `handiwork.js`): big white gloves
+  on arms like a hose, as in the first cartoons (never slender, never an
+  elbow: "creepy like Tim Burton"), with habits. Not fast; sure, and unlike anyone else's. The little finger is up.
 - *Place.* It has a weight: it leans over, they go after it.
 
 ### desk: "You see it first. What goes further is up to you."
