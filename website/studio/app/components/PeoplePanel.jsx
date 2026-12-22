@@ -14,10 +14,11 @@ import { getBackend, useWs } from '../state/workspace.js';
 import { startGoogleSignIn, isGateSession } from '../lib/googleSignIn.js';
 import { loadToken, isRemembered } from '../../core/backends/githubAuth.js';
 import { loadProfile } from '../lib/profile.js';
+import { STUDIO } from '../config.js';
 import { Button, Field, Spinner, useAsk, toast } from './ui.jsx';
 import '../styles/people.css';
 
-const STUDIO_URL = 'https://www.neoflix.care/studio/';
+const STUDIO_URL = `${STUDIO.siteUrl}/studio/`;
 const when = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const day = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 
@@ -174,7 +175,7 @@ export default function PeoplePanel() {
                 variant="ghost"
                 icon={Copy}
                 onClick={() => {
-                  navigator.clipboard?.writeText(`You can now edit the Neoflix website. Go to ${STUDIO_URL} and choose “Sign in with Google”, using ${justInvited}.`).then(() => toast('Copied'), () => {});
+                  navigator.clipboard?.writeText(`You can now edit the ${STUDIO.siteName} website. Go to ${STUDIO_URL} and choose “Sign in with Google”, using ${justInvited}.`).then(() => toast('Copied'), () => {});
                 }}
               >
                 Copy a message for them

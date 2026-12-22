@@ -43,6 +43,7 @@ import { useJsFile } from '../site/useJsFile.js';
 import { GooglePreview, SocialPreview, ROUTES_FILE, OG_IMAGE } from '../site/SeoEditor.jsx';
 import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
 import { assetUrl } from '../state/workspace.js';
+import { STUDIO } from '../config.js';
 import homeShot from '../assets/site-peeks/home.jpg';
 import neoflixShot from '../assets/site-peeks/neoflix.jpg';
 import publicationsShot from '../assets/site-peeks/publications.jpg';
@@ -257,7 +258,7 @@ export function SiteFrames() {
 function SeoSheet() {
   const file = useJsFile(ROUTES_FILE);
   if (file.status !== 'ready') return <div className="st-sitepeek-seo" />;
-  const siteName = file.get('SITE_NAME') || 'Neoflix';
+  const siteName = STUDIO.siteName;
   const home = (file.get('ROUTE_META') || {})['/'] || {};
   const title = String(home.title || '').split('${SITE_NAME}').join(siteName);
   const description = clampDescription(home.description);

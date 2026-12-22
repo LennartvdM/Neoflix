@@ -1,5 +1,6 @@
 import React from 'react';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
+import { CONTACT_EMAIL, SITE_NAME } from '../site.config.js';
 
 /**
  * Site-wide footer: teal → dark-blue gradient, nav columns, signature +
@@ -90,10 +91,10 @@ export default function Footer() {
               onClick={handleNav('/contact')}
               className="hover:text-white underline-offset-2 hover:underline transition-colors"
             >
-              © 2024–2026 Neoflix
+              © 2024–2026 {SITE_NAME}
             </a>
             <a
-              href="mailto:info@neoflix.care"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="hover:text-white underline-offset-2 hover:underline transition-colors"
             >
               Created by <strong>Veerle Heesters</strong>

@@ -11,7 +11,7 @@ import { AutoTextarea, Badge, IconButton, Segmented, useAsk } from '../component
 import { pickPage } from '../components/pickers.jsx';
 import { assetUrl } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
-import { docAbs } from '../config.js';
+import { STUDIO, docAbs } from '../config.js';
 import { lineToMarkup } from './homeModel.js';
 
 const count = (v) => String(v ?? '').length;
@@ -404,7 +404,7 @@ export function IntroScreen({ words, tagline, device = 'laptop' }) {
     <div className="st-intro-screen" data-device={device}>
       <div className="st-intro-logo">
         <img src={assetUrl('website/public/favicon.svg')} alt="" draggable="false" />
-        <span>Neoflix</span>
+        <span>{STUDIO.siteName}</span>
       </div>
       <div className="st-intro-words">
         <span className="st-intro-headline">

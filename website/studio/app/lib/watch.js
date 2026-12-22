@@ -35,6 +35,7 @@
  * }
  */
 import { toolboxRouteMeta } from '../../../shared/routeMeta.js';
+import { TOOLBOX_NAME } from '../../../site.config.js';
 
 // ---------------------------------------------------------------------------
 // Decision trees
@@ -291,7 +292,7 @@ const GROUPS = {
     detail: 'A short label works as a subtitle. But with only a short first paragraph behind it, Google has almost nothing to show under the title.',
   },
   'desc-long': { title: (k) => `${n(k, 'description')} longer than Google shows`, detail: 'Google shows about 158 characters and cuts the rest, so put what matters first.' },
-  'title-long': { title: (k) => `${n(k, 'title')} too long for Google`, detail: `Google adds “| Neoflix Toolbox” and shows about ${TITLE_FITS} characters, so the end of these is cut off. A shorter title, or the key words first, fixes it.` },
+  'title-long': { title: (k) => `${n(k, 'title')} too long for Google`, detail: `Google adds “| ${TOOLBOX_NAME}” and shows about ${TITLE_FITS} characters, so the end of these is cut off. A shorter title, or the key words first, fixes it.` },
   'site-desc-none': { title: (k) => `${n(k, 'site page')} without a description`, detail: 'Search results and shared links will show whatever text they find first.', target: { kind: 'site', which: 'seo' } },
   'site-desc-long': { title: (k) => `${n(k, 'site page description')} too long for search results`, detail: 'Google cuts after about 158 characters.', target: { kind: 'site', which: 'seo' } },
   'site-desc-short': { title: (k) => `${n(k, 'site page description')} under 70 characters`, detail: 'There’s room to say more about the page.', target: { kind: 'site', which: 'seo' } },

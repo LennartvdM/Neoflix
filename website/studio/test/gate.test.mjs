@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash, generateKeyPairSync, verify } from 'node:crypto';
 import { createGate, parseEditors, plainName, readPrivateKey, formatMeta, parseMeta, DEFAULT_REPO, ROUTES, EDITABLE_FILES, EDITABLE_PREFIX } from '../server/gate.js';
+import { REPO } from '../../site.config.js';
 import { startFakeGitHub } from './fake-github.mjs';
 import { GitHubBackend } from '../core/backends/github.js';
 
@@ -134,8 +135,8 @@ test('editor lists and private keys are read forgivingly', () => {
 
 test('the gate knows the same repository and files as the Studio', async () => {
   const config = readFileSync(new URL('../app/config.js', import.meta.url), 'utf8');
-  const [, owner, name] = /repo:\s*\{\s*owner:\s*'([^']+)',\s*name:\s*'([^']+)'/.exec(config);
-  assert.equal(DEFAULT_REPO, `${owner}/${name}`);
+  assert.match(config, /repo: REPO,/, 'the Studio takes its repository from site.config.js, as the gate does');
+  assert.equal(DEFAULT_REPO, `${REPO.owner}/${REPO.name}`);
   assert.equal(EDITABLE_PREFIX, `${/docsRoot:\s*'([^']+)'/.exec(config)[1]}/`);
   await import('./support/register.mjs');
   const { SITE_FILE_PATHS } = await import('../app/lib/describePath.js');

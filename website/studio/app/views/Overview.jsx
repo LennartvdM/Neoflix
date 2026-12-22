@@ -54,7 +54,7 @@ export default function Overview() {
                 {firstName ? `, ${firstName}` : ''}
               </h1>
               <p>
-                {STUDIO.spaceName} and the rest of {STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '')}, in one place.
+                {STUDIO.spaceName} and the rest of {STUDIO.siteHost}, in one place.
               </p>
             </div>
             <Button icon={Search} onClick={() => openPalette('search')}>

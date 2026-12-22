@@ -23,6 +23,7 @@ import TopBar from '../components/TopBar.jsx';
 import { ROUTE_META, SITE_NAME } from '../../../shared/routeMeta.js';
 import { publicationRecords, publicationSlugs } from '../../../pages/publications/records.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
+import { STUDIO } from '../config.js';
 import '../styles/visitors.css';
 
 const RANGES = [
@@ -235,7 +236,7 @@ export default function Visitors() {
 
           {state.status === 'unavailable' && (
             <Notice icon={BarChart3} title="Visitor numbers are counted on the live site">
-              They appear here when the Studio is opened on the site itself, at <strong>neoflix.care/studio</strong>. This copy of the Studio has no
+              They appear here when the Studio is opened on the site itself, at <strong>{STUDIO.siteHost}/studio</strong>. This copy of the Studio has no
               server to ask.
             </Notice>
           )}

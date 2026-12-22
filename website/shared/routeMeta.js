@@ -17,13 +17,9 @@
  * argument instead.
  */
 import { shortAuthors, yearOf } from '../pages/publications/records.js';
+import { SITE_NAME, SITE_URL, TOOLBOX_NAME } from '../site.config.js';
 
-
-// Canonical origin, no trailing slash. This must match the host Netlify
-// actually serves as primary — if the apex redirects to www this is
-// right; if www redirects to the apex, drop the "www." here.
-export const SITE_URL = 'https://www.neoflix.care';
-export const SITE_NAME = 'Neoflix';
+export { SITE_NAME, SITE_URL };
 export const DEFAULT_OG_IMAGE = '/og-preview.png';
 export const OG_IMAGE_ALT = 'Neoflix documentation: Elevate your medical practice';
 
@@ -125,7 +121,7 @@ export function toolboxRouteMeta(slug, page, leadText) {
   }
 
   return {
-    title: slug ? `${title} | ${SITE_NAME} Toolbox` : ROUTE_META['/toolbox'].title,
+    title: slug ? `${title} | ${TOOLBOX_NAME}` : ROUTE_META['/toolbox'].title,
     description: clampDescription(description),
   };
 }

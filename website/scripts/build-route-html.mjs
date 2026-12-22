@@ -38,6 +38,7 @@ import {
   canonicalUrl,
   staticRoutePaths,
 } from '../shared/routeMeta.js';
+import { ABOUT, CONTACT_EMAIL, PARENT_ORGANIZATION } from '../site.config.js';
 import {
   publicationRecords,
   publicationOrder,
@@ -253,10 +254,10 @@ function siteJsonLd() {
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/web-app-manifest-512x512.png`,
-        email: 'info@neoflix.care',
+        email: CONTACT_EMAIL,
         parentOrganization: {
           '@type': 'Organization',
-          name: 'Department of Neonatology, Leiden University Medical Center',
+          name: PARENT_ORGANIZATION,
         },
       },
     ],
@@ -300,10 +301,7 @@ function llmsTxt() {
 
 > ${ROUTE_META['/'].description}
 
-Neoflix is interprofessional video review of real neonatal procedures:
-recording care as it happens, then reviewing it together to find what
-routine hides. Developed at the Department of Neonatology, Leiden
-University Medical Center.
+${ABOUT}
 
 ## Publications
 
@@ -323,7 +321,7 @@ ${papers}
   PDFs. They are excluded from crawling in robots.txt because they are
   large and their text extracts poorly; the metadata above and the
   publisher DOI are the better source.
-- Contact: info@neoflix.care
+- Contact: ${CONTACT_EMAIL}
 `;
 }
 

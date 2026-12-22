@@ -1624,7 +1624,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   .docs-title { font-size: 24pt; margin-top: 0; }
   /* Where it came from, for the copy that ends up on a ward wall. */
   .docs-article::after {
-    content: 'From the Neoflix toolbox · neoflix.care/toolbox';
+    content: attr(data-printed-from);
     display: block;
     margin-top: 18pt;
     padding-top: 8pt;

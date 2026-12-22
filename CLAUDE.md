@@ -51,6 +51,13 @@ working in; they're short, and GitHub renders them when browsing too.
   the Studio write the admin list: that line is the defence against a
   stolen admin account (`accounts.test.mjs`). Addresses stay out of the
   public repository.
+- **Whose site this is** → `website/site.config.js`: name, address, contact,
+  organisation, repository. Never type one of those anywhere else in the
+  code; `studio/test/site-identity.test.mjs` fails on it. Like
+  `routeMeta.js` it must stay Node-safe, and it imports nothing.
+- **The Studio as a product** → `PLATFORM.md`: the work of making the
+  Studio serve other sites, and of letting a site move into its owner's
+  hands. Neoflix is the reference site and gets every improvement.
 - **SEO surface** → `shared/routeMeta.js`, consumed by BOTH
   `hooks/useDocumentMeta.js` (runtime) and `scripts/build-route-html.mjs`
   (build). It must stay **Node-safe**: no `import.meta.env`, no Vite-only

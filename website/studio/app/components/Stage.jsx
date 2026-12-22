@@ -74,7 +74,7 @@ function Backdrop() {
  * up underneath; App.jsx keeps it mounted for that long).
  */
 export default function Stage({ state = 'open', children }) {
-  const site = STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '');
+  const site = STUDIO.siteHost;
   return (
     <div className="st-stage" data-state={state}>
       <Backdrop />

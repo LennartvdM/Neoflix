@@ -71,13 +71,14 @@
  *   STUDIO_GITHUB_APP_ID + STUDIO_GITHUB_APP_PRIVATE_KEY   a GitHub App …
  *     (STUDIO_GITHUB_APP_INSTALLATION_ID optional; looked up otherwise)
  *   STUDIO_GITHUB_TOKEN        … or a fine-grained token instead
- *   STUDIO_REPO                owner/name, default LennartvdM/Neoflix
- *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@neoflix.care
+ *   STUDIO_REPO                owner/name, default: site.config.js's REPO
+ *   STUDIO_COMMIT_EMAIL        address on her commits, default noreply@ the site's domain
  */
+import { REPO, SITE_HOST } from '../../site.config.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
-export const DEFAULT_REPO = 'LennartvdM/Neoflix';
+export const DEFAULT_REPO = `${REPO.owner}/${REPO.name}`;
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 const GOOGLE_ISSUERS = new Set(['accounts.google.com', 'https://accounts.google.com']);
@@ -273,7 +274,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     installationId: v('STUDIO_GITHUB_APP_INSTALLATION_ID'),
     token: v('STUDIO_GITHUB_TOKEN'),
     repo: v('STUDIO_REPO') || DEFAULT_REPO,
-    email: v('STUDIO_COMMIT_EMAIL') || 'noreply@neoflix.care',
+    email: v('STUDIO_COMMIT_EMAIL') || `noreply@${SITE_HOST}`,
     invites: v('STUDIO_INVITES').toLowerCase() !== 'off',
   };
   const [owner, repoName] = cfg.repo.split('/');

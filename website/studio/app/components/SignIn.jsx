@@ -19,7 +19,7 @@ import { STUDIO } from '../config.js';
 import { Button, Spinner, Toggle, Field, Avatar } from './ui.jsx';
 
 const githubMode = () => (STUDIO.github.clientId ? 'start' : 'token');
-const SITE = STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '');
+const SITE = STUDIO.siteHost;
 
 const NOTICES = {
   'signed-out': 'You’re signed out. Anything you hadn’t saved stays on this device and comes back when you sign in.',
@@ -253,7 +253,7 @@ export default function SignIn() {
           </Field>
           <a
             className="st-small"
-            href={`https://github.com/settings/personal-access-tokens/new?name=Neoflix%20Studio&description=Edit%20neoflix.care&target_name=${encodeURIComponent(STUDIO.repo.owner)}`}
+            href={`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent(STUDIO.name)}&description=${encodeURIComponent(`Edit ${SITE}`)}&target_name=${encodeURIComponent(STUDIO.repo.owner)}`}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'var(--st-accent)' }}

@@ -281,7 +281,7 @@ function SpaceHeader() {
             </>
           ) : user?.via === 'google' ? (
             // Someone who never needed GitHub has no use for the repository's name.
-            STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '')
+            STUDIO.siteHost
           ) : (
             `${repo?.owner}/${repo?.name}`
           )}
@@ -548,7 +548,7 @@ function TreeItem({ node, depth, ctx }) {
                 icon: Link2,
                 onSelect: () => navigator.clipboard.writeText(liveUrlFor(node.path)).then(() => toast('Link copied')),
               },
-              { label: 'Open on neoflix.care', icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
+              { label: `Open on ${STUDIO.siteHost}`, icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
               { label: 'Page history', icon: History, onSelect: () => go('history', node.path) },
               'sep',
               { label: 'Delete', icon: Trash2, tone: 'danger', onSelect: () => ctx.onDelete(node) },

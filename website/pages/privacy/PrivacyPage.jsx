@@ -15,10 +15,11 @@
  */
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
+import { CONTACT_EMAIL } from '../../site.config.js';
 import './privacy.css';
 
 const UPDATED = '2026-12-07';
-const CONTACT = 'info@neoflix.care';
+const CONTACT = CONTACT_EMAIL;
 
 export default function PrivacyPage() {
   const transitionNavigate = useTransitionNavigate();

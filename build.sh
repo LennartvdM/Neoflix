@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== neoflix.care build ==="
+echo "=== site build ==="
 
 OUT="dist"
 rm -rf "$OUT"
 
-# docs-content/ is mirrored into this repo by a GitHub Action in
-# LennartvdM/NFLX-nieuwe-structuur (.github/workflows/mirror.yml).
-# It lives here as regular tracked files. Do not edit by hand.
+# docs-content/ is the toolbox: ordinary tracked files, edited in the Studio
+# or by hand (CLAUDE.md rule 1).
 
 cd website
 # Strict install: if the lockfile and package.json disagree, fail loudly
 # instead of silently resolving fresh versions on a production build.
 npm ci --prefer-offline
-# Transform docs-content/ (GitBook mirror) → compiled AST JSON + assets
+# Transform docs-content/ → compiled AST JSON + assets
 node scripts/build-docs.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs

@@ -112,16 +112,22 @@ await check('Studio emitted at /studio/, noindex, out of robots and sitemap', as
 
 // The Studio (editor, TipTap, git plumbing) is its own entry. If a shared
 // chunk ever pulls it into what the public pages load up front, every
-// visitor pays for an editor they can't use. 'Neoflix Studio' is the
-// Studio's name string in studio/app/config.js.
+// visitor pays for an editor they can't use. The marker is the key the
+// Studio keeps its settings under (studio/app/state/settings.js); it has to
+// turn up in the Studio's own files, or this check would be looking for
+// something that no longer exists.
+const STUDIO_MARK = 'neoflix-studio-settings';
 await check("public pages don't load Studio code up front", async () => {
   const html = await fs.readFile(path.join(OUT, 'index.html'), 'utf8');
   const refs = [...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.js)"/g)].map((m) => m[1]);
   if (!refs.length) throw new Error('index.html references no scripts?');
   for (const rel of refs) {
     const js = await fs.readFile(path.join(OUT, rel), 'utf8');
-    if (js.includes('Neoflix Studio')) throw new Error(`${rel} contains Studio code`);
+    if (js.includes(STUDIO_MARK)) throw new Error(`${rel} contains Studio code`);
   }
+  const chunks = (await fs.readdir(path.join(OUT, 'assets'))).filter((f) => f.endsWith('.js'));
+  const texts = await Promise.all(chunks.map((f) => fs.readFile(path.join(OUT, 'assets', f), 'utf8')));
+  if (!texts.some((js) => js.includes(STUDIO_MARK))) throw new Error(`no file contains ${STUDIO_MARK}: pick a new marker`);
 });
 
 await check('every paper has its page, with Scholar tags, JSON-LD and its PDF', async () => {

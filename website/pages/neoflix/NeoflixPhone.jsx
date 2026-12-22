@@ -9,6 +9,7 @@ import { decorativeVideoProps } from '../../lib/utils/decorativeVideoProps';
 import { prefersReducedMedia, stillFor } from '../../lib/utils/reducedMedia';
 import './neoflix-phone.css';
 import { useContentVersion } from '../../lib/contentVersion';
+import { CONTACT_EMAIL } from '../../site.config.js';
 
 const NEOFLIX_MEDIA_BY_SECTION = {
   'time-sensitive': {
@@ -274,9 +275,9 @@ export default function MobileNeoflixPage({ sections, scrollTo }) {
                 />
               )}
               {isContact && (
-                <a className="mobile-neoflix__mail" href="mailto:info@neoflix.care">
+                <a className="mobile-neoflix__mail" href={`mailto:${CONTACT_EMAIL}`}>
                   <Mail aria-hidden="true" size={18} strokeWidth={2.2} />
-                  info@neoflix.care
+                  {CONTACT_EMAIL}
                 </a>
               )}
             </div>

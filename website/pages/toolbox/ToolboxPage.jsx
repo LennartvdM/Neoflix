@@ -17,6 +17,7 @@ import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useTabletLayout } from '../../lib/hooks/useTabletLayout';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
 import { TOOLBOX_DECK, toolboxIdxForSlug } from '../../shared/backdrop/decks';
+import { SITE_HOST, SITE_NAME } from '../../site.config.js';
 import './docs.css';
 
 export default function DocsPage() {
@@ -229,7 +230,7 @@ export default function DocsPage() {
 
           <main className="docs-main">
             {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
-            <article className="docs-article" key={slug}>
+            <article className="docs-article" key={slug} data-printed-from={`From the ${SITE_NAME} toolbox · ${SITE_HOST}/toolbox`}>
               <ArticleHead crumbs={crumbs} number={number} title={title} description={description} />
 
               <ChecklistProvider pageKey={slug} ast={page?.ast}>

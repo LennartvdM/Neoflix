@@ -20,7 +20,7 @@ import { callName, wasWelcomed, markWelcomed } from '../lib/profile.js';
 import { Avatar, Button, Dialog, Kbd, modKey, useFloating } from './ui.jsx';
 import { useLayer } from './overlay.jsx';
 
-const SITE = STUDIO.siteUrl.replace(/^https?:\/\/(www\.)?/, '');
+const SITE = STUDIO.siteHost;
 const narrow = () => window.innerWidth <= 860;
 
 export const startTour = () => ui.set({ tour: 0 });

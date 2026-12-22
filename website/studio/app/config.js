@@ -1,16 +1,21 @@
 /**
- * config.js — what the Studio needs to know about this site.
+ * config.js — what the Studio needs to know about this site. Its name,
+ * address and repository come from website/site.config.js.
  *
  * Everything here is public (the repository is public and this file ships
  * to the browser). Nothing secret belongs in it: GitHub sign-in uses the
  * device flow precisely so there is no client secret to hide.
  */
-export const STUDIO = {
-  name: 'Neoflix Studio',
-  spaceName: 'Neoflix Toolbox',
-  siteUrl: 'https://www.neoflix.care',
+import { REPO, SITE_HOST, SITE_NAME, SITE_URL, STUDIO_NAME, TOOLBOX_NAME } from '../../site.config.js';
 
-  repo: { owner: 'LennartvdM', name: 'Neoflix' },
+export const STUDIO = {
+  name: STUDIO_NAME,
+  siteName: SITE_NAME,
+  spaceName: TOOLBOX_NAME,
+  siteUrl: SITE_URL,
+  siteHost: SITE_HOST, // the address as people say it, without www
+
+  repo: REPO,
 
   // The toolbox: GitBook-flavoured markdown.
   docsRoot: 'docs-content',

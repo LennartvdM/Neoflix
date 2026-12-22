@@ -14,6 +14,7 @@
  * the test can run it in Node: the repository's paths come in as `ctx`.
  */
 import { TITLE_FITS, DESCRIPTION_FITS } from './watch.js';
+import { TOOLBOX_NAME } from '../../../site.config.js';
 
 /** What each level means, in one sentence. The panel shows the same words. */
 export const LEVEL_MEANS = {
@@ -96,7 +97,7 @@ const RECIPES = {
   'title-long': {
     where: (x, ctx) => `${code(`${ctx.docsRoot}/${x.file}`)}: “${x.page}”. In search results: ${q(x.searchTitle)} (${(x.searchTitle || '').length} characters).`,
     steps: [
-      `Propose two or three shorter titles per page, so that the title in search results fits in ${TITLE_FITS} characters (the site adds “| Neoflix Toolbox” to it). Put the key words first.`,
+      `Propose two or three shorter titles per page, so that the title in search results fits in ${TITLE_FITS} characters (the site adds “| ${TOOLBOX_NAME}” to it). Put the key words first.`,
       'Once the editor has chosen, change the title in both places it lives, in the same words: the page’s entry in `docs-content/SUMMARY.md` and the page’s `# Heading` (a test compares them).',
     ],
     rules: [

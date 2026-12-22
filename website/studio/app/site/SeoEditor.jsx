@@ -14,6 +14,7 @@ import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
 import { assetUrl } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
 import { href } from '../lib/router.js';
+import { STUDIO } from '../config.js';
 import { Badge } from '../components/ui.jsx';
 
 export const ROUTES_FILE = 'website/shared/routeMeta.js';
@@ -36,7 +37,7 @@ export default function SeoEditor() {
   if (file.status === 'error' || file.status === 'missing') return <FileProblem file={file} />;
   if (file.status !== 'ready') return <SiteLoading />;
 
-  const siteName = file.get('SITE_NAME') || 'Neoflix';
+  const siteName = STUDIO.siteName;
   const routes = file.get('ROUTE_META') || {};
   const resolve = (t) => String(t || '').split(TOKEN).join(siteName);
   const toolbox = Object.values(pages);
@@ -123,9 +124,9 @@ export function GooglePreview({ url, title, description }) {
   return (
     <div className="st-serp" aria-label="Search result preview">
       <div className="st-serp-site">
-        <span className="st-serp-favicon">N</span>
+        <span className="st-serp-favicon">{STUDIO.siteName[0]}</span>
         <span>
-          <span className="st-serp-name">Neoflix</span>
+          <span className="st-serp-name">{STUDIO.siteName}</span>
           <span className="st-serp-url">{`https://${crumbs.join(' › ')}`}</span>
         </span>
       </div>

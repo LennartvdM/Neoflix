@@ -18,6 +18,7 @@ import { getField } from '../../core/jsfields.js';
 import { runWatch, signature, countingFrom } from './watch.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
+import { SITE_NAME } from '../../../site.config.js';
 
 // The same files describePath.js names (rule 13 in CLAUDE.md).
 const ROUTES_FILE = 'website/shared/routeMeta.js';
@@ -68,11 +69,10 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   });
 
   // The site's own pages, as Search & sharing has them.
-  const siteName = field(routesText, 'SITE_NAME') || 'Neoflix';
   const routeMeta = field(routesText, 'ROUTE_META') || {};
   const sitePages = Object.entries(routeMeta)
     .filter(([path, m]) => !m?.canonicalPath || m.canonicalPath === path) // /contact is /neoflix's page
-    .map(([path, m]) => ({ path, label: SITE_LABELS[path] || path, title: String(m?.title || '').replace(/\$\{SITE_NAME\}/g, siteName), description: m?.description || '' }));
+    .map(([path, m]) => ({ path, label: SITE_LABELS[path] || path, title: String(m?.title || '').split('${SITE_NAME}').join(SITE_NAME), description: m?.description || '' }));
 
   // The papers.
   const records = field(recordsText, 'publicationRecords') || {};
