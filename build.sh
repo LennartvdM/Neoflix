@@ -26,6 +26,8 @@ node scripts/system-check.mjs
 node scripts/travelling-check.mjs
 # One gesture on it is one step, on recorded trackpads and mice
 node scripts/travelling-gestures.mjs
+# Whoever walks the hospital's corridors walks round everyone in them
+node scripts/travelling-corridors.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
 npx vite build --outDir "../$OUT"

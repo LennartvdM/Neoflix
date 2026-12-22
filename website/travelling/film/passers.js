@@ -20,6 +20,7 @@
  *
  *   const who = passer('bed', material, { shade: true })   see `KINDS`
  *   who.act({ d, clock, look })   metres gone; seconds; which way they look, from ahead (radians)
+ *           wall                  which side of them the wall is, 1 their +x … -1: who goes along with someone keeps to the open side
  *   KINDS.bed.pace                metres a second; `long`: half of its length
  */
 import * as THREE from 'three';
@@ -238,7 +239,7 @@ const MADE = {
       return goes;
     }];
   },
-  /** Learning to walk again: it first, then they, then a rest. Someone goes beside them who does not touch. */
+  /** Learning to walk again: it first, then they, then a rest. Someone goes beside them who does not touch: on the side where there is room, and round behind them when that is the other one. */
   rollator(fig, one) {
     const steel = clay('#8ea0ee');
     const things = one(...[-1, 1].flatMap((s) => [
@@ -247,7 +248,7 @@ const MADE = {
     ]), put(slab(0.5, 0.26, 0.05, clay('#dfe7fb'), { r: 0.06 }), 0, 0.52, 0.43, flat), put(slab(0.4, 0.22, 0.16, clay('#ffffff'), { r: 0.06 }), 0, 0.4, 0.56));
     const old = fig({ tone: '#cfe6ee', hair: HAIR.grey, bun: true, size: 0.95 });
     const helps = fig({ tone: ROLE.nurse });
-    return [[things, old, helps], ({ d, clock, look }) => {
+    return [[things, old, helps], ({ d, clock, look, wall = 1 }) => {
       const every = 0.6; // two steps; and after four of those they stand up straight, and breathe
       const u = (d / every) * TAU;
       const goes = rests(d, every) - d;
@@ -260,9 +261,14 @@ const MADE = {
       });
       // Where they lean, there the hands go.
       const near = 0.05 * Math.sin(u / 2);
+      const back = Math.sqrt(Math.max(1 - wall * wall, 0));
+      const mine = Math.sin(clock * 0.5) > 0.4 ? mix(0.6 * wall, look, seg(Math.sin(clock * 0.5), 0.4, 0.7)) : 0.6 * wall;
+      const reach = [blend([-0.2, 0.8 + near, 0.44], [-0.12, 0.66, 0.38], rest), blend([0.3, 0.82 + near, 0.42], [0.12, 0.68, 0.4], rest)];
+      const there = blend(reach.map(([x, y, z]) => [-x, y, z]).reverse()[0], reach[0], (1 + wall) / 2);
+      const other = blend(reach.map(([x, y, z]) => [-x, y, z]).reverse()[1], reach[1], (1 + wall) / 2);
       helps.go(d, clock, {
-        x: -0.71, z: -0.12, turn: 0.45, step: 0.3, lift: 0.03, sway: 0.05, look: Math.sin(clock * 0.5) > 0.4 ? mix(0.6, look, seg(Math.sin(clock * 0.5), 0.4, 0.7)) : 0.6, down: 0.25 + 0.12 * rest * Math.sin(clock * 5), lean: 0.4 - 0.4 * rest, n: 1,
-        held: [blend([-0.2, 0.8 + near, 0.44], [-0.12, 0.66, 0.38], rest), blend([0.3, 0.82 + near, 0.42], [0.12, 0.68, 0.4], rest)],
+        x: -0.71 * wall, z: -0.12 - 0.72 * back, turn: 0.45 * wall, step: 0.3, lift: 0.03, sway: 0.05, look: mine * (1 - back), down: 0.25 + 0.12 * rest * Math.sin(clock * 5), lean: 0.4 - 0.4 * rest, n: 1,
+        held: [there, other],
       });
     }];
   },

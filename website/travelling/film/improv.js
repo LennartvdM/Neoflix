@@ -13,6 +13,7 @@
  *
  *   const lives = improv({ peeks: [3, 4], jumps: [1.6, 2.4], … }, { seed: 7, pause: [0.5, 2] })
  *   const it = lives(t)         { is: 'peeks' | null, n, k, lasts, r }
+ *   (`first`: what they are to begin with)
  *       is     what they do now; null in a pause
  *       n      the how-manieth thing it is; `k` seconds into it, of `lasts`
  *       r(j)   a number 0..1 that belongs to this one time: how high, which side, how often
@@ -40,7 +41,7 @@ const find = (row, t) => {
   return a;
 };
 
-export function improv(moves, { seed = 1, pause = [0.5, 2] } = {}) {
+export function improv(moves, { seed = 1, pause = [0.5, 2], first = null } = {}) {
   const names = Object.keys(moves);
   const row = [];
   let bag = [];
@@ -48,6 +49,7 @@ export function improv(moves, { seed = 1, pause = [0.5, 2] } = {}) {
   const more = () => {
     const n = row.length;
     const at = (j) => rnd(seed * 31.7 + n * 7.3 + j * 1.9);
+    if (!n && first) bag = [first];
     if (!bag.length) {
       // Everything once, in another order; and not what was just done.
       bag = names.map((name, i) => [rnd(seed * 13.1 + n * 3.7 + i * 5.3), name]).sort((a, b) => a[0] - b[0]).map(([, name]) => name);

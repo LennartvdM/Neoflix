@@ -18,7 +18,7 @@
  *   halls.enter(way, e, clock, walk)         e seconds after they chose it; walk.inside 0..1, walk.aims: looks at it
  */
 import * as THREE from 'three';
-import { INK, ROLE, clamp, clay, glow, grow, mesh, person, seg, slab, span, v3 } from './kit.js';
+import { INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
 import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
@@ -29,7 +29,8 @@ const WALL = 0.3;
 const LAP = 0.03; // pieces overlap, or the light shines through between them
 const DOORS = [2.7, 5.35, D - 5.35, D - 2.7]; // along a corridor; both sides
 const DOOR = { w: 1.24, h: 2.3 };
-const PACE = 1.35;
+const PACE = 1.22; // not in a rush
+const SPARE = 0.95; // room they leave between their own middle and anyone's side
 const BEND = 1.1; // how early they cut a corner
 const GLANCE = 1.5; // every so many seconds they look at something else
 /** Whom they meet, in turn. */
@@ -40,7 +41,22 @@ const dice = (n) => {
   const x = Math.sin(n * 127.1 + 3.7) * 43758.5453;
   return x - Math.floor(x);
 };
-const place = (clock) => clock * PACE + 5;
+/** How far they have come. Where they meet people, half way every corridor, they slow down; in the empty stretches they make up for it. */
+const place = (clock) => {
+  const s = clock * PACE + 5;
+  return s + (0.28 * D * Math.sin((2 * Math.PI * (s - 9.4)) / D + Math.PI)) / (2 * Math.PI);
+};
+const speed = (clock) => (place(clock + 0.05) - place(clock - 0.05)) / 0.1;
+/** When they are there. */
+const when = (there) => {
+  let [a, b] = [(there - 6) / PACE - 1, (there - 4) / PACE + 1];
+  for (let i = 0; i < 22; i += 1) {
+    const m = (a + b) / 2;
+    if (place(m) < there) a = m;
+    else b = m;
+  }
+  return a;
+};
 
 export function corridors({ near, end }) {
   const group = new THREE.Group();
@@ -142,6 +158,7 @@ export function corridors({ near, end }) {
   for (const kind of Object.values(MEET).flat()) {
     about[kind] = passer(kind, cloth, { shade: true });
     about[kind].visible = false;
+    about[kind].userData.kind = kind;
     group.add(about[kind]);
   }
 
@@ -188,6 +205,52 @@ export function corridors({ near, end }) {
     Object.assign(walk, { yaw, dip });
   };
 
+  // ── round whoever is there ──
+  /** Who is about just now, and which side of the way they are on (1 the right). */
+  let round = [];
+  const [inv, right, off3] = [new THREE.Matrix4(), v3(), v3()];
+  /** What they take up on the floor, corner by corner, in their own space. */
+  const sizes = new Map([...people, ...Object.values(about)].map((o) => {
+    o.act?.({ d: 0, clock: 0, look: 0 });
+    o.updateMatrixWorld(true);
+    inv.copy(o.matrixWorld).invert();
+    const all = new THREE.Box3();
+    o.traverse((m) => {
+      if (!m.isMesh || m.geometry.type === 'CircleGeometry') return;
+      const { position } = m.geometry.attributes;
+      for (let i = 0; i < position.count; i += 3) all.expandByPoint(off3.fromBufferAttribute(position, i).applyMatrix4(m.matrixWorld).applyMatrix4(inv));
+    });
+    const { min, max } = all;
+    return [o, [[min.x, min.z], [min.x, max.z], [max.x, min.z], [max.x, max.z]]];
+  }));
+  /** Beside grandmother is who helps her, now on this side, now on that. */
+  const corners = (p) => (p.userData.wall === -1 && p.userData.kind === 'rollator' ? sizes.get(p).map(([x, z]) => [-x, z]) : sizes.get(p));
+  /**
+   * They see them from afar, keep to the other side in time, and come back once they are past. Somebody on either side: through the middle.
+   * `way_`: on their way to a door they don't go back to the middle first.
+   */
+  const steer = (walk, k = 1, way_ = null, dir = walk.ahead) => {
+    right.set(-dir.z, 0, dir.x);
+    const room = W - 0.42;
+    let [lo, hi] = [-room, room];
+    for (const { p, side } of round) {
+      if (p.scale.x < 0.05) continue;
+      const [sin, cos] = [Math.sin(p.rotation.y), Math.cos(p.rotation.y)];
+      let [l, r, back, front] = [9, -9, 9, -9];
+      for (const [x, z] of corners(p)) {
+        off3.set(p.position.x + x * cos + z * sin, 0, p.position.z - x * sin + z * cos).sub(walk.at);
+        const [aside, far] = [off3.dot(right), off3.dot(dir)];
+        [l, r, back, front] = [Math.min(l, aside), Math.max(r, aside), Math.min(back, far), Math.max(front, far)];
+      }
+      // Round the corner somebody is far off to the wrong side: that is no one to make way for yet.
+      const mid = (side * (l + r)) / 2;
+      const near = (1 - ease.sine(clamp(back > 0 ? (back - 0.9) / 3.4 : (-front - 0.3) / (way_ && side !== way_.side ? 6 : 1.3)))) * ease.sine(clamp((mid + 1.1) / 1.0)) * p.scale.x;
+      if (side < 0) lo = Math.max(lo, mix(-0.2, Math.max(Math.min(r + SPARE, room), -0.2), near));
+      else hi = Math.min(hi, mix(0.2, Math.min(Math.max(l - SPARE, -room), 0.2), near));
+    }
+    walk.at.addScaledVector(right, (lo > hi ? (lo + hi) / 2 : clamp(0, lo, hi)) * k);
+  };
+
   let laid = '';
   const matrix = new THREE.Matrix4();
   const none = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -221,6 +284,7 @@ export function corridors({ near, end }) {
     leaves.instanceColor.needsUpdate = true;
   };
   const meet = (s, clock, at) => {
+    round = [];
     const k = Math.floor(s / D);
     people.forEach((p, i) => {
       p.visible = true;
@@ -231,6 +295,7 @@ export function corridors({ near, end }) {
       p.position.set(a.x - dz * side * 1.18, 0, a.z + dx * side * 1.18);
       const turn = Math.atan2(dz * side, -dx * side);
       p.rotation.y = turn;
+      round.push({ p, side });
       p.tone(TONES[Math.floor(dice(n + 20) * TONES.length)]);
       const to = Math.atan2(at.x - p.position.x, at.z - p.position.z) - turn;
       const sees = 1 - seg(Math.abs(where - s), 3.4, 4.4);
@@ -245,7 +310,6 @@ export function corridors({ near, end }) {
   const passBy = (s, clock, at, w = null) => {
     Object.values(about).forEach((p) => (p.visible = false));
     const k = Math.floor(s / D);
-    const when = (there) => (there - 5) / PACE; // when they are at `there`
     for (let n = Math.max(k - 1, 0); n <= k + 1; n += 1) {
       const { x, z, dx, dz } = node(n);
       const { side } = stands(n);
@@ -255,23 +319,30 @@ export function corridors({ near, end }) {
         const kind = kinds[n % kinds.length];
         const { pace, long } = KINDS[kind];
         const p = about[kind];
-        let [far, off, turn] = [0, 0, 0];
+        let [far, off, turn, at_] = [0, 0, 0, 0];
+        p.userData.along = how === 'across' ? null : { x, z, dx, dz, half: W }; // (for scripts/travelling-corridors.mjs)
         if (how === 'across') {
           // At the crossing ahead, out of the way they will take.
           const to = right > 0 ? -1 : right < 0 ? 1 : dice(n + 610) < 0.5 ? -1 : 1;
-          const gone = pace * (clock - when((n + 1) * D - 5.5));
+          const gone = pace * (clock - when((n + 1) * D - 7));
           if (Math.abs(gone) > 13) continue;
           far = D + (to > 0 ? 0.85 : -0.85);
           off = to * gone;
+          at_ = to;
           turn = Math.atan2(-dz * to, dx * to);
         } else {
-          const there = n * D + (how === 'toward' ? 8.6 : 10.4) + (dice(n + 400) - 0.5) * 0.8;
+          const there = n * D + (how === 'toward' ? 4.7 : 9.9) + (dice(n + 400) - 0.5) * 0.5;
           const v = how === 'toward' ? -pace : pace;
           const gone = v * (clock - when(there));
           far = there - n * D + gone;
           if (Math.abs(gone) > 15) continue;
-          off = (how === 'toward' ? -side : side) * (kind === 'rollator' ? 1.06 + 0.36 * side : long > 1 && how !== 'along' ? 1.12 : 1.22);
+          at_ = how === 'toward' ? -side : side;
           turn = how === 'toward' ? Math.atan2(-dx, -dz) : kind === 'janitor' ? Math.atan2(dz * side, -dx * side) : Math.atan2(dx, dz);
+          // As near the wall as they can go, everything they push and everyone with them; whoever is with them walks on the open side.
+          p.userData.wall = how === 'toward' ? at_ : -at_;
+          const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
+          const wide = Math.max(...corners(p).map(([a, b]) => at_ * (-dz * (a * cos + b * sin) + dx * (b * cos - a * sin))));
+          off = at_ * Math.min(1.3, W - 0.03 - wide);
         }
         // `off`: to the right of where they are going.
         p.position.set(x + dx * far - dz * off, 0, z + dz * far + dx * off);
@@ -279,10 +350,11 @@ export function corridors({ near, end }) {
         if (w && (p.position.x - w.P.x) * w.nx + (p.position.z - w.P.z) * w.nz > 0) continue;
         grow(p, room);
         p.rotation.y = turn;
+        round.push({ p, side: at_ });
         const to = Math.atan2(at.x - p.position.x, at.z - p.position.z) - turn;
         const eyes = Math.atan2(Math.sin(to), Math.cos(to));
         const near = 1 - seg(Math.hypot(at.x - p.position.x, at.z - p.position.z), 3.6, 5.2);
-        p.act({ d: pace * clock, clock, look: Math.abs(eyes) < 1.9 ? eyes * near : 0 });
+        p.act({ d: pace * clock, clock, look: Math.abs(eyes) < 1.9 ? eyes * near : 0, wall: p.userData.wall });
       }
     }
   };
@@ -290,6 +362,7 @@ export function corridors({ near, end }) {
   let way = null;
   return {
     group,
+    people: () => [...people, ...Object.values(about)],
     roam(clock, walk) {
       const s = place(clock);
       follow(raw, s, walk);
@@ -297,6 +370,7 @@ export function corridors({ near, end }) {
       lay(s, null);
       meet(s, clock, walk.at);
       passBy(s, clock, walk.at);
+      steer(walk);
       gate.visible = sign.visible = false;
       cut.constant = 1e5;
       group.rotation.y = 0;
@@ -313,20 +387,20 @@ export function corridors({ near, end }) {
       for (; !sd; k += 1) sd = DOORS.map((d) => k * D + d).find((d) => d >= s0 + 1.7) || 0;
       k = Math.floor(sd / D);
       const n = node(k);
-      const side = dice(sd * 3.1) < 0.5 ? -1 : 1;
+      const side = -stands(k).side; // not the side where somebody is busy
       const [nx, nz] = [-n.dz * side, n.dx * side]; // through the door
       const Q = raw(sd, v3());
       const P = v3(Q.x + nx * (W + WALL / 2), 0, Q.z + nz * (W + WALL / 2));
       const turn = Math.atan2(nx, -nz);
       const all = sd - s0 + W + WALL / 2 + near - end;
-      way = { since: clock, s0, sd, k, side, nx, nz, Q, P, turn, all, T: clamp(all / 1.75, 3, 6.2) };
+      way = { since: clock, s0, sd, k, side, nx, nz, Q, P, turn, all, T: clamp(all / 1.5, 3.2, 7) };
       way.shift = chosen.copy(P).applyAxisAngle(up, turn).multiplyScalar(-1).add(v3(0, 0, near)).clone();
       way.path = (s, o) => (s <= sd ? raw(s, o) : o.set(Q.x + nx * (s - sd), 0, Q.z + nz * (s - sd)));
       return way;
     },
     enter(w, e, clock, walk) {
       const u = clamp(e / w.T);
-      const s = w.s0 + PACE * w.T * (u - 2 * u * u + u ** 3) + w.all * (3 * u * u - 2 * u ** 3);
+      const s = w.s0 + speed(w.since) * w.T * (u - 2 * u * u + u ** 3) + w.all * (3 * u * u - 2 * u ** 3);
       const past = s - w.sd; // the door itself is W further on
       follow(w.path, s, walk);
       looks(clock, walk);
@@ -338,6 +412,8 @@ export function corridors({ near, end }) {
       lay(Math.min(s, w.sd), w);
       meet(Math.min(s, w.sd), clock, walk.at);
       passBy(Math.min(s, w.sd), clock, walk.at, w);
+      const in_ = node(w.k);
+      steer(walk, 1 - seg(past, -0.4, 1.0, ease.sine), w, s > w.k * D + 1.5 ? c.set(in_.dx, 0, in_.dz) : walk.ahead);
       // Whoever stands beyond that door makes way for the room.
       people.forEach((p) => (p.visible = (p.position.x - w.P.x) * w.nx + (p.position.z - w.P.z) * w.nz < 0));
       // Its light goes on, it slides aside, and what is behind it is there.
