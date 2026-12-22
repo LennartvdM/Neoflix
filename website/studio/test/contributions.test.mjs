@@ -59,7 +59,8 @@ test('every kind a site declares has its file, its list, its title and its place
     assert.ok(ROUTE_META[main.at], `${main.at} has no title in routeMeta.js`);
     assert.ok(put.includes(`'${k.file}':`), `add ${k.file} to PUT in pages/draftWords.js`);
     assert.ok(k.fields.some((f) => f.at === k.title && f.needed), `${k.id}: the title has to be a needed field`);
-    for (const f of k.fields) assert.ok(!['id', 'on', 'to'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
+    for (const f of k.fields) assert.ok(!['id', 'on', 'to', 'about'].includes(f.at) && f.max && f.ask, `${k.id}.${f.at}`);
+    if (k.subjects) assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.subjects)), `${k.file} has no list ${k.subjects}`);
     assert.ok(k.agree.length);
     // The site has the page, and the Studio its editor, exactly while it is on.
     assert.equal(staticRoutePaths().includes(main.at), !!main.on);
@@ -87,6 +88,14 @@ test('an answer says what it answers, and is kept with that', async () => {
   assert.equal((await c.send(post({ ...good, kind: 'replies', to: 'short-story-abc' }))).status, 200);
   const [doc] = store.docs.values();
   assert.deepEqual([doc.kind, doc.to, doc.item], ['replies', 'short-story-abc', good.item]);
+});
+
+test('what it is about goes along for a kind with subjects, and only as an id', () => {
+  const kind = { ...KIND, subjects: 'S' };
+  const about = (v, k = kind) => checkSent(k, { ...good, item: { ...good.item, about: v } });
+  assert.deepEqual(about('first-minutes'), { item: { ...good.item, about: 'first-minutes' }, email: '', faults: {} });
+  for (const v of ['', undefined, 'a b', '<b>', 'x'.repeat(65), { a: 1 }]) assert.deepEqual(about(v).item, good.item, String(v));
+  assert.deepEqual(about('first-minutes', KIND).item, good.item); // a kind without them ignores it
 });
 
 test('text is kept as typed, without what can’t be seen', () => {

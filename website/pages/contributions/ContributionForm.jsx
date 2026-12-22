@@ -28,8 +28,8 @@ async function post(body) {
   }
 }
 
-/** `to`: the id of what is answered, for a kind that answers another. */
-export default function ContributionForm({ kind, to, thanks, send = post, onPrivacy }) {
+/** `to`: the id of what is answered, for a kind that answers another. `subjects`: what it can be about, with `ask`, the question; `about`: the one she is reading. */
+export default function ContributionForm({ kind, to, subjects = [], ask, about, thanks, send = post, onPrivacy }) {
   const key = to ? `answer-${to}` : `send-${kind.id}`; // there can be more than one form on the page
   const [form, setForm] = useState(() => written.get(key) || blank);
   const [faults, setFaults] = useState({});
@@ -37,7 +37,8 @@ export default function ContributionForm({ kind, to, thanks, send = post, onPriv
   const [failed, setFailed] = useState(null);
   const [doubt, setDoubt] = useState(null); // what could point to a person, once shown
   const root = useRef(null);
-  const busy = Object.values(form.item).some(Boolean);
+  const busy = kind.fields.some((f) => form.item[f.at]);
+  const chosen = form.item.about ?? about ?? ''; // the subject she is reading, until she chooses
 
   useEffect(() => {
     written.set(key, form);
@@ -69,7 +70,7 @@ export default function ContributionForm({ kind, to, thanks, send = post, onPriv
   const submit = async (e) => {
     e.preventDefault();
     if (state === 'sending') return;
-    const checked = checkSent(kind, { ...form, to, agreed: kind.agree.every((_, i) => form.agreed[i]) });
+    const checked = checkSent(kind, { ...form, item: { ...form.item, about: chosen }, to, agreed: kind.agree.every((_, i) => form.agreed[i]) });
     if (Object.keys(checked.faults).length) return show(checked.faults);
     const found = worries(kind, checked.item);
     if (found.length && !doubt) return setDoubt(found);
@@ -135,6 +136,21 @@ export default function ContributionForm({ kind, to, thanks, send = post, onPriv
 
   return (
     <form ref={root} onSubmit={submit} noValidate>
+      {subjects.length > 0 && (
+        <div className="contributions__field">
+          <label htmlFor={`${key}-about`}>
+            {ask} <span>(optional)</span>
+          </label>
+          <select id={`${key}-about`} name="about" value={chosen} onChange={(e) => change({ item: { about: e.target.value } }, 'about')}>
+            <option value="">Something else</option>
+            {subjects.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       {kind.fields.map((f) => field(f, form.item[f.at] || '', (v) => change({ item: { [f.at]: v } }, f.at)))}
       {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: 'Only so we can write back to you. It never appears on the site.' }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
       <div className="contributions__trap" aria-hidden="true">

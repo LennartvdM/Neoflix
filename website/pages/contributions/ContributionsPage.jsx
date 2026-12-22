@@ -1,12 +1,16 @@
 /**
  * A page of what visitors sent in (site.contributions.js): what an editor
- * put on it, newest first, each with the answers to it, and under that the form. One tree for every
- * width: a document, like /privacy.
+ * put on it, newest first, each with the answers to it, and under that the
+ * form. Where there are subjects, `?about=<id>` shows one: what it is about,
+ * who works on it and what was sent in about it. One tree for every width: a
+ * document, like /privacy.
  */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useContentVersion } from '../../lib/contentVersion';
 import { answersTo } from '../../shared/contributions.js';
+import { CONTACT_EMAIL } from '../../site.config.js';
 import ContributionForm from './ContributionForm';
 import './contributions.css';
 
@@ -77,10 +81,64 @@ function Answers({ kind, to, items, words, send, onPrivacy }) {
   );
 }
 
+/** The subjects, as links: each has an address of its own, and Back works. */
+function Subjects({ all, subjects, chosen }) {
+  const row = useRef(null);
+  // On a phone it is a row to swipe: the chosen one comes into view.
+  useEffect(() => {
+    const link = row.current?.querySelector('[aria-current]');
+    if (link) row.current.scrollLeft += link.getBoundingClientRect().left - row.current.getBoundingClientRect().left - 16;
+  }, [chosen?.id]);
+  const link = (id, name) => (
+    <li key={id || 'all'}>
+      <Link to={{ search: id && `?about=${id}` }} aria-current={(chosen?.id || '') === id ? 'true' : undefined}>
+        {name}
+      </Link>
+    </li>
+  );
+  return (
+    <nav className="contributions__subjects" aria-label="Subjects" ref={row}>
+      <ul>
+        {link('', all)}
+        {subjects.map((s) => link(s.id, s.name))}
+      </ul>
+    </nav>
+  );
+}
+
+function Subject({ subject, words }) {
+  const working = (subject.working || []).filter((w) => w.trim());
+  return (
+    <section className="contributions__subject" aria-labelledby="subject">
+      <h2 id="subject">{subject.name}</h2>
+      {subject.about && paragraphs(subject.about).map((p, i) => <p key={i}>{p}</p>)}
+      {working.length > 0 && (
+        <>
+          <h3>{words.working}</h3>
+          <ul>
+            {working.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {words.workingAsk && (
+        <p>
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${words.workingAsk}: ${subject.name}`)}`}>{words.workingAsk}</a>
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** `send` is for a page that shows how it works without a server behind it. */
-export default function ContributionsPage({ kind, words, items, answers = [], send }) {
+export default function ContributionsPage({ kind, words, items: all, answers = [], subjects: given = [], send }) {
   useContentVersion();
   const navigate = useTransitionNavigate();
+  const { search } = useLocation();
+  const subjects = given.filter((s) => s?.id && s.name?.trim());
+  const subject = subjects.find((s) => s.id === new URLSearchParams(search).get('about'));
+  const items = subject ? all.filter((x) => x.about === subject.id) : all;
   const answerKind = answersTo(kind.id);
   const form = useRef(null);
   const toForm = () => {
@@ -94,12 +152,14 @@ export default function ContributionsPage({ kind, words, items, answers = [], se
         <header className="contributions__head">
           <h1>{words.heading}</h1>
           <p>{words.lede}</p>
-          {items.length > 0 && (
+          {all.length > 0 && (
             <button type="button" className="contributions__button" onClick={toForm}>
               {words.button}
             </button>
           )}
         </header>
+        {subjects.length > 0 && <Subjects all={words.allSubjects} subjects={subjects} chosen={subject} />}
+        {subject && <Subject subject={subject} words={words} />}
         {items.length > 0 ? (
           <div className="contributions__list">
             {items.map((item) => (
@@ -109,12 +169,12 @@ export default function ContributionsPage({ kind, words, items, answers = [], se
             ))}
           </div>
         ) : (
-          <p className="contributions__empty">{words.empty}</p>
+          <p className="contributions__empty">{subject ? words.subjectEmpty : words.empty}</p>
         )}
         <section className="contributions__form" ref={form} aria-labelledby="send-one">
           <h2 id="send-one">{words.formHeading}</h2>
           <p className="contributions__form-lede">{words.formLede}</p>
-          <ContributionForm kind={kind} thanks={words.thanks} send={send} onPrivacy={() => navigate('/privacy')} />
+          <ContributionForm kind={kind} subjects={subjects} ask={words.subjectAsk} about={subject?.id} thanks={words.thanks} send={send} onPrivacy={() => navigate('/privacy')} />
         </section>
       </div>
     </div>

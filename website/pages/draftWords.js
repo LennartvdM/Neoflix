@@ -12,7 +12,7 @@ import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { PHONE_INTRO, sections as neoflixSections } from './neoflix/content';
-import { LESSONS, LESSONS_PAGE, LESSON_ANSWERS } from './lessons/content';
+import { LESSONS, LESSONS_PAGE, LESSON_ANSWERS, LESSON_SUBJECTS } from './lessons/content';
 import * as session from './session/content';
 import * as proposal from './proposal/content';
 import * as parents from './parents/content';
@@ -31,10 +31,11 @@ export const PUT = {
     if (intro) assignInto(PHONE_INTRO, intro);
     if (v) assignInto(neoflixSections, v);
   },
-  'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v, LESSON_ANSWERS: answers }) => {
+  'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v, LESSON_ANSWERS: answers, LESSON_SUBJECTS: subjects }) => {
     if (words) assignInto(LESSONS_PAGE, words);
     if (v) assignInto(LESSONS, v);
     if (answers) assignInto(LESSON_ANSWERS, answers);
+    if (subjects) assignInto(LESSON_SUBJECTS, subjects);
   },
   'website/pages/session/content.js': (values) => {
     for (const [name, v] of Object.entries(values)) if (v && session[name]) assignInto(session[name], v);

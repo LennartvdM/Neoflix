@@ -195,8 +195,8 @@ export function summarize(files, { siteUrl = '' } = {}) {
         if (!line) continue;
         const g = group(line.area, line.link ? url(line.link) : '');
         g.lines.push(line.line);
-        if (line.noun) g.noun = line.noun;
         if (line.head) g.heads.push(line.head);
+        if (line.noun && line.head) g.nouns = { ...g.nouns, [line.head]: line.noun };
         said++;
       }
     }
@@ -246,7 +246,13 @@ function titleFor(groups) {
         const verb = h.split(' ')[0];
         byVerb.set(verb, [...(byVerb.get(verb) || []), h]);
       }
-      heads = [...byVerb].map(([verb, hs]) => (hs.length === 1 ? hs[0] : `${verb} ${hs.length} ${g.noun || NOUN[g.area] || 'things'}`));
+      heads = [...byVerb].map(([verb, hs]) => {
+        if (hs.length === 1) return hs[0];
+        const nouns = [...new Set(hs.map((h) => g.nouns?.[h] || NOUN[g.area] || 'things'))];
+        // Of different kinds: two are named, more are counted.
+        if (nouns.length > 1 && hs.length === 2) return `${hs[0]} and ${hs[1].slice(verb.length + 1)}`;
+        return `${verb} ${hs.length} ${nouns.length > 1 ? 'things' : nouns[0]}`;
+      });
     }
     return `${g.area}: ${heads.join(', ')}`;
   });
@@ -536,9 +542,18 @@ const SAY = {
   },
 };
 
+/** A choice is kept as an id; said, it is the name of what was chosen (or what stands for none). */
+function chosenByName(change, field, { before, after }) {
+  if (field?.type !== 'choice') return change;
+  const items = [after, before].flatMap((src) => read(src, field.from) || []);
+  const name = (id) => (id ? items.find((x) => x?.id === id)?.[field.name] || id : field.none);
+  return { ...change, kind: 'changed', a: name(change.a), b: name(change.b) };
+}
+
 /** For a page described in site.pages.js (`edit`): the names its editor shows. */
-const sayDescribed = (spec) => (c, ctx) => {
-  const at = describedAt(spec.page, c.path);
+const sayDescribed = (spec) => (change, ctx) => {
+  const at = describedAt(spec.page, change.path);
+  const c = chosenByName(change, at?.field, ctx);
   if (!at) return sayPlainly(spec)(c);
   const { block, id, field } = at;
   if (field?.type === 'switch') {
@@ -585,7 +600,8 @@ export function valueChanges(path, before, after) {
   for (const name of spec?.names || []) {
     const a = read(before, name);
     const b = read(after, name);
-    for (const change of diffValue(a, b, [name])) {
+    for (const found of diffValue(a, b, [name])) {
+      const change = spec.page.edit ? chosenByName(found, describedAt(spec.page, found.path)?.field, { before, after }) : found;
       const line = (spec.page.edit ? sayDescribed(spec) : SAY[path] || sayPlainly(spec))(change, { a, b, before, after })?.line;
       const said = how(change);
       if (line) out.push({ label: line.endsWith(said) ? line.slice(0, -said.length).replace(/:\s*$/, '') : spec.label, a: change.a, b: change.b });

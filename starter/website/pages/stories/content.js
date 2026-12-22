@@ -14,7 +14,15 @@ export const STORIES_PAGE = {
   answerButton: 'Answer',
   answerLede: 'We read every answer before it appears under the story.',
   answerThanks: 'Thank you. We’ll read it, and put it under this story if it fits.',
+  subjectAsk: 'What is it about?',
+  allSubjects: 'All stories',
+  subjectEmpty: 'Nobody has written about this yet. Yours can be the first.',
+  working: 'Working on this now',
+  workingAsk: 'We’re working on this too',
 };
+
+/** What a story can be about: { id, name, about, working }. Empty, the page has no subjects. */
+export const STORY_SUBJECTS = [];
 
 /** Newest first. */
 export const STORIES = [];

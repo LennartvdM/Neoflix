@@ -27,6 +27,9 @@ export const pageKindOf = (kind) => kind.answers || kind.id;
 /** The switched-on kind that answers the ones of kind `id`, or undefined. */
 export const answersTo = (id, all = CONTRIBUTIONS) => all.find((k) => k.on && k.answers === id);
 
+/** Does this look like the id of a subject (`subjects` in site.contributions.js)? */
+const isId = (v) => typeof v === 'string' && /^[A-Za-z0-9][\w-]{0,63}$/.test(v);
+
 /** Is this the address of a kind, or of another part, that is switched off? Then the site has no such page. */
 export const isClosed = (path) => [...CONTRIBUTIONS, ...Object.values(PARTS)].some((p) => !p.on && p.at === path);
 
@@ -54,7 +57,8 @@ const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"
  * What someone filled in → { item, email, faults }. `item` holds the kind's
  * own fields and nothing else; `faults` a sentence per field that isn't
  * right yet ('email' and 'agree' beside the kind's own), and is empty when
- * it can be sent. An answer also has `to`, the id of what it answers.
+ * it can be sent. An answer also has `to`, the id of what it answers. For a
+ * kind with subjects, `item.about` is the id of the one that was chosen, if any.
  */
 export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
   const item = {};
@@ -65,13 +69,14 @@ export function checkSent(kind, { item: given, email: from, agreed, to } = {}) {
     if (!text && f.needed) faults[f.at] = 'This can’t be empty.';
     else if (text.length > f.max) faults[f.at] = `This is ${tooLong(text.length - f.max)}.`;
   }
+  if (kind.subjects && isId(given?.about)) item.about = given.about;
   const links = kind.fields.filter((f) => /https?:\/\/|www\./i.test(item[f.at] || ''));
   if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= `Use at most ${MAX_LINKS} web addresses in all.`;
   const email = tidy(from);
   if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
   if (agreed !== true) faults.agree = 'Please confirm this first.';
   if (!kind.answers) return { item, email, faults };
-  if (typeof to !== 'string' || !/^[A-Za-z0-9][\w-]{0,63}$/.test(to)) faults.to = 'It isn’t clear what this answers.';
+  if (!isId(to)) faults.to = 'It isn’t clear what this answers.';
   return { item, email, faults, to };
 }
 

@@ -18,6 +18,10 @@
  *           `type` is 'text' (one line) or 'long'; `show` is the heading over
  *           the answer on the page, `byline` puts it under the title
  *   agree   what someone confirms before sending, a sentence each
+ *   subjects  optional: the array in `file` with what one can be about, each
+ *           { id, name, about, working }. The form asks for one, the page can
+ *           be read by subject, and each shows who works on it. Empty, the
+ *           page has none of this
  *   answers  for a kind that answers another: that kind's id. It has no page
  *           (`at`) of its own: the form opens under the one it answers, and so
  *           does what an editor puts on the page
@@ -38,6 +42,7 @@ export const CONTRIBUTIONS = [
     one: 'story',
     file: 'website/pages/stories/content.js',
     list: 'STORIES',
+    subjects: 'STORY_SUBJECTS',
     title: 'title',
     fields: [
       { at: 'title', type: 'text', max: 140, needed: true, ask: 'Your story in one sentence', hint: 'This becomes the title.' },

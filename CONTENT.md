@@ -62,6 +62,7 @@ the phone version, that page's words and that page's styles, side by side.
 | Whether the page exists | `site.parts.js` (`on: true`, and the day in `since`; the privacy page's date follows) |
 | The form's questions and what a sender confirms | `site.contributions.js` |
 | The words around the lessons, the lessons, and the answers to them | `pages/lessons/content.js` |
+| The subjects, and who works on each (`/lessons?about=<id>`) | `LESSON_SUBJECTS` in the same file. A lesson keeps the id in `about`, so never change an id |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
 ## /session — `pages/session/` (switched off)

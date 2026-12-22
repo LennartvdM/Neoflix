@@ -14,7 +14,24 @@ export const LESSONS_PAGE = {
   answerButton: 'We tried this too',
   answerLede: 'Tell what happened with you. That it went differently is worth just as much.',
   answerThanks: 'Thank you. We’ll read it, and put it under this lesson if it fits.',
+  subjectAsk: 'What is it about?',
+  allSubjects: 'All lessons',
+  subjectEmpty: 'Nobody has written about this yet. Yours can be the first.',
+  working: 'Working on this now',
+  workingAsk: 'We’re working on this too',
 };
+
+/**
+ * What a lesson can be about. `working`: who is busy with it now, a line per
+ * hospital, added when they ask for it. A lesson keeps the id in `about`.
+ */
+export const LESSON_SUBJECTS = [
+  { id: 'getting-started', name: 'Getting the team on board', about: 'How to begin, and how to keep people coming to the sessions.', working: [] },
+  { id: 'first-minutes', name: 'The first minutes after birth', about: 'Helping a baby start breathing: who does what, and how the team talks while it happens.', working: [] },
+  { id: 'breathing-tube', name: 'Placing a breathing tube', about: 'Preparing for it, doing it, and learning to do it.', working: [] },
+  { id: 'consent', name: 'Permission and privacy', about: 'Asking parents and colleagues, and what happens to a recording afterwards.', working: [] },
+  { id: 'parents', name: 'Parents', about: 'Telling them, watching together, and what they noticed that we didn’t.', working: [] },
+];
 
 /** Newest first. */
 export const LESSONS = [];

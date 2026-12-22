@@ -5,7 +5,7 @@
  */
 import { assignInto } from '../lib/draftMerge';
 import { HOME, POINTS, setTagline } from './home/content';
-import { STORIES, STORIES_PAGE, STORY_ANSWERS } from './stories/content';
+import { STORIES, STORIES_PAGE, STORY_ANSWERS, STORY_SUBJECTS } from './stories/content';
 
 export const PUT = {
   'website/pages/home/content.js': ({ TAGLINE, HOME: home, POINTS: points }) => {
@@ -13,9 +13,10 @@ export const PUT = {
     if (home) assignInto(HOME, home);
     if (points) assignInto(POINTS, points);
   },
-  'website/pages/stories/content.js': ({ STORIES_PAGE: words, STORIES: v, STORY_ANSWERS: answers }) => {
+  'website/pages/stories/content.js': ({ STORIES_PAGE: words, STORIES: v, STORY_ANSWERS: answers, STORY_SUBJECTS: subjects }) => {
     if (words) assignInto(STORIES_PAGE, words);
     if (v) assignInto(STORIES, v);
     if (answers) assignInto(STORY_ANSWERS, answers);
+    if (subjects) assignInto(STORY_SUBJECTS, subjects);
   },
 };

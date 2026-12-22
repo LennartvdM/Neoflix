@@ -8,8 +8,8 @@
  */
 import { isPictureFolder } from './pictures.js';
 
-/** What a field can be. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
-export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'picture', 'video'];
+/** What a field can be. `choice` keeps the id of an item of another list on the page. `picture` keeps an address, and what it shows in `alt`; `video` is a clip that sits after a paragraph of a text beside it; `switch` is on or off, with the day it was switched in `since`. */
+export const FIELD_TYPES = ['text', 'email', 'long', 'markdown', 'number', 'strings', 'switch', 'choice', 'picture', 'video'];
 
 /** 'TEAM[id=x].name' → 'TEAM', the exported value a path starts from. */
 export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';
@@ -96,11 +96,12 @@ export function describedAt(page, path) {
 export function problemsWith(page, valueAt) {
   const out = [];
   const say = (s) => out.push(`${page.id}: ${s}`);
-  const checkField = (f, holds) => {
+  const checkField = (f, block, holds) => {
     if (!FIELD_TYPES.includes(f.type)) say(`“${f.at}” has the type ${f.type}, which isn't one of ${FIELD_TYPES.join(', ')}`);
     if (f.type !== 'video' && !f.label) say(`“${f.at}” has no label`);
     if (f.type === 'video' && !(f.after && f.within)) say(`the video “${f.at}” needs \`after\` and \`within\``);
     if (f.type === 'switch' && !f.since) say(`the switch “${f.at}” needs \`since\`, where the day it was switched is kept`);
+    if (f.type === 'choice' && !(f.name && page.edit.blocks.some((b) => b.list === f.from) && fileOf(page, f.from) === fileOf(page, block.list || f.at))) say(`the choice “${f.at}” needs \`from\`, a list on the page in the same file, and \`name\``);
     if (f.type === 'picture') {
       if (!isPictureFolder(page.pictures)) say(`“${f.at}” is a picture, so the page needs \`pictures\`: a folder of its own in website/public/`);
       if (!f.alt && f.alt !== false) say(`the picture “${f.at}” needs \`alt\`, where its description is kept (or false, for one that is only decoration)`);
@@ -126,12 +127,12 @@ export function problemsWith(page, valueAt) {
       const ids = items.map((x) => x?.id);
       if (!ids.every(isId) || new Set(ids).size !== ids.length) say(`every item of ${block.list} needs an \`id\` of its own`);
       if (block.add && 'id' in block.add) say(`\`add\` of ${block.list} can't have an id: each new item gets its own`);
-      for (const f of block.fields || []) checkField(f, () => {
+      for (const f of block.fields || []) checkField(f, block, () => {
         for (const key of [f.at, f.alt].filter(Boolean)) if (items.length && !items.some((x) => x && key in x) && !(block.add && key in block.add)) say(`no item of ${block.list} has “${key}”`);
       });
     } else {
       if (!block.label) say('a block of single fields has no `label`');
-      for (const f of block.fields || []) checkField(f, () => {
+      for (const f of block.fields || []) checkField(f, block, () => {
         for (const at of [f.at, f.alt, f.since].filter(Boolean)) {
           if (!fileOf(page, at)) say(`no file of the page names ${rootOf(at)}`);
           else if (valueAt(at) === undefined) say(`there is no “${at}”`);

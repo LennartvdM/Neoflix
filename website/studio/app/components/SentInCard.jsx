@@ -7,8 +7,8 @@ import { Button } from './ui.jsx';
 
 const day = (d) => (d ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : null);
 
-/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). Without `pageName` its page is switched off: it can only be answered or turned down. `about` is for an answer: the title of what it answers, or null when that is no longer on the page. */
-export default function SentInCard({ kind, sent, state, pageName, about, editHref, disabled, onPut, onTurnDown }) {
+/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). Without `pageName` its page is switched off: it can only be answered or turned down. `about` is for an answer: the title of what it answers, or null when that is no longer on the page. `subject`: the name of the subject they chose. */
+export default function SentInCard({ kind, sent, state, pageName, about, subject, editHref, disabled, onPut, onTurnDown }) {
   const { item, email, on, taken } = sent;
   const gone = !!kind.answers && !about;
   const found = worries(kind, item);
@@ -18,7 +18,7 @@ export default function SentInCard({ kind, sent, state, pageName, about, editHre
       <header>
         <h2>{!kind.answers ? item[kind.title] : gone ? 'An answer' : `Answer to “${about}”`}</h2>
         <p>
-          {[...byline, `sent on ${day(on)}`].join(' · ')}
+          {[subject && `About “${subject}”`, ...byline, `sent on ${day(on)}`].filter(Boolean).join(' · ')}
         </p>
       </header>
       {kind.fields

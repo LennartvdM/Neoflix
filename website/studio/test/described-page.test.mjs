@@ -82,6 +82,29 @@ test('a switch keeps the day it was switched, and back again is as if nobody tou
   assert.equal(describedAt(page, ['PARTS', 'stories', 'since']).field, field);
 });
 
+test('a choice keeps an id, and is said by name', () => {
+  const field = { at: 'about', type: 'choice', from: 'SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' };
+  const notes = { list: 'NOTES', one: 'note', label: 'Notes', title: 'text', add: { text: '', about: '' }, fields: [{ at: 'text', type: 'long', label: 'Text' }, field] };
+  const subjects = { list: 'SUBJECTS', one: 'subject', label: 'Subjects', title: 'name', fields: [{ at: 'name', type: 'text', label: 'Name' }] };
+  const page = { id: 'notes', name: 'Notes', live: '/notes', files: { 'website/notes.js': { label: 'Notes', names: ['NOTES', 'SUBJECTS'] } }, edit: { blocks: [subjects, notes] } };
+  const src = "export const NOTES = [{ id: 'n1', text: 'Hello' }];\nexport const SUBJECTS = [{ id: 's1', name: 'First steps' }, { id: 's2', name: 'Parents' }];\n";
+  assert.deepEqual(problemsWith(page, valueAt(src)), []);
+  assert.match(problemsWith({ ...page, edit: { blocks: [notes] } }, valueAt(src)).join(), /the choice “about” needs `from`/);
+  SITE_FILES['website/notes.js'] = { page, ...page.files['website/notes.js'] };
+  try {
+    const one = setField(src, 'NOTES[id=n1].about', 's1');
+    const say = (before, after) => summarize([{ path: 'website/notes.js', before, after }]).summary;
+    assert.match(say(src, one), /“Hello”, the subject: “No subject” → “First steps”/);
+    assert.match(say(one, setField(one, 'NOTES[id=n1].about', 's2')), /“First steps” → “Parents”/);
+    assert.match(say(one, setField(one, 'NOTES[id=n1].about', '')), /“First steps” → “No subject”/);
+    // One of each kind added isn't two of one kind.
+    const more = insertItem(insertItem(one, 'SUBJECTS', 2, { id: 's3', name: 'Nights' }), 'NOTES', 1, { id: 'n2', text: 'Bye' });
+    assert.match(summarize([{ path: 'website/notes.js', before: src, after: more }]).title, /edit “Hello”, add a note and a subject/);
+  } finally {
+    delete SITE_FILES['website/notes.js'];
+  }
+});
+
 test('a new item is blank, has an id of its own, and goes before the ones that stay last', () => {
   const items = getItems(SRC, 'TEAM');
   let n = 0;

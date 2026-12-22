@@ -61,6 +61,9 @@
  *            'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'switch' (on or off; `since` is where the day it was switched is
  *            kept),
+ *            'choice' (one of another list on the page, `from`; the item's id
+ *            is kept, `name` is the key it goes by, `none` stands for no
+ *            choice),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
@@ -121,7 +124,7 @@ export const SITE_PAGES = [
     desc: 'The stories on the site, and the words around them',
     keys: 'contributions experiences sent in form share community',
     files: {
-      'website/pages/stories/content.js': { label: 'Stories', names: ['STORIES_PAGE', 'STORIES', 'STORY_ANSWERS'] },
+      'website/pages/stories/content.js': { label: 'Stories', names: ['STORIES_PAGE', 'STORIES', 'STORY_ANSWERS', 'STORY_SUBJECTS'] },
     },
     edit: {
       blocks: [
@@ -151,13 +154,36 @@ export const SITE_PAGES = [
           ],
         },
         {
+          label: 'Subjects',
+          fields: [
+            { at: 'STORIES_PAGE.subjectAsk', type: 'text', max: 80, needed: true, label: 'Question in the form' },
+            { at: 'STORIES_PAGE.allSubjects', type: 'text', max: 40, needed: true, label: 'Button for every story' },
+            { at: 'STORIES_PAGE.subjectEmpty', type: 'text', max: 120, label: 'While a subject has no stories' },
+            { at: 'STORIES_PAGE.working', type: 'text', max: 60, needed: true, label: 'Above who works on it' },
+            { at: 'STORIES_PAGE.workingAsk', type: 'text', max: 60, label: 'Link to write to you about joining' },
+          ],
+        },
+        {
+          list: 'STORY_SUBJECTS',
+          one: 'subject',
+          label: 'Subjects',
+          title: 'name',
+          add: { name: '', about: '', working: [] },
+          fields: [
+            { at: 'name', type: 'text', max: 60, needed: true, label: 'Name' },
+            { at: 'about', type: 'long', label: 'What it is about' },
+            { at: 'working', type: 'strings', label: 'Who works on it now', add: 'Add someone', hint: 'A name per line, once they have said that it can be on the site.' },
+          ],
+        },
+        {
           list: 'STORIES',
           one: 'story',
           label: 'Stories',
           title: 'title',
-          add: { title: '', text: '', advice: '', by: '' },
+          add: { title: '', about: '', text: '', advice: '', by: '' },
           fields: [
             { at: 'title', type: 'text', max: 140, needed: true, label: 'The story in one sentence' },
+            { at: 'about', type: 'choice', from: 'STORY_SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' },
             { at: 'text', type: 'long', label: 'What happened' },
             { at: 'advice', type: 'long', label: 'For someone else' },
             { at: 'by', type: 'text', max: 120, label: 'Name', hint: 'Empty when they would rather not be named.' },

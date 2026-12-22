@@ -70,6 +70,8 @@ function OfKind({ kind: { id }, waiting }) {
 
   const about = (x) => (kind.answers ? file.items(of.list).find((y) => y?.id === x.to)?.[of.title] || null : undefined);
 
+  const subject = (x) => (kind.subjects ? file.items(kind.subjects).find((s) => s?.id === x.item.about)?.name : undefined);
+
   const put = (x) => {
     // The newest first; answers in the order in which they came.
     if (!file.insert(kind.list, kind.answers ? file.items(kind.list).length : 0, { id: x.id, on: x.on, ...(kind.answers && { to: x.to }), ...x.item })) return;
@@ -86,6 +88,6 @@ function OfKind({ kind: { id }, waiting }) {
     if (ok) await turnDown(x.id).catch((e) => toast(e.message, { tone: 'error' }));
   };
   return waiting.map((x) => (
-    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} about={about(x)} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
+    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page?.nav} about={about(x)} subject={subject(x)} editHref={page && href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
   ));
 }

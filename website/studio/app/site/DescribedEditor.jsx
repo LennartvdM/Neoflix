@@ -7,7 +7,7 @@
  * `extras` is for the little a page has that a description can't say:
  * `foot(block, item)` is drawn under an item (NeoflixEditor.jsx).
  */
-import React, { useRef } from 'react';
+import React, { useId, useRef } from 'react';
 import { Film, GripVertical, Plus, Trash2 } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
 import { TextField, CheckedField, MarkdownField, NumberField, StringListField, LaptopPreview } from './fields.jsx';
@@ -82,6 +82,7 @@ function Single({ block, fileFor, pictures }) {
 function Items({ page, block, file, pictures, extras }) {
   const ask = useAsk();
   const items = file.items(block.list);
+  const oneOfMore = page.edit.blocks.filter((b) => b.list).length > 1;
   const add = () => {
     const item = newItem(block, items);
     if (!file.insert(block.list, placeForNew(block, items), item)) return;
@@ -108,7 +109,7 @@ function Items({ page, block, file, pictures, extras }) {
   };
   return (
     <>
-      {block.under && items.length > 0 && <h2 className="st-list-head">{block.label}</h2>}
+      {oneOfMore && (items.length > 0 || block.add) && <h2 className="st-list-head">{block.label}</h2>}
       {items.map((item, i) => {
         const badge = block.badges?.[item?.id];
         const BadgeIcon = badge && pageIcon(badge);
@@ -160,9 +161,32 @@ function DescribedField({ field: f, file, path, item, base, altPath, pictures })
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
   if (f.type === 'switch') return <SwitchField field={f} file={file} />;
+  if (f.type === 'choice') return <ChoiceField field={f} file={file} path={path} />;
   if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
   if (f.needed || f.type === 'email') return <CheckedField file={file} path={path} label={f.label} hint={f.hint} max={f.max} type={f.type} fault={(t) => fault(f, t)} />;
   return <PlainField field={f} file={file} path={path} />;
+}
+
+/** One of the items of another list on the page. A choice whose item was removed counts as none. */
+function ChoiceField({ field: f, file, path }) {
+  const items = file.items(f.from);
+  const now = file.get(path);
+  const id = useId();
+  if (!items.length && !now) return null;
+  return (
+    <div className="st-field st-site-field">
+      <label htmlFor={id}>{f.label}</label>
+      <select id={id} className="st-input" value={items.some((x) => x?.id === now) ? now : ''} onChange={(e) => file.set(path, e.target.value)}>
+        <option value="">{f.none}</option>
+        {items.map((x) => (
+          <option key={x.id} value={x.id}>
+            {String(x[f.name] || '').trim() || 'Without a name'}
+          </option>
+        ))}
+      </select>
+      {f.hint && <div className="st-hint-text">{f.hint}</div>}
+    </div>
+  );
 }
 
 const localDay = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22

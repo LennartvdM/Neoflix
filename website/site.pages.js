@@ -60,6 +60,9 @@
  *            'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'switch' (on or off; `since` is where the day it was switched is
  *            kept),
+ *            'choice' (one of another list on the page, `from`; the item's id
+ *            is kept, `name` is the key it goes by, `none` stands for no
+ *            choice),
  *            'picture' (its address on the site; `alt` is where the words
  *            for people who can't see it are kept; the page draws it with
  *            lib/utils/assetUrl.js), or
@@ -145,7 +148,7 @@ export const SITE_PAGES = [
     desc: 'The lessons on the site, and the words around them',
     keys: 'contributions stories experiences sent in form share community',
     files: {
-      'website/pages/lessons/content.js': { label: 'Lessons', names: ['LESSONS_PAGE', 'LESSONS', 'LESSON_ANSWERS'] },
+      'website/pages/lessons/content.js': { label: 'Lessons', names: ['LESSONS_PAGE', 'LESSONS', 'LESSON_ANSWERS', 'LESSON_SUBJECTS'] },
     },
     edit: {
       blocks: [
@@ -175,13 +178,36 @@ export const SITE_PAGES = [
           ],
         },
         {
+          label: 'Subjects',
+          fields: [
+            { at: 'LESSONS_PAGE.subjectAsk', type: 'text', max: 80, needed: true, label: 'Question in the form' },
+            { at: 'LESSONS_PAGE.allSubjects', type: 'text', max: 40, needed: true, label: 'Button for every lesson' },
+            { at: 'LESSONS_PAGE.subjectEmpty', type: 'text', max: 120, label: 'While a subject has no lessons' },
+            { at: 'LESSONS_PAGE.working', type: 'text', max: 60, needed: true, label: 'Above who works on it' },
+            { at: 'LESSONS_PAGE.workingAsk', type: 'text', max: 60, label: 'Link to write to you about joining' },
+          ],
+        },
+        {
+          list: 'LESSON_SUBJECTS',
+          one: 'subject',
+          label: 'Subjects',
+          title: 'name',
+          add: { name: '', about: '', working: [] },
+          fields: [
+            { at: 'name', type: 'text', max: 60, needed: true, label: 'Name' },
+            { at: 'about', type: 'long', label: 'What it is about' },
+            { at: 'working', type: 'strings', label: 'Who works on it now', add: 'Add a hospital', hint: 'A name per line, once they have said that it can be on the site.' },
+          ],
+        },
+        {
           list: 'LESSONS',
           one: 'lesson',
           label: 'Lessons',
           title: 'title',
-          add: { title: '', tried: '', changed: '', advice: '', centre: '', by: '' },
+          add: { title: '', about: '', tried: '', changed: '', advice: '', centre: '', by: '' },
           fields: [
             { at: 'title', type: 'text', max: 140, needed: true, label: 'What they learned, in one sentence' },
+            { at: 'about', type: 'choice', from: 'LESSON_SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' },
             { at: 'tried', type: 'long', label: 'What they tried' },
             { at: 'changed', type: 'long', label: 'What changed' },
             { at: 'advice', type: 'long', label: 'For a team that starts tomorrow' },

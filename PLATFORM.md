@@ -72,7 +72,7 @@ What ties it to Neoflix, largest first:
       toolbox, whose front page lists them by itself (`{% pages %}`).
 - [x] Someone's page that moves to another address stays theirs. See the log.
 - [x] Answers to what someone sent in, read by an editor first. See the log.
-- [ ] Subjects that gather what was sent in and who works on it.
+- [x] Subjects that gather what was sent in and who works on it. See the log.
 - [ ] An overview of a chapter's pages that shows what is new on each: a line
       its keeper writes, and the newest thing they sent in.
 - [ ] A worksheet to fill in, print and keep, for any site with a guide. Neoflix
@@ -136,6 +136,9 @@ default applies.
 - **Lessons on Neoflix.** `on: true` in `website/site.parts.js` opens the
   page and its form, and `lessonAnswers` the answers under each lesson; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
   proposal. Default: off.
+- **The subjects of the lessons.** `LESSON_SUBJECTS` in
+  `website/pages/lessons/content.js` holds five as a proposal, with nobody
+  listed as working on them. Default: they wait with the page, which is off.
 - **The canonical address points at a redirect.** `SITE_URL` says
   `https://www.neoflix.care`, and that host answers with a 301 to
   `https://neoflix.care`. Search engines are told that the real page is
@@ -641,3 +644,21 @@ what it promises. Nothing is chosen beforehand; while something is open, the
 leaflet says that it is a draft. *Proven:* tests, and made, saved and printed in a
 real browser at three sizes. *Not proven:* no parent has read it, and that is the
 only test that counts here. *Neoflix:* the page is off, nothing changes.
+
+**2026-12-22, subjects.** *Expected:* lessons in order of date are fine for
+five and useless for fifty, and a hospital that is only starting on something
+finds nobody, because a lesson comes afterwards. *Built:* a kind of contribution
+can name a list of subjects (`subjects` in `site.contributions.js`). The page
+gets a row of them; each has an address (`?about=<id>`), says what it is about
+and who works on it now, and gathers what was sent in. The form asks for one and
+starts with the one being read. The Studio got a field `choice`, one item of
+another list on the page. *Chosen:* one page with an address per subject instead
+of a page each, because a new subject then needs no route and no redirect. Who
+works on it is typed by an editor after a mail, not a form of its own: it says
+something about a hospital, and it is rare. *Found on the way:* the title of a
+change request counted a story and a subject as "2 subjects"; two lists in one
+editor had no headings. Both fixed. *Proven:* tests, and a rehearsal on a new
+site from the form to live. *Not proven:* whether five subjects are the right
+ones; that takes the people of the ward. *Neoflix:* the page is off, nothing
+changes there. In its Studio, a title that adds different kinds of things names
+them.

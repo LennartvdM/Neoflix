@@ -1,4 +1,5 @@
 [
+  { "id": "subjects", "on": "2026-12-22", "what": "A page with what visitors sent in can have subjects. Each gathers what was sent in about it and shows who is working on it, and visitors choose one in the form." },
   { "id": "gitbook-door", "on": "2026-12-22", "what": "Site health finds links that end at GitBook’s sign-in page. They can stay behind in text that came from there." },
   { "id": "answers", "on": "2026-12-22", "what": "Visitors can answer what someone else sent in, if your site switches that on under Site details. You read each answer first, and it appears under what it answers." },
   { "id": "pages-stay", "on": "2026-12-22", "what": "When a page gets another address, whoever was invited to look after it keeps it." },
