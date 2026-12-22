@@ -1,9 +1,12 @@
 /**
  * Kept for: "How long is it kept?"
  *
+ * It is the recording itself, on a screen (headcam.js): hands and child only.
+ * The other one, which does not stay, has somebody in it.
+ *
  * JOURNEY. The recording stands still. Behind it a pale sun comes up, goes
  * over and down, and the shadow swings across the floor: a day. Another.
- * LEIDEN. Beside it stands one with heads in it. People come, watch, and
+ * LEIDEN. Beside it stands one with a face in it. People come, watch, and
  * go. That one lets go of itself, bead by bead, from the top; the one with
  * hands only goes into the drawer of a white cabinet, and stays there. The
  * drawer shuts, and comes back open a crack. Somebody comes to push it shut,
@@ -23,8 +26,10 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
-import { BOX } from '../hero.js';
-import { blend, loop, melt, present, recording } from './shown.js';
+import { BOX, SCREEN_DEEP } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { plays, screenOf } from '../carry.js';
+import { blend, loop, melt, present } from './shown.js';
 
 const JOURNEY = 5.4;
 const LAP = 14;
@@ -87,9 +92,20 @@ function cuttable(actor) {
     material.customProgramCacheKey = () => `cut${extra}`;
     return material;
   };
+  // The picture on it: the same one, but this one tears.
+  const tear = (pane) => {
+    const { uniforms, vertexShader, fragmentShader } = pane.material;
+    pane.material = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: { ...uniforms, cut },
+      vertexShader: vertexShader.replace('void main(){', 'varying vec3 vAt; void main(){ vAt=(modelMatrix*vec4(position,1.)).xyz;'),
+      fragmentShader: fragmentShader.replace('void main(){', 'uniform float cut; varying vec3 vAt; void main(){ if(vAt.y+.03*sin(vAt.x*26.)*cos(vAt.z*23.)>cut) discard;'),
+    });
+  };
   const depth = patch(new THREE.MeshDepthMaterial(), 'depth', 'thin');
   actor.traverse((o) => {
-    if (!o.isMesh || o.material.isShaderMaterial) return;
+    if (!o.isMesh) return;
+    if (o.material.isShaderMaterial) return tear(o);
     patch(o.material);
     o.customDepthMaterial = depth;
   });
@@ -111,7 +127,7 @@ function letGo(i, gone, at, out) {
   const k = (gone - born) / LIFE;
   if (k <= 0 || k >= 1) return 0;
   const rise = k * k * (1.3 + rnd(i + 5) * 1.1) + k * 0.15;
-  out.set(at.x + (x + (rnd(i + 7) - 0.5) * 0.5 * k + 0.12 * Math.sin(k * 5 + i)) * at.s, at.y + y * at.s + rise, at.z + (rnd(i + 9) * 2 - 1) * d * 0.9 * at.s);
+  out.set(at.x + (x + (rnd(i + 7) - 0.5) * 0.5 * k + 0.12 * Math.sin(k * 5 + i)) * at.s, at.y + y * at.s + rise, at.z + (d + (rnd(i + 9) - 0.5) * 0.36) * at.s);
   return Math.min(k / 0.1, 1) * (1 - k) ** 0.8 * (0.6 + rnd(i + 11) * 0.9);
 }
 
@@ -167,7 +183,7 @@ const PLACES = [
     return {
       hero: { x: mix(SPOT.hero.x, CAB.x, over), y: mix(SPOT.hero.y + 0.75 * Math.sin(Math.PI * clamp(over)) * 0.9, 1.525, down) + 0.55 * over * (1 - down), z: mix(0, inside ? mix(shut, front, tray) : front, over), ry: 0, s: mix(SPOT.hero.s, 0.39, over) },
       cam: { ...CAM, x: 0.3 - 1.9 * go, y: 3.3 + 0.5 * go, z: 13.8 - 3.7 * go, tx: 0.25 + 2.55 * go, ty: 1.5 },
-      copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k), heads: 1 },
+      copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k) },
       few: { x: 0.5, y: 1.92, r: 1.5 },
       many: { x: 0.5, y: 1.92, r: 1.5 },
       tray,
@@ -179,7 +195,7 @@ const PLACES = [
   (b) => ({
     hero: { x: 0, y: 2.5, z: 0, ry: 0, s: 0.96 },
     cam: { ...CAM, x: drift(b, 0.6), y: 3, z: 14.6, ty: 2.25 },
-    copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0, heads: 0 },
+    copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
     few: { x: 0, y: 2.5, r: 2.4 },
     many: { x: 0, y: 2.5, r: 2.4 },
     tray: 0,
@@ -192,7 +208,7 @@ const PLACES = [
     return {
       hero: { x: 1.28, y: 2.2, z: 0, ry: 0, s: 0.76 },
       cam: { ...CAM, x: 0.25 * Math.sin(b * 0.22), y: 2.9, z: 14.2, ty: 1.95 },
-      copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap < 11.5 ? 1 : seg(lap, 11.6, 13)), gone: other || lap >= 11.5 ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k), heads: 0 },
+      copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap < 11.5 ? 1 : seg(lap, 11.6, 13)), gone: other || lap >= 11.5 ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k) },
       few: { x: -1.98, y: 1.78, r: 1.13 },
       many: { x: 1.28, y: 2.2, r: 1.82 },
       tray: 0,
@@ -205,7 +221,7 @@ const PLACES = [
   (b) => ({
     hero: { x: 0, y: 1.42, z: 0, ry: 0, s: 0.86 },
     cam: { ...CAM, x: drift(b, 0.4), y: 6.8, z: 13.2, ty: 0.62 },
-    copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0, heads: 0 },
+    copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
     few: { x: 0, y: 1.5, r: 1.2 },
     many: { x: 0, y: 1.5, r: 1.2 },
     tray: 0,
@@ -215,8 +231,11 @@ const PLACES = [
 const layout = (unit, b) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](b) });
 const only = (unit, n) => (unit === n ? 1 : 0);
 
-export default function kept({ scene } = {}) {
+export default function kept({ scene }) {
   const group = new THREE.Group();
+  const film = headcam(scene);
+  const wanted = { need: [true, false], first: false };
+  const lens = { ...film, of: 'kept', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
 
   // The sun: a pale ball, and the light that goes with it.
   const sun = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 28), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#e8f4ff', emissiveIntensity: 0.55, roughness: 0.7 }));
@@ -231,13 +250,13 @@ export default function kept({ scene } = {}) {
   day.target.position.set(0, 0.6, 0);
   day.shadow.autoUpdate = false;
   group.add(sun, day, day.target);
-  const key = scene?.children.find((o) => o.isDirectionalLight);
+  const key = scene.children.find((o) => o.isDirectionalLight);
 
   // The other recording, and the beads it (or the first) becomes.
-  const copy = recording({ withHeads: true });
+  const copy = screenOf(film, 1);
   const cut = cuttable(copy);
   // The hero cannot come apart itself: when it must, this one takes its place, to the pixel.
-  const double = recording();
+  const double = screenOf(film, 0);
   const cut2 = cuttable(double);
   const FREE = 130;
   const freed = motes(FREE, INK.iris, 0.05);
@@ -335,6 +354,7 @@ export default function kept({ scene } = {}) {
 
   return {
     group,
+    lens,
     journey: JOURNEY,
     still: JOURNEY + 6.9,
     turn: 1.8,
@@ -363,7 +383,9 @@ export default function kept({ scene } = {}) {
 
       // The recording, still in it all. Its own light goes on.
       const calm = 0.03 * Math.sin(clock * 0.8) * come * (1 - at.rest);
-      Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back, light: 0.5 * (1 - at.dim), glass: 1 - at.dim });
+      Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
+      Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
+      hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
       Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)));
 
       // Two days.
@@ -393,8 +415,7 @@ export default function kept({ scene } = {}) {
       copy.visible = size > 0.004 && at.copy.gone < 1.12;
       copy.position.set(at.copy.x, at.copy.y + calm, at.copy.z);
       copy.scale.setScalar(Math.max(size, 0.001));
-      grow(copy.parts.heads, at.copy.heads);
-      if (copy.visible) copy.play(clock + 2.3);
+      wanted.need[1] = copy.visible;
       const top = at.copy.y + (BOX.h / 2) * s;
       cut.value = at.copy.gone > 0.001 ? top + 0.06 - at.copy.gone * (BOX.h * s + 0.1) : 99;
       const mine = at.hero.s * P * here;
@@ -402,13 +423,11 @@ export default function kept({ scene } = {}) {
       if (double.visible) {
         double.position.set(at.hero.x, hero.y, at.hero.z);
         double.scale.setScalar(mine);
-        double.play(clock);
+        double.follow();
         cut2.value = at.hero.y + (BOX.h / 2) * at.hero.s + 0.06 - at.lost * (BOX.h * at.hero.s + 0.1);
         cut2.thin.value = seg(at.lost, 0, 0.6, ease.sine) * 1.001;
-        double.parts.line.show(0, 1, 1 - seg(at.lost, 0, 0.35));
       }
       cut.thin.value = seg(at.copy.gone, 0, 0.6, ease.sine) * 1.001;
-      copy.parts.line.show(0, 1, 1 - seg(at.copy.gone, 0, 0.35));
       freed.set((i, p) => letGo(i, at.copy.gone, at.copy, p) * mix(0.75, 1, L) * here * (s > 0.05 ? 1 : 0));
       freed2.set((i, p) => letGo(i, at.lost, at.hero, p) * here);
 

@@ -358,6 +358,10 @@ What they say winds round the screen's edge.)
 - Ends: HOME.
 
 ### kept: "How long is it kept?"
+
+(Since round 46 these are recordings on screens. The one "with heads" is
+somebody else's, with a colleague in it; the one that stays shows hands and
+child only.)
 - *Journey.* The light goes round: shadows wheel slowly over the floor,
   a day, another day (you may add a light of your own that moves). The
   recording stands still in it.

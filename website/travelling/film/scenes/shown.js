@@ -20,17 +20,14 @@
  * Every unit's loop runs from when it was chosen (`loop`), also the one
  * that is being left.
  *
- * `recording()` is a light copy of the hero; `kept` uses it too.
+ * `melt`, `blend`, `present` and `loop` are used by other scenes too.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { INK, ROLE, breath, capGeometry, clamp, clay, ease, grow, hand, infant, mesh, mix, person, rim, seg, slab, span, thread, v3, voice, wave } from '../kit.js';
-import { BOX, HOME, ROUND, SCREEN_DEEP, path } from '../hero.js';
+import { INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice, wave } from '../kit.js';
+import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
-import { screenOf } from '../carry.js';
-
-// ── a light copy of the recording ────────────────────────────────────
-const LOOP = Array.from({ length: 40 }, (_, i) => path(i / 40).add(v3(0, -BOX.h / 2 + 0.74, -0.2)));
+import { plays, screenOf } from '../carry.js';
 
 /** Everything in `group` in one mesh per colour, a little coarser (for what never moves in itself). */
 export function melt(group) {
@@ -54,76 +51,6 @@ export function melt(group) {
   const out = new THREE.Group();
   by.forEach(({ material, all }) => out.add(mesh(mergeGeometries(all), material)));
   return out;
-}
-
-/**
- * The hero at a fraction of its cost, same measures, its middle at 0.
- *   .play(t)     the work goes on in it
- *   .heads       two people bent over the bed (only `withHeads`)
- */
-export function recording({ withHeads = false } = {}) {
-  const g = new THREE.Group();
-  const { w, h, d } = BOX;
-  const walls = rim(w, h, d, 0.11, clay('#eef3fb'), { r: 0.3 });
-  const back = slab(w - 0.02, h - 0.02, 0.07, clay(INK.mist), { r: 0.3 });
-  back.position.z = -d / 2 + 0.04;
-  const doing = new THREE.Group();
-  doing.position.set(0, -h / 2 + 0.12, -0.2);
-  const bed = slab(1.62, 0.78, 0.14, clay(INK.mist), { r: 0.3, bevel: 0.05 });
-  bed.rotation.x = -Math.PI / 2;
-  bed.position.y = 0.09;
-  const child = infant();
-  child.position.y = 0.14;
-  const [left, right] = [-1, 1].map((side) => {
-    const one = hand({ side });
-    one.pose(side < 0 ? { curl: 0.34, spread: 0.45, pinch: 0.15 } : { curl: 0.36, spread: 0.35, pinch: 0.8 });
-    const m = melt(one);
-    m.scale.setScalar(1.2);
-    return m;
-  });
-  let heads = new THREE.Group();
-  if (withHeads) {
-    [-1, 1].forEach((s) => {
-      const p = person({ tone: s < 0 ? ROLE.doctor : ROLE.nurse, size: 0.92 }).lean(0.5).look(-s * 0.7, 0.8);
-      p.hands([-0.34, 0.5, 0.2], [0.34, 0.5, 0.2]);
-      p.position.set(s * 0.98, 0.02, -0.36);
-      p.parts.cap.geometry = capGeometry(6, 24);
-      p.parts.cap.geometry.type = 'Cap'; // it is turned: not to be made anew
-      heads.add(p);
-    });
-    heads = melt(heads);
-  }
-  doing.add(bed, child, left, right, heads);
-  const line = thread({ r: 0.036, closed: true, steps: 110 }).run(LOOP).show(0, 1, 1);
-  // Coloured from the hand back, as the hero's is.
-  const head = { value: 0 };
-  line.children.forEach((m) => {
-    m.material.uniforms.head = head;
-    m.material.fragmentShader = m.material.fragmentShader
-      .replace('uniform float a,b,k,alpha,tail;', 'uniform float a,b,k,alpha,tail,head;')
-      .replace('mix(c1,c2,smoothstep(0.,1.,vU))', 'mix(c2,c1,smoothstep(0.,1.,mod(head-vU,1.)))');
-  });
-  g.add(walls, back, doing, line);
-  const [tip, near, way] = [v3(), v3(), v3()];
-  const reach = (one, at, turn, dip, roll) => {
-    one.rotation.set(-dip, turn, roll, 'YXZ');
-    way.set(0, 0, -1).applyEuler(one.rotation);
-    one.position.copy(at).addScaledVector(way, -0.7);
-  };
-  g.parts = { walls, back, doing, line, heads };
-  g.play = (t) => {
-    const at = (((t / ROUND) % 1) + 1) % 1;
-    head.value = at;
-    child.breathe(breath(t));
-    path(at, tip);
-    path(at + 0.03, near);
-    const [dx, dy] = [near.x - tip.x, near.y - tip.y];
-    tip.y += 0.62;
-    reach(right, tip, 0.86 + dx * 1.2, 0.6 - dy * 1.3, 0.2 + dx);
-    reach(left, tip.set(-0.28, 0.47 + 0.02 * Math.sin(t * 1.1), 0.24), -0.86, 0.42 + 0.03 * Math.sin(t * 0.8), -0.2);
-    return g;
-  };
-  return g.play(0);
 }
 
 /** Mixes two layouts, field by field (numbers, one level of objects). */
@@ -170,7 +97,6 @@ export function loop({ t, unit, prev, since, prevSince }, n, journey, wait = 1.4
 }
 const only = (unit, n) => (unit === n ? 1 : 0);
 
-const SHOWS = [0.15, 1.0]; // the picture comes on
 /** Once round the edge of the screen, from its upper right corner: point `k` (0..1), in the box's own space. */
 function rimAt(k, out) {
   const [w, h] = [BOX.w / 2 - 0.05, BOX.h / 2 - 0.05];
@@ -243,7 +169,7 @@ export default function shown({ scene }) {
     turn: 1.9,
     still: 13.4,
     update(now) {
-      const { t, entered, unit, prev, since, out, left, clock, hero, cam } = now;
+      const { t, unit, prev, since, out, clock, hero, cam } = now;
       const here = present(now);
       // Where everything is: on the way in, round the question, or there.
       const come = seg(t, 2.7, 4.5, ease.sine);
@@ -269,18 +195,7 @@ export default function shown({ scene }) {
         rz: -0.035 * start * going,
         s,
       });
-      // The picture comes on, and behind it the box becomes thin. Where it was on already it simply stays.
-      const came = left ? 0 : film.take(group);
-      const was = t - entered < 0.01 && !left ? 1 - came : 0;
-      const pic = Math.max(seg(t, ...SHOWS), was);
-      const flat = Math.max(seg(t, SHOWS[1], SHOWS[1] + 0.7), was);
-      Object.assign(hero, { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat) });
-      const melt = Math.max(1 - pic, t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
-      lens.on = film.holds(group) && melt < 0.995;
-      if (film.holds(group)) {
-        if (!left) film.on(clock);
-        film.show({ melt, lit: 0, says: 0, alone: seg(entered, 0, was ? 2 : 0.01) });
-      }
+      Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
       Object.assign(cam, at.cam, { x: at.cam.x + 0.35 * Math.sin(clock * 0.16) * come });
 
       // Stones go by under it.

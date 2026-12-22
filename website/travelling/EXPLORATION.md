@@ -8,11 +8,10 @@ is in `README.md`; this file is why they were tried.
 ## Next
 
 - **First person at the questions.** The recording itself is on the screen
-  in the story, at the first question, and at "Can the family see it?" (45)
-  and the last two (41, 42). The family's say, the staff's say, how long it is
-  kept and the first look still have the porcelain box. "How long is it kept?"
-  is next, because it follows a screen now and the box comes back there: the
-  hardest one (copies that fall apart).
+  in the story and at five of the eight questions (37 to 46). The family's say,
+  the staff's say and the first look still have the porcelain box. "Who sees it
+  first?" is next: the box comes back there after two screens. In Leiden the
+  people in it step out of it, so what is on the screen has to be them.
 - At the closing station the phone shows the thread and the child, not the
   recording.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -49,6 +48,24 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 46. How long the footage is kept (2026-12-22)
+
+**Expected:** the hard one, because here recordings fall apart, go into a
+drawer and run out. It should mean more when it is the footage that goes.
+
+**Now** all of it is the recording, playing: the one with somebody in it
+crumbles from the top while it plays on, the hands-only one goes into the
+drawer and plays there, in Philadelphia each runs out in its own ring of days,
+in Melbourne it plays in the middle of seven years. **Kept.** Leiden's two
+kinds now differ in what they are about: one has a face in it, one has not.
+
+**Learnt:** who is in the picture cannot be a matter of the scene. The nurse
+was back in it for a second at every step from the one question to the other.
+The camera itself now lets them come and go (`alone` in `headcam.js`), so it
+is right from any question to any other. "The recording comes on in the box"
+is in one place now (`plays` in `carry.js`), and the porcelain copy of the box
+is gone from the code.
 
 ### 45. The family sees the recording itself (2026-12-22)
 

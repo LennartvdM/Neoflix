@@ -14,10 +14,11 @@
  *   grips(one, screen, wide)       where their hands are, for `who.put`
  *   screenOf(film, n)              another such screen, with recording `n` on it (headcam.js: ask for it with `need[n]`)
  *                                  (0: the one that is on; then `.follow()` every frame)
+ *   plays(film, lens, group, now, …) the recording comes on in the box, which becomes a screen; or is on already
  *   strides(t, from, to)           walking with it: how it goes up and down and over
  */
 import * as THREE from 'three';
-import { clay, mix, rim, slab } from './kit.js';
+import { clamp, clay, mix, rim, seg, slab } from './kit.js';
 import { OPEN, SCREEN } from './headcam.js';
 import { BOX, SCREEN_DEEP } from './hero.js';
 import { steps, sway } from './handheld.js';
@@ -47,6 +48,25 @@ export function screenOf(film, n) {
     return g;
   };
   return g.add(edge, back, pane);
+}
+/**
+ * For a scene in which the hero is a screen: gives what the hero is like now.
+ * The picture comes on in the box, and behind it the box becomes thin. Where
+ * it was on already it simply stays on. `how`: as for `film.show`.
+ */
+const SHOWS = [0.15, 1.0];
+export function plays(film, lens, group, { t, entered, out, left, clock }, how = {}) {
+  const came = left ? 0 : film.take(group);
+  const was = t - entered < 0.01 && !left ? 1 - came : 0;
+  const pic = Math.max(seg(t, ...SHOWS), was);
+  const flat = Math.max(seg(t, SHOWS[1], SHOWS[1] + 0.7), was);
+  const melt = Math.max(1 - pic, t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
+  lens.on = film.holds(group) && melt < 0.995;
+  if (film.holds(group)) {
+    if (!left) film.on(clock);
+    film.show({ melt, lit: 0, ...how });
+  }
+  return { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat) };
 }
 /** The hero for a screen whose own middle is at x, y, z. */
 export function placed({ x, y, z, rx = 0, ry = 0, rz = 0, s }) {
