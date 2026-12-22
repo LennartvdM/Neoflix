@@ -180,6 +180,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       caught = null;
       now = { name, unit, prev: null, from: 0, start: 0, since: s.journey * 0.6 };
       building.put(name, unit);
+      // Twice: whoever is taken over from another scene needs a moment to be there.
+      api.draw(Math.max(t - 1.5, 0));
       api.draw(t);
     },
     draw(t) {

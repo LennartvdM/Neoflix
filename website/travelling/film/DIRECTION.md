@@ -151,7 +151,9 @@ faces. What we do learn from it:
 ## How it is made
 
 `kit.js` cast, stuff, timing · `hero.js` the hero · `carry.js` the hero as a thing one carries · `stage.js` light,
-camera, who is on · `scenes/<name>.js` one file per scene ·
+camera, who is on · `acting.js` how to act (keyframes, exact grips, squash) ·
+`scenes/<name>.js` one file per scene; `troupe.js`, `round.js` and
+`wider-acts.js` help several people act in one ·
 `scripts/film-strip.mjs` draws a contact sheet. Read `kit.js`, `hero.js`
 and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
 their level is the standard).
@@ -215,12 +217,18 @@ One person walks through the whole way in, up to `units` (`thinker.js`): the sce
 on takes them over where they are.
 
 ### moment: "The best of what you know happens in your head. Nobody else can see it." (done)
+The pale one at the back does everything to see past that back: over the
+shoulder, under the elbow, a jump that brings their head right beside the
+thought without their noticing. The others look at the endoscope, one way
+and then the other. A hand wants something without a word; the ring? no.
 Ends: the thought over their head, bright.
 
 ### beside: "If only they could read your mind. They can't. Not yet." (done)
 - *Place* (the owner, 2026-12-22: "the thought is sharp but when he tries to
   vocalize it's blurred"). Small white clouds out of the mouth, one to each
-  of the three, that lose focus on the way (`same().blur`).
+  of the three, that lose focus on the way (`same().blur`): thrown with both
+  hands, caught, held upside down, compared. Then the doctor jumps for their
+  own thought, and it jumps along.
 - Ends: the thought over their head, bright. No box: the hero is out of
   sight until `onfilm` needs a screen.
 
@@ -230,8 +238,9 @@ The turning point (the owner, 2026-12-22: "that's the most important step …
 it shouldn't be found, the character that can't see the operation at the
 start is the one who offers it"). What they heard, out of focus, dissolves.
 Over the pale one, who stood behind that back, comes a thought of their
-own, small and sharp: a camera. It drops into their hands, they bring it,
-hold it out. The other takes it, puts it on with both hands; the great
+own, small and sharp: a camera. They jump, pluck it out, wipe the lens, and
+hold it out. A finger on it, as if it were hot; both hands take it, and it
+stays on by itself. Whoever it looks at stands up straight. Then the great
 thought goes in behind it, and its light goes on. Behind them a doctor of
 flesh and blood does the same, in the same second (`broll.js`).
 

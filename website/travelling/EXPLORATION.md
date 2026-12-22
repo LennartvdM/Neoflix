@@ -60,6 +60,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 58. The opening, acted; all four sessions are in (2026-12-22)
+
+**Moment:** the pale one tries to see past that back, over the shoulder,
+under the elbow, with a jump. **Beside:** the words are thrown and caught, and
+nobody can make anything of them; the doctor cannot reach their own thought.
+**Offer:** the idea is plucked out of the thought and handed over.
+**Taught:** the story can now be followed without its words, and that began
+with people who want something and fail at it first. Every scene has one
+moment in which someone looks at us: that carries more than a caption.
+**Fixed:** for who wants no motion the doctor was missing in two pictures; the
+stage now draws a still twice, so whoever is taken over has time to be there.
+**Four in parallel:** one file per session, shared files only through whoever
+merges: not one conflict.
+**Still:** what this weighs on a real graphics card (up to 940,000 triangles in
+one frame of `offer`, all passes; that was so before).
+
 ### 57. The table and the packet, acted (2026-12-22)
 
 From the third session. **Together:** four who wait each in their own way; one
