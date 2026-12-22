@@ -297,6 +297,12 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **What someone types is kept in their browser** as they type: after a pause, and
+  at the latest two seconds after a letter (`app/lib/steady.js`), and to the last key when
+  the tab is closed, reloaded or put away (`pagehide` and friends in
+  `state/workspace.js`). An editor that holds text for a moment registers with
+  `onBeforeSave`, or that moment is lost. A save that didn't work always says so
+  (`notSaved`), in the words of `core/saveError.js`.
 - **Is it on the site yet?** Publishing puts a change on the live branch;
   visitors see it once the host has built the site. The build writes which version it
   made in `/studio/version.json`, and the Studio compares that with the newest one

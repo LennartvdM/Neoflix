@@ -30,11 +30,16 @@ function tx(db, mode, fn) {
     const t = db.transaction(STORE, mode);
     const st = t.objectStore(STORE);
     const req = fn(st);
+    // Said outright, a write is finished even when the tab closes this instant.
+    if (mode === 'readwrite') t.commit?.();
     t.oncomplete = () => resolve(req?.result);
     t.onerror = () => reject(t.error);
     t.onabort = () => reject(t.error);
   });
 }
+
+/** False when nothing outlives this tab (see above). */
+export const idbLasts = async () => !!(await open());
 
 export async function idbGet(key) {
   const db = await open();

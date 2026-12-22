@@ -80,7 +80,7 @@ function SaveState() {
   let body;
   if (save_.status === 'saving') body = (<><Loader2 size={13} className="st-spin" style={{ animation: 'st-spin 0.8s linear infinite' }} /> Saving…</>);
   else if (save_.status === 'conflict') body = (<><AlertTriangle size={13} /> Needs your decision</>);
-  else if (save_.status === 'error') body = (<><CloudOff size={13} /> Not saved — {save_.error}</>);
+  else if (save_.status === 'error') body = (<><CloudOff size={13} /> Not saved</>);
   else if (count) body = (<><CircleDot size={13} color="var(--st-warning)" /> {count} unsaved change{count > 1 ? 's' : ''}</>);
   else if (save_.at) body = (<><Check size={13} /> Saved {timeAgo(save_.at)}</>);
   else body = null;

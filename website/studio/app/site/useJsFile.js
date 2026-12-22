@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getField, setField, setFields, getItems, removeItem, insertItem, moveItem } from '../../core/jsfields.js';
 import { readVersion, writeText, useWs, onBeforeSave } from '../state/workspace.js';
 import { toast } from '../components/toast.js';
+import { waitFor } from '../lib/steady.js';
 
 const WRITE_DELAY = 250;
 
@@ -22,7 +23,9 @@ export function useJsFile(path) {
   const textRef = useRef(null);
   const lastWritten = useRef(null);
   const timer = useRef(null);
+  const since = useRef(0); // when the first letter not handed over yet was typed
   const pending = useRef(null);
+  const handed = useRef(null); // the text last handed over
   // which branch and file version the text belongs to (see DocPage)
   const version = useRef({ branch: undefined, baseSha: undefined });
 
@@ -31,6 +34,8 @@ export function useJsFile(path) {
     if (pending.current == null) return null;
     const next = pending.current;
     pending.current = null;
+    since.current = 0;
+    handed.current = next;
     return writeText(path, next, version.current).catch((e) => toast(e.message, { tone: 'error' }));
   }, [path]);
 
@@ -44,6 +49,8 @@ export function useJsFile(path) {
         if (!alive) return;
         version.current = { branch, baseSha };
         if (t != null && (t === lastWritten.current || t === pending.current)) return;
+        // Handed over while they typed on: theirs is newer already.
+        if (t != null && pending.current != null && t === handed.current) return;
         textRef.current = t;
         lastWritten.current = null;
         setState(t == null ? { status: 'missing', text: null, error: null } : { status: 'ready', text: t, error: null });
@@ -74,7 +81,8 @@ export function useJsFile(path) {
       pending.current = next;
       setState((s) => ({ ...s, text: next }));
       clearTimeout(timer.current);
-      timer.current = setTimeout(flush, WRITE_DELAY);
+      since.current ||= Date.now();
+      timer.current = setTimeout(flush, waitFor(WRITE_DELAY, since.current));
       return true;
     },
     [flush],

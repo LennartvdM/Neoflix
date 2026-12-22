@@ -29,7 +29,7 @@
  */
 import { createStore, useStore } from './store.js';
 import { settings } from './settings.js';
-import { idbEntries, idbSet, idbDel, idbGet } from './idb.js';
+import { idbEntries, idbSet, idbDel, idbGet, idbLasts } from './idb.js';
 import { gitBlobSha, base64ToBytes, mimeFor } from '../lib/gitsha.js';
 import { STUDIO } from '../config.js';
 import { StudioError, branchForTitle } from '../../core/backends/contract.js';
@@ -41,6 +41,7 @@ import { isGateSession, GATE_API, takeGoogleRedirect, finishGoogleSignIn, startG
 import { loadProfile, callName } from '../lib/profile.js';
 import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
+import { whyNotSaved } from '../../core/saveError.js';
 import { mayTouch } from '../../core/grants.js';
 import { changesFor, combining } from '../../core/combining.js';
 import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
@@ -493,6 +494,10 @@ export async function writeText(path, content, { branch, baseSha } = {}) {
   if (no) throw no;
   const target = () => (branch && carried && branch === carried.from && ws.get().branch === carried.to ? carried.to : branch);
   if (target() && target() !== ws.get().branch) return stash(target(), path, content, baseSha);
+  // An edit on top of an edit: keep it at once, and only then ask the network
+  // for the branch's text. The tab may be closing.
+  const had = ws.get().drafts[path];
+  if (had && had.content != null && !cache.has(path) && had.content !== content) putDraft({ path, content, baseSha: had.baseSha, updatedAt: Date.now() });
   let loaded = null;
   try {
     loaded = await loadBase(path);
@@ -706,10 +711,24 @@ export function save(opts = {}) {
     return Promise.reject(new StudioError('auth', 'Sign in again to save. Your edits are kept on this device.'));
   }
   if (saving) return saving.then(() => (Object.keys(ws.get().drafts).length ? save(opts) : null));
-  saving = doSave(opts).finally(() => {
-    saving = null;
-  });
+  saving = doSave(opts)
+    .catch((e) => {
+      notSaved(e, opts);
+      throw e;
+    })
+    .finally(() => {
+      saving = null;
+    });
   return saving;
+}
+
+/** A save that didn't work, whatever it was doing by then, always says so. */
+function notSaved(e, { auto = false }) {
+  if (e.code === 'conflict' && e.detail?.conflicts) return; // the banner asks what to keep
+  const signedOut = !!ws.get().reauth; // <Reauth> says it
+  const why = whyNotSaved(e, navigator.onLine);
+  ws.set({ save: { status: signedOut ? 'dirty' : 'error', at: null, error: signedOut ? null : why, conflicts: null } });
+  if (!auto && !signedOut) toast(why, { tone: 'error', timeout: 9000 });
 }
 
 const beforeSave = new Set();
@@ -842,10 +861,6 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     }
     if (e.code === 'conflict' && e.detail?.conflicts) {
       ws.set({ save: { status: 'conflict', at: null, error: e.message, conflicts: e.detail.conflicts } });
-    } else {
-      const signedOut = !!ws.get().reauth;
-      ws.set({ save: { status: signedOut ? 'dirty' : 'error', at: null, error: signedOut ? null : e.message, conflicts: null } });
-      if (!auto && !signedOut) toast(e.message, { tone: 'error' }); // (signed out: <Reauth> says it)
     }
     throw e;
   }
@@ -1196,10 +1211,18 @@ export async function settleDrafts() {
   await saving?.catch(() => {});
 }
 
-// Warn before closing a tab with unsaved drafts that aren't in IndexedDB yet.
+// Going, or put away (a phone may never bring it back): keep what was typed,
+// to the last key. The browser asks first only when that isn't enough: a save
+// is on its way, or nothing can be kept here (a private window in some browsers).
 if (typeof window !== 'undefined') {
+  let lasts = true;
+  idbLasts().then((yes) => (lasts = yes));
+  const keep = () => void flushEditors().then(flushPersist);
+  window.addEventListener('pagehide', keep);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && keep());
   window.addEventListener('beforeunload', (e) => {
-    if (persistTimers.size || saving) {
+    keep();
+    if (saving || (!lasts && (persistTimers.size || Object.keys(ws.get().drafts).length))) {
       e.preventDefault();
       e.returnValue = '';
     }

@@ -100,6 +100,8 @@ What ties it to Neoflix, largest first:
 - [x] Nothing an editor writes can stop the site from being built. See the log.
 - [x] The day this goes live, rehearsed with two editors in the middle of
       something. See the log.
+- [x] Words an editor typed are not lost when a tab, a browser or the internet stops. See
+      the log.
 - [ ] Rehearse the move with a throwaway site and two accounts.
 - [x] A starter site: a homepage, a toolbox of one page, privacy, and the
       Studio. Built in CI, so it can't rot.
@@ -883,3 +885,18 @@ answered any missing file with a reload. *Built:* only something the editor open
 tab, and first everything typed is stored, to the last key. *Proven:* thirty words
 typed through a deploy, with pauses: all lost before, none after, three times each. *Not
 proven:* on Netlify itself. *Neoflix:* its editors stop losing words after a publish.
+
+**2026-12-22, can someone's words get lost?** *Expected:* after the reload of the last
+round, in more ways. *Tried:* closing and reloading the tab at once, a tab that
+crashes, one put away on a phone, no internet, a server that fails at four places
+in a save, a sign-in that ends, two tabs on one page, leaving the page, typing during a save.
+*Found:* the editor waited for a pause before keeping anything, and every
+letter started that wait again: whoever wrote on without a pause had nothing kept, and a
+crash took all of it (0 of 40 words). Closing at once lost the last half second. And
+a first save without internet failed without a word. *Built:* kept at the latest after
+two seconds, and to the last key on closing; every failed save says so, in plain
+words. *Proven:* 38 of 40 words after a crash, in a page and in a field; 48 of 48 times closed at
+once; ninety words typed in a field without a letter out of place. *Learned:* to keep an edit the
+Studio first asked GitHub for the page's old text; a tab that is closing doesn't
+get that answer. Keep first, ask after. *Not proven:* in Safari and
+Firefox; only Chromium was at hand. *Neoflix:* all of its editors have this.

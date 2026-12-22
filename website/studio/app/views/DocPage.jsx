@@ -29,6 +29,7 @@ import { useGranted } from '../state/mine.js';
 import { liveUrlFor, usePagesIndex } from '../state/pages.js';
 import { docAbs } from '../config.js';
 import { displayUrl, assetRef } from '../lib/assets.js';
+import { waitFor } from '../lib/steady.js';
 import { pickMedia } from '../components/pickers.jsx';
 import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
 import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, Toggle, useAsk, Field } from '../components/ui.jsx';
@@ -197,6 +198,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   const latest = useRef({ title, fm });
   latest.current = { title, fm };
   const timer = useRef(null);
+  const since = useRef(0); // when the first letter not handed over yet was typed
   const navTimer = useRef(null);
   const ask = useAsk();
 
@@ -204,6 +206,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
     (editor) => {
       clearTimeout(timer.current);
       timer.current = null;
+      since.current = 0;
       if (!editor || editor.isDestroyed) return;
       const out = serializePage(page, {
         doc: editor.getJSON(),
@@ -222,7 +225,8 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   const editorRef = useRef(null);
   const schedule = useCallback(() => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => flush(editorRef.current), 350);
+    since.current ||= Date.now();
+    timer.current = setTimeout(() => flush(editorRef.current), waitFor(350, since.current));
   }, [flush]);
 
   const editor = useEditor(
