@@ -1,0 +1,81 @@
+/**
+ * contributions.js — reading site.contributions.js, and what a contribution
+ * has to be before it is taken. The form uses `checkSent` to say what is
+ * missing, the server to decide: one check, so they never disagree. The
+ * build reads this too: no browser, no Vite, no Node built-ins.
+ */
+import { CONTRIBUTIONS } from '../site.contributions.js';
+
+/** The kinds that are switched on. */
+export const openKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on);
+
+export const kindById = (id, all = CONTRIBUTIONS) => all.find((k) => k.id === id);
+
+/** Is this kind switched on? */
+export const takes = (id) => !!kindById(id)?.on;
+
+/** Is this the address of a kind that is switched off? Then the site has no such page. */
+export const isClosed = (path) => CONTRIBUTIONS.some((k) => !k.on && k.at === path);
+
+const MAX_LINKS = 2; // across all answers: more than that is nearly always advertising
+const MAX_EMAIL = 200;
+
+// Control characters, and the invisible ones that hide or turn text around.
+// eslint-disable-next-line no-control-regex
+const UNSEEN = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060-\u206F\uFEFF\uFFF9-\uFFFB]/g;
+
+/** Plain text as typed, without what can't be seen. One line, or paragraphs with one blank line between them. */
+export function tidy(value, long) {
+  if (typeof value !== 'string') return '';
+  const text = value.replace(/\r\n?/g, '\n').replace(UNSEEN, '').normalize('NFC');
+  if (!long) return text.replace(/\s+/g, ' ').trim();
+  return text.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/** '1 character too long' */
+export const tooLong = (n) => `${n} ${n === 1 ? 'character' : 'characters'} too long`;
+
+const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:.]{2,}$/.test(t);
+
+/**
+ * What someone filled in → { item, email, faults }. `item` holds the kind's
+ * own fields and nothing else; `faults` a sentence per field that isn't
+ * right yet ('email' and 'agree' beside the kind's own), and is empty when
+ * it can be sent.
+ */
+export function checkSent(kind, { item: given, email: from, agreed } = {}) {
+  const item = {};
+  const faults = {};
+  for (const f of kind.fields) {
+    const text = tidy(given?.[f.at], f.type === 'long');
+    if (text) item[f.at] = text;
+    if (!text && f.needed) faults[f.at] = 'This can’t be empty.';
+    else if (text.length > f.max) faults[f.at] = `This is ${tooLong(text.length - f.max)}.`;
+  }
+  const links = kind.fields.filter((f) => /https?:\/\/|www\./i.test(item[f.at] || ''));
+  if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= `Use at most ${MAX_LINKS} web addresses in all.`;
+  const email = tidy(from);
+  if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
+  if (agreed !== true) faults.agree = 'Please confirm this first.';
+  return { item, email, faults };
+}
+
+const MONTH = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mrt|mei|okt)[a-z]*';
+const WORRIES = [
+  { what: 'an exact date', re: new RegExp(`\\b\\d{1,2}[-/. ]\\d{1,2}[-/. ](?:19|20)?\\d{2}\\b|\\b(?:19|20)\\d{2}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)?(?: of)? ${MONTH}\\b|\\b${MONTH} \\d{1,2}(?:st|nd|rd|th)?\\b(?!\\d)`, 'i') },
+  { what: 'a long number', re: /\b\d(?:[ .-]?\d){6,}\b/ },
+  { what: 'an e-mail address', re: /[^\s@]+@[^\s@]+\.[a-z]{2,}/i },
+];
+
+/**
+ * What in the text could point to a person: ['an exact date', …]. A hint for
+ * whoever is reading, never a reason to refuse: it doesn't know what the
+ * number stands for, and misses a name.
+ */
+export function worries(kind, item) {
+  const text = kind.fields.map((f) => (item?.[f.at] || '').replace(/https?:\/\/\S+/g, '')).join('\n');
+  return WORRIES.filter((w) => w.re.test(text)).map((w) => w.what);
+}
+
+/** 'a, b and c' */
+export const inWords = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);

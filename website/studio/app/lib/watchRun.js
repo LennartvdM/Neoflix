@@ -19,6 +19,7 @@ import { runWatch, signature, countingFrom } from './watch.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 import { SITE_NAME } from '../../../site.config.js';
+import { isClosed } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 
 // The same files describePath.js names (rule 13 in CLAUDE.md).
@@ -72,7 +73,7 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   // The site's own pages, as Search & sharing has them.
   const routeMeta = field(routesText, 'ROUTE_META') || {};
   const sitePages = Object.entries(routeMeta)
-    .filter(([path, m]) => !m?.canonicalPath || m.canonicalPath === path) // /contact is /neoflix's page
+    .filter(([path, m]) => !isClosed(path) && (!m?.canonicalPath || m.canonicalPath === path)) // /contact is /neoflix's page
     .map(([path, m]) => ({ path, label: label(path), title: String(m?.title || '').split('${SITE_NAME}').join(SITE_NAME), description: m?.description || '' }));
 
   // The papers.

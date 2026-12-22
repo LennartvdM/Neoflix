@@ -214,6 +214,28 @@ the top bar hides it; ⌘⇧P too). The mock-ups above are quick sketches;
 the frame is the page a reader gets, on a laptop, a tablet or a phone,
 with still frames for the videos.
 
+### What visitors send in
+
+A site can let visitors send something in: a lesson, a story. Each kind is
+described in `website/site.contributions.js`, and is off until `on: true`
+stands there. Then the kind has a page with a form, and the Studio a page
+**Sent in**, with the number that waits in the sidebar.
+
+- **Put it on the page** adds it to that page, as an unsaved edit. Read it
+  over, correct what needs correcting, and publish it like anything else.
+  Someone whose work an admin publishes asks for that as always.
+- **Write to them** is there when the sender left an address. The address is
+  for the editors only and never goes on the site.
+- **Turn down** deletes it for good.
+- A date, a long number or an e-mail address in the text is pointed out: it
+  could lead to a patient. It is a hint. It doesn't know a name when it sees one.
+
+What waits is kept in Netlify Blobs (`server/contributions.js`), readable by
+the editors alone. Once it is on the live site, or turned down, the waiting copy is
+deleted; after a year without an answer as well. Nothing is kept about the
+sender's browser or IP address. Five a minute from one address is the limit,
+counted by Netlify; forty a day in all.
+
 ### Also
 
 - **Files & media** — every image and file the toolbox uses, where each one

@@ -5,6 +5,7 @@ import MobileDock from './shared/MobileDock';
 import RouteSlider from './shared/motion/RouteSlider';
 import BackdropProvider from './shared/backdrop/BackdropProvider';
 import { TransitionProvider } from './shared/motion/TransitionContext';
+import { takes } from './shared/contributions.js';
 import { countView } from './lib/visits';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
@@ -22,6 +23,7 @@ const PublicationsPage = lazy(() => import('./pages/publications/PublicationsPag
 const DocsPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PaperPage = lazy(() => import('./pages/publications/PaperPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
+const LessonsPage = lazy(() => import('./pages/lessons/LessonsPage'));
 const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 
 function AppShell() {
@@ -107,6 +109,7 @@ function AppShell() {
                   <Route path="/publications/:slug" element={<PaperPage />} />
                   <Route path="/contact" element={<NeoflixPage scrollTo="contact" />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
+                  {takes('lessons') && <Route path="/lessons" element={<LessonsPage />} />}
                   <Route path="/toolbox" element={<DocsPage />} />
                   <Route path="/toolbox/*" element={<DocsPage />} />
                   <Route path="*" element={<NotFoundPage />} />

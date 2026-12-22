@@ -59,6 +59,13 @@ working in; they're short, and GitHub renders them when browsing too.
   words in the Studio (*Site details*); a page of `site.pages.js` with
   `admins: true` is closed to moderators, by the gate as well. Like
   `routeMeta.js` it must stay Node-safe, and it imports nothing.
+- **What visitors can send in** → `website/site.contributions.js`: each kind
+  described once, off until `on: true`. The form and the server share one check
+  (`shared/contributions.js`, Node-safe). What is sent waits in Netlify Blobs
+  (`studio/server/contributions.js`) until an editor puts it on its page, which is
+  an ordinary edit: **nothing may publish it by itself**, and nothing about
+  the sender is kept but what they typed. The waiting copy goes once it is
+  live; `/privacy` promises that.
 - **Who holds what** → the Studio's page `#/holders` (admins only):
   `studio/server/holders.js` says what the server can check,
   `website/holders.config.js` what a person wrote down, and

@@ -1,0 +1,65 @@
+/** One thing a visitor sent in, with what an editor can do with it (views/SentIn.jsx). */
+import React from 'react';
+import { Check, Mail, PenLine, Trash2, TriangleAlert } from 'lucide-react';
+import { inWords, worries } from '../../../shared/contributions.js';
+import { STUDIO } from '../config.js';
+import { Button } from './ui.jsx';
+
+const day = (d) => (d ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : null);
+
+/** state: 'waiting', 'here' (in the version she is looking at) or 'elsewhere' (someone put it in another change). */
+export default function SentInCard({ kind, sent, state, pageName, editHref, disabled, onPut, onTurnDown }) {
+  const { item, email, on, taken } = sent;
+  const found = worries(kind, item);
+  const byline = kind.fields.filter((f) => f.byline && item[f.at]).map((f) => item[f.at]);
+  return (
+    <article className="st-card-panel st-sent-card">
+      <header>
+        <h2>{item[kind.title]}</h2>
+        <p>
+          {[...byline, `sent on ${day(on)}`].join(' · ')}
+        </p>
+      </header>
+      {kind.fields
+        .filter((f) => f.show && item[f.at])
+        .map((f) => (
+          <section key={f.at}>
+            <h3>{f.show}</h3>
+            <p>{item[f.at]}</p>
+          </section>
+        ))}
+      {found.length > 0 && state !== 'here' && (
+        <p className="st-sent-worry">
+          <TriangleAlert size={15} /> There is {inWords(found)} in the text. Check that it can’t point to a patient or a colleague.
+        </p>
+      )}
+      <footer>
+        {state === 'here' ? (
+          <>
+            <span className="st-sent-state">
+              <Check size={15} /> On {pageName}, in this change. Not live yet.
+            </span>
+            <a className="st-btn" href={editHref}>
+              <PenLine size={14} /> Read it over on {pageName}
+            </a>
+          </>
+        ) : (
+          <>
+            {state === 'elsewhere' && <span className="st-sent-state">{taken.by || 'Someone'} put this in another change{taken.on && ` on ${day(taken.on)}`}.</span>}
+            <Button variant={state === 'waiting' ? 'primary' : undefined} icon={Check} disabled={disabled} onClick={onPut}>
+              Put it on {pageName}
+            </Button>
+            {email && (
+              <a className="st-btn" href={`mailto:${email}?subject=${encodeURIComponent(`Your ${kind.one} for ${STUDIO.siteName}`)}`} title={email}>
+                <Mail size={14} /> Write to them
+              </a>
+            )}
+            <Button variant="ghost" icon={Trash2} onClick={onTurnDown}>
+              Turn down
+            </Button>
+          </>
+        )}
+      </footer>
+    </article>
+  );
+}

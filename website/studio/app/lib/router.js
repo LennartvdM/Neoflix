@@ -5,7 +5,7 @@
  *   #/docs/welcome/faqs.md      a toolbox page
  *   #/site/home                 a site page editor
  *   #/changes  #/changes/12     change requests
- *   #/media  #/health  #/holders  #/settings  #/history/<path>
+ *   #/sent-in  #/media  #/health  #/holders  #/settings  #/history/<path>
  */
 import { useEffect, useState } from 'react';
 

@@ -61,6 +61,13 @@ What ties it to Neoflix, largest first:
 
 ## Open, most valuable first
 
+- [x] Visitors can send something in, an editor puts it on its page. Off
+      until a site switches it on. See the log.
+- [ ] Switch such a kind on in the Studio, instead of in the code.
+- [ ] A page for one centre, kept by someone of that centre who can change
+      that page and nothing else. The gate has to hold them to it.
+- [ ] Accounts for contributors, replies, following: that needs sign-up, a
+      database and someone who moderates. A part of its own, if it comes.
 - [x] Two people who changed the same sentence: she sees both and chooses.
 - [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
@@ -114,6 +121,9 @@ What ties it to Neoflix, largest first:
 Decisions that aren't the code's to take. Until they are taken, the
 default applies.
 
+- **Lessons on Neoflix.** `on: true` in `website/site.contributions.js` opens
+  the page and its form. The questions and what a sender confirms are a
+  proposal. Default: off.
 - **The canonical address points at a redirect.** `SITE_URL` says
   `https://www.neoflix.care`, and that host answers with a 301 to
   `https://neoflix.care`. Search engines are told that the real page is
@@ -438,3 +448,21 @@ an id got through, because JavaScript reads "nothing" as the word `undefined`.
 to run workflows, and with it more than words. *Not proven:* whether the App of
 one site may read the public list of another at GitHub; if not, the server asks
 again without its credential.
+
+**2026-12-22, visitors send something in.** *Expected:* a site where others
+share what they learned needs no accounts and no database to begin with: a
+form, a list to read, and the way of publishing that already exists. So what
+is sent waits in Netlify Blobs, and putting it on its page is an ordinary edit
+of that page's file. Nothing new may publish anything, and an owner who moves
+out has every published lesson in the repository. A site says in one file
+(`site.contributions.js`) what can be sent in; the page, the check, the
+Studio's list and the privacy text follow from it. *Proven:* in a real browser
+behind the gate, with the part on: sent from a laptop and a phone, counted in
+the sidebar, one turned down, one put on the page, read over, published, and its
+waiting copy gone once it was live. A date, a long number or an address in the
+text is pointed out to the sender and to the editor. With the part off, the
+build has no such page and the server takes nothing. *Learnt:* the first item in
+an empty list was told in a change request as "the whole list changed"; now as
+one item, for every list. *Not proven:* the form on Netlify itself, with its
+store and its limit of five a minute per address. *Neoflix:* described and
+switched off (`/lessons`), so nothing on the site or in its Studio changes.

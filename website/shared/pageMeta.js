@@ -11,6 +11,7 @@
  */
 import { shortAuthors, yearOf } from '../pages/publications/paper.js';
 import { SITE_NAME, SITE_URL, TOOLBOX_NAME } from '../site.config.js';
+import { isClosed } from './contributions.js';
 import { OG_IMAGE_ALT, ROUTE_META } from './routeMeta.js';
 
 export const DEFAULT_OG_IMAGE = '/og-preview.png';
@@ -118,7 +119,7 @@ export function resolveRouteMeta(pathname, { docsPages, leadTextFor, resolveSlug
     return withDefaults(toolboxRouteMeta(slug, page, leadTextFor ? leadTextFor(slug) : ''), path);
   }
 
-  return withDefaults(ROUTE_META[path] || ROUTE_META['/'], path);
+  return withDefaults((!isClosed(path) && ROUTE_META[path]) || ROUTE_META['/'], path);
 }
 
 export function normalizePath(pathname) {
@@ -140,5 +141,5 @@ function withDefaults(meta, path) {
 
 /** Every path the build should emit a real HTML file and sitemap entry for. */
 export function staticRoutePaths() {
-  return Object.keys(ROUTE_META);
+  return Object.keys(ROUTE_META).filter((path) => !isClosed(path));
 }

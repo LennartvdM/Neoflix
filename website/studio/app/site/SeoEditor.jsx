@@ -15,6 +15,7 @@ import { assetUrl } from '../state/workspace.js';
 import { usePagesIndex } from '../state/pages.js';
 import { href } from '../lib/router.js';
 import { STUDIO } from '../config.js';
+import { isClosed } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { CHIP, NAME_CHIP, NAME_TOKEN as TOKEN } from './nameToken.js';
 import { areaOf } from '../../core/sitePages.js';
@@ -49,7 +50,7 @@ export default function SeoEditor() {
           The title and description each page gives search engines, and the card people see when a link is shared. Titles are best under 60 characters; Google shows about {158} characters of a description.
         </p>
       </div>
-      {Object.keys(routes).map((path) => {
+      {Object.keys(routes).filter((path) => !isClosed(path)).map((path) => {
         const r = routes[path] || {};
         const base = `ROUTE_META['${path}']`;
         const title = resolve(r.title);

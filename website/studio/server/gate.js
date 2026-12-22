@@ -281,7 +281,7 @@ const trailer = (name) => `Studio-Editor: ${String(name).replace(/[\r\n]/g, ' ')
 // the gate
 // =============================================================================
 
-export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null, diary = null, accounts = null } = {}) {
+export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Date.now(), randomBytes = nodeRandomBytes, log = (line) => console.warn(line), visits = null, diary = null, accounts = null, contributions = null } = {}) {
   // Trimmed: a value pasted into Netlify easily picks up a trailing newline.
   const v = (k) => String(env[k] ?? '').trim();
   const cfg = {
@@ -840,6 +840,25 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return json(200, await d.record(body.findings));
   }
 
+  // --- what visitors sent in ----------------------------------------------------
+  /** GET → what waits; POST { id, do: 'take' | 'remove' }. Putting one on its page is a change like any other: this only keeps the list. */
+  async function contributionsPage(req) {
+    const no = await editorsOnly(req, 'what was sent in');
+    if (no) return no;
+    const c = typeof contributions === 'function' ? contributions() : contributions;
+    if (!c) return json(503, { message: 'Nothing can be sent in here.' });
+    if (req.method === 'GET') return json(200, { waiting: await c.list() });
+    let body;
+    try {
+      body = JSON.parse((await req.text()).slice(0, 2000));
+    } catch {
+      body = null;
+    }
+    if (typeof body?.id !== 'string' || !['take', 'remove'].includes(body.do)) return json(400, { message: 'Expected { id, do }.' });
+    const found = body.do === 'take' ? await c.take(body.id, readSession(req)?.name || null) : await c.remove(body.id);
+    return json(200, { found });
+  }
+
   // --- accounts: admins invite and remove moderators ---------------------------
   const logins = new Map(); // sha256(token) → { login, until }
   /** The GitHub login behind a token that can push, for the log. */
@@ -1043,6 +1062,7 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       if (p.startsWith('/studio-api/gate/')) return await gate(req, url, p.slice('/studio-api/gate'.length));
       if (p === '/studio-api/visits' && req.method === 'GET') return await visitNumbers(req, url);
       if (p === '/studio-api/diary' && (req.method === 'GET' || req.method === 'POST')) return await diaryPage(req);
+      if (p === '/studio-api/contributions' && (req.method === 'GET' || req.method === 'POST')) return await contributionsPage(req);
       if (p === '/studio-api/accounts' && ['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) return await accountsPage(req);
       if (p === '/studio-api/news' && req.method === 'GET') return await newsPage(req);
       if (p === '/studio-api/holders' && req.method === 'GET') return await holdersPage(req);

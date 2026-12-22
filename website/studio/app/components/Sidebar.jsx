@@ -12,10 +12,11 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
+  ArrowUp, ArrowDown, FilePlus2, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { waitingForMe } from './Waiting.jsx';
+import { useSentIn, startSentIn } from '../state/sentIn.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import {
@@ -24,6 +25,7 @@ import {
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { openKinds } from '../../../shared/contributions.js';
 import { hasPeek, mayEdit } from '../../core/sitePages.js';
 import { OWNER_GITHUB, STATED } from '../../../holders.config.js';
 import { pageIcon } from '../site/pageIcons.js';
@@ -68,6 +70,7 @@ function useExpanded() {
 
 // "Who holds what" is listed once someone has filled in holders.config.js;
 // before that it could only say "not known". #/holders opens it either way.
+const SENT_IN = openKinds().length > 0; // can visitors send something in? (site.contributions.js)
 const HOLDERS_KNOWN = !!OWNER_GITHUB || Object.values(STATED).some(Boolean);
 
 export default function Sidebar() {
@@ -81,6 +84,8 @@ export default function Sidebar() {
   // The watch keeps looking in the background; the badge counts what is urgent and new to her.
   const watchBadge = useWatch((s) => unseenUrgent(s));
   useEffect(() => startWatch(), []);
+  const sentIn = useSentIn((s) => s.waiting.filter((x) => !x.taken).length);
+  useEffect(() => startSentIn(), []);
   const [expanded, toggleExpanded] = useExpanded();
   const [drag, setDrag] = useState(null);
   const [drop, setDrop] = useState(null);
@@ -170,6 +175,12 @@ export default function Sidebar() {
         <NavLink icon={GitPullRequest} to={href('changes')} active={route.view === 'changes'} badge={waiting ? `${waiting} to publish` : crCount || null}>
           Change requests
         </NavLink>
+
+        {SENT_IN && (
+          <NavLink icon={Inbox} to={href('sent-in')} active={route.view === 'sent-in'} badge={sentIn || null}>
+            Sent in
+          </NavLink>
+        )}
 
         {/* The site's pages and the toolbox's: rows here show a thumbnail of their page on a resting mouse (TreePeek.jsx). */}
         <div ref={setTreeEl}>

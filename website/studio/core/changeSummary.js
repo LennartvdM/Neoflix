@@ -392,7 +392,9 @@ const keyed = (list) => Array.isArray(list) && list.length > 0 && list.every((v)
  */
 export function diffValue(a, b, path = []) {
   if (same(a, b)) return [];
-  if (keyed(a) && keyed(b)) {
+  // The first of a list that was empty, or the last of one, is one item too.
+  const none = (v) => Array.isArray(v) && !v.length;
+  if ((keyed(a) && (keyed(b) || none(b))) || (none(a) && keyed(b))) {
     const out = [];
     const ida = a.map((v) => String(v.id));
     const idb = b.map((v) => String(v.id));

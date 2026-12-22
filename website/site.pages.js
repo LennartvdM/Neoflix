@@ -27,6 +27,8 @@
  *   keys     words it is found by
  *   admins   true when only the site's admins may change it; the gate
  *            holds moderators to that
+ *   part     a kind of site.contributions.js: the page is only there while
+ *            that is switched on
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
@@ -61,6 +63,8 @@
  *            it can't be left empty. test/site-pages.test.mjs checks every
  *            description against the files.
  */
+import { takes } from './shared/contributions.js';
+
 export const SITE_PAGES = [
   {
     id: 'home',
@@ -111,6 +115,56 @@ export const SITE_PAGES = [
             { at: 'title', type: 'text', label: 'Section title' },
             { at: 'video', type: 'video', label: 'Section video', after: 'videoAfterParagraph', within: 'content', hint: 'Where the video sits in the text on laptops.' },
             { at: 'content', type: 'markdown', label: 'Text' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'lessons',
+    part: 'lessons',
+    name: 'Lessons',
+    nav: 'Lessons',
+    icon: 'people',
+    live: '/lessons',
+    sub: 'What visitors sent in and you put on the page',
+    desc: 'The lessons on the site, and the words around them',
+    keys: 'contributions stories experiences sent in form share community',
+    files: {
+      'website/pages/lessons/content.js': { label: 'Lessons', names: ['LESSONS_PAGE', 'LESSONS'] },
+    },
+    edit: {
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'LESSONS_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'LESSONS_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'LESSONS_PAGE.button', type: 'text', max: 40, needed: true, label: 'Button to the form' },
+            { at: 'LESSONS_PAGE.empty', type: 'text', max: 120, label: 'While there are no lessons' },
+          ],
+        },
+        {
+          label: 'The form',
+          fields: [
+            { at: 'LESSONS_PAGE.formHeading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'LESSONS_PAGE.formLede', type: 'long', label: 'Under the title' },
+            { at: 'LESSONS_PAGE.thanks', type: 'long', label: 'After someone sent a lesson' },
+          ],
+        },
+        {
+          list: 'LESSONS',
+          one: 'lesson',
+          label: 'Lessons',
+          title: 'title',
+          add: { title: '', tried: '', changed: '', advice: '', centre: '', by: '' },
+          fields: [
+            { at: 'title', type: 'text', max: 140, needed: true, label: 'What they learned, in one sentence' },
+            { at: 'tried', type: 'long', label: 'What they tried' },
+            { at: 'changed', type: 'long', label: 'What changed' },
+            { at: 'advice', type: 'long', label: 'For a team that starts tomorrow' },
+            { at: 'centre', type: 'text', max: 120, label: 'Hospital and department' },
+            { at: 'by', type: 'text', max: 120, label: 'Name and role', hint: 'Empty when they would rather not be named.' },
           ],
         },
       ],
@@ -179,4 +233,4 @@ export const SITE_PAGES = [
       ],
     },
   },
-];
+].filter((page) => !page.part || takes(page.part));

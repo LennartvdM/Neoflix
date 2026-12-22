@@ -41,6 +41,12 @@ export const ROUTE_META = {
     // page that owns the content — and the sitemap skips it.
     canonicalPath: '/neoflix',
   },
+  // Only a page once it is switched on (site.contributions.js).
+  '/lessons': {
+    title: `Lessons from other units | ${SITE_NAME}`,
+    description:
+      'What hospital teams learned when they started recording and reviewing their own care, in their own words. Share a lesson from your unit.',
+  },
   '/privacy': {
     title: `Privacy | ${SITE_NAME}`,
     description:

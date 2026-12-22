@@ -1,4 +1,5 @@
 [
+  { "id": "sent-in", "on": "2026-12-22", "what": "A site can let visitors send something in, for you to read and put on a page. It is off until your site switches it on." },
   { "id": "setup-guide", "on": "2026-12-22", "what": "The sign-in page helps to set up signing in, and to find out what is wrong with it." },
   { "id": "same-words", "on": "2026-12-22", "what": "When two people changed the same sentence, you see both versions and choose." },
   { "id": "ask-and-answer", "on": "2026-12-22", "what": "Someone can ask an admin to publish their work, and the admin can answer “not yet” with a note." },

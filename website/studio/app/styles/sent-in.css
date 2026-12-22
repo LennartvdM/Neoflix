@@ -1,0 +1,17 @@
+/* Sent in (views/SentIn.jsx). */
+.st-sent { max-width: 780px; }
+.st-sent-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 16px 18px; color: var(--st-text-2); }
+.st-sent-note:has(> .st-spinner) { justify-content: flex-start; }
+.st-sent-card { padding: 20px 22px; overflow-wrap: anywhere; }
+.st-sent-card + .st-sent-card { margin-top: 14px; }
+.st-sent-card h2 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--st-text); }
+.st-sent-card header p { margin: 4px 0 0; font-size: 13px; color: var(--st-muted); }
+.st-sent-card section { margin-top: 14px; }
+.st-sent-card h3 { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--st-text-2); }
+.st-sent-card section p { margin: 0; max-width: 68ch; font-size: 14px; line-height: 1.6; white-space: pre-line; color: var(--st-text); }
+.st-sent-worry { display: flex; gap: 8px; margin: 16px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--st-text); }
+.st-sent-worry svg { flex: none; margin-top: 3px; color: var(--st-warning); }
+.st-sent-card footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--st-border); }
+.st-sent-card footer .st-btn { text-decoration: none; }
+.st-sent-state { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; font-size: 13.5px; color: var(--st-text-2); }
+.st-sent-state svg { color: var(--st-success); }

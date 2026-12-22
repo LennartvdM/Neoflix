@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
-import { ROUTE_META } from '../shared/routeMeta.js';
+import { staticRoutePaths } from '../shared/pageMeta.js';
 import { SITE_NAME, SITE_URL } from '../site.config.js';
 import { publicationRecords } from '../pages/publications/records.js';
 import { papersWithPages, paperPath } from '../pages/publications/paper.js';
@@ -53,7 +53,7 @@ await check('og-preview.png exists (every route head points at it)', () =>
 );
 
 await check('every ROUTE_META route emitted an HTML file', async () => {
-  for (const route of Object.keys(ROUTE_META)) {
+  for (const route of staticRoutePaths()) {
     const rel = route === '/' ? 'index.html' : `${route.slice(1)}/index.html`;
     await mustExist(rel, 500);
   }

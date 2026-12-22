@@ -12,6 +12,7 @@ import { WORDS } from './home/intro/RecordReflectRefine';
 import { STORIES } from './home/story/story.data';
 import { MOBILE_PANELS } from './home/HomePhone';
 import { sections as neoflixSections } from './neoflix/content';
+import { LESSONS, LESSONS_PAGE } from './lessons/content';
 import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, sections as publicationSections, openingParagraph, orderSections } from './publications/content';
 import { publicationRecords, publicationOrder } from './publications/records';
 
@@ -21,6 +22,10 @@ export const PUT = {
   'website/pages/home/story/story.data.js': ({ STORIES: v }) => v && assignInto(STORIES, v),
   'website/pages/home/HomePhone.jsx': ({ MOBILE_PANELS: v }) => v && assignInto(MOBILE_PANELS, v),
   'website/pages/neoflix/content.js': ({ sections: v }) => v && assignInto(neoflixSections, v),
+  'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v }) => {
+    if (words) assignInto(LESSONS_PAGE, words);
+    if (v) assignInto(LESSONS, v);
+  },
   'website/pages/publications/records.js': ({ publicationRecords: v, publicationOrder: order }) => {
     if (v) assignInto(publicationRecords, v);
     // The papers' order is their numbering; the sections follow it.

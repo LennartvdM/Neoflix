@@ -18,6 +18,7 @@ phone version, its words and its styles, side by side.
 | `framer-map/` | The world map, exported from Framer — vendored, see its README |
 | `site.config.js` | Whose site this is: name, address, contact, repository. The only place these are typed |
 | `site.pages.js` | The pages the Studio edits, each described once |
+| `site.contributions.js` | What visitors can send in, each kind described once; off until switched on |
 | `holders.config.js` | Who holds the domain, the hosting and the Google sign-in client, written down by hand because it can't be checked |
 | `studio/` | Neoflix Studio, the site's editor at `/studio/` — see `studio/README.md` and `../STUDIO.md` |
 | `generated/` | Build output. Not in git, never edit. |

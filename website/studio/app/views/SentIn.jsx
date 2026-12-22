@@ -1,0 +1,87 @@
+/**
+ * SentIn.jsx — *Sent in* (#/sent-in): what visitors filled in on the site
+ * (website/site.contributions.js) and nobody has dealt with. Putting one on
+ * its page adds it to that page's file, an unsaved edit like any other: it
+ * can be corrected there first, and goes live the way every change does.
+ */
+import React from 'react';
+import { RefreshCw } from 'lucide-react';
+import { kindById, openKinds } from '../../../shared/contributions.js';
+import { SITE_PAGES } from '../../../site.pages.js';
+import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
+import SentInCard from '../components/SentInCard.jsx';
+import TopBar from '../components/TopBar.jsx';
+import { useJsFile } from '../site/useJsFile.js';
+import { useWs } from '../state/workspace.js';
+import { markTaken, refreshSentIn, turnDown, useSentIn } from '../state/sentIn.js';
+import { href } from '../lib/router.js';
+import '../styles/sent-in.css';
+
+export default function SentIn() {
+  const status = useSentIn((s) => s.status);
+  const waiting = useSentIn((s) => s.waiting);
+  const error = useSentIn((s) => s.error);
+  React.useEffect(() => {
+    refreshSentIn();
+  }, []);
+  const kinds = openKinds().filter((k) => waiting.some((x) => x.kind === k.id));
+  return (
+    <>
+      <TopBar title="Sent in" />
+      <div className="st-scroll">
+        <div className="st-panel-page st-sent">
+          <div className="st-panel-head">
+            <div style={{ flex: 1, minWidth: 220 }}>
+              <h1>Sent in</h1>
+              <p>What visitors filled in on the site. Only the site’s editors see it, until you put it on its page.</p>
+            </div>
+            {status !== 'none' && <IconButton icon={RefreshCw} label="Look again" onClick={() => refreshSentIn()} />}
+          </div>
+          {(status === 'idle' || status === 'loading') && (
+            <p className="st-card-panel st-sent-note">
+              <Spinner /> Looking…
+            </p>
+          )}
+          {status === 'none' && <p className="st-card-panel st-sent-note">Nothing is collected here. On the live site’s Studio, what visitors send in appears on this page.</p>}
+          {status === 'error' && (
+            <div className="st-card-panel st-sent-note">
+              <span>{error}</span>
+              <Button onClick={() => refreshSentIn()}>Try again</Button>
+            </div>
+          )}
+          {status === 'ready' && !waiting.length && <p className="st-card-panel st-sent-note">Nothing is waiting. When someone sends something, it appears here.</p>}
+          {kinds.map((k) => (
+            <OfKind key={k.id} kind={k} waiting={waiting.filter((x) => x.kind === k.id)} />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function OfKind({ kind: { id }, waiting }) {
+  const kind = kindById(id);
+  const page = SITE_PAGES.find((p) => p.part === id);
+  const file = useJsFile(kind.file);
+  const ask = useAsk();
+  const me = useWs((s) => s.user?.name || null);
+  const here = new Set(file.items(kind.list).map((x) => x?.id));
+
+  const put = (x) => {
+    if (!file.insert(kind.list, 0, { id: x.id, on: x.on, ...x.item })) return;
+    markTaken(x.id, me).catch(() => {});
+    toast(`Added to ${page.nav}. It goes live when you publish this change.`, { tone: 'success' });
+  };
+  const down = async (x) => {
+    const ok = await ask.confirm({
+      title: `Turn down “${x.item[kind.title]}”?`,
+      message: `This deletes it for good${x.email ? ', with the address it came from. Write to them first if you want to' : ''}. They don’t get a message about it.`,
+      confirmLabel: 'Turn down',
+      tone: 'danger',
+    });
+    if (ok) await turnDown(x.id).catch((e) => toast(e.message, { tone: 'error' }));
+  };
+  return waiting.map((x) => (
+    <SentInCard key={x.id} kind={kind} sent={x} state={here.has(x.id) ? 'here' : x.taken ? 'elsewhere' : 'waiting'} pageName={page.nav} editHref={href('site', page.id)} disabled={file.status !== 'ready'} onPut={() => put(x)} onTurnDown={() => down(x)} />
+  ));
+}

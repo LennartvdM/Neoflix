@@ -1,0 +1,170 @@
+// What visitors send in: the check the form and the server share, what the
+// server keeps and lets go, and that each kind a site declares is complete.
+//
+//   node --test studio/test/contributions.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { CONTRIBUTIONS } from '../../site.contributions.js';
+import { ROUTE_META } from '../../shared/routeMeta.js';
+import { staticRoutePaths } from '../../shared/pageMeta.js';
+import { checkSent, inWords, openKinds, tidy, worries } from '../../shared/contributions.js';
+import { CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
+import { createGate } from '../server/gate.js';
+import { getField } from '../core/jsfields.js';
+import { diffValue } from '../core/changeSummary.js';
+import { SITE_PAGES } from '../../site.pages.js';
+
+const KIND = {
+  id: 'stories', on: true, at: '/stories', one: 'short story', file: 'x.js', list: 'STORIES', title: 'title',
+  fields: [
+    { at: 'title', type: 'text', max: 20, needed: true, ask: 'Title' },
+    { at: 'text', type: 'long', max: 200, needed: true, ask: 'Text', show: 'Text' },
+    { at: 'by', type: 'text', max: 20, ask: 'Name', byline: true },
+  ],
+  agree: ['Yes.'],
+};
+const good = { kind: 'stories', item: { title: 'It worked', text: 'We tried it.\n\nIt worked.' }, email: '', agreed: true };
+
+function fakeStore() {
+  const docs = new Map();
+  return {
+    docs,
+    list: async ({ prefix }) => ({ blobs: [...docs.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
+    get: async (k) => structuredClone(docs.get(k) ?? null),
+    setJSON: async (k, v) => void docs.set(k, structuredClone(v)),
+    delete: async (k) => void docs.delete(k),
+  };
+}
+const NOW = Date.UTC(2026, 11, 22, 12);
+const make = (extra) => {
+  const store = fakeStore();
+  let t = NOW;
+  return { store, at: (ms) => (t = ms), c: createContributions({ store, kinds: [KIND], now: () => t, log: () => {}, ...extra }) };
+};
+const post = (body, headers = { 'sec-fetch-site': 'same-origin' }) => new Request(`https://site.example${CONTRIBUTE_PATH}`, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) });
+
+test('every kind a site declares has its file, its list, its title and its place in the preview', () => {
+  const put = readFileSync(new URL('../../pages/draftWords.js', import.meta.url), 'utf8');
+  for (const k of CONTRIBUTIONS) {
+    const file = new URL(`../../../${k.file}`, import.meta.url);
+    assert.ok(existsSync(file), k.file);
+    assert.ok(Array.isArray(getField(readFileSync(file, 'utf8'), k.list)), `${k.file} has no list ${k.list}`);
+    assert.ok(ROUTE_META[k.at], `${k.at} has no title in routeMeta.js`);
+    assert.ok(put.includes(`'${k.file}':`), `add ${k.file} to PUT in pages/draftWords.js`);
+    assert.ok(k.fields.some((f) => f.at === k.title && f.needed), `${k.id}: the title has to be a needed field`);
+    for (const f of k.fields) assert.ok(f.at !== 'id' && f.at !== 'on' && f.max && f.ask, `${k.id}.${f.at}`);
+    assert.ok(k.agree.length);
+    // The site has the page, and the Studio its editor, exactly while it is on.
+    assert.equal(staticRoutePaths().includes(k.at), !!k.on);
+    const page = SITE_PAGES.find((p) => p.part === k.id);
+    assert.equal(!!page, !!k.on, `${k.id}: its entry in site.pages.js`);
+    if (page) assert.ok(page.files[k.file]);
+  }
+});
+
+test('text is kept as typed, without what can’t be seen', () => {
+  assert.equal(tidy('  a \t b\n c ', false), 'a b c');
+  assert.equal(tidy('one\r\ntwo  \n\n\n\n three ', true), 'one\ntwo\n\nthree');
+  assert.equal(tidy('a\u202Eb\u200Bc\u0000', false), 'abc');
+  assert.equal(tidy({ toString: () => 'x' }, false), '');
+});
+
+test('the check says per field what isn’t right', () => {
+  assert.deepEqual(checkSent(KIND, good), { item: good.item, email: '', faults: {} });
+  const { faults, item } = checkSent(KIND, { item: { title: 'x'.repeat(21), by: '', id: 'mine', on: '1999-01-01', extra: 'no' }, email: 'nope', agreed: 'yes' });
+  assert.deepEqual(Object.keys(faults).sort(), ['agree', 'email', 'text', 'title']);
+  assert.match(faults.title, / 1 character too long/);
+  assert.deepEqual(Object.keys(item), ['title']); // only the kind's own fields
+  assert.ok(checkSent(KIND, { ...good, item: { ...good.item, text: 'https://a.b www.c.d http://e.f' } }).faults.text);
+  assert.deepEqual(checkSent(KIND, {}).item, {});
+});
+
+test('it points out what could lead to a person', () => {
+  const of = (text) => worries(KIND, { text });
+  assert.deepEqual(of('It was on 3 March, patient 1234567, mail a@b.nl'), ['an exact date', 'a long number', 'an e-mail address']);
+  for (const t of ['born 03-04-2025', 'on 2025-04-03', 'March 3rd', '3 mrt 2025']) assert.ok(of(t).includes('an exact date'), t);
+  assert.deepEqual(of('In March 2025 we recorded 120 procedures in 6 months, 24-28 weeks. See https://doi.org/10.1234/1234567'), []);
+  assert.equal(inWords(['a', 'b', 'c']), 'a, b and c');
+});
+
+test('what is sent waits, and nothing else is kept with it', async () => {
+  const { c, store } = make();
+  const res = await c.send(post({ ...good, email: 'someone@site.example', kindly: 'x', item: { ...good.item, id: 'x' } }));
+  assert.deepEqual([res.status, await res.json()], [200, { ok: true }]);
+  const [[key, doc]] = store.docs;
+  assert.match(key, /^waiting\/2026-12-22\/short-story-[a-z0-9]{10}$/);
+  assert.deepEqual(doc, { id: key.split('/')[2], kind: 'stories', on: '2026-12-22', item: good.item, email: 'someone@site.example' });
+  assert.deepEqual(await c.list(), [doc]);
+});
+
+test('it takes only the site’s own form, a kind that is on, and what is complete', async () => {
+  const { c, store } = make();
+  const status = async (...a) => (await c.send(post(...a))).status;
+  assert.equal(await status(good, { 'sec-fetch-site': 'cross-site' }), 403);
+  assert.equal(await status(good, { origin: 'https://other.example' }), 403);
+  assert.equal(await status(good, { origin: 'https://site.example' }), 200);
+  assert.equal(await status({ ...good, kind: 'other' }), 400);
+  assert.equal(await status('{'), 400);
+  assert.equal(await status('null'), 400);
+  assert.equal(await status(`"${'x'.repeat(50000)}"`), 413);
+  const res = await c.send(post({ ...good, item: {} }));
+  assert.deepEqual([res.status, Object.keys((await res.json()).faults)], [400, ['title', 'text']]);
+  assert.equal((await c.send(new Request(`https://site.example${CONTRIBUTE_PATH}`))).status, 405);
+  assert.equal(await status({ ...good, website: 'http://spam.example' }), 200); // told it went well
+  assert.equal(store.docs.size, 1);
+  assert.equal((await make({ kinds: [] }).c.send(post(good))).status, 404);
+  assert.equal((await make({ kinds: openKinds([{ ...KIND, on: false }]) }).c.send(post(good))).status, 404);
+});
+
+test('a flood stops at the day’s limit, and the next day it takes more', async () => {
+  const { c, at } = make();
+  for (let i = 0; i < MAX_A_DAY; i++) assert.equal((await c.send(post(good))).status, 200);
+  assert.equal((await c.send(post(good))).status, 503);
+  at(NOW + 86400000);
+  assert.equal((await c.send(post(good))).status, 200);
+});
+
+test('taken is said to the others; removed leaves nothing; a year is the longest it waits', async () => {
+  const { c, store, at } = make();
+  await c.send(post(good));
+  const [{ id }] = await c.list();
+  assert.equal(await c.take(id, 'Ada'), true);
+  assert.deepEqual((await c.list())[0].taken, { by: 'Ada', on: '2026-12-22' });
+  for (const bad of ['waiting/2026-12-22', '../x', id.slice(0, -1), '']) assert.equal(await c.remove(bad), false);
+  assert.equal(await c.remove(id), true);
+  assert.equal(store.docs.size, 0);
+  assert.equal(await c.take(id, 'Ada'), false);
+  await c.send(post(good));
+  at(NOW + KEEP_DAYS * 86400000);
+  assert.equal((await c.list()).length, 1);
+  at(NOW + (KEEP_DAYS + 1) * 86400000);
+  assert.equal((await c.list()).length, 0);
+  assert.equal(store.docs.size, 0);
+});
+
+test('only the site’s editors get to see or clear the list', async () => {
+  const { c } = make();
+  await c.send(post(good));
+  const env = { STUDIO_GOOGLE_CLIENT_ID: 'x', STUDIO_GOOGLE_CLIENT_SECRET: 'x', STUDIO_EDITORS: 'a@site.example', STUDIO_SESSION_SECRET: 's'.repeat(40), STUDIO_GITHUB_TOKEN: 'ghp_x' };
+  const gate = createGate({ env, contributions: c, log: () => {}, fetch: async (u, i) => (/stranger/.test(i.headers.Authorization || i.headers.authorization) ? new Response('{"permissions":{"push":false}}') : /editor/.test(i.headers.Authorization || i.headers.authorization) ? new Response('{"permissions":{"push":true},"login":"ed"}') : new Response('{}', { status: 401 })) });
+  const ask = async (token, body) => {
+    const r = await gate.handle(new Request('https://site.example/studio-api/contributions', { method: body ? 'POST' : 'GET', headers: token ? { authorization: `Bearer ${token}` } : {}, body: body && JSON.stringify(body) }));
+    return [r.status, await r.json()];
+  };
+  assert.equal((await ask())[0], 401);
+  assert.equal((await ask('ghp_nobody'))[0], 401);
+  assert.equal((await ask('ghp_stranger'))[0], 403);
+  assert.equal((await ask('ghp_stranger', { id: 'x', do: 'remove' }))[0], 403);
+  const [status, { waiting }] = await ask('ghp_editor');
+  assert.deepEqual([status, waiting.length], [200, 1]);
+  assert.equal((await ask('ghp_editor', { id: waiting[0].id, do: 'publish' }))[0], 400);
+  assert.deepEqual(await ask('ghp_editor', { id: waiting[0].id, do: 'remove' }), [200, { found: true }]);
+  assert.deepEqual(await ask('ghp_editor', { id: waiting[0].id, do: 'remove' }), [200, { found: false }]);
+});
+
+test('the first one on a page, and the last one off it, are told as one item', () => {
+  const one = [{ id: 'story-1', title: 'It worked' }];
+  assert.deepEqual(diffValue([], one, ['STORIES']), [{ path: ['STORIES', { id: 'story-1' }], kind: 'added', b: one[0] }]);
+  assert.deepEqual(diffValue(one, [], ['STORIES']), [{ path: ['STORIES', { id: 'story-1' }], kind: 'removed', a: one[0] }]);
+});

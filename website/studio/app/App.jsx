@@ -25,6 +25,7 @@ const ChangeRequests = lazyView(() => import('./views/ChangeRequests.jsx'));
 const Media = lazyView(() => import('./views/Media.jsx'));
 const Health = lazyView(() => import('./views/Health.jsx'));
 const Visitors = lazyView(() => import('./views/Visitors.jsx'));
+const SentIn = lazyView(() => import('./views/SentIn.jsx'));
 const Holders = lazyView(() => import('./views/Holders.jsx'));
 const Settings = lazyView(() => import('./views/Settings.jsx'));
 const SitePage = lazyView(() => import('./views/SitePage.jsx'));
@@ -123,6 +124,9 @@ function Frame({ viaStage }) {
       break;
     case 'visitors':
       view = <Visitors />;
+      break;
+    case 'sent-in':
+      view = <SentIn />;
       break;
     case 'holders':
       view = <Holders />;

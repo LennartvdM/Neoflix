@@ -54,6 +54,14 @@ the phone version, that page's words and that page's styles, side by side.
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
 | The publisher's page — the band across the top of each paper's entry on the index and of a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
+## /lessons — `pages/lessons/` (switched off)
+
+| What | Where |
+|---|---|
+| Whether the page exists; the form's questions and what a sender confirms | `site.contributions.js` (`on: true` opens it; set the date in `pages/privacy/ours.js` too) |
+| The words around the lessons, and the lessons | `pages/lessons/content.js` |
+| Layout of the page and the form (shared by every such page) | `pages/contributions/` |
+
 ## /privacy — `pages/privacy/`
 
 | What | Where |

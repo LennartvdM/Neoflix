@@ -17,10 +17,12 @@
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { CONTACT_EMAIL, SITE_NAME } from '../../site.config.js';
+import { openKinds } from '../../shared/contributions.js';
 import { AUTHORITY, CONTACT_PAGE, PAPERS, PUBLIC_SOURCE, UNTIL_TAB_CLOSES, UPDATED, VIMEO_FILM, WHO } from './ours.js';
 import './privacy.css';
 
 const CONTACT = CONTACT_EMAIL;
+const KINDS = openKinds(); // what visitors can send in (site.contributions.js)
 
 export default function PrivacyPage() {
   const transitionNavigate = useTransitionNavigate();
@@ -128,6 +130,19 @@ export default function PrivacyPage() {
             </p>
           </section>
 
+          {KINDS.length > 0 && <section aria-labelledby="privacy-sending">
+            <h2 id="privacy-sending">If you send us a {KINDS.map((k) => k.one).join(' or ')}</h2>
+            <p>
+              What you fill in is kept privately on our host, where only the site’s editors can read it. They put it on the site, possibly after
+              correcting it, or turn it down. Either way the copy that waited is then deleted, and so is anything nobody dealt with within a year.
+            </p>
+            <p>
+              Your e-mail address is optional. We use it to write to you about what you sent, never show it on the site, and delete it together
+              with the waiting copy. To stop floods of messages, our host counts how often one IP address sends something in a minute; we don’t
+              see or keep that address. What is on the site is public{PUBLIC_SOURCE && ', and so is its history in the site’s source'}. If you want something of yours corrected or taken off, write to us.
+            </p>
+          </section>}
+
           <section aria-labelledby="privacy-editors">
             <h2 id="privacy-editors">If you edit the site</h2>
             <p>
@@ -159,7 +174,7 @@ export default function PrivacyPage() {
             <h2 id="privacy-rights">Your rights</h2>
             <p>
               Under European privacy law you can ask what we hold about you, have it corrected or deleted, or object to how we use it. Write to{' '}
-              <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. For visitors there is nothing to look up: the counts above can’t be traced to anyone.
+              <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. {KINDS.length > 0 ? 'About visitors who sent us nothing there is nothing to look up' : 'For visitors there is nothing to look up'}: the counts above can’t be traced to anyone.
               If you are unhappy with how we handled your request, you can complain to {AUTHORITY.who}{' '}
               <Out href={AUTHORITY.url}>{AUTHORITY.name}</Out>.
             </p>
