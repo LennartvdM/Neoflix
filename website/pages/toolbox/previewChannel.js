@@ -37,7 +37,7 @@
  *                                                only what changed.
  *                   { type: 'content', files }   the site's own words as she has
  *                                                them: for each file in
- *                                                PREVIEW_CONTENT, its named values
+ *                                                site.pages.js, its named values
  *                                                as studio/core/jsfields.js reads
  *                                                them (pages/draftContent.js puts
  *                                                them in place)
@@ -56,16 +56,3 @@ export const isSideWindow = (name) => typeof name === 'string' && name.startsWit
 // frame on her laptop has none.
 export const SIDE_TOUCH = '-touch';
 export const isTouchSideWindow = (name) => isSideWindow(name) && name.includes(SIDE_TOUCH);
-
-// The files whose words the Studio edits, and the names it edits in each
-// (CLAUDE.md rule 13). The Studio reads these values from her working
-// copy and the preview puts them in place of the published ones.
-export const PREVIEW_CONTENT = {
-  'website/pages/home/content.js': ['TAGLINE'],
-  'website/pages/home/intro/RecordReflectRefine.jsx': ['WORDS'],
-  'website/pages/home/story/story.data.js': ['STORIES'],
-  'website/pages/home/HomePhone.jsx': ['MOBILE_PANELS'],
-  'website/pages/neoflix/content.js': ['sections'],
-  'website/pages/publications/content.js': ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'],
-  'website/pages/publications/records.js': ['publicationRecords', 'publicationOrder'],
-};

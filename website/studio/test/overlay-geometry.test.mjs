@@ -65,7 +65,9 @@ test('the spotlight ellipse holds the whole word', () => {
 
 test('describePath names files the way the editor knows them', async () => {
   await import('./support/register.mjs');
-  const { describePath, SITE_FILE_PATHS } = await import('../app/lib/describePath.js');
+  const { describePath } = await import('../app/lib/describePath.js');
+  const { SITE_FILES } = await import('../../site.pages.js');
+  const SITE_FILE_PATHS = Object.keys(SITE_FILES);
   const pages = { 'docs-content/welcome/quick-start/README.md': { title: 'Quick-start' } };
   assert.deepEqual(describePath('docs-content/welcome/quick-start/README.md', pages), {
     kind: 'doc',

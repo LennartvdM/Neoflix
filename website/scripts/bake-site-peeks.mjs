@@ -24,17 +24,17 @@ import { mkdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE_PAGES } from '../site.pages.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '../studio/app/assets/site-peeks');
 // How long each page needs to reach its resting first screen: the
 // homepage's opening runs for several seconds (the logo lands, then
 // Record, Reflect, Refine one word at a time, then the tagline).
-const PAGES = {
-  home: { path: '/', settle: 10000 },
-  neoflix: { path: '/neoflix/', settle: 2500 },
-  publications: { path: '/publications/', settle: 2500 },
-};
+const SETTLE = { home: 10000 };
+const PAGES = Object.fromEntries(
+  SITE_PAGES.filter((p) => p.live).map((p) => [p.id, { path: `${p.live.replace(/\/$/, '')}/`, settle: SETTLE[p.id] || 2500 }]),
+);
 const SCALE = 0.6; // 1440×900 → 864×540
 
 const arg = (name) => {

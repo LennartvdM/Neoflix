@@ -19,11 +19,12 @@ import { runWatch, signature, countingFrom } from './watch.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 import { SITE_NAME } from '../../../site.config.js';
+import { SITE_PAGES } from '../../../site.pages.js';
 
 // The same files describePath.js names (rule 13 in CLAUDE.md).
 const ROUTES_FILE = 'website/shared/routeMeta.js';
 const RECORDS_FILE = 'website/pages/publications/records.js';
-const SITE_LABELS = { '/': 'Homepage', '/neoflix': 'Neoflix page', '/publications': 'Publications', '/toolbox': 'Toolbox (front page)' };
+const label = (address) => (address === '/toolbox' ? 'Toolbox (front page)' : SITE_PAGES.find((p) => p.live === address)?.name || address);
 
 // Checks the watch reasons about itself, or that aren't about one page.
 const OWN = new Set(['descriptions', 'broken-links', 'missing-files', 'unused-files', 'toc', 'duplicate-titles']);
@@ -72,7 +73,7 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   const routeMeta = field(routesText, 'ROUTE_META') || {};
   const sitePages = Object.entries(routeMeta)
     .filter(([path, m]) => !m?.canonicalPath || m.canonicalPath === path) // /contact is /neoflix's page
-    .map(([path, m]) => ({ path, label: SITE_LABELS[path] || path, title: String(m?.title || '').split('${SITE_NAME}').join(SITE_NAME), description: m?.description || '' }));
+    .map(([path, m]) => ({ path, label: label(path), title: String(m?.title || '').split('${SITE_NAME}').join(SITE_NAME), description: m?.description || '' }));
 
   // The papers.
   const records = field(recordsText, 'publicationRecords') || {};

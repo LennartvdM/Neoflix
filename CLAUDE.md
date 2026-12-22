@@ -266,11 +266,13 @@ working in; they're short, and GitHub renders them when browsing too.
     a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
     story's header ⟷ panel `moment`/`next`. Renaming or restructuring any
     of these means updating `studio/app/site/` (and `homeModel.js`) in the
-    same change — and `PREVIEW_CONTENT` in `previewChannel.js` with `PUT`
-    in `pages/draftContent.js`, which put them into the Studio's preview —
-    and `SITE_FILES` in `studio/core/changeSummary.js`, which describes
-    each change in a change request's title and summary —
-    then `npm run test:studio`. Edits go through
+    same change — and the page's entry in `website/site.pages.js`, the one
+    list of editable pages, their files and the values edited in them
+    (sidebar, palette, preview, gate and Site health all read it) — and
+    `PUT` in `pages/draftContent.js`, which puts them into the Studio's
+    preview — and `SAY` in `studio/core/changeSummary.js`, which words
+    each change in a change request (without an entry it is worded
+    plainly) — then `npm run test:studio`. Edits go through
     `studio/core/jsfields.js`, which rewrites only the edited value's
     characters — never regenerate these files from an AST.
 

@@ -4,7 +4,7 @@
  *
  *   cd website && node --test studio/test/draft-content.test.mjs
  *
- * The Studio reads each file in PREVIEW_CONTENT with jsfields and sends
+ * The Studio reads each file in site.pages.js with jsfields and sends
  * the values; the site merges them into its live modules. Run over the
  * real content files: what she hasn't changed must change nothing (not
  * even an object's identity, or every memoised component redraws), and
@@ -19,7 +19,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { getField, setField, moveItem } from '../core/jsfields.js';
-import { PREVIEW_CONTENT } from '../../pages/toolbox/previewChannel.js';
+import { SITE_FILES } from '../../site.pages.js';
+
+const PREVIEW_CONTENT = Object.fromEntries(Object.entries(SITE_FILES).filter(([, f]) => f.preview !== false).map(([path, f]) => [path, f.names]));
 import { partsInOrder as studioPartsInOrder } from '../app/site/sortTabs.js';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url)); // the repository

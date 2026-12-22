@@ -44,20 +44,18 @@ import { GooglePreview, SocialPreview, ROUTES_FILE, OG_IMAGE } from '../site/Seo
 import { clampDescription, canonicalUrl } from '../../../shared/routeMeta.js';
 import { assetUrl } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
-import homeShot from '../assets/site-peeks/home.jpg';
-import neoflixShot from '../assets/site-peeks/neoflix.jpg';
-import publicationsShot from '../assets/site-peeks/publications.jpg';
+import { SITE_PAGES, pageOfFile } from '../../../site.pages.js';
 import '../styles/site.css';
+
+// Baked by scripts/bake-site-peeks.mjs; a page without one opens live.
+const SHOTS = import.meta.glob('../assets/site-peeks/*.jpg', { eager: true, import: 'default' });
 
 // `live`: the address it is shown under; `frame`: the one loaded (the
 // built site answers /neoflix with a redirect to /neoflix/ — a round trip
 // saved).
-export const SITE_PEEKS = {
-  home: { title: 'Homepage', live: '/', frame: '/', shot: homeShot, files: ['website/pages/home/'] },
-  neoflix: { title: 'Neoflix', live: '/neoflix', frame: '/neoflix/', shot: neoflixShot, files: ['website/pages/neoflix/'] },
-  publications: { title: 'Publications', live: '/publications', frame: '/publications/', shot: publicationsShot, files: ['website/pages/publications/', 'website/public/papers/'] },
-  seo: { title: 'Search & sharing', live: null, files: [ROUTES_FILE] },
-};
+export const SITE_PEEKS = Object.fromEntries(
+  SITE_PAGES.map((p) => [p.id, { title: p.id === 'home' ? p.name : p.nav, live: p.live, frame: p.live && `${p.live.replace(/\/$/, '')}/`, shot: SHOTS[`../assets/site-peeks/${p.id}.jpg`] }]),
+);
 const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live);
 
 // The page is drawn as a laptop shows it, then shrunk to the window's paper.
@@ -282,7 +280,7 @@ const address = (path) => {
 export function SiteFoot({ which, drafts }) {
   const site = SITE_PEEKS[which];
   if (!site) return null;
-  const changed = Object.keys(drafts || {}).some((path) => site.files.some((f) => path.startsWith(f)));
+  const changed = Object.keys(drafts || {}).some((path) => pageOfFile(path)?.id === which);
   return (
     <>
       <span className="docs-peek-foot-main">
