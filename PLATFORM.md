@@ -108,8 +108,7 @@ What ties it to Neoflix, largest first:
 - [x] A guided start for a blank site: from the first headline to live.
 - [x] A page of the site's own, such as *About us*, made in the Studio and put
       in the bar. See the log.
-- [ ] An address a deleted page left behind can't be given to a new page: *About
-      us*, deleted and made again, becomes `/about-us-2`.
+- [x] A page that was deleted and is made again gets its old address back.
 - [x] Setting up signing in, step by step at the Studio's own door.
 - [x] The same for the start before that: from a repository to a site that is up,
   without a terminal. See the log. What is left is a repository to start
@@ -787,3 +786,11 @@ after each; looked at on five screens. *Not done:* the order of such pages in th
 their order in the list, always before the dark button; the fixed entries stay
 where the site's code has them. *Neoflix:* a new **+** in the Studio for its editors; the
 live pages change only in the two repairs.
+
+**2026-12-22, an address given back.** *Expected:* whoever tries out the new **+**
+deletes a page and makes it again, and `/about-us-2` looks like a fault. *Built:* an
+address left by a deleted page is free; the one of a page that moved is not. The
+table of redirects tells them apart by itself: a deleted page's row leads to the
+page above it. *One case it can't tell:* a page that moved to the address right
+above its own looks like a deleted one. A new page of the same name in the same
+place would then take its old address. *Neoflix:* none of its redirects is of that kind.

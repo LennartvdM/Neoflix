@@ -9,7 +9,7 @@ import { awayTo, isOwnPage, neededSlugs, pathOf, slugAt } from '../../pages/tool
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { assembleToolbox } from '../../scripts/lib/assemble-toolbox.mjs';
 import { parseSummary, serializeSummary, outline, isOwnGroup, toolboxGroups, withOwnGroup, insertNode, newPageNode, pathForNewPage, flatten } from '../core/summary.js';
-import { planMove, readMoved, recordMoves } from '../core/addresses.js';
+import { keptAddresses, planMove, readLegacy, readMoved, recordMoves, settle } from '../core/addresses.js';
 import { summarize } from '../core/changeSummary.js';
 
 const real = (p) => readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8');
@@ -87,6 +87,27 @@ test('an address that changes, or a page that goes, leaves a way', () => {
   assert.equal(awayTo('pages/about-us', 'pages/our-team'), '/our-team');
   assert.equal(awayTo('pages/about-us', ''), '/', 'one that is gone leads to the homepage');
   assert.equal(awayTo('basics/start', ''), '/toolbox');
+});
+
+test('a page that was deleted and is made again has its address back', () => {
+  const texts = { movedText: real('website/pages/toolbox/movedPages.js'), legacyText: real('website/pages/toolbox/legacySlugMap.js') };
+  const before = readMoved(texts.movedText);
+  assert.deepEqual(keptAddresses(before), Object.keys(before).filter((k) => before[k] !== '' && !k.startsWith(`${before[k]}/`)));
+  const pages = [...new Set([...Object.values(before), ...Object.values(readLegacy(texts.legacyText))])].filter(Boolean).map((s) => `${s}.md`);
+  const left = settle({ ...texts, pages: [...pages, 'pages/team.md'], gone: ['pages/about-us.md', 'pages/team/our-ward.md'] });
+  const rows = readMoved(left.movedText);
+  assert.equal(rows['pages/about-us'], '');
+  assert.equal(rows['pages/team/our-ward'], 'pages/team');
+  const moved = { ...rows, 'pages/people': 'pages/team' };
+  const kept = keptAddresses(moved);
+  assert.ok(!kept.includes('pages/about-us') && !kept.includes('pages/team/our-ward'), 'free again');
+  assert.ok(kept.includes('pages/people'), 'a page that moved keeps its old address');
+  const node = newPageNode('Team', 'pages/team.md');
+  const to = (word) => planMove({ node, parent: null, word, files: ['pages/team.md'], moved: { ...moved, 'pages/older': 'pages/elsewhere' }, legacy: {} }).slug;
+  assert.equal(to('About us'), 'pages/about-us');
+  assert.equal(to('Older'), 'pages/older-2');
+  const again = settle({ ...left, pages: [...pages, 'pages/team.md', 'pages/about-us.md'] });
+  assert.ok(!('pages/about-us' in readMoved(again.movedText)), 'and the save drops the redirect, which the build would refuse');
 });
 
 test('a change request tells them apart from the toolbox', () => {

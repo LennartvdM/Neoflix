@@ -98,7 +98,7 @@ Most folders have a `README.md` with what is in them and which traps are there.
 14. **An address is for ever.** A toolbox page's address is its file's path, and
     people have printed and shared it. A file that moves or goes gets a row in
     `pages/toolbox/movedPages.js`, straight to where it is now; rows are never
-    removed. The Studio does this by itself. Only the first page,
+    removed, unless a page lives at that address again. The Studio does this by itself. Only the first page,
    `docs-content/README.md`, has no address to change: it is `/toolbox`, the
    toolbox's own front door, and stays there. A file in `docs-content/pages/` is
     not the toolbox's: it stands at the top of the site (`pages/about-us.md` is

@@ -18,7 +18,8 @@
 // **Moving or renaming a page's file means adding a row here** (old
 // slug → new slug), and pointing any earlier row that led to the old
 // slug at the new one, so nothing redirects twice. Rows are never
-// removed: an address that was public once stays answered.
+// removed: an address that was public once stays answered. (Only when a
+// page lives there again does its row go.)
 //
 // Node-safe (the build script imports it): plain data, no imports.
 export const MOVED_PAGES = {

@@ -38,6 +38,14 @@ export const readMoved = (text) => getField(text, 'MOVED_PAGES') || {};
 export const readLegacy = (text) => getField(text, 'legacySlugMap') || {};
 
 /**
+ * The old addresses a new page may not take: those that lead to where their
+ * page went. One that a deleted page left leads to the page above it, or to
+ * the front door (`settle`), and is free again: whoever makes "About us" anew
+ * wants its old address, and so do the links to it. The save then drops the row.
+ */
+export const keptAddresses = (moved) => Object.keys(moved).filter((from) => moved[from] !== '' && !from.startsWith(`${moved[from]}/`));
+
+/**
  * What moves when the page `node` (under `parent` in the tree, or null)
  * gets `word` as the last part of its address. The part before it is where
  * the page stands in the tree now. → { slug, from, files: Map(old → new) },
@@ -53,7 +61,7 @@ export function planMove({ node, parent, word, files, moved, legacy, needed = []
   const own = new Set(pages.map(slugOf).filter((s) => under(s, from)));
   const others = pages.map(slugOf).filter((s) => !own.has(s)).map((s) => s.toLowerCase());
   // An address of its own from before may be its address again; anyone else's may not.
-  const kept = [...Object.keys(moved).filter((k) => !own.has(moved[k])), ...Object.keys(legacy), ...needed].map((s) => s.toLowerCase());
+  const kept = [...keptAddresses(moved).filter((k) => !own.has(moved[k])), ...Object.keys(legacy), ...needed].map((s) => s.toLowerCase());
   const taken = (s) => [...others, ...kept].some((t) => under(t, s.toLowerCase())) || /^(summary|readme)$/i.test(s);
 
   const base = `${dir ? `${dir}/` : ''}${slugify(word)}`;

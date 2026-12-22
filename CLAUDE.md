@@ -336,7 +336,9 @@ working in; they're short, and GitHub renders them when browsing too.
     without a row in `pages/toolbox/movedPages.js`** (old slug → new
     slug). The build turns that table into 301s, `resolveSlug` follows
     it inside the app, and the build fails on a redirect that points at
-    nothing or sits on a live page. Rows are never removed, and every
+    nothing or sits on a live page. Rows are never removed (but for
+    an address where a page lives again: the Studio lets a page that is made
+    anew after it was deleted have its old one, `keptAddresses`), and every
     row points straight at today's address (retarget the older rows,
     and `legacySlugMap.js`, when a page moves again; a deleted page's rows
     lead to the page above it). The Studio does all of this

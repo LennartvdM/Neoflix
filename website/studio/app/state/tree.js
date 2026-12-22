@@ -17,7 +17,7 @@ import {
   renameNode, newPageNode, newGroup, pathForNewPage, setKind, isOwnGroup, toolboxGroups, withOwnGroup,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
-import { MOVED, LEGACY, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
+import { keptAddresses, MOVED, LEGACY, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 import { isOwnPage, neededSlugs } from '../../../pages/toolbox/address.js';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
@@ -87,14 +87,14 @@ async function addressTables() {
 /**
  * Paths a new page may not take: the files there are, the addresses the
  * site uses itself (toolbox/address.js), and every address
- * that redirects somewhere (a page that moved, or one of the older
+ * that still leads to its page (one that moved, or one of the older
  * PascalDash names — Netlify matches those without regard to case). A
  * page filed on one of those would be a page and a redirect at once, and
  * the build refuses that.
  */
 async function takenPaths() {
   const { moved, legacy } = await addressTables();
-  const taken = [...Object.keys(moved), ...Object.keys(legacy), ...neededSlugs(Object.keys(ROUTE_META), Object.keys(legacy))];
+  const taken = [...keptAddresses(moved), ...Object.keys(legacy), ...neededSlugs(Object.keys(ROUTE_META), Object.keys(legacy))];
   return [...listFiles().map((f) => docRel(f.path)), ...taken.map((slug) => `${slug}.md`)];
 }
 

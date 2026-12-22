@@ -240,7 +240,8 @@ only can't make one.
 
 Addresses the site uses itself (`/studio`, `/publications`) can't be taken: the
 page gets a number after its name, and the Studio shows the address before it is
-made. An address that a deleted page left behind counts as taken as well.
+made. Nor can an old address that leads to a page that moved. One that a deleted
+page left behind is free: *About us*, deleted and made again, is `/about-us` again.
 
 ### What visitors send in
 
