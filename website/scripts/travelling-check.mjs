@@ -104,7 +104,8 @@ function check(h) {
   const landing = (what, box, cam) => {
     const at = inWindow(beside(cam, besideBox(box, card).x - box.x), box);
     const out = Math.round(at.x + box.w * cam.s - STAGE.w);
-    if (at.x < CAPTION.x || out > 0) problems.push(`${what}: it lands outside the window`);
+    // Upright there is no room beside it: the next one comes in over the edge.
+    if (at.x < CAPTION.x || (STAGE.upright ? at.x > STAGE.w - 80 : out > 0)) problems.push(`${what}: it lands outside the window`);
     const mid = inWindow(cam, { x: box.x + box.w / 2, y: 0 }).x;
     if (Math.abs(mid - CAPTION.x) > 1) problems.push(`${what}: not in the caption's spot`);
   };
@@ -168,15 +169,16 @@ function check(h) {
   // still large enough for a unit's name and a headline.
   QUESTIONS.forEach((question, q) => {
     const cam = wideCamera(q);
-    if (STATION.w * cam.s < 158 * ((h - 236) / (SHAPE.h - 236))) problems.push(`${question.short}, stepped back: a card is only ${Math.round(STATION.w * cam.s)} px wide`);
+    if (STATION.w * cam.s < 158 * Math.min(1, (h - 236) / (SHAPE.h - 236))) problems.push(`${question.short}, stepped back: a card is only ${Math.round(STATION.w * cam.s)} px wide`);
     UNITS.forEach((unit, u) => {
       if (!within(cam, stationAt(q, u))) problems.push(`${question.short}, stepped back: ${unit.name} is outside the window`);
     });
   });
 }
-const SHAPES = [[SHAPE.w, SHAPE.h], [SHAPE.w, 840], [SHAPE.w, SHAPE.low], [1620, SHAPE.low], [SHAPE.wide, SHAPE.low]];
+const UP = [[700, 1180], [700, 1600], [1000, 1180]];
+const SHAPES = [[SHAPE.snug, SHAPE.h], [SHAPE.snug, 1180], ...UP, [SHAPE.w, SHAPE.h], [SHAPE.w, 840], [SHAPE.w, SHAPE.low], [1620, SHAPE.low], [SHAPE.wide, SHAPE.low]];
 SHAPES.forEach(([w, h]) => {
-  Object.assign(STAGE, { w, h });
+  Object.assign(STAGE, { w, h, upright: UP.some((s) => s[0] === w && s[1] === h) });
   const before = problems.length;
   check(h);
   problems.splice(before, Infinity, ...problems.slice(before).map((p) => `${w}×${h}: ${p}`));

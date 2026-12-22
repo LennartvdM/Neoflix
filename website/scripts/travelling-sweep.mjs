@@ -7,7 +7,7 @@
 // that sticks out of it. It also walks a few steps, opens a source and
 // comes back. Not part of the build: it needs a browser.
 //
-//   bash build.sh && node website/scripts/travelling-sweep.mjs
+//   bash build.sh && node website/scripts/travelling-sweep.mjs [desk | beside | walk]
 
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -62,7 +62,7 @@ function measure(view) {
   const panel = document.querySelector('.trv-console');
   const edge = panel.getBoundingClientRect();
   // Where the film plays the map fades out: from here on nobody sees it.
-  const veil = view.left + (document.querySelector('.trv-view').getBoundingClientRect().width / document.querySelector('.trv-view').offsetWidth) * 540;
+  const veil = view.left + (document.querySelector('.trv-view').getBoundingClientRect().width / document.querySelector('.trv-view').offsetWidth) * (document.querySelector('.trv.upright') ? 1e4 : 540);
   const read = (node) => {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
@@ -123,6 +123,9 @@ function measure(view) {
 const SCREENS = [
   { name: 'tall', width: 1440, height: 900, least: 9.9, wide: 9.9 },
   { name: 'low', width: 1440, height: 780, least: 10, wide: 9 },
+  // Beside a conversation: less wide, and upright.
+  { name: 'snug', width: 1000, height: 900, least: 9.3, wide: 9.3, some: true },
+  { name: 'upright', width: 560, height: 880, least: 8, wide: 8, some: true },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -141,7 +144,7 @@ const open = async (options) => {
   return page;
 };
 const found = [];
-const jobs = SCREENS.map(() => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u) }))));
+const jobs = SCREENS.map(({ some }) => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u), skip: some && u !== 0 && u !== 1 + (q % 3) }))).filter((job) => !job.skip));
 let visited = 0;
 
 async function visit(n) {
@@ -196,7 +199,7 @@ async function visit(n) {
 
 async function narrow() {
   const width = 800;
-  const page = await open({ viewport: { width, height: 900 } });
+  const page = await open({ viewport: { width, height: 900 }, isMobile: true, hasTouch: true });
   page.on('pageerror', (e) => found.push(`narrow: ${e.message}`));
   await page.goto(base);
   await page.waitForTimeout(1200);
@@ -279,9 +282,12 @@ async function flick() {
   await page.close();
 }
 
-await Promise.all([visit(0), visit(0), visit(1), visit(1), narrow()]);
+// All of it, or one part: `desk` (the large windows), `beside` (the small ones), `walk`.
+const part = process.argv[2];
+if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
+if (!part || part === 'beside') await Promise.all([visit(2), visit(3), narrow()]);
 // These two are about time: not while the others keep the machine busy.
-await Promise.all([walk(), flick()]);
+if (!part || part === 'walk') await Promise.all([walk(), flick()]);
 await browser.close();
 server.close();
 

@@ -174,7 +174,7 @@ from any unit's answer to that question, up goes back to the answer you
 came from, down does nothing, and its button goes to the toolbox's
 Quick-start. The three people of "Beside you" are in the film again, and
 now they see how. `LED_IN` counts the sentences on the way in; don't use
-`STORY.length` for that. On a narrow window there is no story, so no way
+`STORY.length` for that. In the list (a small touch screen) there is no story, so no way
 out either (`ends` on the panel).
 
 Staying at the closing station lays the pile out (`laidOut`, `LAID`):
@@ -271,10 +271,10 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   and the first depth; a depth's name when you have stayed that long (a
   dot until then); the view switch and the small matrix after the first
   step (`.trv-console.walked`). On and back have no buttons in it, except
-  under 900 px, where there is no route.
+  in the list (a small touch screen), where there is no route.
 - **It is one line** (`.trv-console.line`): question, units, "All four" and
   where the answer comes from. View, depth and the small matrix open under
-  it, over the picture, with the button at its end. Under 900 px it is a
+  it, over the picture, with the button at its end. In the list it is a
   stack with everything in it.
 - **Back onto the way in:** up from the first question (↑ or a scroll
   up) is the last sentence again, and the panel goes away; the name in
@@ -282,7 +282,7 @@ pixels), not on the map. A walked cross-link is drawn on its own track
 
 There are no phases. The state is where you are: on sentence `s` of the
 way in, or among the questions at (`q`, `u`) with `s` null. A link to a
-place starts among the questions; so does a screen under 900 px, which
+place starts among the questions; so does a small touch screen, which
 has no way in (it shows the station you are on and its ways on as a
 stack). When the page opens, the stations rise and the tracks lay
 themselves out from where you stand, each edge drawn along its length (a
@@ -442,11 +442,13 @@ follows the reader with `replaceState`, so Back leaves the interface.
 ## Traps
 
 - **Two coordinate systems.** The stage is 1440×900 to 1800×800
-  design units, by the window's shape (`SHAPE`, `shapeStage` in
+  design units, 1120 wide in a narrower window (`.snug`) and 700×1180 to
+  1000×1600 in one that is higher than wide (`.upright`: the film above, the
+  caption at the foot), by the window's shape (`SHAPE`, `UPRIGHT`, `shapeStage` in
   `world.js`), scaled to the window as one piece (console, route). Never
   write 1440 or 900 in the CSS or keep `STAGE` or `VIEW` in a constant:
   they change when the window does. `travelling-check.mjs` checks the map
-  in five shapes. The map has its own
+  in ten shapes. The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
 - **`.trv-st.here` can be two elements.** The card in the hand is drawn
@@ -470,8 +472,8 @@ follows the reader with `replaceState`, so Back leaves the interface.
   card stands beside the station, touching nothing. Don't move it.
 - **Don't put the camera's transform in React state.** It changes every
   frame of a hop; `useCamera` writes it straight to the element. The
-  inline `transform` React renders is only where the camera is now. Below 900 px
-  wide it falls back to a stack that is not designed, only made not to
+  inline `transform` React renders is only where the camera is now. A touch
+  screen under 900 px (`isList`) falls back to a stack that is not designed, only made not to
   break.
 - **The answers are shortened by Claude, not the researcher's wording**,
   and the panel says so for the answer you are at, with a link to where

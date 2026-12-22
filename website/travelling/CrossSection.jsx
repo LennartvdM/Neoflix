@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { QUESTIONS, UNITS } from './places.js';
-import { cellOf, STAGE } from './world.js';
+import { cellOf, isSnug, STAGE } from './world.js';
 
 /**
  * The building in cross-section: what you see when you step back from the
@@ -11,10 +11,12 @@ import { cellOf, STAGE } from './world.js';
  * The question you are at stands open, its four answers large enough to
  * compare; the other rooms say theirs small. Every room is a way there; your
  * own takes you back in. It comes out of the room you are in and goes back
- * into it (a scale round that room).
+ * into it (a scale round that room). In a window that is not so wide the
+ * questions are the floors, and the units stand side by side.
  */
 const headlineOf = (q, u) => cellOf(q, u)?.h || 'Not said.';
 const BOX = { x: 40, y: 100, foot: 116, name: 104, roof: 46, open: 330 };
+const TOWER = { x: 40, y: 124, foot: 116, nr: 52, roof: 40, open: 1.7 }; // `open`: times as high as the others
 
 export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onGo, onIn }) {
   // Going somewhere else, it closes on the room you were in, as it stood.
@@ -27,12 +29,20 @@ export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onG
   const floor = (h - BOX.roof) / UNITS.length;
   const middle = { x: BOX.name + q * small + BOX.open / 2, y: BOX.roof + (UNITS.length - 1 - u + 0.5) * floor };
   const columns = QUESTIONS.map((_, i) => `${i === q ? BOX.open : small}px`).join(' ');
+  const tower = isSnug();
+  const high = STAGE.h - TOWER.y - TOWER.foot;
+  const row = (high - TOWER.roof) / (QUESTIONS.length - 1 + TOWER.open);
+  const wing = (w - TOWER.nr) / UNITS.length;
+  const box = tower
+    ? { left: TOWER.x, top: TOWER.y, width: w, height: high, gridAutoFlow: 'column', transformOrigin: `${TOWER.nr + (u + 0.5) * wing}px ${TOWER.roof + (q + TOWER.open / 2) * row}px`, gridTemplateColumns: `${TOWER.nr}px repeat(${UNITS.length}, ${wing}px)`, gridTemplateRows: `${TOWER.roof}px ${QUESTIONS.map((_, i) => `${row * (i === q ? TOWER.open : 1)}px`).join(' ')}` }
+    : { left: BOX.x, top: BOX.y, width: w, height: h, transformOrigin: `${middle.x}px ${middle.y}px`, gridTemplateColumns: `${BOX.name}px ${columns}`, gridTemplateRows: `${BOX.roof}px repeat(${UNITS.length}, ${floor}px)` };
+  const order = tower ? [...UNITS.keys()] : [...UNITS.keys()].reverse();
   return (
     <section
-      className={`trv-section${shown ? ' shown' : ''}`}
+      className={`trv-section${tower ? ' tower' : ''}${shown ? ' shown' : ''}`}
       aria-label="All eight questions in all four units"
       inert={shown ? undefined : ''}
-      style={{ left: BOX.x, top: BOX.y, width: w, height: h, transformOrigin: `${middle.x}px ${middle.y}px`, gridTemplateColumns: `${BOX.name}px ${columns}`, gridTemplateRows: `${BOX.roof}px repeat(${UNITS.length}, ${floor}px)` }}
+      style={box}
     >
       <i />
       {QUESTIONS.map((question, i) => (
@@ -40,7 +50,7 @@ export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onG
           {String(i + 1).padStart(2, '0')}
         </b>
       ))}
-      {[...UNITS.keys()].reverse().map((j) => (
+      {order.map((j) => (
         <React.Fragment key={UNITS[j].id}>
           <span className={`trv-section__unit floor-${j}`}>{UNITS[j].name}</span>
           {QUESTIONS.map((question, i) => {

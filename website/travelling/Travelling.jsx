@@ -9,6 +9,8 @@ import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
   STAGE,
   shapeStage,
+  isSnug,
+  CAPTION,
   HUB,
   SPAN,
   MAP,
@@ -166,13 +168,16 @@ function reducer(state, action) {
   }
 }
 
+/** A small touch screen gets a list; anything with a pointer the stage, however narrow (shapeStage). */
+const isList = () => window.innerWidth - 32 < 900 && !!window.matchMedia?.('(pointer: coarse)').matches;
+
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
 function useFit() {
   const measure = () => {
     const w = window.innerWidth - 32;
     const scale = shapeStage(w, Math.max(window.innerHeight - 24, 520));
-    const flow = w < 900;
-    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h };
+    const flow = isList();
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: STAGE.upright ? ' upright' : isSnug() ? ' snug' : '' };
   };
   const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {
@@ -1193,12 +1198,12 @@ export default function Travelling() {
     return left && linked && left.q === linked.q && left.u === linked.u ? left : null;
   });
   useEffect(endWalk, []);
-  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && window.innerWidth - 32 >= 900));
+  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && !isList()));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
   const [arriving, setArriving] = useState(!back);
   const [published, setPublished] = useState(() => !!back && leftWalk().published);
-  const { scale, flow, w: stageW, h: stageH } = useFit();
+  const { scale, flow, form, w: stageW, h: stageH } = useFit();
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
@@ -1448,7 +1453,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px`, '--caption-top': `${CAPTION.top}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}

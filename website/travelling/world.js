@@ -15,7 +15,7 @@
 import { QUESTIONS, UNITS, STORY } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
-export const STAGE = { w: 1440, h: 900 };
+export const STAGE = { w: 1440, h: 900, upright: false };
 /**
  * The stage takes the window's shape before it shrinks. What the letters'
  * size depends on is its height, and the panel and the route take the
@@ -23,13 +23,28 @@ export const STAGE = { w: 1440, h: 900 };
  * (the map can do with `low`), and then wider, and only then smaller.
  * Everything here reads STAGE and VIEW when it is asked, not before.
  */
-export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900 };
+export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120 };
+/**
+ * NEXT TO SOMETHING ELSE (the owner, 2026-12-22: "an awkward breakpoint
+ * that requires me to move the preview in the sidebar every time we want to
+ * check"). A window that is not so wide first makes the stage less wide
+ * (`snug`), and one that is higher than it is wide gets the stage UPRIGHT:
+ * the film above, its caption under it, larger. There is no width at which
+ * the film and the story go away; only a touch screen under 900 px gets the
+ * list (`isList` in Travelling.jsx).
+ */
+export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
 export function shapeStage(w, h) {
-  const scale = Math.min(w / SHAPE.w, h / SHAPE.low);
-  STAGE.w = Math.round(Math.max(SHAPE.w, Math.min(SHAPE.wide, w / scale)));
-  STAGE.h = Math.round(Math.max(SHAPE.low, Math.min(SHAPE.h, h / scale)));
+  const ratio = w / h;
+  STAGE.upright = ratio < UPRIGHT.below;
+  const to = STAGE.upright ? UPRIGHT : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio) };
+  const scale = Math.min(w / to.w, h / to.low);
+  STAGE.w = Math.round(Math.max(to.w, Math.min(to.wide, w / scale)));
+  STAGE.h = Math.round(Math.max(to.low, Math.min(to.h, h / scale)));
   return scale;
 }
+/** Not so wide: the panel and the cross-section are arranged for it. */
+export const isSnug = () => STAGE.w < 1330;
 
 /**
  * THE MAP is a network (the owner, 2026-12: "a stereotypical graph
@@ -288,7 +303,12 @@ const VIEW_MID = {
  * the station you are going to starts to turn dark (see "The role
  * passes" in travelling.css).
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700, turn: 0.15 };
+export const CAMERA = {
+  get here() {
+    return STAGE.upright ? 1 : 0.7;
+  },
+  out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700, turn: 0.15,
+};
 
 /**
  * A flight is a hop on which the film has something to tell (useCamera): as
@@ -309,7 +329,21 @@ export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, from: 64 };
  * the film's (`filmFrame`), and there the map is veiled (travelling.css).
  * SCENES names what plays where: a sentence of the story, a question.
  */
-export const CAPTION = { x: 226, down: 14, right: 420 };
+export const CAPTION = {
+  get x() {
+    return STAGE.upright ? 24 + STATION.w / 2 : 226;
+  },
+  // Upright: at the foot, with room under it for what it rests on and the signposts.
+  get down() {
+    return STAGE.upright ? Math.round((VIEW.bottom - VIEW.top) / 2 - STATION.h / 2 - 226) : 14;
+  },
+  get right() {
+    return STAGE.upright ? 0 : 420;
+  },
+  get top() {
+    return Math.round(VIEW_MID.y + this.down - (STATION.h / 2) * CAMERA.here);
+  },
+};
 export const SCENES = {
   story: ['moment', 'beside', 'rounds', 'onfilm', 'desk', 'together', 'units', 'yours'],
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
@@ -317,6 +351,10 @@ export const SCENES = {
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
 /** The film's frame on the stage: its middle, and how high it is (5.6 units, with room for 8.1 across, or people at the side fall out of the window). */
 export function filmFrame() {
+  if (STAGE.upright) {
+    const [top, foot] = [64, VIEW.top + CAPTION.top - 26];
+    return { x: Math.round(STAGE.w / 2), y: Math.round((top + foot) / 2), tall: Math.round(Math.min((STAGE.w / 7.6) * 5.6, (foot - top) * 1.04)) };
+  }
   const room = STAGE.w - CAPTION.right;
   return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 8.1) * 5.6)) };
 }
@@ -369,7 +407,12 @@ function framing(c, boxes) {
  * stays where it is, and `waitMs` after landing beside it the station
  * comes over it, in `overMs`, and is there to be read in the same spot.
  */
-export const PILE = { tab: 124, edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 140, overMs: 800 };
+export const PILE = {
+  get tab() {
+    return STAGE.upright ? 58 : 124; // upright only its name: the film is above it
+  },
+  edge: 22, inset: 16, shown: 3, gap: 30, waitMs: 140, overMs: 800,
+};
 /** How far a pile of `n` cards shows above the station it lies under. */
 export const pileRise = (n) => (n > 0 ? PILE.tab + (Math.min(n, PILE.shown) - 1) * PILE.edge : 0);
 /** The room it takes there, given the station's box. */
@@ -666,8 +709,10 @@ export function signposts(q, u) {
     }),
   ];
   let right = STAGE.w - SIGN.inset;
-  return ways.map((way) => {
+  // As many as there is room for: the others are on the route as well.
+  return ways.flatMap((way) => {
     const w = signWidth(way.tag, way.name);
+    if (right - w < CAPTION.right + 20) return [];
     const box = { x: right - w, y: VIEW.bottom - VIEW.top - SIGN.inset - SIGN.h, w, h: SIGN.h };
     right -= w + SIGN.gap;
     return { ...way, box };

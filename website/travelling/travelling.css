@@ -665,6 +665,54 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-docs__page ol small { color: var(--ink-mute); font-size: 12.5px; margin-left: 6px; }
 .trv-docs__page .trv-docs__back { margin-top: 22px; }
 
+/* ── beside something else: a stage that is less wide (`snug`), or
+   upright, with the film above and its caption at the foot. The same
+   things in the same order (UPRIGHT in world.js). ─────────────────── */
+.snug .line .trv-console__ask { left: 154px; width: 314px; }
+.snug .line .trv-console__ask h2 { font-size: 19px; }
+.snug .line .trv-console__units { left: 474px; gap: 2px; }
+.snug .line .trv-console__units button { padding: 5px 10px; }
+.snug .line .trv-console__units button.all { margin-left: 4px; }
+.snug .line .trv-console__note { right: 58px; top: 28px; translate: 0 -50%; width: 158px; white-space: normal; font-size: 11px; line-height: 1.2; }
+.snug .line .trv-console__switch { left: 700px; }
+.snug .line.published .trv-console__switch { left: auto; right: 74px; }
+
+.upright .trv-map { -webkit-mask-image: var(--to-foot); mask-image: var(--to-foot); }
+.upright .trv-shield { left: 0; bottom: auto; height: calc(var(--caption-top) - 110px); }
+.upright .trv-console.line { height: 96px; }
+.upright .trv-console.line.open { height: 196px; }
+.upright .line .trv-console__brand { left: 22px; top: 26px; }
+.upright .line .trv-console__brand button { font-size: 0; }
+.upright .line .trv-console__mark { width: 24px; height: 5px; }
+.upright .line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
+.upright .line .trv-console__ask h2 { font-size: 22px; }
+.upright .line .trv-console__more { top: 11px; }
+.upright .line .trv-console__units { left: 18px; top: 54px; }
+.upright .line .trv-console__units button { padding: 5px 11px; }
+.upright .line .trv-console__units button.all { margin-left: 2px; }
+.upright .line .trv-console__note { left: auto; right: 24px; top: 61px; }
+.upright .line .trv-console__brand small { left: 208px; top: 130px; }
+.upright .line .trv-console__depth { left: 14px; top: 106px; }
+.upright .line .trv-console__switch,
+.upright .line.published .trv-console__switch { left: 18px; right: auto; top: 146px; }
+.upright .line.published:not(.open) .trv-console__switch { left: auto; right: 20px; top: 54px; }
+.upright .line .trv-console__whole { right: 22px; top: 104px; }
+.upright .trv-route { left: 60px; right: 60px; }
+.upright .trv-route__stop:not(.on) .trv-route__lab { opacity: 0; transition: opacity 0.2s; }
+.upright .trv-route__stop:not(.on):hover .trv-route__lab,
+.upright .trv-route__stop:focus-visible .trv-route__lab { opacity: 1; }
+.upright .trv-route:has(.trv-route__stop:not(.on):hover) .trv-route__stop.on .trv-route__lab { opacity: 0; }
+.upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 236px; }
+.upright .trv-docs { grid-template-columns: 210px 1fr; }
+.upright .trv-docs__page { padding: 32px 30px; }
+.trv-section.tower .trv-section__nr { align-self: center; }
+.trv-section.tower .trv-section__nr.on { font-size: 26px; }
+.trv-section.tower .trv-section__unit { padding: 0 0 8px 10px; }
+.trv-section.tower .trv-section__room { padding: 6px 7px; border-bottom-width: 5px; }
+.trv-section.tower .trv-section__room.open { padding: 8px 9px; font-size: 19px; }
+.trv-section.tower .trv-section__room.open.none > span { font-size: 16px; }
+.trv-section.tower .trv-section__room.open > span { padding: 8px 12px; }
+
 /* ── narrow: the same things, stacked. Not designed, only made not to
    break; this interface is drawn for a desk. ─────────────────────── */
 .trv.flow { display: block; overflow: auto; padding: 0; }

@@ -43,6 +43,21 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 38. No breakpoint (2026-12-22, the owner)
+
+**The owner:** "The site has an awkward breakpoint that requires me to move
+the preview in the sidebar every time we want to check."
+
+**It was** at 932 px: under it the page was a list, without film or story. That
+was meant for phones, but beside a conversation every window is that narrow.
+
+**Now** the list is only for small touch screens. With a pointer the stage is
+there at any width: first it gets less wide, and higher than wide it stands
+upright, the film above and its caption at the foot, which is what a caption
+is. Stepped back, the questions are the floors there. What gave way: the pile
+shows only names, the route only the stop you are at, and a third signpost.
+**Kept.** The sweep now measures both (`travelling-sweep.mjs beside`).
+
 ### 37. Into the first question through the picture (2026-12-22)
 
 **Seen first:** the owner wants the footage carried on, "footage within

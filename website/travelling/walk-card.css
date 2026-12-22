@@ -18,5 +18,5 @@
 .walk-card__end { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: #8d91ae; font: 400 18px/1 'Inter', system-ui, sans-serif; cursor: pointer; }
 .walk-card__end:hover { background: rgba(28, 28, 110, 0.07); color: #1c1c6e; }
 /* No room beside the page for it; the browser's Back does the same. */
-@media (max-width: 899px) { .walk-card { display: none; } }
+@media (max-width: 599px) { .walk-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .walk-card { animation: none; transition: none; } }
