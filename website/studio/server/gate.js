@@ -84,6 +84,7 @@
 import { REPO, SITE_HOST } from '../../site.config.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, mayEdit } from '../core/sitePages.js';
+import { movedGrants } from './movedGrants.js';
 import { isGrantable, mayTouch, widens, MAX_PAGES } from '../core/grants.js';
 import { nextAsk } from '../core/asking.js';
 import { ADDRESS_FILES } from '../core/addresses.js';
@@ -454,6 +455,28 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     return typeof b?.content === 'string' ? Buffer.from(b.content, 'base64').toString('utf8') : null;
   };
 
+  /** What someone keeps goes along when a page of theirs gets another address. Best effort: while GitHub doesn't answer, the list stays as it is. */
+  async function followPages(email, pages) {
+    try {
+      const main = await liveBranch();
+      const moved = main && (await movedGrants(pages, {
+        files: (sha = main) => filesAt(sha),
+        text: textOf,
+        lastTouched: async (path) => {
+          const [c] = (await repoGet(`/commits?sha=${encodeURIComponent(main)}&path=${encodeURIComponent(path)}&per_page=1`)) || [];
+          return c && { sha: c.sha, parent: c.parents?.[0]?.sha };
+        },
+      }));
+      if (!moved?.size) return false;
+      await accountsStore().movePages({ email, moved });
+      known.delete(email);
+      return true;
+    } catch (e) {
+      log(`studio: could not look where a page went: ${e.message}`);
+      return false;
+    }
+  }
+
   /**
    * Why a branch may not go from one commit to another, or null when it may:
    * only files the Studio edits, and only words in those that are code
@@ -691,13 +714,14 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
   async function gate(req, url, rest) {
     const s = readSession(req);
     if (!s) return json(401, { message: 'Your sign-in has expired. Sign in again.' });
-    const who = await roleOf(s.email);
+    let who = await roleOf(s.email);
     if (!who) return json(401, { message: `${s.email} is no longer on the Studio's list of editors.` });
     const renewed = secs() - s.iat > RENEW_AFTER ? { 'x-studio-session': newSession(s) } : {};
     if (!enabled) return json(503, { message: 'The Studio’s Google sign-in is not fully set up on the server.' });
 
     const method = req.method.toUpperCase();
     if (method === 'GET' && rest === '/user') {
+      if (who.pages && (await followPages(s.email, who.pages))) who = (await roleOf(s.email)) || who;
       return json(200, { login: loginOf(s.email), email: s.email, name: s.name, avatar_url: null, type: 'User', studio_via: 'google', studio_role: who.role, studio_publishes: who.publishes, ...(who.pages && { studio_pages: who.pages }) }, renewed);
     }
 
@@ -954,7 +978,10 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
         log: d.log.slice(-100).reverse(),
       });
     };
-    if (req.method === 'GET') return answer();
+    if (req.method === 'GET') {
+      if (enabled) for (const [email, m] of Object.entries((await a.read()).moderators)) if (m.pages) await followPages(email, m.pages);
+      return answer();
+    }
 
     const text = await req.text();
     if (text.length > 10000) return json(413, { message: 'Too much at once.' });

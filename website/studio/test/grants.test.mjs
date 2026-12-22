@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { covers, folderOf, isGrantable, mayTouch, tidyPages, widens } from '../core/grants.js';
 import { createGate } from '../server/gate.js';
 import { createAccounts } from '../server/accounts.js';
+import { wentTo } from '../server/movedGrants.js';
 import { startFakeGitHub } from './fake-github.mjs';
 import { REPO, SITE_URL } from '../../site.config.js';
 
@@ -178,4 +179,52 @@ test('an admin chooses the pages: less at once, more after a fresh sign-in, and 
   assert.deepEqual([all.moderators[0].pages, all.moderators[0].publishes], [undefined, false], 'the whole site, and still an admin who publishes');
   assert.deepEqual(all.log.map((e) => e.what), ['whole-site', 'pages', 'invited']);
   assert.equal((await accounts(kim, 'PATCH', { email: KEEPER, pages: null })).status, 403);
+});
+
+// --- a page that gets another address ---------------------------------------
+
+const TABLE = 'website/pages/toolbox/movedPages.js';
+const rows = (o) => `export const MOVED_PAGES = ${JSON.stringify(o, null, 2)};\n`;
+
+test('where a page went: the same page, in one stroke, or nowhere', () => {
+  const set = (...rel) => new Set(rel.map((r) => D + r));
+  const went = (path, was, is, moved) => wentTo(D + path, { was: set(...was), is: set(...is), moved });
+  assert.equal(went('a/x.md', ['a/x.md'], ['b/y.md'], { 'a/x': 'b/y' }), `${D}b/y.md`);
+  assert.equal(went('a/README.md', ['a/README.md', 'a/x.md'], ['b/README.md', 'b/x.md'], { a: 'b', 'a/x': 'b/x' }), `${D}b/README.md`);
+  assert.equal(went('a/x.md', ['a/x.md'], ['b/y.md'], { 'a/x': 'c/z', 'b/y': 'c/z' }), `${D}b/y.md`, 'it has moved again since');
+  assert.equal(went('a/x.md', ['a/README.md', 'a/x.md'], ['a/README.md'], { 'a/x': 'a' }), null, 'deleted');
+  assert.equal(went('a/x.md', ['a/x.md'], ['a/README.md'], { 'a/x': 'a' }), null, 'a page doesn’t become a chapter');
+  assert.equal(went('a/b/README.md', ['a/README.md', 'a/b/README.md'], ['c/README.md'], { a: 'c', 'a/b': 'c' }), null, 'two that end in one: not told apart');
+  assert.equal(went('a/x.md', ['a/x.md'], ['b/y.md'], {}), null, 'no row');
+});
+
+test('a page that gets another address stays theirs; a deleted one leads nowhere', async (t) => {
+  const { gh, call, accounts, signIn, commit, later } = await setup(t);
+  gh.commitFiles('main', { [TABLE]: rows({}) });
+  const ada = await signIn(ADMIN);
+  await accounts(ada, 'POST', { email: KEEPER, pages: [BELOW] });
+  const kim = await signIn(KEEPER);
+  const pages = async () => (later(120_000), (await call(kim, 'GET', '/studio-api/gate/user')).studio_pages);
+  const go = (files, table) => gh.commitFiles('main', { ...files, [TABLE]: rows(table) });
+
+  // Moved, and moved again before anyone looked.
+  const first = `${D}centres/leiden/our-room.md`;
+  const second = `${D}rooms/leiden.md`;
+  go({ [BELOW]: null, [first]: '# Our room\n' }, { 'centres/lumc/our-room': 'centres/leiden/our-room' });
+  go({ [first]: null, [second]: '# The room in Leiden, all new\n' }, { 'centres/lumc/our-room': 'rooms/leiden', 'centres/leiden/our-room': 'rooms/leiden' });
+  assert.deepEqual(await pages(), [second]);
+  assert.equal((await call(kim, 'POST', '/git/refs', { ref: 'refs/heads/studio/kim', sha: commit({ [second]: '# Our words\n' }) })).status, 201, 'and theirs to change');
+  assert.equal((await call(kim, 'POST', '/git/refs', { ref: 'refs/heads/studio/kim2', sha: commit({ [PAGE]: '# Not ours\n' }) })).status, 403, 'nothing else came along');
+  const seen = await accounts(ada, 'GET');
+  assert.deepEqual([seen.log[0].what, seen.log[0].by, seen.log[0].pages], ['page-moved', null, [second]]);
+
+  // The admin's own list follows too, without them coming by.
+  const third = `${D}rooms/the-room.md`;
+  go({ [second]: null, [third]: '# The room\n' }, { 'centres/lumc/our-room': 'rooms/the-room', 'centres/leiden/our-room': 'rooms/the-room', 'rooms/leiden': 'rooms/the-room' });
+  assert.deepEqual((await accounts(ada, 'GET')).moderators[0].pages, [third]);
+
+  // Deleted: its address leads to the chapter, and the chapter isn't theirs.
+  go({ [third]: null }, { 'centres/lumc/our-room': 'centres/lumc', 'centres/leiden/our-room': 'centres/lumc', 'rooms/leiden': 'centres/lumc', 'rooms/the-room': 'centres/lumc' });
+  assert.deepEqual(await pages(), [third]);
+  assert.equal((await call(kim, 'POST', '/git/refs', { ref: 'refs/heads/studio/kim3', sha: commit({ [PAGE]: '# Not ours\n' }) })).status, 403);
 });

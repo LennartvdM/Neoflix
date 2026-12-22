@@ -486,8 +486,11 @@ They are built for an admin's Google account falling into the wrong hands:
   what their change request would make of the live site. They can change those
   pages and add pictures, but not add, remove, move or rename a page, and they
   can't read what visitors sent in. Giving someone more needs a fresh sign-in;
-  taking away works at once. When such a page gets another address, tick
-  it again.
+  taking away works at once. When such a page gets another address, it stays
+  theirs (`server/movedGrants.js`): the gate looks for the change on the live
+  site that moved it, when they or an admin open the Studio. A deleted
+  page isn't followed to the page above it, and where it can't be told, an admin
+  ticks it again.
 - **A fresh sign-in to invite.** An invitation needs a Google sign-in
   from the last 15 minutes (the Studio offers *Confirm it's you*), so a
   stolen session alone lets nobody in.

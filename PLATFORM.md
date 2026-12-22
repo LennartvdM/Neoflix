@@ -71,8 +71,7 @@ What ties it to Neoflix, largest first:
       a hospital's own page. The gate holds them to it. See the log.
 - [x] Somewhere for the hospitals' own pages to stand: a chapter of the
       toolbox, whose front page lists them by itself (`{% pages %}`).
-- [ ] Someone's page that moves to another address drops out of what they
-      keep, until an admin ticks it again.
+- [x] Someone's page that moves to another address stays theirs. See the log.
 - [ ] Accounts for contributors, replies, following: that needs sign-up, a
       database and someone who moderates. A part of its own, if it comes.
 - [x] Two people who changed the same sentence: she sees both and chooses.
@@ -542,3 +541,15 @@ a word but a fact about today, so only the first year is asked. And the homepage
 travels to every site though only Neoflix uses it: what it took from Neoflix's
 words broke a new site's build until it moved to `lib/`. *Neoflix:* the
 pages read the same as before; the Studio has the new fields.
+
+**2026-12-22, a page that moves stays with whoever keeps it.** *Expected:* follow
+the table of old addresses and be done. *Dead end:* a deleted page has a row in
+it too, to the page above, so following the table would hand a whole chapter to
+someone who kept one page of it. *Built:* the row only names a candidate, and
+the commit that took the old file away has to show the new one arriving in it,
+in the same shape and from that page alone (`server/movedGrants.js`). In doubt,
+nothing, and an admin chooses. *Proven:* on the 66 pages Neoflix once moved: 60
+found, none wrong, and the other six had become chapters, which is more than was
+given; one of them asked of GitHub itself; and in the Studio, an admin moving a
+page and its keeper going on with it. *Left:* a page moved out of a chapter
+someone keeps is no longer theirs, since they were given the chapter.

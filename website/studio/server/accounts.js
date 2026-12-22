@@ -116,6 +116,18 @@ export function createAccounts({ store, now = () => Date.now(), sleep = (ms) => 
     });
   }
 
+  /** Pages of `email` that stand somewhere else now (server/movedGrants.js): Map(old → new). Nobody decided this, so the log says the page did. */
+  function movePages({ email, moved }) {
+    const at = new Date(now()).toISOString();
+    return change((d) => {
+      const m = d.moderators[email];
+      if (!m?.pages?.some((p) => moved.has(p))) return d;
+      m.pages = tidyPages(m.pages.map((p) => moved.get(p) || p));
+      d.log.push({ at, what: 'page-moved', email, by: null, pages: m.pages });
+      return d;
+    });
+  }
+
   /** An admin (`by`) removes the moderator `email`. */
   function remove({ email, by }) {
     const at = new Date(now()).toISOString();
@@ -127,5 +139,5 @@ export function createAccounts({ store, now = () => Date.now(), sleep = (ms) => 
     });
   }
 
-  return { read, moderator, invite, setPublishes, setPages, remove };
+  return { read, moderator, invite, setPublishes, setPages, movePages, remove };
 }

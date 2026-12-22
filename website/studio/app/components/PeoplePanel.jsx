@@ -332,7 +332,7 @@ export default function PeoplePanel() {
                 <ol className="st-people-log">
                   {d.log.map((e, i) => (
                     <li key={i}>
-                      <span className="st-muted">{when(e.at)}</span> {e.by} {DID[e.what] || e.what} <strong>{e.email}</strong>
+                      <span className="st-muted">{when(e.at)}</span> {e.what === 'page-moved' ? 'A page got another address, and stays with' : `${e.by} ${DID[e.what] || e.what}`} <strong>{e.email}</strong>
                       {e.pages && <span className="st-muted">: {e.pages.map(titleOf).join(', ')}</span>}
                     </li>
                   ))}
