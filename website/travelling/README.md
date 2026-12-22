@@ -133,6 +133,10 @@ it, or as the open question if you read none. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
 back in the hand when the reader moves on.
 
+Nothing on the map is smaller than 10 px at rest at the design size; the
+sweep measures it (`least`). Map units are not pixels: at rest they are
+seen at 0.63 to 0.7.
+
 Three things keep the words legible, all found by
 `scripts/travelling-sweep.mjs` (run it after changing type, cards or
 words): a headline does not break inside a hyphenated word (`whole`),

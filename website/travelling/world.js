@@ -670,7 +670,7 @@ export function satellites(q, u) {
   const { x, y, w, h } = stationAt(q, u);
   const { end, box, spur } = STOPS[q][u];
   return {
-    slips: [0, 1].map((i) => ({ x: x + 36 + i * 164, y: y + h - 36, w: 152, h: 152 })),
+    slips: [0, 1].map((i) => ({ x: x + 20 + i * 168, y: y + h - 36, w: 164, h: 152 })),
     film: { x: x + w - 120, y: y + h - 110, w: 270, h: 240 },
     edge: box,
     spur,
@@ -725,7 +725,7 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
  * says so.
  */
 export const SIGN = { h: 58, inset: 26, pad: 12, from: 2 };
-const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.2, name.length * 10.4));
+const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
 const sample = (e, n = 80) =>
   Array.from({ length: n + 1 }, (_, i) => {
     const t = i / n;

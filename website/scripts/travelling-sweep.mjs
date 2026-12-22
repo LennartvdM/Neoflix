@@ -66,6 +66,10 @@ function measure(view) {
     if (el.closest(behind) || seen(el) < 0.15) return;
     const inPanel = panel.contains(el);
     const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > 0 && r.left < view.width));
+    // Letters as large as they are on the glass (the page is at its design
+    // size here; a laptop's window makes everything a seventh smaller).
+    const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
+    if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
     if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
     if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
   };
@@ -108,6 +112,8 @@ function measure(view) {
   return wrong;
 }
 
+// The map's window, and the smallest letters allowed in it at rest.
+const WINDOW = { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w, least: 10 };
 const browser = await chromium.launch();
 const found = [];
 const jobs = QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u) })));
@@ -126,13 +132,13 @@ async function visit() {
     await page.locator('.trv-console__depth button').nth(DEPTHS.length - 1).click({ force: true });
     await page.mouse.move(STAGE.w / 2, STAGE.h - 5);
     await page.waitForTimeout(2300);
-    for (const what of await page.evaluate(measure, { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w })) found.push(`${at}: ${what}`);
+    for (const what of await page.evaluate(measure, WINDOW)) found.push(`${at}: ${what}`);
     visited += 1;
     // Stepped back, once per question: four faces, whole and in the window.
     if (unit === UNITS[0]) {
       await page.locator('.trv-hub.on').dispatchEvent('click');
-      await page.waitForTimeout(1300);
-      const wide = await page.evaluate(measure, { top: VIEW.top + 8, bottom: VIEW.bottom - 8, width: STAGE.w });
+      await page.waitForTimeout(2400);
+      const wide = await page.evaluate(measure, WINDOW);
       const out = await page.evaluate((v) => {
         const faces = [...document.querySelectorAll('.is-wide .trv-st__wide')].map((e) => e.getBoundingClientRect());
         return faces.length !== 4 || faces.some((r) => r.top < v.top || r.bottom > v.bottom || r.left < 0 || r.right > v.width);

@@ -11,6 +11,10 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
+- **A low window leaves the sides empty.** The stage is 1440 by 900 and
+  scales as one piece, so a laptop's browser window (1440 by 780) shows
+  it smaller, with bare strips left and right. The map could use them.
+
 ## For the owner
 
 - "Who sees it first?", Leiden: the answer says people watch it with
@@ -31,6 +35,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 15. Letters you can read on a laptop (2026-12-22)
+
+**Seen:** every round so far was looked at in a window of 1440 by 900,
+enlarged. Measured on the glass, the smallest letters there were 7.8 px,
+and in the window a laptop's browser really leaves (1440 by 780) 6.7.
+
+**Tried:** a floor. Everything small is larger now: the labels over the
+cards, the sources, the parts, the white cards' text, the signposts, the
+route. The sources got wider for it; in the fullest cards the headline
+gives way before the parts do.
+
+**Kept.** At rest nothing on the map is under 10 px at the design size,
+and the sweep fails when something is. That is still a floor, not a
+comfortable size: at 1440 by 780 it comes to a good 8.5 px, for a few
+labels only. More needs a stage that uses the window better (see Next).
+**Learned:** a picture you can zoom into says nothing about legibility.
 
 ### 14. "As published" can be opened (2026-12-22)
 

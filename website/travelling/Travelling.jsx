@@ -393,8 +393,8 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, r
         <span className={`trv-parts${depth >= SEAMS_OPEN_AT ? ' apart' : ''}${cell.all ? ' has-all' : ''}`}>
           <span className="trv-parts__row">
             {cell.parts.map((part) => (
-              <span key={part} className="trv-part">
-                {part}
+              <span key={whole(part)} className="trv-part">
+                {whole(part)}
               </span>
             ))}
           </span>
@@ -487,8 +487,8 @@ function StoryStation({ k, s, q, u, lit, dark = lit, depth, onStory, carried, re
         <span className={`trv-parts${depth >= SEAMS_OPEN_AT ? ' apart' : ''}`}>
           <span className="trv-parts__row">
             {beat.parts.map((part) => (
-              <span key={part} className="trv-part">
-                {part}
+              <span key={whole(part)} className="trv-part">
+                {whole(part)}
               </span>
             ))}
           </span>
