@@ -16,6 +16,11 @@
  * to them; nothing happens; they shuffle past the screen to the last
  * seat; all caps turn back. Melbourne: one sits down among the others,
  * looks left, looks right, and stays.
+ *
+ * Nothing in it goes round (improv.js): who says something to whom, who
+ * gets up and who comes, comes as it comes. What it says about the unit stays
+ * as it is: six pulses are a year, and a year is now a little longer, now a
+ * little shorter.
  */
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
@@ -23,6 +28,7 @@ import { headcam } from '../headcam.js';
 import { screenOf } from '../carry.js';
 import { BOX, HOME, SCREEN_DEEP } from '../hero.js';
 import { CAMERA_HOME } from '../stage.js';
+import { glances, improv, whole } from '../improv.js';
 import { crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 5.2;
@@ -135,15 +141,14 @@ function ways(a, b, room = 1.02) {
   };
 }
 
-/** Something said: at second `at` of the round, from one to one other. */
-const nodded = (talk, i, beat) => talk.reduce((k, [, to, at]) => Math.max(k, to === i ? span(beat, at + 1.2, at + 1.5, at + 1.7, at + 2.2) : 0), 0);
+/** Something said (`s` seconds ago), from one to one other. */
+const nodded = ({ to, s }, i) => (to === i ? span(s, 1.2, 1.5, 1.7, 2.2) : 0);
 /** Who speaks looks at the one they speak to, and that one looks up at them. */
-const meets = (talk, i, beat, cast) =>
-  talk.reduce((sum, [from, to, at]) => {
-    const other = i === from ? cast[to] : i === to ? cast[from] : null;
-    return other ? sum + gaze(cast[i], other.x, other.z) * (i === from ? span(beat, at - 0.5, at, at + 1.6, at + 2.2) : span(beat, at + 0.8, at + 1.2, at + 2, at + 2.6)) : sum;
-  }, 0);
-const speaks = (talk, i, beat) => talk.reduce((k, [from, , at]) => Math.max(k, from === i ? span(beat, at - 0.6, at, at + 0.9, at + 1.5) : 0), 0);
+const meets = ({ from, to, s }, i, cast) => {
+  const other = i === from ? cast[to] : i === to ? cast[from] : null;
+  return other ? gaze(cast[i], other.x, other.z) * (i === from ? span(s, -0.5, 0, 1.6, 2.2) : span(s, 0.8, 1.2, 2, 2.6)) : 0;
+};
+const speaks = ({ from, s }, i) => (from === i ? span(s, -0.6, 0, 0.9, 1.5) : 0);
 
 /** Leiden: the seventeenth comes in when the rows are complete but for one, in the middle of the front. Once is enough. */
 const LATE = 2;
@@ -167,14 +172,42 @@ const late = (L) => {
   };
 };
 
-const TALK = [
-  [[12, 3, 0.6], [3, 10, 2.5], [10, 1, 4.4]],
-  [[7, 15, 1], [13, 3, 3.4], [9, 1, 5.8], [4, 12, 8.2]],
-  [[1, 9, 0.8], [12, 3, 3.2], [4, 7, 5.6], [15, 1, 8], [3, 10, 10.4]],
-  [[0, 0, 99]],
+/** Who has something to say to whom: never far apart, and in Leiden from the one tone to the other. */
+const SAY = [
+  [[12, 3], [3, 10], [10, 1], [1, 9], [4, 12], [15, 4], [9, 5], [7, 13], [14, 8]],
+  [[7, 15], [13, 3], [9, 1], [4, 12], [12, 6], [1, 8], [16, 9], [2, 14]],
+  [[1, 9], [12, 3], [4, 7], [15, 1], [3, 10], [4, 14], [6, 3], [1, 0]],
+  null,
 ];
-const EVERY = [13, 11, 14.4, 16];
+const WORDS = SAY.map((of, u) => of && improv({ says: [3.3, 3.6] }, { seed: 31 + u * 7, pause: [1.4, 5.5] }));
+const NOBODY = { from: -1, to: -1, s: -9 };
+/** What is being said, `L` seconds after they came to rest. */
+const speech = (unit, L, waits) => {
+  if (waits) {
+    const one = LATE_TALK.find(([, , at]) => L >= at - 0.6 && L < at + 2.7);
+    return one ? { from: one[0], to: one[1], s: L - one[2] } : NOBODY;
+  }
+  if (!SAY[unit] || L < 0) return NOBODY;
+  const it = WORDS[unit](L);
+  if (!it.is) return NOBODY;
+  const [a, b] = SAY[unit][Math.floor(it.r(1) * (SAY[unit].length - 0.01))];
+  return { from: it.r(2) < 0.7 ? a : b, to: it.r(2) < 0.7 ? b : a, s: it.k - 0.6, n: it.n };
+};
+/** Leiden: who gets up at the handover, and who comes for them. */
+const HANDOVER = improv({ one: [6.4, 7.6] }, { seed: 17, pause: [3.5, 8] });
+const ENDS = [11, 5, 6];
+/** Philadelphia: a year of it, and a breath before the next. */
+const YEARS = improv({ year: [13, 16.5] }, { seed: 3, pause: [0.8, 2.6] });
+/** Melbourne: two change places for a while. */
+const SWAPS = improv({ swap: [14.5, 19] }, { seed: 8, pause: [3, 8] });
+/** What each does who only sits there: they look at the screen, and now and then beside them. */
+const sits = (L, i) => {
+  const [look, nod] = L > 0 ? glances(L, [[0, 0], [0.38, 0], [0, 0.22], [-0.38, 0], [0, 0], [0.12, 0.1]], { seed: 100 + i, every: [4, 13], takes: 0.7 }) : [0, 0];
+  return { look, nod };
+};
 
+/** Whose turn it was at the `n`th handover (`HANDOVER(…).r(1)`, without having to know when that was). */
+const handed = (n) => rnd(17 * 31.7 + n * 7.3 + 1.9);
 /** How long a unit has been at rest in its own arrangement; `s` its `since`. Before that it is negative. */
 const first = (t, s) => Math.abs(t - s - START) < 0.01 || s > t + 30;
 const GATHER = 1.9; // on arrival, from then on until all have come in
@@ -200,37 +233,53 @@ const PLACE = [
       const to = late(L - 0.2);
       return { ...p, tone: TONES[i], size: SIZES[i], sit: 1, on: 1, ...turned(p, to, span(L, 4.4 + lag, 4.9 + lag, 10.6 + lag * 0.5, 11.1 + lag * 0.5)) };
     }
-    const b = L < 0 ? 0 : (fresh ? L - LATE_FOR : L) % EVERY[0];
-    // The handover: at the ends of the rows some get up and go, and others come.
-    const k = [11, 5, 6].indexOf(i) < 0 ? -1 : [11, 5, 6].indexOf(i);
-    const who = { ...p, tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
-    if (k < 0) return who;
-    const from = 5.8 + k * 0.45;
+    // The handover: at the ends of the rows some get up and go, and others come; one at a time.
+    const l = fresh ? L - LATE_FOR : L;
+    const who = { ...p, tone: TONES[i], size: SIZES[i], sit: 1, on: 1, ...sits(l, i) };
+    const n = ENDS.indexOf(i);
+    if (n < 0 || l < 0) return who;
+    const it = HANDOVER(l);
+    const mine = Math.floor(it.r(1) * 2.99) === n;
+    // Who sits there now came in the last time, or was there all along.
+    let came = 0;
+    for (let m = 0; m < it.n; m += 1) came += Math.floor(handed(m) * 2.99) === n ? 1 : 0;
+    const T = it.lasts;
+    const gone = it.is && mine && it.k > T * 0.5;
+    const size = (k) => 0.93 + rnd(i + 40 + k * 13) * 0.12;
+    const whose = came + (gone ? 1 : 0);
+    const self = { ...who, tone: NUR, id: whose ? 50 + i + whose * 17 : i, size: whose ? size(whose) : SIZES[i] };
+    if (!it.is || !mine) return self;
     const side = Math.sign(p.u);
-    const [go, come] = [seg(b, from + 0.5, from + 2.6), seg(b, from + 2.8, from + 5)];
-    const far = b < from + 2.7 ? go : 1 - come;
-    const sit = b < from + 2.7 ? 1 - seg(b, from, from + 0.7) : seg(b, from + 4.7, from + 5.5);
-    const away = b < from + 2.7 ? side * 1.5 : -side * 1.5;
-    return { ...who, tone: NUR, id: b < from + 2.7 ? i : i + 50, size: b < from + 2.7 ? SIZES[i] : 1.98 - SIZES[i], x: p.x + side * far * 4.2, z: p.z - far * 0.2, sit, turn: swing(p.turn, away, Math.min((1 - sit) * 1.2, 1)), seat: sit, walk: far * 4.2 };
+    const [go, come] = [seg(it.k, 0.5, T * 0.46), seg(it.k, T * 0.52, T - 0.9)];
+    const far = gone ? 1 - come : go;
+    const sit = gone ? seg(it.k, T - 1.1, T - 0.3) : 1 - seg(it.k, 0, 0.7);
+    const away = gone ? -side * 1.5 : side * 1.5;
+    return { ...self, look: self.look * sit, x: p.x + side * far * 4.2, z: p.z - far * 0.2, sit, turn: swing(p.turn, away, Math.min((1 - sit) * 1.2, 1)), seat: sit, walk: far * 2.9 };
   },
-  (L, i) => ({ ...WIDE[i], tone: MANY[Math.floor(rnd(i + 3.3) * MANY.length)], size: 0.74 + rnd(i + 7) * 0.36, wide: 0.86 + rnd(i + 21) * 0.24, sit: 1, on: 1 }),
+  (L, i) => ({ ...WIDE[i], tone: MANY[Math.floor(rnd(i + 3.3) * MANY.length)], size: 0.74 + rnd(i + 7) * 0.36, wide: 0.86 + rnd(i + 21) * 0.24, sit: 1, on: 1, ...sits(L, i) }),
   (L, i) => {
     const f = FELLOWS.indexOf(i);
     const p = { ...SPOTS[i], tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
-    if (f < 0) return p;
-    return { ...p, ...FRONT[f], at: SPOTS[i], tone: YOUNG, size: 0.92, y: STAGE, sit: 0, seat: 1, turn: FRONT[f].x * -0.12 };
+    if (f < 0) return { ...p, ...sits(L, i) };
+    const [look, nod] = L > 0 ? glances(L, [[0, 0], [0.5, 0.05], [-0.5, 0.05], [0, 0.15]], { seed: 140 + f, every: [2.5, 7], takes: 0.6 }) : [0, 0];
+    return { ...p, look, nod, ...FRONT[f], at: SPOTS[i], tone: YOUNG, size: 0.92, y: STAGE, sit: 0, seat: 1, turn: FRONT[f].x * -0.12 };
   },
   (L, i) => {
-    const b = Math.max(L, 0) % EVERY[3];
     const p = { ...APART[i], tone: TONES[i], size: SIZES[i], sit: 1, on: 1 };
-    const s = SWAP.indexOf(i);
+    const it = SWAPS(Math.max(L, 0));
+    const [k0, T] = [it.is ? it.k : 0, it.lasts];
+    const n = SWAP.indexOf(i);
     // The one they sat down beside looks back, once.
-    if (i === BESIDE) return { ...p, look: 1.2 * span(b, 8.6, 9, 9.9, 10.4) };
-    if (s < 0) return p;
-    const q = APART[SWAP[1 - s]];
-    const k = span(b, 2.4 + s * 0.3, 4.8 + s * 0.3, 13.1 + s * 0.3, 15.5 + s * 0.3);
-    const arc = Math.sin(Math.PI * k) * (s ? -0.66 : 0.46);
-    return { ...p, x: mix(p.x, q.x, k), z: mix(p.z, q.z, k) + arc, turn: swing(p.turn, q.turn, k), look: s ? 0 : 1.25 * span(b, 6.2, 6.7, 7.4, 8.2) - 1.25 * span(b, 7.6, 8.4, 9.6, 10.1) };
+    const back = it.is && i === BESIDE ? span(k0, 6.2, 6.6, 7.5, 8.0) : 0;
+    const idle = sits(L, i);
+    if (n < 0) return { ...p, look: mix(idle.look, 1.2, back), nod: idle.nod * (1 - back) };
+    const q = APART[SWAP[1 - n]];
+    const k = it.is ? span(k0, n * 0.3, 2.4 + n * 0.3, T - 2.8 + n * 0.3, T - 0.4 + n * 0.3 - 0.3 * n) : 0;
+    const arc = Math.sin(Math.PI * k) * (n ? -0.66 : 0.46);
+    // Left, right; and they stay.
+    const about = it.is && !n ? 1.25 * span(k0, 3.8, 4.3, 4.9, 5.5) - 1.25 * span(k0, 5.2, 5.9, 7.1, 7.7) : 0;
+    const busy = it.is ? span(k0, 0, 0.4, T - 0.5, T) : 0;
+    return { ...p, x: mix(p.x, q.x, k), z: mix(p.z, q.z, k) + arc, turn: swing(p.turn, q.turn, k), look: idle.look * (1 - busy) + about, nod: idle.nod * (1 - busy) };
   },
 ];
 /** The screen and the camera in each. */
@@ -282,7 +331,7 @@ export default function room({ scene }) {
     const k = seg(t, at + lag, at + lag + goes, ease.sine);
     const sit = seg(t, at + lag + goes - 0.15, at + lag + goes + 0.65);
     const glide = mid ? 1 - seg(t, 1.5, 3.6) : 0;
-    return { ...q, x: q.x + side * (1 - k) * (6.4 - Math.abs(SPOTS[i].u) * 0.5) + (ALONE.x - SPOTS[FIRST].x) * glide, z: q.z + (ALONE.z - SPOTS[FIRST].z) * glide, sit, on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 6 };
+    return { ...q, x: q.x + side * (1 - k) * (6.4 - Math.abs(SPOTS[i].u) * 0.5) + (ALONE.x - SPOTS[FIRST].x) * glide, z: q.z + (ALONE.z - SPOTS[FIRST].z) * glide, sit, on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 3.8 };
   };
 
   return {
@@ -316,7 +365,6 @@ export default function room({ scene }) {
         film.show({ melt, lit: 0 });
       }
       for (const f in c) cam[f] = mix(CAMERA_HOME[f], c[f], seg(t, 0.5, 3.2));
-      cam.x += seg(t, J, J + 3) * 0.7 * Math.sin(clock * 0.2);
       // Coming back to it from the other side, it is not there all at once.
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.6)) * back;
@@ -341,11 +389,13 @@ export default function room({ scene }) {
       const [fresh, fresh0] = [unit === 0 && first(t, since), prev === 0 && first(t, prevSince)];
       const waits = fresh && L < LATE_FOR;
       const go = seg(L, 0, 0.8);
-      const beat = waits ? Math.max(L, 0) : Math.max(L - (fresh ? LATE_FOR : 0), 0) % EVERY[unit];
-      const talk = waits ? LATE_TALK : TALK[unit];
+      const on = L - (fresh ? LATE_FOR : 0); // since they all sat there
+      const talk = speech(unit, waits ? L : on, waits);
+      const year = YEARS(Math.max(on, 0));
+      cam.beat = waits ? [2.4, 4.4, 6.7, 9.9].filter((at) => L > at).length : unit === 3 ? 10 + SWAPS(Math.max(L, 0)).n : 10 + (on > 0 ? HANDOVER(on).n : 0);
       // Six pulses in a round: six times a year.
-      const turnOf = (unit === 2 ? go : 0) * stay;
-      const beatOf = beat / (EVERY[2] / 6);
+      const turnOf = (unit === 2 ? go * whole(year, 0.4) : 0) * stay;
+      const beatOf = year.is ? Math.min((year.k / year.lasts) * 6, 5.999) : 0;
       pulse.forEach((ring, i) => {
         const k = clamp((beatOf % 1) * 1.15 - i * 0.12);
         ring.position.set(0, 0.035, BACK + 1.6);
@@ -361,7 +411,7 @@ export default function room({ scene }) {
       six.set((i, p) => {
         const u = i - 2.5;
         p.set(hero.x + u * 0.44, hero.y - hero.s * (BOX.h / 2) - 0.2, hero.z + hero.s * BOX.d * 0.42);
-        const lit = unit === 2 ? seg(beatOf, i, i + 0.35) * (1 - seg(beat, EVERY[2] - 0.7, EVERY[2])) : 0;
+        const lit = unit === 2 ? (year.is ? seg(beatOf, i, i + 0.35) * (1 - seg(year.k, year.lasts - 0.7, year.lasts)) : 0) : 0;
         return beads * (0.42 + 0.6 * lit);
       });
 
@@ -404,16 +454,15 @@ export default function room({ scene }) {
       });
       cast.forEach((who, i) => {
         if (!who || Math.abs(who.x) > 7) return people.set(i, null); // nobody sees that far out
-        const [nod, say] = [nodded(talk, i, beat) * go, speaks(talk, i, beat) * go];
-        const felt = unit === 2 && !who.at ? span(beatOf % 1, 0.24 + WIDE[i].row * 0.12, 0.36 + WIDE[i].row * 0.12, 0.42 + WIDE[i].row * 0.12, 0.6 + WIDE[i].row * 0.12) * go * 0.35 : 0;
+        const [nod, say] = [nodded(talk, i) * go, speaks(talk, i) * go];
+        const felt = unit === 2 && year.is && !who.at ? span(beatOf % 1, 0.24 + WIDE[i].row * 0.12, 0.36 + WIDE[i].row * 0.12, 0.42 + WIDE[i].row * 0.12, 0.6 + WIDE[i].row * 0.12) * go * 0.35 : 0;
         const gone = (1 - seg(out, (i % 6) * 0.04, 0.72 + (i % 6) * 0.04)) * returning(t, entered, (i % 6) * 0.05);
         const seat = who.seat ?? who.sit * who.on;
-        return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) + meets(talk, i, beat, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
+        return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) * (1 - (i === talk.from || i === talk.to ? span(talk.s, -0.6, -0.1, 2.0, 2.6) : 0)) + meets(talk, i, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
       });
       people.done();
 
-      const now = talk.find(([, , at]) => beat >= at && beat < at + 2.6);
-      if (now && go > 0.5) said.say(people.crown(cast[now[0]], from, 0.26), people.crown(cast[now[1]], to, 0.26), beat - now[2], go * stay);
+      if (talk.from >= 0 && talk.s > 0 && go > 0.5) said.say(people.crown(cast[talk.from], from, 0.26), people.crown(cast[talk.to], to, 0.26), talk.s, go * stay);
       else said.visible = false;
     },
   };

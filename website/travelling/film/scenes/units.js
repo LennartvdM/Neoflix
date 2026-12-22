@@ -13,16 +13,21 @@
  * each other's, until the circle is closed. Then one of the four, each
  * round another, turns to us with everyone before it: ask. And the
  * other three, recordings and all, lean over to see how those do it.
+ * AFTER THAT it goes on, now this, now that (`LIVES`, improv.js): the threads
+ * go round again, from another one on and the other way; one of the four
+ * is asked; one thread goes over and is answered; someone walks over to the
+ * neighbours to have a look for themselves, and is made room for.
  */
 import * as THREE from 'three';
 import { HEAD, ROLE, capGeometry, clamp, clay, ease, grow, mix, person, query, seg, span, thread, v3 } from '../kit.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { OPEN, headcam } from '../headcam.js';
 import { screenOf } from '../carry.js';
+import { glances, improv } from '../improv.js';
 import { facing } from './together.js';
 
 const JOURNEY = 5;
-const LOOP = 14;
+const ROUND = 14; // the first: their threads go round, and one is asked
 const ASKED = 2.2; // the threads begin when that has been said
 const S = 0.8; // how large the four are
 
@@ -37,6 +42,16 @@ const HERO = 1;
 const COMES = [1.8, 0, 1.2, 2.3];
 /** Whose thread goes to whom, in turn; together they go all the way round. */
 const VISITS = [[1, 2], [2, 0], [0, 3], [3, 1]];
+
+const LIVES = improv({
+  round: [10, 12.5],
+  asked: [5.4, 7],
+  answer: [6.4, 8],
+  guest: [7.5, 9.5],
+}, { seed: 5, pause: [2, 5] });
+/** Who goes and has a look at the neighbours', and where they stand then. */
+const GUEST = 3;
+const LOOKS_IN = { x: -0.12, z: 1.15 };
 
 /** Whose recording is on which: the second goes on from the scene before. */
 const TAKE = [1, 0, 2, 3];
@@ -107,6 +122,13 @@ const PEOPLE = [
 const SMALL = 0.66; // people, beside the recordings
 /** The short way round. */
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+/** How far each has to turn to face us, as they stand; whoever stands with their back to us keeps to that side. */
+const ROUND_BY = PEOPLE.map(({ of, at: [x, z] }) => {
+  const p = PLACES[of];
+  const [c, s] = [Math.cos(p.turn), Math.sin(p.turn)];
+  const here = [p.x + x * c + z * s, p.z - x * s + z * c];
+  return near(Math.atan2(-here[0], 15 - here[1]) - Math.atan2(p.x - here[0], p.z - here[1]));
+});
 
 export default function units({ scene }) {
   const group = new THREE.Group();
@@ -144,11 +166,34 @@ export default function units({ scene }) {
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
-      const beat = Math.max(now - (again ? 0 : ASKED), 0) % LOOP;
-      const turnOf = [2, 0, 3, 1][Math.floor(Math.max(now - ASKED, 0) / LOOP) % 4];
-      const asked = span(beat, 8.6, 9.9, 12.7, 13.8) * (1 - out);
+      // The first round is as it is told; and then it goes on as it comes.
+      const told = now - ASKED;
+      const life = told - ROUND;
+      const act = LIVES(Math.max(life, 0));
+      const is = (what) => life > 0 && act.is === what;
+      const T = act.lasts;
+      const turnOf = is('asked') ? Math.floor(act.r(1) * 3.99) : 2;
+      const [ask, off] = life <= 0 ? [told - 8.6, 5.2] : is('asked') ? [act.k, T] : [-1, 5];
+      const asked = span(ask, 0, 1.3, off - 1.1, off) * (1 - out);
       // Nothing, for a moment. Then: how do they do that? And at once nobody was looking.
-      const nosy = (n) => span(beat, 10.5 + n * 0.18, 11.3 + n * 0.18, 12.4, 12.9) * (1 - out);
+      const nosy = (n) => span(ask, 1.9 + n * 0.18, 2.7 + n * 0.18, off - 1.4, off - 0.9) * (1 - out);
+      /** Thread `i`: who sends it, to whom, and in which second it goes, and lets go. */
+      const sent = (i) => {
+        if (life <= 0) return [...VISITS[i], told - 0.4 - i * 1.6, told - 8.2 - i * 0.2];
+        if (is('round')) {
+          // From another one on; and the one time this way round, the other time that.
+          const n = (i + Math.floor(act.r(2) * 3.99)) % 4;
+          const [a, b] = VISITS[act.r(3) < 0.5 ? n : 3 - n];
+          return [...(act.r(3) < 0.5 ? [a, b] : [b, a]), act.k - i * ((T - 4.4) / 4), act.k - (T - 2.2) - i * 0.2];
+        }
+        if (is('answer') && i < 2) {
+          const [a, b] = VISITS[Math.floor(act.r(1) * 3.99)];
+          return [...(i ? [b, a] : [a, b]), act.k - i * 2.4, act.k - (T - 1.8) - i * 0.25];
+        }
+        return [...VISITS[i], -1, -1];
+      };
+      const sends = VISITS.map((_, i) => sent(i));
+      const calls = is('guest') ? span(act.k, 0.3, 2.2, T - 2.3, T - 0.3) : 0; // someone is over there
 
       // ── it goes back from us ──
       const go = seg(t, 0.2, 3.6, ease.sine);
@@ -211,6 +256,7 @@ export default function units({ scene }) {
         y: mix(2.55, 3.9, wide),
         z: mix(11.7, 14.9, wide),
         ty: mix(1.4, 1.7, wide),
+        beat: life > 0 ? 20 + act.n : [0, 2.4, 5.6, 8.6, 10.6, 13].filter((at) => told > at).length,
       });
 
       // ── what they all had to decide ──
@@ -223,10 +269,10 @@ export default function units({ scene }) {
 
       // ── they watch each other's ──
       visits.forEach((line, i) => {
-        const [a, b] = VISITS[i];
+        const [a, b, s, ends] = sends[i];
         const [from, to] = [now4[a], now4[b]];
-        const goes = seg(beat, 0.4 + i * 1.6, 2.4 + i * 1.6, ease.sine) * (now > (again ? 0 : ASKED) ? 1 : 0);
-        const lets = seg(beat, 8.2 + i * 0.2, 9.7 + i * 0.2, ease.sine);
+        const goes = seg(s, 0, 2, ease.sine);
+        const lets = seg(ends, 0, 1.5, ease.sine);
         const k = goes > 0 ? 1 - clamp(out * 4) : 0;
         line.visible = k > 0.004 && lets < 1;
         if (!line.visible) return;
@@ -256,22 +302,41 @@ export default function units({ scene }) {
         // They watch theirs; the one whose turn it is to be asked, turns with everyone.
         let turn = facing([way.x, way.z], [o.x, o.z]);
         const grown = again ? seg(e, 0.4, 1.3) : of === HERO ? 1 : seg(t, COMES[of], COMES[of] + 0.35);
-        const [px, pz] = [way.x + (of === HERO && !left && !again ? away : 0), way.z];
+        let [px, pz] = [way.x + (of === HERO && !left && !again ? away : 0), way.z];
         // A visitor's thread arrives: they look at where it came from.
-        let look = 0;
-        let down = 0.1;
-        VISITS.forEach(([a, b], n) => {
+        // Between times each looks now at one thing, now at another.
+        let [look, down] = life > 0 ? glances(life, [[0, 0.1], [0.45, 0], [0, 0.25], [-0.45, 0], [0.05, -0.15]], { seed: 80 + i, every: [3, 10], takes: 0.7 }) : [0, 0.1];
+        [look, down] = [mix(look, 0, Math.max(o.ask, o.nosy)), mix(down, 0.1, o.nosy)];
+        sends.forEach(([a, b, s]) => {
           if (b !== of) return;
-          const k = span(beat, 1.8 + n * 1.6, 2.6 + n * 1.6, 3.6 + n * 1.6, 4.4 + n * 1.6) * (now > 0 ? 1 : 0);
+          const k = span(s, 1.4, 2.2, 3.2, 4.0);
           down -= 0.8 * k;
           const to = facing([px, pz], [now4[a].x, now4[a].z]);
           const by = near(to - turn);
           look += by * 0.6 * k;
         });
+        let y = 0;
+        if (i === GUEST && calls) {
+          // Over to the neighbours, and back again: with their back to nobody.
+          const goes = Math.sin(Math.PI * calls);
+          px = mix(px, LOOKS_IN.x, calls);
+          pz = mix(pz, LOOKS_IN.z, calls) + 0.25 * goes;
+          y = 0.05 * Math.sin(Math.PI * 2 * calls) ** 2;
+          const there = facing([px, pz], [now4[2].x, now4[2].z]);
+          const ahead = act.k < T / 2 ? 1.5 : -1.5;
+          turn += near(there - turn) * calls;
+          turn += near(ahead - turn) * 0.8 * goes ** 0.5;
+          look *= 1 - calls;
+        }
+        if (of === 2 && is('guest')) {
+          // Someone is behind them: the nearest looks round, and makes room.
+          const sees = span(act.k, 2.0 + (i - 6) * 0.35, 2.6 + (i - 6) * 0.35, 3.4 + (i - 6) * 0.2, 4.1 + (i - 6) * 0.2);
+          look = mix(look, clamp(near(facing([px, pz], [LOOKS_IN.x, LOOKS_IN.z]) - turn), -1.2, 1.2), sees);
+          if (i === 6) px += 0.16 * calls;
+        }
         if (o.ask > 0) {
           const us = facing([px, pz], [0, 15]);
-          const by = near(us - turn);
-          turn += by * o.ask;
+          turn += (ROUND_BY[i] + near(us - turn - ROUND_BY[i])) * o.ask;
         }
         // Whoever is not asked cranes round to see.
         if (o.nosy > 0) {
@@ -280,7 +345,7 @@ export default function units({ scene }) {
           turn += by * 0.45 * o.nosy;
           look += by * 0.55 * o.nosy;
         }
-        folk.put(i, { x: px, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : size * grown * (1 - seg(out, 0.4, 1)) }, clock);
+        folk.put(i, { x: px, y, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : size * grown * (1 - seg(out, 0.4, 1)) }, clock);
       });
       folk.done();
       folk.visible = out < 0.99;
