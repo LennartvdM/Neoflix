@@ -34,8 +34,9 @@ first in a thought, then on a screen: it is the same picture
 5. Eight questions are eight things that happen to that recording: what is
    in it, who it belongs to, who may stop it, who may see it, how long it
    lasts, who opens it, who sits round it, what comes out of it again.
-6. It ends with a phone in your own unit, and the thread passing from your
-   hands into those beside you. (`yours`)
+6. It ends where it began, at the same table (`work.js`), with a phone
+   beside it; and then the thought that was over one head is over four.
+   (`yours`)
 
 ## Where it takes place
 

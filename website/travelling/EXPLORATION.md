@@ -42,6 +42,23 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 34. The last picture answers the first (2026-12-22)
+
+**Expected:** the closing station still told the old story: great loose
+hands, and a thread that wound its way past three people. If it is the
+first picture again, with a phone in it, the story closes by itself.
+
+**Now** it is the same table, the same person, the same thought. The great
+recording shrinks to a phone, falls over, is set upright by one of the
+others (no longer by a hand from nowhere). It goes on, the thread stays,
+and the great thought becomes four small ones, the very same picture over
+every head.
+
+**Seen:** first tried in mind only: clouds round the old threads. It would
+have been a fourth thing in a picture that already had three. Taking away
+did more. `work.js` is the table for both ends.
+**Kept.**
+
 ### 33. In their head (2026-12-22, the owner's story)
 
 **The owner:** the leading professional keeps it all to themselves, not out

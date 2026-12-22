@@ -101,6 +101,7 @@ function make(scene) {
   let takes = TAKEN;
   let from = null;
   let shown = null;
+  let seen = -9; // when that was
   const [head, low] = [v3(), v3()];
   const need = [false, false, false, false, false];
 
@@ -111,10 +112,23 @@ function make(scene) {
     take(group, clock, seconds = TAKEN) {
       if (holder === group) return;
       takes = seconds;
-      from = holder && shown ? shown : null;
+      from = holder && shown && clock - seen < 0.5 ? shown : null; // else they come anew
       holder = group;
       since = clock;
       group.add(g);
+    },
+    /** The same thought, in someone else's head: the very same picture, as large as `bubble` 1. */
+    same() {
+      const o = new THREE.Group();
+      const inside = shape.clone();
+      const picture = film.thought.clone();
+      const [near, far] = trail.slice(1).map((dot) => dot.clone());
+      far.position.set(-half * 0.75, -half * 1.12, 0);
+      near.position.set(-half * 0.85, -half * 1.4, 0);
+      [near, far].forEach((dot) => ((dot.visible = true), dot.scale.setScalar(1.3)));
+      picture.visible = true;
+      o.add(inside, picture, near, far);
+      return o;
     },
     holds: (group) => holder === group,
     put(how, clock) {
@@ -123,6 +137,7 @@ function make(scene) {
       const was = from || { ...s, size: 0, bubble: 0 };
       if (k < 1) for (const f in s) s[f] = mix(was[f], s[f], ease.io(HANDS.has(f) ? clamp(k * 2.4) : k));
       shown = s;
+      seen = clock;
       one.visible = s.size > 0.004;
       one.scale.setScalar(Math.max(s.size, 0.001));
       one.position.set(s.x, s.y, s.z);
