@@ -36,7 +36,7 @@ import { BROW, reach, thinker } from '../thinker.js';
 import { glances } from '../improv.js';
 import { REST, left as leftBy, near, script, stands, steams } from './idle.js';
 import { lived } from './lives.js';
-import { enters } from './peer.js';
+import { colleague, enters } from './peer.js';
 
 /** The piece has its own seconds: `GO` is when they are on their chair again and off they go; until it is over the film stands still. */
 const GO = 4.55;
@@ -141,6 +141,18 @@ const runs = (now, speeds, known) => {
     const { from: a, lasts, r } = row[known.n];
     ACTS.again[1](r, lasts).more.runs.forEach(([k, fast]) => speeds.push([DONE + a + k, fast]));
   }
+};
+
+/** The colleague goes again, out of whatever they were doing. */
+const STANDS = { y: 0, roll: 0, look: 0, down: 0.05, lean: 0.1, tall: 1, left: [-0.38, 0.6, 0.18], right: [0.38, 0.6, 0.18] }; // (as office.js has them)
+const goesOff = (e) => {
+  const goes = { ...STANDS, ...enters(1 - seg(e, 0, 1.8), true) };
+  const had = colleague();
+  const k = seg(e, 0, 0.5);
+  if (!had || k >= 1) return goes;
+  for (const n of ['y', 'roll', 'look', 'down', 'lean', 'tall']) goes[n] = mix(had[n] ?? STANDS[n], goes[n], k);
+  for (const n of ['left', 'right']) goes[n] = goes[n].map((v, i) => mix((had[n] ?? STANDS[n])[i], v, k));
+  return goes;
 };
 
 /** From whatever they were doing, back to the chair: one script (idle.js). */
@@ -268,7 +280,7 @@ export default function notes({ scene }) {
       const seat = acts && now > 5.95 ? chairs(now) : one;
       const back = comes ? stands(way.s.at(t), t, clock) : null;
       const cup = back ? { ...back.cup, warm: steams(way.warm(t)) } : null;
-      if (room.holds(group)) room.draw({ at: there, chair: back && now < GO ? back.chair : seat, cup, pours: back ? back.pours : 0, ink: left && !again ? room.drawn() : ink, pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest: again && e < 1.8 ? enters(1 - seg(e, 0, 1.8), true) : null, clock });
+      if (room.holds(group)) room.draw({ at: there, chair: back && now < GO ? back.chair : seat, cup, pours: back ? back.pours : 0, ink: left && !again ? room.drawn() : ink, pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest: again && e < 1.8 ? goesOff(e) : null, clock });
 
       // ── what is on ──
       const came = left ? 0 : inner.take(group);
