@@ -138,6 +138,20 @@ places.forEach(([q, u]) => {
     });
   });
 });
+// The hub of the question you are at is in the window whole, or not at
+// all, wherever the camera rests.
+places.forEach(([q, u]) => {
+  [[0, null], ...sides.map(([, from]) => [PILE.shown, besideBox(stationAt(q, u), card, from)])].forEach(([n, beside]) => {
+    DEPTHS.forEach((_, d) => {
+      const cam = cameraAt(q, u, d + 1, n, beside);
+      const hub = hubBox(q);
+      const at = inWindow(cam, hub);
+      const [w, h] = [hub.w * cam.s, hub.h * cam.s];
+      const gone = at.x + w <= 1 || at.x >= STAGE.w - 1 || at.y + h <= 1 || at.y >= VIEW.bottom - VIEW.top - 1;
+      if (!gone && !within(cam, hub)) problems.push(`${name(q, u)}, depth ${d + 1}, ${n ? 'with a pile' : 'without a pile'}: the hub is cut off by the window's edge`);
+    });
+  });
+});
 // 6. The pile laid out at the closing station: with an answer to every
 //    question in it, clear of the station and the people round it, on
 //    either side the reader came from.

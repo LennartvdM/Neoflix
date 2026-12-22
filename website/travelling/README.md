@@ -331,6 +331,8 @@ answers stays in view, but never so far that the station, or anything
 that has come up round it at this depth (`around`), leaves
 the window. So staying can move the camera a little: it glides
 (`CAMERA.roomMs`) to make room for what came up.
+The hub is in the window whole or not at all: the camera pulls back at
+most a tenth for it (`CAMERA.forHub`), and else moves it out of sight.
 
 **The tracks** (`tracks` in `world.js`) are the network's edges, each a
 curve that bows by its own amount, under the nodes: spokes (hub to

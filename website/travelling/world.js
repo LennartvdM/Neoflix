@@ -262,13 +262,14 @@ const VIEW_MID = { x: STAGE.w / 2, y: (VIEW.bottom - VIEW.top) / 2 };
  * the hop; then it comes down on the new one. `ms` is a one-step hop;
  * longer ones take longer, up to `maxMs`. `towardHub` is how far the
  * resting camera leans from the station to its hub (`towardNext`: from a
- * sentence of the story to the next); `roomMs` is the glide
+ * sentence of the story to the next); `forHub` is how far it may pull
+ * back from `here` to have the hub in view whole; `roomMs` is the glide
  * when staying brings something up and the camera makes room for it.
  * `turn` is how far into a hop the station you are going to starts to
  * turn dark (see "The role passes" in travelling.css).
  * Guesses, like the timings below.
  */
-export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, towardNext: 0.3, roomMs: 700, turn: 0.35 };
+export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, towardHub: 0.35, forHub: 0.9, towardNext: 0.3, roomMs: 700, turn: 0.35 };
 
 // Room kept between what the camera frames and the window's edge, in map
 // units (the window fades out over its top and bottom 22 px).
@@ -341,10 +342,27 @@ export function besideBox(box, card, from) {
  * it) is in view; but never so far that the station, or anything that
  * has come up round it while you stayed, leaves the window. Staying can
  * therefore move the camera a little: it makes room.
+ *
+ * The hub is in the window whole, its label too, or not at all: half a
+ * number under the panel's edge reads as a mistake.
  */
 export function cameraAt(q, u, depth = 1, pile = 0, beside = null) {
   const box = stationAt(q, u);
-  return rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [box, ...under(box, pile), ...(beside ? [beside] : []), ...around(q, u, depth).map((a) => a.box)]);
+  const boxes = [box, ...under(box, pile), ...(beside ? [beside] : []), ...around(q, u, depth).map((a) => a.box)];
+  const look = (more) => rest(centreOf(q, u), hubAt(q), CAMERA.towardHub, [...boxes, ...more]);
+  const whole = look([hubBox(q)]);
+  return whole.s >= CAMERA.here * CAMERA.forHub ? whole : without(hubBox(q), look([]), boxes);
+}
+
+// The resting camera `cam`, moved up or down just far enough that `box`
+// is out of the window altogether, if `boxes` allow it.
+function without(box, cam, boxes) {
+  const half = { w: STAGE.w / 2 / cam.s, h: VIEW_MID.y / cam.s };
+  if (box.x > cam.x + half.w || box.x + box.w < cam.x - half.w) return cam;
+  const above = box.y + box.h / 2 < cam.y;
+  const y = above ? Math.max(cam.y, box.y + box.h + half.h) : Math.min(cam.y, box.y - half.h);
+  const fits = above ? y - half.h + FRAME <= Math.min(...boxes.map((b) => b.y)) : y + half.h - FRAME >= Math.max(...boxes.map((b) => b.y + b.h));
+  return fits ? { ...cam, y } : cam;
 }
 
 /**

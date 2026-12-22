@@ -33,6 +33,25 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 12. The hub is there whole, or not at all (2026-12-22)
+
+**Seen:** at the first questions the black hub with the question's
+number was sliced by the panel once you had stayed a while. Counted over
+every place, depth and side you can come from, that was 148 of 384
+resting points. The camera leaned toward the hub, but nothing asked
+whether it then fitted.
+
+**Tried:** the hub counts among what has to be in the window, as long as
+the camera need not pull back more than a tenth for it. Otherwise the
+camera moves just far enough that it is out of sight altogether. Pulling
+back a fifth would have kept it nearly everywhere, but makes the answer
+smaller for the sake of a number the panel already shows.
+
+**Kept,** and the build now fails on a hub that is cut. **Learned:**
+"leaning toward" is no layout rule; a thing has to be in or out. The
+neighbouring answers are still cut by the window's edge. That one is
+meant: they say that there is more that way.
+
 ### 11. Every answer says where it was shortened from (2026-12-22)
 
 **Expected:** three lines of small print said that answers are shortened
