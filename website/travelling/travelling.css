@@ -138,15 +138,34 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console__switch button { background: none; padding: 6px 14px; }
 .trv-console__switch button[aria-pressed='true'] { background: var(--brand); color: #fff; }
 .trv-console__depth { right: 136px; top: 62px; display: flex; align-items: center; gap: 6px; }
-.trv-console__depth button { padding: 5px 13px; color: var(--ink-mute); }
+/* A depth you have not stayed long enough for is a dot; reaching it, it
+   opens into its name. Pointing at the row (or tabbing into it) opens
+   them all. The button round a dot stays large enough to press. */
+.trv-console__depth button { position: relative; height: 30px; min-width: 20px; padding: 0; background: none; color: var(--ink-mute); overflow: hidden; display: grid; place-items: center; transition: background-color 0.4s, color 0.3s, box-shadow 0.4s; }
+.trv-console__depth button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: rgba(28, 28, 110, 0.24); transition: opacity 0.2s; }
+.trv-console__depth button span { max-width: 0; padding: 0; opacity: 0; white-space: nowrap; overflow: hidden; transition: max-width 0.5s cubic-bezier(0.65, 0, 0.35, 1), padding 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s 0.15s; }
 .trv-console__depth button.on { background: #fff; color: var(--brand); box-shadow: var(--shadow); }
+.trv-console__depth button.on::before,
+.trv-console__depth:hover button::before,
+.trv-console__depth:focus-within button::before,
+.trv.flow .trv-console__depth button::before { opacity: 0; }
+.trv-console__depth button.on span,
+.trv-console__depth:hover button span,
+.trv-console__depth:focus-within button span,
+.trv.flow .trv-console__depth button span { max-width: 120px; padding: 0 13px; opacity: 1; }
 .trv-console__depth i { font-style: normal; font-size: 11.5px; color: var(--ink-mute); margin-right: 6px; }
 .trv-console button:focus-visible,
 .trv-route button:focus-visible,
 .trv-st:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* The whole, small: every place a dot, unanswered ones hollow. */
-.trv-mini { right: 26px; top: 13px; width: 48px; height: 80px; }
+.trv-console__whole { right: 26px; top: 13px; width: 48px; height: 80px; }
+/* The view switch and the whole in small come after the first step. */
+.trv-console__switch,
+.trv-console__whole { transition: opacity 0.6s 0.5s, transform 0.6s 0.5s var(--fold); }
+.trv-console:not(.walked) .trv-console__switch,
+.trv-console:not(.walked) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.trv-mini { position: relative; width: 48px; height: 80px; }
 .trv-mini svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .trv-mini polyline { fill: none; stroke: var(--accent); stroke-opacity: 0.4; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .trv-mini__cell { position: absolute; width: 12px; height: 10px; border: 0; padding: 0; background: none; cursor: pointer; }
@@ -513,19 +532,19 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* ── narrow: the same things, stacked. Not designed, only made not to
    break; this interface is drawn for a desk. ─────────────────────── */
 .trv.flow { display: block; overflow: auto; padding: 0; }
-.trv.flow .trv-fit { width: auto; height: auto; }
+.trv.flow .trv-fit { width: 100%; height: auto; }
 .trv.flow .trv-stage { position: static; width: auto; height: auto; min-height: 100%; transform: none; overflow: visible; border-radius: 0; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-.trv.flow .trv-console { position: static; width: auto; height: auto; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(248, 251, 255, 0.8); border-radius: 22px; }
+.trv.flow .trv-console { order: -1; position: static; width: auto; height: auto; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(248, 251, 255, 0.8); border-radius: 22px; }
 .trv.flow .trv-console > * { position: static; transform: none; }
-.trv.flow .trv-mini,
+.trv.flow .trv-console__whole,
 .trv.flow .trv-route { display: none; }
 .trv.flow .trv-console__brand { font-size: 22px; width: 100%; }
 .trv.flow .trv-console__ask { width: 100%; height: auto; }
 .trv.flow .trv-console__ask h2 { white-space: normal; font-size: 22px; }
 .trv.flow .trv-console__units,
 .trv.flow .trv-console__depth { flex-wrap: wrap; }
-.trv.flow .trv-view { position: static; height: auto !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-.trv.flow .trv-world { position: static; transform: none !important; width: auto; height: auto; }
+.trv.flow .trv-view { position: static; width: auto; height: auto !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.trv.flow .trv-world { position: static; transform: none !important; width: auto !important; height: auto !important; }
 .trv.flow .trv-tracks { display: none; }
 .trv.flow .trv-world { display: flex; flex-direction: column; gap: 12px; }
 .trv.flow .trv-st,

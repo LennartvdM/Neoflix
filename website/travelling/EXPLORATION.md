@@ -10,11 +10,12 @@ is in `README.md`; this file is why they were tried.
 - **A question you skipped is nowhere at the end.** What you read is
   laid out; that there were questions you passed over is not said.
   Maybe it should not be.
-- **The route along the bottom and the signposts say the same thing**
-  about the next question. Two ways to say "next" (three with the arrow
-  in the panel); maybe one can go.
-- **The panel is a lot at once** when it first arrives, after a story
-  that showed one sentence at a time.
+- **The route and the signposts still both say "next".** The arrows in
+  the panel are gone (round 5); these two are different enough (the whole
+  line, one way) that it may be fine.
+- **The line under the name in the panel** ("A design study. Answers are
+  shortened ...") has to be there, but it is three lines of small print
+  beside the first question.
 
 ## For the owner
 
@@ -26,6 +27,29 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 5. The panel arrives in parts (2026-12-22)
+
+**Expected:** after four sentences, one at a time, the panel drops some
+twenty things on the reader at once. Its own rule is that a control
+arrives with what it controls; applied to its parts, most can wait.
+
+**Tried:** at the first answer there is the question, the four units and
+the first depth. A depth you have not stayed long enough for is a dot,
+and opens into its name when you reach it; pointing at the row opens
+them all. The view switch and the whole in small come after the first
+step, when there is a way walked to show in them. The arrows are gone:
+the wheel, the keys, the route and the signposts all do that.
+
+The dots say more than the names did: staying visibly *does* something,
+because a word comes out of it.
+
+**Found on the way:** under 900 px the page was unusable, and had been
+before this round: the map kept its desk size, so the cards were 19,863
+px wide and the panel lay far below them. Every earlier check had looked
+at the desk only. Repaired (stacked, panel first), not designed.
+
+**Kept.**
 
 ### 4. The tracks you can take from here (2026-12-22)
 

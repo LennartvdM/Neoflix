@@ -811,12 +811,20 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * view, the depth, the whole in small. It belongs to the questions, so
  * on the way in (the story) it is away, above the stage, and comes down
  * when the reader reaches the first one.
+ *
+ * Its parts arrive the same way, each with what it controls: at the
+ * first answer the question, the units and the first depth; a depth's
+ * name when you have stayed that long (until then it is a dot); the
+ * view switch and the whole in small after the first step, when there
+ * is a way walked to show in it. On and back are the wheel, the arrow
+ * keys, the route and the signposts; only a narrow window, which has
+ * neither of the last two, gets buttons for it.
  */
-function Console({ away, ends, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   return (
-    <section className={`trv-console is-panel${away ? ' is-away' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
+    <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
         <button type="button" onClick={onHome} tabIndex={tab} title="Back to the start of the path">
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
@@ -830,20 +838,22 @@ function Console({ away, ends, q, u, onStep, onHome, onGo, depth, held, onDepth,
       <div className="trv-console__ask">
         <b>{number(q)}</b>
         <h2>{question.question}</h2>
-        <span className="trv-console__steps">
-          <button type="button" aria-label="Previous question" disabled={q === 0} tabIndex={tab} onClick={() => onStep(-1)}>
-            ↑
-          </button>
-          <button
-            type="button"
-            aria-label="Next question"
-            disabled={ends && q === LAST}
-            tabIndex={tab}
-            onClick={() => onStep(1)}
-          >
-            ↓
-          </button>
-        </span>
+        {narrow ? (
+          <span className="trv-console__steps">
+            <button type="button" aria-label="Previous question" disabled={q === 0} tabIndex={tab} onClick={() => onStep(-1)}>
+              ↑
+            </button>
+            <button
+              type="button"
+              aria-label="Next question"
+              disabled={q === LAST}
+              tabIndex={tab}
+              onClick={() => onStep(1)}
+            >
+              ↓
+            </button>
+          </span>
+        ) : null}
       </div>
       <p className="trv-console__note">
         A design study. Answers are shortened from each unit’s own page; film lines are its subtitles.
@@ -863,7 +873,7 @@ function Console({ away, ends, q, u, onStep, onHome, onGo, depth, held, onDepth,
           </button>
         ))}
       </div>
-      <div className="trv-console__switch" role="group" aria-label="View">
+      <div className="trv-console__switch" role="group" aria-label="View" inert={hasWalked ? undefined : ''}>
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
@@ -882,11 +892,11 @@ function Console({ away, ends, q, u, onStep, onHome, onGo, depth, held, onDepth,
             tabIndex={tab}
             onClick={() => onDepth(i + 1)}
           >
-            {level.name}
+            <span>{level.name}</span>
           </button>
         ))}
       </div>
-      {children}
+      <div className="trv-console__whole" inert={hasWalked ? undefined : ''}>{children}</div>
     </section>
   );
 }
@@ -1273,8 +1283,9 @@ export default function Travelling() {
             away={onStory && !flow}
             q={q}
             u={u}
-            ends={flow}
-            onStep={(d) => (d > 0 && q === LAST ? toStory(CLOSING) : go(q + d, u))}
+            narrow={flow}
+            walked={flow || trail.length > 1}
+            onStep={(d) => go(q + d, u)}
             onHome={() => toStory(0)}
             onGo={go}
             depth={depth}

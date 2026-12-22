@@ -160,6 +160,11 @@ map. A walked cross-link is drawn on its own track (`walked`).
   order a unit meets them, a dark marker with the unit you are in, what
   you have walked in blue. Every stop is a link. They arrive with the
   thing they control, not before it.
+- **The panel's own parts do the same.** First the question, the units
+  and the first depth; a depth's name when you have stayed that long (a
+  dot until then); the view switch and the small matrix after the first
+  step (`.trv-console.walked`). On and back have no buttons in it, except
+  under 900 px, where there is no route.
 - **Back onto the way in:** up from the first question (↑ or a scroll
   up) is the last sentence again, and the panel goes away; the name in
   the panel goes to the first sentence.
