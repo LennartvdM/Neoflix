@@ -78,9 +78,10 @@ export const together = (...all) => {
   return g;
 };
 
-/** A small person in two pieces: the body, and a head that can still turn. `.look(x, y)`, `.lean(k)`. */
-export function figure({ tone, size = 1, hands = true }) {
+/** A small person in two pieces: the body, and a head that can still turn. `.look(x, y)`, `.lean(k)`. `pose(p)`: what they wear and hold. */
+export function figure({ tone, size = 1, hands = true, pose = null }) {
   const p = person({ tone });
+  pose?.(p);
   const { head, cap, left, right } = p.parts;
   cap.geometry = capGeometry(7, 22);
   cap.geometry.userData.asIs = true; // it is tilted: not to be made again from its points

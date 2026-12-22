@@ -354,7 +354,7 @@ export default function recorded({ scene }) {
     stuff
   );
   const people = PEOPLE.map(({ tone }) => {
-    const p = person({ tone });
+    const p = person({ tone }).mask();
     painted(p.parts.body.material);
     painted(p.parts.head.material);
     return p;

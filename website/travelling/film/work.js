@@ -50,7 +50,7 @@ export function work() {
       goes(u, hand);
       const [lx, ly, lz] = from(hand.x, hand.y, hand.z);
       const [rx, ry, rz] = from(TABLE.x - 0.3, TABLE.y + 0.26, TABLE.z + 0.16);
-      return { ...AT, lean: 0.3, down: 0.85, look: Math.sin(u * Math.PI * 2 - 0.3) * 0.2, lx, ly, lz, rx, ry, rz };
+      return { ...AT, mask: 1, lean: 0.3, down: 0.85, look: Math.sin(u * Math.PI * 2 - 0.3) * 0.2, lx, ly, lz, rx, ry, rz };
     },
     show({ here, keep = 0.3, ink }, clock) {
       grow(table, here);

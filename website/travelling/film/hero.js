@@ -82,7 +82,7 @@ export function makeHero() {
   line.run([...LOOP]);
   line.position.y = 0.62;
   const heads = [-1, 1].map((s) => {
-    const p = person({ tone: s < 0 ? ROLE.doctor : ROLE.nurse, size: 0.92 });
+    const p = person({ tone: s < 0 ? ROLE.doctor : ROLE.nurse, size: 0.92 }).mask();
     p.position.set(s * 0.98, 0.02, -0.36);
     doing.add(p);
     return p;

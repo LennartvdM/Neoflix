@@ -76,7 +76,7 @@ export default function yours({ scene }) {
   group.add(rig);
 
   const people = PEOPLE.map(({ x, z, turn, tone, up }, i) => {
-    const p = person({ tone });
+    const p = person({ tone }).mask();
     p.position.set(x, 0, z);
     p.rotation.y = turn;
     const same = who.same();

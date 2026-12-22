@@ -17,7 +17,7 @@
  *     ones, aside, stay shut until each is asked for on its own.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, mix, motes, person, seg, slab, span, thread, v3, wave } from '../kit.js';
+import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, mix, motes, person, seg, slab, span, thread, v3, wave } from '../kit.js';
 import { BOX } from '../hero.js';
 import { GATE, ONE, SMALL, TURN, arch, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
 
@@ -124,8 +124,8 @@ export default function family() {
   const gate = makeGate();
   const ones = SIDE.map(() => makeGate({ count: 26 }));
   const great = arch({ a: 2.84, foot: 1.7, b: 1.75, n: 2.9 }, 0.17, 0.52);
-  const parents = [person({ tone: '#e6ecf7', cap: false }), person({ tone: '#c6d4ec', cap: false })];
-  const guest = person({ tone: '#c6d4ec', cap: false });
+  const parents = [person({ tone: '#e6ecf7', hair: HAIR.dark, bun: true }), person({ tone: '#c6d4ec', hair: HAIR.fair })];
+  const guest = person({ tone: '#c6d4ec', hair: HAIR.grey });
   const kin = thread({ r: 0.022, from: INK.mint, to: INK.mint, steps: 90 });
   const word = thread({ r: 0.02, from: INK.mint, to: INK.iris, steps: 70 });
   const heart = ball(0.09, glow(INK.mint, 0.9));

@@ -24,7 +24,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice, wave } from '../kit.js';
+import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice, wave } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
@@ -124,9 +124,9 @@ export default function shown({ scene }) {
   const pair = new THREE.Group();
   const seatStuff = clay(INK.sky);
   const seatShape = new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0], [0.36, 0.005], [0.43, 0.05], [0.44, 0.2], [0.4, 0.3], [0, 0.32]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 48);
-  const parents = [0, 1].map(() => {
+  const parents = [0, 1].map((i) => {
     const seat = mesh(seatShape, seatStuff);
-    const p = person({ tone: '#d7e2f3', cap: false });
+    const p = person({ tone: '#d7e2f3', hair: i ? HAIR.fair : HAIR.dark, bun: !i });
     p.position.y = 0.3;
     const one = new THREE.Group();
     one.add(seat, p);

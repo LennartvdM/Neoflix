@@ -34,9 +34,10 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { INK, ROLE, clamp, ease, grow, clay, glow, mesh, mix, person, seg, slab, span, v3 } from './kit.js';
+import { INK, ROLE, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
+import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
@@ -85,6 +86,57 @@ export const TAKE = { there: 2.5, hands: 2.75, works: 3.5 };
 /** From here on it goes round, as long as anyone is looking. */
 const ROUNDS = { from: 6.6, every: 13 };
 const EYE = 1.42;
+
+/** Who else is there: x (toward `side`), z, which way they face (then x, z of what), and what they look at in turn. */
+const CREW = [
+  // Hands on it from the other side.
+  { x: -1.24, z: -0.55, tone: ROLE.other, to: [0, 0], holds: [[-0.24, 0.8, 0.42], [0.26, 0.84, 0.44]], lean: 0.3, eyes: [0.7, 0.55] },
+  // Keeps things ready.
+  { x: -0.62, z: -1.75, tone: ROLE.guide, to: [0.1, 0.2], holds: [[-0.2, 0.78, 0.42], [0.2, 0.78, 0.42]], with: tray, lean: 0.08, eyes: [0.15, 0.7] },
+  // Watches how the child is doing.
+  { x: 1.75, z: -0.75, tone: ROLE.doctor, to: [1.5, -2.2], holds: [[-0.3, 0.86, 0.34], [0.4, 0.55, 0.12]], lean: 0.05, eyes: [0, -0.1] },
+  // Is here to learn.
+  { x: -2.15, z: -1.35, tone: '#a5b4f5', to: [0, 0], holds: [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]], lean: 0.12, eyes: [0.1, 0.3] },
+];
+function tray() {
+  const top = slab(0.5, 0.3, 0.04, clay('#ffffff'), { r: 0.07, bevel: 0.012 });
+  top.rotation.x = -Math.PI / 2;
+  const [a, b] = [pill(0.016, 0.2, clay(INK.sky)), pill(0.016, 0.14, clay(INK.teal))];
+  a.rotation.set(Math.PI / 2, 0, 0.4);
+  b.rotation.set(Math.PI / 2, 0, -0.3);
+  a.position.set(-0.1, 0.035, 0);
+  b.position.set(0.1, 0.035, 0.02);
+  const all = bake(together(top, a, b));
+  all.position.set(0, 0.8, 0.5);
+  return all;
+}
+/** Heart and breath, on a stand. */
+function monitor() {
+  const g = new THREE.Group();
+  const [w, h] = [0.86, 0.6];
+  const shell = slab(w, h, 0.1, clay('#ffffff'), { r: 0.09 });
+  const glass = slab(w - 0.12, h - 0.12, 0.03, clay('#5f74cf'), { r: 0.06, bevel: 0.008 });
+  glass.position.z = 0.045;
+  const pole = pill(0.03, 1.15, clay(INK.sky));
+  pole.position.set(0, -0.85, -0.05);
+  const foot = mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.05, 28), clay(INK.sky));
+  foot.position.set(0, -1.47, -0.05);
+  const lines = [[INK.mint, 0.1, 9], ['#ffffff', -0.11, 4]].map(([tone, y, often]) => {
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.2, 0.16), new THREE.ShaderMaterial({
+      transparent: true, uniforms: { t: { value: 0 }, tone: { value: new THREE.Color(tone) } },
+      vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: `uniform float t; uniform vec3 tone; varying vec2 vU; void main(){ float x=vU.x*${often.toFixed(1)}*2.; float y=.5+.36*${often > 5 ? 'pow(.5+.5*sin(x),9.)-.12' : 'sin(x)'}; float w=fwidth(vU.y-y)*1.2+.035; float a=1.-smoothstep(w*.5,w,abs(vU.y-y)); float gap=fract(vU.x-t); gl_FragColor=vec4(tone,a*smoothstep(0.,.25,gap)); 
+#include <colorspace_fragment>
+}`,
+    }));
+    o.position.set(0, y, 0.068);
+    g.add(o);
+    return o.material.uniforms.t;
+  });
+  g.add(bake(together(shell, glass, pole, foot)));
+  g.beat = (clock) => lines.forEach((t, i) => (t.value = (clock * (i ? 0.2 : 0.34)) % 1));
+  return g;
+}
 
 /** The room where it happens. The door is in the wall behind us, at `NEAR` (corridors.js). */
 const NEAR = 2.6;
@@ -171,8 +223,18 @@ function recorder(outer) {
   top.position.set(0, 1.0 - 0.38, 0);
   room.add(work, post, top);
 
-  const mate = person({ tone: ROLE.nurse });
+  const mate = person({ tone: ROLE.nurse }).mask();
   room.add(mate);
+  // And the rest of the team (the owner, 2026-12-22: "still only staffed by one assistant"). From the
+  // side of whoever stands across, which is another one in every recording (`side`).
+  const crew = CREW.map(({ tone, holds, with: brings }) => {
+    const p = figure({ tone, pose: (o) => o.mask().hands(...holds) });
+    if (brings) p.add(brings());
+    room.add(p);
+    return p;
+  });
+  const vitals = monitor();
+  room.add(vitals);
 
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
@@ -393,6 +455,21 @@ function recorder(outer) {
     const alone = n ? 0 : ease.sine(now.alone);
     mate.visible = alone < 0.99;
     mate.position.x = who.side * (0.5 + 1.7 * alone);
+    crew.forEach((p, i) => {
+      const { x, z, to: [tx, tz], lean, eyes } = CREW[i];
+      p.visible = mate.visible;
+      if (!p.visible) return;
+      const at = who.side * x;
+      p.position.set(at + Math.sign(at) * 2.4 * alone, 0, z);
+      p.rotation.y = Math.atan2(who.side * tx - at, tz - z);
+      // Down to the child; now and then up, to the one it is about.
+      const glance = span((clock + i * 2.3 + n) % 8.5, 5, 5.3, 6.5, 6.9);
+      const us = Math.atan2(-at, END - z) - p.rotation.y;
+      p.look(mix(0, clamp(Math.atan2(Math.sin(us), Math.cos(us)), -1.1, 1.1), glance), mix(eyes[1], -0.05, glance)).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2));
+    });
+    vitals.position.set(who.side * 1.55, 1.52, -2.3);
+    vitals.rotation.y = -0.42 * who.side;
+    vitals.beat(clock);
 
     // ── the head it is on ──
     // The first may still be on its way in, through a door.

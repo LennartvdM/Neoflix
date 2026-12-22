@@ -18,10 +18,9 @@
  *   KINDS.bed.pace                metres a second; `long`: half of its length
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, ball as round, capGeometry, clay, mesh, person, v3 } from './kit.js';
+import { HAIR, HEAD, INK, ROLE, ball as round, capGeometry, clay, hair as locks, mesh, person, v3 } from './kit.js';
 import { bake, together } from './scenes/changed-bits.js';
 
-const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#dfe6f2' };
 const GOWN = '#dcebf6';
 const STEP = 0.52; // metres
 
@@ -52,18 +51,9 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
   head.clear();
   if (hair) {
     // Where hair and face meet is a line you see: both keep more facets there.
-    const fine = (r) => new THREE.SphereGeometry(r, 36, 26);
-    head.geometry = fine(HEAD.r);
-    const top = plain(fine(HEAD.r * 1.04), clay(hair));
+    head.geometry = new THREE.SphereGeometry(HEAD.r, 36, 26);
     head.geometry.userData.asIs = true;
-    top.scale.set(1.02, 0.95, 0.94);
-    top.position.set(0, 0.055, -0.055);
-    head.add(top);
-    if (bun) {
-      const knot = ball(0.12, clay(hair));
-      knot.position.set(0, 0.29, -0.2);
-      head.add(knot);
-    }
+    head.add(locks(hair, { bun }));
   } else {
     const geo = capGeometry(8, 26);
     geo.userData.asIs = true;
@@ -198,7 +188,7 @@ const MADE = {
   },
   /** The floor has to shine. */
   janitor(fig, one) {
-    const p = fig({ tone: '#6e80bd' });
+    const p = fig({ tone: '#6e80bd', hair: HAIR.fair });
     const mop = one(put(pill(0.024, 1.25, clay('#ffffff')), 0, 0.68, 0), put(slab(0.5, 0.17, 0.08, clay(INK.mint), { r: 0.06 }), 0, 0.05, 0.02, flat));
     const cart = one(
       put(slab(0.5, 0.42, 0.42, clay(INK.mint), { r: 0.1 }), 0, 0.34, 0), put(slab(0.44, 0.06, 0.36, clay('#e9f7fa'), { r: 0.03 }), 0, 0.56, 0),

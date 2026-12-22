@@ -25,7 +25,7 @@
  * Every unit's loop runs from when it was chosen (`loop` in shown.js).
  */
 import * as THREE from 'three';
-import { INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
+import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
@@ -272,8 +272,8 @@ export default function kept({ scene }) {
     // On this side the window reaches far (captions.js): so a longer way, and more time for it.
     { x: 1.4, from: 11, tone: ROLE.nurse, early: 1.1, late: 1.1 },
   ].map((one) => ({ ...one, p: person({ tone: one.tone, size: 0.92 }) }));
-  const visitor = person({ tone: ROLE.nurse });
-  const guard = person({ tone: ROLE.doctor });
+  const visitor = person({ tone: ROLE.nurse, hair: HAIR.grey });
+  const guard = person({ tone: ROLE.doctor, hair: HAIR.dark });
   crowd.forEach(({ p }) => group.add(p));
   group.add(visitor, guard);
   const cabinet = new THREE.Group();
@@ -329,7 +329,7 @@ export default function kept({ scene }) {
     return { g, ball, tail };
   });
   const parents = [-1, 1].map((side) => {
-    const p = person({ tone: '#d7e2f3', size: 0.84, cap: false });
+    const p = person({ tone: '#d7e2f3', size: 0.84, hair: side < 0 ? HAIR.dark : HAIR.fair, bun: side < 0 });
     p.position.set(-0.62 + side * 0.4, 0, 1.55);
     group.add(p);
     return p;

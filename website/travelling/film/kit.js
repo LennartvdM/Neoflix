@@ -9,6 +9,7 @@
  * visitor can leave in the middle, and a test can look at frame 3.2.
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export const INK = {
   porcelain: '#f6f8fc',
@@ -124,7 +125,9 @@ export const HEAD = { r: 0.31, y: 1.2 };
 /**
  * The cap everyone on a ward wears, round the origin of a head that looks
  * along +z. It leaves the front free, and so a head without a face still
- * shows which way it looks. In the tone of the body.
+ * shows which way it looks. In the tone of the body. Behind, it is tied:
+ * a bow and two ends (the owner, 2026-12-22: "little tied strings behind
+ * their caps … available at all times"), part of every cap there is.
  */
 export function capGeometry(steps = 14, sides = 40, r = HEAD.r) {
   const points = [];
@@ -133,7 +136,71 @@ export function capGeometry(steps = 14, sides = 40, r = HEAD.r) {
   // A soft edge, back onto the head.
   for (const [k, a] of [[1.05, 0.04], [1.02, 0.065], [0.97, 0.06]]) points.push(new THREE.Vector2(Math.sin(end + a) * r * k, Math.cos(end + a) * r * k));
   // The lathe wants to go up: from the edge to the crown.
-  return new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92);
+  return mergeGeometries([new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), ...bow(steps > 9 ? 2 : 1).map((o) => o.scale(r / HEAD.r, r / HEAD.r, r / HEAD.r))]);
+}
+/** The strings of a cap, tied: a knot, two loops, two ends that hang free of the back. */
+function bow(fine) {
+  const [y, z] = [-0.19, -0.292]; // low, at the neck: higher up, and from the side, it is an ear
+  const knot = new THREE.SphereGeometry(0.034, 7 * fine, 5 * fine).translate(0, y, z);
+  return [knot, ...[-1, 1].flatMap((s) => [
+    new THREE.TorusGeometry(0.05, 0.016, 4 * fine, 9 * fine).scale(1.35, 0.5, 1).translate(s * 0.085, 0, 0).rotateZ(s * -0.5).rotateY(s * 0.35).translate(0, y, z - 0.015),
+    new THREE.CapsuleGeometry(0.02, 0.21 + 0.04 * s, fine, 5 * fine).scale(1, 1, 0.5).translate(0, -0.125 - 0.02 * s, 0).rotateZ(s * 0.3).rotateX(0.55).translate(s * 0.012, y, z - 0.01),
+  ])];
+}
+
+/**
+ * What they wear over nose and mouth when they work at the table (the
+ * owner, 2026-12-22): three folds, and a band round the head. Between it
+ * and the cap is a strip of face, and that is where they look from.
+ */
+let masks = null;
+function maskGeometry(r = HEAD.r) {
+  const [nx, ny] = [22, 14];
+  const [pos, idx] = [[], []];
+  for (let j = 0; j <= ny; j += 1) {
+    const v = j / ny;
+    const pitch = mix(0.1, -1.05, v);
+    for (let i = 0; i <= nx; i += 1) {
+      const u = (i / nx) * 2 - 1;
+      const yaw = u * mix(1.05, 0.8, v);
+      const hem = clamp(Math.min((1 - Math.abs(u)) * 7, v * 9, (1 - v) * 9));
+      const far = r * (1 + 0.05 * hem + (1 - u * u) * (0.07 * Math.sin(Math.PI * v) + 0.014 * hem * Math.sin(v * Math.PI * 6)));
+      pos.push(far * Math.sin(yaw) * Math.cos(pitch), far * Math.sin(pitch), far * Math.cos(yaw) * Math.cos(pitch));
+      if (i < nx && j < ny) {
+        const a = j * (nx + 1) + i;
+        idx.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2);
+      }
+    }
+  }
+  const front = new THREE.BufferGeometry();
+  front.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  front.setIndex(idx);
+  front.computeVertexNormals();
+  const band = (at, wide, y, tilt) => {
+    const o = new THREE.TorusGeometry(wide, 0.011, 6, 30, Math.PI * 2 - at * 2).rotateZ(Math.PI / 2 + at).rotateX(Math.PI / 2 + tilt).translate(0, y, 0);
+    o.deleteAttribute('uv');
+    return o;
+  };
+  return mergeGeometries([front, band(1.0, r * 1.068, 0.012, 0.16), band(0.95, r * 0.9, -0.17, -0.1)]);
+}
+
+/** Who does not work in the ward has hair, and no cap (the owner, 2026-12-22: "patients and non-medical staff shouldn't wear caps"). */
+export const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#dfe6f2' };
+/** Round the origin of a head, as a cap; `bun`: a knot at the back. */
+export function hair(tone, { bun = false } = {}) {
+  const g = new THREE.Group();
+  const stuff = clay(tone);
+  const top = mesh(new THREE.SphereGeometry(HEAD.r * 1.04, 36, 26), stuff);
+  top.scale.set(1.02, 0.95, 0.94);
+  top.position.set(0, 0.055, -0.055);
+  g.add(top);
+  if (bun) {
+    const knot = mesh(new THREE.SphereGeometry(0.12, 18, 12), stuff);
+    knot.position.set(0, 0.29, -0.2);
+    g.add(knot);
+  }
+  g.traverse((o) => o.isMesh && (o.geometry.userData.asIs = true));
+  return g;
 }
 
 /**
@@ -144,8 +211,9 @@ export function capGeometry(steps = 14, sides = 40, r = HEAD.r) {
  *   .lean(k)      the whole body, forward
  *   .hands(l, r)  two [x, y, z], from the person's own middle
  *   .bob(t, n)    small life, never the same for two people
+ *   .mask(k)      over nose and mouth, for at the table; below 1 it slips under the chin and is gone
  */
-export function person({ tone = ROLE.other, size = 1, cap = true } = {}) {
+export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = false, cap = !locks } = {}) {
   const g = new THREE.Group();
   // Turned first, then leaning: forward is where they look.
   g.rotation.order = 'YXZ';
@@ -162,6 +230,7 @@ export function person({ tone = ROLE.other, size = 1, cap = true } = {}) {
   const hat = mesh(capGeometry(), stuff);
   hat.visible = cap;
   head.add(hat);
+  if (locks) head.add(hair(locks, { bun }));
   const [left, right] = [ball(0.085, head.material), ball(0.085, head.material)];
   const upper = new THREE.Group();
   upper.add(head, left, right);
@@ -187,6 +256,18 @@ export function person({ tone = ROLE.other, size = 1, cap = true } = {}) {
       const k = Math.sin(t * (0.9 + rnd(n) * 0.5) + n * 2.1);
       upper.position.y = k * 0.018;
       body.scale.y = 1 + k * 0.008;
+      return g;
+    },
+    mask(k = 1) {
+      if (!g.parts.mask) {
+        if (k < 0.01) return g;
+        masks ??= maskGeometry();
+        head.add((g.parts.mask = mesh(masks, clay('#a4dce6'))));
+      }
+      const { mask } = g.parts;
+      mask.visible = k > 0.01;
+      mask.rotation.x = 0.8 * (1 - k);
+      mask.scale.setScalar(mix(0.88, 1, clamp(k)));
       return g;
     },
     tone(color) {

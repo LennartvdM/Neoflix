@@ -15,7 +15,7 @@
  * a parent how to hold their child, and lets go.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, breath, clamp, clay, ease, grow, infant, mix, person, pill, rim, seg, slab, span, voice } from '../kit.js';
+import { HAIR, HEAD, hair, INK, ROLE, ball, breath, clamp, clay, ease, grow, infant, mix, person, pill, rim, seg, slab, span, voice } from '../kit.js';
 import { BOX } from '../hero.js';
 import { worn } from '../thinker.js';
 import { SET, parcel } from './packet.js';
@@ -68,6 +68,10 @@ function bedside(into) {
   pillow.rotation.set(-Math.PI / 2, -0.45, 0);
   pillow.position.set(-0.23, 0.78, 0.06);
   const head = ball(0.24, clay('#f7f9fd'));
+  const locks = hair(HAIR.grey);
+  locks.scale.setScalar(0.24 / HEAD.r);
+  locks.rotation.set(-0.9, 0, 0.9, 'ZXY'); // they lie
+  head.add(locks);
   head.position.set(-0.16, 0.9, 0.08);
   const palm = ball(0.07, head.material);
   palm.position.set(0.2, 0.84, 0.0);
@@ -110,7 +114,7 @@ function walking(into) {
       return post;
     })];
   });
-  const walker = person({ tone: '#ffffff', cap: false });
+  const walker = person({ tone: '#ffffff', hair: HAIR.grey });
   const guide = person({ tone: ROLE.nurse });
   worn(guide);
   into.add(...bars, walker, guide);
@@ -147,7 +151,7 @@ function walking(into) {
 
 /** Everyday care: how to hold them. And then you let go. */
 function holding(into) {
-  const parent = person({ tone: INK.porcelain, cap: false });
+  const parent = person({ tone: INK.porcelain, hair: HAIR.dark, bun: true });
   const nurse = person({ tone: ROLE.guide });
   worn(nurse);
   const child = infant({ size: 0.62 });

@@ -74,7 +74,7 @@ export default function moment({ scene }) {
   // From its tower to the hand.
   const cable = thread({ r: 0.022, from: '#9fb0dc', to: '#9fb0dc', steps: 60 });
   cable.children[1].visible = false;
-  const team = TEAM.map(({ tone }) => person({ tone }));
+  const team = TEAM.map(({ tone }) => person({ tone }).mask());
   // What the one behind the table keeps ready.
   const tray = new THREE.Group();
   const plate = slab(0.46, 0.28, 0.04, clay('#ffffff'), { r: 0.07, bevel: 0.012 });

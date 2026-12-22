@@ -17,7 +17,7 @@
  *   one.put(how, clock)          stands, looks, thinks like this (see REST)
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3 } from './kit.js';
+import { INK, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3 } from './kit.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 
 export const REST = {
@@ -27,6 +27,7 @@ export const REST = {
   bx: 1.0, by: 2.6, bz: -0.2, bubble: 1, // where their thought is, and how large (0 none)
   cam: 0, // the camera on their forehead
   lit: 1, // and its light
+  mask: 0, // at the table they wear one
 };
 /** A place in the room, from where they stand (`x`, `y`, `z`, `turn`): what their hands want. */
 export const reach = ({ x, y = 0, z, turn = 0 }, [tx, ty, tz]) => {
@@ -64,13 +65,10 @@ export function notion(mark) {
 
 /** Where on a head the camera sits. */
 export const BROW = { y: 0.17, z: 0.325 };
-/** The camera they wear, for on a head; or in someone's hands (`offer`). `.lit(k)`: its light. */
+/** The camera they wear, for on a head; or in someone's hands (`offer`). No band: it simply sits there (the owner). `.lit(k)`: its light. */
 export function headset() {
   const g = new THREE.Group();
   const deep = clay('#5068d8'); // it is what this is about: it stands out from whoever wears it
-  const strap = hoop(HEAD.r * 1.06, 0.026, deep);
-  strap.rotation.x = Math.PI / 2 - 0.2;
-  strap.position.y = 0.09;
   const body = slab(0.25, 0.165, 0.11, deep, { r: 0.045 });
   body.position.set(0, BROW.y, BROW.z);
   const eye = glow(INK.mint, 0.8);
@@ -79,7 +77,7 @@ export function headset() {
   const lens = ball(0.055, eye);
   lens.position.set(0.045, BROW.y, BROW.z + 0.052);
   lens.scale.z = 0.5;
-  g.add(strap, body, ring, lens);
+  g.add(body, ring, lens);
   g.lit = (k) => {
     eye.color.set(INK.sky).lerp(MINT, k);
     eye.emissiveIntensity = 0.8 * k;
@@ -182,7 +180,7 @@ function make(scene) {
       one.visible = s.size > 0.004;
       one.scale.setScalar(Math.max(s.size, 0.001));
       one.position.set(s.x, s.y, s.z);
-      one.look(s.look, s.down).lean(s.lean).hands([s.lx, s.ly, s.lz], [s.rx, s.ry, s.rz]).bob(clock, 3);
+      one.look(s.look, s.down).lean(s.lean).hands([s.lx, s.ly, s.lz], [s.rx, s.ry, s.rz]).bob(clock, 3).mask(s.mask);
       one.rotation.y = s.turn;
       one.rotation.z = s.roll;
       camera.visible = s.cam > 0.01;
