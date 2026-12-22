@@ -32,7 +32,8 @@ import { OWNER_GITHUB, STATED } from '../../../holders.config.js';
 import { pageIcon } from '../site/pageIcons.js';
 import { href, go, useRoute } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
-import { outline } from '../../core/summary.js';
+import { isOwnGroup, outline, toolboxGroups } from '../../core/summary.js';
+import { isOwnPage } from '../../../pages/toolbox/address.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
 import { useChangeAddress, useNewPage } from './newPage.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
@@ -141,6 +142,7 @@ export default function Sidebar() {
   const ctx = {
     course,
     currentRel, expanded, toggleExpanded, drag, setDrag, drop, setDrop, renaming, setRenaming, pages, drafts,
+    dragging: drag && tree ? findPath(tree, drag) : null,
     openIcon: (rel, anchor) => setIconFor({ rel, anchor }),
     async onAdd(where) {
       const rel = await newPage.page(where);
@@ -150,9 +152,10 @@ export default function Sidebar() {
     onAddress: (node) => changeAddressOf(node, currentRel),
     async onDelete(node) {
       const n = countNodes(node);
+      const after = afterDelete(node.path);
       const ok = await ask.confirm({
         title: `Delete “${node.title}”?`,
-        message: n > 1 ? `This also deletes its ${n - 1} sub-page${n > 2 ? 's' : ''}. ${AFTER_DELETE}` : AFTER_DELETE,
+        message: n > 1 ? `This also deletes its ${n - 1} sub-page${n > 2 ? 's' : ''}. ${after}` : after,
         confirmLabel: 'Delete',
         tone: 'danger',
       });
@@ -206,11 +209,14 @@ export default function Sidebar() {
         <div data-tour="site">
         <div className="st-nav-section">
           <span>Site pages</span>
+          <IconButton icon={Plus} size="sm" label="New page of the site" onClick={() => tree && newPage.own()} />
         </div>
         {SITE_PAGES.filter((p) => mayEdit(p, role)).map((p) => {
           const Row = p.off ? OffPageLink : SitePageLink;
           return <Row key={p.id} page={p} active={route.view === 'site' && route.rest === p.id} />;
         })}
+        {/* The ones made here (toolbox/address.js), each at an address of its own. */}
+        {tree?.groups.filter(isOwnGroup).map((g) => g.items.map((n) => <TreeItem key={n.id} node={n} depth={0} ctx={ctx} />))}
         </div>
 
         <div data-tour="tree">
@@ -221,7 +227,7 @@ export default function Sidebar() {
               placement="bottom-end"
               trigger={(p) => <IconButton {...p} icon={Plus} size="sm" label="Add" />}
               items={[
-                { label: 'New page…', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: tree.groups[tree.groups.length - 1].id }) },
+                { label: 'New page…', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: toolboxGroups(tree).at(-1)?.id }) },
                 {
                   label: 'New level…',
                   icon: Layers,
@@ -234,8 +240,8 @@ export default function Sidebar() {
         {!tree ? (
           <TreeSkeleton />
         ) : (
-          tree.groups.map((g, gi) => (
-            <Group key={g.id} group={g} first={gi === 0} last={gi === tree.groups.length - 1} ctx={ctx} />
+          toolboxGroups(tree).map((g, gi, all) => (
+            <Group key={g.id} group={g} first={gi === 0} last={gi === all.length - 1} ctx={ctx} />
           ))
         )}
         </div>
@@ -290,7 +296,8 @@ function findPath(tree, id) {
   return out;
 }
 
-const AFTER_DELETE = 'Links and printed codes that lead here will open the page above it. You can undo by discarding the change before it is saved.';
+const afterDelete = (rel) =>
+  `Links and printed codes that lead here will open ${/^pages\/[^/]+$/.test(rel) ? 'the homepage' : 'the page above it'}. You can undo by discarding the change before it is saved.`;
 function countNodes(n) {
   return 1 + n.children.reduce((a, c) => a + countNodes(c), 0);
 }
@@ -366,7 +373,7 @@ function Group({ group, first, last, ctx }) {
           style={{ marginTop: 8, fontWeight: 600, color: 'var(--st-text)', fontSize: 13 }}
           onClick={() => !renaming && ctx.toggleExpanded(key)}
           onDragOver={(e) => {
-            if (!ctx.drag) return;
+            if (!ctx.drag || isOwnPage(ctx.dragging)) return;
             e.preventDefault();
             ctx.setDrop({ id: group.id, zone: 'group' });
           }}
@@ -440,7 +447,8 @@ function TreeItem({ node, depth, ctx }) {
   const drop = ctx.drop?.id === node.id ? ctx.drop.zone : undefined;
 
   const onDragOver = (e) => {
-    if (!ctx.drag || ctx.drag === node.id) return;
+    // A page of the site's own and one of the toolbox don't change places: the address says which it is.
+    if (!ctx.drag || ctx.drag === node.id || isOwnPage(ctx.dragging) !== isOwnPage(node.path)) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
     const r = ref.current.getBoundingClientRect();
@@ -519,7 +527,8 @@ function TreeItem({ node, depth, ctx }) {
             <ChevronRight size={14} />
           </button>
         ) : (
-          <span className="st-chevron-spacer" />
+          // The site's own pages line up with the rest of the site's pages above them.
+          (depth > 0 || !isOwnPage(node.path)) && <span className="st-chevron-spacer" />
         )}
         <span className="st-nav-emoji" aria-hidden="true">
           {meta?.icon || <KindIcon size={14} color={KindIcon === FileText ? 'var(--st-faint)' : 'var(--st-accent)'} />}

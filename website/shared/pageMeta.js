@@ -12,6 +12,7 @@
 import { shortAuthors, yearOf } from '../pages/publications/paper.js';
 import { SITE_NAME, SITE_URL, TOOLBOX_NAME } from '../site.config.js';
 import { isClosed } from './contributions.js';
+import { isOwnPage, slugAt } from '../pages/toolbox/address.js';
 import { OG_IMAGE_ALT, ROUTE_META } from './routeMeta.js';
 
 export const DEFAULT_OG_IMAGE = '/og-preview.png';
@@ -40,7 +41,7 @@ function paperFacts(paper) {
 }
 
 /**
- * Meta for one toolbox page.
+ * Meta for one toolbox page, or one of the site's own pages (address.js).
  *
  * `page` is an entry from the docs manifest ({ title, label?, description }).
  * Only 14 of the 74 pages carry a description of their own, so the rest
@@ -52,6 +53,7 @@ function paperFacts(paper) {
 export function toolboxRouteMeta(slug, page, leadText) {
   // `label` is a level's page: "Level 2: In Action" (build-docs.mjs).
   const title = page?.label || page?.title || 'Toolbox';
+  const place = isOwnPage(slug) ? SITE_NAME : TOOLBOX_NAME;
   const authored = String(page?.description || '').trim();
   const lead = String(leadText || '').trim();
 
@@ -67,11 +69,11 @@ export function toolboxRouteMeta(slug, page, leadText) {
     description =
       authored ||
       lead ||
-      `${title}, in the ${TOOLBOX_NAME}.`;
+      (isOwnPage(slug) ? `${title}, on ${SITE_NAME}.` : `${title}, in the ${TOOLBOX_NAME}.`);
   }
 
   return {
-    title: slug ? `${title} | ${TOOLBOX_NAME}` : ROUTE_META['/toolbox'].title,
+    title: slug ? `${title} | ${place}` : ROUTE_META['/toolbox'].title,
     description: clampDescription(description),
   };
 }
@@ -118,6 +120,10 @@ export function resolveRouteMeta(pathname, { docsPages, leadTextFor, resolveSlug
     if (!page && slug) return withDefaults(ROUTE_META['/toolbox'], path);
     return withDefaults(toolboxRouteMeta(slug, page, leadTextFor ? leadTextFor(slug) : ''), path);
   }
+
+  // A page of the site's own, made in the Studio.
+  const own = ROUTE_META[path] ? null : slugAt(path);
+  if (own && docsPages?.[own]) return withDefaults(toolboxRouteMeta(own, docsPages[own], leadTextFor ? leadTextFor(own) : ''), path);
 
   return withDefaults((!isClosed(path) && ROUTE_META[path]) || ROUTE_META['/'], path);
 }

@@ -100,7 +100,9 @@ Most folders have a `README.md` with what is in them and which traps are there.
     `pages/toolbox/movedPages.js`, straight to where it is now; rows are never
     removed. The Studio does this by itself. Only the first page,
    `docs-content/README.md`, has no address to change: it is `/toolbox`, the
-   toolbox's own front door, and stays there. **Nobody types a number** in a
+   toolbox's own front door, and stays there. A file in `docs-content/pages/` is
+    not the toolbox's: it stands at the top of the site (`pages/about-us.md` is
+    `/about-us`). Never write out such an address; `pages/toolbox/address.js` does. **Nobody types a number** in a
     title or a file name: the site counts levels, chapters and pages from
     `SUMMARY.md`, where `* Level: […]` and `* Phase: […]` mark those.
 

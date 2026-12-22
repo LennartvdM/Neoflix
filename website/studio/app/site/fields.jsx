@@ -6,6 +6,7 @@
  */
 import React, { useMemo, useRef, useState } from 'react';
 import { Bold, Italic, Link2, BookOpen, Heading3, List, Eye, PenLine, Columns2, AlertTriangle, Check, Smartphone, Tablet, Laptop, Plus, X } from 'lucide-react';
+import { pathOf } from '../../../pages/toolbox/address.js';
 import { renderMarkdown } from '../../../lib/utils/renderMarkdown.js';
 import { AutoTextarea, Badge, IconButton, Segmented, useAsk } from '../components/ui.jsx';
 import { pickPage } from '../components/pickers.jsx';
@@ -205,7 +206,7 @@ export function MarkdownField({ file, path, label, minRows = 8 }) {
       if (!rel) return;
       const slug = pages[docAbs(rel)]?.slug;
       if (slug == null) return;
-      url = `/toolbox/${slug}`;
+      url = pathOf(slug);
     } else {
       url = await ask.prompt({ title: 'Add a link', message: 'Web address', placeholder: 'https://…', confirmLabel: 'Add link' });
       if (!url) return;

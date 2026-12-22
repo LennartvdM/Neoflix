@@ -42,9 +42,10 @@ export const readLegacy = (text) => getField(text, 'legacySlugMap') || {};
  * gets `word` as the last part of its address. The part before it is where
  * the page stands in the tree now. → { slug, from, files: Map(old → new) },
  * paths relative to docs-content/. `files` is empty when nothing changes.
- * An address that is taken gets a number after it, as a new page's does.
+ * An address that is taken gets a number after it, as a new page's does;
+ * `needed` are those the site uses itself (toolbox/address.js).
  */
-export function planMove({ node, parent, word, files, moved, legacy }) {
+export function planMove({ node, parent, word, files, moved, legacy, needed = [] }) {
   const from = slugOf(node.path);
   const cut = from.lastIndexOf('/');
   const dir = parent ? folderInside(parent) : cut < 0 ? '' : from.slice(0, cut);
@@ -52,7 +53,7 @@ export function planMove({ node, parent, word, files, moved, legacy }) {
   const own = new Set(pages.map(slugOf).filter((s) => under(s, from)));
   const others = pages.map(slugOf).filter((s) => !own.has(s)).map((s) => s.toLowerCase());
   // An address of its own from before may be its address again; anyone else's may not.
-  const kept = [...Object.keys(moved).filter((k) => !own.has(moved[k])), ...Object.keys(legacy)].map((s) => s.toLowerCase());
+  const kept = [...Object.keys(moved).filter((k) => !own.has(moved[k])), ...Object.keys(legacy), ...needed].map((s) => s.toLowerCase());
   const taken = (s) => [...others, ...kept].some((t) => under(t, s.toLowerCase())) || /^(summary|readme)$/i.test(s);
 
   const base = `${dir ? `${dir}/` : ''}${slugify(word)}`;

@@ -35,6 +35,7 @@
  * }
  */
 import { toolboxRouteMeta } from '../../../shared/pageMeta.js';
+import { pathOf } from '../../../pages/toolbox/address.js';
 import { TOOLBOX_NAME } from '../../../site.config.js';
 
 // ---------------------------------------------------------------------------
@@ -104,7 +105,7 @@ function readership(facts) {
   return { has: !!facts.traffic, views, rank };
 }
 const MOST_READ = (x) => (x.traffic ? `One of the ${TOP} most-read pages` : 'Known to be much read (no visitor numbers here)');
-const pagePath = (p) => (p.slug ? `/toolbox/${p.slug}` : '/toolbox');
+const pagePath = (p) => pathOf(p.slug);
 
 function pageSubject(p, r) {
   const views = r.views.get(pagePath(p)) || 0;

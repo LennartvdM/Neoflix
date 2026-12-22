@@ -11,6 +11,7 @@ what's on screen to the file it lives in.
 | `publications/` | `/publications` and `/publications/<paper>` |
 | `toolbox/` | `/toolbox` and everything under it |
 | `privacy/` | `/privacy`: what the site knows about readers and editors. Describes the code, so it changes with it; Google's sign-in screen links to it |
+| `own/` | the pages made in the Studio, at an address of their own (`/about-us`). Their text is in `docs-content/pages/`; this draws it |
 | `not-found/` | anything else |
 
 Each folder holds both surfaces — the laptop version and the phone version —

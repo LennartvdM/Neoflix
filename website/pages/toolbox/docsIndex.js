@@ -6,20 +6,23 @@ import manifest from '../../generated/docs-manifest.json';
 import legacySlugMap from './legacySlugMap';
 import { MOVED_PAGES } from './movedPages';
 import { buildTopology, nameOf } from './topology';
+import { slugAt } from './address.js';
 
 // What the toolbox is made of. For every visitor these are set once, from
 // the build's manifest, and never change. They are `let` for one reader
 // only: the editor, whose preview tab is handed her working version by
 // the Studio (showDraft, below) — the importers' bindings follow.
 export let navSections; //  the table of contents, as SUMMARY.md has it
-export let pageMeta; //     slug → { title, label?, description, file, source }
+export let pageMeta; //     slug → { title, label?, description, file, source }, the site's own pages included (address.js)
 export let orderedSlugs; // every page in reading order: previous/next, search
 export let topology; //     the toolbox as a course — levels, phases, chapters (topology.js)
+let ownPages; // the site's own pages, as SUMMARY.md nests them: no part of the toolbox's navigation
 let navTitles;
 
 function adopt(from) {
   navSections = from.sections || [];
   pageMeta = from.pages || {};
+  ownPages = from.own || [];
   const order = [];
   const walk = (items) => {
     for (const item of items || []) {
@@ -92,7 +95,7 @@ export function resolveSlug(input) {
   if (!input) return '';
   // Accept leading/trailing slashes, URL-encoded, addresses a page has
   // moved away from, and legacy PascalDash slugs.
-  let s = decodeURIComponent(input).trim().replace(/^\/+|\/+$/g, '');
+  let s = decoded(input).trim().replace(/^\/+|\/+$/g, '');
   if (s === '') return '';
   if (pageMeta[s]) return s;
   const moved = MOVED_PAGES[s] ?? MOVED_PAGES[s.toLowerCase()];
@@ -105,6 +108,14 @@ export function resolveSlug(input) {
   if (ciHit) return ciHit;
   return s; // unchanged — lookup will fail and surface a 404
 }
+
+const decoded = (s) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s; // a stray %
+  }
+};
 
 export function normalizeSlug(slug) {
   if (slug == null) return '';
@@ -129,12 +140,31 @@ export function childrenOf(slug) {
     }
     return null;
   };
-  for (const section of navSections) {
-    const hit = find(section.items);
+  for (const items of [ownPages, ...navSections.map((s) => s.items)]) {
+    const hit = find(items);
     if (hit) return (hit.children || []).map((c) => c.slug).filter((s) => s != null && pageMeta[s]);
   }
   return [];
 }
+
+/** The pages above one of the site's own pages: [{ slug, title }], from the top. */
+export function ownTrail(slug) {
+  const walk = (items, chain) => {
+    for (const item of items || []) {
+      if (item.slug === slug) return chain;
+      const hit = walk(item.children, [...chain, item]);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  return walk(ownPages, []) || [];
+}
+
+/** The site's own pages that are to stand in the bar at the top and in the phone's dock: [{ slug, title }]. */
+export const menuPages = () => ownPages.filter((p) => pageMeta[p.slug]?.menu).map((p) => ({ slug: p.slug, title: p.title }));
+
+/** Does this address open inside the site as a page of docs-content/? */
+export const isPageHref = (href) => /^\/toolbox(?:[/#?]|$)/.test(href || '') || (/^\/(?!\/)/.test(href || '') && hasPage(slugAt(href)));
 
 export function neighbors(slug) {
   const i = orderedSlugs.indexOf(slug);

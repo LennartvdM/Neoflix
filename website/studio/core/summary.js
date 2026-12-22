@@ -17,6 +17,10 @@
  * still parses — a heading opens a titled group — and is still written
  * back as it was read.)
  *
+ * The site's own pages (toolbox/address.js: /about-us) stand in this file
+ * too, in a `## Site pages` group at its end. The site leaves them out of the
+ * toolbox, and the Studio lists them with the site's pages.
+ *
  * Tree shape:
  *   { heading: '# Table of contents', groups: [
  *       { id, title, items: [ { id, title, path, kind?, children: [...] } ] } ] }
@@ -24,6 +28,7 @@
  * 'phase'.
  */
 import { buildTopology, locate, numberOf } from '../../pages/toolbox/topology.js';
+import { isOwnPage } from '../../pages/toolbox/address.js';
 
 let seq = 0;
 const nid = (p) => `${p}${(seq++).toString(36)}`;
@@ -103,6 +108,18 @@ export function findById(tree, id) {
 
 export function findByPath(tree, path) {
   return flatten(tree).find((e) => e.node.path === path) || null;
+}
+
+const OWN_GROUP = 'Site pages';
+/** Is this the group with the site's own pages, not one of the toolbox? */
+export const isOwnGroup = (g) => (g.items.length ? g.items.every((n) => isOwnPage(n.path)) : g.title === OWN_GROUP);
+export const toolboxGroups = (tree) => tree.groups.filter((g) => !isOwnGroup(g));
+/** The tree with a group for the site's own pages, and that group's id. */
+export function withOwnGroup(tree) {
+  const there = tree.groups.find(isOwnGroup);
+  if (there) return [tree, there.id];
+  const g = newGroup(OWN_GROUP);
+  return [{ ...tree, groups: [...tree.groups, g] }, g.id];
 }
 
 function siblingsOf(tree, entry) {
@@ -188,7 +205,7 @@ export function setKind(tree, id, kind) {
  */
 export function outline(tree) {
   const toItem = (n) => ({ title: n.title, slug: n.path, kind: n.kind, children: n.children.map(toItem) });
-  const topology = buildTopology(tree.groups.map((g) => ({ title: g.title, items: g.items.map(toItem) })));
+  const topology = buildTopology(toolboxGroups(tree).map((g) => ({ title: g.title, items: g.items.map(toItem) })));
   const out = new Map();
   for (const e of flatten(tree)) {
     const at = locate(topology, e.node.path);
@@ -239,7 +256,8 @@ export function folderInside(node) {
  * README, as every level, phase and chapter with pages is) it lands in
  * that folder; under a leaf page it lands in a folder named after the
  * leaf (the leaf's own URL doesn't change); at the top of a group it
- * lands next to the group's first page. `existing` is every path that
+ * lands next to the group's first page. `where: { own: true }` is a new page
+ * of the site's own (toolbox/address.js). `existing` is every path that
  * is taken: the files there are, and the addresses that redirect
  * (state/tree.js adds those). Moving a page in the tree later does not
  * move its file: an address, once public, stays put
@@ -249,7 +267,9 @@ export function pathForNewPage(tree, title, where, existing) {
   const slug = slugify(title);
   let dir = '';
   const ref = where.inside ? findById(tree, where.inside) : where.before || where.after ? findById(tree, where.before || where.after) : null;
-  if (where.inside && ref) {
+  if (where.own) {
+    dir = 'pages';
+  } else if (where.inside && ref) {
     dir = folderInside(ref.node);
   } else if (ref) {
     const p = ref.node.path;

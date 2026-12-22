@@ -2,6 +2,7 @@ import React, { useSyncExternalStore } from 'react';
 import useTransitionNavigate from '../../../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../../../lib/utils/assetUrl';
 import { isFresh } from '../news.js';
+import { pathOf } from '../address.js';
 import { childrenOf, navTitle, pageMeta, toolboxVersion, watchToolbox } from '../docsIndex';
 
 // {% pages %}: a card for every page right under this one, in the
@@ -37,7 +38,7 @@ export default function PageList({ of }) {
             <li key={slug} className="docs-row" data-cover={cover ? '' : undefined}>
               {cover && <img src={assetUrl(cover)} alt="" className="docs-card-img" loading="lazy" />}
               <div>
-                <a href={`/toolbox/${slug}`} className="docs-row-title" onClick={follow(`/toolbox/${slug}`)}>
+                <a href={pathOf(slug)} className="docs-row-title" onClick={follow(pathOf(slug))}>
                   {navTitle(slug)}
                 </a>
                 {description && <p>{description}</p>}
@@ -70,9 +71,9 @@ export default function PageList({ of }) {
       {slugs.map((slug) => (
         <a
           key={slug}
-          href={`/toolbox/${slug}`}
+          href={pathOf(slug)}
           className="docs-card"
-          onClick={follow(`/toolbox/${slug}`)}
+          onClick={follow(pathOf(slug))}
         >
           {pageMeta[slug]?.cover && <img src={assetUrl(pageMeta[slug].cover)} alt="" className="docs-card-img" loading="lazy" />}
           <div className="docs-card-body">

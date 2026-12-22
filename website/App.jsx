@@ -29,7 +29,8 @@ const WatchTogetherPage = lazy(() => import('./pages/watch-together/WatchTogethe
 const SessionPage = lazy(() => import('./pages/session/SessionPage'));
 const ParentsPage = lazy(() => import('./pages/parents/ParentsPage'));
 const ProposalPage = lazy(() => import('./pages/proposal/ProposalPage'));
-const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
+// Pages made in the Studio, each at its own address, and “Page not found” for the rest.
+const OwnPage = lazy(() => import('./pages/own/OwnPage'));
 
 function AppShell() {
   const location = useLocation();
@@ -121,7 +122,7 @@ function AppShell() {
                   {PARTS.proposal.on && <Route path="/proposal" element={<ProposalPage />} />}
                   <Route path="/toolbox" element={<DocsPage />} />
                   <Route path="/toolbox/*" element={<DocsPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
+                  <Route path="*" element={<OwnPage />} />
                 </Routes>
               </Suspense>
             )}

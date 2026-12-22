@@ -1,0 +1,19 @@
+/* A page of the site's own (OwnPage.jsx): the toolbox's paper (docs.css)
+   without the glass beside it, on a quiet ground instead of a video. */
+.own-page { background: linear-gradient(to bottom, #dfe6ea, #cdd7dd); }
+.own-page .docs-shell { grid-template-columns: minmax(0, 1fr); max-width: 1120px; }
+/* Fewer than two headings, so nothing beside the text: the paper is as wide as the text. */
+.own-page .docs-shell:not(:has(.docs-toc)) { max-width: 872px; }
+.own-page .docs-main:not(:has(.docs-toc)) { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 1180px) {
+  .own-page .docs-shell { max-width: 840px; }
+}
+@media (max-width: 768px) {
+  .own-page { background: var(--docs-paper); }
+  .own-page .docs-main { min-height: 100vh; min-height: 100dvh; }
+}
+/* An upright tablet has the site's bar over it, and here nothing below that. */
+@media (min-width: 600px) and (max-width: 768px) {
+  .own-page .docs-main { padding-top: 100px; }
+}

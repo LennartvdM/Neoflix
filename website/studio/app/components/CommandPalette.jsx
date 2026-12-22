@@ -30,6 +30,7 @@ import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
 import { useWs, mayPublish, save, switchBranch, openChangeRequest } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useSummary, findByPath } from '../state/tree.js';
+import { toolboxGroups } from '../../core/summary.js';
 import { go, parseHash, useRoute } from '../lib/router.js';
 import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
@@ -45,7 +46,7 @@ import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui
 import { usePresenceState } from './overlay.jsx';
 
 // What someone who keeps certain pages (core/grants.js) has no use for.
-const WHOLE_SITE = new Set(['a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in']);
+const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in']);
 import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
@@ -312,8 +313,16 @@ export default function CommandPalette() {
           const t = tree;
           if (!t) return;
           const at = currentRel && findByPath(t, currentRel);
-          await newPage.page(at ? { after: at.node.id } : { group: t.groups[t.groups.length - 1].id });
+          await newPage.page(at ? { after: at.node.id } : { group: toolboxGroups(t).at(-1).id });
         },
+      },
+      {
+        key: 'a:new-own-page',
+        icon: FilePlus2,
+        title: 'New site page…',
+        desc: 'A page outside the toolbox, such as About us',
+        keys: 'add create about team page site own',
+        run: () => newPage.own(),
       },
       {
         key: 'a:new-cr',

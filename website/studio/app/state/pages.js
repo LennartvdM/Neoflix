@@ -13,6 +13,7 @@ import { flatten } from '../../core/summary.js';
 import { STUDIO, docAbs, docRel } from '../config.js';
 import { splitFrontmatter, parseFrontmatter } from '../../core/gitbook/frontmatter.js';
 import { newsOf } from '../../../pages/toolbox/news.js';
+import { pathOf } from '../../../pages/toolbox/address.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 
 export const pagesIndex = createStore({ status: 'idle', pages: {}, builtFor: null });
@@ -151,7 +152,4 @@ export function listedPages(tree, pages) {
     .map((e) => ({ slug: pageSlugFromRelPath(e.node.path), title: e.node.title }));
 }
 
-export const liveUrlFor = (rel) => {
-  const slug = pageSlugFromRelPath(rel);
-  return `${STUDIO.siteUrl}/toolbox${slug ? `/${slug}` : ''}`;
-};
+export const liveUrlFor = (rel) => `${STUDIO.siteUrl}${pathOf(pageSlugFromRelPath(rel))}`;

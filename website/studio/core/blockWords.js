@@ -56,6 +56,7 @@ export function blockWords(line) {
   if (news) return `What’s new: ${news[1].replace(/^"(.*)"$/, '$1')}`;
   const on = t.match(/^newsOn: (\d{4}-\d{2}-\d{2})$/);
   if (on) return `News of ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${on[1]}T12:00:00Z`))}`;
+  if (t === 'menu: true') return 'Shown in the bar at the top'; // pages/toolbox/address.js
   if (t === '</details>') return 'End of the expandable';
   return null;
 }

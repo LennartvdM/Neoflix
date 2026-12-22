@@ -23,6 +23,7 @@ import TopBar from '../components/TopBar.jsx';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
 import { SITE_NAME } from '../../../site.config.js';
 import { publicationRecords, publicationSlugs } from '../../../pages/publications/records.js';
+import { pathOf } from '../../../pages/toolbox/address.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { STUDIO } from '../config.js';
 import '../styles/visitors.css';
@@ -59,7 +60,7 @@ function usePageNames() {
       for (const e of flatten(tree)) {
         if (!e.node.path) continue;
         const slug = pageSlugFromRelPath(e.node.path);
-        const path = slug ? `/toolbox/${slug}` : '/toolbox';
+        const path = pathOf(slug);
         if (!names.has(path)) names.set(path, e.node.title);
       }
     }

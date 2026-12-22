@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
+import { pathOf } from '../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 import { staticRoutePaths } from '../shared/pageMeta.js';
 import { SITE_NAME, SITE_URL } from '../site.config.js';
@@ -65,7 +66,7 @@ await check('sitemap.xml exists and lists this site', async () => {
   if (!xml.includes(SITE_URL)) throw new Error(`no ${SITE_URL} URLs in sitemap`);
   const pages = Object.keys(JSON.parse(readFileSync(path.join(__dirname, '../generated/docs-manifest.json'), 'utf8')).pages);
   if (!pages.length) throw new Error('the toolbox has no pages');
-  const missing = pages.filter((slug) => slug && !xml.includes(`/toolbox/${slug}</loc>`));
+  const missing = pages.filter((slug) => slug && !xml.includes(`${pathOf(slug)}</loc>`));
   if (missing.length) throw new Error(`${missing.length} toolbox page(s) not listed, ${missing[0]} first`);
 });
 
@@ -88,7 +89,7 @@ await check('every redirect lands on a page that was built, and none sits on one
     if (await built(from)) throw new Error(`${from}: a page was built at the address being redirected`);
   }
   const ruled = new Set(rules.map(([from]) => from.toLowerCase()));
-  const lost = [...Object.keys(MOVED_PAGES), ...Object.keys(legacySlugMap)].filter((old) => !ruled.has(`/toolbox/${old}`.toLowerCase()));
+  const lost = [...Object.keys(MOVED_PAGES), ...Object.keys(legacySlugMap)].filter((old) => !ruled.has(pathOf(old).toLowerCase()));
   if (lost.length) throw new Error(`${lost.length} old address(es) not redirected, ${lost[0]} first`);
 });
 

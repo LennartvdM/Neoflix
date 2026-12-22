@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { BookOpen, ChevronRight, Compass, Search, X } from 'lucide-react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady, toolboxVersion, watchToolbox } from './docsIndex';
+import { pathOf } from './address.js';
 import { buildIndex, highlight, search } from './searchIndex';
 import { blockLabel, locate, openFor, trailOf } from './topology';
 
@@ -31,7 +32,6 @@ import { blockLabel, locate, openFor, trailOf } from './topology';
  *     with the tree, follows a fold as it opens, and needs no portal.
  */
 
-const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
 
 // ---------------------------------------------------------------------------
 // Search
@@ -147,7 +147,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
 
   const openResult = (r) => {
     setQuery('');
-    go(`${hrefOf(r.slug)}${r.id ? `#${r.id}` : ''}`);
+    go(`${pathOf(r.slug)}${r.id ? `#${r.id}` : ''}`);
   };
   const onSearchKey = (e) => {
     if (e.key === 'ArrowDown') {
@@ -297,7 +297,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
                 aria-selected={i === cursor}
                 data-cursor={i === cursor || undefined}
                 className="docs-result"
-                href={`${hrefOf(r.slug)}${r.id ? `#${r.id}` : ''}`}
+                href={`${pathOf(r.slug)}${r.id ? `#${r.id}` : ''}`}
                 onMouseEnter={() => setCursor(i)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -387,12 +387,12 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
       <div className="docs-nav-row docs-nav-blockhead" data-active={isActive ? '' : undefined} {...peekOf(block.slug, isActive)}>
         {block.slug != null ? (
           <a
-            href={hrefOf(block.slug)}
+            href={pathOf(block.slug)}
             aria-current={isActive ? 'page' : undefined}
             onClick={(e) => {
               if (!plainClick(e)) return;
               e.preventDefault();
-              go(hrefOf(block.slug));
+              go(pathOf(block.slug));
             }}
           >
             {face}
@@ -420,12 +420,12 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
                     {group.title && (
                       <div className="docs-nav-row docs-nav-phase" data-active={phaseActive ? '' : undefined} {...peekOf(group.slug, phaseActive)}>
                         <a
-                          href={hrefOf(group.slug)}
+                          href={pathOf(group.slug)}
                           aria-current={phaseActive ? 'page' : undefined}
                           onClick={(e) => {
                             if (!plainClick(e)) return;
                             e.preventDefault();
-                            go(hrefOf(group.slug));
+                            go(pathOf(group.slug));
                           }}
                         >
                           {group.title}
@@ -465,12 +465,12 @@ function PageList({ pages, depth, numWidth, indents, rivals, way, activeSlug, op
           <li key={page.slug}>
             <div className="docs-nav-row" data-active={isActive ? '' : undefined} data-on-path={onPath ? '' : undefined} {...peekOf(page.slug, isActive)}>
               <a
-                href={hrefOf(page.slug)}
+                href={pathOf(page.slug)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => {
                   if (!plainClick(e)) return;
                   e.preventDefault();
-                  go(hrefOf(page.slug));
+                  go(pathOf(page.slug));
                 }}
               >
                 {indents.map((w, i) => (

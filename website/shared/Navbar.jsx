@@ -1,14 +1,24 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useReducer, useRef, useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../lib/utils/assetUrl';
-import { NAV as NAV_LINKS } from '../site.nav.js';
-
+import { isCovered, useMenu } from '../lib/hooks/useNavIndex';
+import MorePages from './MorePages';
 
 const BLOB_HEIGHT_FULL = 32;
 const BLOB_HEIGHT_FLAT = 8;
 const NAV_CELL_HEIGHT = 28;
+const NAV_FONT = 'Montserrat, sans-serif';
+
+/** How wide the bar is with these names in it: what the styles below add up to. */
+let pen;
+function widthOf(labels, small) {
+  pen ||= document.createElement('canvas').getContext('2d');
+  pen.font = `500 ${small ? 16 : 18}px ${NAV_FONT}`;
+  const text = labels.reduce((sum, label) => sum + pen.measureText(label).width + (small ? 20 : 48), 0);
+  return 72 + text + (labels.length - 1) * (small ? 24 : 60) + (small ? 12 : 64);
+}
 
 function FaviconLogo({ onClick }) {
   const [spinKey, setSpinKey] = useState(0);
@@ -75,16 +85,46 @@ export default function Navbar() {
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const [traveling, setTraveling] = useState(false);
   const [blobHeight, setBlobHeight] = useState(0);
-  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
+  // The full size when it fits; else smaller; and if that doesn't fit either,
+  // the names an editor put in the bar go under one button together.
+  const { bar, more } = useMenu();
+  const [room, setRoom] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : Infinity));
+  const [, measureAgain] = useReducer((n) => n + 1, 0);
+  useEffect(() => { document.fonts?.load(`500 18px ${NAV_FONT}`).then(measureAgain, () => {}); }, []);
+  const names = bar.map((l) => l.label);
+  const isMobile = room < 768 || widthOf(names, false) > room;
+  const folded = more.length > 0 && isMobile && widthOf(names, true) > room;
   const [isCompactMobile, setIsCompactMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 600 : false));
-  const [menuOpen, setMenuOpen] = useState(false);
   const settleTimeout = useRef(null);
   const prevIdx = useRef(null);
   const height = useMotionValue(0);
   const prevBlob = useRef({ left: null, width: null });
   const navCellHeight = isMobile ? 26 : NAV_CELL_HEIGHT;
 
-  const isActive = (to) => location.pathname === to;
+  const NAV_LINKS = folded ? bar.filter((l) => !l.made) : bar;
+  const foldAt = folded ? bar.findIndex((l) => l.made) : -1;
+  const moreButton = (
+    <MorePages
+      key="more"
+      className="relative z-30"
+      pages={more}
+      path={location.pathname}
+      onGo={transitionNavigate}
+      button={({ open, active, toggle }) => (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={toggle}
+          className={`flex items-center justify-center rounded-full border-0 cursor-pointer ${active ? 'bg-[#529c9c] text-white' : 'bg-transparent text-[#232324]'}`}
+          style={{ fontFamily: NAV_FONT, fontWeight: 500, fontSize: isMobile ? 16 : 18, padding: isMobile ? '0 10px' : '0 24px', height: navCellHeight }}
+        >
+          More
+        </button>
+      )}
+    />
+  );
+
+  const isActive = (link) => (link.made ? isCovered(link, location.pathname) : location.pathname === link.to);
 
   const handleMouseEnter = (idx) => {
     const el = linkRefs.current[idx];
@@ -117,10 +157,8 @@ export default function Navbar() {
   useEffect(() => {
     const onResize = () => {
       const width = window.innerWidth;
-      const mobile = width < 768;
-      setIsMobile(mobile);
+      setRoom(width);
       setIsCompactMobile(width < 600);
-      if (!mobile) setMenuOpen(false);
     };
     window.addEventListener('resize', onResize);
     onResize();
@@ -176,7 +214,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (isMobile) return;
-    const activeIdx = NAV_LINKS.findIndex(link => isActive(link.to));
+    const activeIdx = NAV_LINKS.findIndex(link => isActive(link));
     if (activeIdx === -1) {
       setBlob(null);
       return;
@@ -194,7 +232,7 @@ export default function Navbar() {
       setBlobOpacity(0.5);
       setHoveredIdx(null);
     }
-  }, [location.pathname, location.hash, isMobile]);
+  }, [location.pathname, location.hash, isMobile, folded]);
 
   if (isCompactMobile) return null;
 
@@ -259,9 +297,9 @@ export default function Navbar() {
 
           {/* Nav link items */}
           {NAV_LINKS.map((link, idx) => {
-            const active = isActive(link.to);
+            const active = isActive(link);
             const strong = link.strong;
-            return (
+            const cell = (
               <div
                 key={link.to}
                 ref={el => linkRefs.current[idx] = el}
@@ -301,7 +339,7 @@ export default function Navbar() {
                   `}
                   style={{
                     pointerEvents: 'auto',
-                    fontFamily: 'Montserrat, sans-serif',
+                    fontFamily: NAV_FONT,
                     fontWeight: 500,
                     fontSize: isMobile ? 16 : 18,
                     padding: isMobile ? '6px 10px' : '8px 24px',
@@ -315,7 +353,9 @@ export default function Navbar() {
                 </a>
               </div>
             );
+            return idx === foldAt ? [moreButton, cell] : cell;
           })}
+          {foldAt >= NAV_LINKS.length && moreButton}
         </div>
       </div>
     </nav>

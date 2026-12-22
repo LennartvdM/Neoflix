@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { pageMeta, resolveSlug, getPage, loadPage, hasPage, watchToolbox, toolboxVersion } from '../../pages/toolbox/docsIndex';
 import { resolveRouteMeta } from '../../shared/pageMeta';
+import { slugAt } from '../../pages/toolbox/address.js';
 import { recordForSlug } from '../../pages/publications/paper';
 
 /**
@@ -54,17 +55,16 @@ export default function useDocumentMeta() {
 
     apply();
 
-    // Toolbox descriptions fall back to the page's lead paragraph, which
+    // Descriptions of the pages in docs-content/ fall back to the page's lead paragraph, which
     // lives in a lazily-loaded AST chunk (docsIndex.js). When the chunk
     // isn't cached yet, apply again once it arrives so the description
     // isn't left empty after a client-side navigation.
-    if (pathname === '/toolbox' || pathname.startsWith('/toolbox/')) {
-      const slug = resolveSlug(pathname.replace(/^\/toolbox\/?/, ''));
-      if (hasPage(slug) && !getPage(slug)) {
-        loadPage(slug).then(() => {
-          if (!cancelled) apply();
-        });
-      }
+    const at = slugAt(pathname);
+    const slug = at === null ? null : resolveSlug(at);
+    if (slug !== null && hasPage(slug) && !getPage(slug)) {
+      loadPage(slug).then(() => {
+        if (!cancelled) apply();
+      });
     }
 
     return () => {

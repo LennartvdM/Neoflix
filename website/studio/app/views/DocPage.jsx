@@ -23,6 +23,7 @@ import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
 import { setNavTitle, useSummary, findByPath } from '../state/tree.js';
+import { isOwnPage } from '../../../pages/toolbox/address.js';
 import { NEWS_MAX, writeNews } from '../../../pages/toolbox/news.js';
 import { useGranted } from '../state/mine.js';
 import { liveUrlFor, usePagesIndex } from '../state/pages.js';
@@ -30,7 +31,7 @@ import { docAbs } from '../config.js';
 import { displayUrl, assetRef } from '../lib/assets.js';
 import { pickMedia } from '../components/pickers.jsx';
 import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
-import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, useAsk, Field } from '../components/ui.jsx';
+import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, Toggle, useAsk, Field } from '../components/ui.jsx';
 import EmojiPicker from '../components/EmojiPicker.jsx';
 import CommentsPanel from '../components/CommentsPanel.jsx';
 
@@ -163,6 +164,18 @@ function NewsLine({ rel, fm, onChange }) {
       <AutoTextarea className="st-textarea" value={text} maxLength={NEWS_MAX} placeholder="One sentence" onChange={(v) => onChange(writeNews(v, first.current, localDay()))} />
       <span className="st-hint-text">{listed ? `It appears on “${above.title}”, with the month, and goes away by itself after a year.` : 'The page above this one doesn’t list its pages, so this isn’t shown anywhere.'}</span>
     </label>
+  );
+}
+
+/** One of the site's own pages: whether visitors get to it from the bar as well (site.nav.js has the rest of the bar). */
+function InBar({ rel, fm, onChange }) {
+  const tree = useSummary();
+  if (!isOwnPage(rel) || (tree && findByPath(tree, rel)?.parent)) return null;
+  return (
+    <div className="st-news">
+      <Toggle checked={fm.menu === true} onChange={(on) => onChange({ menu: on || null })} label="Show it in the bar at the top" />
+      <span className="st-hint-text">{fm.menu === true ? 'On a phone it is under the three dots in the bar at the bottom.' : 'Without it, visitors only get here by a link on another page.'}</span>
+    </div>
   );
 }
 
@@ -368,6 +381,7 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
                 spellCheck={spellcheck}
               />
               <NewsLine rel={rel} fm={fm} onChange={changeFm} />
+              {!granted && <InBar rel={rel} fm={fm} onChange={changeFm} />}
             </header>
             {editor ? (
               <div className="st-editor">

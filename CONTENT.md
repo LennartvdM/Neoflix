@@ -125,6 +125,11 @@ By hand: move the file, correct the links to it, *and* add the old → new pair
 to `pages/toolbox/movedPages.js`, so the old link redirects (CLAUDE.md rule 14).
 Deleting a page needs a row too, to the page above it.
 
+**A page of its own outside the toolbox**, such as *About us* at `/about-us`,
+is a file in `docs-content/pages/` and a line under `## Site pages` at the end
+of `SUMMARY.md`. Make it in the Studio (the **+** at *Site pages*). `menu: true`
+at the top of the file puts it in the bar. `pages/own/` draws it.
+
 `pages/toolbox/` is the *reader* — the sidebar, the page layout, and the
 blocks that render GitBook's callouts, tabs, cards and file links. Change
 things here to alter how Toolbox pages look, not what they say.

@@ -1,6 +1,6 @@
 import toolboxPages from '../../pages/toolbox/legacyGitbookUrls';
 import legacySlugMap from '../../pages/toolbox/legacySlugMap';
-import { pageMeta } from '../../pages/toolbox/docsIndex';
+import { isPageHref, pageMeta } from '../../pages/toolbox/docsIndex';
 import { ROUTE_META } from '../../shared/routeMeta';
 
 /**
@@ -160,7 +160,7 @@ function renderInline(str) {
       // The site's own pages slide in like any other navigation (the
       // page's click handler picks up data-internal). Files such as
       // /papers/*.pdf are not pages and keep opening as files.
-      if (SITE_PAGE.test(url)) {
+      if (SITE_PAGE.test(url) || isPageHref(url)) {
         return `<a href="${url}" data-internal="true">${label}</a>`;
       }
       return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;

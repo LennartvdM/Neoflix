@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, X, TriangleAlert, Info } from 'lucide-react';
 import useTransitionNavigate from '../../../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../../../lib/utils/assetUrl';
+import { isPageHref } from '../docsIndex';
 
 // A card's mark says what its colour means, so the meaning never rests on
 // colour alone: a reader who can't tell red from green, or a black-and-white
@@ -49,8 +50,8 @@ function Card({ card }) {
   if (!card.href) {
     // Links inside the card go through the page slide like any other.
     const onClick = (e) => {
-      const a = e.target.closest?.('a[href^="/toolbox/"]');
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.('a[href^="/"]');
+      if (!a || !isPageHref(a.getAttribute('href')) || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       transitionNavigate(a.getAttribute('href'));
     };
@@ -61,7 +62,7 @@ function Card({ card }) {
     );
   }
 
-  const isInternal = card.href.startsWith('/toolbox/');
+  const isInternal = isPageHref(card.href);
   const onClick = (e) => {
     if (!isInternal) return;
     e.preventDefault();

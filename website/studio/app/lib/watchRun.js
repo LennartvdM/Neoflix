@@ -16,6 +16,7 @@ import { STUDIO, docRel, isDocPath } from '../config.js';
 import { describePath } from './describePath.js';
 import { getField } from '../../core/jsfields.js';
 import { runWatch, signature, countingFrom } from './watch.js';
+import { isOwnPage, pathOf } from '../../../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 import { SITE_NAME } from '../../../site.config.js';
@@ -83,9 +84,9 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
 
   // Every address the site answers, to tell a dead end from a page.
   const known = new Set([...Object.keys(routeMeta), '/toolbox', '/404']);
-  for (const r of res.reports) known.add(r.slug ? `/toolbox/${r.slug}` : '/toolbox');
+  for (const r of res.reports) known.add(pathOf(r.slug));
   for (const p of papers) if (p.path) known.add(p.path);
-  for (const old of Object.keys(MOVED_PAGES)) known.add(`/toolbox/${old}`.toLowerCase());
+  for (const old of Object.keys(MOVED_PAGES)) known.add(pathOf(old).toLowerCase());
   for (const old of Object.keys(legacySlugMap)) known.add(`/toolbox/${old}`.toLowerCase());
 
   // Work in hand.
@@ -109,9 +110,10 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   // What the watch read, so the panel can say so.
   const days = traffic?.wide?.days || [];
   const first = countingFrom(days);
+  const ownPages = res.reports.filter((r) => isOwnPage(r.slug)).length;
   const scope = {
-    pages: res.reports.length,
-    sitePages: sitePages.length,
+    pages: res.reports.length - ownPages,
+    sitePages: sitePages.length + ownPages,
     papers: papers.length,
     files: files.length,
     // null: no visitor numbers here at all; otherwise how many days were counted, and how many visits.

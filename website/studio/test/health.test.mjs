@@ -198,7 +198,9 @@ test('classifyRef mirrors how the site resolves references', () => {
   assert.equal(H.classifyRef('<../.gitbook/assets/y%20z.png>', ctx).name, 'y z.png');
   assert.equal(H.classifyRef('http://a.b', ctx).type, 'insecure');
   assert.equal(H.classifyRef('https://a.b', ctx).type, 'external');
-  assert.equal(H.classifyRef('/publications', ctx).type, 'site');
+  assert.equal(H.classifyRef('/privacy', ctx).type, 'site');
+  assert.equal(H.classifyRef('/file.pdf', ctx).type, 'site');
+  assert.equal(H.classifyRef('/no-such-page', ctx).type, 'missing-page');
   assert.equal(H.classifyRef('broken-reference/', ctx).type, 'gitbook-broken');
   assert.equal(H.classifyRef('https://app.gitbook.com/s/abc/page', ctx).type, 'gitbook-door');
   assert.equal(H.classifyRef('https://app.gitbook.community/x', ctx).type, 'external');

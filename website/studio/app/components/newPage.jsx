@@ -1,5 +1,5 @@
 /**
- * newPage.jsx — making a toolbox page, asking what it is called first, and
+ * newPage.jsx — making a page of the toolbox or of the site's own, asking what it is called first, and
  * giving one another address.
  *
  * A page's file is named after it, and the file is its web address. That
@@ -82,6 +82,14 @@ export function useNewPage() {
     }
   };
   return {
+    own: () =>
+      make({
+        where: { own: true },
+        title: 'New page of the site',
+        message: 'A page outside the toolbox, with an address of its own. What is it called?',
+        placeholder: 'e.g. About us',
+        create: (title) => addPage({ where: { own: true }, title }),
+      }),
     page: (where) => make({ where, title: 'New page', message: 'What is it called? You can change the name later; the address stays, unless you change it too.', create: (title) => addPage({ where, title }) }),
     copy: (node) => make({ where: { after: node.id }, title: `Copy “${node.title}”`, message: 'What is the copy called?', defaultValue: `${node.title} (copy)`, create: (title) => duplicatePage(node.id, title) }),
     level: (where) =>

@@ -30,6 +30,7 @@ import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
+import { isOwnPage, pathOf } from '../../pages/toolbox/address.js';
 import { newsOf } from '../../pages/toolbox/news.js';
 import { parseFrontmatter, splitFrontmatter, writeFrontmatter } from './gitbook/frontmatter.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
@@ -100,8 +101,8 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
   // ── toolbox pages ──
   if (pages.length) {
-    const g = group('Toolbox', url('/toolbox'));
-    const did = { add: [], delete: [], edit: [], move: [] };
+    const areas = [group('Toolbox', url('/toolbox')), group('Pages')].map((g) => ({ g, follow: [], did: { add: [], delete: [], edit: [], move: [] } }));
+    const areaFor = (f) => areas[isOwnPage(relOf(f.path)) ? 1 : 0];
     // A page that went from one address to another: by the rename GitHub
     // reported, by the redirect the move left, or a deleted and an added
     // page with the same title.
@@ -123,11 +124,11 @@ export function summarize(files, { siteUrl = '' } = {}) {
       }
     }
     for (const [f, from] of moves) movedTo.set(relOf(from), relOf(f.path));
-    const follow = []; // pages where only the links to a moved page changed
     for (const f of pages) {
       if (f.matched) continue; // shown as its move
+      const { g, did, follow } = areaFor(f);
       if (movedTo.size && f.before != null && f.after != null && !moves.has(f) && relink(f.before, relOf(f.path), relOf(f.path), movedTo) === f.after) {
-        follow.push(pageTitle(f.after, f.path));
+        follow.push(pageTitle(f.after, f.path)); // only the links to a moved page changed
         continue;
       }
       const name = pageTitle(f.after ?? f.before, f.path);
@@ -153,6 +154,8 @@ export function summarize(files, { siteUrl = '' } = {}) {
         const bits = [];
         if (was !== name) bits.push(`renamed from “${was}”`);
         if (news?.text !== hadNews?.text) bits.push(news ? `what’s new: “${news.text}”` : 'its news taken off');
+        const [bar, wasInBar] = [f.after, before].map((t) => isOwnPage(relOf(f.path)) && headerOf(t).menu === true);
+        if (bar !== wasInBar) bits.push(bar ? 'shown in the bar at the top' : 'taken out of the bar at the top');
         if (d.added || d.removed) bits.push(`+${d.added} / −${d.removed} words`);
         if (d.sections.length) bits.push(`${d.sections.length === 1 ? 'under' : 'in'} ${d.sections.slice(0, 3).map((x) => `“${x}”`).join(', ')}${d.sections.length > 3 ? ` and ${d.sections.length - 3} more` : ''}`);
         for (const [what, n] of Object.entries(d.things)) if (n) bits.push(`${Math.abs(n)} ${Math.abs(n) === 1 ? what.replace(/s$/, '') : what} ${n > 0 ? 'added' : 'removed'}`);
@@ -161,17 +164,26 @@ export function summarize(files, { siteUrl = '' } = {}) {
         did.edit.push(name);
       }
     }
-    if (follow.length) g.lines.push(`Links follow in ${follow.length > 4 ? `${follow.length} pages` : follow.map((n) => `“${n}”`).join(', ')}`);
-    for (const [verb, names] of Object.entries(did)) {
-      if (names.length === 1) g.heads.push(`${verb} “${names[0]}”`);
-      else if (names.length > 1) g.heads.push(`${verb} ${names.length} pages`);
+    for (const { g, follow, did } of areas) {
+      if (follow.length) g.lines.push(`Links follow in ${follow.length > 4 ? `${follow.length} pages` : follow.map((n) => `“${n}”`).join(', ')}`);
+      for (const [verb, names] of Object.entries(did)) {
+        if (names.length === 1) g.heads.push(`${verb} “${names[0]}”`);
+        else if (names.length > 1) g.heads.push(`${verb} ${names.length} pages`);
+      }
     }
   }
 
   // ── the table of contents ──
   if (contents) {
     const g = group('Toolbox', url('/toolbox'));
-    const lines = contentsDiff(contents.before, contents.after, movedTo);
+    const lines = contentsDiff(contents.before, contents.after, movedTo, (path) => !isOwnPage(path));
+    // Of the site's own pages the rest is told above: a new one, a name, one that went.
+    const ownLines = contentsDiff(contents.before, contents.after, movedTo, isOwnPage).filter((l) => /^(moved|reordered)/.test(l));
+    if (ownLines.length) {
+      const own = group('Pages');
+      own.lines.push(...ownLines.map((l) => `${l.charAt(0).toUpperCase()}${l.slice(1)}`));
+      own.heads.push('reorder the pages');
+    }
     g.lines.push(...lines.map((l) => `Contents: ${l}`));
     // A page that came or went is in the contents too; that is no reordering.
     const comeOrGone = pages.filter((f) => f.before == null || f.after == null).map((f) => pageTitle(f.after ?? f.before, f.path));
@@ -183,7 +195,8 @@ export function summarize(files, { siteUrl = '' } = {}) {
   if (redirects.length) {
     const rows = (t) => (t || '').match(/^\s*['"][^'"\n]+['"]\s*:/gm)?.length || 0;
     const n = redirects.reduce((sum, f) => sum + Math.max(0, rows(f.after) - rows(f.before)), 0);
-    group('Toolbox', url('/toolbox')).lines.push(n ? `Old addresses keep working (${n} redirect${n === 1 ? '' : 's'} added)` : 'Old addresses keep working');
+    const onlyOwn = pages.length && pages.every((f) => isOwnPage(relOf(f.path)));
+    (onlyOwn ? group('Pages') : group('Toolbox', url('/toolbox'))).lines.push(n ? `Old addresses keep working (${n} redirect${n === 1 ? '' : 's'} added)` : 'Old addresses keep working');
   }
 
   // ── the site's own words ──
@@ -225,7 +238,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
   // ── put together ──
   const all = [...groups.values()].filter((g) => g.lines.length);
-  const order = [...SITE_PAGES.filter((p) => p.live).map(areaOf), 'Toolbox', 'Search & sharing', 'Files', 'Site'];
+  const order = [...SITE_PAGES.filter((p) => p.live).map(areaOf), 'Pages', 'Toolbox', 'Search & sharing', 'Files', 'Site'];
   all.sort((x, y) => (order.indexOf(x.area) + 99) % 99 - (order.indexOf(y.area) + 99) % 99);
   let budget = MAX_LINES;
   const out = [];
@@ -243,7 +256,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
 /** "Publications: reorder the page; Toolbox: edit “Consent”" — short enough for a title. */
 function titleFor(groups) {
-  const NOUN = { Homepage: 'texts', Publications: 'parts', Toolbox: 'pages', 'Search & sharing': 'pages', Files: 'files', Site: 'files' };
+  const NOUN = { Homepage: 'texts', Publications: 'parts', Toolbox: 'pages', Pages: 'pages', 'Search & sharing': 'pages', Files: 'files', Site: 'files' };
   const parts = groups.map((g) => {
     let heads = [...new Set(g.heads)];
     if (!heads.length) return `${g.area}: edit`;
@@ -280,11 +293,8 @@ function pageTitle(text, path) {
   return h || path.split('/').pop().replace(/\.md$/, '').replace(/[-_]+/g, ' ');
 }
 
-/** docs-content/a/b/README.md → /toolbox/a/b; docs-content/README.md → /toolbox. */
-export function pageAddress(path) {
-  const rel = path.slice(DOCS.length).replace(/\.md$/, '').replace(/(^|\/)README$/, '');
-  return `/toolbox${rel ? `/${rel}` : ''}`;
-}
+/** docs-content/a/b/README.md → /toolbox/a/b; docs-content/README.md → /toolbox; docs-content/pages/a.md → /a. */
+export const pageAddress = (path) => pathOf(slugOf(path.slice(DOCS.length)));
 
 /** The words a reader reads: no front matter, no title line, no link targets, tags or {% %} blocks. */
 const prose = (t) =>
@@ -350,10 +360,10 @@ function sectionsOf(text) {
 }
 
 /** The table of contents before → after, as sentences. `movedTo`: pages whose file moved, which are the same pages. */
-export function contentsDiff(before, after, movedTo = new Map()) {
+export function contentsDiff(before, after, movedTo = new Map(), which = () => true) {
   const entries = (src) => {
     try {
-      return flatten(parseSummary(String(src || ''))).filter((e) => e.node.path).map((e) => ({ path: e.node.path, title: e.node.title, parent: e.parent?.path || '', index: e.index }));
+      return flatten(parseSummary(String(src || ''))).filter((e) => e.node.path && which(e.node.path)).map((e) => ({ path: e.node.path, title: e.node.title, parent: e.parent?.path || '', index: e.index }));
     } catch {
       return [];
     }

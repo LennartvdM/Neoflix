@@ -29,6 +29,8 @@ import { STUDIO, docRel } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetPath } from '../lib/assets.js';
 import { assetUrl } from '../state/workspace.js';
+import { neededSlugs, pathOf, slugAt } from '../../../pages/toolbox/address.js';
+import { ROUTE_META } from '../../../shared/routeMeta.js';
 import { compilePage, pageSlugFromRelPath, slugifyAssetName, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Spinner, timeAgo, useTick, toast } from '../components/ui.jsx';
@@ -190,6 +192,8 @@ export function refAssetName(ref) {
   return m ? m[1] : null;
 }
 
+const SITE_NEEDS = new Set(neededSlugs(Object.keys(ROUTE_META)));
+
 /**
  * What a reference points at, the way the published site resolves it.
  * Expects hrefs as compilePage leaves them: internal page links already
@@ -212,7 +216,12 @@ export function classifyRef(url, { pageSlugs, assets }) {
   if (/^https:\/\/app\.gitbook\.com(?:\/|$)/i.test(u)) return { type: 'gitbook-door' };
   if (/^https:\/\//i.test(u) || u.startsWith('//')) return { type: 'external', host: hostOf(u) };
   if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return { type: 'other' }; // mailto:, tel:
-  if (u.startsWith('/')) return { type: 'site' }; // another route of neoflix.care
+  if (u.startsWith('/')) {
+    // One of the site's own pages, a page of its code, or a file.
+    const slug = slugAt(u);
+    if (slug === null || pageSlugs.has(slug)) return slug ? { type: 'page', slug } : { type: 'site' };
+    return SITE_NEEDS.has(slug.split('/').slice(0, 2).join('/').toLowerCase()) || slug.includes('.') ? { type: 'site' } : { type: 'missing-page', slug };
+  }
   if (/^<?broken-reference/i.test(u)) return { type: 'gitbook-broken' };
   return { type: 'unresolved' };
 }
@@ -393,7 +402,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
         break;
       case 'contentRef':
         r.media++;
-        r.refs.push({ url: node.slug != null ? `/toolbox/${node.slug}` : node.href || node.url, text: node.url || '', kind: 'page-card', where: 'card' });
+        r.refs.push({ url: node.slug != null ? pathOf(node.slug) : node.href || node.url, text: node.url || '', kind: 'page-card', where: 'card' });
         break;
       case 'cards':
         for (const c of node.cards || []) {
@@ -484,7 +493,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
       const quote = ref.text ? { text: ref.text, start: 0, end: ref.text.length } : null;
       if (c.type === 'asset') use(c.name, r.rel);
       if (c.type === 'missing-page') {
-        items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.slug || 'the toolbox home'}”, which isn’t a page.`, target: c.slug });
+        items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.slug ? pathOf(c.slug) : 'the toolbox home'}”, which isn’t a page.`, target: c.slug });
       } else if (c.type === 'gitbook-broken') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: 'GitBook marked this link as broken: the page it pointed to was moved or deleted. Link it to a page again.' });
       } else if (c.type === 'gitbook-door') {

@@ -224,6 +224,24 @@ the top bar hides it; ⌘⇧P too). The mock-ups above are quick sketches;
 the frame is the page a reader gets, on a laptop, a tablet or a phone,
 with still frames for the videos.
 
+### Pages you add yourself
+
+The **+** beside *Site pages* makes a page outside the toolbox, such as *About
+us* at `/about-us`. It is written with the same editor and the same blocks as
+a toolbox page, and it stands under *Site pages*. Everything a toolbox page can
+do it can too: sub-pages, comments, history, another address with a redirect
+from the old one. When it is deleted, its old address opens the homepage.
+
+*Show it in the bar at the top* gives it a place in the navigation. On a phone it
+is under three dots in the bar at the bottom; at the top, too, such pages go
+under *More* together when their names don't fit. Without it, visitors get
+there by a link on another page. Someone who looks after certain toolbox pages
+only can't make one.
+
+Addresses the site uses itself (`/studio`, `/publications`) can't be taken: the
+page gets a number after its name, and the Studio shows the address before it is
+made. An address that a deleted page left behind counts as taken as well.
+
 ### What visitors send in
 
 A site can let visitors send something in: a lesson, a story. Each kind is
@@ -369,9 +387,9 @@ page's date follows the switch.
 
 ### Still done by a developer (or by asking the AI assistant)
 
-The navigation, the footer's links to pages and its developer's credit, the 404 page, the showcase video, replacing videos
+The order of the navigation and its fixed entries, the footer's links to pages and its developer's credit, the 404 page, the showcase video, replacing videos
 (see CLAUDE.md rule 7), the picture of a paper's page at its publisher, a paper PDF over 4 MB, and
-adding new pages to the site outside the toolbox. `CONTENT.md` says where each of those lives on Neoflix; on other sites, `website/RULES.md` does.
+a page with a layout of its own. `CONTENT.md` says where each of those lives on Neoflix; on other sites, `website/RULES.md` does.
 
 ---
 

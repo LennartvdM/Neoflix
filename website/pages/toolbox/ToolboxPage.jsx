@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
-import { getPage, hasPage, loadPages, navTitle, neighbors, pageMeta, pagesReady, resolveSlug, toolboxVersion, topology, watchToolbox } from './docsIndex';
+import { getPage, hasPage, navTitle, neighbors, pageMeta, topology } from './docsIndex';
+import { isOwnPage, pathOf } from './address.js';
+import { usePage, usePaper } from './usePaper';
 import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
 import ArticleHead from './ArticleHead';
@@ -24,34 +26,7 @@ export default function DocsPage() {
   const params = useParams();
   const location = useLocation();
   const raw = params['*'] ?? params.slug ?? '';
-  // The toolbox a visitor reads never changes under them. The editor's
-  // preview tab is the exception: the Studio hands it her working version
-  // as she types (docsIndex.js, showDraft), and this redraws the page.
-  const version = useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
-  const slug = resolveSlug(raw);
-  // The compiled pages arrive as one bundle, fetched once when a visitor
-  // enters the toolbox (see docsIndex.js). After that getPage is
-  // synchronous, so moving between pages never waits on anything.
-  const page = getPage(slug);
-  const known = hasPage(slug);
-  const meta = pageMeta[slug];
-  const [, rerender] = useReducer((n) => n + 1, 0);
-  const hadPages = pagesReady();
-  useEffect(() => {
-    if (pagesReady()) {
-      // The bundle can land between this render and this effect (it is
-      // requested before the page mounts). Then the render above drew an
-      // empty body and nothing else is coming to redraw it.
-      if (!hadPages) rerender();
-      return undefined;
-    }
-    let live = true;
-    loadPages()
-      .then(() => { if (live) rerender(); })
-      .catch(() => { /* the shell still renders from the manifest */ });
-    return () => { live = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
-  }, []);
+  const { slug, page, known, meta, version } = usePage(raw);
 
   const scrollRef = useRef(null);
   const transitionNavigate = useTransitionNavigate();
@@ -78,49 +53,16 @@ export default function DocsPage() {
   );
   useBackdropTarget('toolbox', toolboxTarget);
 
-  useLayoutEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-    container.scrollTo({ top: headingAt(container, location.hash) ?? 0, behavior: 'instant' });
-  }, [slug, location.hash]);
-
-  // On a visitor's first page the text comes after the page itself, so a
-  // link to a heading has nothing to go to until then.
-  const hasText = !!page;
-  useLayoutEffect(() => {
-    const container = scrollRef.current;
-    if (!hasText || !container || container.scrollTop > 0) return;
-    const top = headingAt(container, location.hash);
-    if (top !== null) container.scrollTo({ top, behavior: 'instant' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the text arrives
-  }, [hasText]);
+  usePaper(scrollRef, slug, location.hash, !!page);
 
   const handleBodyClick = useCallback((e) => {
+    // A DocsLink has followed itself already; twice is two steps for the back button.
+    if (e.defaultPrevented) return;
     const link = e.target.closest('a[data-internal]');
     if (!link) return;
     e.preventDefault();
     transitionNavigate(link.getAttribute('href'));
   }, [transitionNavigate]);
-
-  // A printed page can't be clicked open: unfold every expandable for the
-  // print and fold back the ones the reader had closed.
-  useEffect(() => {
-    let opened = [];
-    const before = () => {
-      opened = [...(scrollRef.current?.querySelectorAll('details:not([open])') || [])];
-      opened.forEach((d) => { d.open = true; });
-    };
-    const after = () => {
-      opened.forEach((d) => { d.open = false; });
-      opened = [];
-    };
-    window.addEventListener('beforeprint', before);
-    window.addEventListener('afterprint', after);
-    return () => {
-      window.removeEventListener('beforeprint', before);
-      window.removeEventListener('afterprint', after);
-    };
-  }, []);
 
   const { prev, next } = useMemo(() => neighbors(slug), [slug, version]);
   const crumbs = useMemo(() => crumbsFor(slug), [slug, version]);
@@ -190,11 +132,11 @@ export default function DocsPage() {
       landing: { left: r.left, top: r.top + scroller.scrollTop, width: r.width, height: px(cs.minHeight) || r.height, radius: px(cs.borderTopLeftRadius) },
     };
   }, []);
-  const openPeeked = useCallback((s) => transitionNavigate(hrefOf(s)), [transitionNavigate]);
+  const openPeeked = useCallback((s) => transitionNavigate(pathOf(s)), [transitionNavigate]);
   const drawPeek = useCallback((p, paper) => <PeekSheet {...p} width={paper.article} />, []);
   const peekFoot = useCallback((p, s) => (p.ast ? <PeekFoot ast={p.ast} ticks={tickCount(s, p.ast)} /> : null), []);
 
-  if (!known) return <NotFound slug={raw} />;
+  if (!known || isOwnPage(slug)) return <NotFound slug={raw} />;
 
   // NEVER unmount while the bundle loads. The nav tree, titles,
   // descriptions and neighbours all come from the manifest, which is
@@ -242,7 +184,7 @@ export default function DocsPage() {
 
               <footer className="docs-footer">
                 {prev != null && (
-                  <DocsLink href={prev ? `/toolbox/${prev}` : '/toolbox'} internal>
+                  <DocsLink href={pathOf(prev)} internal>
                     <span className="docs-pn docs-pn-prev">
                       <ArrowLeft size={16} aria-hidden="true" />
                       <span className="docs-pn-text">
@@ -253,7 +195,7 @@ export default function DocsPage() {
                   </DocsLink>
                 )}
                 {next != null && (
-                  <DocsLink href={`/toolbox/${next}`} internal>
+                  <DocsLink href={pathOf(next)} internal>
                     <span className="docs-pn docs-pn-next">
                       <span className="docs-pn-text">
                         <span className="docs-pn-label">Next</span>
@@ -291,18 +233,8 @@ export default function DocsPage() {
  * has one; a level's own page has nothing above it to show.
  */
 function crumbsFor(slug) {
-  return trailOf(topology, slug).map((t) => ({ title: t.title, href: t.slug != null ? hrefOf(t.slug) : null }));
+  return trailOf(topology, slug).map((t) => ({ title: t.title, href: t.slug != null ? pathOf(t.slug) : null }));
 }
-const hrefOf = (slug) => (slug ? `/toolbox/${slug}` : '/toolbox');
-
-/** How far to scroll for the heading an address names (#some-heading), or null when it isn't there. */
-function headingAt(container, hash) {
-  const el = hash.length > 1 ? container.querySelector(`#${CSS.escape(hash.slice(1))}`) : null;
-  if (!el) return null;
-  const clear = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; // what the bars above cover (docs.css)
-  return el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - clear;
-}
-
 function useMedia(query) {
   return useSyncExternalStore(
     (notify) => {

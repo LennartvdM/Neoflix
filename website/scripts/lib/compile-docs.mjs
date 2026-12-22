@@ -8,6 +8,7 @@
  *
  * Keep it that way: anything that touches disk belongs in build-docs.mjs.
  */
+import { pathOf, slugAt } from "../../pages/toolbox/address.js";
 import { CARD_COLORS, CARD_MARKS } from "../../shared/cardTones.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -410,16 +411,14 @@ export function resolveInternalLink(rawHref, fromRelPath, pageSlugs) {
 
   // If the path ends with `.md` or points at a directory, map to a slug
   if (joined.endsWith(".md")) {
+    // Also when there is no such page: Site health finds it by its address.
     const slug = pageSlugFromRelPath(joined);
-    if (pageSlugs.has(slug)) {
-      return { href: `/toolbox/${slug}${anchor}`, internal: true };
-    }
-    return { href: `/toolbox/${slug}${anchor}`, internal: true };
+    return { href: `${slug ? pathOf(slug) : "/toolbox/"}${anchor}`, internal: true };
   }
   // Directory-like (README implied)
   const cleaned = joined.replace(/\/$/, "");
   if (pageSlugs.has(cleaned)) {
-    return { href: `/toolbox/${cleaned}${anchor}`, internal: true };
+    return { href: `${pathOf(cleaned)}${anchor}`, internal: true };
   }
   // Last resort: pass through as-is (will likely 404 in renderer, which is fine
   // — matches the old iframe failure mode for broken GitBook refs).
@@ -635,7 +634,7 @@ export function convertHtml(node, ctx) {
     if (kind === "pages") return { type: "pageList", of: pageSlugFromRelPath(ctx.relPath) };
     if (kind === "contentref") {
       const resolved = resolveInternalLink(attrs.url || "", ctx.relPath, ctx.pageSlugs);
-      const slug = resolved && resolved.internal ? resolved.href.replace(/^\/toolbox\/?/, "").replace(/#.*$/, "") : null;
+      const slug = resolved && resolved.internal ? slugAt(resolved.href) : null;
       return { type: "contentRef", href: resolved ? resolved.href : attrs.url || "", slug, url: attrs.url || "" };
     }
     if (kind === "figure") {

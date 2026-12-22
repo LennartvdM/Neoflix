@@ -14,11 +14,13 @@ import { ws, useWs, readText, readMany, writeText, deleteFile, listFiles, liveDo
 import { STUDIO, docAbs, docRel } from '../config.js';
 import {
   parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
-  renameNode, newPageNode, newGroup, pathForNewPage, setKind,
+  renameNode, newPageNode, newGroup, pathForNewPage, setKind, isOwnGroup, toolboxGroups, withOwnGroup,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
 import { MOVED, LEGACY, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
+import { isOwnPage, neededSlugs } from '../../../pages/toolbox/address.js';
+import { ROUTE_META } from '../../../shared/routeMeta.js';
 
 let parsedFor = null;
 let parsed = null;
@@ -83,7 +85,8 @@ async function addressTables() {
 }
 
 /**
- * Paths a new page may not take: the files there are, and every address
+ * Paths a new page may not take: the files there are, the addresses the
+ * site uses itself (toolbox/address.js), and every address
  * that redirects somewhere (a page that moved, or one of the older
  * PascalDash names — Netlify matches those without regard to case). A
  * page filed on one of those would be a page and a redirect at once, and
@@ -91,8 +94,8 @@ async function addressTables() {
  */
 async function takenPaths() {
   const { moved, legacy } = await addressTables();
-  const redirected = [...Object.keys(moved), ...Object.keys(legacy)];
-  return [...listFiles().map((f) => docRel(f.path)), ...redirected.map((slug) => `${slug}.md`)];
+  const taken = [...Object.keys(moved), ...Object.keys(legacy), ...neededSlugs(Object.keys(ROUTE_META), Object.keys(legacy))];
+  return [...listFiles().map((f) => docRel(f.path)), ...taken.map((slug) => `${slug}.md`)];
 }
 
 /** Where a page made at `where` would be filed, by its title. Asked while she types its name. */
@@ -102,12 +105,19 @@ export async function newPagePath(where) {
   return (title) => pathForNewPage(tree, title, where, existing);
 }
 
+/** `where` as insertNode has it, or { own: true } for a page of the site's own. */
 export async function addPage({ where, title }) {
-  const tree = await currentTree();
+  let tree = await currentTree();
   const existing = await takenPaths();
   const rel = pathForNewPage(tree, title, where, existing);
   await writeText(docAbs(rel), `# ${title}\n`, { baseSha: null }); // a new file: an existing one is a conflict
-  await writeTree(insertNode(tree, newPageNode(title, rel), where));
+  let place = where;
+  if (where.own) {
+    const [next, group] = withOwnGroup(tree);
+    tree = next;
+    place = { group };
+  }
+  await writeTree(insertNode(tree, newPageNode(title, rel), place));
   return rel;
 }
 
@@ -186,7 +196,8 @@ export async function planAddress(id) {
   const { node, parent } = findById(await currentTree(), id);
   const { moved, legacy } = await addressTables();
   const files = listFiles().map((f) => docRel(f.path));
-  return (word) => planMove({ node, parent, word, files, moved, legacy });
+  const needed = neededSlugs(Object.keys(ROUTE_META), Object.keys(legacy));
+  return (word) => planMove({ node, parent, word, files, moved, legacy, needed });
 }
 
 /**
@@ -252,6 +263,7 @@ export async function deletePage(id) {
   // A file can appear twice in SUMMARY (rare); only delete it if no entry remains.
   const still = new Set(flatten(next).map((x) => x.node.path));
   for (const rel of gone) if (!still.has(rel)) await deleteFile(docAbs(rel));
+  next.groups = next.groups.filter((g) => g.items.length || !isOwnGroup(g)); // the last of the site's own pages takes its group along
   await writeTree(next);
   return gone;
 }
@@ -268,8 +280,8 @@ export function orphanPages(tree, files = listFiles()) {
 
 export async function addExistingToTree(rel, title) {
   const tree = await currentTree();
-  const g = tree.groups[tree.groups.length - 1];
-  await writeTree(insertNode(tree, newPageNode(title, rel), { group: g.id }));
+  const [next, group] = isOwnPage(rel) ? withOwnGroup(tree) : [tree, toolboxGroups(tree).at(-1).id];
+  await writeTree(insertNode(next, newPageNode(title, rel), { group }));
 }
 
 export { flatten, findById, findByPath };

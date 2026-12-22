@@ -12,6 +12,7 @@
 import React from 'react';
 import { AppWindow } from 'lucide-react';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
+import { pathOf } from '../../../pages/toolbox/address.js';
 import { setSetting, useSettings } from '../state/settings.js';
 import { IconButton } from './ui.jsx';
 import { openTabPreview } from '../lib/tabPreview.js';
@@ -22,7 +23,8 @@ export default function Preview({ rel, controls }) {
   const slug = pageSlugFromRelPath(rel);
   return (
     <SiteFrame
-      path={slug ? `/toolbox/${slug}` : '/toolbox'}
+      path={pathOf(slug)}
+      soft
       title="Preview — as a reader sees it"
       device={device}
       devices={['fill', 'laptop', 'tablet', 'phone']}

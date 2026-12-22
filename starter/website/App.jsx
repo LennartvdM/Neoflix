@@ -17,7 +17,8 @@ const Home = lazy(() => import('./pages/home/Home'));
 const ToolboxPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
-const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
+// Pages made in the Studio, each at its own address, and “Page not found” for the rest.
+const OwnPage = lazy(() => import('./pages/own/OwnPage'));
 
 function AppShell() {
   const { pathname } = useLocation();
@@ -52,7 +53,7 @@ function AppShell() {
                   <Route path="/privacy" element={<PrivacyPage />} />
                   {takes('stories') && <Route path="/stories" element={<StoriesPage />} />}
                   <Route path="/toolbox/*" element={<ToolboxPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
+                  <Route path="*" element={<OwnPage />} />
                 </Routes>
               </Suspense>
             )}

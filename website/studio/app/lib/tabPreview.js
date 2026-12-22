@@ -37,6 +37,7 @@ import { toast } from '../components/toast.js';
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
 import { kindsWithPage, latestSent } from '../../../scripts/lib/latest-sent.mjs';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
+import { pathOf, slugAt } from '../../../pages/toolbox/address.js';
 import { PREVIEW_CHANNEL, PREVIEW_WINDOW } from '../../../pages/toolbox/previewChannel.js';
 import { SITE_FILES, pageAt } from '../../core/sitePages.js';
 
@@ -51,10 +52,7 @@ let running = false;
 let again = false; // an edit arrived mid-send: go round once more
 let againFull = false;
 
-const pathFor = (rel) => {
-  const slug = pageSlugFromRelPath(rel);
-  return slug ? `/toolbox/${slug}` : '/toolbox';
-};
+const pathFor = (rel) => pathOf(pageSlugFromRelPath(rel));
 
 function labelFor(state) {
   const cr = currentCR(state);
@@ -147,11 +145,9 @@ function openInStudio(raw) {
   const path = raw.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
   const page = pageAt(path);
   if (page) return go('site', page.id);
-  if (path === '/toolbox' || path.startsWith('/toolbox/')) {
-    const slug = decodeURIComponent(path.slice('/toolbox/'.length));
-    const page = Object.values(pagesIndex.get().pages).find((p) => p.slug === slug);
-    if (page) go('docs', page.rel);
-  }
+  const slug = slugAt(path);
+  const doc = slug !== null && Object.values(pagesIndex.get().pages).find((p) => p.slug === slug);
+  if (doc) go('docs', doc.rel);
 }
 
 const schedule = () => {
@@ -199,10 +195,10 @@ export function startTabPreview() {
  * Open `rel` (a page's path inside docs-content/, or nothing for the
  * toolbox's front page) in the preview tab — the same tab every time.
  */
-export const openTabPreview = (rel = '') => openPathInTab(rel ? pathFor(rel) : '/toolbox');
+export const openTabPreview = (rel = '') => openPathInTab(rel ? pathFor(rel) : '/toolbox', true);
 
 /** Open one of the site's own addresses ('/', '/neoflix' …) in the preview tab. */
-export function openPathInTab(path) {
+export function openPathInTab(path, soft = path.startsWith('/toolbox')) {
   startTabPreview();
   // What is still in the editor's hands goes into the workspace first.
   flushEdits();
@@ -220,8 +216,8 @@ export function openPathInTab(path) {
   } catch {
     reuse = false;
   }
-  // The tab moves itself only within the toolbox; to anywhere else it goes by address.
-  if (reuse && path.startsWith('/toolbox')) channel?.postMessage({ type: 'show', path });
+  // The tab moves itself only to a page of docs-content/; to anywhere else it goes by address.
+  if (reuse && soft) channel?.postMessage({ type: 'show', path });
   else tab.location.replace(path);
   tab.focus();
 }

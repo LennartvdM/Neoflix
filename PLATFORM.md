@@ -106,6 +106,10 @@ What ties it to Neoflix, largest first:
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
+- [x] A page of the site's own, such as *About us*, made in the Studio and put
+      in the bar. See the log.
+- [ ] An address a deleted page left behind can't be given to a new page: *About
+      us*, deleted and made again, becomes `/about-us-2`.
 - [x] Setting up signing in, step by step at the Studio's own door.
 - [x] The same for the start before that: from a repository to a site that is up,
   without a terminal. See the log. What is left is a repository to start
@@ -763,3 +767,23 @@ its own repository in the guide, and the first step ticked itself off. *Not
 proven:* at Netlify itself. There the functions have to be put together after
 the build has run, as they are for Neoflix today. *Neoflix:* the same; its values are written
 down.
+
+**2026-12-22, a page of the site's own.** *Expected:* the most ordinary thing a
+client asks for after the site is up is an *About us*, and it was the one thing
+that still needed a developer. *Built:* the **+** beside *Site pages*. The page is a
+file in `docs-content/pages/` and stands at the top of the site (`/about-us`),
+written with the toolbox's editor and blocks. A switch puts it in the bar, and on a phone
+under three dots. *Chosen:* the same files, tree and gate as the toolbox, so that
+sub-pages, comments, history, change requests, another address with its redirect,
+and Site health came along without being built again. One file says which
+address a page has, and which ones nobody can take. No choice of layouts: a page
+that needs its own is still a developer's. *Found on the way, on the live site:* a
+link in a toolbox text was followed twice, so Back had to be pressed twice; and
+between 768 and 805 pixels (an iPad Mini upright) the bar was too wide and the logo
+was squeezed to nothing. Both are put right. The bar now takes the
+size that fits. *Proven:* on a copy, through the real gate with a stand-in for GitHub:
+made, published, given a sub-page and another address, deleted, and the site built
+after each; looked at on five screens. *Not done:* the order of such pages in the bar is
+their order in the list, always before the dark button; the fixed entries stay
+where the site's code has them. *Neoflix:* a new **+** in the Studio for its editors; the
+live pages change only in the two repairs.

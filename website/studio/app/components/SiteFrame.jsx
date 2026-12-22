@@ -37,7 +37,7 @@ export const DEVICES = {
 const FILL_MIN = 720;
 let made = 0;
 
-export default function SiteFrame({ path, title, device = 'laptop', devices = Object.keys(DEVICES), onDevice, actions }) {
+export default function SiteFrame({ path, title, device = 'laptop', devices = Object.keys(DEVICES), onDevice, actions, soft = false }) {
   const stage = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   useEffect(() => startTabPreview(), []);
@@ -91,7 +91,7 @@ export default function SiteFrame({ path, title, device = 'laptop', devices = Ob
         {box.w > 0 && box.h > 0 && scale > 0 && (
           <div className="st-sitepane-device" data-fill={!d.w || undefined} style={{ width: w * scale, height: h * scale }}>
             {/* A new frame per device: the window's name says whether it is a touch screen. */}
-            <Frame key={device} path={path} touch={!!d.touch} w={w} h={h} scale={scale} />
+            <Frame key={device} path={path} soft={soft} touch={!!d.touch} w={w} h={h} scale={scale} />
           </div>
         )}
       </div>
@@ -99,7 +99,7 @@ export default function SiteFrame({ path, title, device = 'laptop', devices = Ob
   );
 }
 
-function Frame({ path, touch, w, h, scale }) {
+function Frame({ path, soft, touch, w, h, scale }) {
   const ref = useRef(null);
   // The address it opens on. Later moves are made inside the frame (below);
   // changing `src` would add a step to the Studio tab's history.
@@ -113,8 +113,8 @@ function Frame({ path, touch, w, h, scale }) {
     try {
       const here = win.location.pathname.replace(/\/+$/, '') || '/';
       if (here === path) return;
-      if (here.startsWith('/toolbox') && path.startsWith('/toolbox')) {
-        // Inside the toolbox the router only needs to hear the address changed.
+      if (soft) {
+        // From one page of docs-content/ to another the router only needs to hear the address changed.
         win.history.replaceState(null, '', path);
         win.dispatchEvent(new win.PopStateEvent('popstate'));
       } else {
@@ -123,7 +123,7 @@ function Frame({ path, touch, w, h, scale }) {
     } catch {
       /* not readable for a moment (mid-load): the next move tries again */
     }
-  }, [path, ready]);
+  }, [path, soft, ready]);
 
   return (
     <>

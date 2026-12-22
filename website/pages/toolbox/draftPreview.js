@@ -14,7 +14,7 @@
  * It is built with plain DOM, outside React and outside the route slide:
  * it describes the tab, not a page.
  */
-import { showDraft } from './docsIndex';
+import { isPageHref, showDraft } from './docsIndex';
 import { PREVIEW_CHANNEL } from './previewChannel';
 
 let manifest = null;
@@ -88,19 +88,19 @@ function say(state) {
   badge.setAttribute('aria-label', `${title}. ${detail} Click to ${badge.hasAttribute('data-folded') ? 'show' : 'hide'} this note.`);
 }
 
-/** Go to a page of the toolbox without reloading the tab. */
+/** Go to a page of docs-content/ (the toolbox's, or one of the site's own) without reloading the tab. */
 function show(path) {
   const here = window.location.pathname;
   if (path === here) return;
   // A frame's history is the Studio tab's history: there, replace rather
   // than add, or the Studio's Back button would page through the preview.
-  if (!here.startsWith('/toolbox')) {
+  if (!isPageHref(here)) {
     // Elsewhere on the site: arrive the ordinary way, through the front door.
     if (quiet) window.location.replace(path);
     else window.location.assign(path);
     return;
   }
-  // Inside the toolbox a move is instant and nothing slides, so the
+  // Between these pages a move is instant and nothing slides, so the
   // router only needs to hear that the address changed.
   if (quiet) window.history.replaceState(null, '', path);
   else window.history.pushState(null, '', path);
@@ -141,8 +141,8 @@ export function startDraftPreview({ patience = 1500, side = false } = {}) {
       } else if (data.type === 'show') {
         // A frame showing one of the site's own pages stays on it: the
         // Studio moves its frames itself (SiteFrame.jsx), this is for the tab.
-        if (quiet && !window.location.pathname.startsWith('/toolbox')) return;
-        if (typeof data.path === 'string' && data.path.startsWith('/toolbox')) show(data.path);
+        if (quiet && !isPageHref(window.location.pathname)) return;
+        if (typeof data.path === 'string' && isPageHref(data.path)) show(data.path);
       } else if (data.type === 'draft') {
         // A partial update means nothing unless the full version it
         // builds on is here: ask for that instead.

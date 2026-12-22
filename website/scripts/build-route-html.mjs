@@ -48,6 +48,7 @@ import {
 } from '../pages/publications/paper.js';
 import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
+import { awayTo, isOwnPage, neededSlugs, pathOf } from '../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -418,27 +419,26 @@ function notFoundHtml(template) {
    would silently do nothing. Both mistakes, and a rule pointing at a
    page that isn't there, stop the build rather than ship. */
 function redirects(pages) {
-  const live = new Set(Object.keys(pages).map((slug) => slug.toLowerCase()));
+  const live = new Set(Object.keys(pages).map((slug) => pathOf(slug).toLowerCase()));
   const seen = new Map();
   const lines = [];
   const problems = [];
 
-  const rule = (from, target) => {
-    if (target !== '' && !pages[target]) problems.push(`${from} → /toolbox/${target}: no such page`);
+  const rule = (from, target, to = pathOf(target)) => {
+    if (target !== '' && !pages[target]) problems.push(`${from} → ${pathOf(target)}: no such page`);
     // One rule a line, split on spaces: an address with either would be another rule.
     if (/\s/.test(from)) problems.push(`${JSON.stringify(from)}: an address has no spaces`);
     const key = from.toLowerCase();
     if (seen.has(key)) {
-      if (seen.get(key) !== target) problems.push(`${from}: two different destinations`);
+      if (seen.get(key) !== to) problems.push(`${from}: two different destinations`);
       return;
     }
-    seen.set(key, target);
-    const slug = key.startsWith('/toolbox/') ? key.slice('/toolbox/'.length) : null;
-    if (slug !== null && live.has(slug)) problems.push(`${from}: a page lives at this address`);
-    lines.push(`${from} ${target ? `/toolbox/${target}` : '/toolbox'} 301`);
+    seen.set(key, to);
+    if (live.has(key)) problems.push(`${from}: a page lives at this address`);
+    lines.push(`${from} ${to} 301`);
   };
 
-  for (const [from, to] of Object.entries(MOVED_PAGES)) rule(`/toolbox/${from}`, to);
+  for (const [from, to] of Object.entries(MOVED_PAGES)) rule(pathOf(from), to, awayTo(from, to));
   for (const [key, target] of Object.entries(legacySlugMap)) {
     rule(`/toolbox/${key}`, target);
     rule(`/Toolbox-${key}`, target);
@@ -473,8 +473,13 @@ async function main() {
     ...paperPaths,
     ...Object.keys(pages)
       .filter((slug) => slug !== '')
-      .map((slug) => `/toolbox/${slug}`),
+      .map(pathOf),
   ];
+
+  // A page of the site's own must not stand where the site itself has something.
+  const needed = new Set(neededSlugs([...Object.keys(ROUTE_META), ...paperPaths], Object.keys(legacySlugMap)));
+  const clash = Object.keys(pages).filter((slug) => isOwnPage(slug) && needed.has(slug.toLowerCase()));
+  if (clash.length) throw new Error(`the site needs these addresses itself; give the pages another file name:\n  ${clash.map((slug) => `docs-content/${slug}.md`).join('\n  ')}`);
 
   const sitemapPaths = [];
   for (const routePath of routePaths) {

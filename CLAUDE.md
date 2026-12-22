@@ -343,6 +343,14 @@ working in; they're short, and GitHub renders them when browsing too.
     (`studio/core/addresses.js`); by hand, do the same. Reordering in the
     tree renumbers a page but does not move its file: don't chase the
     tree with renames, move a file only when its address is wrong.
+    **Files in `docs-content/pages/` are not the toolbox's**: they are the
+    site's own pages, made in the Studio, at the top of the site
+    (`pages/about-us.md` → `/about-us`), drawn by `pages/own/` and listed in
+    `SUMMARY.md` under `## Site pages`. `menu: true` in one puts it in the
+    bar (`useMenu`). Which address a page has is worked out in
+    `pages/toolbox/address.js` alone: never write `/toolbox/${slug}`.
+    A page of code or a folder of `public/` with a new first word goes in
+    `ROUTE_META` or in `NEEDED` there, so nobody gives it to a page.
     The first such move (2026-12) retired GitBook's numbered paths
     (`level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent`);
     all 66 are in the table.

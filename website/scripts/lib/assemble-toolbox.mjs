@@ -22,9 +22,22 @@
 import { compilePage, normalizeAssetUrl, pageFileName, pageSlugFromRelPath, parseSummary } from "./compile-docs.mjs";
 import { buildTopology } from "../../pages/toolbox/topology.js";
 import { newsOf } from "../../pages/toolbox/news.js";
+import { isOwnPage } from "../../pages/toolbox/address.js";
 
 const isSummary = (rel) => rel.toLowerCase() === "summary.md";
 const isPage = (rel) => rel.endsWith(".md") && !isSummary(rel) && !rel.startsWith(".gitbook/");
+
+/**
+ * The table of contents without the site's own pages (address.js). They are
+ * kept in SUMMARY.md with the rest, which is how the Studio makes, renames
+ * and moves them, but they are no part of the toolbox.
+ */
+function apart(all) {
+  const own = [];
+  const keep = (items) => items.flatMap((item) => (isOwnPage(item.slug) ? (own.push(item), []) : [{ ...item, children: keep(item.children) }]));
+  const sections = all.map((s) => ({ ...s, items: keep(s.items) })).filter((s, i) => s.items.length || !all[i].items.length);
+  return { sections, own };
+}
 
 export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, onError, latest = {} }) {
   const rels = [...files.keys()].filter(isPage);
@@ -70,12 +83,13 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
       source: rel,
       ...(hit.cover ? { cover: hit.cover } : {}),
       ...(news ? { news } : {}),
+      ...(isOwnPage(compiled.slug) && compiled.frontmatter.menu === true ? { menu: true } : {}),
       ...(latest[compiled.slug] ? { latest: latest[compiled.slug] } : {}),
     };
   }
 
   const summaryRel = [...files.keys()].find(isSummary);
-  const sections = summaryRel ? parseSummary(files.get(summaryRel), pageSlugs) : [];
+  const { sections, own } = apart(summaryRel ? parseSummary(files.get(summaryRel), pageSlugs) : []);
 
   // A level's page is headed with its name alone ("In Action"); out of
   // context — a browser tab, a search result — it needs its number too.
@@ -83,5 +97,5 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
     if (block.kind === "level" && pageMeta[block.slug]) pageMeta[block.slug].label = `Level ${block.number}: ${block.title}`;
   }
 
-  return { manifest: { sections, pages: pageMeta }, pages, usedAssets, hasSummary: summaryRel != null };
+  return { manifest: { sections, pages: pageMeta, ...(own.length ? { own } : {}) }, pages, usedAssets, hasSummary: summaryRel != null };
 }

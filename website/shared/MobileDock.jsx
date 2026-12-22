@@ -1,15 +1,15 @@
 import React from 'react';
-import { BookOpen, CalendarDays, FileText, Home, Image, Mail, Newspaper, Users, Video } from 'lucide-react';
+import { BookOpen, CalendarDays, Ellipsis, FileText, Home, Image, Mail, Newspaper, Users, Video } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
-import { isCovered } from '../lib/hooks/useNavIndex';
-import { DOCK } from '../site.nav.js';
+import { isCovered, useMenu } from '../lib/hooks/useNavIndex';
+import MorePages from './MorePages';
 import './mobile-dock.css';
 
 // A new name goes in site.nav.js's list as well (test/site-pages.test.mjs).
 const ICONS = { book: BookOpen, calendar: CalendarDays, home: Home, image: Image, mail: Mail, news: Newspaper, page: FileText, people: Users, video: Video };
 
-function MobileDockButton({ icon: Icon, label, active = false, onClick }) {
+function MobileDockButton({ icon: Icon, label, active = false, onClick, ...rest }) {
   return (
     <button
       type="button"
@@ -17,6 +17,7 @@ function MobileDockButton({ icon: Icon, label, active = false, onClick }) {
       aria-label={label}
       title={label}
       onClick={onClick}
+      {...rest}
     >
       <Icon aria-hidden="true" size={20} strokeWidth={2.2} />
     </button>
@@ -26,6 +27,7 @@ function MobileDockButton({ icon: Icon, label, active = false, onClick }) {
 export default function MobileDock() {
   const location = useLocation();
   const transitionNavigate = useTransitionNavigate();
+  const { dock, more } = useMenu();
 
   const path = location.pathname;
   const goHome = () => {
@@ -35,7 +37,7 @@ export default function MobileDock() {
 
   return (
     <nav className="mobile-dock" aria-label="Primary mobile navigation">
-      {DOCK.map((item) => {
+      {dock.map((item) => {
         const active = isCovered(item, path);
         const home = item.to === '/';
         return (
@@ -48,6 +50,14 @@ export default function MobileDock() {
           />
         );
       })}
+      {more.length > 0 && (
+        <MorePages
+          pages={more}
+          path={path}
+          onGo={transitionNavigate}
+          button={({ open, active, toggle }) => <MobileDockButton icon={Ellipsis} label="More pages" active={open || active} aria-expanded={open} onClick={toggle} />}
+        />
+      )}
     </nav>
   );
 }

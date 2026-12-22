@@ -1,14 +1,14 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import useTransitionNavigate from '../../../lib/hooks/useTransitionNavigate';
-import { navTitle, pageMeta } from '../docsIndex';
+import { isPageHref, navTitle, pageMeta } from '../docsIndex';
 
 // GitBook's page link ({% content-ref %}): a card naming another page.
 export default function ContentRef({ href, slug, url }) {
   const transitionNavigate = useTransitionNavigate();
   const meta = slug != null ? pageMeta[slug] : null;
   const title = (meta && navTitle(slug)) || (url || href || '').replace(/\.md$/, '').split('/').pop();
-  const internal = (href || '').startsWith('/toolbox');
+  const internal = isPageHref(href);
   const Go = internal ? ArrowRight : ArrowUpRight;
   return (
     <a
