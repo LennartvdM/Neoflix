@@ -28,5 +28,6 @@ Changing more than words? Read `CLAUDE.md` first, or let your AI assistant
 do so: it has the rules of this code and room for your own.
 
 `bash build.sh` makes the whole site in `dist/` and checks it. How the
-Studio works and how to set up signing in is in `STUDIO.md`; how to take
-everything into your own accounts, in `MOVING-OUT.md`.
+Studio works is in `STUDIO.md`; how to take everything into your own accounts,
+in `MOVING-OUT.md`. Setting up signing in is the first thing the Studio shows
+you, at `/studio/`.

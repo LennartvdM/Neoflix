@@ -83,6 +83,9 @@ What ties it to Neoflix, largest first:
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
+- [x] Setting up signing in, step by step at the Studio's own door.
+- [ ] The same for the start before that: from nothing to a repository and a
+  project at Netlify, without a terminal.
 - [x] What an editor sends is checked for being words, on the server.
 - [x] The site's name, contact and organisation, set from the Studio by its
       admins.
@@ -405,3 +408,18 @@ the list up to two minutes later. By the code it did so before this too; only a
 rehearsal that went on to merge showed it. *Not covered:*
 two people who move the same page to different places choose by file, and may
 have to put the page tree right by hand.
+
+**2026-12-22, the first hour of a new site.** *Expected:* the hardest part of a
+new site isn't the Studio but getting into it: three services, seven settings,
+and a door that showed a field for a GitHub token and no word about what was
+missing. A list of steps alone wouldn't do; it has to say whether each one
+works. *Built:* the door is the guide, with the site's own values to copy and
+GitHub's form filled in. The server tries every part by using it. *Proven:* a
+new site taken through it in a real browser against imitations of Google and
+GitHub, with a wrong secret, an App not installed and an App allowed too little on the
+way; each said what it was, and the next step opened by itself. Google itself
+was asked once with a made-up client, and answers as the check expects. Nothing
+that is filled in can be read from it (a test looks). On a site that works
+nothing changes: the guide isn't asked for. *Learnt:* a setting that is present
+says little; the old check called a wrong secret "enabled". *Not proven:* with
+real accounts. That needs the rehearsal further up.

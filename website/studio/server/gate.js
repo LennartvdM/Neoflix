@@ -15,6 +15,7 @@
  * session is a signed token in the editor's browser.
  *
  *   GET  /studio-api/google/config     → { enabled, missing[] }
+ *   GET  /studio-api/google/setup      → how far sign-in is set up, tried out (setup.js)
  *   GET  /studio-api/google/start      → 302 to Google
  *   GET  /studio-api/google/callback   → 302 back to /studio/#studio-signin=…
  *   POST /studio-api/google/session    → { session, profile } for a handoff + verifier
@@ -88,6 +89,7 @@ import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
 import { readHolders } from './holders.js';
+import { readSetup } from './setup.js';
 import { createHash, createHmac, createPrivateKey, randomBytes as nodeRandomBytes, sign as rsaSign, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_REPO = `${REPO.owner}/${REPO.name}`;
@@ -957,11 +959,49 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     );
   }
 
+  // --- setting up -------------------------------------------------------------
+  // Asked by anyone, so what it asks Google and GitHub in turn is kept a while.
+  let setup = null;
+  async function setupPage() {
+    if (!setup || setup.until < now()) {
+      const read = readSetup({
+        googleClient: {
+          id: cfg.googleId,
+          secret: cfg.googleSecret,
+          tried: async () => {
+            const body = new URLSearchParams({ code: 'setup-check', client_id: cfg.googleId, client_secret: cfg.googleSecret, redirect_uri: `https://${SITE_HOST}/studio-api/google/callback`, grant_type: 'authorization_code' }).toString();
+            const res = await fetch(GOOGLE_TOKEN, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body });
+            return (await res.json())?.error || null;
+          },
+        },
+        githubWork: {
+          appId: cfg.appId,
+          appKey: cfg.appKey,
+          readable: !!key,
+          token: cfg.token,
+          app: () => appCall('GET', '/app'),
+          installation: () => appCall('GET', `/repos/${owner}/${repoName}/installation`),
+          repository: () => github('GET', `/repos/${owner}/${repoName}`),
+        },
+        editors: { given: !!v('STUDIO_EDITORS'), count: cfg.editors.size },
+        secret: cfg.secret,
+      });
+      setup = { until: now() + 20 * 1000, read };
+    }
+    const steps = await setup.read;
+    // Once all of it works there is nothing to look at again soon.
+    if (Object.values(steps).every((s) => s.state === 'done')) setup.until = now() + 10 * 60 * 1000;
+    // The project's name at Netlify only makes the link to its settings; not said once it isn't needed.
+    const open = Object.values(steps).some((s) => s.state !== 'done');
+    return json(200, { enabled, steps, project: (open && v('SITE_NAME')) || null });
+  }
+
   async function handle(req) {
     const url = new URL(req.url);
     const p = url.pathname;
     try {
       if (p === '/studio-api/google/config') return json(200, { enabled, missing });
+      if (p === '/studio-api/google/setup' && req.method === 'GET') return await setupPage();
       if (p === '/studio-api/google/start' && req.method === 'GET') return await start(url);
       if (p === '/studio-api/google/callback' && req.method === 'GET') return await callback(url);
       if (p === '/studio-api/google/session' && req.method === 'POST') return await session(req);

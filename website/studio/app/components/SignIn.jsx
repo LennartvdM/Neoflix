@@ -17,6 +17,7 @@ import { loadProfile, forgetProfile, callName, greeting } from '../lib/profile.j
 import { signInWithToken, useWs } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
 import { Button, Spinner, Toggle, Field, Avatar } from './ui.jsx';
+import Setup, { readSetup } from './Setup.jsx';
 
 const githubMode = () => (STUDIO.github.clientId ? 'start' : 'token');
 const SITE = STUDIO.siteHost;
@@ -45,6 +46,7 @@ export default function SignIn() {
   // Drawn at once when we already know Google is set up here; checked either way.
   const [mode, setMode] = useState(() => (known || googleLikely() ? 'google' : null));
   const [google, setGoogle] = useState(mode === 'google');
+  const [setup, setSetup] = useState(null); // how far signing in is set up, while it isn't
   const [flow, setFlow] = useState(null);
   const [error, setError] = useState(bootError);
   const [remember, setRemember] = useState(true);
@@ -57,12 +59,17 @@ export default function SignIn() {
   useEffect(() => setError(bootError), [bootError]);
   useEffect(() => {
     let live = true;
-    googleAvailable().then((ok) => {
+    googleAvailable().then(async (ok) => {
+      // Not set up, on a server that could be: the door says how (Setup.jsx).
+      // Set up, but the sign-in just failed: is it the set-up?
+      const said = ok && !bootError ? null : await readSetup();
+      const how = said && (!ok || Object.values(said.steps).some((s) => s.state === 'wrong' || s.state === 'part')) ? said : null;
       if (!live) return;
       setGoogle(ok);
+      setSetup(how);
       // Only the Google card (or no card yet) follows the answer; someone
       // already typing a token is left alone.
-      setMode((m) => (m === null || m === 'google' ? (ok ? 'google' : githubMode()) : m));
+      setMode((m) => (m === null || m === 'google' ? (ok ? 'google' : how && !STUDIO.github.clientId ? 'setup' : githubMode()) : m));
     });
     return () => {
       live = false;
@@ -141,6 +148,11 @@ export default function SignIn() {
             <h1>{greeting()}</h1>
             <p>Sign in to write and publish {SITE}.</p>
           </>
+        ) : mode === 'setup' ? (
+          <>
+            <h1>Let’s set up signing in</h1>
+            <p>Four steps, once. You need an account at Google, GitHub and Netlify.</p>
+          </>
         ) : (
           <>
             <h1>Sign in with GitHub</h1>
@@ -167,6 +179,17 @@ export default function SignIn() {
           <div className="st-skeleton" style={{ height: 46, borderRadius: 12 }} />
           <div className="st-skeleton" style={{ height: 18, width: '62%', margin: '18px 0 4px' }} />
         </div>
+      )}
+
+      {mode === 'setup' && (
+        <Setup
+          first={setup}
+          onReady={() => {
+            setSetup(null);
+            setGoogle(true);
+            setMode('google');
+          }}
+        />
       )}
 
       {mode === 'google' && (
@@ -279,14 +302,25 @@ export default function SignIn() {
           <p>
             <ShieldCheck size={14} />
             <span>
-              {mode === 'google'
+              {mode === 'setup'
+                ? 'Nothing you copy here is sent anywhere. This page only shows whether each part works, never what is in it.'
+                : mode === 'google'
                 ? 'Your work is published under your name. Your email address is never shown on the site or in its history, and the Studio sets no cookies.'
                 : 'Your token stays in this browser and is only ever sent to GitHub.'}
             </span>
           </p>
-          {mode === 'google' ? (
+          {mode === 'google' && setup && (
+            <button type="button" className="st-door-link" style={{ marginRight: 16 }} onClick={() => setMode('setup')}>
+              See what isn’t set up right
+            </button>
+          )}
+          {mode === 'google' || mode === 'setup' ? (
             <button type="button" className="st-door-link" data-quiet onClick={() => setMode(githubMode())}>
               <Github size={13} /> Other ways to sign in
+            </button>
+          ) : setup && mode !== 'device' ? (
+            <button type="button" className="st-door-link" data-quiet onClick={() => setMode('setup')}>
+              <ArrowLeft size={13} /> Set up signing in with Google
             </button>
           ) : (
             google &&

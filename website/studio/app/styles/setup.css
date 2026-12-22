@@ -1,0 +1,25 @@
+/* The guide at the door while signing in isn't set up yet (Setup.jsx). */
+.st-setup-intro { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--st-text-2); }
+.st-setup a { display: inline-flex; align-items: center; gap: 2px; color: var(--st-accent); text-underline-offset: 3px; }
+.st-setup em { font-style: normal; font-weight: 600; color: var(--st-text); }
+.st-setup-steps { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--st-border); }
+.st-setup-steps > li { border-bottom: 1px solid var(--st-border); }
+.st-setup-steps > li > button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; background: none; color: var(--st-text); font: 600 14.5px/1.4 var(--st-font); text-align: left; cursor: pointer; }
+.st-setup-steps > li > button:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; border-radius: 6px; }
+.st-setup-steps [data-state='done'] > button { color: var(--st-muted); font-weight: 500; }
+.st-setup-steps [data-state='done'] .st-start-mark { border-color: transparent; background: var(--st-accent-soft); color: var(--st-accent); }
+.st-setup-steps [data-state='wrong'] .st-start-mark { border-color: transparent; background: var(--st-danger-soft); color: var(--st-danger); }
+.st-setup-said { margin: -4px 0 12px 36px; font-size: 13.5px; line-height: 1.5; color: var(--st-text-2); }
+.st-setup-steps [data-state='wrong'] .st-setup-said { color: var(--st-danger); }
+.st-setup-how { margin: 0 0 14px 36px; font-size: 13.5px; line-height: 1.55; color: var(--st-text-2); }
+.st-setup-how ol { margin: 0; padding: 0 0 0 16px; }
+.st-setup-how li + li { margin-top: 10px; }
+.st-setup-how p { margin: 0 0 8px; }
+.st-setup-example { font-family: var(--st-mono, monospace); font-size: 12.5px; }
+.st-setup-copy { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--st-border); border-radius: 8px; background: var(--st-bg-soft, var(--st-bg)); color: var(--st-text); text-align: left; cursor: pointer; }
+.st-setup-copy:hover { border-color: var(--st-border-strong); }
+.st-setup-copy:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1px; }
+.st-setup-copy code { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.st-setup-copy svg { flex: none; color: var(--st-muted); }
+.st-setup-look { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--st-muted); }
+.st-setup-ready { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-weight: 600; color: var(--st-success); }

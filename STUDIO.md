@@ -322,6 +322,16 @@ The online Studio can sign editors in two ways; set up either or both.
 
 Nothing to install: three free accounts' settings pages and a redeploy.
 
+**The Studio guides you through it.** While signing in isn't set up, the
+door at `/studio/` shows these steps with this site's own values to copy
+and GitHub's form already filled in. The server tries out each part
+(`server/setup.js`): whether Google accepts the client and its secret,
+whether GitHub accepts the App's key, whether the App is installed on the
+repository and may do enough there. A part that works is ticked off, and
+one that doesn't says why. Anybody can open that page, so it never says
+what is filled in. When a sign-in fails because of one of these, the door
+has a link to the same list. The steps in full:
+
 1. **A Google sign-in client** — at console.cloud.google.com create a
    project (say *Neoflix Studio*), then under *Google Auth Platform*:
    - *Branding*: app name *Neoflix Studio*, your support address.
@@ -372,9 +382,8 @@ Nothing to install: three free accounts' settings pages and a redeploy.
    `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent),
    `STUDIO_INVITES` (`off` locks out every invited moderator and stops
    invitations; see *Admins and moderators*).
-4. **Check**: `https://neoflix.care/studio-api/google/config` says
-   `"enabled": true`, or lists what is still missing. Then sign in at
-   `/studio/`.
+4. **Check**: the door at `/studio/` says everything works, or what
+   doesn't yet. Opened anew it offers *Continue with Google*: sign in there.
 
 **When sign-in fails.** If Google or its answer lets the sign-in down, the
 door says so with Google's own error code in brackets, and the
