@@ -10,6 +10,7 @@ import { covers, folderOf, isGrantable, mayTouch, tidyPages, widens } from '../c
 import { createGate } from '../server/gate.js';
 import { createAccounts } from '../server/accounts.js';
 import { startFakeGitHub } from './fake-github.mjs';
+import { REPO, SITE_URL } from '../../site.config.js';
 
 const D = 'docs-content/';
 const PAGE = `${D}centres/lumc/README.md`;
@@ -47,10 +48,10 @@ test('a page may be changed, not added or taken away; a picture added, not repla
 
 // --- through the gate -------------------------------------------------------
 
-const ORIGIN = 'https://www.neoflix.care';
+const ORIGIN = SITE_URL;
 const VERIFIER = 'v'.repeat(43);
 const T0 = Date.parse('2026-12-07T10:00:00Z');
-const R = '/repos/LennartvdM/Neoflix';
+const R = `/repos/${REPO.owner}/${REPO.name}`;
 const ADMIN = 'ada@example.com';
 const KEEPER = 'kim@example.com';
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -58,7 +59,7 @@ const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 async function setup(t) {
   const HOME = 'website/pages/home/content.js';
   const gh = await startFakeGitHub({
-    owner: 'LennartvdM', repo: 'Neoflix',
+    owner: REPO.owner, repo: REPO.name,
     files: { [PAGE]: '# LUMC\n', [BELOW]: '# Our room\n', [OTHER]: '# Other\n', [PIC]: 'picture', [`${D}SUMMARY.md`]: '# Table of contents\n', [HOME]: "export let TAGLINE = 'Old';\n", 'build.sh': 'true\n' },
   });
   t.after(() => gh.close());
