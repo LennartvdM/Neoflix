@@ -25,6 +25,7 @@ import {
 import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
 import { SITE_PAGES } from '../../../site.pages.js';
+import { useSwitchedOn } from '../site/offPage.jsx';
 import { openKinds } from '../../../shared/contributions.js';
 import { hasPeek, mayEdit } from '../../core/sitePages.js';
 import { OWNER_GITHUB, STATED } from '../../../holders.config.js';
@@ -206,11 +207,10 @@ export default function Sidebar() {
         <div className="st-nav-section">
           <span>Site pages</span>
         </div>
-        {SITE_PAGES.filter((p) => mayEdit(p, role)).map((p) => (
-          <NavLink key={p.id} icon={pageIcon(p)} to={href('site', p.id)} active={route.view === 'site' && route.rest === p.id} peek={hasPeek(p) ? `site:${p.id}` : undefined}>
-            {p.nav}
-          </NavLink>
-        ))}
+        {SITE_PAGES.filter((p) => mayEdit(p, role)).map((p) => {
+          const Row = p.off ? OffPageLink : SitePageLink;
+          return <Row key={p.id} page={p} active={route.view === 'site' && route.rest === p.id} />;
+        })}
         </div>
 
         <div data-tour="tree">
@@ -337,6 +337,20 @@ function NavLink({ icon: Icon, to, active, children, badge, peek, depth, dirty }
       {badge != null && <Badge tone="purple">{badge}</Badge>}
     </a>
   );
+}
+
+function SitePageLink({ page, active }) {
+  return (
+    <NavLink icon={pageIcon(page)} to={href('site', page.id)} active={active} peek={hasPeek(page) ? `site:${page.id}` : undefined}>
+      {page.nav}
+    </NavLink>
+  );
+}
+
+/** A page that isn't on the site: in the list while she is on it, or once this version switches it on. */
+function OffPageLink(props) {
+  const on = useSwitchedOn(props.page);
+  return on || props.active ? <SitePageLink {...props} /> : null;
 }
 
 function Group({ group, first, last, ctx }) {

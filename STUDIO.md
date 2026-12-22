@@ -221,7 +221,8 @@ A site can let visitors send something in: a lesson, a story. Each kind is
 described in `website/site.contributions.js`, and is off until it is switched
 on: by an admin, with a switch under *Site details*, where the site offers it
 (a `switch` field in `site.pages.js`), else in `website/site.parts.js`. It goes
-live like every change. Then the kind has a page with a form, and the Studio a page
+live like every change. *Get its words ready first*, under the switch, opens the
+page's editor before that. Then the kind has a page with a form, and the Studio a page
 **Sent in**, with the number that waits in the sidebar.
 
 - **Put it on the page** adds it to that page, as an unsaved edit. Read it

@@ -58,7 +58,7 @@ test('every kind a site declares has its file, its list, its title and its place
     // The site has the page, and the Studio its editor, exactly while it is on.
     assert.equal(staticRoutePaths().includes(k.at), !!k.on);
     const page = SITE_PAGES.find((p) => p.part === k.id);
-    assert.equal(!!page, !!k.on, `${k.id}: its entry in site.pages.js`);
+    assert.equal(!!page && !page.off, !!k.on, `${k.id}: its entry in site.pages.js`);
     if (page) assert.ok(page.files[k.file]);
   }
 });

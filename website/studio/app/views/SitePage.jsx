@@ -27,13 +27,15 @@ import { mayEdit } from '../../core/sitePages.js';
 import { useWs } from '../state/workspace.js';
 import { editorFor } from '../site/editors.js';
 import { pageIcon } from '../site/pageIcons.js';
+import { OffNote } from '../site/offPage.jsx';
 import '../styles/site.css';
 
 const SiteFrame = lazyView(() => import('../components/SiteFrame.jsx'));
 
 export default function SitePage({ which }) {
   const page = SITE_PAGES.find((p) => p.id === which) || SITE_PAGES[0];
-  const allowed = mayEdit(page, useWs((s) => s.user?.role));
+  const role = useWs((s) => s.user?.role);
+  const allowed = mayEdit(page, role);
   const Editor = editorFor(page);
   const Icon = pageIcon(page);
   const preview = useSettings((s) => s.sitePreview);
@@ -65,6 +67,7 @@ export default function SitePage({ which }) {
                   </a>
                 )}
               </div>
+              {page.off && <OffNote page={page} allowed={(p) => mayEdit(p, role)} />}
               {allowed ? (
                 <Editor key={page.id} page={page} />
               ) : (

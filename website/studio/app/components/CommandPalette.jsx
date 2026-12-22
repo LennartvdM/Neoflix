@@ -422,7 +422,7 @@ export default function CommandPalette() {
 
   const role = useWs((s) => s.user?.role);
   const siteItems = useMemo(
-    () => SITE_PAGES.filter((s) => !granted && mayEdit(s, role)).map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.desc, keys: s.keys, run: () => go('site', s.id) })),
+    () => SITE_PAGES.filter((s) => !granted && mayEdit(s, role)).map((s) => ({ key: `site:${s.id}`, group: 'site', icon: pageIcon(s), title: s.nav, desc: s.off ? `Not on the site yet. ${s.desc}` : s.desc, keys: s.keys, run: () => go('site', s.id) })),
     [role, granted],
   );
 

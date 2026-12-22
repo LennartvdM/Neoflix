@@ -61,7 +61,7 @@ export default function SentIn() {
 
 function OfKind({ kind: { id }, waiting }) {
   const kind = kindById(id);
-  const page = SITE_PAGES.find((p) => p.part === id); // none while it is switched off
+  const page = SITE_PAGES.find((p) => p.part === id && !p.off); // none while it is switched off
   const file = useJsFile(kind.file);
   const ask = useAsk();
   const me = useWs((s) => s.user?.name || null);

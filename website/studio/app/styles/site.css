@@ -18,6 +18,7 @@
 .st-site-intro { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; margin: 0 0 22px; padding: 14px 16px; border-radius: var(--st-radius-lg); background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text-2); }
 .st-site-intro p { margin: 0; max-width: 72ch; line-height: 1.55; }
 .st-site-intro .st-badge { flex: none; }
+.st-site-intro a { color: var(--st-accent); }
 
 .st-site-section { margin: 30px 0 0; }
 .st-site-section-head { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -54,6 +55,7 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 .st-site-field:last-child { margin-bottom: 0; }
 .st-site-field > label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .st-site-field > .st-toggle { justify-content: flex-start; align-items: center; gap: 10px; }
+.st-switch-page { align-self: flex-start; font-size: 13px; font-weight: 550; color: var(--st-accent); }
 .st-site-field .st-counter { font-weight: 500; }
 .st-site-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
 

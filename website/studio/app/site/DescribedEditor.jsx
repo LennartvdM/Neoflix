@@ -20,6 +20,8 @@ import { NAME_CHIP, NAME_TOKEN } from './nameToken.js';
 import { placeDrop } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
+import { offPageOf } from '../../core/sitePages.js';
+import { href } from '../lib/router.js';
 import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, staysLast, switchTo } from '../../core/describedPage.js';
 
 /** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
@@ -160,10 +162,16 @@ function SwitchField({ field: f, file }) {
   const on = !!file.get(f.at);
   const first = useRef(null);
   first.current ||= { on, since: file.get(f.since) };
+  const page = offPageOf(f.at);
   return (
     <div className="st-field st-site-field">
       <Toggle checked={on} label={f.label} onChange={(v) => file.setMany(switchTo(f, v, first.current, localDay()))} />
       {f.hint && <div className="st-hint-text">{f.hint}</div>}
+      {page && (
+        <a className="st-switch-page" href={href('site', page.id)}>
+          {on ? 'Change the words on the page' : 'Get its words ready first'}
+        </a>
+      )}
     </div>
   );
 }

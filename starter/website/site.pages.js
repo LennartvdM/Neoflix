@@ -27,8 +27,9 @@
  *   keys     words it is found by
  *   admins   true when only the site's admins may change it; the gate
  *            holds moderators to that
- *   part     a kind of site.contributions.js: the page is only there while
- *            that is switched on (site.parts.js)
+ *   part     a kind of site.contributions.js: the page is only on the site
+ *            while that is switched on (site.parts.js). Until then the Studio
+ *            has it with `off: true`, so its words can be ready first
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
@@ -202,7 +203,7 @@ export const SITE_PAGES = [
               since: 'PARTS.stories.since',
               type: 'switch',
               label: 'Stories from visitors',
-              hint: 'A page where visitors read each other’s stories and send in their own. You read each one first, under Sent in, and decide what goes on the page. Once this is live, its page is under Site pages here, where you can change its words. Switched off, the page disappears and the stories on it are kept.',
+              hint: 'A page where visitors read each other’s stories and send in their own. You read each one first, under Sent in, and decide what goes on the page. Switched off, the page disappears and the stories on it are kept.',
             },
           ],
         },
@@ -213,4 +214,5 @@ export const SITE_PAGES = [
       ],
     },
   },
-].filter((page) => !page.part || takes(page.part));
+  // A page whose part is off isn't on the site, so it has no address there.
+].map((page) => (page.part && !takes(page.part) ? { ...page, live: null, off: true } : page));

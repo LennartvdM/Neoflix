@@ -3,6 +3,7 @@
  * (website/site.pages.js). The gate reads it in Node: no browser here.
  */
 import { SITE_PAGES } from '../../site.pages.js';
+import { fileOf } from './describedPage.js';
 
 /** What the Studio calls a page in a list: its short name, and the homepage in full. */
 export const areaOf = (page) => (page.live === '/' ? page.name : page.nav);
@@ -28,3 +29,13 @@ export const pageAt = (address) =>
 
 /** The page a file belongs to, its uploads included, or undefined. */
 export const pageOfFile = (path) => SITE_FILES[path]?.page || SITE_PAGES.find((p) => [p.uploads, p.pictures].some((folder) => folder && path.startsWith(folder)));
+
+/** The page the switch at `at` ('PARTS.stories.on') puts on the site, while it is off; else undefined. */
+export const offPageOf = (at) => SITE_PAGES.find((p) => p.off && `PARTS.${p.part}.on` === at);
+
+/** Where a page that is off is switched on: { page, file, at }, or null when only the code can. */
+export function switchOf({ part }) {
+  const at = `PARTS.${part}.on`;
+  const page = SITE_PAGES.find((p) => p.edit?.blocks.some((b) => b.fields.some((f) => f.type === 'switch' && f.at === at)));
+  return page ? { page, file: fileOf(page, at), at } : null;
+}

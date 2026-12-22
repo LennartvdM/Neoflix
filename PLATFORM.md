@@ -65,8 +65,7 @@ What ties it to Neoflix, largest first:
       until a site switches it on. See the log.
 - [x] Switch such a kind on in the Studio, instead of in the code. A new site
       comes with a page for stories, off. See the log.
-- [ ] Its words before it is live: the page is in the Studio only once it is on,
-      so until then it says what the starter says.
+- [x] Its words before it is live. See the log.
 - [x] Pages kept by someone who can change those and nothing else, such as
       a hospital's own page. The gate holds them to it. See the log.
 - [x] Somewhere for the hospitals' own pages to stand: a chapter of the
@@ -553,3 +552,14 @@ found, none wrong, and the other six had become chapters, which is more than was
 given; one of them asked of GitHub itself; and in the Studio, an admin moving a
 page and its keeper going on with it. *Left:* a page moved out of a chapter
 someone keeps is no longer theirs, since they were given the chapter.
+
+**2026-12-22, the words of a page before it is live.** *Expected:* a page that is
+off stays in the list the Studio reads, marked as off, instead of being left out.
+*Built:* that, a link under the switch, and a note above its editor that says why
+there is nothing to see yet. In the sidebar it only appears once the switch is
+on in her version, so a part nobody uses doesn't lie in the way. *Proven:* on a
+new site an admin wrote the title first, switched the page on, and both went
+live in one change request. *Learnt:* between publishing and the new build the
+Studio still thinks the page is off; it says that the page is on its way.
+*Neoflix:* its list still leaves Lessons out while that is off, so the Studio
+looks the same.
