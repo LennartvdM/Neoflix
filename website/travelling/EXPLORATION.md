@@ -33,6 +33,33 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 23. A ground to travel over (2026-12-22)
+
+**The owner:** "That's cheating, there's no travelling happening, the routes
+disappear during the journey and then reappear on destination."
+
+**So it was:** round 20 put the map away during a step because it shot past
+in a second and a half. Since round 21 a flight takes five; the reason was
+gone and the rule had stayed. What was left was a card waiting by a film.
+
+**First try:** the routes back, the veil open. Travelling, but the map lay
+over the film: lines ran across the black box.
+
+**Now:** the map is in two layers under one camera. THE GROUND (`.trv-ground`:
+tracks, question nodes, a spot for every place) lies under the film, the
+cards over it. The road leaves from under your card, goes behind the film
+and comes out on the other side; nothing goes away and nothing comes back.
+At rest it is only quieter behind the film. A flight keeps a steady pace,
+and how high it goes follows from the distance (`FLIGHT.pace`), so the
+ground passes about as fast one sentence on as seven questions on.
+
+**What it taught:** a rule made for a speed has to go when the speed does.
+And a mask on something that moves is worked out anew every frame (41 ms a
+frame against 24 without the ground, drawn in software); the fade is now two
+still layers over it (34 ms). The first version also swallowed the clicks
+on the nodes in "All four": found by clicking, no check looks at that.
+**Kept.**
+
 ### 22. Sitting through the flights (2026-12-22)
 
 **Expected:** films made as an opening to a place might give the answer

@@ -40,6 +40,7 @@ import {
   filmFrame,
   sceneOf,
   FLIGHT,
+  flightTop,
   goesBack,
   LAID,
   laidOut,
@@ -178,6 +179,9 @@ function useFit() {
   return fit;
 }
 
+// Off, a steady pace, and down again: what lies below passes at one speed.
+const CRUISE = 0.3;
+const cruise = (t) => (t < CRUISE ? (t * t) / (2 * CRUISE * (1 - CRUISE)) : t > 1 - CRUISE ? 1 - (1 - t) ** 2 / (2 * CRUISE * (1 - CRUISE)) : (t - CRUISE / 2) / (1 - CRUISE));
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
@@ -208,7 +212,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  * there the station you are going to is the dark one, turning dark as
  * the camera comes down on it.
  */
-function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn, flightRef) {
+function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onLand, onOver, pileRef, under, onTurn, flightRef) {
   const landRef = useRef(onLand);
   landRef.current = onLand;
   const overRef = useRef(onOver);
@@ -225,6 +229,10 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
   const shape = `${STAGE.w}:${STAGE.h}`;
   useLayoutEffect(() => {
     const el = worldRef.current;
+    const see = (cam) => {
+      el.style.transform = lens(cam);
+      if (groundRef.current) groundRef.current.style.transform = lens(cam);
+    };
     // Coming with a card, the camera first comes down beside the place.
     const to = beside(rest, aside);
     // Arriving on the map is not a hop: the camera is simply there.
@@ -253,7 +261,7 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
     };
     if (!active || arriving || reduced || reshaped || (far < 1 && Math.abs(to.s - from.s) < 0.001 && !stayed)) {
       camRef.current = rest;
-      el.style.transform = lens(rest);
+      see(rest);
       hold(rest, down);
       el.classList.remove('is-hopping', 'is-landing');
       landRef.current(true);
@@ -280,7 +288,7 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
         const e = easeInOut(t);
         const cam = { x: cam0.x + (rest.x - cam0.x) * e, y: cam0.y + (rest.y - cam0.y) * e, s: cam0.s + (rest.s - cam0.s) * e };
         camRef.current = cam;
-        el.style.transform = lens(cam);
+        see(cam);
         heldRef.current = { x: under.x + off.x * (1 - e), y: under.y + off.y * (1 - e), k: 1 };
         if (pileRef.current) pileRef.current.style.transform = laid(heldRef.current);
         if (t < 1) rafRef.current = requestAnimationFrame(glide);
@@ -291,10 +299,10 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
       settle(0);
       return () => cancelAnimationFrame(rafRef.current);
     }
-    const top = hopTop(from, to);
-    const dip = Math.log(Math.min(from.s, to.s) / top);
     const hop = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
     const ms = Math.max(hop, stayed ? 0 : flight.lasts() * 1000);
+    const top = ms >= FLIGHT.long ? flightTop(from, to, ms / 1000) : hopTop(from, to);
+    const dip = Math.log(Math.min(from.s, to.s) / top);
     // The new card is seen when it is past the film's picture, coming down.
     const landing = Math.min(FLIGHT.landMs, ms * 0.32);
     // The dot on the route is where you are: under way as long as you are.
@@ -324,11 +332,11 @@ function useCamera(worldRef, place, rest, aside, active, reduced, onLand, onOver
       last = now;
       const t = Math.min(1, gone / ms);
       if (gone >= ms - landing) el.classList.add('is-landing');
-      const e = easeInOut(t);
+      const e = ms >= FLIGHT.long ? cruise(t) : easeInOut(t);
       const ls = Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * e - dip * Math.sin(Math.PI * t);
       const cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: Math.exp(ls) };
       camRef.current = cam;
-      el.style.transform = lens(cam);
+      see(cam);
       hold(cam, { x: up.x + (down.x - up.x) * e, y: up.y + (down.y - up.y) * e, k: up.k + (down.k - up.k) * e });
       // High up, the station you are going to starts to turn dark.
       if (!turned && t >= CAMERA.turn) {
@@ -866,6 +874,12 @@ function Hubs({ s, q, u, wide, onGo, onWide }) {
   });
 }
 
+/** Every place on the ground, as on the route: what the tracks run between, whatever card is or isn't up. */
+function Places() {
+  const spots = [...STORY.map((_, k) => [`s:${k}`, storyAt(k)]), ...QUESTIONS.flatMap((_, i) => UNITS.map((__, j) => [`${i}:${j}`, centreOf(i, j)]))];
+  return spots.map(([name, at]) => <span key={name} className="trv-spot" style={{ left: at.x, top: at.y }} />);
+}
+
 /** The whole, small: every place as a dot, your trail through them. */
 function Mini({ q, u, depth, seen, trail, onGo }) {
   const CW = 12;
@@ -1159,6 +1173,7 @@ export default function Travelling() {
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const worldRef = useRef(null);
+  const groundRef = useRef(null);
   const { s, led, closed, q, u, depth, held, step, trail, seen, told, pile } = state;
   const pileRef = useRef(null);
   const onStory = s != null;
@@ -1208,7 +1223,7 @@ export default function Travelling() {
   // The place the card in your hand came from is empty while you hold it,
   // and fills again when it is put down.
   const fromPlace = (name) => (name !== pile[0] ? '' : tucked ? 'refill' : 'gone');
-  const [camRef, heldRef] = useCamera(worldRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place), flightRef);
+  const [camRef, heldRef] = useCamera(worldRef, groundRef, place, rest, aside, !flow && !published, reduced, setLit, () => setTuckedAt(place), pileRef, base, () => setTurned(place), flightRef);
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
@@ -1402,6 +1417,22 @@ export default function Travelling() {
     <div className={`trv${flow ? ' flow' : ''}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
+          {/* The ground: what you travel over. Under the film; the cards are above it. */}
+          {published || flow ? null : (
+            <div className={`trv-ground${wide ? ' is-wide' : ''}${filmed ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
+              <div className="trv-world" ref={groundRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
+                <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} trail={trail} arriving={arriving} />
+                <Places />
+                <Hubs s={s} q={q} u={u} wide={wide} onGo={go} onWide={onWide} />
+              </div>
+            </div>
+          )}
+          {published || flow ? null : (
+            <>
+              <div className="trv-haze rim" style={{ '--top': `${VIEW.top}px`, '--foot': `${VIEW.bottom}px` }} />
+              <div className="trv-haze film" />
+            </>
+          )}
           {flow ? null : (
             <Film
               scene={sceneOf(s, q)}
@@ -1423,8 +1454,6 @@ export default function Travelling() {
             <div className={`trv-view${wide ? ' is-wide' : ''}${filmed ? ' is-veiled' : ''}`} style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               <div className="trv-map">
                 <div className="trv-world" ref={worldRef} style={{ width: MAP.w, height: MAP.h, transform: lens(camRef.current) }}>
-                  {flow ? null : <Tracks s={s} led={led} closed={closed} q={q} u={u} lit={lit} trail={trail} arriving={arriving} />}
-                  {flow ? null : <Hubs s={s} q={q} u={u} wide={wide} onGo={go} onWide={onWide} />}
                   {flow ? null : <StoryAround s={s} lit={lit} />}
                   {flow
                     ? null

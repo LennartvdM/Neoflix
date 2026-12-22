@@ -294,8 +294,10 @@ export const CAMERA = { here: 0.7, out: 0.55, ms: 1000, maxMs: 1700, roomMs: 700
  * A flight is a hop on which the film has something to tell (useCamera): as
  * long as that takes. From `long` on it can be cut short, landing within
  * `hurryMs`; the new card is seen for the last `landMs` of it.
+ * How high it goes follows from how far it is: the ground passes at about
+ * `pace` px a second, whether it is one sentence on or seven questions.
  */
-export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800 };
+export const FLIGHT = { long: 3000, landMs: 850, hurryMs: 800, pace: 260 };
 
 /**
  * THE FILM AND ITS CAPTION (the owner, 2026-12-22: "the block of text is
@@ -409,6 +411,7 @@ export function wideCamera(q) {
  * How far a hop from camera a to camera b pulls out, at its top. One
  * that starts stepped back is high enough already.
  */
+export const flightTop = (a, b, seconds) => Math.min(a.s, b.s, (FLIGHT.pace * seconds) / Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)));
 export function hopTop(a, b) {
   const w = Math.abs(a.x - b.x) + STATION.w * 1.6;
   const h = Math.abs(a.y - b.y) + STATION.h * 1.6;

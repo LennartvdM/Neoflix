@@ -208,15 +208,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    the caption, and gives way to the void (--veil: how much of it is left).
    Stepped back, the veil goes. The world moves under it. */
 @property --veil { syntax: '<number>'; inherits: false; initial-value: 1; }
-@property --clear { syntax: '<length>'; inherits: false; initial-value: 400px; }
 .trv-map {
   position: absolute;
   inset: 0;
   --veil: 1;
-  --clear: 400px;
-  /* Back only when the card that came has gone over the one you held. */
-  transition: --veil 0.7s ease-in-out, --clear 0.5s 0.75s ease-in-out;
-  --to-right: linear-gradient(to right, #000 var(--clear), rgba(0, 0, 0, var(--veil)) calc(var(--clear) + 220px));
+  transition: --veil 0.7s ease-in-out;
+  --to-right: linear-gradient(to right, #000 400px, rgba(0, 0, 0, var(--veil)) 620px);
   --to-foot: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
   -webkit-mask-image: var(--to-right), var(--to-foot);
   mask-image: var(--to-right), var(--to-foot);
@@ -224,17 +221,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   mask-composite: intersect;
 }
 .is-veiled .trv-map { --veil: 0; }
-/* ON THE WAY, while the film plays, the map holds its breath: a step used
-   to send every card, hub and line past behind the caption. Now the one
-   that is coming is all there is to follow, and it comes whole, not from
-   under the veil. The rest is back once it lies in its place. */
-.is-veiled .trv-map:has(.is-hopping) { --clear: 1000px; transition: --veil 0.7s ease-in-out, --clear 0.01s 0.25s; }
-.is-veiled .trv-st:not(.here):not(.carried),
-.is-veiled .trv-hub,
-.is-veiled .trv-tracks { transition: opacity 0.6s 1.2s ease-in-out; }
-.is-veiled .is-hopping .trv-st:not(.here):not(.carried),
-.is-veiled .is-hopping .trv-hub,
-.is-veiled .is-hopping .trv-tracks { opacity: 0; transition: opacity 0.22s ease-out; }
+/* Where the film plays, the other places are spots on the ground: of the
+   cards only yours are up, and the one that comes in with the landing. */
+.is-veiled .trv-map:has(.is-hopping) { --veil: 1; }
+.is-veiled .trv-st:not(.here):not(.carried) { opacity: 0; transition: opacity 0.4s; }
 /* It comes over the film from far off: seen only when it is past it. */
 .is-veiled .is-hopping:not(.is-landing) .trv-st.here:not(.carried) { opacity: 0; }
 .is-veiled .is-landing .trv-st.here:not(.carried) { animation: trv-appear 0.35s ease-out both; }
@@ -246,8 +236,34 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-film { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
 .trv-film.shown { opacity: 1; }
 .trv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.trv-view.is-going .trv-tracks,
-.trv-view.is-going .trv-hub,
+/* The cards' layer lets the pointer through to the ground under it. */
+.trv-view,
+.trv-map,
+.trv-map .trv-world { pointer-events: none; }
+.trv-shield { pointer-events: auto; }
+:where(.trv-world > *) { pointer-events: auto; }
+/* THE GROUND: the tracks, the questions and a spot for every place, seen
+   through the same camera but UNDER the film. It is always there, so a
+   journey is over something and nothing goes away or comes back (the
+   owner, 2026-12-22: "there's no travelling happening, the routes
+   disappear during the journey"). At rest it is quieter under the film. */
+.trv-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: clip;
+  z-index: 0;
+}
+/* It fades out over its top and foot, and is quieter under the film: the
+   stage's own colour laid over it, in two layers that never change. (A
+   mask on the ground itself is worked out anew for every frame it moves:
+   it doubled what a frame costs.) */
+.trv-haze { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 70% 8%, var(--bg0) 0%, var(--bg1) 58%, var(--bg2) 100%); }
+.trv-haze.rim { --in: calc(var(--top) + 22px); --out: calc(var(--foot) - 22px); --edge: linear-gradient(to bottom, #000 var(--top), transparent var(--in), transparent var(--out), #000 var(--foot)); -webkit-mask-image: var(--edge); mask-image: var(--edge); }
+.trv-haze.film { --edge: linear-gradient(to right, transparent 400px, #000 620px); -webkit-mask-image: var(--edge); mask-image: var(--edge); opacity: 0; transition: opacity 1s ease-in-out; }
+.trv-ground.is-veiled ~ .trv-haze.film { opacity: 0.55; }
+.trv-stage:has(.is-hopping) .trv-haze.film { opacity: 0 !important; }
+.trv-spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.4), var(--shadow); pointer-events: none; }
 .trv-view.is-going .trv-sat,
 .trv-view.is-going .trv-st { opacity: 0 !important; transition: opacity 0.3s; }
 
@@ -307,7 +323,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-tracks__laid .thread { stroke-width: 7; stroke-opacity: 0.5; }
 .trv-tracks__laid .link { stroke: var(--teal); stroke-opacity: 0.4; stroke-width: 8; stroke-dasharray: 6 22; }
 .trv-tracks__whys { transition: opacity 0.3s; }
-.trv-tracks__whys.at-rest { opacity: 0; }
+.trv-tracks__whys.at-rest,
+.trv-ground.is-veiled .trv-tracks__whys { opacity: 0; }
 .trv-tracks__why { font: 500 34px var(--text); fill: var(--teal); fill-opacity: 0.75; text-anchor: middle; paint-order: stroke; stroke: rgba(233, 240, 249, 0.9); stroke-width: 10px; }
 
 /* A hub: the question itself, as a node. */

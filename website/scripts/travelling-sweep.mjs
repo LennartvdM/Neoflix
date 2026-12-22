@@ -76,6 +76,8 @@ function measure(view) {
     if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b') || el, lines });
   };
   each(document.querySelector('.trv-view'), read);
+  // The ground is to be read when you step back; under the film it is only passed over.
+  each(document.querySelector('.trv-ground:not(.is-veiled)') || document.createElement('i'), read);
   each(document.querySelector('.trv-glass'), read);
   each(panel, read);
   texts.forEach((a, n) =>
