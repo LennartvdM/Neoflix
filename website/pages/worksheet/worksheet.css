@@ -1,4 +1,4 @@
-/* The worksheets: /session and /proposal. The materials of /privacy and /lessons (privacy.css,
+/* The worksheets: /session, /proposal and /parents. The materials of /privacy and /lessons (privacy.css,
    contributions.css): the pale paper ground, white sheets, navy headings. */
 
 .worksheet {
@@ -46,7 +46,7 @@
 .worksheet__button:hover { background: #1d3557; }
 .worksheet__button--quiet { background: transparent; color: var(--ws-navy); box-shadow: inset 0 0 0 1px rgba(14, 28, 49, 0.28); }
 .worksheet__button--quiet:hover { background: rgba(14, 28, 49, 0.06); }
-.worksheet :is(button, summary, select, input[type='checkbox']):focus-visible { outline: 2px solid var(--ws-link); outline-offset: 2px; }
+.worksheet :is(button, summary, select, input:is([type='checkbox'], [type='radio'])):focus-visible { outline: 2px solid var(--ws-link); outline-offset: 2px; }
 
 .worksheet__form { display: grid; gap: 20px; }
 .worksheet__step {
@@ -88,6 +88,14 @@
 .worksheet__tick small { display: block; color: var(--ws-muted); font-size: 14.5px; }
 .worksheet__state { padding: 12px 16px; border-radius: 10px; background: #fdf3df; color: #5b4312; font-weight: 560; }
 .worksheet__state[data-ready] { background: #e4f1ee; color: #1d4f4f; }
+
+.worksheet__one { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.worksheet__one legend { padding: 0 0 10px; color: var(--ws-navy); font-weight: 660; }
+.worksheet__choice { display: grid; gap: 16px; }
+.worksheet__choice + .worksheet__choice { padding-top: 24px; border-top: 1px solid var(--ws-rule); }
+.worksheet__choice > .worksheet__ticks { padding-left: 33px; }
+.worksheet__choice > .worksheet__ticks > p { color: var(--ws-muted); font-size: 15px; }
+.worksheet__short { width: 160px; margin-left: 33px; }
 
 .worksheet__rows { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
 .worksheet__rows:empty { display: none; }
@@ -158,6 +166,16 @@
 .worksheet-paper__options i { display: inline-block; width: 14px; height: 14px; margin: 0 5px -2px 0; border: 1.5px solid #1b1b1f; border-radius: 50%; }
 .worksheet-paper__options small { color: #55525a; font-size: 13px; }
 
+/* Read by a parent, standing next to an incubator: larger than the rest. */
+.worksheet-paper__leaflet { font-size: 17px; line-height: 1.55; }
+.worksheet-paper__leaflet h2 { max-width: 20ch; margin-bottom: 14px; font-size: 32px; }
+.worksheet-paper__leaflet h3 { font-size: 18px; }
+.worksheet-paper__leaflet > p { max-width: 62ch; }
+.worksheet-paper__leaflet .worksheet-paper__from { margin-bottom: 18px; font-weight: 600; }
+.worksheet-paper__leaflet > .worksheet-paper__stop { margin: 0 0 26px; font-size: 14.5px; }
+.worksheet-paper__contact { margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--ws-navy); }
+.worksheet-paper__contact > p + p { margin-top: 6px; font-weight: 660; white-space: pre-line; }
+
 @media (max-width: 600px) {
   /* No navbar on a phone; room for the dock below. */
   .worksheet__inner { padding: 48px 16px 132px; }
@@ -200,6 +218,9 @@
   .worksheet__inner { max-width: none; margin: 0; padding: 0; }
   .worksheet .worksheet-paper { display: block; }
   .worksheet-paper__sheet { padding: 0; box-shadow: none; font-size: 10.5pt; overflow: visible; }
+  .worksheet-paper__leaflet { font-size: 13pt; }
+  .worksheet-paper__leaflet h2 { font-size: 25pt; }
+  .worksheet-paper__leaflet h3 { font-size: 14pt; }
   .worksheet-paper__sheet + .worksheet-paper__sheet { break-before: page; }
   :is(.worksheet-paper__found, .worksheet-paper__others) { min-width: 0; }
   .worksheet-paper__programme > li { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }

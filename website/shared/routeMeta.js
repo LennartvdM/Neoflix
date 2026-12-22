@@ -59,6 +59,12 @@ export const ROUTE_META = {
     description:
       'What a hospital asks before a unit may record and review its own care: consent, storage and deletion, next to what four hospitals arranged. Fill it in and print the proposal.',
   },
+  // Only a page once PARTS.parents is on.
+  '/parents': {
+    title: `Make a leaflet for parents about video review | ${SITE_NAME}`,
+    description:
+      'Tell parents what a neonatal unit records, who watches it and when it is deleted. Choose the sentences that are true in your hospital and print the leaflet, in English and Dutch.',
+  },
   '/privacy': {
     title: `Privacy | ${SITE_NAME}`,
     description:

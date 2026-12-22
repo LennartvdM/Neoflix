@@ -404,6 +404,82 @@ export const SITE_PAGES = [
     },
   },
   {
+    id: 'parents',
+    part: 'parents',
+    name: 'Leaflet for parents',
+    nav: 'Leaflet for parents',
+    icon: 'people',
+    live: '/parents',
+    sub: 'The sentences a hospital chooses from for its leaflet, in English and Dutch',
+    desc: 'The sentences, the questions and the printed leaflet',
+    keys: 'parents leaflet folder ouders family consent print dutch nederlands',
+    files: {
+      'website/pages/parents/content.js': {
+        label: 'Leaflet for parents',
+        names: ['PARENTS_PAGE', 'LEAFLET_TEXT', 'LEAFLET_QUESTIONS', 'LEAFLET_SENTENCES', 'PARENTS_LABELS'],
+      },
+    },
+    edit: {
+      intro: 'A hospital chooses from these sentences and prints them as a leaflet. Keep them short and plain: parents read it in a hard week. Each text has its Dutch below it: change that too.',
+      blocks: [
+        {
+          label: 'The page',
+          fields: [
+            { at: 'PARENTS_PAGE.heading', type: 'text', max: 60, needed: true, label: 'Title' },
+            { at: 'PARENTS_PAGE.headingNl', type: 'text', max: 60, needed: true, label: 'Title (Dutch)' },
+            { at: 'PARENTS_PAGE.lede', type: 'long', label: 'Under the title' },
+            { at: 'PARENTS_PAGE.ledeNl', type: 'long', label: 'Under the title (Dutch)' },
+            { at: 'PARENTS_PAGE.private', type: 'long', label: 'What happens with what they choose' },
+            { at: 'PARENTS_PAGE.privateNl', type: 'long', label: 'What happens with what they choose (Dutch)' },
+          ],
+        },
+        {
+          label: 'Always in the leaflet',
+          fields: [
+            { at: 'LEAFLET_TEXT.heading', type: 'text', max: 80, needed: true, label: 'Title' },
+            { at: 'LEAFLET_TEXT.headingNl', type: 'text', max: 80, needed: true, label: 'Title (Dutch)' },
+            { at: 'LEAFLET_TEXT.intro', type: 'long', label: 'Under the title' },
+            { at: 'LEAFLET_TEXT.introNl', type: 'long', label: 'Under the title (Dutch)' },
+            { at: 'LEAFLET_TEXT.questions', type: 'long', label: 'Above who parents can go to' },
+            { at: 'LEAFLET_TEXT.questionsNl', type: 'long', label: 'Above who parents can go to (Dutch)' },
+          ],
+        },
+        {
+          list: 'LEAFLET_QUESTIONS',
+          one: 'question',
+          label: 'Questions',
+          title: 'ask',
+          fields: [
+            { at: 'ask', type: 'text', needed: true, label: 'Question to the hospital' },
+            { at: 'askNl', type: 'text', needed: true, label: 'Question to the hospital (Dutch)' },
+            { at: 'head', type: 'text', needed: true, label: 'Heading in the leaflet' },
+            { at: 'headNl', type: 'text', needed: true, label: 'Heading in the leaflet (Dutch)' },
+          ],
+        },
+        {
+          list: 'LEAFLET_SENTENCES',
+          one: 'sentence',
+          label: 'Sentences to choose from',
+          title: 'text',
+          fields: [
+            { at: 'text', type: 'long', needed: true, label: 'Sentence' },
+            { at: 'textNl', type: 'long', needed: true, label: 'Sentence (Dutch)' },
+          ],
+        },
+        {
+          list: 'PARENTS_LABELS',
+          one: 'text',
+          label: 'Labels and small texts',
+          title: 'text',
+          fields: [
+            { at: 'text', type: 'text', needed: true, label: 'Text' },
+            { at: 'textNl', type: 'text', needed: true, label: 'Text (Dutch)' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: 'publications',
     name: 'Publications',
     nav: 'Publications',

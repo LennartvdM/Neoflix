@@ -6,7 +6,8 @@
  */
 import React from 'react';
 import { SESSION_CONSENT, SESSION_FEEDBACK, SESSION_KINDS, SESSION_LABELS, SESSION_PROGRAMME, SESSION_QUESTIONS, SESSION_RULES, SESSION_STEPS } from './content';
-import { inLang, labelsIn, missingConsent, sayDate, withTimes } from './plan.js';
+import { inLang, labelsIn } from '../worksheet/lang.js';
+import { missingConsent, sayDate, withTimes } from './plan.js';
 
 const ROOM = 4; // rows on the sheet to write what comes up
 

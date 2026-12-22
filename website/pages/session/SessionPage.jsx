@@ -8,18 +8,16 @@
  */
 import React from 'react';
 import { useContentVersion } from '../../lib/contentVersion';
+import { LANGS, inLang, labelsIn, langAsked } from '../worksheet/lang.js';
 import { Choice, Field, Step, Tick, ToCopy } from '../worksheet/parts';
 import Worksheet, { useSheet } from '../worksheet/Worksheet';
 import { SESSION_CONSENT, SESSION_KINDS, SESSION_LABELS, SESSION_PAGE, SESSION_PROGRAMME, SESSION_QUESTIONS, SESSION_STEPS } from './content';
 import {
-  VIDEO_MAX, addFragment, addPoint, asMinutes, blankPlan, fileName, inLang, invitationText, labelsIn, missingConsent, newsText, nextPlan, readPlan, timesFault, videoLength, withTimes, writePlan,
+  VIDEO_MAX, addFragment, addPoint, asMinutes, blankPlan, fileName, invitationText, missingConsent, newsText, nextPlan, readPlan, timesFault, videoLength, withTimes, writePlan,
 } from './plan.js';
 import SessionPaper from './SessionPaper';
 
-/** /session?lang=nl opens in Dutch: for a link or a QR code on the ward. */
-const blank = () => ({ ...blankPlan(), lang: new URLSearchParams(window.location.search).get('lang') === 'nl' ? 'nl' : 'en' });
-const SHEET = { id: 'session', blank, read: readPlan, write: writePlan, fileName };
-const LANGS = { en: 'English', nl: 'Nederlands' };
+const SHEET = { id: 'session', blank: () => ({ ...blankPlan(), lang: langAsked() }), read: readPlan, write: writePlan, fileName };
 
 export default function SessionPage({ start, canKeep }) {
   useContentVersion();

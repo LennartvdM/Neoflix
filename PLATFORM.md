@@ -629,3 +629,15 @@ of the thesis's Dutch summary. *Taught:* this is a small form of a second
 language. For whole pages it would double every editor; that needs something
 else when a site asks for it. *Not proven:* the Dutch hasn't been read by someone
 from the ward. *Neoflix:* the page is still off.
+
+**2026-12-22, a leaflet for parents.** *Found:* the site speaks to staff only. The
+thesis leaves open how parents can take part, and quotes research in which parents
+who watched the recording held staff less responsible for mistakes. The toolbox
+advises openness and has nothing to hand out. *Built:* `/parents`: a unit chooses,
+for six questions a parent has, the sentence that is true there, and prints a
+leaflet in English, Dutch or both. *Chosen:* whole sentences instead of fields to
+fill in, because then both languages are always right and the unit reads exactly
+what it promises. Nothing is chosen beforehand; while something is open, the
+leaflet says that it is a draft. *Proven:* tests, and made, saved and printed in a
+real browser at three sizes. *Not proven:* no parent has read it, and that is the
+only test that counts here. *Neoflix:* the page is off, nothing changes.

@@ -19,4 +19,6 @@ export const PARTS = {
   session: { on: false, since: '', at: '/session' },
   // Ask for permission to start. The same: link to it from Resources and Safe.
   proposal: { on: false, since: '', at: '/proposal' },
+  // A leaflet for parents. The same: link to it from Safe and the FAQ's.
+  parents: { on: false, since: '', at: '/parents' },
 };

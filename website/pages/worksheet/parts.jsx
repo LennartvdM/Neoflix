@@ -32,6 +32,22 @@ export function Tick({ checked, onChange, children }) {
   );
 }
 
+/** One of a few whole sentences. `options`: [[value, text], …]. The chosen one can be taken back. */
+export function OneOf({ label, value, options, onChange }) {
+  const id = useId();
+  return (
+    <fieldset className="worksheet__one">
+      <legend>{label}</legend>
+      {options.map(([v, text]) => (
+        <label key={v} className="worksheet__tick">
+          <input type="radio" name={id} checked={value === v} onChange={() => onChange(v)} onClick={() => value === v && onChange('')} />
+          <span>{text}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 export function Choice({ label, value, onChange, children }) {
   const id = useId();
   return (

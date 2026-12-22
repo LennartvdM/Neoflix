@@ -26,6 +26,7 @@ const PaperPage = lazy(() => import('./pages/publications/PaperPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
 const LessonsPage = lazy(() => import('./pages/lessons/LessonsPage'));
 const SessionPage = lazy(() => import('./pages/session/SessionPage'));
+const ParentsPage = lazy(() => import('./pages/parents/ParentsPage'));
 const ProposalPage = lazy(() => import('./pages/proposal/ProposalPage'));
 const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 
@@ -114,6 +115,7 @@ function AppShell() {
                   <Route path="/privacy" element={<PrivacyPage />} />
                   {takes('lessons') && <Route path="/lessons" element={<LessonsPage />} />}
                   {PARTS.session.on && <Route path="/session" element={<SessionPage />} />}
+                  {PARTS.parents.on && <Route path="/parents" element={<ParentsPage />} />}
                   {PARTS.proposal.on && <Route path="/proposal" element={<ProposalPage />} />}
                   <Route path="/toolbox" element={<DocsPage />} />
                   <Route path="/toolbox/*" element={<DocsPage />} />

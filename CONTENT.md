@@ -83,6 +83,15 @@ the phone version, that page's words and that page's styles, side by side.
 | The form; the printed pages | `ProposalPage.jsx`; `ProposalPaper.jsx` |
 | How a worksheet works (saving, opening, printing) and looks, for `/session` too | `pages/worksheet/` |
 
+## /parents — `pages/parents/` (switched off)
+
+| What | Where |
+|---|---|
+| Whether the page exists | `site.parts.js` (`parents`). Once on, link to it from the toolbox: it has no tab |
+| The sentences a hospital chooses from, and the rest of the leaflet, each with its Dutch beside it (`text`, `textNl`: change both) | `pages/parents/content.js` |
+| When the leaflet is still a draft | `pages/parents/plan.js` |
+| The form; the leaflet | `ParentsPage.jsx`; `LeafletPaper.jsx` |
+
 ## /toolbox (the guide) — `pages/toolbox/`
 
 The **text** of every Toolbox page is markdown in `docs-content/` at the

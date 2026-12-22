@@ -3,8 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as words from '../../pages/session/content.js';
 import {
-  VIDEO_MAX, addFragment, addPoint, blankPlan, fileName, inLang, invitationText, labelsIn, missingConsent, newsText, nextPlan, readPlan, sayDate, seconds, timesFault, videoLength, withTimes, writePlan,
+  VIDEO_MAX, addFragment, addPoint, blankPlan, fileName, invitationText, missingConsent, newsText, nextPlan, readPlan, sayDate, seconds, timesFault, videoLength, withTimes, writePlan,
 } from '../../pages/session/plan.js';
+import { inLang, labelsIn } from '../../pages/worksheet/lang.js';
 
 const point = (p) => ({ id: 'x', text: '', kind: '', staff: 'both', who: '', when: '', ...p });
 

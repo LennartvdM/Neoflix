@@ -12,8 +12,8 @@
  * divided is ours: the toolbox only gives the whole and the last five minutes.
  *
  * Each text has its Dutch beside it, under the same name with `Nl` after it:
- * many who chair or fill in a form do so in Dutch. inDutch() in plan.js puts
- * it in place. Its terms are those of the thesis's Dutch summary.
+ * many who chair or fill in a form do so in Dutch. worksheet/lang.js
+ * puts it in place. Its terms are those of the thesis's Dutch summary.
  *
  * The Studio edits these lists by name (site.pages.js). `id`s are kept in the
  * files people save, so they stay what they are.
