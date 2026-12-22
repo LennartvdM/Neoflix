@@ -68,6 +68,9 @@ cross itself. He is happy with it. His colleague has that same wrong loop in
 their head, and it does not fit the film. So it isn't the colleague; it's the
 drawing. Off with a sleeve, and all of it again. Now `peer` is no longer "they
 missed a bit" but the reason why one shows it to one person first.
+Dead end: with only one bend the wrong way nobody saw that it was wrong (the owner:
+"too subtly wrong. First ideas are more convoluted"). Now there is a loop in it that
+serves nothing. So the second drawing is not only right but also simpler.
 Dead end: the real way of the hand has so narrow a loop there that, drawn thick,
 it is a blob. On the board that end is opened up; one has to see it cross.
 

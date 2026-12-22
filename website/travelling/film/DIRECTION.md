@@ -344,8 +344,8 @@ Parts: your hands, your words, your way with a patient.
 - *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
   colleague belongs to `office.js` (`guest`), so that they are still there
   when the screen is carried out.
-- *Place.* What they make of it is what is on the board, and that is wrong at
-  one end (the owner: "His first drawing on the whiteboard should be flawed,
+- *Place.* What they make of it is what is on the board, and that has a loop too
+  many ("First ideas are more convoluted"; the owner: "His first drawing on the whiteboard should be flawed,
   almost but not quite. And then when his colleague can't figure it out he
   realises he has to redraw it but this time the right way so they both get
   it"). `almost` and `crosses` in `office.js`, `MISSED` is where they differ. The

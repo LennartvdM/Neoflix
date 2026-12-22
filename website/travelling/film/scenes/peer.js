@@ -208,8 +208,8 @@ export default function peer({ scene }) {
   const missing = thread({ r: 0.05, from: INK.teal, to: INK.teal, steps: 50 });
   missing.run(Array.from({ length: 28 }, (_, i) => small(crosses(mix(...MISSED, i / 27), v3()))));
   // Until then it is what was on the board.
-  const wrong = thread({ r: 0.05, from: '#a9b3d6', to: '#a9b3d6', steps: 50 });
-  wrong.run(Array.from({ length: 24 }, (_, i) => small(almost(mix(...MISSED, i / 23), v3()))));
+  const wrong = thread({ r: 0.05, from: '#a9b3d6', to: '#a9b3d6', steps: 120 });
+  wrong.run(Array.from({ length: 60 }, (_, i) => small(almost(mix(...MISSED, i / 59), v3()))));
   mark.add(got, missing, wrong);
   const thought = notion(mark);
   group.add(thought);

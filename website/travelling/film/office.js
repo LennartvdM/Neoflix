@@ -40,16 +40,21 @@ const DRAWN = { x: 0.02, y: -0.02, sx: 1.05, sy: 1.25 }; // the way the hand goe
 export const MISSED = [0.5, 0.97];
 /**
  * The first drawing (the owner, 2026-12-22: "His first drawing on the
- * whiteboard should be flawed, almost but not quite"): all of it is right but
- * for the end. There it goes up and round, and never crosses itself.
+ * whiteboard should be flawed"; and of a version with one bend the wrong way:
+ * "too subtly wrong. First ideas are more convoluted so he probably has an
+ * awkward extra loop added"). The one half is right. In the other there is a
+ * loop that hangs there and is of no use, and then the end goes up and round,
+ * and never crosses itself.
  */
+const DETOUR = new THREE.CatmullRomCurve3(
+  [path(MISSED[0]), ...[[-0.18, 0.29], [-0.32, 0.26], [-0.42, 0.1], [-0.4, -0.1], [-0.27, -0.18], [-0.15, -0.08], [-0.21, 0.09], [-0.4, 0.2], [-0.62, 0.25], [-0.76, 0.38], [-0.68, 0.53], [-0.48, 0.53], [-0.32, 0.4]].map(([x, y]) => v3(x, y, 0.2)), path(MISSED[1])],
+  false,
+  'catmullrom',
+  0.5
+);
 const almost = (k, out) => {
-  path(k, out);
   const s = (k - MISSED[0]) / (MISSED[1] - MISSED[0]);
-  if (s <= 0 || s >= 1) return out;
-  const [a, b] = MISSED.map((m) => path(m).y);
-  out.y += 2 * (mix(a, b, s) - out.y) * seg(s, 0, 0.25) * (1 - seg(s, 0.75, 1));
-  return out;
+  return s <= 0 || s >= 1 ? path(k, out) : DETOUR.getPoint(s, out);
 };
 /** And the second (`peer`): the way it goes, with that end opened up, so that one sees it cross itself. */
 const crosses = (k, out) => {
@@ -268,8 +273,8 @@ function make() {
   drawn.scale.set(DRAWN.sx, DRAWN.sy, 0.03);
   drawn.position.set(DRAWN.x, DRAWN.y - 0.25 * DRAWN.sy, 0.05);
   // What they drew first: almost. A sleeve takes it off, from the left to the right.
-  const attempt = thread({ r: 0.05, closed: true, steps: 90 });
-  attempt.run(Array.from({ length: 48 }, (_, i) => almost(i / 48, v3())));
+  const attempt = thread({ r: 0.05, closed: true, steps: 220 });
+  attempt.run(Array.from({ length: 130 }, (_, i) => almost(i / 130, v3())));
   attempt.children[1].visible = false;
   attempt.scale.copy(drawn.scale);
   attempt.position.copy(drawn.position);

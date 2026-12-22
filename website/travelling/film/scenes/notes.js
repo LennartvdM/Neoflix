@@ -58,7 +58,7 @@ const AT_SCREEN = { x: 1.42, z: -0.16, turn: 3.93 };
 const DRAW = [7.25, 10.9];
 const [NOTED, PICKED, STUCK] = [[13.5, 14.7, 15.9], [17.5, 18.3, 19.54], [22.15, 22.92, 23.78]];
 /** Where on the board they are. */
-const SPOTS = [[-0.68, 0.5], [0.6, 0.5], [-0.34, -0.45]];
+const SPOTS = [[-0.68, 0.5], [0.6, 0.5], [0.06, -0.54]];
 const { out: quick, in: falls, io, sine } = ease;
 const body = poses([
   [4.0, { x: SEAT.x, y: SEAT.y, z: SEAT.z, turn: SEAT.turn, lean: 0.06, roll: 0, tall: 1, look: 0.03, down: 0.05 }],
