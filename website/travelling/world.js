@@ -307,10 +307,10 @@ export const SCENES = {
   questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
 };
 export const sceneOf = (s, q) => (s != null ? SCENES.story[s] : SCENES.questions[q]);
-/** The film's frame on the stage: its middle, and how high it is. */
+/** The film's frame on the stage: its middle, and how high it is (5.6 units, with room for 8.1 across, or people at the side fall out of the window). */
 export function filmFrame() {
   const room = STAGE.w - CAPTION.right;
-  return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 7.3) * 5.6)) };
+  return { x: Math.round(CAPTION.right + room / 2), y: Math.round(STAGE.h / 2), tall: Math.round(Math.min(STAGE.h - 70, (room / 8.1) * 5.6)) };
 }
 /** Where the camera is when the middle `c` of a card is in the caption's spot. */
 const captioned = (c) => ({ x: c.x + (VIEW_MID.x - CAPTION.x) / CAMERA.here, y: c.y - CAPTION.down / CAMERA.here, s: CAMERA.here });

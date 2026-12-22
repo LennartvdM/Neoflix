@@ -124,8 +124,8 @@ export default function family() {
   const gate = makeGate();
   const ones = SIDE.map(() => makeGate({ count: 26 }));
   const great = arch({ a: 2.84, foot: 1.7, b: 1.75, n: 2.9 }, 0.17, 0.52);
-  const parents = [person({ tone: ROLE.family, cap: false }), person({ tone: '#dfe7f6', cap: false })];
-  const guest = person({ tone: '#dfe7f6', cap: false });
+  const parents = [person({ tone: '#e6ecf7', cap: false }), person({ tone: '#c6d4ec', cap: false })];
+  const guest = person({ tone: '#c6d4ec', cap: false });
   const kin = thread({ r: 0.022, from: INK.mint, to: INK.mint, steps: 90 });
   const word = thread({ r: 0.02, from: INK.mint, to: INK.iris, steps: 70 });
   const heart = ball(0.09, glow(INK.mint, 0.9));

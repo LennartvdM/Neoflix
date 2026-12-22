@@ -7,6 +7,11 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **The film on a real graphics card**: is it smooth, and where not? The
+  heaviest frames are near 340,000 triangles and 156 draw calls.
+- On film: the card with the evidence hangs over the student at 1440.
+- Kept, Leiden: the drawer's crack is small.
+
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -59,6 +64,36 @@ makes room; the map is veiled where the film plays; the people beside the
 second station and the clip "skills" in the third card are gone, because
 the film tells both; the signposts and where it stops moved onto the
 glass; the cards laid out at the end went to the foot of the stage.
+
+**The owner, halfway:** a colleague loves the comic Work Chronicles; lean
+towards it "without stealing the actual style", and no faces: that is
+"probably better for a sterile corporate medical environment". Looking at
+the comic showed what it runs on: large heads, an empty background, a
+picture that holds still while one thing changes, and a silent panel just
+before the reaction. And it showed what was wrong with ours: a smooth ball
+turns without anyone seeing it. **A theatre cap** solved it. It leaves the
+front of the head free, so one sees who looks where; it belongs to the
+place; and it is not a face. Every scene then got at most one dry beat per
+unit: three who nod at a closed box and turn out not to know either, one
+who comes in late, a camera that gives up while everybody waits. Never at
+the child, the parents, or whoever says no.
+
+**What it taught:**
+- *One story first, then the scenes.* Because every scene begins and ends
+  with the same recording in the same spot, scenes made apart joined up at
+  the first try.
+- *A scene has to know three clocks*: how long it has been on, how long
+  this unit has, and how long ago the visitor came in. Until it did, jokes
+  began halfway and people stood there all at once on the way back.
+- *Judge the frame in the page.* The strips the scenes were made on are
+  wider than the room beside the caption at 1440: a colleague fell half
+  out of the window. The film now has 8.1 units of width there.
+
+**Not measured:** how smoothly it runs on a real graphics card. Here it is
+drawn in software. When frames come slowly the film lowers its own
+resolution first and then drops its shadows.
+
+**Kept.**
 
 
 ### 18. The card you read holds still (2026-12-22)

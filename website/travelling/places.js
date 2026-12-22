@@ -56,9 +56,9 @@
  *
  * These are Claude's words after the owner's outline, NOT the
  * researcher's. `h` is the sentence, `turn` its last, short half.
- * `mark` is the word that stands huge and faint behind it. `beside` are
- * the people who stand round the second station and see only its
- * outside. `parts` is what the box turns out to hold: every practical
+ * `mark` is the word that stands huge and faint behind it. The film
+ * beside it (film/DIRECTION.md) shows who stands there and what the box
+ * turns out to hold; `parts` names it: every practical
  * intervention, also how you are with a patient (the units' own
  * emphasis, as the owner reports it). `proof` names the place whose
  * film moment is shown as the evidence; its line is the film's own
@@ -79,11 +79,6 @@ export const STORY = [
     mark: "They",
     h: "Those beside you see that it goes well.",
     turn: "Not how.",
-    beside: [
-      { who: "A student", tie: "Learns from you" },
-      { who: "A resident", tie: "Learns from you" },
-      { who: "A colleague", tie: "Works with you" },
-    ],
   },
   {
     id: "film",
@@ -92,11 +87,6 @@ export const STORY = [
     h: "On film, they see how.",
     turn: "So do you.",
     parts: ["Your hands.", "Your words.", "Your way with a patient."],
-    // The moment, dissolved into the card, the sentence under it: the
-    // owner's clip "skills" from the hands at work back to the one who
-    // watches them, stopped before its thought bubbles come in (`until`,
-    // seconds). The stills are its first frame and the one it stops on.
-    reel: { clip: "videos/skills.mp4", until: 3, first: "videos/stills/skills-hands.webp", last: "videos/stills/skills-watched.webp" },
     proof: { q: 7, u: 0 },
   },
   {
@@ -114,14 +104,6 @@ export const STORY = [
     h: "Film something you do well.",
     turn: "Watch it with those beside you.",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
-    // The same three as at "Beside you". There their line of sight stops
-    // at the station's wall; here it goes in.
-    seesIn: true,
-    beside: [
-      { who: "A student", tie: "Sees how" },
-      { who: "A resident", tie: "Sees how" },
-      { who: "A colleague", tie: "Sees how" },
-    ],
     leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
   },
 ];

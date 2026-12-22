@@ -256,14 +256,6 @@ export default function kept({ scene } = {}) {
   const guard = person({ tone: ROLE.doctor });
   crowd.forEach(({ p }) => group.add(p));
   group.add(visitor, guard);
-  // Seven people is a lot to draw: small as they are here, their hands and bodies can be coarser.
-  const palm = new THREE.SphereGeometry(0.085, 16, 12);
-  const trunk = (({ points }) => new THREE.LatheGeometry(points.filter((_, i) => i % 2 === 0), 36))(visitor.parts.body.geometry.parameters);
-  group.traverse(({ parts }) => {
-    if (!parts?.upper) return;
-    parts.left.geometry = parts.right.geometry = palm;
-    parts.body.geometry = trunk;
-  });
   const cabinet = new THREE.Group();
   const white = clay('#f1f5fc');
   const shade = clay(INK.mist);
@@ -328,6 +320,15 @@ export default function kept({ scene } = {}) {
   const wood = [clay('#e9eff9'), clay('#ccd9ee')];
   const years = Array.from({ length: YEARS }, (_, i) => year(i, wood[i % 2]));
   group.add(...years);
+
+  // Seven people is a lot to draw: small as they are here, their hands and bodies can be coarser.
+  const palm = new THREE.SphereGeometry(0.085, 16, 12);
+  const trunk = (({ points }) => new THREE.LatheGeometry(points.filter((_, i) => i % 2 === 0), 36))(visitor.parts.body.geometry.parameters);
+  group.traverse(({ parts }) => {
+    if (!parts?.upper) return;
+    parts.left.geometry = parts.right.geometry = palm;
+    parts.body.geometry = trunk;
+  });
 
   const [o, a, c] = [new THREE.Object3D(), v3(), v3()];
 

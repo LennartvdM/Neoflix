@@ -61,11 +61,14 @@ function measure(view) {
   const texts = [];
   const panel = document.querySelector('.trv-console');
   const edge = panel.getBoundingClientRect();
+  // Where the film plays the map fades out: from here on nobody sees it.
+  const veil = view.left + (document.querySelector('.trv-view').getBoundingClientRect().width / document.querySelector('.trv-view').offsetWidth) * 540;
   const read = (node) => {
     const el = node.parentElement;
     if (el.closest(behind) || seen(el) < 0.15) return;
     const inPanel = panel.contains(el);
-    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < view.right));
+    const right = el.closest('.is-veiled .trv-map') ? veil : view.right;
+    const lines = boxes(node).filter((r) => inPanel || (r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < right));
     // Letters as large as they are on the glass.
     const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
     if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
@@ -126,13 +129,22 @@ const windowOf = (page) =>
     return { top: r.top + 8, bottom: r.bottom - 8, left: r.left, right: r.right };
   });
 const browser = await chromium.launch();
+// The film plays, but nothing is painted: nine pages of 3D drawn in software
+// at once leave no time for the words, which are what is measured here.
+const open = async (options) => {
+  const page = await browser.newPage(options);
+  await page.addInitScript(() => {
+    for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {};
+  });
+  return page;
+};
 const found = [];
 const jobs = SCREENS.map(() => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u) }))));
 let visited = 0;
 
 async function visit(n) {
   const screen = SCREENS[n];
-  const page = await browser.newPage({ viewport: { width: screen.width, height: screen.height } });
+  const page = await open({ viewport: { width: screen.width, height: screen.height } });
   let at = '';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
   while (jobs[n].length) {
@@ -165,7 +177,7 @@ async function visit(n) {
 
 async function narrow() {
   const width = 800;
-  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  const page = await open({ viewport: { width, height: 900 } });
   page.on('pageerror', (e) => found.push(`narrow: ${e.message}`));
   await page.goto(base);
   await page.waitForTimeout(1200);
@@ -184,7 +196,7 @@ async function narrow() {
 
 /** A walk by the keys: cards pile up, a source opens, and its card leads back. */
 async function walk() {
-  const page = await browser.newPage({ viewport: SCREENS[1] });
+  const page = await open({ viewport: SCREENS[1] });
   page.on('pageerror', (e) => found.push(`walk: ${e.message}`));
   page.setDefaultTimeout(8000);
   const state = () => page.evaluate(() => [window.location.search, ...[...document.querySelectorAll('.trv-pile__hd')].map((e) => e.textContent)].join(' | '));
@@ -217,7 +229,7 @@ async function walk() {
  */
 async function flick() {
   const { recordings } = JSON.parse(readFileSync(new URL('./wheel-recordings.json', import.meta.url)));
-  const page = await browser.newPage({ viewport: SCREENS[1] });
+  const page = await open({ viewport: SCREENS[1] });
   page.on('pageerror', (e) => found.push(`flick: ${e.message}`));
   await page.goto(`${base}${addressOf(1, 0)}`);
   await page.waitForTimeout(1500);
@@ -239,7 +251,9 @@ async function flick() {
   await page.close();
 }
 
-await Promise.all([visit(0), visit(0), visit(0), visit(1), visit(1), visit(1), narrow(), walk(), flick()]);
+await Promise.all([visit(0), visit(0), visit(1), visit(1), narrow()]);
+// These two are about time: not while the others keep the machine busy.
+await Promise.all([walk(), flick()]);
 await browser.close();
 server.close();
 

@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { QUESTIONS, STORY } from '../travelling/places.js';
+import { QUESTIONS } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +29,7 @@ if (!out) {
 }
 
 // Everything it shows from public/, as data URIs under its path.
-const TYPES = { '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const TYPES = { '.webp': 'image/webp' };
 const media = {};
 const take = (path) => {
   const file = resolve(site, 'public', path);
@@ -37,7 +37,6 @@ const take = (path) => {
   media[path] = `data:${TYPES[extname(path)]};base64,${readFileSync(file).toString('base64')}`;
 };
 QUESTIONS.flatMap((question) => question.cells).forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
-STORY.forEach(({ reel }) => reel && [reel.clip, reel.first, reel.last].forEach(take));
 
 const shims = {
   react: 'module.exports = window.React;',
