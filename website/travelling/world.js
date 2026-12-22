@@ -789,7 +789,8 @@ export function signposts(q, u, pile = 0, beside = null) {
 /**
  * THE PILE, LAID OUT. At the closing station there is no next card to
  * go under, so the pile comes apart: the answers you carried, one per
- * question (the last one you read), in the questions' order. The story's
+ * question (the last one you read), in the questions' order. A question
+ * you have no answer to has its place among them (`u` is null). The story's
  * own sentences stay out of it. Window pixels, like the signposts, in
  * the part of the window left of the station. `from` is where they lay:
  * the pile's top; `by` the point they pass on their way, left of the
@@ -798,12 +799,8 @@ export function signposts(q, u, pile = 0, beside = null) {
  */
 export const LAID = { from: 2, w: 295, h: 84, gap: 14, right: 636, top: 244, rows: 4, title: 34 };
 export function laidOut(pile) {
-  const cards = pile
-    .map((name) => name.split(':'))
-    .filter(([a]) => a !== 's')
-    .map(([a, b]) => ({ q: Number(a), u: Number(b) }))
-    .filter((card, n, all) => all.findIndex((other) => other.q === card.q) === n)
-    .sort((a, b) => a.q - b.q);
+  const read = pile.filter((name) => !name.startsWith('s:')).map((name) => name.split(':').map(Number));
+  const cards = QUESTIONS.map((_, q) => ({ q, u: read.find(([i]) => i === q)?.[1] ?? null }));
   const cols = Math.ceil(cards.length / LAID.rows);
   const x0 = LAID.right - cols * LAID.w - (cols - 1) * LAID.gap;
   const cam = storyCamera(CLOSING, pile.length, pile.length ? besideBox(storyBox(CLOSING), STATION, storyAt(CLOSING)) : null);

@@ -703,30 +703,36 @@ function Satellites({ q, u, depth, onLeave }) {
 }
 
 /**
- * The pile laid out at the closing station: what you read, to take with
- * you. Each card goes back to its answer.
+ * The pile laid out at the closing station: the questions a unit meets,
+ * with the answer you read on each, or, where you read none, the
+ * question itself. Each goes to its place on the map.
  */
-function LaidOut({ pile, onGo }) {
+function LaidOut({ pile, u: unit, onGo }) {
   const { title, cards } = laidOut(pile);
-  if (!cards.length) return null;
   return (
-    <div className="trv-laid" role="group" aria-label="What you read">
+    <div className="trv-laid" role="group" aria-label="The questions your unit will meet">
       <p className="trv-laid__title" style={{ left: title.x, top: title.y }}>
-        What you read
+        The questions your unit will meet
       </p>
       {cards.map(({ q, u, box, from, by }, n) => (
         <button
-          key={`${q}:${u}`}
+          key={q}
           type="button"
-          className="trv-laid__card"
+          className={`trv-laid__card${u == null ? ' open' : ''}`}
           style={{ left: box.x, top: box.y, width: box.w, height: box.h, '--fx': `${from.x}px`, '--fy': `${from.y}px`, '--bx': `${by.x}px`, '--by': `${by.y}px`, '--d': `${n * 70}ms` }}
-          data-goto={`${q}:${u}`}
-          onClick={() => onGo(q, u)}
+          data-goto={`${q}:${u ?? unit}`}
+          onClick={() => onGo(q, u ?? unit)}
         >
-          <span className="trv-st__tag">
-            {UNITS[u].name} · {QUESTIONS[q].short}
-          </span>
-          <b>{cellOf(q, u)?.h || 'Not said.'}</b>
+          {u == null ? (
+            <b>{QUESTIONS[q].question}</b>
+          ) : (
+            <>
+              <span className="trv-st__tag">
+                {UNITS[u].name} · {QUESTIONS[q].short}
+              </span>
+              <b>{cellOf(q, u)?.h || 'Not said.'}</b>
+            </>
+          )}
         </button>
       ))}
     </div>
@@ -1413,7 +1419,7 @@ export default function Travelling() {
                 {lit && !onStory && !wide ? <Satellites q={q} u={u} depth={depth} onLeave={onLeave} /> : null}
                 {flow ? null : <Pile pile={pile} lit={lit} tucked={tucked} apart={apart} base={base} side={side} pileRef={pileRef} held={heldRef.current} onGo={go} onStory={toStory} />}
               </div>
-              {apart ? <LaidOut pile={pile} onGo={go} /> : null}
+              {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
               {lit && !onStory && !flow && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, pile.length, hand)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}

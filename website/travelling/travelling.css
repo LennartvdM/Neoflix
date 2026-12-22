@@ -468,6 +468,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 }
 .trv-laid__card .trv-st__tag { font-size: 10px; }
 .trv-laid__card b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A question you have not read an answer to: nothing to deal, so it does
+   not come out of the pile. The place is there, and the question on it. */
+.trv-laid__card.open { background: rgba(255, 255, 255, 0.34); box-shadow: none; animation: trv-appear 0.6s calc(0.7s + var(--d, 0s)) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
+.trv-laid__card.open b { white-space: normal; color: var(--ink-soft); }
+.trv-laid__card.open:hover { background: var(--card); }
 .trv-laid__card:hover { box-shadow: var(--shadow-hi); }
 .trv-stage.is-aimed .trv-laid__card:hover { box-shadow: 0 0 0 2px var(--accent), var(--shadow-hi); }
 .trv-laid__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

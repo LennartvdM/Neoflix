@@ -7,9 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **A question you skipped is nowhere at the end.** What you read is
-  laid out; that there were questions you passed over is not said.
-  Maybe it should not be.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -24,6 +21,8 @@ is in `README.md`; this file is why they were tried.
   hair), against "no warm colours". Left as it is: it is your own
   illustration, and it is on screen for three seconds.
 
+- "The questions your unit will meet", over the cards at the end, is
+  Claude's line too (round 13).
 - The closing sentence and its three parts are Claude's words after the
   toolbox's Quick-start (a familiar routine procedure, a smartphone,
   watching with those involved, privacy and support first). To rewrite
@@ -32,6 +31,23 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 13. All eight questions at the end (2026-12-22)
+
+**Expected:** the end laid out what you had read. After a short walk that
+was two or three cards, as if there were no more. Saying which you had
+skipped seemed a reproach, so it was left out (round 3).
+
+**Tried:** it depends on whose list it is. As "What you read" the gaps
+are the visitor's; as "The questions your unit will meet" they are the
+unit's, and that is what the closing station is about. All eight are
+there now: read ones come out of the pile as cards, the others are flat
+and light, in their own place, with the question itself on them, and
+lead to it along the thread of the unit you were following.
+
+**Kept.** **Learned:** what felt like a wrong thing to show was a wrong
+heading. A first version, "What your unit will have to answer", was too
+stern for somebody who has only just been won over.
 
 ### 12. The hub is there whole, or not at all (2026-12-22)
 

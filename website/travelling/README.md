@@ -128,7 +128,8 @@ it at the wall. `LED_IN` counts the sentences on the way in; don't use
 out either (`ends` on the panel).
 
 Staying at the closing station lays the pile out (`laidOut`, `LAID`):
-the last answer you read to each question, in the questions' order. The
+all eight questions in their order, each with the last answer you read to
+it, or as the open question if you read none. The
 pile itself is hidden while they lie there (`.trv-pile.apart`), and is
 back in the hand when the reader moves on.
 
