@@ -1,9 +1,10 @@
 import React, { useSyncExternalStore } from 'react';
 import useTransitionNavigate from '../../../lib/hooks/useTransitionNavigate';
+import { assetUrl } from '../../../lib/utils/assetUrl';
 import { childrenOf, navTitle, pageMeta, toolboxVersion, watchToolbox } from '../docsIndex';
 
 // {% pages %}: a card for every page right under this one, in the
-// navigation's order, with its name and description. Nobody keeps the list:
+// navigation's order, with its cover picture, name and description. Nobody keeps the list:
 // a page that is added, moved or renamed is on it by itself. `of` is the page
 // the block stands on (also in a thumbnail, which is drawn elsewhere).
 export default function PageList({ of }) {
@@ -26,6 +27,7 @@ export default function PageList({ of }) {
             navigate(`/toolbox/${slug}`);
           }}
         >
+          {pageMeta[slug]?.cover && <img src={assetUrl(pageMeta[slug].cover)} alt="" className="docs-card-img" loading="lazy" />}
           <div className="docs-card-body">
             <p>{navTitle(slug)}</p>
             {pageMeta[slug]?.description && <p>{pageMeta[slug].description}</p>}

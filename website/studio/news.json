@@ -1,5 +1,6 @@
 [
-  { "id": "pages-under", "on": "2026-12-22", "what": "New block: “Pages under this one”. It shows a card for each page under the page you put it on, and keeps itself up to date." },
+  { "id": "changes-in-words", "on": "2026-12-22", "what": "When you look at what changed, a callout, a picture or a row of cards is named in words instead of code." },
+  { "id": "pages-under", "on": "2026-12-22", "what": "New block: “Pages under this one”. It shows a card with the cover picture and description of each page under the page you put it on, and keeps itself up to date." },
   { "id": "certain-pages", "on": "2026-12-22", "what": "You can invite someone for certain pages only, such as a hospital that keeps its own page. They see just those, and you put their work live." },
   { "id": "sent-in", "on": "2026-12-22", "what": "A site can let visitors send something in, for you to read and put on a page. It is off until your site switches it on." },
   { "id": "setup-guide", "on": "2026-12-22", "what": "The sign-in page helps to set up signing in, and to find out what is wrong with it." },

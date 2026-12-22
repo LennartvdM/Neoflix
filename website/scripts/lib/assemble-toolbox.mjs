@@ -18,7 +18,7 @@
  * call cheap: a page whose text hasn't changed is not compiled again —
  * and keeps its object identity, so a caller can tell what changed.
  */
-import { compilePage, pageFileName, pageSlugFromRelPath, parseSummary } from "./compile-docs.mjs";
+import { compilePage, normalizeAssetUrl, pageFileName, pageSlugFromRelPath, parseSummary } from "./compile-docs.mjs";
 import { buildTopology } from "../../pages/toolbox/topology.js";
 
 const isSummary = (rel) => rel.toLowerCase() === "summary.md";
@@ -47,7 +47,8 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
       const used = new Set();
       try {
         const { slug, title, frontmatter, ast } = compilePage(raw, rel, { assetMap, pageSlugs, usedAssets: used, assetUrl });
-        hit = { raw, used, compiled: { slug, title, frontmatter, ast } };
+        const cover = normalizeAssetUrl(String(frontmatter.cover || ""), assetMap, { usedAssets: used, assetUrl });
+        hit = { raw, used, cover, compiled: { slug, title, frontmatter, ast } };
       } catch (err) {
         if (!onError) throw err;
         onError(rel, err);
@@ -64,6 +65,7 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
       description: compiled.frontmatter.description || null,
       file,
       source: rel,
+      ...(hit.cover ? { cover: hit.cover } : {}),
     };
   }
 

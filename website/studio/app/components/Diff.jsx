@@ -19,6 +19,7 @@
 import React, { useMemo, useState } from 'react';
 import { diffLines, diffWordsWithSpace } from 'diff';
 import { ChevronsUpDown, ImageOff } from 'lucide-react';
+import { blockWords } from '../../core/blockWords.js';
 import '../styles/review.css';
 
 const IMAGE_RE = /\.(png|jpe?g|gif|webp|svg|avif)$/i;
@@ -199,7 +200,20 @@ function Parts({ parts, text }) {
 const MARK = { add: '+', del: '−', mod: '~', same: '' };
 const OP_LABEL = { add: 'Added line', del: 'Removed line', mod: 'Edited line' };
 
-function Row({ row }) {
+/** A line that is markup, in words (core/blockWords.js): what it was and is, compared as words. */
+function wordsFor(row) {
+  if (row.op !== 'mod') {
+    const words = blockWords(row.text);
+    return words && { text: words };
+  }
+  const was = blockWords(row.parts.filter((p) => p.kind !== 'ins').map((p) => p.value).join(''));
+  const is = blockWords(row.text);
+  if (!was || !is || was === is) return null; // a change the words don't show is shown as it is
+  return { parts: diffWordsWithSpace(was, is).map((p) => ({ value: p.value, kind: p.added ? 'ins' : p.removed ? 'del' : 'same' })) };
+}
+
+function Row({ row, prose }) {
+  const words = prose ? wordsFor(row) : null;
   return (
     <div className="st-rdiff-row" data-op={row.op}>
       <span className="st-rdiff-ln" aria-hidden="true">
@@ -211,9 +225,9 @@ function Row({ row }) {
       <span className="st-rdiff-mark" aria-hidden="true">
         {MARK[row.op]}
       </span>
-      <span className="st-rdiff-text">
+      <span className="st-rdiff-text" data-block={words ? '' : undefined}>
         {OP_LABEL[row.op] && <span className="st-sr">{OP_LABEL[row.op]}: </span>}
-        <Parts parts={row.parts} text={row.text} />
+        {words ? <Parts {...words} /> : <Parts parts={row.parts} text={row.text} />}
       </span>
     </div>
   );
@@ -238,7 +252,7 @@ export default function Diff({ before, after, view = 'inline', prose = true, con
             Show {it.rows.length} unchanged line{it.rows.length === 1 ? '' : 's'}
           </button>
         ) : (
-          <Row key={`${it.op}${it.a ?? ''}:${it.b ?? ''}:${i}`} row={it} />
+          <Row key={`${it.op}${it.a ?? ''}:${it.b ?? ''}:${i}`} row={it} prose={prose} />
         ),
       )}
     </div>

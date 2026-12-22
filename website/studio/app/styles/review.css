@@ -39,6 +39,9 @@
 .st-rdiff-ln + .st-rdiff-ln { border-right: 1px solid var(--st-border); }
 .st-rdiff[data-single] .st-rdiff-ln { border-right: 1px solid var(--st-border); }
 
+/* a line of markup said in words (core/blockWords.js), not the page's own text */
+.st-rdiff-text[data-block] { font-style: italic; color: var(--st-text-2); }
+
 .st-rdiff-mark {
   font: 600 12px/1.9 var(--st-mono);
   text-align: center;

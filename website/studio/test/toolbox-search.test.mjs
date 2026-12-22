@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assembleToolbox } from '../../scripts/lib/assemble-toolbox.mjs';
 import { compilePage } from '../../scripts/lib/compile-docs.mjs';
 import { buildIndex, fold, highlight, search, textOf, tokensOf } from '../../pages/toolbox/searchIndex.js';
 import { hostOf, titleFromUrl } from '../../pages/toolbox/blocks/linkTitle.js';
@@ -95,6 +96,13 @@ test('{% pages %} knows which page it stands on, also when it fronts a folder', 
   const of = (rel) => compilePage('# X\n\nBefore\n\n{% pages %}\n\nAfter', rel, ctx()).ast.children.map((n) => (n.type === 'pageList' ? n.of : n.type));
   assert.deepEqual(of('hospitals/README.md'), ['paragraph', 'hospitals', 'paragraph']);
   assert.deepEqual(of('a/b.md'), ['paragraph', 'a/b', 'paragraph']);
+});
+
+test('a page’s cover is known to whatever lists it, and its file is kept', () => {
+  const files = new Map([['a.md', '---\ncover: .gitbook/assets/valley.svg\n---\n\n# A'], ['b.md', '---\ncover: .gitbook/assets/gone.png\n---\n\n# B'], ['c.md', '# C']]);
+  const { manifest, usedAssets } = assembleToolbox({ files, assetMap: new Map([['valley.svg', 'valley.svg']]) });
+  assert.deepEqual(['a', 'b', 'c'].map((s) => manifest.pages[s].cover), ['/docs-assets/valley.svg', undefined, undefined]);
+  assert.deepEqual([...usedAssets], ['valley.svg']);
 });
 
 test('the real toolbox: every page is indexed and can be found by its own title', () => {

@@ -64,6 +64,7 @@ export function PageListView({ selected, editor }) {
           <div className="st-cards">
             {under.map((n) => (
               <div key={n.path} className="st-card">
+                {pages[docAbs(n.path)]?.cover && <div className="st-card-cover" style={{ backgroundImage: `url("${displayUrl(pages[docAbs(n.path)].cover)}")` }} />}
                 <div className="st-card-body">
                   <strong>{n.title}</strong>
                   {pages[docAbs(n.path)]?.description && <p>{pages[docAbs(n.path)].description}</p>}
@@ -74,7 +75,7 @@ export function PageListView({ selected, editor }) {
         )}
         <p className="st-pagelist-note">
           {under.length
-            ? 'A card for each page under this one. Add, move or rename a page and the cards follow; the line under a title is that page’s description.'
+            ? 'A card for each page under this one. Add, move or rename a page and the cards follow; the picture is that page’s cover, the line under the title its description.'
             : tree && 'There are no pages under this one yet. Add one in the page tree and it gets a card here.'}
         </p>
       </div>

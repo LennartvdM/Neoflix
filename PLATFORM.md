@@ -501,3 +501,15 @@ page with nothing under it says so to the editor and shows visitors nothing.
 *Dead end:* a page of its own at `/hospitals`: it needed its own route, words,
 search entry and editor, and a list of names somebody had to keep. *Neoflix:*
 one more block in the `/` menu; no page uses it, so the site is the same.
+
+**2026-12-22, a made-up hospital tried the blocks.** *Expected:* a rich page of
+a hospital's own needs nothing new. *Found, by making one with pictures, steps,
+tabs, cards and a list to tick:* two gaps. The cards of *Pages under this one*
+didn't show the page's cover, though a page can have one; now they do, and the
+file is kept in the build. And an admin who read what a hospital had changed saw
+`{% hint style="success" %}`; now it says *Green callout*
+(`studio/core/blockWords.js`), also in a page's history. A line that isn't known
+there is shown as it is, and so is a change the words would hide, such as a
+picture's width. *Proven:* in tests, and by clicking through the real editor
+and the real before-and-after view at three sizes. *Neoflix:* no page has a
+cover or uses the block, so the site is the same; what changed reads easier.
