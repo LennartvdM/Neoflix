@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { SITE_PAGES, SITE_FILES, pageAt, pageOfFile } from '../../site.pages.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { getField } from '../core/jsfields.js';
+import { fileOf, problemsWith } from '../core/describedPage.js';
 
 const ROOT = new URL('../../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -23,12 +24,14 @@ test('every page is fully described, once', () => {
   assert.equal(new Set(files).size, files.length, 'a file belongs to one page');
 });
 
-test('every page has an icon and an editor', () => {
+test('every page has an icon, and an editor or a description to draw one from', () => {
   const icons = read('website/studio/app/site/pageIcons.js');
   const editors = read('website/studio/app/site/editors.js');
   for (const p of SITE_PAGES) {
     assert.match(icons, new RegExp(`\\b${p.icon}: `), `no icon called ${p.icon}`);
-    assert.match(editors, new RegExp(`\\b${p.id}: \\w+Editor`), `no editor for ${p.id}`);
+    assert.ok(p.edit || new RegExp(`\\b${p.id}: \\w+Editor`).test(editors), `${p.id} has no editor: describe its fields in \`edit\``);
+    const valueAt = (at) => getField(read(fileOf(p, at)), at);
+    if (p.edit) assert.deepEqual(problemsWith(p, valueAt), []);
   }
 });
 

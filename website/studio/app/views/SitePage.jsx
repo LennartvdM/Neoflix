@@ -23,7 +23,7 @@ import { useSettings, setSetting } from '../state/settings.js';
 import { openPathInTab } from '../lib/tabPreview.js';
 import { IconButton } from '../components/ui.jsx';
 import { SITE_PAGES } from '../../../site.pages.js';
-import { EDITORS } from '../site/editors.js';
+import { editorFor } from '../site/editors.js';
 import { pageIcon } from '../site/pageIcons.js';
 import '../styles/site.css';
 
@@ -31,7 +31,7 @@ const SiteFrame = lazyView(() => import('../components/SiteFrame.jsx'));
 
 export default function SitePage({ which }) {
   const page = SITE_PAGES.find((p) => p.id === which) || SITE_PAGES[0];
-  const Editor = EDITORS[page.id];
+  const Editor = editorFor(page);
   const Icon = pageIcon(page);
   const preview = useSettings((s) => s.sitePreview);
   const device = useSettings((s) => s.frameSite);
@@ -62,7 +62,7 @@ export default function SitePage({ which }) {
                   </a>
                 )}
               </div>
-              <Editor key={page.id} />
+              <Editor key={page.id} page={page} />
             </div>
           </div>
         </div>

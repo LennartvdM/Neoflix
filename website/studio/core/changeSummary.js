@@ -29,6 +29,7 @@
 import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
 import { SITE_FILES } from '../../site.pages.js';
+import { aOne, describedAt, itemTitle } from './describedPage.js';
 
 const DOCS = 'docs-content/';
 const CONTENTS = 'docs-content/SUMMARY.md';
@@ -169,10 +170,11 @@ export function summarize(files, { siteUrl = '' } = {}) {
       const b = read(f.after, name);
       if (same(a, b)) continue;
       for (const change of diffValue(a, b, [name])) {
-        const line = (SAY[f.path] || sayPlainly(spec))(change, { a, b, before: f.before, after: f.after });
+        const line = (SAY[f.path] || (spec.page.edit ? sayDescribed(spec) : sayPlainly(spec)))(change, { a, b, before: f.before, after: f.after });
         if (!line) continue;
         const g = group(line.area, line.link ? url(line.link) : '');
         g.lines.push(line.line);
+        if (line.noun) g.noun = line.noun;
         if (line.head) g.heads.push(line.head);
         said++;
       }
@@ -211,7 +213,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
 /** "Publications: reorder the page; Toolbox: edit “Consent”" — short enough for a title. */
 function titleFor(groups) {
-  const NOUN = { Homepage: 'texts', Neoflix: 'sections', Publications: 'parts', Toolbox: 'pages', 'Search & sharing': 'pages', Files: 'files', Site: 'files' };
+  const NOUN = { Homepage: 'texts', Publications: 'parts', Toolbox: 'pages', 'Search & sharing': 'pages', Files: 'files', Site: 'files' };
   const parts = groups.map((g) => {
     let heads = [...new Set(g.heads)];
     if (!heads.length) return `${g.area}: edit`;
@@ -222,7 +224,7 @@ function titleFor(groups) {
         const verb = h.split(' ')[0];
         byVerb.set(verb, [...(byVerb.get(verb) || []), h]);
       }
-      heads = [...byVerb].map(([verb, hs]) => (hs.length === 1 ? hs[0] : `${verb} ${hs.length} ${NOUN[g.area] || 'things'}`));
+      heads = [...byVerb].map(([verb, hs]) => (hs.length === 1 ? hs[0] : `${verb} ${hs.length} ${g.noun || NOUN[g.area] || 'things'}`));
     }
     return `${g.area}: ${heads.join(', ')}`;
   });
@@ -457,7 +459,11 @@ function titleById(ctx, listName, id) {
   return id;
 }
 
-/** How a change in each of the site's own files reads. A file without an entry gets sayPlainly. */
+/**
+ * How a change in each of the site's own files reads. A file without an
+ * entry is worded from its page's description (sayDescribed), or, without
+ * one of those, plainly.
+ */
 const SAY = {
   'website/pages/home/content.js': (c) => ({ area: 'Homepage', link: '/', line: `The tagline: ${how(c)}`, head: 'edit the tagline' }),
   'website/pages/home/intro/RecordReflectRefine.jsx': (c) => ({ area: 'Homepage', link: '/', line: `The opening words (Record · Reflect · Refine): ${how(c)}`, head: 'edit the opening words' }),
@@ -468,12 +474,6 @@ const SAY = {
     return { area: 'Homepage', link: '/', line: `The “${story}” story, ${what} (laptop): ${how(c)}`, head: `edit the “${story}” story` };
   },
   'website/pages/home/HomePhone.jsx': (c) => ({ area: 'Homepage', link: '/', line: c.kind === 'order' ? 'The phone panels: reordered' : `A phone panel${c.path[1] != null ? ` (“${step(c.path[1])}”)` : ''}: ${how(c)}`, head: 'edit the phone panels' }),
-  'website/pages/neoflix/content.js': (c, ctx) => {
-    if (c.kind === 'order') return { area: 'Neoflix', link: '/neoflix', line: `The order of the sections: ${c.b.map((id) => titleById(ctx, 'sections', id)).join(', ')}`, head: 'reorder the sections' };
-    const title = titleById(ctx, 'sections', step(c.path[1]));
-    if (c.path.length === 2) return { area: 'Neoflix', link: '/neoflix', line: `Section “${title}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} a section` };
-    return { area: 'Neoflix', link: '/neoflix', line: `“${title}”, ${humanKey(c.path[2])}: ${how(c)}`, head: `edit “${title}”` };
-  },
   'website/pages/publications/content.js': (c, ctx) => {
     const area = 'Publications';
     const link = '/publications';
@@ -506,6 +506,25 @@ const SAY = {
     const route = step(c.path[1]);
     return { area: 'Search & sharing', line: `${route}, ${c.path[2] ? humanKey(c.path[2]) : 'its entry'}: ${how(c)}`, head: `edit ${route}` };
   },
+};
+
+/** For a page described in site.pages.js (`edit`): the names its editor shows. */
+const sayDescribed = (spec) => (c, ctx) => {
+  const at = describedAt(spec.page, c.path);
+  if (!at) return sayPlainly(spec)(c);
+  const { block, id, field } = at;
+  const here = { area: spec.page.nav, link: spec.page.live || undefined };
+  const last = c.path[c.path.length - 1];
+  // "Short text" → "the short text"; "LinkedIn page" keeps its capital.
+  const label = field?.label && (/^[A-Z][a-z]*(\s|$)/.test(field.label) ? field.label.charAt(0).toLowerCase() + field.label.slice(1) : field.label);
+  const what = field?.after === last ? 'where the video sits' : label ? `the ${label}` : humanKey(last);
+  if (!block.list) return { ...here, line: `${block.label}, ${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${block.label}”` };
+  const named = (x) => itemTitle(block, [ctx.b, ctx.a].map((v) => (Array.isArray(v) ? v.find((y) => String(y?.id) === String(x)) : null)).find((y) => y?.[block.title]));
+  const many = { ...here, noun: block.label.toLowerCase() };
+  if (c.path.length === 1 && c.kind === 'order') return { ...many, line: `The order of the ${many.noun}: ${c.b.map(named).join(', ')}`, head: `reorder the ${many.noun}` };
+  if (id === undefined) return { ...many, line: `${block.label}: ${how(c)}`, head: `edit the ${many.noun}` };
+  if (c.path.length === 2) return { ...many, line: `${block.one.charAt(0).toUpperCase()}${block.one.slice(1)} “${named(id)}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} ${aOne(block.one)}` };
+  return { ...many, line: `“${named(id)}”, ${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${named(id)}”` };
 };
 
 /** For a file without words of its own above: its page, its label, what changed. */

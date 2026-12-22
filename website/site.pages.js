@@ -7,7 +7,10 @@
  * list: the sidebar, the command palette, the page's own screen, its
  * thumbnail, the preview, the names of files in a change request, Site
  * health, and which files the sign-in gate lets an editor write. To add a
- * page, add it here and give it an editor in studio/app/site/editors.js.
+ * page, add it here and describe its fields in `edit`: the Studio draws
+ * the editor from that. (Then one line in pages/draftContent.js, for the
+ * preview.) A page that needs more than fields gets an editor of its own
+ * in studio/app/site/editors.js.
  *
  * The gate and the build scripts read it in Node: plain data, no imports.
  *
@@ -27,6 +30,25 @@
  *            edits in it (CLAUDE.md rule 13). `preview: false` when those
  *            values aren't seen on the page itself.
  *   uploads  a folder whose files belong to the page
+ *   edit     { intro, blocks }: what can be edited, top to bottom, and a
+ *            sentence above it. Two kinds of block:
+ *
+ *     { label, fields }  values that exist once, as one card. A field's
+ *            `at` is its path from the exported value: 'ABOUT.heading'.
+ *     { list, one, label, title, fields }  a list, a card per item. `list`
+ *            is the exported array, whose items each have an `id`; `one`
+ *            what an item is ('person'); `title` the key it goes by. A
+ *            field's `at` is a key of the item. The items can be dragged.
+ *            Optional: `add`, a blank item, which also lets items be added
+ *            and removed; `last`, ids that stay at the end; `showId`;
+ *            `badges`, { id: { icon, text } }.
+ *
+ *            A field: { at, type, label, hint }. `type`: 'text' (one line;
+ *            `max` counts characters), 'long' (several lines), 'markdown',
+ *            'number' (`min`, `max`), 'strings' (a list of short texts), or
+ *            'video' (which paragraph of the text `within` a clip comes
+ *            after, kept in `after`). test/site-pages.test.mjs checks every
+ *            description against the files.
  */
 export const SITE_PAGES = [
   {
@@ -57,6 +79,28 @@ export const SITE_PAGES = [
     keys: 'about project video',
     files: {
       'website/pages/neoflix/content.js': { label: 'Sections', names: ['sections'] },
+    },
+    edit: {
+      intro:
+        'The Neoflix page tells the story behind the homepage, one section per sentence. Laptops and phones show the same text, so each change here appears on both. Links in bold usually lead into the toolbox.',
+      blocks: [
+        {
+          list: 'sections',
+          one: 'section',
+          label: 'Sections',
+          title: 'title',
+          // The homepage's sentences link to the ids. /contact scrolls to
+          // the end of the page, so Contact stays there.
+          showId: true,
+          last: ['contact'],
+          badges: { contact: { icon: 'mail', text: 'also at /contact' } },
+          fields: [
+            { at: 'title', type: 'text', label: 'Section title' },
+            { at: 'video', type: 'video', label: 'Section video', after: 'videoAfterParagraph', within: 'content', hint: 'Where the video sits in the text on laptops.' },
+            { at: 'content', type: 'markdown', label: 'Text' },
+          ],
+        },
+      ],
     },
   },
   {

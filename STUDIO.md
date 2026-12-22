@@ -631,7 +631,16 @@ Traps:
 - **A new value the Studio edits goes in its page's `names` in `website/site.pages.js`**, or its change
   shows in change requests as “outside the words the Studio edits”. How the
   change is worded is `SAY` in `changeSummary.js`; a file without an entry
-  there is worded plainly (the page, the file's label, the value).
+  there is worded from its page's description (next point), or plainly.
+- **An ordinary page needs no editor of its own.** Its `edit` in
+  `website/site.pages.js` says which fields it has, and
+  `app/site/DescribedEditor.jsx` draws them: single values, and lists whose
+  items can be dragged, added and removed. The format is explained at the
+  top of `site.pages.js`; the logic is `core/describedPage.js`, and
+  `site-pages.test.mjs` says in words what is wrong with a description.
+  /neoflix is described this way (`NeoflixEditor.jsx` only adds the line
+  about the homepage under a section). Home, Publications and Search &
+  sharing have editors of their own (`app/site/editors.js`).
 - **Load a view on demand with `lazyView`, never bare `React.lazy`** (`lib/staleChunk.js`).
   Every deploy replaces the Studio's hashed files, and merging a change request
   starts one, so a tab opened earlier asks for files that are gone. `lazyView`

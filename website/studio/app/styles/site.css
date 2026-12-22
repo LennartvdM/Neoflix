@@ -7,6 +7,7 @@
 .st-site-page[data-beside] .st-site-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .st-site-page[data-beside] .st-site-toc { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
 .st-site-page[data-beside] .st-site-toc .st-rail-title { display: none; }
+.st-site-page[data-beside] .st-site-tocs { position: static; gap: 4px; }
 .st-site-page[data-beside] .st-site-toc a, .st-site-page[data-beside] .st-site-toc button { flex: none; max-width: 220px; }
 
 .st-site-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
@@ -87,6 +88,9 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
 
 .st-site-split { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; align-items: start; }
 .st-site-toc { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 2px; }
+/* a page with several lists: they stick together (site/DescribedEditor.jsx) */
+.st-site-tocs { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.st-site-tocs .st-site-toc { position: static; }
 .st-site-toc a, .st-site-toc button { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--st-radius); color: var(--st-text-2); text-decoration: none; font: inherit; font-size: 13.5px; border: 0; background: none; text-align: left; cursor: pointer; min-width: 0; }
 .st-site-toc a:hover, .st-site-toc button:hover { background: var(--st-bg-hover); color: var(--st-text); }
 .st-site-toc [aria-current] { background: var(--st-accent-soft); color: var(--st-accent); font-weight: 600; }
@@ -201,6 +205,7 @@ button.st-site-section-head:focus-visible { outline: 2px solid var(--st-focus); 
   .st-site-split { grid-template-columns: minmax(0, 1fr); }
   .st-site-toc { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
   .st-site-toc .st-rail-title { display: none; }
+  .st-site-tocs { position: static; gap: 4px; }
   .st-site-toc a, .st-site-toc button { flex: none; max-width: 220px; }
 }
 

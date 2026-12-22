@@ -45,12 +45,12 @@ export function merged(live, nextRaw) {
   if (Array.isArray(next)) {
     const base = Array.isArray(live) ? live : [];
     const out = next.map((v, i) => merged(base[i], v));
-    return out.length === base.length && out.every((v, i) => v === base[i]) ? live : out;
+    return Array.isArray(live) && out.length === base.length && out.every((v, i) => v === base[i]) ? live : out;
   }
   if (isObject(next)) {
     const base = isObject(live) ? live : {};
     const out = {};
-    let same = Object.keys(base).length === Object.keys(next).length;
+    let same = isObject(live) && Object.keys(base).length === Object.keys(next).length;
     for (const [k, v] of Object.entries(next)) {
       out[k] = merged(base[k], v);
       if (out[k] !== base[k]) same = false;

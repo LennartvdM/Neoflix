@@ -1,0 +1,211 @@
+/**
+ * DescribedEditor.jsx — the editor of a site page that is written down
+ * rather than programmed: it draws what the page's `edit` in
+ * website/site.pages.js describes (the format is explained there), so an
+ * ordinary page needs no code in the Studio.
+ *
+ * `extras` is for the little a page has that a description can't say:
+ * `foot(block, item)` is drawn under an item (NeoflixEditor.jsx).
+ */
+import React from 'react';
+import { Film, GripVertical, Plus, Trash2 } from 'lucide-react';
+import { useJsFile } from './useJsFile.js';
+import { TextField, MarkdownField, NumberField, StringListField, LaptopPreview } from './fields.jsx';
+import { pageIcon } from './pageIcons.js';
+import { stillFor } from './homeModel.js';
+import { SiteLoading, FileProblem } from './common.jsx';
+import { Badge, Button, IconButton, useAsk } from '../components/ui.jsx';
+import { placeDrop } from './sortTabs.js';
+import { useSortable } from '../lib/useSortable.js';
+import { getItems, removeItem } from '../../core/jsfields.js';
+import { aOne, fileOf, itemTitle, newItem, placeForNew, staysLast } from '../../core/describedPage.js';
+
+/** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
+export default function DescribedEditor({ page, extras }) {
+  const files = Object.fromEntries(Object.keys(page.files).map((path) => [path, useJsFile(path)])); // eslint-disable-line react-hooks/rules-of-hooks
+  const all = Object.values(files);
+  const bad = all.find((f) => f.status === 'error' || f.status === 'missing');
+  if (bad) return <FileProblem file={bad} />;
+  if (all.some((f) => f.status !== 'ready')) return <SiteLoading />;
+
+  const { intro, blocks } = page.edit;
+  const fileFor = (at) => files[fileOf(page, at)];
+  const lists = blocks.filter((b) => b.list);
+  const main = (
+    <div className="st-site-main">
+      {intro && (
+        <div className="st-site-intro">
+          <p>{intro}</p>
+        </div>
+      )}
+      {blocks.map((b, i) => (b.list ? <Items key={b.list} block={b} file={fileFor(b.list)} extras={extras} /> : <Single key={i} block={b} fileFor={fileFor} />))}
+    </div>
+  );
+  if (!lists.length) return main;
+  const rails = lists.map((b) => <ItemList key={b.list} block={b} file={fileFor(b.list)} />);
+  return (
+    <div className="st-site-split">
+      {rails.length > 1 ? <div className="st-site-tocs">{rails}</div> : rails}
+      {main}
+    </div>
+  );
+}
+
+const anchor = (block, item) => `sec-${block.list}-${item?.id}`;
+
+/** Fields that exist once: a card with the block's name. */
+function Single({ block, fileFor }) {
+  return (
+    <article className="st-pair st-site-article">
+      <header className="st-pair-head">
+        <h3>{block.label}</h3>
+      </header>
+      <div className="st-site-article-body">
+        {block.fields.map((f) => (
+          <DescribedField key={f.at} field={f} file={fileFor(f.at)} path={f.at} />
+        ))}
+      </div>
+    </article>
+  );
+}
+
+/** A list: a card per item. */
+function Items({ block, file, extras }) {
+  const ask = useAsk();
+  const items = file.items(block.list);
+  const add = () => {
+    const item = newItem(block, items);
+    if (!file.insert(block.list, placeForNew(block, items), item)) return;
+    requestAnimationFrame(() => {
+      const card = document.getElementById(anchor(block, item));
+      card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      card?.querySelector('.st-site-article-body :is(input, textarea)')?.focus({ preventScroll: true });
+    });
+  };
+  const remove = async (item) => {
+    const title = itemTitle(block, item);
+    if (!(await ask.confirm({ title: `Remove “${title}”?`, message: 'It disappears from the page when this change is published. Until then you can discard the change to get it back.', confirmLabel: 'Remove', tone: 'danger' }))) return;
+    // By id: the list may have changed while the question was open.
+    file.update((src) => {
+      const i = getItems(src, block.list).findIndex((x) => x?.id === item.id);
+      return i < 0 ? src : removeItem(src, block.list, i);
+    });
+  };
+  return (
+    <>
+      {items.map((item, i) => {
+        const badge = block.badges?.[item?.id];
+        const BadgeIcon = badge && pageIcon(badge);
+        return (
+        <article key={item?.id || i} className="st-pair st-site-article" id={anchor(block, item)}>
+          <header className="st-pair-head">
+            <span className="st-pair-n">{i + 1}</span>
+            <h3>{itemTitle(block, item)}</h3>
+            {badge ? (
+              <Badge tone="info">
+                <BadgeIcon size={11} /> {badge.text}
+              </Badge>
+            ) : (
+              block.showId && <Badge>#{item?.id}</Badge>
+            )}
+            {block.add && !staysLast(block, item) && (
+              <>
+                <span className="st-spacer" />
+                <IconButton icon={Trash2} size="sm" label={`Remove ${itemTitle(block, item)}`} onClick={() => remove(item)} />
+              </>
+            )}
+          </header>
+          <div className="st-site-article-body">
+            {block.fields.map((f) => (
+              <DescribedField key={f.at} field={f} file={file} path={`${block.list}[id=${item?.id}].${f.at}`} item={item} base={`${block.list}[id=${item?.id}]`} />
+            ))}
+            {extras?.foot?.(block, item)}
+          </div>
+        </article>
+        );
+      })}
+      {block.add && (
+        <div>
+          <Button icon={Plus} onClick={add}>
+            Add {aOne(block.one)}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+function DescribedField({ field: f, file, path, item, base }) {
+  if (f.type === 'markdown') return <MarkdownField file={file} path={path} label={f.label} minRows={f.rows} />;
+  if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
+  if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
+  if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
+  return <TextField file={file} path={path} label={f.label} hint={f.hint} max={f.max} multiline={f.type === 'long'} />;
+}
+
+const paragraphs = (md) => String(md || '').split(/\n\s*\n/).filter((p) => p.trim()).length;
+
+/** The clip an item has, and after which paragraph of its text it sits. */
+function VideoPlace({ field: f, file, item, base }) {
+  const video = item?.[f.at];
+  if (!video) return null;
+  return (
+    <div className="st-site-video-row">
+      <LaptopPreview still={stillFor(video)} label={f.label || 'Video'} />
+      <div className="st-field st-site-field" style={{ flex: 1 }}>
+        <label style={{ justifyContent: 'flex-start', gap: 6 }}>
+          <Film size={13} /> Video position
+        </label>
+        <select className="st-input" value={item[f.after] ?? ''} onChange={(e) => file.set(`${base}.${f.after}`, Number(e.target.value))}>
+          {Array.from({ length: Math.max(paragraphs(item[f.within]), 1) }, (_, k) => (
+            <option key={k + 1} value={k + 1}>
+              After paragraph {k + 1}
+            </option>
+          ))}
+        </select>
+        {f.hint && <div className="st-hint-text">{f.hint}</div>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The items in page order, beside the editor: drag one (or Alt + an arrow
+ * key) to move it on the page, and the numbers follow. The ones in `last`
+ * stay at the end.
+ */
+function ItemList({ block, file }) {
+  const items = file.items(block.list);
+  const pinned = (i) => staysLast(block, items[i]);
+  const sort = useSortable({
+    count: items.length,
+    place: (from, to) => placeDrop({ count: items.length, from, to, pinned }),
+    onMove: (from, to) => file.move(block.list, from, to),
+    describe: (i) => itemTitle(block, items[i]),
+  });
+  return (
+    <nav className="st-site-toc" aria-label={block.label} data-sortable={sort.dragging || undefined}>
+      <div className="st-rail-title">{block.label}</div>
+      {items.map((s, i) => (
+        <a
+          key={s?.id || i}
+          href={`#${anchor(block, s)}`}
+          {...sort.rowProps(i)}
+          aria-keyshortcuts={pinned(i) ? undefined : 'Alt+ArrowUp Alt+ArrowDown'}
+          title={pinned(i) ? `${itemTitle(block, s)} stays at the end of the page` : 'Drag to change the order on the page'}
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById(anchor(block, s))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        >
+          <span className="st-pair-n">{i + 1}</span>
+          <span className="st-truncate">{itemTitle(block, s)}</span>
+          {!pinned(i) && <GripVertical className="st-sort-grip" size={13} aria-hidden="true" />}
+        </a>
+      ))}
+      <span className="st-sr" aria-live="polite">
+        {sort.announce}
+      </span>
+    </nav>
+  );
+}

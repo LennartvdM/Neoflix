@@ -88,5 +88,6 @@ test('describePath names files the way the editor knows them', async () => {
     for (const m of readFileSync(path.join(site, f), 'utf8').matchAll(/'(website\/[^']+\.(?:js|jsx))'/g)) declared.add(m[1]);
   }
   for (const p of declared) assert.ok(SITE_FILE_PATHS.includes(p), `describePath doesn't know ${p}`);
-  for (const p of SITE_FILE_PATHS) assert.ok(declared.has(p), `describePath names ${p}, which no site editor writes`);
+  // A described page's files are written by the general editor, from site.pages.js itself.
+  for (const p of SITE_FILE_PATHS) assert.ok(declared.has(p) || SITE_FILES[p].page.edit, `describePath names ${p}, which no site editor writes`);
 });

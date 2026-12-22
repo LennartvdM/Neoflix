@@ -32,7 +32,7 @@ const bundled = await build({
   stdin: {
     resolveDir: WEBSITE,
     contents: `
-      export { showDraftContent } from './pages/draftContent.js';
+      export { showDraftContent, merged } from './pages/draftContent.js';
       export * as home from './pages/home/content.js';
       export { WORDS } from './pages/home/intro/RecordReflectRefine.jsx';
       export { STORIES } from './pages/home/story/story.data.js';
@@ -131,6 +131,15 @@ test('draft content: an edit lands where the page reads it, and only there', asy
   assert.equal(m.neoflixSections[1], otherNeoflix, 'other sections keep their identity');
   assert.equal(m.PUBLICATIONS_INTRO.heading, 'Papers');
   assert.equal(m.PUBLICATIONS_PAPERS.heading, 'Six studies', 'the heading above the papers too');
+});
+
+test('draft content: something new arrives whole, its empty lists and objects too', async () => {
+  const { merged } = await load();
+  const live = [{ id: 'a', tags: [] }];
+  const out = merged(live, [{ id: 'a', tags: [] }, { id: 'b', tags: [], extra: {} }]);
+  assert.equal(out[0], live[0]);
+  assert.deepEqual(out[1], { id: 'b', tags: [], extra: {} });
+  assert.deepEqual(merged(undefined, []), []);
 });
 
 test('draft content: papers dragged into a new order are numbered by it, and the parts follow theirs', async () => {

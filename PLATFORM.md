@@ -45,8 +45,8 @@ What ties it to Neoflix, largest first:
    editable page was described in eleven places, among them `PAGES` (SitePage), the sidebar, the
    command palette, `SITE_FILES` (changeSummary), `PREVIEW_CONTENT`,
    `PUT` (draftContent), `EDITABLE_FILES` (gate), `SITE_LABELS`
-   (watchRun). What is left of it: each page still needs an editor
-   written for it.
+   (watchRun). An ordinary page's editor is drawn from a
+   description now; one line in `draftContent.js` is still by hand.
 2. **Nothing starts from empty.** There is no site without Neoflix's
    pages, videos and world map to begin from.
 3. **Setting up is a developer's afternoon**: Google client, GitHub App,
@@ -62,8 +62,10 @@ What ties it to Neoflix, largest first:
 
 ## Open, most valuable first
 
-- [ ] An editor that builds itself from a description of the page's
+- [x] An editor that builds itself from a description of the page's
       fields, so an ordinary page needs no code in the Studio at all.
+- [ ] A field for a picture, chosen or uploaded in the editor. Most
+      ordinary pages have one, and the description can't say it yet.
 - [x] *Who holds what*, in the Studio (`#/holders`), and a move-out guide
       with a script that checks the steps (`MOVING-OUT.md`,
       `scripts/moving-out.mjs`). See the log for what isn't proven.
@@ -151,3 +153,16 @@ Netlify's documentation doesn't say whether visitor numbers, the diary and
 the moderators survive a transfer, so the guide copies them first. Mail
 forwarding and the homepage film sit in two more accounts; they are in the
 guide, not on the page.
+
+**2026-12-22, an editor drawn from a description.** *Expected:* one general
+editor can draw /neoflix exactly as it was, and a new page without code in
+the Studio. A page's `edit` in `site.pages.js` lists its fields and lists.
+*Proven:* the /neoflix editor is drawn from its description now, and its
+HTML is the same as before on a laptop and a phone, apart from the anchors'
+names. In a copy of the site, a made-up About page (a heading, a text, two
+lists) could be edited, added to, reordered and removed from, and the
+preview followed. Its changes are worded with the names on its fields.
+*Learnt:* the preview lost the empty list of an item that was new, and a
+page that reads that list then crashed. Nothing on Neoflix could be added,
+so it had never shown; fixed in `draftContent.js`. *Missing:* a field for a
+picture.
