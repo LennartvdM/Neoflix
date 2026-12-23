@@ -555,14 +555,17 @@ child only.)
   heads in it, one with hands only. Some people come, watch, and go. The
   one with heads lets go of itself, bead by bead, upward. The other
   slides into a drawer of a slim white cabinet (the medical record).
-- *Vienna: not said.* A dial of empty places round the recording, with
-  nothing going round. It waits. Beautiful, open, unanswered.
-- *Philadelphia: "28 days, or 45."* Two recordings, each in a ring of
-  beads: exactly 28 and exactly 45. A light goes round and takes a bead at
-  every step; when a ring is out, its recording dissolves. In some rounds
-  the parents lay a bead of their own and it goes on.
-- *Melbourne: "Seven years."* Seven great slow rings, like a tree's, grow
-  round it one by one; it stays the same.
+(Until 2026-12-23 the days were beads in rings and the years were rings on the floor.
+"Very cerebral", as the gates were. **Time is a calendar now** (`calendar.js`):
+a leaf is torn off, comes down, and lies there.)
+- *Vienna: not said.* A calendar with nothing on it. Somebody comes, looks,
+  lifts the leaf: nothing under it either. They look round at us.
+- *Philadelphia: "28 days, or 45."* Two recordings, a calendar beside each. The
+  leaves fly off. At the last one its recording lets go of itself; or the
+  parents say yes, and it begins again at 1.
+- *Melbourne: "Seven years."* The leaves are years. Somebody stands guard and
+  slowly sags, and every year there is a candle more on the cake. At seven they
+  look at us, pull themselves up, and blow them out.
 - Ends: HOME.
 
 ### firstlook: "Who sees it first?"

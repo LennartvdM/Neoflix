@@ -12,8 +12,8 @@
  */
 import * as THREE from 'three';
 import { HAIR, INK, ROLE, clamp, clay, grow, mesh, mix, seg, slab, span } from '../kit.js';
-import { pill } from '../light.js';
 import { screenOf } from '../carry.js';
+import { makeCalendar } from '../calendar.js';
 import { reel } from '../life.js';
 import { AWAY, FIRST, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, no, nod, on, saying, touch, yes } from './asks.js';
 
@@ -28,7 +28,7 @@ const DAYS = 28;
 const out = (who) => ({ ...who, x: -AWAY });
 const comes = (who, k, back) => ({ ...who, x: who.x - 5 * (1 - k), ry: mix((back ? -1 : 1) * (Math.PI / 2), who.ry, k > 0.999 ? 1 : clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
 const parents = (mum, dad) => [mum, dad, out(STUDY), out(HALL)];
-const NONE = { ...STATE, days: 0, day: 0, gives: [0, 0] };
+const NONE = { ...STATE, days: 0, day: 0, dayOn: 0, gives: [0, 0] };
 const PAPER = { ...STATE.board, x: 1.8, y: 0.98, z: 1.15, ry: 0.3 };
 /** One hand each on the sheet between them. */
 const holding = (who, board, k, which = 'r') => touch(who, which, [board.x + (which === 'l' && who.x > board.x ? 0.28 : -0.27) * (which === 'r' ? 1 : 1), board.y - 0.12, board.z + 0.06], k);
@@ -95,7 +95,7 @@ const PLACES = [
     const dad = { ...yes(DAD, p, 15.5), side: 0.3 * writes };
     return {
       ...NONE, board, blind, doc, wrote, writes,
-      days: seg(p, 6.2, 7.0) - seg(p, 19.2, 20), day: DAYS * clamp((p - 7.4) / 4.0) * (1 - seg(p, 19.9, 20)),
+      days: seg(p, 6.2, 7.0) - seg(p, 19.2, 20), day: DAYS * clamp((p - 7.4) / 4.0) * (1 - seg(p, 19.9, 20)), dayOn: Math.max(p - 11.4, 0),
       say: { doc: { asks: ask }, 0: { yes: saying(p, 15.0) }, 1: { yes: saying(p, 15.5, 1.1) } },
       folk: parents(mum, dad),
     };
@@ -136,63 +136,13 @@ const AGAIN = [
   reel((n, r) => [[0, 9.2, mix(1, 3, r(1))], [9.2, 18.4, mix(5, 9, r(2))]], { seed: 16 }),
 ];
 
-/** A block of days on a foot: a leaf goes up and over, and it is the next. */
-function calendar() {
-  const g = new THREE.Group();
-  const [w, h] = [0.92, 0.94];
-  const c = document.createElement('canvas');
-  const cell = 128;
-  [c.width, c.height] = [cell * 7, cell * 4];
-  const ink = c.getContext('2d');
-  ink.fillStyle = '#ffffff';
-  ink.fillRect(0, 0, c.width, c.height);
-  ink.fillStyle = INK.indigo;
-  ink.font = '600 82px "Space Grotesk", sans-serif';
-  ink.textAlign = 'center';
-  ink.textBaseline = 'middle';
-  for (let i = 0; i < DAYS; i += 1) ink.fillText(String(i + 1), cell * ((i % 7) + 0.5), cell * (Math.floor(i / 7) + 0.54));
-  const leaf = () => {
-    const map = new THREE.CanvasTexture(c);
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.repeat.set(1 / 7, 1 / 4);
-    const o = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.1, h - 0.24), new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }));
-    o.geometry.translate(0, -(h - 0.24) / 2, 0);
-    const pivot = new THREE.Group().add(o);
-    pivot.position.set(0, h / 2 - 0.18, 0.07);
-    pivot.shows = (n) => map.offset.set((n % 7) / 7, 1 - (Math.floor(n / 7) + 1) / 4);
-    return pivot;
-  };
-  const block = new THREE.Group();
-  const back = slab(w, h, 0.1, clay('#ffffff'), { r: 0.08, bevel: 0.02 });
-  const top = slab(w, 0.17, 0.13, clay(INK.iris), { r: 0.06, bevel: 0.02 });
-  top.position.set(0, h / 2 - 0.07, 0.01);
-  const [under, over] = [leaf(), leaf()];
-  over.position.z = 0.08;
-  block.add(back, top, under, over);
-  const pole = pill(0.045, 2, clay(INK.sky));
-  pole.position.y = 1;
-  const foot = mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.07, 32), clay(INK.sky));
-  foot.position.y = 0.035;
-  block.position.y = 2.45;
-  g.add(block, pole, foot);
-  g.day = (d) => {
-    const n = Math.min(Math.floor(d), DAYS - 1);
-    const k = n < DAYS - 1 ? d - n : 0;
-    under.shows(Math.min(n + 1, DAYS - 1));
-    over.shows(n);
-    over.rotation.x = -k * 2.9;
-    over.visible = k < 0.96;
-    return g;
-  };
-  return g;
-}
 const DAYS_AT = { x: 4.0, z: -1.5 };
 
 export default ({ scene }) => asked({
   scene, name: 'family', journey: 5, still: 5 + 14.2, places: PLACES, reels: AGAIN,
   folk: [{ tone: '#e6ecf7', hair: HAIR.dark, bun: true, size: 1.02 }, { tone: '#c6d4ec', hair: HAIR.fair, size: 1.1 }, { tone: ROLE.guide, hair: HAIR.grey }, { tone: '#a5b4f5', hair: HAIR.dark }],
   props(group, film, wanted) {
-    const days = calendar();
+    const days = makeCalendar({ word: 'DAY', heads: Array.from({ length: DAYS }, (_, i) => String(i + 1)) });
     const copies = [0, 1].map(() => screenOf(film, 1));
     group.add(days, ...copies);
     return (s, { much }) => {
@@ -202,7 +152,7 @@ export default ({ scene }) => asked({
       days.position.set(DAYS_AT.x + 4.5 * (1 - here), 0, DAYS_AT.z);
       days.rotation.y = -0.2;
       days.scale.setScalar(Math.max(much, 0.001));
-      days.day(s.day);
+      days.day(s.day, { per: 4 / DAYS, on: s.dayOn });
       // A copy: small, off the screen and into their hands; and off with them.
       copies.forEach((o, i) => {
         const k = s.gives[i];

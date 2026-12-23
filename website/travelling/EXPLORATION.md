@@ -14,6 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
+- **`changed` is still symbols** (105): shapes over heads, threads between recordings. People doing it, as in 103 and 105.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -50,6 +51,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 105. Time is a calendar (2026-12-23)
+
+**Why:** "These gates are very cerebral" (103) holds elsewhere too. All units of `kept`, `firstlook`, `room` and `changed` on one sheet: `kept` was the worst, with
+an empty dial, two rings of 28 and 45 beads, and seven rings on the floor. Nobody counts beads. **Expected:** that one thing everybody knows says all three.
+**Built:** `calendar.js`: a leaf is torn off, comes down, and lies there. Philadelphia has two, to 28 and to 45, and a yes from the parents begins one again.
+Vienna's is empty, and so is what is under the leaf. Melbourne's counts years; whoever stands guard gets a candle more on the cake every year.
+`family` uses the same one for its twenty-eight days.
+**Kept.** It reads in one look, without the words. **Left as it was:** `changed` (Leiden's three shapes over three heads for a word, Vienna's threads between two
+recordings) is the next one like it.
 
 ### 104. Somebody pushes it (2026-12-23)
 

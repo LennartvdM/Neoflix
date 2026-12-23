@@ -13,22 +13,22 @@
  * hands only goes into the drawer of a white cabinet, and stays there. The
  * drawer shuts, and comes back open a crack. Somebody comes to push it shut,
  * stays to see that it is, and goes. It comes back open a crack.
- * VIENNA. The way of the sun, as a great ring of empty places. Nothing
- * goes round in it. Somebody comes to look, hands behind the back, walks
- * along it, waits politely, looks round at us, and goes.
- * PHILADELPHIA. The same places, now two rings with a bead in each:
- * 28 and 45. A light goes round and takes one at every step. In one round
- * the smaller runs out and its recording is gone, while for the other the
- * parents lay a bead of their own; in the next it is the other way round.
- * MELBOURNE. Seven rings grow out from under it, like a tree's. Somebody
- * stands guard, very straight at the first, a little less at each; at the
- * seventh they look at us. Then they pull themselves up and go on.
+ * VIENNA. A calendar with nothing on it. Somebody comes to look, first at the
+ * recording, then at the calendar; lifts a leaf: nothing under it either. Looks
+ * round at us, and goes.
+ * PHILADELPHIA. Two recordings, and beside each a calendar (calendar.js): the leaves
+ * fly off, to 28 and to 45. In one round the first is up and its recording
+ * is gone, while for the other the parents say yes, and that one begins again
+ * at 1; in the next it is the other way round.
+ * MELBOURNE. The leaves of this one are years. Somebody stands guard, very straight
+ * at the first, a little less at each; and every year there is a candle more on
+ * the cake. At the seventh they look at us. Then they pull themselves up, blow, and go on.
  *
  * What there is to tell runs from when a unit was chosen (`loop` in shown.js),
  * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
+import { HAIR, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
@@ -37,6 +37,8 @@ import { plays, screenOf } from '../carry.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, offstage, onFoot, reel } from '../life.js';
+import { makeCalendar } from '../calendar.js';
+import { balloon } from './asks.js';
 import { blend, loop, melt, present } from './shown.js';
 
 const JOURNEY = 5.4;
@@ -55,46 +57,8 @@ const AGAIN = [
 const turnOf = ({ n, r }) => (n < 2 ? n : r(7) < 0.5 ? 0 : 1);
 /** What somebody does who has stood there for seven years. */
 const TIRED = improv({ dozes: [4.4, 6], yawns: [2.6, 3.4], looks: [2.6, 4], pulls: [3.6, 5], shifts: [2, 3] }, { seed: 35, pause: [1.6, 5] });
-const DIAL = 37; // places in the empty ring: no number anyone knows
 
 // ── helpers ──────────────────────────────────────────────────────────
-/** A ring lying flat whose size and thickness are two numbers: `.size(R, r)`. Not quite round, like a tree's. */
-function year(n, material) {
-  const [around, sides] = [180, 14];
-  const count = (around + 1) * (sides + 1);
-  const [zero, normal, wide, thick] = [0, 0, 0, 0].map(() => new Float32Array(count * 3));
-  const index = [];
-  for (let i = 0; i <= around; i += 1) {
-    const w = (i / around) * Math.PI * 2;
-    const rough = 1 + 0.012 * Math.sin(w * 2 + n * 0.5) + 0.009 * Math.sin(w * 3 + 1 + n * 0.35) + 0.004 * Math.sin(w * 7 + n * 0.6);
-    for (let j = 0; j <= sides; j += 1) {
-      const p = i * (sides + 1) + j;
-      const v = (j / sides) * Math.PI * 2;
-      wide.set([Math.cos(w) * rough, 0, Math.sin(w) * rough], p * 3);
-      const out = [Math.cos(v) * Math.cos(w), Math.sin(v), Math.cos(v) * Math.sin(w)];
-      normal.set(out, p * 3);
-      thick.set(out, p * 3);
-      if (i < around && j < sides) index.push(p, p + 1, p + sides + 1, p + 1, p + sides + 2, p + sides + 1);
-    }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(zero, 3));
-  geo.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
-  geo.setIndex(index);
-  geo.morphAttributes.position = [new THREE.BufferAttribute(wide, 3), new THREE.BufferAttribute(thick, 3)];
-  geo.morphTargetsRelative = true;
-  const m = new THREE.Mesh(geo, material);
-  m.castShadow = m.receiveShadow = true;
-  m.frustumCulled = false;
-  m.size = (R, r) => {
-    m.visible = r > 0.002;
-    m.morphTargetInfluences[0] = R;
-    m.morphTargetInfluences[1] = r;
-    m.position.y = r * 0.6;
-  };
-  return m;
-}
-
 /** Lets what is above height `.value` of an actor not be there, with a crumbling edge. */
 function cuttable(actor) {
   const cut = { value: 99 };
@@ -150,12 +114,6 @@ function letGo(i, gone, at, out) {
   return Math.min(k / 0.1, 1) * (1 - k) ** 0.8 * (0.6 + rnd(i + 11) * 0.9);
 }
 
-/** Place `i` of `n` on a ring that stands up, clockwise from the top. */
-const place = (i, n, r, out) => {
-  const w = Math.PI / 2 - ((i + 0.5) / n) * Math.PI * 2;
-  return out.set(Math.cos(w) * r, Math.sin(w) * r, 0);
-};
-
 /** Somebody on foot: facing `turn`, at `x` of their way, rocking a little by as much as they walk (`k`). */
 function stroll(p, turn, x, k, step = 1.9) {
   p.rotation.set(0.05 * k, turn, 0.045 * k * Math.sin(x * step));
@@ -171,8 +129,6 @@ const WAIT = {
   hero: { x: 0, y: 1.42, z: 0, ry: 0, s: 1 },
   cam: { ...CAM, y: 4.3, z: 13, ty: 1.35 },
   copy: { x: -5.5, y: 1.8, z: 0, s: 0, gone: 0 }, // it comes from the left, if there is one
-  few: { x: 0, y: 1.6, r: 2.2 },
-  many: { x: 0, y: 1.6, r: 2.2 },
   tray: 0,
   lost: 0,
 };
@@ -199,8 +155,6 @@ const PLACES = [
       hero: { x: mix(SPOT.hero.x, CAB.x, over), y: mix(SPOT.hero.y + 0.75 * Math.sin(Math.PI * clamp(over)) * 0.9, 1.525, down) + 0.55 * over * (1 - down), z: mix(0, inside ? mix(shut, front, tray) : front, over), ry: 0, s: mix(SPOT.hero.s, 0.39, over) },
       cam: { ...CAM, x: -0.3, y: 3.6, z: 13.6, tx: 1.0, ty: 1.5 },
       copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k) },
-      few: { x: 0.5, y: 1.92, r: 1.5 },
-      many: { x: 0.5, y: 1.92, r: 1.5 },
       tray,
       rest: go,
       lost: 0,
@@ -208,11 +162,9 @@ const PLACES = [
   },
   // Vienna
   () => ({
-    hero: { x: 0, y: 2.5, z: 0, ry: 0, s: 0.96 },
-    cam: { ...CAM, y: 3, z: 14.6, ty: 2.25 },
+    hero: { x: 0.35, y: 1.9, z: 0, ry: 0, s: 0.92 },
+    cam: { ...CAM, y: 2.9, z: 13, ty: 1.6 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
-    few: { x: 0, y: 2.5, r: 2.4 },
-    many: { x: 0, y: 2.5, r: 2.4 },
     tray: 0,
     lost: 0,
   }),
@@ -222,10 +174,8 @@ const PLACES = [
     const other = turnOf(u); // whose turn it is to be kept
     return {
       hero: { x: 1.28, y: 2.2, z: 0, ry: 0, s: 0.76 },
-      cam: { ...CAM, x: 0, y: 2.9, z: 14.2, ty: 1.95 },
+      cam: { ...CAM, x: 0.15, y: 2.9, z: 14, tx: 0.15, ty: 1.75 },
       copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap < 11.5 ? 1 : seg(lap, 11.6, 13)), gone: other || lap >= 11.5 ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k) },
-      few: { x: -1.98, y: 1.78, r: 1.13 },
-      many: { x: 1.28, y: 2.2, r: 1.82 },
       tray: 0,
       lost: other && lap >= 8.6 ? 2 * seg(lap, 8.6, 12, (k) => k) : 0,
       back: other && lap >= 8.6 ? seg(lap, 11.6, 13) : 1,
@@ -234,15 +184,16 @@ const PLACES = [
   },
   // Melbourne
   () => ({
-    hero: { x: 0, y: 1.42, z: 0, ry: 0, s: 0.86 },
-    cam: { ...CAM, y: 6.8, z: 13.2, ty: 0.62 },
+    hero: { x: -0.1, y: 1.6, z: 0, ry: 0, s: 0.86 },
+    cam: { ...CAM, x: 0.3, y: 2.9, z: 12.8, tx: 0.3, ty: 1.6 },
     copy: { x: -2.2, y: 1.8, z: -0.4, s: 0, gone: 0 },
-    few: { x: 0, y: 1.5, r: 1.2 },
-    many: { x: 0, y: 1.5, r: 1.2 },
     tray: 0,
     lost: 0,
   }),
 ];
+/** Where the calendars stand: Vienna's, the two of Philadelphia, Melbourne's; and Melbourne's cake. */
+const [BLANK, FIRST, SECOND, LONG] = [{ x: -2.4, z: -0.45, ry: 0.15 }, { x: -0.62, z: -0.35, ry: 0 }, { x: 3.15, z: -0.2, ry: -0.12 }, { x: -2.4, z: -0.7, ry: 0.12 }];
+const CAKE = { x: 2.85, z: 1.15, y: 0.72 };
 const layout = (unit, u) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](u) });
 const only = (unit, n) => (unit === n ? 1 : 0);
 
@@ -354,36 +305,52 @@ export default function kept({ scene }) {
   cabinet.position.set(CAB.x, CAB.y, CAB.z);
   group.add(cabinet);
 
-  // Vienna and Philadelphia: the places, the beads in them, the light that takes them.
-  const N = FEW + MANY;
-  const places = new THREE.InstancedMesh(new THREE.TorusGeometry(0.085, 0.02, 6, 16), clay(INK.sky), N);
-  places.castShadow = true;
-  places.frustumCulled = false;
-  const beads = motes(N, INK.iris, 0.066);
-  beads.geometry = new THREE.SphereGeometry(0.066, 11, 8);
-  const own = [0, 1].map(() => motes(1, INK.mint, 0.095));
-  const lights = [FEW, MANY].map((n) => {
-    const g = new THREE.Group();
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 20), glow(INK.mint, 0.8));
-    const tail = thread({ r: 0.02, from: INK.indigo, to: INK.mint, steps: 160 });
-    const turn = v3();
-    tail.run(Array.from({ length: 73 }, (_, i) => place((i / 72) * n - 0.5, n, 1, turn).clone()));
-    g.add(ball, tail);
-    group.add(g);
-    return { g, ball, tail };
-  });
+  // What counts.
+  const upTo = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
+  const blank = makeCalendar({ heads: ['', ''], y: 1.62 });
+  const first = makeCalendar({ word: 'DAY', heads: upTo(FEW), y: 2.05 });
+  const second = makeCalendar({ word: 'DAY', heads: upTo(MANY), y: 2.05 });
+  const long = makeCalendar({ word: 'YEAR', heads: upTo(YEARS), y: 1.65 });
+  [blank, first, second, long].forEach((o) => o.scale.setScalar(1.22));
+  const says = balloon();
+  group.add(blank, first, second, long, says);
   const parents = [-1, 1].map((side) => {
     const p = person({ tone: '#d7e2f3', size: 0.84, hair: side < 0 ? HAIR.dark : HAIR.fair, bun: side < 0 });
     p.position.set(-0.62 + side * 0.4, 0, 1.55);
     group.add(p);
     return p;
   });
-  group.add(places, beads, ...own);
 
-  // Melbourne.
-  const wood = [clay('#e9eff9'), clay('#ccd9ee')];
-  const years = Array.from({ length: YEARS }, (_, i) => year(i, wood[i % 2]));
-  group.add(...years);
+  // Melbourne: a cake, and a candle for every year.
+  const cake = new THREE.Group();
+  const [icing, cream, stick] = [clay('#ffffff'), clay('#c6d2f6'), clay(INK.sky)];
+  const part = (geo, m, y) => {
+    const o = mesh(geo, m);
+    o.position.y = y;
+    cake.add(o);
+    return o;
+  };
+  part(new THREE.CylinderGeometry(0.26, 0.3, 0.06, 36), stick, 0.03);
+  part(new THREE.CylinderGeometry(0.04, 0.04, CAKE.y, 16), stick, CAKE.y / 2);
+  part(new THREE.CylinderGeometry(0.52, 0.52, 0.05, 48), icing, CAKE.y);
+  part(new THREE.CylinderGeometry(0.4, 0.4, 0.2, 48), cream, CAKE.y + 0.125);
+  part(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 48), icing, CAKE.y + 0.24);
+  const flames = glow(INK.mint, 0.9);
+  const candles = Array.from({ length: YEARS }, (_, i) => {
+    const c = new THREE.Group();
+    const wax = pill(0.026, 0.2, clay(i % 2 ? INK.iris : INK.teal));
+    wax.position.y = 0.1;
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), flames);
+    flame.position.y = 0.27;
+    c.flame = flame;
+    c.add(wax, flame);
+    const w = i ? (i / (YEARS - 1)) * Math.PI * 2 : 0;
+    c.position.set(i ? Math.sin(w) * 0.28 : 0, CAKE.y + 0.27, i ? Math.cos(w) * 0.28 : 0);
+    cake.add(c);
+    return c;
+  });
+  cake.position.set(CAKE.x, 0, CAKE.z);
+  group.add(cake);
 
   // Seven people is a lot to draw: small as they are here, their hands and bodies can be coarser.
   const palm = new THREE.SphereGeometry(0.085, 16, 12);
@@ -394,7 +361,14 @@ export default function kept({ scene }) {
     parts.body.geometry = trunk;
   });
 
-  const [o, a, c] = [new THREE.Object3D(), v3(), v3()];
+  const a = v3();
+  /** It stands there when we arrive; from one unit to the other it is rolled in from the right, and off again. */
+  const rolls = (o, { x, z, ry }, k, now) => {
+    const far = now.left || now.t - now.entered > 0.5 ? 0 : now.away ?? 0;
+    o.visible = k > 0.004 && now.out < 0.99;
+    o.position.set(x + far + 6.5 * (1 - k), 0, z);
+    o.rotation.y = ry;
+  };
 
   return {
     group,
@@ -425,6 +399,7 @@ export default function kept({ scene }) {
       const at = blend({ back: 1, dim: 0, rest: 0, ...WAIT, copy: { ...there.copy, ...WAIT.copy } }, there, come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
+      const [, inV, inP, inM] = [0, 1, 2, 3].map((n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)));
 
       // The recording, still in it all. Its own light goes on.
       const calm = 0.03 * Math.sin(clock * 0.8) * come * (1 - at.rest);
@@ -523,86 +498,45 @@ export default function kept({ scene }) {
 
       // Vienna: somebody who came to look.
       const { p: vie, n: visits, r: chance } = run(1);
-      // Every time they come they stand somewhere else; and look round at us, or have to see it from nearer by.
       // Always from the right, and back there: on the left are the words.
-      const [wide, turnsRound, way, far] = [visits ? mix(1.4, 3.6, chance(4)) : 3.1, visits === 0 || chance(5) < 0.5, -1, -5.6];
+      const far = 5.6;
+      const [turnsRound, twice] = [visits === 0 || chance(5) < 0.5, visits > 0 && chance(6) < 0.5];
+      const lift = span(vie, 7.4, 8.2, 8.7, 9.2) + (twice ? 0.6 * span(vie, 9.4, 9.8, 10.1, 10.5) : 0);
+      rolls(blank, BLANK, inV, now);
+      blank.day(0, { lift: 1.5 * lift });
       visitor.visible = V * here > 0.01;
       if (visitor.visible) {
-        const x = mix(mix(far, -1.75, seg(vie, 0.1, 4.2, ease.sine)) + wide * seg(vie, 4.8, 7, ease.sine), far, seg(vie, 11.3, 14, ease.sine));
-        const walks = Math.max(1 - seg(vie, 3.2, 4.2), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.2, 11.8));
-        // Nothing. Then the head, over the shoulder; the rest hardly follows. And back, and off.
-        const round = turnsRound ? span(vie, 9.4, 9.9, 10.8, 11.3) : 0;
-        const peers = turnsRound ? 0 : span(vie, 8.2, 9.2, 10.6, 11.3);
-        visitor.position.set(way * x, 0, 1.5);
-        stroll(visitor, way * (Math.PI * (1 - (vie < 11.2 ? 0.4 : -0.4) * walks) - 0.75 * round), x, walks);
-        visitor.look(way * (0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round), -0.75 * (1 - round) * (1 - seg(vie, 11.1, 11.8)) + 0.3 * round).lean(0.05 / 0.3 * walks + 0.8 * peers);
+        const by_ = -1.32; // beside the calendar
+        const x = mix(mix(mix(far, 1.5, seg(vie, 0.1, 3.4, ease.sine)), by_, seg(vie, 4.4, 6.6, ease.sine)), far, seg(vie, 11.6, 14, ease.sine));
+        const walks = Math.max(1 - seg(vie, 2.6, 3.4), span(vie, 4.4, 4.9, 6.1, 6.6), seg(vie, 11.5, 12.1));
+        // Nothing. Then the head, over the shoulder; the rest hardly follows. And off.
+        const round = turnsRound ? span(vie, 9.5, 10, 11, 11.5) : 0;
+        const at_ = seg(vie, 6, 6.8) * (1 - seg(vie, 11.4, 11.9));
+        visitor.position.set(x, 0, mix(1.5, 0.5, at_));
+        // To the left on the way there, with their back to us when they look; to the right on the way off.
+        const goes = vie < 11.5 ? -1 : 1;
+        stroll(visitor, mix(mix(Math.PI, goes < 0 ? Math.PI * 1.5 : Math.PI * 0.5, walks), Math.PI * 1.27, at_ * (1 - walks)) + 0.5 * round, x, walks);
+        visitor.look(1.3 * round, -0.45 * (1 - walks) * (1 - round) + 0.1 * walks).lean(0.17 * walks + 0.35 * lift);
+        const reaches = Math.max(lift, span(vie, 6.9, 7.4, 9.2, 9.5));
+        visitor.updateMatrixWorld(true);
+        blank.updateMatrixWorld(true);
+        const drop = 0.7 - 0.18;
+        a.set(0.16, 1.62 + 0.29 - drop * Math.cos(1.5 * lift), 0.12 + drop * Math.sin(1.5 * lift));
+        visitor.parts.upper.worldToLocal(blank.localToWorld(a));
         visitor.scale.y = 1;
-        visitor.hands([-0.075, 0.5, -0.42], [0.075, 0.46, -0.42]);
-        grow(visitor, V * here * clamp((x - far) * 1.2), 1.04);
+        visitor.hands([-0.075, 0.5, -0.42], hold([0.075, 0.46, -0.42], [[reaches, a.toArray()]]));
+        grow(visitor, V * here * clamp((far - x) * 1.2), 1.04);
       }
 
-      // Rings of places.
-      const ringed = Math.max(V, P);
-      const opens = (i) => seg(ringed * here, (i / DIAL) * 0.45, 0.55 + (i / DIAL) * 0.45); // they open one after the other
-      const swell = 1 + 0.14 * breath(clock, 6.8) * V;
-      const spot = (i, p) => {
-        const few = i < FEW;
-        const ring = few ? at.few : at.many;
-        place(few ? i : i - FEW, few ? FEW : MANY, ring.r, p);
-        if (V > 0) {
-          place(i % DIAL, DIAL, ring.r * (1 + 0.012 * breath(clock, 6.8)), a);
-          // Round the ring, not across it.
-          const f = V / Math.max(V + P, 1e-6);
-          const r = ring.r;
-          p.lerp(a, f).setLength(r * mix(1, a.length() / r, f));
-        }
-        p.x += ring.x;
-        p.y += ring.y;
-        return p;
-      };
-      for (let i = 0; i < N; i += 1) {
-        const k = opens(i % DIAL) * mix(1, 1.45 * swell, V / Math.max(ringed, 1e-6));
-        spot(i, o.position);
-        o.scale.setScalar(Math.max(k, 1e-4));
-        o.updateMatrix();
-        places.setMatrixAt(i, o.matrix);
-      }
-      places.instanceMatrix.needsUpdate = true;
-      places.visible = ringed * here > 0.004;
-
-      // Philadelphia: what is left of the days.
+      // Philadelphia: the days.
       const days = (lap - 1) / DAY;
-      const again = other ? [7.3, 11.2] : [11.2, 10.1]; // when each ring fills again
-      const land = other ? 7.1 : 9.9; // when the parents' own bead lies in its place
-      const inRing = (i) => {
-        const few = i < FEW;
-        const n = few ? FEW : MANY;
-        const j = few ? i : i - FEW;
-        const gone = seg(days, j + 0.2, j + 1, (k) => k);
-        const back = seg(lap, again[few ? 0 : 1] + (j / n) * 1.3, again[few ? 0 : 1] + (j / n) * 1.3 + 0.4, ease.out);
-        return Math.max(1 - gone, back);
-      };
-      beads.set((i, p) => {
-        spot(i, p);
-        const k = seg(P * here, 0.3 + 0.4 * ((i % 9) / 9), 0.6 + 0.4 * ((i % 9) / 9));
-        p.z += (1 - k) * 1.2;
-        return k * inRing(i);
+      const again = other ? [7.3, 11.2] : [11.2, 10.1]; // when each begins again
+      const land = other ? 7.1 : 9.9; // when the parents have said yes
+      [[first, FIRST, FEW], [second, SECOND, MANY]].forEach(([o, where, n], i) => {
+        rolls(o, where, inP, now);
+        const d = clamp(days, 0, n - 1) * (1 - seg(lap, again[i], again[i] + 0.9, ease.sine));
+        o.day(d, { per: DAY, on: lap < again[i] ? Math.max(days - n + 1, 0) * DAY : 9 });
       });
-      lights.forEach(({ g, ball, tail }, i) => {
-        const ring = i ? at.many : at.few;
-        const n = i ? MANY : FEW;
-        const k = clamp(days / n);
-        const on = span(days, -3, -0.5, n, n + 3) * P * here;
-        g.visible = on > 0.004;
-        g.position.set(ring.x, ring.y, 0.02);
-        g.scale.set(ring.r, ring.r, ring.r);
-        const w = Math.PI / 2 - k * Math.PI * 2;
-        ball.position.set(Math.cos(w), Math.sin(w), 0);
-        ball.scale.setScalar(Math.max(on, 0.001) / ring.r);
-        tail.scale.set(1, 1, 1);
-        tail.show(Math.max(k - 0.16, 0), k, on, 0.14);
-      });
-      // Their own bead: from between their hands, up, into the first place.
       const which = other ? 0 : 1;
       const lay = seg(lap, land - 1.7, land, ease.sine);
       const asks = span(lap, land - 3.1, land - 1.9, land + 0.6, land + 1.8);
@@ -624,34 +558,25 @@ export default function kept({ scene }) {
         p.rotation.x = 0;
         onFoot(p, off, -1, comes, 8);
       });
-      own.forEach((bead, i) => {
-        const mine = i === which;
-        const k = mine ? span(lap, land - 2.4, land - 1.8, land + 1.2, land + 2.2) * P * here : 0;
-        bead.set((_, p) => {
-          if (k <= 0) return 0;
-          const giver = parents[i];
-          giver.updateWorldMatrix(true, false);
-          giver.localToWorld(p.set(0, 1.0, 0.52));
-          spot(i ? FEW : 0, c);
-          p.lerp(c, lay);
-          p.z += Math.sin(Math.PI * lay) * 0.6;
-          return k;
-        });
-      });
+      says.draw({ x: -0.62 + (which ? 0.4 : -0.4), z: 1.55, size: 0.84 }, { yes: span(lap, land - 1.3, land - 0.9, land + 0.9, land + 1.3) }, 0.85 * P * here);
 
       // Melbourne: a year, and a year, and a year.
       const standing = run(3);
       const mel = standing.p;
       let served = 0;
-      years.forEach((ring, i) => {
-        const R = 2.46 + i * 0.3;
+      let year = 0;
+      const blows = seg(mel, 12.35, 12.75);
+      candles.forEach((c, i) => {
         const from = 0.9 + i * 0.85;
-        const born = seg(mel, from, from + 1.3);
         served += seg(mel, from + 0.3, from + 1) / YEARS;
-        const sinks = seg(mel, 12 + (YEARS - 1 - i) * 0.1, 13.2 + (YEARS - 1 - i) * 0.1);
-        const k = born * (1 - sinks) * seg(M, 0.25, 1) * here;
-        ring.size((mix(i ? R - 0.3 : R, R, born) + 0.2 * sinks) * mix(0.8, 1, M), 0.055 * Math.min(k * 2.5, 1));
+        if (i) year += seg(mel, from - 0.42, from + 0.05);
+        const there_ = seg(mel, from, from + 0.35, ease.out) * (1 - seg(mel, 13.0 + 0.07 * i, 13.4 + 0.07 * i));
+        grow(c, there_);
+        c.flame.scale.set(1, 1.35 + 0.12 * Math.sin(clock * 7 + i * 2), 1).multiplyScalar(Math.max(seg(mel, from + 0.3, from + 0.5) * (1 - seg(blows, i / 9, i / 9 + 0.2)), 0.001));
       });
+      rolls(long, LONG, inM, now);
+      long.day(year * (1 - seg(mel, 13, 13.8, ease.sine)), { per: 0.85, on: Math.max(mel - 6.05, 0) });
+      rolls(cake, { ...CAKE, ry: 0 }, inM, now);
       // Somebody has to stay with it.
       const [away3, comes3] = offstage(now, 3, { t0: JOURNEY - 2.2, takes: 2.5 });
       guard.visible = away3 < 1 && now.out < 0.99;
@@ -666,6 +591,7 @@ export default function kept({ scene }) {
         stroll(guard, 0.8, 0, 0);
         // From one foot to the other.
         guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07 + 0.06 * shifts * (it.r(1) < 0.5 ? -1 : 1) + 0.05 * dozes;
+        guard.lean(0.9 * span(mel, 12.0, 12.35, 12.75, 13.1));
         guard.look(-0.75 * toUs - 1.0 * looks, mix(1.0 * tired * (1 - 0.8 * looks) + 0.45 * dozes - 0.9 * yawns, -0.5, toUs));
         const { body, upper } = guard.parts;
         body.scale.set(1 + 0.09 * tired, 1 - 0.2 * tired, 1 + 0.09 * tired);
