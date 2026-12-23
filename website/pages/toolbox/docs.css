@@ -1238,6 +1238,13 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 .docs-toc a:hover { color: var(--docs-navy); }
 .docs-toc li[data-active] a { border-left-color: var(--docs-teal-dark); color: var(--docs-navy); font-weight: 650; }
 
+/* What a change request changed, for someone who reads it in the preview
+   copy before it is live (changedWords.js). A field behind the words, a
+   little wider than they are, so nothing moves. */
+.docs-body .docs-changed { background: var(--tone-yellow-bg); box-shadow: 0 0 0 6px var(--tone-yellow-bg); border-radius: 2px; }
+.docs-body td.docs-changed { box-shadow: none; }
+.docs-card[data-changed] { outline: 3px solid var(--tone-yellow-edge); outline-offset: 2px; }
+
 /* --- previous / next --- */
 .docs-checked { margin: 40px 0 0; color: var(--docs-text-muted); font-size: var(--docs-14); }
 .docs-remark { margin-top: 40px; color: var(--docs-text-muted); font-size: var(--docs-14); }

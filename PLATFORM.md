@@ -158,7 +158,8 @@ What ties it to Neoflix, largest first:
 - [x] The starter's own example texts in Dutch as well, for as long as nobody has changed them. See the log.
 - [x] A QR code for every page, made in the Studio. See the log.
 - [x] A colleague without the Studio can read a change before it is live. See the log.
-- [ ] In that preview, the changed words themselves marked for the reader.
+- [x] In that preview, the changed passages marked for the reader. See the log.
+- [ ] The same on the homepage, /neoflix and the publications, and for a changed picture or caption.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
@@ -1125,3 +1126,7 @@ those words were written on and puts only the words into today's file, or asks w
 **2026-12-23, someone else reads it first.** *Expected:* in a hospital a text about care is often agreed on by somebody who will never open the Studio. Each change request had a copy of the site for that, but its button opened the homepage, said nothing about what had changed, and wasn't there while the copy was
 being made. *Built:* *Let someone read it first*: a message with a link to each changed page in that copy and the headings under which it changed, in the site's language, to copy or to open in one's own mail program. It asks to save first, and waits for the copy by itself. *Proved:* in a browser, with an edited page,
 a new page and the homepage; the message came once the copy was reported ready. The host does ask search engines to leave such copies out, checked on a real one. *Left:* the reader sees where it changed, not which words. Their answer comes by mail, and the editor puts it with the change. *Not tried:* the link in a message from a real save.
+
+**2026-12-23, what changed is marked.** *Expected:* someone asked to agree to a text shouldn't have to look for what is different in it. *Built:* the link in the message says which passages are new or different, as a short number for each; the page finds the passages with those numbers, marks them and opens at the first. The build needs to know nothing about the live version for this, and no words
+stand in an address. A fold-out or a tab with a change in it is open. What was taken out can't be marked, so the message says that something was. *Proved:* on a laptop, a phone and a tablet, with changes in a paragraph, a list, a fold-out, a card and far down a long page; under the live address the same link marks nothing. *Learned:* whole passages read
+calmer than single words, and still match after another passage was edited again. *Left:* the pages that aren't in the toolbox's format, pictures, captions and the title of a fold-out. A page with more than 24 changed passages isn't marked.

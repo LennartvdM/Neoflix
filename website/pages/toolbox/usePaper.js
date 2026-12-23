@@ -2,8 +2,13 @@
  * usePaper.js — what a page of docs-content/ needs wherever it is drawn:
  * in the toolbox (ToolboxPage.jsx) or on its own (pages/own/OwnPage.jsx).
  */
-import { useEffect, useLayoutEffect, useReducer, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useReducer, useSyncExternalStore } from 'react';
+import { useLocation } from 'react-router-dom';
 import { getPage, hasPage, loadPages, pageMeta, pagesReady, resolveSlug, toolboxVersion, watchToolbox } from './docsIndex';
+import { askedFor, markChanged } from './changedWords.js';
+import { SITE_HOST } from '../../site.config.js';
+
+const onLiveSite = () => window.location.hostname.replace(/^www\./, '') === SITE_HOST;
 
 /** The page at `raw`, as far as it is here: `known` and `meta` at once, `page` when its text has come. */
 export function usePage(raw) {
@@ -34,7 +39,15 @@ export function usePage(raw) {
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as soon as there is a page to draw
   }, [known]);
-  return { slug, page: getPage(slug), known, meta: pageMeta[slug], version };
+  // Someone asked to read a change before it is live came by a link that says
+  // which passages to mark (changedWords.js). Only in a copy of the site.
+  const { search } = useLocation();
+  const text = getPage(slug);
+  const page = useMemo(() => {
+    const changed = text && search && !onLiveSite() ? askedFor(search) : null;
+    return changed ? { ...text, ast: markChanged(text.ast, changed) } : text;
+  }, [text, search]);
+  return { slug, page, known, meta: pageMeta[slug], version };
 }
 
 /** The scroller of a page: at the top, or at the heading the address names; and everything unfolded on paper. */
@@ -42,7 +55,7 @@ export function usePaper(scrollRef, slug, hash, hasText) {
   useLayoutEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
-    container.scrollTo({ top: headingAt(container, hash) ?? 0, behavior: 'instant' });
+    container.scrollTo({ top: headingAt(container, hash) ?? changedAt(container) ?? 0, behavior: 'instant' });
   }, [scrollRef, slug, hash]);
 
   // On a visitor's first page the text comes after the page itself, so a
@@ -50,7 +63,7 @@ export function usePaper(scrollRef, slug, hash, hasText) {
   useLayoutEffect(() => {
     const container = scrollRef.current;
     if (!hasText || !container || container.scrollTop > 0) return;
-    const top = headingAt(container, hash);
+    const top = headingAt(container, hash) ?? changedAt(container);
     if (top !== null) container.scrollTo({ top, behavior: 'instant' });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the text arrives
   }, [hasText]);
@@ -74,6 +87,14 @@ export function usePaper(scrollRef, slug, hash, hasText) {
       window.removeEventListener('afterprint', after);
     };
   }, [scrollRef]);
+}
+
+/** The same for the first passage that is marked as changed, with some of what comes before it; null when it is in sight already. */
+function changedAt(container) {
+  const el = container.querySelector('.docs-changed, .docs-card[data-changed]');
+  if (!el) return null;
+  const top = el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+  return top < container.clientHeight * 0.6 ? null : top - container.clientHeight * 0.25;
 }
 
 /** How far to scroll for the heading an address names (#some-heading), or null when it isn't there. */

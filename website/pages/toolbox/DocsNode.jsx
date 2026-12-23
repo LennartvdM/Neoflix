@@ -14,6 +14,10 @@ import ContentRef from './blocks/ContentRef';
 import PageList from './blocks/PageList';
 import Button from './blocks/Button';
 import { TaskItem } from './blocks/Checklist';
+import { say } from '../../shared/say.js';
+
+/** Said before a passage that has the changed colour (changedWords.js). */
+export const Changed = () => <span className="docs-sr">{say('Changed')}: </span>;
 
 // Recursive AST renderer. Node shape matches build-docs.mjs output.
 export default function DocsNode({ node }) {
@@ -27,11 +31,11 @@ export default function DocsNode({ node }) {
       return <>{kids()}</>;
 
     case 'paragraph':
-      return <p>{kids()}</p>;
+      return node.changed ? <p className="docs-changed"><Changed />{kids()}</p> : <p>{kids()}</p>;
 
     case 'heading': {
       const Tag = `h${Math.min(Math.max(node.depth || 2, 1), 6)}`;
-      return <Tag id={node.id}>{kids()}</Tag>;
+      return <Tag id={node.id} className={node.changed ? 'docs-changed' : undefined}>{node.changed && <Changed />}{kids()}</Tag>;
     }
 
     case 'text':
@@ -115,7 +119,7 @@ export default function DocsNode({ node }) {
     case 'tableRow':
       return <tr>{kids()}</tr>;
     case 'tableCell':
-      return <td>{kids()}</td>;
+      return <td className={node.changed ? 'docs-changed' : undefined}>{node.changed && <Changed />}{kids()}</td>;
 
     case 'hint':
       return <Hint style={node.style}>{kids()}</Hint>;

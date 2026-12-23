@@ -8,7 +8,7 @@ export default function Tabs({ children }) {
   // children is the raw AST children array of the tabs node. Each item should
   // be a `tab` node; anything else is ignored.
   const tabs = (children || []).filter((c) => c && c.type === 'tab');
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.max(0, tabs.findIndex((t) => t.open))); // `open`: changedWords.js
   const strip = useRef(null);
   const id = useId();
   if (tabs.length === 0) return null;

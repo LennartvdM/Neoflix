@@ -36,6 +36,7 @@ function Card({ card }) {
   const mark = MARKS[card.mark];
   const inside = (
     <>
+      {card.changed && <span className="docs-sr">{say('Changed')}: </span>}
       {card.src && <img src={assetUrl(card.src)} alt={card.alt || ''} className="docs-card-img" />}
       {mark && (
         <span className="docs-card-mark">
@@ -46,7 +47,7 @@ function Card({ card }) {
       <div className="docs-card-body" dangerouslySetInnerHTML={{ __html: card.body }} />
     </>
   );
-  const tone = { 'data-color': card.color || undefined, 'data-mark': card.mark || undefined };
+  const tone = { 'data-changed': card.changed ? '' : undefined, 'data-color': card.color || undefined, 'data-mark': card.mark || undefined };
 
   if (!card.href) {
     // Links inside the card go through the page slide like any other.

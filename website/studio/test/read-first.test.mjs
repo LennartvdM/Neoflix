@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { isReadable, pagesToRead, readFirst } from '../core/readFirst.js';
 import { SITE_FILES } from '../core/sitePages.js';
 import { say } from '../../shared/say.js';
+import { askedFor, markChanged } from '../../pages/toolbox/changedWords.js';
+import { compilePage } from '../../scripts/lib/compile-docs.mjs';
 
 const page = (form) => `# Obtain **consent**\n\nFirst.\n\n## The form\n\n${form}\n\n## Afterwards\n\nKeep a copy.\n`;
 const changed = { path: 'docs-content/in-action/consent.md', status: 'modified', before: page('Sign it.'), after: page('Sign it twice.') };
@@ -28,12 +30,40 @@ test('the message links to the pages in the preview, never to the live site', ()
   const at = { preview: 'https://deploy-preview-7--x.netlify.app/', site: 'Example', from: 'Ria' };
   const { subject, body } = readFirst(pagesToRead([changed, fresh]), at);
   assert.equal(subject, say('Would you read this before it goes on {site}?', { site: 'Example' }));
-  assert.match(body, /“Obtain consent”\n.*“The form”\nhttps:\/\/deploy-preview-7--x\.netlify\.app\/toolbox\/in-action\/consent\n/);
+  assert.match(body, /“Obtain consent”\n.*“The form”\n.+\nhttps:\/\/deploy-preview-7--x\.netlify\.app\/toolbox\/in-action\/consent\?changed=\w+\n/);
   assert.match(body, /netlify\.app\/about-us\n/);
   assert.match(body, /Ria$/);
   // Many pages stay a message; none is still a link.
-  const many = readFirst(Array.from({ length: 11 }, (_, i) => ({ title: `P${i}`, at: `/p${i}`, isNew: false, under: [] })), at).body;
+  const many = readFirst(Array.from({ length: 11 }, (_, i) => ({ title: `P${i}`, at: `/p${i}`, isNew: false, under: [], marks: '' })), at).body;
   assert.equal(many.match(/https:/g).length, 8);
   assert.ok(many.includes(say('And {n} more pages.', { n: 3 })));
   assert.match(readFirst([], at).body, /netlify\.app\n/);
+});
+
+test('the link brings along which passages to mark, and the page finds them', () => {
+  const card = (words) => `<table data-view="cards"><tbody><tr><td>${words}</td></tr><tr><td>Stays</td></tr></tbody></table>`;
+  const text = (a, b, c, d) => `# Page\n\nThe first.\n\n* One\n* ${a}\n\n## ${b}\n\n<details>\n\n<summary>More</summary>\n\n${c}\n\n</details>\n\n${card(d)}\n`;
+  const file = (before, after) => ({ path: 'docs-content/a.md', status: 'modified', before, after });
+  const marked = (f) => {
+    const [{ marks }] = pagesToRead([f]);
+    // The site's own build knows its pages and pictures; the Studio's reading here doesn't. The words are the same.
+    const { ast } = compilePage(f.after, 'a.md', { assetMap: new Map(), pageSlugs: new Set(['a']), usedAssets: new Set(), assetUrl: (n) => `/docs-assets/${n}` });
+    const out = [];
+    const walk = (n) => {
+      if (n.changed) out.push(JSON.stringify(n).match(/"(?:value|body)":"(?:<p>)?([^"<]+)/)?.[1]);
+      if (n.type === 'details') out.push(n.open ? 'open' : 'closed');
+      [...(n.children || []), ...(n.cards || [])].forEach(walk);
+    };
+    walk(markChanged(ast, askedFor(marks) || new Set()));
+    return out;
+  };
+  const was = text('Two', 'A heading', 'Folded away.', 'Card');
+  assert.deepEqual(marked(file(was, text('Two and a half', 'A heading', 'Folded away.', 'Card'))), ['Two and a half', 'closed']);
+  assert.deepEqual(marked(file(was, text('Two', 'Another heading', 'Folded up.', 'New card'))), ['Another heading', 'open', 'Folded up.', 'New card']);
+  assert.deepEqual(marked(file(was, was)), ['closed']);
+
+  const less = file(`${was}\nThe last.\n`, was);
+  assert.equal(pagesToRead([less])[0].marks, '');
+  assert.ok(readFirst(pagesToRead([less]), { preview: 'https://p.example', site: 'S', from: 'R' }).body.includes(say('Something was taken out.')));
+  assert.equal(pagesToRead([file(was, text('Three', 'A heading', 'Folded away.', 'Card'))])[0].less, false);
 });
