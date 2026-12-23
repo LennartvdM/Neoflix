@@ -110,8 +110,7 @@ What ties it to Neoflix, largest first:
 - [x] A new toolbox page is filed under its name, not as `untitled`.
 - [x] Change a page's address from the Studio, with the redirect written
       for her.
-- [ ] A moved page's history starts at the move. It could go on under the
-      old name.
+- [x] A moved page's history goes on under the names it had.
 - [ ] The papers (`/publications`) as a part a site can switch on. The
       records, citations and Scholar tags are shared; the page isn't.
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
@@ -991,3 +990,11 @@ whole page or nothing. *Proven:* `test/workspace/both-changed.mjs`, and in a bro
 all through it, and every word of both was on the site and on her screen. *Learned:* right after it, her next words clashed with her own: they
 were compared with the version before both. What she typed on is remembered for that (`typedOn`). *Left:* a page a colleague moved
 or deleted, and pictures both replaced, are still asked whole; on a checkout on one's own computer (`npm run studio`) every clash is.
+
+**2026-12-23, a page's past goes along.** *Expected:* a page's history stopped where its file got another name, and that is nearly
+every page here: 66 of the 74 moved in December. *Built:* the redirects say which names led to a page, and the save that ended the one
+file and began the other proves that it was the same page (a deleted page's address leads to the page above it, and that page's past isn't
+this one's). An older version is shown and restored with its links going where those pages are now. *Proven:* on the real history of this
+repository, all 66 got their older versions back and none of the 173 links in them is dead; in a browser, a moved page put back to its first
+version and saved. *Left:* a restored text from before December brings back a number typed in its title, which Site health points out;
+a page that moved before anyone could see it left no redirect, so its past starts at the move.

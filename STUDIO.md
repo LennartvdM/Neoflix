@@ -89,8 +89,9 @@ between pages follow, comments stay with their page, and the old addresses
 lead to the new ones. **A deleted page's address** leads to the page above
 it. The Studio writes the redirects itself and goes over them before every
 save (`core/addresses.js`), because the build refuses to deploy a redirect
-to a page that isn't there. *Page history* of a moved page starts at the
-move; what came before stands under its old name on GitHub.
+to a page that isn't there. *Page history* goes on under the names a page
+had before, and an older version's links lead to where those pages are now,
+so it can be restored (`pastOf`, `movedSince`).
 
 **A heading's address** is made of its words, so a heading that gets others
 gets another address. The links to it go along when she saves, on that page and

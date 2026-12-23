@@ -31,7 +31,7 @@ import { createStore, useStore } from './store.js';
 import { settings } from './settings.js';
 import { idbEntries, idbSet, idbDel, idbGet, idbLasts } from './idb.js';
 import { gitBlobSha, base64ToBytes, mimeFor } from '../lib/gitsha.js';
-import { STUDIO } from '../config.js';
+import { STUDIO, docRel, isDocPath } from '../config.js';
 import { StudioError, branchForTitle } from '../../core/backends/contract.js';
 import { summarize, joinSummary, splitSummary } from '../../core/changeSummary.js';
 import { LocalBackend } from '../../core/backends/local.js';
@@ -45,7 +45,7 @@ import { whyNotSaved } from '../../core/saveError.js';
 import { mayTouch } from '../../core/grants.js';
 import { changesFor, combineFile, combining } from '../../core/combining.js';
 import { finish } from '../../core/combine.js';
-import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
+import { ADDRESS_FILES, MOVED, LEGACY, movedSince, pastOf, readMoved, relink, settle, slugOf } from '../../core/addresses.js';
 import { headingsOf, relinkHeadings, renamedHeadings } from '../../core/headings.js';
 
 export const ws = createStore({
@@ -1332,8 +1332,20 @@ export async function resolveThread(id, resolved = true) {
 // misc
 // ---------------------------------------------------------------------------
 
+const movedNow = async () => readMoved((await readText(MOVED).catch(() => null)) || '');
+
+/** A file's saved versions, newest first; a toolbox page's also from before it moved (`at`: its path then). */
 export async function history(path, opts) {
-  return backend.history(ws.get().branch, path, opts);
+  const { branch } = ws.get();
+  if (!isDocPath(path)) return backend.history(branch, path, opts);
+  const versions = await pastOf({ rel: docRel(path), moved: await movedNow(), limit: opts?.limit, list: (rel) => backend.history(branch, `${STUDIO.docsRoot}/${rel}`, opts) });
+  return versions.map((v) => ({ ...v, at: `${STUDIO.docsRoot}/${v.at}` }));
+}
+
+/** The text a page had at `sha`, when it was the file `at`, with its links leading to where those pages are now. */
+export async function readAsNow(text, path, at) {
+  if (text == null || !isDocPath(path)) return text;
+  return relink(text, docRel(at), docRel(path), movedSince(listFiles().map((f) => f.path).filter(isDocPath).map(docRel), await movedNow()));
 }
 
 export async function readAt(sha, path) {

@@ -14,6 +14,8 @@
  *                   pointing where they did, after files moved
  *   mapLinks        the links and pictures in a page's text, one by one
  *                   (headings.js uses it when a heading gets other words)
+ *   movedSince      where the files of an older version are now, for relink
+ *   pastOf          a page's saved versions, also those under its old names
  *   recordMoves     the tables after a move
  *   settle          the tables after anything else (a deleted page, a
  *                   change she took back): run before every save
@@ -149,6 +151,49 @@ export function relink(text, was, now, files) {
   };
   return mapLinks(text, fix)
     .replace(/^(---\n(?:[\s\S]*?\n)?cover:[ \t]*(?:>-?[ \t]*\n[ \t]+)?["']?)([^"'\n]+)/, (all, head, t) => head + fix(t));
+}
+
+// --- the past ---------------------------------------------------------------
+
+/** For `relink`, with a page as it once was: where a file of that time is now, as the redirects know it. */
+export function movedSince(files, moved) {
+  const there = new Set(files);
+  const fileOf = (slug) => [`${slug}.md`, slug ? `${slug}/README.md` : 'README.md'].find((f) => there.has(f));
+  return {
+    get: (path) => {
+      const slug = isPage(path) && !there.has(path) ? slugOf(path) : null;
+      return slug !== null && Object.hasOwn(moved, slug) ? fileOf(moved[slug]) : undefined;
+    },
+  };
+}
+
+/**
+ * The saved versions of the page at `rel`, newest first, each with `at`: the
+ * file it was then. A file's history begins where the file does, so a moved
+ * page's goes on under the name it had. The redirects say which names led
+ * here; that it was this page, and not a deleted one whose address now leads
+ * here, shows in the save that ended the one file and began the other.
+ * `list(rel)` gives a file's own versions.
+ */
+export async function pastOf({ rel, moved, list, limit = 50 }) {
+  const versionsOf = async (at) => (await list(at)).map((v) => ({ ...v, at }));
+  const slug = slugOf(rel);
+  const names = Object.keys(moved).filter((from) => moved[from] === slug).slice(-10);
+  let out = await versionsOf(rel);
+  if (!names.length || out.length >= limit) return out;
+  let left = (await Promise.all(names.flatMap((s) => [`${s}.md`, `${s}/README.md`]).map(versionsOf))).filter((v) => v.length);
+  // Moved, and not saved yet: it is still where it was.
+  if (!out.length && left.length) {
+    out = left.reduce((a, b) => (new Date(b[0].date) > new Date(a[0].date) ? b : a));
+    left = left.filter((v) => v !== out);
+  }
+  for (let next; (next = left.find((v) => out.some((x) => x.sha === v[0].sha))); ) {
+    const i = out.findIndex((x) => x.sha === next[0].sha);
+    const before = next.slice(1);
+    out = [...out.slice(0, i + 1), ...before, ...out.slice(i + 1).filter((x) => !before.some((b) => b.sha === x.sha))];
+    left = left.filter((v) => v !== next);
+  }
+  return out.slice(0, limit);
 }
 
 // --- the tables -------------------------------------------------------------

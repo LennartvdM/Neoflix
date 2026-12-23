@@ -64,5 +64,21 @@ assert.ok(at(`${D}asking-first/children.md`));
 assert.equal(at(`${D}asking-first/draft.md`), null);
 assert.equal(at(MOVED), before[0]);
 assert.ok(parseSummary(at(`${D}SUMMARY.md`)));
+
+// --- a moved page's past goes along, also before the move is saved ---
+const C = `${D}asking-first/children.md`;
+await wsm.writeText(C, '# Children\n\nSee [forms](forms.md).\n');
+await wsm.save();
+const shas = async (p) => (await wsm.history(p, { limit: 50 })).map((v) => v.sha);
+const past = await shas(C);
+assert.ok(past.length >= 2);
+await changeAddress(await idOf('asking-first/forms.md'), 'Paperwork');
+await changeAddress(await idOf('asking-first/children.md'), 'Young people');
+const N = `${D}asking-first/young-people.md`;
+assert.deepEqual(await shas(N), past);
+await wsm.save();
+const now = await wsm.history(N, { limit: 50 });
+assert.deepEqual(now.slice(1).map((v) => v.sha), past);
+assert.equal(await wsm.readAsNow(await wsm.readAt(past[0], now[1].at), N, now[1].at), '# Children\n\nSee [forms](paperwork.md).\n', 'an older version links to where the page is now');
 await gh.close();
 process.exit(0);

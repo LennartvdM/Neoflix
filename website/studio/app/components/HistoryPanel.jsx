@@ -13,7 +13,7 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { History, X, Maximize2, RotateCcw, CircleDot, ArrowRight, ChevronUp, ChevronDown, FileWarning } from 'lucide-react';
-import { useWs, history, readAt, readText, writeText, currentCR } from '../state/workspace.js';
+import { useWs, history, readAt, readAsNow, readText, writeText, currentCR } from '../state/workspace.js';
 import { ui } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
 import { isDocPath, docRel } from '../config.js';
@@ -87,7 +87,7 @@ export function useVersion(path, items, index) {
     if (!item) return undefined;
     let alive = true;
     setS((cur) => (cur.sha === item.sha && cur.prevSha === (prev?.sha ?? null) ? cur : { status: 'loading' }));
-    const textOf = (it) => (it.draft ? readText(path) : versionText(it.sha, path));
+    const textOf = (it) => (it.draft ? readText(path) : versionText(it.sha, it.at || path).then((t) => readAsNow(t, path, it.at || path)));
     Promise.all([textOf(item), prev ? textOf(prev) : Promise.resolve(undefined), readText(path)])
       .then(([self, before, now]) => alive && setS({ status: 'ready', sha: item.sha, prevSha: prev?.sha ?? null, self, before, now }))
       .catch((e) => alive && setS({ status: 'error', error: e.message }));

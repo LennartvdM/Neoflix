@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSummary, flatten } from '../core/summary.js';
-import { planMove, relink, recordMoves, settle, readMoved, readLegacy, slugOf } from '../core/addresses.js';
+import { movedSince, pastOf, planMove, relink, recordMoves, settle, readMoved, readLegacy, slugOf } from '../core/addresses.js';
 import { resolveInternalLink } from '../../scripts/lib/compile-docs.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -120,4 +120,39 @@ test('links are rewritten only where they must be', () => {
     relink('---\ncover: >-\n  ../.gitbook/assets/i (1).png\n---\n![p](<../.gitbook/assets/i (1).png>) [x](b/x.md) [m](mailto:q@x.y) [t](/toolbox/a) [r](broken-reference)', 'a/b.md', 'c.md', map),
     '---\ncover: >-\n  .gitbook/assets/i (1).png\n---\n![p](<.gitbook/assets/i (1).png>) [x](c/x.md) [m](mailto:q@x.y) [t](/toolbox/a) [r](broken-reference)'
   );
+});
+
+test('a moved page’s history goes on under the names it had', async () => {
+  const day = (n) => new Date(2026, 0, n).toISOString();
+  const v = (sha, n) => ({ sha, date: day(n) });
+  const saves = {
+    'new/name.md': [v('s6', 6), v('move2', 5)],
+    'name.md': [v('move2', 5), v('s4', 4), v('move1', 3)],
+    'old/README.md': [v('move1', 3), v('s2', 2), v('s1', 1)],
+    // a page that was deleted: its address leads here, its past doesn't belong here
+    'new/name/gone.md': [v('deleted', 5), v('g1', 1)],
+  };
+  const moved = { name: 'new/name', old: 'new/name', 'new/name/gone': 'new/name', other: 'elsewhere' };
+  const asked = [];
+  const list = async (rel) => asked.push(rel) && (saves[rel] || []);
+  const past = async (rel, files = saves, limit) => (await pastOf({ rel, moved, list: async (r) => (await list(r), files[r] || []), limit })).map((x) => `${x.sha} ${x.at}`);
+  const all = ['s6 new/name.md', 'move2 new/name.md', 's4 name.md', 'move1 name.md', 's2 old/README.md', 's1 old/README.md'];
+  assert.deepEqual(await past('new/name.md'), all);
+  assert.ok(!asked.includes('other.md'));
+  assert.deepEqual(await past('new/name.md', saves, 4), all.slice(0, 4));
+  // Moved a moment ago, and not saved yet.
+  assert.deepEqual(await past('new/name.md', { 'name.md': [v('s4', 4), v('move1', 3)], 'old/README.md': saves['old/README.md'] }), ['s4 name.md', 'move1 name.md', 's2 old/README.md', 's1 old/README.md']);
+  // There and back: the time in between stands between.
+  const back = { 'new/name.md': [v('back', 5), v('away', 3), v('s1', 1)], 'name.md': [v('back', 5), v('s4', 4), v('away', 3)] };
+  assert.deepEqual(await past('new/name.md', back), ['back new/name.md', 's4 name.md', 'away name.md', 's1 new/name.md']);
+  // A page that never moved asks for nothing else.
+  asked.length = 0;
+  await past('elsewhere/else.md');
+  assert.deepEqual(asked, ['elsewhere/else.md']);
+});
+
+test('an older version’s links lead to where those pages are now', () => {
+  const now = movedSince(['a/b/c.md', 'a/d/README.md', 'same.md'], { '1.-old/5.1-c': 'a/b/c', '1.-old/d': 'a/d', same: 'a/d' });
+  const text = '[c](5.1-c.md#x) [d](d/README.md) [d](d.md) [same](../same.md) [gone](nowhere.md) ![p](../.gitbook/assets/p.png)';
+  assert.equal(relink(text, '1.-old/e.md', 'a/b/e.md', now), '[c](c.md#x) [d](../d/README.md) [d](../d/README.md) [same](../../same.md) [gone](../../1.-old/nowhere.md) ![p](../../.gitbook/assets/p.png)');
 });
