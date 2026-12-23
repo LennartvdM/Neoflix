@@ -161,6 +161,8 @@ What ties it to Neoflix, largest first:
 - [x] In that preview, the changed passages marked for the reader. See the log.
 - [ ] The same on the homepage, /neoflix and the publications, and for a changed picture or caption.
 - [x] A page, or one for each chapter, from a Word file somebody has already. See the log.
+- [x] A page as a Word file, for whoever reads and corrects there. See the log.
+- [ ] What a colleague changed in that file, back onto its page: shown passage by passage, for the editor to take or leave.
 - [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
@@ -1136,3 +1138,7 @@ calmer than single words, and still match after another passage was edited again
 **2026-12-23, the texts somebody has already.** *Found:* a new owner starts with a stack of Word files, and the Studio only offered copy and paste. *Expected:* a ready-made reader (`mammoth`) does most of it. *It did, and three things it does without a word are dangerous in a protocol:* text that is hidden in Word came out as ordinary text, on a public page; a formula vanished from the
 middle of a sentence ("Dose: per kg"); and steps 4 to 6 after a remark became 1 to 3 again. A page has no raised text either, so 10⁶ would have read 106. *Built:* the file is made ready before that reader sees it and tidied after; everything that can't come along leaves a mark, and is listed before a page is made. *Proved:* fifty of the toolbox's own pages to Word and back, 10,981 words,
 none missing; Word files from three other programs and the reader's own examples; through the Studio in a browser and on a phone, saved, and built into a site. *Not tried:* a file made in Word itself, which this machine doesn't have. *Left:* lists with letters get numbers, and merged cells are split; it says so.
+
+**2026-12-23, a page to Word.** *Expected:* last round brought Word files in; the other way may matter more. A supervisor, a committee or a protocol system asks for a Word file, and copying a page into Word by hand loses its lists and tables. *Built:* *Save as a Word file* in a page's menu: Word's own headings, lists and tables, the pictures, the page's
+address and the day at the top, and *track changes* on, so that what a colleague changes can be seen. What only a website can show becomes a line that says so. *Proved:* all 74 pages, 23,273 words, written to Word and read back with none missing; an ordinary page came back the same to the letter; all 74 files pass a check against the published rules of the format;
+three saved from the Studio in a browser and looked at, one with an unsaved sentence in it. *Found by looking:* a picture came out as a thin strip, because the lines of text around it had a fixed height; no test would have said so. *Not tried:* opened in Word itself; LibreOffice drew the pages. *Left:* the corrections don't come back by themselves. As a page survives the trip unchanged, that can be built: whatever differs is what the colleague did.

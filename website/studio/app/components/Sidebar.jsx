@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, QrCode, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, FileUp, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
+  ArrowUp, ArrowDown, FilePlus2, FileDown, FileUp, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { waitingForMe } from './Waiting.jsx';
@@ -35,7 +35,7 @@ import { STUDIO, docAbs } from '../config.js';
 import { isOwnGroup, outline, toolboxGroups } from '../../core/summary.js';
 import { isOwnPage } from '../../../pages/toolbox/address.js';
 import { IconButton, Menu, Popover, Kbd, modKey, useAsk, toast, Badge } from './ui.jsx';
-import { useChangeAddress, useNewPage } from './newPage.jsx';
+import { giveWord, useChangeAddress, useNewPage } from './newPage.jsx';
 import EmojiPicker from './EmojiPicker.jsx';
 import { AccountChip } from './account.jsx';
 import { MyNav } from './KeepsPages.jsx';
@@ -604,6 +604,7 @@ function TreeItem({ node, depth, ctx }) {
                 icon: Link2,
                 onSelect: () => navigator.clipboard.writeText(liveUrlFor(node.path)).then(() => toast('Link copied')),
               },
+              { label: 'Save as a Word file', icon: FileDown, onSelect: () => giveWord(node.path) },
               { label: 'QR code…', icon: QrCode, onSelect: () => ui.set({ qr: { title: node.title, path: sitePathFor(node.path) } }) },
               { label: `Open on ${STUDIO.siteHost}`, icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
               { label: 'Page history', icon: History, onSelect: () => go('history', node.path) },

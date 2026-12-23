@@ -21,7 +21,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import MiniSearch from 'minisearch';
 import {
-  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, FileUp, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
+  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, FileDown, FileUp, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
   PackageOpen, Replace, QrCode,
@@ -48,7 +48,7 @@ import { usePresenceState } from './overlay.jsx';
 
 // What someone who keeps certain pages (core/grants.js) has no use for.
 const WHOLE_SITE = new Set(['a:new-own-page', 'a:word', 'a:new-page', 'a:media', 'a:health', 'a:words', 'a:visitors', 'a:sent-in', 'a:copy']);
-import { useNewPage } from './newPage.jsx';
+import { giveWord, useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
 const SHIFT = isMac ? '⇧' : 'Shift';
@@ -412,6 +412,9 @@ export default function CommandPalette() {
               run: () => window.open(liveUrlFor(currentRel), '_blank', 'noopener'),
             },
           ]
+        : []),
+      ...(currentRel
+        ? [{ key: 'a:as-word', icon: FileDown, title: 'Save this page as a Word file', desc: 'For someone who reads and corrects in Word', keys: 'docx word export download send colleague supervisor', run: () => giveWord(currentRel) }]
         : []),
       ...(onSite
         ? [{ key: 'a:qr', icon: QrCode, title: 'QR code of this page', desc: 'For a poster, a sticker or a slide', keys: 'qr code print poster sticker scan phone barcode', run: () => ui.set({ qr: onSite }) }]

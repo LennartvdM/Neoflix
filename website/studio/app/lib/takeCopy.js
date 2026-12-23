@@ -18,7 +18,7 @@ const PUBLIC = 'website/public';
 const bytesOf = (base64) => Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
 
 /** A file's bytes: hers when she changed it, else from the site itself, which is quicker, or from where the site is kept. */
-async function fileBytes(path, address) {
+export async function fileBytes(path, address) {
   const { drafts, branch, live } = ws.get();
   if (drafts[path]?.base64) return bytesOf(drafts[path].base64);
   const fromSite = async () => {

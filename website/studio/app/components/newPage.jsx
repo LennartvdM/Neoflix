@@ -102,3 +102,14 @@ export function useNewPage() {
       }),
   };
 }
+
+/** A page as a Word file, for someone who reads and corrects there. Loaded when asked for. */
+export async function giveWord(rel) {
+  try {
+    const { saveAsWord } = await import('../lib/asWord.js');
+    const missing = await saveAsWord(rel);
+    toast(`Saved as a Word file. Changes someone makes in it show as tracked changes.${missing ? ` ${missing === 1 ? 'One picture is' : `${missing} pictures are`} missing.` : ''}`, { tone: 'success', timeout: 7000 });
+  } catch (e) {
+    toast(e.message, { tone: 'error' });
+  }
+}
