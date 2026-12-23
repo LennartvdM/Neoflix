@@ -106,9 +106,6 @@ const AGAIN = reel((n, r) => [[0, BACK - 0.35, mix(10, 18, r(1))], [BACK - 0.35,
 /** That hand keeps coming for where the box always was. */
 const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const lift = (v, i) => seg(v, BACK + i * 0.12, BACK + 1.1 + i * 0.12);
-/** Where the camera is along the three (-1..1), and how near: it goes along, and stands still while something happens. */
-const walkBy = (v) => -seg(v, 0, 1.2) + seg(v, FROM[1] - 0.2, FROM[1] + 1.1) + seg(v, FROM[2] - 0.2, FROM[2] + 1.1) - 2 * seg(v, 12.2, 13.8) + seg(v, BACK - 0.3, BACK + 1);
-const nearBy = (v) => seg(v, 0, 1.2) - seg(v, BACK - 0.3, BACK + 1); // the recordings go back into the big one
 
 function gloves() {
   const g = new THREE.Group();
@@ -634,8 +631,6 @@ function curious({ from, to, walk, see, us, tone }, i) {
 }
 
 const PULSE = improv({ goes: [4.4, 5.8] }, { seed: 48, pause: [0.8, 5] });
-/** For the camera: what there is to see, per unit. */
-const SIGHTS = [[0.4, 3.4, 6.7, 9.5, 12.6, 15], [1.2, TURN + 1.2, 2 * TURN + 1.2], [0, 1.4, 5.6, 9.3], [0, 1.4, 5.6, 9.3]];
 
 // ── together ─────────────────────────────────────────────────────────
 export default function changed({ scene }) {
@@ -727,22 +722,12 @@ export default function changed({ scene }) {
       }
       wanted.need[1] = here(1) > 0.002;
       for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = mix(cam[f], of(CAM, f), g);
-      // In Leiden the picture goes along with what happens, and close.
-      // And when all three are done it steps back, to have them all.
       const { p: v, rest, beat } = AGAIN(own(0));
-      const by = W[0] * g * walkBy(v) * 1.12 * (1 - rest);
-      cam.x += by;
-      cam.tx += by;
-      const close = W[0] * g * nearBy(v) * (1 - 0.8 * rest);
-      cam.z -= close * 2.5;
-      cam.y -= close * 0.3;
-      cam.ty -= close * 0.12;
       const it = unit === 1 ? OVER(own(1)) : unit > 1 ? VISITS[unit - 2](own(unit)) : { p: v, beat };
       if (unit === 1 && here(1) > 0.9) {
         const { v: at, order } = told(own(1));
         tells.now = order.findIndex((k) => at - k * TURN > 0.5 && at - k * TURN < 4.2);
       }
-      cam.beat = 1000 * unit + it.beat * 10 + SIGHTS[unit].filter((at) => it.p > at).length;
 
       said.forEach((s, i) => {
         const a = 0.02 + i * 0.08;

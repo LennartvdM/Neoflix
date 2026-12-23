@@ -49,7 +49,6 @@ const AGAIN = [
   reel((n, r) => [[0, LAP, mix(6, 11, r(1))]], { seed: 33 }),
   reel((n, r) => [[0, 9.1, mix(14, 25, r(1))], [9.1, LAP, mix(2, 4, r(2))]], { seed: 34 }), // seven years: that is what there is to see
 ];
-const BEATS = [[0.8, 3.2, 5.6, 7.7, 9.6, 11.4, 13, 15.2], [2.4, 6.6, 9.8, 12], [1, 5.7, 7.1, 9.9, 11.4], [1, 5, 9.3, 11.8]];
 /** Whose turn it is to be kept: the one, the other, and then who knows. */
 const turnOf = ({ n, r }) => (n < 2 ? n : r(7) < 0.5 ? 0 : 1);
 /** What somebody does who has stood there for seven years. */
@@ -196,7 +195,7 @@ const PLACES = [
     const from = seg(lap, 0.2, 1.8);
     return {
       hero: { x: mix(SPOT.hero.x, CAB.x, over), y: mix(SPOT.hero.y + 0.75 * Math.sin(Math.PI * clamp(over)) * 0.9, 1.525, down) + 0.55 * over * (1 - down), z: mix(0, inside ? mix(shut, front, tray) : front, over), ry: 0, s: mix(SPOT.hero.s, 0.39, over) },
-      cam: { ...CAM, x: 0.3 - 1.9 * go, y: 3.3 + 0.5 * go, z: 13.8 - 3.7 * go, tx: 0.25 + 2.55 * go, ty: 1.5 },
+      cam: { ...CAM, x: -0.3, y: 3.6, z: 13.6, tx: 1.0, ty: 1.5 },
       copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k) },
       few: { x: 0.5, y: 1.92, r: 1.5 },
       many: { x: 0.5, y: 1.92, r: 1.5 },
@@ -427,7 +426,7 @@ export default function kept({ scene }) {
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
-      Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)), { beat: 1000 * unit + run(unit).beat * 10 + BEATS[unit].filter((s_) => run(unit).p > s_).length });
+      Object.assign(cam, there.cam);
 
       // A day, and a night.
       let high = 0;

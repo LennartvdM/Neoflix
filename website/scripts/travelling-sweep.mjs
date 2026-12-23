@@ -253,7 +253,7 @@ async function swipe() {
   page.on('pageerror', (e) => found.push(`swipe: ${e.message}`));
   try {
     await page.goto(`${base}${addressOf(1, 0)}`);
-    await page.waitForSelector('.trv-film.shown');
+    await page.waitForSelector('.trv-film.shown[data-plays]');
     await page.waitForTimeout(1500);
     const touch = await page.context().newCDPSession(page);
     const send = (type, ...at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.length ? [{ x: at[0], y: at[1] }] : [] });
@@ -335,13 +335,13 @@ async function tale(n) {
       await page.keyboard.press(' ');
     };
     await page.goto(base);
-    await page.waitForSelector('.trv-film.shown');
+    await page.waitForSelector('.trv-film.shown[data-plays]');
     for (let k = 0; k < 7; k += 1) {
       if (k) await on();
       await said(`s:${k}`);
     }
     await page.goto(`${base}${addressOf(QUESTIONS.length - 1, 0)}`);
-    await page.waitForSelector('.trv-film.shown');
+    await page.waitForSelector('.trv-film.shown[data-plays]');
     await page.waitForTimeout(1500);
     await on();
     await said(`s:${CLOSING}`);

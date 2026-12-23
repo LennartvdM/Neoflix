@@ -40,8 +40,6 @@ const TOLD_AGAIN = [
 ];
 /** In some rounds somebody in Leiden does not. */
 const isNo = (n, r) => n === 1 || (n > 2 && r(5) < 0.33);
-/** For the camera: what there is to see in a round. */
-const BEATS = [[0.4, 2.7, 5.6, 7.4, 9.7], [0.6, 2.2, 4.8, 7.8, 9.3, 10.9], [0.6, 2.6, 4.6, 7.6, 9.4], [0.4, 2.3, 4.2, 7.4, 9.4, 11.8]];
 const DEPTHS = [-4.3, -1.95, 0.4]; // the three gates
 const WAY = [-5.5, -3.1, -0.8, 1.65]; // where the recording waits, between them
 const BOX0 = { x: 0, y: SMALL.y, z: WAY[2], s: SMALL.s, ry: 0, doing: 1, keep: 1 };
@@ -260,7 +258,6 @@ export default function staff({ scene }) {
         s = {
           ...s,
           box: blend({ ...BOX0, y: 1.42, z: 0, s: 1 }, s.box, settle),
-          cam: blend({ x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0 }, s.cam, seg(t, 1.8, JOURNEY)),
           gates: s.gates.map((g, i) => ({ ...g, up: g.up * seg(t, 3.3 + i * 0.3, 4.5 + i * 0.3) })),
           ground: s.ground * settle,
           staff: s.staff.map((who, i) => (i < 2 ? blend({ ...beside(i), x: i ? 2.45 : -2.45 }, who, settle) : who)),
@@ -270,7 +267,6 @@ export default function staff({ scene }) {
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1 }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
-      cam.beat = 40 * unit + now.beat * 10 + BEATS[unit].filter((at) => now.p > at).length;
 
       gates.forEach((g, i) => g.draw({ ...s.gates[i], up: s.gates[i].up * stay, light: s.gates[i].light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock));
       people.forEach((one, i) => {

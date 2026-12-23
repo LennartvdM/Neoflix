@@ -28,6 +28,7 @@
  * about how to handle that meeting which isn't fun").
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { INK, HEAD, clamp, clay, ease, grow, mix, pill, seg, span, thread, v3, voice } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { path } from '../hero.js';
@@ -132,7 +133,6 @@ const LIVES = improv({
   traces: [6.2, 8.4], // one follows it with a finger, and then two do
   stretches: [6.0, 7.2], // one does, and it is catching
 }, { seed: 11, pause: [3, 7.5] });
-const BEATS = [0, 1.7, 3.3, 5.7, 7.3, 8.9, 10.6, 12.0, 14.0, 15.8, 17.6];
 const thumps = (now) => bump(now, THUMP, 0.13);
 
 export default function together({ scene }) {
@@ -513,17 +513,7 @@ export default function together({ scene }) {
       ask.say(clock, Math.max(asks, again ? 0 : first) * here);
 
       const back = goes || seg(t, 3.6, 6.4);
-      const close = again ? 0 : span(now, 3.2, 5.0, 16.6, 18.6); // a little nearer, while they are at it
-      Object.assign(cam, {
-        x: mix(0.1, 0.15, back),
-        y: mix(2.4, 3.55, back) - 0.1 * close,
-        z: mix(11.4, 12.6, back) - 0.7 * close,
-        tx: 0,
-        ty: mix(1.85, 1.95, back) - 0.12 * close,
-        tz: 0,
-        holds: now > DONE,
-        beat: BEATS.filter((at) => now > at).length,
-      });
+      Object.assign(cam, ROOMS.together);
     },
   };
 }

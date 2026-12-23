@@ -192,8 +192,6 @@ const roundAt = (u, t) => {
   const s = t - it.from;
   return { ...it, s, p: Math.min(s, it.lasts) % it.lasts, k: s - it.at, mum: it.mum(s - it.at), dad: it.dad(s - it.at) };
 };
-/** Its beats, for whoever holds the camera. */
-const BEATS = [0.6, 4.6, 8.8, 11.8];
 
 /** Before anyone has answered: the gate stands there, shut, the parents beside it. */
 const ASKED = { ...PLACES[1](0, 0, 'yes'), gate: { ...GATE, x: X, up: 1 } };
@@ -290,13 +288,11 @@ export default function family({ scene }) {
         s = { ...blend(ASKED, s, settle) };
         s.gate = { ...s.gate, up: s.gate.up * seg(t, 2.7, 4.0) * mix(prev === 0 ? 0 : 1, unit === 0 ? 0 : 1, prev === null ? 1 : k) }; // none in Leiden: hands only
         s.box = blend({ ...BOX0, x: 0, y: 1.42, z: 0, s: 1 }, s.box, come);
-        s.cam = blend({ x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0 }, s.cam, seg(t, 1.0, 4.4));
       }
       Object.assign(hero, s.box);
       // Hands and child only; and now and then a parent beside the bed.
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1, kin: s.face > 0.3 ? 1 : 0 }));
       Object.assign(cam, s.cam);
-      cam.beat = 100 * unit + 6 * now.n + (t < JOURNEY ? 0 : BEATS.filter((at) => now.s > at && at < now.lasts).length + (now.k > 0 ? 1 : 0));
 
       gate.draw({ ...s.gate, up: s.gate.up * stay, light: s.gate.light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock);
       ones.forEach((g, i) => g.draw({ ...s.ones[i], up: s.ones[i].up * stay, light: 1 - seg(gone, 0, 0.8, ease.sine) }, clock));

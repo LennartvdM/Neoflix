@@ -42,8 +42,6 @@ const DONE = BEGINS[2] + ENDS.holding + 1;
 /** What goes on in there afterwards: one thing at a time, in one of the three. */
 const after = improv(Object.fromEntries(Object.entries(LIVES).flatMap(([where, all]) => Object.entries(all).map(([is, lasts]) => [`${where} ${is}`, lasts]))), { seed: 6, pause: [2.2, 6] });
 const WHERE = Object.keys(LIVES);
-/** What there is to see, second by second after arriving: for whoever holds the camera. */
-const BEATS = [2.4, 5.2, 7.6, 11.5, 14.8, 19.0, 22.0, 24.6, 27.2, 31.0, 34.4];
 /** Out of the box, one by one: when they come, and when they stand. */
 const HOPS = [4.74, 4.98, 5.22].map((at) => [at, at + 0.92]);
 /** How high the box stands on itself: it lands, it gathers, and it gives with each that leaves. */
@@ -132,7 +130,7 @@ export default function wider() {
         if (g.visible) play(now - BEGINS[i], clock, jolt, where === WHERE[i] ? { ...it, is } : null);
       });
       const back = again ? 1 : seg(t, 2.6, 5.4);
-      Object.assign(cam, { holds: now > DONE, beat: BEATS.filter((at_) => now > at_).length, x: 0, y: mix(3.0, 3.1, back), z: mix(12.6, 13.0, back), tx: 0, ty: mix(1.9, 1.95, back), tz: 0 });
+      Object.assign(cam, { x: 0, y: 3.1, z: 13.0, tx: 0, ty: 1.95, tz: 0 });
     },
   };
 }

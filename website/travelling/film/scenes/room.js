@@ -383,7 +383,6 @@ export default function room({ scene }) {
       const on = L - (fresh ? LATE_FOR : 0); // since they all sat there
       const talk = speech(unit, waits ? L : on, waits);
       const year = YEARS(Math.max(on, 0));
-      cam.beat = waits ? [2.4, 4.4, 6.7, 9.9].filter((at) => L > at).length : unit === 3 ? 10 + SWAPS(Math.max(L, 0)).n : 10 + (on > 0 ? HANDOVER(on).n : 0);
       // Six pulses in a round: six times a year.
       const turnOf = (unit === 2 ? go * whole(year, 0.4) : 0) * stay;
       const beatOf = year.is ? Math.min((year.k / year.lasts) * 6, 5.999) : 0;

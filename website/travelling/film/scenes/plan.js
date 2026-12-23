@@ -25,6 +25,7 @@
  * AND ON IT GOES. It is not today. They fill the time: see `lives`.
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses, wide } from '../acting.js';
 import { BOX, path } from '../hero.js';
@@ -39,6 +40,7 @@ import { colleague, enters, leaves } from './peer.js';
 import { stands } from './idle.js';
 import { repertoire } from './repertoire.js';
 
+const SEEN = { x: 0.1, y: 2.6, z: 11.9, tx: 0, ty: 1.85, tz: 0 };
 const WAITS = 1.5; // the building stands still until they have it
 const LIFT = [1.12, 1.62];
 const WALK = [1.6, 5.3];
@@ -187,8 +189,6 @@ const lives = repertoire({ one: ONE }, {
   })],
 }, { seed: 403, pause: [2.8, 6.5] });
 const WAIT = [[0, 0], [0.16, 0.12], [-0.2, 0.2], [0.35, 0.6], [-0.5, 0.45]];
-const BEATS = [0.9, 1.6, 5.5, 6.4, 7.0, 7.9]; // on the way there
-const LATER = [0.9, POP, 2.3, 3.4, 4.6, 5.8, 6.7, 8.1, 9.5, SLAP, CATCH, IN, 12.8, 14, 16];
 
 const body = new THREE.Object3D();
 body.rotation.order = 'YXZ';
@@ -577,18 +577,8 @@ export default function plan({ scene }) {
       grow(session, seg(now, 1.02, POP + 0.05), mix(0.6, 1, seg(now, IN - 0.22, IN)));
       session.visible &&= board.visible;
 
-      const over_ = goes || seg(t, 0.3, 2.4);
       const back = goes || seg(t, 5.2, 7.8);
-      Object.assign(cam, {
-        x: mix(mix(0.5, 0.3, over_), 0.1, back),
-        y: mix(mix(3.0, 2.2, over_), 2.6, back),
-        z: mix(mix(10.2, 10.9, over_), 11.9, back),
-        tx: mix(0.2, 0, back),
-        ty: mix(mix(1.75, 1.85, over_), 1.85, back),
-        tz: mix(-1, 0, over_),
-        holds: rests,
-        beat: BEATS.filter((s) => t > s).length + LATER.filter((s) => now > s).length,
-      });
+      Object.assign(cam, goes || t > WAITS ? SEEN : ROOMS.desk); // (until they are out of the office)
     },
   };
 }

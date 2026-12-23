@@ -115,9 +115,7 @@ export default function onfilm({ scene }) {
       const now = Math.max(t - JOURNEY, 0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);
-      cam.holds = now > 0;
       cam.dives = again || t > FRAME[0] ? 0 : seg(e, 0.2, 0.8);
-      cam.beat = [FRAME[0], HOIST[0], HOIST[1]].filter((at) => t > at).length;
 
       // ── what it records ──
       const came = left ? 0 : inner.take(group);

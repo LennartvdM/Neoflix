@@ -294,7 +294,6 @@ export default function firstlook({ scene }) {
       // What happens is what whoever holds the camera goes along with.
       const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
       const { n, b: at } = [LOOKS, COMES, ALONE][unit]?.(L) ?? { n: Math.floor(TALKS(L).n / 3), b: 0 };
-      cam.beat = 4 * n + [[0.2, 3.4, 6.8], [0.2, 7.4], [0.2, 6, 10.2], []][unit].filter((s) => at > s).length;
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;
 

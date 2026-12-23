@@ -75,7 +75,6 @@ const AGAIN = [
 /** One of them looks up after it, now and then; or the one looks at the other. */
 const LOOKS = [2, 3].map((n) => improv({ looks: [3, 4.8] }, { seed: 20 + n, pause: [4.5, 11] }));
 const PAIR = improv({ asks: [3, 4.6] }, { seed: 24, pause: [4, 10] });
-const BEATS = [[0.6, 2.0, 4.4, 6.4, 8.6, 10.5], [1.6, 4.4, 8.6, 9.5]];
 /**
  * pair: where the parents are, `a` degrees round the middle (0 = right,
  *   90 = towards us) at distance `r`, facing `f` (degrees, 0 = towards us)
@@ -209,7 +208,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
-      Object.assign(cam, at.cam, { beat: 100 * unit + (unit < 2 ? turnOf(unit).beat * 10 + BEATS[unit].filter((s_) => lapOf(unit) > s_).length : LOOKS[unit - 2](loop(now, unit, 4.5)).n) });
+      Object.assign(cam, at.cam);
 
       // Stones go by under it.
       const gone = 5.6 * (t < 2.9 ? 1 - (1 - clamp(t / 2.9)) ** 2 : 1);

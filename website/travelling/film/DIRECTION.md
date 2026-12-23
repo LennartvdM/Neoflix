@@ -164,20 +164,22 @@ The owner, 2026-12-22, about three things at once. They hold for every scene.
   `scenes/moment.js` (`TRIES`, from "and on it goes"). Whoever wanted
   something still wants it: the fun is in what they come up with next, and in
   the others who don't notice. Long rests in between; one thing at a time.
-- **Somebody holds the camera** (`operator.js`). It holds a picture, and hops
-  to the next: on a beat, or when it has seen enough. A scene only says where
-  the picture should be (`cam`), without any drifting of its own (no
-  `Math.sin(clock)` in it), and counts its beats: `cam.beat`, a number that
-  goes up when something happens. **Once it has been told, it holds still**
-  (`cam.holds`; the owner, 2026-12-23): whoever idles is not followed, and may
-  walk out of the picture and back.
+- **In a room the camera stands still** (`operator.js`; the owner, 2026-12-23:
+  "There's multiple moments where it's appropriate to fix the camera, like when
+  they're in a room"). One picture per room, wide enough for all that happens
+  there; scenes in the same room share the very same one (`ROOMS`), so from
+  one slide to the next there nothing moves but who is in it. A scene says
+  where the picture should be (`cam`): constants, no `seg` to go closer for a
+  moment. Something is small? Make it bigger, or have them hold it up. When the
+  picture has to become another one (out of someone's eyes, another unit's
+  room), it goes there in one movement, and that is the last of it.
 - **And they walk along themselves** (`follower`, same file; the owner,
   2026-12-23: "The camera is bound to the protagonist rather than being its
   own agent. It should track the protagonist but at the camera man's
   discretion, which also means it has inertia and slight overshoots"). Between
   two places whoever holds it has a place and a weight of their own in the
   building: off a moment late, after him, a little past him, and back. And a
-  mild hop up and over to every next slide, also in the same room. Only into
+  mild hop up and over to every next room. Only into
   someone's eyes is one movement, without any discretion: `cam.dives` (0 to 1).
 - **The words can follow.** Where the things an answer names come one after
   another, the scene says which it is showing (`tells.now`, from 0; -1 when

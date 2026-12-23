@@ -23,6 +23,7 @@
  * out a little.
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { globe as earth, overhead } from '../globe.js';
 import { INK, ROLE, ball, clamp, clay, ease, grow, mesh, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -158,7 +159,6 @@ const focus = poses([
   [10.35, { x: -1.0, y: 1.6, z: -1.2 }], [11.0, { x: -1.8, y: 1.1, z: -1.7 }], [11.4, { x: -1.4, y: 1.2, z: 1.2 }], [11.95, { x: -1.6, y: 2.2, z: 0.8 }], [12.8, { x: 0, y: 3.9, z: -3 }], [13.2, { x: 0, y: 3.9, z: -3 }], [13.9, { x: 3.2, y: 1.2, z: -1.4 }], [15.0, { x: 3.2, y: 1.2, z: -1.4 }], [15.5, { x: SET.x, y: 1.4, z: SET.z }],
 ]);
 
-const BEATS = [1.0, 2.5, 3.6, 5.2, 6.6, 7.8, 9.2, 10.2, 11.5, 12.8, 14.1, 15.5];
 // ── and on it goes ──
 const OVER = 17.4;
 const LIVES = improv({
@@ -684,8 +684,7 @@ export default function packet({ scene }) {
       pins.forEach(({ pin }, i) => pin.scale.setScalar(1 + 0.5 * span(spreads, 0.3 + i * 0.2, 0.6 + i * 0.2, 0.8 + i * 0.2, 1.4 + i * 0.2) + 0.6 * does('travels', 0.6 + i * 0.35, 0.95 + i * 0.35, T - 1.6 - (8 - i) * 0.06, T - 0.9 - (8 - i) * 0.06)));
       grow(cabinet, comes * here);
 
-      const wide = again ? 1 : seg(t, 0.4, 2.4) * 0.35 + seg(t, 8.0, 10) * 0.65;
-      Object.assign(cam, { x: 0.15, y: mix(3.55, 3.6, wide), z: mix(12.6, 13.8, wide), tx: 0, ty: mix(1.95, 2.05, wide), tz: 0, holds: life > 0, beat: BEATS.filter((at) => t > at).length });
+      Object.assign(cam, ROOMS.together);
     },
   };
 }

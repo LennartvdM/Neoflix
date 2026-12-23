@@ -98,7 +98,6 @@ const CLASS = [
 /** The pale one: whose idea it was. */
 const KNOWS = { x: 3.75, z: -0.1, turn: -0.75 };
 const SITS = 0.42; // they sit, and low: nobody is in the way of the board
-const BEATS = [0.4, 2.4, F + 3.6, F + 7.4, F + 11.1, F + 13.8, F + 16, F + 18.5, F + 20.8, F + 23.6, F + 25.3, END + 0.2, WIPE[0], WIPE[0] + 2, WIPE[1] + 0.2, ROUND - 1];
 
 export default function teach({ scene }) {
   const group = new THREE.Group();
@@ -364,11 +363,7 @@ export default function teach({ scene }) {
       grow(pale, (again ? 1 : seg(t, 0.6, 1.4, quick)) * here);
 
       // ── whoever films it goes in when it gets small ──
-      const close = span(s, F + 23.4, F + 24.0, F + 26.9, END + 0.2);
-      Object.assign(cam, {
-        beat: n * BEATS.length + BEATS.filter((x) => s > x).length + (again ? 1 : 0),
-        x: mix(0.1, 0.4, close), y: 2.75, z: mix(12.0, 10.8, close), tx: mix(0.1, 0.35, close), ty: mix(1.85, 2.0, close), tz: 0,
-      });
+      Object.assign(cam, { x: 0.2, y: 2.75, z: 11.6, tx: 0.18, ty: 1.9, tz: 0 });
     },
   };
 }

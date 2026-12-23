@@ -1,22 +1,17 @@
 /**
  * operator.js — whoever holds the camera.
  *
- * The owner, 2026-12-22: "One thing that is bothering me is that the camera
- * is on a stable track. It should subtly 'hop' from beat to beat, rather than
- * glide on a rails." So there is somebody behind it. They have a picture, and
- * hold it, dead still. Something happens, or they have simply seen it: a short
- * soft hop, a hair too far, and they hold the next.
+ * IN A ROOM THEY STAND STILL (the owner, 2026-12-23: "The camera should also
+ * remain fixed during the scheduler frame. There's multiple moments where it's
+ * appropriate to fix the camera, like when they're in a room"; and before
+ * that: "the idle animation needs to hold the camera completely still"). A
+ * room has one picture, with room in it for all that happens there; whoever
+ * wants to be seen has to be in it. More scenes in the same room have the very
+ * same one (`ROOMS`). It used to hop from beat to beat, and every so often of its own accord.
  *
- * A scene goes on saying where the picture should be (`cam`): it may say so
- * from one moment to the next, or as slowly as it likes; the camera goes there
- * in hops. Where a scene counts its beats (`cam.beat`, a number that goes up),
- * they hop on that; and otherwise every so often, never evenly. Each time
- * they stand a little differently: that is all the sideways there is, and
- * small enough for the words beside the picture.
- *
- * And once it has been told, and everybody only goes on being there, they hold
- * it and do not follow anyone (`cam.holds`; the owner, 2026-12-23: "The idle
- * animation needs to hold the camera completely still").
+ * A scene says where the picture should be (`cam`). Is that somewhere else, they go
+ * there in one movement: they gather, go, a hair too far, and there. Is it
+ * still on its way itself, they come along with it, and do not aim twice.
  *
  * AND THEY WALK ALONG THEMSELVES (`follower`; the owner, 2026-12-23: "The camera
  * is bound to the protagonist rather than being its own agent. It should track
@@ -30,68 +25,58 @@
  * way there, and come down on the place, just too deep.
  *
  *   const by = operator()
- *   const seen = by.sees(cam, t)       where the camera is
+ *   const seen = by.sees(cam, t, now)  where the camera is
  *   by.cuts()                          the next picture is there at once
  *
  *   const after = follower()
  *   const off = after.goes(building, t, wide)   how far they are from standing right before him: { x, tx, y, ty, z }
- *   after.hops(t, secs)                the next slide, in the same room: up and over to that as well
  *   after.cuts()                       they stand right before him
  */
 import { clamp, mix, rnd } from './kit.js';
 
-const TAKES = 0.52; // one hop
-const REST = 0.3; // at least, before the next
-const HOLDS = [2.3, 5.6];
-/** How differently they stand each time: the camera, and what it looks at. */
-const STANDS = { x: 0.24, y: 0.07, z: 0.34, tx: 0.09, ty: 0.045, roll: 0.0035 };
+/**
+ * How a room is seen in which more than one scene happens: exactly the same for all of them, for the
+ * camera stands still in a room (the owner, 2026-12-23). Of the others each has its own.
+ */
+export const ROOMS = {
+  beside: { x: 0.2, y: 2.15, z: 10.4, tx: 0.2, ty: 1.62, tz: 0 }, // and offer
+  desk: { x: 1.1, y: 3.0, z: 10.2, tx: 0.25, ty: 1.75, tz: -1 }, // and notes, peer
+  together: { x: 0.15, y: 3.6, z: 13.4, tx: 0, ty: 2.02, tz: 0 }, // and packet
+};
+
+const TAKES = 0.7; // one movement, and as much more as it is far
 const PARTS = ['x', 'y', 'z', 'tx', 'ty', 'tz', 'fov', 'roll'];
+const at = (cam) => Object.fromEntries(PARTS.map((f) => [f, cam[f] ?? 0]));
+const apart = (a, b) => Math.max(...PARTS.map((f) => Math.abs(a[f] - b[f])));
 
 /** Gathers, goes, a hair too far, and there. */
 const hop = (k) => {
   const s = k * k * k * (k * (k * 6 - 15) + 10);
-  return s + 0.055 * Math.sin(Math.PI * clamp((k - 0.45) / 0.55)) ** 2;
+  return s + 0.03 * Math.sin(Math.PI * clamp((k - 0.45) / 0.55)) ** 2;
 };
 
 export function operator() {
-  const seen = {};
-  let from = null;
-  let to = null;
-  let [t0, takes, until, beat, n, last] = [0, TAKES, 0, 0, 0, -1e9];
-  const stand = (cam) => {
-    const o = {};
-    for (const f of PARTS) o[f] = (cam[f] ?? 0) + (STANDS[f] ? STANDS[f] * (2 * rnd(n * 5.3 + PARTS.indexOf(f) * 1.7) - 1) : 0);
-    return o;
-  };
-  const start = (cam, t) => {
-    n = 0;
-    from = to = Object.fromEntries(PARTS.map((f) => [f, cam[f] ?? 0]));
-    to.is = { ...cam };
-    [t0, until, beat] = [t - 9, t + mix(...HOLDS, rnd(t)), cam.beat ?? 0];
-  };
+  let [seen, from, asked] = [null, null, null];
+  let [t0, takes, still, last] = [0, TAKES, 0, -1e9];
   return {
-    cuts: () => (from = null),
-    sees(cam, t) {
-      if (!from || t < last || t - last > 0.7) start(cam, t);
+    cuts: () => (seen = null),
+    /** `cam`: where the picture should be. `now`: where it is, if they have only just taken over. */
+    sees(cam, t, now = cam) {
+      const to = at(cam);
+      if (!seen || t < last || t - last > 0.7) [seen, asked, from] = [at(now), at(now), null];
       last = t;
-      const k = clamp((t - t0) / takes);
-      if (t > t0 + takes + REST) {
-        // How far what they hold is from what is asked for now.
-        const off = Math.hypot(...['x', 'y', 'tx', 'ty'].map((f) => (cam[f] ?? 0) - (to.is[f] ?? 0)), 0.5 * (cam.z - to.is.z));
-        if ((!cam.holds && (t > until || (cam.beat ?? 0) !== beat)) || off > 0.12) {
-          n += 1;
-          from = to;
-          to = { ...stand(cam), is: { ...cam } };
-          const far = Math.hypot(to.x - from.x, to.y - from.y, 0.6 * (to.z - from.z));
-          [t0, takes, beat] = [t, Math.min(TAKES + 0.16 * far, 0.95), cam.beat ?? 0];
-          until = t + mix(...HOLDS, rnd(n * 7.7));
-          for (const f of PARTS) seen[f] = from[f];
-          return seen;
-        }
+      const moved = apart(to, asked) > 1e-4;
+      if (moved) still = t;
+      if (!from && moved) {
+        const far = Math.hypot(to.x - seen.x, to.y - seen.y, 0.6 * (to.z - seen.z));
+        [from, t0, takes] = [{ ...seen }, t, Math.min(TAKES + 0.24 * far, 1.6)];
       }
-      const h = hop(k);
-      for (const f of PARTS) seen[f] = mix(from[f], to[f], h);
-      seen.y += 0.022 * Math.sin(Math.PI * k) ** 2 * (from === to ? 0 : 1);
+      asked = to;
+      if (from) {
+        const k = clamp((t - t0) / takes);
+        for (const f of PARTS) seen[f] = mix(from[f], to[f], hop(k));
+        if (k >= 1 && t - still > 0.1) from = null;
+      }
       return seen;
     },
   };
@@ -119,13 +104,8 @@ export function follower() {
   const [feet, eyes, high, lift] = [weight(FEET), weight(EYES), weight(RISES), weight(LIFT)];
   const off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 };
   let [last, was, up, lead, n, trips] = [null, 0, 0, 0, 0, ''];
-  let over = null; // a hop on the spot
   return {
     cuts: () => (last = null),
-    hops(t, secs) {
-      over = { t, secs };
-      n += 1;
-    },
     /** `where(t)`: where he is in the building, `rise(t)`: how high. `trip()`: { from, to }. `wide`: as much of it as there is in the picture. */
     goes({ where, rise, trip }, t, wide = 8.7) {
       const { from, to } = trip();
@@ -133,7 +113,7 @@ export function follower() {
         last = t;
         was = where(t);
         const v = (was - where(t - 0.01)) / 0.01;
-        [up, over, lift.v] = [rise(t), null, 0];
+        [up, lift.v] = [rise(t), 0];
         lift.p = up;
         [feet.p, feet.v, eyes.p, eyes.v, high.p, high.v, lead] = [was, v, was, v, 0, 0, 0];
       }
@@ -147,13 +127,12 @@ export function follower() {
         const v = (x - was) / STEP;
         was = x;
         const arch = Math.abs(far) > 2 ? Math.sin(Math.PI * clamp((x - from) / far)) : 0;
-        const hop_ = over ? 0.55 * Math.sin(Math.PI * clamp((last - over.t) / over.secs)) : 0;
         const led = ahead * arch * arch;
         const lv = (led - lead) / STEP;
         lead = led;
         feet.after(x + led, v + lv);
         eyes.after(x + led, v + lv);
-        high.after(rises * Math.max(arch, hop_), 0);
+        high.after(rises * arch, 0);
         const y = rise(last);
         lift.after(y, (y - up) / STEP);
         up = y;

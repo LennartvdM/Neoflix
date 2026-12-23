@@ -198,7 +198,6 @@ export default function units({ scene }) {
 
       // ── it goes back from us ──
       const go = seg(t, 0.2, 3.6, ease.sine);
-      const wide = seg(t, 0, 4.4, ease.sine);
       PLACES.forEach((p, i) => {
         const o = now4[i];
         o.ask = i === turnOf ? asked : 0;
@@ -252,14 +251,7 @@ export default function units({ scene }) {
         film.show({ melt, lit: 0, noted: 3 * (1 - clamp(out * 3)) });
       }
       // (Whoever holds the camera: operator.js.)
-      Object.assign(cam, {
-        x: mix(-0.05, 0, wide),
-        y: mix(2.55, 3.9, wide),
-        z: mix(11.7, 14.9, wide),
-        ty: mix(1.4, 1.7, wide),
-        holds: life > 0,
-        beat: [0, 2.4, 5.6, 8.6, 10.6, 13].filter((at) => told > at).length,
-      });
+      Object.assign(cam, { x: 0, y: 3.9, z: 14.9, ty: 1.7 });
 
       // ── what they all had to decide ──
       asks.forEach((o, i) => {

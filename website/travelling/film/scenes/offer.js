@@ -32,6 +32,7 @@
  * silences: the silence is the joke.
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { broll } from '../broll.js';
@@ -218,7 +219,7 @@ export default function offer({ scene }) {
     still: JOURNEY + 1.2,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
-      Object.assign(cam, { x: 0.5 - 0.6 * seg(t, 0.5, 4.5), y: 2.1, z: 10.2, tx: 0.2, ty: 1.62, tz: 0 });
+      Object.assign(cam, ROOMS.beside);
       const again = t - e > 0.5;
       const now = t - JOURNEY + (again ? DONE : 0);
       const there = left ? 0 : away;
@@ -226,8 +227,6 @@ export default function offer({ scene }) {
       const act = verdicts(Math.max(now - DONE, 0));
       const says = rest ? verdict(act) : null;
       const mute = [0, 1, 2, 'him'].map((i) => (says ? says[i](act.k) : MUTE));
-      cam.holds = rest;
-      cam.beat = [0.1, 3.2, 5.2, 7.9, 9.7, 11].filter((at) => now > at).length;
       const gone = 1 - seg(out, 0, 0.7);
 
       if (!left) {

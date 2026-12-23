@@ -33,6 +33,7 @@
  * nods, and hands the post it back and host places it in its original place".
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { INK, clamp, ease, grow, mix, seg, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { NOTES, headcam, note } from '../headcam.js';
@@ -238,7 +239,6 @@ let busy = null;
 export const leaves = (clock) => (busy && Math.abs(clock - busy.clock) < 0.5 ? homeward(busy.s) : null);
 /** Where the eyes are when nothing is going on: sideways, and down. */
 const [ITS, THEIRS] = [[[0, 0], [0.22, 0], [-0.1, 0.12], [0.5, -0.02]], [[0, 0], [-0.2, 0.02], [0.18, -0.08], [0.05, 0.16]]];
-const BEATS = [-2.5, -0.7, STOP, 3.12, 4.5, BACK, 8.2, 10, CLAP, 12.5];
 
 export default function peer({ scene }) {
   const group = new THREE.Group();
@@ -534,9 +534,7 @@ export default function peer({ scene }) {
           pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
         });
       }
-      // The camera goes a little along to the board.
-      const along = again ? 0 : span(now, 4.0, 5.2, 6.3, 7.8);
-      Object.assign(cam, { x: 1.1 - 0.6 * seg(t, 0.4, 3) + 0.12 * along, y: 3.0, z: 10.2 - 0.3 * along, tx: 0.2 + 0.12 * along, ty: 1.75, tz: -1, holds: rests, beat: BEATS.filter((at) => now > at).length });
+      Object.assign(cam, ROOMS.desk);
     },
   };
 }

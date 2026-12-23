@@ -10,10 +10,22 @@ import React, { useEffect, useRef, useState } from 'react';
  * useCamera): `lasts` tells the camera how long the flight is, `pace` how
  * much faster time goes for who is in a hurry.
  *
- * It is loaded when the map is there, not with it. Without WebGL there is
+ * It is loaded when the page is there, not with it, and nobody appears while the
+ * page is still busy (`OPENS`; the owner, 2026-12-23: "It's better to delay that until the page
+ * has comfortably loaded"): the page and its words; an empty room;
+ * whatever is heavy, while nothing moves; the pictures come evenly; and they come. Whoever goes on before that
+ * does not wait for it. Without WebGL there is
  * no film and `onNone` says so. `still`: one picture per scene, no motion.
  */
 const GLIDE = 1.6;
+/** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
+const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+/** When the page has loaded, has its letters, and has nothing to do for a moment. */
+const settled = async () => {
+  if (document.readyState !== 'complete') await new Promise((on) => window.addEventListener('load', on, { once: true }));
+  await document.fonts?.ready;
+  await new Promise((on) => (window.requestIdleCallback ? window.requestIdleCallback(on, { timeout: 1500 }) : setTimeout(on, 300)));
+};
 const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -22,16 +34,21 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(false); // there is a picture to be seen
+  const [plays, setPlays] = useState(false); // and its clock runs
   const timeRef = useRef(0);
   const openRef = useRef(true);
+  const playedRef = useRef('');
   const noneRef = useRef(onNone);
   noneRef.current = onNone;
 
   useEffect(() => {
     let live = true;
-    Promise.all([import('./stage.js'), import('./scenes/index.js')])
-      .then(([{ makeStage }, { FILM }]) => {
+    settled()
+      .then(() => (live ? Promise.all([import('./stage.js'), import('./scenes/index.js')]) : []))
+      .then(([stage, scenes]) => {
         if (!live) return;
+        const [{ makeStage }, { FILM }] = [stage, scenes];
         stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048 });
         setReady(true);
       })
@@ -90,21 +107,66 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     else {
       // A link to an answer: the card gives it at once, so the film is there too.
       const opens = openRef.current && !begins;
+      // On to another before it had begun: then it begins with that.
+      if (!openRef.current && playedRef.current !== `${scene} ${unit}`) {
+        setOpen(true);
+        setPlays(true);
+      }
+      playedRef.current = `${scene} ${unit}`;
       openRef.current = false;
       stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
       stageRef.current.draw(timeRef.current);
     }
   }, [ready, scene, unit, still, w, h, scale, x, y, tall]);
 
+  // It opens: the empty room; everything that takes long, while nothing moves; and then it begins.
+  const nextRef = useRef(next);
+  nextRef.current = next;
+  useEffect(() => {
+    if (!ready || plays) return undefined;
+    if (still) {
+      setOpen(true);
+      setPlays(true);
+      return undefined;
+    }
+    let raf = 0;
+    const from = performance.now();
+    // One thing at a time, and each until the machine has really done it
+    // (`done`): what it is asked for it only puts in line, and says yes.
+    const first = [() => setOpen(true), () => stageRef.current.warms(), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
+    let [seen, since, asked] = [0, 0, 0];
+    const took = [];
+    const looks = () => {
+      raf = requestAnimationFrame(looks);
+      const now = performance.now();
+      if (now - from > OPENS.ever) return void setPlays(true);
+      if (!stageRef.current.done()) return;
+      if (first.length) first.shift()();
+      else {
+        since ||= now;
+        if (asked) took.push(now - asked);
+        const lately = took.slice(-OPENS.even);
+        const even = lately.length === OPENS.even && Math.max(...lately) < Math.max(50, 1.5 * Math.min(...lately));
+        if ((even || now - since > OPENS.most) && now - seen > OPENS.room) return void setPlays(true);
+        asked = now;
+      }
+      seen ||= now;
+      stageRef.current.draw(timeRef.current); // also right after `warms`: nobody sees that
+      stageRef.current.done(); // (asks)
+    };
+    raf = requestAnimationFrame(looks);
+    return () => cancelAnimationFrame(raf);
+  }, [ready, plays, still]);
+
   // The scene that is likely next is built while nothing moves.
   useEffect(() => {
-    if (!ready || !next) return undefined;
+    if (!ready || !plays || !next) return undefined;
     const timer = setTimeout(() => stageRef.current?.prepare(next), 2600 + lastedRef.current * 1000);
     return () => clearTimeout(timer);
-  }, [ready, next]);
+  }, [ready, plays, next]);
 
   useEffect(() => {
-    if (!ready || !shown || still) return undefined;
+    if (!ready || !plays || !shown || still) return undefined;
     let raf = 0;
     let last = 0;
     let slow = 0;
@@ -129,7 +191,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [ready, shown, still]);
+  }, [ready, plays, shown, still]);
 
-  return <canvas ref={canvasRef} className={`trv-film${ready && shown ? ' shown' : ''}`} aria-hidden="true" />;
+  return <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />;
 }

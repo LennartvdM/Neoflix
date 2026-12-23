@@ -12,7 +12,7 @@
  *     life.busy.doc             0..1: in how far that is up to this (and not to where their eyes happen to go)
  *     life.more                 what else the act says
  *   lives.until(t)            everything that has begun by then, in order: { is, n, from, lasts, r }
- *     life.beat                 goes up when something begins or is over (the camera of a story scene does not follow it: `cam.holds`)
+ *     life.beat                 goes up when something begins or is over
  */
 import { mix, span } from '../kit.js';
 import { poses } from '../acting.js';

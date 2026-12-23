@@ -136,15 +136,13 @@ export default function yours({ scene }) {
         if (runs) recorded.on(clock);
         recorded.show({ melt: t < 3.7 ? fades : 1, lit: 0, says: 0 });
       }
-      const wide = seg(t, 1.8, 4.0);
-      const close = again ? 0 : seg(t, 3.4, 4.6) * (1 - seg(t, ON + 0.4, ON + 1.6)); // at the phone, until it runs
       const it = after(Math.max(t - DONE, 0));
       const rest = seg(t, DONE, DONE + 0.9);
       const w = whole(it, 0.6, 0.7);
       const is = (name) => (it.is === name ? w : 0);
       const within = (name, ...at) => (it.is === name ? span(it.k, ...at.map((s) => (s < 0 ? it.lasts + s : s))) : 0);
       const [one, other] = [Math.floor(it.r(1) * 3) % 3, (Math.floor(it.r(1) * 3) + 1 + Math.floor(it.r(2) * 2)) % 3];
-      Object.assign(cam, { holds: t > DONE, beat: [4.2, 5.9, 7.3, 8.6, 10.2].filter((at) => t > at).length, x: 0, y: mix(2.5, 2.2, wide) - 0.2 * close, z: mix(12.4, 10.7, wide) - 1.4 * close, tx: (0.12 + 0.12 * close) * wide, ty: mix(1.32, 1.6, wide) - 0.12 * close });
+      Object.assign(cam, { x: 0, y: 2.2, z: 10.7, tx: 0.12, ty: 1.6 });
 
       // Who it is about: at work, with all of it over their head. Then it is over every head.
       const there = seg(t, 2.1, 3.1) * enter;

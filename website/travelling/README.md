@@ -114,6 +114,10 @@ coherent to focus on and it makes the site feel more calmer."
   (`.trv-shield`).
 - **The buttons are on the glass** (`.trv-glass`): the signposts along the
   foot, the questions laid out at the end.
+- **It opens in this order** (`OPENS` in `film/Film.jsx`): the page and its
+  words; an empty room; everything heavy, while nothing moves, each until the
+  graphics card says it is done (`done` in `stage.js`); and only then does the clock run and do they
+  appear. `data-plays` on the canvas says it does.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and takes fewer pixels, then no shadows, on a
   machine that cannot keep up. Reduced motion, Save-Data and little memory

@@ -51,6 +51,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 93. In a room, it stands still (2026-12-23, the owner)
+
+**The owner:** "The camera should also remain fixed during the scheduler frame. There's multiple moments
+where it's appropriate to fix the camera, like when they're in a room". And: "on site load the characters
+already are into their appearance animation. It's better to delay that until the page has comfortably loaded".
+**What was there:** it stood still once a scene was told, and until then went along. Telling it to hold
+while inside was not enough: still 102 movements in the first 45 seconds of 22 scenes, 16 in `changed` alone.
+**Now** one picture per room (`ROOMS`). Of the 22, 15 do not move at all; the other seven go to their picture in one
+movement, `recorded` in three (it begins in someone's eyes). Desk, notes and peer are one picture, and so are the round table and
+the parcel. The hop to a next slide in the same room is gone too: only a next room gets one.
+**The surprise:** nothing had to be made bigger for it. What the camera went to look at could be seen all along.
+**The opening** was heavy as well as early: everything was made at the moment it appeared. Now the words, then
+the empty room, then all that is heavy while nothing moves, then they come. A first try waited for
+even pictures and was fooled: the page only counts what it has asked for, so now it asks the graphics card itself.
+**Not seen:** how long it is on a real graphics card. Without one, here, about 7 seconds after the empty room.
+
 ### 92. Given, not read (2026-12-23, the owner)
 
 **The owner**, of "If only they could read your mind. They can't. Not yet.": "It conveys the point but it
@@ -201,7 +217,7 @@ machine." "Coffee machine should be larger or it's hard to parse."
 
 **Now**
 - The slope of 64 is gone. On the way a phone still shows the picture over its whole height.
-- Once it has been told the camera holds its picture (`cam.holds`, operator.js), in every
+- In a room the camera holds its picture (round 93, operator.js), in every
   scene of the story: measured, it moves 0.00. While it is being told it hops from beat to
   beat, as before; so do the answers to the eight questions, where the telling goes on.
 - The window they gaze out of is left of the screen, and the way there is behind the desk. The

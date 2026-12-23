@@ -27,6 +27,7 @@
  * to see if one can look in.
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
@@ -210,14 +211,12 @@ export default function beside({ scene }) {
     still: JOURNEY + 11.9,
     update({ t, entered: e, out, left, clock, hero, cam }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
-      Object.assign(cam, { x: 0.25 + 0.25 * seg(t, JOURNEY - 0.5, JOURNEY - 0.2), y: 2.2, z: 10.6, tx: 0.2, ty: 1.62, tz: 0 });
+      Object.assign(cam, ROOMS.beside);
       const again = t - e > 0.5;
       const now = again ? t - JOURNEY + DONE : paced(t - JOURNEY);
       const rest = now > DONE;
       const life = lives(now - DONE); // (as they rest, until then)
       const settled = seg(now, DONE, DONE + 0.7);
-      cam.holds = rest;
-      cam.beat = [0.1, 1.5, 3.2, 4.4, 5.3, 6.8, 8.7, 10.5, 13.4].filter((at) => now > at).length;
 
       // ── they walk there, thinking; and there they tell it ──
       const walk = steps(t, 0.7, 3.4, { every: 0.52 });

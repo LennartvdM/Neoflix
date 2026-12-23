@@ -17,7 +17,7 @@ import { HOME, makeHero } from './hero.js';
 import { makeBuilding } from './building.js';
 import { drawn } from './cel.js';
 
-export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, beat: 0, holds: 0, dives: 0 };
+export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
@@ -27,8 +27,6 @@ export const TURN = 1.5;
 /** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
 export const ARRIVE = 0.68;
 export const BACK = 2.4;
-/** To the next slide in the same room: the camera goes up and over to it, this long. */
-const HOPS = 1.5;
 
 /**
  * On the way there are no words, so in a window higher than wide the picture
@@ -100,6 +98,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     return typeof turn === 'function' ? turn(from, to) : turn;
   };
   const told = { now: -1 };
+  let asked = null; // of the machine: see `done`
   const api = {
     renderer,
     /**
@@ -140,6 +139,39 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       renderer.compile(s.lens.scene, s.lens.camera);
       renderer.setRenderTarget(null);
     },
+    /** Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. */
+    warms() {
+      const lens = on(now.name).lens;
+      const was = new Map();
+      const all = (root, lit) => {
+        // A light that is out stays out: what things are made of depends on how many there are.
+        if (root.isLight) {
+          was.set(root, [root.visible]);
+          root.visible = lit && root.visible;
+        }
+        root.children.forEach((o) => all(o, lit && root.visible));
+        if (root.isLight) return;
+        was.set(root, [root.visible, root.frustumCulled]);
+        Object.assign(root, { visible: true, frustumCulled: false });
+      };
+      [on(now.name).group, building.group, hero, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
+      if (lens) cel.render(lens.scene, lens.camera, lens.target);
+      cel.render(scene, camera);
+      was.forEach(([visible, culled], o) => Object.assign(o, culled === undefined ? { visible } : { visible, frustumCulled: culled }));
+    },
+    /** Asks the machine to say when it has done all of this; true once it has. */
+    done() {
+      const gl = renderer.getContext();
+      if (!asked) {
+        asked = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        return !asked;
+      }
+      if (gl.getSyncParameter(asked, gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+      gl.deleteSync(asked);
+      asked = null;
+      return true;
+    },
     /**
      * Goes to scene `name` at second `t`. `at` 'end': comes back to it, already
      * arrived. 'here': the visit opens on it, at the moment of arriving.
@@ -165,9 +197,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
-        const { to } = building.trip();
         building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits);
-        if (building.trip().to === to) after.hops(t, HOPS); // in the same room
       } else {
         building.put(name, unit);
         after.cuts();
@@ -254,7 +284,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       }
       // They hold a picture, and walk along with who is in it: at their own discretion.
       off = after.goes(building, t, (frame.w * 5.6) / seen.tall);
-      const c = whole ? shown.cam : { ...by.sees({ ...shown.cam, beat: spare.cam.beat, holds: spare.cam.holds }, t) };
+      const c = whole ? shown.cam : { ...by.sees(state.cam, t, shown.cam) };
       if (!whole) {
         // Into someone's eyes is one movement, to the very end: no holding, no hopping, no discretion.
         const free = 1 - (spare.cam.dives ?? 0);

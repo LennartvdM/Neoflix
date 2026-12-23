@@ -20,6 +20,7 @@
  * again: what was drawn and stuck on goes, softly.
  */
 import * as THREE from 'three';
+import { ROOMS } from '../operator.js';
 import { clamp, mix, seg, span } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
@@ -112,17 +113,8 @@ export default function desk({ scene }) {
         }
       }
 
-      const near_ = walked || seg(t, 5.0, 5.3);
       // They come and go; the picture stays where it is.
-      cam.holds = lives;
-      Object.assign(cam, {
-        x: mix(0.3, 1.1, near_),
-        y: mix(2.2, 3.0, near_),
-        z: mix(10.9, 10.2, near_),
-        tx: mix(0.2, 0.25, near_),
-        ty: mix(1.85, 1.75, near_),
-        tz: mix(0, -1, near_),
-      });
+      Object.assign(cam, ROOMS.desk);
     },
   };
 }

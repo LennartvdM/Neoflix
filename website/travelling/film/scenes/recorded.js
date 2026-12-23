@@ -558,14 +558,13 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         at.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
         return c;
       };
-      // Ours steps back at once (operator.js); the frames open while we are there.
-      const c = sees(heads > 0.4 ? 1 : 0, stands);
+      // Ours stands where both can be seen; it is the frames that open.
+      const c = sees(0.6, stands);
       sees(heads, eye);
       const fov = mix(mix(WIDE, CLOSE.fov, back), WIDE, near);
       if (inside) Object.assign(cam, { x: stands.x, y: stands.y, z: stands.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
       else Object.assign(cam, { x: 0, y: OPEN.y, z: NEAR + SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0 });
 
-      cam.beat = 100 * unit + (secs(unit) < PIECE ? 0 : 1 + 2 * life[unit].n + (life[unit].is ? 1 : 0)) + (unit === 1 ? stopAt(secs(1)).n : 0);
 
       // ── the recording we go into ──
       const came = left || (!worn && (again || whole > FULL)) ? 0 : inner.take(group);
