@@ -341,6 +341,13 @@ page's date follows the switch.
   `state/workspace.js`). An editor that holds text for a moment registers with
   `onBeforeSave`, or that moment is lost. A save that didn't work always says so
   (`notSaved`), in the words of `core/saveError.js`.
+- **The Studio in two tabs** — a tab that opens takes the unsaved edits of this browser along. The tab
+  that saves first tells the others (`savedElsewhere` in `state/workspace.js`), and they go on in the
+  same change request without what is saved already.
+- **A page someone else moved** while she writes in it: her words go to where the page is now
+  (`goAlongWithMoves`), and an old link in the Studio opens it there.
+- **Discard changes** puts back the page as it was last saved, its title in the menu included. An
+  address she gave it since stays. A page that was never saved doesn't have the button.
 - **Is it on the site yet?** Publishing puts a change on the live branch;
   visitors see it once the host has built the site. The build writes which version it
   made in `/studio/version.json`, and the Studio compares that with the newest one

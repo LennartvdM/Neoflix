@@ -152,6 +152,7 @@ What ties it to Neoflix, largest first:
 - [x] A reader can say under a toolbox page that something isn't right; it stands beside that page in the Studio. See the log.
 - [x] The visitor numbers of a year stay, and can be saved as a spreadsheet. See the log.
 - [x] A word or name can be changed on every page at once. See the log.
+- [x] What holds and saves an editor's words, read again by someone who hadn't written it. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -1069,3 +1070,11 @@ change it. *Built:* *Change a word*: every place in the toolbox and in the site'
 in 465 places on 72 files and put back again, a title that reached the menu, one change request. *Learned:* plurals matter: "provider" stands on the site 47 times and "providers" more than twice as often, so the
 form says how many more there are inside longer words. *Left alone on purpose:* papers, which are quoted as they were published, and the site's details. *Left:* the names of groups in the menu; the summary of a change request names the
 pages, not the word.
+
+**2026-12-23, read by someone else.** *Expected:* this branch has grown so much that its riskiest day is the one it goes live, and whoever wrote it doesn't see what is wrong with it. *Done:* a reviewer that hadn't seen
+the reasoning took the code that holds, combines and saves an editor's words; the Studio in two tabs was tried here. *Found:* nine faults, each repeated with a script first. The worst belonged to the day
+itself: an edit to the homepage or /neoflix, kept unsaved or in an open change request, would have been dropped on the first save with the new version, with the message that both changes were in. The rehearsal
+of the 22nd missed it, because the words it kept waiting were in the toolbox. *The others:* two tabs saved the same words into two change requests; *Discard changes* on a page that had just got another address deleted the page; an autosave during a switch took
+edits to the wrong change request; a colleague's renamed heading lost its links; a new address overwrote what a colleague had added; a page moved by a colleague became two; a new page could miss the contents; a discarded title
+stayed in the menu. *Built:* all nine put right. *Proved:* tests that fail on the version of this morning; the moved page, the discarded title and the two tabs also in a browser. *Learned:* where the code met something it had no answer for, it
+chose one side in silence. It asks now. *Left:* the same page open in two tabs and both closed within half a minute, without a save: the tab that typed last wins.

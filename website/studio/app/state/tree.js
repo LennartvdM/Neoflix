@@ -10,20 +10,29 @@
  * lands in the same commit as the rest of the edits.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { ws, useWs, readText, readMany, writeText, deleteFile, listFiles, liveDocs, flushEdits, refreshThreads } from './workspace.js';
-import { STUDIO, docAbs, docRel } from '../config.js';
+import { ws, useWs, behind, discard, readBase, readText, readMany, writeText, deleteFile, listFiles, liveDocs, flushEdits, refreshThreads } from './workspace.js';
+import { STUDIO, docAbs, docRel, isDocPath } from '../config.js';
 import {
-  parseSummary, serializeSummary, flatten, findById, findByPath, removeNode, moveNode, insertNode,
+  parseSummary, serializeSummary, flatten, keepIds, findById, findByPath, removeNode, moveNode, insertNode,
   renameNode, newPageNode, newGroup, pathForNewPage, setKind, isOwnGroup, toolboxGroups, withOwnGroup,
 } from '../../core/summary.js';
 import { parsePage } from '../../core/gitbook/parse.js';
-import { keptAddresses, MOVED, LEGACY, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
+import { keptAddresses, MOVED, LEGACY, movedSince, planMove, readLegacy, readMoved, recordMoves, relink } from '../../core/addresses.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 import { isOwnPage, neededSlugs } from '../../../pages/toolbox/address.js';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
 
 let parsedFor = null;
 let parsed = null;
+
+function read(text) {
+  if (parsedFor !== text) {
+    const tree = parseSummary(text);
+    parsed = parsed ? keepIds(parsed, tree) : tree;
+    parsedFor = text;
+  }
+  return parsed;
+}
 
 /** The current tree (parsed SUMMARY.md, drafts included). */
 export function useSummary() {
@@ -38,23 +47,11 @@ export function useSummary() {
       live = false;
     };
   }, [draft, rev, branch]);
-  return useMemo(() => {
-    if (text == null) return null;
-    if (parsedFor !== text) {
-      parsed = parseSummary(text);
-      parsedFor = text;
-    }
-    return parsed;
-  }, [text]);
+  return useMemo(() => (text == null ? null : read(text)), [text]);
 }
 
 export async function currentTree() {
-  const text = (await readText(STUDIO.summaryPath)) ?? '';
-  if (parsedFor !== text) {
-    parsed = parseSummary(text);
-    parsedFor = text;
-  }
-  return parsed;
+  return read((await readText(STUDIO.summaryPath)) ?? '');
 }
 
 async function writeTree(tree) {
@@ -179,6 +176,41 @@ export async function renamePage(rel, title) {
   await editPageFile(docAbs(rel), (cur) => ({ ...cur, title }));
 }
 
+/** The page as it was last saved, or null for one that never was. `moved`: it got another address since. */
+export async function savedPage(rel) {
+  const { moved } = await addressTables();
+  const now = movedSince(listFiles().map((f) => docRel(f.path)), moved);
+  let from = rel;
+  let text = await readBase(docAbs(rel));
+  if (text == null) {
+    from = Object.values(ws.get().drafts).filter((d) => d.delete && isDocPath(d.path)).map((d) => docRel(d.path)).find((old) => now.get(old) === rel);
+    if (!from || (text = await readBase(docAbs(from))) == null) return null;
+  }
+  // (links on it to pages that moved since follow them)
+  return { text: relink(text, from, rel, now), moved: from !== rel };
+}
+
+/** Take back what she changed on a page. An address she gave it stays: its old one leads there already. */
+export async function discardPage(rel) {
+  await flushEdits();
+  const saved = await savedPage(rel);
+  if (!saved) return;
+  const path = docAbs(rel);
+  if (saved.text === (await readBase(path))) discard(path);
+  else {
+    await writeText(path, saved.text);
+    ws.set((s) => ({ rev: s.rev + 1 }));
+  }
+  const { title } = parsePage(saved.text);
+  if (title) await setNavTitle(rel, title);
+}
+
+/** Where the page that was the file `rel` is now, or null. */
+export async function whereNow(rel) {
+  const { moved } = await addressTables();
+  return movedSince(listFiles().map((f) => docRel(f.path)), moved).get(rel) || null;
+}
+
 /** Set the sidebar title only (called while typing in the editor's title). */
 export async function setNavTitle(rel, title) {
   const tree = await currentTree();
@@ -210,6 +242,9 @@ export async function changeAddress(id, word) {
   const tree = structuredClone(await currentTree());
   const { files } = (await planAddress(id))(word);
   if (!files.size) return files;
+  // Her text goes to the new file; what a colleague added to the old one since wouldn't be in it.
+  for (const rel of files.keys())
+    if (await behind(docAbs(rel))) throw new Error(`Someone else changed “${findByPath(tree, rel)?.node.title || rel}” while you were writing in it. Save first, and then give it its new address.`);
   const live = await liveDocs();
   const { movedText, legacyText } = await addressTables();
   const pages = listFiles().map((f) => docRel(f.path)).filter((rel) => rel.endsWith('.md') && docAbs(rel) !== STUDIO.summaryPath);

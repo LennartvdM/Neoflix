@@ -84,3 +84,14 @@ test('two new pages in the same place: no question', () => {
   const f = combineFile({ path, base: '* [A](a.md)\n', mine: '* [A](a.md)\n* [B](b.md)\n', live: '* [A](a.md)\n* [C](c.md)\n' });
   assert.equal(f.text, '* [A](a.md)\n* [C](c.md)\n* [B](b.md)\n');
 });
+
+test('words that became editable since she began don’t cost her hers', () => {
+  const path = 'website/pages/home/content.js';
+  const old = (t) => `export let TAGLINE = '${t}';\n`;
+  const now = (t) => `export let TAGLINE = '${t}';\nexport const FOOTER = { line: 'New.' };\n`;
+  assert.equal(combineFile({ path, base: old('One.'), mine: old('Hers.'), live: now('One.') }).text, now('Hers.'));
+  assert.ok(combineFile({ path, base: old('One.'), mine: old('Hers.'), live: now('Theirs.') }).pieces, 'both changed it: she is asked');
+  // What has no place in the file as it is now is asked about, never dropped.
+  const f = combineFile({ path, base: `// a\n${old('One.')}`, mine: `// b\n${old('One.')}`, live: now('One.') });
+  assert.ok(f.whole);
+});

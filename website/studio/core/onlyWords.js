@@ -105,17 +105,19 @@ export function onlyWords(path, before, after) {
 /**
  * The file as it is now, with the words of an earlier version: what
  * restoring that version means for a content module, whose code may have
- * moved on. null when the old words no longer fit.
+ * moved on. What the earlier version doesn't have yet (words that became
+ * editable since) stays as it is now. null when the old words no longer fit.
  */
 export function withWordsOf(path, now, then) {
   const names = namesIn(path);
   if (!names) return null;
   try {
     const old = take(then, names).values;
+    if (!old.length) return null;
     let out = now;
     for (const v of take(now, names).values.reverse()) {
       const was = old.find((o) => o.name === v.name);
-      if (!was) return null;
+      if (!was) continue;
       out = out.slice(0, v.start) + then.slice(was.start, was.end) + out.slice(v.end);
     }
     return onlyWords(path, now, out) ? out : null;

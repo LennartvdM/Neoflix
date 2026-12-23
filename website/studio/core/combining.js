@@ -26,12 +26,14 @@ function settled(path, clash) {
 export function combineFile({ path, base, mine, live, binary }) {
   if (binary || base == null || mine == null || live == null) return { path, whole: { mine, live }, binary: !!binary };
   const code = !!namesIn(path);
+  const whole = { path, whole: { mine, live } };
   if (code) {
     // Only the words are put together, in live's code.
-    base = withWordsOf(path, live, base);
-    mine = withWordsOf(path, live, mine);
-    if (mine === null) return { path, text: live };
-    if (base === null) return { path, whole: { mine, live } };
+    const [was, changed] = [withWordsOf(path, live, base), withWordsOf(path, live, mine)];
+    if (was === null || changed === null) return whole;
+    // She changed something, and it has no place in live's file: that is hers to know, not ours to drop.
+    if (was === changed && base !== mine) return whole;
+    [base, mine] = [was, changed];
   }
   let pieces = combineText(base, mine, live).map((p) => {
     const pick = typeof p === 'string' ? null : settled(path, p);
@@ -40,7 +42,7 @@ export function combineFile({ path, base, mine, live, binary }) {
   // What a choice makes of a content module has to be that module still.
   if (code) {
     const fits = (pick) => onlyWords(path, live, finish(pieces, clashesIn(pieces).map(() => pick)));
-    if (!fits('mine') || !fits('live')) return { path, whole: { mine, live } };
+    if (!fits('mine') || !fits('live')) return whole;
     pieces = pieces.map((p) => (typeof p === 'string' || !p.both || fits('both') ? p : { ...p, both: undefined }));
   }
   return clashesIn(pieces).length ? { path, pieces } : { path, text: finish(pieces, []) };

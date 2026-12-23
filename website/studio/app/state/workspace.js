@@ -257,6 +257,7 @@ async function connect(b) {
   refreshChangeRequests();
   refreshThreads();
   published(false);
+  meetTabs();
 }
 
 /** Is what was published on the site yet? (lib/goneLive.js, which reads this file: hence loaded when needed) */
@@ -288,11 +289,33 @@ function greetBack(user) {
  * branch they were typed on, and a save in flight finishes first — its
  * results belong to the branch it started on.
  */
-export async function switchBranch(branch, opts = {}) {
-  await flushEditors();
-  if (saving) await saving.catch(() => {});
-  await flushPersist();
-  return enterBranch(branch, opts);
+export const switchBranch = (branch, opts = {}) =>
+  whileSwitching(async () => {
+    await flushEditors();
+    if (saving) await saving.catch(() => {});
+    await flushPersist();
+    return enterBranch(branch, opts);
+  });
+
+// On the way from one branch to another nothing is saved: a save would take
+// the edits of the one to the other. They are kept on this device meanwhile.
+let switching = null;
+function whileSwitching(work) {
+  clearTimeout(autosaveTimer);
+  const before = switching;
+  const mine = (async () => {
+    await before?.catch(() => {});
+    return work();
+  })();
+  switching = mine;
+  const done = () => {
+    if (switching === mine) switching = null;
+  };
+  mine.then(done, () => {
+    done();
+    if (Object.keys(ws.get().drafts).length) scheduleAutosave(); // still where she was
+  });
+  return mine;
 }
 
 // Set while drafts were just carried from one branch to another: an editor
@@ -323,6 +346,8 @@ async function enterBranch(branch, { quiet = false, carry = false } = {}) {
     drafts = Object.fromEntries(entries.map(([, d]) => [d.path, d]));
     carried = null;
     replaced.clear();
+    taken.clear();
+    for (const d of Object.values(drafts)) if (d.content != null) taken.set(d.path, { sha: d.baseSha ?? null, text: d.content });
   }
   cache = new Map();
   inflight = new Map();
@@ -572,10 +597,18 @@ export async function writeBinary(path, base64, opts = {}) {
   putDraft({ path, base64, baseSha, updatedAt: Date.now() });
 }
 
+/** Did someone else change this file since the version her unsaved edit was made from? */
+export async function behind(path) {
+  const d = ws.get().drafts[path];
+  return !!d?.baseSha && !d.delete && d.baseSha !== (await baseShaOf(path));
+}
+
 export async function deleteFile(path) {
   const no = !ws.get().drafts[path] && notTheirs(path, false);
   if (no) throw no;
-  const sha = await baseShaOf(path);
+  const there = await baseShaOf(path);
+  // (she deletes the version she had: what someone added to it since is asked about)
+  const sha = there && (ws.get().drafts[path]?.baseSha ?? there);
   if (sha == null) {
     // New, and being committed right now: dropping the draft wouldn't stop
     // that commit, and the file would stay on the branch after she removed
@@ -614,6 +647,56 @@ function undoDraft(path) {
 }
 
 export const isDirty = (path) => !!ws.get().drafts[path];
+
+// ---------------------------------------------------------------------------
+// the Studio in more than one tab
+// ---------------------------------------------------------------------------
+
+// A tab that opens takes the unsaved edits of this device along, and so holds
+// the same ones as the tab they were typed in. Whichever saves first says so;
+// the others go along to the change request it made, without what is saved
+// now. Otherwise each would save them again, in a change request of its own.
+let tabs = null;
+function meetTabs() {
+  if (tabs || typeof BroadcastChannel === 'undefined') return;
+  tabs = new BroadcastChannel('neoflix-studio-saved');
+  tabs.unref?.(); // Node, in the tests
+  let after = Promise.resolve();
+  tabs.onmessage = ({ data }) => (after = after.then(() => savedElsewhere(data)).catch((e) => console.warn('[studio] saved in another tab', e)));
+}
+const tellTabs = (from, to, files) => tabs?.postMessage({ scope: scope(), from, to, files });
+
+/** Another tab saved `files` ([{ path, sha }], sha null for a removal), edited on `from`, to the branch `to`. */
+async function savedElsewhere({ scope: whose, from, to, files }) {
+  const mine = () => ws.get().phase === 'ready' && whose === scope() && ws.get().branch === from;
+  if (!mine()) return;
+  await flushEditors();
+  if (saving) await saving.catch(() => {});
+  if (!mine()) return; // it saved to a change request of its own meanwhile
+  if (to === from) await refresh();
+  else await whileSwitching(() => enterBranch(to, { quiet: true, carry: true }));
+  for (const { path, sha } of files) {
+    const d = ws.get().drafts[path];
+    if (!d) continue;
+    const same = d.delete ? sha === null : sha === (await gitBlobSha(d.base64 != null ? base64ToBytes(d.base64) : d.content));
+    if (ws.get().drafts[path] !== d) continue; // typed on
+    if (same) {
+      rememberSaved(path, d.baseSha, sha);
+      dropDraft(path);
+    } else if (taken.get(path)?.sha === d.baseSha) typedOn.set(path, taken.get(path));
+  }
+  if (to === from) return;
+  ws.set((s) => ({ rev: s.rev + 1 }));
+  if (Object.keys(ws.get().drafts).length) scheduleAutosave();
+  await refreshChangeRequests();
+  const cr = ws.get().crs.find((c) => c.branch === to);
+  toast(`You saved in another tab. This one goes on in the same change request${cr ? `, ${quote(cr.title)}` : ''}.`, { timeout: 7000 });
+}
+
+// The unsaved edits this tab began with: path → { sha, text }. What another tab
+// saved of the same page is compared with these, or the words both tabs had
+// would be a change of each, and clash with themselves.
+const taken = new Map();
 
 // ---------------------------------------------------------------------------
 // saving
@@ -744,6 +827,7 @@ export function save(opts = {}) {
     if (!opts.auto) showReauth();
     return Promise.reject(new StudioError('auth', 'Sign in again to save. Your edits are kept on this device.'));
   }
+  if (switching) return Promise.resolve(null);
   if (saving) return saving.then(() => (Object.keys(ws.get().drafts).length ? save(opts) : null));
   saving = doSave(opts)
     .catch((e) => {
@@ -824,7 +908,7 @@ async function linksFollow() {
   for (const d of Object.values(ws.get().drafts)) {
     const known = followed.get(d.path) || [];
     if (!isPage(d.path) || d.delete || d.baseSha == null || d.content == null || known[0] === d.content) continue;
-    const texts = [...new Set([await readBase(d.path), ...known])].filter((t) => t != null && t !== d.content);
+    const texts = [...new Set([(await textOf(d.path, d.baseSha)) ?? (await readBase(d.path)), ...known])].filter((t) => t != null && t !== d.content);
     const found = new Map();
     const still = []; // these name a heading that is gone, and nothing came for it
     for (const text of texts) {
@@ -868,15 +952,58 @@ async function followHeadings() {
   if (all.stay) toast(`You renamed a heading. ${links(all.stay)} to it on pages you don’t look after still ${goes(all.stay)} to the old words: tell an admin`, { timeout: 9000 });
 }
 // Never keeps words from being saved: Site health finds the links that are left.
+/**
+ * She writes in a page that someone else gave another address meanwhile: her
+ * words go to the page where it is now, instead of making a second one at the
+ * old address. A page that was deleted leaves a redirect as well, to the one
+ * above it; that one doesn't have this page's text, and is left alone.
+ */
+async function goAlongWithMoves() {
+  const mine = Object.values(ws.get().drafts).filter((d) => isDocPath(d.path) && d.path !== STUDIO.summaryPath && !d.delete && d.content != null && d.baseSha);
+  const { branch, head, files } = ws.get();
+  if (!mine.length || ((await backend.head(branch)) === head && mine.every((d) => files.some((f) => f.path === d.path)))) return;
+  const list = await backend.listTree(branch, STUDIO.docsRoot);
+  const there = new Set(list.map((f) => f.path));
+  const gone = mine.filter((d) => !there.has(d.path));
+  if (!gone.length) return;
+  const now = movedSince([...there].filter(isDocPath).map(docRel), readMoved((await backend.readFile(branch, MOVED))?.content || ''));
+  const lines = (t) => t.split('\n').map((l) => l.trim()).filter(Boolean);
+  let went = 0;
+  for (const { path } of gone) {
+    const to = now.get(docRel(path));
+    const at = to && `${STUDIO.docsRoot}/${to}`;
+    const d = ws.get().drafts[path];
+    if (!at || !d || ws.get().drafts[at]) continue;
+    const [was, theirs] = [await textOf(path, d.baseSha), (await backend.readFile(branch, at))?.content];
+    if (was == null || theirs == null) continue;
+    const here = (t) => relink(t, docRel(path), to, now);
+    const kept = new Set(lines(theirs));
+    const old = lines(here(was));
+    if (old.filter((l) => kept.has(l)).length < old.length / 2) continue;
+    // What she changed is read against the text she had, as it stands at the new address.
+    typedOn.set(at, { sha: d.baseSha, text: here(was) });
+    putDraft({ ...d, path: at, content: here(ws.get().drafts[path].content), updatedAt: Date.now() });
+    dropDraft(path);
+    went++;
+  }
+  if (!went) return;
+  cache = new Map();
+  inflight = new Map();
+  ws.set((s) => ({ files: list, rev: s.rev + 1 }));
+  toast(`Someone else gave ${went === 1 ? 'a page you were writing in' : 'pages you were writing in'} another address. Your words are on ${went === 1 ? 'the page' : 'the pages'} where ${went === 1 ? 'it is' : 'they are'} now`, { timeout: 9000 });
+}
+
 const headingsFollow = () => followHeadings().catch((e) => console.warn('[studio] links to headings', e));
 
 async function doSave({ message, auto = false, crTitle } = {}) {
   clearTimeout(autosaveTimer);
   await flushEditors();
+  await goAlongWithMoves();
   await headingsFollow();
   await settleAddresses();
   await flushPersist();
   let { branch, live } = ws.get();
+  const from = branch;
   let list = Object.values(ws.get().drafts);
   if (!list.length) return null;
   const crMode = viaChangeRequests();
@@ -964,6 +1091,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       save: { status: Object.keys(s.drafts).length ? 'dirty' : 'saved', at: Date.now(), error: null, conflicts: null },
     }));
     if (Object.keys(ws.get().drafts).length) scheduleAutosave();
+    tellTabs(from, branch, list.map((d, i) => ({ path: d.path, sha: entries[i].sha })));
     if (branch === live) published();
     return res;
   } catch (e) {
@@ -1115,7 +1243,8 @@ export async function openChangeRequest(title, { description = '', carryDrafts =
   const meta = { branch: name, title, description, autoTitle: !!autoTitle, createdAt: new Date().toISOString() };
   await idbSet(pendingKey(name), meta);
   ws.set((s) => ({ pending: { ...s.pending, [name]: meta } }));
-  await enterBranch(name, { quiet: true, carry: carryDrafts });
+  const enter = () => enterBranch(name, { quiet: true, carry: carryDrafts });
+  await (fromSave ? enter() : whileSwitching(enter));
   // (a save that opens one says so itself, once the save has gone through)
   if (!fromSave) toast(`Change request ${quote(title)} started — it opens for review when you first save`);
   return { ...meta, status: 'draft', id: null };
@@ -1154,7 +1283,7 @@ export async function discardPending(branch) {
     delete pending[branch];
     return { pending };
   });
-  if (ws.get().branch === branch) await enterBranch(ws.get().live, { quiet: true });
+  if (ws.get().branch === branch) await whileSwitching(() => enterBranch(ws.get().live, { quiet: true }));
   await backend.deleteBranch(branch).catch(() => {});
 }
 

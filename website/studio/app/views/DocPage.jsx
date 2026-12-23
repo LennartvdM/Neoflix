@@ -19,16 +19,16 @@ import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
 import { editorExtensions, commentKey } from '../editor/extensions.jsx';
 import { FormattingToolbar, TableToolbar, LinkPeek } from '../editor/Toolbars.jsx';
 import BlockHandle from '../editor/BlockHandle.jsx';
-import { ws, useWs, readVersion, writeText, discard, onBeforeSave, onLinksFollow, tookEdits } from '../state/workspace.js';
+import { ws, useWs, readVersion, writeText, onBeforeSave, onLinksFollow, tookEdits } from '../state/workspace.js';
 import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
-import { setNavTitle, useSummary, findByPath, flatten } from '../state/tree.js';
+import { discardPage, savedPage, setNavTitle, useSummary, whereNow, findByPath, flatten } from '../state/tree.js';
 import { isOwnPage } from '../../../pages/toolbox/address.js';
 import { NEWS_MAX, writeNews } from '../../../pages/toolbox/news.js';
 import { checkedOn, inWords, isDue, progress } from '../../../pages/toolbox/checked.js';
 import { covers } from '../../core/grants.js';
-import { href } from '../lib/router.js';
+import { go, href } from '../lib/router.js';
 import { useGranted } from '../state/mine.js';
 import { liveUrlFor, usePagesIndex } from '../state/pages.js';
 import { docAbs } from '../config.js';
@@ -164,6 +164,14 @@ function PageSkeleton() {
 }
 
 function MissingPage({ rel }) {
+  // It may only have another address now: someone moved it while she had it open, or this is an old link.
+  useEffect(() => {
+    let live = true;
+    whereNow(rel).then((to) => live && to && go('docs', to), () => {});
+    return () => {
+      live = false;
+    };
+  }, [rel]);
   return (
     <Empty
       icon={FileQuestion}
@@ -401,6 +409,17 @@ function Editor({ rel, path, text, dirty, version, hand, onKept, onWrite }) {
     return () => editor.view.dom.removeEventListener('studio:thread', on);
   }, [editor]);
 
+  // What *Discard changes* goes back to. A page that was never saved has nothing to go back to.
+  const [last, setLast] = useState(null);
+  useEffect(() => {
+    if (!dirty) return undefined;
+    let live = true;
+    savedPage(rel).then((v) => live && setLast(v), () => {});
+    return () => {
+      live = false;
+    };
+  }, [dirty, rel]);
+
   const changeTitle = (t) => {
     setTitle(t);
     schedule();
@@ -471,13 +490,17 @@ function Editor({ rel, path, text, dirty, version, hand, onKept, onWrite }) {
                     Add cover
                   </Button>
                 )}
-                {dirty && (
+                {dirty && last && (
                   <Button
                     size="sm"
                     variant="ghost"
                     icon={RotateCcw}
                     onClick={async () => {
-                      if (await ask.confirm({ title: 'Discard your changes to this page?', message: 'The page goes back to its last saved version.', tone: 'danger', confirmLabel: 'Discard' })) discard(path);
+                      const message = `The page goes back to its last saved version.${last.moved ? ' It keeps the address you gave it.' : ''}`;
+                      if (await ask.confirm({ title: 'Discard your changes to this page?', message, tone: 'danger', confirmLabel: 'Discard' })) {
+                        clearTimeout(navTimer.current);
+                        discardPage(rel).catch((e) => toast(`Couldn’t put the page back: ${e.message}`, { tone: 'error' }));
+                      }
                     }}
                   >
                     Discard changes

@@ -102,6 +102,19 @@ export function flatten(tree) {
   return out;
 }
 
+/** Give the entries of a tree that was read again the ids they had: a question on her screen may still name one. */
+export function keepIds(before, tree) {
+  const known = new Map();
+  const key = (kind, name) => `${kind} ${name}`;
+  const note = (k, id) => known.set(k, [...(known.get(k) || []), id]);
+  for (const g of before.groups) note(key('g', g.title), g.id);
+  for (const { node } of flatten(before)) note(key('p', node.path ?? node.title), node.id);
+  const was = (k, id) => known.get(k)?.shift() ?? id;
+  for (const g of tree.groups) g.id = was(key('g', g.title), g.id);
+  for (const { node } of flatten(tree)) node.id = was(key('p', node.path ?? node.title), node.id);
+  return tree;
+}
+
 export function findById(tree, id) {
   return flatten(tree).find((e) => e.node.id === id) || null;
 }
@@ -159,14 +172,21 @@ export function moveNode(tree, id, where) {
 
 export function insertNode(tree, node, where) {
   const t = clone(tree);
+  // Its place is gone (someone removed that page meanwhile): at the end, not nowhere.
+  const atTheEnd = () => {
+    let g = toolboxGroups(t).at(-1);
+    if (!g) t.groups.push((g = newGroup(null)));
+    g.items.push(node);
+    return t;
+  };
   if (where.group) {
     const g = t.groups.find((x) => x.id === where.group);
-    if (!g) return t;
+    if (!g) return atTheEnd();
     g.items.splice(where.index ?? g.items.length, 0, node);
     return t;
   }
   const ref = findById(t, where.before || where.after || where.inside);
-  if (!ref) return t;
+  if (!ref) return atTheEnd();
   if (where.inside) {
     ref.node.children.splice(where.index ?? ref.node.children.length, 0, node);
     return t;
