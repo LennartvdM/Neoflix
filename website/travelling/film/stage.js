@@ -238,7 +238,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const p = spare.point.set(...point).project(camera);
       return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
     },
-    /** The one picture of a scene that tells it best, for who wants no motion. */
+    /** Whether they are where they were going (and not on the way there, or between two units). */
+    arrived(t) {
+      if (!now || now.next != null) return false;
+      const { name, prev, unit, since, start, from } = now;
+      return t >= (prev != null ? since + turnOf(name, prev, unit) : Math.max(start + on(name).journey, start < from ? from + BACK : 0));
+    },
+    /** The one picture of a scene that tells it best, for who wants no motion. Gives the second it is of: from there it can go on. */
     still(name, unit) {
       leaving.forEach((s) => (on(s.name).group.visible = false));
       if (now && now.name !== name) on(now.name).group.visible = false;
@@ -253,6 +259,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       by.cuts();
       after.cuts();
       api.draw(t);
+      return t;
     },
     draw(t) {
       if (!now) return;

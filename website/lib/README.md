@@ -5,6 +5,8 @@ anything — if you're looking for something a visitor sees, it's in `../pages/`
 
 - **`hooks/`** — viewport size, scroll position, section lifecycle,
   direction-aware navigation, document titles.
+- **`stillness.js`** — a visitor's "stop moving" (WCAG 2.2.2). `/travelling`
+  has a button for it; the other pages get theirs with the Studio's branch
 - **`utils/`** — asset URLs, the reduced-motion still-image swap
   (`reducedMedia.js`), markdown rendering, video element props.
 

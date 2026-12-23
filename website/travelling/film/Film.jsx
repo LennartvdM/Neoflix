@@ -15,7 +15,9 @@ import React, { useEffect, useRef, useState } from 'react';
  * has comfortably loaded"): the page and its words; an empty room;
  * whatever is heavy, while nothing moves; the pictures come evenly; and they come. Whoever goes on before that
  * does not wait for it. Without WebGL there is
- * no film and `onNone` says so. `still`: one picture per scene, no motion.
+ * no film and `onNone` says so. `still`: no motion (lib/stillness.js). What you
+ * were looking at stays as it is; anywhere you go meanwhile is one picture; and
+ * when it may move again it goes on from the picture that is there.
  */
 const GLIDE = 1.6;
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
@@ -106,8 +108,14 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     } else glideRef.current = null;
     wasRef.current = { w, h, scale, x, y, tall, at: placed };
     fit();
-    if (still) stageRef.current.still(scene, unit);
-    else {
+    if (still) {
+      // Stopped on the way: then you are there. Stopped where you are: not a hair moves.
+      const here = playedRef.current === `${scene} ${unit}` && stageRef.current.arrived(timeRef.current);
+      if (here) stageRef.current.draw(timeRef.current);
+      else timeRef.current = stageRef.current.still(scene, unit);
+      playedRef.current = `${scene} ${unit}`;
+      openRef.current = false;
+    } else {
       // A link to an answer: the card gives it at once, so the film is there too.
       const opens = openRef.current && !begins;
       // On to another before it had begun: then it begins with that.

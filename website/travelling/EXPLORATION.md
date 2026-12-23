@@ -19,8 +19,6 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **No button to stop the movement** here, while the site's other pages have one (`lib/stillness.js`, on the Studio's branch; WCAG 2.2.2).
-
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
 data, a question's `slug` is `id`, an answer with `parts` has no `b`, and a scene with real footage has `clip: { name, on: true }`. Take those parts over
@@ -58,6 +56,20 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 114. A button that stops it
+The film goes on by itself beside something to read, so it has to be stoppable (WCAG
+2.2.2), and there was no way to. Expected: a switch between "film" and the one
+picture per scene there already was for who asks their device for less motion. But then
+the picture jumps the moment you stop it, and that is not what stopping is.
+- Now: what you look at stays exactly as it is (`arrived` in `stage.js`). Stopped on
+  the way: you are there. Where you go meanwhile is one picture, words at once.
+  And it goes on from the picture that is there: `still` gives the second it is of, and
+  the film's clock is put there.
+- Top right, on the story and in the panel alike. Who has asked their device for
+  less motion starts still, and can now let it move.
+- `lib/stillness.js` is the Studio branch's own file, not a letter changed, so the two come
+  together without a fight. Not there for a device that spares data or has little memory: that has pictures anyway.
 
 ### 113. On the whiteboard: in front of the table, whole
 The owner, of the drawn audience: "You solved the intersecting table problem by cutting

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import CrossSection from './CrossSection.jsx';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
+import { setStill, useStill } from '../lib/stillness';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
 import WordsIn from './Words.jsx';
@@ -998,7 +999,7 @@ function Provenance({ q, u, tab, onLeave }) {
  * keys, the route and the signposts; only a narrow window, which has
  * neither of the last two, gets buttons for it.
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1082,6 +1083,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
         ))}
       </div>
       <div className="trv-console__whole" inert={hasWalked && !shut ? undefined : ''}>{children}</div>
+      {narrow || !films ? null : <Moves tab={tab} />}
       {narrow ? null : (
         <button type="button" className="trv-console__more" aria-expanded={open} aria-label={open ? 'Fewer controls' : 'More controls'} title={open ? 'Fewer controls' : 'More controls'} tabIndex={tab} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1180,16 +1182,36 @@ function AsPublished({ question, onLeave }) {
   );
 }
 
+/** Whether everything stands still: as the device asks, until the visitor says otherwise (`Moves`). */
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (!query?.addEventListener) return undefined;
-    const onChange = () => setReduced(query.matches);
+    const onChange = () => setStill(query.matches);
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
   }, []);
-  return reduced;
+  return useStill();
+}
+/** A device that spares data or has little memory gets pictures anyway: there is nothing to stop. */
+const SPARES = () => prefersReducedMedia() && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Stops everything that moves by itself, and lets it go on. What starts by
+ * itself, beside something to read, has to be stoppable (WCAG 2.2.2).
+ */
+function Moves({ tab }) {
+  const still = useStill();
+  const [spares] = useState(SPARES);
+  if (spares) return null;
+  const label = still ? 'Let it move' : 'Stop the movement';
+  return (
+    <button type="button" className="trv-moves" aria-label={label} title={label} tabIndex={tab} onClick={() => setStill(!still)}>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        {still ? <path d="M7 4.8v10.4l8.2-5.2z" /> : <path d="M6 5h2.6v10H6zM11.4 5H14v10h-2.6z" />}
+      </svg>
+    </button>
+  );
 }
 
 /**
@@ -1564,6 +1586,7 @@ export default function Travelling() {
                 </svg>
                 Neoflix
               </p>
+              {noFilm ? null : <Moves />}
               <button type="button" className="trv-wayin__skip" onClick={() => (closing ? go(q, u) : go(START.q, START.u))}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>
@@ -1587,6 +1610,7 @@ export default function Travelling() {
             q={q}
             u={u}
             narrow={flow}
+            films={!noFilm}
             walked={flow || trail.length > 1}
             onStep={(d) => go(q + d, u)}
             onHome={() => toStory(0)}
