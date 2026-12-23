@@ -1,0 +1,72 @@
+/**
+ * brings.js — somebody brings the recording along.
+ *
+ * It stands on wheels (stand.js), and wheels do not go by themselves. Where nobody
+ * asks for anything on the way (that is scenes/asks.js: there he walks ahead of it), he
+ * pushes it from behind: both hands on its edge, his weight in it. Was he at it already,
+ * he walks round the back of it; else he comes running after it. It stands where it has
+ * to: one more pat, and he goes. The place is for whoever came to see it.
+ *
+ *   const by = brings(scene, group)
+ *   by.goes(now, hero, { stops: 3.6 })   after `hero` is where it should be; `stops`: when it stands (s)
+ */
+import { clamp, ease, mix, seg, span } from './kit.js';
+import { BOX } from './hero.js';
+import { steps } from './handheld.js';
+import { grasp } from './acting.js';
+import { thinker } from './thinker.js';
+
+/** How long he takes to be at it, and to be gone again. */
+const AT = [0.1, 1.15];
+const GOES = 2.3;
+const FAR = -7.6; // out of any window
+
+export function brings(scene, group) {
+  const who = thinker(scene);
+  let from = null; // where he came from
+  return {
+    goes({ t, entered, left, clock }, hero, { stops = 3.6 } = {}) {
+      if (left) return;
+      const gone = stops + 0.75 + GOES;
+      if (t - entered > 0.5 || t > gone + 0.2) {
+        if (who.holds(group)) who.put({ ...(who.was() ?? {}), size: 0 }, clock);
+        return;
+      }
+      if (!who.holds(group)) {
+        from = who.near(clock) && who.was()?.size > 0.5 ? { ...who.was() } : null; // (gone out of the window is not there)
+        who.take(group, clock, from ? 0.35 : 0.01);
+      }
+      const [c, n] = [Math.cos(hero.ry), Math.sin(hero.ry)];
+      // On its left edge: `u` of its half width, `v` of its half height, `z` before it.
+      const on = (u, v, z) => [hero.x + (u * (BOX.w / 2) * c + z * n) * hero.s, hero.y + v * (BOX.h / 2) * hero.s, hero.z + (z * c - u * (BOX.w / 2) * n) * hero.s];
+      const edge = on(-1, 0, 0);
+      const spot = { x: edge[0] - 0.5, z: edge[2] + 0.12 };
+      const k = seg(t, ...AT, ease.sine);
+      const start = from ?? { x: FAR, z: -1.5, turn: Math.PI / 2 };
+      const round = Math.sin(Math.PI * k);
+      const pushes = seg(t, AT[1] - 0.25 + 0.35 * !from, AT[1] + 0.1 + 0.35 * !from) * (1 - seg(t, stops + 0.1, stops + 0.45));
+      const pat = span(t, stops + 0.4, stops + 0.55, stops + 0.6, stops + 0.8);
+      const off = seg(t, stops + 0.75, gone, ease.in);
+      const back = seg(t, stops + 0.6, stops + 1.1, ease.sine);
+      const x = mix(mix(start.x, spot.x, k), FAR, off);
+      // (Behind whoever still stands there: the room that is left goes by between him and us.)
+      const z = (from ? mix(start.z, spot.z, k) - 1.75 * round : mix(-1.5, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
+      // With his face to where he goes: round the back of it to the left, then to it; and off.
+      const turn = from ? mix(mix(start.turn, Math.PI * 1.5, seg(t, 0.05, 0.4)), Math.PI * 2.5, seg(t, AT[1] - 0.45, AT[1])) - Math.PI * 2 : Math.PI / 2;
+      const one = { x, z, turn: turn - Math.PI * back, look: 0.25 * pat, down: 0.1 * pushes, lean: 0.55 * pushes + 0.35 * (1 - k) * !from + 0.12 * back };
+      const f = steps(t, AT[0], gone, { every: 0.37 });
+      const walks = 1 - span(t, stops - 0.2, stops + 0.1, stops + 0.8, stops + 1.1);
+      const hand = (side) => {
+        const rest = [side * 0.4, 0.56 + 0.02 * f.x * side * walks, 0.12 + 0.1 * f.x * side * walks];
+        const to = grasp(one, on(-1.0, side < 0 ? 0.0 : -0.45, side < 0 ? 0.1 : 0.3));
+        const taps = side < 0 ? Math.max(pushes, pat) : pushes;
+        return rest.map((v, i) => mix(v, to[i], ease.sine(clamp(taps))));
+      };
+      const [l, r] = [hand(-1), hand(1)];
+      who.put({
+        ...one, y: 0.05 * Math.max(f.y, -0.2) * walks, roll: 0.045 * f.roll * walks, tall: 1, size: 1, bubble: 0, cam: 1,
+        lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2],
+      }, clock);
+    },
+  };
+}

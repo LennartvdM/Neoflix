@@ -32,6 +32,7 @@ import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, per
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
+import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
@@ -248,6 +249,7 @@ const only = (unit, n) => (unit === n ? 1 : 0);
 export default function kept({ scene }) {
   const group = new THREE.Group();
   const film = headcam(scene);
+  const by = brings(scene, group);
   const wanted = { need: [true, false], first: false };
   const lens = { ...film, of: 'kept', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
 
@@ -429,6 +431,7 @@ export default function kept({ scene }) {
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1 - seg(at.rest, 0, 0.18), says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
+      by.goes(now, hero, { stops: 2.6 });
       Object.assign(cam, there.cam);
 
       // A day, and a night.

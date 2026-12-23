@@ -32,6 +32,7 @@ import * as THREE from 'three';
 import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3, veil, wave } from '../kit.js';
 import { path } from '../hero.js';
 import { headcam } from '../headcam.js';
+import { brings } from '../brings.js';
 import { FLAT, screenOf } from '../carry.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
@@ -636,6 +637,7 @@ const PULSE = improv({ goes: [4.4, 5.8] }, { seed: 48, pause: [0.8, 5] });
 export default function changed({ scene }) {
   const group = new THREE.Group();
   const film = headcam(scene);
+  const by = brings(scene, group);
   const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const places = [leiden(), vienna(film)];
@@ -713,6 +715,7 @@ export default function changed({ scene }) {
       const full = span(t, 1.0, 2.1, 2.6, 4.2);
       hero.s *= 1 + 0.03 * full;
       Object.assign(hero, { ...FLAT, glass: 0, light: 0, stand: 1 });
+      by.goes({ t, entered, left, clock }, hero, { stops: 2.7 });
       const came = left ? 0 : film.take(group);
       const melt = Math.max(came * (1 - seg(entered, 0.2, 0.9)), clamp(out * 3));
       lens.on = film.holds(group) && melt < 0.995;

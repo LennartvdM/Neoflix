@@ -25,6 +25,7 @@
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
 import { headcam } from '../headcam.js';
+import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
 import { BOX, HOME } from '../hero.js';
 import { makeStand } from '../stand.js';
@@ -294,6 +295,7 @@ export default function room({ scene }) {
   const group = new THREE.Group();
   // What they are all looking at: the recording itself.
   const film = headcam(scene);
+  const by = brings(scene, group);
   const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'room', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(TOTAL);
@@ -357,6 +359,7 @@ export default function room({ scene }) {
       const [h, c] = [view('hero', HOME), prev === null ? { ...CAMERA_HOME, ...b.cam } : view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1 }));
+      by.goes({ t, entered, left, clock }, hero, { stops: 2.7 });
       for (const f in c) cam[f] = c[f];
       // Coming back to it from the other side, it is not there all at once.
       const back = returning(t, entered);

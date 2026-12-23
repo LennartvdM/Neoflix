@@ -28,6 +28,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
+import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
 import { improv, settles, whole } from '../improv.js';
 import { life, reel } from '../life.js';
@@ -121,6 +122,7 @@ function rimAt(k, out) {
 export default function shown({ scene }) {
   const group = new THREE.Group();
   const film = headcam(scene);
+  const by = brings(scene, group);
   const lens = { ...film, of: 'shown', on: false, whole: false };
 
   // The stones it goes along.
@@ -209,6 +211,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1, says: 0, alone: 1 }));
+      by.goes(now, hero, { stops: 3.9 });
       Object.assign(cam, there.cam); // the room's own picture, from the door on
 
       // Stones go by under it.

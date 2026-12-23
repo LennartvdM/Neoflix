@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { HEAD, INK, ROLE, clamp, clay, ease, grow, mesh, mix, person, query, seg, slab, span } from '../kit.js';
 import { ball, pill } from '../light.js';
 import { BOX } from '../hero.js';
+import { bar, tick } from '../blind.js';
 import { headcam } from '../headcam.js';
 import { plays } from '../carry.js';
 import { BROW, headset, thinker, MEETS } from '../thinker.js';
@@ -84,17 +85,6 @@ export function doctor({ asks = 0, turns = 0, pulls = 0, blind = 0, box = SCREEN
 }
 
 // ── what there is ────────────────────────────────────────────────────
-const bar = (r, long, stuff, x, y, turn) => {
-  const o = pill(r, long, stuff);
-  o.position.set(x, y, 0);
-  o.rotation.z = turn;
-  return o;
-};
-export function tick(stuff, k = 1) {
-  const g = new THREE.Group();
-  g.add(bar(0.045 * k, 0.14 * k, stuff, -0.115 * k, -0.035 * k, 0.75), bar(0.045 * k, 0.32 * k, stuff, 0.06 * k, 0.03 * k, -0.62));
-  return g;
-}
 const cross = (stuff) => new THREE.Group().add(bar(0.045, 0.27, stuff, 0, 0, 0.78), bar(0.045, 0.27, stuff, 0, 0, -0.78));
 function plays_(stuff) {
   const shape = new THREE.Shape([[-0.12, -0.17], [0.19, 0], [-0.12, 0.17]].map(([x, y]) => new THREE.Vector2(x, y)));
@@ -183,43 +173,6 @@ function clipboard() {
   };
   return g;
 }
-/** The blind over the screen. `.draw(box, k, there)`: k 1 it is down. */
-function makeBlind() {
-  const g = new THREE.Group();
-  const [w, h] = [BOX.w - 0.16, BOX.h - 0.14];
-  const roll = mesh(new THREE.CapsuleGeometry(0.1, w - 0.1, 8, 20), clay('#eef3fb'));
-  roll.rotation.z = Math.PI / 2;
-  const cloth = mesh(new THREE.BoxGeometry(w, 1, 0.03, 1, 1, 1), clay('#c9d6f4'));
-  const folds = Array.from({ length: 6 }, () => {
-    const o = mesh(new THREE.BoxGeometry(w, 0.018, 0.012), clay('#b3c3ea'), { cast: false });
-    g.add(o);
-    return o;
-  });
-  const hem = mesh(new THREE.CapsuleGeometry(0.045, w - 0.06, 6, 14), clay('#ffffff'));
-  hem.rotation.z = Math.PI / 2;
-  g.add(roll, cloth, hem);
-  g.draw = (box, k, there) => {
-    g.visible = there > 0.01;
-    g.position.set(box.x, box.y, box.z);
-    g.rotation.set(0, box.ry, 0);
-    g.scale.setScalar(box.s);
-    const z = BOX.d / 2 + 0.07;
-    roll.position.set(0, BOX.h / 2 + mix(-0.12, 0.06, there), BOX.d / 2 + mix(-0.12, 0.03, there));
-    const long = Math.max(clamp(k) * h, 0.03);
-    cloth.scale.y = long;
-    cloth.position.set(0, BOX.h / 2 - long / 2, z);
-    hem.position.set(0, BOX.h / 2 - long, z + 0.01);
-    hem.visible = cloth.visible = there > 0.9;
-    // It comes off the roll: the folds come down with it.
-    folds.forEach((o, i) => {
-      const y = long - ((i + 1) * h) / 7;
-      o.visible = y > 0.02 && there > 0.9;
-      o.position.set(0, BOX.h / 2 - y, z + 0.018);
-    });
-  };
-  return g;
-}
-
 /**
  * The scene. `places`: per unit, (p, n, r) => STATE; `reels`: how it is told
  * again (life.js); `folk`: who they are (`person`'s options, `size`);
@@ -234,24 +187,10 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
   const lens = { ...film, of: name, on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const who = thinker(scene);
   const people = folk.map(({ size = 1, ...how }) => person({ size, ...how }));
-  const blind = makeBlind();
   const speaks_ = ['doc', ...folk.map((_, i) => i)].map((id) => [id, balloon()]);
   const board = clipboard();
   const set = headset();
-  const teal = clay(INK.teal);
-  const plates = [0, 1, 2].map(() => {
-    const g = new THREE.Group();
-    const o = mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.07, 40), clay('#ffffff'));
-    o.rotation.x = Math.PI / 2;
-    const stem = pill(0.03, 0.16, clay(INK.sky));
-    stem.position.y = -0.3;
-    const is = tick(teal);
-    is.position.z = 0.07;
-    g.add(o, stem, is);
-    g.is = is;
-    return g;
-  });
-  group.add(...people, blind, ...speaks_.map(([, b]) => b), board, set, ...plates);
+  group.add(...people, ...speaks_.map(([, b]) => b), board, set);
   const more = props?.(group, film, wanted);
   let met = false; // he was there already when we set off
 
@@ -292,7 +231,7 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
       const melts = 1 - seg(out, 0, 0.8);
-      blind.draw({ ...s.box, x: hero.x }, s.blind, there * melts);
+      if (!left) Object.assign(hero, { shade: there, blind: s.blind, plates: s.plates * there, yes0: s.ticks[0], yes1: s.ticks[1], yes2: s.ticks[2] }); // they hang on the screen (blind.js)
 
       people.forEach((one, i) => {
         const it = s.folk[i];
@@ -312,7 +251,7 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
 
       if (!left && !who.holds(group)) {
         if (!again) {
-          met = who.near(clock);
+          met = who.near(clock) && who.was()?.size > 0.5;
           who.take(group, clock, met ? 0.6 : 0.01);
         } else if (entered > MEETS) who.take(group, clock, 0.01);
       }
@@ -343,14 +282,6 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
       board.rotation.set(-0.55 + s.board.tip, s.board.ry, 0, 'YXZ');
       board.wrote(s.wrote, s.writes ?? 0);
 
-      plates.forEach((g, i) => {
-        const [x, y, z] = on(s.box, (i - 1) * 0.68, 1, -0.55);
-        g.position.set(x, y + 0.42, z);
-        g.rotation.y = s.box.ry;
-        grow(g, s.plates * there * melts);
-        const k1 = s.ticks[i];
-        grow(g.is, k1 * (1 + 0.5 * Math.sin(Math.PI * clamp(k1))));
-      });
       more?.(s, { much: melts, clock, left, again });
     },
   };

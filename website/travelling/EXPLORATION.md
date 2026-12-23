@@ -14,7 +14,6 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- He pushes the rolling recording in `family` and `staff` only (103). In the other questions it still rolls by itself.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -51,6 +50,15 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 104. Somebody pushes it (2026-12-23)
+
+**Expected:** that a screen on wheels needs somebody, in every question and not only where he goes to ask something. **Built:** `brings.js`. In `shown`, `kept`,
+`firstlook`, `room` and `changed` the doctor pushes it from the left, his weight in it. If he was at it already he walks round the back of it, else he
+comes running after it. Then one pat, and he goes: the place is for whoever came to see it.
+**Found on the way,** and it was mine, from 103: when you left `family` or `staff` the blind and the three plates stayed hanging in the air while the
+screen rolled out from under them. They belong to the screen now, as its foot does (`blind.js`), go along and are rolled away.
+**Kept.**
 
 ### 103. No more gates; and a crew that cannot see it (2026-12-23)
 

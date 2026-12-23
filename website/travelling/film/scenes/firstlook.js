@@ -25,6 +25,7 @@ import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, voice, v3 } from '../kit.js';
 import { HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
+import { brings } from '../brings.js';
 import { plays } from '../carry.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, settles } from '../improv.js';
@@ -259,6 +260,7 @@ const number = (a, b, w) => {
 export default function firstlook({ scene }) {
   const group = new THREE.Group();
   const film = headcam(scene);
+  const by = brings(scene, group);
   const wanted = { need: [true, false], first: false };
   const lens = { ...film, of: 'firstlook', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(SLOTS + 7, { fine: true }); // and up to seven who are on their way out
@@ -289,6 +291,7 @@ export default function firstlook({ scene }) {
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
+      by.goes({ t, entered, left, clock }, hero, { stops: 2.6 });
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, prev === null ? 1 : w));
       // What happens is what whoever holds the camera goes along with.
       const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
