@@ -21,7 +21,7 @@ import { openPathInTab } from '../lib/tabPreview.js';
 import { IconButton } from '../components/ui.jsx';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { mayEdit } from '../../core/sitePages.js';
-import { ui } from '../state/ui.js';
+import { ui, useUi } from '../state/ui.js';
 import { useWs } from '../state/workspace.js';
 import { editorFor } from '../site/editors.js';
 import { pageIcon } from '../site/pageIcons.js';
@@ -38,6 +38,7 @@ export default function SitePage({ which }) {
   const Icon = pageIcon(page);
   const preview = useSettings((s) => s.sitePreview);
   const device = useSettings((s) => s.frameSite);
+  const spot = useUi((s) => (s.spot?.page === page.id ? s.spot.at : null));
   const framed = preview === 'split' && page.live;
   const docked = page.live && (preview === 'split' || preview === 'min') ? preview : undefined;
   useEffect(() => {
@@ -84,6 +85,7 @@ export default function SitePage({ which }) {
                 <SiteFrame
                   key={which}
                   path={page.live}
+                  spot={spot}
                   title={`Preview — ${page.name.toLowerCase()}, with your words`}
                   device={device}
                   devices={['laptop', 'tablet', 'phone']}

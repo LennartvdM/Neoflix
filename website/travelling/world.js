@@ -683,7 +683,10 @@ export const stepsBetween = (q, u, i, j) => Math.abs(q - i) + (u === j ? 0 : 1);
 export const roundHub = (u, d) => (u + d + UNITS.length) % UNITS.length;
 
 export const inWorld = (q, u) => q >= 0 && q < QUESTIONS.length && u >= 0 && u < UNITS.length;
-export const cellOf = (q, u) => QUESTIONS[q].cells[u];
+export const cellOf = (q, u) => {
+  const cell = QUESTIONS[q].cells[u];
+  return cell?.parts ? { ...cell, b: [...cell.parts, cell.all].filter(Boolean).join(' ') } : cell;
+};
 
 /** The cross-link between two questions, if they rest on the same source. */
 export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l.b === q && l.a === i));
@@ -764,14 +767,23 @@ export function isNeighbour(i, j, q, u, depth) {
 // /travelling?q=the-staffs-say&unit=vienna
 
 export function addressOf(q, u) {
-  return `?q=${QUESTIONS[q].slug}&unit=${UNITS[u].slug}`;
+  return `?q=${QUESTIONS[q].id}&unit=${UNITS[u].slug}`;
 }
 
 /** The place a query string names, or null if it names none. */
 export function placeAt(search) {
   const params = new URLSearchParams(search || '');
-  const q = QUESTIONS.findIndex((x) => x.slug === params.get('q'));
+  const q = QUESTIONS.findIndex((x) => x.id === params.get('q'));
   const u = UNITS.findIndex((x) => x.slug === params.get('unit'));
   if (q < 0 && u < 0) return null;
   return { q: Math.max(q, 0), u: Math.max(u, 0) };
+}
+
+/** The same for a spot: `#offer` is a sentence of the story, `#kept-for/vienna` an answer. { s } or { q, u }, or null. */
+export function spotAt(hash) {
+  const [id, unit] = String(hash || '').replace(/^#/, '').split('/');
+  const s = STORY.findIndex((beat) => beat.id === id);
+  if (s >= 0) return { s };
+  const q = QUESTIONS.findIndex((x) => x.id === id);
+  return q < 0 ? null : { q, u: Math.max(UNITS.findIndex((x) => x.slug === unit), 0) };
 }

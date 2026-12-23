@@ -3,6 +3,8 @@ import CrossSection from './CrossSection.jsx';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { assetUrl as media } from '../lib/utils/assetUrl';
+import { useContentVersion } from '../lib/contentVersion';
+import { isSideWindow } from '../pages/toolbox/previewChannel';
 import Film from './film/Film.jsx';
 import WordsIn from './Words.jsx';
 import { arrange } from './captions.js';
@@ -58,6 +60,7 @@ import {
   stepsToStory,
   stepsFromStory,
   cellOf,
+  spotAt,
   inWorld,
   isNeighbour,
   addressOf,
@@ -109,10 +112,10 @@ const carry = (state, to, landed) => [...(landed ? [nameOf(state)] : []), ...sta
 // 2026-12-22: the walk is the best part, and it could not be had back).
 const toldBy = (state, landed) => (landed ? { ...state.told, [sceneOf(state.s, state.q)]: true } : state.told);
 
-function init(start, onStory) {
+function init(start, onStory, s = 0) {
   return {
-    s: onStory ? 0 : null,
-    led: 0,
+    s: onStory ? s : null,
+    led: onStory ? Math.min(s, LED_IN - 1) : 0,
     closed: null,
     q: start.q,
     u: start.u,
@@ -887,7 +890,7 @@ function Hubs({ s, q, u, wide, onGo, onWide }) {
     const here = s == null && i === q;
     return (
       <button
-        key={question.slug}
+        key={question.id}
         type="button"
         className={`trv-hub${here ? ' on' : ''}`}
         style={{ left: at.x - HUB.r, top: at.y - HUB.r, '--r': `${HUB.r}px` }}
@@ -1109,7 +1112,7 @@ function Route({ q, u, seen, shown, onGo }) {
         const been = UNITS.some((unit, j) => seen[`${i}:${j}`]);
         return (
           <button
-            key={question.slug}
+            key={question.id}
             type="button"
             className={`trv-route__stop${i === q ? ' on' : ''}${been ? ' been' : ''}`}
             style={{ left: at(i) }}
@@ -1197,23 +1200,30 @@ function useReducedMotion() {
  * at the far end of the way in, and is walked from there: sentence to
  * sentence, into the first question, and on through the network. There
  * is no screen before the map. A link to a place (?q=…&unit=…) starts
- * at that place; so does a narrow screen, which shows a stack.
+ * at that place; so does a narrow screen, which shows a stack. A spot
+ * (`#offer`, `#kept-for/vienna`: `spotAt`) is a link too, also to a sentence.
+ *
+ * The words are the Studio's to change (`useContentVersion`), and its
+ * frame turns to what the editor is working on by such a spot.
  */
 export default function Travelling() {
-  const [linked] = useState(() => placeAt(window.location.search));
+  useContentVersion();
+  const [spot] = useState(() => spotAt(window.location.hash));
+  const [linked] = useState(() => (spot?.q != null ? spot : placeAt(window.location.search)));
   // Back from a source: the walk as it was left.
   const [back] = useState(() => {
     const left = leftWalk()?.state;
     return left && linked && left.q === linked.q && left.u === linked.u ? left : null;
   });
   useEffect(endWalk, []);
-  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && !isList()));
+  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && !isList(), spot?.s));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
   const [arriving, setArriving] = useState(!back);
   const [published, setPublished] = useState(() => !!back && leftWalk().published);
   const { scale, flow, form, w: stageW, h: stageH } = useFit();
-  const reduced = useReducedMotion();
+  // (In the Studio's frame every place is there at once.)
+  const reduced = useReducedMotion() || isSideWindow(window.name);
   const stageRef = useRef(null);
   const worldRef = useRef(null);
   const groundRef = useRef(null);
@@ -1304,6 +1314,19 @@ export default function Travelling() {
     setWideAt(null);
     dispatch({ type: 'story', s: k, landed: litRef.current });
   };
+  const toSpot = useRef(null);
+  toSpot.current = () => {
+    const to = spotAt(window.location.hash);
+    if (to?.q != null) {
+      setPublished(false);
+      go(to.q, to.u);
+    } else if (to && !flow) toStory(to.s);
+  };
+  useEffect(() => {
+    const turn = () => toSpot.current();
+    window.addEventListener('hashchange', turn);
+    return () => window.removeEventListener('hashchange', turn);
+  }, []);
   // One step along the path, from wherever the reader is. On the way in
   // there is only on and back; the last sentence leads into the first
   // question, and up from the first question is the last sentence again.
@@ -1509,7 +1532,7 @@ export default function Travelling() {
             <Film
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
-              begins={s === 0}
+              begins={s === 0 || (s != null && s === spot?.s)}
               back={returns && !!told?.[sceneOf(s, q)]}
               flightRef={flightRef}
               next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}

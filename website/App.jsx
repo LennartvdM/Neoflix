@@ -13,6 +13,7 @@ import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import ErrorBoundary from './shared/ErrorBoundary';
 import { say } from './shared/say.js';
+import WalkCard from './travelling/WalkCard';
 
 // Every page is its own chunk. Before this, one bundle carried all five
 // pages (each with both its desktop and mobile tree) plus the docs
@@ -31,8 +32,14 @@ const WatchTogetherPage = lazy(() => import('./pages/watch-together/WatchTogethe
 const SessionPage = lazy(() => import('./pages/session/SessionPage'));
 const ParentsPage = lazy(() => import('./pages/parents/ParentsPage'));
 const ProposalPage = lazy(() => import('./pages/proposal/ProposalPage'));
+// The travelling interface (website/travelling): the story, and the four units'
+// answers to the same questions, as places you move between. It has its own
+// chrome, so it renders outside the navbar and the slide.
+const Travelling = lazy(() => import('./travelling/Travelling'));
 // Pages made in the Studio, each at its own address, and “Page not found” for the rest.
 const OwnPage = lazy(() => import('./pages/own/OwnPage'));
+
+const TRAVELLING_ROUTE = /^\/travelling\/?$/;
 
 function AppShell() {
   const location = useLocation();
@@ -65,6 +72,18 @@ function AppShell() {
     }
     mainRef.current?.focus({ preventScroll: true });
   }, [location.pathname]);
+
+  if (TRAVELLING_ROUTE.test(location.pathname)) {
+    return (
+      <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
+        <ErrorBoundary>
+          <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#cfd9e8' }} />}>
+            <Travelling />
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+    );
+  }
 
   // The navbar, backdrop, and route slider each render independently.
   // They share a single source of truth — TransitionContext — for the
@@ -143,6 +162,9 @@ export default function App() {
     <Router basename={import.meta.env.BASE_URL?.replace(/\/$/, '') || ''}>
       <TransitionProvider>
         <AppShell />
+        {/* Outside every page: it comes along from the travelling
+            interface to the page of a source, and leads back. */}
+        <WalkCard />
       </TransitionProvider>
     </Router>
   );

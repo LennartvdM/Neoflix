@@ -17,6 +17,9 @@
  * for reading at full size (and never narrower than 720 pixels, scaled to
  * fit, so a narrow pane doesn't flip the site to its phone layout).
  *
+ * `spot`: a place on the page (`#spot` in its address) the frame turns to,
+ * for a page that listens to its own hash.
+ *
  * Moving to another page doesn't reload the site: the frame is told where
  * to go, and replaces its address rather than adding one, so the Studio's
  * Back button isn't spent paging through the preview.
@@ -37,7 +40,7 @@ export const DEVICES = {
 const FILL_MIN = 720;
 let made = 0;
 
-export default function SiteFrame({ path, title, device = 'laptop', devices = Object.keys(DEVICES), onDevice, actions, soft = false }) {
+export default function SiteFrame({ path, spot, title, device = 'laptop', devices = Object.keys(DEVICES), onDevice, actions, soft = false }) {
   const stage = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   useEffect(() => startTabPreview(), []);
@@ -91,7 +94,7 @@ export default function SiteFrame({ path, title, device = 'laptop', devices = Ob
         {box.w > 0 && box.h > 0 && scale > 0 && (
           <div className="st-sitepane-device" data-fill={!d.w || undefined} style={{ width: w * scale, height: h * scale }}>
             {/* A new frame per device: the window's name says whether it is a touch screen. */}
-            <Frame key={device} path={path} soft={soft} touch={!!d.touch} w={w} h={h} scale={scale} />
+            <Frame key={device} path={path} spot={spot} soft={soft} touch={!!d.touch} w={w} h={h} scale={scale} />
           </div>
         )}
       </div>
@@ -99,11 +102,11 @@ export default function SiteFrame({ path, title, device = 'laptop', devices = Ob
   );
 }
 
-function Frame({ path, soft, touch, w, h, scale }) {
+function Frame({ path, spot, soft, touch, w, h, scale }) {
   const ref = useRef(null);
   // The address it opens on. Later moves are made inside the frame (below);
   // changing `src` would add a step to the Studio tab's history.
-  const [src] = useState(path);
+  const [src] = useState(spot ? `${path}#${spot}` : path);
   const [name] = useState(() => `${SIDE_WINDOW}${touch ? SIDE_TOUCH : ''}-${(made += 1)}`);
   const [ready, setReady] = useState(false);
 
@@ -124,6 +127,18 @@ function Frame({ path, soft, touch, w, h, scale }) {
       /* not readable for a moment (mid-load): the next move tries again */
     }
   }, [path, soft, ready]);
+
+  useEffect(() => {
+    const win = ref.current?.contentWindow;
+    if (!win || !ready || !spot) return;
+    try {
+      if (win.location.hash === `#${spot}`) return;
+      win.history.replaceState(win.history.state, '', `#${spot}`);
+      win.dispatchEvent(new win.HashChangeEvent('hashchange'));
+    } catch {
+      /* mid-load: it opens at its beginning */
+    }
+  }, [spot, ready]);
 
   return (
     <>

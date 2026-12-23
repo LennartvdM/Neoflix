@@ -17,6 +17,7 @@ import { OPEN_SESSIONS, WATCH_PAGE } from './watch-together/content';
 import * as session from './session/content';
 import * as proposal from './proposal/content';
 import * as parents from './parents/content';
+import { QUESTIONS, STORY } from '../travelling/places.js';
 import { PUT_PAPERS } from './publications/draft';
 
 export const PUT = {
@@ -30,6 +31,10 @@ export const PUT = {
   'website/pages/neoflix/content.js': ({ PHONE_INTRO: intro, sections: v }) => {
     if (intro) assignInto(PHONE_INTRO, intro);
     if (v) assignInto(neoflixSections, v);
+  },
+  'website/travelling/places.js': ({ STORY: story, QUESTIONS: questions }) => {
+    if (story) assignInto(STORY, story);
+    if (questions) assignInto(QUESTIONS, questions);
   },
   'website/pages/lessons/content.js': ({ LESSONS_PAGE: words, LESSONS: v, LESSON_ANSWERS: answers, LESSON_SUBJECTS: subjects }) => {
     if (words) assignInto(LESSONS_PAGE, words);

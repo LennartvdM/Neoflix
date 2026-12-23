@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useContentVersion } from '../../lib/contentVersion';
+import { STORY } from '../places.js';
+import { footage } from './footage.js';
 
 /**
  * The film: one canvas over the whole stage, behind the caption and the
@@ -92,6 +95,10 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   };
   const placedRef = useRef(placed);
   placedRef.current = placed;
+  // A clip the editor switches off or on is out of or in the one picture. (Only then:
+  // to draw a scene takes a machine without a graphics card a second, and she is typing.)
+  useContentVersion();
+  const clips = still ? `${STORY.map((beat) => beat.clip?.on).join()} ${footage.came}` : '';
   const wasRef = useRef(null);
   const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current, placed());
   const fitRef = useRef(fit);
@@ -120,7 +127,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
       stageRef.current.draw(timeRef.current);
     }
-  }, [ready, scene, unit, still, w, h, scale, x, y, tall]);
+  }, [ready, scene, unit, still, clips, w, h, scale, x, y, tall]);
 
   // It opens: the empty room; everything that takes long, while nothing moves; and then it begins.
   const nextRef = useRef(next);

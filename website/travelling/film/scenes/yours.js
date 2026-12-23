@@ -29,6 +29,7 @@ import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { broll } from '../broll.js';
+import { clipOn } from '../../places.js';
 import { hold, poses } from '../acting.js';
 import { steps } from '../handheld.js';
 import { improv, whole } from '../improv.js';
@@ -90,7 +91,7 @@ export default function yours({ scene }) {
   // What it films is what they see: the same picture as over their head.
   const film = who.filmed(((w - 0.2) * PHONE.w) / ((h - 0.2) * PHONE.h));
   film.scale.set(w - 0.2, h - 0.2, 1);
-  const real = broll('setup', { h: 1, round: 0.1 });
+  const real = broll('setup', { h: 1, round: 0.1, on: () => clipOn('yours') });
   real.scale.set((w - 0.2) / (640 / 336), h - 0.2, 1);
   real.renderOrder = 6;
   front.add(pane, film, real);

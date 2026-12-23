@@ -13,6 +13,8 @@
  *   cd website && npm run dev                      # or any running copy of the site
  *   npm run bake:site-peeks -- --base http://localhost:5173
  *
+ * One page only: --only <page>.
+ *
  * Needs Playwright with its Chromium (`npm i -g playwright && npx
  * playwright install chromium`); it is not a dependency of the site, and
  * the build never runs this. Writes studio/app/assets/site-peeks/<page>.jpg:
@@ -31,7 +33,7 @@ const OUT = resolve(HERE, '../studio/app/assets/site-peeks');
 // How long each page needs to reach its resting first screen: the
 // homepage's opening runs for several seconds (the logo lands, then
 // Record, Reflect, Refine one word at a time, then the tagline).
-const SETTLE = { home: 10000 };
+const SETTLE = { home: 10000, travelling: 12000 };
 const PAGES = Object.fromEntries(
   SITE_PAGES.filter((p) => p.live).map((p) => [p.id, { path: `${p.live.replace(/\/$/, '')}/`, settle: SETTLE[p.id] || 2500 }]),
 );
@@ -61,13 +63,13 @@ try {
 }
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: SCALE,
   });
-  for (const [name, { path, settle }] of Object.entries(PAGES)) {
+  for (const [name, { path, settle }] of Object.entries(PAGES).filter(([name]) => !arg('only') || name === arg('only'))) {
     const page = await context.newPage();
     await page.goto(`${base}${path}`, { waitUntil: 'load' }); // not networkidle: the homepage's video keeps the network busy
     await page.waitForTimeout(settle);

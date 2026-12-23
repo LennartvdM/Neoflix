@@ -76,6 +76,14 @@ export const ROUTE_META = {
     description:
       'Neoflix sets no cookies and shows no ads. What the site counts, what stays in your browser, and how editors who sign in with Google are handled.',
   },
+  '/travelling': {
+    title: `Four units, the same questions | ${SITE_NAME}`,
+    description:
+      'A design study: how four neonatal units answer the same questions about recording and reviewing care, as places you travel between.',
+    // A design study: reachable by link, but it points at the homepage and
+    // stays out of the sitemap.
+    canonicalPath: '/',
+  },
   '/toolbox': {
     title: `Toolbox | ${SITE_NAME}`,
     description:

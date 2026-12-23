@@ -244,7 +244,16 @@ corner that shows (`face`, `wide`; `stillOf`). A new one needs both.
 
 The slips under a station (`under` in `places.js`) are links. `SOURCES`
 says where each is read: a page of this site, or the publisher's by DOI.
-A new name in `under` needs an entry there; `smoke-check.mjs` checks both.
+A new name in `under` needs an entry there; `studio/test/travelling.test.mjs` checks both.
+
+**The words are edited in the Studio** (*The story*, `site.pages.js`), so what
+stands in `STORY` and `QUESTIONS` is plain data and an `id` stays what it is. A
+scene with real footage has `clip: { name, on: true }` there and gives
+`broll()` `on: () => clipOn('<id>')`: that is its switch in the Studio. No check
+may depend on what the words are, or how long; `Words.jsx` makes them smaller
+on an upright screen when there are more. `#offer` or `#kept-for/vienna` in the address
+opens the page there (`spotAt`), which is how the Studio's preview follows
+the editor; there each scene is one still picture, footage included.
 The pages listed under "As published" (`TOOLBOX_TREE`) open the same way.
 Leaving for a page of ours keeps the walk in memory (`walk.js`), and the
 browser's Back restores it. So does the card you left: `WalkCard.jsx`,

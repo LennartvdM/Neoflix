@@ -26,7 +26,9 @@ import { useSortable } from '../lib/useSortable.js';
 import { getItems, removeItem } from '../../core/jsfields.js';
 import { offPageOf } from '../../core/sitePages.js';
 import { href } from '../lib/router.js';
-import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, standingUnder, staysLast, switchTo } from '../../core/describedPage.js';
+import { ui } from '../state/ui.js';
+import { assetUrl } from '../state/workspace.js';
+import { aOne, fault, fileOf, itemTitle, newItem, placeForNew, standingUnder, staysLast, switchTo, valueIn } from '../../core/describedPage.js';
 
 /** `page` never changes for a mounted editor (SitePage keys it by page), so neither does the number of hooks. */
 export default function DescribedEditor({ page, extras }) {
@@ -52,7 +54,7 @@ export default function DescribedEditor({ page, extras }) {
     </div>
   );
   if (!lists.length) return main;
-  const rails = lists.map((b) => <ItemList key={b.list} block={b} file={fileFor(b.list)} />);
+  const rails = lists.map((b) => <ItemList key={b.list} page={page} block={b} file={fileFor(b.list)} />);
   return (
     <div className="st-site-split">
       {rails.length > 1 ? <div className="st-site-tocs">{rails}</div> : rails}
@@ -65,6 +67,9 @@ export default function DescribedEditor({ page, extras }) {
 const usesText = (file, address) => !!file.latest()?.includes(address);
 
 const anchor = (block, item) => `sec-${block.list}-${item?.id}`;
+
+/** The page's preview turns to what she is working on, where the page can show one item (`spot` in site.pages.js). */
+const lookAt = (page, block, item, group) => block.spot && item?.id && ui.set({ spot: { page: page.id, at: `${item.id}${group?.spot ? `/${group.spot}` : ''}` } });
 
 /** Fields that exist once: a card with the block's name. */
 function Single({ block, fileFor, pictures }) {
@@ -120,7 +125,7 @@ function Items({ page, block, file, pictures, extras }) {
         const over = block.under && file.items(block.under.list).find((x) => x?.id === item?.[block.under.by]);
         const overBlock = block.under && page.edit.blocks.find((b) => b.list === block.under.list);
         return (
-        <article key={item?.id || i} className="st-pair st-site-article" id={anchor(block, item)}>
+        <article key={item?.id || i} className="st-pair st-site-article" id={anchor(block, item)} onFocus={(e) => !e.target.closest('.st-field-group') && lookAt(page, block, item)}>
           <header className="st-pair-head">
             <span className="st-pair-n">{i + 1}</span>
             <h3>{itemTitle(block, item)}</h3>
@@ -140,9 +145,16 @@ function Items({ page, block, file, pictures, extras }) {
             )}
           </header>
           <div className="st-site-article-body">
-            {block.fields.map((f) => (
-              <DescribedField key={f.at} field={f} file={file} path={`${block.list}[id=${item?.id}].${f.at}`} item={item} base={`${block.list}[id=${item?.id}]`} altPath={f.alt && `${block.list}[id=${item?.id}].${f.alt}`} pictures={pictures} />
-            ))}
+            <ItemFields fields={block.fields} item={item} base={`${block.list}[id=${item?.id}]`} file={file} pictures={pictures} />
+            {block.groups?.map((g) => {
+              const inIt = valueIn(item, g.at);
+              return (
+                <section key={g.at} className="st-field-group" aria-label={g.label} onFocus={() => lookAt(page, block, item, g)}>
+                  <h4>{g.label}</h4>
+                  {inIt == null ? <p className="st-hint-text">{g.none}</p> : <ItemFields fields={g.fields} item={inIt} base={`${block.list}[id=${item?.id}].${g.at}`} file={file} pictures={pictures} />}
+                </section>
+              );
+            })}
             {extras?.foot?.(block, item)}
           </div>
         </article>
@@ -159,13 +171,19 @@ function Items({ page, block, file, pictures, extras }) {
   );
 }
 
+/** The fields of one item. One that is `maybe` is only there for the items that have it. */
+const ItemFields = ({ fields = [], item, base, file, pictures }) =>
+  fields
+    .filter((f) => !f.maybe || valueIn(item, f.at) !== undefined)
+    .map((f) => <DescribedField key={f.at} field={f} file={file} path={`${base}.${f.at}`} item={item} base={base} altPath={f.alt && `${base}.${f.alt}`} pictures={pictures} />);
+
 function DescribedField({ field: f, file, path, item, base, altPath, pictures }) {
   if (f.type === 'picture') return <PictureField file={file} path={path} altPath={altPath} label={f.label} hint={f.hint} {...pictures} />;
   if (f.type === 'markdown') return <MarkdownField file={file} path={path} label={f.label} minRows={f.rows} />;
   if (f.type === 'day') return <DayField field={f} file={file} path={path} />;
   if (f.type === 'number') return <NumberField file={file} path={path} label={f.label} hint={f.hint} min={f.min} max={f.max} />;
   if (f.type === 'strings') return <StringListField file={file} path={path} label={f.label} hint={f.hint} addLabel={f.add} />;
-  if (f.type === 'switch') return <SwitchField field={f} file={file} />;
+  if (f.type === 'switch') return <SwitchField field={f} file={file} path={path} item={item} />;
   if (f.type === 'choice') return <ChoiceField field={f} file={file} path={path} />;
   if (f.type === 'page') return <PageField field={f} file={file} path={path} />;
   if (f.type === 'video') return <VideoPlace field={f} file={file} item={item} base={base} />;
@@ -236,21 +254,25 @@ function ChoiceField({ field: f, file, path }) {
 
 const localDay = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
 
-/** On or off, and the day it was switched. */
-function SwitchField({ field: f, file }) {
-  const on = !!file.get(f.at);
+/** On or off, and the day it was switched; for an item of a list, with a picture of what it switches (`still`). */
+function SwitchField({ field: f, file, path, item }) {
+  const on = !!file.get(path);
   const first = useRef(null);
-  first.current ||= { on, since: file.get(f.since) };
+  first.current ||= { on, since: f.since && file.get(f.since) };
   const page = offPageOf(f.at);
+  const still = f.still && valueIn(item, f.still.name);
   return (
-    <div className="st-field st-site-field">
-      <Toggle checked={on} label={f.label} onChange={(v) => file.setMany(switchTo(f, v, first.current, localDay()))} />
+    <div className="st-field st-site-field st-switch-field">
+      {still && <img src={assetUrl(`${f.still.in}${still}.webp`)} alt="" data-off={!on || undefined} />}
+      <div>
+      <Toggle checked={on} label={f.label} onChange={(v) => file.setMany(switchTo({ ...f, at: path }, v, first.current, localDay()))} />
       {f.hint && <div className="st-hint-text">{f.hint}</div>}
       {page && (
         <a className="st-switch-page" href={href('site', page.id)}>
           {on ? 'Change the words on the page' : 'Get its words ready first'}
         </a>
       )}
+      </div>
     </div>
   );
 }
@@ -293,9 +315,9 @@ function VideoPlace({ field: f, file, item, base }) {
  * key) to move it on the page, and the numbers follow. The ones in `last`
  * stay at the end.
  */
-function ItemList({ block, file }) {
+function ItemList({ page, block, file }) {
   const items = file.items(block.list);
-  const pinned = (i) => staysLast(block, items[i]);
+  const pinned = (i) => block.fixed || staysLast(block, items[i]);
   const sort = useSortable({
     count: items.length,
     place: (from, to) => placeDrop({ count: items.length, from, to, pinned }),
@@ -311,9 +333,10 @@ function ItemList({ block, file }) {
           href={`#${anchor(block, s)}`}
           {...sort.rowProps(i)}
           aria-keyshortcuts={pinned(i) ? undefined : 'Alt+ArrowUp Alt+ArrowDown'}
-          title={pinned(i) ? `${itemTitle(block, s)} stays at the end of the page` : 'Drag to change the order on the page'}
+          title={block.fixed ? undefined : pinned(i) ? `${itemTitle(block, s)} stays at the end of the page` : 'Drag to change the order on the page'}
           onClick={(e) => {
             e.preventDefault();
+            lookAt(page, block, s);
             document.getElementById(anchor(block, s))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
         >

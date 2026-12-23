@@ -30,6 +30,15 @@ export const rootOf = (at) => /^[A-Za-z_$][\w$]*/.exec(String(at))?.[0] || '';
 /** The file of `page` that holds the value `at` starts from, or undefined. */
 export const fileOf = (page, at) => Object.keys(page.files).find((path) => page.files[path].names.includes(rootOf(at)));
 
+/** All the fields of a block, those of its groups included, by their path in an item: `cells[0].h`, with `of` the group's name. */
+export const fieldsOf = (block) => [...(block.fields || []), ...(block.groups || []).flatMap((g) => g.fields.map((f) => ({ ...f, at: `${g.at}.${f.at}`, in: f.at, of: g.label })))];
+
+/** diffValue's steps inside an item, as a path: ['cells', 0, 'h'] → 'cells[0].h'. */
+const pathIn = (steps) => steps.reduce((all, s) => (typeof s === 'number' ? `${all}[${s}]` : typeof s === 'string' ? `${all}${all && '.'}${s}` : all), '');
+
+/** The value at `path` ('clip.on', 'cells[0]') of an item, or undefined. */
+export const valueIn = (item, path) => path.split(/[.[\]]+/).filter(Boolean).reduce((v, k) => v?.[k], item);
+
 /** What is wrong with a text for this field, as a sentence, or null. Only `email` and `needed` fields can be wrong. */
 export function fault(field, text) {
   const t = text.trim();
@@ -41,11 +50,11 @@ export function fault(field, text) {
 /**
  * What switching a `switch` field writes: { path: value }. `first` is how
  * it stood when she came to it, { on, since }: back to that is as if nobody
- * touched it.
+ * touched it. A switch without `since` keeps no day.
  */
 export const switchTo = (field, on, first, today) => ({
   [field.at]: on,
-  [field.since]: first && !!first.on === on ? first.since : today,
+  ...(field.since && { [field.since]: first && !!first.on === on ? first.since : today }),
 });
 
 const isId = (v) => typeof v === 'string' && v !== '';
@@ -88,12 +97,14 @@ export const itemTitle = (block, item) => String(item?.[block.title] || '').trim
  * page doesn't describe it.
  */
 export function describedAt(page, path) {
-  const [root, second, third] = path;
+  const [root, second, third, ...rest] = path;
   for (const block of page.edit?.blocks || []) {
     if (block.list) {
       if (block.list !== root) continue;
       const id = second && typeof second === 'object' ? second.id : undefined;
-      return { block, id, field: block.fields.find((f) => third !== undefined && [f.at, f.after, f.alt].includes(third)) };
+      const at = pathIn(path.slice(2));
+      const deep = rest.length > 0 && fieldsOf(block).find((f) => at === f.at || at.startsWith(`${f.at}.`) || at.startsWith(`${f.at}[`));
+      return { block, id, field: deep || fieldsOf(block).find((f) => third !== undefined && [f.at, f.after, f.alt].includes(third)) };
     }
     const at = path.filter((s) => typeof s === 'string').join('.');
     const field = block.fields.find((f) => at === f.at || at === f.alt || at === f.since || at.startsWith(`${f.at}.`));
@@ -113,7 +124,7 @@ export function problemsWith(page, valueAt) {
     if (!FIELD_TYPES.includes(f.type)) say(`“${f.at}” has the type ${f.type}, which isn't one of ${FIELD_TYPES.join(', ')}`);
     if (f.type !== 'video' && !f.label) say(`“${f.at}” has no label`);
     if (f.type === 'video' && !(f.after && f.within)) say(`the video “${f.at}” needs \`after\` and \`within\``);
-    if (f.type === 'switch' && !f.since) say(`the switch “${f.at}” needs \`since\`, where the day it was switched is kept`);
+    if (f.type === 'switch' && !f.since && !block.list) say(`the switch “${f.at}” needs \`since\`, where the day it was switched is kept`);
     if (f.type === 'choice' && !f.options && !(f.name && page.edit.blocks.some((b) => b.list === f.from) && fileOf(page, f.from) === fileOf(page, block.list || f.at))) say(`the choice “${f.at}” needs \`from\`, a list on the page in the same file, and \`name\`; or \`options\``);
     if (f.type === 'picture') {
       if (!isPictureFolder(page.pictures)) say(`“${f.at}” is a picture, so the page needs \`pictures\`: a folder of its own in website/public/`);
@@ -124,7 +135,7 @@ export function problemsWith(page, valueAt) {
   if (!page.edit?.blocks?.length) say('nothing to edit is described');
   const lists = new Set();
   for (const block of page.edit?.blocks || []) {
-    if (!block.fields?.length) say('a block has no fields');
+    if (!fieldsOf(block).length) say('a block has no fields');
     if (block.list) {
       if (lists.has(block.list)) say(`${block.list} is described twice`);
       lists.add(block.list);
@@ -140,8 +151,11 @@ export function problemsWith(page, valueAt) {
       const ids = items.map((x) => x?.id);
       if (!ids.every(isId) || new Set(ids).size !== ids.length) say(`every item of ${block.list} needs an \`id\` of its own`);
       if (block.add && 'id' in block.add) say(`\`add\` of ${block.list} can't have an id: each new item gets its own`);
-      for (const f of block.fields || []) checkField(f, block, () => {
-        for (const key of [f.at, f.alt].filter(Boolean)) if (items.length && !items.some((x) => x && key in x) && !(block.add && key in block.add)) say(`no item of ${block.list} has “${key}”`);
+      if (block.fixed && block.add) say(`the order of ${block.list} is \`fixed\`, so nothing can be added to it`);
+      for (const f of fieldsOf(block)) checkField(f, block, () => {
+        // (One that is `maybe` has to be in one of the groups.)
+        const ways = f.in && f.maybe ? block.groups.map((g) => `${g.at}.${f.in}`) : null;
+        for (const key of [f.at, f.alt].filter(Boolean)) if (items.length && !items.some((x) => (ways || [key]).some((k) => valueIn(x, k) !== undefined)) && !(block.add && key in block.add)) say(`no item of ${block.list} has “${key}”`);
       });
     } else {
       if (!block.label) say('a block of single fields has no `label`');

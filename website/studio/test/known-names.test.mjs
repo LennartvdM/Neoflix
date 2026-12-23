@@ -13,7 +13,7 @@ const { parseSync, traverse } = createRequire(import.meta.url)('@babel/core');
 const WEBSITE = fileURLToPath(new URL('../../', import.meta.url));
 const SKIP = new Set(['node_modules', 'dist', 'generated', 'public', 'framer-map', 'travelling', 'test']);
 // What a browser or Node brings and this Node doesn't have, or the build fills in.
-const BROUGHT = new Set(['window', 'document', 'localStorage', 'sessionStorage', 'indexedDB', 'location', 'history', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback', 'getComputedStyle', 'getSelection', 'IntersectionObserver', 'ResizeObserver', 'MutationObserver', 'Image', 'FileReader', 'DOMParser', 'HTMLElement', 'Element', 'Node', 'NodeFilter', 'XMLHttpRequest', 'CSS', 'confirm', 'alert', 'matchMedia', 'innerWidth', 'innerHeight', 'createImageBitmap', 'HTMLVideoElement', 'SVGElement', 'PopStateEvent', 'DOMRect', 'IDBKeyRange', '__dirname', 'arguments', 'Netlify', 'process', 'undefined']);
+const BROUGHT = new Set(['window', 'document', 'localStorage', 'sessionStorage', 'indexedDB', 'location', 'history', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback', 'getComputedStyle', 'getSelection', 'IntersectionObserver', 'ResizeObserver', 'MutationObserver', 'Image', 'FileReader', 'DOMParser', 'HTMLElement', 'Element', 'Node', 'NodeFilter', 'XMLHttpRequest', 'CSS', 'confirm', 'alert', 'matchMedia', 'innerWidth', 'innerHeight', 'createImageBitmap', 'HTMLVideoElement', 'HTMLCanvasElement', 'WebGL2RenderingContext', 'WheelEvent', 'SVGElement', 'PopStateEvent', 'DOMRect', 'IDBKeyRange', '__dirname', 'arguments', 'Netlify', 'process', 'undefined']);
 
 function* sources(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {

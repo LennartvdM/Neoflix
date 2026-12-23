@@ -19,11 +19,17 @@
  *   (system/content/session-film.js). `film.frame` names a still in
  *   public/videos/session/<frame>.webp.
  *
- * - `parts` (optional) is `b` again, cut where the answer itself has
+ * - `parts` stands instead of `b` where the answer itself has
  *   parts: things that stand side by side. `all` is what holds for every
- *   part. The place you are on shows them as one surface that comes
- *   apart along its seams when you stay (see README, "Seams"). Same
- *   sentences as `b`, no new facts; keep the two in step.
+ *   part (`cellOf` in world.js makes one text of them where that is needed). The place you are on shows them as one surface that comes
+ *   apart along its seams when you stay (see README, "Seams").
+ *
+ * THE STUDIO EDITS THESE WORDS (website/site.pages.js, the page
+ * `travelling`): what stands in STORY and QUESTIONS stays plain data, an
+ * `id` stays what it is, and the order and the number of `parts` belong to the
+ * film. `clip` is real footage in a scene (film/broll.js), which the
+ * editor can switch off: { name, on }. A scene that gets a clip gets
+ * that line here, and the switch is there.
  *
  * A `null` cell is a unit that has not answered. It is still a place:
  * it can be travelled to and renders "Not said."
@@ -114,6 +120,7 @@ export const STORY = [
     mark: "Here",
     h: "The next best thing is simple.",
     turn: "“Would you wear this?”",
+    clip: { name: "glasses", on: true },
   },
   {
     id: "rounds",
@@ -212,26 +219,29 @@ export const STORY = [
     h: "Film something you do well.",
     turn: "Watch it with those beside you.",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
+    clip: { name: "setup", on: true },
     leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
   },
 ];
 
+/** Is the real footage in this part of the story switched on? */
+export const clipOn = (id) => STORY.find((beat) => beat.id === id)?.clip?.on !== false;
+
 export const UNITS = [
-  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands" },
-  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria" },
-  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
-  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia" },
+  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/fundamentals/learning-from-success-stories/nicu-in-leiden-the-netherlands" },
+  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/fundamentals/learning-from-success-stories/nicu-in-vienna-austria" },
+  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/fundamentals/learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
+  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/fundamentals/learning-from-success-stories/nicu-in-melbourne-australia" },
 ];
 
 export const QUESTIONS = [
   {
-    slug: "what-is-recorded",
+    id: "what-is-recorded",
     short: "What is recorded",
     question: "What do you record?",
     cells: [
       {
         h: "Every birth, hands only.",
-        b: "Two fixed cameras film each stabilization: hands and infant, no sound. Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound.",
         parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound."],
         film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
@@ -253,7 +263,7 @@ export const QUESTIONS = [
     pages: ["w-quick", "c3.3", "c5.2", "c6", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "the-familys-say",
+    id: "the-familys-say",
     short: "The family’s say",
     question: "Does the family have to agree?",
     cells: [
@@ -279,13 +289,12 @@ export const QUESTIONS = [
     pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "the-staffs-say",
+    id: "the-staffs-say",
     short: "The staff’s say",
     question: "Do the staff have to agree?",
     cells: [
       {
         h: "Three times.",
-        b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and the video is then not used.",
         parts: ["Before recording.", "After it.", "Before a session."],
         all: "Anyone can say no at any of the three, and the video is then not used.",
       },
@@ -299,7 +308,6 @@ export const QUESTIONS = [
       },
       {
         h: "A word, then a signature.",
-        b: "A verbal yes before filming and a firmer one before review. The session’s sign-in sheet doubles as agreement to its rules.",
         parts: ["A verbal yes before filming.", "A firmer one before review."],
         all: "The session’s sign-in sheet doubles as agreement to its rules.",
       },
@@ -309,7 +317,7 @@ export const QUESTIONS = [
     pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "the-family-sees-it",
+    id: "the-family-sees-it",
     short: "The family sees it",
     question: "Can the family see it?",
     cells: [
@@ -335,19 +343,17 @@ export const QUESTIONS = [
     pages: ["c3.1", "c13.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "kept-for",
+    id: "kept-for",
     short: "Kept for",
     question: "How long is it kept?",
     cells: [
       {
         h: "Until the session.",
-        b: "Recordings with faces are deleted after use. Hands-only recordings stay in the medical record.",
         parts: ["Recordings with faces are deleted after use.", "Hands-only recordings stay in the medical record."],
       },
       null,
       {
         h: "28 days, or 45.",
-        b: "Deleted after 28 days at one hospital and 45 at the other, unless parents consent to longer.",
         parts: ["Deleted after 28 days at one hospital.", "After 45 at the other."],
         all: "Unless parents consent to longer.",
       },
@@ -361,7 +367,7 @@ export const QUESTIONS = [
     pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
   },
   {
-    slug: "the-first-look",
+    id: "the-first-look",
     short: "The first look",
     question: "Who sees it first?",
     cells: [
@@ -386,7 +392,7 @@ export const QUESTIONS = [
     pages: ["c10", "c10.1", "u-P", "u-M"],
   },
   {
-    slug: "the-room",
+    id: "the-room",
     short: "The room",
     question: "Who is in the room?",
     cells: [
@@ -406,7 +412,6 @@ export const QUESTIONS = [
       },
       {
         h: "Doctors and nurses, apart.",
-        b: "Sessions for junior doctors and for nurses are held separately. A few are mixed.",
         parts: ["Sessions for junior doctors.", "Sessions for nurses."],
         all: "Held separately. A few are mixed.",
       },
@@ -416,14 +421,13 @@ export const QUESTIONS = [
     pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "what-changed",
+    id: "what-changed",
     short: "What changed",
     question: "What changed because of it?",
     cells: [
       {
         h: "Gloves, words, a time-out.",
         from: ["Paper 3"],
-        b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
         parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
         all: "Each was checked on a later recording.",
         film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
@@ -431,7 +435,6 @@ export const QUESTIONS = [
       {
         h: "What it saw in Leiden.",
         from: ["Paper 6"],
-        b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
         parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],
         all: "After five joint sessions.",
       },
@@ -458,14 +461,14 @@ export const SOURCES = {
   "Paper 3": { to: "/publications/record-reflect-refine", title: "Record, reflect and refine" },
   "Paper 4": { to: "/publications/practical-guidance", title: "Implementing and redefining video review of real-time neonatal procedures using action research" },
   "Paper 6": { to: "/publications/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
-  "Toolbox 2.3": { to: "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks", title: "Resources" },
-  "Toolbox 3.1": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe", title: "Safe" },
-  "Toolbox 3.2": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple", title: "Simple" },
-  "Toolbox 6": { to: "/toolbox/level-2-in-action/6.-recording-equipment", title: "Recording equipment" },
-  "Toolbox 10": { to: "/toolbox/level-2-in-action/10.-previewing", title: "Previewing" },
-  "Toolbox 10.1": { to: "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing", title: "Questions to ask during previewing" },
-  "Toolbox 11.1": { to: "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session", title: "Getting the most out of your Neoflix session" },
-  "Toolbox 13.3": { to: "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices", title: "Learning from variety or best practices" },
+  "Toolbox 2.3": { to: "/toolbox/fundamentals/planning-your-initiative/resources", title: "Resources" },
+  "Toolbox 3.1": { to: "/toolbox/fundamentals/safe-simple-and-small/safe", title: "Safe" },
+  "Toolbox 3.2": { to: "/toolbox/fundamentals/safe-simple-and-small/simple", title: "Simple" },
+  "Toolbox 6": { to: "/toolbox/in-action/record/recording-equipment", title: "Recording equipment" },
+  "Toolbox 10": { to: "/toolbox/in-action/reflect/previewing", title: "Previewing" },
+  "Toolbox 10.1": { to: "/toolbox/in-action/reflect/previewing/questions-to-ask-during-previewing", title: "Questions to ask during previewing" },
+  "Toolbox 11.1": { to: "/toolbox/in-action/reflect/lets-neoflix/getting-the-most-out-of-your-neoflix-session", title: "Getting the most out of your Neoflix session" },
+  "Toolbox 13.3": { to: "/toolbox/in-action/refine/the-neoflix-approach/learning-from-variety-or-best-practices", title: "Learning from variety or best practices" },
   FAQ: { to: "/toolbox/welcome/quick-start/faqs", title: "Frequently asked questions" },
   "den Boer 2018": { doi: "10.1136/archdischild-2017-314191", title: "Ethical dilemmas of recording and reviewing neonatal resuscitation" },
   "den Boer 2021": { doi: "10.1136/archdischild-2020-320059", title: "Reviewing recordings of neonatal resuscitation with parents" },
@@ -476,37 +479,37 @@ export const TOOLBOX_TREE = [
   {"id": "w-quick", "label": "Quick-start", "sub": false, "to": "/toolbox/welcome/quick-start"},
   {"id": "w-faq", "label": "FAQ’s", "sub": true, "to": "/toolbox/welcome/quick-start/faqs"},
   {"level": "Level 1: Fundamentals"},
-  {"id": "c1", "label": "1. Preproduction", "sub": false, "to": "/toolbox/level-1-fundamentals/1.-preproduction"},
-  {"id": "c2", "label": "2. Planning your initiative", "sub": false, "to": "/toolbox/level-1-fundamentals/2.-planning-your-initiative"},
-  {"id": "c2.3", "label": "2.3 Resources", "sub": true, "to": "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks"},
-  {"id": "c3", "label": "3. Safe, Simple & Small", "sub": false, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small"},
-  {"id": "c3.1", "label": "3.1 Safe", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe"},
-  {"id": "c3.2", "label": "3.2 Simple", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple"},
-  {"id": "c3.3", "label": "3.3 Small", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.3-small"},
-  {"id": "c4", "label": "4. Learning from success stories", "sub": false, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories"},
-  {"id": "u-P", "label": "NICU in Philadelphia", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa"},
-  {"id": "u-V", "label": "NICU in Vienna", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria"},
-  {"id": "u-M", "label": "NICU in Melbourne", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia"},
-  {"id": "u-L", "label": "NICU in Leiden", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands"},
+  {"id": "c1", "label": "1. Preproduction", "sub": false, "to": "/toolbox/fundamentals/preproduction"},
+  {"id": "c2", "label": "2. Planning your initiative", "sub": false, "to": "/toolbox/fundamentals/planning-your-initiative"},
+  {"id": "c2.3", "label": "2.3 Resources", "sub": true, "to": "/toolbox/fundamentals/planning-your-initiative/resources"},
+  {"id": "c3", "label": "3. Safe, Simple & Small", "sub": false, "to": "/toolbox/fundamentals/safe-simple-and-small"},
+  {"id": "c3.1", "label": "3.1 Safe", "sub": true, "to": "/toolbox/fundamentals/safe-simple-and-small/safe"},
+  {"id": "c3.2", "label": "3.2 Simple", "sub": true, "to": "/toolbox/fundamentals/safe-simple-and-small/simple"},
+  {"id": "c3.3", "label": "3.3 Small", "sub": true, "to": "/toolbox/fundamentals/safe-simple-and-small/small"},
+  {"id": "c4", "label": "4. Learning from success stories", "sub": false, "to": "/toolbox/fundamentals/learning-from-success-stories"},
+  {"id": "u-P", "label": "NICU in Philadelphia", "sub": true, "to": "/toolbox/fundamentals/learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa"},
+  {"id": "u-V", "label": "NICU in Vienna", "sub": true, "to": "/toolbox/fundamentals/learning-from-success-stories/nicu-in-vienna-austria"},
+  {"id": "u-M", "label": "NICU in Melbourne", "sub": true, "to": "/toolbox/fundamentals/learning-from-success-stories/nicu-in-melbourne-australia"},
+  {"id": "u-L", "label": "NICU in Leiden", "sub": true, "to": "/toolbox/fundamentals/learning-from-success-stories/nicu-in-leiden-the-netherlands"},
   {"level": "Level 2: In action"},
-  {"id": "c5", "label": "5. Preparation and Consent", "sub": false, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent"},
-  {"id": "c5.1", "label": "5.1 Obtain Consent", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent"},
-  {"id": "c5.2", "label": "5.2 Case selection", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.2-case-selection"},
-  {"id": "c5.3", "label": "5.3 Privacy Considerations", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations"},
-  {"id": "c6", "label": "6. Recording equipment", "sub": false, "to": "/toolbox/level-2-in-action/6.-recording-equipment"},
-  {"id": "c7", "label": "7. Creating footage", "sub": false, "to": "/toolbox/level-2-in-action/7.-creating-footage"},
-  {"id": "c8", "label": "8. Recording during the Intervention", "sub": false, "to": "/toolbox/level-2-in-action/8.-recording-during-the-intervention"},
-  {"id": "c9", "label": "9. After the Intervention", "sub": false, "to": "/toolbox/level-2-in-action/9.-after-the-intervention"},
-  {"id": "c9.1", "label": "9.1 File Transfer and Backup", "sub": true, "to": "/toolbox/level-2-in-action/9.-after-the-intervention/9.1-file-transfer-and-backup"},
-  {"id": "c9.3", "label": "9.3 Metadata and Archiving", "sub": true, "to": "/toolbox/level-2-in-action/9.-after-the-intervention/9.3-metadata-and-archiving"},
-  {"id": "c10", "label": "10. Previewing", "sub": false, "to": "/toolbox/level-2-in-action/10.-previewing"},
-  {"id": "c10.1", "label": "10.1 Questions to ask during previewing", "sub": true, "to": "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing"},
-  {"id": "c11", "label": "11. Let’s Neoflix", "sub": false, "to": "/toolbox/level-2-in-action/11.-lets-neoflix"},
-  {"id": "c11.1", "label": "11.1 Getting the most out of your session", "sub": true, "to": "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session"},
-  {"id": "c12", "label": "12. Improving Care", "sub": false, "to": "/toolbox/level-2-in-action/12.-improving-care-through-the-neoflix-approach"},
-  {"id": "c13", "label": "13. The Neoflix approach", "sub": false, "to": "/toolbox/level-2-in-action/13.1-the-neoflix-approach"},
-  {"id": "c13.3", "label": "Learning from variety", "sub": true, "to": "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices"},
+  {"id": "c5", "label": "5. Preparation and Consent", "sub": false, "to": "/toolbox/in-action/record/preparation-and-consent"},
+  {"id": "c5.1", "label": "5.1 Obtain Consent", "sub": true, "to": "/toolbox/in-action/record/preparation-and-consent/obtain-consent"},
+  {"id": "c5.2", "label": "5.2 Case selection", "sub": true, "to": "/toolbox/in-action/record/preparation-and-consent/case-selection"},
+  {"id": "c5.3", "label": "5.3 Privacy Considerations", "sub": true, "to": "/toolbox/in-action/record/preparation-and-consent/privacy-considerations"},
+  {"id": "c6", "label": "6. Recording equipment", "sub": false, "to": "/toolbox/in-action/record/recording-equipment"},
+  {"id": "c7", "label": "7. Creating footage", "sub": false, "to": "/toolbox/in-action/record/creating-footage"},
+  {"id": "c8", "label": "8. Recording during the Intervention", "sub": false, "to": "/toolbox/in-action/record/recording-during-the-intervention"},
+  {"id": "c9", "label": "9. After the Intervention", "sub": false, "to": "/toolbox/in-action/record/after-the-intervention"},
+  {"id": "c9.1", "label": "9.1 File Transfer and Backup", "sub": true, "to": "/toolbox/in-action/record/after-the-intervention/file-transfer-and-backup"},
+  {"id": "c9.3", "label": "9.3 Metadata and Archiving", "sub": true, "to": "/toolbox/in-action/record/after-the-intervention/metadata-and-archiving"},
+  {"id": "c10", "label": "10. Previewing", "sub": false, "to": "/toolbox/in-action/reflect/previewing"},
+  {"id": "c10.1", "label": "10.1 Questions to ask during previewing", "sub": true, "to": "/toolbox/in-action/reflect/previewing/questions-to-ask-during-previewing"},
+  {"id": "c11", "label": "11. Let’s Neoflix", "sub": false, "to": "/toolbox/in-action/reflect/lets-neoflix"},
+  {"id": "c11.1", "label": "11.1 Getting the most out of your session", "sub": true, "to": "/toolbox/in-action/reflect/lets-neoflix/getting-the-most-out-of-your-neoflix-session"},
+  {"id": "c12", "label": "12. Improving Care", "sub": false, "to": "/toolbox/in-action/refine/improving-care-through-the-neoflix-approach"},
+  {"id": "c13", "label": "13. The Neoflix approach", "sub": false, "to": "/toolbox/in-action/refine/the-neoflix-approach"},
+  {"id": "c13.3", "label": "Learning from variety", "sub": true, "to": "/toolbox/in-action/refine/the-neoflix-approach/learning-from-variety-or-best-practices"},
   {"level": "Level 3: Growth"},
-  {"id": "c17", "label": "17. Continuous Improvement", "sub": false, "to": "/toolbox/level-3-growth/17.-continuous-improvement"},
-  {"id": "c18", "label": "18. Expanding Your Video Program", "sub": false, "to": "/toolbox/level-3-growth/18.-expanding-your-video-program"},
+  {"id": "c17", "label": "17. Continuous Improvement", "sub": false, "to": "/toolbox/growth/continuous-improvement"},
+  {"id": "c18", "label": "18. Expanding Your Video Program", "sub": false, "to": "/toolbox/growth/expanding-your-video-program"},
 ];

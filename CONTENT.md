@@ -55,6 +55,16 @@ the phone version, that page's words and that page's styles, side by side.
 | The PDFs themselves | `public/papers/` (swap a file under the same name; page count and size follow) |
 | The publisher's page — the band across the top of each paper's entry on the index and of a paper's own page (screenshots, WebP) | `public/previews/`, named by `preview` in `records.js` |
 
+## /travelling, the animated story — `travelling/`
+
+| What you see | Where it lives |
+|---|---|
+| The sentences of the story, scene by scene | `STORY` in `travelling/places.js` (Studio: *The story*) |
+| The questions, and what each unit answers | `QUESTIONS` in the same file |
+| Real footage in a scene, on or off | `clip: { name, on }` on that scene in `STORY`; the film itself is `public/videos/broll/<name>.mp4` with its still beside it |
+| What colleagues say in the session film | `film` in the same file. Word for word, so not in the Studio |
+| The scenes themselves | `travelling/film/scenes/`; read `travelling/README.md` first |
+
 ## /lessons — `pages/lessons/` (switched off)
 
 | What | Where |

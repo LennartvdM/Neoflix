@@ -299,6 +299,7 @@ working in; they're short, and GitHub renders them when browsing too.
     `PUBLICATIONS_INTRO.{heading,lede}` / `PUBLICATIONS_PAPERS.{heading,note}` / `PUBLICATIONS_PARTS` /
     `baseSections[id=…]` / `publicationRecords.<id>.<field>` /
     `publicationSlugs` / `publicationOrder` (the Studio adds a paper to these four as one: `studio/core/newPaper.js`; the last two orders are dragged there),
+    `STORY[id=…]` / `QUESTIONS[id=…].cells[n]` (`travelling/places.js`; a scene's real footage is switched by its `clip.on`),
     `ROUTE_META`, `OG_IMAGE_ALT`. Homepage pairs are matched by identity:
     a laptop headline's `sectionTarget` ⟷ the phone panel's `target`, a
     story's header ⟷ panel `moment`/`next`. Renaming or restructuring any

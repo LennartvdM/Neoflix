@@ -35,6 +35,8 @@ export function saidAt(name) {
   };
 }
 
+/** What stands below the words on an upright screen: the button that goes on, or the way with its stops. */
+const FOOT = { story: 124, last: 270, answer: 96 };
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
 const place = ({ x, y, w, hold }) => ({ left: x, top: y, width: w, translate: hold === 'middle' ? '0 -50%' : hold === 'bottom' ? '0 -100%' : undefined });
 /** A headline never breaks inside a word: "opt-out" stays whole. */
@@ -80,6 +82,20 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
+  // An editor may write more than there is now: on an upright screen, where what
+  // follows is below them, they get as much smaller as it takes.
+  const wordsRef = useRef(null);
+  useLayoutEffect(() => {
+    const el = wordsRef.current;
+    if (gone || !el) return;
+    const fits = (k) => {
+      el.style.width = `${at.words.w / k}px`;
+      el.style.transform = k < 1 ? `scale(${k})` : '';
+      return at.words.y + el.offsetHeight * k <= STAGE.h - FOOT[!said.story ? 'answer' : STORY[name.slice(2)].closes ? 'last' : 'story'];
+    };
+    let k = 1;
+    while (!fits(k) && STAGE.upright && k > 0.6) k -= 0.04;
+  });
   // They stay in their room: as far off as that is now.
   useEffect(() => {
     if (!gone) return undefined;
@@ -174,7 +190,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
   ) : null;
   return (
     <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
-      <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
+      <div ref={wordsRef} className={`trv-words__at${on(1)}`} style={{ transformOrigin: '0 0', ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
         <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>
         {at.turn ? null : turn}

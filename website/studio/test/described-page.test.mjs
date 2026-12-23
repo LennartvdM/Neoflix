@@ -4,7 +4,7 @@
 //   node --test studio/test/described-page.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aOne, describedAt, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith, standingUnder, switchTo } from '../core/describedPage.js';
+import { aOne, describedAt, fieldsOf, fileOf, itemTitle, mapPictures, newItem, placeForNew, problemsWith, standingUnder, switchTo, valueIn } from '../core/describedPage.js';
 import { fitWithin, isPictureFolder, isPictureIn, pictureAddress, pictureFile, pictureName } from '../core/pictures.js';
 import { summarize } from '../core/changeSummary.js';
 import { getField, getItems, insertItem, moveItem, removeItem, setField, setFields } from '../core/jsfields.js';
@@ -244,4 +244,18 @@ test('a field that can be wrong says how', async () => {
   assert.equal(fault({ type: 'email' }, ''), null);
   assert.match(fault({ type: 'text', needed: true }, ''), /empty/);
   assert.equal(fault({ type: 'text' }, ''), null);
+});
+
+test('fields in a group, for the items that have them', () => {
+  const page = { id: 'p', files: { 'f.js': { names: ['LIST'] } }, edit: { blocks: [{ list: 'LIST', one: 'thing', label: 'Things', title: 'name', fixed: true, fields: [{ at: 'name', type: 'text', label: 'Name' }, { at: 'clip.on', type: 'switch', maybe: true, label: 'Clip' }], groups: ['A', 'B'].map((label, i) => ({ label, at: `of[${i}]`, fields: [{ at: 'said', type: 'text', maybe: true, label: 'Said' }] })) }] } };
+  const list = [{ id: 'x', name: 'X', clip: { on: true }, of: [null, { said: 'yes' }] }, { id: 'y', name: 'Y', of: [null, null] }];
+  assert.deepEqual(problemsWith(page, () => list), []);
+  assert.deepEqual(problemsWith(page, () => [list[1]]).length, 3);
+  const [block] = page.edit.blocks;
+  assert.deepEqual(fieldsOf(block).map((f) => f.at), ['name', 'clip.on', 'of[0].said', 'of[1].said']);
+  assert.equal(describedAt(page, ['LIST', { id: 'x' }, 'of', 1, 'said']).field.of, 'B');
+  assert.equal(describedAt(page, ['LIST', { id: 'x' }, 'clip', 'on']).field.label, 'Clip');
+  assert.equal(valueIn(list[0], 'of[1].said'), 'yes');
+  assert.equal(valueIn(list[0], 'of[0].said'), undefined);
+  assert.deepEqual(switchTo({ at: 'LIST[id=x].clip.on' }, false, { on: true }, '2027-01-01'), { 'LIST[id=x].clip.on': false });
 });

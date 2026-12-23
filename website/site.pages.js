@@ -21,6 +21,8 @@
  *   icon     a name from studio/app/site/pageIcons.js
  *   live     its address on the site; null when it has none of its own
  *   also     other addresses that show this page
+ *   heavy    true when the page is a lot to run (3D): its thumbnail in the
+ *            Studio stays a picture
  *   below    true when the addresses under `live` belong to it too
  *   sub      one line under its title
  *   desc     one line in the palette
@@ -50,6 +52,13 @@
  *            Optional: `add`, a blank item, which also lets items be added
  *            and removed; `last`, ids that stay at the end; `showId`;
  *            `badges`, { id: { icon, text } }.
+ *            `fixed: true`: the items keep their order (a film follows it).
+ *            `groups`: fields that belong together inside an item, under a
+ *            name: [{ label, at, none, fields }]. `at` is where they are kept
+ *            in the item ('cells[0]'), `none` what is said when nothing is
+ *            there. `spot: true`: the page listens to `#<id>` in its address
+ *            and shows that item, so the preview turns to the one she works
+ *            on; a group with a `spot` of its own is at `#<id>/<spot>`.
  *            `under: { list, by }` for items that belong to one of another
  *            list on the page, whose id they keep in `by`: they are removed
  *            together with it.
@@ -59,7 +68,8 @@
  *            'markdown',
  *            'day' (a date), 'number' (`min`, `max`), 'strings' (a list of short texts),
  *            'switch' (on or off; `since` is where the day it was switched is
- *            kept),
+ *            kept, not needed in a list; `still: { in, name }` shows what it
+ *            switches: a folder, and the key with the name of the .webp),
  *            'choice' (one of another list on the page, `from`; the item's id
  *            is kept, `name` is the key it goes by, `none` stands for no
  *            choice; or, with `options`, one of those: { kept: 'its name' }),
@@ -70,10 +80,21 @@
  *            lib/utils/assetUrl.js), or
  *            'video' (which paragraph of the text `within` a clip comes
  *            after, kept in `after`). `needed: true` on a text or an address:
- *            it can't be left empty. test/site-pages.test.mjs checks every
+ *            it can't be left empty. `maybe: true` in a list: only for
+ *            the items that have it. test/site-pages.test.mjs checks every
  *            description against the files.
  */
 import { PARTS } from './site.parts.js';
+
+/** An answer of one of the four units, in the travelling story. */
+const ANSWER = [
+  { at: 'h', type: 'text', max: 32, needed: true, label: 'Short answer' },
+  { at: 'b', type: 'long', maybe: true, max: 150, label: 'Explanation' },
+  { at: 'parts[0]', type: 'text', maybe: true, max: 100, needed: true, label: 'First part' },
+  { at: 'parts[1]', type: 'text', maybe: true, max: 100, needed: true, label: 'Second part' },
+  { at: 'parts[2]', type: 'text', maybe: true, max: 100, needed: true, label: 'Third part' },
+  { at: 'all', type: 'long', maybe: true, max: 80, label: 'For every part' },
+];
 
 export const SITE_PAGES = [
   {
@@ -135,6 +156,59 @@ export const SITE_PAGES = [
             { at: 'video', type: 'video', label: 'Section video', after: 'videoAfterParagraph', within: 'content', hint: 'Where the video sits in the text on laptops.' },
             { at: 'content', type: 'markdown', label: 'Text' },
           ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'travelling',
+    name: 'The story',
+    nav: 'The story',
+    icon: 'walk',
+    live: '/travelling',
+    heavy: true,
+    sub: 'The animated story, and what the four units answered',
+    desc: 'The words in the animated story, and the real footage in it',
+    keys: 'travelling animation 3d film scenes slides video footage switch off units questions leiden vienna philadelphia melbourne',
+    files: {
+      'website/travelling/places.js': { label: 'The story', names: ['STORY', 'QUESTIONS'] },
+    },
+    edit: {
+      intro:
+        'Every sentence here stands in one scene of the animation, and the preview turns to the scene you are working on. You can change all the words. The order of the scenes is part of the animation, and so is how many parts a sentence has. Keep it short: people read it while something moves. What colleagues say in the session film is word for word, so it isn’t here.',
+      blocks: [
+        {
+          list: 'STORY',
+          one: 'scene',
+          label: 'The story',
+          title: 'tag',
+          fixed: true,
+          spot: true,
+          fields: [
+            { at: 'tag', type: 'text', max: 24, needed: true, label: 'Name of the scene', hint: 'In small letters above the sentence.' },
+            { at: 'h', type: 'text', max: 50, needed: true, label: 'Sentence' },
+            { at: 'turn', type: 'text', max: 50, needed: true, label: 'Second sentence' },
+            { at: 'parts[0]', type: 'text', maybe: true, max: 26, needed: true, label: 'First part' },
+            { at: 'parts[1]', type: 'text', maybe: true, max: 26, needed: true, label: 'Second part' },
+            { at: 'parts[2]', type: 'text', maybe: true, max: 26, needed: true, label: 'Third part' },
+            { at: 'on', type: 'text', maybe: true, max: 24, needed: true, label: 'Button to the next scene' },
+            { at: 'leads.label', type: 'text', maybe: true, max: 32, needed: true, label: 'Button to the toolbox' },
+            { at: 'clip.on', type: 'switch', maybe: true, label: 'Real footage in this scene', hint: 'Off, the animation tells it alone.', still: { in: 'website/public/videos/broll/', name: 'clip.name' } },
+          ],
+        },
+        {
+          list: 'QUESTIONS',
+          one: 'question',
+          label: 'The questions',
+          title: 'question',
+          fixed: true,
+          spot: true,
+          fields: [
+            { at: 'question', type: 'text', max: 40, needed: true, label: 'Question' },
+            { at: 'short', type: 'text', max: 18, needed: true, label: 'In a few words', hint: 'On the buttons that lead to it.' },
+            { at: 'edge', type: 'text', max: 60, needed: true, label: 'Open question', hint: 'Under “Nobody has said”.' },
+          ],
+          groups: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne'].map((label, i) => ({ label, at: `cells[${i}]`, spot: label.toLowerCase(), none: 'Their page doesn’t say. The scene shows “Not said.”', fields: ANSWER })),
         },
       ],
     },

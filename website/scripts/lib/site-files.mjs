@@ -73,6 +73,16 @@ export const NEOFLIX = [
   'website/pages/watch-together/',
   'website/pages/worksheet/',
   'website/scripts/new-site.mjs',
+  'website/scripts/film-strip.mjs',
+  'website/scripts/hands-bench.mjs',
+  'website/scripts/travelling-check.mjs',
+  'website/scripts/travelling-clips.mjs',
+  'website/scripts/travelling-corridors.mjs',
+  'website/scripts/travelling-gestures.mjs',
+  'website/scripts/travelling-hop.mjs',
+  'website/scripts/travelling-motion.mjs',
+  'website/scripts/travelling-sweep.mjs',
+  'website/scripts/wheel-recordings.json',
   'website/shared/BlogPage.jsx',
   'website/shared/Footer.jsx',
   'website/shared/IllustrationClip.jsx',
@@ -84,11 +94,12 @@ export const NEOFLIX = [
   'website/shared/motion/ScrollSnap.jsx',
   'website/shared/motion/SectionManager.jsx',
   'website/studio/app/assets/site-peeks/',
+  'website/travelling/',
 ];
 
 /** Tests that read Neoflix's own pages, papers or toolbox. They guard the shared code, here. */
 NEOFLIX.push(
-  ...['accounts', 'change-summary', 'diary', 'draft-content', 'gate', 'gitbook-fuzz', 'gitbook-roundtrip', 'home-model', 'jsfields', 'new-paper', 'new-site', 'overlay-geometry', 'parents', 'proposal', 'publications', 'session', 'sort-tabs', 'summary', 'toolbox-addresses', 'toolbox-cards', 'toolbox-peek', 'toolbox-search', 'toolbox-topology', 'visits', 'workspace-safety'].map(
+  ...['accounts', 'change-summary', 'diary', 'draft-content', 'gate', 'gitbook-fuzz', 'gitbook-roundtrip', 'home-model', 'jsfields', 'new-paper', 'new-site', 'overlay-geometry', 'parents', 'proposal', 'publications', 'session', 'sort-tabs', 'summary', 'toolbox-addresses', 'toolbox-cards', 'toolbox-peek', 'toolbox-search', 'toolbox-topology', 'travelling', 'visits', 'workspace-safety'].map(
     (name) => `website/studio/test/${name}.test.mjs`,
   ),
   'website/studio/test/workspace/',

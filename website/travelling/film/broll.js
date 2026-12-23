@@ -20,6 +20,9 @@
  * Or on a screen (`yours`): then it has an edge after all, `{ h, round }`, with
  * corners that round, in parts of its height.
  *
+ * `on`: a function that says whether it is wanted at all (`clipOn` in
+ * places.js: the editor can switch it off). Off, it is not fetched either.
+ *
  * It is fetched when it is first to be seen. Who wants less motion, or has
  * a slow line, gets the one picture.
  */
@@ -27,6 +30,12 @@ import * as THREE from 'three';
 import { clamp } from './kit.js';
 import { assetUrl } from '../../lib/utils/assetUrl.js';
 import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
+import { footage } from './footage.js';
+import { bumpContent } from '../../lib/contentVersion.js';
+import { isSideWindow } from '../../pages/toolbox/previewChannel.js';
+
+/** In the Studio's frame a scene is one picture: there the footage is in it, so that its switch does something. */
+const posing = typeof window !== 'undefined' && isSideWindow(window.name);
 
 /** What there is: how wide for its height; `still`: there is only the picture. */
 export const BROLL = {
@@ -34,7 +43,7 @@ export const BROLL = {
   setup: { ratio: 640 / 336, lasts: 5.9 }, // sets the camera up, seen from the camera; lets go of it at 4.2
 };
 
-export function broll(name, { h = 4, soft = 0.3, round = 0 } = {}) {
+export function broll(name, { h = 4, soft = 0.3, round = 0, on = () => true } = {}) {
   const { ratio, still, lasts } = BROLL[name];
   const uniforms = {
     map: { value: null },
@@ -70,28 +79,34 @@ export function broll(name, { h = 4, soft = 0.3, round = 0 } = {}) {
   let was = -1;
   const fetch_ = () => {
     asked = true;
-    const picture = new THREE.TextureLoader().load(assetUrl(`videos/broll/${name}.webp`), (t) => (uniforms.map.value ??= t));
+    const picture = new THREE.TextureLoader().load(assetUrl(`videos/broll/${name}.webp`), (t) => {
+      uniforms.map.value ??= t;
+      if (!posing) return;
+      footage.came += 1; // the picture that was drawn had none in it yet
+      bumpContent();
+    });
     if (still || prefersReducedMedia()) return;
     video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous', src: assetUrl(`videos/broll/${name}.mp4`) });
     // Until it is where it should be there is the one picture, not its beginning.
-    const on = () => {
+    const starts = () => {
       moving = new THREE.VideoTexture(video);
       moving.needsUpdate = true;
       uniforms.map.value = moving;
       picture.dispose();
     };
     video.addEventListener('loadeddata', () => {
-      if (wanted < 0.3) return on();
-      video.addEventListener('seeked', on, { once: true });
+      if (wanted < 0.3) return starts();
+      video.addEventListener('seeked', starts, { once: true });
       video.currentTime = Math.min(wanted, video.duration - 0.05);
     }, { once: true });
   };
   /** Up in the second before its first, away in its last: it never stands still in view. */
   o.plays = (second, left = 1) => {
+    const wants = on();
     if (second > lasts) over = true;
-    const k = over ? 0 : left * Math.min(clamp((second + 0.4) / 1.0), clamp((lasts - 0.15 - second) / 1.1));
+    const k = !wants ? 0 : posing ? left : over ? 0 : left * Math.min(clamp((second + 0.4) / 1.0), clamp((lasts - 0.15 - second) / 1.1));
     wanted = Math.max(second, 0);
-    if (!over && second > -4 && !asked) fetch_();
+    if (wants && (posing || (!over && second > -4)) && !asked) fetch_();
     uniforms.k.value = k * k * (3 - 2 * k);
     o.visible = k > 0.003 && !!uniforms.map.value;
     if (!moving) return o;

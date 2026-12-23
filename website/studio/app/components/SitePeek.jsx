@@ -55,9 +55,9 @@ const SHOTS = import.meta.glob('../assets/site-peeks/*.jpg', { eager: true, impo
 // built site answers /neoflix with a redirect to /neoflix/ — a round trip
 // saved).
 export const SITE_PEEKS = Object.fromEntries(
-  SITE_PAGES.filter(hasPeek).map((p) => [p.id, { title: areaOf(p), live: p.live, frame: p.live && `${p.live.replace(/\/$/, '')}/`, shot: SHOTS[`../assets/site-peeks/${p.id}.jpg`] }]),
+  SITE_PAGES.filter(hasPeek).map((p) => [p.id, { title: areaOf(p), live: p.live, frame: p.live && `${p.live.replace(/\/$/, '')}/`, shot: SHOTS[`../assets/site-peeks/${p.id}.jpg`], heavy: !!p.heavy }]),
 );
-const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live);
+const LIVE = Object.keys(SITE_PEEKS).filter((k) => SITE_PEEKS[k].live && !SITE_PEEKS[k].heavy); // a heavy page keeps to its snapshot
 
 // The page is drawn as a laptop shows it, then shrunk to the window's paper.
 const FRAME_W = 1440;
@@ -76,7 +76,7 @@ const negate = (pad) =>
 // Which frames have been asked for — by the warm-up, or by a row rested on first.
 const asked = { list: [], subs: new Set() };
 function want(which) {
-  if (!SITE_PEEKS[which]?.live || asked.list.includes(which)) return;
+  if (!LIVE.includes(which) || asked.list.includes(which)) return;
   asked.list = [...asked.list, which];
   asked.subs.forEach((f) => f());
 }
@@ -286,7 +286,7 @@ export function SiteFoot({ which, drafts }) {
     <>
       <span className="docs-peek-foot-main">
         {site.live ? <Globe size={12} aria-hidden="true" /> : <Search size={12} aria-hidden="true" />}
-        {site.live ? `As it is live now · ${address(site.live)}` : 'Every page’s title, description and share card'}
+        {site.live ? (site.heavy ? address(site.live) : `As it is live now · ${address(site.live)}`) : 'Every page’s title, description and share card'}
       </span>
       {changed && (
         <span className="docs-peek-foot-meta">

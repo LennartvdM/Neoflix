@@ -142,7 +142,7 @@ test('the gate knows the same repository and files as the Studio', async () => {
   // Never the list itself, the Studio, the build or the config; and of whose site
   // this is only what it says, not where it lives.
   assert.ok(EDITABLE_FILES.length);
-  for (const f of EDITABLE_FILES) assert.match(f, /^website\/((pages|shared)\/[\w/.-]+\.jsx?|site\.config\.js)$/, `${f} can't be open to editors`);
+  for (const f of EDITABLE_FILES) assert.match(f, /^website\/((pages|shared|travelling)\/[\w/.-]+\.jsx?|site\.config\.js)$/, `${f} can't be open to editors`);
   const { namesIn, onlyWords } = await import('../core/onlyWords.js');
   const IDENTITY = 'website/site.config.js';
   for (const name of ['REPO', 'SITE_URL', 'SITE_HOST', 'WORLD_MAP']) assert.ok(!namesIn(IDENTITY)?.includes(name), `${name} isn't a word`);

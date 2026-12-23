@@ -36,6 +36,7 @@ import { ROOMS } from '../operator.js';
 import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { broll } from '../broll.js';
+import { clipOn } from '../../places.js';
 import { BESIDE, company } from '../company.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps } from '../handheld.js';
@@ -196,7 +197,7 @@ export default function offer({ scene }) {
   const who = thinker(scene);
   const lens = who.lens('offer');
   const them = stretched(company(scene));
-  const real = broll('glasses', { h: 6 });
+  const real = broll('glasses', { h: 6, on: () => clipOn('offer') });
   real.position.set(REAL.x, REAL.y, REAL.z);
   // The idea, and the thing.
   const mark = headset();

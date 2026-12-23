@@ -624,6 +624,10 @@ const sayDescribed = (spec) => (change, ctx) => {
   if (field?.type === 'switch') {
     if (c.path.join('.') === field.since) return null; // the day comes with the switch itself
     const did = c.b ? 'switched on' : 'switched off';
+    if (block.list) {
+      const item = itemTitle(block, [ctx.b, ctx.a].flatMap((v) => (Array.isArray(v) ? v : [])).find((x) => String(x?.id) === String(id)));
+      return { area: areaOf(spec.page), link: spec.page.live || undefined, noun: block.label.toLowerCase(), line: `“${item}”, ${field.label.charAt(0).toLowerCase()}${field.label.slice(1)}: ${did}`, head: `edit “${item}”` };
+    }
     return { area: areaOf(spec.page), line: `${field.label}: ${did}`, head: `${did.replace('ed ', ' ')} “${field.label}”` };
   }
   const here = { area: areaOf(spec.page), link: spec.page.live || undefined };
@@ -639,7 +643,7 @@ const sayDescribed = (spec) => (change, ctx) => {
   if (c.path.length === 1 && c.kind === 'order') return { ...many, line: `The order of the ${many.noun}: ${c.b.map(named).join(', ')}`, head: `reorder the ${many.noun}` };
   if (id === undefined) return { ...many, line: `${block.label}: ${how(c)}`, head: `edit the ${many.noun}` };
   if (c.path.length === 2) return { ...many, line: `${block.one.charAt(0).toUpperCase()}${block.one.slice(1)} “${named(id)}” ${c.kind}`, head: `${c.kind === 'added' ? 'add' : 'remove'} ${aOne(block.one)}` };
-  return { ...many, line: `“${named(id)}”, ${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${named(id)}”` };
+  return { ...many, line: `“${named(id)}”, ${field?.of ? `${field.of}, ` : ''}${what}: ${c.kind === 'order' ? 'reordered' : how(c)}`, head: `edit “${named(id)}”` };
 };
 
 /** For a file without words of its own above: its page, its label, what changed. */

@@ -13,6 +13,7 @@ export const ui = createStore({
   inside: null, // what else is in a document: { name, found, author, closed, answer? } (components/InsideDialog.jsx)
   corrections: null, // a page's Word file that came back: { rel, file? } (components/CorrectionsDialog.jsx)
   qr: null, // the page whose QR code is open: { title, path } (components/QrDialog.jsx)
+  spot: null, // what she is working on, for the preview: { page, at } ('offer', 'kept-for/vienna')
   tour: null, // null | the stop the tour is on (components/Welcome.jsx)
   focusThread: null,
 });
