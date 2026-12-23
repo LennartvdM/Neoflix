@@ -37,4 +37,7 @@ test('a save that failed says what to do, without addresses or numbers', () => {
   }
   assert.match(whyNotSaved(net, false), /No internet/);
   assert.equal(whyNotSaved(new StudioError('invalid', 'A change request needs a title.')), 'A change request needs a title.');
+  const refused = (github) => new StudioError('auth', 'GitHub refused this action for your account (403 on PATCH /repos/a/b): No.', { status: 403, github });
+  assert.equal(whyNotSaved(refused({ message: 'Only words.' })), 'Only words.', 'the Studio’s own server says it in plain words');
+  assert.match(whyNotSaved(refused({ message: 'No.', documentation_url: 'https://docs.github.com' })), /^GitHub refused/);
 });

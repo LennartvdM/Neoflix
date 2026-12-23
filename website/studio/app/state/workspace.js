@@ -45,6 +45,7 @@ import { whyNotSaved } from '../../core/saveError.js';
 import { mayTouch } from '../../core/grants.js';
 import { changesFor, combineFile, combining } from '../../core/combining.js';
 import { finish } from '../../core/combine.js';
+import { namesIn, onlyWords } from '../../core/onlyWords.js';
 import { ADDRESS_FILES, MOVED, LEGACY, movedSince, pastOf, readMoved, relink, settle, slugOf } from '../../core/addresses.js';
 import { headingsOf, relinkHeadings, renamedHeadings } from '../../core/headings.js';
 
@@ -1139,6 +1140,13 @@ async function commitWithRebase(branch, message, drafts) {
         combined.add(c.path);
       }
     }
+    for (const d of list) {
+      const { text, pieces, live } = conflicts.length ? {} : await inTodaysCode(branch, d);
+      if (pieces) conflicts.push({ path: d.path, theirs: live, theirSha: d.baseSha, mine: d.content, pieces, binary: false, deleted: false, by: null });
+      if (text === undefined) continue;
+      list = list.map((x) => (x === d ? { ...d, content: text } : x));
+      combined.add(d.path);
+    }
     if (conflicts.length) {
       throw new StudioError('conflict', `Someone else changed ${conflicts.length === 1 ? 'this file' : `${conflicts.length} of these files`} while you were editing.`, { conflicts, head });
     }
@@ -1154,6 +1162,27 @@ async function commitWithRebase(branch, message, drafts) {
     }
   }
   throw new StudioError('conflict', 'The branch keeps moving — try again in a moment.');
+}
+
+/**
+ * A file with the site's words that she kept whole after the site itself got
+ * a new version: that is her words in the code of then. The server lets only
+ * words through, so it would hold up every save that follows. → { text }: her
+ * words in today's file, compared with the version she started from, or
+ * { pieces, live } where both changed the same words; {} for any other draft.
+ */
+async function inTodaysCode(branch, d) {
+  if (!namesIn(d.path) || typeof d.content !== 'string' || !d.baseSha) return {};
+  const live = await textOf(d.path, d.baseSha);
+  if (live == null || onlyWords(d.path, live, d.content)) return {};
+  const versions = (await backend.history?.(branch, d.path, { limit: 20 }).catch(() => [])) || [];
+  for (const v of versions) {
+    const base = (await backend.readFileAt(v.sha, d.path).catch(() => null))?.content;
+    if (base == null || !onlyWords(d.path, base, d.content)) continue;
+    const { text, pieces } = combineFile({ path: d.path, base, mine: d.content, live });
+    return { text, pieces, live };
+  }
+  return {};
 }
 
 /** What she and someone else made of one file → { text } when they changed different things, else { pieces } to choose from, or {} for one or the other whole. */

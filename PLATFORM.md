@@ -166,7 +166,7 @@ What ties it to Neoflix, largest first:
 
 ## For the owner of the platform
 
-- **Putting this branch live.** Rehearsed on 2026-12-22 (see the log). Best at a moment nobody
+- **Putting this branch live.** Rehearsed on 2026-12-22 and 23 (see the log). Best at a moment nobody
   is writing in the Studio, and ask editors to reload it afterwards: the version that is live
   now can reload itself while someone types, shortly after any publish, and loses what is typed
   as the first save starts a change request. Change requests,
@@ -1113,3 +1113,10 @@ without a translation. *Learned:* what tells whether a step is done compares wit
 **2026-12-23, QR codes.** *Expected:* the toolbox's addresses are on printed QR codes and are kept alive for that reason, yet to make one an editor needed somebody else's website. Such codes often lead through that website, which counts who scans and can stop. *Built:* *QR code…* in a page's menu, in the
 palette and on the site's own pages: the code with its title and address, as a picture or as an SVG for a printer. It holds the page's own address and nothing else. It is drawn in the browser, and says so when the page isn't on the site yet. *Proved:* another program's decoder reads the code of all 74 pages
 and the homepage, the downloaded picture, the SVG and a screenshot of the window; the warning came for a page that was only just made, and for no other. *Learned:* the rule that an address is for ever was written for paper; now the paper can be made where the rule is kept. *Not tried:* a printed one with a real phone.
+
+**2026-12-23, the day it goes live, once more.** *Expected:* the rehearsal of the 22nd is seventy versions old, and it kept words waiting in the toolbox alone. *Tried:* today's live version with two editors, both with words waiting on the homepage, the publications page,
+in the titles for search engines and in the toolbox, one of them in a change request; then this branch goes live under their open tabs. *Found:* after loading the Studio again, everything was saved and published, and the site built with it. One way went wrong. The tab of before asks an editor whether to
+keep "their" files; whoever says yes had their old files kept on top of the new ones, and from then on no save went through, not in the new version either. The site itself was never at risk: the server refuses such a file. *Built:* the save looks up the version
+those words were written on and puts only the words into today's file, or asks where both changed the same ones. The refusal says what to do, also in the old tab. *Proved:* the same steps in a browser, stuck before and saved after, with only the editor's three sentences changed; a test that fails without it.
+*Learned:* the first repair would have dropped new words that stood beside the editor's; the test found it. *Not covered:* Netlify itself.
+

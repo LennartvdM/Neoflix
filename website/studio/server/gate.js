@@ -519,7 +519,10 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
       }),
     );
     const code = checks.find(Boolean);
-    return code ? `The Studio only changes the words in ${code}, and this changes more than that. Nothing was saved.` : null;
+    if (!code) return null;
+    // Said to an editor whose tab is older than the site, as a rule: the new version puts their words where they belong.
+    const page = (Object.hasOwn(SITE_FILES, code) && SITE_FILES[code].page?.name) || code;
+    return `This changes more than the words of ${page}, so nothing was saved. What you typed is still in this browser. If the site was just updated, load the Studio again and save once more.`;
   }
 
   /**

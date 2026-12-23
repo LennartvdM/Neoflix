@@ -694,7 +694,7 @@ test('a branch moves only to words: whatever is sent, and however it came about'
     assert.equal(gh.head('main'), main);
     return move.message;
   };
-  assert.match(await refused(await commit(HOME, `${home}console.log(1);\n`), 'a line of code'), /only changes the words in website\/pages\/home\/content\.js/);
+  assert.match(await refused(await commit(HOME, `${home}console.log(1);\n`), 'a line of code'), /more than the words of Homepage, so nothing was saved/);
   await refused(await commit(HOME, home.replace("'Old words'", 'String(process.version)')), 'a call where a text was');
   await refused(await commit(HOME, home.replace("'Old words'", '`${globalThis.x}`')), 'code inside a text');
   await refused(await commit(META, meta.replace('../site.config.js', '../other.js')), 'another import');
