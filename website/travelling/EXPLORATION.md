@@ -51,6 +51,18 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 78. Nobody walks behind the words (2026-12-23)
+
+**Looked for:** words that point at something not there yet; at the staff's gates that
+turned out all right by now. **Seen instead:** at "How long is it kept?" somebody came in
+on the side of the words, and stood behind what the answer rests on. **Measured** at nearly
+every answer, every three seconds: the words away, and how much dark there is where
+they stood. Only this question had it: Leiden, and Vienna. **Now** everyone there comes from the
+free side, and goes back there. In Leiden the drawer is pushed shut from the left, where the floor
+has just become empty: that is the better picture too. **Learnt:** a strip has no words in
+it, so it cannot show this; who comes in from outside has to know which side is free (`words`
+in captions.js). Not measured: the last answers of the last two questions, and the story.
+
 ### 77. Tapping on, and the first look (2026-12-23)
 
 **Looked at:** a step every second through the whole walk, and jumps along the route from

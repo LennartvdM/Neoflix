@@ -307,10 +307,10 @@ export default function kept({ scene }) {
 
   // Leiden: who comes to watch, and the cabinet.
   const crowd = [
-    { x: -2.95, from: -7, tone: ROLE.doctor, early: 0.8, late: 0.7 },
-    { x: -0.78, from: -6, tone: ROLE.other, early: 1.0, late: 0.7 },
-    // On this side the window reaches far (captions.js): so a longer way, and more time for it.
-    { x: 1.4, from: 11, tone: ROLE.nurse, early: 1.1, late: 1.1 },
+    { x: -2.95, from: -8.4, tone: ROLE.doctor, early: 0.8, late: 0.7 },
+    { x: -0.78, from: -6.9, tone: ROLE.other, early: 1.0, late: 0.7 },
+    // All from the left: on the right are the words, and nobody walks behind those.
+    { x: 1.4, from: -5.2, tone: ROLE.nurse, early: 1.1, late: 0.7 },
   ].map((one) => ({ ...one, p: person({ tone: one.tone, size: 0.92 }) }));
   const visitor = person({ tone: ROLE.nurse, hair: HAIR.grey });
   const guard = person({ tone: ROLE.doctor, hair: HAIR.dark });
@@ -496,16 +496,16 @@ export default function kept({ scene }) {
         const off = seg(lei, 14.4, 15.95, ease.sine);
         const reach = span(lei, 12.5, 13, 13.6, 14.1);
         const turned = seg(lei, 14.1, 14.7);
-        p.position.set(mix(10.6, 4.08, near) + 6.5 * off, 0, mix(3.2, 0.66, near) + 2.6 * off);
-        stroll(p, mix(-Math.PI / 2 - 0.65 * seg(near, 0.7, 1), -Math.PI * 1.5, turned), p.position.x, 1 - seg(near, 0.8, 1) + clamp(off * 4));
+        p.position.set(mix(-3.6, 1.62, near) - 5.4 * off, 0, mix(2.6, 0.66, near) + 2 * off);
+        stroll(p, mix(Math.PI / 2 + 0.65 * seg(near, 0.7, 1), Math.PI * 1.5, turned), p.position.x, 1 - seg(near, 0.8, 1) + clamp(off * 4));
         grow(p, L * here * clamp(near * 12) * clamp((1 - off) * 12), 0.92);
         // One hand, on the grip, for as long as it takes; and then a look, whether it stays.
-        p.lean(0.4 * reach).look(-0.1, 0.7 * seg(near, 0.7, 1) * (1 - turned));
+        p.lean(0.4 * reach).look(0.1, 0.7 * seg(near, 0.7, 1) * (1 - turned));
         p.updateWorldMatrix(true, false);
         p.parts.upper.updateWorldMatrix(true, false);
-        a.set(CAB.x + 0.45, CAB.y - 0.34, CAB.z + 0.58 + 0.95 * at.tray);
+        a.set(CAB.x - 0.45, CAB.y - 0.34, CAB.z + 0.58 + 0.95 * at.tray);
         p.parts.upper.worldToLocal(a);
-        p.parts.left.position.lerp(a, reach);
+        p.parts.right.position.lerp(a, reach);
       }
       // When it goes, it first draws back from round what stands in it.
       const stays = (prev === 0 && unit !== 0 ? 1 - free : L) * here;
@@ -517,20 +517,21 @@ export default function kept({ scene }) {
       // Vienna: somebody who came to look.
       const { p: vie, n: visits, r: chance } = run(1);
       // Every time they come they stand somewhere else; and look round at us, or have to see it from nearer by.
-      const [wide, turnsRound, way] = [visits ? mix(1.6, 4.4, chance(4)) : 3.3, visits === 0 || chance(5) < 0.5, visits === 1 || (visits && chance(6) < 0.5) ? -1 : 1]; // (from the other side, too)
+      // Always from the right, and back there: on the left are the words.
+      const [wide, turnsRound, way, far] = [visits ? mix(1.4, 3.6, chance(4)) : 3.1, visits === 0 || chance(5) < 0.5, -1, -5.6];
       visitor.visible = V * here > 0.01;
       if (visitor.visible) {
-        const x = mix(-8.6, -1.75, seg(vie, 0.1, 4.2, ease.sine)) + wide * seg(vie, 4.8, 7, ease.sine) + (8.3 - wide) * seg(vie, 11.9, 14, ease.sine);
-        const walks = Math.max(1 - seg(vie, 3.2, 4.2), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.8, 12.3));
+        const x = mix(mix(far, -1.75, seg(vie, 0.1, 4.2, ease.sine)) + wide * seg(vie, 4.8, 7, ease.sine), far, seg(vie, 11.3, 14, ease.sine));
+        const walks = Math.max(1 - seg(vie, 3.2, 4.2), span(vie, 4.8, 5.3, 6.5, 7), seg(vie, 11.2, 11.8));
         // Nothing. Then the head, over the shoulder; the rest hardly follows. And back, and off.
-        const round = turnsRound ? span(vie, 9.6, 10.1, 11.3, 11.8) : 0;
-        const peers = turnsRound ? 0 : span(vie, 8.4, 9.4, 11.0, 11.7);
+        const round = turnsRound ? span(vie, 9.4, 9.9, 10.8, 11.3) : 0;
+        const peers = turnsRound ? 0 : span(vie, 8.2, 9.2, 10.6, 11.3);
         visitor.position.set(way * x, 0, 1.5);
-        stroll(visitor, way * (Math.PI * (1 - 0.4 * walks) - 0.75 * round), x, walks);
-        visitor.look(way * (0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round), -0.75 * (1 - round) * (1 - seg(vie, 11.6, 12.3)) + 0.3 * round).lean(0.05 / 0.3 * walks + 0.8 * peers);
+        stroll(visitor, way * (Math.PI * (1 - (vie < 11.2 ? 0.4 : -0.4) * walks) - 0.75 * round), x, walks);
+        visitor.look(way * (0.5 * walks * (vie < 11 ? 1 : 0) - 1.75 * round), -0.75 * (1 - round) * (1 - seg(vie, 11.1, 11.8)) + 0.3 * round).lean(0.05 / 0.3 * walks + 0.8 * peers);
         visitor.scale.y = 1;
         visitor.hands([-0.075, 0.5, -0.42], [0.075, 0.46, -0.42]);
-        grow(visitor, V * here * clamp((x + 8.6) * 1.2) * clamp((6.5 - x) * 1.2), 1.04);
+        grow(visitor, V * here * clamp((x - far) * 1.2), 1.04);
       }
 
       // Rings of places.
