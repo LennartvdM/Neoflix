@@ -820,6 +820,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-section.tower .trv-section__room > span { padding: 4px 7px; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
 .pocket.upright .trv-section.tower .trv-section__room.open,
 .pocket.upright .trv-section.tower .trv-section__room.open > span { font-size: 21px; }
+.pocket.upright .trv-laid__title { font-size: 18px; letter-spacing: 0.08em; margin-top: -6px; }
+.pocket.upright .trv-laid__card { padding: 0 9px 0 12px; }
+.pocket.upright .trv-laid__card .trv-st__tag { display: none; }
+.pocket.upright .trv-laid__card b { font-size: 17.5px; line-height: 1.08; letter-spacing: -0.01em; }
+/* The words of the end are many: the way on is in the corner under them. */
+.pocket.upright .trv-wayin.closing .trv-wayin__on { bottom: 218px; padding: 13px 24px 13px 28px; }
 .pocket.upright .trv-route__stop::before { content: ''; position: absolute; inset: -18px -26px; }
 
 /* ── narrow: the same things, stacked. Not designed, only made not to
