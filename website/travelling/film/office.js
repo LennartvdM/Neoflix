@@ -73,8 +73,8 @@ const crosses = (k, out) => {
   return out;
 };
 export { almost, crosses };
-/** Where their coffee stands, by the middle of the cup: on the desk, on the sill, under the machine. */
-export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], sill: [1.56, 0.92, -6.24], tray: [2.12, 0.96, -5.62] };
+/** Where their coffee stands, by the middle of the cup: on the desk, on the sill, in the machine; and what makes that go. */
+export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], sill: [-3.27, 0.92, -6.24], tray: [1.68, 0.83, -5.5], button: [2.02, 1.5, -5.2] };
 const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
@@ -210,24 +210,42 @@ function make() {
     g.add(o);
     return o;
   });
-  // Where a fresh one comes from: a small machine on a small cupboard, by the window.
-  const [mx, , mz] = CUP.tray;
+  // Where a fresh one comes from. As large as such a thing is in an office (the owner, 2026-12-23:
+  // "should be larger or it's hard to parse"): beans on top, an opening with light in it, and two spouts.
+  const [mx, my, mz] = CUP.tray;
   const machine = new THREE.Group();
-  const cupboard = slab(0.5, 0.8, 0.44, clay('#f3f6fc'), { r: 0.07 });
-  cupboard.position.set(0, 0.4, 0);
-  const plinth = slab(0.36, 0.06, 0.4, clay(INK.sky), { r: 0.02 });
-  plinth.position.y = 0.83;
-  const back_ = slab(0.36, 0.5, 0.17, clay(INK.iris), { r: 0.06 });
-  back_.position.set(0, 1.08, -0.13);
-  const top_ = slab(0.36, 0.17, 0.4, clay(INK.iris), { r: 0.06 });
-  top_.position.set(0, 1.3, 0);
-  const spout = pill(0.025, 0.05, clay('#ffffff'));
-  spout.position.set(0, 1.2, 0.07);
+  const part = (w, h, d, tone, x, y, z, r = 0.05) => {
+    const o = slab(w, h, d, clay(tone), { r });
+    o.position.set(x, y, z);
+    machine.add(o);
+    return o;
+  };
+  const low = my - 0.1; // what the cup stands on
+  part(1.06, low - 0.1, 0.56, '#f3f6fc', 0, (low - 0.1) / 2, -0.04, 0.07);
+  part(0.94, 0.1, 0.56, INK.slate, 0, low - 0.05, 0, 0.03);
+  part(0.94, 1.0, 0.2, INK.iris, 0, low + 0.5, -0.18, 0.1);
+  [-0.385, 0.385].forEach((x) => part(0.17, 1.0, 0.46, INK.iris, x, low + 0.5, 0, 0.07));
+  part(0.94, 0.42, 0.52, INK.iris, 0, low + 0.8, 0.02, 0.1);
+  const lit_ = slab(0.6, 0.6, 0.02, glow('#eef6ff', 0.5), { r: 0.03 });
+  lit_.position.set(0, low + 0.3, -0.06);
+  const spouts = [-0.05, 0.05].map((x) => {
+    const o = pill(0.028, 0.07, clay('#ffffff'));
+    o.position.set(x, low + 0.56, 0.07);
+    return o;
+  });
   const lamp_ = glow(INK.mint, 0.2);
-  const button = ball(0.032, lamp_);
-  button.position.set(0.1, 1.31, 0.2);
-  const stream = mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 10), clay('#7f90c8'), still);
-  machine.add(cupboard, plinth, back_, top_, spout, button, stream);
+  const button = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.04, 32), lamp_);
+  button.rotation.x = Math.PI / 2;
+  button.position.set(CUP.button[0] - mx, CUP.button[1], 0.3);
+  // The beans, in glass.
+  const jar = mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.3, 40), clay('#dcebfb', { transparent: true, opacity: 0.45, depthWrite: false }), still);
+  jar.position.set(0, low + 1.17, -0.02);
+  const beans = mesh(new THREE.CylinderGeometry(0.265, 0.215, 0.17, 40), clay(INK.slate), still);
+  beans.position.set(0, low + 1.11, -0.02);
+  const lid = mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.045, 40), clay(INK.iris));
+  lid.position.set(0, low + 1.34, -0.02);
+  const stream = mesh(new THREE.CylinderGeometry(0.016, 0.016, 1, 10), clay('#7f90c8'), still);
+  machine.add(lit_, ...spouts, button, beans, jar, lid, stream);
   at(machine, mx, 0, mz - 0.07);
   // A lamp, and something that grows.
   const lamp = new THREE.Group();
@@ -238,7 +256,7 @@ function make() {
   const hood = mesh(new THREE.CylinderGeometry(0.17, 0.34, 0.4, 36), clay('#e9f1fd'), { take: false });
   hood.position.y = 2.1;
   lamp.add(pole, foot, hood);
-  at(lamp, -2.7, 0, -1.7);
+  at(lamp, -3.45, 0, -1.9);
   const plant = new THREE.Group();
   const pot = mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.42, 32), clay('#ffffff'));
   pot.position.y = 0.21;
@@ -408,8 +426,8 @@ function make() {
       coffee.scale.setScalar(mix(0.9, 1.02, put_.level));
       coffee.visible = put_.level > 0.02 && Math.abs(put_.pitch) < 0.7;
       stream.visible = pours > 0.02;
-      stream.scale.set(pours, 0.32, pours);
-      stream.position.set(0, 1.03, 0.07);
+      stream.scale.set(pours, 0.42, pours);
+      stream.position.set(0, my + 0.13, 0.07);
       lamp_.emissiveIntensity = 0.2 + 0.8 * clamp(pours * 2);
       steam.forEach((o, i) => {
         const k = ((((clock * 0.28 + i / 3) % 1) + 1) % 1);

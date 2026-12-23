@@ -401,7 +401,7 @@ export default function peer({ scene }) {
       }
       // The camera goes a little along to the board.
       const along = again ? 0 : span(now, 4.0, 5.2, 6.3, 7.8);
-      Object.assign(cam, { x: 1.1 - 0.6 * seg(t, 0.4, 3) + 0.12 * along, y: 3.0, z: 10.2 - 0.3 * along, tx: 0.2 + 0.12 * along, ty: 1.75, tz: -1, beat: rests ? 20 + 2 * on.n + (on.is ? 1 : 0) : BEATS.filter((at) => now > at).length });
+      Object.assign(cam, { x: 1.1 - 0.6 * seg(t, 0.4, 3) + 0.12 * along, y: 3.0, z: 10.2 - 0.3 * along, tx: 0.2 + 0.12 * along, ty: 1.75, tz: -1, holds: rests, beat: BEATS.filter((at) => now > at).length });
     },
   };
 }

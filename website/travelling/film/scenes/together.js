@@ -521,7 +521,8 @@ export default function together({ scene }) {
         tx: 0,
         ty: mix(1.85, 1.95, back) - 0.12 * close,
         tz: 0,
-        beat: now > DONE ? 40 + act.n : BEATS.filter((at) => now > at).length,
+        holds: now > DONE,
+        beat: BEATS.filter((at) => now > at).length,
       });
     },
   };

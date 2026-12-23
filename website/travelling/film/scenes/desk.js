@@ -113,14 +113,13 @@ export default function desk({ scene }) {
       }
 
       const near_ = walked || seg(t, 5.0, 5.3);
-      // Where they go the camera goes, a little.
-      const back = seg(-s.z, 2.4, 3.4);
-      cam.beat = lives ? 10 + day.beat(now) + (back > 0.5 ? 1 : 0) : 0;
+      // They come and go; the picture stays where it is.
+      cam.holds = lives;
       Object.assign(cam, {
-        x: mix(0.3, 1.1, near_) + 0.15 * back,
+        x: mix(0.3, 1.1, near_),
         y: mix(2.2, 3.0, near_),
-        z: mix(10.9, 10.2, near_) - 0.7 * back,
-        tx: mix(0.2, 0.25, near_) + 0.2 * back,
+        z: mix(10.9, 10.2, near_),
+        tx: mix(0.2, 0.25, near_),
         ty: mix(1.85, 1.75, near_),
         tz: mix(0, -1, near_),
       });

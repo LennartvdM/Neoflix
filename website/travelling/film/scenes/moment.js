@@ -261,7 +261,8 @@ export default function moment({ scene }) {
       const rest = now > DONE;
       const [act, plays] = [tries(Math.max(now - DONE, 0)), plan(tries(Math.max(now - DONE, 0)))];
       const hand = rest ? piece(wants(now - DONE)) : now; // where in the hand's piece they are
-      cam.beat = rest ? 20 + 3 * act.n + (act.is ? 1 : 0) : [1.9, 3.1, 4.9, 6.2, 7.6, 9.6, 12.4, 15.4].filter((at) => now > at).length;
+      cam.holds = rest;
+      cam.beat = [1.9, 3.1, 4.9, 6.2, 7.6, 9.6, 12.4, 15.4].filter((at) => now > at).length;
       const there = left || !again ? 0 : away; // back again: they stand where they stood
       place.position.x = there;
       const comes = (i) => {

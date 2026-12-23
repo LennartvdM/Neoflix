@@ -132,7 +132,7 @@ export default function wider() {
         if (g.visible) play(now - BEGINS[i], clock, jolt, where === WHERE[i] ? { ...it, is } : null);
       });
       const back = again ? 1 : seg(t, 2.6, 5.4);
-      Object.assign(cam, { beat: now > DONE ? 20 + 2 * it.n + (it.is ? 1 : 0) : BEATS.filter((at_) => now > at_).length, x: 0, y: mix(3.0, 3.1, back), z: mix(12.6, 13.0, back), tx: 0, ty: mix(1.9, 1.95, back), tz: 0 });
+      Object.assign(cam, { holds: now > DONE, beat: BEATS.filter((at_) => now > at_).length, x: 0, y: mix(3.0, 3.1, back), z: mix(12.6, 13.0, back), tx: 0, ty: mix(1.9, 1.95, back), tz: 0 });
     },
   };
 }

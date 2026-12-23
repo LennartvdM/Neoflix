@@ -216,7 +216,8 @@ export default function beside({ scene }) {
       const rest = now > DONE;
       const life = lives(now - DONE); // (as they rest, until then)
       const settled = seg(now, DONE, DONE + 0.7);
-      cam.beat = rest ? 20 + life.beat : [0.1, 1.5, 3.2, 4.4, 5.3, 6.8, 8.7, 10.5, 13.4].filter((at) => now > at).length;
+      cam.holds = rest;
+      cam.beat = [0.1, 1.5, 3.2, 4.4, 5.3, 6.8, 8.7, 10.5, 13.4].filter((at) => now > at).length;
 
       // ── they walk there, thinking; and there they tell it ──
       const walk = steps(t, 0.7, 3.4, { every: 0.52 });

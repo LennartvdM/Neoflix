@@ -70,7 +70,6 @@ export default function rounds({ scene }) {
     group,
     lens,
     arrive: 6,
-    level: true, // on the way one looks through the glasses: no climbing (stage.js, CLIMB)
     journey: JOURNEY,
     still: JOURNEY + 3,
     update({ t, entered: e, out, left, clock, hero, cam }) {

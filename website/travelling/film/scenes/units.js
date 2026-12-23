@@ -257,7 +257,8 @@ export default function units({ scene }) {
         y: mix(2.55, 3.9, wide),
         z: mix(11.7, 14.9, wide),
         ty: mix(1.4, 1.7, wide),
-        beat: life > 0 ? 20 + act.n : [0, 2.4, 5.6, 8.6, 10.6, 13].filter((at) => told > at).length,
+        holds: life > 0,
+        beat: [0, 2.4, 5.6, 8.6, 10.6, 13].filter((at) => told > at).length,
       });
 
       // ── what they all had to decide ──

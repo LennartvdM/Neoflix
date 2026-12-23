@@ -144,7 +144,7 @@ export default function yours({ scene }) {
       const is = (name) => (it.is === name ? w : 0);
       const within = (name, ...at) => (it.is === name ? span(it.k, ...at.map((s) => (s < 0 ? it.lasts + s : s))) : 0);
       const [one, other] = [Math.floor(it.r(1) * 3) % 3, (Math.floor(it.r(1) * 3) + 1 + Math.floor(it.r(2) * 2)) % 3];
-      Object.assign(cam, { beat: t > DONE ? 20 + 2 * it.n + (it.is ? 1 : 0) : [4.2, 5.9, 7.3, 8.6, 10.2].filter((at) => t > at).length, x: 0, y: mix(2.5, 2.2, wide) - 0.2 * close, z: mix(12.4, 10.7, wide) - 1.4 * close, tx: (0.12 + 0.12 * close) * wide, ty: mix(1.32, 1.6, wide) - 0.12 * close });
+      Object.assign(cam, { holds: t > DONE, beat: [4.2, 5.9, 7.3, 8.6, 10.2].filter((at) => t > at).length, x: 0, y: mix(2.5, 2.2, wide) - 0.2 * close, z: mix(12.4, 10.7, wide) - 1.4 * close, tx: (0.12 + 0.12 * close) * wide, ty: mix(1.32, 1.6, wide) - 0.12 * close });
 
       // Who it is about: at work, with all of it over their head. Then it is over every head.
       const there = seg(t, 2.1, 3.1) * enter;

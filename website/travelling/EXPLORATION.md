@@ -51,6 +51,27 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 83. It holds still (2026-12-23, the owner)
+
+**The owner:** "The diagonal ramp walk doesn't add value." "The idle animation needs to
+hold the camera completely still rather than try to track the character through his idling."
+"He should gaze at the window on the other side to the left or it's too similar to the coffee
+machine." "Coffee machine should be larger or it's hard to parse."
+
+**Now**
+- The slope of 64 is gone. On the way a phone still shows the picture over its whole height.
+- Once it has been told the camera holds its picture (`cam.holds`, operator.js), in every
+  scene of the story: measured, it moves 0.00. While it is being told it hops from beat to
+  beat, as before; so do the answers to the eight questions, where the telling goes on.
+- The window they gaze out of is left of the screen, and the way there is behind the desk. The
+  sill where they forget their cup is there too, and that has become better by it: it stands
+  there by itself, for all to see, while they look for it on the right.
+- The coffee machine is twice the size, with beans on top, an opening with light in it, and
+  two spouts. They stand beside it.
+
+**Learnt:** a camera that follows says "look here", and with somebody who has nothing to do there
+is nothing to look at. Left alone they are funnier: they leave the picture, and come back.
+
 ### 82. From below (2026-12-23)
 
 **Looked at:** the right hand, now that what is behind it is quiet. It hung from an arm that
@@ -249,7 +270,7 @@ four at the first question, the plan board's screen, the last of Leiden's change
 **Now** those places have a frame of their own there (`SIDES` in `captions.js`).
 `film-strip.mjs --upright` now frames every place as the page does.
 
-### 64. The way climbs (2026-12-23, the owner)
+### 64. The way climbs (2026-12-23, the owner; the slope went again in 83)
 
 **The owner**, looking at it on a phone: "What if the route was slightly diagonal
 sloped upward. More screen."

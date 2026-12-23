@@ -170,7 +170,7 @@ function returns(from, warm, level) {
     // (Whoever was just stepping off the chair is on the floor by now.)
     s.key(s.t, s.t + 0.15, { up: 1, y: 0 });
     s.also(0, 0.25, { tall: 1, lean: 0.16, down: 0, shout: 0 });
-    if (far || Math.hypot(s.now.x - 1.98, s.now.z + 0.22) > 0.35) s.back_to_desk(far ? 2.8 : 2.0);
+    if (far || Math.hypot(s.now.x - 1.98, s.now.z + 0.22) > 0.35) s.back_to_desk(s.now.x < 0 ? 3.6 : far ? 2.8 : 2.0);
     s.sits_down(0.5);
   } else {
     s.key(s.t, s.t + 0.2, { up: 0 });
@@ -439,8 +439,9 @@ export default function notes({ scene }) {
       });
 
       // The camera goes along to the board, and back to the screen.
-      const along = rest ? (life.is === 'traces' ? 0.7 * span(life.k, 1.0, 1.3, life.lasts - 1.2, life.lasts - 0.9) : 0) : span(now, 5.2, 5.5, 21.3, 21.6);
-      cam.beat = rest ? 40 + life.beat : [-9, GO, 6.5, 8.6, 11.1, 12.3, 13.5, 14.7, 15.9, 17.3, 18.6, 19.6, 20.6, 22.2, 23.7, 24.6].filter((at) => now > at).length;
+      const along = rest ? 0 : span(now, 5.2, 5.5, 21.3, 21.6);
+      cam.holds = rest;
+      cam.beat = [-9, GO, 6.5, 8.6, 11.1, 12.3, 13.5, 14.7, 15.9, 17.3, 18.6, 19.6, 20.6, 22.2, 23.7, 24.6].filter((at) => now > at).length;
       Object.assign(cam, { x: 1.1 + 0.62 * along, y: 3.0, z: 10.2 - 0.5 * along, tx: 0.25 + 0.62 * along, ty: 1.75, tz: -1 });
     },
   };

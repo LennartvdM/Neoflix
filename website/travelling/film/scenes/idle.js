@@ -41,8 +41,9 @@ const UP = { x: 1.98, z: -0.22 }; // beside the chair
 const GAP = { x: 1.8, z: -1.2 };
 const BEHIND = { x: 1.72, z: -2.3 };
 const FURTHER = { x: 1.5, z: -4.0 };
-const WINDOW = { x: 1.18, z: -5.7 };
-const MAKES = { x: 1.42, z: -5.05 }; // before the machine
+const AROUND = { x: 0.3, z: -4.1 }; // behind the desk, on the way to the other side of it
+const WINDOW = { x: -3.65, z: -5.65 }; // left of the screen: the coffee is on the right
+const MAKES = { x: 0.94, z: -4.9 }; // before the machine
 const [CX, , CZ] = CUP.tray;
 const TO_MACHINE = Math.atan2(CX - MAKES.x, CZ - MAKES.z);
 const OFF = 1.96; // the way they get off the chair
@@ -197,7 +198,7 @@ class Script {
   }
   back_to_desk(fast = 1.45) {
     const z = this.now.z;
-    return this.walk([...[FURTHER, BEHIND, GAP].filter((p) => p.z > z + 0.3), UP], fast);
+    return this.walk([...[this.now.x < -0.5 ? AROUND : FURTHER, BEHIND, GAP].filter((p) => p.z > z + 0.3), UP], fast);
   }
 
   // ── the coffee ──
@@ -306,14 +307,14 @@ const THINGS = {
   } },
   // To the back, to the window. What a lot there is, outside.
   window: { can: (s) => s.cup !== 'sill', then(s, r) {
-    s.gets_up().wait(0.15).walk([GAP, BEHIND, FURTHER, WINDOW], 1.4, Math.PI);
+    s.gets_up().wait(0.15).walk([GAP, BEHIND, AROUND, WINDOW], 1.6, Math.PI);
     gazes(s, r, false);
     s.back_to_desk().sits_down().settles().also(0, 0.4, { off: 0 });
   } },
   // And with a cup in one's hand it is even something one does.
   strolls: { can: (s) => s.cup === 'desk' && s.warm(s.t + 1) > COLD, then(s, r) {
     s.also(0, 0.4, { free: 0, off: 1 }).to(0.4, { lean: 0.4 }).takes(CUP.desk).also(0, 0.4, { lean: 0.06 });
-    s.gets_up().wait(0.15).walk([GAP, BEHIND, FURTHER, WINDOW], 1.3, 4.0); // (half turned: one sees them drink)
+    s.gets_up().wait(0.15).walk([GAP, BEHIND, AROUND, WINDOW], 1.5, 4.0); // (half turned: one sees them drink)
     gazes(s, r, true);
     if (r(5) > 0.3) {
       // On the sill, just for a moment. And there it stays.
@@ -339,11 +340,13 @@ const THINGS = {
     const [x, y, z] = CUP.desk;
     s.also(0, 0.4, { free: 0, off: 1 }).after([x, y - 0.05, z]).to(0.55, { reach: 1, lean: 0.4 }).to(0.3, { ax: x - 0.16 }).to(0.3, { ax: x + 0.12 }).wait(0.25);
     s.to(0.35, { eyes: 0, look: 0.3, down: 0.55 }).wait(0.7).to(0.5, { reach: 0, lean: 0.1 });
-    s.to(0.4, { look: 0.75, down: 0.2 }).wait(0.4).to(0.5, { look: -0.7 }).wait(0.35).to(0.25, { look: -0.75, down: -0.1, tall: 1.08 }, quick).wait(0.5).to(0.3, { tall: 1 });
-    s.gets_up().wait(0.1).walk([GAP, BEHIND, FURTHER, WINDOW], 1.5, 2.75);
+    s.to(0.4, { look: 0.75, down: 0.2 }).wait(0.4).to(0.5, { look: -0.7 }).wait(0.35);
+    // Up, to look over the screen: there it is, on the other side.
+    s.to(0.3, { look: -0.2, down: -0.15, tall: 1.22 }, quick).wait(0.6).to(0.3, { tall: 1 });
+    s.gets_up().wait(0.1).walk([GAP, BEHIND, AROUND, WINDOW], 1.7, 2.75);
     s.also(0, 0.5, { lean: 0.3, down: 0.3 }).takes(CUP.sill).also(0, 0.4, { lean: 0.06, down: 0.05 });
     s.cup = 'hand';
-    if (s.warm(s.t + 0.6) <= COLD) s.is_cold().walk([MAKES], 1.1, TO_MACHINE).brews();
+    if (s.warm(s.t + 0.6) <= COLD) s.is_cold().walk([MAKES], 1.5, TO_MACHINE).brews();
     else s.drinks(1);
     brings_back(s);
   } },
@@ -471,7 +474,7 @@ export function stands(s, t, clock) {
     [s.high, [0.32, 1.68, 0.02]],
     [s.behind * (1 - s.carry), [0.13, 0.62, -0.36]],
     [s.shout * (1 - s.held), [0.32, 1.52, 0.2]],
-    [s.press, s.press ? it([CX + 0.1, 1.31, CZ + 0.19]) : null],
+    [s.press, s.press ? it(CUP.button) : null],
     [s.carry, [0.3, 0.86, 0.43]],
     [s.carry * s.sip, [0.14, 1.1 + 0.03 * s.tip, 0.45]],
     [s.reach, s.reach ? has([s.ax, s.ay, s.az]) : null],

@@ -226,7 +226,8 @@ export default function offer({ scene }) {
       const act = verdicts(Math.max(now - DONE, 0));
       const says = rest ? verdict(act) : null;
       const mute = [0, 1, 2, 'him'].map((i) => (says ? says[i](act.k) : MUTE));
-      cam.beat = rest ? 20 + 2 * act.n + (act.is ? 1 : 0) : [0.1, 3.2, 5.2, 7.9, 9.7, 11].filter((at) => now > at).length;
+      cam.holds = rest;
+      cam.beat = [0.1, 3.2, 5.2, 7.9, 9.7, 11].filter((at) => now > at).length;
       const gone = 1 - seg(out, 0, 0.7);
 
       if (!left) {

@@ -701,7 +701,7 @@ export default function packet({ scene }) {
       grow(cabinet, comes * here);
 
       const wide = again ? 1 : seg(t, 0.4, 2.4) * 0.35 + seg(t, 8.0, 10) * 0.65;
-      Object.assign(cam, { x: 0.15, y: mix(3.55, 3.6, wide), z: mix(12.6, 13.8, wide), tx: 0, ty: mix(1.95, 2.05, wide), tz: 0, beat: life > 0 ? 40 + act.n : BEATS.filter((at) => t > at).length });
+      Object.assign(cam, { x: 0.15, y: mix(3.55, 3.6, wide), z: mix(12.6, 13.8, wide), tx: 0, ty: mix(1.95, 2.05, wide), tz: 0, holds: life > 0, beat: BEATS.filter((at) => t > at).length });
     },
   };
 }

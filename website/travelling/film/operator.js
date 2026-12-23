@@ -14,6 +14,10 @@
  * they stand a little differently: that is all the sideways there is, and
  * small enough for the words beside the picture.
  *
+ * And once it has been told, and everybody only goes on being there, they hold
+ * it and do not follow anyone (`cam.holds`; the owner, 2026-12-23: "The idle
+ * animation needs to hold the camera completely still").
+ *
  *   const by = operator()
  *   const seen = by.sees(cam, t)       where the camera is
  *   by.cuts()                          the next picture is there at once
@@ -58,7 +62,7 @@ export function operator() {
       if (t > t0 + takes + REST) {
         // How far what they hold is from what is asked for now.
         const off = Math.hypot(...['x', 'y', 'tx', 'ty'].map((f) => (cam[f] ?? 0) - (to.is[f] ?? 0)), 0.5 * (cam.z - to.is.z));
-        if (t > until || (cam.beat ?? 0) !== beat || off > 0.12) {
+        if ((!cam.holds && (t > until || (cam.beat ?? 0) !== beat)) || off > 0.12) {
           n += 1;
           from = to;
           to = { ...stand(cam), is: { ...cam } };

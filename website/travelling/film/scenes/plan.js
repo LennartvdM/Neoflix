@@ -569,7 +569,8 @@ export default function plan({ scene }) {
         tx: mix(0.2, 0, back),
         ty: mix(mix(1.75, 1.85, over_), 1.85, back),
         tz: mix(-1, 0, over_),
-        beat: rests ? 40 + 2 * life.n + (life.is ? 1 : 0) : BEATS.filter((s) => t > s).length + LATER.filter((s) => now > s).length,
+        holds: rests,
+        beat: BEATS.filter((s) => t > s).length + LATER.filter((s) => now > s).length,
       });
     },
   };

@@ -103,7 +103,6 @@ export default function onfilm({ scene }) {
     arrive: 4,
     /** Told to go: they take the nearest door, however far that is. */
     ready: (clock) => (walks = inner.door(clock)),
-    level: true, // on the way one looks through the glasses: no climbing (stage.js, CLIMB)
     get journey() {
       return JOURNEY - THERE + walks;
     },
@@ -116,7 +115,8 @@ export default function onfilm({ scene }) {
       const now = Math.max(t - JOURNEY, 0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);
-      cam.beat = now > 0 ? 10 + life.beat : [FRAME[0], HOIST[0], HOIST[1]].filter((at) => t > at).length;
+      cam.holds = now > 0;
+      cam.beat = [FRAME[0], HOIST[0], HOIST[1]].filter((at) => t > at).length;
 
       // ── what it records ──
       const came = left ? 0 : inner.take(group);
