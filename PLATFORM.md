@@ -160,6 +160,8 @@ What ties it to Neoflix, largest first:
 - [x] A colleague without the Studio can read a change before it is live. See the log.
 - [x] In that preview, the changed passages marked for the reader. See the log.
 - [ ] The same on the homepage, /neoflix and the publications, and for a changed picture or caption.
+- [x] A page, or one for each chapter, from a Word file somebody has already. See the log.
+- [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
@@ -1130,3 +1132,7 @@ a new page and the homepage; the message came once the copy was reported ready. 
 **2026-12-23, what changed is marked.** *Expected:* someone asked to agree to a text shouldn't have to look for what is different in it. *Built:* the link in the message says which passages are new or different, as a short number for each; the page finds the passages with those numbers, marks them and opens at the first. The build needs to know nothing about the live version for this, and no words
 stand in an address. A fold-out or a tab with a change in it is open. What was taken out can't be marked, so the message says that something was. *Proved:* on a laptop, a phone and a tablet, with changes in a paragraph, a list, a fold-out, a card and far down a long page; under the live address the same link marks nothing. *Learned:* whole passages read
 calmer than single words, and still match after another passage was edited again. *Left:* the pages that aren't in the toolbox's format, pictures, captions and the title of a fold-out. A page with more than 24 changed passages isn't marked.
+
+**2026-12-23, the texts somebody has already.** *Found:* a new owner starts with a stack of Word files, and the Studio only offered copy and paste. *Expected:* a ready-made reader (`mammoth`) does most of it. *It did, and three things it does without a word are dangerous in a protocol:* text that is hidden in Word came out as ordinary text, on a public page; a formula vanished from the
+middle of a sentence ("Dose: per kg"); and steps 4 to 6 after a remark became 1 to 3 again. A page has no raised text either, so 10⁶ would have read 106. *Built:* the file is made ready before that reader sees it and tidied after; everything that can't come along leaves a mark, and is listed before a page is made. *Proved:* fifty of the toolbox's own pages to Word and back, 10,981 words,
+none missing; Word files from three other programs and the reader's own examples; through the Studio in a browser and on a phone, saved, and built into a site. *Not tried:* a file made in Word itself, which this machine doesn't have. *Left:* lists with letters get numbers, and merged cells are split; it says so.

@@ -1,0 +1,11 @@
+/* A page from a Word file (components/WordDialog.jsx). */
+.st-word-drop { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 34px 20px; border: 1.5px dashed var(--st-border-strong); border-radius: 12px; background: var(--st-bg-subtle); color: var(--st-text); font: inherit; text-align: center; cursor: pointer; }
+.st-word-drop:hover, .st-word-drop[data-over] { border-color: var(--st-accent); }
+.st-word-drop span { color: var(--st-text-2); font-size: 13px; }
+.st-word { display: grid; gap: 14px; }
+.st-word p { margin: 0; line-height: 1.5; }
+.st-word-chapters { max-height: 168px; margin: 0; padding: 0 0 0 20px; overflow: auto; line-height: 1.7; }
+.st-word-told { padding: 10px 14px; border-radius: 10px; background: var(--st-warning-soft); line-height: 1.5; }
+.st-word-told ul { margin: 6px 0 0; padding-left: 18px; }
+.st-word-told li + li { margin-top: 4px; }
+.st-word-error { margin: 14px 0 0; color: var(--st-danger); line-height: 1.5; }

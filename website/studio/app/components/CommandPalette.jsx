@@ -21,7 +21,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import MiniSearch from 'minisearch';
 import {
-  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
+  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, FileUp, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
   PackageOpen, Replace, QrCode,
@@ -47,7 +47,7 @@ import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui
 import { usePresenceState } from './overlay.jsx';
 
 // What someone who keeps certain pages (core/grants.js) has no use for.
-const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:words', 'a:visitors', 'a:sent-in', 'a:copy']);
+const WHOLE_SITE = new Set(['a:new-own-page', 'a:word', 'a:new-page', 'a:media', 'a:health', 'a:words', 'a:visitors', 'a:sent-in', 'a:copy']);
 import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
@@ -321,6 +321,17 @@ export default function CommandPalette() {
           if (!t) return;
           const at = currentRel && findByPath(t, currentRel);
           await newPage.page(at ? { after: at.node.id } : { group: toolboxGroups(t).at(-1).id });
+        },
+      },
+      {
+        key: 'a:word',
+        icon: FileUp,
+        title: 'New page from a Word file…',
+        desc: 'Its text, tables and pictures; a page for each chapter if you like',
+        keys: 'import docx word document upload google docs existing text',
+        run: () => {
+          const at = tree && currentRel && findByPath(tree, currentRel);
+          if (tree) ui.set({ word: { where: at ? { after: at.node.id } : { group: toolboxGroups(tree).at(-1).id } } });
         },
       },
       {

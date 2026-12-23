@@ -118,6 +118,28 @@ export async function addPage({ where, title }) {
   return rel;
 }
 
+/**
+ * Pages that come with their text: the first at `where` (as insertNode has it), the others under it.
+ * `textOf(i, rel)`: what page i is filed with, now that its file is known. → their files
+ */
+export async function addPages({ where, titles, textOf }) {
+  let tree = await currentTree();
+  const existing = await takenPaths();
+  const rels = [];
+  let place = where;
+  for (const title of titles) {
+    const rel = pathForNewPage(tree, title, place, existing);
+    const node = newPageNode(title, rel);
+    tree = insertNode(tree, node, place);
+    existing.push(rel);
+    rels.push(rel);
+    if (place === where) place = { inside: node.id };
+  }
+  for (const [i, rel] of rels.entries()) await writeText(docAbs(rel), textOf(i, rel), { baseSha: null });
+  await writeTree(tree);
+  return rels;
+}
+
 /** Make a page a level or a phase, or (kind: null) an ordinary page again. Numbers follow by themselves. */
 export async function setPageKind(id, kind) {
   const tree = await currentTree();

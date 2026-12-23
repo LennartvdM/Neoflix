@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, QrCode, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
+  ArrowUp, ArrowDown, FilePlus2, FileUp, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { waitingForMe } from './Waiting.jsx';
@@ -228,6 +228,7 @@ export default function Sidebar() {
               trigger={(p) => <IconButton {...p} icon={Plus} size="sm" label="Add" />}
               items={[
                 { label: 'New page…', icon: FilePlus2, onSelect: () => tree && ctx.onAdd({ group: toolboxGroups(tree).at(-1)?.id }) },
+                { label: 'From a Word file…', icon: FileUp, onSelect: () => tree && ui.set({ word: { where: { group: toolboxGroups(tree).at(-1)?.id } } }) },
                 {
                   label: 'New level…',
                   icon: Layers,
@@ -572,6 +573,7 @@ function TreeItem({ node, depth, ctx }) {
             trigger={(p) => <IconButton {...p} icon={MoreHorizontal} size="sm" label="Page options" />}
             items={() => [
               { label: 'Add sub-page…', icon: FilePlus2, onSelect: () => ctx.onAdd({ inside: node.id }) },
+              { label: 'Sub-page from a Word file…', icon: FileUp, onSelect: () => ui.set({ word: { where: { inside: node.id } } }) },
               { label: 'Rename', icon: Pencil, shortcut: 'F2', onSelect: () => ctx.setRenaming(node.id) },
               { label: meta?.icon ? 'Change icon' : 'Add icon', icon: Smile, onSelect: () => ctx.openIcon(node.path, ref.current) },
               {
