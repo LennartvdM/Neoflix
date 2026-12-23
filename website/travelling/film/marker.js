@@ -68,7 +68,7 @@ const one = poses([
   [11.7, { rx: 0.5, ry: 0.9, lean: 0, y: 0.42 }, quick], [11.95, { y: 0.34 }, falls], [12.4, { rx: 0.5, ry: 0.86 }], [12.8, { rx: 0.36, ry: 0.42 }],
   [13.3, { turn: 0.9 }], [14.6, { turn: 0.75 }], [14.9, { rx: 0.54, ry: 0.86, turn: 0.75 }], [15.6, { rx: 0.54, ry: 0.86, x: -1.2, s: 1.0, y: 0.34, turn: 0.75 }],
   // Round the table.
-  [16.4, { x: -1.62, s: 0.82, y: 0.52, turn: 0.75, lx: 0.2, ly: 0.36, rx: 0.34, ry: 0.4 }, io], [17.6, { rx: 0.34, ry: 0.4 }], [17.9, { rx: 0.42, ry: 0.84 }], [18.7, { rx: 0.42, ry: 0.8 }], [19.2, { rx: 0.34, ry: 0.4 }], [20.0, { x: -1.62, s: 0.82, y: 0.52, turn: 0.75, lx: 0.2, ly: 0.36 }],
+  [16.4, { x: -1.64, s: 0.9, y: 0.15, turn: 0.85, lx: 0.2, ly: 0.36, rx: 0.34, ry: 0.4 }, io], [17.6, { rx: 0.34, ry: 0.4 }], [17.9, { rx: 0.42, ry: 0.84 }], [18.7, { rx: 0.42, ry: 0.8 }], [19.2, { rx: 0.34, ry: 0.4 }], [20.0, { x: -1.64, s: 0.9, y: 0.15, turn: 0.85, lx: 0.2, ly: 0.36 }],
   // Off it goes; they wave.
   [20.9, { x: -0.95, s: 0.9, y: 0.3, turn: 0.4, ...DOWN }, io], [21.6, { rx: 0.4, ry: 0.92 }], [22.8, { rx: 0.4, ry: 0.92, turn: 0.4 }],
   // And then: a whiteboard.
@@ -96,11 +96,16 @@ export const looks = (u) => {
 };
 
 /** Who else is in it. `when`: come, there, going, gone. */
-const TABLE = [[-0.95, TINT.teal, 0.15], [-0.28, TINT.pale, 0.45], [1.86, TINT.mist, 0.3]];
+const TABLE = [[-1.05, TINT.teal, 0], [-0.46, TINT.pale, 0.2], [1.86, TINT.mist, 0.3]];
 const SENT = [[0.98, 0.34, TINT.teal], [1.42, 0.95, TINT.mist], [1.5, 1.68, TINT.pale]];
 
-/** The table they all sit at. */
-const ROUND = { x: 0.12, y: 0.72, half: 2.0 };
+/**
+ * The table they are round: they are on our side of it, whole, and it goes on
+ * behind them. (The owner, of people cut off at its edge: "the table should be in
+ * front of them, so they simply obscure the table".)
+ */
+const ROUND = { x: 0.12, y: 0.62, half: 1.98, deep: 0.13 };
+const NEAR = { y: 0.15, s: 0.9 };
 
 export function marker() {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(SHEET.w * DOTS), height: Math.round(SHEET.h * DOTS) });
@@ -199,18 +204,6 @@ export function marker() {
     ink([[x - half * 0.72, y], [x - half * 0.76, 0.3]], { a, b: clamp(b * 2 - 1), w: 0.03 });
     ink([[x + half * 0.72, y], [x + half * 0.76, 0.3]], { a, b: clamp(b * 2 - 1), w: 0.03 });
   };
-  /** Who sits at a table sits behind it: as far as its edge is drawn, nothing of them goes on below. */
-  const behind = ([a, b], f) => {
-    c.save();
-    if (b > a) {
-      c.beginPath();
-      c.rect(-9, -9, 18, 18);
-      c.rect(ROUND.x - ROUND.half + 2 * ROUND.half * a, -9, 2 * ROUND.half * (b - a), 9 + ROUND.y);
-      c.clip('evenodd');
-    }
-    f();
-    c.restore();
-  };
   const child = (x, y, k) => k > 0.01 && inside(x, y, k, () => {
     ink([[-0.12, 0], [-0.12, 0.13], [0.08, 0.16], [0.24, 0.11], [0.25, 0.02], [0.1, -0.01], [-0.12, 0]], { fill: TINT.teal, w: 0.028 });
     dot(-0.17, 0.09, 0.075, PAPER, { w: 0.028 });
@@ -285,17 +278,25 @@ export function marker() {
     }
 
     // ── round the table ──
-    const sat = [seg(u, 19.9, 20.5), seg(u, 15.9, 16.6)];
-    if (sat[1] > 0 && sat[0] < 1) TABLE.forEach(([x, tint, late], i) => {
+    // First whoever is there, and then the table: behind them, as one draws that. And it goes before they do.
+    const laid = [seg(u, 19.6, 20.1), seg(u, 16.6, 17.2)];
+    if (laid[1] > 0 && laid[0] < 1) {
+      const { x, y, half, deep: far } = ROUND;
+      ink([[x - half, y], [x - half * 0.93, y + far], [x, y + far + 0.01], [x + half * 0.93, y + far], [x + half, y]], { a: laid[0], b: laid[1], w: 0.026 });
+      ink([[x - half, y], [x, y + 0.01], [x + half, y]], { a: laid[0], b: laid[1], w: 0.036 });
+      // Its legs where one sees them: between who is there.
+      [[0.02, -0.03], [0.86, 0.03]].forEach(([lx, out]) => ink([[lx, y], [lx + out, 0.28]], { a: seg(laid[0], 0.3, 0.7), b: seg(laid[1], 0.5, 1), w: 0.03 }));
+    }
+    if (u > 15.9 && u < 20.6) TABLE.forEach(([x, tint, late], i) => {
       const k = seg(u, 16.0 + late, 16.7 + late) * (1 - seg(u, 19.9 + late * 0.5, 20.4 + late * 0.5));
       const up = span(u, 17.0 + i * 0.35, 17.2 + i * 0.35, 17.7 + i * 0.35, 17.95 + i * 0.35);
       const nods = 0.03 * Math.abs(Math.sin((u - 19) * 8)) * span(u, 19, 19.2, 19.7, 19.8);
       // (Up goes the hand on the side of the screen.)
-      behind(sat, () => who({ x, y: 0.52 - nods, s: 0.82, turn: x < 0.6 ? 0.7 : -0.7, tint, k, ...(x < 0.6 ? { lx: -0.2, ly: 0.38, rx: mix(0.24, 0.36, up), ry: mix(0.38, 0.92, up) } : { lx: mix(-0.24, -0.36, up), ly: mix(0.38, 0.92, up), rx: 0.2, ry: 0.38 }) }));
-      asks(x, 1.56, 0.8, up);
+      who({ x, y: NEAR.y - nods, s: NEAR.s, turn: x < 0.6 ? 0.85 : -0.85, tint, k, ...(x < 0.6 ? { lx: -0.2, ly: 0.38, rx: mix(0.24, 0.34, up), ry: mix(0.38, 0.92, up) } : { lx: mix(-0.24, -0.34, up), ly: mix(0.38, 0.92, up), rx: 0.2, ry: 0.38 }) });
+      asks(x, 1.33, 0.8, up);
       // What they make of it: at first every one of them another way up.
       const got = seg(u, 18.0 + i * 0.25, 18.4 + i * 0.25, quick) * (1 - seg(u, 19.7, 20));
-      knows(x, 1.62, 0.17 * got + 0.001, { k: got, spin: [2.4, -1.7, 1.2][i] * (1 - seg(u, 18.7 + i * 0.12, 19.3 + i * 0.12, io)), w: 0.026, color: TEAL });
+      knows(x, 1.36, 0.17 * got + 0.001, { k: got, spin: [2.4, -1.7, 1.2][i] * (1 - seg(u, 18.7 + i * 0.12, 19.3 + i * 0.12, io)), w: 0.026, color: TEAL });
     });
 
     // ── one colleague ──
@@ -304,7 +305,7 @@ export function marker() {
       const table_ = seg(u, 15.8, 16.5, io);
       const points = Math.max(span(u, 14.0, 14.3, 15.0, 15.3), span(u, 15.2, 15.3, 15.5, 15.6));
       const leaves = seg(u, 20.0, 20.5);
-      behind(sat, () => who({ x: mix(cx, 1.3, table_), y: mix(0.3, 0.52, table_) + steps(12.9, 13.7, 4), s: mix(0.94, 0.82, table_), turn: -0.8, tint: TINT.teal, lx: mix(-0.28, -0.5, points), ly: mix(0.34, 0.92, points), k: 1 - leaves }));
+      who({ x: mix(cx, 1.3, table_), y: mix(0.3, NEAR.y, table_) + steps(12.9, 13.7, 4), s: mix(0.94, NEAR.s, table_), turn: -0.8, tint: TINT.teal, lx: mix(-0.28, -0.5, points), ly: mix(0.34, 0.92, points), k: 1 - leaves });
       asks(mix(cx, 1.3, table_) + 0.02, 1.62, 0.95, span(u, 13.8, 14.0, 15.1, 15.3));
       oh(cx, 1.45, 1.1, span(u, 15.5, 15.65, 15.85, 16.0));
     }
@@ -352,11 +353,10 @@ export function marker() {
     const cam = seg(u, 4.98, 5.02) * (1 - seg(u, 7.7, 8.0));
     const seat = span(u, 8.8, 9.0, 15.5, 15.8);
     if (seat > 0.01) ink([[me.x - 0.34, 1.02], [me.x - 0.33, 0.5], [me.x + 0.16, 0.44], [me.x + 0.16, 0.29]], { b: seat, w: 0.03 });
-    behind(sat, () => who({ ...me, y: me.y + steps(7.8, 8.7) + steps(15.7, 16.4, 4) + steps(20.1, 20.9, 4) + steps(23, 23.6, 3), k: seg(u, 0.3, 1.5), cam }));
+    who({ ...me, y: me.y + steps(7.8, 8.7) + steps(15.7, 16.4, 4) + steps(20.1, 20.9, 4) + steps(23, 23.6, 3), k: seg(u, 0.3, 1.5), cam });
     if (cam > 0.5) oh(me.x + 0.3, me.y + 1.12, 0.9, span(u, 5.0, 5.12, 5.3, 5.45));
     // What the hand does while it works; and the hand at the board has a pen.
     if (u > 23.9) ink([[me.x + me.rx * me.s + 0.03, me.y + me.ry * me.s], [me.x + me.rx * me.s + 0.14, me.y + me.ry * me.s + 0.07]], { color: TEAL, w: 0.045 });
-    if (sat[1] > 0 && sat[0] < 1) table(ROUND.x, ROUND.y, ROUND.half, sat[1], sat[0]);
   };
 
   let last = '';

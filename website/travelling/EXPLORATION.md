@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 113. On the whiteboard: in front of the table, whole
+The owner, of the drawn audience: "You solved the intersecting table problem by cutting
+off their lower haves, but my point is that the table should be in front of them, so
+they simply obscure the table". Right: they look at the screen, so they are on our
+side of the table. Whole now, a little nearer, and the table goes on behind them. As
+one draws that: first the people, then the table, which leaves out where they
+are. Nothing is clipped any more (`behind` is gone), and the question marks are clear of the screen.
+The lesson: a line through somebody was a question of who is in front, not of what to cut off.
+
 ### 112. What do you record? In through every lens, and out of the screen
 The owner, of 110: "This slide is also very abstract. I don't understand it";
 "show the FoV lines like you did with the first person transition, only now the
