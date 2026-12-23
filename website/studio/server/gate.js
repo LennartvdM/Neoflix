@@ -434,17 +434,32 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
 
   /** The last commit two have in common. */
   const parted = async (a, b) => (await repoGet(`/compare/${encodeURIComponent(a)}...${b}`))?.merge_base_commit?.sha;
-  /** The last commit of live that is in `sha`. */
+  /**
+   * The last commit of live that is in `sha`: what a change request is judged
+   * against. Null when there is no single one, because its commits follow
+   * points of live of which neither came after the other.
+   */
   const partedFromLive = async (sha) => {
     const main = await liveBranch();
-    return main && parted(main, sha);
+    if (!main) return null;
+    const own = new Set();
+    const follows = new Set();
+    let base;
+    for (let page = 1; ; page++) {
+      const c = await repoGet(`/compare/${encodeURIComponent(main)}...${sha}?per_page=100&page=${page}`);
+      base = c?.merge_base_commit?.sha;
+      if (!base) return null;
+      for (const x of c.commits || []) {
+        own.add(x.sha);
+        for (const p of x.parents || []) follows.add(p.sha);
+      }
+      if (!(c.total_commits > own.size)) break;
+      if (!c.commits?.length || page === 30) return null;
+    }
+    const others = [...follows].filter((s) => s !== base && !own.has(s));
+    const earlier = await Promise.all(others.map(async (s) => (await parted(base, s)) === s));
+    return earlier.every(Boolean) ? base : null;
   };
-  /** Is `sha` a commit of live, and later than the live that branch `now` already has? */
-  const newerLive = async (sha, now) => {
-    const has = await partedFromLive(now);
-    return !!has && has !== sha && (await partedFromLive(sha)) === sha && (await parted(has, sha)) === has;
-  };
-
   /** Every file at a commit: Map(path → { sha, mode }), or null. */
   async function filesAt(commit) {
     const t = await repoGet(`/git/trees/${commit}?recursive=1`);
@@ -481,13 +496,16 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
    * Why a branch may not go from one commit to another, or null when it may:
    * only files the Studio edits, and only words in those that are code
    * (core/onlyWords.js). It looks at the files as they would be, not at what
-   * was sent, so it doesn't matter how the commit came about.
+   * was sent, so it doesn't matter how the commit came about. `before`
+   * ({ base, head }) is the branch so far and the live commit it stands on: a
+   * change that is on it already, on the same live file, was judged when it came.
    */
-  async function objection(from, to, who) {
+  async function objection(from, to, who, before) {
     if (from === to) return null;
-    const [was, is] = await Promise.all([filesAt(from), filesAt(to)]);
-    if (!was || !is) return 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
-    const changed = [...new Set([...was.keys(), ...is.keys()])].filter((p) => was.get(p)?.sha !== is.get(p)?.sha || was.get(p)?.mode !== is.get(p)?.mode);
+    const [was, is, base, head] = await Promise.all([from, to, before?.base, before?.head].map((sha) => sha && filesAt(sha)));
+    if (!was || !is || (before && (!base || !head))) return 'The Studio couldn’t check these changes, so nothing was saved. Try again.';
+    const same = (a, b, p) => a.get(p)?.sha === b.get(p)?.sha && a.get(p)?.mode === b.get(p)?.mode;
+    const changed = [...new Set([...was.keys(), ...is.keys()])].filter((p) => !same(was, is, p) && !(before && same(head, is, p) && same(base, was, p)));
     for (const p of changed) {
       if (!editable(p) || (is.has(p) && is.get(p).mode !== PLAIN_FILE)) return `The Studio doesn't edit ${p.slice(0, 120)}.`;
       const page = Object.hasOwn(SITE_FILES, p) && SITE_FILES[p].page;
@@ -542,11 +560,11 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (method === 'PATCH' && sub.startsWith('/git/refs/heads/')) {
       const now = (await repoGet(`/git/ref/heads/${sub.slice('/git/refs/heads/'.length)}`))?.object?.sha;
       if (!isSha(now) || !isSha(body.sha)) return no;
-      // A commit that brings live in, with the editor's choice where both had
-      // changed the same words: judged by what it makes of the live site.
-      const parents = (await repoGet(`/git/commits/${body.sha}`))?.parents?.map((p) => p.sha) || [];
-      const brought = sub.startsWith('/git/refs/heads/studio/') && parents.length === 2 && parents[0] === now && (await newerLive(parents[1], now)) ? parents[1] : null;
-      return objection(brought || now, body.sha, who);
+      if (!sub.startsWith('/git/refs/heads/studio/')) return objection(now, body.sha, who);
+      // A change request is judged by what it would make of the live site, never
+      // only by how it differs from what it was: what it stands on can change too.
+      const [base, stood] = await Promise.all([partedFromLive(body.sha), partedFromLive(now)]);
+      return isSha(base) && isSha(stood) ? objection(base, body.sha, who, { base: stood, head: now }) : no;
     }
     if (method === 'POST' && sub === '/git/refs') {
       // A new branch starts from the live site, now or earlier.
@@ -557,7 +575,14 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (method === 'PUT' && /\/merge$/.test(sub)) {
       const pr = await repoGet(sub.replace(/\/merge$/, ''));
       const ours = pr?.head?.ref?.startsWith('studio/') && pr.head.repo?.full_name?.toLowerCase() === `${owner}/${repoName}`.toLowerCase();
-      return ours && pr.base?.ref === (await liveBranch()) ? null : 'The Studio only merges its own change requests.';
+      if (!ours || pr.base?.ref !== (await liveBranch())) return 'The Studio only merges its own change requests.';
+      // Words only, once more, for a branch that was changed somewhere else. An
+      // admin's settings may be in it: those were theirs to change.
+      const base = isSha(pr.head.sha) && (await partedFromLive(pr.head.sha));
+      if (!isSha(base)) return no;
+      body.sha = pr.head.sha; // what goes live is what was looked at
+      const why = await objection(base, pr.head.sha, { role: 'admin', pages: null });
+      return why && why !== no ? 'This change request holds more than the Studio’s own edits, so it can’t be put live from here. Someone with access at GitHub can.' : why;
     }
     return null;
   }

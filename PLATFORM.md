@@ -1009,3 +1009,13 @@ after the names; no paper of Neoflix has so few. *Left:* a site made before this
 gets the pages with an update and still builds (tried), but the switch, the address and the bar are in its own files, which an update never
 touches: somebody has to add them. The list has no filter or search; a handful of papers doesn't need one, a
 department with eighty would.
+
+**2026-12-23, the server read again.** *Expected:* the server had grown by some 830 lines since its last review, so something would be
+there. *Done:* a reviewer that hadn't seen the reasoning took the gate; the rest was read here. *Built:* a change request is judged by what it makes of the
+live site (it was judged step by step), once more when it goes live, and what goes live is the version that was judged. What an editor writes
+becomes HTML through one cleaner, `shared/cleanHtml.js`. The address in the editor's mail to a sender can only be an address. *Proven:* tests that
+fail without each of these; the real toolbox and the site's pages come out the same but for one empty comment; the gate let both change requests this
+site's editors really made through, reading GitHub and writing nothing. *Learned:* the GitHub our tests talk to was more lenient than the real one in
+which commit two branches share; it follows git now. *Held:* sign-in, sessions, the list of admins, paths, invitations, what visitors
+send in. *Left:* someone can fill a day's forty places in the form for visitors. A change request that holds a developer's code can't be put
+live from the Studio any more, only at GitHub.

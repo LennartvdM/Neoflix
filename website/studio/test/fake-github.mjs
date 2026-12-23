@@ -222,19 +222,11 @@ export class FakeGitHub {
     return this.ancestors(b).has(a);
   }
 
-  /** nearest common ancestor: breadth-first from b, first commit a also reaches */
+  /** best common ancestor, as git has it: one no other common ancestor comes after. The first from b, if there are more */
   mergeBase(a, b) {
     const fromA = this.ancestors(a);
-    const queue = [b];
-    const seen = new Set();
-    while (queue.length) {
-      const s = queue.shift();
-      if (fromA.has(s)) return s;
-      if (seen.has(s)) continue;
-      seen.add(s);
-      queue.push(...this.objects.get(s).parents);
-    }
-    return null;
+    const common = [...this.ancestors(b)].filter((s) => fromA.has(s));
+    return common.find((s) => !common.some((t) => t !== s && this.isAncestor(s, t))) || null;
   }
 
   /** A file both sides changed: git's own merge of it, or null for a conflict. */
@@ -681,7 +673,7 @@ export class FakeGitHub {
     }],
 
     // --- comparing, merging, history -------------------------------------------
-    ['GET', /^\/compare\/(.+)$/, function ([basehead]) {
+    ['GET', /^\/compare\/(.+)$/, function ([basehead], q) {
       const [baseRef, headRef] = basehead.split('...');
       const base = this.resolveCommit(baseRef);
       const head = this.resolveCommit(headRef);
@@ -716,7 +708,7 @@ export class FakeGitHub {
           behind_by: behind.length,
           total_commits: ahead.length,
           merge_base_commit: mb ? this.#restCommitJSON(mb) : null,
-          commits: ahead.map((s) => this.#restCommitJSON(s)),
+          commits: (q.get('per_page') ? ahead.slice((q.get('page') - 1) * q.get('per_page'), q.get('page') * q.get('per_page')) : ahead).map((s) => this.#restCommitJSON(s)),
           files,
         },
       };

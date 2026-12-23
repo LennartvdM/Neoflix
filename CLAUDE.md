@@ -57,7 +57,10 @@ working in; they're short, and GitHub renders them when browsing too.
   call that writes something needs a line in the gate's `mayMoveTheirs`. Nothing may let
   the Studio write the admin list: that line is the defence against a
   stolen admin account (`accounts.test.mjs`). Addresses stay out of the
-  public repository.
+  public repository. Words become HTML only through `shared/cleanHtml.js`
+  (the toolbox compiler and `renderMarkdown` both end in it): the site and
+  the Studio share an address, so a new `dangerouslySetInnerHTML` takes
+  its text from one of those two and nowhere else.
 - **Whose site this is** → `website/site.config.js`: name, address, contact,
   organisation, repository. Never type one of those anywhere else in the
   code; `studio/test/site-identity.test.mjs` fails on it. Admins change its

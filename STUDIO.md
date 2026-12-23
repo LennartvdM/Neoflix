@@ -696,7 +696,9 @@ posts on each commit.
   every file as it was and as it would be: only files the Studio edits, all
   of them ordinary files, and in the content modules only the values the
   Studio shows as fields (`core/onlyWords.js`). It looks at the outcome, not
-  at what was sent, and only the Studio's own change requests can be merged.
+  at what was sent: a change request is held against the live site it stands
+  on, at every save and again when it goes live. Only the Studio's own change
+  requests can be merged.
   In the toolbox's folder only pages, pictures, video, sound and documents
   are taken. *Restore this version* follows the same rule: it brings back
   the words and leaves the code as it is now. Someone who signs in with
@@ -821,7 +823,7 @@ don't trust (`--host`).
 | `website/scripts/lib/compile-docs.mjs` | The toolbox compiler, shared by the build and the Studio's previews |
 | `website/scripts/lib/assemble-toolbox.mjs` | The whole toolbox from a folder of markdown (manifest + every compiled page). The build writes its result to `generated/`; the Studio runs the same function in the browser for the preview tab |
 | `website/studio/app/lib/tabPreview.js` | The Studio's half of the previews (the browser tab and the frames beside the editors): opens the tab, compiles the working toolbox, reads the site's words, sends what changed, opens a page a frame asks for. The site's half is `pages/toolbox/draftPreview.js` (and `pages/draftContent.js` for the words); the messages are written down in `pages/toolbox/previewChannel.js` |
-| `website/studio/core/combine.js`, `combining.js` | A change request and live that changed the same lines, where GitHub gives up: what is taken, what there is to choose. Text by line, content modules by their words in live's code, a page one side moved followed to its new file. The choice becomes one commit with live as its second parent, and the gate judges it by what it makes of the live site (`newerLive`). `CombineDialog.jsx` asks; `test/combine.test.mjs` |
+| `website/studio/core/combine.js`, `combining.js` | A change request and live that changed the same lines, where GitHub gives up: what is taken, what there is to choose. Text by line, content modules by their words in live's code, a page one side moved followed to its new file. The choice becomes one commit with live as its second parent, and the gate judges it by what it makes of the live site (`partedFromLive`). `CombineDialog.jsx` asks; `test/combine.test.mjs` |
 | `website/studio/core/changeSummary.js` | The title and the *What changed* list of a change request (and the commit message of a save), worked out from the changed files by category: toolbox pages, the contents, each site value the Studio edits, uploads. Pure; `test/change-summary.test.mjs`. The list sits in the pull request's body after a `<!-- studio-summary:{…} -->` marker, below her own description; `workspace.js` (`refreshSummary`) rewrites it after each save and keeps the title only while it is still the one the Studio wrote |
 | `website/studio/app/components/PreviewDock.jsx` | Where the frame beside an editor sits: open (with the handle that sets its width), folded to a strip, or closed to a tab on the right edge. Settings `preview`/`sitePreview` (`'split'`, `'min'`, `'off'`) and `previewWidth`/`sitePreviewWidth` |
 | `website/studio/app/components/SiteFrame.jsx` | The real site in a frame beside an editor, at a laptop's, tablet's or phone's size; `Preview.jsx` (toolbox pages) and `views/SitePage.jsx` (homepage, /neoflix, /publications) use it |

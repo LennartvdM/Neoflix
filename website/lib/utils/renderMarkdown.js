@@ -2,9 +2,13 @@ import toolboxPages from '../../pages/toolbox/legacyGitbookUrls';
 import legacySlugMap from '../../pages/toolbox/legacySlugMap';
 import { isPageHref, pageMeta } from '../../pages/toolbox/docsIndex';
 import { ROUTE_META } from '../../shared/routeMeta';
+import { cleanHtml } from '../../shared/cleanHtml';
 
 /**
  * Render markdown text to HTML.
+ *
+ * HTML in the text is kept only where it can do nothing but look like text
+ * (shared/cleanHtml.js).
  *
  * Block-level support (line-based):
  * - `### heading` → <h3>
@@ -110,7 +114,7 @@ export function renderMarkdown(text) {
   flushParagraph();
   flushList();
 
-  return blocks.join('\n');
+  return cleanHtml(blocks.join('\n'));
 }
 
 // The app's own pages, which open inside it. (The toolbox is handled above.)

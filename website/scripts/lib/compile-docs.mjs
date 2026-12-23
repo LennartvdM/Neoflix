@@ -9,6 +9,7 @@
  * Keep it that way: anything that touches disk belongs in build-docs.mjs.
  */
 import { pathOf, slugAt } from "../../pages/toolbox/address.js";
+import { cleanPage } from "../../shared/cleanHtml.js";
 import { CARD_COLORS, CARD_MARKS } from "../../shared/cardTones.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -859,7 +860,7 @@ export function compilePage(raw, relPath, ctx) {
   }
 
   const slug = pageSlugFromRelPath(relPath);
-  return { slug, title, frontmatter, ast, tree };
+  return { slug, title, frontmatter, ast: cleanPage(ast), tree };
 }
 
 /** The bundle key a page is stored under ("a/b" → "a__b.json"). */

@@ -42,4 +42,4 @@ export function passOn({ kind: id, item, email }, over, { from, siteName, siteUr
 }
 
 /** The address that opens a message in someone's own mail program. */
-export const mailto = (to, { subject, body }) => `mailto:${to}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+export const mailto = (to, { subject, body }) => `mailto:${encodeURIComponent(to).replace(/%40/g, '@')}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;

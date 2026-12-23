@@ -551,11 +551,85 @@ test('live brought into a change request by hand: judged by what it makes of the
   assert.equal(await move(made(live, { [HOME]: home('Mine', '// my code\n') }, [at, live])), 403, 'more than words');
   const stranger = made(first, { 'build.sh': 'elsewhere\n' }, [first]);
   assert.equal(await move(made(stranger, {}, [at, stranger])), 403, 'a commit that never was live');
-  assert.equal(await move(made(live, {}, [live, at])), 403, 'the wrong way around');
+  assert.equal(await move(made(live, { 'build.sh': 'mine\n' }, [live, at])), 403, 'the other way around');
   assert.equal(await move(made(live, { [HOME]: home('Mine', '// newest code\n') }, [at, live])), 200);
   // live as it was before doesn't come back in by the same door
   const now = gh.head('studio/a');
   for (const back of [older, first]) assert.equal(await move(made(back, {}, [now, back])), 403, 'an older live');
+});
+
+test('a change request can’t put an older version of the site back', async (t) => {
+  const HOME = 'website/pages/home/content.js';
+  const IDENTITY = 'website/site.config.js';
+  const home = (words) => `export let TAGLINE = '${words}';\n`;
+  const name = (words) => `export const SITE_NAME = '${words}';\n`;
+  const gh = await startFakeGitHub({ owner: 'LennartvdM', repo: 'Neoflix', files: { [HOME]: home('Old'), [IDENTITY]: name('Old'), 'build.sh': 'old\n' } });
+  t.after(() => gh.close());
+  const gate = createGate({
+    env: { ...ENV, STUDIO_EDITORS: `Ada <${HER}>`, STUDIO_GITHUB_TOKEN: gh.token }, now: () => T0,
+    accounts: () => ({ moderator: async (email) => (email === 'mod@example.com' ? { name: 'Mo' } : null) }),
+    fetch: googleFetch({}, (url, init) => fetch(`${gh.apiBase}${String(url).slice('https://api.github.com'.length)}`, init)),
+  });
+  const secret = createGate({ env: { ...ENV, STUDIO_EDITORS: 'mod@example.com', STUDIO_GITHUB_TOKEN: gh.token }, now: () => T0, fetch: googleFetch({ claims: claimsFor({ email: 'mod@example.com' }) }) });
+  const [admin, mod] = [await signIn(gate), await signIn(secret)];
+  const call = async (session, method, path, body) => {
+    const res = await get(gate, `/studio-api/gate${R}${path}`, { method, headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    return { status: res.status, ...(await res.json()) };
+  };
+  const made = (onto, files, parents) => {
+    const flat = gh.flatten(gh.objects.get(onto).tree);
+    for (const [p, text] of Object.entries(files)) flat.set(p, { sha: gh.putBlob(Buffer.from(text)), mode: '100644' });
+    return gh.putCommit({ tree: gh.buildTree(flat), parents, message: 'x', author: { name: 'x' } });
+  };
+  const old = gh.head('main');
+  gh.commitFiles('main', { 'build.sh': 'new\n', [IDENTITY]: name('New') });
+  const live = gh.head('main');
+  const to = (who, branch, sha) => call(who, 'PATCH', `/git/refs/heads/studio/${branch}`, { sha, force: false });
+
+  // Standing on the site as it was, a commit that says it follows the site as it is.
+  for (const who of [admin, mod]) {
+    const branch = who === admin ? 'a' : 'm';
+    assert.equal((await call(who, 'POST', '/git/refs', { ref: `refs/heads/studio/${branch}`, sha: old })).status, 201);
+    for (const parents of [[live], [old, live], [live, old]]) assert.equal((await to(who, branch, made(old, {}, parents))).status, 403);
+    assert.equal((await to(who, branch, made(old, { [HOME]: home('Mine') }, [old]))).status, 200, 'words on an older version are fine');
+    assert.equal((await to(who, branch, made(live, { [HOME]: home('Mine') }, [gh.head(`studio/${branch}`), live]))).status, 200, 'and so is bringing live in');
+  }
+
+  // Following two points of live at once, neither later than the other: no telling what it changes.
+  const side = made(old, { [HOME]: home('Aside') }, [old]);
+  const next = made(live, { [HOME]: home('Aside') }, [live, side]);
+  gh.refs.set('refs/heads/main', next);
+  const m = gh.head('studio/m');
+  gh.refs.set('refs/heads/studio/m', side);
+  for (const parents of [[live, side], [side, live]]) assert.equal((await to(mod, 'm', made(side, {}, parents))).status, 403, 'two points of live');
+  gh.refs.set('refs/heads/studio/m', m);
+
+  // A long change request is read to its end.
+  let long = next;
+  for (let i = 0; i < 120; i++) long = made(long, { [HOME]: home(`Try ${i}`) }, [long]);
+  gh.refs.set('refs/heads/studio/l', long);
+  assert.equal((await to(mod, 'l', made(long, { [HOME]: home('Done') }, [long]))).status, 200);
+
+  // A moderator adds to an admin's change request, and leaves the admin's part as it is.
+  assert.equal((await to(admin, 'a', made(gh.head('studio/a'), { [IDENTITY]: name('Newest') }, [gh.head('studio/a')]))).status, 200);
+  const at = gh.head('studio/a');
+  assert.equal((await to(mod, 'a', made(at, { [IDENTITY]: name('Mine') }, [at]))).status, 403);
+  assert.equal((await to(mod, 'a', made(at, { [HOME]: home('Ours') }, [at]))).status, 200);
+  gh.commitFiles('main', { [IDENTITY]: name('Later') });
+  const stood = gh.head('studio/a');
+  assert.equal((await to(mod, 'a', made(stood, {}, [stood, gh.head('main')]))).status, 403, 'an admin’s older setting over their newer one');
+
+  // Something else on a branch, put there without the Studio, doesn't go live from here.
+  const merge = async (branch) => {
+    const pr = await call(mod, 'POST', '/pulls', { title: 'x', body: '', head: `studio/${branch}`, base: 'main' });
+    return (await call(mod, 'PUT', `/pulls/${pr.number}/merge`, { merge_method: 'squash' })).status;
+  };
+  gh.refs.set('refs/heads/studio/p', made(live, { 'build.sh': 'planted\n' }, [live]));
+  assert.equal(await merge('p'), 403);
+  gh.refs.set('refs/heads/studio/w', made(gh.head('main'), { [HOME]: home('Mine') }, [gh.head('main')]));
+  assert.equal(await merge('w'), 200);
+  const now = gh.flatten(gh.objects.get(gh.head('main')).tree);
+  assert.deepEqual([HOME, IDENTITY, 'build.sh'].map((p) => gh.objects.get(now.get(p).sha).data?.toString()), [home('Mine'), name('Later'), 'new\n']);
 });
 
 test('what only admins may change, the gate keeps from moderators', async (t) => {
@@ -635,7 +709,7 @@ test('a branch moves only to words: whatever is sent, and however it came about'
   // Unrelated history, and a change request or a branch that isn't the Studio's.
   const alien = gh.putCommit({ tree: gh.buildTree(gh.flatten(gh.objects.get(main).tree)), parents: [], message: 'x', author: { name: 'x' } });
   assert.equal((await call('POST', '/git/refs', { ref: 'refs/heads/studio/b', sha: alien })).status, 403);
-  assert.equal((await call('PATCH', branch, { sha: alien, force: false })).status, 422, 'GitHub’s own refusal: not a step forward');
+  assert.equal((await call('PATCH', branch, { sha: alien, force: false })).status, 403);
   assert.equal((await call('POST', '/merges', { base: 'studio/a', head: elsewhere({ 'build.sh': { text: 'false\n' } }) })).status, 403);
   gh.refs.set('refs/heads/feature', elsewhere({ 'build.sh': { text: 'false\n' } }));
   const pr = await (await fetch(`${gh.apiBase}${R}/pulls`, { method: 'POST', headers: { authorization: `Bearer ${gh.token}`, 'content-type': 'application/json' }, body: JSON.stringify({ title: 'x', body: '', head: 'feature', base: 'main' }) })).json();

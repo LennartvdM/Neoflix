@@ -12,7 +12,7 @@ import { answersTo, bylineOf, checkSent, dayInWords, onPage, pageKindOf, inWords
 import { AFTER_DAYS, CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
-import { letter, passOn } from '../core/writeBack.js';
+import { letter, passOn, mailto } from '../core/writeBack.js';
 import { diffValue } from '../core/changeSummary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 
@@ -302,4 +302,9 @@ test('the first one on a page, and the last one off it, are told as one item', (
   const one = [{ id: 'story-1', title: 'It worked' }];
   assert.deepEqual(diffValue([], one, ['STORIES']), [{ path: ['STORIES', { id: 'story-1' }], kind: 'added', b: one[0] }]);
   assert.deepEqual(diffValue(one, [], ['STORIES']), [{ path: ['STORIES', { id: 'story-1' }], kind: 'removed', a: one[0] }]);
+});
+
+test('an address someone typed can add nobody and nothing to the message', () => {
+  assert.equal(mailto('a.b+c@d.example', { subject: 'Hi' }), 'mailto:a.b%2Bc@d.example?subject=Hi');
+  assert.doesNotMatch(mailto('a@b.example?bcc=c%40d.example', { subject: 'Hi' }), /[?&]bcc|c@d/);
 });

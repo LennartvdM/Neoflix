@@ -58,7 +58,7 @@ function setup({ env = ENV } = {}) {
     url = String(url);
     // What the gate asks before a branch moves: nothing differs, and it is the Studio's own.
     const asked = init?.method === 'GET' && /^https:\/\/api\.github\.com\/repos\/LennartvdM\/Neoflix(\/(git\/trees|git\/ref|compare|pulls)\/.*)?$/.test(url);
-    if (asked) return Response.json({ default_branch: 'main', tree: [], object: { sha: SHA }, merge_base_commit: { sha: SHA }, head: { ref: 'studio/x', repo: { full_name: 'LennartvdM/Neoflix' } }, base: { ref: 'main' } });
+    if (asked) return Response.json({ default_branch: 'main', tree: [], object: { sha: SHA }, merge_base_commit: { sha: SHA }, head: { ref: 'studio/x', sha: SHA, repo: { full_name: 'LennartvdM/Neoflix' } }, base: { ref: 'main' } });
     if (url === 'https://oauth2.googleapis.com/token') {
       const claims = { iss: 'https://accounts.google.com', aud: ENV.STUDIO_GOOGLE_CLIENT_ID, exp: clock / 1000 + 3600, email: googleSays, email_verified: true, name: 'Someone' };
       return new Response(JSON.stringify({ id_token: `${b64({ alg: 'RS256' })}.${b64(claims)}.sig`, access_token: 'ya29' }));

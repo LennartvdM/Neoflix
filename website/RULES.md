@@ -48,6 +48,8 @@ Most folders have a `README.md` with what is in them and which traps are there.
    plain exported data. A component that draws words the Studio edits calls
    `useContentVersion()` and reads them when it renders, never into a constant
    at the top of the file. `pages/home/` is the example.
+   Markdown in them goes through `renderMarkdown`, never straight into
+   `dangerouslySetInnerHTML`: the site and the Studio share an address.
 2. `website/App.jsx`: the lazy import and the route.
 3. `website/shared/routeMeta.js`: its title and description. That alone makes
    the build write its HTML and its line in the sitemap.
