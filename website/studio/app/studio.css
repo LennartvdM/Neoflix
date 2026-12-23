@@ -657,6 +657,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-still-do a:hover { text-decoration: underline; }
 .st-still-do svg { vertical-align: -2px; }
 
+.st-readers { display: grid; gap: 14px; margin: 0 0 26px; }
+.st-readers > div { display: flex; gap: 10px; padding: 14px 16px; border-radius: 10px; background: var(--st-warning-soft); font-size: 14px; line-height: 1.55; color: var(--st-text); overflow-wrap: anywhere; }
+.st-readers > div > svg { flex: none; margin-top: 3px; color: var(--st-warning); }
+.st-readers b { font-weight: 600; }
+.st-readers p { margin: 2px 0 10px; white-space: pre-line; }
+.st-readers-do { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-readers-do .st-btn { text-decoration: none; }
+
 .st-rail {
   position: sticky;
   top: 0;

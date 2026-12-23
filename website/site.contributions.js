@@ -37,6 +37,10 @@
  *   answers  for a kind that answers another: that kind's id. It has no page
  *           (`at`) of its own: the form opens under the one it answers, and so
  *           does what an editor puts on the page
+ *   onPages  optional: it is a remark about the page of the toolbox someone reads.
+ *           The form opens under every page there, the editors see it beside
+ *           that page in the Studio, and it never goes on the site: no `at`,
+ *           `file`, `list` or `agree`
  *
  * To switch one on: site.parts.js. Its page, its words and its entries in
  * site.pages.js, site.nav.js and routeMeta.js are already in place.
@@ -129,5 +133,14 @@ export const CONTRIBUTIONS = [
       'What I see and hear stays in the session. I don’t record or save any of it.',
       'My name, hospital, e-mail address and what I wrote may be passed on to the hospital that opened the session.',
     ],
+  },
+  {
+    id: 'remarks',
+    ...PARTS.remarks,
+    onPages: true,
+    one: 'remark',
+    title: 'text',
+    fields: [{ at: 'text', type: 'long', max: 1200, needed: true, ask: 'What is unclear, missing or not right?', hint: 'Say roughly where on the page it is. Leave out anything that could point to a patient.', show: 'What a reader says' }],
+    agree: [],
   },
 ];

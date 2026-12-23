@@ -15,5 +15,6 @@
 export const PARTS = {
   stories: { on: false, since: '' },
   publications: { on: false, since: '', at: '/publications' },
+  remarks: { on: false, since: '' }, // a line under each page of the toolbox where a reader can say that something isn't right
   storyAnswers: { on: false, since: '' }, // answers under a story; only while the stories are on
 };

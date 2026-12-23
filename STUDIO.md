@@ -305,6 +305,14 @@ mail program, with the sender's name and address. *I've passed it on* then delet
 the request. The hospital's address is kept for this until two weeks after the day of
 the session (`until`), after which the session is off the page by itself.
 
+**Remarks from readers** (`remarks`, switched on apart) are about a page of the
+toolbox: under each one a line, *Something unclear, missing or not right?*, opens a form
+with one question and an address if they want an answer. A remark waits under *Sent in* and
+stands above that page in the editor, also after the page got another address. It
+never goes on the site: put the page right, write back if there is an address, and
+*Done* deletes the remark with the address. Someone who keeps certain pages doesn't see them, as with
+everything sent in.
+
 What waits is kept in Netlify Blobs (`server/contributions.js`), readable by
 the editors alone. Once it is on the live site, or turned down, the waiting copy is
 deleted; after a year without an answer as well. Only the address of someone who

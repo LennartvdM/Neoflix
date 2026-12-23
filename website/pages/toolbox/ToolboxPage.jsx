@@ -8,6 +8,7 @@ import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
 import ArticleHead from './ArticleHead';
 import { checkedOn, inWords } from './checked';
+import RemarkLine from './RemarkLine';
 import PagePeek from './PagePeek';
 import PeekSheet from './PeekSheet';
 import PeekFoot from './PeekFoot';
@@ -198,6 +199,8 @@ function ToolboxArticle({ raw }) {
               </ChecklistProvider>
 
               {checked && <p className="docs-checked">Last checked on {inWords(checked)}</p>}
+
+              {page && <RemarkLine key={slug} slug={slug} />}
 
               <footer className="docs-footer">
                 {prev != null && (

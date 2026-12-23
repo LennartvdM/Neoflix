@@ -15,6 +15,9 @@ export const kindById = (id, all = CONTRIBUTIONS) => all.find((k) => k.id === id
 /** Is this kind switched on? */
 export const takes = (id) => !!kindById(id)?.on;
 
+/** The switched-on kind that is a remark about the page someone reads (`onPages`), or undefined. */
+export const remarkKind = (all = CONTRIBUTIONS) => all.find((k) => k.on && k.onPages);
+
 /** The kinds that are or were on: something may still wait to be read. */
 export const usedKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on || k.since);
 
@@ -49,6 +52,9 @@ export function newsFor(asked, live, all = CONTRIBUTIONS) {
 
 /** Does this look like the id of a subject (`subjects` in site.contributions.js)? */
 const isId = (v) => typeof v === 'string' && /^[A-Za-z0-9][\w-]{0,63}$/.test(v);
+
+/** Can this be the slug of a page of the toolbox? '' is its first. */
+const isSlug = (v) => typeof v === 'string' && v.length <= 200 && /^[\p{L}\p{N}._/-]*$/u.test(v);
 
 /** Is this the address of a kind, or of another part, that is switched off? Then the site has no such page. */
 export const isClosed = (path) => [...CONTRIBUTIONS, ...Object.values(PARTS)].some((p) => !p.on && p.at === path);
@@ -105,10 +111,11 @@ const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"
  * it can be sent. An answer also has `to`, the id of what it answers. For a
  * kind with subjects, `item.about` is the id of the one that was chosen, if any.
  * `tell` is there, true, when they want to hear what becomes of it. For a kind
- * that needs an address (`reach`) they always do, unless it is passed on.
+ * that needs an address (`reach`) they always do, unless it is passed on; for
+ * a remark (`onPages`) never: it has `page` instead, the slug it is about.
  */
-export function checkSent(kind, { item: given, email: from, agreed, to, tell: wants } = {}, now = today()) {
-  const tell = kind.reach ? !kind.passedOn : wants === true;
+export function checkSent(kind, { item: given, email: from, agreed, to, page, tell: wants } = {}, now = today()) {
+  const tell = kind.reach ? !kind.passedOn : wants === true && !kind.onPages;
   const item = {};
   const faults = {};
   for (const f of kind.fields) {
@@ -126,6 +133,10 @@ export function checkSent(kind, { item: given, email: from, agreed, to, tell: wa
   if (!email && (tell || kind.reach)) faults.email = 'We need your address to write to you.';
   if (agreed !== true) faults.agree = 'Please confirm this first.';
   const more = tell ? { tell } : {};
+  if (kind.onPages) {
+    if (!isSlug(page)) faults.page = 'It isn’t clear which page this is about.';
+    return { item, email, faults, page };
+  }
   if (!kind.answers) return { item, email, faults, ...more };
   if (!isId(to)) faults.to = 'It isn’t clear what this answers.';
   return { item, email, faults, to, ...more };

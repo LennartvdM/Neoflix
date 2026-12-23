@@ -10,13 +10,14 @@ import { kindById, pageKindOf, usedKinds } from '../../../shared/contributions.j
 import { SITE_PAGES } from '../../../site.pages.js';
 import { Button, IconButton, Spinner, toast, useAsk } from '../components/ui.jsx';
 import SentInCard from '../components/SentInCard.jsx';
+import { RemarkCards } from '../components/Remarks.jsx';
 import { ToldCard, WhoAsked } from '../components/ToldCard.jsx';
 import TopBar from '../components/TopBar.jsx';
 import { whosePage } from '../../core/describedPage.js';
 import { mailto, passOn } from '../../core/writeBack.js';
 import { STUDIO } from '../config.js';
 import { listedPages, usePagesIndex } from '../state/pages.js';
-import { useSummary } from '../state/tree.js';
+import { flatten, useSummary } from '../state/tree.js';
 import { useJsFile } from '../site/useJsFile.js';
 import { useWs } from '../state/workspace.js';
 import { forget, letGo, markTaken, markTold, refreshSentIn, useSentIn } from '../state/sentIn.js';
@@ -53,7 +54,7 @@ export default function SentIn() {
           <div className="st-panel-head">
             <div style={{ flex: 1, minWidth: 220 }}>
               <h1>Sent in</h1>
-              <p>What visitors filled in on the site. Only the site’s editors see it, until you put it on its page.</p>
+              <p>What visitors filled in on the site. Only the site’s editors see it{usedKinds().some((k) => !k.onPages) && ', until you put it on its page'}.</p>
             </div>
             {status !== 'none' && <IconButton icon={RefreshCw} label="Look again" onClick={() => refreshSentIn()} />}
           </div>
@@ -70,7 +71,9 @@ export default function SentIn() {
             </div>
           )}
           {status === 'ready' && !waiting.length && !news.length && <p className="st-card-panel st-sent-note">Nothing is waiting. When someone sends something, it appears here.</p>}
-          {kinds.map((k) => (
+          {kinds.map((k) => k.onPages ? (
+            <OfPages key={k.id} waiting={waiting.filter((x) => x.kind === k.id)} />
+          ) : (
             <OfKind key={k.id} kind={k} asked={asked} waiting={waiting.filter((x) => x.kind === k.id)} />
           ))}
           {news.length > 0 && (
@@ -86,6 +89,12 @@ export default function SentIn() {
       </div>
     </>
   );
+}
+
+function OfPages({ waiting }) {
+  const tree = useSummary();
+  const pages = (tree ? flatten(tree) : []).filter(({ node }) => node.path).map(({ node }) => ({ rel: node.path, title: node.title }));
+  return <RemarkCards waiting={waiting} pages={pages} />;
 }
 
 function OfKind({ kind: { id }, asked, waiting }) {

@@ -25,6 +25,10 @@
  *   answers  for a kind that answers another: that kind's id. It has no page
  *           (`at`) of its own: the form opens under the one it answers, and so
  *           does what an editor puts on the page
+ *   onPages  optional: it is a remark about the page of the toolbox someone reads.
+ *           The form opens under every page there, the editors see it beside
+ *           that page in the Studio, and it never goes on the site: no `at`,
+ *           `file`, `list` or `agree`
  *
  * To add a kind: describe it here and in site.parts.js; make its page in
  * pages/<kind>/, as pages/stories/ is; then its route in App.jsx, its title
@@ -66,5 +70,14 @@ export const CONTRIBUTIONS = [
       { at: 'by', type: 'text', max: 120, needed: true, ask: 'Your name', hint: 'As it should appear with your answer. A first name is enough.', byline: true },
     ],
     agree: ['Nobody in it can be recognised who hasn’t agreed to that.', 'This may be published on this site.'],
+  },
+  {
+    id: 'remarks',
+    ...PARTS.remarks,
+    onPages: true,
+    one: 'remark',
+    title: 'text',
+    fields: [{ at: 'text', type: 'long', max: 1200, needed: true, ask: 'What is unclear, missing or not right?', hint: 'Say roughly where on the page it is.', show: 'What a reader says' }],
+    agree: [],
   },
 ];

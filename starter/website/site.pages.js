@@ -247,7 +247,7 @@ export const SITE_PAGES = [
     admins: true,
     sub: 'What the site is called, and how people reach you',
     desc: 'The site’s name, contact address and organisation',
-    keys: 'parts stories publications papers switch name title brand contact email address organisation organization about owner',
+    keys: 'parts remarks stories publications papers switch name title brand contact email address organisation organization about owner',
     files: {
       'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
       'website/site.parts.js': { label: 'Parts of the site', names: ['PARTS'], preview: false },
@@ -273,6 +273,13 @@ export const SITE_PAGES = [
               type: 'switch',
               label: 'Publications',
               hint: 'A page with your papers, and one for each paper: its abstract, your summary, its PDF and how to cite it. You add a paper by its DOI. Add the first one before you switch this on.',
+            },
+            {
+              at: 'PARTS.remarks.on',
+              since: 'PARTS.remarks.since',
+              type: 'switch',
+              label: 'Remarks from readers',
+              hint: 'Under every page of the toolbox, a line where a reader can tell you that something is unclear, missing or not right. You read it under Sent in, and beside the page itself. It never goes on the site.',
             },
             {
               at: 'PARTS.stories.on',

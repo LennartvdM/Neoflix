@@ -149,6 +149,7 @@ What ties it to Neoflix, largest first:
 - [x] A page says when it was last checked, and is brought up again after a year. See the log.
 - [x] Site health finds typos on all pages at once, and corrects them with a click. See the log.
 - [ ] Typos in the words outside the toolbox (homepage, papers), and in other languages than English.
+- [x] A reader can say under a toolbox page that something isn't right; it stands beside that page in the Studio. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -169,6 +170,9 @@ What ties it to Neoflix, largest first:
 Decisions that aren't the code's to take. Until they are taken, the
 default applies.
 
+- **Remarks from readers on Neoflix.** `remarks` on in `website/site.parts.js` puts one line under
+  each toolbox page. It asks for less than Lessons and shows nothing of anyone on the site, so it is the
+  easiest to start with. Somebody has to read them. Default: off.
 - **Lessons on Neoflix.** `on: true` in `website/site.parts.js` opens the
   page and its form, and `lessonAnswers` the answers under each lesson; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
   proposal. Default: off.
@@ -1040,3 +1044,11 @@ changes that one word in the page's source, as an unsaved change like any other;
 meant. A suggestion that would drop or add a *de-*, *un-*, *non-* or swap *hypo-* and *hyper-* is never offered; the word is only pointed at. And
 nspell's own way to add a second dictionary makes it call every word right, without a word of warning: there are two side by side. *Left:* a mistake made
 twice in the same way is taken for a word; a mistake in a heading or title is shown but corrected on its page, because links depend on it; the list of words that are right is kept in the browser of whoever said so.
+
+**2026-12-23, what a reader noticed.** *Looked at first and dropped:* checking whether links to other sites still work. This toolbox has eleven, and nearly every journal
+refuses a program that asks (403), so the check would cry wolf about links that are fine. *Expected:* the people who find what is unclear in a protocol are the ones using it, in
+other hospitals, and a contact page is too far away for one sentence. *Built:* a line under each toolbox page, off by default, that opens a form with one question. It is one more kind of
+thing sent in (`onPages`), so the server's limits, the year it is kept and the privacy page came with it. The remark stands above that page in the Studio, because that is where someone can do
+something about it. *Proved:* a remark sent from a laptop and one from a phone, read and dealt with in the Studio; nothing left on the server, no address either. *Learned:*
+the other forms ask to confirm things because what is sent can appear on the site. This can't, so there is nothing to tick: one question and *Send*. *Left:* the
+remarks count towards the same forty a day as the rest; several remarks on one page aren't put together.

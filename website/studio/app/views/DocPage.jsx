@@ -36,6 +36,7 @@ import { displayUrl, assetRef } from '../lib/assets.js';
 import { waitFor } from '../lib/steady.js';
 import { pickMedia } from '../components/pickers.jsx';
 import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
+import { ReadersSay } from '../components/Remarks.jsx';
 import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, Toggle, useAsk, Field } from '../components/ui.jsx';
 import EmojiPicker from '../components/EmojiPicker.jsx';
 import CommentsPanel from '../components/CommentsPanel.jsx';
@@ -515,6 +516,7 @@ function Editor({ rel, path, text, dirty, version, hand, onKept, onWrite }) {
               <NewsLine rel={rel} fm={fm} onChange={changeFm} />
               {!granted && <InBar rel={rel} fm={fm} onChange={changeFm} />}
             </header>
+            <ReadersSay rel={rel} title={title} />
             {editor ? (
               <div className="st-editor">
                 <EditorContent editor={editor} />

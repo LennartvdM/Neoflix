@@ -15,6 +15,7 @@
 export const PARTS = {
   lessons: { on: false, since: '' },
   lessonAnswers: { on: false, since: '' }, // answers under a lesson; only while Lessons is on
+  remarks: { on: false, since: '' }, // a line under each toolbox page where a reader can say that something is unclear or wrong
   // Watch together: a hospital opens a review session, others ask to join. It has no tab: link to it from the toolbox or a lesson.
   openSessions: { on: false, since: '' },
   // Prepare a session. Once on, link to it from the toolbox (Tasks of the chair, Quick-start): it has no tab.

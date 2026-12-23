@@ -66,6 +66,14 @@ the phone version, that page's words and that page's styles, side by side.
 | Whose page of the toolbox a lesson belongs to (its newest is named beside it, `{% pages %}`) | `page` of the lesson, the page's address |
 | Layout of the page and the form (shared by every such page) | `pages/contributions/` |
 
+## Remarks from readers, under each toolbox page (switched off)
+
+| What | Where |
+|---|---|
+| Whether the line is there | `site.parts.js` (`remarks`) |
+| The question in the form | `site.contributions.js` (`remarks`) |
+| The line itself | `pages/toolbox/RemarkLine.jsx` |
+
 ## /watch-together — `pages/watch-together/` (switched off)
 
 | What | Where |

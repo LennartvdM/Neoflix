@@ -28,9 +28,9 @@ async function post(body) {
   }
 }
 
-/** `to`: the id of what is answered, for a kind that answers another. `subjects`: what it can be about, with `ask`, the question; `about`: the one she is reading. */
-export default function ContributionForm({ kind, to, subjects = [], ask, about, thanks, send = post, onPrivacy }) {
-  const key = to ? `answer-${to}` : `send-${kind.id}`; // there can be more than one form on the page
+/** `to`: the id of what is answered, for a kind that answers another. `page`: the slug a remark is about. `subjects`: what it can be about, with `ask`, the question; `about`: the one she is reading. */
+export default function ContributionForm({ kind, to, page, subjects = [], ask, about, thanks, send = post, onPrivacy }) {
+  const key = to ? `answer-${to}` : `send-${kind.id}${page ?? ''}`; // there can be more than one form on the page
   const [form, setForm] = useState(() => written.get(key) || blank);
   const [faults, setFaults] = useState({});
   const [state, setState] = useState('writing'); // writing | sending | sent
@@ -70,12 +70,12 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
   const submit = async (e) => {
     e.preventDefault();
     if (state === 'sending') return;
-    const checked = checkSent(kind, { ...form, item: { ...form.item, about: chosen }, to, agreed: kind.agree.every((_, i) => form.agreed[i]) });
+    const checked = checkSent(kind, { ...form, item: { ...form.item, about: chosen }, to, page, agreed: kind.agree.every((_, i) => form.agreed[i]) });
     if (Object.keys(checked.faults).length) return show(checked.faults);
     const found = worries(kind, checked.item);
     if (found.length && !doubt) return setDoubt(found);
     setState('sending');
-    const said = await send({ kind: kind.id, ...(to && { to }), item: checked.item, email: checked.email, tell: checked.tell, agreed: true, website: form.website });
+    const said = await send({ kind: kind.id, ...(to && { to }), ...(kind.onPages && { page }), item: checked.item, email: checked.email, tell: checked.tell, agreed: true, website: form.website });
     if (said.ok) {
       setForm(blank);
       setDoubt(null);
@@ -93,7 +93,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
     return (
       <div className="contributions__thanks" ref={root} tabIndex={-1} role="status">
         <p>{thanks}</p>
-        {!to && (
+        {!to && !kind.onPages && (
           <button type="button" className="contributions__button contributions__button--quiet" onClick={() => setState('writing')}>
             Write another
           </button>
@@ -154,7 +154,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
       )}
       {kind.fields.map((f) => field(f, form.item[f.at] || '', (v) => change({ item: { [f.at]: v } }, f.at)))}
       {field({ at: 'email', type: 'text', max: 200, ask: 'Your e-mail address', hint: kind.reach || 'Only so we can write back to you. It never appears on the site.', needed: !!kind.reach }, form.email, (v) => change({ email: v }, 'email'), { type: 'email', autoComplete: 'email' })}
-      {!kind.reach && (
+      {!kind.reach && !kind.onPages && (
         <label className="contributions__tell">
           <input type="checkbox" name="tell" checked={form.tell} onChange={(e) => change({ tell: e.target.checked }, 'email')} />
           <span>Write to me when it is on the site{answersTo(kind.id) && ', and when someone answers it'}.</span>
@@ -164,7 +164,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
         <label htmlFor={`${key}-website`}>Leave this empty</label>
         <input id={`${key}-website`} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />
       </div>
-      <fieldset className="contributions__agree">
+      {kind.agree.length > 0 && <fieldset className="contributions__agree">
         <legend>Before you send it</legend>
         {kind.agree.map((line, i) => (
           <label key={line}>
@@ -184,7 +184,7 @@ export default function ContributionForm({ kind, to, subjects = [], ask, about, 
             {faults.agree}
           </p>
         )}
-      </fieldset>
+      </fieldset>}
       {doubt && (
         <p className="contributions__doubt" role="alert">
           There is {inWords(doubt)} in your text. Could that point to a patient or a colleague? Change it, or send it as it is.

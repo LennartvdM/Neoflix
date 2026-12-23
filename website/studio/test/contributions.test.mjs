@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
-import { answersTo, bylineOf, checkSent, dayInWords, onPage, pageKindOf, inWords, lastSwitched, newsFor, openKinds, usedKinds, tidy, worries } from '../../shared/contributions.js';
+import { answersTo, bylineOf, checkSent, dayInWords, onPage, pageKindOf, inWords, lastSwitched, newsFor, openKinds, remarkKind, usedKinds, tidy, worries } from '../../shared/contributions.js';
 import { AFTER_DAYS, CONTRIBUTE_PATH, KEEP_DAYS, MAX_A_DAY, createContributions } from '../server/contributions.js';
 import { createGate } from '../server/gate.js';
 import { getField } from '../core/jsfields.js';
@@ -48,6 +48,10 @@ const post = (body, headers = { 'sec-fetch-site': 'same-origin' }) => new Reques
 test('every kind a site declares has its file, its list, its title and its place in the preview', () => {
   const put = readFileSync(new URL('../../pages/draftWords.js', import.meta.url), 'utf8');
   for (const k of CONTRIBUTIONS) {
+    if (k.onPages) {
+      assert.ok(!k.at && !k.file && !k.list && !k.answers && !k.reach && !k.agree.length, `${k.id} is about the toolbox’s pages: it has none of its own`);
+      continue;
+    }
     const file = new URL(`../../../${k.file}`, import.meta.url);
     assert.ok(existsSync(file), k.file);
     if (k.passedOn) assert.ok(k.answers && k.reach && !k.list, `${k.id} is passed on: it answers something, needs an address and has no list`);
@@ -307,4 +311,24 @@ test('the first one on a page, and the last one off it, are told as one item', (
 test('an address someone typed can add nobody and nothing to the message', () => {
   assert.equal(mailto('a.b+c@d.example', { subject: 'Hi' }), 'mailto:a.b%2Bc@d.example?subject=Hi');
   assert.doesNotMatch(mailto('a@b.example?bcc=c%40d.example', { subject: 'Hi' }), /[?&]bcc|c@d/);
+});
+
+const REMARK = { id: 'remarks', on: true, onPages: true, one: 'remark', title: 'text', fields: [{ at: 'text', type: 'long', max: 50, needed: true, ask: 'What?' }], agree: [] };
+
+test('a remark is about a page, and that is kept with it', async () => {
+  assert.equal(remarkKind([KIND, REMARK]), REMARK);
+  assert.equal(remarkKind([{ ...REMARK, on: false }]), undefined);
+  const { c, store } = make({ kinds: [KIND, REMARK] });
+  const send = (more) => c.send(post({ kind: 'remarks', item: { text: 'Step 3 is missing.' }, agreed: true, page: 'in-action/record', ...more }));
+  assert.equal((await send({ email: 'a@example.com', tell: true })).status, 200);
+  assert.equal((await send({ page: '' })).status, 200, 'the first page of the toolbox');
+  for (const page of [undefined, null, 7, 'a page', '<b>', 'x'.repeat(201)]) assert.equal((await send({ page })).status, 400, String(page));
+  const [first] = (await c.list()).filter((x) => x.page);
+  assert.deepEqual([first.page, first.item, first.email, first.tell], ['in-action/record', { text: 'Step 3 is missing.' }, 'a@example.com', undefined]);
+  // Nothing else takes a page along.
+  await c.send(post({ ...good, page: 'in-action/record' }));
+  assert.equal((await c.list()).find((x) => x.kind === 'stories').page, undefined);
+  // Dealt with: gone, and nobody's address stays.
+  await c.remove(first.id);
+  assert.ok(![...store.docs.values()].some((d) => d.email));
 });

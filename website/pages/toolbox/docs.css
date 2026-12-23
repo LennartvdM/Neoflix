@@ -1240,7 +1240,13 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
 
 /* --- previous / next --- */
 .docs-checked { margin: 40px 0 0; color: var(--docs-text-muted); font-size: var(--docs-14); }
-.docs-checked + .docs-footer { margin-top: 20px; }
+.docs-remark { margin-top: 40px; color: var(--docs-text-muted); font-size: var(--docs-14); }
+.docs-checked + .docs-remark { margin-top: 6px; }
+.docs-remark > p { margin: 0; }
+.docs-remark > p > button { padding: 6px 0; border: 0; background: none; color: var(--docs-teal-dark); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.docs-remark > p > button:focus-visible { outline: 2px solid var(--docs-teal); outline-offset: 2px; border-radius: 4px; }
+.docs-remark .contributions { position: static; overflow: visible; margin-top: 14px; padding: 22px 24px; border-radius: var(--docs-r-m); border: 1px solid var(--docs-border); background: #fff; }
+:is(.docs-checked, .docs-remark) + .docs-footer { margin-top: 20px; }
 .docs-footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1649,6 +1655,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
   .docs-toc,
   .docs-crumbs,
   .docs-footer,
+  .docs-remark,
   .docs-checklist-bar {
     display: none !important;
   }
