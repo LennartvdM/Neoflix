@@ -58,6 +58,8 @@ export const REST = {
   chin: 0, behind: 0, wide: 0, edge: 0, high: 0, push: 0, press: 0, shout: 0,
   // the cup: in their hand or not, where it stands, what the hand is after, before them, at their mouth, tipped
   held: 0, px: CUP.desk[0], py: CUP.desk[1], pz: CUP.desk[2], pt: SEAT.turn, reach: 0, ax: CUP.desk[0], ay: CUP.desk[1], az: CUP.desk[2], carry: 0, sip: 0, tip: 0, level: 0.7, pours: 0,
+  // and one in the other hand (coffee.js): the same
+  held2: 0, qx: CUP.desk[0], qy: CUP.desk[1], qz: CUP.desk[2], qt: 0, reach2: 0, bx: CUP.desk[0], by: CUP.desk[1], bz: CUP.desk[2], carry2: 0, sip2: 0, tip2: 0, level2: 0.7,
 };
 const COLD = 0.3;
 
@@ -217,6 +219,16 @@ class Script {
   lets_go(place) {
     this.after(place).to(0.55, { reach: 1 }).set({ held: 0, px: place[0], py: place[1], pz: place[2], pt: this.now.turn });
     return this.also(0.02, 0.1, { carry: 0 });
+  }
+  /** The same, with the other hand. */
+  other_takes([bx, by, bz]) {
+    this.set({ bx, by, bz }).to(0.5, { reach2: 1 }).set({ held2: 1 });
+    this.also(0, 0.15, { carry2: 1 });
+    return this.wait(0.15).to(0.4, { reach2: 0 });
+  }
+  other_puts([bx, by, bz]) {
+    this.set({ bx, by, bz }).to(0.55, { reach2: 1 }).set({ held2: 0, qx: bx, qy: by, qz: bz, qt: this.now.turn });
+    return this.also(0.02, 0.1, { carry2: 0 }).wait(0.12).to(0.4, { reach2: 0 });
   }
   drinks(times = 1) {
     this.to(0.5, { sip: 1, down: 0.02 });
@@ -433,7 +445,20 @@ export const script = (from, t = 0) => {
 };
 
 const [hand, ear] = [v3(), v3()];
-const EAR = [-0.14, 0, 0.02]; // from the hand to the middle of the cup, before them
+const EAR = [-0.14, 0, 0.02]; // from the hand to the middle of the cup, before them (in the other hand: to the other side)
+/** For a hand of someone who stands like `one`, so that the middle of the cup is there. `side`: 1 the right one, -1 the other. */
+export const forCup = (one, [x, y, z], side = 1) => {
+  const [c, n] = [Math.cos(one.turn), Math.sin(one.turn)];
+  return grasp(one, [x - (EAR[0] * side * c + EAR[2] * n), y - EAR[1], z - (-EAR[0] * side * n + EAR[2] * c)]);
+};
+/** And the cup that is in that hand. */
+export function inHand(one, at, { side = 1, tip = 0 } = {}) {
+  placeOf(one, at, hand);
+  const [c, n] = [Math.cos(one.turn), Math.sin(one.turn)];
+  ear.set(EAR[0] * side * c + EAR[2] * n, EAR[1], -EAR[0] * side * n + EAR[2] * c);
+  // (Its handle is where the hand is: in the other one it is the other way round.)
+  return { x: hand.x + ear.x, y: hand.y + ear.y, z: hand.z + ear.z, pitch: side * (tip > 0 ? -0.95 * tip : -tip), turn: one.turn + (side < 0 ? Math.PI : 0), held: 1 };
+}
 /** From all of that: how they stand, where their hands are, and the cup. */
 export function stands(s, t, clock) {
   const back = Math.cos(s.turn); // 1 they face us, -1 the window
@@ -451,19 +476,17 @@ export function stands(s, t, clock) {
   one.down = mix(s.down, dip, s.free);
   const swing = 0.17 * s.gait * stride;
   const it = (to) => grasp(one, to);
-  /** For the hand, so that the middle of the cup is there. */
-  const has = ([x, y, z]) => {
-    const [c, n] = [Math.cos(s.turn), Math.sin(s.turn)];
-    return it([x - (EAR[0] * c + EAR[2] * n), y - EAR[1], z - (-EAR[0] * n + EAR[2] * c)]);
-  };
   const l = hold([-0.34, 0.62, 0.42], [
     [Math.max(s.off * 0.9, s.up), [-0.4, 0.55, 0.12 + swing]],
     [s.chin, [-0.08, 0.92, 0.41]],
     [s.edge, s.edge ? it([0.82, DESK.y + 0.07, -0.85]) : null],
     [s.wide, [-0.62, 1.08, -0.05]],
     [s.high, [-0.32, 1.68, 0.02]],
-    [s.behind, [-0.13, 0.62, -0.36]],
+    [s.behind * (1 - s.carry2), [-0.13, 0.62, -0.36]],
     [s.shout * s.held, [-0.32, 1.52, 0.2]],
+    [s.carry2, [-0.3, 0.86, 0.43]],
+    [s.carry2 * s.sip2, [-0.14, 1.1 + 0.03 * s.tip2, 0.45]],
+    [s.reach2, s.reach2 ? forCup(one, [s.bx, s.by, s.bz], -1) : null],
   ]);
   const r = hold([0.34, 0.62, 0.42], [
     [0.98 * (1 - s.up), it([DESK.x + 1.5, DESK.y + 0.08 - 0.05 * s.push, DESK.z + 0.42])],
@@ -477,18 +500,16 @@ export function stands(s, t, clock) {
     [s.press, s.press ? it(CUP.button) : null],
     [s.carry, [0.3, 0.86, 0.43]],
     [s.carry * s.sip, [0.14, 1.1 + 0.03 * s.tip, 0.45]],
-    [s.reach, s.reach ? has([s.ax, s.ay, s.az]) : null],
+    [s.reach, s.reach ? forCup(one, [s.ax, s.ay, s.az]) : null],
   ]);
   // The cup: in that hand; or where it was put.
   const cup = { x: s.px, y: s.py, z: s.pz, pitch: 0, turn: s.pt, held: 0 };
-  if (s.held) {
-    placeOf(one, r, hand);
-    const [c, n] = [Math.cos(s.turn), Math.sin(s.turn)];
-    ear.set(EAR[0] * c + EAR[2] * n, EAR[1], -EAR[0] * n + EAR[2] * c);
-    Object.assign(cup, { x: hand.x + ear.x, y: hand.y + ear.y, z: hand.z + ear.z, pitch: s.tip > 0 ? -0.95 * s.tip : -s.tip, turn: s.turn, held: 1 });
-  }
+  if (s.held) Object.assign(cup, inHand(one, r, { tip: s.tip }));
   cup.level = s.level;
-  return { one: { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] }, tilt: s.tilt, chair: { x: SEAT.x, z: SEAT.z, turn: s.chair }, cup, pours: s.pours };
+  const other = { x: s.qx, y: s.qy, z: s.qz, pitch: 0, turn: s.qt + Math.PI, held: 0 };
+  if (s.held2) Object.assign(other, inHand(one, l, { side: -1, tip: s.tip2 }));
+  other.level = s.level2;
+  return { one: { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] }, tilt: s.tilt, chair: { x: SEAT.x, z: SEAT.z, turn: s.chair }, cup, other, pours: s.pours };
 }
 /** The last that was seen of them, for whoever takes over (`notes`). */
 const seen = new WeakMap();

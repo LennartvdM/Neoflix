@@ -32,6 +32,7 @@
  *   cam.show({ alone })          hands and child only: who was with them has stepped out of the picture
  *   cam.show({ kin })            a parent beside the bed, in the picture
  *   cam.record(renderer, …)      records what is due
+ *   cam.show({ …, lent: i })    note i is not there: somebody has it (cam.noteHangs(i, …): where it belongs)
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
@@ -583,7 +584,7 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, alone = 0, kin: with_ = 0 }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, lent = -1, alone = 0, kin: with_ = 0 }) {
       now.wants = alone;
       now.asks = with_;
       if (melt > 0.99) now.alone = alone;
@@ -591,7 +592,7 @@ function recorder(outer) {
       look.stops.value = stops * (1 - melt);
       look.gone.value = progress(now.t);
       look.marks.value.fromArray(marks || [-1, -1, -1]);
-      notes.forEach((o, i) => grow(o, clamp(noted - i) * (1 - melt), NOTE.on));
+      notes.forEach((o, i) => grow(o, i === lent ? 0 : clamp(noted - i) * (1 - melt), NOTE.on));
       now.noted = noted;
       look.dark.value.set(pale ? '#d3def3' : INK.iris);
       look.says.value = says;
@@ -617,6 +618,14 @@ function recorder(outer) {
     noted: () => now.noted || 0,
     /** Where in the picture's own frame a note hangs. */
     noteAt: (i) => notes[i].position,
+    /** And in the room, for whoever takes it off (`lent`): the place, the way it hangs, its size. */
+    noteHangs(i, place, turn, size) {
+      front.updateWorldMatrix(true, false);
+      front.matrixWorld.decompose(place, turn, size);
+      turn.multiply(notes[i].quaternion);
+      size.multiplyScalar(NOTE.on);
+      return place.copy(notes[i].position).applyMatrix4(front.matrixWorld);
+    },
     /** They walk about, and go on doing so. */
     roam(clock) {
       Object.assign(now, { clock, last: clock, roams: true });

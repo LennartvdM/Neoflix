@@ -24,19 +24,28 @@
  * the way round, and where it was wrong too. Yes! They clap their
  * hands together over the desk, so hard that the chair goes whirling home by itself.
  * Now it can be shown to others.
- * AND ON IT GOES. It is still on, and they still like it: see `lives`.
+ * AND ON IT GOES. It is still on, and they still like it. First there is
+ * coffee: the colleague craves one, and whose room it is makes it (coffee.js);
+ * that happens once, and from then on there are two cups. After that whatever
+ * comes: see `lives`. In one of those (the owner, 2026-12-23) "the newcomer
+ * asks about one of the post its, host hands it over to the newcomer,
+ * newcomer inspects it, points at the screen and host nods, then newcomer
+ * nods, and hands the post it back and host places it in its original place".
  */
 import * as THREE from 'three';
 import { INK, clamp, ease, grow, mix, seg, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
-import { headcam } from '../headcam.js';
+import { NOTES, headcam, note } from '../headcam.js';
 import { placed } from '../carry.js';
 import { path } from '../hero.js';
 import { playback } from '../playback.js';
-import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, almost, crosses, office } from '../office.js';
+import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, almost, crosses, mugOf, office } from '../office.js';
 import { notion, reach, thinker } from '../thinker.js';
 import { glances, settles } from '../improv.js';
 import { repertoire } from './repertoire.js';
+import { homeward, serves } from './coffee.js';
+import { forCup, inHand, near as nearest, stands } from './idle.js';
+import { from as placeOf } from './troupe.js';
 
 const JOURNEY = 3.4;
 const [STOP, BACK, DONE] = [2.0, 7.15, 13.4];
@@ -144,8 +153,20 @@ const mate = poses([
 ]);
 
 // ── and on it goes ──
-const OWN = { ...own(DONE), desk: 1, hm: 0, air: 0, five: 0, up: 0 };
-const MATE = { ...mate(DONE), behind: 0, hm: 0, air: 0, five: 0, mug: 0 };
+// (`near`: the hand is at the cup on the desk; `has`: and the cup in the hand; `points`: at a note, `shows`: at the glass.)
+const OWN = { ...own(DONE), desk: 1, hm: 0, air: 0, five: 0, up: 0, near: 0, has: 0, sip: 0, tip: 0 };
+const MATE = { ...mate(DONE), behind: 0, hm: 0, air: 0, five: 0, near: 0, has: 0, sip: 0, tip: 0, points: 0, shows: 0, gait: 0 };
+/** A sip, from the desk and back to it: it stays there. */
+const sips = (a, b, away, home, times = 1) => [
+  [a, { near: 1, lean: 0.45, down: 0.2 }, 0.5], [a + 0.55, { has: 1 }, 0.01], [a + 0.65, { near: 0, lean: 0.05, down: 0.05 }, 0.45], [a + 0.75, { turn: away }, 0.6],
+  ...Array.from({ length: times }, (_, i) => a + 1.35 + i * 2.1).flatMap((s) => [[s, { sip: 1 }, 0.42], [s + 0.45, { tip: 1, down: -0.3, lean: -0.08 }, 0.3], [s + 1.25, { tip: 0, down: 0.05, lean: 0.05 }, 0.3], [s + 1.6, { sip: 0 }, 0.4]]),
+  [b - 0.7, { turn: home }, 0.6], [b, { near: 1, lean: 0.45, down: 0.2 }, 0.5], [b + 0.6, { has: 0 }, 0.01], [b + 0.7, { near: 0, lean: 0.08, down: 0.05 }, 0.45],
+];
+/** The note: seconds at which it comes off, is given, taken back, and sticks again. */
+const LENT = { off: 3.35, gives: 5.0, back: 11.5, sticks: 13.05, lasts: 14.6 };
+const [LENDS, ASKS] = [{ x: 0.4, z: 0.66 }, { x: -1.55, z: 0.66 }];
+const LARGER = 1.75; // in a hand: on the screen it is a small thing
+const BETWEEN = [-0.6, 1.14, 0.9]; // where it changes hands
 const lives = repertoire({ own: OWN, mate: MATE }, {
   // That bit.
   nods: [[3.2, 4.2], () => ({
@@ -172,11 +193,33 @@ const lives = repertoire({ own: OWN, mate: MATE }, {
     mate: [[0.1, { lean: 0.6, x: -1.94, z: 0.04, behind: 1 }, 0.9], [1.6, { lean: 0.95 }, 0.9], [to_ - 1.7, { look: -0.7 }, 0.35], [to_ - 1.1, { lean: 0.1, look: 0, tall: 1.03 }, 0.35]],
     own: [[0.9, { lean: 0.6, tall: 0.97 }, 0.9], [2.0, { lean: 0.85 }, 0.8], [to_ - 1.55, { look: 0.6 }, 0.35], [to_ - 1.0, { lean: -0.05, look: 0.03, tall: 1.03 }, 0.35]],
   })],
-  // There is coffee. It isn't theirs. Nobody did anything.
-  sneaks: [[7.6, 8.4], () => ({
-    mate: [[0.2, { turn: 2.3, down: 0.2 }, 0.6], [0.5, { x: -0.25, z: -0.2 }, 1.9], [2.2, { turn: 2.6, down: 0.4 }, 0.5], [2.4, { mug: 1, lean: 0.4 }, 1.0], [3.95, { mug: 0, tall: 1.05, lean: 0 }, 0.3, quick], [4.1, { behind: 1, turn: 2.95, look: 0.3, down: -0.35 }, 0.45], [5.4, { x: AT.x, z: AT.z }, 1.8]],
-    own: [[3.5, { turn: T + 0.3, look: 0.12 }, 0.4], [5.4, { roll: 0.08 }, 0.4]],
+  // What does that one say? They read it; that, there? Yes, that. Ah! And back it goes, to its own place.
+  asks: [[LENT.lasts, LENT.lasts], () => ({
+    mate: [
+      [0.2, { turn: 1.98, lean: 0.4, x: -1.9, z: 0.3 }, 0.5], [0.6, { points: 1 }, 0.35], [2.5, { points: 0, lean: 0.1 }, 0.4],
+      [3.3, { x: ASKS.x, z: ASKS.z, turn: 1.62, gait: 1 }, 0.9], [4.2, { gait: 0 }, 0.2],
+      // Closer to it; to the one side, to the other.
+      [5.35, { turn: 2.3, down: 0.15, lean: 0.15 }, 0.55], [6.1, { roll: 0.13 }, 0.4], [7.0, { roll: -0.1, lean: 0.4 }, 0.45], [7.75, { roll: 0, tall: 1.06, down: 0, lean: 0.05 }, 0.3, quick],
+      [8.0, { turn: 2.5, lean: 0.45, tall: 1 }, 0.55], [8.05, { shows: 1 }, 0.5], [8.9, { look: -0.75 }, 0.35], [9.75, { shows: 0, lean: 0.1 }, 0.45], [9.7, { look: -0.6 }, 0.2],
+      [10.0, { down: 0.45 }, 0.2], [10.22, { down: 0.02 }, 0.2], [10.45, { down: 0.42 }, 0.2], [10.68, { down: 0.05 }, 0.25],
+      [10.7, { turn: 1.62, look: 0 }, 0.45], [12.0, { x: AT.x, z: AT.z, turn: SEES, gait: 1 }, 1.1], [13.0, { gait: 0 }, 0.2],
+    ],
+    own: [
+      [1.0, { turn: T + 0.35, look: 0.45 }, 0.45], [1.75, { turn: T - 0.1, look: -0.2, lean: 0.4 }, 0.5], [2.2, { desk: 0 }, 0.3], [2.4, { lean: 0.6 }, 0.4], [LENT.off - 0.12, { lean: 0.15, tall: 1.04 }, 0.25, quick],
+      [3.7, { x: LENDS.x, z: LENDS.z, turn: T + 0.72, look: 0, tall: 1 }, 1.0], [4.4, { lean: 0.35 }, 0.5], [5.25, { lean: -0.02 }, 0.5],
+      [8.3, { turn: T + 0.35, look: 0 }, 0.5],
+      // Yes. That.
+      [9.0, { down: 0.45 }, 0.2], [9.22, { down: 0.02 }, 0.2], [9.45, { down: 0.45 }, 0.2], [9.68, { down: 0.05 }, 0.25], [10.4, { turn: T + 0.72 }, 0.45],
+      [LENT.back - 0.55, { lean: 0.35 }, 0.45], [LENT.back + 0.15, { lean: 0.1 }, 0.4], [LENT.back + 0.2, { x: SEAT.x, z: SEAT.z, turn: T - 0.1 }, 1.0], [12.55, { lean: 0.6 }, 0.45], [LENT.sticks + 0.55, { lean: 0.06 }, 0.4], [LENT.sticks + 0.6, { desk: 1 }, 0.4],
+    ],
   })],
+  // The coffee. Each of them; and one looks whether the other one likes it.
+  sips: [[8.6, 10.6], (r, to_) => ({
+    mate: [...sips(0.2, to_ - 2.0, 1.55, SEES, 2), [3.1, { look: 0.2 }, 0.4]],
+    own: [...sips(0.9, to_ - 1.9, T + 0.75, T), [0.5, { desk: 0 }, 0.4], [4.3, { tall: 1.07 }, 0.35], [4.9, { tall: 1 }, 0.4]],
+  })],
+  // Only the one of them; the other one has eyes for the screen.
+  sip: [[5.6, 6.6], (r, to_) => (r(1) > 0.5 ? { mate: sips(0.2, to_ - 1.9, 2.0, SEES) } : { own: [[0.1, { desk: 0 }, 0.4], ...sips(0.3, to_ - 1.9, T + 0.9, T)] })],
   // The view. One gets used to it, but not quite.
   dreams: [[6.5, 9], (r, to_) => ({
     mate: [[0.2, { turn: 3.0, down: -0.2, behind: 1, lean: 0 }, 0.9]],
@@ -187,7 +230,12 @@ const lives = repertoire({ own: OWN, mate: MATE }, {
     own: [[0.2, { turn: T + 0.8, look: 0, desk: 0 }, 0.5], [0.85, { tall: 0.92 }, 0.3], [1.2, { five: 1, tall: 1.08, lean: 0.35 }, 0.28, quick], [1.62, { five: 0, tall: 0.96, lean: -0.3 }, 0.45], [2.2, { tall: 1, lean: 0.06 }, 0.4]],
     mate: [[0.35, { turn: 1.62, look: 0 }, 0.5], [0.85, { tall: 0.92 }, 0.3], [1.2, { five: 1, tall: 1.08, lean: 0.35 }, 0.28, quick], [1.62, { five: 0, tall: 0.96, lean: -0.3 }, 0.45], [2.2, { tall: 1, lean: 0.1 }, 0.4]],
   })],
-}, { seed: 553, pause: [2.6, 6.5] });
+}, { seed: 553, pause: [2.6, 6.5], first: 'asks' });
+const CRAVES = 1.6; // so long after the piece
+const round = serves(MATE);
+/** Whose room it is, if they were on their feet for the coffee just now: for whoever goes on with them (`plan`). */
+let busy = null;
+export const leaves = (clock) => (busy && Math.abs(clock - busy.clock) < 0.5 ? homeward(busy.s) : null);
 /** Where the eyes are when nothing is going on: sideways, and down. */
 const [ITS, THEIRS] = [[[0, 0], [0.22, 0], [-0.1, 0.12], [0.5, -0.02]], [[0, 0], [-0.2, 0.02], [0.18, -0.08], [0.05, 0.16]]];
 const BEATS = [-2.5, -0.7, STOP, 3.12, 4.5, BACK, 8.2, 10, CLAP, 12.5];
@@ -210,11 +258,23 @@ export default function peer({ scene }) {
   // Until then it is what was on the board.
   const wrong = thread({ r: 0.05, from: '#a9b3d6', to: '#a9b3d6', steps: 120 });
   wrong.run(Array.from({ length: 60 }, (_, i) => small(almost(mix(...MISSED, i / 59), v3()))));
-  mark.add(got, missing, wrong);
+  // Or a cup of coffee.
+  const wish = mugOf('#aab8f4');
+  wish.rotation.set(0.35, -0.3, 0);
+  wish.coffee.position.y = 0.075;
+  mark.add(got, missing, wrong, wish);
   const thought = notion(mark);
   group.add(thought);
   const [tip, pen, from, air, cloth] = [v3(), v3(), v3(), v3(), v3()];
   let had = [0, 0]; // drawn and noted, when we came in
+  let served = false; // there was coffee already, when we came in
+  const slips = NOTES.map(({ tone }) => {
+    const o = note(tone);
+    o.visible = false;
+    group.add(o);
+    return o;
+  });
+  const [hangs, held, way, turned, size, e_] = [v3(), v3(), new THREE.Quaternion(), new THREE.Quaternion(), v3(), new THREE.Euler(0, 0, 0, 'YXZ')];
 
   return {
     group,
@@ -228,14 +288,22 @@ export default function peer({ scene }) {
       const now = story(real);
       const wiped = seg(real, DRAW[0], DRAW[0] + WIPES - 0.15, (x) => x);
       const there = left ? 0 : away; // the room comes; whoever sits there rides along on their chair
-      const on = lives(now - DONE);
-      const rests = now > DONE;
 
       // ── the same room ──
       if (!left && !room.holds(group)) {
         had = [again ? 0 : room.drawn(), again ? 3 : inner.noted()];
+        served = room.served();
         room.take(group);
       }
+      // First there is coffee, once; and then whatever comes.
+      const rests = now > DONE;
+      const pours = now - DONE - CRAVES;
+      const on = lives(served ? now - DONE : pours - round.lasts);
+      const makes = rests && !served && pours > 0 && pours < round.lasts;
+      const alone = served ? 1 : 1 - span(pours, -0.6, 0, round.lasts, round.lasts + 0.8); // (no glances of their own during the coffee)
+      const cook = makes ? stands(round.host.at(pours), pours, clock) : null;
+      if (makes && pours > round.ready) room.serves(clock - (pours - round.ready));
+      const lent = rests && on.is === 'asks' ? { ...LENT, k: on.k, i: Math.min(Math.floor(on.r(1) * 3), 2) } : null;
       const adds = seg(now, ...DRAW, sine);
       const one = rests ? { ...on.own } : { ...OWN, desk: 0, ...own(now) };
       // With all of them: along with the sleeve, and then along the line, and back.
@@ -253,7 +321,7 @@ export default function peer({ scene }) {
       one.roll -= 0.1 * aside * drawn_;
       if (rests) {
         const [side, down] = glances(now - DONE, ITS, { seed: 3, every: [3, 8] });
-        const quiet = (1 - on.on) * seg(now, DONE, DONE + 1);
+        const quiet = (1 - on.on) * seg(now, DONE, DONE + 1) * alone;
         one.look += side * quiet;
         one.down += down * quiet;
       }
@@ -266,15 +334,16 @@ export default function peer({ scene }) {
       lens.on = inner.holds(group) && melt < 0.995 && out < 0.99;
       if (lens.on) {
         const stops = again ? 0 : span(now, STOP, STOP + 0.12, BACK - 0.05, BACK + 0.1);
-        inner.show({ melt, lit: 0, says: 1 - stops, stops, bar: 1, noted: Math.max(had[1], 3 * seg(e, 0.1, 1)) });
+        inner.show({ melt, lit: 0, says: 1 - stops, stops, bar: 1, noted: Math.max(had[1], 3 * seg(e, 0.1, 1)), lent: !left && lent && lent.k > lent.off - 0.3 && lent.k < lent.sticks ? lent.i : -1 });
       }
 
       // ── someone comes in ──
-      const guest = rests ? { ...on.mate } : { ...MATE, ...mate(now) };
+      const guest = makes ? { ...MATE, ...round.guest(pours) } : rests ? { ...on.mate } : { ...MATE, ...mate(now) };
       const trots = span(now, -1.98, -1.8, -0.9, -0.72);
       const walks = Math.max(trots, span(now, 10.7, 10.76, 10.88, 10.95), 0.5 * span(now, 11.36, 11.6, 11.65, 11.9));
-      guest.y += walks * 0.08 * Math.abs(Math.sin(now * STEP));
-      guest.roll += walks * 0.07 * Math.sin(now * STEP);
+      const trips = Math.max(walks, 0.75 * guest.gait);
+      guest.y += trips * 0.08 * Math.abs(Math.sin(now * STEP));
+      guest.roll += trips * 0.07 * Math.sin(now * STEP);
       const nods = span(now, 12.1, 12.24, 12.28, 12.45) + span(now, 12.45, 12.6, 12.64, 12.85);
       guest.down += 0.55 * nods;
       // Off with it? But they had only just …
@@ -284,7 +353,7 @@ export default function peer({ scene }) {
       if (rests) {
         const [side, down] = glances(now - DONE, THEIRS, { seed: 8, every: [3.5, 9] });
         const [sways] = settles(now - DONE, { seed: 2, every: [4, 9], takes: 1.1 });
-        const quiet = (1 - on.on) * seg(now, DONE, DONE + 1);
+        const quiet = (1 - on.on) * seg(now, DONE, DONE + 1) * alone;
         guest.look += side * quiet;
         guest.down += down * quiet;
         guest.lean += 0.09 * sways * quiet;
@@ -301,7 +370,10 @@ export default function peer({ scene }) {
       const taps = span(now, STOP + 0.07, STOP + 0.13, STOP + 0.14, STOP + 0.22);
       const asks = span(now, 2.5, 2.74, 3.35, 3.75);
       const cheers = span(now, 10.05, 10.22, 10.4, 10.62);
-      const swings = 0.16 * walks * Math.sin(now * STEP);
+      const swings = 0.16 * trips * Math.sin(now * STEP);
+      const has = guest.has > 0.5 ? 1 : 0;
+      const points = lent ? Math.max(0, Math.sin((lent.k - 1.0) * 5)) * span(lent.k, 1.0, 1.1, 2.3, 2.5) : 0;
+      const touches = lent ? Math.max(0, Math.sin((lent.k - 8.5) * 7)) * span(lent.k, 8.5, 8.6, 9.5, 9.7) : 0;
       guest.left = hold([-0.38, 0.6, 0.18 + swings], [
         [span(now, -2.95, -2.8, -2.3, -2.12), [-0.42, 1.42 + 0.05 * Math.sin(now * 16), 0.42 + 0.12 * Math.sin(now * 16)]], // may I?
         [span(now, 0.75, 1.05, 1.68, 1.8), [-0.1, 0.95, 0.42]], // hm
@@ -315,7 +387,17 @@ export default function peer({ scene }) {
         [guest.behind, [-0.33, 0.62, -0.26]],
         [guest.hm, [-0.1, 0.95, 0.42]],
         [guest.air, grab([air.x, air.y, air.z])],
-        [guest.mug, grab([CUP.desk[0] - 0.04, CUP.desk[1] + 0.05, CUP.desk[2] + 0.1])],
+        [guest.shy || 0, [-0.5, 1.12 + 0.05 * Math.sin(now * 9), 0.42]],
+        [guest.points, [0.02, 1.22 + 0.04 * points, 0.72 + 0.14 * points]],
+        [has, [-0.3, 0.86, 0.43]],
+        [has * guest.sip, [-0.14, 1.1 + 0.03 * guest.tip, 0.45]],
+        [guest.grabs || 0, guest.grabs ? forCup(guest, [guest.ax, guest.ay, guest.az], -1) : null],
+        [guest.near, guest.near ? forCup(guest, CUP.guest, -1) : null],
+        // The note: they take it, read it, have it in their hand meanwhile, and give it back.
+        [lent ? span(lent.k, lent.gives - 0.55, lent.gives - 0.05, lent.gives + 0.2, lent.gives + 0.7) : 0, grab(BETWEEN, -0.04, -0.12)],
+        [lent ? span(lent.k, lent.gives + 0.2, lent.gives + 0.7, 7.7, 8.2) : 0, [0.06, 1.12, 0.72]],
+        [lent ? span(lent.k, 7.7, 8.2, 10.7, 11.2) : 0, [-0.48, 0.95, 0.36]],
+        [lent ? span(lent.k, 10.7, lent.back - 0.1, lent.back + 0.12, lent.back + 0.5) : 0, grab(BETWEEN, -0.04, -0.12)],
         [guest.five, [-0.3, 1.5, 0.42]],
       ]);
       guest.right = hold([0.38, 0.6, 0.18 - swings], [
@@ -323,35 +405,28 @@ export default function peer({ scene }) {
         [cheers, [0.42, 1.6, 0.1]],
         [span(now, CLAP - 0.05, CLAP + 0.1, CLAP + 0.3, CLAP + 0.6), [0.55, 0.8, -0.1]],
         [guest.behind, [0.33, 0.62, -0.26]],
+        [guest.shy || 0, [0.5, 1.12 + 0.05 * Math.sin(now * 9 + 1), 0.42]],
+        [guest.shows, grab([MONITOR.x - 0.5, MONITOR.y + 0.08, MONITOR.z + 0.62 * MONITOR.s + 0.14 + 0.1 * touches])],
       ]);
-      if (room.holds(group)) {
-        if (!left) seen = Object.assign(guest, { drew: adds, wiped: again ? 1 : wiped });
-        const flies = seg(now, ...FLIES, (x) => x);
-        const holds_ = seg(now, DRAW[0] - 0.17, DRAW[0] - 0.02);
-        const grip = again ? 0 : Math.min(holds_, 1 - flies);
-        pen.copy(tip).lerp(from.set(one.x + 0.4, 1.03, one.z + 0.05), wiping);
-        // From where they let it go, behind them.
-        const thrown = seg(now, FLIES[0] - 0.12, FLIES[0], quick);
-        if (thrown) pen.lerp(from.set(one.x + 0.42, 1.75, one.z + 0.25), now < FLIES[0] ? thrown : 1);
-        room.draw({
-          at: there, chair: { x: one.x - there, z: one.z, turn: one.turn }, ink: again ? 0 : Math.max(had[0], seg(e, 0, 1)), wiped: again ? 1 : wiped, right: again ? 1 : adds,
-          pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
-        });
-      }
-
+      const mug = guest.has > 0.5 ? inHand(guest, guest.left, { side: -1, tip: guest.tip }) : null;
       // ── what they make of it ──
       const lags = mate(now - 0.09);
-      thought.position.set(mix(AT.x, lags.x, 0.6) - 0.15 + there, 2.48 + 0.7 * lags.y + 0.03 * Math.sin(clock * 1.3), AT.z);
+      const wants = makes ? guest.wants : 0;
+      thought.position.set(mix(AT.x, rests ? guest.x : lags.x, 0.6) - 0.15 + there, 2.48 + 0.7 * lags.y + 0.03 * Math.sin(clock * 1.3), AT.z);
       thought.rotation.z = 0.04 * Math.sin(clock);
       const lights = span(now, 9.9, 10.1, 10.15, 10.7);
       grow(thought, seg(now, 0.2, 1.0, ease.out) * (1 - clamp(out * 6)), 0.6 * (1 + 0.12 * lights));
-      got.show(0, seg(now, 0.6, 1.7, ease.sine), 1, 0);
-      missing.show(0, whole, whole > 0.004 ? 1 : 0, 0);
+      got.show(0, seg(now, 0.6, 1.7, ease.sine), 1 - wants, 0);
+      missing.show(0, whole, whole > 0.004 ? 1 - wants : 0, 0);
+      grow(wish, wants, 3.1);
       wrong.show(0, seg(now, 1.2, 1.8, ease.sine), again ? 0 : 1 - wiped, 0); // and off it goes, there too
 
       // ── and the one whose film it is ──
       if (!left) who.take(group, clock, 0.6);
-      if (who.holds(group)) {
+      let mine = [-0.34, 0.62, 0.42]; // their other hand
+      let theirs = [0.34, 0.62, 0.42]; // and the one
+      if (lent) inner.noteHangs(lent.i, hangs, way, size).sub(group.position);
+      {
         const it = (x, y, z) => grasp(one, [x, y, z]);
         const stopper = [DESK.x + 1.5, DESK.y + 0.08, DESK.z + 0.42];
         const works = Math.max(1 - seg(now, -2.75, -2.55), span(now, 7.0, BACK - 0.02, 8.0, 8.3), rests ? one.desk : seg(now, 12.9, DONE));
@@ -362,6 +437,7 @@ export default function peer({ scene }) {
         const cheer = span(now, 10.1, 10.28, 10.4, 10.56);
         const shoved = span(now, CLAP + 0.08, CLAP + 0.25, CLAP + 0.8, CLAP + 1.1);
         const wait = span(now, 0.0, 0.3, STOP - 0.05, STOP + 0.15);
+        const pats = lent ? Math.max(0, Math.sin((lent.k - lent.sticks) * 13)) * span(lent.k, lent.sticks, lent.sticks + 0.05, lent.sticks + 0.45, lent.sticks + 0.5) : 0;
         const r = hold([0.34, 0.62, 0.42], [
           [works * 0.98, reach(one, stopper)],
           [span(now, -2.1, -1.85, -1.4, -1.15), [0.4, 1.3 + comes * 0.5, 0.45 + comes]], // come, come
@@ -382,6 +458,13 @@ export default function peer({ scene }) {
           [one.up, [0.62, 1.1, 0]],
           [one.five, [0.3, 1.45, 0.42]],
           [one.air, grasp(one, [0.46 + air.x + 1.14, air.y + 0.12, 0.42])],
+          // The note: off it comes; there you are; and back.
+          [lent ? span(lent.k, 2.45, 2.95, lent.off, lent.off + 0.5) : 0, it(hangs.x, hangs.y - 0.1, hangs.z + 0.08)],
+          [lent ? span(lent.k, lent.off, lent.off + 0.5, 4.3, 4.8) : 0, [0.3, 1.0, 0.45]],
+          [lent ? span(lent.k, 4.3, lent.gives - 0.1, lent.gives + 0.12, lent.gives + 0.55) : 0, it(BETWEEN[0] + 0.06, BETWEEN[1] - 0.12, BETWEEN[2])],
+          [lent ? span(lent.k, lent.back - 0.6, lent.back - 0.1, lent.back + 0.12, lent.back + 0.6) : 0, it(BETWEEN[0] + 0.06, BETWEEN[1] - 0.12, BETWEEN[2])],
+          [lent ? span(lent.k, lent.back + 0.12, lent.back + 0.6, 12.4, lent.sticks - 0.05) : 0, [0.3, 1.0, 0.45]],
+          [lent ? span(lent.k, 12.45, lent.sticks - 0.04, lent.sticks + 0.6, lent.sticks + 1.0) : 0, it(hangs.x, hangs.y - 0.06, hangs.z + 0.08 + 0.07 * pats)],
         ]);
         const l = hold([-0.34, 0.62, 0.42], [
           [span(now, -1.12, -0.9, -0.7, -0.35), it(-0.05, 1.3, -0.45)],
@@ -396,8 +479,60 @@ export default function peer({ scene }) {
           [cheer, [-0.42, 1.55, 0.1]],
           [shoved, [-0.6, 1.05 + 0.07 * Math.sin(now * 13 + 1), 0.1]],
           [one.up, [-0.62, 1.1, 0]],
+          [one.has > 0.5 ? 1 : 0, [-0.3, 0.86, 0.43]],
+          [(one.has > 0.5 ? 1 : 0) * (one.sip || 0), [-0.14, 1.1 + 0.03 * one.tip, 0.45]],
+          [one.near || 0, one.near ? forCup(one, CUP.desk, -1) : null],
         ]);
-        who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
+        mine = l;
+        theirs = r;
+        const how = { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] };
+        if (cook) {
+          // Out of the chair, for coffee; and into it again.
+          const k = span(pours, 0, 0.5, round.lasts - 0.5, round.lasts);
+          for (const f in cook.one) how[f] = f === 'turn' ? how.turn + nearest(cook.one.turn - how.turn) * (k < 1 ? k : 1) : mix(how[f] ?? 0, cook.one[f], k);
+        }
+        if (who.holds(group)) who.put({ ...how, size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
+      }
+
+      // ── the note that goes from hand to hand ──
+      busy = cook && !left ? { clock, s: round.host.at(pours) } : left ? busy : null;
+      slips.forEach((o, i) => {
+        o.visible = !!lent && !left && i === lent.i && lent.k > lent.off - 0.3 && lent.k < lent.sticks;
+        if (!o.visible) return;
+        const { k } = lent;
+        o.position.copy(hangs);
+        o.quaternion.copy(way);
+        o.scale.copy(size);
+        const carried = (person_, at_, w, tilt = 0) => {
+          if (w <= 0) return;
+          placeOf(person_, at_, held).y += 0.2;
+          o.position.lerp(held, w);
+          // Its written side is theirs, and a little ours.
+          o.quaternion.slerp(turned.setFromEuler(e_.set(-0.1 + tilt, clamp(nearest(person_.turn + Math.PI), -0.85, 0.85), 0.1 * Math.sin(k * 3))), w);
+        };
+        o.scale.multiplyScalar(mix(1, LARGER, span(k, lent.off, lent.off + 0.5, lent.sticks - 0.5, lent.sticks - 0.05)));
+        carried(one, theirs, seg(k, lent.off - 0.05, lent.off + 0.3));
+        carried(guest, guest.left, seg(k, lent.gives - 0.08, lent.gives + 0.12), -0.15);
+        carried(one, theirs, seg(k, lent.back - 0.08, lent.back + 0.12));
+        o.position.lerp(hangs, seg(k, lent.sticks - 0.3, lent.sticks - 0.02));
+        o.quaternion.slerp(way, seg(k, lent.sticks - 0.3, lent.sticks - 0.02));
+      });
+
+      // ── all of it ──
+      if (room.holds(group)) {
+        if (!left) seen = Object.assign(guest, { drew: adds, wiped: again ? 1 : wiped });
+        const flies = seg(now, ...FLIES, (x) => x);
+        const holds_ = seg(now, DRAW[0] - 0.17, DRAW[0] - 0.02);
+        const grip = again ? 0 : Math.min(holds_, 1 - flies);
+        pen.copy(tip).lerp(from.set(one.x + 0.4, 1.03, one.z + 0.05), wiping);
+        // From where they let it go, behind them.
+        const thrown = seg(now, FLIES[0] - 0.12, FLIES[0], quick);
+        if (thrown) pen.lerp(from.set(one.x + 0.42, 1.75, one.z + 0.25), now < FLIES[0] ? thrown : 1);
+        room.draw({
+          at: there, chair: cook ? cook.chair : { x: one.x - there, z: one.z, turn: one.turn },
+          cup: cook ? (cook.other.held || pours > round.leaves ? cook.other : null) : one.has > 0.5 ? inHand(one, mine, { side: -1, tip: one.tip }) : null, other: mug || (makes ? (pours < round.over ? cook.cup : null) : null), pours: cook ? cook.pours : 0, both: cook ? 1 : 0, ink: again ? 0 : Math.max(had[0], seg(e, 0, 1)), wiped: again ? 1 : wiped, right: again ? 1 : adds,
+          pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
+        });
       }
       // The camera goes a little along to the board.
       const along = again ? 0 : span(now, 4.0, 5.2, 6.3, 7.8);

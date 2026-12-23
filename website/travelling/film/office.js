@@ -18,7 +18,9 @@
  *                                                                     fades: how much of what is on the board is there at all (1)
  *                                                                     cup: { x, y, z, pitch, turn, warm, level, held }: where their coffee is, by its middle;
  *                                                                     without one it stays where it was put (or goes there, if somebody had it in their hand)
- *                                                                     pours: how hard the machine by the window is running
+ *                                                                     other: the same, of the cup for whoever comes by: it stands beside the machine until somebody has it
+ *                                                                     pours: how hard the machine by the window is running; both: into two of them
+ *   room.serves(clock)                                                 since then there is fresh coffee in both of them (room.served(): is there)
  *   room.mark(k, out)                                                 where on the board the pen is, in the room
  *   room.onBoard(x, y, out)                                           any place on it; room.ledge(out): where the pen lies
  */
@@ -74,7 +76,7 @@ const crosses = (k, out) => {
 };
 export { almost, crosses };
 /** Where their coffee stands, by the middle of the cup: on the desk, on the sill, in the machine; and what makes that go. */
-export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], sill: [-3.27, 0.92, -6.24], tray: [1.68, 0.83, -5.5], button: [2.02, 1.5, -5.2] };
+export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], guest: [-1.62, DESK.y + 0.1, -0.92], spare: [0.24, DESK.y + 0.1, -0.86], shelf: [0.9, 0.83, -5.5], sill: [-3.27, 0.92, -6.24], tray: [1.68, 0.83, -5.5], button: [2.02, 1.5, -5.2] };
 const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
@@ -150,6 +152,22 @@ function city() {
   return g;
 }
 
+/** A cup, its middle where it is; its handle is at the side of x. */
+export function mugOf(tone) {
+  const cup = new THREE.Group();
+  cup.rotation.order = 'YXZ';
+  const mug = mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 28, 1, true), clay(tone, { side: THREE.DoubleSide }));
+  const under = mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 28), clay(tone));
+  under.position.y = -0.094;
+  const ear = hoop(0.05, 0.014, clay(tone));
+  ear.position.set(0.11, 0, 0);
+  const coffee = mesh(new THREE.CircleGeometry(0.093, 28), clay('#7f90c8'), { cast: false, take: false });
+  coffee.rotation.x = -Math.PI / 2;
+  cup.add(mug, under, ear, coffee);
+  cup.coffee = coffee;
+  return cup;
+}
+
 const made = new WeakMap();
 export function office(scene) {
   if (!made.has(scene)) made.set(scene, make());
@@ -192,23 +210,18 @@ function make() {
   pad.position.set(PAD.x, PAD.y - 0.03, PAD.z);
   g.add(pad);
   // Their coffee. It goes where they take it; and it steams for as long as it is warm.
-  const cup = new THREE.Group();
-  cup.name = 'cup';
-  cup.rotation.order = 'YXZ';
-  const mug = mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 28, 1, true), clay(INK.mint, { side: THREE.DoubleSide }));
-  const under = mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 28), clay(INK.mint));
-  under.position.y = -0.094;
-  const ear = hoop(0.05, 0.014, clay(INK.mint));
-  ear.position.set(0.11, 0, 0);
-  const coffee = mesh(new THREE.CircleGeometry(0.093, 28), clay('#7f90c8'), still);
-  coffee.rotation.x = -Math.PI / 2;
-  cup.add(mug, under, ear, coffee);
-  g.add(cup);
-  const steam = [0, 1, 2].map(() => {
-    const o = ball(0.055, new THREE.MeshBasicMaterial({ color: '#ffffff' })); // (small round puffs, as a thought has)
-    o.castShadow = o.receiveShadow = false;
-    g.add(o);
-    return o;
+  // And one for whoever comes by (`peer`): once made it is there, and it stays.
+  const cups = [[INK.mint, CUP.desk, CUP.desk, 0.8], ['#aab8f4', CUP.shelf, CUP.guest, 0]].map(([tone, [x, y, z], home, level], i) => {
+    const cup = mugOf(tone);
+    cup.name = i ? 'other cup' : 'cup';
+    g.add(cup);
+    const steam = [0, 1, 2].map(() => {
+      const o = ball(0.055, new THREE.MeshBasicMaterial({ color: '#ffffff' })); // (small round puffs, as a thought has)
+      o.castShadow = o.receiveShadow = false;
+      g.add(o);
+      return o;
+    });
+    return { cup, steam, home, is: { x, y, z, pitch: 0, turn: 0, warm: 0, level, held: 0 }, was: null };
   });
   // Where a fresh one comes from. As large as such a thing is in an office (the owner, 2026-12-23:
   // "should be larger or it's hard to parse"): beans on top, an opening with light in it, and two spouts.
@@ -223,6 +236,7 @@ function make() {
   const low = my - 0.1; // what the cup stands on
   part(1.06, low - 0.1, 0.56, '#f3f6fc', 0, (low - 0.1) / 2, -0.04, 0.07);
   part(0.94, 0.1, 0.56, INK.slate, 0, low - 0.05, 0, 0.03);
+  part(0.42, low, 0.5, '#f3f6fc', CUP.shelf[0] - mx, low / 2, -0.04, 0.07); // beside it, for a clean cup
   part(0.94, 1.0, 0.2, INK.iris, 0, low + 0.5, -0.18, 0.1);
   [-0.385, 0.385].forEach((x) => part(0.17, 1.0, 0.46, INK.iris, x, low + 0.5, 0, 0.07));
   part(0.94, 0.42, 0.52, INK.iris, 0, low + 0.8, 0.02, 0.1);
@@ -244,8 +258,8 @@ function make() {
   beans.position.set(0, low + 1.11, -0.02);
   const lid = mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.045, 40), clay(INK.iris));
   lid.position.set(0, low + 1.34, -0.02);
-  const stream = mesh(new THREE.CylinderGeometry(0.016, 0.016, 1, 10), clay('#7f90c8'), still);
-  machine.add(lit_, ...spouts, button, beans, jar, lid, stream);
+  const streams = [0, 1].map(() => mesh(new THREE.CylinderGeometry(0.016, 0.016, 1, 10), clay('#7f90c8'), still));
+  machine.add(lit_, ...spouts, button, beans, jar, lid, ...streams);
   at(machine, mx, 0, mz - 0.07);
   // A lamp, and something that grows.
   const lamp = new THREE.Group();
@@ -343,8 +357,7 @@ function make() {
   let shown = { ink: 0, right: 0 };
   let before = null; // what was on the board when somebody took over
   // The cup is somewhere, whoever is on. In between two scenes it goes over; or, if that is far, it is gone here and there it is.
-  const put_ = { x: CUP.desk[0], y: CUP.desk[1], z: CUP.desk[2], pitch: 0, turn: 0, warm: 0, level: 0.8, held: 0 };
-  let cupWas = null;
+  let fresh = null; // since when there is coffee in both of them
   return {
     group: g,
     take(group) {
@@ -352,11 +365,13 @@ function make() {
       group.add(g);
       sat.from = { x: sat.x, z: sat.z, turn: sat.turn };
       sat.since = null;
-      cupWas = { ...put_ };
+      cups.forEach((o) => (o.was = { ...o.is }));
       before = { ...shown };
     },
     /** Where the coffee is, and how warm. */
-    cup: () => ({ ...put_ }),
+    cup: () => ({ ...cups[0].is }),
+    serves: (clock) => (fresh = clock),
+    served: () => fresh != null,
     holds: (group) => g.parent === group,
     onBoard: (x, y, out) => put(out.set(x, y, 0.06)),
     ledge: (out) => put(out.set(LEDGE.x, LEDGE.y, LEDGE.z)),
@@ -369,7 +384,7 @@ function make() {
     drawn: () => shown.ink,
     /** Where the sleeve is, `k` of the way over the board: to and fro, and up and down. */
     wipes: (k, out) => put(out.set(mix(-0.85, 0.85, k), 0.02 + 0.3 * Math.cos(k * Math.PI * 5), 0.12)),
-    draw({ at: x = 0, chair: c = SEAT, ink = 0, right = 0, wiped = 0, pen: held = null, grip = 1, spin = 0, guest = null, fades = 1, cup: has = null, pours = 0, clock }) {
+    draw({ at: x = 0, chair: c = SEAT, ink = 0, right = 0, wiped = 0, pen: held = null, grip = 1, spin = 0, guest = null, fades = 1, cup: has = null, other = null, pours = 0, both = 0, clock }) {
       shown = { ink: ink * (wiped < 1 ? 1 : 0), right };
       if (guest) {
         const { x: gx, y = 0, z, turn, roll = 0, look = 0, down = 0.05, lean = 0.1, left = [-0.38, 0.6, 0.18], right = [0.38, 0.6, 0.18], size = 1, tall = 1 } = guest;
@@ -408,32 +423,41 @@ function make() {
       pen.position.y += spin * 0.9;
       pen.quaternion.slerpQuaternions(lying, inHand, holds).multiply(turned.setFromAxisAngle(across, (1 - holds) * (spin > 0 ? Math.PI * 6 : 0)));
       // ── the coffee ──
-      const goes = has || (cupWas?.held || put_.held ? { ...put_, x: CUP.desk[0], y: CUP.desk[1], z: CUP.desk[2], pitch: 0, held: 0 } : put_);
-      const far = cupWas ? Math.hypot(goes.x - cupWas.x, goes.y - cupWas.y, goes.z - cupWas.z) : 0;
-      if (first && far < 0.25) cupWas = null; // whoever takes over goes on from there
-      let size = 1;
-      if (cupWas && came < 1 && far > 0.02) {
-        if (far > 0.9) {
-          size = Math.abs(1 - 2 * soft);
-          Object.assign(put_, soft < 0.5 ? cupWas : goes);
-        } else for (const f in put_) put_[f] = mix(cupWas[f] ?? 0, goes[f] ?? 0, soft);
-      } else Object.assign(put_, goes);
-      if (came >= 1) cupWas = null;
-      grow(cup, size);
-      cup.position.set(put_.x, put_.y, put_.z);
-      cup.rotation.set(put_.pitch, put_.turn, 0);
-      coffee.position.y = mix(-0.085, 0.075, put_.level);
-      coffee.scale.setScalar(mix(0.9, 1.02, put_.level));
-      coffee.visible = put_.level > 0.02 && Math.abs(put_.pitch) < 0.7;
-      stream.visible = pours > 0.02;
-      stream.scale.set(pours, 0.42, pours);
-      stream.position.set(0, my + 0.13, 0.07);
-      lamp_.emissiveIntensity = 0.2 + 0.8 * clamp(pours * 2);
-      steam.forEach((o, i) => {
-        const k = ((((clock * 0.28 + i / 3) % 1) + 1) % 1);
-        o.position.set(put_.x + 0.05 * Math.sin(clock * 1.2 + i * 2), put_.y + 0.13 + k * 0.42, put_.z);
-        grow(o, Math.sin(Math.PI * k) * (0.55 + 0.45 * k), put_.warm * size);
+      const cools = fresh == null ? null : { warm: clamp(1 - (clock - fresh) / 90), level: Math.max(0.35, 0.95 - (clock - fresh) / 160) };
+      cups.forEach((o, n) => {
+        const { cup, steam, is, home } = o;
+        const given = n ? other : has;
+        const goes = given || (o.was?.held || is.held ? { ...is, x: home[0], y: home[1], z: home[2], pitch: 0, held: 0 } : is);
+        const far = o.was ? Math.hypot(goes.x - o.was.x, goes.y - o.was.y, goes.z - o.was.z) : 0;
+        if (first && far < 0.25) o.was = null; // whoever takes over goes on from there
+        let size = 1;
+        if (o.was && came < 1 && far > 0.02) {
+          if (far > 0.9) {
+            size = Math.abs(1 - 2 * soft);
+            Object.assign(is, soft < 0.5 ? o.was : goes);
+          } else for (const f in is) is[f] = mix(o.was[f] ?? 0, goes[f] ?? 0, soft);
+        } else Object.assign(is, goes);
+        if (came >= 1) o.was = null;
+        if (cools && given?.warm == null) Object.assign(is, cools);
+        grow(cup, size);
+        cup.position.set(is.x, is.y, is.z);
+        cup.rotation.set(is.pitch, is.turn, 0);
+        const { coffee } = cup;
+        coffee.position.y = mix(-0.085, 0.075, is.level);
+        coffee.scale.setScalar(mix(0.9, 1.02, is.level));
+        coffee.visible = is.level > 0.02 && Math.abs(is.pitch) < 0.7;
+        steam.forEach((puff, i) => {
+          const k = ((((clock * 0.28 + i / 3 + n * 0.17) % 1) + 1) % 1);
+          puff.position.set(is.x + 0.05 * Math.sin(clock * 1.2 + i * 2 + n), is.y + 0.13 + k * 0.42, is.z);
+          grow(puff, Math.sin(Math.PI * k) * (0.55 + 0.45 * k), is.warm * size);
+        });
       });
+      streams.forEach((o, i) => {
+        o.visible = pours > 0.02 && (both || !i);
+        o.scale.set(pours, 0.42, pours);
+        o.position.set(both ? (i ? 0.06 : -0.06) : 0, my + 0.13, 0.07);
+      });
+      lamp_.emissiveIntensity = 0.2 + 0.8 * clamp(pours * 2);
     },
   };
 }

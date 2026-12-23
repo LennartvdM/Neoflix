@@ -35,7 +35,8 @@ import { MONITOR, SEAT, office } from '../office.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
 import { glances, settles } from '../improv.js';
-import { colleague, enters } from './peer.js';
+import { colleague, enters, leaves } from './peer.js';
+import { stands } from './idle.js';
 import { repertoire } from './repertoire.js';
 
 const WAITS = 1.5; // the building stands still until they have it
@@ -305,16 +306,27 @@ export default function plan({ scene }) {
     return [x + across * Math.cos(ry), y + a * Math.sin(rz) + b * Math.cos(rz), z - across * Math.sin(ry) + 0.12];
   };
   let had = null; // the colleague, when we came in
+  let way = null; // were they up for coffee just now, then first back to the desk (coffee.js)
+  const late = () => way?.takes ?? 0;
 
   return {
     group,
     lens,
-    waits: WAITS,
     arrive: WALK[1] + 0.1 - WAITS,
-    journey: JOURNEY,
-    still: JOURNEY + DONE,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
-      const again = t - e > 0.5;
+    ready: (clock) => (way = leaves(clock)),
+    get waits() {
+      return WAITS + late();
+    },
+    get journey() {
+      return JOURNEY + late();
+    },
+    get still() {
+      return JOURNEY + DONE + late();
+    },
+    update({ t: since, entered: e, out, left, clock, hero, cam, away }) {
+      const again = since - e > 0.5;
+      const t = since - late(); // (below 0 they are still on their way to the desk)
+      const late_ = !again && !left && t < 0.2 && way ? stands(way.s.at(since), since, clock) : null;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       const rests = now > DONE;
@@ -384,7 +396,7 @@ export default function plan({ scene }) {
           guest.turn = had.turn + Math.atan2(Math.sin(guest.turn - had.turn), Math.cos(guest.turn - had.turn)) * k;
           for (const n of ['left', 'right']) guest[n] = guest[n].map((v, i) => mix(had[n][i], v, k));
         }
-        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: had?.drew < 1 ? 1 : 0, wiped: mix(had?.wiped ?? 1, 1, k), right: mix(had?.drew ?? 1, 1, k), guest, clock });
+        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: had?.drew < 1 ? 1 : 0, wiped: mix(had?.wiped ?? 1, 1, k), right: mix(had?.drew ?? 1, 1, k), guest, clock, cup: late_ && t < 0 ? late_.other : null, other: late_ && t < 0 && way.s.at(0).held ? late_.cup : null });
       }
 
       const came = left ? 0 : inner.take(group);
@@ -509,7 +521,12 @@ export default function plan({ scene }) {
           [one.holds, grasp(one, corner_(screen))],
         ]);
       }
-      if (mine) who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
+      if (late_) {
+        const k = seg(t, -0.3, 0.2);
+        const how = { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] };
+        for (const f in late_.one) how[f] = f === 'turn' ? how.turn + Math.atan2(Math.sin(late_.one.turn - how.turn), Math.cos(late_.one.turn - how.turn)) * (1 - k) : mix(late_.one[f], how[f] ?? 0, k);
+        if (mine) who.put({ ...how, size: 1, bubble: 0 }, clock);
+      } else if (mine) who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
 
       // ── the session: in their hand, on their head, in the air, on the calendar ──
       const { h } = highs(now);

@@ -51,6 +51,26 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 90. Coffee for two (2026-12-23, the owner)
+
+**The owner**, of `peer`: "the newcomer also craves a cup of coffee and blue being a great host makes
+it for the newcomer so they can both enjoy the coffee. The coffee then, once made, doesn't loop out
+or disappear"; and "the newcomer asks about one of the post its, host hands it over to the newcomer,
+newcomer inspects it, points at the screen and host nods, then newcomer nods, and hands the post it
+back and host places it in its original place."
+**Made:** the coffee is a piece that happens once (`scenes/coffee.js`, 35 s): the drawing in the
+thought makes way for a mug, the host asks, takes their own cup along, two streams, two cups, a
+toast, a sip. From then on there are two cups on the desk, also when you come back; from there on
+they drink from them now and then. The post-it is the first thing after it (`asks`, 14.6 s).
+The old act where the colleague went and helped themselves is out: it is the opposite of this one.
+**Found by looking:** a white cup against a white desk is not there (now lavender); a note at its own
+size in a hand can't be read (it grows by three quarters on its way to the hand, and shrinks back);
+seen from the side it was a line (its written side now stays half ours).
+**Found by measuring:** the host's head jumped as the coffee ended, for their glances came back all at
+once. They come back in 0.8 s.
+**Leaving halfway:** to `plan` they first put down what they hold and sit down (1 to 5 s, and the
+journey takes that much longer). Back to `notes` they glide to their chair: left as it is.
+
 ### 89. Somebody with a weight (2026-12-23, the owner)
 
 **The owner**, of the camera: "bound to the protagonist rather than being its own agent. It should

@@ -384,6 +384,10 @@ Parts: your hands, your words, your way with a patient.
   and once more, the end of it in another colour; the film runs back,
   they follow it with a hand through the air, and it closes over their head
   too. They clap hands on it.
+- *After.* Coffee, once (`coffee.js`): the colleague craves one, the host makes
+  it, and both cups stay on the desk from then on (`office.js`: `serves`,
+  `served`). Then whatever comes; first of all one of the notes, that they
+  borrow, ask about and give back (`asks`).
 
 ### plan: "Nobody is waiting for it. So find a time that suits everyone."
 - *Journey.* Up with the screen, out of the office (the building waits until
