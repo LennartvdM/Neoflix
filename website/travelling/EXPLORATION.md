@@ -51,6 +51,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 85. You are in front of it (2026-12-23, the owner)
+
+**The owner:** "the eager guy should also try to move to the middle but then the assistants
+points to the audience explaining that he obscures their view and gently escortes him to his
+default position, as one of the rando idles."
+**Made:** `fronts`, one of the pale one's tries in `moment` (21 seconds, the longest). On tiptoe
+round to the front of the table: all of it! And we see a back. The one across the table looks
+at them, at us, steps over the cable, taps (not now), taps, and points at all of us with a
+finger. Oh. A bow; and both go back ducked, as before the screen in a cinema, with a hand in
+the back. On the way home the assistant looks round just in time: the pale one was already
+under way again. It works because the camera holds still while idling: we are somewhere.
+It comes as the third try, about 32 seconds in, and once in every round of nine after that.
+**Found on the way:** a ball for a hand can't point at us, so there is a finger for as long as
+it points. Four steps a second is trembling, two is walking. And a head that follows someone
+while its body turns away flips over at half a turn: the eyes let go first, then the body turns.
+
 ### 84. A virus over the table (2026-12-23)
 
 **Looked at:** with the owner's words about the coffee machine ("hard to parse") at all the

@@ -30,7 +30,11 @@
  * not give up (the owner: "the character trying to see shouldn't give up, it
  * can have a randomised set of moves"): `TRIES`. And whatever they come up
  * with, that back is in the way of it, without ever knowing. Every so often
- * the hand comes out over the table again.
+ * the hand comes out over the table again. And once in a while it works: right
+ * in front of the table is a place where one sees everything (the owner,
+ * 2026-12-23: "the eager guy should also try to move to the middle but then the
+ * assistant points to the audience explaining that he obscures their view and
+ * gently escorts him to his default position"): `fronts`.
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, thread, v3 } from '../kit.js';
@@ -133,6 +137,7 @@ const holder = poses([
 // ── and on it goes ──
 /** How the pale one stands when nothing is going on. */
 const IDLE = { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0, perch: 0, crouch: 0, winds: 0, shrugs: 0, waves: 0, copies: 0, stool: 0 };
+const STILL = { way: 0, steps: 0, duck: 0, joy: 0, gasps: 0 }; // (only for `fronts`)
 const STOOL = 0.4;
 /**
  * What they come up with: `they` do that, and `he` is in the way (a little
@@ -192,14 +197,73 @@ const TRIES = {
     he: [],
   })],
 };
-const tries = improv(Object.fromEntries(Object.entries(TRIES).map(([is, [lasts]]) => [is, lasts])), { seed: 4, pause: [0.5, 2.2] });
+/**
+ * Right in front of it: there one sees everything, and we nothing. The one
+ * across the table has to come and say so: there are people there. Both go
+ * back as one does before the screen of a cinema.
+ * `way`: how far along their path (`WAYS`), in points of it.
+ */
+const WAYS = {
+  they: [[BEHIND.x, BEHIND.z], [-1.72, 1.3], [-0.95, 2.02], [0.12, 2.1]],
+  // Over the cable, up to them; and along with them, to where they belong.
+  across: [[ACROSS.x, ACROSS.z], [1.52, 1.0], [0.98, 2.0], [0.1, 2.3], [-0.72, 1.72], [-1.2, 1.12]],
+};
+const ways = Object.fromEntries(Object.entries(WAYS).map(([who, row]) => [who, new THREE.CatmullRomCurve3(row.map(([x, z]) => v3(x, 0, z)))]));
+const onWay = (who, way, s) => {
+  const last = WAYS[who].length - 1;
+  ways[who].getPoint(clamp(way / last), s);
+  return s;
+};
+/** Step by step: a little up, from one foot to the other. */
+const walks = (steps) => ({ up: 0.045 * Math.abs(Math.sin(Math.PI * steps)), sways: 0.035 * Math.sin(Math.PI * steps) });
+const FRONT_LASTS = 20.9;
+TRIES.fronts = [[FRONT_LASTS, FRONT_LASTS], () => ({
+  they: [
+    // Wait. What is over there?
+    [0.35, { turn: 0.75, look: 0.35, down: 0.1, tall: 1 }], [0.6, { tall: 0.94 }], [0.85, { tall: 1.05, steps: 0, way: 0, duck: 0 }, quick],
+    // On tiptoe, and there they are.
+    [1.4, { turn: 0.95, look: 0.25 }], [3.0, { way: 3, steps: 4, turn: 1.75, tall: 1.04, look: 0.5 }], [3.35, { turn: 3.05, look: 0, tall: 0.95, down: 0.3 }],
+    // All of it!
+    [3.55, { tall: 1.12, joy: 1, y: 0.1, down: 0.4 }, quick], [3.75, { y: 0, tall: 0.94 }, falls], [3.95, { tall: 1.03 }], [4.2, { lean: 0.55, joy: 1, look: 0.1 }], [5.2, { look: -0.18, lean: 0.62, joy: 0.4 }], [6.3, { look: 0.12, lean: 0.6, tall: 1.03, joy: 0.4 }],
+    // Someone at their shoulder. (Not now.) Again.
+    [7.05, { look: 0.12, lean: 0.55 }], [7.25, { look: 0.45, lean: 0.4, down: 0.2, joy: 0 }], [7.5, { look: 0.1, lean: 0.55, down: 0.4 }], [7.85, { lean: 0.5, tall: 1.03 }], [8.2, { turn: 1.75, look: 0, lean: 0.1, down: 0, tall: 1 }],
+    // Where?
+    [8.95, { turn: 1.65, look: 0 }], [9.5, { turn: 0.12, look: -0.05, tall: 0.97, down: -0.02, gasps: 0 }], [9.72, { tall: 0.95 }],
+    // Oh.
+    [9.88, { tall: 1.17, y: 0.13, lean: -0.3, gasps: 1 }, quick], [10.05, { y: 0, tall: 0.98 }, falls], [10.2, { tall: 0.9, lean: -0.1 }], [10.75, { tall: 0.88, gasps: 1, down: 0 }],
+    [11.05, { lean: 0.95, down: 0.75, gasps: 0 }], [11.45, { lean: 0.95, down: 0.75 }], [11.75, { lean: 0.35, down: 0.3, way: 3, steps: 4, turn: -0.5, duck: 0 }],
+    // And off they go. One more look, over the shoulder.
+    [12.0, { duck: 1, tall: 0.76, turn: -1.25, look: 0 }], [12.7, { look: 0.1 }], [13.0, { look: 1.1 }], [13.4, { look: 1.1 }], [13.75, { look: 0 }], [14.5, { way: 0, steps: 8, turn: -0.9, duck: 1, tall: 0.78 }], [15.0, { turn: BEHIND.turn, duck: 0, tall: 1.03, lean: 0.1, down: 0.05 }], [15.3, { tall: 1 }],
+    // They are alone again. Perhaps
+    [16.1, { turn: BEHIND.turn, way: 0, look: 0 }], [16.75, { turn: 0.85, way: 1.35, look: 0.35, tall: 1.05 }], [17.1, { way: 1.4, turn: 0.85, look: 0.5, tall: 1.03 }],
+    // not.
+    [17.3, { tall: 1.12, look: 0.3 }, quick], [17.5, { tall: 0.9 }], [18.05, { way: 0, turn: BEHIND.turn, look: -0.25, down: -0.4, tall: 1 }], [18.9, { look: -0.25, down: -0.4 }], [FRONT_LASTS, IDLE],
+  ],
+  he: [],
+  across: [
+    // Do you see that? (Them, us, them.)
+    [3.3, { way: 0, steps: 0, turn: ACROSS.turn, lean: ACROSS.lean, tall: 1, y: 0, see: 0, us: 0, duck: 0, taps: 0, shows: 0, holds: 0 }], [3.7, { see: 1, turn: -0.35 }], [4.05, { tall: 1.06, see: 1, us: 0 }, quick], [4.4, { us: 1, tall: 1 }], [4.8, { us: 1 }], [5.05, { us: 0, turn: 0.35, lean: 0.1 }],
+    // Over the cable.
+    [5.3, { tall: 0.88, way: 0.42, steps: 1 }], [5.52, { y: 0.24, tall: 1.12, way: 0.85 }, quick], [5.74, { y: 0, tall: 0.92, way: 1.2 }, falls], [6.75, { way: 2, steps: 3, turn: -1.4, tall: 1, lean: 0.12 }],
+    [6.8, { taps: 0 }], [7.7, { taps: 1 }], [8.25, { turn: -1.4, taps: 0 }],
+    // There are people there. All of them.
+    [8.45, { shows: 0, us: 0, turn: -1.2 }], [8.8, { shows: 1, us: 1, turn: -0.55, tall: 1.04 }], [10.2, { shows: 1, us: 1 }], [10.55, { shows: 0, us: 0.2, tall: 1 }],
+    // Come.
+    [11.3, { turn: -0.75, us: 0, holds: 0 }], [11.75, { holds: 1, way: 2, steps: 3, duck: 0 }], [12.05, { duck: 1, tall: 0.82, turn: -1.3 }], [14.6, { way: 5, steps: 7, turn: -2.0, duck: 1, tall: 0.84 }], [14.95, { duck: 0, tall: 1.02, holds: 1 }], [15.5, { holds: 0, tall: 1, turn: -2.0, see: 1 }], [15.7, { see: 0 }] /* (first the eyes: one can't look that far round) */,
+    // And back, ducking. (I saw that.)
+    [16.0, { way: 5, steps: 7, turn: 0.8, duck: 0.4 }], [16.2, { duck: 1, tall: 0.82, turn: 1.3 }], [16.85, { way: 3.6, steps: 8, turn: 1.35 }], [17.0, { see: 0 }], [17.15, { tall: 1.04, duck: 0, turn: -0.35 }, quick], [17.25, { see: 1 }], [17.7, { see: 1 }], [17.85, { see: 0, way: 3.6, steps: 8, tall: 1.02, duck: 0, turn: -0.35 }], [18.15, { duck: 1, tall: 0.84, turn: 1.3 }],
+    [19.1, { way: 1.25, steps: 10, turn: 2.3, duck: 1, tall: 0.86 }], [19.35, { y: 0 }], [19.55, { y: 0.24, tall: 1.12, way: 0.82, duck: 0 }, quick], [19.75, { y: 0, tall: 0.94, way: 0.42 }, falls],
+    [20.5, { way: 0, steps: 11, turn: ACROSS.turn + 2 * Math.PI, tall: 1, lean: ACROSS.lean }],
+  ],
+})];
+const tries = improv(Object.fromEntries(Object.entries(TRIES).map(([is, [lasts]]) => [is, lasts])), { seed: 11, pause: [0.5, 2.2] });
 const plans = new Map();
 /** What `it` looks like, second by second. */
 const plan = (it) => {
   if (!it.is) return null;
   if (!plans.has(it.n)) {
-    const { they, he } = TRIES[it.is][1]((j) => it.r(j), it.lasts);
-    plans.set(it.n, { they: poses([[0, IDLE], ...they]), he: poses([[0, { tall: 1, lean: 0, roll: 0 }], ...he]) });
+    const { they, he, across = [] } = TRIES[it.is][1]((j) => it.r(j), it.lasts);
+    plans.set(it.n, { they: poses([[0, { ...IDLE, ...STILL }], ...they]), he: poses([[0, { tall: 1, lean: 0, roll: 0 }], ...he]), across: across.length ? poses(across) : null });
   }
   return plans.get(it.n);
 };
@@ -246,6 +310,11 @@ export default function moment({ scene }) {
   const lens = who.lens('moment');
   const line = [v3(), v3(), v3(), v3()];
   const [tip, rests, off, plateAt, has, gives, spot] = Array.from({ length: 7 }, () => v3());
+  // What the one across the table points at us with.
+  const finger = pill(0.046, 0.18, clay('#ffffff'));
+  place.add(finger);
+  const AHEAD = v3(0, 1, 0);
+  let guy = { ...BEHIND }; // how the one behind stands
 
   return {
     group,
@@ -330,6 +399,11 @@ export default function moment({ scene }) {
           const [look, down] = glances(now, [[0, 0.05], at(p, SCOPE), at(p, HOLDS), [0.15, 0.3]], { seed: 12, every: [1.4, 3.6] });
           const idle = plays ? 1 - span(act.k, 0, 0.4, act.lasts - 0.4, act.lasts) : seg(now, DONE, DONE + 0.7);
           Object.assign(p, m, { look: mix(m.look, look, idle), down: mix(m.down, down, idle) });
+          if (act.is === 'fronts') {
+            const { up: y, sways } = walks(m.steps);
+            onWay('they', m.way, spot);
+            Object.assign(p, { x: spot.x, z: spot.z, y: p.y + y, roll: p.roll + sways });
+          }
         }
         const there_ = clamp(m.stool);
         stool.position.set(mix(-3.1, NEAR.x - 0.14, seg(m.stool, 0, 1)), 0, NEAR.z + 0.02);
@@ -346,8 +420,12 @@ export default function moment({ scene }) {
           [air, [x * 0.45, 1.4, 0.06]],
           [m.shrugs, [x * 0.58, 0.86, 0.26]],
           [x < 0 ? 0 : m.waves, [0.46 + 0.1 * says, 1.52, 0.18]],
+          [m.duck, [x * 0.3, 0.6, 0.34]],
+          [m.joy, [x * 0.46, 1.12, 0.2]],
+          [m.gasps, [x * 0.13, 1.06, 0.4]],
           [m.copies, x < 0 ? [-0.26, 0.66, 0.42] : [0.24 + 0.13 * Math.sin(turns), 0.82 + 0.07 * Math.sin(turns * 2), 0.44]],
         ]);
+        guy = p;
         stands(team[2], { ...p, size, tall: p.tall * k, lean: p.lean + breathes(2) * 0.6, tilt: wonders, l: both(-1), r: both(1) }, clock, 3);
       }
 
@@ -359,6 +437,10 @@ export default function moment({ scene }) {
         const acted = jumps(hand, [[0, [0, 0.7]], [1.6, at(h, SCOPE)], [4.3, at(h, NEAR, -0.1)], [6.2, [0, 0.6]], [7.3, at(h, SCOPE)], [10.4, at(h, ASKS, 0)], [10.72, [0, 0.8]], [11.0, at(h, ASKS, 0)], [11.85, [0.1, 0.8]], [12.15, at(h, ASKS, 0)], [12.9, at(h, ACROSS)], [14.3, at(h, SCOPE)], [15.5, at(h, ASKS, 0)], [16.95, at(h, ACROSS)], [17.3, at(h, SCOPE)]], { pace: 10, loose: 0.7 });
         // Between times: the screen mostly, what is on the tray, and the one who is up to something.
         const freely = rest ? glances(now, [at(h, SCOPE), [0, 0.7], at(h, NEAR, 0), at(h, SCOPE), at(h, ACROSS)], { seed: 21, every: [2, 5.5] }) : acted;
+        if (rest && act.is === 'fronts') {
+          const sees = span(act.k, 2.7, 3.1, 6.2, 6.7);
+          at(h, guy, 0).forEach((v, i) => (freely[i] = mix(freely[i], v, sees)));
+        }
         const off_ = rest ? Math.min(1 - span(hand, 9.9, 10.4, 16.95, 17.35), seg(now, DONE, DONE + 0.7)) : 0;
         const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)];
         const { size, in: k } = comes(1);
@@ -405,20 +487,48 @@ export default function moment({ scene }) {
 
       // Across the table. They look for it in the hands, in the face, on the screen. It is in none of them.
       {
-        const p = ACROSS;
+        // Once in a while they have to go and say something: see `fronts`.
+        const goes = rest && plays?.across ? plays.across(act.k) : null;
+        const busy = goes ? span(act.k, 3.3, 3.7, FRONT_LASTS - 0.5, FRONT_LASTS) : 0;
+        const p = { ...ACROSS };
+        if (goes) {
+          const { up: y, sways } = walks(goes.steps);
+          onWay('across', goes.way, spot);
+          Object.assign(p, { x: spot.x, z: spot.z, y: goes.y + y, roll: sways, turn: goes.turn, lean: goes.lean });
+        }
         const hands = at(p, { x: 0.1, z: 0.7 }, 0.75);
         const face = at(p, pose, -0.1);
-        const him = at(p, NEAR, plays ? 0.1 - 0.5 * plays.they(act.k).y : 0.1);
+        const him = at(p, guy, plays ? 0.1 - 0.5 * plays.they(act.k).y : 0.1);
         const acted = rest ? jumps(hand, [[9.4, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 }) : jumps(now, [[0, hands], [1.2, face], [2.5, hands], [4.15, at(p, NEAR, -0.15)], [4.5, at(p, NEAR, 0.1)], [4.95, at(p, NEAR, -0.4)], [5.4, at(p, NEAR, 0.1)], [6.3, hands], [7.15, at(p, SCOPE)], [9.5, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 });
         const freely = rest ? glances(now, [hands, at(p, SCOPE), him, face, hands, him], { seed: 33, every: [1.8, 5] }) : acted;
         const off_ = rest ? Math.min(1 - span(hand, 9.5, 10.0, 16.9, 17.35), seg(now, DONE, DONE + 0.7)) : 0;
-        const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)];
+        const eyes = goes && hold([0, 0.12], [[Math.max(goes.see, goes.taps, goes.holds), at(p, guy, 0.05)], [goes.us, at(p, cam, -0.05)]]);
+        const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)].map((v, i) => (goes ? mix(v, eyes[i], busy) : v));
         const { size, in: k } = comes(0);
         // (How would I know?)
-        const shrugs = span(hand, 13.2, 13.45, 13.85, 14.15);
+        const shrugs = span(hand, 13.2, 13.45, 13.85, 14.15) * (1 - busy);
         const both = (x) => hold([x * 0.34, 0.66, 0.3], [[shrugs, [x * 0.56, 0.9, 0.24]]]);
-        const leaps = span(hand, 10.0, 10.3, 15.9, 16.5);
-        stands(team[0], { ...p, size, look, down, tilt: wonders, tall: k * (1 + 0.06 * shrugs), lean: p.lean + breathes(0) + 0.1 * leaps, l: both(-1), r: both(1) }, clock, 1);
+        const leaps = span(hand, 10.0, 10.3, 15.9, 16.5) * (1 - busy);
+        let points = 0;
+        const me = { ...p, tall: k * (1 + 0.06 * shrugs) * (goes ? goes.tall : 1) };
+        const [l, r] = [both(-1), both(1)];
+        if (goes) {
+          // On the shoulder, twice; to all who sit there; and in the back, all the way home.
+          const nears = Math.hypot(p.x - guy.x, p.z - guy.z) || 1;
+          const pats = Math.max(0, Math.sin((act.k - 6.85) * 9)) * span(act.k, 6.85, 6.9, 7.9, 8) + Math.max(0, Math.sin((act.k - 14.95) * 11)) * span(act.k, 14.95, 15, 15.4, 15.5);
+          const back_ = spot.set(guy.x + (0.33 * (p.x - guy.x)) / nears, (goes.taps > 0.01 ? 0.98 : 0.78) * guy.tall + 0.13 * pats, guy.z + (0.33 * (p.z - guy.z)) / nears + 0.06);
+          const there_ = grasp(me, back_.toArray());
+          const sweeps = Math.sin((act.k - 8.8) * 4.5);
+          const jabs = 0.1 * Math.max(0, Math.sin((act.k - 8.8) * 9));
+          const wants_ = v3(p.x - 0.28 + 0.34 * sweeps, 0.92, p.z + 0.72 + jabs);
+          const them = grasp(me, wants_.toArray());
+          finger.quaternion.setFromUnitVectors(AHEAD, spot.set(-0.25 + 0.75 * sweeps, -0.3, 1).normalize());
+          finger.position.copy(wants_).addScaledVector(spot, 0.15);
+          points = seg(goes.shows, 0.6, 1) * size;
+          [hold(l, [[goes.duck, [-0.3, 0.55, 0.32]]]), hold(r, [[goes.duck, [0.3, 0.55, 0.32]], [Math.max(goes.taps, goes.holds), there_], [goes.shows, them]])].forEach((to, i) => [l, r][i].splice(0, 3, ...to));
+        }
+        stands(team[0], { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps, l, r }, clock, 1);
+        grow(finger, points);
       }
     },
   };
