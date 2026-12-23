@@ -104,6 +104,7 @@ const PLACES = [
       })),
       staff: [people[2][0], { ...nurse, x: nurse.x + 0.25, z: nurse.z + 0.4 }, ...people[1], ...people[0]],
       gone, from: came,
+      says: p < asked + 3.4 && p < at[2] + 3.4 ? at.filter((s, i) => i <= stop && p > (i ? Math.min(s - 0.4, at[i - 1] + 2) : s - 0.4)).length - 1 : -1,
       cam: { ...CAM, x: -6.6, y: 4.6, z: 11.9, tx: 0.05, ty: 1.0, tz: -0.9 },
     };
   },
@@ -236,7 +237,7 @@ export default function staff() {
     journey: JOURNEY,
     turn: TURN,
     still: 13,
-    update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
+    update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam, tells = {} }) {
       const run = (u, s) => (([p, n]) => TOLD_AGAIN[u](p + n * EVERY))(round(t, s, JOURNEY, EVERY));
       const now = run(unit, since);
       const old = prev === null ? now : run(prev, prevSince);
@@ -267,6 +268,7 @@ export default function staff() {
       }
       Object.assign(hero, s.box);
       Object.assign(cam, s.cam);
+      tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
       cam.beat = 40 * unit + now.beat * 10 + BEATS[unit].filter((at) => now.p > at).length;
 
       gates.forEach((g, i) => g.draw({ ...s.gates[i], up: s.gates[i].up * stay, light: s.gates[i].light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock));

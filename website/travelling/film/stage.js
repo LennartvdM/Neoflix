@@ -100,6 +100,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     const { turn = TURN } = on(name);
     return typeof turn === 'function' ? turn(from, to) : turn;
   };
+  const told = { now: -1 };
   const api = {
     renderer,
     /**
@@ -183,6 +184,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const x = building.away(name);
       return x == null ? null : (x * frame.tall) / 5.6;
     },
+    /** Which part of an answer it is showing at this moment (`tells.now` in a scene's update), or -1. */
+    says: (name) => (now?.name === name ? told.now : -1),
     where(...point) {
       const p = spare.point.set(...point).project(camera);
       return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
@@ -210,7 +213,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       building.draw(t);
       s.group.visible = true;
       s.group.position.x = 0;
-      s.update({ t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: building.away(now.name) ?? 0, ...state });
+      told.now = -1;
+      s.update({ tells: told, t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: building.away(now.name) ?? 0, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {

@@ -54,6 +54,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // For the words that stand in the picture (Words.jsx): how far off a scene's
   // room is now, and where a point of the scene is, in the stage's pixels.
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
+  flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
   flightRef.current.where = (...point) => stageRef.current?.where(...point) ?? null;
 
   const { x, y, tall } = frame;

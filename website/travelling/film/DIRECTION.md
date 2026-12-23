@@ -166,6 +166,9 @@ The owner, 2026-12-22, about three things at once. They hold for every scene.
   the picture should be (`cam`), without any drifting of its own (no
   `Math.sin(clock)` in it), and counts its beats: `cam.beat`, a number that
   goes up when something happens.
+- **The words can follow.** Where the things an answer names come one after
+  another, the scene says which it is showing (`tells.now`, from 0; -1 when
+  none), and Words.jsx lets that part stand out.
 - **Nothing trembles and nothing leaps.** That is not to be seen on a contact
   sheet. `node scripts/travelling-motion.mjs <scene> --from 2 --for 60` plays
   a scene, follows everyone in it and says who leaps, who shakes, and who

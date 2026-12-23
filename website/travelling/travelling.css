@@ -657,6 +657,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__parts li { padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.13); }
 .trv-words__parts + .trv-words__b { margin-top: 0 !important; padding-top: 10px; border-top: 2px solid rgba(28, 28, 110, 0.35); color: var(--ink); font-size: 18px; line-height: 1.42; }
 .trv-words__label { position: absolute; left: 0; top: 0; z-index: 2; width: 172px; font: 500 16px/1.25 var(--display); color: var(--brand); text-align: center; text-wrap: balance; }
+/* What the film is showing just now, of an answer in parts. */
+.trv-words__parts li { position: relative; transition: color 0.9s; }
+.trv-words__parts li::before { content: ''; position: absolute; left: 0; right: 0; top: -1.5px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.trv-words__parts li.told { color: var(--brand); }
+.trv-words__parts li.told::before { transform: none; }
+.trv-words__label { transition: color 0.9s; }
+.trv-words__label.waits { color: var(--ink-soft); }
 /* Over a thing: a line runs down to it. */
 .trv-words__label { padding-bottom: calc(var(--stalk, 0px) + 6px); }
 .trv-words__label::after { content: ''; position: absolute; left: 50%; bottom: 0; height: var(--stalk, 0px); border-left: 1.5px solid rgba(28, 28, 110, 0.35); }

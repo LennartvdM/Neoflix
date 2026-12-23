@@ -11,10 +11,10 @@ is in `README.md`; this file is why they were tried.
   thing: writing "session #20" on the wall chart at `plan` (p013), the
   recording on a desk's screen at `desk` (p032), the GoPro being set at the
   questions. With the film's own file: moving, and more of its beginning.
+- **The recording itself at the family's and the staff's say**: the porcelain box
+  is still there (69). The first look has it since 67.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- **Vienna's three changes** come one after another in the same spot: the
-  part that is said could light up while its thing is there (44).
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -52,6 +52,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 69. The words know what the film is showing (2026-12-23)
+
+**Expected:** Vienna's three changes come one by one in the same spot, and which of
+the three sentences goes with it you have to find out yourself. **Now** a scene can
+say which part it is showing (`tells.now`), and that part of the answer stands out:
+a line is drawn over it and it goes to full ink; the others only step back a little.
+Also at Leiden's three gates, where the recording is. **Left as it is** where all
+the things are there at once with their words at them. **Seen on the way:** the
+family's and the staff's say are the last with the porcelain box.
 
 ### 68. Nobody grows out of the floor (2026-12-23)
 

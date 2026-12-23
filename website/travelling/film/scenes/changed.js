@@ -339,6 +339,11 @@ const TURN = VIENNA / 3;
 /** What it saw comes over in another order each time, and in between nothing does. */
 const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
 const OVER = reel((n, r) => [[0, VIENNA, mix(3, 8, r(1))]], { seed: 43 });
+/** Where it is, and when it is the turn of each of the three. */
+const told = (u) => {
+  const { p: v, n, r } = OVER(u);
+  return { v, order: ORDERS[n ? Math.floor(r(3) * 6) % 6 : 0] };
+};
 
 function detectors() {
   const g = new THREE.Group();
@@ -551,8 +556,7 @@ function vienna(film) {
       const on = seg(k, 0.35 + i * 0.1, 0.7 + i * 0.1);
       tie.show(0, on, 0.62 + 0.25 * wave(clock, 7, i / 5), 0.02);
     });
-    const { p: v, n, r } = OVER(u);
-    const order = ORDERS[n ? Math.floor(r(3) * 6) % 6 : 0];
+    const { v, order } = told(u);
     things.forEach((it, i) => {
       const a = v - order[i] * TURN;
       it.visible = a > 0.05 && a < TURN + 0.4 && k > 0.3;
@@ -692,7 +696,7 @@ export default function changed({ scene }) {
     journey: JOURNEY,
     still: 12.4,
     turn: 1.75,
-    update({ t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam }) {
+    update({ t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam, tells = {} }) {
       // Back from the other side it is there at once; it then comes up softly.
       const enter = t - entered > 0.01 ? seg(entered, 0.1, 1.4) : 1;
       const turn = prev === null ? 1 : seg(since, 0, 1.6);
@@ -732,6 +736,10 @@ export default function changed({ scene }) {
       cam.y -= close * 0.3;
       cam.ty -= close * 0.12;
       const it = unit === 1 ? OVER(own(1)) : unit > 1 ? VISITS[unit - 2](own(unit)) : { p: v, beat };
+      if (unit === 1 && here(1) > 0.9) {
+        const { v: at, order } = told(own(1));
+        tells.now = order.findIndex((k) => at - k * TURN > 0.5 && at - k * TURN < 4.2);
+      }
       cam.beat = 1000 * unit + it.beat * 10 + SIGHTS[unit].filter((at) => it.p > at).length;
 
       said.forEach((s, i) => {

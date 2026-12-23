@@ -112,6 +112,25 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     tick();
     return () => cancelAnimationFrame(raf);
   }, [name, gone, at.words.x, at.words.y]);
+  // Of an answer in parts, the one the film is showing just now stands out.
+  const partRef = useRef([]);
+  useEffect(() => {
+    if (!said.parts || gone || cue < 2) return undefined;
+    let raf = 0;
+    let was = -1;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const now = flightRef.current.says?.(said.scene) ?? -1;
+      if (now === was) return;
+      was = now;
+      partRef.current.forEach((el, n) => {
+        el?.classList.toggle('told', n === now);
+        el?.classList.toggle('waits', now >= 0 && n !== now);
+      });
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [name, gone, cue >= 2]);
   const on = (n) => (cue >= n ? ' on' : '');
   const turn = said.turn ? <p className={`trv-words__turn${on(2)}`}>{said.turn}</p> : null;
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
@@ -136,7 +155,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
         {at.turn ? null : turn}
         {said.parts && !labels ? (
           <ul className={`trv-words__parts${on(2)}`}>
-            {said.parts.map((part, n) => <li key={part} style={{ '--d': `${0.25 + n * 0.35}s` }}>{part}</li>)}
+            {said.parts.map((part, n) => <li key={part} ref={(el) => (partRef.current[n] = el)} style={{ '--d': `${0.25 + n * 0.35}s` }}>{part}</li>)}
           </ul>
         ) : null}
         {said.b ? <p className={`trv-words__b${on(2)}`}>{said.b}</p> : null}
@@ -146,7 +165,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}{at.edge ? null : edge}</div> : null}
       {labels ? said.parts.map((part, n) => (
-        <p key={part} ref={(el) => (labelRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
       )) : null}
       {at.edge ? edge : null}
     </div>
