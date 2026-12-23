@@ -59,7 +59,7 @@ const STORY = {
 const ANSWERS = {
   recorded: [{ ...LEFT, film: [0.665, 0.51, 0.76] }, OVER, { ...RIGHT, words: [0.69, 0.52, 0.27, 'middle'], edge: [0.69, 0.175, 0.24] }, LEFT],
   family: [RIGHT, RIGHT, LEFT, RIGHT],
-  staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-4.3, -1.95, 0.4].map((z) => [0, 2.8, z]), stalk: [58, 32, 6] }, LEFT, RIGHT, { ...LEFT, on: [[-0.8, 2.55, -1.95], [0.8, 2.6, 0.4]], stalk: [18, 18] }], // at the gates
+  staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, edge: [0.05, 0.175, 0.19], on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
   shown: [{ ...RIGHT, film: [0.345, 0.5, 0.77] }, LEFT, RIGHT, RIGHT],
   // What is thrown away goes off to the left, what stays goes into the cabinet: there.

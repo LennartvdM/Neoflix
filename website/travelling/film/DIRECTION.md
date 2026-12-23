@@ -328,6 +328,15 @@ one up like that, seen from the camera.
   walked through; the build measures it (`scripts/travelling-corridors.mjs`).
 
 ### onfilm: "Explain what you do. Now it's out of your head."
+**Who is in that room (the owner, 2026-12-23): "part of the point is that the
+assistants are standing behind him or facing away from him (checking monitors
+or managing tools/drugs) so they can't catch what he's doing […] But some of
+the crew should be in his shot still because it's compelling."** So: one across
+the table faces us, and someone who is here to learn tries to see past that
+back. All the others (six) have their backs to him and work of their own: a
+monitor, the breathing, two benches, the medicines. Whoever is added here gets
+something to do, away from the table. The same crew is in every recording.
+
 Parts: your hands, your words, your way with a patient.
 - *Journey* ("then the doctor finds the closest door where miraculously the
   operating floor is and he can start"). A light goes on over the nearest
@@ -486,52 +495,41 @@ Parts: your hands, your words, your way with a patient.
   puffs up very slightly, a few pale wisps, cools, and goes on.
 - Ends: HOME, with the last thing it recorded.
 
-### family: "Does the family have to agree?"
-- *Journey.* In the picture is the child. From its breath a soft thread
-  goes out of the picture, past the frame, and finds who it belongs to: two
-  parents, in white, who come out of the void close together.
-- The recording wants to go on, to the right. Between is a **gate** (a
-  slim porcelain arch with a door of light). Whose hand is on it?
-- *Leiden: "Not asked."* There is no gate for hands only: it goes past the
-  parents, who are not turned to. But when a parent's head comes into the
-  picture, it stops and turns to them before it goes on to be watched.
-- *Vienna: "An opt-out."* The gate stands open. A slip of paper floats to
-  the parents. They may close it: now and then one does, and that one
-  recording goes no further, and quietly dissolves.
-- *Philadelphia: "Inside admission consent."* One larger arch, the way
-  into the hospital: parents and child come in through it, and the small
-  door for the recording is part of the same arch. A ring of beads runs
-  down; when it is out, the recording comes back to the parents and asks
-  again.
-- *Melbourne: "Waived."* The gate is lifted out of the way. Further on
-  stand two more (research, conferences), closed: those are asked apart.
-- Ends: HOME, with the parents gone.
+### family and staff: who is asked, and how they say it
 
-### staff: "Do the staff have to agree?"
-- *Journey.* The thread that ran to the parents is drawn in again and
-  winds round the arms in the picture. Whose are they? Their owners rise
-  beside it: a doctor, a nurse.
-- *Leiden: "Three times."* Three gates one behind the other in depth. At
-  each the staff open it together; the recording goes through, once,
-  twice, three times. In one round in three, somebody does not, at one of
-  the three: and the recording dissolves into beads. No blame, no drama.
-- *Vienna: "Verbally."* A voice from one, a voice from another: where the
-  rings meet, the gate opens.
-- *Philadelphia: "They are told."* No gate. A soft light passes along the
-  staff, one after the other, and the recording goes on by itself. Only at
-  the far edge, where the ground of the unit ends, a gate stands: outside
-  they must be asked.
-- *Melbourne: "A word, then a signature."* First a voice opens the first
-  gate. At the second the thread itself writes: a flowing signature in the
-  air (not letters), and it opens.
-- Ends: HOME.
+(Until 2026-12-23 a recording went through porcelain gates here. The owner:
+"These gates are very cerebral btw. I don't like it". **Nothing stands for an
+answer any more: people ask, and people answer.** `scenes/asks.js`.)
+- *Both.* The doctor walks ahead of the recording, a hand on it, to who stands
+  there already. He asks: a balloon with a question mark. They answer: a
+  tick, a cross. Over the screen is a blind, and his hand is on it: down is not
+  to be seen, up is. Paper is paper: held out, read, signed.
+- *family, Leiden: "Not asked."* Hands only: it plays, nobody is asked. Then the
+  mother is in the picture herself. She points. Down goes the blind; they are
+  asked; up it goes.
+- *Vienna: "An opt-out."* It plays. They get a sheet and read it. Mostly
+  it goes back; now and then it is a no, and that one is covered.
+- *Philadelphia: "Inside admission consent."* She signs, the blind goes up. A
+  calendar counts to 28: down goes the blind, and he asks again.
+- *Melbourne: "Waived."* It plays. Someone comes for a study, someone for a
+  hall; for each he asks. A yes is a small copy to take along.
+- *staff, Leiden: "Three times."* With the camera in his hand, with the
+  recording, with the others there to see it. Three plates, three ticks. (The
+  third time she looks at us first.) In one round of three somebody says no: the
+  blind stays down. No blame, no drama.
+- *Vienna: "Verbally."* The one says it, the other says it. Later both begin
+  to speak, and both stop.
+- *Philadelphia: "They are told."* He says it, they nod. When someone from
+  elsewhere wants it there is a hand up: first ask.
+- *Melbourne: "A word, then a signature."* A yes, and the camera goes on. A name,
+  and the blind goes up; he was a little early, she had not finished.
 
 ### shown: "Can the family see it?"
 
 (Since round 45 it is the recording itself, on a screen: the box becomes one
 as it sets off. Hands and child only, no voice, as Leiden's parents get it.
 What they say winds round the screen's edge.)
-- *Journey.* The staff's gate is behind us. The recording goes on past the
+- *Journey.* The recording goes on past the
   place where the parents wait, a little apart, on two seats. It slows
   down. Will it turn round?
 - *Leiden: "Yes, and they keep a copy."* It turns to them, and its light

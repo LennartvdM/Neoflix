@@ -14,8 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **Turned back halfway** (99): in `wider` the box loses its bow for a moment.
-- Going back to a place, somebody or something still comes up out of the floor in some scenes; look at them one by one.
+- He pushes the rolling recording in `family` and `staff` only (103). In the other questions it still rolls by itself.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -52,6 +51,27 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 103. No more gates; and a crew that cannot see it (2026-12-23)
+
+The owner, with a picture of `staff`: "These gates are very cerebral btw. I don't like it." Right: a gate stands for a rule, and nobody ever saw one.
+**Now it is people who ask, and people who answer** (`scenes/asks.js`, used by `family` and `staff`; `gate.js` is gone). The doctor walks ahead
+of the rolling recording to who stands there. A question mark; a tick or a cross; a blind over the screen, with his hand on it; a sheet that
+is read, or signed. Each unit is its own little scene (DIRECTION.md, "family and staff").
+- Philadelphia's twenty-eight days are a tear-off calendar. Melbourne's two others who want it come and ask, and a yes is a small copy to take along.
+- The three times of Leiden's staff stay in the picture as three plates over the screen, under their labels.
+
+**And the operating room** (the owner, the same day: "all his assistants are facing him, but part of the point is that the assistants are standing
+behind him or facing away from him […] I just need more crew that couldn't possibly see what he's doing in that room"). It was five people looking on:
+exactly what the story says there is not. Now eight: one across the table still faces us, one who is here to learn tries to look past that back, and
+six have their backs to him, at a monitor, the breathing machine and three benches. (headcam.js, `CREW`; so in every recording.)
+Checked: build, tale 40, phone 32, questions 64, left halfway 516 times, both ways: nobody through anybody.
+**What it taught:** a prop nobody has at work has to be explained. If people can do it, let them do it.
+
+### 102. The recording has a foot (2026-12-23)
+
+In the questions the screen floated (nothing floats alone, 101). It stands on a pole with five wheels now, in all eight (`stand.js`), and rolls along.
+The shaking of 101 in `units` was the logger: it mixed four recordings that take turns in being drawn. It tells them apart now; nothing shakes.
 
 ### 101. The last slides, made properly (2026-12-23)
 

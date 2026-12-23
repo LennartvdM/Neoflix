@@ -36,7 +36,7 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
+import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
 import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
@@ -98,17 +98,55 @@ const EYE = 1.42;
 /** Behind the hands, while they are at work (metres from the eye): from here on, and that much further it is at its palest. */
 const HAZE = { near: 0.9, deep: 1.15 };
 
-/** Who else is there: x (toward `side`), z, which way they face (then x, z of what), and what they look at in turn. */
+/**
+ * Who else is there, besides the one across the table: x (toward `side`), z, which way they face (then x, z of
+ * what), and what they look at in turn.
+ *
+ * NOBODY OF THESE CAN SEE WHAT HE DOES (the owner, 2026-12-23: "part of the point is that the assistants are
+ * standing behind him or facing away from him (checking monitors or managing tools/drugs) so they can't
+ * catch what he's doing […] But some of the crew should be in his shot still"). They have their backs to him
+ * and work of their own (`busy`: how far they turn between the one thing and the other). The only one who
+ * tries is here to learn, and stands behind the broad back of whoever is across (`tries`).
+ */
 const CREW = [
-  // Hands on it from the other side.
-  { x: -1.24, z: -0.55, tone: ROLE.other, to: [0, 0], holds: [[-0.24, 0.8, 0.42], [0.26, 0.84, 0.44]], lean: 0.3, eyes: [0.7, 0.55] },
-  // Keeps things ready.
-  { x: -0.62, z: -1.75, tone: ROLE.guide, to: [0.1, 0.2], holds: [[-0.2, 0.78, 0.42], [0.2, 0.78, 0.42]], with: tray, lean: 0.08, eyes: [0.15, 0.7] },
-  // Watches how the child is doing.
-  { x: 1.75, z: -0.75, tone: ROLE.doctor, to: [1.5, -2.2], holds: [[-0.3, 0.86, 0.34], [0.4, 0.55, 0.12]], lean: 0.05, eyes: [0, -0.1] },
-  // Is here to learn.
-  { x: -2.15, z: -1.35, tone: '#a5b4f5', to: [0, 0], holds: [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]], lean: 0.12, eyes: [0.1, 0.3] },
+  { x: 1.0, z: -1.72, tone: '#a5b4f5', to: [0, 0.1], holds: [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]], lean: 0.1, eyes: 0.25, tries: 0.26 },
+  // How is the child doing? They read it off.
+  { x: 2.0, z: -0.95, tone: ROLE.doctor, to: [1.95, -2.4], holds: [[-0.3, 0.86, 0.34], [0.4, 0.55, 0.12]], lean: 0.05, eyes: -0.1, busy: 0.12 },
+  // Sees to the breathing: a hand on the machine.
+  { x: -1.75, z: -0.6, tone: ROLE.other, to: [-2.3, -2.1], holds: [[-0.24, 0.92, 0.42], [0.26, 0.78, 0.42]], lean: 0.16, eyes: 0.2, busy: 0.16 },
+  // The medicines, and the instruments, at the bench along the wall.
+  { x: -0.95, z: -2.5, tone: ROLE.guide, to: [-0.95, -3.4], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.2, eyes: 0.6, busy: 0.42 },
+  { x: -0.1, z: -2.55, tone: '#a5b4f5', to: [0.05, -3.4], holds: [[-0.2, 0.9, 0.42], [0.2, 0.9, 0.42]], lean: 0.16, eyes: 0.55, busy: 0.34 },
+  // Beside him and behind him, once he stands there: seen on the way in, and never again.
+  { x: 2.25, z: 0.15, tone: ROLE.nurse, to: [3.4, 0.0], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.18, eyes: 0.6, busy: 0.3 },
+  { x: -2.4, z: 0.5, tone: ROLE.guide, to: [-3.5, 0.2], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.14, eyes: 0.5, busy: 0.26 },
 ];
+/** A bench with what is kept ready on it: `w` wide, its front to z+. */
+function bench(w, many) {
+  const [white, iris, sky, teal] = [clay('#ffffff'), clay('#c6d2f6'), clay(INK.sky), clay(INK.teal)];
+  const all = [slab(w, 0.8, 0.5, iris, { r: 0.08 }), slab(w + 0.08, 0.07, 0.58, white, { r: 0.03, bevel: 0.01 })];
+  all[0].position.y = 0.4;
+  all[1].position.y = 0.83;
+  for (let i = 0; i < many; i += 1) {
+    const x = ((i + 0.5) / many - 0.5) * (w - 0.1);
+    const h = 0.16 + 0.05 * ((i * 7) % 4);
+    const jar = pill(0.055 + 0.012 * (i % 2), h, i % 3 ? sky : teal);
+    jar.position.set(x, 0.88 + h / 2, -0.1 + 0.09 * (i % 2));
+    const door = slab((w - 0.1) / many - 0.05, 0.6, 0.04, white, { r: 0.05, bevel: 0.01 });
+    door.position.set(x, 0.4, 0.25);
+    all.push(jar, door);
+  }
+  const lies = tray();
+  lies.position.set(w * 0.22, 0.12, -0.3);
+  return bake(together(...all, lies));
+}
+/** What breathes along: a trunk on a foot, two glasses, a round bag. */
+function breather() {
+  const [white, sky, iris] = [clay('#ffffff'), clay(INK.sky), clay('#aab9f3')];
+  const all = [slab(0.78, 1.0, 0.44, white, { r: 0.12 }), slab(0.66, 0.4, 0.1, sky, { r: 0.08 }), slab(0.86, 0.1, 0.52, iris, { r: 0.05, bevel: 0.01 }), pill(0.05, 0.42, sky), pill(0.05, 0.42, iris), ball(0.15, sky)];
+  [[0, 0.62, 0], [0, 1.36, 0], [0, 0.07, 0], [-0.24, 0.8, 0.25], [-0.08, 0.8, 0.25], [0.24, 0.74, 0.3]].forEach((at, i) => all[i].position.set(...at));
+  return bake(together(...all));
+}
 function tray() {
   const top = slab(0.5, 0.3, 0.04, clay('#ffffff'), { r: 0.07, bevel: 0.012 });
   top.rotation.x = -Math.PI / 2;
@@ -236,14 +274,15 @@ function recorder(outer) {
   room.add(kin);
   // And the rest of the team (the owner, 2026-12-22: "still only staffed by one assistant"). From the
   // side of whoever stands across, which is another one in every recording (`side`).
-  const crew = CREW.map(({ tone, holds, with: brings }) => {
+  const crew = CREW.map(({ tone, holds }) => {
     const p = figure({ tone, pose: (o) => o.mask().hands(...holds) });
-    if (brings) p.add(brings());
     room.add(p);
     return p;
   });
   const vitals = monitor();
-  room.add(vitals);
+  // What they are at: [thing, x (toward `side`), z, turned].
+  const theirs = [[bench(2.3, 6), -0.6, -3.35, 0], [breather(), -2.45, -2.0, 0.5], [bench(1.3, 4), 3.35, 0.05, -Math.PI / 2], [bench(1.3, 4), -3.5, 0.3, Math.PI / 2]];
+  room.add(vitals, ...theirs.map(([o]) => o));
 
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
@@ -446,24 +485,28 @@ function recorder(outer) {
     mate.visible = alone < 0.99;
     mate.position.x = who.side * (0.5 + 1.7 * alone);
     crew.forEach((p, i) => {
-      const { x, z, to: [tx, tz], lean, eyes } = CREW[i];
+      const { x, z, to: [tx, tz], lean, eyes, busy = 0, tries = 0 } = CREW[i];
       p.visible = mate.visible;
       if (!p.visible) return;
       const at = who.side * x;
-      p.position.set(at + Math.sign(at) * 2.4 * alone, 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z);
-      p.rotation.y = Math.atan2(who.side * tx - at, tz - z);
-      // Down to the child; now and then up, to the one it is about.
-      const glance = Math.max(ease.sine(clamp(settles(clock, { seed: 40 + i * 3 + n * 17, every: [1.6, 5.5], takes: 0.45 })[0] * 4 - 0.6)), span(t, SNAP + 0.05, SNAP + 0.35, SNAP + 0.9, SNAP + 1.4));
-      const us = Math.atan2(-at, END - z) - p.rotation.y;
-      p.look(mix(0, clamp(Math.atan2(Math.sin(us), Math.cos(us)), -1.1, 1.1), glance), mix(eyes[1], -0.05, glance)).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2));
+      const [a, b] = settles(clock, { seed: 40 + i * 3 + n * 17, every: busy ? [1.4, 4] : [1.0, 2.8], takes: 0.6, many: 2 });
+      // Out of the picture is further for who stands further.
+      const off = Math.sign(at) * 1.7 * (END + 0.3 - z) * alone;
+      p.position.set(at + off + who.side * tries * (0.5 + 0.5 * a), 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z);
+      p.rotation.y = Math.atan2(who.side * tx - at, tz - z) + busy * a;
+      p.look((busy ? 0.6 * busy : 0.25) * b, eyes + 0.2 * b).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2) + (busy ? 0.05 : 0.12) * b);
     });
+    for (const [o, x, z, ry] of theirs) {
+      o.position.set(who.side * x, 0, z);
+      o.rotation.y = who.side * ry;
+    }
     const near = n ? 0 : ease.sine(now.kin);
     kin.visible = near > 0.01;
     kin.position.set(-who.side * mix(2.7, 0.66, near), -0.06, -1.05);
     kin.rotation.y = 0.5 * who.side;
     kin.look(0.05, 0.55 + 0.12 * settles(clock, { seed: 91, every: [2, 5], takes: 0.8 })[0]).lean(0.12).bob(clock, 9);
     kin.hands([-0.3, 0.74, 0.34], [0.3, 0.74, 0.34]);
-    vitals.position.set(who.side * 1.55, 1.52, -2.3);
+    vitals.position.set(who.side * 1.95, 1.52, -2.3);
     vitals.rotation.y = -0.42 * who.side;
     vitals.beat(clock);
 

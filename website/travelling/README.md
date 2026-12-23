@@ -101,7 +101,7 @@ coherent to focus on and it makes the site feel more calmer."
   the animations need them to be"). `captions.js` has one arrangement per
   place for both: where the picture sits, where the words stand, when they
   come (also before you have arrived), and, for an answer in parts, at which
-  things in the scene the parts are said (`on`: Leiden's three gates, its
+  things in the scene the parts are said (`on`: Leiden's three ticks, its
   three changes). `Words.jsx` draws them. Upright they are always under the
   picture. **To move a caption, change its line there**, and look: words go on
   wall or floor, not over people; `travelling-sweep.mjs` finds words over

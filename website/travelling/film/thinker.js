@@ -174,6 +174,8 @@ function make(scene) {
       return o;
     },
     holds: (group) => holder === group,
+    /** They were there just now, in whatever scene: then they can walk along from it. */
+    near: (clock) => !!holder && clock - seen < 0.5,
     put(how, clock) {
       const k = clamp((clock - since) / takes);
       const s = { ...REST, ...how };
