@@ -14,8 +14,6 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- First look: from Philadelphia on, one of the two still sinks into the floor; the small
-  pairs behind may (they are pictures of talks), this one not.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -52,6 +50,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 77. Tapping on, and the first look (2026-12-23)
+
+**Looked at:** a step every second through the whole walk, and jumps along the route from
+one end to the other. **Seen:** nothing breaks and nothing leaps; left alone. **Then** the
+last scene in which people sank into the floor between units (75): the first look. All of
+them walk now, those further on come from the right and sit down, and where somebody
+gets up the chair stays behind and goes down by itself. **Seen on the way:** a nurse who
+turned blue and was the doctor. Two people in the same place in a list are not the same
+person; only the two who really stay (Leiden and Melbourne) still go over into each other.
 
 ### 76. Stepping back (2026-12-23)
 

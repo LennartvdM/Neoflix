@@ -32,6 +32,7 @@ import { copies, crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 4.5;
 const TURN = 1.6; // seconds from one unit's picture to another's
+const WALK = 2.5; // and for who does not belong to it to be out of the window
 const LAST = 60;
 const START = 0.6 * J; // when `since` starts running on arrival
 /** Is this unit the first since the visitor came, or did they come back to it? (`s`: its `since`) */
@@ -89,10 +90,10 @@ const leiden = (t, since, prev) => {
   const lit = prev > 1 ? 1 : seg(s, 0, 1.2);
   const hero = { s: 1, y: 1.6, z: -0.7 };
   // The one leaves the picture before we see them here, and is in it again as they look.
-  const alone = s > 0.3 && s < 3 && prev !== 2 && prev !== 3 ? 1 : 0;
+  const alone = s > 0.3 && s < 3 && prev !== 3 ? 1 : 0;
   const two = [-1, 1].map((side, i) => {
     // Whoever is there already does not come out of it again.
-    const m = i === 0 && prev > 1 ? LAST : s;
+    const m = i === 0 && prev === 3 ? LAST : s;
     const out = seg(m, 1.5, 3);
     const down = seg(m, 1.6, 2.2);
     const round = seg(m, 2.4, 3.6);
@@ -149,7 +150,13 @@ const philadelphia = (t, since) => {
   };
   // The group, further on: two who are there, two who come and go.
   const at = [1.95, 2.8, 3.62, 4.38].map((x, i) => ({ x, z: [-2.25, -1.9, -1.9, -2.2][i] }));
-  const seated = at.map((p, i) => ({ ...p, turn: facing(p.x, p.z, 3.1, -4.6), size: 0.74, tone: [TONE.doctor, TONE.nurse, TONE.other][i % 3], on: seg(since, 0.3 + i * 0.1, 1.2 + i * 0.1), sit: 1, look: idle(L, 10 + i)[0], nod: 0.9 * idle(L, 10 + i)[1] }));
+  const seated = at.map((p, i) => {
+    // They come from the right, the furthest first, and sit down.
+    const come = clamp((since - 0.25 * (i - 2)) / 2.4) ** 0.8;
+    const home = facing(p.x, p.z, 3.1, -4.6);
+    const sits = seg(since, 2.1 + 0.25 * (i - 2), 2.9 + 0.25 * (i - 2));
+    return { ...p, x: p.x + 7 * (1 - come), turn: swing(-Math.PI / 2, home, seg(come, 0.8, 1)), walk: 7 * come, size: 0.74, tone: [TONE.doctor, TONE.nurse, TONE.other][i % 3], on: since > 0 ? 1 : 0, sit: sits, look: idle(L, 10 + i)[0] * sits, nod: 0.9 * idle(L, 10 + i)[1] * sits };
+  });
   [[1, 3.2], [0, 9.8]].forEach(([i, from]) => {
     if (n === 0 && b <= from) return (seated[i] = null); // nobody has gone there yet
     if (i && n > 0 && r(7) < 0.45) return seated[i]; // they stay a little longer
@@ -192,7 +199,7 @@ const melbourne = (t, since, prev) => {
   const says = L > 0 && it.is ? span(it.k, 0, 0.6, it.lasts - 0.8, it.lasts) : 0;
   const [a, b] = [it.is === 'other' ? 0 : says, it.is === 'one' ? 0 : says * (it.is === 'both' ? 0.8 : 1)];
   const pair = [-1, 1].map((side, i) => {
-    const there = prev === 0 || (prev === 2 && !i); // was here already
+    const there = prev === 0; // was here already
     const come = there ? 1 : seg(s, i * 0.35, 1.9 + i * 0.35);
     const [mine, theirs] = i ? [b, a] : [a, b];
     return { x: mix(side * 5.4, side * 2.05, come), z: mix(2.6, 1.55, come), turn: swing(-side * 1.75, facing(side * 2.05, 1.55, side * -0.5, 0.9), there ? 1 : seg(s, 1.4 + i * 0.35, 2.3 + i * 0.35)), tone: i ? TONE.guide : TONE.doctor, size: 1.02, sit: there ? seg(since, 0.4, 1.8) : seg(s, 1.8 + i * 0.35, 2.7 + i * 0.35), lean: 0.35 * mine, look: idle(L, 20 + i)[0] * 0.8 * (1 - Math.max(mine, theirs)), nod: 0.55 * (it.is === 'both' || !it.is ? 0 : span(it.k, it.lasts * 0.6, it.lasts * 0.6 + 0.3, it.lasts * 0.6 + 0.4, it.lasts * 0.6 + 0.8)) * (theirs > mine ? 1 : 0) + 0.5 * idle(L, 20 + i)[1] * (1 - Math.max(mine, theirs)), walk: come * 4 };
@@ -218,6 +225,17 @@ const melbourne = (t, since, prev) => {
 };
 const UNIT = [leiden, vienna, philadelphia, melbourne];
 
+/** The doctor and the one who guides are the same people in Leiden and in Melbourne. */
+const stays = (a, b, i) => a + b === 3 && a * b === 0 && i !== 1;
+/** Whoever does not belong to the next answer, `s` seconds after it was chosen: up, and off along the corridor. */
+const off = (who, s) => {
+  const { x, z, turn, sit = 0, lean = 0, look = 0, nod = 0 } = who;
+  const side = x < 0 ? -1 : 1;
+  const u = clamp((s - 0.35 * sit) / 2.1);
+  const [k, up] = [seg(u, 0, 0.28, ease.sine), seg(s, 0, 0.55)];
+  const far = 8 * u ** 1.5;
+  return { ...who, x: x + side * far, turn: swing(turn, (side * Math.PI) / 2, k), walk: (who.walk ?? 0) + far, sit: sit * (1 - up), at: { x, z, turn }, seat: sit * (1 - seg(s, 0.4, 1.1)), lean: lean * (1 - up), look: look * (1 - up), nod: nod * (1 - up), reach: null, on: 1 - clamp((u - 0.93) / 0.07) };
+};
 /** Between two pictures of the same person: they walk; or one goes and another comes. */
 const between = (a, b, w, i) => {
   if (w >= 1 || (!a && !b)) return b;
@@ -244,7 +262,7 @@ export default function firstlook({ scene }) {
   const film = headcam(scene);
   const wanted = { need: [true, false], first: false };
   const lens = { ...film, of: 'firstlook', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
-  const people = crowd(SLOTS, { fine: true });
+  const people = crowd(SLOTS + 7, { fine: true }); // and up to seven who are on their way out
   const light = pool('#ffffff');
   const steps = Array.from({ length: 7 }, () => {
     const h = hoop(1, 0.05, veil(INK.iris, 0.9));
@@ -264,7 +282,7 @@ export default function firstlook({ scene }) {
     lens,
     rides: true,
     journey: J,
-    turn: TURN,
+    turn: WALK,
     still: 10.2,
     update({ t, entered = t, unit, prev, since, prevSince = LAST, out, left, clock, hero, cam }) {
       const b = UNIT[unit](t, since, prev);
@@ -284,7 +302,18 @@ export default function firstlook({ scene }) {
       const lit = number(a.light ?? none, b.light, w);
       light.lay(lit.x, lit.z, lit.w, lit.d, lit.k * stay);
 
-      const cast = Array.from({ length: SLOTS }, (_, i) => between(a.cast[i], b.cast[i], prev === null ? 1 : w, i));
+      // From where they were when the visitor moved on.
+      const leave = prev !== null && since < WALK ? UNIT[prev](t - since, prevSince - since, first(t, prevSince) ? null : (prev + 3) % 4).cast : [];
+      const goes = (i) => i < 7 && !stays(prev, unit, i) && (leave[i]?.on ?? 1) > 0.5 && !!leave[i];
+      for (let i = 0; i < 7; i += 1) {
+        const who = goes(i) ? off(leave[i], since) : null;
+        people.set(SLOTS + i, who && { ...who, id: i, on: who.on * stay, seat: who.seat * stay }, clock);
+      }
+      const cast = Array.from({ length: SLOTS }, (_, i) => {
+        // Who comes walks in from outside, or out of the picture: as large as they are.
+        if (goes(i) && b.cast[i]) return b.cast[i];
+        return goes(i) ? null : between(a.cast[i], b.cast[i], prev === null || (i < 7 && !stays(prev, unit, i) && !a.cast[i]) ? 1 : w, i);
+      });
       cast.forEach((who, i) => {
         // The one who sits alone goes last: `room` begins with them.
         const k = (unit === 2 && i === 0 ? 1 - seg(out, 0.6, 1) : 1 - seg(out, (i % 5) * 0.05, 0.75 + (i % 5) * 0.05)) * back;
