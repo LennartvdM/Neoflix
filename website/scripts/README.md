@@ -12,6 +12,7 @@ framework — so any of them can be run on its own while debugging.
 | `smoke-check.mjs` | Nine assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |
 | `lib/compile-docs.mjs` | The GitBook-markdown compiler itself (`compilePage`), used by `build-docs.mjs` **and** by the Studio's previews, so the preview is the build. Pure: no filesystem access, safe in the browser. |
 | `lib/assemble-toolbox.mjs` | Every file of `docs-content/` in, the whole toolbox out (`assembleToolbox`): the manifest and all compiled pages. `build-docs.mjs` reads the files, calls it and writes the result; the Studio calls it in the browser on every edit, for the preview tab, with a cache so only the changed page is compiled again. Pure, like the compiler. |
+| `lib/camera-data.mjs` | Takes out of a picture or film what the camera wrote in it (place, time, device), without touching what you see. The Studio uses it when a file is added, `build-docs.mjs` for the copy on the site. Pure, like the compiler. |
 
 Not part of the build:
 

@@ -10,6 +10,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Upload, Search, FileText, Image as ImageIcon, Film, File as FileIcon, Check } from 'lucide-react';
 import { createStore, useStore } from '../state/store.js';
+import { PLACE_OUT, readyFile } from '../lib/ready.js';
 import { listFiles, useFiles, writeBinary } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
@@ -60,13 +61,29 @@ export function PickerHost() {
 
 const MAX_UPLOAD = 25 * 1024 * 1024;
 
-/** Store browser File objects as assets (drafts). Returns their names. */
+const tooLarge = (file) => `${file.name} is ${formatBytes(file.size)} — files over 25 MB don’t belong in the repository. Host large videos on Vimeo and embed them.`;
+
+/** Store browser File objects as assets (drafts), pictures and films made ready first (lib/ready.js). Returns their names. */
 export async function uploadFiles(files) {
   const taken = new Set(listFiles().filter((f) => f.path.startsWith(`${STUDIO.assetsDir}/`)).map((f) => f.path.slice(STUDIO.assetsDir.length + 1)));
   const names = [];
-  for (const file of files) {
+  let places = 0;
+  for (const chosen of files) {
+    let file = chosen;
+    if (chosen.size > MAX_UPLOAD && !/^image\//.test(chosen.type)) {
+      toast(tooLarge(chosen), { tone: 'error', timeout: 8000 });
+      continue;
+    }
+    try {
+      const ready = await readyFile(chosen);
+      file = ready.file;
+      if (ready.place) places += 1;
+    } catch (e) {
+      toast(e.message, { tone: 'error', timeout: 8000 });
+      continue;
+    }
     if (file.size > MAX_UPLOAD) {
-      toast(`${file.name} is ${formatBytes(file.size)} — files over 25 MB don’t belong in the repository. Host large videos on Vimeo and embed them.`, { tone: 'error', timeout: 8000 });
+      toast(tooLarge(file), { tone: 'error', timeout: 8000 });
       continue;
     }
     const name = uniqueAssetName(file.name, taken);
@@ -74,7 +91,7 @@ export async function uploadFiles(files) {
     await writeBinary(assetPath(name), await readFileAsBase64(file));
     names.push(name);
   }
-  if (names.length) toast(`Added ${names.length === 1 ? `“${names[0]}”` : `${names.length} files`} — saved with your next save`);
+  if (names.length) toast(`Added ${names.length === 1 ? `“${names[0]}”` : `${names.length} files`} — saved with your next save.${places ? ` ${places === 1 && names.length === 1 ? PLACE_OUT : `${places} of them said where they were made; that is taken out.`}` : ''}`, { timeout: places ? 8000 : undefined });
   return names;
 }
 

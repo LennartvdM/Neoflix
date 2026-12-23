@@ -18,6 +18,7 @@ import { useRoute, href } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetName, assetPath, formatBytes, readFileAsBase64 } from '../lib/assets.js';
+import { PLACE_OUT, isPicture, readyFile } from '../lib/ready.js';
 import { uploadFiles } from '../components/pickers.jsx';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Dialog, Empty, Segmented, Menu, Spinner, useAsk, toast, Presence } from '../components/ui.jsx';
@@ -560,13 +561,13 @@ function Detail({ item, pages, pagesReady, onClose }) {
 
   const replace = async (file) => {
     if (!file) return;
-    if (file.size > MAX_UPLOAD) {
+    if (file.size > MAX_UPLOAD && !isPicture(file.name)) {
       toast(`${file.name} is ${formatBytes(file.size)} — files over 25 MB don’t belong in the library. Host large videos on Vimeo and embed them.`, { tone: 'error', timeout: 8000 });
       return;
     }
     const was = extOf(item.name);
     const now = extOf(file.name);
-    if (was !== now) {
+    if (was !== now && !(isPicture(item.name) && isPicture(file.name))) { // a picture becomes the kind it replaces
       const ok = await ask.confirm({
         title: 'Different file type',
         message: `“${file.name}” is a ${now ? now.toUpperCase() : 'different'} file. It will keep the name “${item.name}”, so every page that uses it keeps working — but a ${was.toUpperCase() || 'file'} name with ${now.toUpperCase() || 'other'} content can confuse some browsers. Replacing with the same type is safest.`,
@@ -576,11 +577,12 @@ function Detail({ item, pages, pagesReady, onClose }) {
     }
     setBusy('replace');
     try {
-      await writeBinary(item.path, await readFileAsBase64(file));
+      const ready = await readyFile(file, { keepName: item.name });
+      await writeBinary(item.path, await readFileAsBase64(ready.file));
       setDims(null);
       setPlay(false);
       const wasSaved = !item.status;
-      toast(`Replaced “${item.name}”${n ? ` on ${n} page${n === 1 ? '' : 's'}` : ''} — it goes live with your next save`, {
+      toast(`Replaced “${item.name}”${n ? ` on ${n} page${n === 1 ? '' : 's'}` : ''} — it goes live with your next save.${ready.place ? ` ${PLACE_OUT}` : ''}`, {
         action: wasSaved ? { label: 'Undo', onClick: () => discard(item.path) } : undefined,
       });
     } catch (e) {

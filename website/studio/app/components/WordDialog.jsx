@@ -15,7 +15,7 @@ import { bytesToBase64 } from '../lib/gitsha.js';
 import { go } from '../lib/router.js';
 import { slugify } from '../../core/summary.js';
 import { NotAWordFile, pagesFrom, pageText, readWord, toldAs, wordCount } from '../../core/wordFile.js';
-import { makeReady } from '../site/PictureField.jsx';
+import { makeReady } from '../lib/ready.js';
 import { Button, Dialog, Field, Segmented, Spinner, toast } from './ui.jsx';
 import '../styles/word.css';
 

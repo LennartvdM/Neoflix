@@ -338,7 +338,9 @@ page's date follows the switch.
 ### Also
 
 - **Files & media** — every image and file the toolbox uses, where each one
-  is used, and which are unused. Upload, replace or delete.
+  is used, and which are unused. Upload, replace or delete. A picture or film is
+  made ready first, here and on a page alike (`app/lib/ready.js`): what the camera
+  wrote in it is out, and a picture is at most 2000 pixels wide or high.
 - **QR code…** in a page's menu, beside the title of the site's own pages, and in
   the palette: the page's address as a code for paper, with or without its title,
   as a PNG or an SVG (`core/qr.js`). It leads straight to the site, through

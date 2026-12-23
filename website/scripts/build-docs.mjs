@@ -22,6 +22,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { publishedNames } from "./lib/compile-docs.mjs";
+import { withoutCameraData } from "./lib/camera-data.mjs";
 import { assembleToolbox } from "./lib/assemble-toolbox.mjs";
 import { kindsWithPage, latestSent } from "./lib/latest-sent.mjs";
 
@@ -119,11 +120,15 @@ async function main() {
 
   // 7. Publish only the assets the compiled pages referenced. The output
   // dir is cleared first so nothing unreferenced can survive from an
-  // earlier build.
+  // earlier build. What a camera wrote in a picture or a film (where it was
+  // made, when) stays behind, however the file came in: camera-data.mjs.
   await fs.rm(ASSETS_OUT, { recursive: true, force: true });
   await fs.mkdir(ASSETS_OUT, { recursive: true });
   for (const name of usedAssetNames) {
-    await fs.copyFile(path.join(ASSETS_SRC, name), path.join(ASSETS_OUT, assetMap.get(name)));
+    const bytes = await fs.readFile(path.join(ASSETS_SRC, name));
+    const clean = withoutCameraData(new Uint8Array(bytes));
+    if (clean.place) console.log(`[build-docs] ${name} says where it was made: taken out of the copy on the site. Replace the file itself in the Studio, under Files & media.`);
+    await fs.writeFile(path.join(ASSETS_OUT, assetMap.get(name)), clean.turned ? bytes : clean.bytes);
   }
 
   console.log(

@@ -164,6 +164,8 @@ What ties it to Neoflix, largest first:
 - [x] A page as a Word file, for whoever reads and corrects there. See the log.
 - [x] What a colleague changed in that file, back onto its page: shown passage by passage, for the editor to take or leave. See the log.
 - [ ] A new row in a table and a new picture from such a file, put on the page as well; now the editor does those.
+- [x] A photo or film no longer says where and when it was made. See the log.
+- [ ] Documents to download (PowerPoint, PDF) name who wrote them, and may hold comments: show an editor what is in one before it is stored.
 - [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
@@ -1148,3 +1150,8 @@ three saved from the Studio in a browser and looked at, one with an unsaved sent
 with the one that came back, so whatever Word does to a page is done to both. The file also holds a short number for each passage it had; without that, the editor's own later changes would have looked like the colleague undoing them. *Proved:* all 74 pages, sent and saved again by another program: no false change. Some 3,000 copies with random changes: every one came back right, after
 one fault was found and mended (a second paragraph in a list item ran into the first). A real one: corrected in LibreOffice with its changes tracked and a comment, put on the page in a browser on a laptop and a phone, undone again, with the editor's own new words left alone. *Found on the way:* a link to a heading came back broken when a program writes it as a field, and *From a Word file* had
 that fault too. *Not tried:* Word itself, and Google Docs, which may take the numbers out; the window then says that later changes of one's own are in the list. *Left:* new rows and pictures.
+
+**2026-12-23, what a camera writes in a file.** *Found:* a picture on one of the site's own pages was made ready before it was stored, a picture or film on a toolbox page went in as it came: with the place, the minute and the phone, into a public repository, from people who film in a hospital. Small PNG and WebP files kept it on the other pages too. *Expected:* taking it out is easy for a
+picture, and hard for a film, which can't be made again in a browser. *Built:* one function that keeps only the parts of a file that draw it. A film keeps its length and has those parts blanked, an action camera's track with the place of every second included. The Studio uses it before anything is stored and says when there was a place; the build uses it for the copy on the site, which also covers
+files from before. Large photos become smaller on the way, as they already did elsewhere. *Proved:* on all 68 pictures and films here, picture and sound are the same to the last bit; photos and films made with a place in them, added, pasted and put in place of another file in a browser: nothing left, the right way up, small letters still sharp. *Learned:* a promise in a comment ("what the
+camera wrote is gone") held for most files and not for all; only a file made for the purpose showed it. *Not tried:* a file straight from an iPhone or an action camera; the shapes come from their descriptions. *Left:* WebM films and documents.
