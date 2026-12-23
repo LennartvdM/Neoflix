@@ -25,14 +25,13 @@
 import * as THREE from 'three';
 import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
 import { headcam } from '../headcam.js';
-import { screenOf } from '../carry.js';
-import { BOX, HOME, SCREEN_DEEP } from '../hero.js';
+import { plays, screenOf } from '../carry.js';
+import { BOX, HOME } from '../hero.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, whole } from '../improv.js';
 import { crowd, facing, pool, returning, swing, word } from './seat.js';
 
 const J = 5.2;
-const SHOWS = [1.5, 2.6]; // the recording comes on
 const START = 0.6 * J; // when `since` starts running on arrival
 const MOVE = 1.9; // seconds in which one arrangement becomes the next
 const col = (c) => new THREE.Color(c);
@@ -354,16 +353,7 @@ export default function room({ scene }) {
       const big = seg(t, 1.4, 3.7);
       const [h, c] = [view('hero', HOME), view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
-      // The hands let go, the picture comes on, and behind it the box becomes thin and empty.
-      const flat = seg(t, SHOWS[1], SHOWS[1] + 0.8);
-      Object.assign(hero, { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - seg(t, SHOWS[0] - 0.4, SHOWS[0] + 0.1), glass: 1 - flat, light: 0.5 * (1 - flat) });
-      const came = left ? 0 : film.take(group);
-      const melt = Math.max(1 - seg(t, ...SHOWS), t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
-      lens.on = film.holds(group) && melt < 0.995;
-      if (film.holds(group)) {
-        if (!left) film.on(clock);
-        film.show({ melt, lit: 0 });
-      }
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }));
       for (const f in c) cam[f] = mix(CAMERA_HOME[f], c[f], seg(t, 0.5, 3.2));
       // Coming back to it from the other side, it is not there all at once.
       const back = returning(t, entered);

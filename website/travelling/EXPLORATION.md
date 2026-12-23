@@ -11,11 +11,6 @@ is in `README.md`; this file is why they were tried.
   thing: writing "session #20" on the wall chart at `plan` (p013), the
   recording on a desk's screen at `desk` (p032), the GoPro being set at the
   questions. With the film's own file: moving, and more of its beginning.
-- **First person at the questions.** The recording itself is on the screen
-  in the story and at five of the eight questions (37 to 46). The family's say,
-  the staff's say and the first look still have the porcelain box. "Who sees it
-  first?" is next: the box comes back there after two screens. In Leiden the
-  people in it step out of it, so what is on the screen has to be them.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - **Vienna's three changes** come one after another in the same spot: the
@@ -60,6 +55,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 67. Who sees it first: the ones in it (2026-12-23)
+
+**Expected:** the last question with the porcelain box in it can have the recording
+too, if in Leiden the people on the screen are the ones who step out of it. **Now**
+the colleagues walk out at the edge of the picture and come round from behind the
+screen, with the one who wore the camera; by the time they look, they are in it
+again. A screen that nobody has looked at is asleep (that was the lid, half down).
+`room` takes the picture over as it is, where the box used to turn into a screen.
+**Learnt:** walking out *through* the glass needs explaining, round the edge does not.
 
 ### 66. What the film costs (2026-12-23)
 

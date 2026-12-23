@@ -1,13 +1,15 @@
 /**
  * The first look: "Who sees it first?"
  *
- * JOURNEY. It grows dark in the recording: the light goes out, the lid
- * comes half down. Nobody has looked yet. Then footsteps on the floor,
- * without anyone: someone is coming.
- * PLACE. Leiden: the two who are in the picture step out of it, turn
+ * It is the recording itself, on a screen (headcam.js).
+ *
+ * JOURNEY. The screen goes to sleep. Nobody has looked yet. Then footsteps
+ * on the floor, without anyone: someone is coming.
+ * PLACE. Leiden: it wakes, and who is in the picture walks out at its edge
+ * and comes round from behind it, with whoever wore the camera; they turn
  * round and look at themselves, the one who guides beside them; and they
- * decide: seats for the others, or the lid down. Vienna: light under the
- * lid and an empty seat before it. Philadelphia: one after another, each
+ * decide: seats for the others, or the screen off. Vienna: a screen asleep
+ * and an empty seat before it. Philadelphia: one after another, each
  * in their own time; others walk on to a group. Melbourne: two seats and
  * a talk, and behind them the same two seats, ten times in all.
  *
@@ -17,11 +19,13 @@
  * away again. Philadelphia: the seat is taken.
  *
  * None of it goes round (improv.js): now it lasts longer, now they wait, now
- * the lid stays down, and nobody looks the same way twice.
+ * it stays off, and nobody looks the same way twice.
  */
 import * as THREE from 'three';
 import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, voice, v3 } from '../kit.js';
-import { BOX, HOME } from '../hero.js';
+import { HOME } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { plays } from '../carry.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, settles } from '../improv.js';
 import { copies, crowd, facing, pool, returning, swing, word } from './seat.js';
@@ -36,8 +40,8 @@ const first = (t, s) => Math.abs(t - s - START) < 0.01 || s > t + 30;
 const running = (t, s) => (s > t + 30 ? s - LAST + 5 : s);
 const col = (c) => new THREE.Color(c);
 const TONE = { doctor: col(ROLE.doctor), nurse: col(ROLE.nurse), guide: col(ROLE.guide), other: col(ROLE.other), pale: col('#d5dfef') };
-/** The lid, half down. */
-const HALF = 0.45;
+/** How much of the picture is gone when the screen is asleep. */
+const ASLEEP = 0.8;
 const SLOTS = 27;
 /** Nine more pairs, small and pale, behind the first: ten talks so far. */
 const PAIRS = [[-2.6, -2.7], [2.6, -2.7], [-4.15, -2.3], [4.15, -2.3], [-3.5, -5], [3.5, -5], [0, -7.4], [-4.9, -7], [4.9, -7]];
@@ -58,14 +62,13 @@ const ALONE = times(15, { seed: 9, pause: [0.2, 4] }, [3, 12]);
 const TALKS = improv({ one: [2.9, 5.2], other: [2.9, 5.2], both: [2.4, 3.2] }, { seed: 14, pause: [0.4, 1.8] });
 /** Small life of who only sits there: where they look, and how far down. */
 const idle = (L, i) => (L > 0 ? glances(L, [[0, 0], [0.4, 0], [0, 0.35], [-0.4, 0], [0, 0.1]], { seed: 160 + i, every: [2.5, 8], takes: 0.6 }) : [0, 0]);
-const NONE = { hero: {}, cam: {}, dusk: 0, light: null, cast: [], minis: [] };
+const NONE = { hero: {}, cam: {}, ink: 0, light: null, cast: [], minis: [] };
 
 /** How it is when the journey has gone dark, before anyone has come. */
 const dark = (t) => ({
   ...NONE,
-  hero: { lid: HALF * seg(t, 0.4, 2.5, ease.sine), light: 0.5 * (1 - seg(t, 0.2, 1.5)) },
   cam: { x: 0.5 * seg(t, 0.4, J) },
-  dusk: seg(t, 0.2, 1.7),
+  ink: ASLEEP * seg(t, 0.5, 1.7, ease.sine),
 });
 
 const leiden = (t, since, prev) => {
@@ -84,26 +87,26 @@ const leiden = (t, since, prev) => {
   const straight = span(beat, 3.4, 3.9, 11.2, 13);
   const [show, shut] = open ? [yes, 0] : [0, yes];
   const lit = prev > 1 ? 1 : seg(s, 0, 1.2);
-  const hero = { s: 1, y: 1.6, z: -0.7, heads: seg(since, 0, 0.9), light: mix(0.1, 0.9, lit) * (1 - shut), lid: Math.max(prev > 1 ? 0 : HALF * (1 - seg(s, 0, 1.5, ease.sine)), shut) };
-  // Their hands leave the picture with them, and are there again as they look.
-  hero.hands = 1 - span(s, 0.5, 1.1, 2.9, 3.9);
+  const hero = { s: 1, y: 1.6, z: -0.7 };
+  // The one leaves the picture before we see them here, and is in it again as they look.
+  const alone = s > 0.3 && s < 3 && prev !== 2 && prev !== 3 ? 1 : 0;
   const two = [-1, 1].map((side, i) => {
     // Whoever is there already does not come out of it again.
     const m = i === 0 && prev > 1 ? LAST : s;
-    const out = seg(m, 1.0, 2.5);
-    const down = seg(m, 1.9, 2.7);
+    const out = seg(m, 1.5, 3);
+    const down = seg(m, 1.6, 2.2);
     const round = seg(m, 2.4, 3.6);
-    const [x0, z0] = [side * 0.98, -0.7 - 0.56];
+    const [x0, z0] = [side * 1.1, -1.3];
     const [x1, z1] = [side * 2.35, 1.15];
     const bent = i ? 1 - seg(m, 0.8, 1.5) : 1 - straight; // the first comes out of the picture just as they are in it
-    const here = { x: mix(x0, x1, seg(m, 1.5, 2.9)), z: mix(z0, z1, out), y: mix(1.6 - BOX.h / 2 + 0.14, 0, down) };
+    const here = { x: mix(x0, x1, seg(m, 1.0, 2.4)), z: mix(z0, z1, out), y: mix(0.62, 0, down) };
     const home = facing(x1, z1, side * 0.35, -0.7);
     return {
       ...here,
       on: m > 0.65 ? 1 : 0,
       size: mix(0.92, 1, seg(m, 1, 2.6)),
       tone: i ? TONE.nurse : TONE.doctor,
-      turn: mix(side * 0.25 * seg(m, 1, 1.8), home, round),
+      turn: mix(side * mix(1.3, 0.25, seg(m, 1.5, 2.4)), home, round),
       lean: i ? 0.5 * bent : mix(-0.25, 0.8, bent),
       tall: i ? 1 : 1 + 0.06 * straight,
       look: -side * 0.7 * (1 - seg(m, 0.8, 1.5)) - side * 0.6 * ask + (i ? 0.75 * span(beat, 4.4, 4.8, 5.4, 5.8) : 0), // the other one saw that
@@ -116,13 +119,13 @@ const leiden = (t, since, prev) => {
   const [aside, nods] = idle(L, 0);
   const guide = { look: aside * (1 - ask), x: mix(5.6, 3.5, comes), z: mix(1.2, -0.35, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 7.4, 7.7, 7.9, 8.4) * go + 0.6 * nods * (1 - ask) };
   const row = [-2, -1, 0, 1, 2].map((n, i) => ({ x: 0.3 + n * 1.06, z: 4.1 - Math.abs(n) * 0.16, turn: Math.PI + n * 0.12, on: 0, size: 0.92, seat: seg(show, 0.08 * i, 0.68 + 0.08 * i) }));
-  return { hero, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, dusk: 1 - lit, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
+  return { hero, alone, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, ink: ASLEEP * Math.max(1 - lit, shut), light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
 };
 
 const vienna = (t, since) => ({
-  hero: { lid: 0.5 + 0.02 * settles(Math.max(since, 0), { seed: 71, every: [3, 7], takes: 2.4 })[0], light: 0.9 + 0.25 * breath(t) },
+  hero: {},
   cam: { x: 2.95, y: 1.15, z: 11.4, tx: -0.35, tz: 0.8, ty: 1.3 },
-  dusk: 0.35,
+  ink: ASLEEP + 0.05 * settles(Math.max(since, 0), { seed: 71, every: [3, 7], takes: 2.4 })[0],
   light: { x: 0, z: 1.9, w: 2.7 + 0.12 * breath(t), d: 2.2 + 0.1 * breath(t), k: 0.95 },
   cast: Object.assign([], { 26: { x: -0.15, z: 3.0, turn: Math.PI - 0.2, on: 0, seat: seg(since, 0.9, 2) } }),
   minis: [],
@@ -171,9 +174,9 @@ const philadelphia = (t, since) => {
     };
   }
   return {
-    hero: { s: 0.96, x: -0.55, y: 1.44, z: -0.2, lid: HALF * (1 - open), light: 0.2 + 0.7 * open },
+    hero: { s: 0.96, x: -0.55, y: 1.44, z: -0.2 },
     cam: { x: 0.9, y: 3.1, z: 12.6, tx: 0.2, ty: 1.2 },
-    dusk: 0.8 * (1 - open),
+    ink: ASLEEP * (1 - open),
     light: { x: -0.6, z: 1.9, w: 2.4, d: 1.5, k: 0.3 + 0.6 * open },
     cast: [one, null, null, ...seated],
     minis: [{ x: 3.1, y: 1.5, z: -4.4, ry: -0.05, s: 0.6 * seg(since, 0.2, 1.1) }],
@@ -205,9 +208,9 @@ const melbourne = (t, since, prev) => {
     return { x, y: 0.66, z: z - 0.25, ry: 0, s: 0.2 * k };
   });
   return {
-    hero: { s: 0.94, y: 1.42, z: -0.35, lid: HALF * (1 - open), light: 0.8 * open },
+    hero: { s: 0.94, y: 1.42, z: -0.35 },
     cam: { x: 0, y: 5.2, z: 12.4, ty: 1.05, tz: -0.4 },
-    dusk: 1 - open,
+    ink: ASLEEP * (1 - open),
     light: { x: 0, z: 1.3, w: 2.9, d: 1.3, k: 0.7 * open },
     cast, minis,
     voices: [a * seg(since, 2.8, 3.6), b * seg(since, 2.8, 3.6)],
@@ -236,11 +239,13 @@ const number = (a, b, w) => {
   return r;
 };
 
-export default function firstlook() {
+export default function firstlook({ scene }) {
   const group = new THREE.Group();
+  const film = headcam(scene);
+  const wanted = { need: [true, false], first: false };
+  const lens = { ...film, of: 'firstlook', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(SLOTS, { fine: true });
   const light = pool('#ffffff');
-  const dusk = new THREE.Mesh(new THREE.BoxGeometry(BOX.w - 0.22, BOX.h - 0.22, BOX.d - 0.16), new THREE.MeshBasicMaterial({ color: '#7f93cf', side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false }));
   const steps = Array.from({ length: 7 }, () => {
     const h = hoop(1, 0.05, veil(INK.iris, 0.9));
     h.rotation.x = -Math.PI / 2;
@@ -251,21 +256,21 @@ export default function firstlook() {
   const talk = word({ from: INK.iris, to: INK.teal });
   const voices = [0, 1].map(() => voice({ r: 0.34 }));
   const small = copies(PAIRS.length);
-  group.add(people, light, dusk, talk, small, ...voices);
+  group.add(people, light, talk, small, ...voices);
   const [from, to] = [v3(), v3()];
 
   return {
     group,
+    lens,
     journey: J,
     turn: TURN,
     still: 10.2,
-    update({ t, entered = t, unit, prev, since, prevSince = LAST, out, clock, hero, cam }) {
+    update({ t, entered = t, unit, prev, since, prevSince = LAST, out, left, clock, hero, cam }) {
       const b = UNIT[unit](t, since, prev);
       const a = prev === null ? dark(t) : UNIT[prev](t, prevSince, first(t, prevSince) ? null : (prev + 3) % 4); // most come from the one before
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
-      // A lid that is down faces the light: a shade under porcelain, or it burns out.
-      hero.tone = 1 - 0.4 * seg(hero.lid, 0, 0.6, ease.sine);
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, w));
       // What happens is what whoever holds the camera goes along with.
       const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
@@ -274,11 +279,6 @@ export default function firstlook() {
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;
 
-      // It moves with the box only as long as the box is ours: quick to go, late to come.
-      dusk.position.set(hero.x, hero.y, hero.z);
-      dusk.scale.setScalar(hero.s);
-      dusk.material.opacity = 0.62 * mix(a.dusk, b.dusk, w) * (1 - seg(out, 0, 0.12)) * returning(t, entered, 0.55);
-      dusk.visible = dusk.material.opacity > 0.004;
       const none = { ...b.light, k: 0 };
       const lit = number(a.light ?? none, b.light, w);
       light.lay(lit.x, lit.z, lit.w, lit.d, lit.k * stay);

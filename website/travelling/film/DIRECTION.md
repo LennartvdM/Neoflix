@@ -523,15 +523,14 @@ child only.)
 - Ends: HOME.
 
 ### firstlook: "Who sees it first?"
-- *Journey.* It is dark in the box now (the light inside goes out, the lid
-  comes half down; the porcelain stays). Nobody has looked yet. Footsteps:
+- *Journey.* The screen goes to sleep. Nobody has looked yet. Footsteps:
   someone comes.
-- *Leiden: "The people in it."* The two whose heads were in the picture
-  step out of the box, turn round, and look at themselves. The one who
-  guides stands beside them, a little back. Then they decide: they open
-  the lid wide to a waiting row of seats, or they close it.
-- *Vienna: not said.* The lid half down, light under it, an empty spot
-  before it.
+- *Leiden: "The people in it."* Whoever is in the picture walks out at its
+  edge and comes round from behind the screen, with the one who wore the
+  camera; they turn round and look at themselves. The one who guides stands
+  beside them, a little back. Then they decide: a row of seats for the
+  others, or the screen off.
+- *Vienna: not said.* The screen asleep, an empty seat before it.
 - *Philadelphia: "Whoever wants to."* Several come and go: one sits down
   before it alone, in his own time; others walk on to a group.
 - *Melbourne: "One to one."* Two seats, two people, the recording between
