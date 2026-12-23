@@ -10,8 +10,10 @@
  * them come and stand round, and nod, one after another: agreed.
  * PLACE. And the phone, set up with such care, slowly tips over. Nobody
  * moves. Then one of them sets it upright, lets go, and gives it one more
- * small nudge. Its light comes on, and it begins: on it is what was over
- * their head.
+ * small nudge. Until then there is on it who sets one up like that: someone
+ * of flesh and blood, seen from the camera (broll.js), with both hands on
+ * it, and who lets go in the same second. Its light comes on, and it
+ * begins: on it is what was over their head.
  * Now the thread stays. The great thought grows small; and there it is
  * again, over the second head, the third, the fourth: the same picture.
  * What was in one head is in four.
@@ -24,6 +26,7 @@
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
 import { BOX } from '../hero.js';
+import { broll } from '../broll.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life } from '../life.js';
@@ -48,6 +51,7 @@ const SMALL = 0.44; // how large a thought is when four people have it
 const FOOT = 0.17;
 const OVER = 0.67; // how far it tips: until its corner is on the floor
 const ON = 7.2; // the second its light comes on
+const REAL = 2.95; // the second at which the clip begins: they let go of it together
 const DONE = 12.4;
 const after = improv({ nudge: [3.4, 4.4], nods: [2.4, 3.2], draws: [3.6, 5.4], leans: [3, 4.6], slips: [4.8, 6], us: [2.4, 3.2] }, { seed: 17, pause: [2.5, 6.5] });
 /** Which way that is, from where they stand. */
@@ -70,7 +74,10 @@ export default function yours({ scene }) {
   // What it films is what they see: the same picture as over their head.
   const film = who.filmed(((w - 0.2) * PHONE.w) / ((h - 0.2) * PHONE.h));
   film.scale.set(w - 0.2, h - 0.2, 1);
-  front.add(pane, film);
+  const real = broll('setup', { h: 1, round: 0.1 });
+  real.scale.set((w - 0.2) / (640 / 336), h - 0.2, 1);
+  real.renderOrder = 6;
+  front.add(pane, film, real);
   const on = ball(0.09, glow(INK.indigo, 1));
   phone.add(walls, back, front, on);
   const stand = new THREE.Group();
@@ -104,18 +111,20 @@ export default function yours({ scene }) {
     still: 15,
     update({ t, entered, out, left, clock, hero, cam }) {
       const stay = 1 - clamp(out / 0.95);
+      const again = t - entered > 0.5;
       const come = t - entered > 0.01 ? seg(entered, 0.1, 1.4) : 1;
       const enter = come * stay;
 
       Object.assign(hero, { box: t < SWAP ? 1 : 0, doing: 0, hands: 0, glass: 0, light: 0 });
       const wide = seg(t, 1.8, 4.0);
+      const close = again ? 0 : seg(t, 3.4, 4.6) * (1 - seg(t, ON + 0.4, ON + 1.6)); // at the phone, until it runs
       const it = after(Math.max(t - DONE, 0));
       const rest = seg(t, DONE, DONE + 0.9);
       const w = whole(it, 0.6, 0.7);
       const is = (name) => (it.is === name ? w : 0);
       const within = (name, ...at) => (it.is === name ? span(it.k, ...at.map((s) => (s < 0 ? it.lasts + s : s))) : 0);
       const [one, other] = [Math.floor(it.r(1) * 3) % 3, (Math.floor(it.r(1) * 3) + 1 + Math.floor(it.r(2) * 2)) % 3];
-      Object.assign(cam, { beat: t > DONE ? 20 + 2 * it.n + (it.is ? 1 : 0) : [4.2, 5.9, 7.3, 8.6, 10.2].filter((at) => t > at).length, x: 0, y: mix(2.5, 2.2, wide), z: mix(12.4, 10.7, wide), tx: 0.12 * wide, ty: mix(1.32, 1.6, wide) });
+      Object.assign(cam, { beat: t > DONE ? 20 + 2 * it.n + (it.is ? 1 : 0) : [4.2, 5.9, 7.3, 8.6, 10.2].filter((at) => t > at).length, x: 0, y: mix(2.5, 2.2, wide) - 0.2 * close, z: mix(12.4, 10.7, wide) - 1.4 * close, tx: (0.12 + 0.12 * close) * wide, ty: mix(1.32, 1.6, wide) - 0.12 * close });
 
       // Who it is about: at work, with all of it over their head. Then it is over every head.
       const there = seg(t, 2.1, 3.1) * enter;
@@ -152,6 +161,9 @@ export default function yours({ scene }) {
       const face = (d / 2) * flat - 0.02;
       film.position.z = face + 0.03;
       film.melt(1 - seg(t, ON + 0.1, ON + 0.8) * enter);
+      // Who comes back here has seen it: `entered` is behind `t` then.
+      real.position.z = face + 0.06;
+      real.plays(again ? 99 : t - REAL, enter);
       on.position.set(w / 2 - 0.36, h / 2 - 0.36, face + 0.02);
       const lamp = seg(t, ON, ON + 0.3);
       grow(on, lamp * (0.85 + 0.15 * wave(clock, 1.8)));

@@ -17,6 +17,9 @@
  *   group.add(real)
  *   real.plays(second)        at that second of the clip: it comes up, plays, and is gone (`left` 0: it has to go now)
  *
+ * Or on a screen (`yours`): then it has an edge after all, `{ h, round }`, with
+ * corners that round, in parts of its height.
+ *
  * It is fetched when it is first to be seen. Who wants less motion, or has
  * a slow line, gets the one picture.
  */
@@ -28,25 +31,32 @@ import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
 /** What there is: how wide for its height; `still`: there is only the picture. */
 export const BROLL = {
   glasses: { ratio: 360 / 640, lasts: 7.6 },
+  setup: { ratio: 640 / 336, lasts: 5.9 }, // sets the camera up, seen from the camera; lets go of it at 4.2
 };
 
-export function broll(name, { h = 4, soft = 0.3 } = {}) {
+export function broll(name, { h = 4, soft = 0.3, round = 0 } = {}) {
   const { ratio, still, lasts } = BROLL[name];
   const uniforms = {
     map: { value: null },
     k: { value: 0 },
     ratio: { value: ratio },
     soft: { value: soft },
+    corner: { value: round },
   };
   const o = new THREE.Mesh(new THREE.PlaneGeometry(h * ratio, h), new THREE.ShaderMaterial({
     uniforms,
     transparent: true,
     depthWrite: false,
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform float k,ratio,soft; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform float k,ratio,soft,corner; varying vec2 vU;
       void main(){
         vec2 q=(1.-abs(vU*2.-1.))*vec2(ratio,1.)/min(ratio,1.);
-        float e=smoothstep(0.,soft*2.,q.x)*smoothstep(0.,soft*2.,q.y);
+        float e;
+        if (corner>0.) {
+          vec2 c=abs(vU-.5)*vec2(ratio,1.)-vec2(ratio,1.)*.5+corner;
+          float d=length(max(c,0.))-corner;
+          e=1.-smoothstep(-fwidth(d),0.,d);
+        } else e=smoothstep(0.,soft*2.,q.x)*smoothstep(0.,soft*2.,q.y);
         gl_FragColor=vec4(texture2D(map,vU).rgb,e*k); // as it was filmed: no light of ours on it
       }`,
   }));

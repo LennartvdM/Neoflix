@@ -7,10 +7,10 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **More footage** (50), one to a scene, only where someone does the very same
-  thing: writing "session #20" on the wall chart at `plan` (p013), the
-  recording on a desk's screen at `desk` (p032), the GoPro being set at the
-  questions. With the film's own file: moving, and more of its beginning.
+- **More footage** (50, 71), one to a scene, only where someone does the very same
+  thing. What is left are stills: "session #20" on the wall chart at `plan` (p013),
+  the recording on a desk's screen at `desk` (p032). Better with the film's own
+  file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
@@ -50,6 +50,19 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 71. Who sets it up (2026-12-23)
+
+**Expected:** the toolbox's clip of a doctor setting up the GoPro belongs behind one
+of the questions. **Better:** on the phone, at the very end (`yours`). There someone
+sets a camera upright, and the clip is that same act seen from the camera: both hands
+on it, a look whether it is all in the picture, and they let go in the same second as
+the one in the scene. It plays once, until the light comes on; then the phone shows
+what it showed before. The story now has someone of flesh and blood at its beginning
+(putting one on) and at its end. The camera comes a little nearer for it.
+**Dead ends:** the whole width of the clip: a room with somebody in it, at this size
+nobody; and coming much nearer: it cut the thought off and pushed the nurse into the
+words. **For whoever looks:** `film-strip.mjs` does not wait for footage; look in the page.
 
 ### 70. The last porcelain box (2026-12-23)
 
