@@ -446,7 +446,7 @@ Parts: your hands, your words, your way with a patient.
 
 ### family: "Does the family have to agree?"
 - *Journey.* In the picture is the child. From its breath a soft thread
-  goes out of the box, past the frame, and finds who it belongs to: two
+  goes out of the picture, past the frame, and finds who it belongs to: two
   parents, in white, who come out of the void close together.
 - The recording wants to go on, to the right. Between is a **gate** (a
   slim porcelain arch with a door of light). Whose hand is on it?
@@ -467,8 +467,8 @@ Parts: your hands, your words, your way with a patient.
 
 ### staff: "Do the staff have to agree?"
 - *Journey.* The thread that ran to the parents is drawn in again and
-  winds round the hands in the box. Whose are they? Their owners rise
-  behind the box, one for each pair: doctors and nurses.
+  winds round the arms in the picture. Whose are they? Their owners rise
+  beside it: a doctor, a nurse.
 - *Leiden: "Three times."* Three gates one behind the other in depth. At
   each the staff open it together; the recording goes through, once,
   twice, three times. In one round in three, somebody does not, at one of

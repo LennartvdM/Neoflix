@@ -30,11 +30,12 @@
  *   cam.show({ …, bar, stops, marks, notes }) being watched back: a line with where we are, stopped, what was marked, notes stuck on it
  *   cam.show({ all, melt, ink, pale }) all: past the edges of the screen; melt: gone; ink: still in the dark (`pale`: in the light)
  *   cam.show({ alone })          hands and child only: who was with them has stepped out of the picture
+ *   cam.show({ kin })            a parent beside the bed, in the picture
  *   cam.record(renderer, …)      records what is due
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { INK, ROLE, breath, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
+import { HAIR, INK, ROLE, breath, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
 import { DRESSES, SNAPS, handiwork, lingers, minds } from './handiwork.js';
@@ -226,6 +227,10 @@ function recorder(outer) {
 
   const mate = person({ tone: ROLE.nurse }).mask();
   room.add(mate);
+  // The mother, when she is in it (family.js): no cap, no mask.
+  const kin = person({ tone: '#f1f4fb', hair: HAIR.dark, bun: true });
+  kin.visible = false;
+  room.add(kin);
   // And the rest of the team (the owner, 2026-12-22: "still only staffed by one assistant"). From the
   // side of whoever stands across, which is another one in every recording (`side`).
   const crew = CREW.map(({ tone, holds, with: brings }) => {
@@ -353,11 +358,12 @@ function recorder(outer) {
   const last = TAKES.map(() => -9); // when each was recorded
   const plans = TAKES.map((_, n) => minds(n % HANDS));
   const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
-  const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0 }; // where the first recording is
+  const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0, kin: 0, asks: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
   const parts = (clock) => {
     const d = clamp(clock - now.last, 0, 1) / 1.8;
     now.alone += clamp(now.wants - now.alone, -d, d);
+    now.kin += clamp(now.asks - now.kin, -d, d);
   };
   let entry = null; // through which door they came in
   const walk = { at: v3(), ahead: v3(), yaw: 0, dip: 0, aims: 0, turned: 0, inside: 1 };
@@ -404,7 +410,7 @@ function recorder(outer) {
     const who = TAKES[n];
     const lone = !n && now.wants;
     let act = t > ROUNDS.from ? plans[n](t - ROUNDS.from) : { is: null };
-    if (act.is === 'asks' && lone) act = { is: null }; // there is nobody to ask
+    if (act.is === 'asks' && lone) act = { ...act, is: null }; // there is nobody to ask
     const asks = act.is === 'asks' ? act.k : -1;
     // They look up at whoever they ask; and back.
     const sees = asks < 0 ? 0 : span(asks, 0.3, 0.85, act.lasts - 1.05, act.lasts - 0.4);
@@ -455,6 +461,12 @@ function recorder(outer) {
       const us = Math.atan2(-at, END - z) - p.rotation.y;
       p.look(mix(0, clamp(Math.atan2(Math.sin(us), Math.cos(us)), -1.1, 1.1), glance), mix(eyes[1], -0.05, glance)).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2));
     });
+    const near = n ? 0 : ease.sine(now.kin);
+    kin.visible = near > 0.01;
+    kin.position.set(-who.side * mix(2.7, 0.66, near), -0.06, -1.05);
+    kin.rotation.y = 0.5 * who.side;
+    kin.look(0.05, 0.55 + 0.12 * settles(clock, { seed: 91, every: [2, 5], takes: 0.8 })[0]).lean(0.12).bob(clock, 9);
+    kin.hands([-0.3, 0.74, 0.34], [0.3, 0.74, 0.34]);
     vitals.position.set(who.side * 1.55, 1.52, -2.3);
     vitals.rotation.y = -0.42 * who.side;
     vitals.beat(clock);
@@ -566,8 +578,9 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, alone = 0 }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, alone = 0, kin: with_ = 0 }) {
       now.wants = alone;
+      now.asks = with_;
       if (melt > 0.99) now.alone = alone;
       look.rails.value = bar * (1 - melt);
       look.stops.value = stops * (1 - melt);

@@ -11,8 +11,6 @@ is in `README.md`; this file is why they were tried.
   thing: writing "session #20" on the wall chart at `plan` (p013), the
   recording on a desk's screen at `desk` (p032), the GoPro being set at the
   questions. With the film's own file: moving, and more of its beginning.
-- **The recording itself at the family's and the staff's say**: the porcelain box
-  is still there (69). The first look has it since 67.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
@@ -53,6 +51,19 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 70. The last porcelain box (2026-12-23)
+
+**Expected:** the family's and the staff's say can have the recording too, so that
+from the first question to the last it is one picture that goes on. **Now** it is.
+Three things were made for a box one can put things in: the parent's face (now the
+mother herself comes into the picture, without cap or mask, and only then the gate
+rises: that is the answer, in one image), the thread from the child's breath (from
+the child in the picture), and the thread round the hands (round the arms where
+they come into the picture; half of every coil goes behind the screen).
+**Found by the logger, and older:** with hands and child alone in it the recording
+jumped each time the doctor would have looked up at somebody (`shown`, `kept` too).
+**Dead ends:** a grey-haired parent at the right: a white ball behind an arm.
+
 ### 69. The words know what the film is showing (2026-12-23)
 
 **Expected:** Vienna's three changes come one by one in the same spot, and which of
@@ -60,8 +71,7 @@ the three sentences goes with it you have to find out yourself. **Now** a scene 
 say which part it is showing (`tells.now`), and that part of the answer stands out:
 a line is drawn over it and it goes to full ink; the others only step back a little.
 Also at Leiden's three gates, where the recording is. **Left as it is** where all
-the things are there at once with their words at them. **Seen on the way:** the
-family's and the staff's say are the last with the porcelain box.
+the things are there at once with their words at them.
 
 ### 68. Nobody grows out of the floor (2026-12-23)
 

@@ -7,8 +7,8 @@
  * breathing with the child. The recording wants to go on; before it a
  * gate rises.
  * PLACE. Whose hand is on it?
- *   Leiden: none for hands only, it goes on. With a parent's face in the
- *     picture there is a gate, and it turns to them first.
+ *   Leiden: none for hands only, it goes on. With the mother in the picture
+ *     (headcam.js, `kin`) there is a gate, and it turns to them first.
  *   Vienna: it stands open. A slip of paper comes to them; every other
  *     round they draw the curtain, and that recording is let go of.
  *   Philadelphia: one great arch; they go in through it, and the small
@@ -22,6 +22,8 @@
 import * as THREE from 'three';
 import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, mix, motes, person, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { plays } from '../carry.js';
 import { GATE, ONE, SMALL, TURN, arch, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
 import { settles } from '../improv.js';
 import { acted } from './repertoire.js';
@@ -196,13 +198,15 @@ const BEATS = [0.6, 4.6, 8.8, 11.8];
 /** Before anyone has answered: the gate stands there, shut, the parents beside it. */
 const ASKED = { ...PLACES[1](0, 0, 'yes'), gate: { ...GATE, x: X, up: 1 } };
 
-export default function family() {
+export default function family({ scene }) {
   const group = new THREE.Group();
+  const film = headcam(scene);
+  const wanted = { need: [true, false], first: false };
+  const lens = { ...film, of: 'family', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const gate = makeGate();
   const ones = SIDE.map(() => makeGate({ count: 26 }));
   const great = arch({ a: 2.84, foot: 1.7, b: 1.75, n: 2.9 }, 0.17, 0.52);
   const parents = [person({ tone: '#e6ecf7', hair: HAIR.dark, bun: true }), person({ tone: '#c6d4ec', hair: HAIR.fair })];
-  const guest = person({ tone: '#c6d4ec', hair: HAIR.grey });
   const kin = thread({ r: 0.022, from: INK.mint, to: INK.mint, steps: 90 });
   const word = thread({ r: 0.02, from: INK.mint, to: INK.iris, steps: 70 });
   const heart = ball(0.09, glow(INK.mint, 0.9));
@@ -229,7 +233,7 @@ export default function family() {
   slip.add(leaves[0]);
   leaves[0].add(leaves[1]);
   leaves[1].add(leaves[2]);
-  group.add(gate, ...ones, great, ...parents, guest, kin, word, heart, dust, beads, slip);
+  group.add(gate, ...ones, great, ...parents, kin, word, heart, dust, beads, slip);
 
   /** Bead i of 28 round the edge of the recording. */
   const frame = (i, box, p) => {
@@ -256,10 +260,11 @@ export default function family() {
   const look = v3();
   return {
     group,
+    lens,
     journey: JOURNEY,
     turn: TURN,
     still: 12.7,
-    update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam }) {
+    update({ t, entered, unit, prev, since, prevSince, out, left: behind, clock, hero, cam }) {
       const now = roundAt(unit, round(t, since, JOURNEY, Infinity)[0]);
       const then = prev === null ? now : roundAt(prev, round(t, prevSince, JOURNEY, Infinity)[0]);
       const own = (u) => (unit === u ? now : then); // each unit in its own round
@@ -287,6 +292,8 @@ export default function family() {
         s.cam = blend({ x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0 }, s.cam, seg(t, 1.0, 4.4));
       }
       Object.assign(hero, s.box);
+      // Hands and child only; and now and then a parent beside the bed.
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1, kin: s.face > 0.3 ? 1 : 0 }));
       Object.assign(cam, s.cam);
       cam.beat = 100 * unit + 6 * now.n + (t < JOURNEY ? 0 : BEATS.filter((at) => now.s > at && at < now.lasts).length + (now.k > 0 ? 1 : 0));
 
@@ -325,20 +332,14 @@ export default function family() {
         one.rotation.z = people[i].roll;
       });
 
-      // A parent's face in the picture.
-      grow(guest, s.face * (1 - seg(gone, 0, 0.4)), 0.9 * s.box.s); // beside the bed, not in it
-      inBox(s.box, 1.13, -0.96, -0.18, guest.position);
-      guest.rotation.y = s.box.ry - 1.05;
-      guest.look(-0.2, 0.9).lean(0.35).hands([-0.3, 0.5, 0.3], [0.3, 0.5, 0.3]).bob(clock, 9);
-
       // From the child's breath to them, and there it stays, a small light.
       const b = breath(clock);
       const held = v3((s.mum.x + s.dad.x) / 2 - 0.12, 0.72, Math.max(s.mum.z, s.dad.z) + 0.28);
       const reach = seg(t, 0.3, 2.9);
       const draw = (1 - seg(t, 3.4, 4.8)) * stay;
-      const born = inBox(s.box, 0.02, -0.52, -0.1);
+      const born = inBox(s.box, 0.1, -0.08, BOX.d / 2 + 0.02);
       if (draw > 0) {
-        kin.run([born, inBox(s.box, 0.3, -0.05, 0.4), inBox(s.box, 1.1, 0.12, 0.95), v3(held.x - 0.75, 1.98, 1.35), v3(held.x - 0.06, 1.72, 1.35), held]);
+        kin.run([born, inBox(s.box, 0.45, 0.12, 0.85), inBox(s.box, 1.1, 0.2, 1.05), v3(held.x - 0.75, 1.98, 1.35), v3(held.x - 0.06, 1.72, 1.35), held]);
       }
       kin.show(seg(t, 3.4, 4.6), reach, draw * (0.7 + 0.3 * b), 0.3);
       grow(heart, seg(t, 2.6, 3.3) * stay, 0.7 + 0.45 * b);

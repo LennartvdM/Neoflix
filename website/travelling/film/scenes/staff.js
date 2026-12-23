@@ -19,7 +19,9 @@
  */
 import * as THREE from 'three';
 import { HEAD, INK, ROLE, clamp, clay, ease, mesh, mix, person, seg, span, thread, v3, voice } from '../kit.js';
-import { ROUND, path } from '../hero.js';
+import { BOX } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { plays } from '../carry.js';
 import { idly, life, reel } from '../life.js';
 import { GATE, ONE, SMALL, TURN, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
 
@@ -190,8 +192,11 @@ const NOTHING = { p: 0, n: 0, r: () => 0, rest: 0, k: 0, beat: 0 };
 /** The recording, the one across from them, the gate, us; to the left and to the right. */
 const LOOKS = [1, -1].map((s) => [[0, 0.1], [0.35 * s, 0], [0, 0.25], [-0.5 * s, 0.05], [0.15 * s, -0.12]]);
 
-export default function staff() {
+export default function staff({ scene }) {
   const group = new THREE.Group();
+  const film = headcam(scene);
+  const wanted = { need: [true, false], first: false };
+  const lens = { ...film, of: 'staff', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const gates = DEPTHS.map(() => makeGate());
   const people = TONES.map((tone) => person({ tone }));
   people.forEach(({ parts }) => { parts.left.castShadow = parts.right.castShadow = false; }); // six people, three gates: spare what nobody sees
@@ -207,20 +212,8 @@ export default function staff() {
   const ground = mesh(new THREE.CylinderGeometry(4.05, 3.9, 0.2, 96), clay('#bfcee8'), { cast: false });
   group.add(...gates, ...people, dust, ...voices, wind, ...owners, pen, light, ground);
 
-  /** The cuffs of the two hands in the recording, as hero.js draws them. */
-  const cuffs = (box, clock) => {
-    const at = (clock / ROUND) % 1;
-    const [a, b] = [path(at), path(at + 0.03)];
-    const turn = 0.86 + (b.x - a.x) * 1.2;
-    const dip = 0.6 - (b.y - a.y) * 1.3;
-    const from = (tip, yaw, pitch) => {
-      const way = v3(0, 0, 1).applyEuler(new THREE.Euler(-pitch, yaw, 0, 'YXZ'));
-      const c = tip.addScaledVector(way, 0.82);
-      return { at: inBox(box, c.x, c.y - 0.955, c.z - 0.2), way };
-    };
-    a.y += 0.62;
-    return [from(v3(-0.28, 0.48, 0.24), -0.86, 0.42), from(a, turn, dip)];
-  };
+  /** Where the two arms come into the picture. What goes round them there goes behind the screen too. */
+  const cuffs = (box) => [[-1.18, -0.36, 1, 0.3], [1.2, -0.14, -1, 0.42]].map(([x, y, ...to]) => ({ at: inBox(box, x, y, BOX.d / 2 + 0.04), way: v3(...to, 0).normalize() }));
   /** A coil round a cuff. */
   const coil = ({ at, way }, r, rounds, n, turn) => {
     const u = v3(0, 1, 0).cross(way).normalize();
@@ -234,10 +227,11 @@ export default function staff() {
 
   return {
     group,
+    lens,
     journey: JOURNEY,
     turn: TURN,
     still: 13,
-    update({ t, entered, unit, prev, since, prevSince, out, clock, hero, cam, tells = {} }) {
+    update({ t, entered, unit, prev, since, prevSince, out, left: behind, clock, hero, cam, tells = {} }) {
       const run = (u, s) => (([p, n]) => TOLD_AGAIN[u](p + n * EVERY))(round(t, s, JOURNEY, EVERY));
       const now = run(unit, since);
       const old = prev === null ? now : run(prev, prevSince);
@@ -267,6 +261,7 @@ export default function staff() {
         };
       }
       Object.assign(hero, s.box);
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1 }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
       cam.beat = 40 * unit + now.beat * 10 + BEATS[unit].filter((at) => now.p > at).length;
@@ -288,8 +283,8 @@ export default function staff() {
       // Round the hands, and on to whose they are.
       const wound = (1 - seg(t, 3.0, 4.0)) * stay;
       if (wound > 0.004) {
-        const [l, r] = cuffs(s.box, clock);
-        wind.run([v3(2.28, 0.72, 1.43), v3(2.38, 1.3, 1.45), v3(2.1, 1.72, 1.4), ...coil(r, 0.27 * s.box.s, 2.5, 21, 0), inBox(s.box, 0.1, 0.35, 0.75), ...coil(l, 0.27 * s.box.s, 2.5, 21, 0)]);
+        const [l, r] = cuffs(s.box);
+        wind.run([v3(2.28, 0.72, 1.43), v3(2.38, 1.3, 1.45), v3(2.1, 1.72, 1.4), ...coil(r, 0.27 * s.box.s, 2.5, 21, 0), inBox(s.box, 0.1, 0.35, 0.95), ...coil(l, 0.27 * s.box.s, 2.5, 21, 0)]);
         [[l, s.staff[0], -1], [r, s.staff[1], 1]].forEach(([c, who, side], i) => {
           const end = v3(who.x, 1.05, who.z + 0.42);
           owners[i].run([c.at.clone(), c.at.clone().add(v3(side * 0.35, 0.25, 0.45)), v3(side * 1.95, 1.75, 1.2), end]);
