@@ -51,6 +51,19 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 84. A virus over the table (2026-12-23)
+
+**Looked at:** with the owner's words about the coffee machine ("hard to parse") at all the
+fourteen, small: what is this thing? Most of it is clear. In `packet` the box is thrown to
+the world, and that was a blue ball with knobs on it: in a hospital, a virus. **Now**
+(`film/globe.js`) it has land on it, is a third larger, and the knobs are places, sunk into it:
+the four units in indigo and five others, and the lines go from the one to the other. It turns
+so that we are in front when the box comes down.
+**Next to look at by the same measure:** the endoscope's screen in `moment`, the first thing
+anyone sees: circles in a rectangle, which could as well be a washing machine.
+**Beware:** a second worktree with a link to `node_modules` in it empties the real one as soon
+as `build.sh` runs there (`npm ci`). Let it install its own.
+
 ### 83. It holds still (2026-12-23, the owner)
 
 **The owner:** "The diagonal ramp walk doesn't add value." "The idle animation needs to

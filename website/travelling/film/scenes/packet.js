@@ -23,6 +23,7 @@
  * out a little.
  */
 import * as THREE from 'three';
+import { globe as earth, overhead } from '../globe.js';
 import { INK, ROLE, ball, clamp, clay, ease, grow, mesh, mix, person, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { BOX, SCREEN_DEEP, path } from '../hero.js';
@@ -47,7 +48,7 @@ let tiedUp = true;
 export const packed = () => tiedUp;
 const SMALL = 0.2;
 const GROUP = { x: -3.45, z: -2.3 };
-const WORLD = { x: 0, y: 3.95, z: -3.2, r: 0.58 };
+const WORLD = { x: 0, y: 3.95, z: -3.2, r: 0.8 };
 const CABINET = { x: 3.25, z: -1.9, w: 1.25, h: 2.5, d: 0.62, turn: -0.3 };
 const FILED = SMALL * 1.25;
 const ENDS = [[GROUP.x, 0.98, GROUP.z + 0.62], [WORLD.x, WORLD.y + 0.1, WORLD.z + WORLD.r], [CABINET.x, 0.9 + (BOX.h * FILED) / 2, CABINET.z + 0.12]];
@@ -222,24 +223,7 @@ export default function packet({ scene }) {
   });
   // The community: the world, and who is in it.
   const globe = new THREE.Group();
-  const turns = new THREE.Group();
-  turns.add(ball(WORLD.r, clay('#b4c5f7')));
-  const pins = Array.from({ length: 9 }, (_, i) => {
-    const y = 0.75 - (i / 8) * 1.35;
-    const a = i * 2.4;
-    const r = Math.sqrt(1 - y * y);
-    const o = v3(Math.cos(a) * r, y, Math.sin(a) * r);
-    const pin = ball(0.06, clay([INK.iris, '#74bcc6', INK.slate][i % 3]));
-    pin.position.copy(o).multiplyScalar(WORLD.r + 0.02);
-    turns.add(pin);
-    return { o, pin };
-  });
-  const arcs = [[0, 3], [3, 5], [5, 2], [2, 4], [4, 7], [1, 6]].map(([a, b]) => {
-    const line = thread({ r: 0.014, steps: 40 });
-    line.run([0, 0.25, 0.5, 0.75, 1].map((k) => pins[a].o.clone().lerp(pins[b].o, k).normalize().multiplyScalar(WORLD.r * (1.04 + 0.22 * Math.sin(Math.PI * k)))));
-    turns.add(line);
-    return line;
-  });
+  const { group: turns, places: pins, arcs } = earth(WORLD.r);
   globe.add(turns);
   // Documentation.
   const cabinet = new THREE.Group();
@@ -693,10 +677,10 @@ export default function packet({ scene }) {
       globe.position.set(WORLD.x, WORLD.y - 0.07 * swings, WORLD.z - 0.12 * swings);
       grow(globe, comes * here);
       globe.scale.z *= dents;
-      turns.rotation.y = clock * 0.16;
+      turns.rotation.y = overhead(2) + (t - LANDS[1]) * 0.12; // (we are here when it comes down)
       turns.rotation.x = 0.25;
       const spreads = t - LANDS[1] - 0.1;
-      arcs.forEach((o, i) => o.show(0, again ? 1 : seg(spreads, i * 0.3, 0.9 + i * 0.3, ease.sine), again || spreads > i * 0.3 ? here : 0, 0.1));
+      arcs.forEach((o, i) => o.show(0, again ? 1 : seg(spreads, i * 0.25, 0.9 + i * 0.25, ease.sine), again || spreads > i * 0.25 ? here : 0, 0.1));
       pins.forEach(({ pin }, i) => pin.scale.setScalar(1 + 0.5 * span(spreads, 0.3 + i * 0.2, 0.6 + i * 0.2, 0.8 + i * 0.2, 1.4 + i * 0.2) + 0.6 * does('travels', 0.6 + i * 0.35, 0.95 + i * 0.35, T - 1.6 - (8 - i) * 0.06, T - 0.9 - (8 - i) * 0.06)));
       grow(cabinet, comes * here);
 
