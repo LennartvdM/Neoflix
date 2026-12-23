@@ -712,7 +712,7 @@ export default function changed({ scene }) {
       for (const f of ['x', 'y', 'z', 'ry', 's']) hero[f] = mix(START[f], of(HERO, f), g);
       const full = span(t, 1.0, 2.1, 2.6, 4.2);
       hero.s *= 1 + 0.03 * full;
-      Object.assign(hero, { ...FLAT, glass: 0, light: 0 });
+      Object.assign(hero, { ...FLAT, glass: 0, light: 0, stand: 1 });
       const came = left ? 0 : film.take(group);
       const melt = Math.max(came * (1 - seg(entered, 0.2, 0.9)), clamp(out * 3));
       lens.on = film.holds(group) && melt < 0.995;

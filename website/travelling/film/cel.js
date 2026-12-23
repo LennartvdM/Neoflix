@@ -92,6 +92,7 @@ export function drawn(renderer) {
      * `much`: of the line. A picture held before everything (headcam.js) has its own; what is behind that shows none.
      */
     render(scene, camera, target = null, part = null, much = 1) {
+      renderer.into = target; // (what is drawn in between is drawn on a sheet they all share: the motion logger asks for whom)
       if (target) size.set(target.width, target.height);
       else renderer.getDrawingBufferSize(size);
       if (!api.lines) {

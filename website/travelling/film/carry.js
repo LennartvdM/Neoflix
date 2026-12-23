@@ -52,10 +52,10 @@ export function screenOf(film, n) {
 /**
  * For a scene in which the hero is a screen: gives what the hero is like now.
  * The picture comes on in the box, and behind it the box becomes thin. Where
- * it was on already it simply stays on. `how`: as for `film.show`.
+ * it was on already it simply stays on. `how`: as for `film.show`; `stand`: it stands on its wheels (stand.js).
  */
 const SHOWS = [0.15, 1.0];
-export function plays(film, lens, group, { t, entered, out, left, clock }, how = {}) {
+export function plays(film, lens, group, { t, entered, out, left, clock }, { stand = 0, ...how } = {}) {
   const came = left ? 0 : film.take(group);
   const was = t - entered < 0.01 && !left ? 1 - came : 0;
   const pic = Math.max(seg(t, ...SHOWS), was);
@@ -66,7 +66,7 @@ export function plays(film, lens, group, { t, entered, out, left, clock }, how =
     if (!left) film.on(clock);
     film.show({ melt, lit: 0, ...how });
   }
-  return { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat) };
+  return { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat), stand: stand * Math.max(seg(t, 0.8, 1.7), was) };
 }
 /** The hero for a screen whose own middle is at x, y, z. */
 export function placed({ x, y, z, rx = 0, ry = 0, rz = 0, s }) {

@@ -264,7 +264,7 @@ export default function staff({ scene }) {
         };
       }
       Object.assign(hero, s.box);
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1 }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { stand: 1, says: 0, alone: 1 }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
 

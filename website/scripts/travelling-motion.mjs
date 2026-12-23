@@ -67,7 +67,7 @@ const { outputFiles } = await build({
           if (frame < 0) return;
           const main = scene.children.includes(scene.children.find((o) => o.isMesh && o.material?.isShadowMaterial));
           let where = '';
-          if (!main) { if (!targets.includes(target)) targets.push(target); where = 'film ' + (targets.indexOf(target) + 1) + ' · '; m.copy(camera.matrixWorld).invert(); }
+          if (!main) { const into = renderer.into ?? target; if (!targets.includes(into)) targets.push(into); where = 'film ' + (targets.indexOf(into) + 1) + ' · '; m.copy(camera.matrixWorld).invert(); }
           const c = camera.matrixWorld.elements; // where it is, and where it looks, ten units on
           put(where + 'camera', c[12], c[13], c[14]); put(where + 'camera looks', c[12] - c[8] * 10, c[13] - c[9] * 10, c[14] - c[10] * 10);
           const walk = (o, up) => {

@@ -27,6 +27,7 @@ import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
 import { BOX, HOME } from '../hero.js';
+import { makeStand } from '../stand.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, whole } from '../improv.js';
 import { crowd, facing, pool, returning, swing, word } from './seat.js';
@@ -307,7 +308,8 @@ export default function room({ scene }) {
     return h;
   });
   const six = motes(6, INK.iris, 0.1);
-  group.add(people, light, said, twin, ...pulse, six);
+  const foot = makeStand();
+  group.add(foot, people, light, said, twin, ...pulse, six);
   const step = slab(4.5, 1.15, STAGE, clay('#e6edf7'), { r: 0.55, bevel: 0.05 });
   step.rotation.x = -Math.PI / 2;
   group.add(step);
@@ -354,7 +356,7 @@ export default function room({ scene }) {
       const big = seg(t, 1.4, 3.7);
       const [h, c] = [view('hero', HOME), prev === null ? { ...CAMERA_HOME, ...b.cam } : view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1 }));
       for (const f in c) cam[f] = c[f];
       // Coming back to it from the other side, it is not there all at once.
       const back = returning(t, entered);
@@ -371,8 +373,9 @@ export default function room({ scene }) {
         twin.position.set(mix(0, SCREEN[1].x, e), hero.y, mix(-3.9, SCREEN[1].z - 0.3, seg(e, 0.45, 1, ease.sine)));
         twin.rotation.y = -0.1 * e;
         twin.scale.setScalar(Math.max(hero.s * mix(0.7, 1, e) * (1 - seg(out, 0, 0.8)) * back, 0.001));
+        foot.under({ ...twin.position, ry: twin.rotation.y, s: twin.scale.x }, 1);
         wanted.need[1] = true;
-      } else twin.visible = wanted.need[1] = false;
+      } else foot.visible = twin.visible = wanted.need[1] = false;
 
       // Each unit's own clock. A room they only pass through on arrival has none.
       const L = resting(unit, t, since);

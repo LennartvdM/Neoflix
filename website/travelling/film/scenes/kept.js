@@ -30,6 +30,7 @@
 import * as THREE from 'three';
 import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
+import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
 import { hold } from '../acting.js';
@@ -294,6 +295,8 @@ export default function kept({ scene }) {
   // The other recording, and the beads it (or the first) becomes.
   const copy = screenOf(film, 1);
   const cut = cuttable(copy);
+  const foot = makeStand();
+  group.add(foot);
   // The hero cannot come apart itself: when it must, this one takes its place, to the pixel.
   const double = screenOf(film, 0);
   const cut2 = cuttable(double);
@@ -424,7 +427,7 @@ export default function kept({ scene }) {
       // The recording, still in it all. Its own light goes on.
       const calm = 0.03 * Math.sin(clock * 0.8) * come * (1 - at.rest);
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
-      Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
+      Object.assign(hero, plays(film, lens, group, now, { stand: 1 - seg(at.rest, 0, 0.18), says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
       Object.assign(cam, there.cam);
 
@@ -462,6 +465,8 @@ export default function kept({ scene }) {
       copy.position.set(at.copy.x, at.copy.y + calm, at.copy.z);
       copy.scale.setScalar(Math.max(size, 0.001));
       wanted.need[1] = copy.visible;
+      // (Its stand goes once there is nothing left on it.)
+      foot.under({ ...at.copy, s: size }, copy.visible ? 1 - seg(at.copy.gone, 0.9, 1.1) : 0);
       const top = at.copy.y + (BOX.h / 2) * s;
       cut.value = at.copy.gone > 0.001 ? top + 0.06 - at.copy.gone * (BOX.h * s + 0.1) : 99;
       const mine = at.hero.s * P * here;

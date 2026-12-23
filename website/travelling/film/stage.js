@@ -14,6 +14,7 @@ import { follower, operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
+import { makeStand } from './stand.js';
 import { makeBuilding } from './building.js';
 import { drawn } from './cel.js';
 
@@ -67,6 +68,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   scene.add(hero);
+  const stand = makeStand();
+  scene.add(stand);
   const building = makeBuilding();
   scene.add(building.group);
   renderer.localClippingEnabled = true;
@@ -156,7 +159,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         was.set(root, [root.visible, root.frustumCulled]);
         Object.assign(root, { visible: true, frustumCulled: false });
       };
-      [on(now.name).group, building.group, hero, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
+      [on(now.name).group, building.group, hero, stand, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
       if (lens) cel.render(lens.scene, lens.camera, lens.target);
       cel.render(scene, camera);
       was.forEach(([visible, culled], o) => Object.assign(o, culled === undefined ? { visible } : { visible, frustumCulled: culled }));
@@ -312,9 +315,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       }
       lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       hero.draw(shown.hero, t);
+      stand.under(shown.hero, shown.hero.stand);
       building.group.visible = !whole;
       floor.visible = !whole && key.castShadow;
-      if (whole) hero.visible = false;
+      if (whole) hero.visible = stand.visible = false;
       camera.position.set(c.x, c.y, c.z);
       camera.lookAt(c.tx, c.ty, c.tz);
       if (c.roll) camera.rotateZ(c.roll);

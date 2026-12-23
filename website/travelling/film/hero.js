@@ -32,6 +32,7 @@ export const HOME = {
   heads: 0, // faces in the picture: two heads bent over the bed
   keep: 1, // the thread: 0 gone behind the hand at once, 1 it stays
   light: 0.5, // light inside
+  stand: 0, // what it stands on (stand.js): 0 not there, 1 on the floor
 };
 
 /** Where the working hand goes, `k` of the way round (0..1, closed). */

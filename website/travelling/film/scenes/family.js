@@ -291,7 +291,7 @@ export default function family({ scene }) {
       }
       Object.assign(hero, s.box);
       // Hands and child only; and now and then a parent beside the bed.
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { says: 0, alone: 1, kin: s.face > 0.3 ? 1 : 0 }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left: behind, clock }, { stand: 1, says: 0, alone: 1, kin: s.face > 0.3 ? 1 : 0 }));
       Object.assign(cam, s.cam);
 
       gate.draw({ ...s.gate, up: s.gate.up * stay, light: s.gate.light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock);

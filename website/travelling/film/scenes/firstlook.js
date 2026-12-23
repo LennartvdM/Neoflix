@@ -288,7 +288,7 @@ export default function firstlook({ scene }) {
       const a = prev === null ? dark(t) : UNIT[prev](t, prevSince, first(t, prevSince) ? null : (prev + 3) % 4); // most come from the one before
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, prev === null ? 1 : w));
       // What happens is what whoever holds the camera goes along with.
       const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);

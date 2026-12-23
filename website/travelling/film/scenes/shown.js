@@ -208,7 +208,7 @@ export default function shown({ scene }) {
         rz: -0.035 * start * going,
         s,
       });
-      Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
+      Object.assign(hero, plays(film, lens, group, now, { stand: 1, says: 0, alone: 1 }));
       Object.assign(cam, there.cam); // the room's own picture, from the door on
 
       // Stones go by under it.
