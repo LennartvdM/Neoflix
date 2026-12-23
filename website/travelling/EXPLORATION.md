@@ -60,6 +60,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 108. Behind the table, on the whiteboard (2026-12-23)
+
+**The owner:** "The background line intersects the drawn audience on the whiteboard." It was the table: drawn last, straight through five bodies.
+**Built:** as far as its edge is drawn, nothing of who sits there goes on below it (`behind` in `marker.js`). And the last one puts up the other hand: this one went off the board.
+
 ### 107. Haze behind (2026-12-23)
 
 **The owner:** "Background elements (except the window) should have some fog/haze to make them compete less. Doesn't need in the first person corridor."

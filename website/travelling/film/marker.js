@@ -99,6 +99,9 @@ export const looks = (u) => {
 const TABLE = [[-0.95, TINT.teal, 0.15], [-0.28, TINT.pale, 0.45], [1.86, TINT.mist, 0.3]];
 const SENT = [[0.98, 0.34, TINT.teal], [1.42, 0.95, TINT.mist], [1.5, 1.68, TINT.pale]];
 
+/** The table they all sit at. */
+const ROUND = { x: 0.12, y: 0.72, half: 2.0 };
+
 export function marker() {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(SHEET.w * DOTS), height: Math.round(SHEET.h * DOTS) });
   const c = canvas.getContext('2d');
@@ -196,6 +199,18 @@ export function marker() {
     ink([[x - half * 0.72, y], [x - half * 0.76, 0.3]], { a, b: clamp(b * 2 - 1), w: 0.03 });
     ink([[x + half * 0.72, y], [x + half * 0.76, 0.3]], { a, b: clamp(b * 2 - 1), w: 0.03 });
   };
+  /** Who sits at a table sits behind it: as far as its edge is drawn, nothing of them goes on below. */
+  const behind = ([a, b], f) => {
+    c.save();
+    if (b > a) {
+      c.beginPath();
+      c.rect(-9, -9, 18, 18);
+      c.rect(ROUND.x - ROUND.half + 2 * ROUND.half * a, -9, 2 * ROUND.half * (b - a), 9 + ROUND.y);
+      c.clip('evenodd');
+    }
+    f();
+    c.restore();
+  };
   const child = (x, y, k) => k > 0.01 && inside(x, y, k, () => {
     ink([[-0.12, 0], [-0.12, 0.13], [0.08, 0.16], [0.24, 0.11], [0.25, 0.02], [0.1, -0.01], [-0.12, 0]], { fill: TINT.teal, w: 0.028 });
     dot(-0.17, 0.09, 0.075, PAPER, { w: 0.028 });
@@ -275,7 +290,8 @@ export function marker() {
       const k = seg(u, 16.0 + late, 16.7 + late) * (1 - seg(u, 19.9 + late * 0.5, 20.4 + late * 0.5));
       const up = span(u, 17.0 + i * 0.35, 17.2 + i * 0.35, 17.7 + i * 0.35, 17.95 + i * 0.35);
       const nods = 0.03 * Math.abs(Math.sin((u - 19) * 8)) * span(u, 19, 19.2, 19.7, 19.8);
-      who({ x, y: 0.52 - nods, s: 0.82, turn: x < 0.6 ? 0.7 : -0.7, tint, k, lx: -0.2, ly: 0.38, rx: mix(0.24, 0.36, up), ry: mix(0.38, 0.92, up) });
+      // (Up goes the hand on the side of the screen.)
+      behind(sat, () => who({ x, y: 0.52 - nods, s: 0.82, turn: x < 0.6 ? 0.7 : -0.7, tint, k, ...(x < 0.6 ? { lx: -0.2, ly: 0.38, rx: mix(0.24, 0.36, up), ry: mix(0.38, 0.92, up) } : { lx: mix(-0.24, -0.36, up), ly: mix(0.38, 0.92, up), rx: 0.2, ry: 0.38 }) }));
       asks(x, 1.56, 0.8, up);
       // What they make of it: at first every one of them another way up.
       const got = seg(u, 18.0 + i * 0.25, 18.4 + i * 0.25, quick) * (1 - seg(u, 19.7, 20));
@@ -288,7 +304,7 @@ export function marker() {
       const table_ = seg(u, 15.8, 16.5, io);
       const points = Math.max(span(u, 14.0, 14.3, 15.0, 15.3), span(u, 15.2, 15.3, 15.5, 15.6));
       const leaves = seg(u, 20.0, 20.5);
-      who({ x: mix(cx, 1.3, table_), y: mix(0.3, 0.52, table_) + steps(12.9, 13.7, 4), s: mix(0.94, 0.82, table_), turn: -0.8, tint: TINT.teal, lx: mix(-0.28, -0.5, points), ly: mix(0.34, 0.92, points), k: 1 - leaves });
+      behind(sat, () => who({ x: mix(cx, 1.3, table_), y: mix(0.3, 0.52, table_) + steps(12.9, 13.7, 4), s: mix(0.94, 0.82, table_), turn: -0.8, tint: TINT.teal, lx: mix(-0.28, -0.5, points), ly: mix(0.34, 0.92, points), k: 1 - leaves }));
       asks(mix(cx, 1.3, table_) + 0.02, 1.62, 0.95, span(u, 13.8, 14.0, 15.1, 15.3));
       oh(cx, 1.45, 1.1, span(u, 15.5, 15.65, 15.85, 16.0));
     }
@@ -336,11 +352,11 @@ export function marker() {
     const cam = seg(u, 4.98, 5.02) * (1 - seg(u, 7.7, 8.0));
     const seat = span(u, 8.8, 9.0, 15.5, 15.8);
     if (seat > 0.01) ink([[me.x - 0.34, 1.02], [me.x - 0.33, 0.5], [me.x + 0.16, 0.44], [me.x + 0.16, 0.29]], { b: seat, w: 0.03 });
-    who({ ...me, y: me.y + steps(7.8, 8.7) + steps(15.7, 16.4, 4) + steps(20.1, 20.9, 4) + steps(23, 23.6, 3), k: seg(u, 0.3, 1.5), cam });
+    behind(sat, () => who({ ...me, y: me.y + steps(7.8, 8.7) + steps(15.7, 16.4, 4) + steps(20.1, 20.9, 4) + steps(23, 23.6, 3), k: seg(u, 0.3, 1.5), cam }));
     if (cam > 0.5) oh(me.x + 0.3, me.y + 1.12, 0.9, span(u, 5.0, 5.12, 5.3, 5.45));
     // What the hand does while it works; and the hand at the board has a pen.
     if (u > 23.9) ink([[me.x + me.rx * me.s + 0.03, me.y + me.ry * me.s], [me.x + me.rx * me.s + 0.14, me.y + me.ry * me.s + 0.07]], { color: TEAL, w: 0.045 });
-    if (sat[1] > 0 && sat[0] < 1) table(0.12, 0.72, 2.0, sat[1], sat[0]);
+    if (sat[1] > 0 && sat[0] < 1) table(ROUND.x, ROUND.y, ROUND.half, sat[1], sat[0]);
   };
 
   let last = '';
