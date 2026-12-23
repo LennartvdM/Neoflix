@@ -6,14 +6,14 @@
  *
  * The site, the build and the Studio read this: plain functions.
  */
-export const NEWS_MAX = 140;
+import { isDay } from './checked.js';
 
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
+export const NEWS_MAX = 140;
 
 /** A page's header → { text, on }, or null when it has no news. */
 export function newsOf(header) {
   const text = header?.news == null || typeof header.news === 'object' ? '' : String(header.news).trim();
-  return text ? { text, on: DAY.test(header.newsOn) ? header.newsOn : null } : null;
+  return text ? { text, on: isDay(header.newsOn) ? header.newsOn : null } : null;
 }
 
 /** Is it a year old at most? News without a day always is. */

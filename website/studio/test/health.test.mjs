@@ -264,3 +264,9 @@ test('runs over the real toolbox and agrees with the build on which files are us
   const unused = group(res, 'unused-files').items.map((i) => i.asset).sort();
   assert.deepEqual(unused, assetNames.filter((n) => !published.has(n)).sort());
 });
+
+test('a page checked more than a year ago is named, one without a date is not', () => {
+  const res = H.checkSite({ pages: [['a.md', page('A', filler, 'checked: 2025-12-01')], ['b.md', page('B', filler, 'checked: 2026-12-01')], ['c.md', page('C', filler)]], today: '2026-12-23' });
+  assert.deepEqual(ids(res, 'recheck'), ['a.md']);
+  assert.equal(group(res, 'recheck').items[0].detail, 'Last checked on 1 December 2025.');
+});

@@ -7,6 +7,7 @@ import { usePage, usePaper } from './usePaper';
 import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
 import ArticleHead from './ArticleHead';
+import { checkedOn, inWords } from './checked';
 import PagePeek from './PagePeek';
 import PeekSheet from './PeekSheet';
 import PeekFoot from './PeekFoot';
@@ -158,6 +159,7 @@ function ToolboxArticle({ raw }) {
   // toolbox disappear and re-appear on every click.
   const title = page?.title ?? meta?.title ?? '';
   const description = page?.frontmatter?.description ?? meta?.description ?? null;
+  const checked = checkedOn(page?.frontmatter);
 
   return (
     <>
@@ -194,6 +196,8 @@ function ToolboxArticle({ raw }) {
                 </div>
                 <ChecklistBar />
               </ChecklistProvider>
+
+              {checked && <p className="docs-checked">Last checked on {inWords(checked)}</p>}
 
               <footer className="docs-footer">
                 {prev != null && (

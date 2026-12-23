@@ -3,6 +3,7 @@ import { Printer } from 'lucide-react';
 import { getPage, loadPages, pageMeta, pagesReady, resolveSlug, topology, toolboxVersion, watchToolbox } from './docsIndex';
 import { slugAt } from './address.js';
 import { citeToolbox, paperAst, partsOf } from './paperAst';
+import { checkedOn, inWords } from './checked';
 import DocsNode from './DocsNode';
 import { ChecklistProvider } from './blocks/Checklist';
 import { PARENT_ORGANIZATION, SITE_HOST, SITE_URL, TOOLBOX_NAME } from '../../site.config.js';
@@ -129,6 +130,7 @@ const Page = React.memo(function Page({ slug, number, title, depth, version }) {
   const page = useMemo(() => getPage(slug), [slug, version]);
   const ast = useMemo(() => paperAst(page?.ast), [page]);
   const description = page?.frontmatter?.description ?? pageMeta[slug]?.description;
+  const checked = checkedOn(page?.frontmatter);
   return (
     <article className="docs-article whole__page" id={anchor(slug)} data-depth={depth}>
       <h2 className="docs-title">
@@ -139,6 +141,7 @@ const Page = React.memo(function Page({ slug, number, title, depth, version }) {
       <ChecklistProvider pageKey={`paper:${slug}`} ast={ast} persist={false}>
         <div className="docs-body">{ast ? <DocsNode node={ast} /> : null}</div>
       </ChecklistProvider>
+      {checked && <p className="docs-checked">Last checked on {inWords(checked)}</p>}
     </article>
   );
 });

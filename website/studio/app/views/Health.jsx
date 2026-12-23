@@ -18,7 +18,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, StickyNote, Unlink, Copy as CopyIcon, FileText,
-  FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus,
+  FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus, CalendarClock,
   Image as ImageIcon, Film, File as FileIcon, Hash,
 } from 'lucide-react';
 import { useFiles, readMany, refresh } from '../state/workspace.js';
@@ -30,6 +30,7 @@ import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetPath } from '../lib/assets.js';
 import { assetUrl } from '../state/workspace.js';
 import { neededSlugs, pathOf, slugAt } from '../../../pages/toolbox/address.js';
+import { checkedOn, inWords, isDue } from '../../../pages/toolbox/checked.js';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
 import { compilePage, pageSlugFromRelPath, slugifyAssetName, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
@@ -131,6 +132,13 @@ export const CHECKS = [
     title: 'Links using http://',
     blurb: 'Browsers warn about unencrypted links. Almost every site also works with https:// — try it and update the link.',
     clear: 'Every external link uses https://.',
+  },
+  {
+    id: 'recheck',
+    severity: 'warning',
+    title: 'Checked more than a year ago',
+    blurb: 'Visitors see at the foot of these pages when someone last checked them. Read the page again, and say at the bottom that it is still right.',
+    clear: 'Every page with a date was checked in the past year.',
   },
   {
     id: 'duplicate-titles',
@@ -428,6 +436,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     slug: pageSlugFromRelPath(rel),
     title: String(title || '').trim(),
     description: typeof frontmatter.description === 'string' ? frontmatter.description.trim() : '',
+    checked: checkedOn(frontmatter),
     lead: firstParagraphText(ast).replace(/\s+/g, ' ').trim(), // what search results fall back on
     words: 0,
     media: 0, // images, embeds, cards… — content that isn't words
@@ -553,7 +562,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
  *
  * Returns { groups: [{ ...check, items, failing, checked }], totals, score }.
  */
-export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null } = {}) {
+export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE') } = {}) {
   const pageSlugs = new Set(reports.map((r) => r.slug));
   const assets = new Set(assetNames);
   const rels = new Set(reports.map((r) => r.rel));
@@ -606,6 +615,8 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     });
 
     if (!r.description) items.descriptions.push({ ...page, key: r.rel });
+
+    if (isDue(r.checked, today)) items.recheck.push({ ...page, key: r.rel, detail: `Last checked on ${inWords(r.checked)}.` });
 
     r.skips.forEach((s, i) => {
       const text = s.text || '(empty heading)';
@@ -713,11 +724,11 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
 }
 
 /** Convenience: inspect raw pages and run every check. pages: [[rel, raw], …]. */
-export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null }) {
+export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today }) {
   const pageSlugs = new Set(pages.map(([rel]) => pageSlugFromRelPath(rel)));
   const assetMap = new Map(assetNames.map((n) => [n, slugifyAssetName(n)]));
   const reports = pages.map(([rel, raw]) => inspectPage(raw, rel, { assetMap, pageSlugs }));
-  return { ...runChecks(reports, { assetNames, toc, usage, order }), reports };
+  return { ...runChecks(reports, { assetNames, toc, usage, order, today }), reports };
 }
 
 // ===========================================================================
@@ -735,6 +746,7 @@ const GROUP_ICON = {
   leftovers: StickyNote,
   'lost-headings': Unlink,
   'insecure-links': ShieldAlert,
+  recheck: CalendarClock,
   'duplicate-titles': CopyIcon,
   'typed-numbers': Hash,
   thin: ScanText,

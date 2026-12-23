@@ -32,6 +32,7 @@ import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
 import { isOwnPage, pathOf } from '../../pages/toolbox/address.js';
 import { newsOf } from '../../pages/toolbox/news.js';
+import { checkedOn } from '../../pages/toolbox/checked.js';
 import { parseFrontmatter, splitFrontmatter, writeFrontmatter } from './gitbook/frontmatter.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 import { ADDRESS_FILES, MOVED, readMoved, relink, slugOf } from './addresses.js';
@@ -102,7 +103,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
 
   // ── toolbox pages ──
   if (pages.length) {
-    const areas = [group('Toolbox', url('/toolbox')), group('Pages')].map((g) => ({ g, follow: [], did: { add: [], delete: [], edit: [], move: [] } }));
+    const areas = [group('Toolbox', url('/toolbox')), group('Pages')].map((g) => ({ g, follow: [], checked: [], did: { add: [], delete: [], edit: [], move: [], check: [] } }));
     const areaFor = (f) => areas[isOwnPage(relOf(f.path)) ? 1 : 0];
     // A page that went from one address to another: by the rename GitHub
     // reported, by the redirect the move left, or a deleted and an added
@@ -129,7 +130,7 @@ export function summarize(files, { siteUrl = '' } = {}) {
     const renames = new Map(pages.filter((f) => f.before != null && f.after != null).map((f) => [relOf(f.path), renamedHeadings(f.before, f.after, relOf(f.path))]).filter(([, m]) => m.size));
     for (const f of pages) {
       if (f.matched) continue; // shown as its move
-      const { g, did, follow } = areaFor(f);
+      const { g, did, follow, checked } = areaFor(f);
       if (movedTo.size && f.before != null && f.after != null && !moves.has(f) && relink(f.before, relOf(f.path), relOf(f.path), movedTo) === f.after) {
         follow.push(pageTitle(f.after, f.path)); // only the links to a moved page changed
         continue;
@@ -155,11 +156,18 @@ export function summarize(files, { siteUrl = '' } = {}) {
         g.lines.push(`Deleted page “${name}”`);
         did.delete.push(name);
       } else {
-        const d = docDiff(noNews(before), noNews(f.after));
+        const d = docDiff(noDays(before), noDays(f.after));
         const [news, hadNews] = [f.after, before].map((t) => newsOf(headerOf(t)));
         const was = pageTitle(before, f.path);
+        const [day, dayWas] = [f.after, before].map((t) => checkedOn(headerOf(t)));
+        if (day && day !== dayWas && noDays(before) === noDays(f.after) && news?.text === hadNews?.text) {
+          checked.push(named); // read, and nothing had to change
+          did.check.push(name);
+          continue;
+        }
         const bits = [];
         if (was !== name) bits.push(`renamed from “${was}”`);
+        if (day !== dayWas) bits.push(day ? 'checked: the rest is still right' : 'no longer marked as checked');
         if (news?.text !== hadNews?.text) bits.push(news ? `what’s new: “${news.text}”` : 'its news taken off');
         const [bar, wasInBar] = [f.after, before].map((t) => isOwnPage(relOf(f.path)) && headerOf(t).menu === true);
         if (bar !== wasInBar) bits.push(bar ? 'shown in the bar at the top' : 'taken out of the bar at the top');
@@ -171,7 +179,8 @@ export function summarize(files, { siteUrl = '' } = {}) {
         did.edit.push(name);
       }
     }
-    for (const { g, follow, did } of areas) {
+    for (const { g, follow, checked, did } of areas) {
+      if (checked.length) g.lines.push(`Checked, and still right: ${checked.join(', ')}`);
       if (follow.length) g.lines.push(`Links follow in ${follow.length > 4 ? `${follow.length} pages` : follow.map((n) => `“${n}”`).join(', ')}`);
       for (const [verb, names] of Object.entries(did)) {
         if (names.length === 1) g.heads.push(`${verb} “${names[0]}”`);
@@ -341,10 +350,10 @@ export function docDiff(before, after) {
 }
 
 const headerOf = (t) => parseFrontmatter(splitFrontmatter(t).fm);
-/** The page without its line of news, which is said in full. */
-function noNews(t) {
+/** The page without its line of news and the day it was checked, which are said in full. */
+function noDays(t) {
   const { fm, body } = splitFrontmatter(t);
-  return fm == null ? String(t ?? '') : `${writeFrontmatter(fm, { ...parseFrontmatter(fm), news: null, newsOn: null })}${body}`;
+  return fm == null ? String(t ?? '') : `${writeFrontmatter(fm, { ...parseFrontmatter(fm), news: null, newsOn: null, checked: null })}${body}`;
 }
 
 const stripFront = (t) => String(t || '').replace(/^---\n[\s\S]*?\n---\n/, '');

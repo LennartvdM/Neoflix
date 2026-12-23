@@ -648,6 +648,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-news .st-textarea { min-height: 0; font-weight: 400; }
 .st-news .st-hint-text { font-weight: 400; }
 
+.st-editor:has(> .st-still) .ProseMirror { padding-bottom: 72px; }
+.st-still { margin-bottom: 20vh; padding-top: 18px; border-top: 1px solid var(--st-border); font-size: 13.5px; color: var(--st-text-2); }
+.st-still p { margin: 0 0 12px; max-width: 62ch; line-height: 1.55; }
+.st-still b { color: var(--st-text); font-weight: 600; }
+.st-still-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.st-still-do a { color: var(--st-accent); font-weight: 500; text-decoration: none; }
+.st-still-do a:hover { text-decoration: underline; }
+.st-still-do svg { vertical-align: -2px; }
+
 .st-rail {
   position: sticky;
   top: 0;

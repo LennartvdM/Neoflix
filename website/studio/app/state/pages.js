@@ -13,6 +13,7 @@ import { flatten } from '../../core/summary.js';
 import { STUDIO, docAbs, docRel } from '../config.js';
 import { splitFrontmatter, parseFrontmatter } from '../../core/gitbook/frontmatter.js';
 import { newsOf } from '../../../pages/toolbox/news.js';
+import { checkedOn } from '../../../pages/toolbox/checked.js';
 import { pathOf } from '../../../pages/toolbox/address.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 
@@ -32,6 +33,7 @@ export function analyzePage(path, text) {
     icon: '',
     cover: '',
     news: null,
+    checked: null,
     listsPages: false,
     hidden: false,
     headings: [],
@@ -48,6 +50,7 @@ export function analyzePage(path, text) {
   out.icon = typeof data.icon === 'string' ? data.icon : '';
   out.cover = typeof data.cover === 'string' ? data.cover : '';
   out.news = newsOf(data);
+  out.checked = checkedOn(data);
   out.listsPages = /^\{%\s*pages\s*%\}/m.test(body);
   out.hidden = data.hidden === true;
 

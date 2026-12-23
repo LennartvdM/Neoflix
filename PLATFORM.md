@@ -146,6 +146,7 @@ What ties it to Neoflix, largest first:
       See the log.
 - [x] The same when a colleague saves meanwhile. See the log.
 - [x] Two people who changed different parts of one page aren't asked anything any more. See the log.
+- [x] A page says when it was last checked, and is brought up again after a year. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -1019,3 +1020,12 @@ site's editors really made through, reading GitHub and writing nothing. *Learned
 which commit two branches share; it follows git now. *Held:* sign-in, sessions, the list of admins, paths, invitations, what visitors
 send in. *Left:* someone can fill a day's forty places in the form for visitors. A change request that holds a developer's code can't be put
 live from the Studio any more, only at GitHub.
+
+**2026-12-23, is this page still right?** *Expected:* a guide people act on at a bedside must say how old its word is, and none of the
+74 pages did; nor did anything bring a page up again. *Built:* under the text, where someone has just read it, the Studio asks. *Still right* puts the day
+in the page's header, visitors see it at the foot of the page and on paper, and the Studio leads on to the next page nobody checked. A change request names the
+pages that were only read. After a year Site health and the sidebar name the page. *Kept small on purpose:* nobody's name is shown (the history
+has it), a page without a date says nothing and isn't counted against anyone, and changing a word doesn't change the day, for changing isn't checking. *Proven:* in a
+browser: an old date renewed, undone, renewed, on to the next two, saved as one request "check 3 pages". *Found on the way:* a day typed by hand that
+doesn't exist, such as month 13, would have stopped a page from being drawn; the line of news had that too. *Left:* the year is fixed. A site that must
+check every six months, or some pages more often, needs a setting; wait until one asks.

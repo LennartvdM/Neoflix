@@ -11,7 +11,7 @@ import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } fr
 import { lazyView } from '../lib/staleChunk.js';
 import PreviewDock from '../components/PreviewDock.jsx';
 import { useEditor, EditorContent } from '@tiptap/react';
-import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2 } from 'lucide-react';
+import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2, Check, ArrowRight } from 'lucide-react';
 import { parsePage } from '../../core/gitbook/parse.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
 import { followHeading } from '../../core/headings.js';
@@ -23,9 +23,12 @@ import { ws, useWs, readVersion, writeText, discard, onBeforeSave, onLinksFollow
 import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
-import { setNavTitle, useSummary, findByPath } from '../state/tree.js';
+import { setNavTitle, useSummary, findByPath, flatten } from '../state/tree.js';
 import { isOwnPage } from '../../../pages/toolbox/address.js';
 import { NEWS_MAX, writeNews } from '../../../pages/toolbox/news.js';
+import { checkedOn, inWords, isDue, progress } from '../../../pages/toolbox/checked.js';
+import { covers } from '../../core/grants.js';
+import { href } from '../lib/router.js';
 import { useGranted } from '../state/mine.js';
 import { liveUrlFor, usePagesIndex } from '../state/pages.js';
 import { docAbs } from '../config.js';
@@ -191,6 +194,57 @@ function NewsLine({ rel, fm, onChange }) {
       <AutoTextarea className="st-textarea" value={text} maxLength={NEWS_MAX} placeholder="One sentence" onChange={(v) => onChange(writeNews(v, first.current, localDay()))} />
       <span className="st-hint-text">{listed ? `It appears on “${above.title}”, with the month, and goes away by itself after a year.` : 'The page above this one doesn’t list its pages, so this isn’t shown anywhere.'}</span>
     </label>
+  );
+}
+
+/** Under the text, once she has read it: is the page still right? (pages/toolbox/checked.js) */
+function StillRight({ rel, fm, onChange }) {
+  const tree = useSummary();
+  const granted = useGranted();
+  const index = usePagesIndex((s) => s.pages);
+  const first = useRef(checkedOn(fm));
+  if (isOwnPage(rel)) return null;
+  const today = localDay();
+  const day = checkedOn(fm);
+  const due = isDue(day, today);
+  const pages = (tree ? flatten(tree) : [])
+    .filter(({ node }) => node.path && !isOwnPage(node.path) && index[docAbs(node.path)] && (!granted || covers(granted, docAbs(node.path))))
+    .map(({ node }) => ({ rel: node.path, title: node.title, checked: node.path === rel ? day : index[docAbs(node.path)].checked }));
+  const { done, of, next } = progress(pages, rel, today);
+  return (
+    <section className="st-still" aria-label="Is this page still right?">
+      <p>
+        <b>{day ? `Last checked on ${inWords(day)}.` : 'Is this page still right?'}</b>{' '}
+        {day && !due
+          ? 'Visitors see this at the bottom of the page.'
+          : `${day ? 'That is more than a year ago. Is it still right? ' : ''}If you have read it all and it is, say so: visitors then see today’s date at the bottom of the page. After a year, Site health asks again.`}
+      </p>
+      <div className="st-still-do">
+        {day !== today && (
+          <Button size="sm" icon={Check} onClick={() => onChange({ checked: today })}>
+            {day ? 'Still right today' : 'Yes, still right'}
+          </Button>
+        )}
+        {day && (
+          <Button size="sm" variant="ghost" onClick={() => onChange({ checked: day === first.current ? null : first.current })}>
+            {day === first.current ? 'Take the date off' : 'Undo'}
+          </Button>
+        )}
+        {done > 0 && of > 1 && (
+          <span className="st-hint-text">
+            {next ? `${done} of ${of} pages checked in the past year.` : `All ${of} pages were checked in the past year.`}
+            {next && day && !due && (
+              <>
+                {' '}
+                <a href={href('docs', next.rel)}>
+                  Next: {next.title} <ArrowRight size={13} aria-hidden="true" />
+                </a>
+              </>
+            )}
+          </span>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -468,6 +522,7 @@ function Editor({ rel, path, text, dirty, version, hand, onKept, onWrite }) {
                 <TableToolbar editor={editor} />
                 <LinkPeek editor={editor} />
                 <BlockHandle editor={editor} liveUrl={liveUrl} />
+                <StillRight rel={rel} fm={fm} onChange={changeFm} />
               </div>
             ) : (
               <Spinner />
