@@ -4,8 +4,10 @@
  * It is the recording itself, on a screen (headcam.js): hands and child only.
  * The other one, which does not stay, has somebody in it.
  *
- * JOURNEY. The recording stands still. Behind it a pale sun comes up, goes
- * over and down, and the shadow swings across the floor: a day. Another.
+ * JOURNEY. The recording stands still. Behind it a sun comes up, goes over
+ * and down, and the shadow swings across the floor: a day. Then a moon, and
+ * evening falls over the building, blue; only the recording has its light
+ * still on. And it is morning.
  * LEIDEN. Beside it stands one with a face in it. People come, watch, and
  * go. That one lets go of itself, bead by bead, from the top; the one with
  * hands only goes into the drawer of a white cabinet, and stays there. The
@@ -26,7 +28,7 @@
  * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
+import { HAIR, INK, ROLE, breath, clamp, clay, ease, glow, grow, mix, motes, person, pill, rim, rnd, seg, slab, span, thread, v3 } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
@@ -249,8 +251,34 @@ export default function kept({ scene }) {
   const wanted = { need: [true, false], first: false };
   const lens = { ...film, of: 'kept', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
 
-  // The sun: a pale ball, and the light that goes with it.
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 28), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#e8f4ff', emissiveIntensity: 0.55, roughness: 0.7 }));
+  // The sun and the moon, and the light that goes with them. Seen through the evening: so after it.
+  const shines = Object.assign(new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#e8f4ff', emissiveIntensity: 0.55, roughness: 0.7 }), { transparent: true });
+  const beams = clay(INK.sky);
+  const sun = new THREE.Group();
+  const rays = new THREE.Group();
+  for (let i = 0; i < 9; i += 1) {
+    const ray = pill(0.058, 0.1, beams);
+    const a = (i / 9) * Math.PI * 2;
+    ray.position.set(Math.sin(a) * 0.46, Math.cos(a) * 0.46, 0);
+    ray.rotation.z = -a;
+    ray.castShadow = false;
+    rays.add(ray);
+  }
+  sun.add(new THREE.Mesh(new THREE.SphereGeometry(0.29, 40, 28), shines), rays);
+  const sickle = new THREE.Shape();
+  sickle.absarc(0, 0, 0.36, 0.72, Math.PI * 2 - 0.72, false);
+  sickle.absarc(0.33, 0, 0.245, -1.83, 1.83, true);
+  const moon = new THREE.Mesh(new THREE.ExtrudeGeometry(sickle, { depth: 0.06, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 5, curveSegments: 40 }).center(), shines);
+  moon.renderOrder = 4.5;
+  // The evening: over the whole window, but under what is recorded (that comes at 5, in headcam.js).
+  const evening = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false,
+    uniforms: { ink: { value: new THREE.Color('#3346a8') }, k: { value: 0 } },
+    vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: 'uniform vec3 ink; uniform float k; varying vec2 vU; void main(){ gl_FragColor=vec4(ink,k*mix(.27,.44,vU.y)); \n#include <colorspace_fragment>\n }',
+  }));
+  evening.renderOrder = 4;
+  evening.frustumCulled = false;
   const day = new THREE.DirectionalLight('#eaf4ff', 0);
   day.castShadow = true;
   day.shadow.mapSize.set(1024, 1024);
@@ -261,7 +289,7 @@ export default function kept({ scene }) {
   day.shadow.normalBias = 0.02;
   day.target.position.set(0, 0.6, 0);
   day.shadow.autoUpdate = false;
-  group.add(sun, day, day.target);
+  group.add(sun, moon, evening, day, day.target);
   const key = scene.children.find((o) => o.isDirectionalLight);
 
   // The other recording, and the beads it (or the first) becomes.
@@ -400,25 +428,31 @@ export default function kept({ scene }) {
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
       Object.assign(cam, blend(CAM, at.cam, seg(t, 0, 2.4)), { beat: 1000 * unit + run(unit).beat * 10 + BEATS[unit].filter((s_) => run(unit).p > s_).length });
 
-      // Two days.
+      // A day, and a night.
       let high = 0;
-      sun.visible = false;
-      [[0.35, 2.55], [2.15, 4.35]].forEach(([from, to]) => {
+      sun.visible = moon.visible = false;
+      [[0.35, 2.55, sun], [2.4, 4.8, moon]].forEach(([from, to, one]) => {
         const k = clamp((t - from) / (to - from));
         if (k <= 0 || k >= 1) return;
         const w = Math.PI * k;
         const up = clamp(Math.sin(w) / 0.42) ** 1.5;
         if (up < high) return;
         high = up;
-        sun.visible = true;
-        sun.position.set(-Math.cos(w) * 3.9, 0.15 + Math.sin(w) * 3.75, -2.4);
-        sun.scale.setScalar(Math.max(clamp(Math.sin(w) / 0.3) * here, 0.001));
+        sun.visible = one === sun;
+        moon.visible = one === moon;
+        one.position.set(-Math.cos(w) * 3.9, 0.15 + Math.sin(w) * 3.6, -2.4);
+        one.scale.setScalar(Math.max(seg(Math.sin(w), one === sun ? 0 : 0.2, one === sun ? 0.3 : 0.5) * here, 0.001));
+        one.rotation.z = one === sun ? 0 : mix(0.75, 0.15, k);
+        rays.rotation.z = -k * 1.1;
         day.position.set(-Math.cos(w) * 11, 2.2 + Math.sin(w) * 8, -5.5);
       });
-      if (!sun.visible) day.position.set(-11, 2.2, -5.5);
+      const dusk = span(t, 1.75, 3.05, 3.55, 5.0) * here;
+      evening.visible = dusk > 0.003;
+      evening.material.uniforms.k.value = dusk;
+      if (!sun.visible && !moon.visible) day.position.set(-11, 2.2, -5.5);
       day.castShadow = key?.castShadow ?? true;
-      day.intensity = 0.55 * high * here;
-      day.shadow.intensity = 0.95 * high * here;
+      day.intensity = (moon.visible ? 0.3 : 0.55) * high * here;
+      day.shadow.intensity = (moon.visible ? 0.7 : 0.95) * high * here;
       day.shadow.needsUpdate = high * here > 0.003;
 
       // The other one.

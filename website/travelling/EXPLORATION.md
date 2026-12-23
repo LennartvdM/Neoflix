@@ -13,9 +13,6 @@ is in `README.md`; this file is why they were tried.
   file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- **Kept, the journey: is that a sun?** (73) Two days go over, with a shadow that
-  swings along the floor; but it is a small white ball, and the shadow looked like a
-  mistake to who made it. Larger, lighter, and the light in the room going with it?
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -53,6 +50,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 74. A day and a night (2026-12-23)
+
+**Seen first:** on the way to "How long is it kept?" two days passed: a small white ball
+went over twice, and its shadow across the floor. Whoever made it took that for a
+mistake (73). **Now** a sun with rays goes over, and then a moon; evening falls over the
+whole building, blue, and the only thing with its light still on is the recording. And it
+is morning. **Why it works:** it no longer shows time, it shows something that is still
+there while time goes by: the question itself.
+**How:** one pane over the window, drawn before the recording is and after all else.
 
 ### 73. Every handover in a row (2026-12-23)
 
