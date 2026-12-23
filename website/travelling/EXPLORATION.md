@@ -14,7 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **`room` still draws lines** between seats (106): the last scene of the eight with a drawn thread in it. Look whether it says anything people cannot.
+- **Voices are still rings** at `recorded` and `shown` (109): try the balloon there too. At `recorded` it is about sound, so there they may be right.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 109. A year is a year, and who speaks has a balloon (2026-12-23)
+
+**Why:** the last symbols among the eight questions (103, 105, 106). At `room`, Philadelphia's "six times a year" was six dots under the screen and six rings
+through the room; who said something, there and at `firstlook`, threw a line at somebody else. **Expected:** the calendar (105) and a balloon (103) already say both.
+**Built:** twelve leaves, every other one marked, and on those the room nods along. One balloon with three dots for anybody who says something (`chat`); the
+line (`word` in `seat.js`) is gone.
+**Kept.** **Learned:** with the line one looked at the line. With the balloon one looks for who it belongs to, and then at who looks up.
+(The `desk` sweep gave three faults at `recorded`, Leiden, in the low window while two other browser runs were going, and none in a full run by itself. Not
+looked into further: if it comes back, the words there stand close to the panel.)
 
 ### 108. Behind the table, on the whiteboard (2026-12-23)
 

@@ -14,8 +14,8 @@
  * unit's can go over into another's (`blend`) and nothing pops.
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, clamp, clay, ease, grow, mesh, mix, person, query, seg, slab, span } from '../kit.js';
-import { ball, pill } from '../light.js';
+import { HEAD, INK, clamp, clay, ease, grow, mesh, mix, person, query, seg, slab, span } from '../kit.js';
+import { ball } from '../light.js';
 import { BOX } from '../hero.js';
 import { bar, tick } from '../blind.js';
 import { headcam } from '../headcam.js';
@@ -178,6 +178,24 @@ function clipboard() {
  * again (life.js); `folk`: who they are (`person`'s options, `size`);
  * `props(group, film)`: what else there is, `(state, { much, own, clock }) => void`.
  */
+/** Somebody says something, whatever it is: `.say(where, k)`, `where` just over their head. */
+export function chat(size = 0.9) {
+  const g = balloon({
+    talk: () => new THREE.Group().add(...[-0.18, 0, 0.18].map((x) => {
+      const d = ball(0.055, clay(INK.indigo));
+      d.position.x = x;
+      return d;
+    })),
+  });
+  g.say = (where, k) => {
+    g.visible = k > 0.01;
+    if (!g.visible) return;
+    g.draw({ x: 0, z: 0 }, { talk: k }, size);
+    g.position.copy(where);
+  };
+  return g;
+}
+
 export const TURN = 2.1;
 const LEAD = 1.1;
 export function asked({ scene, name, journey, still, folk, places, reels, props }) {

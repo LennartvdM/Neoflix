@@ -12,7 +12,7 @@
  * same shapes and tones as `person` in kit.js.
  */
 import * as THREE from 'three';
-import { HEAD, INK, capGeometry, clamp, clay, mix, rnd, seg, thread, v3 } from '../kit.js';
+import { HEAD, INK, capGeometry, clamp, clay, mix, rnd, seg, v3 } from '../kit.js';
 
 /** Height of the cushion: how far one is lifted while sitting. */
 const LIFT = 0.2;
@@ -173,28 +173,6 @@ export function pool(color = '#ffffff') {
     return m;
   };
   return m;
-}
-
-/** Something said by one to one other: a line that rises from the first and comes down on the second. */
-export function word({ arch = 0.35, ...more } = {}) {
-  const line = thread({ r: 0.022, steps: 46, ...more });
-  const pts = [v3(), v3(), v3(), v3(), v3()];
-  /** `s` seconds since it was said; it is over after 2.6. Returns how much of it has landed, 0..1. */
-  line.say = (from, to, s, k = 1) => {
-    if (s <= 0 || s >= 2.6 || k <= 0.004) {
-      line.visible = false;
-      return 0;
-    }
-    const high = arch + 0.16 * from.distanceTo(to);
-    pts.forEach((p, i) => {
-      const u = i / 4;
-      p.lerpVectors(from, to, u).y += high * 4 * u * (1 - u);
-    });
-    line.run(pts);
-    line.show(seg(s, 0.9, 2.5) * 1.02, seg(s, 0, 1.4), k * (1 - seg(s, 2.1, 2.6)), 0.4);
-    return seg(s, 1.1, 1.5);
-  };
-  return line;
 }
 
 /** Small copies of the recording, for far away: a frame, its picture and a loop of the thread. `.set(x, y, z, s, turn)` for each, then `.done()` */

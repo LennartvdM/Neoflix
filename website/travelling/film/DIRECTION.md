@@ -591,14 +591,15 @@ a leaf is torn off, comes down, and lies there.)
   people coming from both sides.
 - *Leiden: "Doctors and nurses, together."* Seventeen people in curved
   rows, the two tones mixed all through. (They come at the nurses'
-  handover: one shift comes in as the other goes.) Threads go from one to
-  another, never one to all.
+  handover: one shift comes in as the other goes.) Whoever says something has
+  a balloon over their head (`chat` in `asks.js`), and the one it is for looks up.
 - *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
   of people, the rows running out into the void on both sides: how often
   is not said, how many neither.
 - *Philadelphia: "The fellows run it."* A few of the younger ones step out
-  of the rows and stand at the front; from them the talk starts. Six slow
-  pulses in a round: six times a year.
+  of the rows and stand at the front; from them the talk starts. Beside
+  the screen a year goes by on a calendar; every other month is marked, and then
+  the whole room is with them: six times a year.
 - *Melbourne: "Doctors and nurses, apart."* The rows part and drift to
   two sides, each round its own screen, tone by tone. Now and then a few
   cross over and sit mixed.

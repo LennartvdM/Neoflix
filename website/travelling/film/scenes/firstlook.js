@@ -22,14 +22,15 @@
  * it stays off, and nobody looks the same way twice.
  */
 import * as THREE from 'three';
-import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, voice, v3 } from '../kit.js';
+import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, v3 } from '../kit.js';
 import { HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays } from '../carry.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, settles } from '../improv.js';
-import { copies, crowd, facing, pool, returning, swing, word } from './seat.js';
+import { copies, crowd, facing, pool, returning, swing } from './seat.js';
+import { chat } from './asks.js';
 
 const J = 4.5;
 const TURN = 1.6; // seconds from one unit's picture to another's
@@ -272,8 +273,8 @@ export default function firstlook({ scene }) {
     group.add(h);
     return h;
   });
-  const talk = word({ from: INK.iris, to: INK.teal });
-  const voices = [0, 1].map(() => voice({ r: 0.34 }));
+  const talk = chat();
+  const voices = [0, 1].map(() => chat());
   const small = copies(PAIRS.length);
   group.add(people, light, talk, small, ...voices);
   const [from, to] = [v3(), v3()];
@@ -350,14 +351,11 @@ export default function firstlook({ scene }) {
       });
 
       const said = w >= 1 && b.say && b.say.s > 0;
-      if (said) talk.say(people.crown(cast[b.say.from], from, 0.24), people.crown(cast[b.say.to], to, 0.24), b.say.s, stay);
-      else talk.visible = false;
+      talk.say(said ? people.crown(cast[b.say.from], from, 0.36) : from, said ? span(b.say.s, 0, 0.3, 2.0, 2.4) * stay : 0);
       voices.forEach((v, i) => {
         const k = (b.voices ? b.voices[i] * w : 0) + (a.voices ? a.voices[i] * (1 - seg(w, 0, 0.4)) : 0);
-        const side = i ? 1 : -1;
-        v.position.set(side * 1.72, 1.2, 1.6);
-        v.rotation.y = -side * 1.15;
-        v.say(clock, k * stay);
+        const who = cast[i * 2];
+        v.say(who ? people.crown(who, from, 0.36) : from, who ? k * stay : 0);
       });
     },
   };

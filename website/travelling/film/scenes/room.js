@@ -5,10 +5,11 @@
  * third; the box grows into a screen, with the recording on it as it was
  * made, and the rows fill from both sides.
  * PLACE. Leiden: seventeen, the two tones mixed all through; what is said
- * goes from one to one other; and it is the nurses' handover: some get up
+ * goes from one to one other (over their head, not as a line: "very cerebral", the owner of the gates in `staff`); and it is the nurses' handover: some get up
  * and go, others come. Vienna: every tone, size and shape, the rows run
  * on past where one can see. Philadelphia: three of the younger ones
- * stand up and go to the front, and six slow pulses go through the room.
+ * stand up and go to the front; beside them the year goes by on a calendar,
+ * and every other month the whole room is with them.
  * Melbourne: the rows part, tone by tone, each to its own screen; now and
  * then two change places.
  *
@@ -19,19 +20,21 @@
  *
  * Nothing in it goes round (improv.js): who says something to whom, who
  * gets up and who comes, comes as it comes. What it says about the unit stays
- * as it is: six pulses are a year, and a year is now a little longer, now a
+ * as it is: six marked leaves are a year, and a year is now a little longer, now a
  * little shorter.
  */
 import * as THREE from 'three';
-import { INK, ROLE, clamp, clay, ease, hoop, mix, motes, rnd, seg, slab, span, v3, veil } from '../kit.js';
+import { ROLE, clamp, clay, ease, mix, rnd, seg, slab, span, v3 } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
-import { BOX, HOME } from '../hero.js';
+import { HOME } from '../hero.js';
 import { makeStand } from '../stand.js';
 import { CAMERA_HOME } from '../stage.js';
 import { glances, improv, whole } from '../improv.js';
-import { crowd, facing, pool, returning, swing, word } from './seat.js';
+import { crowd, facing, pool, returning, swing } from './seat.js';
+import { chat } from './asks.js';
+import { makeCalendar } from '../calendar.js';
 
 const J = 5.2;
 const START = 0.6 * J; // when `since` starts running on arrival
@@ -77,6 +80,7 @@ const WIDE = Array.from({ length: TOTAL }, (_, i) => {
 /** Philadelphia: three from the first row go to the front. */
 const FELLOWS = [1, 3, 4];
 const FRONT = [{ x: -1.45, z: 0.62 }, { x: 0, z: 0.5 }, { x: 1.4, z: 0.64 }];
+const YEAR = { x: -3.7, z: -2.5 };
 const STAGE = 0.24; // the height of what they stand on
 
 /** Melbourne: two rooms. Who goes where in it: kept in the order they sat, so that few cross. */
@@ -300,22 +304,18 @@ export default function room({ scene }) {
   const lens = { ...film, of: 'room', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(TOTAL);
   const light = pool('#ffffff');
-  const said = word({ from: INK.indigo, to: INK.teal, r: 0.03, arch: 0.75 });
+  const said = chat(0.95);
   // Melbourne's second screen.
   const twin = screenOf(film, 1); // the same work by others
-  const pulse = [0, 1].map(() => {
-    const h = hoop(1, 0.02, veil(INK.teal, 0.9));
-    h.rotation.x = -Math.PI / 2;
-    h.castShadow = false;
-    return h;
-  });
-  const six = motes(6, INK.iris, 0.1);
+  // Philadelphia's year: twelve leaves, and every other one is marked.
+  const months = makeCalendar({ heads: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], size: 54, marks: (i) => i % 2 === 1, y: 1.75 });
+  months.scale.setScalar(1.7);
   const foot = makeStand();
-  group.add(foot, people, light, said, twin, ...pulse, six);
+  group.add(foot, people, light, said, twin, months);
   const step = slab(4.5, 1.15, STAGE, clay('#e6edf7'), { r: 0.55, bevel: 0.05 });
   step.rotation.x = -Math.PI / 2;
   group.add(step);
-  const [from, to] = [v3(), v3()];
+  const from = v3();
   const known = {};
   const way = (a, b) => (known[`${a}${b}`] ??= ways(...[a, b].map((u) => SPOTS.map((_, i) => (u === 3 ? APART[i] : u === 1 ? WIDE[i] : SPOTS[i])))));
 
@@ -344,7 +344,7 @@ export default function room({ scene }) {
     journey: J,
     turn: MOVE,
     still: 17,
-    update({ t, entered = t, unit, prev, since, prevSince = 60, out, left, clock, hero, cam }) {
+    update({ t, entered = t, unit, prev, since, prevSince = 60, out, left, clock, hero, cam, away = 0 }) {
       const before = prev ?? 0;
       // On arrival everyone comes into one room first; then it becomes this unit's.
       const s = prev === null ? since - GATHER : since;
@@ -389,27 +389,22 @@ export default function room({ scene }) {
       const on = L - (fresh ? LATE_FOR : 0); // since they all sat there
       const talk = speech(unit, waits ? L : on, waits);
       const year = YEARS(Math.max(on, 0));
-      // Six pulses in a round: six times a year.
-      const turnOf = (unit === 2 ? go * whole(year, 0.4) : 0) * stay;
+      // Six times a year: every other leaf is one, and then the room is with them.
       const beatOf = year.is ? Math.min((year.k / year.lasts) * 6, 5.999) : 0;
-      pulse.forEach((ring, i) => {
-        const k = clamp((beatOf % 1) * 1.15 - i * 0.12);
-        ring.position.set(0, 0.035, BACK + 1.6);
-        ring.scale.set(1.1 + k * 4.4, 0.9 + k * 4, 0.6);
-        ring.material.opacity = Math.sin(Math.PI * k) * 0.75 * turnOf;
-        ring.visible = ring.material.opacity > 0.01;
-      });
       // What the fellows stand on comes up out of the floor before they are there.
       const raised = (unit === 2 ? seg(w, 0, 0.6) : before === 2 ? 1 - seg(w, 0.2, 0.45) : 0) * (1 - seg(out, 0.3, 1)) * back;
       step.visible = raised > 0.01;
       step.position.set(0, STAGE * (raised - 0.5) - 0.02 * (1 - raised), 0.58);
-      const beads = (unit === 2 ? w : before === 2 ? 1 - w : 0) * big * stay;
-      six.set((i, p) => {
-        const u = i - 2.5;
-        p.set(hero.x + u * 0.44, hero.y - hero.s * (BOX.h / 2) - 0.2, hero.z + hero.s * BOX.d * 0.42);
-        const lit = unit === 2 ? (year.is ? seg(beatOf, i, i + 0.35) * (1 - seg(year.k, year.lasts - 0.7, year.lasts)) : 0) : 0;
-        return beads * (0.42 + 0.6 * lit);
-      });
+      const stands = unit === 2 ? w : before === 2 ? 1 - w : 0;
+      months.visible = stands > 0.01 && out < 0.99;
+      if (months.visible) {
+        months.position.set(YEAR.x + (left || t - entered > 0.5 ? 0 : away) - 6 * (1 - stands), 0, YEAR.z);
+        months.rotation.y = 0.14;
+        // (On its way out it stays at the month it was.)
+        const its = unit === 2 ? year : YEARS(Math.max(L0, 0));
+        const over = its.is ? seg(its.k, its.lasts - 0.8, its.lasts, ease.sine) : 0;
+        months.day(its.is ? Math.min((its.k / its.lasts) * 12, 11) * (1 - over) : 0, { per: its.lasts / 12 || 1 });
+      }
 
       const cast = Array.from({ length: TOTAL }, (_, i) => {
         const here = (u, l, f) => (i < N || u === 1 ? PLACE[u](l, i, f) : null);
@@ -458,8 +453,9 @@ export default function room({ scene }) {
       });
       people.done();
 
-      if (talk.from >= 0 && talk.s > 0 && go > 0.5) said.say(people.crown(cast[talk.from], from, 0.26), people.crown(cast[talk.to], to, 0.26), talk.s, go * stay);
-      else said.visible = false;
+      // Who says something, says it: over their head, and the one it is for looks up.
+      const speaks_ = talk.from >= 0 && go > 0.5 ? span(talk.s, 0, 0.3, 2.0, 2.4) * go * stay : 0;
+      said.say(speaks_ > 0.01 ? people.crown(cast[talk.from], from, 0.36) : from, speaks_);
     },
   };
 }
