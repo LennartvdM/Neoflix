@@ -148,7 +148,7 @@ outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
 
 1. The best of what you know happens in your head. Nobody else can see it.
-2. If only they could read your mind. They can't. Not yet.
+2. If only you could just hand it over. Put into words, it blurs.
 3. The next best thing is simple. "Would you wear this?" (The one who only
    ever saw your back offers a camera; the same one sets the phone upright at
    the end.)

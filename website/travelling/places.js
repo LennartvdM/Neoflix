@@ -58,7 +58,9 @@
  * not because they are selfish but because they lack the means to share
  * it. It all happens inside their head. They will often wish for
  * telepathy; that doesn't exist (yet), "but the next best thing is rather
- * simple. Show what you see and explain what you do."
+ * simple. Show what you see and explain what you do." (Said as giving,
+ * not as reading: "if only they could read your mind" had, the owner,
+ * 2026-12-23, "a creepy interpretation".)
  *
  * These are Claude's words after the owner's outline, NOT the
  * researcher's. `h` is the sentence, `turn` its last, short half.
@@ -103,8 +105,8 @@ export const STORY = [
     id: "beside",
     tag: "Beside you",
     mark: "They",
-    h: "If only they could read your mind.",
-    turn: "They can’t. Not yet.",
+    h: "If only you could just hand it over.",
+    turn: "Put into words, it blurs.",
   },
   {
     id: "offer",

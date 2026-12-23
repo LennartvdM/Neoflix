@@ -266,7 +266,7 @@ thought without their noticing. The others look at the endoscope, one way
 and then the other. A hand wants something without a word; the ring? no.
 Ends: the thought over their head, bright.
 
-### beside: "If only they could read your mind. They can't. Not yet." (done)
+### beside: "If only you could just hand it over. Put into words, it blurs." (done)
 - *Place* (the owner, 2026-12-22: "the thought is sharp but when he tries to
   vocalize it's blurred"). Small white clouds out of the mouth, one to each
   of the three, that lose focus on the way (`same().blur`): thrown with both

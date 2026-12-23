@@ -37,7 +37,7 @@ const STORY = {
   // What is in the head on the one side; who cannot see it on the other.
   moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.79, 0.3, 0.17, 'middle'], at: [0, 1.6] },
   // The answer to the wish waits until what was said has come over, blurred.
-  beside: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-0.6, 3.2] },
+  beside: { film: [0.635, 0.52, 0.76], words: [0.05, 0.345, 0.25, 'middle'], at: [-0.6, 3.2] },
   // What is asked is asked with the thing held out.
   offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 0.3] },
   // In the corridors the floor is the one quiet thing.

@@ -1,5 +1,5 @@
 /**
- * Beside you: "If only they could read your mind. They can't. Not yet."
+ * Beside you: "If only you could just hand it over. Put into words, it blurs."
  *
  * JOURNEY. The mask off, round the table, and on through the building, with the thought still
  * over their head, as sharp as ever: this has to be told. It swings along

@@ -51,6 +51,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 92. Given, not read (2026-12-23, the owner)
+
+**The owner**, of "If only they could read your mind. They can't. Not yet.": "It conveys the point but it
+also has a creepy interpretation". It did: something is taken from you, and "not yet" is a threat.
+**Now** "If only you could just hand it over. Put into words, it blurs." The wish is the same, but it is
+the doctor's to give; and it says what the picture shows since 2026-12-22, a thought thrown over that
+loses focus on the way. "The next best thing is simple" still answers it.
+**Not taken:** "You try to explain it. It was so much clearer in your head.": funnier, but two stations on
+the answer is "Explain what you do".
+
 ### 91. Nobody through anybody (2026-12-23)
 
 **Expected:** one spot, the doctor setting off in `rounds`; and that is why it was measured first.
