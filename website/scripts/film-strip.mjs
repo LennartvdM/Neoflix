@@ -1,0 +1,88 @@
+/**
+ * film-strip.mjs — looks at the film without the site: draws moments of
+ * a scene (or of the passage from one to the next) on the stage's own
+ * grey, as one contact sheet.
+ *
+ *   node scripts/film-strip.mjs <out.png> <scene[:unit]>[@seconds] ... [--at 0,0.5,1,…] [--cols 4] [--size 640x400] [--upright]
+ *
+ *   node scripts/film-strip.mjs a.png moment beside@3 --at 0,1,2,3,3.5,4,5,6
+ *       opens on `moment`, goes to `beside` at second 3
+ *
+ * `beside@3!` comes back to it from the other side: already arrived.
+ * `--upright`: as in an upright window, the film at the top (try --size 192x370).
+ * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
+ * with the same scene and another unit is a step round the question.
+ */
+import { build } from 'esbuild';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const opt = (name, other) => {
+  const i = args.indexOf(`--${name}`);
+  return i < 0 ? other : args.splice(i, 2)[1];
+};
+const at = opt('at', '0,0.6,1.2,1.8,2.4,3,3.6,4.2,5,6,7.5,9').split(',').map(Number);
+const cols = Number(opt('cols', 4));
+const [w, h] = opt('size', '640x400').split('x').map(Number);
+const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
+const [out, ...steps] = args;
+const plan = steps.map((s) => {
+  const end = s.endsWith('!') ? 'end' : 'start';
+  const [what, sec = '0'] = s.replace(/!$/, '').split('@');
+  const [name, unit = '0'] = what.split(':');
+  return { name, unit: Number(unit), at: Number(sec), end };
+});
+const names = [...new Set(plan.map((p) => p.name))];
+const result = await build({
+  stdin: {
+    contents: `import { makeStage } from './travelling/film/stage.js';
+      import { arrange } from './travelling/captions.js';
+      import { shapeStage } from './travelling/world.js';
+      ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
+      const SCENES = { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} };
+      const canvas = document.createElement('canvas');
+      const stage = makeStage(canvas, SCENES, { shadows: 1024 });
+stage.size(${w}, ${h}, 1);
+      // Upright: every place as the page frames it on a phone (captions.js).
+      const k = ${upright ? `shapeStage(${w}, ${h})` : 0};
+      const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };
+      window.shoot = (plan, times) => {
+        const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
+        let next = 0; const took = [];
+        // Draws the steps in between too, coarsely, as the site would.
+        const all = [...new Set([...times, ...plan.map((p) => p.at)])].sort((a, b) => a - b);
+        all.forEach((t) => {
+          while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
+          const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
+          const n = times.indexOf(t); if (n < 0) return;
+          const x = (n % ${cols}) * ${w}, y = Math.floor(n / ${cols}) * ${h};
+          const g = c.createRadialGradient(x + ${w * 0.6}, y + ${h * 0.1}, 0, x + ${w * 0.5}, y + ${h * 0.5}, ${w * 0.8}); g.addColorStop(0, '#eef4fc'); g.addColorStop(1, '#d0ddec');
+          c.fillStyle = g; c.fillRect(x, y, ${w}, ${h}); c.drawImage(canvas, x, y);
+          c.fillStyle = '#55597a'; c.font = '13px sans-serif'; c.fillText(t.toFixed(2) + ' s', x + 10, y + 20);
+        });
+        return { calls: stage.renderer.info.render.calls, triangles: stage.renderer.info.render.triangles, ms: Math.round(took.reduce((a, b) => a + b, 0) / took.length) };
+      };`,
+    resolveDir: site,
+  },
+  bundle: true,
+  define: { 'import.meta.env.BASE_URL': '"/"' },
+  write: false,
+  format: 'iife',
+  target: 'es2022',
+});
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: cols * w, height: Math.ceil(at.length / cols) * h } });
+const wrong = [];
+page.on('pageerror', (e) => wrong.push(e.message));
+page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && wrong.push(m.text().slice(0, 600)));
+await page.setContent(`<body style="margin:0"><canvas id="sheet" width="${cols * w}" height="${Math.ceil(at.length / cols) * h}"></canvas></body>`);
+await page.addScriptTag({ content: result.outputFiles[0].text });
+const info = await page.evaluate(([p, t]) => window.shoot(p, t), [plan, at]);
+await page.locator('#sheet').screenshot({ path: out });
+await browser.close();
+console.log(out, info, wrong.length ? `\n✗ ${[...new Set(wrong)].join('\n✗ ')}` : 'no errors');
+process.exit(wrong.length ? 1 : 0);

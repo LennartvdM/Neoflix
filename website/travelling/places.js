@@ -1,0 +1,512 @@
+/**
+ * places.js — the world the travelling interface moves through: a grid
+ * of places, one per question per unit.
+ *
+ * Node-safe (plain data, no Vite-only imports), so a build script can
+ * read it too.
+ *
+ * WHOSE WORDS THESE ARE
+ * - `h` (the answer in a few words) and `b` (one to three sentences) were
+ *   shortened by Claude from each unit's own page in
+ *   docs-content/level-1-fundamentals/4.-learning-from-success-stories/
+ *   (`page` in UNITS). An answer that comes from elsewhere says so in
+ *   `from`: names in SOURCES, with "own" for the unit's page when that
+ *   holds a part of it. They are NOT the researcher's wording, and the
+ *   panel says so for each, with the way to the source. Keep that label, or
+ *   replace them with the pages' own sentences, before this is shown as
+ *   anything but a design study.
+ * - `film.line` is the session film's own subtitle, verbatim
+ *   (system/content/session-film.js). `film.frame` names a still in
+ *   public/videos/session/<frame>.webp.
+ *
+ * - `parts` (optional) is `b` again, cut where the answer itself has
+ *   parts: things that stand side by side. `all` is what holds for every
+ *   part. The place you are on shows them as one surface that comes
+ *   apart along its seams when you stay (see README, "Seams"). Same
+ *   sentences as `b`, no new facts; keep the two in step.
+ *
+ * A `null` cell is a unit that has not answered. It is still a place:
+ * it can be travelled to and renders "Not said."
+ *
+ * `film`  = a moment with a line from the subtitles. `face` is where in
+ *           the still the one who says it is (0-1), `wide` how wide the
+ *           still is laid, so that the face is in the part of the card
+ *           that shows. The quote must never stand by somebody else.
+ * `under` = what the question rests on, as [source, short name].
+ * `edge`  = what nobody has said.
+ * `pages` = ids in TOOLBOX_TREE where the published toolbox holds
+ *           pieces of the answer (the "As published" view).
+ *
+ * The full list the eight questions were picked from (twenty-four, with
+ * the toolbox pages each draws on) is in travelling/README.md.
+ */
+
+/**
+ * THE STORY: why anyone would want this at all, as the first stretch of
+ * the path. Four stations on the map, one sentence each, walked like
+ * every other station (the owner, 2026-12: a separate intro is a
+ * cop-out; "it must begin with walking a path at once, so the visitor
+ * gets used to that"). The last one leads into the first question.
+ *
+ * It is said to the one who is good at the work. The owner: the visitor
+ * is not someone who already wants to share; arguing from there is
+ * arguing past the sale. He has to see that what he does stays out of
+ * sight of the people who learn from him, that it is in his black box,
+ * and that he gains from opening it.
+ *
+ * And (2026-12-22): the one who is good at it keeps it to themselves,
+ * not because they are selfish but because they lack the means to share
+ * it. It all happens inside their head. They will often wish for
+ * telepathy; that doesn't exist (yet), "but the next best thing is rather
+ * simple. Show what you see and explain what you do." (Said as giving,
+ * not as reading: "if only they could read your mind" had, the owner,
+ * 2026-12-23, "a creepy interpretation".)
+ *
+ * These are Claude's words after the owner's outline, NOT the
+ * researcher's. `h` is the sentence, `turn` its last, short half.
+ * `mark` is the word that stands huge and faint behind it. The film
+ * beside it (film/DIRECTION.md) shows who stands there and what the box
+ * turns out to hold; `parts` names it: every practical
+ * intervention, also how you are with a patient (the units' own
+ * emphasis, as the owner reports it). `proof` names the place whose
+ * film moment is shown as the evidence; its line is the film's own
+ * subtitle (`film`: the moment itself, when no answer has it).
+ *
+ * The camera is not found, it is offered (2026-12-22): "the character that
+ * can't see the operation at the start is the one who offers it. Now
+ * there's an actual character development arc for the extra at the start."
+ * So the pale one behind that back (`moment`) has the idea (`offer`), and
+ * sets the phone upright at the end (`yours`).
+ *
+ * From the desk on it follows the owner's outline of 2026-12-22: first you
+ * watch it yourself, then one colleague says whether it can be followed,
+ * then a time has to be found ("he doesn't have a group of fans waiting
+ * with bated breath"), then the table, where everyone asks and "finally
+ * aligns"; and then what came of it is packed up for other groups, the
+ * community and documentation, which is where the questions about data and
+ * consent come from (`units` asks them, and leads into the eight). In
+ * between, what the LUMC and the researcher want said: surgery is only the
+ * example, it is about every kind of care (`wider`). And whoever began by
+ * keeping it all in their head ends up teaching others how to get it out
+ * (`teach`; the owner: "a meta joke/lesson … that's when the whole thing
+ * starts again"). How a session is run is not told here: "that isn't
+ * fun" (the questions have it).
+ *
+ * The last one (`closes`) is not on the way in but at the other end:
+ * one step past the last question. It answers the first sentence (what
+ * is in your head) with something to do. What it says to do is the
+ * toolbox's own Quick-start (a familiar routine procedure, a phone,
+ * watching it with those involved, privacy and support arranged
+ * first), and `leads` is the page it goes on to.
+ */
+export const STORY = [
+  { id: "moment", tag: "In your head", mark: "You", h: "The best of what you know happens in your head.", turn: "Nobody else can see it." },
+  {
+    id: "beside",
+    tag: "Beside you",
+    mark: "They",
+    h: "If only you could just hand it over.",
+    turn: "Put into words, it blurs.",
+  },
+  {
+    id: "offer",
+    tag: "An idea",
+    mark: "Here",
+    h: "The next best thing is simple.",
+    turn: "“Would you wear this?”",
+  },
+  {
+    id: "rounds",
+    tag: "A camera on",
+    mark: "See",
+    h: "Show what you see.",
+    turn: "No more looking at your back.",
+    on: "Take a door",
+  },
+  {
+    id: "film",
+    tag: "On film",
+    mark: "Film",
+    h: "Explain what you do.",
+    turn: "Now it’s out of your head.",
+    parts: ["Your hands.", "Your words.", "Your way with a patient."],
+    on: "Take it to your desk",
+  },
+  {
+    id: "desk",
+    tag: "Your desk",
+    mark: "First",
+    h: "You see it first.",
+    turn: "And now?",
+    on: "Take notes",
+  },
+  {
+    id: "notes",
+    tag: "Your notes",
+    mark: "Why",
+    h: "Write down what you see.",
+    turn: "What goes further is up to you.",
+    on: "Show a colleague",
+  },
+  {
+    id: "peer",
+    tag: "One colleague",
+    mark: "Two",
+    h: "Then show one colleague.",
+    turn: "Can they follow it?",
+    proof: { q: 5, u: 0 },
+    on: "Plan a session",
+  },
+  {
+    id: "plan",
+    tag: "On the calendar",
+    mark: "When",
+    h: "Nobody is waiting for it.",
+    turn: "So find a time that suits everyone.",
+    on: "Take it to the table",
+  },
+  {
+    id: "together",
+    tag: "Round the table",
+    mark: "We",
+    h: "Then watch it together.",
+    turn: "They ask. Now they see it too.",
+    film: { frame: "p109", face: [0.36, 0.33], wide: 620, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
+    on: "Pack it up",
+  },
+  {
+    id: "packet",
+    tag: "Passed on",
+    mark: "On",
+    h: "Pack up what you learned.",
+    turn: "So others can use it too.",
+    parts: ["Other groups.", "The community.", "Documentation."],
+  },
+  {
+    id: "wider",
+    tag: "Not only surgery",
+    mark: "All",
+    h: "It isn’t only about surgery.",
+    turn: "Film what you want to pass on.",
+    parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
+  },
+  {
+    id: "teach",
+    tag: "Your turn to teach",
+    mark: "Again",
+    h: "Then others want to do it too.",
+    turn: "Show them how. And it starts again.",
+  },
+  {
+    id: "units",
+    tag: "Four units",
+    mark: "Four",
+    h: "Who may see it? How long is it kept?",
+    turn: "Four neonatal units had to decide. Ask them how.",
+  },
+  {
+    id: "yours",
+    closes: true,
+    tag: "Your unit",
+    mark: "Now",
+    h: "Film something you do well.",
+    turn: "Watch it with those beside you.",
+    parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
+    leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
+  },
+];
+
+export const UNITS = [
+  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands" },
+  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria" },
+  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
+  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia" },
+];
+
+export const QUESTIONS = [
+  {
+    slug: "what-is-recorded",
+    short: "What is recorded",
+    question: "What do you record?",
+    cells: [
+      {
+        h: "Every birth, hands only.",
+        b: "Two fixed cameras film each stabilization: hands and infant, no sound. Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound.",
+        parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound."],
+        film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
+      },
+      {
+        h: "The longest list.",
+        b: "Delivery-room care, breathing support, lines, punctures, surgery. Fixed cameras and glasses, with faces and sound.",
+      },
+      {
+        h: "The bed, from above.",
+        b: "A bird’s-eye view of the resuscitation bed, a wide angle and the monitor, with sound. Mobile and eye-tracking devices on the unit.",
+      },
+      {
+        h: "One camera, on magnets.",
+        b: "A single action camera fixed to the resuscitaire, with a wide lens that also takes in the monitor. It overheats.",
+      },
+    ],
+    under: [["Paper 1", "Narrative review"], ["Toolbox 6", "Recording equipment"]],
+    edge: "Outside a neonatal unit. No one has described theirs.",
+    pages: ["w-quick", "c3.3", "c5.2", "c6", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "the-familys-say",
+    short: "The family’s say",
+    question: "Does the family have to agree?",
+    cells: [
+      {
+        h: "Not asked.",
+        b: "Recording is for quality of care, so no consent is asked. If family are visible, they are asked before the video is reviewed.",
+      },
+      {
+        h: "An opt-out.",
+        b: "Parents are not asked, but receive a questionnaire that lets them opt out.",
+      },
+      {
+        h: "Inside admission consent.",
+        b: "Parents consent on admission, with an opt-out. Use after 28 or 45 days means asking again.",
+      },
+      {
+        h: "Waived.",
+        b: "A waiver since 2019 for teaching and quality. Research and conferences are asked for separately.",
+      },
+    ],
+    under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
+    edge: "Where the patient is an adult, and awake.",
+    pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "the-staffs-say",
+    short: "The staff’s say",
+    question: "Do the staff have to agree?",
+    cells: [
+      {
+        h: "Three times.",
+        b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and the video is then not used.",
+        parts: ["Before recording.", "After it.", "Before a session."],
+        all: "Anyone can say no at any of the three, and the video is then not used.",
+      },
+      {
+        h: "Verbally.",
+        b: "Verbal consent from the staff involved.",
+      },
+      {
+        h: "They are told.",
+        b: "Staff are informed. No consent is needed to record or review; it is needed to teach with the video outside the unit.",
+      },
+      {
+        h: "A word, then a signature.",
+        b: "A verbal yes before filming and a firmer one before review. The session’s sign-in sheet doubles as agreement to its rules.",
+        parts: ["A verbal yes before filming.", "A firmer one before review."],
+        all: "The session’s sign-in sheet doubles as agreement to its rules.",
+      },
+    ],
+    under: [["Paper 2", "What it is like"], ["Paper 4", "The guideline"]],
+    edge: "Whether asking three times is what fills the room.",
+    pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "the-family-sees-it",
+    short: "The family sees it",
+    question: "Can the family see it?",
+    cells: [
+      {
+        h: "Yes, and they keep a copy.",
+        b: "Parents can watch the hands-only recording of their child’s birth and ask for a copy. What they say goes into the sessions.",
+      },
+      {
+        h: "Yes.",
+        b: "Recordings are also used for review with parents.",
+      },
+      {
+        h: "No.",
+        b: "Videos are not shown to parents.",
+      },
+      {
+        h: "No.",
+        b: "Recordings are not shared with parents.",
+      },
+    ],
+    under: [["den Boer 2021", "Parents who watched"], ["Toolbox 13.3", "Parents’ view"]],
+    edge: "What Vienna’s parents said.",
+    pages: ["c3.1", "c13.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "kept-for",
+    short: "Kept for",
+    question: "How long is it kept?",
+    cells: [
+      {
+        h: "Until the session.",
+        b: "Recordings with faces are deleted after use. Hands-only recordings stay in the medical record.",
+        parts: ["Recordings with faces are deleted after use.", "Hands-only recordings stay in the medical record."],
+      },
+      null,
+      {
+        h: "28 days, or 45.",
+        b: "Deleted after 28 days at one hospital and 45 at the other, unless parents consent to longer.",
+        parts: ["Deleted after 28 days at one hospital.", "After 45 at the other."],
+        all: "Unless parents consent to longer.",
+      },
+      {
+        h: "Seven years.",
+        b: "Kept under a project number for seven years, as the state requires.",
+      },
+    ],
+    under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
+    edge: "Whether a recording can be used in court.",
+    pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
+  },
+  {
+    slug: "the-first-look",
+    short: "The first look",
+    question: "Who sees it first?",
+    cells: [
+      {
+        h: "The people in it.",
+        from: ["Toolbox 10"],
+        b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
+        film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
+      },
+      null,
+      {
+        h: "Whoever wants to.",
+        b: "Staff can watch their own recordings alone, or come to a session.",
+      },
+      {
+        h: "One to one.",
+        b: "Ten private coaching sessions so far, and a study of them under way.",
+      },
+    ],
+    under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
+    edge: "What Melbourne’s coaching study found.",
+    pages: ["c10", "c10.1", "u-P", "u-M"],
+  },
+  {
+    slug: "the-room",
+    short: "The room",
+    question: "Who is in the room?",
+    cells: [
+      {
+        h: "Doctors and nurses, together.",
+        from: ["own", "Toolbox 2.3"],
+        b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
+        film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
+      },
+      {
+        h: "Everyone who gives care.",
+        b: "Review with staff of all disciplines. How often is not said.",
+      },
+      {
+        h: "The fellows run it.",
+        b: "Unit-wide review six times a year, led by fellows.",
+      },
+      {
+        h: "Doctors and nurses, apart.",
+        b: "Sessions for junior doctors and for nurses are held separately. A few are mixed.",
+        parts: ["Sessions for junior doctors.", "Sessions for nurses."],
+        all: "Held separately. A few are mixed.",
+      },
+    ],
+    under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "The session"]],
+    edge: "Together or apart. No one has compared.",
+    pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "what-changed",
+    short: "What changed",
+    question: "What changed because of it?",
+    cells: [
+      {
+        h: "Gloves, words, a time-out.",
+        from: ["Paper 3"],
+        b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
+        parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
+        all: "Each was checked on a later recording.",
+        film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
+      },
+      {
+        h: "What it saw in Leiden.",
+        from: ["Paper 6"],
+        b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
+        parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],
+        all: "After five joint sessions.",
+      },
+      null,
+      null,
+    ],
+    under: [["Paper 3", "Record, reflect, refine"], ["Paper 6", "Two units"]],
+    edge: "What Philadelphia and Melbourne changed.",
+    pages: ["c12", "c13", "c13.3", "c18"],
+  },
+];
+
+// The published toolbox's own tree, as far as these questions touch it.
+/**
+ * Where each source named in `under` or `from` can be read: a page of this site
+ * (`to`), or the publisher's when it is not one of ours (`doi`; both den
+ * Boer papers are cited by the toolbox, at 3.2 and 3.1). The papers are
+ * numbered in the order of /publications. smoke-check.mjs fails the
+ * build when a page is not there.
+ */
+export const SOURCES = {
+  "Paper 1": { to: "/publications/narrative-review", title: "Video recording emergency care and video-reflection to improve patient care" },
+  "Paper 2": { to: "/publications/providers-perspective", title: "Using the providers’ perspective on video review of neonatal procedures to create a roadmap" },
+  "Paper 3": { to: "/publications/record-reflect-refine", title: "Record, reflect and refine" },
+  "Paper 4": { to: "/publications/practical-guidance", title: "Implementing and redefining video review of real-time neonatal procedures using action research" },
+  "Paper 6": { to: "/publications/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
+  "Toolbox 2.3": { to: "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks", title: "Resources" },
+  "Toolbox 3.1": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe", title: "Safe" },
+  "Toolbox 3.2": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple", title: "Simple" },
+  "Toolbox 6": { to: "/toolbox/level-2-in-action/6.-recording-equipment", title: "Recording equipment" },
+  "Toolbox 10": { to: "/toolbox/level-2-in-action/10.-previewing", title: "Previewing" },
+  "Toolbox 10.1": { to: "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing", title: "Questions to ask during previewing" },
+  "Toolbox 11.1": { to: "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session", title: "Getting the most out of your Neoflix session" },
+  "Toolbox 13.3": { to: "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices", title: "Learning from variety or best practices" },
+  FAQ: { to: "/toolbox/welcome/quick-start/faqs", title: "Frequently asked questions" },
+  "den Boer 2018": { doi: "10.1136/archdischild-2017-314191", title: "Ethical dilemmas of recording and reviewing neonatal resuscitation" },
+  "den Boer 2021": { doi: "10.1136/archdischild-2020-320059", title: "Reviewing recordings of neonatal resuscitation with parents" },
+};
+
+export const TOOLBOX_TREE = [
+  {"level": "Welcome"},
+  {"id": "w-quick", "label": "Quick-start", "sub": false, "to": "/toolbox/welcome/quick-start"},
+  {"id": "w-faq", "label": "FAQ’s", "sub": true, "to": "/toolbox/welcome/quick-start/faqs"},
+  {"level": "Level 1: Fundamentals"},
+  {"id": "c1", "label": "1. Preproduction", "sub": false, "to": "/toolbox/level-1-fundamentals/1.-preproduction"},
+  {"id": "c2", "label": "2. Planning your initiative", "sub": false, "to": "/toolbox/level-1-fundamentals/2.-planning-your-initiative"},
+  {"id": "c2.3", "label": "2.3 Resources", "sub": true, "to": "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks"},
+  {"id": "c3", "label": "3. Safe, Simple & Small", "sub": false, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small"},
+  {"id": "c3.1", "label": "3.1 Safe", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.1-safe"},
+  {"id": "c3.2", "label": "3.2 Simple", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple"},
+  {"id": "c3.3", "label": "3.3 Small", "sub": true, "to": "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.3-small"},
+  {"id": "c4", "label": "4. Learning from success stories", "sub": false, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories"},
+  {"id": "u-P", "label": "NICU in Philadelphia", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa"},
+  {"id": "u-V", "label": "NICU in Vienna", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria"},
+  {"id": "u-M", "label": "NICU in Melbourne", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia"},
+  {"id": "u-L", "label": "NICU in Leiden", "sub": true, "to": "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands"},
+  {"level": "Level 2: In action"},
+  {"id": "c5", "label": "5. Preparation and Consent", "sub": false, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent"},
+  {"id": "c5.1", "label": "5.1 Obtain Consent", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent"},
+  {"id": "c5.2", "label": "5.2 Case selection", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.2-case-selection"},
+  {"id": "c5.3", "label": "5.3 Privacy Considerations", "sub": true, "to": "/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations"},
+  {"id": "c6", "label": "6. Recording equipment", "sub": false, "to": "/toolbox/level-2-in-action/6.-recording-equipment"},
+  {"id": "c7", "label": "7. Creating footage", "sub": false, "to": "/toolbox/level-2-in-action/7.-creating-footage"},
+  {"id": "c8", "label": "8. Recording during the Intervention", "sub": false, "to": "/toolbox/level-2-in-action/8.-recording-during-the-intervention"},
+  {"id": "c9", "label": "9. After the Intervention", "sub": false, "to": "/toolbox/level-2-in-action/9.-after-the-intervention"},
+  {"id": "c9.1", "label": "9.1 File Transfer and Backup", "sub": true, "to": "/toolbox/level-2-in-action/9.-after-the-intervention/9.1-file-transfer-and-backup"},
+  {"id": "c9.3", "label": "9.3 Metadata and Archiving", "sub": true, "to": "/toolbox/level-2-in-action/9.-after-the-intervention/9.3-metadata-and-archiving"},
+  {"id": "c10", "label": "10. Previewing", "sub": false, "to": "/toolbox/level-2-in-action/10.-previewing"},
+  {"id": "c10.1", "label": "10.1 Questions to ask during previewing", "sub": true, "to": "/toolbox/level-2-in-action/10.-previewing/10.1-questions-to-ask-during-previewing"},
+  {"id": "c11", "label": "11. Let’s Neoflix", "sub": false, "to": "/toolbox/level-2-in-action/11.-lets-neoflix"},
+  {"id": "c11.1", "label": "11.1 Getting the most out of your session", "sub": true, "to": "/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session"},
+  {"id": "c12", "label": "12. Improving Care", "sub": false, "to": "/toolbox/level-2-in-action/12.-improving-care-through-the-neoflix-approach"},
+  {"id": "c13", "label": "13. The Neoflix approach", "sub": false, "to": "/toolbox/level-2-in-action/13.1-the-neoflix-approach"},
+  {"id": "c13.3", "label": "Learning from variety", "sub": true, "to": "/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.3-learning-from-variety-or-best-practices"},
+  {"level": "Level 3: Growth"},
+  {"id": "c17", "label": "17. Continuous Improvement", "sub": false, "to": "/toolbox/level-3-growth/17.-continuous-improvement"},
+  {"id": "c18", "label": "18. Expanding Your Video Program", "sub": false, "to": "/toolbox/level-3-growth/18.-expanding-your-video-program"},
+];

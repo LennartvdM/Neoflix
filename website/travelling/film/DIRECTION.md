@@ -1,0 +1,630 @@
+# The film
+
+The owner, 2026-12-22: "Maybe the problem is that the block of text is the
+only thing we're giving the user to focus on. But it should be the role of
+a caption to the real slide. And the real slide would be some spectacular
+animated abstract cartoon that tells the story. And you can do that for
+each transition (not just the destination but the transition itself has a
+story). […] That gives the user something stable and coherent to focus on
+and it makes the site feel more calmer."
+
+So: one film that never cuts. The visitor scrolls; the film travels on
+(**the journey**) and arrives (**the place**). The words stand in the picture
+("The captions can be wherever the animations need them to be", the owner,
+2026-12-22): `../captions.js` says where, and moves the frame aside for them.
+So leave wall or floor free on one side, or over people's heads.
+
+## The one story
+
+The hero is **what you know**: two hands round a child, and the
+**thread** of light they draw. The owner, 2026-12-22: the leading
+professional keeps it to themselves, "not because they're selfish but
+because they lack the means to share it", so it all happens "inside their
+head or in a thought bubble without anyone to access this". One picture,
+first in a thought, then on a screen: it is the same picture
+(`headcam.js`), and that is the whole argument.
+
+1. Someone works; above their head is all of it, bright. A whole team stands
+   round them: one across the table, one with a tray, one on their toes
+   behind their back. All they share is the endoscope's picture, a round
+   tunnel with nothing beside it. (`moment`)
+2. They try to put it into words. In their head it stays sharp; what comes
+   out of their mouth, and is over the others' heads then, is the same
+   picture **out of focus**. (`beside`)
+3. The pale one, who only ever saw that back, has an idea: a camera. They
+   bring it, the other puts it on, and the thought goes in behind it.
+   (`offer`) Through it we walk the corridors with them, for as long as we
+   like. (`rounds`)
+4. We go on: they take the nearest door, and there is the table. They tell
+   what they do (the voice along the foot of the picture), and it becomes a
+   **recording**: a screen, that someone holds over their head, exactly
+   where the thought was. (`onfilm`)
+5. It has to be carried. First to their own desk, high over the city, where
+   they watch it alone and do not know yet what to do with it. (`desk`) Then
+   they do: they draw it on an empty board (almost right), and stick three questions on
+   the screen. (`notes`) Then one colleague: can they follow it? They
+   can't, for the drawing was wrong; it is drawn once more. (`peer`)
+   Then nobody is waiting; a time has to be found that suits everyone.
+   (`plan`) Then a round table, questions, and the same thread over every
+   head. (`together`) What came of it is packed and goes on, to another
+   group, the community, the cabinet. (`packet`) It isn't only about
+   surgery. (`wider`) Then others want to do it too, and it all starts again,
+   this time drawn on a whiteboard. (`teach`) And who may see it, and for how long? Four units had to
+   decide. (`units`)
+6. Eight questions are eight things that happen to that recording: what is
+   in it, who it belongs to, who may stop it, who may see it, how long it
+   lasts, who opens it, who sits round it, what comes out of it again.
+7. It ends where it began, at the same table (`work.js`), with a phone
+   beside it, set upright by that same pale one; and then the thought that was over one head is over four.
+   (`yours`)
+
+## Where it takes place
+
+One long building (`building.js`, round 26 in EXPLORATION.md). It is
+a working hospital: people are about everywhere in it (`passers.js`), on
+their way, and none of them is a crowd. The recording
+travels along its corridor; every place is an opening in the wall, with a
+ring on the floor. The stage does this for every scene: at 68% of the journey
+(`ARRIVE`) you are there, so what a scene asks comes under way and what it
+answers comes in the place. The wall stands at z = -6.6 and is open from
+-5.5 to 5.5. When a visitor moves on, a scene's own things stay behind with
+the place, unless the next one says it goes on with them (`along: '<name>'`).
+
+## What it looks like
+
+- **Porcelain toys in a pale void.** Matte, soft, rounded, heavy enough to
+  have a shadow. Abstract, a little funny, never cute for its own sake.
+- **Cold palette only** (`INK`, `ROLE` in kit.js). No red, orange, yellow,
+  pink, brown, beige. The thread (indigo to mint) is the one thing that
+  shines; anything else that glows must have to do with it or with the
+  child's breath.
+- **Nothing black or near it** (the owner, 2026-12-22: "remove the black
+  elements out of the animations, it's jarring"). The darkest things are the
+  slate of a wheel and the indigo of ink. There are no dark cards any more either.
+- **No faces, letters, numbers, logos, ticks, crosses or question marks.**
+  A "no" is something that closes, stops or turns away. A number is a
+  count of things. (Only the building has numbers: the questions', on its walls.)
+- **The child is always well.** Never still, never dropped, never alone in
+  an alarming way; it breathes in every shot it is in.
+- Nobody is a villain. A unit that answers "no" has its reasons: show the
+  arrangement, not a judgement.
+
+## The tone: recognisable, and dry
+
+The owner, 2026-12-22, asked for something of the spirit of the web comic
+Work Chronicles, "without stealing the actual style"; and then: it "does
+have faces but the style works without faces (and that's probably better
+for a sterile corporate medical environment) but the rest of the style is
+good reference". So none of its characters, lines, words or jokes, and no
+faces. What we do learn from it:
+
+- **What people at work recognise** is the subject, with the relief of "so
+  it is not just us".
+- **Large heads on small, plain bodies.** A head is most of what one sees,
+  so a small turn of it is an event. Ours wear a theatre cap in their own
+  tone (`person`, `capGeometry` in `kit.js`), which leaves the front free:
+  without a face one still sees at once who looks where. It is tied at the
+  back with two strings of its colour. **A cap is for who is medical**:
+  patients, families, the janitor have hair (`hair`); a newborn has its own
+  little hat. **A mask is for the table**, nowhere else.
+- *Two who stand close and face each other are kissing* (the owner,
+  2026-12-23): without faces nothing says otherwise. Who argues does it from
+  a distance, with the arms; who comes close comes from behind.
+- **The picture holds still and one thing changes.** During a dry beat the
+  camera, the frame and everybody else stand still.
+- **Nothing in the background**, two or three people, side by side, turned
+  a little towards us. Someone leaning into the picture from its edge.
+- **The silent panel**: the moment in which nobody does anything comes
+  just before the reaction, and it is what makes it funny.
+
+- **One dry beat per scene, or per unit.** Something small that everyone
+  on a ward has seen: the last one in, three people who nod at what they
+  did not see, the one who is asked for the third time, a camera that
+  gives up and everybody waits.
+- **It is in the timing**: something happens, nothing happens (a second
+  of stillness, a little too long), and then a small reaction, a head that
+  turns, one look at us. No slapstick, no bouncing, nothing that shouts.
+  Who misses it misses no information.
+- **We laugh at ourselves.** At being human at work: hierarchy, habits,
+  meetings, equipment. Never at the child, the parents, someone who says
+  no, or how a unit has arranged it. Nothing goes wrong with the care.
+- It comes late in the loop, after the answer has been told, and it is
+  the first thing to go if it makes the answer less clear.
+
+## How it moves
+
+- **Calm.** One thing happens at a time and there is one place to look.
+  No shake, flash, flicker, spin for its own sake, or fast zoom. A thing
+  that crosses the picture takes at least a second. Rest between beats.
+- **The hero holds the middle.** It may turn, open, grow, shrink, lift,
+  but the eye must be able to stay near the centre. If it has to go
+  somewhere, the camera goes with it.
+- **Never a cut, never a pop.** Things grow, slide, rise, close, come from
+  outside. Outside is further than it looks: a picture beside its words can
+  show 9 units to one side (`../captions.js`), more where the camera turns. Colours blend slowly, and nothing large goes from dark to light
+  or back while it is being looked at.
+- **What you leave stays as it is until it is out of the window, and what is at the next place already stands there.** Nothing flies
+  through the corridor by itself: somebody carries it. Everything stands on something. (The owner, 2026-12-23: "messy … buggy, incomplete, shoddy".)
+- **A visitor may look for themselves** (`picks`, `holds` in stage.js; `opens` in `../captions.js`): point at a room and it opens. Before they
+  walk past what they have not seen it nudges, once.
+- **The journey tells something too.** 3.5 to 5.5 seconds in which the
+  last question turns into this one. It must make sense without words.
+  The visitor flies as long as it lasts (`journey`), with the question in
+  view and the answer not yet: it lands with the film. So the journey asks
+  and shows, and the words are the last word.
+- **The place breathes.** After the journey a loop of 8 to 14 seconds that
+  keeps telling the answer, quietly, with stillness in it.
+- **Spectacular is the idea made visible**, large and beautifully lit, not
+  more things on the stage.
+
+## It lives on, it is held by hand, and it is measured
+
+The owner, 2026-12-22, about three things at once. They hold for every scene.
+
+- **Nobody loops, nobody gives up.** After its piece a scene goes on by
+  itself, never the same: no `% LOOP`. Everyone gets a handful of things they
+  do, and `improv.js` picks: `improv` for whole acts, `glances` for where one
+  looks, `settles` for what is held and moves on. The example is
+  `scenes/moment.js` (`TRIES`, from "and on it goes"). Whoever wanted
+  something still wants it: the fun is in what they come up with next, and in
+  the others who don't notice. Long rests in between; one thing at a time.
+- **In a room the camera stands still** (`operator.js`; the owner, 2026-12-23:
+  "There's multiple moments where it's appropriate to fix the camera, like when
+  they're in a room"). One picture per room, wide enough for all that happens
+  there; scenes in the same room share the very same one (`ROOMS`), so from
+  one slide to the next there nothing moves but who is in it. A scene says
+  where the picture should be (`cam`): constants, no `seg` to go closer for a
+  moment. Something is small? Make it bigger, or have them hold it up. When the
+  picture has to become another one (out of someone's eyes, another unit's
+  room), it goes there in one movement, and that is the last of it.
+- **And they walk along themselves** (`follower`, same file; the owner,
+  2026-12-23: "The camera is bound to the protagonist rather than being its
+  own agent. It should track the protagonist but at the camera man's
+  discretion, which also means it has inertia and slight overshoots"). Between
+  two places whoever holds it has a place and a weight of their own in the
+  building: off a moment late, after him, a little past him, and back. And a
+  mild hop up and over to every next room. Only into
+  someone's eyes is one movement, without any discretion: `cam.dives` (0 to 1).
+- **The words can follow.** Where the things an answer names come one after
+  another, the scene says which it is showing (`tells.now`, from 0; -1 when
+  none), and Words.jsx lets that part stand out.
+- **Nothing trembles and nothing leaps.** That is not to be seen on a contact
+  sheet. `node scripts/travelling-motion.mjs <scene> --from 2 --for 60` plays
+  a scene, follows everyone in it and says who leaps, who shakes, and who
+  does the same again. The usual cause: `sin(t * fast)` where `fast` changes.
+  One tempo; let how MUCH vary. The other one: `on ? a : b` where `a` and `b`
+  are not in the same place at that moment.
+
+## How it is made
+
+`kit.js` cast, stuff, timing · `hero.js` the hero · `carry.js` the hero as a thing one carries · `stage.js` light,
+camera, who is on · `acting.js` how to act (keyframes, exact grips, squash) ·
+`scenes/<name>.js` one file per scene; `troupe.js`, `round.js` and
+`wider-acts.js` help several people act in one ·
+`improv.js` going on without a loop, `life.js` and `lives.js` for one and for several, `marker.js` drawings on a whiteboard; `operator.js` who holds the camera ·
+`scripts/film-strip.mjs` draws a contact sheet, `scripts/travelling-motion.mjs` measures. Read `kit.js`, `hero.js`
+and `scenes/moment.js`, `scenes/beside.js` (the two finished examples:
+their level is the standard).
+
+A scene is a function that returns
+
+```js
+{ group,        // THREE.Group with everything of its own, added to the stage
+  journey: 4.5, // seconds from the start until the place is reached
+  still: 9,     // the second at which one single picture tells it best
+  turn: 1.5,    // the longest passage from one unit to another, if not this; or (from, to) => seconds
+  update({ t, entered, unit, prev, since, out, clock, hero, cam }) {} }
+```
+
+`update` is called every frame and must draw the moment **from its
+arguments alone** (no state kept between frames, no `Math.random`, no
+`Date`): the same arguments give the same picture.
+
+- `t` seconds since this scene began (the journey is `t < journey`). It
+  can start beyond `journey` when the visitor comes back from the other
+  side, so everything must also be right when it begins there.
+- `entered` seconds since the visitor came to this scene, from either
+  side: coming back, `t` begins past the journey and `entered` at 0. Let
+  actors grow in on this one. Or give the scene `rides: true`: then all of it
+  comes along with the room, and it never notices (all questions but the first).
+- `unit` 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne; `prev` the unit
+  before it in this same scene, or null; `since` seconds since this unit
+  was chosen, `prevSince` the same for the one before. Let a unit's loop
+  run on its own `since`, so that it begins at its beginning. Going round a question is a change **within** the scene: go
+  from `prev`'s picture to `unit`'s in about 1.5 seconds. On arrival
+  `since` starts running at 60% of the journey, `prev` null. A step that
+  comes in the middle of a passage waits until it is over (`turn`).
+- `out` 0 to 1 when the visitor has moved on: by 1 everything in `group`
+  must be gone, gracefully (shrink, sink, slide out). Actors' own loops
+  go on meanwhile.
+- `hero`, `cam`: plain numbers, handed over fresh every frame at `HOME`
+  and `CAMERA_HOME`; change what differs. The stage blends from the scene
+  before in the first second, so at `t = 0` start from about where the
+  last scene left the hero (see the storyboard) and take it from there.
+  When leaving, what you do to them is ignored.
+- `clock` runs on for ever: use it for idle life (`bob`), so nothing jumps.
+
+The frame: about 1.55 wide to 1 high. At z = 0 the camera at home sees x
+from -4.3 to 4.3 and y from -1.4 to 4.2, floor at y = 0. The outer tenth is feathered
+away on every side, so nothing that matters goes there; things may come
+in and go out through it.
+
+Cost: under 160 draw calls and 350,000 triangles in any frame, and no new
+geometry or material inside `update` (use `motes` for many small things,
+share materials). Only `three` and the kit; no pictures, no text.
+
+Do not change `kit.js`, `hero.js` or `stage.js`: seven people build on
+them. A helper you need goes in your own file.
+
+## The storyboards
+
+`HOME` = the porcelain box, open, glass over it, hands and child and the
+whole thread inside. A question scene begins and ends there unless it says
+otherwise, so that any two fit together.
+
+One person walks through the whole way in, up to `units` (`thinker.js`): the scene that is
+on takes them over where they are.
+
+### moment: "The best of what you know happens in your head. Nobody else can see it." (done)
+The pale one at the back does everything to see past that back: over the
+shoulder, under the elbow, a jump that brings their head right beside the
+thought without their noticing. The others look at the endoscope, one way
+and then the other. A hand wants something without a word; the ring? no.
+Ends: the thought over their head, bright.
+
+### beside: "If only you could just hand it over. Put into words, it blurs." (done)
+- *Journey*: a time-out (the owner, 2026-12-23: "more like a team coach taking
+  a T break and huddle", "his crew should be right behind him (but they have
+  inertia, he leads)"). The very three from the table; near, at walking pace,
+  past a bed and a balloon; heads together, a hand on two shoulders, and the
+  last one jumps to see over them.
+- *Place* (the owner, 2026-12-22: "the thought is sharp but when he tries to
+  vocalize it's blurred"). Small white clouds out of the mouth, one to each
+  of the three, that lose focus on the way (`same().blur`): thrown with both
+  hands, caught, held upside down, compared. Then the doctor jumps for their
+  own thought, and it jumps along.
+- Ends: the thought over their head, bright. No box: the hero is out of
+  sight until `onfilm` needs a screen.
+
+### offer: "The next best thing is simple. 'Would you wear this?'" (done)
+
+The turning point (the owner, 2026-12-22: "that's the most important step …
+it shouldn't be found, the character that can't see the operation at the
+start is the one who offers it"). What they heard, out of focus, dissolves.
+Over the pale one, who stood behind that back, comes a thought of their
+own, small and sharp: a camera. They jump, pluck it out, wipe the lens, and
+hold it out. A finger on it, as if it were hot; both hands take it, and it
+stays on by itself. Whoever it looks at stands up straight. Then the great
+thought goes in behind it, and its light goes on. Behind them a doctor of
+flesh and blood does the same, in the same second (`broll.js`).
+And then: how does it look? It isn't much of a fashion statement, so nobody
+knows what to say. They look at each other, one nods a little too long,
+someone claps, alone; the pale one, who thought of it, looks at us.
+(`VERDICTS`; the owner: "awkward glances at each other", "just subtle comedy".)
+
+### Footage of real people (`broll.js`)
+
+Snippets of the researcher's film and of the toolbox's own clips, large,
+behind the actors, without an edge, in their own colours. "Mainly there to
+prove that humans are already doing it": so only where someone in the scene
+does the very same thing, and in time with them. Each plays once and is gone for
+as long as you are there (the owner: "their job was to show evidence of real
+life people and that's all they ever had to do"). Never sound, one to a
+scene. It is the only thing in the film that is not in its inks.
+On a screen it does have an edge: at the end (`yours`) the phone shows who sets
+one up like that, seen from the camera.
+
+### rounds: "Show what you see. No more looking at your back."
+- *Journey.* The thought goes back into the head; on the forehead is
+  a camera. They walk on, what it sees going ahead of them as a pyramid of
+  light. We go after them and into the back of their head.
+- *Place* (the owner, 2026-12-22: "the doctor can roam the corridors at
+  random in a loop until the user scrolls forwards"). A hospital without an
+  end (`corridors.js`): one crossing over and over, left, right or on, a
+  glance round every corner and at whoever stands there. Where they are is
+  a function of the clock. It is the one place that waits for nothing.
+  He is in no hurry: slower where there are people, to the other side in good
+  time, and past before he comes back to the middle (`steer`). Nobody is ever
+  walked through; the build measures it (`scripts/travelling-corridors.mjs`).
+
+### onfilm: "Explain what you do. Now it's out of your head."
+**Who is in that room (the owner, 2026-12-23): "part of the point is that the
+assistants are standing behind him or facing away from him (checking monitors
+or managing tools/drugs) so they can't catch what he's doing […] But some of
+the crew should be in his shot still because it's compelling."** So: one across
+the table faces us, and someone who is here to learn tries to see past that
+back. All the others (six) have their backs to him and work of their own: a
+monitor, the breathing, two benches, the medicines. Whoever is added here gets
+something to do, away from the table. The same crew is in every recording.
+
+Parts: your hands, your words, your way with a patient.
+- *Journey* ("then the doctor finds the closest door where miraculously the
+  operating floor is and he can start"). A light goes on over the nearest
+  door ahead, their eyes go there, it slides aside, and the table is behind
+  it: any door will do. How long that takes depends on how far the door is
+  (`ready`, a `journey` that is worked out at the moment of going). A
+  colleague, a child, our own two hands. The colleague looks at us and
+  nods. Then the picture has an edge, it is a screen, we step back, and
+  someone is holding it. They hoist it over their head.
+- *Two cameras.* What is recorded is a film of its own, with its own room
+  and lens (`headcam.js`), on a head that nobody steers: eyes that jump and
+  go a little too far, feet, breath, a tilt (`handheld.js`). It goes on
+  being restless on the screen. Ours stands still by then. That difference
+  is how one sees that it is a recording; never ease the one or shake the
+  other.
+- *The hands* (`hands.js`, `handiwork.js`): surgical gloves,
+  thin and tight, no creases drawn on them ("a bit too literal", the owner,
+  of white cartoon gloves). The arms are sturdy ("creepy like Tim Burton", of
+  thin ones). *What one sees follows from what one doesn't* (the owner,
+  2026-12-23: "the elbows don't need to be on screen. But they determine the
+  position and movement of the arms"): the shoulder stays, the elbow hangs
+  from it below the picture, the forearm (a hand and a quarter long) swings
+  about it and comes up from the corner, the wrist does the rest. And what
+  is fine is held as a pen is: forefinger on it, thumb against it, middle
+  finger under it, its tail in the web of the thumb; the thread comes from
+  its point. Look with `scripts/hands-bench.mjs`, from the side and from above
+  too: from the eye alone a wrong arm only looks "weird". *The other hand does
+  one thing* (the owner, 2026-12-23: "needs to do less and his fingers
+  shouldn't curl outward. Maybe simply carefully holding the loop he's
+  drawing is enough"): it holds the loop, between forefinger and thumb, from
+  below, the rest tucked under it, and it keeps still. They put the gloves on first: two tugs, one far too long, and it snaps;
+  everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's.
+- *Place.* It has a weight: it leans over, they go after it.
+
+### desk: "You see it first. And now?"
+- *Journey* (the owner: "the doctor phsycially carries a large screen, and
+  that screen still shows the recording as the screen moves through being
+  carried"). Through the building with it over their head (`carry.js`).
+  Where the wall opens there is a window this time, and a city (`office.js`;
+  it is cut to the window in its shader, for the floor is transparent).
+- *Place.* It is day, the board is empty, and they have no idea yet (the owner:
+  "he watches it, gets bored, spins his chair, starts walking to the back, to
+  the window, gazing outside. Sips a cup of coffee, notices its cold gets a
+  fresh cup of coffee, arbitrarily repeats these motions in random order
+  because he's idle until the next scroll"). Never the same order twice.
+
+### notes: "Write down what you see. What goes further is up to you."
+- *Journey.* None: same room. From wherever they were idling, back to the desk.
+- *Place.* (The owner: "He should physically draw … sophisticated pixar
+  manouvres".) Off on the chair, the curve on the board with all of them,
+  three notes beside it, and those carried to the screen's edge, the third on
+  the forehead. Who comes back finds them there, with all of it done.
+
+### peer: "Then show one colleague. Can they follow it?"
+- *Journey.* None: same room (`roomOf` in `world.js`), someone comes in. The
+  colleague belongs to `office.js` (`guest`), so that they are still there
+  when the screen is carried out.
+- *Place.* What they make of it is what is on the board, and that has a loop too
+  many ("First ideas are more convoluted"; the owner: "His first drawing on the whiteboard should be flawed,
+  almost but not quite. And then when his colleague can't figure it out he
+  realises he has to redraw it but this time the right way so they both get
+  it"). `almost` and `crosses` in `office.js`, `MISSED` is where they differ. The
+  doctor watches them, not the film. They tilt their head and tap the glass;
+  "oh! it's the drawing!", all of it off with a sleeve (and out of the cloud),
+  and once more, the end of it in another colour; the film runs back,
+  they follow it with a hand through the air, and it closes over their head
+  too. They clap hands on it.
+- *After.* Coffee, once (`coffee.js`): the colleague craves one, the host makes
+  it, and both cups stay on the desk from then on (`office.js`: `serves`,
+  `served`). Then whatever comes; first of all one of the notes, that they
+  borrow, ask about and give back (`asks`).
+
+### plan: "Nobody is waiting for it. So find a time that suits everyone."
+- *Journey.* Up with the screen, out of the office (the building waits until
+  they have it: `waits`). They look left and right. Nobody.
+- *Place.* Four empty stools, and a calendar: a column per day, a row per
+  person. The session is a tile out of the screen. Along the days with it; one
+  thing is in the way and takes two hands, so the session goes on the head;
+  then up it goes, past everyone, and each of them nods.
+
+### together: "Then watch it together. They ask. Now they see it too."
+- *Journey.* Four are waiting round a table with one stool free, each in
+  their own way. The table and who sits there are `meeting.js`, one set for
+  this scene and the next. The screen is heaved onto its pole.
+- *Place.* Over every head something else. The eager one hops off the stool
+  to tap the picture; the answer is drawn in the air while the film runs
+  back; the first sees it, then the second. One does not: plucks their
+  thought out of the air, puts it on the table, and two of them turn it until
+  it fits. How to run a session is left out on purpose (the owner: "half of
+  veerles film is about how to handle that meeting which isn't fun").
+
+### packet: "Pack up what you learned. So others can use it too."
+- *Journey.* None: same table. Two of them turn the screen over and pull its
+  rim up: a case. In go the film, the notes, and what was over their heads.
+  It will not stay shut; whoever had to be convinced sits on it and ties it.
+- *Place.* One stays, three leave: one is handed to another group, one is
+  thrown onto the globe, where it spreads, the last goes into the cabinet.
+
+### wider: "It isn't only about surgery. Film what you want to pass on."
+- *Journey.* One of the boxes travels on and comes down; three screens come
+  out of it.
+- *Place.* Someone by a bed, listening to who lies in it. Someone walking
+  backwards before a person who learns to walk again, hands out, not
+  touching. Someone showing a parent how to hold their child, who then lets
+  go. One after the other, each a small acted piece (`wider-acts.js`); the
+  one who gives care learns something in it too. All three wear the camera. These are what it is for, not cases that
+  took place: nobody outside a neonatal unit has described theirs yet.
+
+### teach: "Then others want to do it too. Show them how. And it starts again."
+- *The joke, and the lesson* (the owner: "the doctor eventually has to teach
+  other staff the same procedure, so that's when the whole thing starts again
+  but as a 2D animation on a whiteboard"). The procedure is ours: record it,
+  watch it alone, then with one, then with all, pass it on. Not the medical one.
+- *The drawing* (`marker.js`; "not just slides, he somehow figured out how to
+  2D animate with a marker"). One drawing that goes on, never a next picture:
+  what is in their head goes into the camera, comes out on a screen, is packed
+  and sent. Ten drawings a second, every line put down anew and never quite
+  where it was. It ends with them at a whiteboard, on which it begins.
+- *Place.* Two taps with the marker and it goes. Nobody explains how. They point
+  along, write a note, stick it on, answer a question, wave back at the board,
+  and see themselves standing there. Then the cloth, with a jump at the top of
+  every stroke; one in the class was still writing, and the pale one has hands
+  before their eyes in good time. **This is the one place that loops**, because
+  that is the point; who asks and who still writes is another one each time.
+
+### units: "Who may see it? How long is it kept? Four neonatal units had to decide. Ask them how."
+- *Journey.* The recording comes out of the box, large, goes back from us,
+  and is one of four; the others come in from outside the window.
+- *Place.* Over each hangs the question. Then threads go from one to the
+  other between them: they watch each other's. On each runs
+  what that unit's own head camera sees (`TAKES` in `headcam.js`): other
+  sleeves, another colleague, another way for the hand to go. At intervals one of the four
+  turns a little toward us, as if to be asked.
+- Ends: four boxes, the hero one of them (middle left, smaller).
+
+### recorded: "What do you record?"
+- *Journey.* Out of the four, one comes at us, still running, until there is
+  nothing else: we are behind those eyes again (`headcam.js`). It lets go,
+  and we are at that table, in the room it was made in; we draw back. As long
+  as everything is in the picture everything has its colours. Then a bare
+  frame, a viewfinder, comes in from outside the window: what is inside it
+  keeps colour and life, what is outside goes pale, plain porcelain: the bed
+  with the child, three or four people round it, a monitor, a cart. It
+  searches over the scene, finds the hands and settles there.
+- *Leiden: "Every birth, hands only."* Two frames, from two fixed arms,
+  close on hands and child; the heads stay outside, pale. (Beat: now and
+  then a wider frame with the heads in it, for the other procedures.)
+- *Vienna: "The longest list."* A calm procession: one piece of the work
+  after another comes under the frame, lights up, and goes on.
+- *Philadelphia: "The bed, from above."* The camera rises, all the way,
+  and looks straight down: a bird's eye. The bed, the hands from all
+  sides, the monitor. Slow and grand.
+- *Melbourne: "One camera, on magnets."* One small camera drifts near the
+  warmer's upright and is caught: it swings and snaps on (a tiny settle).
+  Its view opens wide enough to take in the monitor. It overheats: it
+  puffs up very slightly, a few pale wisps, cools, and goes on.
+- Ends: HOME, with the last thing it recorded.
+
+### family and staff: who is asked, and how they say it
+
+(Until 2026-12-23 a recording went through porcelain gates here. The owner:
+"These gates are very cerebral btw. I don't like it". **Nothing stands for an
+answer any more: people ask, and people answer.** `scenes/asks.js`.)
+- *Both.* The doctor walks ahead of the recording, a hand on it, to who stands
+  there already. He asks: a balloon with a question mark. They answer: a
+  tick, a cross. Over the screen is a blind, and his hand is on it: down is not
+  to be seen, up is. Paper is paper: held out, read, signed.
+- *family, Leiden: "Not asked."* Hands only: it plays, nobody is asked. Then the
+  mother is in the picture herself. She points. Down goes the blind; they are
+  asked; up it goes.
+- *Vienna: "An opt-out."* It plays. They get a sheet and read it. Mostly
+  it goes back; now and then it is a no, and that one is covered.
+- *Philadelphia: "Inside admission consent."* She signs, the blind goes up. A
+  calendar counts to 28: down goes the blind, and he asks again.
+- *Melbourne: "Waived."* It plays. Someone comes for a study, someone for a
+  hall; for each he asks. A yes is a small copy to take along.
+- *staff, Leiden: "Three times."* With the camera in his hand, with the
+  recording, with the others there to see it. Three plates, three ticks. (The
+  third time she looks at us first.) In one round of three somebody says no: the
+  blind stays down. No blame, no drama.
+- *Vienna: "Verbally."* The one says it, the other says it. Later both begin
+  to speak, and both stop.
+- *Philadelphia: "They are told."* He says it, they nod. When someone from
+  elsewhere wants it there is a hand up: first ask.
+- *Melbourne: "A word, then a signature."* A yes, and the camera goes on. A name,
+  and the blind goes up; he was a little early, she had not finished.
+
+### shown: "Can the family see it?"
+
+(Since round 45 it is the recording itself, on a screen: the box becomes one
+as it sets off. Hands and child only, no voice, as Leiden's parents get it.
+What they say winds round the screen's edge.)
+- *Journey.* The recording goes on past the
+  place where the parents wait, a little apart, on two seats. It slows
+  down. Will it turn round?
+- *Leiden: "Yes, and they keep a copy."* It turns to them, and its light
+  falls on them. They lean in, one hand on the other's. A small copy comes
+  loose and settles in their hands. What they say (soft rings) goes back
+  into the box and colours the thread.
+- *Vienna: "Yes."* It turns to them, and they watch together.
+- *Philadelphia, Melbourne: "No."* It keeps its back to them (its plain
+  porcelain back), and goes on a little. The parents have the child
+  itself: it is with them, breathing. Give the two a different angle or
+  distance so a step from one to the other is a movement.
+- Ends: HOME.
+
+### kept: "How long is it kept?"
+
+(Since round 46 these are recordings on screens. The one "with heads" is
+somebody else's, with a colleague in it; the one that stays shows hands and
+child only.)
+- *Journey.* The light goes round: shadows wheel slowly over the floor,
+  a day, another day (you may add a light of your own that moves). The
+  recording stands still in it.
+- *Leiden: "Until the session."* Two recordings side by side: one with
+  heads in it, one with hands only. Some people come, watch, and go. The
+  one with heads lets go of itself, bead by bead, upward. The other
+  slides into a drawer of a slim white cabinet (the medical record).
+- *Vienna: not said.* A dial of empty places round the recording, with
+  nothing going round. It waits. Beautiful, open, unanswered.
+- *Philadelphia: "28 days, or 45."* Two recordings, each in a ring of
+  beads: exactly 28 and exactly 45. A light goes round and takes a bead at
+  every step; when a ring is out, its recording dissolves. In some rounds
+  the parents lay a bead of their own and it goes on.
+- *Melbourne: "Seven years."* Seven great slow rings, like a tree's, grow
+  round it one by one; it stays the same.
+- Ends: HOME.
+
+### firstlook: "Who sees it first?"
+- *Journey.* The screen goes to sleep. Nobody has looked yet. Footsteps:
+  someone comes.
+- *Leiden: "The people in it."* Whoever is in the picture walks out at its
+  edge and comes round from behind the screen, with the one who wore the
+  camera; they turn round and look at themselves. The one who guides stands
+  beside them, a little back. Then they decide: a row of seats for the
+  others, or the screen off.
+- *Vienna: not said.* The screen asleep, an empty seat before it.
+- *Philadelphia: "Whoever wants to."* Several come and go: one sits down
+  before it alone, in his own time; others walk on to a group.
+- *Melbourne: "One to one."* Two seats, two people, the recording between
+  them. A quiet talk, rings to and fro. Behind them, small and pale, the
+  same two seats again and again: ten in all.
+- Ends: HOME, one person before it.
+
+### room: "Who is in the room?"
+- *Journey.* The one who looks alone is not alone: a second chair, a
+  third, and the box grows into a screen while rows of seats fill with
+  people coming from both sides.
+- *Leiden: "Doctors and nurses, together."* Seventeen people in curved
+  rows, the two tones mixed all through. (They come at the nurses'
+  handover: one shift comes in as the other goes.) Threads go from one to
+  another, never one to all.
+- *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
+  of people, the rows running out into the void on both sides: how often
+  is not said, how many neither.
+- *Philadelphia: "The fellows run it."* A few of the younger ones step out
+  of the rows and stand at the front; from them the talk starts. Six slow
+  pulses in a round: six times a year.
+- *Melbourne: "Doctors and nurses, apart."* The rows part and drift to
+  two sides, each round its own screen, tone by tone. Now and then a few
+  cross over and sit mixed.
+- Ends: the box as a screen (`s` 1.4, higher), people before it.
+
+### changed: "What changed because of it?"
+- *Journey.* What they said gathers: threads rise from the seats, wind
+  into one, and go into the box. And then the thread does something new:
+  it comes **out of the front**, down to the floor, into the world.
+- *Leiden: "Gloves, words, a time-out."* Three small stages, one after the
+  other, the thread running through all three. A box of gloves slides away
+  from a basin (drops splash where it stood). Three voices in three
+  different shapes become one shape. All hands halt for one breath,
+  together, and go on. After each, a small new recording looks at it: seen.
+- *Vienna: "What it saw in Leiden."* Two recordings facing each other. The
+  thread crosses from one to the other and carries, one after another: a
+  small detector that lights up mint with the breath; a fan of ultrasound
+  that finds the tip of a line; a sheet that folds itself neatly.
+- *Philadelphia, Melbourne: not said.* The thread comes out, down to the
+  floor, and ends there, open, its end breathing.
+- Ends: HOME.
+
+### yours: "Film something you do well. Watch it with those beside you."
+Parts: agree on it first; a routine procedure; a phone will do.
+- *Journey.* The great box grows small, and thinner, until it is a phone.
+  It comes to stand on the floor in a plain place: yours. Your hands are
+  there, and the child, as at the very beginning.
+- *Place.* The three from the second scene are there again. They nod (they
+  agree); the phone's light comes on. Your hands draw, and the thread
+  stays, and it goes on: out of your hands, past the phone, to the first,
+  the second, the third. In front of each a small thread of their own
+  begins to draw itself. Hold on that. It is the last picture: let it be
+  the most beautiful one.

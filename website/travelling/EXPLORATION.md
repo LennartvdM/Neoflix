@@ -1,0 +1,1882 @@
+# Exploration log
+
+Open-ended rounds on the travelling interface (the owner, 2026-12-21:
+"back to exploring again, open ended"). One idea per round: what was
+expected, what was seen, kept or dropped. Newest first. How things work
+is in `README.md`; this file is why they were tried.
+
+## Next
+
+- **More footage** (50, 71), one to a scene, only where someone does the very same
+  thing. What is left are stills: "session #20" on the wall chart at `plan` (p013),
+  the recording on a desk's screen at `desk` (p032). Better with the film's own
+  file: then they move.
+- **The film on a real graphics card**: is it smooth, and where not? The
+  heaviest frames are near 340,000 triangles and 156 draw calls.
+- Kept, Leiden: the drawer's crack is small.
+
+- **The route and the signposts still both say "next".** The arrows in
+  the panel are gone (round 5); these two are different enough (the whole
+  line, one way) that it may be fine.
+
+## For the owner
+
+- **The researcher's film as a file** (an .mp4): then its own shots can be used,
+  moving. From here the player's page is refused.
+- Real people are recognisable in the footage (50, in colour since 60): is that agreed
+  with them for this too?
+- The new sentences of the story (round 47, and `notes` and `teach` in 61) are
+  Claude's, on your outline.
+- "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
+  among the eight questions; the researcher's film spends much of its time on
+  both.
+
+- **The drawn map is out of sight** since round 29: with the film, stepping
+  back shows the building. The network of the prototype (threads per unit,
+  links where two questions share a source) now only shows without WebGL. The
+  signposts still carry those links. To bring it back, or let it go.
+
+- "Who sees it first?", Leiden: the answer says people watch it with
+  "the coordinator". The sources say the chair (paper 4). Not rewritten;
+  one word to decide.
+
+- "The questions your unit will meet", over the questions at the end, is
+  Claude's line too (round 13).
+- The closing sentence and its three parts are Claude's words after the
+  toolbox's Quick-start (a familiar routine procedure, a smartphone,
+  watching with those involved, privacy and support first). To rewrite
+  or stand behind, like the rest of the story.
+- `main` has moved on by some hundred commits (the Studio, /privacy,
+  /publications). This branch has not been merged with it.
+
+## Rounds
+
+### 104. Somebody pushes it (2026-12-23)
+
+**Expected:** that a screen on wheels needs somebody, in every question and not only where he goes to ask something. **Built:** `brings.js`. In `shown`, `kept`,
+`firstlook`, `room` and `changed` the doctor pushes it from the left, his weight in it. If he was at it already he walks round the back of it, else he
+comes running after it. Then one pat, and he goes: the place is for whoever came to see it.
+**Found on the way,** and it was mine, from 103: when you left `family` or `staff` the blind and the three plates stayed hanging in the air while the
+screen rolled out from under them. They belong to the screen now, as its foot does (`blind.js`), go along and are rolled away.
+**Kept.**
+
+### 103. No more gates; and a crew that cannot see it (2026-12-23)
+
+The owner, with a picture of `staff`: "These gates are very cerebral btw. I don't like it." Right: a gate stands for a rule, and nobody ever saw one.
+**Now it is people who ask, and people who answer** (`scenes/asks.js`, used by `family` and `staff`; `gate.js` is gone). The doctor walks ahead
+of the rolling recording to who stands there. A question mark; a tick or a cross; a blind over the screen, with his hand on it; a sheet that
+is read, or signed. Each unit is its own little scene (DIRECTION.md, "family and staff").
+- Philadelphia's twenty-eight days are a tear-off calendar. Melbourne's two others who want it come and ask, and a yes is a small copy to take along.
+- The three times of Leiden's staff stay in the picture as three plates over the screen, under their labels.
+
+**And the operating room** (the owner, the same day: "all his assistants are facing him, but part of the point is that the assistants are standing
+behind him or facing away from him […] I just need more crew that couldn't possibly see what he's doing in that room"). It was five people looking on:
+exactly what the story says there is not. Now eight: one across the table still faces us, one who is here to learn tries to look past that back, and
+six have their backs to him, at a monitor, the breathing machine and three benches. (headcam.js, `CREW`; so in every recording.)
+Checked: build, tale 40, phone 32, questions 64, left halfway 516 times, both ways: nobody through anybody.
+**What it taught:** a prop nobody has at work has to be explained. If people can do it, let them do it.
+
+### 102. The recording has a foot (2026-12-23)
+
+In the questions the screen floated (nothing floats alone, 101). It stands on a pole with five wheels now, in all eight (`stand.js`), and rolls along.
+The shaking of 101 in `units` was the logger: it mixed four recordings that take turns in being drawn. It tells them apart now; nothing shakes.
+
+### 101. The last slides, made properly (2026-12-23)
+
+The owner: "The final parts are messy, and I mean buggy, incomplete, shoddy, narratively they're fine." Looked at frame by frame, and it was so:
+whoever was left shrank to a doll in full view; a box and a screen flew down the corridor by themselves; rooms popped out of a box and slid
+over one another; a screen came up out of the floor through the class; a table and three people grew out of the floor.
+
+- **Everywhere:** a room that is left stays as it is until it is out of the window (`inSight`, stage.js). It was one line, for all of them.
+  And a scene can come without the hero (`alone`): then that stays in the room it was in.
+- `packet`: the world comes down, the cabinet rolls in, the other group walks in. The stools have a leg you can see.
+- `wider`: they toss the box, he catches it over his head, carries it, puts it down and goes to fetch the whiteboard. The three rooms stand there
+  when he comes, side by side on a low step, and none hides another.
+- `units`: he goes behind the whiteboard, comes out with the recording over his head, and hangs it on the one foot that is still bare. All four stand on
+  a foot, and people are as large as everywhere else.
+- `yours`: he walks on, and the pale one runs past him with the phone. The table and the others stand there.
+- Going back, whoever is in both rooms no longer dashes from the one to the other (`MEETS`, thinker.js).
+
+**The three rooms can be looked into** (the owner: "gives the user no way to browse the other roles … maybe the initial scroll should give 'one last
+chance' where the three 'nudge' but don't yet fully reveal and then it's the next slide"). Point at one, tap it or tab to it: it opens, and its piece runs
+while you look. The first step on makes the three nudge, once in a visit, and the next one walks on; not if you have seen all three. The
+button "On" always goes on.
+Checked: build, tale 40, phone 32, questions 64, left halfway 516 times, back: nobody through anybody. On the way there two brushes are left, one sample
+each: the two in the third room of `wider` as it goes out of the window, and a cleaner behind the one with the screen in `units` (.15, at the back wall).
+The motion logger says the picture in the recording shakes 29/s in `units`; it said so before this round too. Not found out whether that is the logger
+(four recordings take turns in being drawn) or real.
+**What it taught:** I had looked at these scenes one by one, on their place, and there they were fine. What was wrong was all in between. So: strips begin a second before leaving.
+
+### 100. Back to the table, all four (2026-12-23)
+
+**Expected:** a crew that is gone a moment too early when you turn back. **Found:** since 96 he and the whole team were gone for two seconds
+on every way back from the time-out, and then stood at the table at once: the table went on believing that they were still elsewhere.
+**Now** they turn round and walk back, as they came: he in the middle, two behind, the pale one ahead, who cannot wait. The masks go on
+on the way, and what they had over their heads goes. It is the table's own team from the first step (`leaves` in company.js gives how they stood).
+**What it taught:** a handover has two directions. I had looked at going back when I opened the film on the second page, and there
+it is right; it only goes wrong for who came from the first, which is everybody. Strips of going back begin at the place before.
+
+### 99. Turning back halfway (2026-12-23)
+
+**Expected:** a few scenes that leap when they are left on their way. **Found:** worse. Turning back while they walk to the time-out
+(96) stopped the film, in the preview as well; and a screen in `units` that had not been recorded yet came up black.
+**Now** a scene that is being left gets all that it gets while it is on (stage.js), and what was never recorded is not shown.
+`scripts/travelling-leaves.mjs` enters every scene from both sides and leaves it both ways, at six moments: 516 times, in forty seconds.
+On the code of 98 it finds the fault seven times.
+**What it taught:** the same mistake twice in one day is a missing check, not bad luck. And: scrolling on during a journey
+never cuts it short on the page (it only goes faster), so only turning back does; the leap of 98 was rarer than it looked.
+
+### 98. The board has wheels (2026-12-23)
+
+**Seen:** on the way to the whiteboard everything came up out of the floor, the one who teaches inside the room that was just leaving
+(the one frame of 96). And the board stood waiting, on four wheels.
+**Now** they push it there. They cannot see past it, and look round the side; the pale one walks before it, backwards. It stops later than they do,
+and the pale one gets it. The class hurries after them and sits down. The journey went from 2.6 to 5 seconds, for there is something to see.
+**What it taught:** what has to be there on arrival can as well come along. That is a journey, and it is gone as a problem.
+And who scrolls on while they are still on their way saw the board leap to where it was going: a scene that is left on its way now knows
+how far it still had to go (`short` in stage.js), and stays behind there. Only `teach` uses it yet.
+
+### 97. All hands in (2026-12-23)
+
+**Expected:** the time-out is over in two seconds, and then the page goes on for as long as somebody reads. A team
+comes together more than once; and after telling it has failed, it is what he would do.
+**Now** it is one of the things they do afterwards (`huddles` in beside.js), and it comes second: a shrug, and then he calls
+them. Hands in, one, two, and up. What each has over their head is gone as long as they stand together, and back once they are apart.
+**What it taught:** a hand here is a white ball, so where it is decides what it is. In a pile before his face it was a tongue, in a
+pile on his chest the buttons of a coat. Against each other, each from their own side, they are four hands. And hands that go up
+or down go round the face, not across it.
+
+### 96. A time-out (2026-12-23, the owner)
+
+**The owner**, of the second page: it "should feel like a time out. The operation succeeded but not as smooth as he
+hoped so he's more like a team coach taking a T break and huddle. Which means his current journey is too far […]
+But then we do miss that he's passing other hospital shenanigans which is fun. Also his crew should be right behind
+him (but they have inertia, he leads)".
+**What was there:** thirty metres on his own in three seconds, and three others who came up out of the floor.
+**Now** half as far, and at walking pace. The mask off, the air out of him, a wave; they look at each other, set off
+one after another, trail, hurry, and close in. Heads together, his hands on two shoulders, and the last one, for
+whom there is no room, jumps to see over it. One step back, and the piece that was there begins.
+**How:** the three at the table are the three of the company from now on (`lends` in company.js), so nobody
+appears or disappears. The third is grey-blue for that, as at the table; that leaves one in his blue. Behind him means later, not
+further: each is where he was so many tenths of a second ago (`trails`), and that gives the bunching up when he stops for nothing.
+**The shenanigans** came closer instead of going: on a short stretch they are at both ends of the wall as well, and somebody
+shuffles by behind the huddle (`near` in building.js). Not a bed there, and not a doctor in his blue: both were tried by accident, and both were in the way.
+**And a mistake of 95, found here:** leaving `wider` with motion on stopped the film (a scene that is being left got no
+`tells` to write to). It was in the preview for a few hours. No check had seen it: the sweeps open every place
+fresh, and the preview walk had motion off. Now a scene that is left gets them too, and the walk really travels (it finds the fault in the old file).
+**Small, and still there:** from `wider` to `teach`, one frame in which who comes up stands in the room that is going (gone, 98); and
+from `shown` to `staff` two people pass through each other, far off in the corner.
+**Next (done, 97):** the huddle once more as one of the things they do afterwards, with all hands in.
+
+### 95. Who shows something comes to the front (2026-12-23)
+
+**Expected:** with a camera that stands still, what is small stays small; and in `wider` the three rooms that
+carry the most (it isn't only about surgery) were. Larger all three does not fit: together they are as wide as the picture.
+**Now** the one that is on comes to the front, a good third larger, and goes back before the next one comes;
+afterwards too, whenever something happens in one. Its words go along (`tells.at`), and of the three the one that is on stands out.
+**What it taught:** in front means before the others, not only larger: the middle one went right through its neighbours'
+frames. And a room has to stay until its joke is over: at the old changeovers the stool sank and the ball
+rolled off on the way back. So the next begins at 14 and 26 s, and not at 10 and 21.
+**Found on the way:** the preview broke at the round table, since the pictures of real sessions came into the
+story (2026-12-22): only the questions' were packed. Now all are, and `scripts/travelling-preview-walk.mjs` walks the whole
+story in the packed file. The site itself never had it.
+
+### 94. Already framed when you walk in (2026-12-23)
+
+**Expected:** four question rooms (`firstlook`, `changed`, `room`, `shown`) still went to their picture after the door, in
+`room` by some seven units; and that they could do without, as the walk there is a movement already.
+**Now** they have their own picture from the door on, and `recorded` steps out of those eyes straight to where
+it stays, not by way of a wide one. Measured: 0 movements in the four, and one step back in `recorded`
+(besides the cut into the eyes, which is hidden).
+**What it taught:** the glide into a picture was made when every scene still opened on the same empty one
+(`CAMERA_HOME`). With a building to walk through it was a second arrival. Of the 22 scenes only `onfilm`,
+`recorded` (out of someone's eyes) and `plan` (out of the office) now move the camera in a room.
+
+### 93. In a room, it stands still (2026-12-23, the owner)
+
+**The owner:** "The camera should also remain fixed during the scheduler frame. There's multiple moments
+where it's appropriate to fix the camera, like when they're in a room". And: "on site load the characters
+already are into their appearance animation. It's better to delay that until the page has comfortably loaded".
+**What was there:** it stood still once a scene was told, and until then went along. Telling it to hold
+while inside was not enough: still 102 movements in the first 45 seconds of 22 scenes, 16 in `changed` alone.
+**Now** one picture per room (`ROOMS`). Of the 22, 15 do not move at all; the other seven go to their picture in one
+movement, `recorded` in three (it begins in someone's eyes). Desk, notes and peer are one picture, and so are the round table and
+the parcel. The hop to a next slide in the same room is gone too: only a next room gets one.
+**The surprise:** nothing had to be made bigger for it. What the camera went to look at could be seen all along.
+**The opening** was heavy as well as early: everything was made at the moment it appeared. Now the words, then
+the empty room, then all that is heavy while nothing moves, then they come. A first try waited for
+even pictures and was fooled: the page only counts what it has asked for, so now it asks the graphics card itself.
+**Not seen:** how long it is on a real graphics card. Without one, here, about 7 seconds after the empty room.
+
+### 92. Given, not read (2026-12-23, the owner)
+
+**The owner**, of "If only they could read your mind. They can't. Not yet.": "It conveys the point but it
+also has a creepy interpretation". It did: something is taken from you, and "not yet" is a threat.
+**Now** "If only you could just hand it over. Put into words, it blurs." The wish is the same, but it is
+the doctor's to give; and it says what the picture shows since 2026-12-22, a thought thrown over that
+loses focus on the way. "The next best thing is simple" still answers it.
+**Not taken:** "You try to explain it. It was so much clearer in your head.": funnier, but two stations on
+the answer is "Explain what you do".
+
+### 91. Nobody through anybody (2026-12-23)
+
+**Expected:** one spot, the doctor setting off in `rounds`; and that is why it was measured first.
+**What was there:** some seventy, in nearly every corridor: a bed through grandmother, a wheelchair
+through a visitor, up to a metre deep, for half a second each. The strips had never told: you look at
+the one with the screen. The doctor's own spot turned out to be fine.
+**Made:** `scripts/travelling-clips.mjs`: the floor that everybody takes (a bed is long, a person is
+round), and who shares it with whom. Between two places there are 12.8 m, with seven people each going to
+and fro over 6 m: that could not go well. Now each gets a piece of floor that no one else reaches, the
+largest first (`along` in `building.js`, `takes` in `passers.js`); who stands about stands by the wall.
+**Also seen:** a bed turned right round every four seconds, at the end of its stretch. What is long
+now goes one way, and has arrived.
+**And three of the doctor's own:** past the one at the table (`together`), and on the way back to
+`moment` through the pale one, twice. They go round.
+It is still busy, and easier to read: people instead of a knot.
+
+### 90. Coffee for two (2026-12-23, the owner)
+
+**The owner**, of `peer`: "the newcomer also craves a cup of coffee and blue being a great host makes
+it for the newcomer so they can both enjoy the coffee. The coffee then, once made, doesn't loop out
+or disappear"; and "the newcomer asks about one of the post its, host hands it over to the newcomer,
+newcomer inspects it, points at the screen and host nods, then newcomer nods, and hands the post it
+back and host places it in its original place."
+**Made:** the coffee is a piece that happens once (`scenes/coffee.js`, 35 s): the drawing in the
+thought makes way for a mug, the host asks, takes their own cup along, two streams, two cups, a
+toast, a sip. From then on there are two cups on the desk, also when you come back; from there on
+they drink from them now and then. The post-it is the first thing after it (`asks`, 14.6 s).
+The old act where the colleague went and helped themselves is out: it is the opposite of this one.
+**Found by looking:** a white cup against a white desk is not there (now lavender); a note at its own
+size in a hand can't be read (it grows by three quarters on its way to the hand, and shrinks back);
+seen from the side it was a line (its written side now stays half ours).
+**Found by measuring:** the host's head jumped as the coffee ended, for their glances came back all at
+once. They come back in 0.8 s.
+**Leaving halfway:** to `plan` they first put down what they hold and sit down (1 to 5 s, and the
+journey takes that much longer). Back to `notes` they glide to their chair: left as it is.
+
+### 89. Somebody with a weight (2026-12-23, the owner)
+
+**The owner**, of the camera: "bound to the protagonist rather than being its own agent. It should
+track the protagonist but at the camera man's discretion, which also means it has inertia and slight
+overshoots"; and "a mild vertical hop curve to each place". Of the left hand: "needs to do less and
+his fingers shouldn't curl outward. Maybe simply carefully holding the loop he's drawing is enough."
+**What was wrong:** he never went anywhere. He stood in the middle and the building came by.
+**Now** (`follower` in operator.js) whoever holds the camera has their own place in that building, a
+spring with a weight: he sets off and is ahead of them, they come after him, the look before the
+feet, up and over, a little past the place, and back. First too much (a sixth of the picture past
+it): slight is less. In the same room a hop to the next slide too; in the lift they come a floor
+late. He himself speeds up and slows down less than he did: that was there because the camera
+couldn't.
+**Found with it:** since the camera hops (75) it never got into his head in `rounds`: from a wide
+shot straight to plain blue. A cut, for weeks, on the main road; the logger said "leaps" and that
+was taken for what was meant. Now it goes in with him (`cam.dives`). And who skipped from `offer` to
+`onfilm` saw a black screen for half a second.
+**The left hand** holds the loop. That is all it does.
+**Rule from it:** a leap that is "meant" has to be looked at at 24 pictures a second, once.
+
+### 88. Like a wardrobe (2026-12-23, the owner)
+
+**The owner**, of stepping in front (85): "needs to be more expressive and faster pace. Also it
+looks like they're kissing."
+**It did:** the assistant came up to their shoulder, the pale one turned round, and there were
+two masks nose to nose, for a second and a half. And everyone waited for everyone: 21 seconds.
+**Now 12.4**, and it is a farce: three hops and there they are, arms up, all of it! The assistant
+looks at them, at us, at them, jumps; over the cable; no, no, no, both arms, from a good way off
+("oh, you too? come and look!"); THEM, a finger at us, twice. Round they turn. Oh. Then out,
+pushed from behind, head down, like a wardrobe: the first shove doesn't help. The last one
+does, all the way home. Hands dusted off; and who is standing in front of it now? Off, ducking.
+And when the pale one sets one foot out again: a finger. I saw that.
+**Rules from it:** two without faces who stand close and face each other are kissing. They argue
+from a distance, or one has the other's back. And who hurries here hops: faster steps tremble.
+(A track in `poses` without its own row just before a change fades in from the last one, however
+long ago: the "no" was invisible under a pointing hand that had been on its way for three seconds.)
+
+### 87. From the shoulder down (2026-12-23, the owner)
+
+**The owner:** "The arms and hands are still terrible. That's not how you hold fine utensils and
+that's not how elbows work, the elbows don't need to be on screen. But they determine the
+position and movement of the arms, so they're needed off screen to ground the motion properly."
+**What was wrong, measured:** the forearm was 0.7 long with a hand of 1.1 on it (anyone's is a
+hand and a quarter), so the elbow could only be in the picture, and nothing could swing from it.
+The arms were hung on the hands: first the fingertips, then an arm to fit. And the instrument
+hung on the line between thumb and forefinger, from a hand that drooped over it.
+**Now the other way round.** Shoulders on either side of the eyes, a real upper arm and forearm,
+the elbow hanging below the picture; from there the forearm, the wrist within what a wrist can do,
+and the fingers' own small movement where the way turns. The grip is that of a pen, and it was
+not posed by eye but solved: the angles of three fingers for which all of them touch the shaft,
+from three sides, and it lies in the web of the thumb. The thread now comes from the point.
+The going round of the instrument between the fingers is gone; so is the raised little finger.
+**Learned:** from the eye alone one keeps repairing what one sees. `scripts/hands-bench.mjs`
+shows hands and arms from the side, from above and close by: there the fault was plain in one look.
+(82's elbow from below is superseded by this.)
+
+### 86. What an endoscope shows (2026-12-23)
+
+**Expected:** the screen in `moment`, which they all look at, is recognised for what it is.
+**Now:** a round picture on a deeper ground, soft folds one behind the other to where it bends
+out of sight, and the tip of the instrument coming in from the edge. It goes further in and back
+with the hand. A little larger too. **Dead ends:** a fork at the end (what one sees in an airway):
+two dark holes side by side are a snout. And bending far: then the end slips off the picture.
+Whatever is round here, with two things in it, becomes a face.
+
+### 85. You are in front of it (2026-12-23, the owner)
+
+**The owner:** "the eager guy should also try to move to the middle but then the assistants
+points to the audience explaining that he obscures their view and gently escortes him to his
+default position, as one of the rando idles."
+**Made:** `fronts`, one of the pale one's tries in `moment` (21 seconds, the longest). On tiptoe
+round to the front of the table: all of it! And we see a back. The one across the table looks
+at them, at us, steps over the cable, taps (not now), taps, and points at all of us with a
+finger. Oh. A bow; and both go back ducked, as before the screen in a cinema, with a hand in
+the back. On the way home the assistant looks round just in time: the pale one was already
+under way again. It works because the camera holds still while idling: we are somewhere.
+It comes as the third try, about 32 seconds in, and once in every round of nine after that.
+**Found on the way:** a ball for a hand can't point at us, so there is a finger for as long as
+it points. Four steps a second is trembling, two is walking. And a head that follows someone
+while its body turns away flips over at half a turn: the eyes let go first, then the body turns.
+And whoever scrolls on halfway sent the doctor right through the two of them: they now hop aside.
+
+### 84. A virus over the table (2026-12-23)
+
+**Looked at:** with the owner's words about the coffee machine ("hard to parse") at all the
+fourteen, small: what is this thing? Most of it is clear. In `packet` the box is thrown to
+the world, and that was a blue ball with knobs on it: in a hospital, a virus. **Now**
+(`film/globe.js`) it has land on it, is a third larger, and the knobs are places, sunk into it:
+the four units in indigo and five others, and the lines go from the one to the other. It turns
+so that we are in front when the box comes down.
+**Next to look at by the same measure (done, 86):** the endoscope's screen in `moment`, the first thing
+anyone sees: circles in a rectangle, which could as well be a washing machine.
+**Beware:** a second worktree with a link to `node_modules` in it empties the real one as soon
+as `build.sh` runs there (`npm ci`). Let it install its own.
+
+### 83. It holds still (2026-12-23, the owner)
+
+**The owner:** "The diagonal ramp walk doesn't add value." "The idle animation needs to
+hold the camera completely still rather than try to track the character through his idling."
+"He should gaze at the window on the other side to the left or it's too similar to the coffee
+machine." "Coffee machine should be larger or it's hard to parse."
+
+**Now**
+- The slope of 64 is gone. On the way a phone still shows the picture over its whole height.
+- In a room the camera holds its picture (round 93, operator.js), in every
+  scene of the story: measured, it moves 0.00. While it is being told it hops from beat to
+  beat, as before; so do the answers to the eight questions, where the telling goes on.
+- The window they gaze out of is left of the screen, and the way there is behind the desk. The
+  sill where they forget their cup is there too, and that has become better by it: it stands
+  there by itself, for all to see, while they look for it on the right.
+- The coffee machine is twice the size, with beans on top, an opening with light in it, and
+  two spouts. They stand beside it.
+
+**Learnt:** a camera that follows says "look here", and with somebody who has nothing to do there
+is nothing to look at. Left alone they are funnier: they leave the picture, and come back.
+
+### 82. From below (2026-12-23)
+
+**Looked at:** the right hand, now that what is behind it is quiet. It hung from an arm that
+came in from above, bent at the wrist, like a claw, and what it held was hidden under it.
+**Now** the elbow is low and the hand is lifted from the wrist (`FROM_BELOW` in
+handiwork.js): you look at the back of a hand that holds something between thumb and forefinger,
+the other fingers out of the way, and the elbow is in the picture. The four of them can be told apart by it.
+Putting the gloves on is as it was, and goes over into it. **Dropped:** tipping it further
+down (more claw), and lifting it twice as far (it stood in front of the child).
+**Learnt:** the hand was good; the arm it was on was not.
+
+### 81. Eyes on the work (2026-12-23)
+
+**Looked at:** the hands again, large, every half second (the owner: keep being
+sceptical). The gloves going on is good. The work was not to be read: an aqua hand right in front of a
+teal colleague, and on a small screen nothing was left of it. **Now** the recording has
+a depth to it (`HAZE` in headcam.js): what is behind the table grows paler while their eyes are on
+the work; when they look up at somebody, everybody is clear again. In every scene with a
+recording at once. **Dropped:** all the way, the people at the back were only lines then,
+ghosts; so it has a ceiling (`fog_fragment` in cel.js). **Learnt:** hands that were remodelled
+three times were not the trouble this time, what was behind them was.
+
+### 80. The phone, looked at (2026-12-23)
+
+**Looked at:** every stop of the story and all 32 answers in a window of 384 by 700, the
+owner's A25. The sweep calls this good, because words and buttons fit; what is cut off of the
+picture it does not see. **Seen:** at the colleague's the thought was half outside, at
+the four units the two outer screens, in Philadelphia the group further on (which is half
+the answer), in Leiden the father. All in `SIDES` now (captions.js). "Everyday care." stood beside the button: the
+story's short parts now stand side by side on a phone, so there is a line less.
+**Learnt:** a scene that is wider than 7.6 has to be in `SIDES`; the ones
+looked at here are.
+
+### 79. And not at what changed either (2026-12-23)
+
+**The rest of 78 measured:** the last answers, and the whole story. **Seen:** at "What
+changed?" the two who come to look at the loose end came in through the words: Philadelphia
+from the left, Melbourne from the right. **Now** both from the free side. **And:** Melbourne's
+doctor walked straight through the thread where it hangs out of the picture, on the way out
+always had. Now round it, and over it where it lies. The story is good: in the corridor
+people do pass behind the words, but there those have their own light behind them.
+**Learnt:** keys pressed quickly one after another are not all heard while a room is still
+coming; a check that walks has to wait for `data-words`, or it measures the wrong place.
+
+### 78. Nobody walks behind the words (2026-12-23)
+
+**Looked for:** words that point at something not there yet; at the staff's gates that
+turned out all right by now. **Seen instead:** at "How long is it kept?" somebody came in
+on the side of the words, and stood behind what the answer rests on. **Measured** at nearly
+every answer, every three seconds: the words away, and how much dark there is where
+they stood. Only this question had it: Leiden, and Vienna. **Now** everyone there comes from the
+free side, and goes back there. In Leiden the drawer is pushed shut from the left, where the floor
+has just become empty: that is the better picture too. **Learnt:** a strip has no words in
+it, so it cannot show this; who comes in from outside has to know which side is free (`words`
+in captions.js).
+
+### 77. Tapping on, and the first look (2026-12-23)
+
+**Looked at:** a step every second through the whole walk, and jumps along the route from
+one end to the other. **Seen:** nothing breaks and nothing leaps; left alone. **Then** the
+last scene in which people sank into the floor between units (75): the first look. All of
+them walk now, those further on come from the right and sit down, and where somebody
+gets up the chair stays behind and goes down by itself. **Seen on the way:** a nurse who
+turned blue and was the doctor. Two people in the same place in a list are not the same
+person; only the two who really stay (Leiden and Melbourne) still go over into each other.
+
+### 76. Stepping back (2026-12-23)
+
+**Looked at:** the whole walk backwards, and into every place as the first thing one does
+there; until now almost only forwards. **Seen, 1:** a black cloud, large, on the way back
+from the rounds to the offer: what the others hold at `beside` hung where it was made,
+without a picture, for whoever had opened the site further on. Hidden now until it is
+shown. **Seen, 2:** in the questions people came up out of the floor, in the middle of
+the window, while their room was still on its way. **Now** they come along with their room, as
+they had always left with it: `rides` on a scene (`stage.js`), and its own growing in is
+left out. Not at what is recorded: there the arms belong to the recording, which stays.
+**Learnt:** what scenes share has to be right before the first scene that uses it, not
+after. And at `units` the logger says 29 shakes a second: that is four recordings taking
+turns, no shake.
+
+### 75. Who does not belong to the next answer walks off (2026-12-23)
+
+**Looked at:** every step from one unit to another, in a row; until now only the steps
+between places had been. **Seen:** at the staff's say and at how long it is kept, people
+sank to thimbles where they stood, and others came up out of the floor: what 68 had put
+right for arriving, but not here. **Now** they walk off along the corridor, or in from it
+(`offstage`, `onFoot` in `life.js`), and the round waits until they stand there. On the way
+to the staff's say the thread runs out to both sides, and its owners come to meet it.
+**Learnt:** two who go together have to go equally far, not to the same point: on the way
+to one point they walk into each other.
+
+### 74. A day and a night (2026-12-23)
+
+**Seen first:** on the way to "How long is it kept?" two days passed: a small white ball
+went over twice, and its shadow across the floor. Whoever made it took that for a
+mistake (73). **Now** a sun with rays goes over, and then a moon; evening falls over the
+whole building, blue, and the only thing with its light still on is the recording. And it
+is morning. **Why it works:** it no longer shows time, it shows something that is still
+there while time goes by: the question itself.
+**How:** one pane over the window, drawn before the recording is and after all else.
+
+### 73. Every handover in a row (2026-12-23)
+
+**Seen first:** 71 and 72 were found *between* two places, so now all of them were
+looked at in a row, six pictures each. **One flaw, a clear one:** where the recording
+fills the window (into the first question, and into Vienna's answer there) the outlines
+of the room behind it were drawn right across the hands, for over a second. The line is
+drawn afterwards, from depth, and a picture held before everything has none.
+**Now** the line gives way as the picture takes the window (`covers` in headcam.js,
+`much` in cel.js) and comes back with the room.
+**For whoever looks:** strips at 0.5, 1.3, 2.1, 2.9, 3.9 and 5.2 s after every step
+show this at once; pictures of places that have arrived never will.
+
+### 72. The recording is the phone (2026-12-23)
+
+**Seen first:** looking at 71: between the last question and the end the recording
+turned into an empty white box, hung there for the whole corridor, and became a phone
+only then. **Now** it stays on, comes forward, grows small, and stands on the floor
+as the phone, stretching a little as it lands. That was the last place where the
+picture was let go of; from the first time it is recorded it goes on to the end.
+**Useful:** two pictures of the headcam in one scene (the screen, the thought) go
+through one lens with its own `need`.
+
+### 71. Who sets it up (2026-12-23)
+
+**Expected:** the toolbox's clip of a doctor setting up the GoPro belongs behind one
+of the questions. **Better:** on the phone, at the very end (`yours`). There someone
+sets a camera upright, and the clip is that same act seen from the camera: both hands
+on it, a look whether it is all in the picture, and they let go in the same second as
+the one in the scene. It plays once, until the light comes on; then the phone shows
+what it showed before. The story now has someone of flesh and blood at its beginning
+(putting one on) and at its end. The camera comes a little nearer for it.
+**Dead ends:** the whole width of the clip: a room with somebody in it, at this size
+nobody; and coming much nearer: it cut the thought off and pushed the nurse into the
+words. **For whoever looks:** `film-strip.mjs` does not wait for footage; look in the page.
+
+### 70. The last porcelain box (2026-12-23)
+
+**Expected:** the family's and the staff's say can have the recording too, so that
+from the first question to the last it is one picture that goes on. **Now** it is.
+Three things were made for a box one can put things in: the parent's face (now the
+mother herself comes into the picture, without cap or mask, and only then the gate
+rises: that is the answer, in one image), the thread from the child's breath (from
+the child in the picture), and the thread round the hands (round the arms where
+they come into the picture; half of every coil goes behind the screen).
+**Found by the logger, and older:** with hands and child alone in it the recording
+jumped each time the doctor would have looked up at somebody (`shown`, `kept` too).
+**Dead ends:** a grey-haired parent at the right: a white ball behind an arm.
+
+### 69. The words know what the film is showing (2026-12-23)
+
+**Expected:** Vienna's three changes come one by one in the same spot, and which of
+the three sentences goes with it you have to find out yourself. **Now** a scene can
+say which part it is showing (`tells.now`), and that part of the answer stands out:
+a line is drawn over it and it goes to full ink; the others only step back a little.
+Also at Leiden's three gates, where the recording is. **Left as it is** where all
+the things are there at once with their words at them.
+
+### 68. Nobody grows out of the floor (2026-12-23)
+
+**Expected:** at "What changed" in Philadelphia and Melbourne (not said) somebody
+grew from nothing in the middle of the room, and shrank away again. Everywhere else
+people come from somewhere. **Now** they walk in from the side, pick up the thread,
+follow it to its open end, look at us, and walk on, out at the other side; sometimes
+they pick it up half way. **Learnt:** walking that is right in stills can tremble:
+at 5 rad a metre and 3 metres a second they shook 6 times a second, and at the end
+of the walk the body turned in one picture. Only the logger showed either.
+
+### 67. Who sees it first: the ones in it (2026-12-23)
+
+**Expected:** the last question with the porcelain box in it can have the recording
+too, if in Leiden the people on the screen are the ones who step out of it. **Now**
+the colleagues walk out at the edge of the picture and come round from behind the
+screen, with the one who wore the camera; by the time they look, they are in it
+again. A screen that nobody has looked at is asleep (that was the lid, half down).
+`room` takes the picture over as it is, where the box used to turn into a screen.
+**Learnt:** walking out *through* the glass needs explaining, round the edge does not.
+
+### 66. What the film costs (2026-12-23)
+
+**Expected:** a modest chip (the owner's Galaxy A25) has trouble somewhere, so look
+where the work goes instead of making everything coarser. **Seen:** the corridor
+through the glasses took 1,100,000 triangles a frame, five times any other scene:
+144 doors and their windows with 3,500 each in their rounded edges. And the
+recording on the desk was drawn as large as the window, of which the screen shows a part.
+**Now** 175,000 there (`many` in `slab`), and of a recording that is only a screen
+just that part is drawn (`part` in `headcam.js`). It looks the same.
+Still the most: `together` and `packet`, 260 draw calls, half a million triangles.
+
+### 65. Nothing half off a phone (2026-12-23)
+
+**Expected:** a window higher than wide shows 7.6 units of the 8.7 the scenes are
+made for, so somewhere somebody is cut off. **Seen**, all 47 places side by side: the
+whiteboard hung half outside just where the drawing is what it is about; one of the
+four at the first question, the plan board's screen, the last of Leiden's changes.
+**Now** those places have a frame of their own there (`SIDES` in `captions.js`).
+`film-strip.mjs --upright` now frames every place as the page does.
+
+### 64. The way climbs (2026-12-23, the owner; the slope went again in 83)
+
+**The owner**, looking at it on a phone: "What if the route was slightly diagonal
+sloped upward. More screen."
+
+**Now** in a window higher than wide the corridor goes up while one walks (`CLIMB`
+in `film/stage.js`): the picture is slanted, the people stay upright, and where one
+arrives it is level, a landing. There are no words on the way, so the picture takes
+their half of the screen as well: it comes down to the middle and grows by a third.
+Through the glasses there is no slope (`level` on a scene), but the same room.
+**Dead end:** half as steep again made skittles of the people.
+**Not done:** on a desktop it is level as it was; there the width is what there is.
+
+### 63. On a phone (2026-12-23, the owner)
+
+**The owner:** "The mobile breakpoint doesn't allow yet", and: "I got an a25"
+(a Galaxy A25: 384 px wide, three device pixels to each, a modest chip).
+
+**It was** still a list on every touch screen under 932 px, without film or story.
+
+**Now** a phone gets the upright stage from edge to edge (`.pocket`). Swipe up is
+on, down is back, to the left is the next unit; one swipe is one step. Letters are
+about a third larger, the panel is made for a thumb, the route is only its dots and
+the "next" signs are gone (that is the swipe). The film draws two device pixels to
+a pixel at most and has a shadow map of a quarter of the size.
+The list is left for a small touch screen that has no 3D.
+**Checked** by `travelling-sweep.mjs phone` (every answer, stepped back, and
+swiping). Not on a real phone by us. On its side it works, but the letters are small.
+
+### 62. Almost, but not quite (2026-12-22, the owner)
+
+His first drawing is wrong at one end: the line goes up and round where it should
+cross itself. He is happy with it. His colleague has that same wrong loop in
+their head, and it does not fit the film. So it isn't the colleague; it's the
+drawing. Off with a sleeve, and all of it again. Now `peer` is no longer "they
+missed a bit" but the reason why one shows it to one person first.
+Dead end: with only one bend the wrong way nobody saw that it was wrong (the owner:
+"too subtly wrong. First ideas are more convoluted"). Now there is a loop in it that
+serves nothing. So the second drawing is not only right but also simpler.
+Dead end: the real way of the hand has so narrow a loop there that, drawn thick,
+it is a blob. On the board that end is opened up; one has to see it cross.
+
+### 61. And then he has to teach it (2026-12-22, the owner)
+
+**A whiteboard, near the end.** The whole story once more, drawn with a marker,
+and it moves. Expected: a little film in a frame, with him beside it. What makes
+it work is that it is one drawing going on (the thread from their head is in it
+from beginning to end), and that it ends with him, drawn, at a whiteboard on
+which it begins again. That is three deep, and one gets it without a word.
+First the class stood in front of him: the one it is about was not to be seen.
+Now they sit, low and to the right.
+**The desk in two steps.** First he has no idea: watches, is bored, spins, stands
+at the window, finds his coffee cold, fetches a fresh one. The cup is wherever he
+left it, and only a cold one is replaced. The notes come one scroll later, from
+wherever he is by then. The first five things come in a set order, so that
+whoever stays a minute has seen them all; after that chance decides.
+The colleague steals a sip of that same mug now, from under his nose.
+**Everybody goes on now, and nobody repeats themselves** (three sessions beside
+this one, one per part of the story): beside, onfilm, desk, peer, plan,
+together, packet, the questions, and the people in the corridors.
+**Found on the way:** a whole class without hands. They were nowhere (NaN), and
+the motion logger did not miss them; it does now. Hands under a screen swapped
+sides in one picture when somebody turned round (`grips` in `carry.js`).
+
+### 60. How does it look, and excuse me (2026-12-22, the owner)
+
+**Offer, after the camera is on.** Nobody knows what to say about it: glances
+at each other, a nod that goes on too long, one who claps alone. Never the
+same order. First the glances were heads only, and small: nobody would have
+seen them. With the shoulders coming along it reads at once, and the two on
+the right have each other while the pale one only has us.
+**The real clip** is in colour, plays once, and leaves for good. Found on the
+way: on a slow machine it was a black slab (a video before its first picture
+is black); now the still stands there until there is one.
+**The corridors.** He walked straight through a man with a rollator. Measured
+now, over twenty minutes: he makes room for everyone, in time, and never
+faster than a stroll. Half of it was his steering; the other half was theirs,
+people who met beside each other so that nobody could have passed.
+Grandmother's helper walks on her open side now, never in the wall; nobody
+else sticks into one either (measured in the same go).
+**A wide little lens** on the forehead, in the corridors: doorposts bend a
+little at the edges. At the table it has straightened out, there your own
+hands should look like your own.
+
+
+### 59. Hands, an operator, and nobody gives up (2026-12-22, the owner)
+
+**The hands** were "a jittery mess that you probably aren't catching from the
+screenshots alone". True. The motion logger the owner asked for
+(`scripts/travelling-motion.mjs`) showed it at once: fingertips trembling
+eleven times a second, a minute in. The cause was one line, a tempo that
+changed while the clock ran on. Written anew, with one tempo each.
+**Also found by it, and by nobody before:** every quick move in the whole film
+began at full speed within one picture (`ease.out`); every footstep in the
+recording was a jolt; the forehead camera had a tremor put in on purpose.
+**The gloves** are surgical now, and are put on: bunched up in the palm, two
+tugs, one far too long, snap. The room jumps. That one second does more for
+"this is a person with a routine" than all their skill after it.
+**Elbows** (the owner: "his arms need elbows to make the first point of view
+work"): a real upper arm and forearm, sturdy, with the folds on the inside.
+It reads as your own arms now; a hose never did.
+**The camera** hops from beat to beat, held still in between (about four
+fifths of the time). Travelling goes in strides too.
+**The pale one** never gives up: eight things they try, always in another
+order, and a back that is always in the way. The stool is the best of them.
+**Dropped:** cartoon-white gloves with creases.
+
+### 58. The opening, acted; all four sessions are in (2026-12-22)
+
+**Moment:** the pale one tries to see past that back, over the shoulder,
+under the elbow, with a jump. **Beside:** the words are thrown and caught, and
+nobody can make anything of them; the doctor cannot reach their own thought.
+**Offer:** the idea is plucked out of the thought and handed over.
+**Taught:** the story can now be followed without its words, and that began
+with people who want something and fail at it first. Every scene has one
+moment in which someone looks at us: that carries more than a caption.
+**Fixed:** for who wants no motion the doctor was missing in two pictures; the
+stage now draws a still twice, so whoever is taken over has time to be there.
+**Four in parallel:** one file per session, shared files only through whoever
+merges: not one conflict.
+**Still:** what this weighs on a real graphics card (up to 940,000 triangles in
+one frame of `offer`, all passes; that was so before).
+
+### 57. The table and the packet, acted (2026-12-22)
+
+From the third session. **Together:** four who wait each in their own way; one
+who cannot stay on the stool; and one who does not agree, takes their thought
+out of the air and puts it on the table, where two of them turn it until it
+fits. **Packet:** the screen turned over is a case; it springs open twice;
+whoever had to be convinced sits on it and ties the bow. Then it is carried,
+thrown and put away. **Seen:** aligning is not everyone nodding, it is one
+person who turns theirs a little: that is now what one sees.
+Whoever goes on before the box is tied sees the parcel come up out of the
+open case (`packed()`), instead of it being there at once. The sweeps `desk`
+(64 places) and, by the sessions themselves, `tale` (32) are good.
+
+### 56. The colleague and the calendar, acted (2026-12-22)
+
+From the second of the four sessions. **Peer:** a head round the corner; the
+doctor watches the colleague instead of the film; their head tilts further and
+further, they tap the glass and shrug; off to the board on the chair, the
+missing piece, back in time; the colleague follows it with a hand in the air
+and the gap closes with it; they clap hands and the chair spins home.
+**Plan:** the first heave fails; "here it is!" to four empty stools; the
+session is a small tile that is carried along the days, on the head when two
+hands are needed, and pushed up through everyone's row into a jump.
+**Left:** a frame there costs up to 687,000 triangles over all passes; what
+that does on a real graphics card is still to be seen.
+
+### 55. Not only surgery, acted (2026-12-22)
+
+The owner: "You're allowed to be an orchestrator that spins up multiple
+sessions". Four sessions act out the other scenes; this is the first one in.
+**Now** three small pieces in `wider` (`wider-acts.js`): a doctor who reads
+while the patient tries to speak, puts the papers down, and sinks to eye
+level; someone who learns to walk and only then notices they have let go; a
+parent who is shown how, with empty arms first. And nine ways of walking in
+`passers.js`: hands that hold, a mop that leaves it wet, a child that skips.
+**Seen:** in the corridors people came so close that they filled the picture:
+they now keep further to the side. Grey hair was as white as a face.
+
+### 54. Hands that are somebody's (2026-12-22)
+
+**Asked** (the owner): "let's improve his recorded hands, make it
+cartoonishly skillful, that doesn't mean rapid, but … eccentric and distinct
+… new hand models or better articulated ones, and better arms". **Before:**
+two mittens on tubes. **Now** (`hands.js`) one skin over thirteen bones: a
+sum of soft rods turned into a surface once. What they do (`handiwork.js`): the right one leads the thread
+with an instrument between two fingers, the little one up; where the way turns
+it lingers and lets the instrument go round between its fingers. The left one
+feels the child breathe, drums, walks over the blanket on two fingers, counts
+the breaths, and gives a thumb up to whoever stands across.
+
+**Three tries.** Slender gloves with four fingers on long sleeves with an
+elbow: "weird and creepy like Tim Burton". Arms as thick as they are round:
+"rather binary. How about making them like Mickey Mouse". So the oldest
+answer there is: a big white glove with a rolled cuff, three fingers and a
+thumb, three stitches on its back, an arm like a hose in one bend. What makes
+a hand creepy is length and joints; what makes it dear is the glove. White on
+a white blanket nobody saw the fingers: in the recording the blanket is blue. Both hands wanted to be at the head
+at once: the left one now makes room. **Each of the four units has habits of
+its own**, so "the same work, by other hands" is now something you can see.
+
+### 53. Someone who really acts (2026-12-22)
+
+**Asked** (the owner): "He should physically draw his practice curve on the
+white board, and physically pick the notes and place them from the whiteboard
+on the screen. Let's not be mean and meagre about the animations". **Now**
+the desk is a piece of twenty seconds: that's it! / off from the desk, once
+round on the chair, hop / the curve drawn with all of them, on their toes and
+down again / the pen spins back to its ledge / three notes slapped on where
+the questions are, and written / one in the one hand, one in the other, and
+the third on the forehead, where the camera was / a look at us / a jump for
+the highest / and into the chair they pull up. `acting.js` is for whoever does
+this next: gather, stretch, squash, settle; hands that really hold it.
+
+**Seen:** the board ran out of the window; the camera now goes along to it.
+
+### 52. Masks, strings, hair, and a full team (2026-12-22)
+
+**Asked** (the owner): masks at the table; little strings at the back of every
+cap, in its colour; no cap for patients and who is not medical; more than one
+assistant where the head camera goes; the camera just sits on the forehead.
+**Now** all of that: `mask`, the bow in `capGeometry`, and `hair` in `kit.js`;
+`CREW` in `headcam.js`, with a tray, and a monitor that keeps going. A newborn
+keeps its little hat.
+
+### 51. Not a ghost hospital (2026-12-22)
+
+**Asked** (the owner): "The hospital corridors should have more NPCs …
+It shouldn't be a deserted ghost hospital." **Now** nine kinds of people
+(`passers.js`): a doctor reading, two nurses talking, someone in bed being
+rolled, a wheelchair, someone out with their drip, someone behind a rollator
+with a helper beside them, a janitor mopping (cart, wet floor sign),
+grandchildren with a balloon and flowers for grandmother, a visitor. Through
+the camera on the head (`corridors.js`) every corridor has one who comes
+toward us, one we catch up with, and one who crosses at its end, timed so
+that they are met. In the long building seven are about between any two
+places, each on a stretch of their own; they look up as the recording comes
+by. How they walk comes from how far they went: nothing slips.
+**First** everyone had half a corridor and they stood in one bunch: the
+stretches fixed that. **Cost**: a figure is four meshes, what they push one;
+the bed went from 32,000 triangles to 8,500.
+**Also**: the sweep of the words now waits for them; it called sentences
+"never said" that were only late on a slow machine.
+
+### 50. "Would you wear this?" (2026-12-22)
+
+**Asked** (the owner): a beat in which the camera is put on, "the most
+important step"; not found but offered, by "the character that can't see the
+operation at the start". And snippets of the researcher's film "as
+impressionistic additions … to prove that humans are already doing it".
+**Now** a step of its own between the wish and the corridors (`offer`; the
+story has twelve). The pale one gets a thought of their own, small and sharp:
+a camera. It drops into their hands, they bring it, the other puts it on,
+and the great thought goes in behind it. Same people as in `beside`, simply
+going on (`company.js`). They come back at the end: it is the pale one who
+sets the phone upright (`yours`). And behind them the doctor from the
+toolbox's own clip puts on the glasses, in the same second, large, without an
+edge, in the film's four inks (`broll.js`). **Kept**, all of it: in those
+inks someone of flesh and blood and the figures are in one world.
+The camera is deep blue now; white on white nobody saw it.
+**Footage there is**: three clips of the toolbox (GoPro on, glasses on,
+glasses seen from inside), eighteen stills of the film. The film itself
+cannot be fetched from here (its host refuses, 401), and the montage of its
+beginning is here only blurred.
+
+### 49. Half a cartoon (2026-12-22)
+
+**Asked** (the owner): "cell shade everything so it feels more stylised."
+**First** in three tones all over, with a line round things. **Dropped** by
+the owner: "the stepped gradient doesn't work on the round shapes. Best to
+find a hybrid: a cell shaded shadow for the cast shadow, and a gradient to
+imply soft roundedness."
+**Now** (`film/cel.js`) round things have their gradient, a shaded side is
+bluer, a cast shadow has a cut edge, and there is a thin line in a thing's
+own deeper colour where it is in front of something else. The line comes
+from the depth of the finished picture, so no scene had to be changed; a
+machine that cannot keep up goes without. **Kept.** Side catch: the
+recordings' panes were there to the depth where nothing was to be seen.
+
+### 48. It ends with those it began with (2026-12-22)
+
+**Expected:** since 47 the film opens on a whole team, and the closing
+station still had its own three, one of them in the colour of the one it is
+about. And the phone showed an icon of the work (a thread, a small child)
+where the whole story says: it is the same picture.
+
+**Now** the same three as at the beginning stand there, and the phone films
+what is over their head (`filmed` in `thinker.js`: the picture of the thought,
+square, with its corners and light; nothing extra is recorded for it).
+**Kept.** A phone on a stand would see it from the front, not through their
+eyes; the likeness says more here than being right.
+
+### 47. The whole story, on the owner's outline (2026-12-22)
+
+**Expected:** laid beside the researcher's film, our story jumped from one
+person at a desk to a crowd that was waiting for them. The owner gave the
+outline: alone, one colleague, then a meeting that has to be planned, then
+round a table, then a packet for others, "and of course all the data and
+consent questions that arise". And: "this isn't about surgery alone".
+
+**Now** eleven steps instead of seven. New: `peer`, `plan`, `packet`,
+`wider`. Rebuilt: `moment` (a team that sees hands, a back, or an endoscope's
+picture without context), `desk` (day, an empty board they draw on, notes
+they stick on themselves), `together` (a round table; the threads over their
+heads turn until they are alike), `units` (each with the question over it).
+
+First, going back, everything in a room stood in the middle while the
+corridor was still passing behind it. What belongs to a place now arrives
+with it (`away`); who sits there rides along on their chair. Two scenes in
+one room share its people, so only the one that has the room moves them.
+
+**Kept.** Consequence: the first of the eight questions is four steps further
+off. "Skip to the questions" is there from the start.
+
+### 46. How long the footage is kept (2026-12-22)
+
+**Expected:** the hard one, because here recordings fall apart, go into a
+drawer and run out. It should mean more when it is the footage that goes.
+
+**Now** all of it is the recording, playing: the one with somebody in it
+crumbles from the top while it plays on, the hands-only one goes into the
+drawer and plays there, in Philadelphia each runs out in its own ring of days,
+in Melbourne it plays in the middle of seven years. **Kept.** Leiden's two
+kinds now differ in what they are about: one has a face in it, one has not.
+
+**Learnt:** who is in the picture cannot be a matter of the scene. The nurse
+was back in it for a second at every step from the one question to the other.
+The camera itself now lets them come and go (`alone` in `headcam.js`), so it
+is right from any question to any other. "The recording comes on in the box"
+is in one place now (`plays` in `carry.js`), and the porcelain copy of the box
+is gone from the code.
+
+### 45. The family sees the recording itself (2026-12-22)
+
+**Expected:** "Can the family see it?" showed the porcelain box: hands without
+arms. What the parents are given should be the footage, and the small copy in
+their hands most of all.
+
+**Now** the picture comes on as it sets off, the box becomes a screen, and it
+goes past the parents playing. In Leiden the copy that lands in their lap is
+playing the same moment as the large one. What they say winds round the edge
+of the screen; it used to go round the thread inside the box. In Melbourne we
+see a plain back. **Kept.**
+
+Leiden's parents get the hands-only recording, without sound. So nobody else
+is in this picture and there is no voice in it (`show({ alone, says: 0 })`).
+Who comes from a question where the nurse is in the picture sees them step out
+of it.
+
+**Learnt:** a strip of the film by film seconds shows what one still
+does not. It found an empty frame: on a slow machine the film took fewer
+pixels just after it had drawn, and that empties the canvas. Two flashes in a
+minute here; none since it is done before drawing.
+
+### 44. Each part said at its own thing (2026-12-22)
+
+**Expected:** an answer in parts should not need a list, when the parts are
+standing there. "28 days, or 45." was a sentence over two rings, and which was
+which was left to the reader.
+
+**Now** four more answers do what Leiden's gates did: each hospital's days
+stand on its own ring, "deleted after use" hangs over the recording that
+falls apart and "stay in the medical record" over the cabinet it goes into,
+the two yeses over Melbourne's two gates, doctors and nurses over their own
+screens. When the camera follows a recording into the drawer, the words of
+what it leaves behind go before they are cut off. **Kept.**
+
+**Not:** Leiden's "hands only" (its second part is about cameras that are not
+there at the same time) and Vienna's three changes (one spot, one after
+another).
+
+**Learnt:** the picture sits elsewhere since 43, so the window sees further to
+one side, and people who came "from outside" were growing out of nothing in
+view. A script that follows everyone in the film for half a minute found it at
+two places; they come from further now. Whoever moves a picture in
+`captions.js` moves its edges too.
+
+### 43. No more cards (2026-12-22, the owner)
+
+"The cards are becoming redundant. The captions can be wherever the
+animations need them to be."
+
+**Now** the words stand in the picture, and each place has its own
+arrangement (`captions.js`): the picture moves aside for them. "Nobody else
+can see it." is beside the one who cannot see it; "Not asked." beside the
+parents who are not; the three moments of consent hang over the three gates.
+They also have their own time: "Explain what you do." is said while you see it
+being done, "Now it's out of your head." when it is up there. The pile is gone
+with the cards; what you leave stays in its room. **Kept.**
+
+**Learnt:** a card was dark so that it could be read over anything; on a pale
+wall ink is enough, with a breath of the wall's light behind it. The number on
+the wall lay under the words, so it fades as you arrive. The leaving words were
+invisible from the first moment (a transition does not start on something that
+was just made); only measuring it at real speed showed that. The sweep now also
+goes through the story, and through a browser without 3D, where the cards still
+are.
+
+### 42. The thread comes out of the picture (2026-12-22)
+
+**Expected:** from the room to "What changed because of it?" the recording
+turned back into the porcelain box at once. If the screen simply goes on, the
+thread that comes out of it comes out of what they were all watching.
+
+**Now** what they said winds into the picture, it lights up, and the thread
+comes out of the glass and goes into the world. In Vienna the two recordings
+that see each other are two recordings, by other hands. Leiden's three small
+boxes stay boxes: there a thing is being recorded, not watched. **Kept.**
+
+Seen on the way: in a window of 1000 wide the panel cut this question off
+("What changed because of i…"). Smaller there now, and the sweep looks for it.
+
+**Learnt:** nothing about the thread had to change. It began inside the box;
+now the picture hangs before that, so it is first seen where it goes through
+the glass. A second screen is one line now (`screenOf` in `carry.js`; the
+four units, the room and this use it).
+
+### 41. The room watches the recording (2026-12-22)
+
+**Expected:** the story teaches what the footage looks like: from someone's
+eyes, with sleeves and four corners. In "Who is in the room?" some twenty
+people sat watching a porcelain box with loose hands in it. If that is a
+screen with the recording itself, it is one piece of footage from the first
+sentence to here.
+
+**Now** on the way in the hands let go, the picture comes on, and behind it
+the box becomes as thin as the screen that was carried. In Melbourne the two
+groups watch two recordings, by other hands. Voice, corners and glances go on
+as they do in the story. **Kept.** It costs about the same: the box is empty,
+the recording is drawn on its own (which the strip's count leaves out).
+
+**Learnt:** the picture has to come after the hands, not with them: they reach
+out of the box, through anything hung on its front.
+
+### 40. To Vienna through the glasses (2026-12-22)
+
+**Expected:** at "What do you record?" the units differ in who carries the
+camera, but going from one to another only rearranged the room. Vienna films
+with glasses, so the way there can be through them.
+
+**Now**, from any unit: the frame opens until everything has its colours, we
+come up to the table and are behind someone's eyes, with their hands at work.
+Meanwhile the room changes. The glasses come off, the whole row of Vienna
+stands there, and the frame closes in on one of them. It takes 5.4 s (it was
+2.4), and the card waits for it. **Kept.**
+
+Leaving halfway, the picture now dissolves at once and hangs before the real
+camera (`lens.hang(box, cam)`); it used to stay behind as a loose pane, also
+on the way in from the story.
+
+**Learnt:** the best place to change a room is behind the visitor's own eyes:
+nothing has to walk off. And the way out of the recording (round 37) played
+backwards is the way in. A passage may now have its own length:
+`turn: (from, to) => seconds`. Only Vienna has this one: four times the same
+trick would be a trick.
+
+### 39. All sixteen stops, upright (2026-12-22)
+
+**Expected:** the film was composed for a wide window, so beside a
+conversation some of the pictures would be covered.
+
+**Seen**, going past every stop at 560x880: "Nobody has said" lay over the
+people in the film at every question; the panel hung over the film's top (the
+screen in "Who is in the room?" was cut off); the pile reached the feet; and
+the recording that fills the window (round 37) stopped halfway down, with
+sleeves that ended in the air.
+
+**Now** the note stands beside the caption, where nobody stands. Among the
+questions the film sits lower, clear of the panel, and it glides there with
+the journey (`GLIDE` in `Film.jsx`, `filmFrame(story)`). The recording fills
+the whole window: up close it is no longer cut by the floor, and the sleeves
+run on past the elbow. **Kept.**
+
+**Learnt:** a picture that "fills the window" was only ever tried in a wide
+one. `film-strip.mjs --upright` draws a scene as the narrow pane shows it; use
+it for anything that goes past its frame.
+
+### 38. No breakpoint (2026-12-22, the owner)
+
+**The owner:** "The site has an awkward breakpoint that requires me to move
+the preview in the sidebar every time we want to check."
+
+**It was** at 932 px: under it the page was a list, without film or story. That
+was meant for phones, but beside a conversation every window is that narrow.
+
+**Now** the list is only for small touch screens. With a pointer the stage is
+there at any width: first it gets less wide, and higher than wide it stands
+upright, the film above and its caption at the foot, which is what a caption
+is. Stepped back, the questions are the floors there. What gave way: the pile
+shows only names, the route only the stop you are at, and a third signpost.
+**Kept.** The sweep now measures both (`travelling-sweep.mjs beside`).
+
+### 37. Into the first question through the picture (2026-12-22)
+
+**Seen first:** the owner wants the footage carried on, "footage within
+footage". At the first question it was dropped: the thin screen swelled
+into the deep porcelain box, the picture in it shrank and faded, and an
+empty crate came at us past the other three.
+
+**Expected:** if we go in *through* the recording, "What do you record?" is
+asked by the film itself: you were in the picture, now you see all that was
+round it.
+
+**Now** the screen comes at us, still running, until it is the window; then it
+lets go, at the same table, and we draw back. The room begins in full
+colour and pales as the frame comes in from outside the window. Before,
+colour was something the frame gave; now one sees what is lost by framing,
+which is the question. It takes 2.5 s more.
+
+**Seen:** a dissolve between two pictures asks for one thing that stays put.
+The child does; the hands could not (up close their sleeves are sawn off), so
+ours go with the picture. Behind a full window the camera may jump anywhere,
+the screen only has to hang right before it.
+**Kept.**
+
+### 36. The footage is a thing you carry (2026-12-22, the owner's idea)
+
+**The owner:** "after the recording it's about handling and transporting the
+footage. It'd be cool if the doctor phsycially carries a large screen, and
+that screen still shows the recording as the screen moves […] And after the
+recording there's a stage where the doctor who 'owns' his own recording is
+free to first evaluate it himself. Before sharing." And, while it was being
+built: no black in the animations; and the thought "is sharp but when he
+tries to vocalize it's blurred".
+
+**Expected:** the screen over their head hangs exactly where the thought hung
+that nobody else could see. Then the argument needs no words.
+
+**Now** two stations more (`desk`, `together`), so the way in has seven. The
+sentence "Now they see it too" moved to where it is true; on film it says
+"Now it's out of your head". Leiden's answer to "Who sees it first?" bears
+the desk out (the people in it, before anyone else does), and its moment is
+the evidence there.
+
+**Seen:** the three pictures of one thing now stand in a row: sharp in one
+head, out of focus once it is said, sharp again on something you can hand
+over. The black thought was only a stand-in for that. A place used to be
+gone 1.7 s after you left it; the office must stay until they are out of
+the door, so it is shared like the person is. The floor is transparent: the
+city stood under it. And getting a scene ready beforehand took the person
+out of the one that was on, for a blink here, for seconds on a slow
+machine (`left: true` in `prepare`).
+**Kept.**
+
+### 35. The corridors, and any door (2026-12-22, the owner's idea)
+
+**The owner:** "scrolling back and forth loses the fun corridor walk, which
+is the best part, I can't retrieve it anymore after that. So we need better
+journey projection and keep the agency for the viewer. […] the doctor can
+roam the corridors at random in a loop until the user scrolls forwards,
+then the doctor finds the closest door where miraculously the operating
+floor is and he can start."
+
+**Expected:** what one likes best must be a place, not a passage. Then it
+can be stayed in, and come back to.
+
+**Now** the walk is a station of its own (`rounds`), and the one after it
+starts from wherever they happen to be. The sentence fell into two by
+itself: show what you see (the corridors), explain what you do (the room).
+And going on makes every journey again, also the second time; only going
+back is short.
+
+**Seen:** the trick is that not the doctor but the building moves: once a
+door is chosen the corridors are laid against the operating room, which
+stays put. The light has to turn with them, and turns back on the
+threshold; it reads as lamps going on when you come in. Edges of blocks
+that meet shine through as hairlines: leave out the faces between them. The
+black out between screen and corridor was violet and flashed; pale it is a
+blink.
+**Kept.**
+
+### 34. The last picture answers the first (2026-12-22)
+
+**Expected:** the closing station still told the old story: great loose
+hands, and a thread that wound its way past three people. If it is the
+first picture again, with a phone in it, the story closes by itself.
+
+**Now** it is the same table, the same person, the same thought. The great
+recording shrinks to a phone, falls over, is set upright by one of the
+others (no longer by a hand from nowhere). It goes on, the thread stays,
+and the great thought becomes four small ones, the very same picture over
+every head.
+
+**Seen:** first tried in mind only: clouds round the old threads. It would
+have been a fourth thing in a picture that already had three. Taking away
+did more. `work.js` is the table for both ends.
+**Kept.**
+
+### 33. In their head (2026-12-22, the owner's story)
+
+**The owner:** the leading professional keeps it all to themselves, not out
+of selfishness but for lack of the means; it happens in their head. They
+wish for telepathy. "Telepathy doesn't exist (yet) but the next best thing
+is rather simple. Show what you see and explain what you do."
+
+**Expected:** the black box was a riddle to be explained; a thought bubble
+explains itself. And if what is in the bubble is the very picture that is on
+the screen later, the argument needs no words.
+
+**Now** one person goes through the first three sentences. They work with
+the full picture over their head; to the others it goes black; they try to
+send it and three question marks come back; the thought goes into the head
+and a camera is where it went. On the screen the picture has a voice, and in
+the thoughts of those who watch hangs the same thread. New sentences for the
+three (places.js), close to the owner's own. The black box is gone from the
+story; the black thought does its work.
+
+**Seen:** two scenes that share a person fought over them for half a second
+(both still "on"); a scene is now told when it is being left (`left`).
+**Kept.**
+
+### 32. Four head cameras (2026-12-22)
+
+**Expected:** after round 31 the next sentence fell back: "Four neonatal
+units film their care", and on the four screens was the doll's house. With
+their own footage on them it says what it says.
+
+**Now** each screen runs what that unit's head camera sees: the same work
+with other sleeves, another colleague, another path for the hand. The first
+is the picture from "On film", which just goes on while we step back; there
+is no longer a change of picture between the two. One recorder makes all
+four in turn, two a frame, so they run at half the film's speed.
+
+**Seen:** the four small pictures tell more apart by sleeve and colleague
+than by how the hand goes. And black screens give the white rooms the one
+dark thing they needed.
+**Kept.**
+
+### 31. A camera of its own (2026-12-22)
+
+**The owner**, about round 30: "No this is a mess. And I think it's part
+because you feel you're not allowed to decouple the viewport from the rails
+to simulate the first person handheld feel."
+
+**What was wrong:** there was one camera, and everything had to stay right
+for it. So "first person" was the crane, parked at a forehead, and the box,
+the head, the frame and the walls were moved about to suit it.
+
+**Now** there are two. The one on the forehead records a film of its own,
+in its own room (`film/headcam.js`), and sits on a head that walks, glances
+and overshoots (`film/handheld.js`). The other one follows somebody, goes in
+at the back of their head, and at the end steps back and stands still while
+the recording goes on shaking on its screen. The flying box, the walls that
+closed round the work and the three strands in the recording are gone.
+
+**Seen:** first person needs something to look *at*: a colleague who looks
+back and nods does more than any amount of shaking. Arms have to come from
+your own shoulders. And letting the recording turn into the old doll's house
+while people watched was a mess again: it now keeps running.
+**Kept.**
+
+### 30. Through the camera on their forehead (2026-12-22)
+
+**The owner:** "The surgeons are wearing go pros on their heads, or special
+recording glasses ... showing the sightlines of the go pro, then the camera
+joins the sightlines and you watch the character act in first person and
+then that first person becomes a screen that's reviewed by others."
+
+**Before:** the black box opened by itself, by magic. Nobody filmed. The
+story said "so we record it" and the picture skipped the recording.
+
+**Now** the way to "On film": the box shrinks onto a forehead, its sight
+opens over the hands, we go in, look through their eyes, and what we see
+gets a frame and turns out to be what the others are looking at. It takes
+nine seconds (was five and a half).
+
+**Seen:** the frame of light has to be exactly the edge of the first-person
+view, or it is two pictures instead of one. So one line of sight sets both
+(`AIM`, `FRAME`), and the way back follows it too. The true material agrees:
+Vienna and Leiden film with glasses, and the session film opens with a head
+camera being switched on.
+**Replaced** by round 31: right idea, wrong camera.
+
+### 29. Stepping back out of the building (2026-12-22)
+
+**Expected:** "All four" took you out of a building into a network of lines:
+two worlds. If the journey goes through a building, stepping back should
+show that building.
+
+**Now** a cross-section: the eight questions side by side, the four units as
+floors, Leiden on the ground floor as in the film. The question you are at
+stands open with its four answers large; the other rooms say theirs small,
+so all 32 are in one window. The picture comes out of the room you are in
+and goes back into it. Every room is a way there.
+
+**Seen:** what the long corridor was for. Two and a half windows of walking
+turn out to be the room next door ("magical distances that travel further
+than they seem in retrospect"). And one sees at once who did not say what.
+**The price:** the drawn map is no longer in sight (For the owner).
+**Kept.**
+
+### 28. A link opens where it arrives (2026-12-22)
+
+**Looked at:** nine places at rest and the jump from 01 to 07, all in the new
+building. The number, the wall and the ring sit well everywhere; the jump
+passes doors 02 to 06 and stops at 07.
+
+**Seen:** someone who opens a link to an answer has the card at once, while
+the film was still asking the question, with nobody on the stage.
+**Now** the film opens there at the moment of arriving (`'here'` in
+`stage.js`), and its people come up straight away. The story still begins at
+its beginning.
+
+**What it taught:** the walk is only to be trusted when nothing runs beside
+it: six faults with another test next to it, none alone.
+**Kept.**
+
+### 27. The panel is one line (2026-12-22)
+
+**Expected:** with a real place behind it, the panel was the busiest thing
+in the window: two rows, fifteen controls. Most of them are not needed to
+walk on.
+
+**Now** one line: the question, the units, "All four", and where the answer
+was shortened from (that always stays in sight). The view, the depths, the
+whole in small and "a design study" are under one button and open over the
+picture, without moving it. In "As published" the way back is on the line.
+
+**Seen:** 44 px more picture, and the number on the wall is whole at last.
+**Lost:** the names of the depths no longer appear while you stay; what they
+name still does.
+**What it taught:** the walk reported 192 faults that were its own: it
+clicked in a panel that was still opening.
+**Kept.**
+
+### 26. The building (2026-12-22)
+
+**The owner:** "Right but now it's just following a sine wave without
+arriving anywhere in between the steps. I'm probably micro-managing you,
+feel free to take stock and come up with a whole, not necessarily new, but
+something where you got full creative license."
+
+**Taking stock:** the road was decoration beside the film. You passed
+nothing and got nowhere. What had been there all along: every scene has the
+same hero, one recording, and the questions are in the order in which a
+hospital meets it. So the whole is the journey of that recording, and it
+travels through a hospital.
+
+**Now:** the travelling is in the film (`film/building.js`). A corridor goes
+by, with doors, windows and a handrail, and people who look up as the
+recording passes. Then its number is on the wall, the wall opens, the line
+on the floor runs into a ring, and you are there. The question's picture
+takes shape in that place, and the card is put down as the last thing.
+- The people of the last place stay behind there. In the story, those round
+  the box walk along with it (`along`).
+- Another unit is another floor: the building moves up or down past you,
+  and each floor has its own cold tone.
+- A long jump passes the doors of the questions in between, numbered.
+- Going back is the same corridor the other way, in 2.4 s. The card always
+  lands on the free side now; going back it used to come from outside.
+- The corridor is laid out as you set off. The distance is what the journey
+  needs, and the map ("All four") still shows it was round the corner.
+
+**Dropped:** the road (round 25).
+
+**What it taught:** distance is not length, it is what you pass and where it
+stops. A place needs an edge to arrive through.
+**Kept.** Not measured: a real graphics card (20 ms a frame in software here,
+the road took 30).
+
+### 25. A distance that isn't on the map (2026-12-22)
+
+**The owner:** "hmm messy, cramped", and then: "There's just not enough
+distance to cover, but you're working in code, you can also create magical
+distances that travel further than they seem in retrospect."
+
+**Seen** at full size (the sheets of small pictures had looked tidy): the
+flight went over the real map, where everything lies close together. So you
+hardly covered any ground, and crossed every line there is while doing it.
+Too short and too full had one cause.
+
+**Now:** the journey has a space of its own. ONE road (`ROAD` in
+`world.js`), 3600 px to the next question, two and a half windows, whatever
+the map says; the film goes along beside it. Another unit is the next road,
+below or above. A jump of six questions is two stretches with a place going
+by. Each stretch is drawn the same, so the road has no end. The map, with
+all its lines, is only there when you step back, and there it all turns out
+to lie round the corner.
+
+Going fast (back, or in a hurry) the dashes run into one line instead of
+flickering. The new card stands at the end of the stretch and comes along
+with it.
+
+**Dropped:** the height that followed from the distance, the names that went
+from high up, the map as ground during a flight (rounds 23 and 24).
+
+**What it taught:** the map is for overview, the road for travelling; one
+picture could not be both. And: look at full size before calling it calm.
+**Kept.**
+
+### 24. The long jumps (2026-12-22)
+
+**Expected:** trouble when someone goes from question 1 to 7 at once: at
+one ground speed that flight goes very high.
+
+**Seen:** it holds. From high up the whole network lies there, small, and
+the dot on the route runs past six stops; skipping the story flies along it.
+Two things were off. From that height the questions' names were specks of
+dust: below `FLIGHT.names` they go. And in "What do you record?" the
+viewfinder that comes in from outside the window stood half inside it, a
+thin line behind the caption (the film had moved to the right since): it
+starts wider.
+
+**The tool:** `travelling-hop.mjs` can click (a jump) and shows a single
+moment full size. It can draw a landed card half transparent; followed in
+the real page it is solid. Check there before mending anything it shows.
+
+**Kept.**
+
+### 23. A ground to travel over (2026-12-22)
+
+**The owner:** "That's cheating, there's no travelling happening, the routes
+disappear during the journey and then reappear on destination."
+
+**So it was:** round 20 put the map away during a step because it shot past
+in a second and a half. Since round 21 a flight takes five; the reason was
+gone and the rule had stayed. What was left was a card waiting by a film.
+
+**First try:** the routes back, the veil open. Travelling, but the map lay
+over the film: lines ran across the black box.
+
+**Now:** the map is in two layers under one camera. THE GROUND (`.trv-ground`:
+tracks, question nodes, a spot for every place) lies under the film, the
+cards over it. The road leaves from under your card, goes behind the film
+and comes out on the other side; nothing goes away and nothing comes back.
+At rest it is only quieter behind the film. A flight keeps a steady pace,
+and how high it goes follows from the distance (`FLIGHT.pace`), so the
+ground passes about as fast one sentence on as seven questions on.
+
+**What it taught:** a rule made for a speed has to go when the speed does.
+And a mask on something that moves is worked out anew every frame (41 ms a
+frame against 24 without the ground, drawn in software); the fade is now two
+still layers over it (34 ms). The first version also swallowed the clicks
+on the nodes in "All four": found by clicking, no check looks at that.
+**Kept.**
+
+### 22. Sitting through the flights (2026-12-22)
+
+**Expected:** films made as an opening to a place might give the answer
+away, or be too thin, now that they are watched with nothing beside them.
+
+**Seen**, the five flights not looked at in round 21 (kept, first look,
+room, changed, yours; from Leiden): all ask first and answer last. The
+thinnest, "How long is it kept?" (a sun going round a waiting picture for
+four seconds), is one of the best.
+
+**Mended:** at the closing station "How to start" stood there from
+take-off; it now comes with the landing. In "Who is in the room?" the
+signposts lay over the front row; the camera stands further back, at all
+four units.
+
+**Left:** for about a second the landing card lies over the left of the
+film's last picture (in "What changed" over the washbasin). It goes by
+itself, and landing beside the old card is the owner's.
+
+### 21. In-flight entertainment (2026-12-22)
+
+**The owner:** "It should be more like in-flight entertainment during the
+journey, which means the distances or at least the speed with which they
+cross it should accomodate for the animation length."
+
+**Was:** the card landed after a second and a half, the film's journey took
+four to six. The answer was on the table before its story had been told.
+
+**Now:** the hop takes as long as the film's journey (the scene says how
+long). The question is asked at take-off, the film plays, the card comes in
+for the last 0.85 s and lands as the film arrives. The dot on the route is
+under way just as long: the little map on the seat in front of you.
+
+- The same step again, Space, or a click on the film lands you within
+  0.8 s: film, map and dot go faster together. The other way turns you
+  round. Between two units a second step still goes one further.
+- What has been told is not told again: back at a place you saw, the hop is
+  short. A place you jumped past is told when you do come there.
+
+**What it taught:** the text became the punchline. "Can the family see it?"
+... they walk up, they sit down ... "Yes." The box closes in front of the
+bystanders, and then: "Not how." The films were made for this order; the
+card had been giving them away. **Kept.**
+
+**Watch:** eight questions at about five seconds is forty seconds of film
+for who never skips. The held card still says the last answer meanwhile.
+
+### 20. On the way, only one card moves (2026-12-22)
+
+**Expected:** with the film as the thing to look at, a step would be calm.
+Every picture so far was of a station at rest, so nobody had seen the step
+itself.
+
+**Seen**, on a sheet of one step in twelve moments: the film was calm, the
+left was not. In a second and a half five or six white cards, two hubs and
+a web of lines shot past behind the caption, and the new card came out
+from under the veil with one half missing.
+
+**Tried:** while you are on the way the rest of the map is gone, and comes
+back once the new card lies in its place. The one that comes is whole, and
+appears only when it is past the film's picture. First it took the card in
+your hand along (it too is `.here`), which no picture at rest would have
+shown.
+
+**What it taught:** look at the way, not only at the places. For that there
+is now `scripts/travelling-hop.mjs`: it takes over the page's clock and
+paints a step at exact moments, which a software-drawn film otherwise
+never allows.
+
+**Kept.** The hop over the map is still what moves the camera; one just
+doesn't see the crowd any more. Stepping back ("All four") still shows it.
+
+### 19. A film, and the card is its caption (2026-12-22)
+
+**The owner:** "Maybe the problem is that the block of text is the only
+thing we're giving the user to focus on. But it should be the role of a
+caption to the real slide. And the real slide would be some spectacular
+animated abstract cartoon that tells the story. […] These animated
+stories appear in the void during the journey or at the destinations […]
+That gives the user something stable and coherent to focus on and it
+makes the site feel more calmer. It also means you're going to have to
+use the grey void more."
+
+**Why this is the answer to rounds 15 to 18:** those kept tuning how one
+card gives way to the next. As long as the card is the only thing to look
+at, every hop takes away what the eye holds on to. With one picture that
+stays, the cards may change.
+
+**Tried:** first the story, as one line and not thirteen drawings: what
+you do well is a thread your hands draw; it is lost, shut in a black box,
+the box turns out to have a window, and every question is something that
+happens to that recording (`film/DIRECTION.md`). Then a pilot of the first
+two scenes, to see if real 3D (three.js, matte porcelain, no background)
+could carry it. It could, better than drawings on a card would: things
+come from behind the caption and go out past the window's edge. Then six
+animators, two scenes each, on the same cast and the same hero.
+
+**What had to give way:** the station went from the middle of the window
+to one fixed spot at the left; the camera no longer leans to the hub or
+makes room; the map is veiled where the film plays; the people beside the
+second station and the clip "skills" in the third card are gone, because
+the film tells both; the signposts and where it stops moved onto the
+glass; the cards laid out at the end went to the foot of the stage.
+
+**The owner, halfway:** a colleague loves the comic Work Chronicles; lean
+towards it "without stealing the actual style", and no faces: that is
+"probably better for a sterile corporate medical environment". Looking at
+the comic showed what it runs on: large heads, an empty background, a
+picture that holds still while one thing changes, and a silent panel just
+before the reaction. And it showed what was wrong with ours: a smooth ball
+turns without anyone seeing it. **A theatre cap** solved it. It leaves the
+front of the head free, so one sees who looks where; it belongs to the
+place; and it is not a face. Every scene then got at most one dry beat per
+unit: three who nod at a closed box and turn out not to know either, one
+who comes in late, a camera that gives up while everybody waits. Never at
+the child, the parents, or whoever says no.
+
+**What it taught:**
+- *One story first, then the scenes.* Because every scene begins and ends
+  with the same recording in the same spot, scenes made apart joined up at
+  the first try.
+- *A scene has to know three clocks*: how long it has been on, how long
+  this unit has, and how long ago the visitor came in. Until it did, jokes
+  began halfway and people stood there all at once on the way back.
+- *Judge the frame in the page.* The strips the scenes were made on are
+  wider than the room beside the caption at 1440: a colleague fell half
+  out of the window. The film now has 8.1 units of width there.
+
+**Not measured:** how smoothly it runs on a real graphics card. Here it is
+drawn in software. When frames come slowly the film lowers its own
+resolution first and then drops its shadows.
+
+**Kept.**
+
+
+### 18. The card you read holds still (2026-12-22)
+
+**The owner:** "It's very uncomfortable to be looking at the active card,
+tracking it with your eyes and then seeing it go negative with the next
+card appearing dark behind it while your familiar card shifts behind it."
+
+**Seen,** frame by frame: three things at once where the eyes are. The
+card turned from dark to white, it slid away while being looked at, and
+its white copy on the map came out from behind it.
+
+**Tried, kept:** the reverse. The card holds its spot and its colour; the
+new one turns dark while it is still small, lands beside it and comes
+over it. The place it came from is empty while you hold it.
+**Learned:** three rounds on this hand-over were judged by what moves
+where on the map. What counts is what happens at the one spot the eyes
+are on.
+
+### 17. A second flick counts (2026-12-22)
+
+**Expected:** the whole thing is moved through by scrolling, and that had
+only been tried with single neat ticks. A trackpad sends a long tail
+after each flick, so some flicks would be lost or count double.
+
+**Seen:** worse than that. The rule was "nothing more until it has been
+quiet for 160 ms", and on recordings of real trackpads (from the tests of
+wheel-gestures, MIT) one flick goes on for 1.2 to 2 seconds. A recorded
+double swipe counted as one step. Three flicks half a second to a second
+apart, put together from the recordings, were three steps in 3 of 2000
+tries, and mostly one: whoever scrolled at a normal pace stood still.
+
+**Tried:** a tail only fades. If what had faded picks up again, or goes
+another way, that is a new flick (`gesture.js`).
+
+**Kept.** Three flicks are three steps in 1994 of 2000 tries; no single
+recorded flick counts double, and mouse wheels do what they did. The recordings
+are in the build's checks now. The sweep replays the double swipe on the
+page: the second flick turns the hop in mid-air, the card stays in the
+hand, and the unit in between, never landed on, leaves no card.
+**Learned:** the most used gesture was the least tested, and it was on
+the list as "never felt on a trackpad" for sixteen rounds. What cannot be
+felt here can still be replayed.
+
+### 16. The stage takes the window's shape (2026-12-22)
+
+**Expected:** a laptop's browser window is low and wide, and the stage
+was one fixed shape in it, small, with bare strips left and right. If it
+may get lower and wider before it gets smaller, the letters grow and the
+map fills the window.
+
+**Tried:** the stage is now anything from 1440 by 900 to 1800 by 800
+(`SHAPE`, `shapeStage`). The panel and the route keep their size; the map
+between them gives. The camera, the signposts and the laid-out cards
+already worked from the stage's size, so they followed. 780 was too low:
+the last answers no longer laid out, and some sentences of the way in
+made the camera pull out. At 800 everything fits.
+
+**Kept.** At 1440 by 780 the smallest letters go from 8.8 to 10.9 px,
+at 1280 by 640 from 7.2 to 8.9, and there are no bare sides. Resizing in
+the middle of a walk puts everything straight at once. The price: the
+question seen whole, stepped back, is about 5% smaller there than before.
+The build now checks the map in five shapes, the sweep walks two.
+**Learned:** in a wider view more of the map shows, also what was wrong
+with it: the tracks ran across the words of the empty stations, which
+were see-through. They are solid now.
+
+### 15. Letters you can read on a laptop (2026-12-22)
+
+**Seen:** every round so far was looked at in a window of 1440 by 900,
+enlarged. Measured on the glass, the smallest letters there were 7.8 px,
+and in the window a laptop's browser really leaves (1440 by 780) 6.7.
+
+**Tried:** a floor. Everything small is larger now: the labels over the
+cards, the sources, the parts, the white cards' text, the signposts, the
+route. The sources got wider for it; in the fullest cards the headline
+gives way before the parts do.
+
+**Kept.** At rest nothing on the map is under 10 px at the design size,
+and the sweep fails when something is. That is still a floor, not a
+comfortable size: at 1440 by 780 it comes to a good 8.5 px, for a few
+labels only. More needs a stage that uses the window better (see Next).
+**Learned:** a picture you can zoom into says nothing about legibility.
+
+### 14. "As published" can be opened (2026-12-22)
+
+**Seen:** the view said "a reader opens 10 pages and puts the pieces
+together", over ten names that were only text. It made its point by
+assertion.
+
+**Tried:** the names are links, in the list and in the toolbox's own
+menu beside it. Whoever doubts the ten pages can go and open them; the
+card comes along and leads back to this same view. The depths and "All
+four" are gone while it is open: there is no map to go deeper into, and
+buttons that do nothing look broken.
+
+**Kept.** **Learned:** checking the names against the pages' titles
+turned up one of my own from round 11: 2.3 is "Resources"; its address
+says tips and tricks.
+
+### 13. All eight questions at the end (2026-12-22)
+
+**Expected:** the end laid out what you had read. After a short walk that
+was two or three cards, as if there were no more. Saying which you had
+skipped seemed a reproach, so it was left out (round 3).
+
+**Tried:** it depends on whose list it is. As "What you read" the gaps
+are the visitor's; as "The questions your unit will meet" they are the
+unit's, and that is what the closing station is about. All eight are
+there now: read ones come out of the pile as cards, the others are flat
+and light, in their own place, with the question itself on them, and
+lead to it along the thread of the unit you were following.
+
+**Kept.** **Learned:** what felt like a wrong thing to show was a wrong
+heading. A first version, "What your unit will have to answer", was too
+stern for somebody who has only just been won over.
+
+### 12. The hub is there whole, or not at all (2026-12-22)
+
+**Seen:** at the first questions the black hub with the question's
+number was sliced by the panel once you had stayed a while. Counted over
+every place, depth and side you can come from, that was 148 of 384
+resting points. The camera leaned toward the hub, but nothing asked
+whether it then fitted.
+
+**Tried:** the hub counts among what has to be in the window, as long as
+the camera need not pull back more than a tenth for it. Otherwise the
+camera moves just far enough that it is out of sight altogether. Pulling
+back a fifth would have kept it nearly everywhere, but makes the answer
+smaller for the sake of a number the panel already shows.
+
+**Kept,** and the build now fails on a hub that is cut. **Learned:**
+"leaning toward" is no layout rule; a thing has to be in or out. The
+neighbouring answers are still cut by the window's edge. That one is
+meant: they say that there is more that way.
+
+### 11. Every answer says where it was shortened from (2026-12-22)
+
+**Expected:** three lines of small print said that answers are shortened
+"from each unit's own page". True or not, nobody could check it from
+there.
+
+**Tried:** the line is now about the one answer you are at, and is the
+way to its source: "This answer is shortened from Leiden's own page".
+Where a unit says nothing, "Not mentioned on Vienna's own page" leads to
+the page that is silent. "A design study" went up beside the name: that
+is about the whole, not about an answer.
+
+**Kept.** **Learned:** reading the answers beside the pages showed that
+the old line was not true for four of them. Leiden's preview, its
+changes, the handover its sessions are held at, and what Vienna changed
+come from the toolbox and papers 3 and 6. They say so now (`from` in
+`places.js`). A blanket statement hides its exceptions; a link per answer
+has to be right. And the sweep had never looked at the panel: it passed
+a version with words over words up there. It measures the panel too now.
+
+### 10. The card comes along to the source (2026-12-22)
+
+**Expected:** after round 9 a reader on a paper's page had left the walk
+without a sign of it. On the map the card you leave travels with you; it
+should not stop doing that at the edge of the map.
+
+**Tried:** the card stands at the bottom right of the source's page and
+leads back to the same station, depth and pile. At first it stayed there
+whole, and lay over a third of the text. Now it does what cards do here:
+it lands, and then sinks until only its top is left. Under the pointer
+it comes up again; × puts it away. It stays while you go from source to
+source, and is gone on the site's other pages.
+
+**Kept.** **Learned:** tidying up for this, I broke the pile, and both
+the build and the sweep called it good, because the sweep only ever
+opened places, never walked between them. It now walks three steps, opens
+a source and comes back.
+
+### 9. Under a station is the source itself (2026-12-22)
+
+**Expected:** "Rests on Paper 4" names the evidence and stops there,
+while the paper has its own page on this same site. A depth called
+"Underneath" ought to have something underneath.
+
+**Tried:** each slip is a way down: it slides out a little under the
+pointer and opens the paper or the toolbox page. The two den Boer papers
+are not ours; they open at the publisher (their DOIs looked up, not
+remembered) in a tab of their own, with another arrow.
+
+Going to read a source must not cost the walk. The walk is kept in
+memory while you are away, and Back finds the station as you left it:
+depth, pile, trail. The same now holds for the Quick-start at the end.
+
+**Kept.** The build fails when a source has no page.
+
+### 8. The one sentence about film is on film (2026-12-22)
+
+**Expected:** the site is about filming your work, and nothing on it
+moved. One film, at the one sentence that is about it, would say more
+than the sentence.
+
+**Tried:** the owner's own clip "skills" turned out to *be* the sentence.
+It opens on a hand at work and draws back until you see that the hand is
+on a screen and someone is watching it: "On film, they see how. So do
+you." It plays once, dissolved into the card with the words under it,
+and stops at three seconds, before its thought bubbles come in. Then the
+session's quote comes up beside it, as the evidence.
+
+Once, not in a loop: a loop beside a sentence keeps asking to be looked
+at. And only here: film at every station would be wallpaper.
+
+**Found on the way:** the quote cards showed the middle of their still,
+and at two of the four the speaker was not in it. "Ruben" stood by a
+colleague's face. Each still now says where its speaker is.
+
+**Kept.**
+
+### 7. Stepping back: all four answers at once (2026-12-22)
+
+**Expected:** four units, the same questions; that is what the site is
+made of, and nowhere did you see four answers to one question together.
+The hub you stand at (the question itself) was also the only thing on
+the map that did nothing when pressed.
+
+**Tried:** pressing it steps the camera back until the four are in the
+window; so does "All four" beside the units. Pressing an answer goes in
+to it, your own (or Esc, or the hub) back to where you were. It is not a
+step: the trail and the pile do not change, and the clock of staying
+waits.
+
+From there a card is some 180 px wide, too small for its text. Each has
+a second face for it, the unit and the headline, large, faded in over
+the first. Growing the type itself would have rewrapped every line on
+the way out.
+
+Side by side the headlines turn out to be the comparison: "28 days, or
+45." / "Until the session." / "Seven years." / "Not said."
+
+**Found on the way:** round 6 split the rule that hides the big unit
+name on the white cards, so since then each showed its name twice. The
+sweep had been told to ignore exactly that name. It looks for it now.
+
+**Kept.**
+
+### 6. The words measured, not the cards (2026-12-22)
+
+**Expected:** the checks know where every card is, so what is still
+wrong must be inside them. Walking the path again there was: a headline
+broken as "An opt- / out.", "from the unit's own page" running into the
+unit's name, a link's reason lying across a question's name.
+
+**Tried:** measuring the words in a real browser at all 32 places, after
+staying to the bottom (`scripts/travelling-sweep.mjs`, by hand, half a
+minute). It found those three, and one nobody had seen: the slips
+underneath let their last line hang out at three questions.
+
+Most of the repair was taking away. The line on every card repeated what
+the panel says for all of them; the reasons on the map repeat the
+signposts, so they are there on a hop only, when there are none.
+
+The first version of the measurement cried wolf 35 times (the unit's
+name, huge behind the card, is *meant* to be cut off). A check is worth
+something once it is silent on what is right.
+
+**Kept.** Run it after anything that changes type, cards or words.
+
+### 5. The panel arrives in parts (2026-12-22)
+
+**Expected:** after four sentences, one at a time, the panel drops some
+twenty things on the reader at once. Its own rule is that a control
+arrives with what it controls; applied to its parts, most can wait.
+
+**Tried:** at the first answer there is the question, the four units and
+the first depth. A depth you have not stayed long enough for is a dot,
+and opens into its name when you reach it; pointing at the row opens
+them all. The view switch and the whole in small come after the first
+step, when there is a way walked to show in them. The arrows are gone:
+the wheel, the keys, the route and the signposts all do that.
+
+The dots say more than the names did: staying visibly *does* something,
+because a word comes out of it.
+
+**Found on the way:** under 900 px the page was unusable, and had been
+before this round: the map kept its desk size, so the cards were 19,863
+px wide and the panel lay far below them. Every earlier check had looked
+at the desk only. Repaired (stacked, panel first), not designed.
+
+**Kept.**
+
+### 4. The tracks you can take from here (2026-12-22)
+
+**Expected:** the white tracks are faint on the light stage, so they
+want more contrast. Looking again, the trouble was rather that all of
+them were *equally* faint: spokes, threads of other units and the spine
+crossed behind the card, and nothing told which ones start here.
+
+**Tried:** while you stand somewhere, the tracks a step can take (the
+spokes of this hub, this unit's thread back and on, this question's
+cross-links; on the story the track in and on) are drawn again on top;
+all others fall back to under half. On a hop everything is back, because
+then the whole network is the point.
+
+A darker outline round each dash made a string of beads of them. A
+shadow just below, as the cards have, keeps them white marks on a
+board.
+
+**Kept.** The tracks stay white.
+
+### 3. The pile is laid out at the end (2026-12-22)
+
+**Expected:** the pile keeps the last card in reach, but by the eighth
+question it holds everything you read and shows one line of it. At the
+closing station no next card will cover it, so it can come apart.
+
+**Tried:** staying there deals the cards out to the left of the station:
+one per question (the last answer you read to it), in the questions'
+order, each going back to its answer. Under it the station still says
+"Film something you do well". The answers now read as a list of
+decisions a unit has to take, made of the four units' choices: the
+visitor's own mix. Nobody planned that; it comes from walking.
+
+Dealt in a straight line the cards slid over the station's headline
+while it was being read. They now leave past its corner. Unread
+questions were first going to be dashed slots, but dashed already means
+"this unit has not answered".
+
+**Kept.**
+
+### 2. "Further on" is a signpost (2026-12-22)
+
+**Expected:** the second depth lit its pill and showed nothing, because
+what is two steps on is a window away. And the cross-links (two
+questions on the same source) were drawn, but nothing followed them. One
+answer to both: at that depth, say at the window's edge where the tracks
+go that leave it.
+
+**Tried:** a small frosted sign per way on, with its reason ("Next",
+"Both rest on Paper 4") and an arrow. Two or three per place. Pressing
+it, or a tick of the wheel over it, goes there, and the way walked is
+drawn over the cross-link itself, not as a flight.
+
+First the sign moved along when the camera made room for the next
+depth; one of them crossed the whole window that way. A signpost that
+walks is not a signpost: each now has one spot that is clear at every
+depth, and stays there.
+
+**Kept.** Easing the camera out instead was not built: the station
+would shrink while someone is reading it.
+
+### 1. The path ends somewhere (2026-12-22)
+
+**Expected:** the story opens the path but nothing closes it. After the
+eighth question a step down did nothing, so a reader who walked all of
+it ended against a wall, in the middle of Leiden's answer.
+
+**Tried:** one station past the last question, "Film something you do
+well. Watch it with those beside you." It answers the first sentence of
+the path ("What you do well, you do without thinking") with something to
+do, and goes on to the Quick-start. First without anyone round it: that
+hung in an empty stage and read as an error page. Then the three people
+of the second station came back. There their line of sight stops at the
+card's wall; here it goes in under the card.
+
+**Kept**, with the three people. The route, the panel and the matrix
+don't show this station: they are about the questions.

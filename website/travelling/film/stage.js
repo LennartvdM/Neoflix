@@ -1,0 +1,347 @@
+/**
+ * stage.js — the film's one stage: the light, the camera, the hero, and
+ * who is on. It floats: transparent all round, with only a soft shadow
+ * for a floor.
+ *
+ * A scene is `(ctx) => ({ group, journey, update })`, see DIRECTION.md.
+ * When the visitor moves on, the scene that was on is told to leave
+ * (`out` 0..1) while the next begins at t = 0; the hero and the camera
+ * are blended from wherever they were. So a visitor may go at any moment
+ * and nothing is ever cut.
+ */
+import * as THREE from 'three';
+import { follower, operator } from './operator.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { clamp, ease, mix } from './kit.js';
+import { HOME, makeHero } from './hero.js';
+import { makeStand } from './stand.js';
+import { makeBlind } from './blind.js';
+import { makeBuilding } from './building.js';
+import { drawn } from './cel.js';
+
+export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
+/** Seconds a scene has to clear the stage, and the hero to be taken over. */
+export const LEAVE = 1.7;
+const STAY = 0.35; // the part of it in which they are still simply there, left behind
+const ROOM = 5.8; // from the middle of a place to the last thing in it: a room that is left stays as it is until that is out of the window
+export const HANDOVER = 1.0;
+/** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
+export const TURN = 1.5;
+/** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
+export const ARRIVE = 0.68;
+export const BACK = 2.4;
+
+/**
+ * On the way there are no words, so in a window higher than wide the picture
+ * takes their room too: it comes down to the middle of the window (`to`) and
+ * grows. (It was slanted for a while as well, a way that climbs. The owner,
+ * 2026-12-23: "The diagonal ramp walk doesn't add value.")
+ */
+const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
+
+export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  renderer.setClearAlpha(0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  renderer.toneMapping = THREE.NoToneMapping;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+  scene.environmentIntensity = 0.42;
+  pmrem.dispose();
+
+  const sky = new THREE.HemisphereLight('#f2f7ff', '#a9bbdd', 0.95);
+  const key = new THREE.DirectionalLight('#ffffff', 1.6);
+  key.position.set(-4.5, 9, 6);
+  key.castShadow = true;
+  key.shadow.mapSize.set(shadows, shadows);
+  Object.assign(key.shadow.camera, { left: -8, right: 8, top: 7, bottom: -5, near: 1, far: 28 });
+  key.shadow.radius = (9 * shadows) / 2048;
+  key.shadow.blurSamples = 16;
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.02;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(sky, key, floor);
+
+  const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
+  const hero = makeHero();
+  scene.add(hero);
+  const stand = makeStand();
+  const blind = makeBlind();
+  scene.add(stand, blind);
+  const building = makeBuilding();
+  scene.add(building.group);
+  renderer.localClippingEnabled = true;
+  const cel = drawn(renderer);
+
+  const built = {};
+  const on = (name) => {
+    if (!built[name]) {
+      built[name] = (scenes[name] || (() => ({ group: new THREE.Group(), journey: 1, still: 1, update() {} })))({ THREE, scene, camera });
+      built[name].group.visible = false;
+      scene.add(built[name].group);
+    }
+    return built[name];
+  };
+  const spare = { hero: {}, cam: {}, point: new THREE.Vector3() };
+  let now = null; // { name, unit, prev, start, since, from }: who is on, and since when
+  let leaving = []; // the same, each with `left`: when it was told to go
+  const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
+  const by = operator();
+  const after = follower();
+  let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
+  let opens = 0; // 0 where one is, 1 on the way
+  let drew = null;
+  let caught = null; // what `shown` was when the visitor moved on
+  let frame = { x: 0, y: 0, h: 1 };
+
+  /** How long a passage between two units takes, there. */
+  const turnOf = (name, from, to) => {
+    const { turn = TURN } = on(name);
+    return typeof turn === 'function' ? turn(from, to) : turn;
+  };
+  const inSight = (x) => Math.abs(x - off.tx) <= (frame.w * 5.6) / frame.tall / 2 + ROOM;
+  const told = { now: -1 };
+  let asked = null; // of the machine: see `done`
+  const api = {
+    renderer,
+    /**
+     * The canvas is `w` by `h`; the frame the scenes are made for (5.6
+     * high in it, see DIRECTION.md) has its middle at `x`, `y` and is
+     * `tall` high. What goes out of the frame just goes on.
+     */
+    size(w, h, ratio = 1, { x = w / 2, y = h / 2, tall = h } = {}) {
+      frame = { w, h, x, y, tall };
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(w, h, false);
+    },
+    /** Only another place in the window for the same picture. */
+    look(at) {
+      Object.assign(frame, at);
+    },
+    shadows(yes) {
+      if (key.castShadow === yes) return;
+      key.castShadow = yes;
+      cel.lines = yes;
+      floor.visible = yes;
+    },
+    /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
+    prepare(name) {
+      if (built[name]) return;
+      const s = on(name);
+      s.update({ t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+      // Some scenes bring a light, and every material is made for the lights
+      // there are: with the scene that is on beside it, and without.
+      s.group.visible = true;
+      renderer.compile(scene, camera);
+      if (now) on(now.name).group.visible = false;
+      renderer.compile(scene, camera);
+      if (now) on(now.name).group.visible = true;
+      s.group.visible = false;
+      if (!s.lens) return;
+      renderer.setRenderTarget(s.lens.target);
+      renderer.compile(s.lens.scene, s.lens.camera);
+      renderer.setRenderTarget(null);
+    },
+    /** Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. */
+    warms() {
+      const lens = on(now.name).lens;
+      const was = new Map();
+      const all = (root, lit) => {
+        // A light that is out stays out: what things are made of depends on how many there are.
+        if (root.isLight) {
+          was.set(root, [root.visible]);
+          root.visible = lit && root.visible;
+        }
+        root.children.forEach((o) => all(o, lit && root.visible));
+        if (root.isLight) return;
+        was.set(root, [root.visible, root.frustumCulled]);
+        Object.assign(root, { visible: true, frustumCulled: false });
+      };
+      [on(now.name).group, building.group, hero, stand, blind, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
+      if (lens) cel.render(lens.scene, lens.camera, lens.target);
+      cel.render(scene, camera);
+      was.forEach(([visible, culled], o) => Object.assign(o, culled === undefined ? { visible } : { visible, frustumCulled: culled }));
+    },
+    /** Asks the machine to say when it has done all of this; true once it has. */
+    done() {
+      const gl = renderer.getContext();
+      if (!asked) {
+        asked = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        return !asked;
+      }
+      if (gl.getSyncParameter(asked, gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+      gl.deleteSync(asked);
+      asked = null;
+      return true;
+    },
+    /**
+     * Goes to scene `name` at second `t`. `at` 'end': comes back to it, already
+     * arrived. 'here': the visit opens on it, at the moment of arriving.
+     */
+    go(name, unit, t, at = 'start') {
+      if (now?.name === name) {
+        now.next = null;
+        if (now.unit === unit) return;
+        building.lift(unit, t, t <= now.since ? TURN : turnOf(name, now.unit, unit) * 0.95);
+        // Not there yet: simply arrive at the other one. In the middle of a
+        // passage: finish it first (`draw` goes on to the next).
+        if (t <= now.since) now = { ...now, unit };
+        else if (t - now.since < turnOf(name, now.prev, now.unit)) now.next = unit;
+        else now = { ...now, prev: now.unit, prevSince: now.since, unit, since: t };
+        return;
+      }
+      if (now) {
+        leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
+        caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
+      }
+      const s = on(name);
+      const end = at === 'end';
+      if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
+      if (now) {
+        building.lift(unit, t, TURN);
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, s.near);
+      } else {
+        building.put(name, unit);
+        after.cuts();
+      }
+      now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
+    },
+    /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
+    lasts(name, t, at, unit) {
+      if (!now) return 0;
+      if (now.name !== name) {
+        if (at !== 'end') on(name).ready?.(t);
+        return at === 'end' ? BACK : on(name).journey;
+      }
+      return turnOf(name, now.unit, unit) + (t > now.since ? Math.max(0, turnOf(name, now.prev, now.unit) - (t - now.since)) : 0);
+    },
+    /** How far off the room of scene `name` is now, and where a point of the picture is: in pixels of the canvas. */
+    away(name) {
+      const x = building.away(name);
+      return x == null ? null : ((x - off.tx) * frame.tall) / 5.6;
+    },
+    /** Which part of an answer it is showing at this moment (`tells.now` in a scene's update), or -1. */
+    says: (name) => (now?.name === name ? told.now : -1),
+    /** Where the things are that an answer names, if they do not stay where they are (`tells.at`), or null. */
+    names: (name) => (now?.name === name ? (told.at ?? null) : null),
+    /** The visitor points at thing `n` in scene `name` (-1: at none any more). */
+    picks: (name, n) => now?.name === name && now.start != null && built[name]?.picks?.(n),
+    /** They want to walk on. True: the scene has something to say about that first, and they stay for one more step. */
+    holds: (name) => !!(now?.name === name && built[name]?.holds?.()),
+    where(...point) {
+      const p = spare.point.set(...point).project(camera);
+      return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
+    },
+    /** The one picture of a scene that tells it best, for who wants no motion. */
+    still(name, unit) {
+      leaving.forEach((s) => (on(s.name).group.visible = false));
+      if (now && now.name !== name) on(now.name).group.visible = false;
+      const s = on(name);
+      const t = s.still ?? s.journey + 2;
+      leaving = [];
+      caught = null;
+      now = { name, unit, prev: null, from: 0, start: 0, since: s.journey * 0.6 };
+      building.put(name, unit);
+      // Twice: whoever is taken over from another scene needs a moment to be there.
+      api.draw(Math.max(t - 1.5, 0));
+      by.cuts();
+      after.cuts();
+      api.draw(t);
+    },
+    draw(t) {
+      if (!now) return;
+      const s = on(now.name);
+      if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
+      const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
+      building.draw(t);
+      s.group.visible = true;
+      // Back to it: who stands there comes along with the room, as they had left with it.
+      const far = building.away(now.name) ?? 0;
+      const rides = s.rides && t - now.start > t - now.from + 0.5;
+      s.group.position.x = rides ? far : 0;
+      told.now = -1;
+      told.at = null;
+      // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
+      const trails = (secs) => building.where(t - secs) - building.where(t);
+      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
+      const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
+      for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
+      // Who brings nothing along (`alone`): the hero stays in the room it was in, for as long as that is in the window.
+      const last = leaving[leaving.length - 1];
+      if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
+        const x = building.away(last.name);
+        Object.assign(shown.hero, x != null && inSight(x) ? { ...caught.hero, x: caught.hero.x + x - last.short } : state.hero);
+      }
+      leaving = leaving.filter((old) => {
+        // Left behind; or, where the next scene goes on with them, they come along.
+        const along = s.along === old.name;
+        const wait = along ? 0 : LEAVE * STAY;
+        const x = building.away(old.name);
+        // A room stays behind as it is. (Only where the next is in the same room, or is never far off, they clear it.)
+        const room = !along && x != null && t - old.left < LEAVE * 2.5;
+        const out = room ? +!inSight(x) : clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
+        const was = on(old.name);
+        was.group.visible = out < 1;
+        was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
+        if (out < 1) was.update({ tells: {}, away: 0, trails, short: old.short, t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        return out < 1;
+      });
+      // On the way, in a window higher than wide.
+      const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / OPENS.by)) : 0;
+      opens = mix(up, opens, drew == null ? 0 : Math.exp(-OPENS.eases * Math.max(0, t - drew)));
+      drew = t;
+      const seen = { ...frame, y: mix(frame.y, frame.h * OPENS.to, opens), tall: frame.tall * mix(1, OPENS.grows, opens) };
+      // A camera in the picture (headcam.js) records first; while that is all
+      // there is to see, the rest need not be there.
+      const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
+      const inner = lenses[0];
+      inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
+      const whole = inner?.whole && now.name === inner.of;
+      // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
+      if (whole) {
+        by.cuts();
+        after.cuts();
+      }
+      // They hold a picture, and walk along with who is in it: at their own discretion.
+      off = after.goes(building, t, (frame.w * 5.6) / seen.tall);
+      const c = whole ? shown.cam : { ...by.sees(state.cam, t, shown.cam) };
+      if (!whole) {
+        // Into someone's eyes is one movement, to the very end: no holding, no hopping, no discretion.
+        const free = 1 - (spare.cam.dives ?? 0);
+        for (const f in c) if (typeof shown.cam[f] === 'number') c[f] = mix(shown.cam[f], c[f] + (off[f] ?? 0), free);
+      }
+      lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
+      hero.draw(shown.hero, t);
+      stand.under(shown.hero, shown.hero.stand);
+      blind.on(shown.hero);
+      building.group.visible = !whole;
+      floor.visible = !whole && key.castShadow;
+      if (whole) hero.visible = stand.visible = blind.visible = false;
+      camera.position.set(c.x, c.y, c.z);
+      camera.lookAt(c.tx, c.ty, c.tz);
+      if (c.roll) camera.rotateZ(c.roll);
+      camera.fov = c.fov;
+      const { w, h, x, y, tall } = seen;
+      const wide = tall * 1.55;
+      camera.aspect = wide / tall;
+      camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
+      cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
+    },
+    dispose() {
+      Object.values(built).forEach((s) => s.lens?.dispose());
+      scene.traverse((o) => {
+        o.geometry?.dispose();
+        [o.material].flat().forEach((m) => m?.dispose());
+      });
+      scene.environment.dispose();
+      cel.dispose();
+      renderer.dispose();
+    },
+  };
+  return api;
+}

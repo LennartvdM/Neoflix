@@ -1,0 +1,254 @@
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { assetUrl as media } from '../lib/utils/assetUrl';
+import { STORY, QUESTIONS, UNITS, SOURCES } from './places.js';
+import { STAGE, SEAMS_OPEN_AT, DEPTHS, cellOf, roomOf, sceneOf } from './world.js';
+import { arrange } from './captions.js';
+
+/**
+ * The words, in the picture (captions.js says where and when). They belong
+ * to the room they stand in: walk on and they stay behind with it, going
+ * out of sight as the room does. Nothing is carried and nothing is stacked.
+ */
+
+/** What is said at a place: `s:k` in the story, `q:u` among the questions. */
+export function saidAt(name) {
+  const [a, b] = name.split(':');
+  if (a === 's') {
+    const beat = STORY[b];
+    const proof = beat.film || (beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film);
+    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof };
+  }
+  const [q, u] = [Number(a), Number(b)];
+  const [cell, unit] = [cellOf(q, u), UNITS[u]];
+  return {
+    scene: sceneOf(null, q),
+    unit: u,
+    tag: `${unit.name} · ${unit.where}`,
+    h: cell ? cell.h : 'Not said.',
+    b: cell ? (cell.parts ? cell.all : cell.b) : `${unit.name}’s page does not say.`,
+    parts: cell?.parts,
+    film: cell?.film,
+    open: !cell,
+    under: QUESTIONS[q].under,
+    edge: QUESTIONS[q].edge,
+  };
+}
+
+const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
+const place = ({ x, y, w, hold }) => ({ left: x, top: y, width: w, translate: hold === 'middle' ? '0 -50%' : hold === 'bottom' ? '0 -100%' : undefined });
+/** A headline never breaks inside a word: "opt-out" stays whole. */
+const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
+
+function Sources({ under, onLeave }) {
+  return (
+    <p className="trv-words__under">
+      <span>Rests on</span>
+      {under.map(([name, short]) => {
+        const { to, doi, title } = SOURCES[name];
+        const props = { key: name, title, 'aria-label': `Rests on ${name}: ${title}` };
+        return to ? (
+          <Link to={to} onClick={onLeave} {...props}>{name}<small>{short}</small></Link>
+        ) : (
+          <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer" {...props}>{name}<small>{short}</small></a>
+        );
+      })}
+    </p>
+  );
+}
+
+/** A moment of a real session: its picture small, whoever says it in the middle, and the line. */
+const STILL = { w: 128, h: 86, near: 0.4 };
+function Moment({ film }) {
+  const w = film.wide * STILL.near;
+  const h = (w * 406) / 720;
+  const at = (want, size, room) => Math.round(Math.max(room - size, Math.min(0, room / 2 - want * size)));
+  return (
+    <figure className="trv-words__film" title="Word for word from the session film’s subtitles">
+      <i style={{ width: STILL.w, height: STILL.h, backgroundImage: `url(${media(`videos/session/${film.frame}.webp`)})`, backgroundSize: `${w}px auto`, backgroundPosition: `${at(film.face[0], w, STILL.w)}px ${at(film.face[1], h, STILL.h)}px` }} />
+      <figcaption><b>{film.who} · {film.at}</b>{film.line}</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * One place's words. `cue` is how many of its cues have gone by: 1 the
+ * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
+ * `stays`: only to another unit, the room is the same.
+ */
+export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
+  const said = saidAt(name);
+  const at = arrange(said.scene, said.unit);
+  const ref = useRef(null);
+  // They stay in their room: as far off as that is now.
+  useEffect(() => {
+    if (!gone) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const x = flightRef.current.away?.(said.scene);
+      if (x != null && ref.current) ref.current.style.transform = `translateX(${x.toFixed(1)}px)`;
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [gone]);
+  // What is said at a thing in the scene goes where that goes.
+  const labels = at.on && said.parts;
+  const labelRef = useRef([]);
+  useEffect(() => {
+    if (!labels || gone) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const names = flightRef.current.names?.(name);
+      at.on.forEach((stands, n) => {
+        const point = names?.[n] || stands;
+        const p = flightRef.current.where?.(...point);
+        const el = labelRef.current[n];
+        if (!p || !el) return;
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
+        // The camera may leave a thing behind; its words go before they are cut off.
+        el.style.setProperty('--seen', Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - 100) / 60)).toFixed(2));
+      });
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [name, gone, at.words.x, at.words.y]);
+  // Of an answer in parts, the one the film is showing just now stands out.
+  const partRef = useRef([]);
+  useEffect(() => {
+    if (!said.parts || gone || cue < 2) return undefined;
+    let raf = 0;
+    let was = -1;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const now = flightRef.current.says?.(said.scene) ?? -1;
+      if (now === was) return;
+      was = now;
+      partRef.current.forEach((el, n) => {
+        el?.classList.toggle('told', n === now);
+        el?.classList.toggle('waits', now >= 0 && n !== now);
+      });
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [name, gone, cue >= 2]);
+  // Things that open: whoever points at one, or presses it, looks in there (`opens` in captions.js).
+  const opens = at.opens && cue >= 1 && !gone ? at.opens : null;
+  const openRef = useRef([]);
+  const [pressed, setPressed] = useState(-1);
+  const picks = (n) => flightRef.current.picks?.(said.scene, n);
+  useEffect(() => {
+    if (!opens) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      opens.forEach(([x, y, z, w, h], n) => {
+        const el = openRef.current[n];
+        const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
+        if (!el || !a || !b) return;
+        Object.assign(el.style, { left: `${a.x.toFixed(1)}px`, top: `${a.y.toFixed(1)}px`, width: `${(b.x - a.x).toFixed(1)}px`, height: `${(b.y - a.y).toFixed(1)}px` });
+      });
+    };
+    tick();
+    return () => {
+      cancelAnimationFrame(raf);
+      picks(-1);
+    };
+  }, [name, !!opens]);
+  const on = (n) => (cue >= n ? ' on' : '');
+  const turn = said.turn ? <p className={`trv-words__turn${on(2)}`}>{said.turn}</p> : null;
+  const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
+  const foot = (
+    <>
+      {said.film && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
+      {said.under && deep ? <Sources under={said.under} onLeave={onLeave} /> : null}
+    </>
+  );
+  const last = cue >= 2 && depth >= DEPTHS.length;
+  const edge = said.edge && last ? (
+    <div className="trv-words__edge" style={at.edge ? place(at.edge) : undefined}>
+      <span className="trv-words__tag">Nobody has said</span>
+      <p>{said.edge}</p>
+    </div>
+  ) : null;
+  return (
+    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
+      <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
+        <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
+        <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>
+        {at.turn ? null : turn}
+        {said.parts && !labels ? (
+          <ul className={`trv-words__parts${on(2)}`}>
+            {said.parts.map((part, n) => <li key={part} ref={(el) => (partRef.current[n] = el)} style={{ '--d': `${0.25 + n * 0.35}s` }}>{part}</li>)}
+          </ul>
+        ) : null}
+        {said.b ? <p className={`trv-words__b${on(2)}`}>{said.b}</p> : null}
+        {at.foot ? null : foot}
+        {at.edge || at.foot ? null : edge}
+      </div>
+      {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
+      {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}{at.edge ? null : edge}</div> : null}
+      {labels ? said.parts.map((part, n) => (
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
+      )) : null}
+      {at.edge ? edge : null}
+      {opens ? opens.map((_, n) => (
+        <button
+          key={said.parts[n]}
+          type="button"
+          className="trv-opens"
+          ref={(el) => (openRef.current[n] = el)}
+          aria-label={`Look in: ${said.parts[n]}`}
+          aria-pressed={pressed === n}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && picks(n)}
+          onPointerLeave={(event) => event.pointerType === 'mouse' && picks(pressed)}
+          onFocus={(event) => event.target.matches(':focus-visible') && picks(n)}
+          onBlur={() => { setPressed(-1); picks(-1); }}
+          onClick={() => { const next = pressed === n ? -1 : n; setPressed(next); picks(next); }}
+        />
+      )) : null}
+    </div>
+  );
+}
+
+/**
+ * The words of the place you are at or going to, and of the ones you are
+ * leaving, until their room is out of sight. `left` is how many seconds of
+ * the journey are still to go, or null when it is over (Travelling.jsx).
+ */
+const OUT = 2000;
+export default function WordsIn({ name, shown, lit, depth, back, still, flightRef, onLeave }) {
+  const said = saidAt(name);
+  // Who comes back to a sentence has heard it: all of it is there at once.
+  const cues = arrange(said.scene, said.unit).at.map((at) => (back ? Math.min(at, 0) : at));
+  const [state, setState] = useState({ name, cue: still ? 2 : 0 });
+  const [leaving, setLeaving] = useState([]);
+  const cue = state.name === name ? state.cue : 0;
+  const pass = (n) => setState((s) => (s.name === name && s.cue >= n ? s : { name, cue: n }));
+  const wasRef = useRef({ name, cue });
+  useLayoutEffect(() => {
+    const was = wasRef.current;
+    if (was.name !== name && was.cue > 0 && shown && !still) {
+      const gone = { ...was, id: `${was.name}@${Date.now()}` };
+      setLeaving((all) => [...all.filter((o) => o.name !== name), gone]);
+      setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT);
+    }
+    wasRef.current = { name, cue };
+  }, [name, cue]);
+  // On the way: the camera says how long it still is.
+  flightRef.current.togo = (s) => cues.forEach((at, n) => at < 0 && s <= -at && pass(n + 1));
+  useEffect(() => {
+    if (!lit || !shown) return undefined;
+    if (still) return pass(2);
+    const timers = cues.map((at, n) => setTimeout(() => pass(n + 1), Math.max(at, 0) * 1000));
+    return () => timers.forEach(clearTimeout);
+  }, [name, lit, shown, still]);
+  if (!shown) return null;
+  return (
+    <>
+      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} flightRef={flightRef} />)}
+      <Words key={name} name={name} cue={cue} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} />
+    </>
+  );
+}

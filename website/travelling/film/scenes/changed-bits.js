@@ -1,0 +1,144 @@
+/**
+ * What `changed` and `yours` share: light versions of the cast.
+ *
+ * `bake` melts an actor into one mesh, with fewer facets, in the pose it
+ * has: a hand is eleven meshes and 14,000 triangles, baked it is one and
+ * 2,000. Given two poses it can go from one to the other (`.open(k)`).
+ */
+import * as THREE from 'three';
+import { capGeometry, clay, hand, mix, person, thread, v3 } from '../kit.js';
+
+/** The same shape as `geo` with fewer facets, where that is known how. */
+function lighter(geo) {
+  const p = geo.parameters;
+  if (!p || geo.userData.asIs) return geo;
+  if (geo.type === 'SphereGeometry') return new THREE.SphereGeometry(p.radius, 22, 14, p.phiStart, p.phiLength, p.thetaStart, p.thetaLength);
+  if (geo.type === 'CapsuleGeometry') return new THREE.CapsuleGeometry(p.radius, p.height, 4, 10);
+  if (geo.type === 'LatheGeometry') return new THREE.LatheGeometry(p.points.filter((_, i) => i % 3 === 0 || i === p.points.length - 1), 26);
+  return geo;
+}
+
+function melt(obj) {
+  obj.updateMatrixWorld(true);
+  const [pos, nor, col, idx] = [[], [], [], []];
+  const [p, n, m] = [v3(), v3(), new THREE.Matrix3()];
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const geo = lighter(o.geometry);
+    const { position, normal } = geo.attributes;
+    const from = pos.length / 3;
+    const c = o.material.color;
+    m.getNormalMatrix(o.matrixWorld);
+    const flip = o.matrixWorld.determinant() < 0;
+    for (let i = 0; i < position.count; i += 1) {
+      p.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld);
+      n.fromBufferAttribute(normal, i).applyMatrix3(m).normalize();
+      pos.push(p.x, p.y, p.z);
+      nor.push(n.x, n.y, n.z);
+      col.push(c.r, c.g, c.b);
+    }
+    const count = geo.index ? geo.index.count : position.count;
+    for (let i = 0; i < count; i += 3) {
+      const [a, b, d] = [0, 1, 2].map((k) => from + (geo.index ? geo.index.getX(i + k) : i + k));
+      idx.push(a, flip ? d : b, flip ? b : d);
+    }
+  });
+  return { pos, nor, col, idx };
+}
+
+const painted = clay('#ffffff', { vertexColors: true });
+
+/** One mesh of `obj` as it stands; with `then` (which puts it in a second pose) also `.open(0..1)`. */
+export function bake(obj, then) {
+  const one = melt(obj);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(one.pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(one.nor, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(one.col, 3));
+  geo.setIndex(one.idx);
+  if (then) {
+    then(obj);
+    const two = melt(obj);
+    geo.morphAttributes.position = [new THREE.Float32BufferAttribute(two.pos, 3)];
+    geo.morphAttributes.normal = [new THREE.Float32BufferAttribute(two.nor, 3)];
+  }
+  const m = new THREE.Mesh(geo, painted);
+  m.castShadow = m.receiveShadow = true;
+  m.open = (k) => {
+    m.morphTargetInfluences[0] = k;
+    return m;
+  };
+  return m;
+}
+
+/** Several things as one, to bake. */
+export const together = (...all) => {
+  const g = new THREE.Group();
+  g.add(...all);
+  return g;
+};
+
+/** A small person in two pieces: the body, and a head that can still turn. `.look(x, y)`, `.lean(k)`. `pose(p)`: what they wear and hold. */
+export function figure({ tone, size = 1, hands = true, pose = null }) {
+  const p = person({ tone });
+  pose?.(p);
+  const { head, cap, left, right } = p.parts;
+  cap.geometry = capGeometry(7, 22);
+  cap.geometry.userData.asIs = true; // it is tilted: not to be made again from its points
+  left.visible = right.visible = hands;
+  const at = head.position.clone();
+  head.removeFromParent();
+  head.position.set(0, 0, 0);
+  head.rotation.set(0, 0, 0);
+  const g = new THREE.Group();
+  g.rotation.order = 'YXZ';
+  if (!hands) [left, right].forEach((h) => h.removeFromParent());
+  const top = bake(head);
+  top.rotation.order = 'YXZ';
+  g.add(bake(p), top);
+  g.scale.setScalar(size);
+  g.look = (x = 0, y = 0) => {
+    top.position.set(Math.sin(x) * 0.05, at.y - y * 0.04, Math.cos(x) * 0.03 + y * 0.09);
+    top.rotation.set(y * 0.5, x, 0);
+    return g;
+  };
+  g.lean = (k) => {
+    g.rotation.x = k * 0.3;
+    return g;
+  };
+  return g.look();
+}
+
+/** A closed thread that is drawn round and round, like the hero's own: `.ring(head, len, k)`. */
+export function ringed(line) {
+  line.children.forEach(({ material: m }) => {
+    m.uniforms.head = { value: 0 };
+    m.uniforms.len = { value: 1 };
+    m.fragmentShader = m.fragmentShader
+      .replace('uniform float a,b,k,alpha,tail;', 'uniform float head,len,k,alpha;')
+      .replace(/float w=.*?; float f/, 'float back=mod(head-vU,1.); float w=(1.-smoothstep(len*.35,len+.0001,back)); w=mix(w,max(w,.5+.5*step(back,.001)),step(.999,len)); float f')
+      .replace('mix(c1,c2,smoothstep(0.,1.,vU))', 'mix(c2,c1,smoothstep(0.,max(len,.3),back))');
+  });
+  line.ring = (head, len, k) => {
+    line.children.forEach(({ material: m }) => {
+      m.uniforms.head.value = ((head % 1) + 1) % 1;
+      m.uniforms.len.value = len;
+      m.uniforms.k.value = k;
+    });
+    line.visible = k > 0.004;
+    return line;
+  };
+  return line;
+}
+
+/** Puts a hand so that its fingertips are at `at` (as in hero.js). */
+const way = v3();
+export function reach(h, at, turn, dip, roll, long = 0.7) {
+  h.rotation.set(-dip, turn, roll, 'YXZ');
+  way.set(0, 0, -1).applyEuler(h.rotation);
+  h.position.copy(at).addScaledVector(way, -long);
+  return h;
+}
+
+/** Mixes two lists of points into `into`. */
+export const between = (into, a, b, k) => into.forEach((p, i) => p.set(mix(a[i].x, b[i].x, k), mix(a[i].y, b[i].y, k), mix(a[i].z, b[i].z, k)));
