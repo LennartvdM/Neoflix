@@ -571,6 +571,8 @@ function recorder(outer) {
       return came;
     },
     holds: (group) => holder === group,
+    /** How much of the window it is before, past its own edges. */
+    covers: () => look.all.value * (1 - look.melt.value),
     hang(box) {
       const k = Math.max(box.s / OPEN.s, 0.001);
       hung.position.set(box.x - holder.position.x, box.y, box.z);

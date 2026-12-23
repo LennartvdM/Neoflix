@@ -43,10 +43,10 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, ink: { value: new THREE.Color() }, far: { value: new THREE.Vector2() } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, ink: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 ink; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 ink; uniform float much; varying vec2 vU;
       float at(vec2 o){ return texture2D(deep,vU+o*px).x; }
       void main(){
         vec4 c=texture2D(map,vU);
@@ -57,7 +57,7 @@ export function drawn(renderer) {
         e+=smoothstep(lim,lim*1.6,(at(vec2(0.,1.))+at(vec2(0.,-1.))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,.7))+at(vec2(-.7,-.7))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,-.7))+at(vec2(-.7,.7))-2.*d)*k);
-        e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*c.a;
+        e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*c.a*much;
         gl_FragColor=vec4(mix(c.rgb,c.rgb*.35+ink*.5,e),c.a);
       }`,
   });
@@ -85,8 +85,11 @@ export function drawn(renderer) {
   const size = new THREE.Vector2();
   const api = {
     lines: true,
-    /** `part`: only that much of the target is looked at ([x, y, w, h], in parts of it). */
-    render(scene, camera, target = null, part = null) {
+    /**
+     * `part`: only that much of the target is looked at ([x, y, w, h], in parts of it).
+     * `much`: of the line. A picture held before everything (headcam.js) has its own; what is behind that shows none.
+     */
+    render(scene, camera, target = null, part = null, much = 1) {
       if (target) size.set(target.width, target.height);
       else renderer.getDrawingBufferSize(size);
       if (!api.lines) {
@@ -104,6 +107,7 @@ export function drawn(renderer) {
       renderer.clear();
       renderer.render(scene, camera);
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
+      u.much.value = much;
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);

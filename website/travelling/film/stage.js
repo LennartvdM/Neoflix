@@ -264,7 +264,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         for (let i = 0; i < 16; i += 4) e[i + 1] += CLIMB.by * slants * ((w / h) * e[i] + ((w - 2 * x) / h) * e[i + 3]);
         camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       }
-      cel.render(scene, camera);
+      cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
     },
     dispose() {
       Object.values(built).forEach((s) => s.lens?.dispose());

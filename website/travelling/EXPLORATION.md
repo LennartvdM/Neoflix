@@ -13,6 +13,9 @@ is in `README.md`; this file is why they were tried.
   file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
+- **Kept, the journey: is that a sun?** (73) Two days go over, with a shadow that
+  swings along the floor; but it is a small white ball, and the shadow looked like a
+  mistake to who made it. Larger, lighter, and the light in the room going with it?
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -50,6 +53,18 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 73. Every handover in a row (2026-12-23)
+
+**Seen first:** 71 and 72 were found *between* two places, so now all of them were
+looked at in a row, six pictures each. **One flaw, a clear one:** where the recording
+fills the window (into the first question, and into Vienna's answer there) the outlines
+of the room behind it were drawn right across the hands, for over a second. The line is
+drawn afterwards, from depth, and a picture held before everything has none.
+**Now** the line gives way as the picture takes the window (`covers` in headcam.js,
+`much` in cel.js) and comes back with the room.
+**For whoever looks:** strips at 0.5, 1.3, 2.1, 2.9, 3.9 and 5.2 s after every step
+show this at once; pictures of places that have arrived never will.
 
 ### 72. The recording is the phone (2026-12-23)
 
