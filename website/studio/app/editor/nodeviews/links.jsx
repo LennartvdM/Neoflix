@@ -11,6 +11,7 @@ import { useSummary, findByPath } from '../../state/tree.js';
 import { displayUrl, assetRef, assetName } from '../../lib/assets.js';
 import { docAbs } from '../../config.js';
 import { IconButton, Field, Segmented, Menu, Popover } from '../../components/ui.jsx';
+import { webAddress } from '../../../core/webAddress.js';
 
 const pageRel = (editor) => editor.storage.studioMeta?.rel || '';
 
@@ -105,7 +106,7 @@ export function ButtonView({ node, updateAttributes, selected, editor }) {
               </Field>
               <Field label="Link">
                 <div className="st-row">
-                  <input className="st-input" value={href || ''} placeholder="https:// or choose a page" onChange={(e) => updateAttributes({ href: e.target.value.trim(), html: null })} />
+                  <input className="st-input" value={href || ''} placeholder="https:// or choose a page" onChange={(e) => updateAttributes({ href: e.target.value.trim(), html: null })} onBlur={() => webAddress(href) !== (href || '') && updateAttributes({ href: webAddress(href), html: null })} />
                   <IconButton
                     icon={FileText}
                     label="Choose a page"

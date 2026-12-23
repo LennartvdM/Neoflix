@@ -26,7 +26,7 @@ import { filterBlocks, runBlock } from './blocks.js';
 import { uploadFiles } from '../components/pickers.jsx';
 import { assetRef } from '../lib/assets.js';
 import { fromEditor, insidePaste, leftBehind, picturesIn, placePictures, wordsIn } from '../../core/pastedPictures.js';
-import { slugifyAssetName } from '../../../scripts/lib/compile-docs.mjs';
+import { publishedNames } from '../../../scripts/lib/compile-docs.mjs';
 import { listFiles } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
 import { toast } from '../components/toast.js';
@@ -155,7 +155,8 @@ function siteOwn(src) {
   if (!at || (at[1] !== STUDIO.siteHost && at[1] !== window.location.host)) return null;
   const folder = `${STUDIO.assetsDir}/`;
   const names = listFiles().filter((f) => f.path.startsWith(folder)).map((f) => f.path.slice(folder.length));
-  return names.find((n) => slugifyAssetName(n) === decodeURIComponent(at[2])) || null;
+  const want = decodeURIComponent(at[2]);
+  return [...publishedNames(names)].find(([, onSite]) => onSite === want)?.[0] || null;
 }
 
 const PasteAndDrop = Extension.create({

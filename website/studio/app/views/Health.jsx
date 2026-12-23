@@ -34,7 +34,7 @@ import { assetUrl } from '../state/workspace.js';
 import { neededSlugs, pathOf, slugAt } from '../../../pages/toolbox/address.js';
 import { checkedOn, inWords, isDue } from '../../../pages/toolbox/checked.js';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
-import { compilePage, pageSlugFromRelPath, slugifyAssetName, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
+import { compilePage, pageSlugFromRelPath, publishedNames, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
 import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Spinner, timeAgo, useTick, toast } from '../components/ui.jsx';
 import { assetUsage } from './Media.jsx';
@@ -754,7 +754,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
 /** Convenience: inspect raw pages and run every check. pages: [[rel, raw], …]. */
 export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine }) {
   const pageSlugs = new Set(pages.map(([rel]) => pageSlugFromRelPath(rel)));
-  const assetMap = new Map(assetNames.map((n) => [n, slugifyAssetName(n)]));
+  const assetMap = publishedNames(assetNames);
   const reports = pages.map(([rel, raw]) => inspectPage(raw, rel, { assetMap, pageSlugs }));
   return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine }), reports };
 }

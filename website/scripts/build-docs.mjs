@@ -21,7 +21,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { slugifyAssetName } from "./lib/compile-docs.mjs";
+import { publishedNames } from "./lib/compile-docs.mjs";
 import { assembleToolbox } from "./lib/assemble-toolbox.mjs";
 import { kindsWithPage, latestSent } from "./lib/latest-sent.mjs";
 
@@ -71,12 +71,10 @@ async function main() {
   // 1. Index assets into a name → safe-name map. Copying happens after
   // page compilation, so only assets a page actually references are
   // published (see usedAssetNames).
-  const assetMap = new Map();
+  let assetMap = new Map();
   try {
     const assetNames = await fs.readdir(ASSETS_SRC);
-    for (const name of assetNames) {
-      assetMap.set(name, slugifyAssetName(name));
-    }
+    assetMap = publishedNames(assetNames);
   } catch (err) {
     console.warn(`[build-docs] no .gitbook/assets dir (${err.message})`);
   }

@@ -18,6 +18,8 @@ import { ui } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
 import { isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
+import { parsePage } from '../../core/gitbook/parse.js';
+import { setNavTitle } from '../state/tree.js';
 import { namesIn, withWordsOf } from '../../core/onlyWords.js';
 import { Avatar, Button, IconButton, Dialog, Segmented, Spinner, Badge, useAsk, toast, useTick, Presence } from './ui.jsx';
 import Diff, { ContentView, DiffStat, isBinaryPath, isProsePath, useDiffModel } from './Diff.jsx';
@@ -346,6 +348,8 @@ export function RestoreButton({ path, v, onRestored, size, label = 'Restore this
       if (text == null) throw new Error('This page has been rebuilt since, and the old version no longer fits. Copy the words you want from it instead.');
       await writeText(path, text);
       const rel = isDocPath(path) ? docRel(path) : null;
+      const title = rel && parsePage(text).title;
+      if (title) await setNavTitle(rel, title); // the menu says what the page says
       toast(`Restored the version from ${shortDate(it.date)}. It’s an unsaved change — save to keep it.`, {
         tone: 'success',
         timeout: 7000,

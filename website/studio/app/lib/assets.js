@@ -7,6 +7,7 @@
  * The Studio needs a repo path (docs-content/.gitbook/assets/photo (1).png)
  * to read it and a URL (draft data: URL or raw URL) to display it.
  */
+import { slugifyAssetName } from '../../../scripts/lib/compile-docs.mjs';
 import { STUDIO } from '../config.js';
 import { assetUrl } from '../state/workspace.js';
 
@@ -39,7 +40,7 @@ export function assetRef(pageRel, name) {
   return `${'../'.repeat(depth)}.gitbook/assets/${name}`;
 }
 
-/** Turn a dropped/pasted file name into one that is safe and unique. */
+/** Turn a dropped/pasted file name into one that is safe and unique, on the site as well, where names are plainer. */
 export function uniqueAssetName(name, taken) {
   const clean = String(name).replace(/[\\/:*?"<>|#%]+/g, '-').replace(/\s+/g, ' ').trim() || 'file';
   const dot = clean.lastIndexOf('.');
@@ -47,7 +48,8 @@ export function uniqueAssetName(name, taken) {
   const ext = dot > 0 ? clean.slice(dot) : '';
   let candidate = clean;
   let n = 1;
-  while (taken.has(candidate)) candidate = `${stem} (${n++})${ext}`;
+  const onSite = new Set([...taken].map(slugifyAssetName));
+  while (onSite.has(slugifyAssetName(candidate))) candidate = `${stem} (${n++})${ext}`;
   return candidate;
 }
 

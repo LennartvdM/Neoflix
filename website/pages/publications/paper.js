@@ -36,6 +36,15 @@ export function yearOf(record) {
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+/** Is it a day (or a month, or a year) that exists, written as year-month-day? */
+export function isDate(value) {
+  const m = String(value || '').match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2] ?? 1), Number(m[3] ?? 1)];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
+
 /** '2024-02-07' → '7 February 2024'; '2024-01' → 'January 2024'. */
 export function formatDate(value) {
   const m = String(value || '').match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
@@ -43,6 +52,7 @@ export function formatDate(value) {
   const [, y, mo, d] = m;
   if (!mo) return y;
   const month = MONTHS[Number(mo) - 1];
+  if (!month) return value;
   return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`;
 }
 

@@ -11,7 +11,7 @@
 import React, { useMemo } from 'react';
 import { ArrowRightLeft, Sparkles, MessageSquareQuote, Accessibility, MousePointerClick, PanelBottom } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
-import { TextField, NumberField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, TabletPreview, TabletStoryPreview, IntroScreen, SyncBadge } from './fields.jsx';
+import { AddressField, TextField, NumberField, PhoneLinesField, LaptopPreview, LaptopStoryPreview, PhonePreview, TabletPreview, TabletStoryPreview, IntroScreen, SyncBadge } from './fields.jsx';
 import {
   HOME_FILES, HOME_STORIES, publicFile, stillFor, sentenceOf, headerText, linesText, sameWords,
   linesFromHeader, linesFromMarkup, labelFor, phoneLinesFromSentence,
@@ -89,7 +89,7 @@ export default function HomeEditor() {
           <div className="st-site-grid-3">
             <TextField file={content} path="FOOTER.supportedBy" label="Before the supporter" />
             <TextField file={content} path="FOOTER.supporter" label="Supporter" hint="Empty, and the line is left out." />
-            <TextField file={content} path="FOOTER.supporterLink" label="Link to the supporter" hint="A full address, with https://" />
+            <AddressField file={content} path="FOOTER.supporterLink" label="Link to the supporter" hint="The address of their website" />
           </div>
         </div>
       </SiteSection>

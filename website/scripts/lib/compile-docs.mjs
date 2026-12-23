@@ -80,6 +80,23 @@ export function slugifyAssetName(name) {
   return `${safe || "asset"}${ext.toLowerCase()}`;
 }
 
+/** name → its name on the site, for all of them: of two that come out the same ("ward.jpg", "Ward.JPG"), the second gets a number. */
+export function publishedNames(names) {
+  const out = new Map();
+  const taken = new Set();
+  // What is right as it stands keeps its name; the others go around it.
+  const own = (n) => slugifyAssetName(n) === n;
+  for (const name of [...names].sort((a, b) => own(b) - own(a) || (a < b ? -1 : 1))) {
+    const safe = slugifyAssetName(name);
+    const dot = safe.length - posix.extname(safe).length;
+    let to = safe;
+    for (let n = 2; taken.has(to); n++) to = `${safe.slice(0, dot)}-${n}${safe.slice(dot)}`;
+    taken.add(to);
+    out.set(name, to);
+  }
+  return out;
+}
+
 export function pageSlugFromRelPath(relPath) {
   // relPath: "welcome/neoflix/how-it-works.md" → "welcome/neoflix/how-it-works"
   // "welcome/neoflix/README.md"                → "welcome/neoflix"
@@ -114,6 +131,10 @@ export function stripFrontmatter(src) {
 //   {% file src="S" %}  (self-closing)
 //     → <div data-gb="file" data-src="S"></div>
 
+/** A value of a sentinel's attribute, quotes included; parseAttrs reads it back as it was. */
+const attr = (v) =>
+  `"${String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "&#10;")}"`;
+
 export function preprocessLiquid(src) {
   let out = src;
   out = out.replace(
@@ -129,7 +150,7 @@ export function preprocessLiquid(src) {
         body.replace(
           new RegExp(`\\{%\\s*${inner}((?:\\s+[\\w-]+="[^"]*")*)\\s*%\\}([\\s\\S]*?)\\{%\\s*end${inner}\\s*%\\}`, "g"),
           (__, attrs, inside) => {
-            const title = withTitle ? ` data-title=${JSON.stringify(decodeEntities(liquidAttrsOf(attrs).title || "").trim())}` : "";
+            const title = withTitle ? ` data-title=${attr((liquidAttrsOf(attrs).title || "").trim())}` : "";
             kids.push(`<div data-gb="${inner}"${title}>\n\n${inside.trim()}\n\n</div>`);
             return "";
           },
@@ -144,23 +165,23 @@ export function preprocessLiquid(src) {
   // everything between them (on 1.4 that was the whole next tab).
   out = withOptionalEnd(out, "embed", (attrs, caption) =>
     caption
-      ? `\n<div data-gb="embed" data-url=${JSON.stringify(attrs.url || "")}>\n\n${caption}\n\n</div>\n`
-      : `\n<div data-gb="embed" data-url=${JSON.stringify(attrs.url || "")}></div>\n`,
+      ? `\n<div data-gb="embed" data-url=${attr(attrs.url)}>\n\n${caption}\n\n</div>\n`
+      : `\n<div data-gb="embed" data-url=${attr(attrs.url)}></div>\n`,
   );
   out = withOptionalEnd(out, "file", (attrs, caption) =>
-    `\n<div data-gb="file" data-src=${JSON.stringify(attrs.src || "")}${caption ? ` data-caption=${JSON.stringify(caption)}` : ""}></div>\n`,
+    `\n<div data-gb="file" data-src=${attr(attrs.src)}${caption ? ` data-caption=${attr(caption)}` : ""}></div>\n`,
   );
   // {% content-ref url="x.md" %}[x.md](x.md){% endcontent-ref %} — a link card to another page
   out = out.replace(
     /\{%\s*content-ref\s+url="([^"]+)"\s*%\}[\s\S]*?\{%\s*endcontent-ref\s*%\}/g,
-    (_, url) => `\n<div data-gb="contentref" data-url=${JSON.stringify(url)}></div>\n`,
+    (_, url) => `\n<div data-gb="contentref" data-url=${attr(decodeEntities(url))}></div>\n`,
   );
   // {% code title="x" %}```…```{% endcode %} — a code block with a title bar
   out = out.replace(
     /\{%\s*code((?:\s+[\w-]+="[^"]*")*)\s*%\}([\s\S]*?)\{%\s*endcode\s*%\}/g,
     (_, attrs, inner) => {
       const a = liquidAttrsOf(attrs);
-      return `\n<div data-gb="code" data-title=${JSON.stringify(a.title || "")}>\n\n${inner.trim()}\n\n</div>\n`;
+      return `\n<div data-gb="code" data-title=${attr(a.title)}>\n\n${inner.trim()}\n\n</div>\n`;
     },
   );
   // <details><summary>S</summary>…</details> — GitBook's expandable block.
@@ -169,7 +190,7 @@ export function preprocessLiquid(src) {
   out = out.replace(
     /<details(\s+open)?\s*>\s*(?:<summary>([\s\S]*?)<\/summary>)?/g,
     (_, open, summary) =>
-      `\n<div data-gb="details"${open ? ' data-open="true"' : ""} data-summary="${(summary || "").trim().replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">\n\n`,
+      `\n<div data-gb="details"${open ? ' data-open="true"' : ""} data-summary=${attr((summary || "").trim())}>\n\n`,
   );
   out = out.replace(/<\/details>/g, "\n\n</div>\n");
 
@@ -182,8 +203,7 @@ export function preprocessLiquid(src) {
   out = out.replace(
     /\{%\s*worldmap(?:\s+city="([^"]+)")?\s*%\}/g,
     (_, city) => {
-      const attr = city ? ` data-city=${JSON.stringify(city)}` : '';
-      return `\n<div data-gb="worldmap"${attr}></div>\n`;
+      return `\n<div data-gb="worldmap"${city ? ` data-city=${attr(city)}` : ""}></div>\n`;
     },
   );
 
@@ -195,13 +215,11 @@ export function preprocessLiquid(src) {
   //   → sentinel div that survives markdown parsing and gets lifted back
   //     into a `figure` AST node in the collapse pass.
   out = out.replace(
-    /<figure>\s*<img\s+([^>]*?)\/?>(?:\s*<figcaption>([\s\S]*?)<\/figcaption>)?\s*<\/figure>/g,
+    /<figure>\s*<img\s+((?:[^>"]|"[^"]*")*?)\/?>(?:\s*<figcaption>([\s\S]*?)<\/figcaption>)?\s*<\/figure>/g,
     (_, imgAttrs, caption) => {
       const attrs = parseAttrs(imgAttrs);
-      const src = (attrs.src || "").replace(/"/g, "&quot;");
-      const alt = (attrs.alt || "").replace(/"/g, "&quot;");
-      const capAttr = caption ? ` data-caption=${JSON.stringify(caption.trim())}` : "";
-      return `\n<div data-gb="figure" data-src="${src}" data-alt="${alt}"${capAttr}></div>\n`;
+      const capAttr = caption ? ` data-caption=${attr(caption.trim())}` : "";
+      return `\n<div data-gb="figure" data-src=${attr(attrs.src)} data-alt=${attr(attrs.alt)}${capAttr}></div>\n`;
     },
   );
 
@@ -231,7 +249,7 @@ export function preprocessLiquid(src) {
         }
       }
       const marked = kinds.includes("target") || kinds.includes("cover");
-      const hrefIn = (cell) => (cell.match(/<a[^>]*href="([^"]+)"/) || [])[1] || "";
+      const hrefIn = (cell) => decodeEntities((cell.match(/<a[^>]*href="([^"]+)"/) || [])[1] || "");
       const cards = [];
       const rowRe = /<tr([^>]*)>([\s\S]*?)<\/tr>/g;
       let rowMatch;
@@ -263,13 +281,13 @@ export function preprocessLiquid(src) {
         }
         // An optional leading image + the text blocks
         const bodyHtml = shown.filter((c) => c.trim()).join("\n");
-        const imgMatch = bodyHtml.match(/<img\s+([^>]*?)\/?>/);
+        const imgMatch = bodyHtml.match(/<img\s+((?:[^>"]|"[^"]*")*?)\/?>/);
         const imgAttrs = imgMatch ? parseAttrs(imgMatch[1]) : {};
         const card = {
           href,
           src: cover || imgAttrs.src || null,
           alt: imgAttrs.alt || "",
-          body: bodyHtml.replace(/<img\s+[^>]*>/, "").trim(),
+          body: bodyHtml.replace(/<img\s+(?:[^>"]|"[^"]*")*>/, "").trim(),
         };
         if (CARD_COLORS.includes(rowAttrs.color)) card.color = rowAttrs.color;
         if (CARD_MARKS.includes(rowAttrs.mark)) card.mark = rowAttrs.mark;
@@ -288,8 +306,7 @@ export function preprocessLiquid(src) {
         }
         cards.push(card);
       }
-      const payload = JSON.stringify(cards).replace(/"/g, "&quot;");
-      return `\n<div data-gb="cards"${large ? ' data-size="large"' : ""} data-cards="${payload}"></div>\n`;
+      return `\n<div data-gb="cards"${large ? ' data-size="large"' : ""} data-cards=${attr(JSON.stringify(cards))}></div>\n`;
     },
   );
 
@@ -327,6 +344,7 @@ export function decodeEntities(s) {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&#10;/g, "\n")
     .replace(/&amp;/g, "&");
 }
 
@@ -591,10 +609,11 @@ function buttonFromParagraph(node, ctx) {
   const m = kids[0].value.match(/^<a\s+href="([^"]*)"\s+class="button\s+(primary|secondary)"\s*>$/);
   if (!m || kids[kids.length - 1].value !== "</a>") return null;
   const label = kids.slice(1, -1).map((k) => k.value || mdastToString(k)).join("");
-  const resolved = resolveInternalLink(m[1], ctx.relPath, ctx.pageSlugs);
+  const url = decodeEntities(m[1]);
+  const resolved = resolveInternalLink(url, ctx.relPath, ctx.pageSlugs);
   return {
     type: "button",
-    href: resolved ? resolved.href : m[1],
+    href: resolved ? resolved.href : url,
     internal: !!(resolved && resolved.internal),
     kind: m[2],
     label,
@@ -649,9 +668,8 @@ export function convertHtml(node, ctx) {
       };
     }
     if (kind === "cards") {
-      const decoded = (attrs.cards || "").replace(/&quot;/g, '"');
       let cards = [];
-      try { cards = JSON.parse(decoded); } catch { cards = []; }
+      try { cards = JSON.parse(attrs.cards || "[]"); } catch { cards = []; }
       const rewritten = cards.map((c) => ({
         href: resolveCardHref(c.href || "", ctx),
         src: c.src ? (normalizeAssetUrl(c.src, ctx.assetMap, ctx) || c.src) : null,
@@ -694,7 +712,7 @@ export function parseAttrs(str) {
   let m;
   while ((m = re.exec(str))) {
     const key = m[1].replace(/^data-/, "");
-    out[key] = m[2];
+    out[key] = decodeEntities(m[2]);
   }
   return out;
 }
@@ -711,7 +729,8 @@ export function collapseGitBookBlocks(root) {
       }
       if (child.type === "gbClose") {
         const frame = stack.pop();
-        if (!frame || frame.kind === null) {
+        if (frame.kind === null) {
+          stack.push(frame); // a close with nothing open: the page itself stays open
           // Unbalanced; append as comment and continue
           stack[stack.length - 1].children.push({
             type: "html",
@@ -742,18 +761,18 @@ export function finalizeGbFrame(frame) {
   const { kind, attrs, children } = frame;
   if (kind === "hint") return { type: "hint", style: attrs.style || "info", children };
   if (kind === "tabs") return { type: "tabs", children };
-  if (kind === "tab") return { type: "tab", title: decodeEntities(attrs.title || ""), children };
+  if (kind === "tab") return { type: "tab", title: attrs.title || "", children };
   if (kind === "embed") return { type: "embed", url: attrs.url || "", children };
   if (kind === "stepper") return { type: "stepper", children };
   if (kind === "step") return { type: "step", children };
   if (kind === "columns") return { type: "columns", children };
   if (kind === "column") return { type: "column", children };
   if (kind === "details") {
-    return { type: "details", open: attrs.open === "true", summary: decodeEntities(attrs.summary || ""), children };
+    return { type: "details", open: attrs.open === "true", summary: attrs.summary || "", children };
   }
   if (kind === "code") {
     const code = children.find((c) => c.type === "code");
-    if (code) return { ...code, title: decodeEntities(attrs.title || "") || null };
+    if (code) return { ...code, title: attrs.title || null };
     return { type: "root", children };
   }
   return { type: "html", value: `<!-- unknown gb:${kind} -->` };

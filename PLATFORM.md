@@ -1078,3 +1078,10 @@ of the 22nd missed it, because the words it kept waiting were in the toolbox. *T
 edits to the wrong change request; a colleague's renamed heading lost its links; a new address overwrote what a colleague had added; a page moved by a colleague became two; a new page could miss the contents; a discarded title
 stayed in the menu. *Built:* all nine put right. *Proved:* tests that fail on the version of this morning; the moved page, the discarded title and the two tabs also in a browser. *Learned:* where the code met something it had no answer for, it
 chose one side in silence. It asks now. *Left:* the same page open in two tabs and both closed within half a minute, without a save: the tab that typed last wins.
+
+**2026-12-23, what a person types.** *Expected:* the rest of the Studio (papers, pictures, history, the site's own pages) holds faults of the kind this morning's reading found. *Done:* a second reader went through it as an editor
+who types what people type. *Found:* eight, all repeated with a script, and nearly all older than this branch. The worst is ordinary punctuation: a straight quote in the title of a tab stopped the site from being built,
+and in a caption it made the picture vanish without a word. *Built:* one way to write and read such a value in the compiler, so quotes, `&` and `>` survive everywhere; two files whose names come out the same on the site
+get two names; a paper's date and DOI are checked while typed, and a strange date no longer breaks the page; the PDF tab looks up what is on the site before it takes a mention away; a title given to a change request isn't
+overwritten by the summary; addresses typed without https:// work; restoring an older version takes the title in the menu along. *Proved:* the 74 pages compile to exactly what they did; odd words in eight kinds of block are a test now; the rest
+in a browser with the reader's own scripts. *Learned:* the build checks what we wrote, not what someone may write. A test that types odd things into everything finds more than one that repeats the pages we have.

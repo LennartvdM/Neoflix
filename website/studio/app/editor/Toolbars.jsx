@@ -18,6 +18,7 @@ import { IconButton, Menu, Popover, Button, modKey } from '../components/ui.jsx'
 import { FloatingCard, claimCard, cardsWarm } from '../components/overlay.jsx';
 import { go } from '../lib/router.js';
 import { hashOf } from '../../core/headings.js';
+import { webAddress } from '../../core/webAddress.js';
 import { useHeadings } from '../lib/headings.js';
 
 const SWATCH = { blue: '#3b6fd4', green: '#2d8a4e', orange: '#d27b2b', red: '#cf3f3f', purple: '#7b55d6', yellow: '#c9a400' };
@@ -187,7 +188,7 @@ function LinkEditor({ editor, onDone }) {
   const apply = (href) => {
     const c = editor.chain().focus().extendMarkRange('link');
     if (!href) c.unsetLink().run();
-    else c.setLink({ href: /^www\./i.test(href) ? `https://${href}` : href }).run();
+    else c.setLink({ href: webAddress(href) }).run();
     onDone();
   };
   return (

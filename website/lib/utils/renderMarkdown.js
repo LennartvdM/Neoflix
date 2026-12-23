@@ -124,7 +124,9 @@ function renderInline(str) {
   return str
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
+    // (an address may have brackets in it: /wiki/Reflection_(psychology))
+    .replace(/\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g, (_m, label, written) => {
+      const url = written.replace(/^www\./i, 'https://www.');
       // Legacy /Toolbox-SlugName → look up new path-based slug
       const legacy = url.match(/^\.?\/Toolbox[-_](.+)$/);
       if (legacy) {

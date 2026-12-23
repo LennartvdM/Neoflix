@@ -5,7 +5,7 @@
  * As the Studio has it now, unsaved changes included.
  */
 import { assembleToolbox } from '../../../scripts/lib/assemble-toolbox.mjs';
-import { slugifyAssetName } from '../../../scripts/lib/compile-docs.mjs';
+import { publishedNames } from '../../../scripts/lib/compile-docs.mjs';
 import { SITE_FILES } from '../../core/sitePages.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { getField } from '../../core/jsfields.js';
@@ -62,7 +62,8 @@ export async function takeCopy(onProgress = () => {}) {
 
   // Which files: what the toolbox's pages use, and what the site's words name.
   const want = new Map(); // path in the repository → its address on the site
-  for (const name of usedAssets) want.set(assets + name, `/docs-assets/${slugifyAssetName(name)}`);
+  const onSite = publishedNames(names);
+  for (const name of usedAssets) want.set(assets + name, `/docs-assets/${onSite.get(name)}`);
   for (const p of Object.keys(SITE_FILES)) for (const [, a] of (texts[p] || '').matchAll(/['"`(](\/[\w./-]+\.(?:pdf|png|jpe?g|webp|svg|gif|mp4|webm))['"`)]/gi)) want.set(PUBLIC + a, a);
 
   const zip = new JSZip();

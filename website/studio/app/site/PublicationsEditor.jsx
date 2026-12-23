@@ -19,19 +19,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, BookMarked, Paperclip, ExternalLink, Globe, RefreshCw, Check, UploadCloud, Undo2, AlertTriangle, Heading, GripVertical, Library, Plus, Trash2 } from 'lucide-react';
 import { useJsFile } from './useJsFile.js';
-import { TextField, MarkdownField, StringListField } from './fields.jsx';
+import { AddressField, CheckedField, TextField, MarkdownField, StringListField } from './fields.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, Segmented, useAsk } from '../components/ui.jsx';
 import { toast } from '../components/toast.js';
 import { useWs, getBackend, writeBinary, deleteFile, discard } from '../state/workspace.js';
-import { shortAuthors, doiUrl, formatDate, yearOf, licenceInfo } from '../../../pages/publications/paper.js';
+import { shortAuthors, doiUrl, formatDate, isDate, yearOf, licenceInfo } from '../../../pages/publications/paper.js';
 import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
 import { formatBytes } from '../lib/assets.js';
 import { lookupDoi, suggestions } from './crossref.js';
 import AddPaper from './AddPaper.jsx';
 import { getField } from '../../core/jsfields.js';
-import { takeRecord, takeSection } from '../../core/newPaper.js';
+import { doiIn, takeRecord, takeSection } from '../../core/newPaper.js';
 import { committedFacts, factsFromBase64, fileToBase64, pdfFacts, PDF_MAX_BYTES } from './paperPdf.js';
 import { STUDIO } from '../config.js';
 
@@ -300,16 +300,21 @@ function Group({ title, children }) {
 
 function DateField({ file, path, label }) {
   const v = file.get(path);
-  const ok = !v || /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v);
+  const needed = path.endsWith('.published');
+  const fault = (t) => {
+    if (!t.trim()) return needed ? 'A paper needs the year it was published.' : null;
+    return isDate(t.trim()) ? null : 'Write it as year-month-day: 2024-02-07.';
+  };
   return (
-    <TextField
+    <CheckedField
       file={file}
       path={path}
       label={label}
       placeholder="YYYY-MM-DD"
       mono
-      {...nullable}
-      hint={!v ? 'Year-month-day, e.g. 2024-02-07' : ok ? formatDate(v) : 'Write it as year-month-day: 2024-02-07'}
+      fault={fault}
+      tidy={(t) => t.trim() || null}
+      hint={v ? formatDate(v) : 'Year-month-day, e.g. 2024-02-07'}
     />
   );
 }
@@ -326,7 +331,7 @@ function CitationTab({ records, id, record }) {
       </Group>
       <Group title="Where it was published">
         <TextField file={records} path={p('journal')} label="Journal" />
-        <TextField file={records} path={p('journalUrl')} label="Journal’s web address" mono placeholder="https://www.frontiersin.org/journals/pediatrics" hint="The journal’s own front page. Its name on the site links here." {...nullable} />
+        <AddressField file={records} path={p('journalUrl')} label="Journal’s web address" mono placeholder="https://www.frontiersin.org/journals/pediatrics" hint="The journal’s own front page. Its name on the site links here." empty={null} />
         <div className="st-site-grid-3">
           <TextField file={records} path={p('journalAbbrev')} label="Abbreviation" placeholder="Front Pediatr" hint="As PubMed writes it" {...nullable} />
           <TextField file={records} path={p('publisher')} label="Publisher" {...nullable} />
@@ -346,7 +351,7 @@ function CitationTab({ records, id, record }) {
         </div>
       </Group>
       <Group title="Finding it">
-        <TextField file={records} path={p('doi')} label="DOI" mono hint="Just the identifier, e.g. 10.3389/fped.2022.931055 — the links are built from it." />
+        <CheckedField file={records} path={p('doi')} label="DOI" mono fault={(t) => (doiIn(t) ? null : 'A DOI starts with “10.”, a number and a slash.')} tidy={doiIn} hint="Just the identifier, e.g. 10.3389/fped.2022.931055 — the links are built from it." />
         <div className="st-site-grid-3">
           <TextField file={records} path={p('pmid')} label="PubMed ID" mono placeholder="35989985" hint="The number in the address of the paper’s page on PubMed. Authors’ names link to their papers through it." {...nullable} />
           <TextField file={records} path={p('pmcid')} label="PubMed Central ID" mono placeholder="PMC9385994" hint="Only if the full text is in PubMed Central: “PMC” and a number." {...nullable} />
@@ -431,6 +436,7 @@ function PdfTab({ records, id, record, slug }) {
   const has = Boolean(record.pdf);
   const src = record.pdf || `/papers/${[slug || id, yearOf(record)].filter(Boolean).join('-').toLowerCase()}.pdf`;
   const path = `website/public${src}`;
+  const head = useWs((s) => s.head); // after a save there is another file to compare with
   const draft = useWs((s) => s.drafts[path]);
   const [committed, setCommitted] = useState({ status: 'loading' });
   const [staged, setStaged] = useState(null);
@@ -453,7 +459,7 @@ function PdfTab({ records, id, record, slug }) {
     return () => {
       alive = false;
     };
-  }, [path, branch]);
+  }, [path, branch, head]);
 
   useEffect(() => {
     let alive = true;
@@ -472,14 +478,21 @@ function PdfTab({ records, id, record, slug }) {
     }
     const facts = await pdfFacts(new Uint8Array(await file.arrayBuffer()));
     if (!facts.pdf) return toast(`${file.name} isn’t really a PDF, whatever its name says. Download it again from the publisher.`, { tone: 'error' });
-    await writeBinary(path, await fileToBase64(file), { baseSha: committed.sha ?? null });
+    await writeBinary(path, await fileToBase64(file));
     if (!has) records.set(`publicationRecords.${id}.pdf`, src);
     toast(`New PDF ready: ${facts.pages ? `${facts.pages} pages, ` : ''}${facts.size} — published with your next save`);
   };
 
-  const undo = () => {
+  const undo = async () => {
+    // Only a paper that has no file on the site loses its mention of one: look, don't guess.
+    let there = committed.status === 'ready';
+    try {
+      if (!there) there = (await getBackend().listTree(branch, PAPERS_DIR)).some((f) => f.path === path);
+    } catch (err) {
+      return toast(`Couldn’t look up which PDF is on the site (${err.message}). Try again in a moment.`, { tone: 'error' });
+    }
     discard(path);
-    if (committed.status !== 'ready') records.set(`publicationRecords.${id}.pdf`, null);
+    if (!there) records.set(`publicationRecords.${id}.pdf`, null);
   };
 
   const name = src.split('/').pop();

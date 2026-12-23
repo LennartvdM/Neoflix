@@ -97,13 +97,13 @@ export function citeKey(record) {
 const bib = (s) => String(s).replace(/[{}\\]/g, '').replace(/&/g, '\\&').replace(/%/g, '\\%');
 
 export function bibtex(record) {
-  const month = String(record.published || '').match(/^\d{4}-(\d{2})/);
+  const month = MONTHS_SHORT[Number(String(record.published || '').match(/^\d{4}-(\d{2})/)?.[1]) - 1];
   const fields = [
     ['title', `{${bib(stripEnd(record.title))}}`],
     ['author', record.authors.map((n) => { const { family, given } = splitName(n); return `${family}, ${given}`; }).join(' and ')],
     ['journal', record.journal],
     ['year', yearOf(record)],
-    month && ['month', MONTHS_SHORT[Number(month[1]) - 1].toLowerCase()],
+    month && ['month', month.toLowerCase()],
     record.volume && ['volume', record.volume],
     record.issue && ['number', record.issue],
     record.pages && ['pages', pageRange(record.pages).replace('-', '--')],

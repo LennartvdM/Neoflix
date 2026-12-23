@@ -4,13 +4,14 @@
  * Every field reads and writes one value in a JS content module through
  * useJsFile (see useJsFile.js); none of them knows which file it is in.
  */
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Bold, Italic, Link2, BookOpen, Heading3, List, Eye, PenLine, Columns2, AlertTriangle, Check, Smartphone, Tablet, Laptop, Plus, X } from 'lucide-react';
 import { pathOf } from '../../../pages/toolbox/address.js';
 import { renderMarkdown } from '../../../lib/utils/renderMarkdown.js';
 import { AutoTextarea, Badge, IconButton, Segmented, useAsk } from '../components/ui.jsx';
 import { pickPage } from '../components/pickers.jsx';
-import { assetUrl } from '../state/workspace.js';
+import { assetUrl, useWs } from '../state/workspace.js';
+import { addressFault, forMarkdown, webAddress } from '../../core/webAddress.js';
 import { usePagesIndex } from '../state/pages.js';
 import { STUDIO, docAbs } from '../config.js';
 import { lineToMarkup } from './homeModel.js';
@@ -53,18 +54,21 @@ export function TextField({ file, path, label, hint, max, multiline, placeholder
 /**
  * A text the site can't do without, or an address: what is typed goes into
  * the file only while it is right, so a name being retyped never leaves
- * the site without one.
+ * the site without one. `tidy` makes what goes into the file of it.
  */
-export function CheckedField({ file, path, label, hint, max, type, fault }) {
+export function CheckedField({ file, path, label, hint, max, type, fault, tidy = (v) => v.trim(), mono, placeholder }) {
   const kept = String(file.get(path) ?? '');
+  const branch = useWs((s) => s.branch);
   const [typed, setTyped] = useState(null); // what stands in the box while it isn't what the file has
+  useEffect(() => setTyped(null), [kept, branch]); // it changed elsewhere, or she is in another version
   const value = typed ?? kept;
   const wrong = typed == null ? null : fault(typed);
   const id = `f-${file.path}-${path}`.replace(/[^a-z0-9-]/gi, '-');
   const onChange = (v) => {
     if (fault(v)) return setTyped(v);
-    setTyped(v === v.trim() ? null : v); // a space at the end may be on its way to a next word
-    return file.set(path, v.trim());
+    const good = tidy(v);
+    setTyped(v === (good ?? '') ? null : v); // a space at the end may be on its way to a next word
+    return file.set(path, good);
   };
   return (
     <div className="st-field st-site-field">
@@ -78,21 +82,25 @@ export function CheckedField({ file, path, label, hint, max, type, fault }) {
       </label>
       <input
         id={id}
-        className="st-input"
+        className={`st-input${mono ? ' st-mono' : ''}`}
         inputMode={type === 'email' ? 'email' : undefined}
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onBlur={() => !wrong && setTyped(null)}
         aria-invalid={!!wrong}
         aria-describedby={`${id}-hint`}
-        spellCheck={type !== 'email'}
+        spellCheck={type !== 'email' && !mono}
       />
       <div id={`${id}-hint`} className="st-hint-text" data-wrong={!!wrong || undefined} aria-live="polite">
-        {wrong ? `${wrong} Until it is right, the site keeps “${kept}”.` : hint}
+        {wrong ? `${wrong} ${kept ? `Until it is right, the site keeps “${kept.replace(/\.$/, '')}”.` : ''}` : hint}
       </div>
     </div>
   );
 }
+
+/** The address of another website; `empty` is what the file has when there is none. */
+export const AddressField = ({ empty = '', ...props }) => <CheckedField {...props} mono fault={addressFault} tidy={(v) => webAddress(v) || empty} />;
 
 export function NumberField({ file, path, label, hint, min, max }) {
   const v = file.get(path);
@@ -209,7 +217,8 @@ export function MarkdownField({ file, path, label, minRows = 8 }) {
       url = pathOf(slug);
     } else {
       url = await ask.prompt({ title: 'Add a link', message: 'Web address', placeholder: 'https://…', confirmLabel: 'Add link' });
-      if (!url) return;
+      if (!url?.trim()) return;
+      url = forMarkdown(webAddress(url));
     }
     edit((t) => {
       const sel = t.slice(a, b) || (toolbox ? 'this page' : 'link');

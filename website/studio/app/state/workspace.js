@@ -785,12 +785,17 @@ function asCR(cr) {
  * compared with live. Its title follows too, unless someone renamed it.
  */
 const summarising = new Map(); // branch → running
+// Her words on a change request and the Studio's summary are one text at
+// GitHub: they are written one after the other, each over the latest.
+let writingRequest = Promise.resolve();
+const oneByOne = (write) => (writingRequest = writingRequest.catch(() => {}).then(write));
+
 async function refreshSummary(branch) {
   if (summarising.get(branch)) return summarising.get(branch);
   const run = (async () => {
     const { live } = ws.get();
-    const cr = ws.get().crs.find((c) => c.branch === branch && c.status === 'open');
-    if (!cr || cr.id == null) return;
+    const open = () => ws.get().crs.find((c) => c.branch === branch && c.status === 'open' && c.id != null);
+    if (!open()) return;
     const { files } = await backend.compare(live, branch);
     const read = async (ref, path) => ((await backend.readFile(ref, path).catch(() => null))?.content ?? null);
     const pairs = await Promise.all(
@@ -803,11 +808,15 @@ async function refreshSummary(branch) {
       }),
     );
     const { title, summary } = summarize(pairs, { siteUrl: STUDIO.siteUrl });
-    const auto = cr.summaryTitle && cr.title === cr.summaryTitle;
-    const nextTitle = auto ? title : cr.title;
-    if (summary === cr.summary && nextTitle === cr.title) return;
-    const updated = asCR(await backend.updateChangeRequest(cr.id, { title: nextTitle, description: joinSummary(cr.description, summary, auto ? title : '') }));
-    ws.set((s) => ({ crs: s.crs.map((c) => (c.id === updated.id ? updated : c)) }));
+    await oneByOne(async () => {
+      const cr = open(); // as it is now: she may have given it another title meanwhile
+      if (!cr) return;
+      const auto = cr.summaryTitle && cr.title === cr.summaryTitle;
+      const nextTitle = auto ? title : cr.title;
+      if (summary === cr.summary && nextTitle === cr.title) return;
+      const updated = asCR(await backend.updateChangeRequest(cr.id, { title: nextTitle, description: joinSummary(cr.description, summary, auto ? title : '') }));
+      ws.set((s) => ({ crs: s.crs.map((c) => (c.id === updated.id ? updated : c)) }));
+    });
   })().finally(() => summarising.delete(branch));
   summarising.set(branch, run);
   return run;
@@ -1297,12 +1306,14 @@ export async function updateChangeRequest(id, patch) {
     ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
     return { ...meta, status: 'draft', id: null };
   }
-  // Her description goes before the Studio's summary, which is kept.
-  const was = ws.get().crs.find((c) => c.id === id);
-  const body = patch.description !== undefined && was ? { ...patch, description: joinSummary(patch.description, was.summary, was.summaryTitle) } : patch;
-  const cr = asCR(await backend.updateChangeRequest(id, body));
-  ws.set((s) => ({ crs: s.crs.map((c) => (c.id === cr.id ? cr : c)) }));
-  return cr;
+  return oneByOne(async () => {
+    // Her description goes before the Studio's summary, which is kept.
+    const was = ws.get().crs.find((c) => c.id === id);
+    const body = patch.description !== undefined && was ? { ...patch, description: joinSummary(patch.description, was.summary, was.summaryTitle) } : patch;
+    const cr = asCR(await backend.updateChangeRequest(id, body));
+    ws.set((s) => ({ crs: s.crs.map((c) => (c.id === cr.id ? cr : c)) }));
+    return cr;
+  });
 }
 
 export async function mergeChangeRequest(cr) {
