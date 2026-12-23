@@ -435,6 +435,10 @@ page's date follows the switch.
   so a month in which counting began yesterday shows one measured day and
   the rest not measured. The totals say "since counting began" while that
   is so, and the watch judges a drop only from measured days.
+  *By year* shows a calendar year, per month, also one of long ago: the days
+  are gone after 400 days, but added up in their year first. *Save as a
+  spreadsheet* gives what is on the page as an Excel file, with every row of
+  the lists and a line on how it was counted, for a report or to keep.
 
 - **Who holds what** — for admins: per part of the site (domain,
   repository, hosting, Google sign-in, GitHub App or token, admins, updates)
@@ -737,7 +741,8 @@ posts on each commit.
   address, no user agent — so no two page views can be tied together.
   Robots, frames, the preview tab, automated browsers and visitors who ask
   not to be tracked (Do Not Track, Global Privacy Control) aren't counted.
-  Days older than 400 are forgotten. Only editors can read them: a Google
+  A day older than 400 days is added to the total of its year and deleted: the
+  first visit of a day does that. Only editors can read them: a Google
   session on the editor list, or a GitHub sign-in that can push to the
   repository (`/studio-api/visits` in `gate.js`). Site health's diary is
   kept the same way and to the same people (`/studio-api/diary`); it is

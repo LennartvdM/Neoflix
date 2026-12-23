@@ -23,7 +23,9 @@
  *
  * No cookie, no browser storage, no identifier, no IP address, no user
  * agent is stored; robots are skipped. Days are Amsterdam days and are
- * kept for KEEP_DAYS. The Studio reads them (gate.js, /studio-api/visits;
+ * kept for KEEP_DAYS. Then they are added to the total of their year (`prune`),
+ * with the visits and views of each month, and deleted: how the site was used in
+ * a year can still be asked years later. The Studio reads them (gate.js, /studio-api/visits;
  * views/Visitors.jsx), for editors only.
  *
  * Written against web-standard Request/Response and an injected store with
@@ -47,8 +49,11 @@ const ROBOT = /bot|crawl|spider|slurp|scrape|fetch|monitor|uptime|preview|headle
 /** YYYY-MM-DD in Amsterdam. */
 export const dayOf = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
 const keyOf = (day) => `day/${day}`;
+const yearKey = (year) => `year/${year}`; // the days that were deleted, added up; `merged` says which
+const YEAR_KEYS = 1000; // per table per year
 const SINCE = 'since'; // { day }: the first day anything was counted
 const empty = () => ({ v: 1, views: 0, visits: 0, pages: {}, sources: {}, devices: {}, countries: {}, downloads: {}, outbound: {} });
+const emptyYear = () => ({ ...empty(), months: {}, merged: [] });
 
 // --- what a beacon may say ----------------------------------------------------
 export function cleanPath(p) {
@@ -110,6 +115,27 @@ const sum = (into, from) => {
   for (const [k, n] of Object.entries(from || {})) if (typeof n === 'number') into[k] = (into[k] || 0) + n;
 };
 
+/** The largest names of a table; what is past the limit counts as OTHER. */
+function largest(table, limit = YEAR_KEYS) {
+  const rows = Object.entries(table).sort((a, b) => b[1] - a[1]);
+  if (rows.length <= limit) return table;
+  const out = Object.fromEntries(rows.slice(0, limit));
+  for (const [, n] of rows.slice(limit)) out[OTHER] = (out[OTHER] || 0) + n;
+  return out;
+}
+
+/** Add one day's totals to `into`, which has the tables and `months`. */
+function addDay(into, date, record) {
+  const views = Number(record?.views) || 0;
+  const visits = Number(record?.visits) || 0;
+  into.views += views;
+  into.visits += visits;
+  const month = (into.months[date.slice(0, 7)] ||= { views: 0, visits: 0 });
+  month.views += views;
+  month.visits += visits;
+  for (const t of TABLES) sum(into[t], record?.[t]);
+}
+
 const noContent = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 
 export function createVisits({ store, now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), random = Math.random, log = (line) => console.warn(line) }) {
@@ -122,13 +148,13 @@ export function createVisits({ store, now = () => Date.now(), sleep = (ms) => ne
     sinceKept = true;
   }
 
-  /** Read–change–write, conditional on the version read; retried when another write got there first. */
+  /** Read–change–write, conditional on the version read; retried when another write got there first. → 'first' when this began the day */
   async function bump(key, change) {
     for (let attempt = 0; attempt < 16; attempt++) {
       const cur = await store.getWithMetadata(key, { type: 'json' });
       const day = apply(cur?.data && typeof cur.data === 'object' ? { ...empty(), ...cur.data } : empty(), change);
       const res = cur ? await store.setJSON(key, day, { onlyIfMatch: cur.etag }) : await store.setJSON(key, day, { onlyIfNew: true });
-      if (!res || res.modified !== false) return true;
+      if (!res || res.modified !== false) return cur ? true : 'first';
       // Growing, jittered pauses, so writers that collided spread out.
       await sleep(10 + random() * 30 * 1.5 ** attempt);
     }
@@ -157,7 +183,9 @@ export function createVisits({ store, now = () => Date.now(), sleep = (ms) => ne
     if (!change) return noContent();
     try {
       const day = dayOf(now());
-      if (await bump(keyOf(day), change)) await keepSince(day);
+      const counted = await bump(keyOf(day), change);
+      if (counted) await keepSince(day);
+      if (counted === 'first') await prune(); // once a day, also when nobody opens the Studio
     } catch (e) {
       log(`visits: couldn't count a visit: ${e.message}`);
     }
@@ -200,14 +228,75 @@ export function createVisits({ store, now = () => Date.now(), sleep = (ms) => ne
     return out;
   }
 
-  /** Forget days older than KEEP_DAYS. */
+  /**
+   * A calendar year, up to today when it isn't over: the tables summed as in
+   * `report`, and per month instead of per day { month, views, visits, of:
+   * its days in the period, measured: how many of those were counted }.
+   */
+  async function yearReport(year) {
+    const today = dayOf(now());
+    const from = `${year}-01-01`;
+    const dates = [];
+    for (let t = Date.parse(`${from}T12:00:00Z`); ; t += 86400000) {
+      const d = new Date(t).toISOString().slice(0, 10);
+      if (d > today || !d.startsWith(String(year))) break;
+      dates.push(d);
+    }
+    // The days first: one that is added to its year meanwhile is in both, never in neither.
+    const records = await Promise.all(dates.map((d) => store.get(keyOf(d), { type: 'json' })));
+    const [past, kept] = await Promise.all([store.get(yearKey(year), { type: 'json' }), store.get(SINCE, { type: 'json' }).catch(() => null)]);
+    const total = { ...emptyYear(), ...past };
+    const merged = new Set(total.merged);
+    const counted = dates.filter((d, i) => records[i] || merged.has(d));
+    let since = typeof kept?.day === 'string' ? kept.day : null;
+    if (counted[0] && (!since || counted[0] < since)) since = counted[0];
+    dates.forEach((d, i) => records[i] && !merged.has(d) && addDay(total, d, records[i]));
+    const months = [];
+    for (const d of dates) {
+      const month = d.slice(0, 7);
+      if (months.at(-1)?.month !== month) months.push({ month, views: 0, visits: 0, ...total.months[month], of: 0, measured: 0 });
+      months.at(-1).of += 1;
+      if (since && d >= since) months.at(-1).measured += 1;
+    }
+    const { views, visits } = total;
+    const tables = Object.fromEntries(TABLES.map((t) => [t, total[t]]));
+    return { year, from, to: dates.at(-1) ?? from, since, dayCount: dates.length, measuredDays: months.reduce((n, m) => n + m.measured, 0), days: [], months, views, visits, ...tables };
+  }
+
+  /** Add days older than KEEP_DAYS to the total of their year, and delete them. → how many */
   async function prune() {
     const oldest = dayOf(now() - KEEP_DAYS * 86400000);
     const { blobs = [] } = (await store.list({ prefix: 'day/' })) || {};
-    const old = blobs.map((b) => b.key).filter((k) => k.slice(4) < oldest);
-    await Promise.all(old.map((k) => store.delete(k)));
-    return old.length;
+    const old = blobs.map((b) => b.key.slice(4)).filter((d) => d < oldest);
+    let gone = 0;
+    for (const year of new Set(old.map((d) => d.slice(0, 4)))) {
+      const dates = old.filter((d) => d.startsWith(year));
+      const records = await Promise.all(dates.map((d) => store.get(keyOf(d), { type: 'json' })));
+      // Not kept in the year, then not deleted: the next time tries again.
+      if (!(await addToYear(year, dates.map((date, i) => ({ date, record: records[i] })).filter((d) => d.record)))) continue;
+      await Promise.all(dates.map((d) => store.delete(keyOf(d))));
+      gone += dates.length;
+    }
+    return gone;
   }
 
-  return { record, report, prune };
+  /** Each day once, also when two do this at the same time or one stopped halfway: `merged` has the days that are in it. */
+  async function addToYear(year, days) {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const cur = await store.getWithMetadata(yearKey(year), { type: 'json' });
+      const total = { ...emptyYear(), ...cur?.data };
+      const fresh = days.filter((d) => !total.merged.includes(d.date));
+      if (!fresh.length) return true;
+      for (const { date, record } of fresh) addDay(total, date, record);
+      for (const t of TABLES) total[t] = largest(total[t]);
+      total.merged = [...total.merged, ...fresh.map((d) => d.date)].sort();
+      const res = await store.setJSON(yearKey(year), total, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
+      if (!res || res.modified !== false) return true;
+      await sleep(10 + random() * 30 * 1.5 ** attempt);
+    }
+    log(`visits: gave up on ${yearKey(year)} after repeated write conflicts`);
+    return false;
+  }
+
+  return { record, report, yearReport, prune };
 }

@@ -6,6 +6,9 @@
  * /studio-api/visits — for editors only. Nothing here identifies anyone:
  * the server only ever kept counts.
  *
+ * A period is the last so many days, or a calendar year. What is on the page
+ * can be saved as a spreadsheet (lib/visitorSheet.js).
+ *
  * The top half is the numbers that answer "is anyone reading it?" (visits,
  * pages viewed, papers downloaded) and one chart of visits per day; the
  * days before counting began are drawn as "not measured", never as zero
@@ -15,10 +18,10 @@
  * its name, a search engine's host its name.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, AlertTriangle, BarChart3, ShieldCheck, Table2 } from 'lucide-react';
+import { RefreshCw, AlertTriangle, BarChart3, Download, ShieldCheck, Table2 } from 'lucide-react';
 import { getBackend, useWs } from '../state/workspace.js';
 import { useSummary, flatten } from '../state/tree.js';
-import { Button, IconButton, Segmented, Spinner, timeAgo, useTick } from '../components/ui.jsx';
+import { Button, IconButton, Segmented, Spinner, timeAgo, toast, useTick } from '../components/ui.jsx';
 import TopBar from '../components/TopBar.jsx';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
 import { SITE_NAME } from '../../../site.config.js';
@@ -26,6 +29,7 @@ import { publicationRecords, publicationSlugs } from '../../../pages/publication
 import { pathOf } from '../../../pages/toolbox/address.js';
 import { pageSlugFromRelPath } from '../../../scripts/lib/compile-docs.mjs';
 import { STUDIO } from '../config.js';
+import { isStaleChunk } from '../lib/staleChunk.js';
 import '../styles/visitors.css';
 
 const RANGES = [
@@ -145,7 +149,12 @@ const dayLabel = (d, opts = { day: 'numeric', month: 'short' }) => new Intl.Date
 const measuredDay = (d) => d.measured !== false;
 
 /** A year of days is drawn as weeks (Monday to Sunday) so the bars stay readable. */
-function buckets(days) {
+function buckets({ days, months }) {
+  if (months)
+    return months.map((m) => {
+      const name = dayLabel(`${m.month}-01`, { month: 'long', year: 'numeric' });
+      return { ...m, date: `${m.month}-01`, measured: m.measured > 0, label: m.measured && m.measured < m.of ? `${name} (${m.measured} of its ${m.of} days measured)` : name, short: dayLabel(`${m.month}-01`, { month: 'short' }) };
+    });
   if (days.length <= 120) return days.map((d) => ({ ...d, measured: measuredDay(d), label: dayLabel(d.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), short: dayLabel(d.date) }));
   const weeks = [];
   for (const d of days) {
@@ -167,7 +176,7 @@ function buckets(days) {
 
 /** "since 7 Dec 2026", or null when the whole period was counted. */
 function countedFrom(report) {
-  const all = report.days?.length || 0;
+  const all = report.dayCount ?? (report.days?.length || 0);
   const measured = report.measuredDays ?? all;
   if (measured >= all) return null;
   return { measured, unmeasured: all - measured, since: report.since };
@@ -189,7 +198,8 @@ export default function Visitors() {
   useTick(30000);
   const kind = useWs((s) => s.kind);
   const names = usePageNames();
-  const [days, setDays] = useState(30);
+  const [days, setDays] = useState(30); // or a calendar year: 'y2027'
+  const year = typeof days === 'string' ? Number(days.slice(1)) : null;
   const [state, setState] = useState({ status: 'loading', report: null, error: null, at: null });
   const [run, setRun] = useState(0);
 
@@ -201,16 +211,18 @@ export default function Visitors() {
     }
     let live = true;
     setState((s) => ({ ...s, status: s.report ? 'refreshing' : 'loading', error: null }));
-    backend.visitorNumbers(days).then(
+    (year ? backend.visitorNumbers(undefined, { year }) : backend.visitorNumbers(days)).then(
       (report) => live && setState({ status: 'ready', report, error: null, at: Date.now() }),
       (e) => live && setState((s) => ({ ...s, status: e?.code === 'not-found' ? 'unavailable' : e?.code === 'auth' ? 'denied' : 'error', error: e?.message || String(e) }))
     );
     return () => {
       live = false;
     };
-  }, [days, run, kind]);
+  }, [days, year, run, kind]);
 
   const { report } = state;
+  const years = []; // since counting began, the newest first
+  for (let y = new Date().getFullYear(); report?.since && y >= Number(report.since.slice(0, 4)); y--) years.push(y);
   const busy = state.status === 'loading' || state.status === 'refreshing';
 
   return (
@@ -230,6 +242,17 @@ export default function Visitors() {
                 </span>
               )}
               <Segmented label="Period" value={days} onChange={setDays} options={RANGES} />
+              {years.length > 0 && (
+                <select className="st-select st-visitors-year" aria-label="A calendar year" value={year || ''} onChange={(e) => setDays(e.target.value ? `y${e.target.value}` : 30)}>
+                  <option value="">By year</option>
+                  {years.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {report && report.views > 0 && <SaveButton report={report} names={names} />}
               <IconButton icon={RefreshCw} label="Update the numbers" onClick={() => setRun((n) => n + 1)} disabled={busy} />
             </div>
           </div>
@@ -288,15 +311,57 @@ function Notice({ icon: Icon, tone, title, children, action }) {
   );
 }
 
+const downloaded = (report) => Object.values(report.downloads || {}).reduce((a, b) => a + b, 0);
+
+/** The ranked lists, on the page and in the spreadsheet alike. */
+const listsOf = (report, names) => [
+  { title: 'Pages people read', unit: 'views', rows: rank(report.pages, (p) => pageLabel(p, names)), total: report.views },
+  { title: 'Where visitors came from', unit: 'visits', rows: rank(report.sources, sourceName), total: report.visits },
+  { title: 'Devices', unit: 'visits', rows: rank(report.devices, (d) => DEVICE_NAMES[d] || d), total: report.visits, limit: 3 },
+  { title: 'Countries', unit: 'visits', rows: rank(report.countries, countryName), total: report.visits },
+  { title: 'Papers downloaded', unit: 'downloads', rows: rank(report.downloads, (f) => ({ name: PAPER_BY_FILE[f] || f, detail: PAPER_BY_FILE[f] ? f : null })), empty: 'No paper downloaded yet.' },
+  { title: 'Links followed to other sites', unit: 'clicks', rows: rank(report.outbound, (h) => (h === OTHER ? 'Other sites' : h)), empty: 'Nobody followed a link out yet.' },
+];
+
+/** What one bar of the chart is. */
+const unitOf = (report) => (report.months ? 'month' : report.days.length > 120 ? 'week' : 'day');
+
+function SaveButton({ report, names }) {
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    setBusy(true);
+    try {
+      const { visitorSheet } = await import('../lib/visitorSheet.js');
+      const { blob, name } = await visitorSheet({ report, downloads: downloaded(report), lists: listsOf(report, names), bars: buckets(report), unit: unitOf(report), site: STUDIO.siteHost });
+      const url = URL.createObjectURL(blob);
+      Object.assign(document.createElement('a'), { href: url, download: name }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      toast(`Saved as ${name}`);
+    } catch (e) {
+      toast(isStaleChunk(e) ? 'The Studio was updated while this tab was open. Reload it, and try again.' : `That didn’t work: ${e?.message || e}`, { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Button size="sm" icon={Download} onClick={save} disabled={busy}>
+      Save as a spreadsheet
+    </Button>
+  );
+}
+
 function Report({ report, days, names, stale }) {
-  const downloads = Object.values(report.downloads || {}).reduce((a, b) => a + b, 0);
+  const downloads = downloaded(report);
+  const lists = listsOf(report, names);
   const perVisit = report.visits ? report.views / report.visits : 0;
   const partial = countedFrom(report);
   const period = partial
     ? partial.since
       ? `since counting began, ${dayLabel(partial.since)}`
       : 'nothing counted yet'
-    : days === 365
+    : report.year
+      ? `in ${report.year}`
+      : days === 365
       ? 'in the last year'
       : `in the last ${days} days`;
   const nothing = report.views === 0 && downloads === 0;
@@ -334,14 +399,11 @@ function Report({ report, days, names, stale }) {
         </div>
       ) : (
         <>
-          <DailyChart days={report.days} since={report.since} />
+          <DailyChart report={report} />
           <div className="st-visitors-lists">
-            <RankList title="Pages people read" unit="views" rows={rank(report.pages, (p) => pageLabel(p, names))} total={report.views} />
-            <RankList title="Where visitors came from" unit="visits" rows={rank(report.sources, sourceName)} total={report.visits} />
-            <RankList title="Devices" unit="visits" rows={rank(report.devices, (d) => DEVICE_NAMES[d] || d)} total={report.visits} limit={3} />
-            <RankList title="Countries" unit="visits" rows={rank(report.countries, countryName)} total={report.visits} />
-            <RankList title="Papers downloaded" unit="downloads" rows={rank(report.downloads, (f) => ({ name: PAPER_BY_FILE[f] || f, detail: PAPER_BY_FILE[f] ? f : null }))} empty="No paper downloaded yet." />
-            <RankList title="Links followed to other sites" unit="clicks" rows={rank(report.outbound, (h) => (h === OTHER ? 'Other sites' : h))} empty="Nobody followed a link out yet." />
+            {lists.map((l) => (
+              <RankList key={l.title} {...l} />
+            ))}
           </div>
         </>
       )}
@@ -366,9 +428,10 @@ function Tile({ label, value, note }) {
 const H = 180; // plot height in px
 const PAD = { top: 10, right: 8, bottom: 26, left: 34 };
 
-function DailyChart({ days, since }) {
-  const bars = useMemo(() => buckets(days), [days]);
-  const weekly = bars.length !== days.length;
+function DailyChart({ report }) {
+  const { since } = report;
+  const bars = useMemo(() => buckets(report), [report]);
+  const unit = unitOf(report);
   const [asTable, setAsTable] = useState(false);
   const [hover, setHover] = useState(null);
   const box = useRef(null);
@@ -415,9 +478,9 @@ function DailyChart({ days, since }) {
   });
 
   return (
-    <section className="st-card-panel st-visitors-chart" aria-label={weekly ? 'Visits per week' : 'Visits per day'}>
+    <section className="st-card-panel st-visitors-chart" aria-label={`Visits per ${unit}`}>
       <div className="st-card-panel-head">
-        <h2>{weekly ? 'Visits per week' : 'Visits per day'}</h2>
+        <h2>{`Visits per ${unit}`}</h2>
         <Button size="sm" variant="ghost" icon={asTable ? BarChart3 : Table2} onClick={() => setAsTable((v) => !v)}>
           {asTable ? 'Show chart' : 'Show table'}
         </Button>
@@ -427,7 +490,7 @@ function DailyChart({ days, since }) {
           <table className="st-visitors-table">
             <thead>
               <tr>
-                <th scope="col">{weekly ? 'Week' : 'Day'}</th>
+                <th scope="col">{unit[0].toUpperCase() + unit.slice(1)}</th>
                 <th scope="col">Visits</th>
                 <th scope="col">Pages viewed</th>
               </tr>
@@ -453,7 +516,7 @@ function DailyChart({ days, since }) {
         </div>
       ) : (
         <div className="st-visitors-plot" ref={box} onMouseLeave={() => setHover(null)}>
-          <svg width={width} height={H + PAD.top + PAD.bottom} role="img" aria-label={`${weekly ? 'Visits per week' : 'Visits per day'}, most ${fmt(Math.max(...bars.map((b) => b.visits)))}${gaps.length ? `; ${notMeasured.toLowerCase()}, so the days before it are not measured` : ''}. Use “Show table” for the numbers.`}>
+          <svg width={width} height={H + PAD.top + PAD.bottom} role="img" aria-label={`${`Visits per ${unit}`}, most ${fmt(Math.max(...bars.map((b) => b.visits)))}${gaps.length ? `; ${notMeasured.toLowerCase()}, so the days before it are not measured` : ''}. Use “Show table” for the numbers.`}>
             <defs>
               <pattern id="st-visitors-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect width="6" height="6" className="st-visitors-gap-ground" />

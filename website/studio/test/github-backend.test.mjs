@@ -687,4 +687,6 @@ test('github backend: visitor numbers come from /studio-api/visits, whichever wa
   await new GitHubBackend({ owner: 'neoflix', repo: 'site', token: 'ghp_x', fetch }).visitorNumbers(7);
   await new GitHubBackend({ owner: 'neoflix', repo: 'site', token: 'nfs1.x', apiBase: '/studio-api/gate', fetch }).visitorNumbers(30);
   assert.deepEqual(asked, ['/studio-api/visits?days=7', '/studio-api/visits?days=30']);
+  await new GitHubBackend({ owner: 'neoflix', repo: 'site', token: 'ghp_x', fetch }).visitorNumbers(undefined, { year: 2027 });
+  assert.equal(asked.at(-1), '/studio-api/visits?year=2027');
 });

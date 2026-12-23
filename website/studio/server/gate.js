@@ -20,7 +20,7 @@
  *   GET  /studio-api/google/callback   → 302 back to /studio/#studio-signin=…
  *   POST /studio-api/google/session    → { session, profile } for a handoff + verifier
  *   ANY  /studio-api/gate/<GitHub API path>
- *   GET  /studio-api/visits?days=30     → the site's visitor numbers (visits.js), editors only
+ *   GET  /studio-api/visits?days=30     → the site's visitor numbers (visits.js), editors only; ?year=2027 for a calendar year
  *   GET  /studio-api/diary              → Site health's diary (diary.js), editors only
  *   POST /studio-api/diary { findings } → add what the watch saw on the live site
  *   GET  /studio-api/accounts           → who may sign in, and the log (admins only)
@@ -898,8 +898,9 @@ export function createGate({ env = {}, fetch = globalThis.fetch, now = () => Dat
     if (no) return no;
     const v = typeof visits === 'function' ? visits() : visits;
     if (!v) return json(503, { message: 'Visitor numbers aren’t collected here.' });
-    const out = await v.report({ days: url.searchParams.get('days') });
-    // Now and then, forget days past keeping.
+    const year = url.searchParams.get('year');
+    const out = /^20\d\d$/.test(year || '') ? await v.yearReport(Number(year)) : await v.report({ days: url.searchParams.get('days') });
+    // Now and then, put days past keeping away in their year.
     if (Math.random() < 0.05) v.prune().catch((e) => log(`visits: prune failed: ${e.message}`));
     return json(200, out);
   }

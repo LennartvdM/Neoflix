@@ -4,7 +4,7 @@
  * with it. Change something here a reader would care about, and set
  * UPDATED in the same commit.
  */
-export const UPDATED = '2026-12-07';
+export const UPDATED = '2026-12-23';
 
 /** Who is behind the site, in a sentence. */
 export const WHO = 'Neoflix is a toolbox for video recording and review in neonatal care, made at the Department of Neonatology of Leiden University Medical Center in the Netherlands.';

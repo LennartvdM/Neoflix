@@ -262,8 +262,8 @@ export class GitHubBackend {
   }
 
   /** The site's visitor numbers for the last `days` days (server/visits.js `report`). */
-  visitorNumbers(days = 30) {
-    return this.#ownServer(`/visits?days=${encodeURIComponent(days)}`, { ok: (r) => Array.isArray(r.days) });
+  visitorNumbers(days = 30, { year } = {}) {
+    return this.#ownServer(year ? `/visits?year=${encodeURIComponent(year)}` : `/visits?days=${encodeURIComponent(days)}`, { ok: (r) => Array.isArray(r.days) });
   }
 
   /** Site health's diary (core/diary.js), shared by every editor. */

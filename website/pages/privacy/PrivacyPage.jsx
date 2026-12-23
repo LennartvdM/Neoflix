@@ -95,8 +95,8 @@ export default function PrivacyPage() {
             <p>
               That is all. No cookie, no identifier and no IP address is kept, so two page views can’t be connected to each other or to you. The
               country is worked out by our host for each request; only the country is kept, never the address it came from. If your browser
-              sends <em>Do Not Track</em> or <em>Global Privacy Control</em>, nothing is counted at all. Daily totals older than 400 days are
-              deleted.
+              sends <em>Do Not Track</em> or <em>Global Privacy Control</em>, nothing is counted at all. After 400 days the totals of a
+              day are added to those of its year, and deleted.
             </p>
           </section>
 

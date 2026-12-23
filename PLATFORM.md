@@ -150,6 +150,7 @@ What ties it to Neoflix, largest first:
 - [x] Site health finds typos on all pages at once, and corrects them with a click. See the log.
 - [ ] Typos in the words outside the toolbox (homepage, papers), and in other languages than English.
 - [x] A reader can say under a toolbox page that something isn't right; it stands beside that page in the Studio. See the log.
+- [x] The visitor numbers of a year stay, and can be saved as a spreadsheet. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -1052,3 +1053,11 @@ thing sent in (`onPages`), so the server's limits, the year it is kept and the p
 something about it. *Proved:* a remark sent from a laptop and one from a phone, read and dealt with in the Studio; nothing left on the server, no address either. *Learned:*
 the other forms ask to confirm things because what is sent can appear on the site. This can't, so there is nothing to tick: one question and *Send*. *Left:* the
 remarks count towards the same forty a day as the rest; several remarks on one page aren't put together.
+
+**2026-12-23, how was the site used in 2027?** *Found:* the days are deleted after 400 days, as the privacy page promises, and with them went the only answer to
+a question every hospital and funder asks a few years on. Nobody would have noticed until then. *Built:* a day that gets too old is added to the total of its year first, and *Visitors* shows any calendar
+year, per month. What is on the page can be saved as an Excel file with its lists whole and a sentence on how it was counted, "not a number of people" included. *Proved:* 830
+days of made-up visits, in the Studio: three years, whose sums add up to every visit there was. A day is counted once, also when deleting fails halfway or two do it at the same time.
+*Learned:* old days were only deleted when an editor happened to open *Visitors*, and then one time in twenty. On a site nobody looks after, they would have stayed, while the
+privacy page says they go. The first visit of a day now does it. *Left:* a year keeps its names, not its days; a comma-separated file was tried on paper and
+dropped, because Excel splits those differently in every language. *For visitors:* the privacy page says this now, with a new date.

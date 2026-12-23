@@ -187,12 +187,66 @@ test('days past keeping are forgotten', async () => {
   tick((KEEP_DAYS + 3) * DAY);
   await visits.record(beacon({ p: '/' }));
   const dayKeys = () => [...store.data.keys()].filter((k) => k.startsWith('day/'));
-  assert.equal(dayKeys().length, 2);
-  assert.equal(await visits.prune(), 1);
+  // The first visit of a day puts them away, so it doesn't wait for someone to open the Studio.
   assert.deepEqual(dayKeys(), [`day/${dayOf(T0)}`]);
   // When counting began is kept: a quiet day after it is a measured zero.
   assert.equal(store.data.get('since').value.day, dayOf(T0 - (KEEP_DAYS + 3) * DAY));
   assert.ok((await visits.report({ days: 30 })).days.every((d) => d.measured));
+});
+
+/** A site visited once a day, from `first` until today; `days` before today. */
+async function daily(days) {
+  const t = setup({ clock: T0 - days * DAY });
+  for (let i = 0; i <= days; i++) {
+    await t.visits.record(beacon({ p: i % 2 ? '/a' : '/b', a: 1, r: 'google.com', d: 'phone' }), { country: 'NL' });
+    if (i < days) t.tick(DAY);
+  }
+  return t;
+}
+
+test('a year can still be asked for when its days are long gone', async () => {
+  const { visits, store } = await daily(1000); // since 11 March 2024
+  assert.ok(store.data.size < KEEP_DAYS + 10, 'the days themselves are gone');
+  const y = await visits.yearReport(2025);
+  assert.deepEqual([y.from, y.to, y.dayCount, y.measuredDays, y.visits, y.views], ['2025-01-01', '2025-12-31', 365, 365, 365, 365]);
+  assert.equal(y.months.length, 12);
+  assert.deepEqual(y.months[1], { month: '2025-02', views: 28, visits: 28, of: 28, measured: 28 });
+  assert.deepEqual([y.pages['/a'] + y.pages['/b'], y.sources, y.devices, y.countries], [365, { 'google.com': 365 }, { phone: 365 }, { NL: 365 }]);
+  // The first year is counted from the day it began, this one until today.
+  const first = await visits.yearReport(2024);
+  assert.deepEqual([first.since, first.visits, first.measuredDays, first.months[0].measured, first.months[2].measured], ['2024-03-11', 296, 296, 0, 21]);
+  const now = await visits.yearReport(2026);
+  assert.deepEqual([now.to, now.months.length, now.visits], ['2026-12-06', 12, 340]);
+  assert.equal(first.visits + y.visits + now.visits, 1001);
+  assert.equal((await visits.yearReport(2027)).visits, 0);
+});
+
+test('a day is added to its year once, whatever goes wrong halfway', async () => {
+  const { visits, store, tick } = setup({ clock: T0 - 500 * DAY });
+  for (let i = 0; i < 5; i++) {
+    await visits.record(beacon({ p: '/', a: 1 }));
+    tick(DAY);
+  }
+  const year = Number(dayOf(T0 - 500 * DAY).slice(0, 4));
+  tick(495 * DAY);
+  // Deleting fails: the days are in both places, and are counted once.
+  const del = store.delete;
+  store.delete = async () => Promise.reject(new Error('down'));
+  await assert.rejects(visits.prune());
+  assert.equal((await visits.yearReport(year)).visits, 5);
+  store.delete = del;
+  // Two at the same time.
+  await Promise.all([visits.prune(), visits.prune()]);
+  assert.equal([...store.data.keys()].filter((k) => k.startsWith('day/')).length, 0);
+  assert.equal((await visits.yearReport(year)).visits, 5);
+  // The year can't be written: nothing is deleted.
+  tick(-450 * DAY);
+  await visits.record(beacon({ p: '/', a: 1 }));
+  tick(450 * DAY);
+  const set = store.setJSON;
+  store.setJSON = async (k, ...r) => (k.startsWith('year/') ? { modified: false } : set.call(store, k, ...r));
+  assert.equal(await visits.prune(), 0);
+  assert.equal([...store.data.keys()].filter((k) => k.startsWith('day/')).length, 1);
 });
 
 test('before anything is counted, no day is measured; days counted before `since` was kept still are', async () => {

@@ -1,6 +1,7 @@
 /* Visitors (views/Visitors.jsx): the site's cookieless visitor numbers. */
 
 .st-visitors-tools { gap: 10px; flex-wrap: wrap; }
+.st-visitors-year { width: auto; }
 
 .st-visitors-notice { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; margin-bottom: 20px; }
 .st-visitors-notice > svg { flex: none; margin-top: 1px; color: var(--st-muted); }

@@ -7,7 +7,7 @@
  */
 import { PARENT_ORGANIZATION, SITE_NAME } from '../../site.config.js';
 
-export const UPDATED = '2026-12-22';
+export const UPDATED = '2026-12-23';
 
 /** Who is behind the site, in a sentence. */
 export const WHO = PARENT_ORGANIZATION ? `${SITE_NAME} is made by ${PARENT_ORGANIZATION}.` : `This page is about ${SITE_NAME}.`;
