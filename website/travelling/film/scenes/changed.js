@@ -570,16 +570,24 @@ function vienna(film) {
 }
 
 // ── not said: somebody who wants to know ─────────────────────────────
-const ASKS = 14;
+const WALKS = 2.8; // they were on their way that long when second 0 comes
+const ASKS = 17.6;
 /** They stay with it for a good while; then they go, and for some time there is nobody. */
-const VISITS = [44, 45].map((seed) => reel((n, r) => [[0, 8.6, mix(11, 20, r(1))], [8.6, ASKS, mix(4, 9, r(2))]], { seed }));
+const VISITS = [44, 45].map((seed) => reel((n, r) => [[-WALKS, 8.6, mix(11, 20, r(1))], [8.6, ASKS, mix(3, 8, r(2))]], { seed }));
 const WONDERS = [46, 47].map((seed) => improv({ bends: [2.6, 4], points: [2.4, 3.4], crouches: [3, 4.6], shrugs: [1.8, 2.4] }, { seed, pause: [2, 6] }));
-/** `walk`: where he goes along the thread; `see`: what he follows with his eyes, if he stands; `us`: which way we are. */
-function curious({ walk, see, us, tone }, i) {
+/** `from`: where they come from, and `to`: where they go; `walk`: their way along the thread; `see`: what he follows with his eyes, if he stands; `us`: which way we are. */
+function curious({ from, to, walk, see, us, tone }, i) {
   const p = person({ tone, size: 0.86 });
   const way = new THREE.CatmullRomCurve3(walk, false, 'centripetal');
   const gaze = see && new THREE.CatmullRomCurve3(see, false, 'centripetal');
-  const [here, look] = [v3(), v3()];
+  const [here, look, ahead] = [v3(), v3(), v3()];
+  // In, to where they pick it up (not always at the very beginning); and out again.
+  const ways = [];
+  const roads = (n, r) => (ways[n] ??= (() => {
+    const start = n ? 0.3 + 0.45 * r(3) : 0;
+    const road = (...points) => new THREE.CatmullRomCurve3(points, false, 'centripetal');
+    return { start, comes: road(...from, way.getPoint(start)), goes: road(way.getPoint(1), ...to) };
+  })());
   const turned = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
   p.draw = (k, u, clock, tip) => {
     const { p: v, rest, n, r } = VISITS[i](u);
@@ -587,22 +595,33 @@ function curious({ walk, see, us, tone }, i) {
     const w = rest * whole(it, 0.6, 0.7);
     const is = (name) => (it.is === name ? w : 0);
     const own = life(u, 620 + i, { at: [[0, 0.5], [0.3, 0.3], [0, 0.4], [-0.5, 0], [0, 0.55], [0.1, -0.2]], pause: [5, 12] });
-    grow(p, k * seg(v, 0.3, 1.2) * (1 - seg(v, 12.6, 13.5)), 0.86);
+    const { start, comes, goes } = roads(n, r);
+    const [came, went] = [seg(v, -WALKS, 1.4, ease.sine), seg(v, 12.3, ASKS, ease.sine)];
+    grow(p, came > 0 && went < 1 ? k : 0, 0.86);
     if (!p.visible) return;
-    const on = mix(n ? 0.3 + 0.45 * r(3) : 0, 1, seg(v, 1.3, 5.4, ease.sine)); // (not always from the very beginning)
+    const on = mix(start, 1, seg(v, 1.3, 5.4, ease.sine));
     way.getPoint(on, here);
     if (gaze) gaze.getPoint(on, look).sub(here);
     else way.getTangent(on, look);
-    p.position.set(here.x, 0, here.z);
     // Along the thread, to its end.
-    const body = turned(Math.atan2(look.x, look.z), Math.atan2(tip.x - here.x, tip.z - here.z), seg(v, 4.6, 5.7));
+    let body = turned(Math.atan2(look.x, look.z), Math.atan2(tip.x - here.x, tip.z - here.z), seg(v, 4.6, 5.7));
+    const [road, far] = went > 0 ? [goes, went] : [comes, came];
+    if (road === goes || far < 1) {
+      road.getPointAt(far, here);
+      road.getTangentAt(far, ahead);
+      body = turned(body, Math.atan2(ahead.x, ahead.z), went > 0 ? seg(v, 12.0, 12.9) : 1 - seg(v, 0.4, 1.4));
+    } else body = turned(body, Math.atan2(goes.getTangentAt(0, ahead).x, ahead.z), seg(v, 12.0, 12.9));
+    // On foot: they rock a little, and more the faster they go.
+    const foot = (far * road.getLength() + (road === goes ? 0 : on * way.getLength())) * 2.5;
+    const pace = Math.max(span(v, -WALKS, -WALKS + 0.5, 0.6, 1.4), 0.5 * span(v, 1.4, 2, 4.6, 5.4) * (gaze ? 0 : 1), span(v, 12.4, 13, ASKS - 0.4, ASKS));
+    p.position.set(here.x, 0.02 * Math.sin(foot) ** 2 * pace, here.z);
     p.rotation.y = body;
     // A good look at it. Nothing. And then at us.
-    const bend = span(v, 5.8, 6.5, 7.7, 8.3) + 0.6 * seg(v, 11.0, 11.5) + rest * (0.8 * is('bends') + 0.9 * is('crouches'));
+    const bend = span(v, 5.8, 6.5, 7.7, 8.3) + 0.6 * span(v, 11.0, 11.5, 12.0, 12.5) + rest * (0.8 * is('bends') + 0.9 * is('crouches'));
     const asks = span(v, 9.2, 9.5, 10.9, 11.2);
     const free = rest * (1 - w);
-    p.look(turned(0, us - body, 0.92 * Math.max(asks, is('shrugs'))) + own.look * free, 0.45 * (1 - seg(v, 5.4, 5.8)) + bend * 0.8 + own.down * free + 0.4 * is('points')).lean(bend * 0.6 + on * (1 - on) * 0.5 * seg(v, 1.3, 2) + 0.15 * is('points')).bob(clock, 5);
-    p.rotation.z = own.roll * free + 0.05 * is('shrugs');
+    p.look(turned(0, us - body, 0.92 * Math.max(asks, is('shrugs'))) + own.look * free, 0.45 * (seg(v, 0.2, 1.2) - seg(v, 5.4, 5.8)) + bend * 0.8 + own.down * free + 0.4 * is('points')).lean(bend * 0.6 + on * (1 - on) * 0.5 * seg(v, 1.3, 2) + 0.15 * is('points')).bob(clock, 5);
+    p.rotation.z = 0.05 * Math.sin(foot) * pace + own.roll * free + 0.05 * is('shrugs');
     p.scale.y *= 1 - 0.14 * is('crouches') + 0.03 * is('shrugs') + (own.tall - 1) * free;
     // A hand out to it, and not quite touching. Or both, to us: nobody knows.
     p.hands(hold([-0.4, 0.55, 0.12], [...own.l.map(([a, to]) => [a * free, to]), [is('shrugs'), [-0.56, 0.86, 0.24]]]), hold([0.4, 0.55, 0.12], [...own.r.map(([a, to]) => [a * free, to]), [is('shrugs'), [0.56, 0.86, 0.24]], [Math.max(is('points'), 0.7 * is('crouches')), [0.16, 0.62, 0.62]]]));
@@ -612,7 +631,7 @@ function curious({ walk, see, us, tone }, i) {
 
 const PULSE = improv({ goes: [4.4, 5.8] }, { seed: 48, pause: [0.8, 5] });
 /** For the camera: what there is to see, per unit. */
-const SIGHTS = [[0.4, 3.4, 6.7, 9.5, 12.6, 15], [1.2, TURN + 1.2, 2 * TURN + 1.2], [1.4, 5.6, 9.3], [1.4, 5.6, 9.3]];
+const SIGHTS = [[0.4, 3.4, 6.7, 9.5, 12.6, 15], [1.2, TURN + 1.2, 2 * TURN + 1.2], [0, 1.4, 5.6, 9.3], [0, 1.4, 5.6, 9.3]];
 
 // ── together ─────────────────────────────────────────────────────────
 export default function changed({ scene }) {
@@ -622,8 +641,8 @@ export default function changed({ scene }) {
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const places = [leiden(), vienna(film)];
   const someone = [
-    curious({ tone: ROLE.other, us: -0.26, walk: [v3(-1.7, 0, 1.85), v3(-0.5, 0, 1.75), v3(0.7, 0, 1.25), v3(1.55, 0, 0.98)] }, 0),
-    curious({ tone: ROLE.doctor, us: 0.08, walk: [v3(0.86, 0, 0.2), v3(0.9, 0, 0.32)], see: [v3(-0.1, 0.3, 0.7), v3(0.4, 0, 1.4), v3(1.9, 0, 1.8), v3(2.7, 0, 1.2), v3(2.4, 0, 0.6), v3(1.6, 0, 0.7)] }, 1),
+    curious({ tone: ROLE.other, us: -0.26, from: [v3(-7.8, 0, 3.3), v3(-4.2, 0, 3)], to: [v3(3.4, 0, 0.5), v3(8.4, 0, 0.2)], walk: [v3(-1.7, 0, 1.85), v3(-0.5, 0, 1.75), v3(0.7, 0, 1.25), v3(1.55, 0, 0.98)] }, 0),
+    curious({ tone: ROLE.doctor, us: 0.08, from: [v3(8, 0, -1), v3(3.6, 0, -0.8)], to: [v3(-1.2, 0, 1.2), v3(-4, 0, 2.6), v3(-7.8, 0, 3.2)], walk: [v3(0.86, 0, 0.2), v3(0.9, 0, 0.32)], see: [v3(-0.1, 0.3, 0.7), v3(0.4, 0, 1.4), v3(1.9, 0, 1.8), v3(2.7, 0, 1.2), v3(2.4, 0, 0.6), v3(1.6, 0, 0.7)] }, 1),
   ];
   group.add(...places, ...someone);
 

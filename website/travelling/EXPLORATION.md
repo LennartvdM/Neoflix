@@ -15,9 +15,6 @@ is in `README.md`; this file is why they were tried.
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - **Vienna's three changes** come one after another in the same spot: the
   part that is said could light up while its thing is there (44).
-- **Who rises from the floor at "What changed"** (Philadelphia, Melbourne:
-  not said): the curious one grows out of nothing in the middle of the room.
-  Could walk in (44).
 - Kept, Leiden: the drawer's crack is small.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -55,6 +52,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 68. Nobody grows out of the floor (2026-12-23)
+
+**Expected:** at "What changed" in Philadelphia and Melbourne (not said) somebody
+grew from nothing in the middle of the room, and shrank away again. Everywhere else
+people come from somewhere. **Now** they walk in from the side, pick up the thread,
+follow it to its open end, look at us, and walk on, out at the other side; sometimes
+they pick it up half way. **Learnt:** walking that is right in stills can tremble:
+at 5 rad a metre and 3 metres a second they shook 6 times a second, and at the end
+of the walk the body turned in one picture. Only the logger showed either.
 
 ### 67. Who sees it first: the ones in it (2026-12-23)
 
