@@ -125,8 +125,8 @@ export function corridors({ near, end }) {
   const walls = many(shell.geometry, shell.material.clone(), TILES.length);
   const light = many(bake(together(...lamps)).geometry, glow('#ffffff', 0.8), TILES.length);
   const ceiling = many(bake(together(...above)).geometry, glow('#d3dff5', 0.42), TILES.length);
-  const leaf = slab(DOOR.w, DOOR.h, 0.1, clay('#ffffff'), { r: 0.06 });
-  const window_ = slab(0.42, 0.62, 0.13, clay('#ffffff'), { r: 0.12 });
+  const leaf = slab(DOOR.w, DOOR.h, 0.1, clay('#ffffff'), { r: 0.06, many: true });
+  const window_ = slab(0.42, 0.62, 0.13, clay('#ffffff'), { r: 0.12, many: true });
   const leaves = many(leaf.geometry, clay('#ffffff'), TILES.length * doors.length);
   const panes = many(window_.geometry, glow('#e6fbf6', 0.45), TILES.length * doors.length);
   const [plain, pale] = [new THREE.Color(INK.sky), new THREE.Color('#aab9f3')];

@@ -84,9 +84,9 @@ function roundRect(w, h, r, Kind = THREE.Shape) {
   return s;
 }
 const soft = (depth, bevel) => ({ depth: Math.max(depth - 2 * bevel, 0.001), bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5, curveSegments: 18 });
-/** A slab with round corners and soft edges, centred. */
-export function slab(w, h, d, material, { r = Math.min(w, h) * 0.16, bevel = Math.min(0.04, d * 0.4) } = {}) {
-  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, Math.max(r - bevel, 0.001)), soft(d, bevel));
+/** A slab with round corners and soft edges, centred. `many`: there are a hundred of it, far away. */
+export function slab(w, h, d, material, { r = Math.min(w, h) * 0.16, bevel = Math.min(0.04, d * 0.4), many = false } = {}) {
+  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, Math.max(r - bevel, 0.001)), { ...soft(d, bevel), ...(many ? { bevelSegments: 1, curveSegments: 5 } : null) });
   g.center();
   return mesh(g, material);
 }

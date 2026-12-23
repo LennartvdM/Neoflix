@@ -61,6 +61,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 66. What the film costs (2026-12-23)
+
+**Expected:** a modest chip (the owner's Galaxy A25) has trouble somewhere, so look
+where the work goes instead of making everything coarser. **Seen:** the corridor
+through the glasses took 1,100,000 triangles a frame, five times any other scene:
+144 doors and their windows with 3,500 each in their rounded edges. And the
+recording on the desk was drawn as large as the window, of which the screen shows a part.
+**Now** 175,000 there (`many` in `slab`), and of a recording that is only a screen
+just that part is drawn (`part` in `headcam.js`). It looks the same.
+Still the most: `together` and `packet`, 260 draw calls, half a million triangles.
+
 ### 65. Nothing half off a phone (2026-12-23)
 
 **Expected:** a window higher than wide shows 7.6 units of the 8.7 the scenes are

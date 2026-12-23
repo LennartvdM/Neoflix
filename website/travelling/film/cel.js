@@ -85,7 +85,8 @@ export function drawn(renderer) {
   const size = new THREE.Vector2();
   const api = {
     lines: true,
-    render(scene, camera, target = null) {
+    /** `part`: only that much of the target is looked at ([x, y, w, h], in parts of it). */
+    render(scene, camera, target = null, part = null) {
       if (target) size.set(target.width, target.height);
       else renderer.getDrawingBufferSize(size);
       if (!api.lines) {
@@ -95,6 +96,10 @@ export function drawn(renderer) {
         return;
       }
       const o = sheet(size.x, size.y, target);
+      if (target) for (const on of [o, target]) {
+        on.scissorTest = !!part;
+        if (part) on.scissor.set(...part.map((v, i) => Math.round(v * (i % 2 ? size.y : size.x))));
+      }
       renderer.setRenderTarget(o);
       renderer.clear();
       renderer.render(scene, camera);

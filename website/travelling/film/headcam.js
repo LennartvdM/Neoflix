@@ -533,6 +533,15 @@ function recorder(outer) {
     camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
   };
   let frame = null;
+  /** Once it is only a screen, only what is on that has to be drawn: on a phone a quarter of the window. */
+  const part = () => {
+    if (look.all.value > 0) return null;
+    const r = SCREEN.w / SCREEN.h;
+    const k = (1.04 * (1 + look.fish.value * (r * r + 1))) / look.wide.value;
+    const [x, y] = [look.halfOf.value.x * k, look.halfOf.value.y * k];
+    const [l, b] = [Math.max(0, look.mid.value.x - x), Math.max(0, look.mid.value.y - y)];
+    return [l, b, Math.min(1, look.mid.value.x + x) - l, Math.min(1, look.mid.value.y + y) - b];
+  };
 
   return {
     scene,
@@ -625,7 +634,7 @@ function recorder(outer) {
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);
-        cel.render(scene, camera, targets[n]);
+        cel.render(scene, camera, targets[n], n ? null : part());
       });
       renderer.setRenderTarget(null);
     },
