@@ -51,6 +51,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 91. Nobody through anybody (2026-12-23)
+
+**Expected:** one spot, the doctor setting off in `rounds`; and that is why it was measured first.
+**What was there:** some seventy, in nearly every corridor: a bed through grandmother, a wheelchair
+through a visitor, up to a metre deep, for half a second each. The strips had never told: you look at
+the one with the screen. The doctor's own spot turned out to be fine.
+**Made:** `scripts/travelling-clips.mjs`: the floor that everybody takes (a bed is long, a person is
+round), and who shares it with whom. Between two places there are 12.8 m, with seven people each going to
+and fro over 6 m: that could not go well. Now each gets a piece of floor that no one else reaches, the
+largest first (`along` in `building.js`, `takes` in `passers.js`); who stands about stands by the wall.
+**Also seen:** a bed turned right round every four seconds, at the end of its stretch. What is long
+now goes one way, and has arrived.
+**And three of the doctor's own:** past the one at the table (`together`), and on the way back to
+`moment` through the pale one, twice. They go round.
+It is still busy, and easier to read: people instead of a knot.
+
 ### 90. Coffee for two (2026-12-23, the owner)
 
 **The owner**, of `peer`: "the newcomer also craves a cup of coffee and blue being a great host makes

@@ -26,7 +26,7 @@
  *   const who = passer('bed', material, { shade: true })   see `KINDS`
  *   who.act({ d, clock, look })   metres gone; seconds; which way they look, from ahead (radians)
  *           wall                  which side of them the wall is, 1 their +x … -1: who goes along with someone keeps to the open side
- *   KINDS.bed.pace                metres a second; `long`: half of its length
+ *   KINDS.bed.pace                metres a second; `long`: half of its length; `takes`: half of the floor they need with all they do, across and along
  */
 import * as THREE from 'three';
 import { HAIR, HEAD, INK, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, person, rnd, seg, span, v3 } from './kit.js';
@@ -426,19 +426,20 @@ function bunch(one) {
 }
 
 export const KINDS = {
-  doctor: { pace: 1.15, long: 0.4 },
-  duo: { pace: 0.8, long: 0.5 },
-  bed: { pace: 0.85, long: 1.9 },
-  wheelchair: { pace: 0.75, long: 1.1 },
-  drip: { pace: 0.4, long: 0.6 },
-  rollator: { pace: 0.3, long: 0.8 },
-  janitor: { pace: 0, long: 1.1 },
-  kids: { pace: 1.0, long: 1.4 },
-  visitor: { pace: 0.7, long: 0.4 },
+  doctor: { pace: 1.15, long: 0.4, takes: [0.55, 0.65] },
+  duo: { pace: 0.8, long: 0.5, takes: [1.05, 0.75] },
+  bed: { pace: 0.85, long: 1.9, takes: [0.7, 2.05] },
+  wheelchair: { pace: 0.75, long: 1.1, takes: [0.62, 1.3] },
+  drip: { pace: 0.4, long: 0.6, takes: [0.65, 0.7] },
+  rollator: { pace: 0.3, long: 0.8, takes: [1.3, 0.8] },
+  janitor: { pace: 0, long: 1.1, takes: [1.15, 1.15] },
+  kids: { pace: 1.0, long: 1.4, takes: [1.0, 1.6] },
+  visitor: { pace: 0.7, long: 0.4, takes: [0.55, 1.0] },
 };
 
 export function passer(kind, stuff, { shade = false } = {}) {
   const g = new THREE.Group();
+  g.name = `passer ${kind}`; // (scripts/travelling-clips.mjs)
   const one = (...parts) => {
     const m = bake(together(...parts));
     m.material = stuff;

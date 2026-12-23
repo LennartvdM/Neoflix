@@ -426,8 +426,9 @@ export default function moment({ scene }) {
       const first = comes(-1);
       // Back again: they wait before the table until it has come, and then go round it.
       const waits = again ? 1 - seg(e, 1.95, 2.5) : 0;
+      const comesBy = again ? seg(e, 0.6, 1.4) : 1; // (behind who is still standing there, and only then to the front)
       const doc = {
-        ...pose, x: pose.x - 0.45 * Math.sin(Math.PI * waits), z: pose.z + 1.4 * waits, size: first.size, tall: first.in * adds.tall + 0.022 * high, lean: pose.lean + 0.14 * far + adds.lean, roll: adds.roll,
+        ...pose, x: pose.x - 0.2 * Math.sin(Math.PI * waits), z: pose.z + 1.4 * waits * comesBy, size: first.size, tall: first.in * adds.tall + 0.022 * high, lean: pose.lean + 0.14 * far + adds.lean, roll: adds.roll,
         look: toward(pose, tip.x, tip.z) * 0.8, down: 0.85 - 0.12 * high - 0.6 * waits,
       };
       // The other hand: with the child; and hand and then it wants something.

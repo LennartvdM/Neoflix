@@ -33,7 +33,7 @@ const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
 const FLOOR = 7.9; // from one floor to the next
 const ABOUT = 7; // how many are on their way between two places
-const LANES = [-5.25, -3.65, -4.45, -2.85]; // wide enough apart for a bed to pass a wheelchair
+const FREE = [-5.5, -1.6]; // the floor they have, from the ones along the wall to where the screen comes by
 const SEEN = [-14, 11]; // what of it can be in the picture
 
 const [story, asked] = [SCENES.story.filter((name) => roomOf(name) === name), SCENES.questions];
@@ -112,24 +112,43 @@ function along(seg, floor) {
     if (n) things.push({ kind: 'door', x, n, ajar: 0 });
     else if ((i + start) % 3 === 1) things.push({ kind: 'window', x });
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
-    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.95 + r(i + 5) * 0.9, who: Math.floor(r(i + 3) * 3), n: i });
+    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.62 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
   }
-  // And who is on their way: one of a kind, back and forth over
-  // a stretch of their own: the corridor is never empty in one place and full in another, and nobody
-  // walks through anybody (two in one lane are four stretches apart).
+  // And who is on their way: one of a kind, each on a piece of floor of their own, which nobody
+  // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
   const who = Object.keys(KINDS);
   const from = Math.floor(r(40) * who.length);
-  for (let i = 0; i < ABOUT; i += 1) {
-    const kind = who[(from + i * 2) % who.length];
-    const { pace, long } = KINDS[kind];
-    const c = a + ((i + 0.5) / ABOUT) * (b - a);
-    things.push({ kind: 'passer', who: kind, pace, z: LANES[i % LANES.length], lo: Math.max(a + long, c - 3), hi: Math.min(b - long, c + 3), at: r(i + 50) * 2, way: r(i + 70) < 0.5 ? 1 : -1 });
+  const all = Array.from({ length: ABOUT }, (_, i) => ({ i, kind: who[(from + i * 2) % who.length] }));
+  const room = ({ kind }) => KINDS[kind].takes[0] * KINDS[kind].takes[1];
+  const taken = [];
+  for (const { i, kind } of all.sort((p, q) => room(q) - room(p))) {
+    const { pace, takes: [wide, long] } = KINDS[kind];
+    const places = [];
+    for (const far of pace ? [5, 4, 3, 2.2, 1.5] : [0]) {
+      for (let z = FREE[0] + wide; z <= FREE[1] - wide + 0.01; z += 0.2) {
+        for (let lo = a + long; lo + far <= b - long; lo += 0.5) {
+          const floor_ = [lo - long, lo + far + long, z - wide, z + wide];
+          if (taken.every((o) => o[0] >= floor_[1] || o[1] <= floor_[0] || o[2] >= floor_[3] || o[3] <= floor_[2])) places.push({ lo, hi: lo + far, z, floor_ });
+        }
+      }
+      if (places.length) break;
+    }
+    if (!places.length) continue; // (it is busy enough)
+    const { floor_, ...at } = places[Math.floor(r(i + 60) * places.length)];
+    taken.push(floor_);
+    things.push({ kind: 'passer', who: kind, pace, ...at, at: r(i + 50) * 2, way: r(i + 70) < 0.5 ? 1 : -1, once: long > 1.2 });
   }
   return things;
 }
-/** Where someone on their way is, at `clock`: they turn round at the ends. */
-function strolls({ lo, hi, at, way, pace }, clock) {
+/** Where someone on their way is, at `clock`: they turn round at the ends. What is long goes one way, and has arrived. */
+function strolls(o, clock) {
+  const { lo, hi, at, way, pace, once } = o;
   const long = hi - lo;
+  if (once && pace) {
+    const gone = pace * Math.max(0, clock - (o.since ??= clock));
+    const d = gone < long - 0.6 ? gone : long - 0.6 * Math.exp(-(gone - long + 0.6) / 0.6);
+    return { x: way > 0 ? lo + d : hi - d, d, turn: (way * Math.PI) / 2 };
+  }
   if (!pace) return { x: lo + (at / 2) * long, d: 0, turn: 0.5 };
   const d = at * long + (way > 0 ? 0 : long) + pace * clock;
   const u = (d / long) % 2;
