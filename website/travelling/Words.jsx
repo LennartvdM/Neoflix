@@ -100,7 +100,9 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     let raf = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      at.on.forEach((point, n) => {
+      const names = flightRef.current.names?.(name);
+      at.on.forEach((stands, n) => {
+        const point = names?.[n] || stands;
         const p = flightRef.current.where?.(...point);
         const el = labelRef.current[n];
         if (!p || !el) return;

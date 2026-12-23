@@ -72,6 +72,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // room is now, and where a point of the scene is, in the stage's pixels.
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
+  flightRef.current.names = (name) => stageRef.current?.names(name) ?? null;
   flightRef.current.where = (...point) => stageRef.current?.where(...point) ?? null;
 
   const { x, y, tall } = frame;

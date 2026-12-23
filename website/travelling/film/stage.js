@@ -220,6 +220,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     },
     /** Which part of an answer it is showing at this moment (`tells.now` in a scene's update), or -1. */
     says: (name) => (now?.name === name ? told.now : -1),
+    /** Where the things are that an answer names, if they do not stay where they are (`tells.at`), or null. */
+    names: (name) => (now?.name === name ? (told.at ?? null) : null),
     where(...point) {
       const p = spare.point.set(...point).project(camera);
       return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
@@ -252,6 +254,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const rides = s.rides && t - now.start > t - now.from + 0.5;
       s.group.position.x = rides ? far : 0;
       told.now = -1;
+      told.at = null;
       s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];

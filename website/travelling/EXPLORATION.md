@@ -51,6 +51,19 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 95. Who shows something comes to the front (2026-12-23)
+
+**Expected:** with a camera that stands still, what is small stays small; and in `wider` the three rooms that
+carry the most (it isn't only about surgery) were. Larger all three does not fit: together they are as wide as the picture.
+**Now** the one that is on comes to the front, a good third larger, and goes back before the next one comes;
+afterwards too, whenever something happens in one. Its words go along (`tells.at`), and of the three the one that is on stands out.
+**What it taught:** in front means before the others, not only larger: the middle one went right through its neighbours'
+frames. And a room has to stay until its joke is over: at the old changeovers the stool sank and the ball
+rolled off on the way back. So the next begins at 14 and 26 s, and not at 10 and 21.
+**Found on the way:** the preview broke at the round table, since the pictures of real sessions came into the
+story (2026-12-22): only the questions' were packed. Now all are, and `scripts/travelling-preview-walk.mjs` walks the whole
+story in the packed file. The site itself never had it.
+
 ### 94. Already framed when you walk in (2026-12-23)
 
 **Expected:** four question rooms (`firstlook`, `changed`, `room`, `shown`) still went to their picture after the door, in

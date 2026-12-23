@@ -14,11 +14,13 @@
  * papers down, sits down, and then sits lower, until their eyes are level.
  * One walks backwards before someone who is learning to walk again, hands
  * out, not touching. One shows a parent how to hold their child, and lets go.
+ * The camera stands still, so whoever shows something comes up to it with room
+ * and all (`FRONT`), and steps back for the next.
  * AFTER THAT now something happens in the one, now in the other, and never the
  * same: a stool that gives way, a hand that wants its papers back, on one foot.
  */
 import * as THREE from 'three';
-import { clamp, clay, ease, mix, rim, seg, slab } from '../kit.js';
+import { clamp, clay, ease, mix, rim, seg, slab, span } from '../kit.js';
 import { poses, wide } from '../acting.js';
 import { BOX } from '../hero.js';
 import { SET, packed, parcel } from './packet.js';
@@ -36,8 +38,15 @@ const PLACES = [
   { x: 0.05, y: 1.05, z: -1.2, turn: 0, w: 3.2 },
   { x: 2.9, y: 0.3, z: 0.4, turn: -0.34, w: 2.5 },
 ];
-/** When each begins, after arriving: while the one before still settles. */
-const BEGINS = [0.2, 10.2, 21];
+/** And where it stands, that much larger, while it is the one that shows something. */
+const FRONT = [
+  { x: -2.3, y: 0.34, z: 0.9, turn: 0.2, s: 1.36 },
+  { x: 0.05, y: 0.98, z: 1.45, turn: 0, s: 1.14 }, // before the other two, not through them
+  { x: 2.4, y: 0.34, z: 0.9, turn: -0.2, s: 1.36 },
+];
+const COMES = 1.1; // seconds, to the front and back
+/** When each begins, after arriving. The one before stays at the front until its point is made: eyes level, off the ball. */
+const BEGINS = [0.2, 14.2, 26.4];
 const DONE = BEGINS[2] + ENDS.holding + 1;
 /** What goes on in there afterwards: one thing at a time, in one of the three. */
 const after = improv(Object.fromEntries(Object.entries(LIVES).flatMap(([where, all]) => Object.entries(all).map(([is, lasts]) => [`${where} ${is}`, lasts]))), { seed: 6, pause: [2.2, 6] });
@@ -82,7 +91,7 @@ export default function wider() {
     group,
     journey: JOURNEY,
     still: JOURNEY + BEGINS[1] + 4.2,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       const here = 1 - out;
       const now = again ? DONE + e : t - JOURNEY;
@@ -111,7 +120,16 @@ export default function wider() {
 
       const it = after(Math.max(now - DONE, 0));
       const [where, is] = it.is ? it.is.split(' ') : [];
-      acts.forEach(({ g, play, at: p }, i) => {
+      tells.at = [];
+      acts.forEach(({ g, play, at: stands }, i) => {
+        // To the front once the one before is as good as back.
+        const [on, off] = [BEGINS[i], (BEGINS[i + 1] ?? DONE) - COMES];
+        const shows = now < DONE ? span(now, on - 0.1, on - 0.1 + COMES, off - 0.1, off - 0.1 + COMES) : where === WHERE[i] ? span(it.k, 0, COMES, it.lasts - COMES, it.lasts) : 0;
+        const p = {};
+        for (const f of ['x', 'y', 'z', 'turn']) p[f] = mix(stands[f], FRONT[i][f], shows);
+        const grown = mix(1, FRONT[i].s, shows);
+        if (shows > 0.5) tells.now = i;
+        tells.at.push([p.x, p.y + H * grown + 0.3, p.z]);
         // Out of the box to where they stand: a jump, thin on the way, and broad when they are there.
         const [from, till] = HOPS[i];
         const k = again ? 1 : clamp((t - from) / (till - from));
@@ -124,7 +142,7 @@ export default function wider() {
         g.rotation.set(0, p.turn * flies, 0);
         const large = Math.max(ease.out(clamp(k * 1.25)) * here, 0);
         g.visible = large > 0.002;
-        g.scale.set(Math.max(large * wide(high), 0.001), Math.max(large * high, 0.001), Math.max(large, 0.001));
+        g.scale.set(Math.max(large * grown * wide(high), 0.001), Math.max(large * grown * high, 0.001), Math.max(large * grown, 0.001));
         // Who is in there comes down a moment after it.
         const jolt = since > 0 && since < 0.5 ? Math.sin((Math.PI * since) / 0.5) * 0.8 : 0;
         if (g.visible) play(now - BEGINS[i], clock, jolt, where === WHERE[i] ? { ...it, is } : null);
