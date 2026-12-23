@@ -83,8 +83,8 @@
  * then a time has to be found ("he doesn't have a group of fans waiting
  * with bated breath"), then the table, where everyone asks and "finally
  * aligns"; and then what came of it is packed up for other groups, the
- * community and documentation, and then the questions come (`units` asks the
- * first two, and leads into the eight). The eight go from doing it to what it
+ * community and documentation, and then come those who already do it
+ * (`units`: four of them, each in its own way, and that leads into the eight). The eight go from doing it to what it
  * takes: what you record, who sees it first, who is there; then the formalities
  * (family, staff, seeing it, keeping it); then what came of it. (The owner, 2026-12-23:
  * "Privacy before recording techniques is a bit awkward in the narrative order. Privacy
@@ -205,8 +205,8 @@ export const STORY = [
     id: "units",
     tag: "Four units",
     mark: "Four",
-    h: "Where does the camera go? Who sees it first?",
-    turn: "Four neonatal units worked it out. Ask them how.",
+    h: "Four units already do this.",
+    turn: "Each in its own way. Ask them how.",
   },
   {
     id: "yours",

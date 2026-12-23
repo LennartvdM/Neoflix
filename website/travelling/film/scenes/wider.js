@@ -27,7 +27,8 @@ import * as THREE from 'three';
 import { clamp, clay, ease, mix, rim, seg, slab, span } from '../kit.js';
 import { poses, wide } from '../acting.js';
 import { BOX } from '../hero.js';
-import { grips, strides } from '../carry.js';
+import { grips, placed, strides } from '../carry.js';
+import { headcam } from '../headcam.js';
 import { thinker } from '../thinker.js';
 import { SET, packed, parcel } from './packet.js';
 import { bake, together } from './changed-bits.js';
@@ -81,9 +82,22 @@ function stage(tone, W) {
   const floor = slab(W - 0.14, 1.2, 0.08, clay('#e8eefa'), { r: 0.12 });
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0.1, -0.12);
+  // It is shut at its sides and on top: what stands beside it is not to be seen through it (the owner,
+  // 2026-12-23: "they should mask each other in the backdrop when they're at front so they don't intersect").
+  const wall = clay(tone);
+  const walls = bake(together(...[-1, 1].map((side) => {
+    const o = slab(0.05, H - 0.2, 1.1, wall, { r: 0.02, bevel: 0.01 });
+    o.position.set(side * (W / 2 - 0.06), H / 2, -0.2);
+    return o;
+  }), (() => {
+    const o = slab(W - 0.3, 0.05, 1.1, wall, { r: 0.02, bevel: 0.01 });
+    o.position.set(0, H - 0.06, -0.2);
+    return o;
+  })()));
+  walls.traverse((o) => (o.castShadow = false)); // (it stays light in there)
   const inside = new THREE.Group();
   inside.position.set(0, 0.14, -0.15);
-  g.add(bake(together(frame, back, floor)), inside);
+  g.add(bake(together(frame, back, floor)), walls, inside);
   return { g, inside };
 }
 export default function wider({ scene }) {
@@ -99,8 +113,10 @@ export default function wider({ scene }) {
   step_.receiveShadow = true;
   group.add(step_);
   const who = thinker(scene);
-  // The box they take along; the hero is in it.
-  const sent = parcel();
+  // The recording they take along, with its ribbon; the hero is in it.
+  const inner = headcam(scene);
+  const lens = { ...inner, of: 'wider', on: false, whole: false };
+  const sent = parcel(inner);
   group.add(sent);
 
   // The visitor looks for themselves: from then on every room has its own time, which runs while it is open.
@@ -141,6 +157,7 @@ export default function wider({ scene }) {
 
   return {
     group,
+    lens,
     picks(n) {
       if (at_ < -0.3) return;
       if (!mine && n >= 0) {
@@ -200,7 +217,15 @@ export default function wider({ scene }) {
       // It gives a little when it comes down.
       const tall = again ? 1 : 1 - 0.1 * span(t, PUTS[1] - 0.03, PUTS[1] + 0.07, PUTS[1] + 0.08, PUTS[1] + 0.35);
       const low = (BOX.h / 2) * S * (tall - 1);
-      Object.assign(hero, at, { ry: 0, deep: 1, box: 1, lid: 1, glass: 0, light: 0, doing: 0, hands: 0, s: S * 0.96 });
+      Object.assign(hero, placed({ ...at, s: S * 0.96 }));
+      const came = left ? 0 : inner.take(group);
+      const melt = came * (1 - seg(e, 0.2, 0.8));
+      lens.on = inner.holds(group) && melt < 0.995;
+      if (inner.holds(group)) {
+        if (!left) inner.on(clock);
+        inner.show({ melt, lit: 0, says: 0 });
+      }
+      sent.follow();
       sent.position.set(at.x, at.y + low, at.z);
       sent.rotation.set(0, 0, at.rz);
       const size = S * 1.015 * here * (again || packed() ? 1 : seg(t, 0, 0.35, ease.out));

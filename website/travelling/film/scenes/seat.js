@@ -92,7 +92,7 @@ export function crowd(n, { fine = false } = {}) {
     if (seat <= 0.004) return;
     // The seat comes up out of the floor.
     const up = clamp(seat);
-    o.position.set(at?.x ?? x, y - 0.02, at?.z ?? z);
+    o.position.set(at?.x ?? x, (at?.y ?? y) - 0.02, at?.z ?? z);
     o.rotation.y = at?.turn ?? way;
     const round = big * slim * Math.max(wide * 0.98, 1) * mix(0.72, 1, up); // it fits whoever sits in it
     o.scale.set(round, up * big, round);

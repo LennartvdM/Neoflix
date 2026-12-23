@@ -57,6 +57,31 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 116. One thing at a time
+Eight remarks of the owner, in one afternoon; most of them say the same.
+- *"He clips through the jira board on his way to the meeting."* He now walks in
+  front of it. The clip check only knew people; boards and the recording over
+  somebody's head are walls in it now, and it found a second one at once: the
+  teaching board rolled in through the three stages. It comes later.
+- *"The packing up takes too long … it's like they're stowing it … fun as an idle
+  animation."* Screen down, ribbon, done, in 3.4 s. The case that will not shut
+  is something they do later, with a copy.
+- *"The three stages … should mask each other."* They have walls and ceilings.
+- *"… two entirely different questions", "the multiple screens don't convey any
+  message at all … use different devices."* One thought ("Four units already do
+  this. Each in its own way."), and a tablet, a desk, a hall and a phone.
+- *"The collage shot is the right idea but too convoluted."* Hanging screen, nearly
+  twice as large, its top behind the bar; one funnel at a time; no arms or posts;
+  the monitor in it; and then a split screen that goes on. What did it: a window
+  that moves over a wall of pictures. Swapping them by hand had them cross.
+- *"Doctors and nurses together should be in a lecture theatre."* First seen from
+  behind it was a white podium; from the side the corridor came into view. What
+  works is that the steps go on past us: we sit in it.
+- Found on the way: re-posing the room for a late picture made the cameras
+  visible again, and three pictures were the inside of a lens.
+- For the owner: Leiden's and Vienna's answers do not name the monitor; it is in
+  their collage now because you asked for it, the words are as they were.
+
 ### 115. Doing it first, the formalities after; and a crew that looks up
 The owner, twice. **"Privacy before recording techniques is a bit awkward in the narrative
 order."** The story ended on "Who may see it? How long is it kept?" and only then came "What do

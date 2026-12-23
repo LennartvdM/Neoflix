@@ -41,7 +41,7 @@ import { MEETS, thinker } from '../thinker.js';
 
 const JOURNEY = 5.0;
 const STOPS = 4.2;
-const [ENTERS, CLOSE] = [0.55, 2.4]; // they come from behind us, and then they are with us
+const [ENTERS, CLOSE] = [1.15, 2.95]; // they come from behind us, and then they are with us
 const FAR = -12.5; // out of every window
 /** In the passage: how far they are behind, and the board, which goes on when they stop. */
 const convoy = (t) => FAR * (1 - seg(t, ENTERS, CLOSE, ease.io));
@@ -121,6 +121,7 @@ export default function teach({ scene }) {
 
   // ── the board ──
   const board = new THREE.Group();
+  Object.assign(board, { name: 'board', userData: { wide: B.w } });
   const plate = slab(B.w, B.h, 0.07, clay('#ffffff'), { r: 0.12 });
   const edge = slab(B.w + 0.14, B.h + 0.14, 0.05, clay(INK.sky), { r: 0.17 });
   edge.position.z = -0.03;

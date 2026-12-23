@@ -289,6 +289,7 @@ function make() {
 
   // ── the board: the way the hand goes, drawn once more, and what they noted ──
   const board = new THREE.Group();
+  Object.assign(board, { name: 'board', userData: { wide: BOARD.w } });
   const plate = slab(BOARD.w, BOARD.h, 0.07, clay('#ffffff'), { r: 0.1 });
   const edge = slab(BOARD.w + 0.12, BOARD.h + 0.12, 0.05, clay(INK.sky), { r: 0.14 });
   edge.position.z = -0.03;

@@ -69,6 +69,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
 
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
+  hero.name = 'recording';
   scene.add(hero);
   const stand = makeStand();
   const blind = makeBlind();

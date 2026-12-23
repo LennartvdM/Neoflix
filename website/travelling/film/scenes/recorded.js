@@ -17,14 +17,24 @@
  * a secondary screen.") Some that come later let go of their lines and fly
  * there. Some are close, some have everybody in them. The room is always the
  * same; the answer is in the cameras.
- *   Leiden        two on arms, close: hands and child. Now and then somebody
- *                 brings a line, and then the one in the corner films too:
- *                 everybody, with a voice.
- *   Vienna        that one, those on arms and the glasses, and one piece of the
- *                 work after another: each stays behind as a picture. A long list.
+ *   Leiden        two, close: hands and child. When somebody brings a line, the
+ *                 one that sees the room films too: everybody, with a voice.
+ *   Vienna        that one and the glasses, and one piece of the work after
+ *                 another: some stay behind as a picture. A long list.
  *   Philadelphia  one straight over the bed, everybody, and the monitor.
- *   Melbourne     one, small. A hand holds it up to the post, and it leaps on.
- *                 Wide: it has the monitor in it. It gets warm, and they wait.
+ *   Melbourne     one, small. A hand holds it up to the bracket on the bed, and
+ *                 it leaps on. Wide: it has the monitor in it. It gets warm, and they wait.
+ * What the monitor says goes along everywhere: it comes off its glass, and up.
+ *
+ * (The owner, 2026-12-23, of the first of these: "the right idea but too
+ * convoluted. The overhanging monitor screen should be much larger even to the
+ * point where it goes behind the navbar. The multiple viewpoint funnels are
+ * intersecting and creating a jumble so make them take turns … make sure that
+ * lifesign scanner providing data is also included … remove the tripods and
+ * arms … it'd be nice if the collage cycled in like a dynamic split screen that
+ * so many reconstructions use.") So: the screen hangs from the ceiling and is as
+ * large as it gets; one pair of lines at a time; and when all pictures are there
+ * they come and go on it (`split`): one, a few beside it, another one.
  *
  * What is on the screen is not drawn for it: `record` puts the film's own
  * camera where theirs is, and looks. One picture at a time, so it costs one
@@ -51,6 +61,7 @@ const LEAVES = 1.25; // of which the unit you leave has so many, to come out of 
 const WAITS = 1.3; // and the cameras of the next begin then
 const K = 0.76;
 const SIZE = 1.68; // of the people
+const HANGS = { x: 0.12, y: 4.36, z: -2.1, s: 2.2 }; // the screen, over their heads: so large that its top is behind the bar
 
 /** The monitor's lines, on its own glass. */
 function drawnOn(material, extra, now) {
@@ -145,10 +156,10 @@ const TOUCH = [
   [[0.76, 1.02, 0.14], [0.78, 1.02, -0.3]],
 ];
 const CHILD = [0, 1.14, -0.1];
-/** The post on the bed: what Melbourne's camera is caught by. */
-const POST = { x: -1.42, z: 0.66, tall: 2.3 };
+/** The bracket on the bed: what Melbourne's camera is caught by. */
+const POST = { x: -1.42, z: 0.5, tall: 2.3 };
 const DOCK = v3(POST.x + 0.2, POST.tall + 0.06, POST.z);
-const SCREENED = { x: 2.98, y: 2.05, z: -1.15, ry: -0.5 }; // the monitor's face
+const SCREENED = { x: 3.36, y: 2.05, z: -1.0, ry: -0.5 }; // the monitor's face
 const TROLLEY = { x: 2.85, y: 0.98, z: 0.62 };
 /** Where thing `i` lies on it. */
 const lies = (i) => [TROLLEY.x + ((i % 3) - 1) * 0.46, TROLLEY.y + 0.14, TROLLEY.z + (i < 3 ? -0.17 : 0.2)];
@@ -158,21 +169,21 @@ const lies = (i) => [TROLLEY.x + ((i % 3) - 1) * 0.46, TROLLEY.y + 0.14, TROLLEY
 // height), where its frame is, on the way there; `up`: what is up in the picture.
 const [LEFT, RIGHT, WORN, SMALL, ROOM, SIGNAL] = [0, 1, 2, 3, 4, 5];
 const RATIO = 1.5;
-const AWAY = (s) => ({ at: [s * 3.4, 7, 0.4], to: [s * 2.4, 1, 0], open: 0.2, ends: 1 });
 const HANDS = [-0.06, 1.16, 0.12];
-const CLOSE = (s, open) => ({ at: [s * 2.35, 2.62, 1.95], to: CHILD, open, ends: 0.94 });
+const CLOSE = (s, open) => ({ at: [s * 2.2, 2.62, 1.95], to: CHILD, open, ends: 0.94, on: 1 });
+const AWAY = (s) => ({ ...CLOSE(s, 0.2), on: 0 }); // not in this unit
 /** High in the corner, wide: everybody is in it, and how they work together (the owner: "wide-angled room shots purely to show coordination of the entire crew"). */
-const OVERSEES = { at: [-3.9, 4.35, 2.6], to: [0.2, 1.05, -0.5], open: 0.44, ends: 0.5 };
-/** The two on arms, in each unit. */
+const OVERSEES = { at: [4.0, 4.1, 2.6], to: [-0.1, 1.05, -0.5], open: 0.44, ends: 0.5 };
+/** The two near the bed, in each unit. */
 const ARMS = [
   [{ ...CLOSE(-1, 0.2), to: HANDS }, { ...CLOSE(1, 0.155), to: HANDS }], // hands only: no faces, as they say
   [{ ...CLOSE(-1, 0.42), to: [0.25, 1.3, -0.3] }, CLOSE(1, 0.27)],
-  [AWAY(-1), { at: [0, 2.74, -0.2], to: [0, 1.0, -0.27], open: 0.5, ends: 0.9, up: [0, 0, -1] }],
+  [AWAY(-1), { at: [0, 2.74, -0.2], to: [0, 1.0, -0.27], open: 0.5, ends: 0.9, up: [0, 0, -1], on: 1 }],
   [AWAY(-1), AWAY(1)],
 ];
 const BLEND = (a, b, k) => {
   const line = (f) => a[f].map((v, i) => mix(v, b[f][i], k));
-  return { at: line('at'), to: line('to'), open: mix(a.open, b.open, k), ends: mix(a.ends, b.ends, k), up: (a.up || b.up) && (a.up ?? [0, 1, 0]).map((v, i) => mix(v, (b.up ?? [0, 1, 0])[i], k)) };
+  return { at: line('at'), to: line('to'), open: mix(a.open, b.open, k), ends: mix(a.ends, b.ends, k), on: mix(a.on, b.on, k), up: (a.up || b.up) && (a.up ?? [0, 1, 0]).map((v, i) => mix(v, (b.up ?? [0, 1, 0])[i], k)) };
 };
 
 // ── what is on the screen, and when ──────────────────────────────────
@@ -194,7 +205,7 @@ function sometimes(s, { first, lasts, every: [a, b], seed }) {
   }
   return [-1, 0];
 }
-const LINE = { first: 13.2, lasts: 13, every: [9, 17], seed: 3 };
+const LINE = { first: 9.6, lasts: 13, every: [9, 17], seed: 3 };
 const HOT = { first: 12.5, lasts: 8.4, every: [15, 26], seed: 8 };
 /** Which thing is at work at second `s` of a unit, and how far (0..1); `n`: the how manieth. */
 const works = (u, s) => {
@@ -218,30 +229,84 @@ const works = (u, s) => {
 const IN = [0.7, 2.2];
 const OUT = 1.5;
 const outAt = (shot) => IN[1] + shot.dive;
-/** The pictures of a unit: which camera, from when; `held`: the second it stays at; without `dive` it goes up to the screen by itself. */
+/** The pictures of a unit: which camera, from when; `held`: the second it stays at; without `dive` it goes up to the screen by itself. One after another. */
+const KEPT = 3; // of Vienna's list so many stay as a picture, from the third
+const shot_ = (n) => FROM + n * EACH + EACH * SNAP;
 const SHOTS = [
-  [{ cam: LEFT, from: 0.6, dive: 2 }, { cam: RIGHT, from: 6.4, dive: 2 }, { cam: ROOM, from: 0, dive: 3.6, now: true }],
-  [{ cam: ROOM, from: 0.6, dive: 1.8 }, { cam: WORN, from: 6.3, dive: 4.9 }, { cam: RIGHT, from: 10 },
-    ...Array.from({ length: THINGS }, (_, i) => ({ cam: [LEFT, RIGHT, ROOM][i % 3], from: FROM + i * EACH + EACH * SNAP - 1, held: FROM + i * EACH + EACH * SNAP + 0.2, thing: i }))],
-  [{ cam: RIGHT, from: 0.6, dive: 2.6 }, { cam: ROOM, from: 7, dive: 2.4 }, { cam: SIGNAL, from: 12.8 }],
-  [{ cam: SMALL, from: 2.2, dive: 3.4 }],
+  [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: RIGHT, from: 6 }, { cam: SIGNAL, from: 8.4 }, { cam: ROOM, from: 10.6, dive: 2.6, says: 1 }],
+  [{ cam: ROOM, from: 0.6, dive: 1.8, says: 1 }, { cam: WORN, from: 6.3, dive: 3, says: 1 }, { cam: SIGNAL, from: 12.7 },
+    ...Array.from({ length: KEPT }, (_, i) => ({ cam: [LEFT, RIGHT, ROOM][i], from: shot_(i + 2) - 1, held: shot_(i + 2) + 0.2, thing: i + 2 }))],
+  [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.6 }, { cam: SIGNAL, from: 9.2 }],
+  [{ cam: SMALL, from: 2.2, dive: 3, says: 1 }, { cam: SIGNAL, from: 9.2 }],
 ];
-// In the order in which they come on the screen, they lie on it. (Nothing else arrives while we draw back out of one.)
-SHOTS.forEach((of) => [...of].sort((p, q) => (p.now ? 99 : p.from + (p.dive != null ? outAt(p) : 0)) - (q.now ? 99 : q.from + (q.dive != null ? outAt(q) : 0))).forEach((shot, i) => (shot.place = i)));
 const MANY = Math.max(...SHOTS.map((s) => s.length));
 /** So many pictures on one screen, 1 by 1: [x, y, w, h] of each, from its middle. */
-const ROWS = [[], [1], [2], null, [2, 2], [2, 3], [3, 3], [2, 2, 3], [2, 3, 3], [3, 3, 3]];
-const laid = (n) => {
-  if (n === 3) return [[-0.18, 0, 0.64, 1], [0.32, 0.25, 0.36, 0.5], [0.32, -0.25, 0.36, 0.5]];
-  return ROWS[n].flatMap((m, r, { length: h }) => Array.from({ length: m }, (_, i) => [(i + 0.5) / m - 0.5, 0.5 - (r + 0.5) / h, 1 / m, 1 / h]));
+const SIDE = 0.36;
+const laid = (n, big = 0) => {
+  if (n === 1) return [[0, 0, 1, 1]];
+  if (n === 2) return [[-SIDE / 2, 0, 1 - SIDE, 1], [(1 - SIDE) / 2, 0, SIDE, 1]].map(([x, y, w, h]) => (big ? [-x, y, w, h] : [x, y, w, h])).slice(0, 2);
+  if (n > 4) return Array.from({ length: n }, (_, i) => [((i % 3) + 0.5) / 3 - 0.5, (i < 3 ? 1 : -1) * 0.25, 1 / 3, 0.5]);
+  // One large, and the others in a column beside it.
+  const m = n - 1;
+  return [[(big ? 1 : -1) * (SIDE / 2), 0, 1 - SIDE, 1], ...Array.from({ length: m }, (_, i) => [(big ? -1 : 1) * ((1 - SIDE) / 2), 0.5 - (i + 0.5) / m, SIDE, 1 / m])];
 };
-const LAID = Array.from({ length: MANY + 1 }, (_, n) => laid(n));
+const LAID = Array.from({ length: MANY + 1 }, (_, n) => (n ? laid(n) : []));
 /** How far a picture is at second `s` (`q`), and whether we go in with it. */
-const far = (shot, s) => {
-  if (!shot.now) return { q: s - shot.from, dives: shot.dive != null };
-  const [q, n] = sometimes(s - 0.6, LINE); // only as long as it is about; and in with it the first time
-  return { q, dives: n === 0 };
+const far = (shot, s) => ({ q: s - shot.from, dives: shot.dive != null });
+
+/**
+ * The split screen, once all pictures are there: `s` seconds since then. One
+ * fills it; it makes room, and others are beside it; one of those, or it
+ * again, takes it all. Every time others, now on this side, now on that.
+ * Nothing crosses: the window over a wall of pictures goes from the one to all
+ * and on to another, and what falls outside is cut off.
+ * Gives where each of the `m` pictures is, and which one has it all (`one`), how far.
+ */
+const [ONE, FEW, GO] = [5.2, 6.4, 1.15];
+const ROUND = ONE + FEW + 2 * GO;
+const NOTHING = [0, 0, 0, 0];
+const heads_ = (m, n) => {
+  // Who has it all in round n: never the same twice.
+  let at = 0;
+  for (let i = 1; i <= n; i += 1) at = (at + 1 + Math.floor(rnd(i * 5.3 + m) * (m - 1.01))) % m;
+  return at;
 };
+const wall = (m, n) => {
+  if (n < 0) return LAID[m]; // as they had come
+  const [a, b] = [heads_(m, n), heads_(m, n + 1)];
+  const others = Array.from({ length: m }, (_, i) => i).filter((i) => i !== a && i !== b);
+  const third = m > 2 && rnd(n * 3.1 + m) < 0.75 ? [others[Math.floor(rnd(n * 7.7) * (others.length - 0.01))]] : [];
+  const who = [a, ...(rnd(n * 1.9) < 0.5 ? [b, ...third] : [...third, b])];
+  const at = laid(who.length, n % 2);
+  return Array.from({ length: m }, (_, i) => (who.includes(i) ? at[who.indexOf(i)] : NOTHING));
+};
+const FULL = [0, 0, 1, 1];
+const split = (m, s) => {
+  // First all of them, for a while; then round after round.
+  const n = Math.floor((s - FEW) / ROUND);
+  const k = s < FEW ? 0 : s - FEW - n * ROUND;
+  const at = s < FEW ? wall(m, -1) : null;
+  if (at) return { at, one: -1, k: 0 };
+  const who = heads_(m, n);
+  const into = seg(k, 0, GO, ease.io);
+  const opens = seg(k, GO + ONE, GO * 2 + ONE, ease.io);
+  const tiles = wall(m, into < 1 ? n - 1 : n);
+  const [from, to] = [into < 1 ? into : 1 - opens, tiles[who]];
+  const view = FULL.map((v, i) => mix(v, to[i], from));
+  const cut = (mid, size, v, w) => {
+    const [lo, hi] = [clamp((mid - size / 2 - v) / w + 0.5), clamp((mid + size / 2 - v) / w + 0.5)];
+    return [(lo + hi) / 2 - 0.5, hi - lo];
+  };
+  return {
+    at: tiles.map(([x, y, w, h]) => {
+      const [[cx, cw], [cy, ch]] = [cut(x, w, view[0], view[2]), cut(y, h, view[1], view[3])];
+      return cw > 0.001 && ch > 0.001 ? [cx, cy, cw, ch] : NOTHING;
+    }),
+    one: who, k: span(k, GO, GO + 0.8, GO + ONE - 0.7, GO + ONE),
+  };
+};
+/** When they are all there. */
+const READY = SHOTS.map((of) => Math.max(...of.map((s) => s.from + (s.dive == null ? FLIES[1] : IN[1] + s.dive + OUT))) - 1.2);
 /** Which we are in at second `s`: { n, k: on the way in, o: on the way out }, 0..1. */
 const divesAt = (u, s) => {
   for (let n = 0; n < SHOTS[u].length; n += 1) {
@@ -372,10 +437,8 @@ export default function recorded({ scene }) {
   work.remove(...work.children.filter((it) => it.isLight));
   const foot = bake(all(put(rod(0.26, 0.6, clay(WHITE), 0.2), 0, 0.32, 0), put(rod(0.62, 0.09, clay(SKY), 0.56), 0, 0.05, 0), put(slab(1.3, 0.5, 0.08, clay(SKY), { r: 0.2 }), 0, 0.64, 0, Math.PI / 2)), stuff);
   foot.position.z = -0.2;
-  const post = bake(all(put(rod(0.055, POST.tall, clay(WHITE)), 0, POST.tall / 2, 0), put(rod(0.3, 0.07, clay(SKY), 0.26), 0, 0.04, 0), put(slab(0.42, 0.3, 0.07, clay(IRIS), { r: 0.08 }), 0, POST.tall - 0.02, 0)), stuff);
-  post.position.set(POST.x, 0, POST.z);
-  post.rotation.y = Math.PI / 2 - 0.25;
-  const LOW = 0.36; // where there is nothing on it, it is pushed in: else it stands before the others
+  const post = bake(all(tube([[0.5, -1.36, -0.2], [0.14, -1.36, -0.04], [0, -1.24, 0], [0, -0.9, 0], [0, 0, 0]], 0.04, clay(SKY)), put(slab(0.36, 0.26, 0.07, clay(IRIS), { r: 0.08 }), 0, 0, 0, 0, Math.PI / 2 - 0.25)), stuff);
+  post.position.set(POST.x, POST.tall - 0.02, POST.z);
   const beat = { value: 0 };
   const monitor = new THREE.Group();
   const stand = bake(all(put(rod(0.045, 1.7, clay(WHITE)), 0, 0.9, 0), put(rod(0.42, 0.08, clay(SKY), 0.36), 0, 0.05, 0)), stuff);
@@ -384,12 +447,12 @@ export default function recorded({ scene }) {
   const glass = mesh(
     new THREE.PlaneGeometry(1.14, 0.76),
     drawnOn(
-      clay(INK.slate, { roughness: 0.35 }),
+      clay('#dbe5fb', { roughness: 0.35 }),
       `{ vec2 p=vOwn.xy; vec2 b=abs(p)-vec2(.57,.38)+.1; if(length(max(b,0.))-.1>0.) discard;
         float w=0.; for(int i=0;i<2;i++){ float f=float(i); float x=p.x*(f<.5?7.:16.)-fNow*(f<.5?1.4:2.6);
           float y=(f<.5? .1*sin(x)+.02*sin(x*2.+.6) : .035+.075*pow(.5+.5*sin(x),7.)) +(f<.5?.13:-.2);
           float s=(f<.5?.7:1.)*(f<.5?.115:.16); float l=1.-smoothstep(.012,.026,abs(p.y-y)/sqrt(1.+pow(s*5.,2.)*.5));
-          own=mix(own,f<.5?vec3(.27,.71,.74):vec3(.22,.3,.87),l*smoothstep(.55,.42,abs(p.x))); w=max(w,l);} }`,
+          own=mix(own,f<.5?vec3(.07,.44,.5):vec3(.16,.2,.75),l*smoothstep(.55,.42,abs(p.x))); w=max(w,l);} }`,
       beat
     ),
     { cast: false }
@@ -417,7 +480,7 @@ export default function recorded({ scene }) {
   mask.position.set(...FACE);
   room.add(work, foot, post, monitor, trolley, mask, ...things, ...people);
 
-  // ── the cameras: two on arms from the ceiling, the glasses, a small one ──
+  // ── the cameras: two near the bed, one that sees the room, the glasses, a small one ──
   const body = () => {
     const m = bake(
       all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.slate)), 0, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.19, 0.11, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
@@ -428,22 +491,21 @@ export default function recorded({ scene }) {
   };
   const heads = [body(), body(), body()];
   const small = body();
-  const bones = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.055, 1, 20), clay(WHITE), 5);
-  const joints = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 24, 16), clay(IRIS), 5);
-  bones.castShadow = joints.castShadow = true;
-  bones.frustumCulled = joints.frustumCulled = false;
+  // What the screen hangs on.
+  const cords = [-1, 1].map(() => rod(0.03, 9, clay(SKY)));
+  group.add(...cords);
   const glasses = headset();
   people[3].parts.head.add(glasses); // whoever brings the things: so you see your own hands do it
   const wisps = motes(18, '#ffffff', 0.09);
   Object.assign(wisps.material, { transparent: true, opacity: 0.55, depthWrite: false });
   wisps.castShadow = false;
   const said = chat(1.05);
-  room.add(bones, joints, wisps, said);
+  room.add(wisps, said);
 
   // ── what they see ──
   const beams = [0, 1, 2, 3, 4].map(() => beam());
   room.add(...beams);
-  const targets = Array.from({ length: MANY }, (_, i) => new THREE.WebGLRenderTarget(i < 3 ? 480 : 300, i < 3 ? 320 : 200, { type: THREE.HalfFloatType, samples: 4 }));
+  const targets = Array.from({ length: MANY }, () => new THREE.WebGLRenderTarget(768, 512, { type: THREE.HalfFloatType, samples: 4 }));
   const panes = targets.map((o) => pane(o));
   group.add(...panes);
   // The one we are in: as large as the window.
@@ -457,33 +519,19 @@ export default function recorded({ scene }) {
 
   const eyes = new THREE.PerspectiveCamera(30, RATIO, 0.12, 60);
   eyes.matrixAutoUpdate = false;
-  const looks = Array.from({ length: 6 }, () => ({ at: v3(), to: v3(), up: v3(0, 1, 0), open: 0.3, ends: 1, long: 1, turn: new THREE.Quaternion() }));
+  const looks = Array.from({ length: 6 }, () => ({ at: v3(), to: v3(), up: v3(0, 1, 0), open: 0.3, ends: 1, long: 1, on: 1, turn: new THREE.Quaternion() }));
   const [a, b, c, d, to, dir, back, held] = Array.from({ length: 8 }, () => v3());
   const waited = {};
-  const NONE = new THREE.Matrix4().makeScale(0, 0, 0);
   const [m4, q4, o] = [new THREE.Matrix4(), new THREE.Quaternion(), new THREE.Object3D()];
-  const sets = (n, { at, to, open, ends, up }) => {
+  const sets = (n, { at, to, open, ends, up, on = 1 }) => {
     const l = looks[n];
     l.at.set(...at);
     l.to.set(...to);
     l.up.set(...(up ?? [0, 1, 0])).normalize();
     l.long = l.at.distanceTo(l.to) * ends;
     l.open = open;
+    l.on = on;
     l.turn.setFromRotationMatrix(m4.lookAt(l.at, l.to, l.up));
-  };
-  const rodTo = (n, from, to) => {
-    o.position.copy(from).add(to).multiplyScalar(0.5);
-    o.quaternion.setFromUnitVectors(o.up, d.copy(to).sub(from).normalize());
-    o.scale.set(1, from.distanceTo(to), 1);
-    o.updateMatrix();
-    bones.setMatrixAt(n, o.matrix);
-  };
-  const knob = (n, at) => {
-    o.position.copy(at);
-    o.quaternion.identity();
-    o.scale.setScalar(1);
-    o.updateMatrix();
-    joints.setMatrixAt(n, o.matrix);
   };
 
   /** Everybody and everything where it is in state `s`. */
@@ -559,7 +607,7 @@ export default function recorded({ scene }) {
     balloon.position.set(-0.2, 0.32, -0.12);
     balloon.scale.set(1 + 0.05 * breath_, 1 - 0.28 * breath_, 1 - 0.2 * breath_);
 
-    post.scale.y = mix(LOW, 1, seg(is[3], 0.1, 0.9));
+    grow(post, seg(is[3], 0.1, 0.9));
 
     // Where they are, and where they look.
     const from = prev ?? unit;
@@ -578,31 +626,15 @@ export default function recorded({ scene }) {
     small.quaternion.slerp(q4.set(0, 0, 0, 1), 1 - seg(has, 0.5, 0.9));
     small.scale.setScalar(0.92 * (1 + warm * (0.16 + 0.02 * Math.sin(clock * 2.2))));
     const [sx, cx] = [Math.sin(SCREENED.ry), Math.cos(SCREENED.ry)];
-    sets(SIGNAL, { at: [SCREENED.x + sx * 1.6, SCREENED.y, SCREENED.z + cx * 1.6], to: [SCREENED.x, SCREENED.y, SCREENED.z], open: 0.28, ends: 0.93 });
+    sets(SIGNAL, { at: [SCREENED.x + sx * 1.1, SCREENED.y, SCREENED.z + cx * 1.1], to: [SCREENED.x, SCREENED.y, SCREENED.z], open: 0.33, ends: 0.91 });
 
-    // The arms that hold two of them.
-    sets(ROOM, OVERSEES);
-    looks[ROOM].at.y += 5 * seg(is[3], 0, 0.9);
+    sets(ROOM, { ...OVERSEES, on: 1 - is[3] });
     heads.forEach((h, n) => {
-      const side = n ? 1 : -1;
       const l = looks[n < 2 ? n : ROOM];
       h.position.copy(l.at);
       h.quaternion.copy(l.turn).multiply(q4.setFromAxisAngle(o.up, Math.PI));
-      h.scale.setScalar(0.95);
-      a.set(0, 0.16, 0.2).applyQuaternion(l.turn).add(l.at);
-      if (n > 1) {
-        rodTo(4, a, b.copy(a).add(c.set(0, 6, 0)));
-        knob(4, a);
-        return;
-      }
-      b.set(side * Math.max(2.75, Math.abs(l.at.x) + 0.45), l.at.y + 0.55, l.at.z - 0.5);
-      c.set(side * 3.75, l.at.y + 6, -0.6);
-      rodTo(n * 2, a, b);
-      rodTo(n * 2 + 1, b, c);
-      knob(n * 2, a);
-      knob(n * 2 + 1, b);
+      grow(h, l.on, 0.95);
     });
-    bones.instanceMatrix.needsUpdate = joints.instanceMatrix.needsUpdate = true;
     wisps.set((i, p) => {
       const q = (((clock / 3.2 + i / 18) % 1) + 1) % 1;
       p.copy(small.position);
@@ -678,7 +710,7 @@ export default function recorded({ scene }) {
       due.sort((p, r) => (made[p.n].what === p.what ? made[p.n].when : -99) - (made[r.n].what === r.what ? made[r.n].when : -99));
       const inside = dive && dive.there > 0 && !dive.stays;
       if (!due.length && !inside) return;
-      const hidden = [...panes, ...beams, said, wisps, ...heads, bones, joints, small, glasses, filled, ...scene.children.filter((o_) => o_ !== group && !o_.isLight && !o_.isMesh && !o_.userData.building)].filter((o_) => o_.visible);
+      const hidden = [...panes, ...beams, said, wisps, ...heads, ...cords, small, glasses, filled, ...scene.children.filter((o_) => o_ !== group && !o_.isLight && !o_.isMesh && !o_.userData.building)].filter((o_) => o_.visible);
       hidden.forEach((o_) => (o_.visible = false));
       const [was, behind] = [renderer.shadowMap.autoUpdate, scene.background];
       renderer.shadowMap.autoUpdate = false;
@@ -707,12 +739,16 @@ export default function recorded({ scene }) {
       due.slice(0, skips ? due.length : 1).forEach((s) => {
         const late = s.held != null && Math.abs(state.since - s.held) > 0.2;
         if (late) pose({ ...state, since: s.held, prev: null, was: null, k: 1, is: [0, 1, 0, 0] });
+        if (late) hidden.forEach((o_) => (o_.visible = false)); // (the pose shows them again)
         const l = looks[s.shot.cam];
         stands(l);
         eyes.fov = (Math.atan(l.open) * 360) / Math.PI;
         eyes.updateProjectionMatrix();
         cel.render(scene, eyes, targets[s.n]);
-        if (late) pose(state);
+        if (late) {
+          pose(state);
+          hidden.forEach((o_) => (o_.visible = false));
+        }
         Object.assign(made[s.n], { what: s.what, when: clock });
       });
       room.visible = were;
@@ -734,7 +770,7 @@ export default function recorded({ scene }) {
         if (!p.visible) return;
         const l = looks[s.shot.cam];
         const fly = s.flies ? seg(s.q, ...FLIES) : 1;
-        const [w, h] = [s.rect[2] * screen.x - GAP, s.rect[3] * screen.y - GAP];
+        const [w, h] = [Math.max(s.rect[2] * screen.x - GAP, 0.001), Math.max(s.rect[3] * screen.y - GAP, 0.001)];
         const [w0, h0] = [l.long * l.open * RATIO * 2 * K, l.long * l.open * 2 * K];
         a.set(0, 0, -l.long).applyQuaternion(l.turn).add(l.at).multiplyScalar(K).add(room.position); // in its frame
         b.set(s.rect[0] * screen.x, s.rect[1] * screen.y, 0.004 * n).applyQuaternion(screen.turn).add(screen.mid);
@@ -777,7 +813,7 @@ export default function recorded({ scene }) {
       const is = [0, 1, 2, 3].map((u) => (u === unit ? k : u === prev ? 1 - k : 0));
       room.position.x = away;
       state = { unit, prev, since: since - (waited[unit] ?? 0), prevSince, clock, is, k, was };
-      const { warm, now: doing } = pose(state);
+      const { warm } = pose(state);
       const secs = state.since;
 
       // ── the screen: pushed in, and it stays behind the bed ──
@@ -786,15 +822,24 @@ export default function recorded({ scene }) {
       const comes = seg(t, 0.2, 3.2, ease.sine);
       // Low while he pushes it; and up it goes, on its pole, over their heads.
       const rises = seg(t, 3.7, 4.9, ease.land);
-      Object.assign(hero, placed({ x: mix(0.9, 0, comes), y: mix(1.95, 3.62, rises), z: mix(-0.45, -2.1, seg(t, 2.6, 3.8, ease.sine)), s: 1.2 }), { stand: 1 });
+      const { x, y, z, s: size_ } = HANGS;
+      const at = { x: mix(0.9, x, comes), y: mix(1.95, y, rises), z: mix(-0.45, z, seg(t, 2.6, 3.8, ease.sine)), s: mix(1.2, size_, rises) };
+      Object.assign(hero, placed(at), { stand: 1 - seg(t, 3.5, 4.3) });
       by.goes(now, hero, { stops: 3.3 });
-      const home = { x: 0, y: 2.7, z: 11.9, tx: 0, ty: 2.08, tz: 0, fov: 26 };
+      // Two cords come down for it, and take it up; the ceiling is far above what we see.
+      const down = again ? 1 : seg(t, 2.6, 3.7, ease.sine);
+      cords.forEach((it, n) => {
+        it.visible = !left && down > 0.001;
+        it.position.set(at.x + (n ? 1 : -1) * 1.1 * at.s, mix(at.y + 9, at.y + (BOX.h / 2) * at.s - 0.05, down) + 4.5, z - 0.1);
+      });
+      const home = { x: 0, y: 3, z: 11.9, tx: 0, ty: 2.5, tz: 0, fov: 26 };
       Object.assign(cam, home);
 
       // The recording that was on it goes on until the cameras have theirs.
       const came = left || again || t > 5 ? 0 : film.take(group);
       const holds = film.holds(group);
-      const melt = Math.max(came, seg(t, 3.5, 4.5), again ? 1 : 0);
+      const first = SHOTS[unit][0].from; // it goes on until we are in the first of them
+      const melt = Math.max(came, seg(secs, first + 1.3, first + 2), prev == null ? 0 : seg(since, 0, 0.6), again ? 1 : 0);
       lens.film = holds && melt < 0.995 && !left;
       lens.others = t < 3;
       if (holds && !left) {
@@ -818,45 +863,36 @@ export default function recorded({ scene }) {
       }
       // How long it is on the screen: one we go in with, from when we draw back.
       const qs = how.map(({ q, dives }, n) => (!dives ? q : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
-      const gone_ = ({ dives }) => (dives ? outAt(list[2]) : 0);
-      // The last one that began makes room for itself.
+      // The last one that came makes room for itself.
       const began = qs.filter((q) => q > 0).length;
-      // (Whoever goes on halfway has one there before its time: so where it lies is counted, not looked up.)
-      const lies_ = list.map((shot) => list.filter((o, m) => qs[m] > 0 && o.place < shot.place).length);
-      const last = Math.max(0, qs.findIndex((q, n) => q > 0 && lies_[n] === began - 1));
-      const ends_ = list[last].now ? 1 - seg(qs[last], LINE.lasts - 1.8 - gone_(how[last]), LINE.lasts - 0.8 - gone_(how[last])) : 1;
-      const room_ = !began ? 0 : how[last].dives ? ends_ : seg(qs[last], mix(...FLIES, 0.1), mix(...FLIES, 0.8), ease.sine) * ends_;
-      // One after another they are looked at: its lines, and its picture.
-      const turn_ = Math.floor(clock / 4.4);
-      const looks_ = span(clock / 4.4 - turn_, 0, 0.12, 0.72, 0.9);
-      const eye = Math.floor(rnd(turn_ * 3.7) * Math.min(began, 3));
-      const loud = u === 0 ? 0 : 1;
+      const last = qs.reduce((m, q, n) => (q > 0 ? n : m), 0);
+      const room_ = !began ? 0 : how[last].dives ? 1 : seg(qs[last], mix(...FLIES, 0.1), mix(...FLIES, 0.8), ease.sine);
+      // And when they are all there, they take turns.
+      const ready = s_ - READY[u];
+      const now_ = ready > 0 ? split(list.length, ready) : null;
       slots.length = 0;
       const opens = beams.map(() => 0);
-      const lights = beams.map(() => 0);
       list.forEach((shot, n) => {
         const q = qs[n];
-        const done = shot.now ? ends_ : 1;
         if (q > 0) {
-          const full = LAID[began][lies_[n]];
-          const before = n === last ? full : LAID[began - 1][lies_[n]];
-          const live = shot.held == null || (doing?.i === shot.thing && (q < 3 || doing.n >= THINGS));
-          const lit = n === eye && q > 4 ? looks_ : 0;
-          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held != null && !live ? shot.held : null, live: live && !left, what: `${u}:${n}`, rect: full.map((v, i) => mix(before[i], v, room_)), there: in_?.n === n ? 0 : fades * (1 - goes) * done, lit, pale: shot.cam === SMALL ? 0.96 * warm : 0, says: shot.now || (loud && n < 3 && shot.cam !== SIGNAL) ? 1 - (shot.cam === SMALL ? warm : 0) : 0 });
+          const full = now_ ? now_.at[n] : LAID[began][n];
+          const before = now_ || n === last ? full : LAID[began - 1][n];
+          const live = shot.held == null;
+          const rect = full.map((v, i) => mix(before[i], v, room_));
+          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : fades * (1 - goes), lit: 0, pale: u === 3 ? 0.96 * warm : 0, says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
-        const line = how[n].q; // the lines are there before the picture is
-        if (shot.cam < 5 && line > 0 && fades > 0) {
-          const lit = n === eye && q > 4 ? looks_ : 0;
-          const much = Math.max(1 - 0.55 * seg(q, FLIES[1], FLIES[1] + 1.2), 0.45 + 0.55 * lit) * (shot.cam === SMALL ? 1 - 0.9 * warm : 1);
-          opens[shot.cam] = Math.max(opens[shot.cam], seg(line, 0, OPENS) * fades * (1 - goes) * done);
-          lights[shot.cam] = Math.max(lights[shot.cam], much);
-        }
+        // Its lines, while it is being fetched; and again when it has the screen to itself. Never two at once.
+        if (shot.cam > 4) return;
+        const line = how[n].q;
+        const ends = shot.dive == null ? FLIES[1] : outAt(shot);
+        const k_ = Math.max(seg(line, 0, OPENS) * (1 - seg(line, ends - 0.1, ends + 0.6)), now_?.one === n && shot.held == null ? now_.k : 0);
+        opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - goes) * (shot.cam === SMALL ? 1 - warm : 1));
       });
       beams.forEach((g, n) => {
         const l = looks[n];
         g.position.copy(l.at);
         g.quaternion.copy(l.turn);
-        g.show(l.long * l.open * RATIO, l.long * l.open, l.long, opens[n], lights[n]);
+        g.show(l.long * l.open * RATIO, l.long * l.open, l.long, seg(opens[n], 0, 0.6), opens[n]);
       });
 
       // ── in, and out again ──
@@ -864,7 +900,7 @@ export default function recorded({ scene }) {
       if (in_) {
         const l = looks[list[in_.n].cam];
         fronts(hero);
-        const place = lies_[in_.n];
+        const place = in_.n;
         const rect = LAID[place + 1][place];
         const size = [rect[2] * screen.x - GAP, rect[3] * screen.y - GAP];
         const open = (l.open * Math.min(1, RATIO / (size[0] / size[1]))) / FILLS;
@@ -902,11 +938,6 @@ export default function recorded({ scene }) {
       if (passes) {
         const body_ = [heads[0], heads[1], null, small, heads[2]][dive.cam];
         body_?.scale.multiplyScalar(Math.max(1 - passes, 0.001));
-        if (dive.cam < 2 || dive.cam === ROOM) {
-          const n = dive.cam === ROOM ? 4 : dive.cam * 2;
-          bones.setMatrixAt(n, NONE);
-          joints.setMatrixAt(n, NONE);
-        }
         beams[dive.cam].fade(1 - passes);
       }
       lens.whole = !!dive && dive.there === 1 && dive.all === 1;

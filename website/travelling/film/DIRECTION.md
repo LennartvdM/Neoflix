@@ -432,15 +432,20 @@ Parts: your hands, your words, your way with a patient.
   veerles film is about how to handle that meeting which isn't fun").
 
 ### packet: "Pack up what you learned. So others can use it too."
-- *Journey.* None: same table. Two of them turn the screen over and pull its
-  rim up: a case. In go the film, the notes, and what was over their heads.
-  It will not stay shut; whoever had to be convinced sits on it and ties it.
+- *Journey.* None: same table. Two of them lift the screen off its pole and set
+  it on the table; whoever had to be convinced pulls a ribbon round it. That is
+  all, in three seconds, and it goes on playing. (Until 2026-12-23 it went into
+  a case that would not shut. The owner: "confusing, it's like they're stowing it".)
 - *Place.* One stays, three leave: one is handed to another group, one is
   thrown onto the globe, where it spreads, the last goes into the cabinet.
+- *Afterwards* the case after all, as something to do when nobody needs anything
+  ("it's fun as an idle animation"): a copy in it, it will not shut, somebody
+  jumps on it, is proud, gets off, it springs open. Without the copy it shuts perfectly.
 
 ### wider: "It isn't only about surgery. Film what you want to pass on."
-- *Journey.* One of the boxes travels on and comes down; three screens come
-  out of it.
+- *Journey.* The screen with its ribbon goes along, over his head, and is set down
+  before three small stages.
+- Each stage has walls and a ceiling: whichever is at the front never shows the one behind it.
 - *Place.* Someone by a bed, listening to who lies in it. Someone walking
   backwards before a person who learns to walk again, hands out, not
   touching. Someone showing a parent how to hold their child, who then lets
@@ -470,15 +475,17 @@ recording techniques is a bit awkward in the narrative order. Privacy is a forma
 multi-view recording is a practicality"): recorded, firstlook, room; then the formalities,
 family, staff, shown, kept; then what came of it, changed.
 
-### units: "Where does the camera go? Who sees it first? Four neonatal units worked it out. Ask them how."
-- *Journey.* The recording comes out of the box, large, goes back from us,
-  and is one of four; the others come in from outside the window.
-- *Place.* Over each hangs the question. Then threads go from one to the
-  other between them: they watch each other's. On each runs
-  what that unit's own head camera sees (`TAKES` in `headcam.js`): other
-  sleeves, another colleague, another way for the hand to go. At intervals one of the four
-  turns a little toward us, as if to be asked.
-- Ends: four boxes, the hero one of them (middle left, smaller).
+### units: "Four units already do this. Each in its own way. Ask them how."
+(Until 2026-12-23 four of the same screen, with threads. The owner: "the multiple
+screens don't convey any message at all … use different devices".)
+- *Journey.* They fetch the recording from behind the whiteboard and hang it
+  on the bare foot in a small lecture hall.
+- *Place.* The same recording, four ways: two bend over a tablet, one is alone
+  behind a desk, a hall watches together, one has it on the phone. Which unit
+  watches how is not said, and not meant.
+- *It lives on:* the tablet is turned and so are two heads; the phone is too
+  small, further off, no, nearer; somebody in the hall has a question; the one at the
+  desk creeps into the screen; one of them sees us.
 
 ### recorded: "What do you record?"
 (Until 2026-12-23 a loose frame went over a pale room. The owner: "This slide
@@ -487,29 +494,35 @@ with the first person transition, only now the FOV's from multiple points
 merge together into a single collage"; and of the first try: "the sight line
 funnels should move in and out of it like the first person transition … it
 should use more first person transitions and not just as a secondary screen".)
+(And then, 2026-12-23: "the right idea but too convoluted". Five things came of it. **The
+screen hangs from the ceiling** and is so large that its top is behind the bar. **One pair of
+lines at a time**, never two. **No arms, no posts**: a camera is a camera. **The monitor
+comes along**, off its own glass. **And when all pictures are there they take turns**, as in
+a reconstruction (`split`): one has it all, makes room, others stand beside it, another
+one has it all. The window goes over a wall of pictures, so nothing ever crosses.)
 - *Journey.* The recording is pushed in, on its stand, to behind a bed where
-  four people are at work. It is slid up on its pole, over their heads, and
-  is empty now.
+  four people are at work. Two cords come down and take it up, and it goes on
+  playing until we are in the first camera.
 - *Every camera is a thing in the room, and we go in with it.* Its lines come
   out (`beam`, as in `rounds`). Along them we go, past its body, into the lens: the
   whole window is what it sees, with the frame round it that it had. We stay
   there a moment. Then we draw back, and that was a picture on the
   screen. Then the next, and it moves up. The room is the same in all four: **the
   answer is which cameras there are, and what they have in their picture.**
-- *Leiden: "Every birth, hands only."* Two on arms from the ceiling, on
-  either side, so close that there are hands and a child and hardly a face. Later somebody brings a line: then
-  the room camera films too; that third picture goes when it is done.
+- *Leiden: "Every birth, hands only."* Two, on
+  either side, so close that there are hands and a child and hardly a face; the monitor; and
+  the room camera, for when somebody brings a line.
 - *Some are close, some have everybody.* High in the corner hangs a room camera, wide:
   the whole crew, and how they work together (the owner, 2026-12-23: "A few of the cameras are meant to be
   wide-angled room shots purely to show coordination of the entire crew").
 - *Vienna: "The longest list."* The room camera, then the glasses, for longer, your own hand before you:
   one thing after another is taken from the trolley, held at the child (never up before the
-  glasses: then it is a shape, not a thing), laid back. Each of them
-  stays behind as a picture of its own: nine, in the end.
-- *Philadelphia: "The bed, from above."* The arm holds it straight over the
+  glasses: then it is a shape, not a thing), laid back. The last three
+  stay behind as pictures of their own.
+- *Philadelphia: "The bed, from above."* It hangs straight over the
   bed. The room camera. And the monitor's own picture.
-- *Melbourne: "One camera, on magnets."* A post is slid up; somebody holds a
-  small camera to it and it leaps on. One wide picture, with the monitor in it. It gets warm:
+- *Melbourne: "One camera, on magnets."* Somebody holds a
+  small camera to the rail of the bed and it leaps on. One wide picture, with the monitor in it. It gets warm:
   wisps, the picture goes pale, they all look up and wait.
 - In the room the camera stands still; it only moves to go into a lens and out of the screen.
 - Ends: HOME, with the screen; what is next puts its own recording on it.
@@ -534,7 +547,9 @@ should use more first person transitions and not just as a secondary screen".)
 - *Journey.* The one who looks alone is not alone: a second chair, a
   third, and the box grows into a screen while rows of seats fill with
   people coming from both sides.
-- *Leiden: "Doctors and nurses, together."* Seventeen people in curved
+- *Leiden: "Doctors and nurses, together."* A lecture theatre (the owner: "not on
+  a flat floor"): three rows with desks, each a step higher, and it goes on up
+  past us. For another unit it sinks into the floor. Seventeen people in curved
   rows, the two tones mixed all through. (They come at the nurses'
   handover: one shift comes in as the other goes.) Whoever says something has
   a balloon over their head (`chat` in `asks.js`), and the one it is for looks up.

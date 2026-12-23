@@ -210,6 +210,7 @@ export default function plan({ scene }) {
   if (!room.group.parent) room.take(group);
 
   const board = new THREE.Group();
+  Object.assign(board, { name: 'board', userData: { wide: BOARD.w } }); // (travelling-clips: nobody goes through it)
   const edge = slab(BOARD.w + 0.12, BOARD.h + 0.12, 0.05, clay(INK.sky), { r: 0.2 });
   edge.position.z = -0.03;
   board.add(edge, slab(BOARD.w, BOARD.h, 0.08, clay('#ffffff'), { r: 0.16 }));

@@ -10,6 +10,9 @@
  * everybody who is in the picture the ground they stand on: a person is round,
  * a bed with who pushes it a row of rounds. Two that share more than `--deep`
  * of the floor are listed, with when and how far. Fails (exit 1) if there are any.
+ * And a board (named 'board', `userData.wide`) is a wall: nobody goes through it, nor
+ * the recording over their head (the owner, 2026-12-23: "He clips through the jira
+ * board on his way to the meeting").
  */
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
@@ -34,6 +37,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `import { makeStage } from './travelling/film/stage.js';
       import * as THREE from 'three';
+      import { BOX, SCREEN_DEEP } from './travelling/film/hero.js';
       ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
       const stage = makeStage(document.createElement('canvas'), { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} }, { shadows: 64 });
       stage.size(640, 400, 1);
@@ -43,6 +47,9 @@ const { outputFiles } = await build({
         const stands = (o) => { // rounds, in its own measure
           if (o.name === 'person') return [[0, 0, 0.34]];
           if (o.userData.stands) return o.userData.stands;
+          const row = (wide, z, r) => (o.userData.stands = Array.from({ length: 25 }, (_, i) => [((i / 24) * 2 - 1) * (wide / 2 - r), z, r]));
+          if (o.name === 'board') return row(o.userData.wide, 0, 0.1);
+          if (o.name === 'recording') return row(BOX.w, (BOX.d / 2) * (1 - SCREEN_DEEP), 0.1);
           inv.copy(o.matrixWorld).invert(); all.makeEmpty();
           o.traverse((m) => {
             if (!m.isMesh || !m.geometry.attributes.position || m.material.transparent) return;
@@ -61,20 +68,23 @@ const { outputFiles } = await build({
           const people = [];
           const walk = (o) => {
             if (!o.visible) return;
-            if (o.name === 'person' || o.name.startsWith('passer')) {
+            if (o.name === 'person' || o.name.startsWith('passer') || o.name === 'board' || o.name === 'recording') {
               const e = o.matrixWorld.elements; const size = Math.hypot(e[0], e[1], e[2]);
-              v.set(0, 0.6, 0).applyMatrix4(o.matrixWorld).project(camera);
-              if (size < 0.4 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.2 || v.z > 1) return;
+              const thing = o.name === 'board' || o.name === 'recording';
+              v.set(0, thing ? 0 : 0.6, 0).applyMatrix4(o.matrixWorld).project(camera);
+              if (size < 0.4 || Math.abs(v.x) > (thing ? 1.8 : 1.05) || Math.abs(v.y) > 1.2 || v.z > 1) return;
               if (!ids.has(o)) { count[o.name] = (count[o.name] || 0) + 1; ids.set(o, o.name + ' ' + count[o.name]); }
-              people.push({ id: ids.get(o), y: e[13], rounds: stands(o).map(([x, z, r]) => { v.set(x, 0, z).applyMatrix4(o.matrixWorld); return [v.x, v.z, r * size]; }) });
+              people.push({ is: o.name, id: ids.get(o), y: e[13], rounds: stands(o).map(([x, z, r]) => { v.set(x, 0, z).applyMatrix4(o.matrixWorld); return [v.x, v.z, r * size]; }) });
               return;
             }
             o.children.forEach(walk);
           };
           scene.children.forEach(walk);
-          most = Math.max(most, people.length);
+          most = Math.max(most, people.filter((p) => p.is !== 'board' && p.is !== 'recording').length);
           people.forEach((a, i) => people.slice(i + 1).forEach((b) => {
-            if (Math.abs(a.y - b.y) > 0.6) return;
+            const wall = a.is === 'board' || b.is === 'board';
+            if (!wall && (a.is === 'recording' || b.is === 'recording')) return; // (who carries it is under it)
+            if (!wall && Math.abs(a.y - b.y) > 0.6) return;
             let share = 0;
             for (const p of a.rounds) for (const q of b.rounds) share = Math.max(share, p[2] + q[2] - Math.hypot(p[0] - q[0], p[1] - q[1]));
             if (share > deep) (hits[a.id + ' + ' + b.id] ??= []).push([t, share, a.rounds[0].map((n) => Math.round(n * 100) / 100)]);

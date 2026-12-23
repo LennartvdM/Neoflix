@@ -257,7 +257,9 @@ export default function together({ scene }) {
       let one = {
         x: bend(mix(PLANNER.x, 0, off), 3.4, 2.5, sits),
         y: f.y * (1 - down) + 0.1 * Math.sin(sits * Math.PI * 2) ** 2,
-        z: bend(mix(PLANNER.z, -1.3, off), -2.6, 0.75, sits) - 0.22 * span(t, 3.5, 4.1, 4.5, 5.2), // (round the one who sits there already)
+        // Along the front of the calendar, and not to the back before it is behind them (the owner,
+        // 2026-12-23: "He clips through the jira board on his way to the meeting").
+        z: bend(mix(PLANNER.z, -1.3, goes || seg(t, 2.1, 3.3, ease.sine)), -2.6, 0.75, sits) - 0.22 * span(t, 3.5, 4.1, 4.5, 5.2), // (round the one who sits there already)
         turn: mix(mix(mix(PLANNER.turn, Math.PI / 2, seg(t, 0.7, 1.3)), 0, seg(t, 4.4, 5.1) * (1 - seg(t, 5.75, 6.0))), -0.4, seg(t, 6.2, 6.7)),
         roll: f.roll * (1 - down) + 0.055 * Math.sin(sits * Math.PI * 2) * round,
         lean: 0.4 * round,
