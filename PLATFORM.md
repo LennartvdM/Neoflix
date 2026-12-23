@@ -151,6 +151,7 @@ What ties it to Neoflix, largest first:
 - [ ] Typos in the words outside the toolbox (homepage, papers), and in other languages than English.
 - [x] A reader can say under a toolbox page that something isn't right; it stands beside that page in the Studio. See the log.
 - [x] The visitor numbers of a year stay, and can be saved as a spreadsheet. See the log.
+- [x] A word or name can be changed on every page at once. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -1061,3 +1062,10 @@ days of made-up visits, in the Studio: three years, whose sums add up to every v
 *Learned:* old days were only deleted when an editor happened to open *Visitors*, and then one time in twenty. On a site nobody looks after, they would have stayed, while the
 privacy page says they go. The first visit of a day now does it. *Left:* a year keeps its names, not its days; a comma-separated file was tried on paper and
 dropped, because Excel splits those differently in every language. *For visitors:* the privacy page says this now, with a new date.
+
+**2026-12-23, another word for it, everywhere.** *Expected:* a hospital merges, a role gets another name, and someone has to open 75 pages and will miss a few. The Studio could find a word but not
+change it. *Built:* *Change a word*: every place in the toolbox and in the site's own words, with a tick each, and one *Undo*. Whoever searches for a word gets the offer under the results. A place where
+"a" may have to become "an" is marked, not guessed. *Proved:* fourteen words, common letters included, changed on every real page: 993 changed pages, all with the same structure, links and pictures as before. In a browser: "video"
+in 465 places on 72 files and put back again, a title that reached the menu, one change request. *Learned:* plurals matter: "provider" stands on the site 47 times and "providers" more than twice as often, so the
+form says how many more there are inside longer words. *Left alone on purpose:* papers, which are quoted as they were published, and the site's details. *Left:* the names of groups in the menu; the summary of a change request names the
+pages, not the word.

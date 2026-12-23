@@ -5,6 +5,7 @@
  *   #/docs/welcome/faqs.md      a toolbox page
  *   #/site/home                 a site page editor
  *   #/changes  #/changes/12     change requests
+ *   #/words?find=ward           a word changed on every page
  *   #/sent-in  #/media  #/health  #/holders  #/settings  #/history/<path>
  */
 import { useEffect, useState } from 'react';

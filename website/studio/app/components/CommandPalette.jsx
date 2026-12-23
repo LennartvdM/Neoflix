@@ -24,7 +24,7 @@ import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
-  PackageOpen,
+  PackageOpen, Replace,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
 import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
@@ -32,7 +32,7 @@ import { useWs, mayPublish, save, switchBranch, openChangeRequest } from '../sta
 import { useSettings, setSetting } from '../state/settings.js';
 import { useSummary, findByPath } from '../state/tree.js';
 import { toolboxGroups } from '../../core/summary.js';
-import { go, parseHash, useRoute } from '../lib/router.js';
+import { go, href, parseHash, useRoute } from '../lib/router.js';
 import { openTabPreview } from '../lib/tabPreview.js';
 import { STUDIO, docAbs } from '../config.js';
 import { openKinds } from '../../../shared/contributions.js';
@@ -47,7 +47,7 @@ import { Kbd, Spinner, Badge, modKey, isMac, useAsk, toast, timeAgo } from './ui
 import { usePresenceState } from './overlay.jsx';
 
 // What someone who keeps certain pages (core/grants.js) has no use for.
-const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:visitors', 'a:sent-in', 'a:copy']);
+const WHOLE_SITE = new Set(['a:new-own-page', 'a:new-page', 'a:media', 'a:health', 'a:words', 'a:visitors', 'a:sent-in', 'a:copy']);
 import { useNewPage } from './newPage.jsx';
 import '../styles/commands.css';
 
@@ -399,6 +399,7 @@ export default function CommandPalette() {
       { key: 'a:overview', icon: LayoutDashboard, title: 'Go to the overview', keys: 'home dashboard start', run: () => go('home') },
       { key: 'a:media', icon: ImageIcon, title: 'Open files & media', desc: 'Upload images and files, see where they are used', keys: 'media images pictures files uploads library assets', run: () => go('media') },
       { key: 'a:health', icon: HeartPulse, title: 'Open site health', desc: 'Broken links, missing images, search previews', keys: 'health check broken links seo problems', run: () => go('health') },
+      { key: 'a:words', icon: Replace, title: 'Change a word on every page', desc: 'Find and replace, with every place shown first', keys: 'find and replace rename term name everywhere substitute search', run: () => go('words') },
       { key: 'a:visitors', icon: BarChart3, title: 'Open visitors', desc: 'How many people visit, what they read, where they come from', keys: 'visitors analytics statistics stats traffic views visits downloads', run: () => go('visitors') },
       ...(openKinds().length ? [{ key: 'a:sent-in', icon: Inbox, title: 'See what was sent in', desc: 'What visitors filled in and nobody has dealt with yet', keys: 'sent in contributions waiting inbox form lessons', run: () => go('sent-in') }] : []),
       { key: 'a:crs', icon: GitPullRequest, title: 'See all change requests', keys: 'change requests review merge pull', run: () => go('changes') },
@@ -540,11 +541,15 @@ export default function CommandPalette() {
         ['actions', 'Actions', filter(actions).filter((a) => a.key !== named?.key)],
         ['versions', 'Versions', filter(versions)],
       ]);
+      // Whoever looks a word up may want it to be another one.
+      if (!granted && ready && q.length > 1 && out.some((g) => g.id === 'pages')) {
+        add('word', 'This word', [{ key: 'word', icon: Replace, title: `Change ${quote(q)} on every page`, desc: 'You see each place first', run: () => (window.location.hash = `${href('words')}?find=${encodeURIComponent(q)}`) }]);
+      }
     }
     const flatList = [];
     for (const g of out) for (const it of g.items) flatList.push(it);
     return { groups: out, flat: flatList };
-  }, [actionsOnly, q, actions, versions, siteItems, pages, status, pageItem, currentRel, route]);
+  }, [granted, actionsOnly, q, actions, versions, siteItems, pages, status, pageItem, currentRel, route]);
 
   // Keep the selection on an enabled row and in view.
   useEffect(() => setActive(firstEnabled(flat, 0, 1)), [query]); // eslint-disable-line react-hooks/exhaustive-deps

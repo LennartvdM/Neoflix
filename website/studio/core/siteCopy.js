@@ -76,8 +76,8 @@ export function blocksHtml(node, ctx) {
 
 // --- the words of the site's other pages ------------------------------------
 
-const MACHINE = /^(id|key|alt|variant|orientation|type|kind|slug|icon|href|to|link|url|src|video|poster|image|logo|preview|pdf|target|page|about|by|day|color|canonicalPath|\w+(Link|Targets?|Url|Id))$/;
-const isWords = (s) => typeof s === 'string' && /\p{L}/u.test(s) && !/^(\/|#|https?:|mailto:)\S*$/.test(s) && !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(s);
+export const MACHINE = /^(id|key|alt|variant|orientation|type|kind|slug|icon|href|to|link|url|src|video|poster|image|logo|preview|pdf|target|page|about|by|day|color|canonicalPath|\w+(Link|Targets?|Url|Id))$/;
+export const isWords = (s) => typeof s === 'string' && /\p{L}/u.test(s) && !/^(\/|#|https?:|mailto:)\S*$/.test(s) && !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(s);
 const LINE = /^(first|second)?line/i;
 const flat = (html) => html.replace(/<[^>]*>/g, ' ').replace(/[\s‑-]+/g, ' ').trim().toLowerCase();
 

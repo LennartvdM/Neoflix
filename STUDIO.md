@@ -329,6 +329,12 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **Change a word** (`#/words`) — a name, a role or a term that has to become another one on every
+  page. Search for the word and pick *Change “…” on every page*, or look for "replace". Each place is
+  listed with the words around it and a tick. Capitals follow. Links, file names, code, the papers and
+  the site's details are left alone; a changed title goes to the menu too, and the page keeps its
+  address. What it writes are unsaved changes like any other, and *Undo* puts them back
+  (`core/replace.js` looks, `app/lib/replaceWords.js` writes). Not for someone who keeps only certain pages.
 - **What someone types is kept in their browser** as they type: after a pause, and
   at the latest two seconds after a letter (`app/lib/steady.js`), and to the last key when
   the tab is closed, reloaded or put away (`pagehide` and friends in

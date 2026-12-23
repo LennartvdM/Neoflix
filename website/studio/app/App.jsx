@@ -28,6 +28,7 @@ import { docAbs } from './config.js';
 const ChangeRequests = lazyView(() => import('./views/ChangeRequests.jsx'));
 const Media = lazyView(() => import('./views/Media.jsx'));
 const Health = lazyView(() => import('./views/Health.jsx'));
+const Replace = lazyView(() => import('./views/Replace.jsx'));
 const Visitors = lazyView(() => import('./views/Visitors.jsx'));
 const SentIn = lazyView(() => import('./views/SentIn.jsx'));
 const Holders = lazyView(() => import('./views/Holders.jsx'));
@@ -130,6 +131,9 @@ function Frame({ viaStage }) {
       break;
     case 'health':
       view = <Health />;
+      break;
+    case 'words':
+      view = <Replace />;
       break;
     case 'visitors':
       view = <Visitors />;
