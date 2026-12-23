@@ -147,6 +147,8 @@ What ties it to Neoflix, largest first:
 - [x] The same when a colleague saves meanwhile. See the log.
 - [x] Two people who changed different parts of one page aren't asked anything any more. See the log.
 - [x] A page says when it was last checked, and is brought up again after a year. See the log.
+- [x] Site health finds typos on all pages at once, and corrects them with a click. See the log.
+- [ ] Typos in the words outside the toolbox (homepage, papers), and in other languages than English.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -1029,3 +1031,12 @@ has it), a page without a date says nothing and isn't counted against anyone, an
 browser: an old date renewed, undone, renewed, on to the next two, saved as one request "check 3 pages". *Found on the way:* a day typed by hand that
 doesn't exist, such as month 13, would have stopped a page from being drawn; the line of news had that too. *Left:* the year is fixed. A site that must
 check every six months, or some pages more often, needs a setting; wait until one asks.
+
+**2026-12-23, typos on every page at once.** *Expected:* a browser underlines words on the page someone types in, and nobody opens 75 pages to look; a
+dictionary alone would name every surname. It did: 104 unknown words on this toolbox, and a handful of them wrong. *Built:* a word is named only when it stands on the site
+once, is close to a word that exists (first of all one this site writes often) and isn't made of words that do. That leaves six lines here, all six mistakes. *Correct it*
+changes that one word in the page's source, as an unsaved change like any other; *It's right* puts it away. British and American are both right. The dictionaries are
+400 KB and only come along when Site health is opened. *Learned:* "deintified" is close to "identified", which is the opposite of what was
+meant. A suggestion that would drop or add a *de-*, *un-*, *non-* or swap *hypo-* and *hyper-* is never offered; the word is only pointed at. And
+nspell's own way to add a second dictionary makes it call every word right, without a word of warning: there are two side by side. *Left:* a mistake made
+twice in the same way is taken for a word; a mistake in a heading or title is shown but corrected on its page, because links depend on it; the list of words that are right is kept in the browser of whoever said so.

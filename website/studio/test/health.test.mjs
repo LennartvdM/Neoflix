@@ -16,7 +16,7 @@ import { join, relative } from 'node:path';
 import { build } from 'esbuild';
 
 const entry = fileURLToPath(new URL('../app/views/Health.jsx', import.meta.url));
-const STUB = /(^|\/)(state|components)\/|\.css$|^react(-dom)?(\/|$)|^lucide-react$/;
+const STUB = /(^|\/)(state|components)\/|\/speller\.js$|\.css$|^react(-dom)?(\/|$)|^lucide-react$/;
 
 const bundled = await build({
   entryPoints: [entry],
@@ -269,4 +269,14 @@ test('a page checked more than a year ago is named, one without a date is not', 
   const res = H.checkSite({ pages: [['a.md', page('A', filler, 'checked: 2025-12-01')], ['b.md', page('B', filler, 'checked: 2026-12-01')], ['c.md', page('C', filler)]], today: '2026-12-23' });
   assert.deepEqual(ids(res, 'recheck'), ['a.md']);
   assert.equal(group(res, 'recheck').items[0].detail, 'Last checked on 1 December 2025.');
+});
+
+test('typos are looked for once the dictionaries are there, and only in English', () => {
+  const speller = { correct: (w) => !/^(wheter|zeifde)$/.test(w), suggest: (w) => (w === 'wheter' ? ['whether'] : ['zelfde']) };
+  const pages = { 'a.md': page('A', `${filler}\n\nWe ask wheter it helps the team.`, 'description: A') };
+  assert.equal(group(run(pages), 'typos').skipped, true);
+  const [it] = group(run(pages, { speller }), 'typos').items;
+  assert.deepEqual([it.rel, it.typo, it.detail], ['a.md', { word: 'wheter', better: 'whether', here: true }, 'Should it be “whether”?']);
+  const dutch = { 'a.md': page('A', 'Dit is de zeifde tekst, en die is niet voor het team maar voor een van de ouders. '.repeat(3)) };
+  assert.equal(group(run(dutch, { speller }), 'typos').skipped, true);
 });

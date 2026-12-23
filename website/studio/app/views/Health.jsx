@@ -18,14 +18,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, StickyNote, Unlink, Copy as CopyIcon, FileText,
-  FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus, CalendarClock,
+  FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus, CalendarClock, SpellCheck, Check,
   Image as ImageIcon, Film, File as FileIcon, Hash,
 } from 'lucide-react';
-import { useFiles, readMany, refresh } from '../state/workspace.js';
+import { useFiles, readMany, readVersion, refresh, writeText } from '../state/workspace.js';
+import { findTypos, putRight } from '../../core/spelling.js';
+import { loadSpeller, wordIsFine, wordsFine } from '../lib/speller.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { useSummary, addExistingToTree, flatten } from '../state/tree.js';
 import { href } from '../lib/router.js';
-import { STUDIO, docRel } from '../config.js';
+import { STUDIO, docAbs, docRel } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetPath } from '../lib/assets.js';
 import { assetUrl } from '../state/workspace.js';
@@ -118,6 +120,13 @@ export const CHECKS = [
     title: 'Notes left on the page',
     blurb: 'What looks like a note to yourself or a gap still to fill, such as “???”, TODO or [map here]. Visitors read it as it stands.',
     clear: 'No notes to yourself on the pages.',
+  },
+  {
+    id: 'typos',
+    severity: 'warning',
+    title: 'Probably a typo',
+    blurb: 'Words that aren’t in the dictionary but are close to one that is, a word that stands there twice, a comma without a space. Correct it here, or say that the word is right and it won’t come back.',
+    clear: 'No typos found.',
   },
   {
     id: 'lost-headings',
@@ -376,12 +385,19 @@ function languageOf(text) {
 /** A page with more than this many texts in the other language is in two languages on purpose. */
 const MEANT = 3;
 
-/** Texts in another language than the rest of the site: often a note between colleagues. */
-function otherLanguage(reports) {
+/** The language most of the texts are in, or null on a site in two. */
+function siteLanguage(reports) {
   const texts = { English: 0, Dutch: 0 };
   for (const r of reports) for (const { tells } of r.texts) if (tells.English !== tells.Dutch) texts[tells.English > tells.Dutch ? 'English' : 'Dutch']++;
   const [site, other] = texts.Dutch > texts.English ? ['Dutch', 'English'] : ['English', 'Dutch'];
-  if (texts[site] < 3 * texts[other]) return []; // a site in two languages
+  return texts[site] < 3 * texts[other] ? null : site;
+}
+
+/** Texts in another language than the rest of the site: often a note between colleagues. */
+function otherLanguage(reports) {
+  const site = siteLanguage(reports);
+  if (!site) return [];
+  const other = site === 'Dutch' ? 'English' : 'Dutch';
   return reports.flatMap((r) => {
     const hits = r.texts.filter((t) => t.tells[other] >= 3 && t.tells[other] >= 3 * t.tells[site]);
     return hits.length > MEANT ? [] : hits.map((t) => ({ r, label: `In ${other}`, where: t.where, text: t.text }));
@@ -446,6 +462,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     stray: [], // { label, why, quote, where }
     left: [], // { label, quote, where, text }: findLeftovers
     texts: [], // { text, tells, where }: which language each is in
+    prose: [], // { text, tells, where }: all of it, for the typos
     ids: new Set(), // what a link can go to with #…
     usedAssets,
   };
@@ -454,6 +471,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     for (const s of findStrayFormatting(text)) r.stray.push({ ...s, where });
     for (const s of findLeftovers(text, where === 'paragraph' || where === 'heading')) r.left.push({ ...s, where, text });
     const tells = languageOf(text);
+    if (text) r.prose.push({ text, tells, where });
     if (tells.English || tells.Dutch) r.texts.push({ text, tells, where });
   };
   strayIn(r.title, 'title');
@@ -562,7 +580,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
  *
  * Returns { groups: [{ ...check, items, failing, checked }], totals, score }.
  */
-export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE') } = {}) {
+export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE'), speller = null, fine } = {}) {
   const pageSlugs = new Set(reports.map((r) => r.slug));
   const assets = new Set(assetNames);
   const rels = new Set(reports.map((r) => r.rel));
@@ -658,6 +676,16 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     items.leftovers.push({ rel: r.rel, title: r.title || r.rel, key: `${r.rel}#t${i}`, kind: `${label} · ${WHERE_LABEL[where] || 'Text'}`, quote });
   });
 
+  // Typos, in English: the only dictionary there is.
+  const english = siteLanguage(reports) === 'English';
+  if (speller && english) {
+    const prose = reports.flatMap((r) => r.prose.filter((t) => t.tells.Dutch <= t.tells.English).map((t) => ({ r, where: t.where, text: t.text.replace(/\s+/g, ' ').trim() })));
+    findTypos(prose, speller, { fine }).forEach(({ r, where, text, start, end, word, better }, i) => {
+      if (r.left.some((s) => s.text === text)) return; // a note, listed already
+      items.typos.push({ rel: r.rel, title: r.title || r.rel, key: `${r.rel}#s${i}:${word}`, kind: WHERE_LABEL[where] || 'Text', quote: snippet(text, start, end), detail: better ? `Should it be “${better}”?` : 'Is this word right?', typo: { word, better, here: where !== 'title' && where !== 'heading' } });
+    });
+  }
+
   // Duplicate titles
   const byTitle = new Map();
   for (const r of reports) {
@@ -700,7 +728,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     const list = items[c.id].sort((a, b) => rank(a) - rank(b) || String(a.rel ?? a.title).localeCompare(String(b.rel ?? b.title)));
     const checked = c.scope === 'files' ? assetNames.length : reports.length;
     const failing = c.scope === 'files' ? list.length : new Set(list.map((it) => it.rel ?? it.key)).size;
-    const skipped = c.id === 'toc' && !toc;
+    const skipped = (c.id === 'toc' && !toc) || (c.id === 'typos' && !(speller && english));
     return { ...c, items: list, checked, failing: Math.min(failing, checked || failing), skipped };
   });
 
@@ -724,11 +752,11 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
 }
 
 /** Convenience: inspect raw pages and run every check. pages: [[rel, raw], …]. */
-export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today }) {
+export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine }) {
   const pageSlugs = new Set(pages.map(([rel]) => pageSlugFromRelPath(rel)));
   const assetMap = new Map(assetNames.map((n) => [n, slugifyAssetName(n)]));
   const reports = pages.map(([rel, raw]) => inspectPage(raw, rel, { assetMap, pageSlugs }));
-  return { ...runChecks(reports, { assetNames, toc, usage, order, today }), reports };
+  return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine }), reports };
 }
 
 // ===========================================================================
@@ -744,6 +772,7 @@ const GROUP_ICON = {
   toc: ListTree,
   formatting: Highlighter,
   leftovers: StickyNote,
+  typos: SpellCheck,
   'lost-headings': Unlink,
   'insecure-links': ShieldAlert,
   recheck: CalendarClock,
@@ -772,6 +801,10 @@ export default function Health() {
   const [rerunning, setRerunning] = useState(false);
   const [state, setState] = useState({ status: 'idle', result: null, at: null, error: null });
   const [filter, setFilter] = useState('all');
+  const [speller, setSpeller] = useState(null);
+  const [fine, setFine] = useState(wordsFine);
+  // Without the dictionaries the rest of the checks do their work.
+  useEffect(() => void loadSpeller().then((s) => setSpeller(() => s), () => {}), [runId]);
 
   const prefix = `${STUDIO.assetsDir}/`;
   const assetNames = useMemo(() => files.filter((f) => f.path.startsWith(prefix)).map((f) => f.path.slice(prefix.length)), [files, prefix]);
@@ -798,6 +831,8 @@ export default function Health() {
           toc: { listed: new Set(entries.map((e) => e.node.path)), entries: entries.map((e) => ({ title: e.node.title, path: e.node.path })) },
           usage: assetUsage(pages),
           order: new Map(entries.map((e, i) => [e.node.path, i])),
+          speller,
+          fine,
         });
         if (live) setState({ status: 'ready', result, at: Date.now(), error: null });
       } catch (e) {
@@ -808,7 +843,7 @@ export default function Health() {
       live = false;
       clearTimeout(timer);
     };
-  }, [pages, pagesStatus, tree, assetKey, runId]);
+  }, [pages, pagesStatus, tree, assetKey, runId, speller, fine]);
 
   const rerun = async () => {
     setRerunning(true);
@@ -871,7 +906,7 @@ export default function Health() {
 
           {!result && !failed && <HealthSkeleton count={Object.keys(pages).length} />}
 
-          {result && <Report result={result} filter={filter} setFilter={setFilter} pages={pages} />}
+          {result && <Report result={result} filter={filter} setFilter={setFilter} pages={pages} onFine={(word) => setFine(wordIsFine(word))} />}
         </div>
       </div>
     </>
@@ -900,7 +935,7 @@ function HealthSkeleton({ count }) {
   );
 }
 
-function Report({ result, filter, setFilter, pages }) {
+function Report({ result, filter, setFilter, pages, onFine }) {
   const { groups, totals, score } = result;
   const withIssues = groups.filter((g) => g.items.length && !g.skipped);
   const passed = groups.filter((g) => !g.items.length && !g.skipped);
@@ -958,7 +993,7 @@ function Report({ result, filter, setFilter, pages }) {
       )}
 
       {visible.map((g) => (
-        <Group key={g.id} group={g} pages={pages} />
+        <Group key={g.id} group={g} pages={pages} onFine={onFine} />
       ))}
 
       {passed.length > 0 && (
@@ -1019,7 +1054,7 @@ function StatButton({ active, onClick, label, value, tone, icon: Icon }) {
   );
 }
 
-function Group({ group, pages }) {
+function Group({ group, pages, onFine }) {
   const [open, setOpen] = useState(group.severity !== 'suggestion' || group.items.length <= 3);
   const [all, setAll] = useState(false);
   const Icon = GROUP_ICON[group.id] || AlertTriangle;
@@ -1055,7 +1090,7 @@ function Group({ group, pages }) {
           )}
           <ul className="st-list st-health-items">
             {shown.map((it) => (
-              <Item key={it.key} item={it} group={group} page={it.rel ? pages[`${STUDIO.docsRoot}/${it.rel}`] : null} />
+              <Item key={it.key} item={it} group={group} onFine={onFine} page={it.rel ? pages[`${STUDIO.docsRoot}/${it.rel}`] : null} />
             ))}
           </ul>
           {group.items.length > PREVIEW_ITEMS && (
@@ -1101,7 +1136,7 @@ function AssetThumb({ name }) {
   );
 }
 
-function Item({ item, group, page }) {
+function Item({ item, group, page, onFine }) {
   const [busy, setBusy] = useState(false);
   const isFile = group.id === 'unused-files';
   const target = isFile ? `${href('media')}?file=${encodeURIComponent(item.asset)}` : item.rel ? href('docs', item.rel) : null;
@@ -1135,6 +1170,26 @@ function Item({ item, group, page }) {
       setBusy(false);
     }
   };
+  const { word, better, here } = item.typo || {};
+  const correct = async () => {
+    setBusy(true);
+    try {
+      const path = docAbs(item.rel);
+      const { text, baseSha } = await readVersion(path);
+      const right = putRight(String(text ?? ''), word, better);
+      if (right === null) {
+        window.location.hash = target; // it stands there more than once, or with formatting in it: her hand
+        toast(`Look for “${word}” on this page`);
+        return;
+      }
+      await writeText(path, right, { baseSha });
+      toast(`“${word}” is now “${better}”. It goes along with your next save.`);
+    } catch (e) {
+      toast(`Couldn’t change it: ${e?.message || e}`, { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <li className="st-health-li">
       {target ? (
@@ -1143,6 +1198,16 @@ function Item({ item, group, page }) {
         </a>
       ) : (
         <div className="st-health-item">{body}</div>
+      )}
+      {better && here && (
+        <Button size="sm" icon={Check} onClick={correct} loading={busy}>
+          Correct it
+        </Button>
+      )}
+      {word && (
+        <Button size="sm" variant="ghost" onClick={() => onFine(word)} aria-label={`“${word}” is right`}>
+          It’s right
+        </Button>
       )}
       {item.fix === 'add-to-toc' && (
         <Button size="sm" icon={Plus} onClick={addToToc} loading={busy}>

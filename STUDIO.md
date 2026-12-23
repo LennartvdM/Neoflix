@@ -357,7 +357,7 @@ page's date follows the switch.
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, notes left on a page (“???”, TODO, a gap in
   square brackets, a text in Dutch on an English site or the reverse), links to
-  a heading that is gone, and similar housekeeping, each linked to the
+  a heading that is gone, typos (`core/spelling.js`), and similar housekeeping, each linked to the
   page that needs it. At the top, **the watch**: a short list of what
   needs her, ranked *Now / Soon / Later / Good news*, each with a link to
   where it's fixed and a *Why* that shows the reasoning. It combines the
