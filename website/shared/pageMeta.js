@@ -12,7 +12,7 @@
 import { shortAuthors, yearOf } from '../pages/publications/paper.js';
 import { SITE_NAME, SITE_URL, TOOLBOX_NAME } from '../site.config.js';
 import { isClosed } from './contributions.js';
-import { isOwnPage, slugAt } from '../pages/toolbox/address.js';
+import { PRINT_SLUG, isOwnPage, slugAt } from '../pages/toolbox/address.js';
 import { OG_IMAGE_ALT, ROUTE_META } from './routeMeta.js';
 
 export const DEFAULT_OG_IMAGE = '/og-preview.png';
@@ -115,6 +115,9 @@ export function resolveRouteMeta(pathname, { docsPages, leadTextFor, resolveSlug
     const raw = path.slice('/toolbox'.length).replace(/^\/+/, '');
     const slug = resolveSlug ? resolveSlug(raw) : raw;
     const page = docsPages ? docsPages[slug] : null;
+    // The toolbox's words again, in one document: search engines go to the toolbox itself.
+    // Its title is the name a browser gives the PDF.
+    if (!page && slug === PRINT_SLUG) return withDefaults({ ...ROUTE_META['/toolbox'], title: TOOLBOX_NAME, canonicalPath: '/toolbox' }, path);
     // An unknown slug renders the toolbox shell, so describe that
     // rather than inventing a page that doesn't exist.
     if (!page && slug) return withDefaults(ROUTE_META['/toolbox'], path);

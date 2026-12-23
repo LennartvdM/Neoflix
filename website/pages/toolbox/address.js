@@ -15,6 +15,9 @@
 const FOLDER = 'pages';
 const TOP = `${FOLDER}/`;
 
+/** The whole toolbox as one document (WholeToolbox.jsx) has an address among the toolbox's pages, so none of them can. */
+export const PRINT_SLUG = 'print';
+
 /** Is this one of the site's own pages, not one of the toolbox? */
 export const isOwnPage = (slug) => String(slug ?? '').startsWith(TOP);
 
@@ -45,9 +48,9 @@ const NEEDED = ['toolbox', 'studio', 'studio-api', 'api', 'assets', 'docs-assets
 /**
  * Slugs nobody may give a new page: the addresses the site's own code
  * answers (`routes`, the keys of ROUTE_META), those above, the older names
- * of toolbox pages (`legacy`: /Toolbox-Name), and the folder itself, or a
+ * of toolbox pages (`legacy`: /Toolbox-Name), the printed toolbox, and the folder itself, or a
  * toolbox page called "Pages" would file its sub-pages here.
  */
 export function neededSlugs(routes = [], legacy = []) {
-  return [FOLDER, ...[...NEEDED.map((w) => `/${w}`), ...routes, ...legacy.map((k) => `/toolbox-${k}`)].filter((p) => p !== '/').map((p) => TOP + p.slice(1).toLowerCase())];
+  return [FOLDER, PRINT_SLUG, ...[...NEEDED.map((w) => `/${w}`), ...routes, ...legacy.map((k) => `/toolbox-${k}`)].filter((p) => p !== '/').map((p) => TOP + p.slice(1).toLowerCase())];
 }

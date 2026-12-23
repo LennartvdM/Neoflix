@@ -50,7 +50,7 @@ import {
 } from '../pages/publications/paper.js';
 import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
-import { awayTo, isOwnPage, neededSlugs, pathOf } from '../pages/toolbox/address.js';
+import { PRINT_SLUG, awayTo, isOwnPage, neededSlugs, pathOf } from '../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -450,6 +450,7 @@ async function main() {
   const routePaths = [
     ...staticRoutePaths(),
     ...paperPaths,
+    ...(Object.keys(pages).length ? [pathOf(PRINT_SLUG)] : []),
     ...Object.keys(pages)
       .filter((slug) => slug !== '')
       .map(pathOf),

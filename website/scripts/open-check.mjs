@@ -54,7 +54,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const asked = process.argv.slice(2).filter((a) => a.startsWith('/'));
 const listed = [...readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
-const pages = asked.length ? asked : [...listed, '/studio/', '/a-page-that-is-not-there'];
+const pages = asked.length ? asked : [...listed, ...(existsSync(join(ROOT, 'toolbox/print')) ? ['/toolbox/print'] : []), '/studio/', '/a-page-that-is-not-there'];
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
 const wrong = [];

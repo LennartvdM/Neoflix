@@ -143,6 +143,12 @@ Four things the Studio and the toolbox do that GitBook does not:
 - **Print as a handout.** *Print* under a checklist — or the browser's own
   print on any toolbox page — gives a clean page: no navigation, no
   backdrop, expandable sections opened, the checklist as it stands.
+- **The whole toolbox on paper.** *Print or save the toolbox*, under the
+  toolbox's navigation, opens it as one document: a cover with the day and
+  how to refer to it, the contents, every page in order, with tabs and
+  expandable sections written out. A reader can leave levels out, and saves
+  it as a PDF from the print window. It is made from the published pages
+  each time, so there is nothing to keep up to date.
 
 The course is written in `docs-content/SUMMARY.md` as one nested list,
 with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's

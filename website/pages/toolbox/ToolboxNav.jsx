@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { BookOpen, ChevronRight, Compass, Search, X } from 'lucide-react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady, toolboxVersion, watchToolbox } from './docsIndex';
-import { pathOf } from './address.js';
+import { PRINT_SLUG, pathOf } from './address.js';
 import { buildIndex, highlight, search } from './searchIndex';
 import { blockLabel, locate, openFor, trailOf } from './topology';
 
@@ -332,6 +332,17 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
           </nav>
         )}
       </div>
+      <a
+        className="docs-nav-print"
+        href={pathOf(PRINT_SLUG)}
+        onClick={(e) => {
+          if (!plainClick(e)) return;
+          e.preventDefault();
+          go(pathOf(PRINT_SLUG));
+        }}
+      >
+        Print or save the toolbox
+      </a>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function Embed({ url, children }) {
   const named = captioned ? null : titleFromUrl(url);
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className="docs-link-card docs-embed">
-      <span className="docs-link-card-text">
+      <span className="docs-link-card-text" data-url={url}>
         <span className="docs-link-card-title">{captioned ? children : named || host || url}</span>
         {(captioned || named) && host && <span className="docs-link-card-meta">{host}</span>}
       </span>

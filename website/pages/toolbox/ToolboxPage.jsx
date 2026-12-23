@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight, Menu, Search } from 'lucide-react';
 import { useLocation, useParams } from 'react-router-dom';
 import { getPage, hasPage, navTitle, neighbors, pageMeta, topology } from './docsIndex';
-import { isOwnPage, pathOf } from './address.js';
+import { PRINT_SLUG, isOwnPage, pathOf } from './address.js';
 import { usePage, usePaper } from './usePaper';
 import { numberOf, trailOf } from './topology';
 import DocsNode from './DocsNode';
@@ -22,10 +22,23 @@ import { TOOLBOX_DECK, toolboxIdxForSlug } from '../../shared/backdrop/decks';
 import { SITE_HOST, SITE_NAME } from '../../site.config.js';
 import './docs.css';
 
+const WholeToolbox = lazy(() => import('./WholeToolbox'));
+
 export default function DocsPage() {
   const params = useParams();
-  const location = useLocation();
   const raw = params['*'] ?? params.slug ?? '';
+  if (raw.replace(/\/$/, '') === PRINT_SLUG && !hasPage(PRINT_SLUG)) {
+    return (
+      <Suspense fallback={null}>
+        <WholeToolbox />
+      </Suspense>
+    );
+  }
+  return <ToolboxArticle raw={raw} />;
+}
+
+function ToolboxArticle({ raw }) {
+  const location = useLocation();
   const { slug, page, known, meta, version } = usePage(raw);
 
   const scrollRef = useRef(null);

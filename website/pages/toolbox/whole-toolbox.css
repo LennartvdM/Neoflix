@@ -1,0 +1,97 @@
+/* The whole toolbox as one document (WholeToolbox.jsx): sheets on a desk on
+   screen, and on paper what docs.css does for one page, plus where a new
+   sheet begins. */
+.docs-scroll.whole { padding-top: 60px; background: #e3e8ee; } /* under the site's navbar */
+.whole__bar {
+  position: sticky;
+  top: 0; /* of what the padding leaves */
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px max(20px, calc((100% - 860px) / 2));
+  background: var(--docs-navy);
+  color: #fff;
+  font: 500 15px/1.4 var(--docs-font-sans);
+}
+.whole__bar fieldset { display: flex; flex-wrap: wrap; gap: 6px 18px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.whole__bar legend { width: 100%; margin-bottom: 6px; padding: 0; font-weight: 700; }
+.whole__bar label { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
+.whole__bar input { width: 17px; height: 17px; accent-color: #62c8c9; }
+.whole__bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--docs-navy);
+  font: 700 15px/1 var(--docs-font-sans);
+  cursor: pointer;
+}
+.whole__bar button:disabled { opacity: 0.6; cursor: default; }
+.whole__bar :focus-visible { outline: 2px solid #62c8c9; outline-offset: 2px; }
+
+.whole__paper {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin: 28px auto 96px;
+  padding: clamp(24px, 6vw, 72px);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(14, 28, 49, 0.08), 0 14px 40px rgba(14, 28, 49, 0.1);
+  color: #2c2a2c;
+  font: 400 16px/1.6 var(--docs-font-sans);
+}
+.whole__cover h1 { margin: 0 0 12px; color: var(--docs-navy); font-size: clamp(34px, 6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.whole__cover p { max-width: 56ch; margin: 0 0 12px; }
+.whole__cite { margin-top: 32px !important; font-size: 14px; }
+.whole__cite b { display: block; }
+.whole__contents { margin-top: 48px; }
+.whole__contents h2 { margin: 0 0 12px; color: var(--docs-navy); font-size: 24px; font-weight: 700; }
+.whole__contents ol { margin: 0; padding: 0; list-style: none; }
+.whole__contents li { break-inside: avoid; }
+.whole__contents li[data-depth='0'] { margin-top: 14px; font-weight: 700; }
+.whole__contents li[data-depth='1'] { padding-left: 1.5em; }
+.whole__contents li[data-depth='2'] { padding-left: 3.5em; }
+.whole__contents li[data-depth='3'] { padding-left: 5.5em; }
+.whole__contents a { display: inline-block; padding: 2px 0; color: inherit; text-decoration: none; }
+.whole__contents a:hover { text-decoration: underline; }
+.whole__contents a span { display: inline-block; min-width: 2.2em; margin-right: 0.4em; }
+
+.whole__page.docs-article { max-width: none; margin: 72px 0 0; padding: 0; animation: none; scroll-margin-top: 120px; }
+.whole__page .docs-title { font-size: 30px; }
+.whole__page[data-depth='0'] .docs-title { font-size: 40px; }
+
+@media (max-width: 599px) {
+  .docs-scroll.whole { padding: 0 0 80px; } /* no navbar, but a dock */
+  .whole__bar { position: static; }
+  .whole__paper { margin-top: 0; }
+}
+
+@media print {
+  .whole__bar { display: none !important; }
+  .docs-scroll.whole { padding: 0; background: none; }
+  .whole__paper { max-width: none; margin: 0; padding: 0; box-shadow: none; font-size: 11pt; }
+  .whole__cover { padding-top: 60mm; }
+  .whole__contents, .whole__page { break-before: page; }
+  .whole__contents { margin-top: 0; font-size: 10pt; }
+  .whole__page.docs-article { margin: 0 !important; }
+  .whole__page.docs-article::after { content: none; } /* the cover says where it came from */
+  /* A page inside a chapter goes on where the one before it stopped. */
+  .whole__page[data-depth='2'], .whole__page[data-depth='3'] { break-before: auto; margin-top: 14mm !important; }
+  .whole__page .docs-title { font-size: 20pt; }
+  .whole__page :is(.docs-title, .docs-description) { break-after: avoid; }
+  .whole__page[data-depth='0'] .docs-title { font-size: 28pt; }
+  .whole__page .docs-figure img, .whole__page .docs-body img { max-height: 110mm; width: auto; max-width: 100%; }
+  /* On paper an address has to be read. */
+  .whole__page a.docs-embed .docs-link-card-meta { display: none; }
+  .whole__page a.docs-embed .docs-link-card-text::after { content: attr(data-url); }
+  .whole__paper { page: whole-toolbox; }
+}
+@page whole-toolbox {
+  @bottom-right { content: counter(page); font: 9pt sans-serif; color: #5a6674; }
+}

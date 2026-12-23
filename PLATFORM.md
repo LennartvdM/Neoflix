@@ -141,6 +141,9 @@ What ties it to Neoflix, largest first:
       that button.
 - [x] A `CLAUDE.md` for new sites, and the shared rules it points to
       (`website/RULES.md`).
+- [ ] Site health naming what someone left behind on a page: a note to
+      oneself ("???"), a placeholder in square brackets. The toolbox as one
+      document shows them to whoever prints it.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -921,3 +924,14 @@ no page. So now a check does, on every pull request; with the bug put back it fa
 headings that skip a level (17 pages) are an editor's words, and Site health names them
 already; whether white text over a moving film is readable, a machine can't tell. *Not proven:* with a screen reader,
 or by someone who needs one; and the check has yet to run at GitHub itself.
+
+**2026-12-23, can the toolbox leave the site?** *Expected:* a hospital that wants to start needs it on
+paper, for a protocol, a committee or a course, and could print only one page at a time. *Built:* a
+link under the navigation, "Print or save the toolbox": one document with a cover that gives the day and
+how to refer to it, the contents, and every page in order. A reader can leave levels out. The browser makes
+the PDF, from the same pages as the toolbox, so nobody keeps it up to date. *Proven:* 74 of 74
+pages in it, no link in it that leads nowhere, tabs and folded parts written out; it opens on a laptop, a phone and an
+iPad; as a PDF 111 sheets of A4 with links that work, and about 20 MB, nearly all of it pictures.
+*Learned:* reading it as a book shows what stands unnoticed on a page: a placeholder, notes to
+oneself. *Left:* the PDF came from Chromium; Safari and Firefox print it their own way, and may leave out the page
+numbers.

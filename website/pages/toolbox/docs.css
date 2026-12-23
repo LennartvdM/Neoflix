@@ -260,6 +260,17 @@ html[data-studio-side] .docs-side {
 .docs-search-clear { width: 24px; height: 24px; border-radius: 50%; }
 .docs-search-clear:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
 
+/* The whole toolbox as one document: at the foot, under everything it holds. */
+.docs-nav-print {
+  margin-right: var(--docs-gap);
+  padding: 12px 18px 14px var(--nav-body); /* under the names, clear of the pause button */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--docs-on-glass-quiet);
+  font-size: var(--docs-13);
+  text-decoration: none;
+}
+.docs-nav-print:hover { color: #fff; }
+
 /* --- the tree --- */
 .docs-nav-scroll {
   flex: 1;
