@@ -34,6 +34,8 @@ import { improv, whole } from './improv.js';
 import { POSES, blend, elbow, gloved, sleeve } from './hands.js';
 
 const TURN = Math.PI * 2;
+/** The one that works comes in from below: its elbow this low, and the hand lifted from the wrist. Coming in from above it hung there, like a claw. */
+const FROM_BELOW = { elbow: 1.7, lifts: 0.25 };
 export const lingers = (on, much = 0.72) => on - (much / (TURN * 2)) * Math.sin(on * TURN * 2);
 
 /** What someone does with their hands: how they hold it, how far the wrist rolls and dips, how often the instrument goes round. */
@@ -83,12 +85,13 @@ export function handiwork(cloth) {
   const [spin, stand] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const UP = v3(0, 1, 0);
   /** Which way a hand points when it simply goes on from its arm. */
+  let under = 0; // how low the elbow of the one that works is
   const along = (i, to, low = 0) => {
     shoulder.set((i ? 1 : -1) * 0.86, 1.12 - low * 0.25, 2.2);
-    back.copy(to).sub(elbow(i ? 1 : -1, shoulder, to, null, bend));
+    back.copy(to).sub(elbow(i ? 1 : -1, shoulder, to, null, bend, i * under));
     return [Math.atan2(-back.x, -back.z), Math.atan2(-back.y, Math.hypot(back.x, back.z))];
   };
-  const arm = (i, h) => arms[i].reach(shoulder, h.wrist(wrist), h.back(back));
+  const arm = (i, h) => arms[i].reach(shoulder, h.wrist(wrist), h.back(back), i * under);
 
   /** The left one: how it lies there, and what it does on top of that. */
   const mind = (it, clock, breath) => {
@@ -212,6 +215,7 @@ export function handiwork(cloth) {
       /** From how they are while they dress into how they work. */
       const works = dress == null ? 1 : seg(dress, PULL.down, DRESSES, ease.sine);
       left.rubber({});
+      under = FROM_BELOW.elbow * works;
 
       // ── right ──
       // Where the way turns it lingers: there the instrument may go round; once like this, once like that, and often not.
@@ -228,7 +232,7 @@ export function handiwork(cloth) {
       const show = ripple(blend(h.hold, POSES.wide, 0.12 * h.fan * slow), h.waves, clock * 1.7);
       right.shape(blend(POSES.wide, show, ready));
       let [turns, dips] = along(1, at);
-      right.place(at, turns + 0.1 + 0.02 * vx, dips + h.dip - 0.03 * vy + 0.08 * slow, -h.roll * (0.35 + 0.65 * Math.sin(on * TURN)) - 0.03 * vx);
+      right.place(at, turns + 0.1 + 0.02 * vx, dips + h.dip - FROM_BELOW.lifts - 0.03 * vy + 0.08 * slow, -h.roll * (0.35 + 0.65 * Math.sin(on * TURN)) - 0.03 * vx);
 
       // ── left ──
       const m = mind(act, clock, breath);

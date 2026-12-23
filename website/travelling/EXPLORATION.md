@@ -51,6 +51,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 82. From below (2026-12-23)
+
+**Looked at:** the right hand, now that what is behind it is quiet. It hung from an arm that
+came in from above, bent at the wrist, like a claw, and what it held was hidden under it.
+**Now** the elbow is low and the hand is lifted from the wrist (`FROM_BELOW` in
+handiwork.js): you look at the back of a hand that holds something between thumb and forefinger,
+the other fingers out of the way, and the elbow is in the picture. The four of them can be told apart by it.
+Putting the gloves on is as it was, and goes over into it. **Dropped:** tipping it further
+down (more claw), and lifting it twice as far (it stood in front of the child).
+**Learnt:** the hand was good; the arm it was on was not.
+
 ### 81. Eyes on the work (2026-12-23)
 
 **Looked at:** the hands again, large, every half second (the owner: keep being

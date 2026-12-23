@@ -354,8 +354,8 @@ const PARTS = [7, 9, 24, 9]; // rings: out of the glove, forearm, elbow, upper a
 const ALONG = PARTS.reduce((a, b) => a + b);
 const ROUND = 32;
 const [d3, pole] = [v3(), v3()];
-/** Where the elbow is, for a hand that is there: out to the side and a little down, as with anyone who works at a table. `back`: where the hand comes from. */
-export function elbow(side, shoulder, wrist, back, out) {
+/** Where the elbow is, for a hand that is there: out to the side and a little down, as with anyone who works at a table. `back`: where the hand comes from; `under`: that much lower than usual. */
+export function elbow(side, shoulder, wrist, back, out, under = 0) {
   d3.copy(wrist).sub(shoulder);
   const far = d3.length();
   d3.divideScalar(far);
@@ -363,7 +363,7 @@ export function elbow(side, shoulder, wrist, back, out) {
   const more = Math.max(1, far / ((UPPER + FORE) * 0.955));
   const [u, f] = [UPPER * more, FORE * more];
   const a = (u * u - f * f + far * far) / (2 * far);
-  pole.set(side, -0.12, -0.1);
+  pole.set(side, -0.12 - under, -0.1);
   // With a hand held up it hangs under it.
   if (back) pole.addScaledVector(back, 0.2 + 2.4 * Math.max(-back.y - 0.25, 0));
   pole.addScaledVector(d3, -pole.dot(d3)).normalize();
@@ -392,8 +392,8 @@ export function sleeve(cloth, side = 1) {
   m.name = side < 0 ? 'elbow l' : 'elbow r';
   const at = (m.elbow = v3());
   const [w0, w1, f0, e0, e1, flat, over, p, tan, dir] = Array.from({ length: 10 }, () => v3());
-  m.reach = (shoulder, wrist, back) => {
-    elbow(side, shoulder, wrist, back, at);
+  m.reach = (shoulder, wrist, back, under) => {
+    elbow(side, shoulder, wrist, back, at, under);
     w0.copy(wrist).addScaledVector(back, -0.05);
     w1.copy(wrist).addScaledVector(back, 0.12);
     dir.copy(at).sub(w1);
