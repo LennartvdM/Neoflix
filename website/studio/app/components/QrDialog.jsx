@@ -78,11 +78,11 @@ export default function QrDialog() {
         <div>
           {!there && (
             <p className="st-qr-warning" role="status">
-              This page isn’t on the site yet. The code works from the moment it is.
+              This page isn’t on the site yet. Print the code once it is: until then the page’s address can still change.
             </p>
           )}
           <p>Whoever points a phone at it lands on this page. Put it on a poster, a slide or the thing it is about.</p>
-          <p>It keeps working. If the page gets another address one day, the old one leads there, so what you printed stays right.</p>
+          {there && <p>It keeps working. If the page gets another address one day, the old one leads there, so what you printed stays right.</p>}
           <p>Make it at least 2 cm wide. To be read from two metres away, 20 cm.</p>
           <Toggle checked={words} onChange={setWords} label="With its title and address" />
         </div>

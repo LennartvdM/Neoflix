@@ -108,7 +108,7 @@ export default function DocsNode({ node }) {
           <table className="docs-table">
             {head && (
               <thead>
-                <tr>{(head.children || []).map((c, i) => <th key={i} scope="col"><DocsNode node={c.children || []} /></th>)}</tr>
+                <tr>{(head.children || []).map((c, i) => <th key={i} scope="col" className={c.changed ? 'docs-changed' : undefined}>{c.changed && <Changed />}<DocsNode node={c.children || []} /></th>)}</tr>
               </thead>
             )}
             <tbody>{rows.map((r, i) => <DocsNode key={i} node={r} />)}</tbody>

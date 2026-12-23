@@ -1242,7 +1242,7 @@ p.docs-crumbs { color: var(--docs-teal-dark); font-weight: 600; }
    copy before it is live (changedWords.js). A field behind the words, a
    little wider than they are, so nothing moves. */
 .docs-body .docs-changed { background: var(--tone-yellow-bg); box-shadow: 0 0 0 6px var(--tone-yellow-bg); border-radius: 2px; }
-.docs-body td.docs-changed { box-shadow: none; }
+.docs-body td.docs-changed, .docs-body th.docs-changed { background: var(--tone-yellow-bg); box-shadow: none; }
 .docs-card[data-changed] { outline: 3px solid var(--tone-yellow-edge); outline-offset: 2px; }
 
 /* --- previous / next --- */

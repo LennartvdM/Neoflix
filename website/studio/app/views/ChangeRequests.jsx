@@ -604,7 +604,7 @@ function CRDetail({ cr }) {
         </div>
       </div>
       <MergeDialog open={merging} onClose={() => setMerging(false)} cr={cr} />
-      <ReadFirst open={asking} onClose={() => setAsking(false)} cr={cr} files={files} sha={headHere} />
+      <ReadFirst open={asking} onClose={() => setAsking(false)} cr={cr} files={files} sha={headHere} base={cmp.base} />
     </>
   );
 }

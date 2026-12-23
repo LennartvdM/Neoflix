@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { isReadable, pagesToRead, readFirst } from '../core/readFirst.js';
 import { SITE_FILES } from '../core/sitePages.js';
 import { say } from '../../shared/say.js';
-import { askedFor, markChanged } from '../../pages/toolbox/changedWords.js';
+import { askedFor, markChanged, passagesOf } from '../../pages/toolbox/changedWords.js';
 import { compilePage } from '../../scripts/lib/compile-docs.mjs';
 
 const page = (form) => `# Obtain **consent**\n\nFirst.\n\n## The form\n\n${form}\n\n## Afterwards\n\nKeep a copy.\n`;
@@ -37,6 +37,7 @@ test('the message links to the pages in the preview, never to the live site', ()
   const many = readFirst(Array.from({ length: 11 }, (_, i) => ({ title: `P${i}`, at: `/p${i}`, isNew: false, under: [], marks: '' })), at).body;
   assert.equal(many.match(/https:/g).length, 8);
   assert.ok(many.includes(say('And {n} more pages.', { n: 3 })));
+  assert.ok(readFirst(Array.from({ length: 9 }, (_, i) => ({ title: `P${i}`, at: `/p${i}`, isNew: false, under: [], marks: '' })), at).body.includes(say('And one more page.')));
   assert.match(readFirst([], at).body, /netlify\.app\n/);
 });
 
@@ -66,4 +67,50 @@ test('the link brings along which passages to mark, and the page finds them', ()
   assert.equal(pagesToRead([less])[0].marks, '');
   assert.ok(readFirst(pagesToRead([less]), { preview: 'https://p.example', site: 'S', from: 'R' }).body.includes(say('Something was taken out.')));
   assert.equal(pagesToRead([file(was, text('Three', 'A heading', 'Folded away.', 'Card'))])[0].less, false);
+});
+
+/** The cells and passages that get a mark, as `table:row:col` or their words. */
+const marksOf = (before, after) => {
+  const [p] = pagesToRead([{ path: 'docs-content/a.md', status: 'modified', before, after }]);
+  const { ast } = compilePage(after, 'a.md', { assetMap: new Map(), pageSlugs: new Set(), usedAssets: new Set(), assetUrl: (n) => n });
+  const marked = passagesOf(markChanged(ast, askedFor(p.marks) || new Set())).filter((x) => x.node.changed);
+  return { ...p, marked: marked.map((x) => (x.cell ? `${x.cell.table}:${x.cell.row}:${x.cell.col}` : x.words)) };
+};
+const tableOf = (rows) => `# T\n\nBefore it 5.\n\n| Baby | First | Then |\n| --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |\n`).join('')}`;
+
+test('a changed dose is marked, whatever stands in the cells around it', () => {
+  let seed = 3;
+  const any = (n) => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) % n;
+  const doses = ['5', '10', '20', '5 mg'];
+  for (let t = 0; t < 400; t++) {
+    const rows = ['Term', 'Preterm', 'Small', 'Twin'].map((n) => [n, doses[any(4)], doses[any(4)]]);
+    const next = rows.map((r) => [...r]);
+    for (let k = 0; k <= any(3); k++) next[any(4)][1 + any(2)] = doses[any(4)];
+    const want = next.flatMap((r, i) => r.flatMap((c, j) => (c === rows[i][j] ? [] : [`0:${i + 1}:${j}`])));
+    const got = marksOf(tableOf(rows), tableOf(next));
+    assert.deepEqual([got.marked, got.less, got.more], [want, false, false], JSON.stringify([rows, next]));
+    // A row that went, and a dose changed in another.
+    const out = any(4);
+    const less = marksOf(tableOf(rows), tableOf(next.filter((_, i) => i !== out)));
+    assert.deepEqual([less.marked, less.less], [want.filter((w) => w.split(':')[1] !== `${out + 1}`).map((w) => w.replace(/:(\d):/, (_, r) => `:${r - (r > out + 1 ? 1 : 0)}:`)), true]);
+  }
+  assert.deepEqual(marksOf(tableOf([['Term', '5', '10']]), tableOf([['Term', '5', '10']]).replace('First', 'Per kg')).marked, ['0:0:1']);
+  const gone = marksOf(tableOf([['Term', '5', '10']]), tableOf([['Term', '5', ' ']]));
+  assert.deepEqual([gone.marked, gone.less], [[], true]);
+});
+
+test('what gets no mark is said', () => {
+  const one = (before, after) => (({ marked, less, more, much }) => [marked, less, more, much])(marksOf(`# T\n\n${before}\n`, `# T\n\n${after}\n`));
+  assert.deepEqual(one('At < 85% give 10 mg, at > 95% stop.', 'At < 85% give 20 mg, at > 95% stop.'), [['At < 85% give 20 mg, at > 95% stop.'], false, false, false]);
+  assert.deepEqual(one('10<sup>2</sup> ml', '102 ml')[0], ['102 ml']);
+  assert.deepEqual(one('Give ~~10 mg~~.', 'Give 10 mg.')[0], ['Give 10 mg.']);
+  // Something else stands where a warning stood; and a line that stood there twice.
+  assert.deepEqual(one('Not with a blood poisoning.\n\nLast.', 'Our hospital opened a new ward in May.\n\nLast.').slice(1, 2), [true]);
+  assert.deepEqual(one('Wait.\n\nLook.\n\nWait.', 'Wait.\n\nLook.'), [[], true, false, false]);
+  const hint = (style) => `{% hint style="${style}" %}\nStop.\n{% endhint %}`;
+  assert.deepEqual(one(hint('info'), hint('danger')), [[], false, true, false]);
+  const many = Array.from({ length: 30 }, (_, i) => `Line ${i}`);
+  assert.deepEqual(one(many.join('\n\n'), many.map((l) => `${l} more`).join('\n\n')), [[], false, false, true]);
+  const { body } = readFirst(pagesToRead([{ path: 'docs-content/a.md', status: 'modified', before: '# T\n', after: '# Another\n' }]), { preview: 'https://p.example', site: 'S', from: 'R' });
+  assert.ok(body.includes(say('Something changed that has no mark, such as a picture, a box or a title.')));
 });

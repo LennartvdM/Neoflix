@@ -9,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { Copy, Mail, MailQuestion, Save } from 'lucide-react';
 import { useWs, getBackend, save } from '../state/workspace.js';
 import { STUDIO } from '../config.js';
-import { isReadable, pagesToRead, readFirst } from '../../core/readFirst.js';
+import { MAIL_TAKES, isReadable, pagesToRead, readFirst } from '../../core/readFirst.js';
 import { mailto } from '../../core/writeBack.js';
 import { Button, Dialog, Spinner, toast } from './ui.jsx';
 import '../styles/people.css';
@@ -17,7 +17,7 @@ import '../styles/people.css';
 const LOOK_AGAIN = 10000;
 const LATE = 6 * 60000;
 
-export default function ReadFirst({ open, onClose, cr, files, sha }) {
+export default function ReadFirst({ open, onClose, cr, files, sha, base }) {
   const unsaved = useWs((s) => (s.branch === cr.branch ? Object.keys(s.drafts).length : 0));
   const live = useWs((s) => s.live);
   const me = useWs((s) => s.user?.name || '');
@@ -56,7 +56,8 @@ export default function ReadFirst({ open, onClose, cr, files, sha }) {
     setError(null);
     Promise.all(
       files.filter(isReadable).map(async (f) => {
-        const [before, after] = await Promise.all([f.status === 'added' ? null : b.readFile(live, f.previousPath || f.path).catch(() => null), b.readFile(cr.branch, f.path)]);
+        // What it was when this change began: what others put on the site since isn't part of it.
+        const [before, after] = await Promise.all([f.status === 'added' ? null : b.readFile(base || live, f.previousPath || f.path), b.readFile(cr.branch, f.path)]);
         return { ...f, before: before?.content ?? null, after: after?.content ?? null };
       }),
     )
@@ -65,10 +66,11 @@ export default function ReadFirst({ open, onClose, cr, files, sha }) {
     return () => {
       alive = false;
     };
-  }, [open, unsaved, files, live, cr.branch]);
+  }, [open, unsaved, files, live, base, cr.branch]);
 
   const ready = !unsaved && preview && pages;
   const mail = ready ? readFirst(pages, { preview, site: STUDIO.siteName, from: me }) : null;
+  const fits = !!mail && mailto('', mail).length <= MAIL_TAKES;
   const copy = () => navigator.clipboard?.writeText(mail.body).then(() => toast('Copied. Send it to whoever should read it'), () => toast('Your browser didn’t allow copying; select the text instead', { tone: 'error' }));
   const saveFirst = async () => {
     setBusy(true);
@@ -95,10 +97,10 @@ export default function ReadFirst({ open, onClose, cr, files, sha }) {
             </Button>
           ) : (
             <>
-              <Button icon={Copy} onClick={copy} disabled={!ready}>
+              <Button icon={Copy} variant={ready && !fits ? 'primary' : undefined} onClick={copy} disabled={!ready}>
                 Copy the message
               </Button>
-              {ready && (
+              {fits && (
                 <a className="st-btn" data-variant="primary" href={mailto('', mail)}>
                   <Mail size={16} /> Open in your mail
                 </a>
@@ -129,6 +131,7 @@ export default function ReadFirst({ open, onClose, cr, files, sha }) {
       ) : (
         <>
           <blockquote className="st-ask-message st-ask-lines">{mail.body}</blockquote>
+          {!fits && <p>This message is too long for a button to open it in your mail. Copy it, and paste it into a new mail.</p>}
           <p className="st-muted">
             Whoever has the link can open it, and search engines don’t list it. What you save later shows there too. Keep their answer as a comment on the page, so it stays with this change.
           </p>
