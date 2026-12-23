@@ -189,7 +189,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         return;
       }
       if (now) {
-        leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t }];
+        leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
         caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
       }
       const s = on(name);
@@ -266,7 +266,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
-        if (out < 1) was.update({ tells: {}, t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        if (out < 1) was.update({ tells: {}, short: old.short, t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
       // On the way, in a window higher than wide.

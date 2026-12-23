@@ -14,6 +14,8 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
+- **Left on the way** (98): do the other scenes that carry something leap as well when you scroll on halfway? `short` is there for them.
+- Going back to a place, somebody or something still comes up out of the floor in some scenes; look at them one by one.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -51,6 +53,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 98. The board has wheels (2026-12-23)
+
+**Seen:** on the way to the whiteboard everything came up out of the floor, the one who teaches inside the room that was just leaving
+(the one frame of 96). And the board stood waiting, on four wheels.
+**Now** they push it there. They cannot see past it, and look round the side; the pale one walks before it, backwards. It stops later than they do,
+and the pale one gets it. The class hurries after them and sits down. The journey went from 2.6 to 5 seconds, for there is something to see.
+**What it taught:** what has to be there on arrival can as well come along. That is a journey, and it is gone as a problem.
+And who scrolls on while they are still on their way saw the board leap to where it was going: a scene that is left on its way now knows
+how far it still had to go (`short` in stage.js), and stays behind there. Only `teach` uses it yet.
+
 ### 97. All hands in (2026-12-23)
 
 **Expected:** the time-out is over in two seconds, and then the page goes on for as long as somebody reads. A team
@@ -79,7 +91,7 @@ shuffles by behind the huddle (`near` in building.js). Not a bed there, and not 
 **And a mistake of 95, found here:** leaving `wider` with motion on stopped the film (a scene that is being left got no
 `tells` to write to). It was in the preview for a few hours. No check had seen it: the sweeps open every place
 fresh, and the preview walk had motion off. Now a scene that is left gets them too, and the walk really travels (it finds the fault in the old file).
-**Small, and still there:** from `wider` to `teach`, one frame in which who comes up stands in the room that is going; and
+**Small, and still there:** from `wider` to `teach`, one frame in which who comes up stands in the room that is going (gone, 98); and
 from `shown` to `staff` two people pass through each other, far off in the corner.
 **Next (done, 97):** the huddle once more as one of the things they do afterwards, with all hands in.
 

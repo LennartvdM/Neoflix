@@ -10,6 +10,10 @@
  * placing post its, answering questions." And: "he somehow figured out how to
  * 2D animate with a marker."
  *
+ * On the way: the board has wheels. They push, and cannot see past it; the pale
+ * one goes before it, backwards, with an eye over their shoulder. It stops a
+ * little later than they do. The class hurries after them, and sits down.
+ *
  * So whoever kept it all in their head stands before a class. Two taps with
  * the marker, and the drawing gets up and goes (marker.js). They point along
  * with it, write a note, stick it on, turn round because someone has a
@@ -28,12 +32,21 @@
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, grow, mix, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
 import { grasp, hold, poses, wide } from '../acting.js';
+import { jumps, steps } from '../handheld.js';
 import { note } from '../headcam.js';
 import { idly, life } from '../life.js';
 import { LASTS, SHEET, looks, marker } from '../marker.js';
 import { thinker } from '../thinker.js';
 
-const JOURNEY = 2.6;
+const JOURNEY = 5.0;
+const STOPS = 4.2;
+const [ENTERS, CLOSE] = [0.55, 2.4]; // they come from behind us, and then they are with us
+const FAR = -12.5; // out of every window
+/** In the passage: how far they are behind, and the board, which goes on when they stop. */
+const convoy = (t) => FAR * (1 - seg(t, ENTERS, CLOSE, ease.io));
+const rolls = (t) => convoy(t) + jumps(t, [[0, 0], [STOPS - 0.4, 0.34], [STOPS + 0.05, 0]], { pace: 8, loose: 0.6 });
+/** The class: when each of them comes by, the one who sits furthest first. */
+const RUNS = [[3.0, 4.75], [2.75, 4.55], [2.45, 4.4]];
 /** The board: where the drawing on it begins (its middle, below). */
 const B = { x: 0.75, y: 1.13, z: -1.1, w: 5.2, h: 2.72 };
 const EDGE = 0.1; // under the drawing
@@ -142,22 +155,26 @@ export default function teach({ scene }) {
 
   return {
     group,
+    arrive: STOPS,
     journey: JOURNEY,
     still: JOURNEY + F + 25.8,
     dispose: () => film.dispose(),
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    update({ t, entered: e, out, left, clock, hero, cam, away, short }) {
       const again = t - e > 0.5;
+      if (left && !again) group.position.x -= short; // left on the way: there it stays, and not where it was going
       const now = again ? e + F + 21 : t - JOURNEY;
       const n = Math.floor(Math.max(now, 0) / ROUND); // the how-manieth time they tell it
       const s = now - n * ROUND;
       const luck = (j) => rnd(n * 7.7 + j * 3.1 + 1);
       const here = (again ? 1 : 1) * (1 - clamp(out * 1.5));
-      const offset = again && !left ? away : 0; // (from the other side the stage has not brought it yet)
+      const offset = again ? (left ? 0 : away) : rolls(t); // (from the other side the stage has not brought it yet)
+      const wheels = again ? 0 : seg(t, ENTERS, ENTERS + 0.3) * (1 - seg(t, STOPS - 0.3, STOPS + 0.2));
       Object.assign(hero, { box: 0, glass: 0, light: 0, doing: 0, hands: 0, s: 0.001, y: -3 });
 
       // ── the board, and what goes on on it ──
       board.position.x = B.x + offset;
-      grow(board, again ? 1 - out : seg(t, 0.2, 1.3, quick) * (1 - out));
+      grow(board, 1 - out);
+      board.rotation.z = 0.006 * wheels * Math.sin(t * 17);
       board.position.y = B.y * board.scale.x;
       const wipes = clamp((s - WIPE[0]) / (WIPE[1] - WIPE[0]));
       wiped.length = 0;
@@ -182,12 +199,23 @@ export default function teach({ scene }) {
         one.y += 0.06 * Math.abs(Math.sin(back * Math.PI * 4)) * (back < 1 ? 1 : 0);
         one.roll += 0.05 * Math.sin(back * Math.PI * 4);
       }
-      // On their way in.
-      const comes = again ? 1 : seg(t, 0.35, 2.0, io);
-      one.x = mix(-3.55, one.x, comes);
-      one.z = mix(0.9, one.z, comes);
-      one.y += again ? 0 : 0.06 * Math.abs(Math.sin(comes * Math.PI * 4));
-      one.x += offset;
+      // On their way in: they push, with an eye round the side of it.
+      const pushes = again ? 0 : 1 - seg(t, STOPS + 0.05, STOPS + 0.4);
+      const walk = again ? { x: 0, y: 0, roll: 0 } : steps(t, ENTERS, STOPS, { every: 0.42 });
+      if (again) one.x += offset;
+      else {
+        const goes = seg(t, STOPS + 0.1, STOPS + 0.75, sine); // and to where they teach
+        const peeps = Math.max(span(t, 2.3, 2.55, 2.85, 3.1), span(t, 3.4, 3.6, 3.75, 4.0));
+        const halts = span(t, STOPS - 0.4, STOPS - 0.1, STOPS + 0.05, STOPS + 0.4);
+        one.x = mix(B.x - B.w / 2 - 0.72, one.x, goes) + convoy(t);
+        one.z = mix(B.z + 0.12, one.z, goes) + 0.3 * peeps;
+        one.y += Math.max(walk.y, -0.2) * 0.09 * wheels + 0.08 * Math.sin(Math.PI * goes);
+        one.roll += walk.roll * 0.04 * wheels;
+        one.turn = mix(1.5, one.turn, seg(t, STOPS, STOPS + 0.6, io));
+        one.lean = mix(one.lean, 0.62, pushes) - 0.7 * halts;
+        one.look = mix(one.look, -0.55 * peeps, pushes);
+        one.tall += 0.05 * walk.y * wheels - 0.06 * pushes + 0.05 * peeps;
+      }
 
       const u = clamp(s - F, 0, LASTS);
       const [fx, fy] = looks(u);
@@ -224,6 +252,11 @@ export default function teach({ scene }) {
         [waves, [0.52 + 0.13 * Math.sin(s * 9), 1.45, 0.1]],
         [shrugs, [0.62, 0.95, 0.12]],
       ]);
+      if (pushes) {
+        const side = (y, z) => grasp(one, [board.position.x - B.w / 2 - 0.02, y, B.z + z]);
+        l = hold(l, [[pushes, side(1.32, 0.08)]]);
+        r = hold(r, [[pushes, side(1.19, 0.14)]]);
+      }
       // The notes: written in the left hand, and stuck on with the right.
       NOTES.forEach(({ made, on, x, y }) => {
         const holds = span(s, made - 0.3, made, on - 0.55, on - 0.3);
@@ -242,7 +275,7 @@ export default function teach({ scene }) {
       if (!left) who.take(group, clock, 0.7);
       if (who.holds(group)) {
         who.put({
-          ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: here * (again ? 1 : seg(t, 0.2, 0.7)), bubble: 0, cam: 0,
+          ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: here * (again || t > 0.72 ? 1 : 0), bubble: 0, cam: 0,
         }, clock);
         const { left: lh, right: rh } = who.one.parts;
         rh.getWorldPosition(b).sub(group.position);
@@ -284,7 +317,7 @@ export default function teach({ scene }) {
           });
         });
       }
-      const shown = here * (again ? 1 : seg(t, 0.3, 0.7));
+      const shown = here;
       grow(pen, who.holds(group) ? shown : 0);
       grow(rag, shown);
 
@@ -330,13 +363,30 @@ export default function teach({ scene }) {
           pose.tall += 0.05 * oh * (0.5 + luck(8 + i) * 0.5);
           pose.lean -= 0.25 * oh * luck(8 + i);
         }
-        p.position.set(x + offset, pose.y || 0, z);
+        // They come after the board, and sit down.
+        const [from, till] = RUNS[i];
+        const runs = again ? 1 : seg(t, from, till, sine);
+        const sits = again ? 1 : seg(t, till - 0.1, till + 0.3, quick);
+        const plops = again ? 0 : span(t, till + 0.05, till + 0.2, till + 0.25, till + 0.6);
+        if (sits < 1) {
+          const on = 1 - seg(t, till - 0.25, till);
+          const foot = steps(t, from, till, { every: 0.36 + 0.03 * i });
+          pose.y = (pose.y || 0) + Math.max(foot.y, -0.2) * 0.1 * on;
+          pose.roll += foot.roll * 0.05 * on;
+          pose.turn = mix(1.35, pose.turn, sits);
+          pose.look *= sits;
+          pose.lean += 0.22 * on;
+          hl = hold(hl, [[1 - sits, [-0.4, 0.55, 0.14 + 0.2 * foot.x]]]);
+          hr = hold(hr, [[1 - sits, [0.4, 0.55, 0.14 - 0.2 * foot.x]]]);
+        }
+        pose.tall -= 0.1 * plops;
+        p.position.set(x + (again ? offset : -11 * (1 - runs)), pose.y || 0, z);
         p.rotation.set(0, pose.turn, pose.roll);
         p.look(clamp(pose.look, -1.2, 1.2), pose.down).lean(pose.lean).hands(hl, hr).bob(clock, i + 2);
         // They sit: shorter below, and not through the floor.
-        p.parts.upper.position.y -= SITS;
-        p.parts.body.scale.y *= 1 - SITS / 0.96;
-        grow(p, (again ? 1 : seg(t, 0.5 + i * 0.18, 1.2 + i * 0.18, quick)) * here);
+        p.parts.upper.position.y -= SITS * sits;
+        p.parts.body.scale.y *= 1 - (SITS / 0.96) * sits;
+        grow(p, here);
         p.scale.multiply(b.set(wide(pose.tall), pose.tall, wide(pose.tall)));
         if (i === writer) {
           p.updateMatrixWorld(true);
@@ -357,10 +407,19 @@ export default function teach({ scene }) {
       const [il, ir] = idly([-0.36, 0.56, 0.18], [0.36, 0.56, 0.18], calm, 1 - Math.max(braces, along, waves));
       const l_ = hold(il, [[braces, [-0.16 - 0.14 * peeks, 1.2 - 0.05 * peeks, 0.36]]]);
       const r_ = hold(ir, [[along, [0.34 + 0.13 * Math.sin(u_), 0.92 + 0.1 * Math.sin(u_ * 2), 0.32]], [waves, [0.46 + 0.1 * Math.sin(s * 9 + 1), 1.35, 0.1]], [braces, [0.16, 1.2, 0.36]]]);
-      pale.position.set(KNOWS.x + offset, 0, KNOWS.z);
-      pale.rotation.set(0, KNOWS.turn, 0.05 * braces + (calm.roll || 0));
-      pale.look(mix(-0.55 + (calm.look || 0) * 0.5, 0.1, braces), mix((calm.down || 0), 0.3, braces - peeks)).lean(0.05 - 0.15 * braces).hands(l_, r_).bob(clock, 8);
-      grow(pale, (again ? 1 : seg(t, 0.6, 1.4, quick)) * here);
+      // (Before the board, backwards; and it runs into them.)
+      const pulls = again ? 0 : 1 - seg(t, STOPS + 0.35, STOPS + 0.8, sine);
+      const back = again ? { x: 0, y: 0, roll: 0 } : steps(t, ENTERS + 0.12, STOPS - 0.1, { every: 0.38 });
+      const bumped = again ? 0 : jumps(t, [[0, 0], [STOPS - 0.22, 1], [STOPS + 0.2, 0]], { pace: 11, loose: 0.55 });
+      const checks = Math.max(span(t, 2.6, 2.8, 3.1, 3.3), span(t, 3.6, 3.75, 3.85, 4.0)) * pulls;
+      const him = { x: mix(KNOWS.x, B.x + B.w / 2 + 0.7, pulls) + (again ? offset : convoy(t)) + 0.3 * bumped, z: mix(KNOWS.z, B.z + 0.12, pulls), turn: mix(KNOWS.turn, -1.5, pulls), tall: 1 + 0.05 * back.y * wheels - 0.09 * bumped, lean: 0, roll: 0 };
+      const edge_ = (y, z) => grasp(him, [board.position.x + B.w / 2 + 0.02, y, B.z + z]);
+      pale.position.set(him.x, Math.max(back.y, -0.2) * 0.09 * wheels + 0.05 * Math.sin(Math.PI * pulls), him.z);
+      pale.rotation.set(0, him.turn, 0.05 * braces + (calm.roll || 0) + back.roll * 0.04 * wheels);
+      pale.look(mix(mix(-0.55 + (calm.look || 0) * 0.5, 0.1, braces), 1.25 * checks, pulls), mix((calm.down || 0), 0.3, braces - peeks)).lean(0.05 - 0.15 * braces - 0.35 * pulls * (1 - bumped) - 0.5 * bumped)
+        .hands(pulls ? hold(l_, [[pulls, edge_(1.19, 0.14)]]) : l_, pulls ? hold(r_, [[pulls, edge_(1.32, 0.08)]]) : r_).bob(clock, 8);
+      grow(pale, here);
+      pale.scale.multiply(b.set(wide(him.tall), him.tall, wide(him.tall)));
 
       // ── whoever films it goes in when it gets small ──
       Object.assign(cam, { x: 0.2, y: 2.75, z: 11.6, tx: 0.18, ty: 1.9, tz: 0 });
