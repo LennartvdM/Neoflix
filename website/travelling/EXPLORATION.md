@@ -51,6 +51,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 79. And not at what changed either (2026-12-23)
+
+**The rest of 78 measured:** the last answers, and the whole story. **Seen:** at "What
+changed?" the two who come to look at the loose end came in through the words: Philadelphia
+from the left, Melbourne from the right. **Now** both from the free side. **And:** Melbourne's
+doctor walked straight through the thread where it hangs out of the picture, on the way out
+always had. Now round it, and over it where it lies. The story is good: in the corridor
+people do pass behind the words, but there those have their own light behind them.
+**Learnt:** keys pressed quickly one after another are not all heard while a room is still
+coming; a check that walks has to wait for `data-words`, or it measures the wrong place.
+
 ### 78. Nobody walks behind the words (2026-12-23)
 
 **Looked for:** words that point at something not there yet; at the staff's gates that
@@ -61,7 +72,7 @@ they stood. Only this question had it: Leiden, and Vienna. **Now** everyone ther
 free side, and goes back there. In Leiden the drawer is pushed shut from the left, where the floor
 has just become empty: that is the better picture too. **Learnt:** a strip has no words in
 it, so it cannot show this; who comes in from outside has to know which side is free (`words`
-in captions.js). Not measured: the last answers of the last two questions, and the story.
+in captions.js).
 
 ### 77. Tapping on, and the first look (2026-12-23)
 
