@@ -956,7 +956,7 @@ function Provenance({ q, u, tab, onLeave }) {
   );
   return (
     <p className="trv-console__note">
-      {cell ? 'Shortened from ' : 'Not yet on '}
+      {cell ? 'Paraphrased from ' : 'Not yet on '}
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}

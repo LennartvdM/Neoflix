@@ -25,7 +25,7 @@ export function brings(scene, group) {
   const who = thinker(scene);
   let from = null; // where he came from
   return {
-    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0 } = {}) {
+    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5 } = {}) {
       if (left) return;
       const gone = stops + 0.75 + GOES;
       if (t - entered > 0.5 || t > gone + 0.2) {
@@ -42,7 +42,7 @@ export function brings(scene, group) {
       const edge = on(-1, 0, 0);
       const spot = { x: edge[0] - 0.5, z: edge[2] + 0.12 };
       const k = seg(t, ...AT, ease.sine);
-      const start = from ?? { x: FAR, z: -1.5, turn: Math.PI / 2 };
+      const start = from ?? { x: FAR, z: lane, turn: Math.PI / 2 };
       // (`behind`: he stays behind it until that second, for whoever is still to go by before it.)
       const there = behind ? behind + 0.5 : AT[1];
       const round = behind ? span(t, AT[0], 0.55, behind, there) : Math.sin(Math.PI * k);
@@ -51,8 +51,9 @@ export function brings(scene, group) {
       const off = seg(t, stops + 0.75, gone, ease.in);
       const back = seg(t, stops + 0.6, stops + 1.1, ease.sine);
       const x = mix(mix(start.x, spot.x, k), FAR, off);
+      // (`lane`: how deep they come in, clear of whoever stands in the room that is left.)
       // (Behind whoever still stands there: the room that is left goes by between him and us.)
-      const z = (from ? mix(start.z, spot.z, k) - 1.75 * round : mix(-1.5, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
+      const z = (from ? mix(start.z, spot.z, k) - 1.75 * round : mix(lane, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
       // With his face to where he goes: round the back of it to the left, then to it; and off.
       const turn = from ? mix(mix(start.turn, Math.PI * 1.5, seg(t, 0.05, 0.4)), Math.PI * 2.5, seg(t, there - 0.45, there)) - Math.PI * 2 : Math.PI / 2;
       const one = { x, z, turn: turn - Math.PI * back, look: 0.25 * pat, down: 0.1 * pushes, lean: 0.55 * pushes + 0.35 * (1 - k) * !from + 0.12 * back };

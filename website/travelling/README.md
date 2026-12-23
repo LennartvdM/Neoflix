@@ -502,9 +502,10 @@ follows the reader with `replaceState`, so Back leaves the interface.
   inline `transform` React renders is only where the camera is now. A touch
   screen under 900 px (`isList`) falls back to a stack that is not designed, only made not to
   break.
-- **The answers are shortened by Claude, not the researcher's wording**,
+- **The answers are paraphrased by Claude, in the unit's own voice ("We ask them three times."); not the researcher's
+  wording and nobody's literal words, so never in quotation marks**,
   and the panel says so for the answer you are at, with a link to where
-  it was shortened from (the unit's own page, or `from`). Keep that label or replace the sentences
+  it was paraphrased from (the unit's own page, or `from`). Keep that label or replace the sentences
   before this is more than a design study. Film lines are verbatim
   subtitles; never edit those.
 - **No Google Fonts.** The prototype linked them; here the faces come

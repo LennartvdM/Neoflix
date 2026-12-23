@@ -26,6 +26,15 @@
  *                 it leaps on. Wide: it has the monitor in it. It gets warm, and they wait.
  * What the monitor says goes along everywhere: it comes off its glass, and up.
  *
+ * WHO IS THERE has a post, as on the bridge of a ship (the owner, 2026-12-23: "the overview
+ * camera earns its role better if the assistants are walking around the place (but disciplined
+ * and purposeful and restrained, only moving when they need to but still not positioned in a
+ * huddle. More like the bridge of a navy vessel on their stations)"). One at the head and one
+ * across from them have their hands on the child, and stay. The others are at the counter, at the
+ * trolley, at the monitor, and with the log, at the back; most face their own work. One errand at
+ * a time (`WATCH`): to bring something, to write down what the monitor says, to ask what
+ * that was, to call out a number. Each has their own lane, and is back at their post after it.
+ *
  * (The owner, 2026-12-23, of the first of these: "the right idea but too
  * convoluted. The overhanging monitor screen should be much larger even to the
  * point where it goes behind the navbar. The multiple viewpoint funnels are
@@ -50,8 +59,8 @@ import { BOX, HOME, makeHero } from '../hero.js';
 import { placed } from '../carry.js';
 import { brings } from '../brings.js';
 import { BROW, headset } from '../thinker.js';
-import { grasp, hold as lays } from '../acting.js';
-import { settles } from '../improv.js';
+import { grasp, hold as lays, poses } from '../acting.js';
+import { improv, settles } from '../improv.js';
 import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
 import { chat } from './asks.js';
 
@@ -60,7 +69,7 @@ const TURNS = 3; // seconds a passage between two units takes
 const LEAVES = 1.25; // of which the unit you leave has so many, to come out of what you were in
 const WAITS = 1.3; // and the cameras of the next begin then
 const K = 0.76;
-const SIZE = 1.68; // of the people
+const SIZE = 1.52; // of the people
 const HANGS = { x: 0.12, y: 4.36, z: -2.1, s: 2.2 }; // the screen, over their heads: so large that its top is behind the bar
 
 /** The monitor's lines, on its own glass. */
@@ -142,24 +151,44 @@ const BRING = [
 
 // ── who is there ─────────────────────────────────────────────────────
 const PEOPLE = [
-  { at: [-0.84, -1.24], turn: 0.28, tone: ROLE.doctor, lean: 0.5 },
-  { at: [0.8, -1.26], turn: -0.28, tone: ROLE.nurse, lean: 0.5 },
-  { at: [-2.15, -0.5], turn: 1.25, tone: ROLE.nurse, lean: 0.25 },
-  { at: [2.0, -0.55], turn: -1.25, tone: ROLE.doctor, lean: 0.3 },
+  { at: [-0.84, -1.24], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
+  { at: [0.8, -1.26], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
+  { at: [-3.0, -1.0], turn: -1.57, tone: ROLE.nurse, lean: 0.15 }, // at the counter
+  { at: [2.65, -0.5], turn: 0.05, tone: ROLE.doctor, lean: 0.25 }, // at the trolley
+  { at: [2.55, -2.1], turn: 1.3, tone: '#93a5cf', lean: 0.05 }, // at the monitor
+  { at: [-2.1, -2.5], turn: 0.9, tone: ROLE.other, lean: 0.05 }, // with the log
 ];
+/** What they get up for: where they are, `v` seconds into it (`r`: which way they face, never the long way round). */
+const BEDSIDE = { x: -1.95, z: -0.5, r: 1.25 };
+const at_ = (i) => ({ x: PEOPLE[i].at[0], z: PEOPLE[i].at[1], r: PEOPLE[i].turn });
+const ERRANDS = {
+  // From the counter: something for whoever is at the head, a hand on the child, and back.
+  brings: { who: 2, lasts: 8.6, way: poses([[0, at_(2)], [1.1, { r: -1.57 }], [1.7, { r: 1.17 }], [1.5, { x: -3.0, z: -1.0 }], [2.9, BEDSIDE], [6.0, { r: 1.25 }], [6.3, { x: BEDSIDE.x, z: BEDSIDE.z }], [6.7, { r: -1.9 }], [7.7, at_(2)]]) },
+  // Along the back to the monitor; what it says is written down; and back.
+  logs: { who: 5, lasts: 12, way: poses([[0, at_(5)], [0.6, { r: 1.57 }], [0.5, { x: -2.1, z: -2.5 }], [2.2, { z: -2.62 }], [4.1, { x: 1.25, z: -2.65 }], [4.0, { r: 1.57 }], [4.5, { r: 0.9 }], [7.5, { r: 0.9 }], [8.1, { r: -1.57 }], [7.9, { x: 1.25, z: -2.65 }], [9.8, { z: -2.62 }], [11.3, { x: -2.1, z: -2.5 }], [11.2, { r: -1.57 }], [11.9, { r: 0.9 }]]) },
+  // A step up to whoever is at the head: what was that? It is written down.
+  asks: { who: 5, lasts: 6, way: poses([[0, at_(5)], [0.4, { x: -2.1, z: -2.5 }], [1.2, { x: -2.0, z: -1.9, r: 1.05 }], [4.6, { x: -2.0, z: -1.9, r: 1.05 }], [5.5, at_(5)]]) },
+  // Not a step: a number, called out to the head of the bed.
+  calls: { who: 4, lasts: 3.2, way: poses([[0, at_(4)]]) },
+};
+const WATCH = improv(Object.fromEntries(Object.entries(ERRANDS).map(([name, { lasts }]) => [name, [lasts, lasts]])), { seed: 6, pause: [0.3, 1.5], first: 'brings' });
+/** `x`, `y`, `z` as whoever stands like `s` has it. */
+const from_ = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
+/** What is lying on the counter, and who takes it along. */
+const COUNTER = { x: -3.98, y: 1.04, z: -1.0 };
+const TRAY = [COUNTER.x + 0.2, COUNTER.y + 0.05, COUNTER.z + 0.05];
 /** Where the child's face is, and where each lays their hands (left, right). */
 const FACE = [-0.34, 1.17, -0.14];
 const TOUCH = [
   [[-0.72, 1.42, -0.3], [-0.24, 1.3, -0.3]], // round the balloon, and the cup on the face
   [[0.42, 1.18, -0.36], [0.1, 1.24, -0.16]],
-  [[-0.8, 1.02, -0.4], [-0.74, 1.02, 0.08]],
-  [[0.76, 1.02, 0.14], [0.78, 1.02, -0.3]],
+  [[-0.74, 1.02, 0.08], [-0.8, 1.02, -0.4]], // only when they have come to the bed
 ];
 const CHILD = [0, 1.14, -0.1];
 /** The bracket on the bed: what Melbourne's camera is caught by. */
 const POST = { x: -1.42, z: 0.5, tall: 2.3 };
 const DOCK = v3(POST.x + 0.2, POST.tall + 0.06, POST.z);
-const SCREENED = { x: 3.36, y: 2.05, z: -1.0, ry: -0.5 }; // the monitor's face
+const SCREENED = { x: 3.95, y: 2.0, z: -1.85, ry: -0.5 }; // the monitor's face
 const TROLLEY = { x: 2.85, y: 0.98, z: 0.62 };
 /** Where thing `i` lies on it. */
 const lies = (i) => [TROLLEY.x + ((i % 3) - 1) * 0.46, TROLLEY.y + 0.14, TROLLEY.z + (i < 3 ? -0.17 : 0.2)];
@@ -172,8 +201,8 @@ const RATIO = 1.5;
 const HANDS = [-0.06, 1.16, 0.12];
 const CLOSE = (s, open) => ({ at: [s * 2.2, 2.62, 1.95], to: CHILD, open, ends: 0.94, on: 1 });
 const AWAY = (s) => ({ ...CLOSE(s, 0.2), on: 0 }); // not in this unit
-/** High in the corner, wide: everybody is in it, and how they work together (the owner: "wide-angled room shots purely to show coordination of the entire crew"). */
-const OVERSEES = { at: [4.0, 4.1, 2.6], to: [-0.1, 1.05, -0.5], open: 0.44, ends: 0.5 };
+/** High up, from the ceiling, wide: everybody is in it, and how they work together (the owner: "wide-angled room shots purely to show coordination of the entire crew"). */
+const OVERSEES = { at: [1.7, 7.0, 5.6], to: [-0.3, 0.9, -1.2], open: 0.39, ends: 0.5 };
 /** The two near the bed, in each unit. */
 const ARMS = [
   [{ ...CLOSE(-1, 0.2), to: HANDS }, { ...CLOSE(1, 0.155), to: HANDS }], // hands only: no faces, as they say
@@ -194,7 +223,7 @@ const FLIES = [1.15, 2.35]; // up it goes
 const EACH = 2.9;
 const SNAP = 0.56;
 const THINGS = 6;
-const FROM = 8.6; // the first
+const FROM = 10.4; // the first
 /** Now and then, after `first`: gives how far in it one is (0..lasts), or -1. */
 function sometimes(s, { first, lasts, every: [a, b], seed }) {
   let at = first;
@@ -233,10 +262,10 @@ const outAt = (shot) => IN[1] + shot.dive;
 const KEPT = 3; // of Vienna's list so many stay as a picture, from the third
 const shot_ = (n) => FROM + n * EACH + EACH * SNAP;
 const SHOTS = [
-  [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: RIGHT, from: 6 }, { cam: SIGNAL, from: 8.4 }, { cam: ROOM, from: 10.6, dive: 2.6, says: 1 }],
-  [{ cam: ROOM, from: 0.6, dive: 1.8, says: 1 }, { cam: WORN, from: 6.3, dive: 3, says: 1 }, { cam: SIGNAL, from: 12.7 },
+  [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: RIGHT, from: 6 }, { cam: SIGNAL, from: 8.4 }, { cam: ROOM, from: 10.6, dive: 5, says: 1 }],
+  [{ cam: ROOM, from: 0.6, dive: 3.6, says: 1 }, { cam: WORN, from: 8.1, dive: 3, says: 1 }, { cam: SIGNAL, from: 14.6 },
     ...Array.from({ length: KEPT }, (_, i) => ({ cam: [LEFT, RIGHT, ROOM][i], from: shot_(i + 2) - 1, held: shot_(i + 2) + 0.2, thing: i + 2 }))],
-  [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.6 }, { cam: SIGNAL, from: 9.2 }],
+  [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.8, dive: 4.6, says: 1 }, { cam: SIGNAL, from: 15 }],
   [{ cam: SMALL, from: 2.2, dive: 3, says: 1 }, { cam: SIGNAL, from: 9.2 }],
 ];
 const MANY = Math.max(...SHOTS.map((s) => s.length));
@@ -251,6 +280,10 @@ const laid = (n, big = 0) => {
   return [[(big ? 1 : -1) * (SIDE / 2), 0, 1 - SIDE, 1], ...Array.from({ length: m }, (_, i) => [(big ? -1 : 1) * ((1 - SIDE) / 2), 0.5 - (i + 0.5) / m, SIDE, 1 / m])];
 };
 const LAID = Array.from({ length: MANY + 1 }, (_, n) => (n ? laid(n) : []));
+/** How far whoever stands like `s` has to turn to see `to`. */
+function swingTo(s, to) {
+  return ((Math.atan2(to[0] - s.x, to[1] - s.z) - s.r + Math.PI * 5) % (Math.PI * 2)) - Math.PI;
+}
 /** How far a picture is at second `s` (`q`), and whether we go in with it. */
 const far = (shot, s) => ({ q: s - shot.from, dives: shot.dive != null });
 
@@ -469,6 +502,14 @@ export default function recorded({ scene }) {
     ...[-1, 1].flatMap((x) => [-1, 1].flatMap((z) => [put(rod(0.03, 0.86, clay(SKY)), x * 0.64, 0.52, z * 0.32), put(ball(0.075, clay(INK.slate)), x * 0.64, 0.075, z * 0.32)]))
   ), stuff);
   trolley.position.set(TROLLEY.x, 0, TROLLEY.z);
+  const counter = bake(all(
+    put(slab(1.9, 0.94, 0.72, clay('#dbe4f7'), { r: 0.08 }), 0, 0.47, 0, 0, Math.PI / 2), put(slab(2.0, 0.82, 0.07, clay(WHITE), { r: 0.08 }), 0, COUNTER.y - 0.05, 0, Math.PI / 2, 0, Math.PI / 2),
+    put(rod(0.1, 0.34, clay(MINT)), -0.12, 1.2, -0.72), put(rod(0.045, 0.1, clay(IRIS)), -0.12, 1.42, -0.72), put(rod(0.08, 0.26, clay(WHITE)), 0.06, 1.16, -0.5), put(rod(0.04, 0.08, clay(TEAL)), 0.06, 1.33, -0.5), put(slab(0.34, 0.26, 0.3, clay(SKY), { r: 0.05 }), -0.08, 1.17, 0.66),
+  ), stuff);
+  counter.position.set(COUNTER.x, 0, COUNTER.z);
+  const tray = bake(all(put(slab(0.5, 0.34, 0.05, clay(SKY), { r: 0.08 }), 0, 0, 0, Math.PI / 2), put(rod(0.05, 0.16, clay(WHITE)), -0.12, 0.1, 0), put(rod(0.03, 0.05, clay(IRIS)), -0.12, 0.2, 0), put(rod(0.05, 0.16, clay(MINT)), 0.1, 0.1, 0.02), put(rod(0.03, 0.05, clay(IRIS)), 0.1, 0.2, 0.02)), stuff);
+  const log = bake(all(slab(0.5, 0.66, 0.04, clay(IRIS), { r: 0.05 }), put(slab(0.42, 0.54, 0.02, clay(WHITE), { r: 0.02 }), 0, -0.03, 0.026), put(slab(0.2, 0.07, 0.05, clay(SKY), { r: 0.02 }), 0, 0.3, 0.02), ...[0.12, 0.02, -0.08].map((y, n) => put(slab(0.3 - 0.07 * n, 0.022, 0.012, clay(INK.slate), { r: 0.008 }), -0.02 - 0.035 * n, y, 0.04))), stuff);
+  log.rotation.order = 'YXZ';
   const things = BRING.map((make) => bake(make(), stuff));
   const people = PEOPLE.map(({ tone }) => person({ tone }).mask());
   const gloves = clay('#86d6e0'); // hands that are at work have them on; and on a white child they are to be seen
@@ -478,7 +519,7 @@ export default function recorded({ scene }) {
   const balloon = bake(all(put(slabBall(0.17, 1.5, MINT), 0, 0, 0)), stuff);
   mask.add(cup, balloon);
   mask.position.set(...FACE);
-  room.add(work, foot, post, monitor, trolley, mask, ...things, ...people);
+  room.add(work, foot, post, monitor, trolley, counter, tray, log, mask, ...things, ...people);
 
   // ── the cameras: two near the bed, one that sees the room, the glasses, a small one ──
   const body = () => {
@@ -515,7 +556,7 @@ export default function recorded({ scene }) {
   let window_ = null; // the stage's, as it was last recorded for
   let dive = null; // { cam, k, o, rect, … }
   // By name, for scripts/travelling-motion.mjs.
-  [['camera', heads], ['small camera', [small]], ['thing', things], ['mask', [mask]], ['picture', panes], ['window', [filled]]].forEach(([name, them]) => them.forEach((it) => (it.name = name)));
+  [['camera', heads], ['small camera', [small]], ['thing', things], ['mask', [mask]], ['tray', [tray]], ['log', [log]], ['picture', panes], ['window', [filled]]].forEach(([name, them]) => them.forEach((it) => (it.name = name)));
 
   const eyes = new THREE.PerspectiveCamera(30, RATIO, 0.12, 60);
   eyes.matrixAutoUpdate = false;
@@ -535,7 +576,7 @@ export default function recorded({ scene }) {
   };
 
   /** Everybody and everything where it is in state `s`. */
-  const pose = ({ unit, prev, since, prevSince, clock, is, k, was }) => {
+  const pose = ({ unit, prev, since, prevSince, clock, is, k, was, watch }) => {
     const own = (u) => (u === unit ? since : u === prev ? prevSince : -9);
     const secs = own(unit);
     beat.value = clock;
@@ -569,30 +610,91 @@ export default function recorded({ scene }) {
     const waits_ = span(hot, 1.6, 2.4, 6.2, 7) * is[3];
 
     const breath_ = breath(clock);
+    // What is going on besides, one thing at a time.
+    const it = WATCH(Math.max(watch, 0));
+    const errand = it.is && ERRANDS[it.is];
+    const v = it.k;
+    const does = (name) => it.is === name;
+    // (Melbourne: they are wanted at the camera, and what they were on their way for waits.)
+    const wanted = is[3] * Math.max(seg(own(3), -1.3, -0.1) * (1 - seg(own(3), 3.2, 4.6)), span(hot, 0.5, 1.8, 6.4, 7.8));
+    const carries = does('brings') ? span(v, 0.7, 1.1, 7.8, 8.2) * (1 - wanted) : 0;
+    const offers = does('brings') ? span(v, 2.9, 3.4, 4.5, 5.0) * (1 - wanted) : 0;
+    const writes = does('logs') ? span(v, 4.8, 5.2, 6.9, 7.3) : does('asks') ? span(v, 2.5, 2.8, 4.1, 4.4) : 0;
+    const calls = does('calls') ? span(v, 0.3, 0.7, 2.2, 2.7) : 0;
+    const asked = does('asks') ? span(v, 1.1, 1.5, 2.3, 2.7) : 0;
+    const nods = does('calls') ? span(v, 1.2, 1.45, 1.55, 1.8) + 0.7 * span(v, 1.8, 2.0, 2.1, 2.4) : does('brings') ? span(v, 3.7, 3.95, 4.05, 4.4) : 0;
     people.forEach((p, i) => {
-      const { at, turn, lean } = PEOPLE[i];
+      const { at: post_, turn, lean } = PEOPLE[i];
       const [turns, bends, busy_] = settles(clock, { seed: 40 + i, every: [1.8, 5], takes: 0.8, many: 3 });
-      const waits = clamp(waits_ * 1.4 - i * 0.1);
+      const waits = clamp(waits_ * 1.4 - i * 0.07);
       const fetches = i === 3 ? takes : 0;
       const works_ = 1 - waits;
+      const s = { x: post_[0], z: post_[1], r: turn };
+      let walks = 0;
+      if (errand?.who === i) {
+        Object.assign(s, errand.way(v));
+        const [m, n] = [errand.way(v - 0.05), errand.way(v + 0.05)];
+        walks = clamp(Math.hypot(n.x - m.x, n.z - m.z) / 0.1 / 0.7);
+      }
+      const steps = i === 3 ? seg(there, 0, 0.8, ease.sine) : 0; // from the trolley towards the bed
+      Object.assign(s, { x: s.x - 0.8 * steps, z: s.z + 0.1 * steps });
+      const near = i < 2 ? 1 : i === 2 ? mix(does('brings') ? span(v, 2.7, 3.3, 5.6, 6.1) : 0, 1, wanted) : 0; // how far their hands are with the child
+      if (i === 2) {
+        for (const f of ['x', 'z', 'r']) s[f] = mix(s[f], BEDSIDE[f], wanted);
+        walks = Math.max(walks * (1 - wanted), 4 * wanted * (1 - wanted));
+      }
+      const at = [s.x, s.z];
       p.scale.setScalar(SIZE);
-      p.position.set(at[0], 0, at[1]);
+      const step = (s.x + s.z) * 3.4;
+      p.position.set(at[0], 0.05 * Math.abs(Math.sin(step)) * walks, at[1]);
       const toThing = Math.atan2(holds.x - at[0], holds.z - at[1]);
-      p.rotation.set(0, mix(turn, toThing, fetches) + (i === 2 ? 0.55 * (raised * (1 - seg(has, 0.92, 1))) : 0), 0);
-      p.lean((lean + 0.12 * bends) * works_ + 0.1 * fetches * (1 - there)).bob(clock, i);
-      // To the camera that has given up they all look, and wait.
+      // To the camera that has given up they all look, and wait; who has their back to it turns round.
       b.set(DOCK.x - at[0], 0, DOCK.z - at[1]);
-      const aside = clamp(((Math.atan2(b.x, b.z) - p.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI, -1.1, 1.1);
-      p.look(mix(0.22 * turns * works_, aside, waits), 2 * mix(0.55 - 0.1 * fetches, -0.12, waits));
-      p.parts.head.position.y -= 0.06 * works_;
+      const round = ((Math.atan2(b.x, b.z) - s.r + Math.PI * 5) % (Math.PI * 2)) - Math.PI;
+      if (i > 1) s.r += (round - clamp(round, -0.6, 0.6)) * waits;
+      p.rotation.set(0, mix(s.r, toThing, fetches) + (i === 2 ? 0.55 * (raised * (1 - seg(has, 0.92, 1))) : 0), 0);
+      p.lean((lean + 0.12 * bends) * works_ + 0.1 * fetches * (1 - there) + (i === 2 ? 0.12 * near : 0)).bob(clock, i);
+      p.rotation.z = 0.045 * Math.sin(step) * walks;
+      const aside = clamp(((Math.atan2(b.x, b.z) - p.rotation.y + Math.PI * 5) % (Math.PI * 2)) - Math.PI, -1.1, 1.1);
+      // Down at their work; up when they walk, when they call, when they are called.
+      const heeds = i === 0 ? Math.max(offers, calls, asked) : i === 1 ? calls : 0;
+      const down = i < 2 ? 0.55 - 0.35 * heeds + 0.3 * nods * (i === 0 ? 1 : 0) : i === 2 ? mix(0.4, 0.5, near) : i === 3 ? 0.45 : i === 4 ? 0.02 : mix(0.42 * clamp(0.5 + 1.2 * turns), 0.5 * clamp(0.6 + Math.sin(v * 1.9)), clamp(writes));
+      const side = i === 0 ? -0.75 * offers + 0.8 * calls - 0.95 * asked : i === 1 ? 0.9 * calls : i === 4 ? clamp(swingTo(s, PEOPLE[0].at), -1.3, 1.3) * calls : 0;
+      p.look(mix((i > 3 ? 0.12 : 0.22) * turns * works_ * (1 - walks) + side, aside, waits), 2 * mix(down * (1 - 0.85 * walks) - 0.1 * fetches, -0.12, waits));
+      p.parts.head.position.y -= 0.06 * works_ * (1 - walks);
       const busy = 1.4 * busy_ * works_;
       const one = { x: at[0], z: at[1], turn: p.rotation.y, lean: p.rotation.x / 0.3 };
-      const on = ([x, y, z], more = 0) => grasp(one, [x, y, z + more]).map((v) => v / SIZE);
-      const [hl, hr] = TOUCH[i];
+      const on = ([x, y, z], more = 0) => grasp(one, [x, y, z + more]).map((w) => w / SIZE);
+      const [hl, hr] = TOUCH[Math.min(i, 2)];
       const rest = [[-0.4, 0.55, 0.14], [0.4, 0.55, 0.14]];
+      const me = { x: at[0], z: at[1], r: p.rotation.y };
       let [l, r] = [on(hl, i ? 0.05 * busy : 0), on(hr, i ? 0.05 * busy : 0)];
+      if (i === 2) {
+        // At the counter; with the tray; and at the child.
+        const post2 = 1 - clamp(Math.hypot(at[0] - post_[0], at[1] - post_[1]) / 0.3);
+        const own_ = [lays(rest[0], [[post2 * works_, on([COUNTER.x + 0.28, COUNTER.y + 0.09, COUNTER.z - 0.42 + 0.07 * busy])]]), lays(rest[1], [[post2 * works_, on([COUNTER.x + 0.24, COUNTER.y + 0.09, COUNTER.z + 0.34 + 0.09 * busy])]])];
+        const held_ = from_(me, 0.12, 1.24, 0.82);
+        c.set(-1.2, 1.5, -0.6);
+        tray.position.set(...TRAY.map((w, n) => mix(w, mix(held_[n], c.getComponent(n), offers), carries)));
+        tray.rotation.y = mix(Math.PI / 2, me.r, carries);
+        const edge = (d_) => on(from_({ x: tray.position.x, z: tray.position.z, r: me.r }, d_, tray.position.y - 0.02, 0));
+        [l, r] = [lays(own_[0], [[carries * (1 - near), edge(-0.27)], [near, l]]), lays(own_[1], [[near * wanted, r], [carries, edge(0.27)]])];
+      }
       if (i === 3) {
+        // Behind the trolley, until something is needed.
+        [l, r] = [on([TROLLEY.x - 0.55 + 0.1 * busy, TROLLEY.y + 0.1, TROLLEY.z - 0.3]), on([TROLLEY.x + 0.2, TROLLEY.y + 0.1, TROLLEY.z - 0.24 + 0.08 * busy])];
+        l = lays(l, [[there, on([0.72, 1.05, 0.12])]]);
         r = lays(r, [[takes, on([holds.x + 0.12, holds.y - 0.15, holds.z - 0.06])]]);
+      }
+      if (i === 4) {
+        l = lays(rest[0], [[calls, [-0.42, 1.12 + 0.05 * Math.sin(v * 5), 0.28]]]);
+        r = lays(rest[1], [[works_ * clamp(0.5 + 1.3 * turns), on([3.32, 1.68, -2.0])]]);
+      }
+      if (i === 5) {
+        log.position.set(...from_(me, -0.1, 1.2, 0.68));
+        log.rotation.set(-0.75, me.r + Math.PI, 0); // turned to who has it
+        l = on(from_(me, -0.36, 1.14, 0.66));
+        r = lays(on(from_(me, 0.17, 1.12, 0.66)), [[writes, on(from_(me, -0.05 + 0.1 * Math.sin(v * 7), 1.3 - 0.05 * seg(v, 5, 7), 0.56))]]);
       }
       if (i === 2) {
         const up = raised * (1 - seg(has, 0.92, 1));
@@ -602,7 +704,7 @@ export default function recorded({ scene }) {
         c.set(...carried);
         r = lays(r, [[up, on([carried[0] - 0.16, carried[1] - 0.08, carried[2]])], [fans, on([DOCK.x - 0.42 + wind * 0.4, DOCK.y + 0.05, DOCK.z + 0.35 + wind])]]);
       }
-      p.hands(lays(l, [[i === 0 || i === 1 ? 0 : waits * 0.8, rest[0]]]), r);
+      p.hands(lays(l, [[i < 2 || i === 5 ? 0 : waits * 0.8, rest[0]]]), lays(r, [[i === 3 || i === 4 ? waits * 0.8 : 0, rest[1]]]));
     });
     balloon.position.set(-0.2, 0.32, -0.12);
     balloon.scale.set(1 + 0.05 * breath_, 1 - 0.28 * breath_, 1 - 0.2 * breath_);
@@ -618,7 +720,7 @@ export default function recorded({ scene }) {
     room.worldToLocal(d);
     // (Whoever wears it looks where something is being done.)
     const [gx, gy] = settles(clock, { seed: 61, every: [1.2, 3.2], takes: 0.5, many: 2 });
-    sets(WORN, { at: d.toArray(), to: [mix(0.1, held.x - 0.25, takes) + 0.1 * gx, mix(1.18, held.y - 0.2, takes) + 0.05 * gy, mix(-0.05, held.z - 0.1, takes)], open: 0.72, ends: 0.95 });
+    sets(WORN, { at: d.toArray(), to: [mix(TROLLEY.x - 0.1, held.x - 0.25 * there, takes) + 0.1 * gx, mix(1.05, held.y - 0.2, takes) + 0.05 * gy, mix(TROLLEY.z - 0.05, held.z - 0.1, takes)], open: 0.72, ends: 0.95 });
     small.visible = has > 0.001;
     small.position.copy(c).lerp(DOCK, caught);
     sets(SMALL, { at: DOCK.toArray(), to: [1.2, 0.98, -0.5], open: 0.74, ends: 0.72 });
@@ -812,7 +914,7 @@ export default function recorded({ scene }) {
       const k = prev == null ? 1 : seg(since, 0.5, 2.1, ease.sine);
       const is = [0, 1, 2, 3].map((u) => (u === unit ? k : u === prev ? 1 - k : 0));
       room.position.x = away;
-      state = { unit, prev, since: since - (waited[unit] ?? 0), prevSince, clock, is, k, was };
+      state = { unit, prev, since: since - (waited[unit] ?? 0), prevSince, clock, is, k, was, watch: t - 5 }; // (`watch`: from when the screen hangs; till then everybody stays where he expects them)
       const { warm } = pose(state);
       const secs = state.since;
 

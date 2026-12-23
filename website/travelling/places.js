@@ -7,7 +7,8 @@
  *
  * WHOSE WORDS THESE ARE
  * - `h` (the answer in a few words) and `b` (one to three sentences) were
- *   shortened by Claude from each unit's own page in
+ *   paraphrased by Claude, as the unit itself would say it ("we"; the question says "you"),
+ *   from its own page in
  *   docs-content/level-1-fundamentals/4.-learning-from-success-stories/
  *   (`page` in UNITS). An answer that comes from elsewhere says so in
  *   `from`: names in SOURCES, with "own" for the unit's page when that
@@ -239,21 +240,21 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Every birth, hands only.",
-        b: "Two fixed cameras film each stabilization: hands and infant, no sound. Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound.",
-        parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "Intubations, surfactant and lines are filmed with a room camera or glasses, with faces and sound."],
+        b: "Two fixed cameras film each stabilization: hands and infant, no sound. We film intubations, surfactant and lines with a room camera or glasses, with faces and sound.",
+        parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "We film intubations, surfactant and lines with a room camera or glasses, with faces and sound."],
         film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
       {
-        h: "The longest list.",
-        b: "Delivery-room care, breathing support, lines, punctures, surgery. Fixed cameras and glasses, with faces and sound.",
+        h: "Ours is a long list.",
+        b: "We film delivery-room care, breathing support, lines, punctures and surgery. With fixed cameras and glasses, faces and sound.",
       },
       {
         h: "The bed, from above.",
-        b: "A bird’s-eye view of the resuscitation bed, a wide angle and the monitor, with sound. Mobile and eye-tracking devices on the unit.",
+        b: "We have a bird’s-eye view of the resuscitation bed, a wide angle and the monitor, with sound. On the unit we use mobile and eye-tracking devices.",
       },
       {
         h: "One camera, on magnets.",
-        b: "A single action camera fixed to the resuscitaire, with a wide lens that also takes in the monitor. It overheats.",
+        b: "We fix a single action camera to the resuscitaire. Its wide lens also takes in the monitor. It does overheat.",
       },
     ],
     under: [["Paper 1", "Narrative review"], ["Toolbox 6", "Recording equipment"]],
@@ -269,17 +270,17 @@ export const QUESTIONS = [
       {
         h: "The people in it.",
         from: ["Toolbox 10"],
-        b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
+        b: "They watch it with our coordinator before anyone else does, and decide whether it goes to a session.",
         film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
       null,
       {
         h: "Whoever wants to.",
-        b: "Staff can watch their own recordings alone, or come to a session.",
+        b: "Our staff can watch their own recordings alone, or come to a session.",
       },
       {
         h: "One to one.",
-        b: "Ten private coaching sessions so far, and a study of them under way.",
+        b: "We’ve had ten private coaching sessions so far, and a study of them is under way.",
       },
     ],
     under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
@@ -295,22 +296,22 @@ export const QUESTIONS = [
       {
         h: "Doctors and nurses, together.",
         from: ["own", "Toolbox 2.3"],
-        b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
+        b: "We take thirty minutes every other week, at the nurses’ handover. There are about seventeen of us, the recorded staff among them.",
         film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
       {
         h: "Everyone who gives care.",
-        b: "Review with staff of all disciplines. How often is not said.",
+        b: "We review with staff of all disciplines.",
       },
       {
-        h: "The fellows run it.",
-        b: "Unit-wide review six times a year, led by fellows.",
+        h: "Our fellows run it.",
+        b: "Six times a year they lead a review for the whole unit.",
       },
       {
         h: "Doctors and nurses, apart.",
-        b: "Sessions for junior doctors and for nurses are held separately. A few are mixed.",
+        b: "We hold sessions for junior doctors and for nurses separately. A few are mixed.",
         parts: ["Sessions for junior doctors.", "Sessions for nurses."],
-        all: "Held separately. A few are mixed.",
+        all: "We hold them separately. A few are mixed.",
       },
     ],
     under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "The session"]],
@@ -324,24 +325,24 @@ export const QUESTIONS = [
     lead: "But you’re not the only one in it.",
     cells: [
       {
-        h: "You ask them three times.",
+        h: "We ask them three times.",
         b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and then the video isn’t used.",
         parts: ["Before recording.", "After it.", "Before a session."],
         all: "Anyone can say no at any of the three, and then the video isn’t used.",
       },
       {
-        h: "You ask, they say so.",
-        b: "The staff involved give their consent out loud.",
+        h: "We ask, they say so.",
+        b: "The staff involved give us their consent out loud.",
       },
       {
-        h: "You let them know.",
-        b: "They don’t have to agree to being recorded, or to the review. To teach with the video outside the unit, you do ask.",
+        h: "We let them know.",
+        b: "They don’t have to agree to being recorded, or to the review. To teach with the video outside our unit, we do ask.",
       },
       {
         h: "First a word, then a signature.",
-        b: "A verbal yes before filming and a firmer one before review. The session’s sign-in sheet doubles as agreement to its rules.",
+        b: "We get a verbal yes before filming and a firmer one before review. Our sign-in sheet doubles as agreement to the session’s rules.",
         parts: ["A verbal yes before filming.", "A firmer one before review."],
-        all: "The session’s sign-in sheet doubles as agreement to its rules.",
+        all: "Our sign-in sheet doubles as agreement to the session’s rules.",
       },
     ],
     under: [["Paper 2", "What it is like"], ["Paper 4", "The guideline"]],
@@ -355,20 +356,20 @@ export const QUESTIONS = [
     lead: "And then there’s the family.",
     cells: [
       {
-        h: "If you can see them, you ask.",
-        b: "The recording is there to improve care, so nobody is asked for consent beforehand. Can you see family in it? Then you ask them before anyone reviews it.",
+        h: "If we can see them, we ask.",
+        b: "We record to improve care, so we don’t ask for consent beforehand. Can we see family in it? Then we ask them before anyone reviews it.",
       },
       {
         h: "They can say no.",
-        b: "Parents aren’t asked, but they do get a questionnaire. With that they can opt out.",
+        b: "We don’t ask parents, but we do give them a questionnaire. With that they can opt out.",
       },
       {
         h: "They agree when they come in.",
-        b: "It’s part of the consent on admission, and they can opt out. To use a video after 28 or 45 days, you ask them again.",
+        b: "It’s part of the consent on admission, and they can opt out. To use a video after 28 or 45 days, we ask them again.",
       },
       {
-        h: "To teach, you don’t have to ask.",
-        b: "There’s been a waiver for teaching and quality since 2019. For research or a conference, you do ask.",
+        h: "To teach, we don’t have to ask.",
+        b: "We’ve had a waiver for teaching and quality since 2019. For research or a conference, we do ask.",
       },
     ],
     under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
@@ -382,20 +383,20 @@ export const QUESTIONS = [
     lead: "Now look after it.",
     cells: [
       {
-        h: "Until you’ve used it.",
-        b: "Recordings with faces are deleted after use. Hands-only recordings stay in the medical record.",
-        parts: ["Recordings with faces are deleted after use.", "Hands-only recordings stay in the medical record."],
+        h: "Until we’ve used it.",
+        b: "We delete recordings with faces after use. Hands-only recordings stay in the medical record.",
+        parts: ["We delete recordings with faces after use.", "Hands-only recordings stay in the medical record."],
       },
       null,
       {
         h: "A month, or a little longer.",
-        b: "Deleted after 28 days at one hospital and 45 at the other, unless parents consent to longer.",
-        parts: ["Deleted after 28 days at one hospital.", "After 45 at the other."],
+        b: "One of our hospitals deletes it after 28 days and the other after 45, unless parents consent to longer.",
+        parts: ["One of our hospitals deletes it after 28 days.", "The other after 45."],
         all: "Unless parents consent to longer.",
       },
       {
         h: "Seven years. The state says so.",
-        b: "All that time it’s kept under a project number.",
+        b: "All that time we keep it under a project number.",
       },
     ],
     under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
@@ -410,19 +411,19 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Yes. They can even have a copy.",
-        b: "Parents can watch the hands-only recording of their child’s birth and ask for a copy. What they say goes into the sessions.",
+        b: "Parents can watch the hands-only recording of their child’s birth and ask for a copy. What they tell us goes into our sessions.",
       },
       {
-        h: "Yes, you watch it with them.",
-        b: "The recordings are also there to go through with parents.",
-      },
-      {
-        h: "No, not here.",
-        b: "Videos are not shown to parents.",
+        h: "Yes, we watch it with them.",
+        b: "We also use the recordings to go through with parents.",
       },
       {
         h: "No, not here.",
-        b: "Recordings are not shared with parents.",
+        b: "We don’t show videos to parents.",
+      },
+      {
+        h: "No, not here.",
+        b: "We don’t share recordings with parents.",
       },
     ],
     under: [["den Boer 2021", "Parents who watched"], ["Toolbox 13.3", "Parents’ view"]],
@@ -436,15 +437,15 @@ export const QUESTIONS = [
     lead: "Was it worth it?",
     cells: [
       {
-        h: "They do three things differently.",
+        h: "We do three things differently.",
         from: ["Paper 3"],
-        b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
-        parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
-        all: "Each was checked on a later recording.",
+        b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. We checked each on a later recording.",
+        parts: ["We moved the gloves away from the sink.", "We gave commands one meaning.", "We take a time-out before procedures."],
+        all: "We checked each on a later recording.",
         film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {
-        h: "They took three things home.",
+        h: "We took three things home.",
         from: ["Paper 6"],
         b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
         parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],

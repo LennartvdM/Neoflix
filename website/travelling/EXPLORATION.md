@@ -33,7 +33,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
 - The new sentences of the story (round 47, and `notes` and `teach` in 61) are
-  Claude's, on your outline. So are the eight lines that lead in, and the answers of the second half (117).
+  Claude's, on your outline. So are the eight lines that lead in, and the answers, now in each unit's own "we" (117, 118): do the units agree to being paraphrased like that?
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
   among the eight questions; the researcher's film spends much of its time on
   both.
@@ -57,6 +57,21 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 118. Stations, and a hall as you find it
+Four remarks of the owner, on 117.
+- *"Still clipping and intersecting"* (the three rooms). Two causes. The rooms slid apart when one opened, and so into
+  each other; and the walls of 116 had square corners in a round frame. Each is one shell now, and only comes
+  forward. They got dark at once: with these shadows whatever receives one also gives one.
+- *"The overview camera earns its role better if the assistants are walking around … the bridge of a navy vessel."* They
+  stood in a ring round the bed, so there was nothing to oversee. Everybody has a post now, and one errand
+  at a time goes on. The camera hangs higher and more to the front, and we stay in it twice as long: long enough to see somebody go.
+- *"More realistic if the filled seats are scattered."* Thirty seats, seventeen people.
+- *"'We ask them three times' rather than the proverbial you … as paraphrased quotes."* All answers. That undoes "spoken to
+  you" of 117: the lines that lead in still are, the answers are the unit talking. The panel says "Paraphrased from".
+- **Found on the way.** Whoever pushes the screen to the first look came in at the depth where the crew now has its posts, and
+  went through two of them. They come round the front (`lane` in `brings.js`).
+- **Learned.** An overview only says something when what it looks at is spread out.
 
 ### 117. The second half gets a plot
 The owner: the privacy part is "a lot of slides and … narratively hard to follow", "it's one chapter …

@@ -445,7 +445,9 @@ Parts: your hands, your words, your way with a patient.
 ### wider: "It isn't only about surgery. Film what you want to pass on."
 - *Journey.* The screen with its ribbon goes along, over his head, and is set down
   before three small stages.
-- Each stage has walls and a ceiling: whichever is at the front never shows the one behind it.
+- Each stage is one shell, front to back, with the round corners of its frame: nothing of it
+  sticks out. **Never sideways, never wider than its own place**: whatever is at the front, there is air
+  between any two (the owner, 2026-12-23: "still clipping and intersecting"). Its roof gives no shadow.
 - *Place.* Someone by a bed, listening to who lies in it. Someone walking
   backwards before a person who learns to walk again, hands out, not
   touching. Someone showing a parent how to hold their child, who then lets
@@ -512,10 +514,16 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
 - *Leiden: "Every birth, hands only."* Two, on
   either side, so close that there are hands and a child and hardly a face; the monitor; and
   the room camera, for when somebody brings a line.
-- *Some are close, some have everybody.* High in the corner hangs a room camera, wide:
+- *Everybody has a post* (the owner, 2026-12-23: "disciplined and purposeful and restrained, only moving
+  when they need to … More like the bridge of a navy vessel on their stations"). One at the head
+  and one across have their hands on the child, and stay. One at the counter, one behind the trolley, one at the
+  monitor, one with the log, at the back. **One errand at a time** (`WATCH`): something is brought;
+  the monitor's numbers are written down; what was that?; a number called out, a nod. Each has a lane of their
+  own, and is back at the post after it. When the camera gives up, all of them wait.
+- *Some are close, some have everybody.* From the ceiling hangs a room camera, wide:
   the whole crew, and how they work together (the owner, 2026-12-23: "A few of the cameras are meant to be
   wide-angled room shots purely to show coordination of the entire crew").
-- *Vienna: "The longest list."* The room camera, then the glasses, for longer, your own hand before you:
+- *Vienna: "Ours is a long list."* The room camera, then the glasses, for longer, your own hand before you:
   one thing after another is taken from the trolley, held at the child (never up before the
   glasses: then it is a shape, not a thing), laid back. The last three
   stay behind as pictures of their own.
@@ -548,15 +556,16 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   third, and the box grows into a screen while rows of seats fill with
   people coming from both sides.
 - *Leiden: "Doctors and nurses, together."* A lecture theatre (the owner: "not on
-  a flat floor"): three rows with desks, each a step higher, and it goes on up
-  past us. For another unit it sinks into the floor. Seventeen people in curved
-  rows, the two tones mixed all through. (They come at the nurses'
+  a flat floor"): four rows with desks, each a step higher. For another unit it sinks
+  into the floor. Thirty seats and seventeen people, sat down as in any lecture hall (the owner: "some
+  participants cluster some disperse arbitrarily"): a few together, a few alone, hardly anybody at the front,
+  empty chairs between (`HALL`, `FREE`), the two tones mixed all through. (They come at the nurses'
   handover: one shift comes in as the other goes.) Whoever says something has
   a balloon over their head (`chat` in `asks.js`), and the one it is for looks up.
 - *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
   of people, the rows running out into the void on both sides: how often
   is not said, how many neither.
-- *Philadelphia: "The fellows run it."* A few of the younger ones step out
+- *Philadelphia: "Our fellows run it."* A few of the younger ones step out
   of the rows and stand at the front; from them the talk starts. Beside
   the screen a year goes by on a calendar; every other month is marked, and then
   the whole room is with them: six times a year.
@@ -579,6 +588,8 @@ should feel all nearby"; "Find the narrative, the plot in it".) You are not the 
   there's the family. Now look after it. There's one more audience. Was it worth it?
 
 ### family and staff: who is asked, and how they say it
+(The answers are said by the unit itself: "we", in the present, a paraphrase and never a quote. The owner:
+"like 'we ask them three times' rather than the proverbial you as that's dogmatic". The question stays "you": it is the visitor's, to them.)
 
 (Until 2026-12-23 a recording went through porcelain gates here. The owner:
 "These gates are very cerebral btw. I don't like it". **Nothing stands for an
@@ -587,22 +598,22 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   there already. He asks: a balloon with a question mark. They answer: a
   tick, a cross. Over the screen is a blind, and his hand is on it: down is not
   to be seen, up is. Paper is paper: held out, read, signed.
-- *family, Leiden: "If you can see them, you ask."* Hands only: it plays, nobody is asked. Then the
+- *family, Leiden: "If we can see them, we ask."* Hands only: it plays, nobody is asked. Then the
   mother is in the picture herself. She points. Down goes the blind; they are
   asked; up it goes.
 - *Vienna: "They can say no."* It plays. They get a sheet and read it. Mostly
   it goes back; now and then it is a no, and that one is covered.
 - *Philadelphia: "They agree when they come in."* She signs, the blind goes up. A
   calendar counts to 28: down goes the blind, and he asks again.
-- *Melbourne: "To teach, you don't have to ask."* It plays. Someone comes for a study, someone for a
+- *Melbourne: "To teach, we don't have to ask."* It plays. Someone comes for a study, someone for a
   hall; for each he asks. A yes is a small copy to take along.
-- *staff, Leiden: "You ask them three times."* With the camera in his hand, with the
+- *staff, Leiden: "We ask them three times."* With the camera in his hand, with the
   recording, with the others there to see it. Three plates, three ticks. (The
   third time she looks at us first.) In one round of three somebody says no: the
   blind stays down. No blame, no drama.
-- *Vienna: "You ask, they say so."* The one says it, the other says it. Later both begin
+- *Vienna: "We ask, they say so."* The one says it, the other says it. Later both begin
   to speak, and both stop.
-- *Philadelphia: "You let them know."* He says it, they nod. When someone from
+- *Philadelphia: "We let them know."* He says it, they nod. When someone from
   elsewhere wants it there is a hand up: first ask.
 - *Melbourne: "First a word, then a signature."* A yes, and the camera goes on. A name,
   and the blind goes up; he was a little early, she had not finished.
@@ -619,7 +630,7 @@ Somebody of the unit stands with it in all four, and gives the answer.)
   falls on them. They lean in, one hand on the other's. A small copy is
   handed over his head into his lap, and stays there. What they say (a balloon) is
   written down, and the note goes on the screen's edge: up to four, and they stay.
-- *Vienna: "Yes, you watch it with them."* It turns to them, and they watch together.
+- *Vienna: "Yes, we watch it with them."* It turns to them, and they watch together.
 - *Philadelphia, Melbourne: "No, not here."* It keeps its back to them (its plain
   porcelain back), and goes on a little. The parents have the child
   itself: it is with them, breathing. Now and then one of them asks (a question mark), and
@@ -635,7 +646,7 @@ child only.)
 - *Journey.* The light goes round: shadows wheel slowly over the floor,
   a day, another day (you may add a light of your own that moves). The
   recording stands still in it.
-- *Leiden: "Until you've used it."* Two recordings side by side: one with
+- *Leiden: "Until we've used it."* Two recordings side by side: one with
   heads in it, one with hands only. Some people come, watch, and go. The
   one with heads lets go of itself, bead by bead, upward. The other
   slides into a drawer of a slim white cabinet (the medical record).
@@ -657,12 +668,12 @@ a leaf is torn off, comes down, and lies there.)
 boxes and arcs. "Very cerebral", as the gates were. **What changes is what people
 do, so they do it**, and it stays changed: nothing here is told twice.)
 - *Journey.* Somebody pushes the recording there; they stand there already.
-- *Leiden: "They do three things differently."* One room, three things. Somebody lifts the
+- *Leiden: "We do three things differently."* One room, three things. Somebody lifts the
   box of gloves away from the water. A word is said and two hold up two different
   things; said again, and it is the same one. Two at work; one says stop, all
   hands halt. Somebody with the camera on comes by and has a look at each.
   Afterwards a hand still goes to where the gloves always were.
-- *Vienna: "They took three things home."* Two recordings, a table between them. Somebody
+- *Vienna: "We took three things home."* Two recordings, a table between them. Somebody
   from Leiden fetches a thing, shows what it does; somebody from Vienna puts it on
   their own trolley. Three times. Later Vienna tries one of them again.
 - *Philadelphia: not here yet.* Somebody pins a clean sheet on the board, steps aside and shows it to us:

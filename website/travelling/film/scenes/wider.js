@@ -49,8 +49,12 @@ const PLACES = [
   { x: 0, y: UP, z: -0.95, turn: 0, w: 3.2 },
   { x: 3.05, y: UP, z: -0.9, turn: -0.07, w: 2.5 },
 ];
-/** The one that shows something: that much nearer, and larger. */
-const FRONT = { z: 0.35, s: 1.04 };
+/**
+ * As they stand there, and the one that shows something: that much nearer, and larger. **Never sideways, and
+ * never wider than its own place**: whatever is at the front, there is air between any two of them.
+ */
+const RESTS = 0.92;
+const FRONT = { z: 0.45, s: 1 };
 /** Off the stool, under the box, along with it, down with it; and off, to what comes next. */
 const walks = poses([
   [0, { x: 2.14, y: 0.27, z: 1.13, turn: -0.9, tall: 1, lean: 0 }], [0.18, { tall: 0.86 }], [0.4, { x: 2.35, y: 0, z: 1.75, turn: -1.1, tall: 1.05 }], [CATCH[0] + 0.1, { tall: 0.92 }],
@@ -59,7 +63,7 @@ const walks = poses([
   [PUTS[1] + 0.55, { turn: 0.1 }], [PUTS[1] + 0.8, { turn: 0.25 }], [PUTS[1] + 1.5, { turn: -Math.PI / 2, x: FLOOR_AT.x }], [PUTS[1] + 5.4, { x: -10.5, z: 2.6 }],
 ]);
 /** And the one the visitor points at: well before the others. */
-const OPENED = { z: 1.0, s: 1.1, in: 0.36 };
+const OPENED = { z: 0.7, s: 1 };
 const COMES = 1.1; // seconds, to the front and back
 /** When each begins, after arriving. The one before stays at the front until its point is made: eyes level, off the ball. */
 const BEGINS = [0.2, 14.2, 26.4];
@@ -77,34 +81,31 @@ function stage(tone, W) {
   const white = clay('#f3f6fc');
   const frame = rim(W, H, 0.3, 0.1, white, { r: 0.26 });
   frame.position.set(0, H / 2, 0.42);
-  const back = slab(W - 0.06, H - 0.06, 0.06, clay(tone), { r: 0.24 });
+  const back = slab(W - 0.1, H - 0.1, 0.06, clay(tone), { r: 0.21 });
   back.position.set(0, H / 2, -0.72);
-  const floor = slab(W - 0.14, 1.2, 0.08, clay('#e8eefa'), { r: 0.12 });
+  const floor = slab(W - 0.16, 1.1, 0.08, clay('#e8eefa'), { r: 0.05 });
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0.1, -0.12);
-  // It is shut at its sides and on top: what stands beside it is not to be seen through it (the owner,
-  // 2026-12-23: "they should mask each other in the backdrop when they're at front so they don't intersect").
-  const wall = clay(tone);
-  const walls = bake(together(...[-1, 1].map((side) => {
-    const o = slab(0.05, H - 0.2, 1.1, wall, { r: 0.02, bevel: 0.01 });
-    o.position.set(side * (W / 2 - 0.06), H / 2, -0.2);
-    return o;
-  }), (() => {
-    const o = slab(W - 0.3, 0.05, 1.1, wall, { r: 0.02, bevel: 0.01 });
-    o.position.set(0, H - 0.06, -0.2);
-    return o;
-  })()));
-  walls.traverse((o) => (o.castShadow = false)); // (it stays light in there)
+  // One shell from front to back, with the frame's own round corners: nothing of it sticks out, and what
+  // stands beside it is not to be seen through it. (The owner, 2026-12-23: "they should mask each other in
+  // the backdrop", and, when there were loose walls in it with square corners: "still clipping and intersecting".)
+  const shell = rim(W - 0.03, H - 0.03, 1.18, 0.07, clay(tone), { r: 0.245 });
+  shell.position.set(0, H / 2, -0.17);
   const inside = new THREE.Group();
   inside.position.set(0, 0.14, -0.15);
-  g.add(bake(together(frame, back, floor)), walls, inside);
+  // It stays light in there: its roof and frame give no shadow. (With these soft shadows whatever
+  // receives one gives one too, so both are off.) On the back and the floor the people have theirs.
+  const round = bake(together(frame, shell));
+  round.castShadow = round.receiveShadow = false;
+  g.add(round, bake(together(back, floor)), inside);
   return { g, inside };
 }
 export default function wider({ scene }) {
   const group = new THREE.Group();
-  const acts = [[bedside, '#c9d6fb'], [walking, '#cfe9ec'], [holding, '#d3dcf6']].map(([act, tone], i) => {
+  const acts = [[bedside, '#aebff2'], [walking, '#aed6dc'], [holding, '#bccaf0']].map(([act, tone], i) => {
     const { g, inside } = stage(tone, PLACES[i].w);
     group.add(g);
+    if (act === bedside) inside.scale.setScalar(0.95); // (the bed is as long as the room is wide)
     return { g, play: act(inside), at: PLACES[i] };
   });
   const step_ = slab(9.1, 2.5, UP, clay('#dfe7f7'), { r: 0.3 });
@@ -251,11 +252,11 @@ export default function wider({ scene }) {
         const u = nudged - i * 0.16;
         const hop = u > 0 && u < 0.9 ? Math.sin(Math.PI * clamp(u / 0.42)) + 0.3 * Math.sin(Math.PI * clamp((u - 0.42) / 0.26)) : 0;
         const front = mine ? OPENED : FRONT;
-        const grown = mix(1, front.s, shows) * (1 + 0.05 * hop);
+        const grown = mix(RESTS, front.s, shows) * (1 + 0.05 * hop);
         const z = stands.z + front.z * shows + 0.7 * hop;
         if (mine ? open === i : shows > 0.5) tells.now = i;
         tells.at.push([stands.x, stands.y + H * grown + 0.3, z]);
-        g.position.set(stands.x + there - Math.sign(stands.x) * (front.in ?? 0) * shows, stands.y + 0.26 * hop, z);
+        g.position.set(stands.x + there, stands.y + 0.26 * hop, z);
         g.rotation.set(0, stands.turn, 0.025 * hop * (i % 2 ? -1 : 1));
         g.visible = here > 0.002;
         g.scale.setScalar(grown);
