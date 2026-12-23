@@ -15,9 +15,13 @@
  * PLACE. Leiden: two arms, two frames, close on hands and child; now and
  * then it opens wide, with the heads and their voices. Vienna: everyone
  * brings another piece of the work, a long row out of the distance, each
- * in the picture for a while. Philadelphia: straight from above, hands
- * from all sides. Melbourne: one small camera, caught by the warmer; it
+ * in the picture for a while. Philadelphia: straight from above, four
+ * of them with their hands on it. Melbourne: one small camera, caught by the warmer; it
  * sees as far as the monitor, gets warm, cools, goes on.
+ *
+ * What they do is their own work, with their own hands: one gives breaths (the
+ * balloon goes with the child's own breath), one holds it and feels. (Until
+ * 2026-12-23 loose forearms hung over the bed, and in Leiden's "hands only" one saw the faces.)
  *
  * And in each, once, late, something everyone on a ward has seen. The
  * camera gives up and they all stand and wait for it; one in the long row
@@ -39,7 +43,8 @@ import { SCREEN_DEEP } from '../hero.js';
 import { grasp, hold as lays } from '../acting.js';
 import { settles } from '../improv.js';
 import { repertoire } from './repertoire.js';
-import { HEAD, INK, ROLE, ball, capGeometry, clamp, clay, ease, grow, hand, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, voice } from '../kit.js';
+import { HEAD, INK, ROLE, ball, breath, capGeometry, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
+import { chat } from './asks.js';
 
 /** Into the recording: all of the window at `FULL`, letting go of us from `OUT[0]`. The seconds after `IN` are those of the search. */
 const FULL = 1.75;
@@ -249,17 +254,18 @@ const along = (u, out) => {
 const SIZE = 1.68; // of the people
 // `wait`: how the head turns (sideways, down) to Melbourne's camera, and when.
 const PEOPLE = [
-  { at: [-1.05, 0, -1.35], turn: 0.28, tone: ROLE.doctor, lean: 0.5, wait: [0.72, -0.5, 6.9] },
-  { at: [1.05, 0, -1.4], turn: -0.28, tone: ROLE.nurse, lean: 0.5, wait: [-0.72, -0.5, 7.7] },
+  { at: [-0.82, 0, -1.22], turn: 0.28, tone: ROLE.doctor, lean: 0.5, wait: [0.72, -0.5, 6.9] },
+  { at: [0.78, 0, -1.24], turn: -0.28, tone: ROLE.nurse, lean: 0.5, wait: [-0.72, -0.5, 7.7] },
   { at: [-3, 0, -0.35], turn: 1.25, tone: ROLE.nurse, lean: 0.25, wait: [0.3, -0.4, 7.3] },
   { at: [2.45, 0, 0.35], turn: -1.1, tone: ROLE.doctor, lean: 0.4, wait: [0, 0, 7] },
 ];
-/** The hands of the others, seen from above: where they come from, and when. */
-const HELPING = [
-  { turn: 180 + 30, at: [-0.4, 1.12, -0.32], cuff: ROLE.doctor, side: 1 },
-  { turn: 180 - 32, at: [0.42, 1.12, -0.32], cuff: ROLE.nurse, side: -1 },
-  { turn: -90, at: [-0.66, 1.1, -0.12], cuff: ROLE.nurse, side: 1 },
-  { turn: 82, at: [0.74, 1.06, -0.12], cuff: ROLE.doctor, side: -1 },
+/** Where the child's face is, and where each lays their hands (left, right; in the room). */
+const FACE = [-0.34, 1.17, -0.14];
+const TOUCH = [
+  [[-0.72, 1.42, -0.3], [-0.24, 1.3, -0.3]], // round the balloon, and the cup on the face
+  [[0.42, 1.18, -0.36], [0.1, 1.24, -0.16]],
+  [[-0.72, 1.02, -0.36], [-0.62, 1.02, 0.1]],
+  [[0.62, 1.02, 0.16], [0.7, 1.02, -0.3]],
 ];
 const DOCK = v3(0, 2.52, -0.55); // where the small camera sits on the warmer
 
@@ -271,19 +277,19 @@ const CARE = { x: 0, y: 1.38, z: 0.1, w: 3.75, h: 2.1, d: 1.5, yaw: 0, pitch: 0,
 const AWAY = { x: 0, y: 1.6, z: 0, w: 21, h: 11, d: 1.5, yaw: 0, pitch: 0, k: 1 };
 const HEADS = { ...CARE, y: 1.72, z: -0.4, w: 4.5, h: 3.3, d: 2.1 };
 const CAMS = [
-  { tx: 0.1, ty: 1.6, tz: 0, el: 23, az: 1.4, dist: 10.8 },
+  { tx: 0.1, ty: 1.5, tz: 0, el: 21, az: 1.4, dist: 9 },
   { tx: 0, ty: 1.75, tz: -0.6, el: 9, az: 0, dist: 14.6 },
   { tx: 0.15, ty: 1, tz: -0.4, el: 87, az: 4, dist: 12.6 },
   { tx: 0.35, ty: 1.6, tz: 0, el: 7, az: 1.4, dist: 12.6 },
 ];
 const FIRST = [
-  { ...CARE, x: -0.72, y: 1.3, z: 0.2, w: 2.3, h: 1.75, yaw: 0.07 },
+  { ...CARE, x: -0.7, y: 1.17, z: -0.1, w: 1.5, h: 1.06, yaw: 0.07 },
   { ...CARE, x: 0, y: 2.02, z: -0.8, w: 3.8, h: 3.5, d: 2.3 },
   { ...CARE, x: 0.2, y: 1.1, z: -0.42, w: 6.5, h: 3.7, d: 2.3 },
   { ...CARE, x: 0.66, y: 1.66, z: -0.2, w: 5.2, h: 3.1, d: 1.8 },
 ];
 const NARROW = { ...CARE, y: 1.24, w: 3.5, h: 1.72 }; // Melbourne, before its camera is there
-const SECOND = [{ ...CARE, x: 1.28, y: 1.28, z: 0.2, w: 1.5, h: 1.72, d: 1.6, yaw: -0.1 }, FIRST[1], FIRST[2], FIRST[3]];
+const SECOND = [{ ...CARE, x: 0.7, y: 1.17, z: -0.1, w: 1.5, h: 1.06, d: 1.6, yaw: -0.1 }, FIRST[1], FIRST[2], FIRST[3]];
 const blend = (a, b, k) => {
   if (k <= 0) return a;
   if (k >= 1) return b;
@@ -447,7 +453,11 @@ export default function recorded({ scene }) {
 
   // Vienna's row, Philadelphia's hands, Melbourne's camera.
   const row = BRING.map((_, i) => bearer(i, stuff));
-  const helping = HELPING.map(({ cuff, side }) => bake(all(hand({ side, cuff, size: 1.15 }).pose({ curl: 0.34, spread: 0.4, pinch: 0.25 })), stuff));
+  // What the first one gives breaths with: a cup over the child's face, and its balloon.
+  const mask = new THREE.Group();
+  const cup = bake(all(put(rod(0.15, 0.12, clay(TEAL), 0.07), 0, 0.06, 0), put(rod(0.05, 0.16, clay(WHITE)), 0, 0.18, 0)), stuff);
+  const balloon = bake(all(put(slabBall(0.17, 1.5, MINT), 0, 0, 0)), stuff);
+  mask.add(cup, balloon);
   const small = bake(
     all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0.07, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.slate)), 0.07, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.17, 0.1, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
     clay('#ffffff', { vertexColors: true })
@@ -460,10 +470,10 @@ export default function recorded({ scene }) {
   const wisps = motes(18, '#ffffff', 0.09);
   Object.assign(wisps.material, { transparent: true, opacity: 0.55, depthWrite: false });
   wisps.castShadow = false;
-  const said = [voice({ r: 0.55 }), voice({ r: 0.55 })];
-  group.add(...row, ...helping, small, view, wisps, ...said);
+  const said = [chat(0.9), chat(0.9)];
+  group.add(...row, mask, small, view, wisps, ...said);
   // By name, for scripts/travelling-motion.mjs.
-  [['bearer', row], ['helping hand', helping], ['frame', frames], ['small camera', [small]]].forEach(([name, them]) => them.forEach((it) => (it.name = name)));
+  [['bearer', row], ['mask', [mask]], ['frame', frames], ['small camera', [small]]].forEach(([name, them]) => them.forEach((it) => (it.name = name)));
 
   let goneAt = 0;
   const [eye, stands, mid, to, X, Y, Z] = Array.from({ length: 7 }, () => v3());
@@ -542,12 +552,11 @@ export default function recorded({ scene }) {
       const comes = seg(entered, 0.1, 1.1); // for who comes back from the other side: nothing stands there at once
 
       // ── the hero: the work itself, out of its box ──
-      const work = seg(t, 4.1, 5.1); // ours go with the picture; these are there once it has found them
-if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (worn ? 1 - span(since, 0.5, ON[0], 4.2, 5) : 1), light: 0.5 });
+      if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: 0, light: 0.5 });
       else Object.assign(hero, { z: NEAR, y: OPEN.y, s: OPEN.s, deep: SCREEN_DEEP, glass: 0, light: 0, doing: 0, hands: 0 });
 
       // ── the camera ──
-      const wide = { tx: 0, ty: 1.6, tz: 0, el: 8, az: 0, dist: 13.2 };
+      const wide = { tx: 0, ty: 1.6, tz: 0, el: 10, az: 0, dist: 11.4 };
       // Leiden: now and then they film with the heads in it, from wider.
       const heads = span(ward, 4.8, 6.6, 10.8, 12.6);
       const back = seg(t, 0.5, 3, ease.sine); // out of those eyes
@@ -559,8 +568,8 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         return c;
       };
       // Ours steps back out of those eyes to where it stays, where both can be seen; it is the frames that open.
-      const c = sees(0.6, stands);
-      sees(heads, eye);
+      const c = sees(0.4, stands);
+      eye.copy(stands);
       const fov = mix(mix(WIDE, CLOSE.fov, back), WIDE, near);
       if (inside) Object.assign(cam, { x: stands.x, y: stands.y, z: stands.z, tx: c.tx, ty: c.ty, tz: c.tz, fov });
       else Object.assign(cam, { x: 0, y: OPEN.y, z: NEAR + SCREEN.z + CLOSE.reach, tx: 0, ty: OPEN.y, tz: 0 });
@@ -611,19 +620,21 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       warmer.scale.y *= Math.max(seg(on[3], 0, 0.9), 0.001);
       warmer.visible = on[3] > 0.004 && out < 0.74;
       grow(monitor, rise(3) * (1 - row1));
-      monitor.position.set(2.5 + row1 * 1.6 + close * 0.45, 0, -0.6 - on[2] * 0.7);
+      monitor.position.set(2.5 + row1 * 1.6 - on[0] * 0.25, 0, -0.6 - on[2] * 0.7);
       face.position.y = 2.05;
       face.rotation.set(-0.06 - on[2] * 1.45, -0.22 * (1 - on[2]), 0);
       grow(cart, rise(4) * (1 - row1));
-      cart.position.set(3.85 + row1 * 1.2 + on[2] * 0.4 + close * 0.2, 0, -1.5);
+      cart.position.set(3.85 + row1 * 1.2 + on[2] * 0.4 - on[0] * 0.5, 0, -1.5);
       cart.rotation.y = -0.4;
+      const breath_ = breath(clock); // the child's own (hero.js)
       people.forEach((p, i) => {
         const { at, turn, lean, wait } = PEOPLE[i];
         grow(p, i === 3 ? seg(on[2], 0.1, 0.8) * comes * (1 - seg(out, 0, 0.7)) : rise(1.5 + i), SIZE);
         // They step aside, to both sides, and the row comes from between them.
         const go = seg(row1, i * 0.06, 0.8 + i * 0.06, ease.sine);
+        const round = go * 0.6 - (i < 2 ? 0.6 * Math.sin(Math.PI * go) : 0); // behind the one at the side, not through them
         // Seen from above they stand in a ring.
-        p.position.set(at[0] + go * [-5.2, 5.2, -4, 4][i] + close * [-0.45, 0.5, 0, 0][i] + on[2] * [0, 0, 0.55, 0][i], 0, at[2] + go * 0.6 - close * [1.2, 1.35, 0, 0][i] + on[2] * [-0.25, -0.25, 0.25, 0][i]);
+        p.position.set(at[0] + go * [-5.2, 5.2, -4, 4][i] + on[2] * [-0.06, 0.1, 1.3, -0.82][i] + on[0] * (i === 2 ? 0.5 : 0), 0, at[2] + round + on[2] * [-0.3, -0.3, 0.4, -0.2][i]);
         p.visible &&= go < 0.99;
         // Melbourne: the camera gives up. One after another they stop and turn
         // to it, and wait. It is back; they all go on at once.
@@ -647,7 +658,7 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         const works = 1 - Math.max(still, notes);
         p.rotation.y = turn + wait[0] * 0.3 * waits;
         p.rotation.z = more.roll;
-        p.lean((lean + 0.12 * bends) * works + lean * (notes - proud) * (i ? 0 : 1) - 0.12 * looks + more.lean).bob(clock, i);
+        p.lean((lean + 0.12 * bends) * works + lean * (notes - proud) * (i ? 0 : 1) - 0.12 * looks - 0.3 * on[2] * (1 - looks) + more.lean).bob(clock, i);
         p.parts.body.scale.y += 0.04 * still + more.tall;
         const side = mix(0.22 * turns * works, wait[0], waits) - turn * notes + more.side;
         const down = mix(mix(mix(0.55, wait[1], waits), -0.08, notes), -1.1, looks) + more.down;
@@ -661,7 +672,21 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         const wind = 0.13 * Math.sin(life[3].k * 7);
         const air = (s) => grasp({ x: p.position.x, z: p.position.z, turn: p.rotation.y, lean: p.rotation.x / 0.3 }, [DOCK.x - s * 0.62 + wind * 0.7, DOCK.y - 0.05, DOCK.z + 0.25 + wind]).map((v) => v / SIZE);
         const [lh, rh] = [[-wx, wy + busy * 0.03, wz], [wx, wy - busy * 0.03, wz + busy * 0.02]];
-        p.hands(i === 1 ? lays(lh, [[fans, air(-1)]]) : lh, i === 0 ? lays(rh, [[fans, air(1)]]) : rh);
+        // Their own hands are on the child: one gives breaths, one holds it and feels; from above two more help.
+        const own_ = { x: p.position.x, z: p.position.z, turn: p.rotation.y, lean: p.rotation.x / 0.3, roll: p.rotation.z };
+        const on_ = ([x, y, z], more_ = 0) => grasp(own_, [x + go * [-5.2, 5.2, -4, 4][i], y, z + round + more_]).map((v) => v / SIZE);
+        const has = i < 2 ? 1 : on[2];
+        if (i === 0) {
+          mask.position.set(FACE[0] + go * -5.2, FACE[1], FACE[2] + round);
+          grow(mask, p.visible ? rise(1.5) : 0);
+          balloon.position.set(-0.2, 0.32, -0.12);
+          balloon.scale.set(1 + 0.05 * breath_, 1 - 0.28 * breath_, 1 - 0.2 * breath_);
+        }
+        const [hl, hr] = TOUCH[i];
+        p.hands(
+          lays(lays(lh, [[has, on_(hl, 0.05 * busy * (i ? 1 : 0))]]), i === 1 ? [[fans, air(-1)]] : []),
+          lays(lays(rh, [[has, on_(hr, i ? 0.05 * busy : 0)]]), i === 0 ? [[fans, air(1)]] : [])
+        );
       });
 
       // ── Leiden: the arms ──
@@ -714,16 +739,6 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
         }
       });
 
-      // ── Philadelphia: hands from all sides ──
-      helping.forEach((h, i) => {
-        const { turn, at } = HELPING[i];
-        const back = 0.22 * (0.5 + 0.5 * settles(clock, { seed: 60 + i, every: [1.6, 4.4], takes: 1.1 })[0]) + (1 - on[2]) * 1.3;
-        grow(h, seg(on[2], 0.6, 1) * comes * (1 - seg(out, 0, 0.6)));
-        h.rotation.set(-0.5, turn * RAD, 0, 'YXZ');
-        Z.set(0, 0, -1).applyEuler(h.rotation);
-        h.position.set(...at).addScaledVector(Z, -0.62 - back);
-      });
-
       // ── Melbourne: the small camera ──
       const got = seg(come, 0.84, 0.97, ease.land);
       const drift = ease.sine(clamp(come / 0.86));
@@ -759,13 +774,9 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       });
 
       // ── voices: where there is sound ──
-      const talk = (v, x, y, z, k2, shift) => {
-        v.position.set(x, y, z);
-        v.lookAt(eye);
-        v.say(clock * 0.8 + shift, k2);
-      };
-      talk(said[0], mix(-0.95, speaks, row1), 2.05, mix(-0.75, -1.2, row1), Math.max(span(ward, 5.4, 5.9, 6.5, 7) * on[0], middle * row1) * 0.8 * here, 0);
-      talk(said[1], 1, 2.05, -0.8, span(ward, 6.6, 7, 7.3, 7.7) * on[0] * 0.8 * here, 0.5);
+      const talk = (v, x, y, z, k2) => v.say(to.set(x, y, z), k2);
+      talk(said[0], mix(people[0].position.x - 0.55, speaks + 0.55, row1), mix(2.3, 2.1, row1), mix(people[0].position.z, -1.1, row1), Math.max(span(ward, 6.8, 7.2, 7.9, 8.3) * on[0], middle * row1) * here);
+      talk(said[1], people[1].position.x + 0.55, 2.3, people[1].position.z, span(ward, 8.5, 8.9, 9.8, 10.2) * on[0] * here);
     },
   };
 }

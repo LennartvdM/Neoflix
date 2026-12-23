@@ -14,7 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **Voices are still rings** at `recorded` and `shown` (109): try the balloon there too. At `recorded` it is about sound, so there they may be right.
+- **`shown`, Leiden: a green string comes out of a parent's mouth** and winds round the screen (110). The weirdest thing left among the eight questions. Let them say it, with a balloon, and somebody write it down.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 110. The hands belong to somebody (2026-12-23)
+
+**Why:** `recorded` is the first question one comes to, and over the bed hung two loose forearms and a loop in the air; from above there were six more. In Leiden the
+words said "hands only" while the frames showed two faces. **Expected:** the people who stand there can do the work, with their own hands, and then the frame says it by itself.
+**Built:** one gives breaths with a mask and its balloon (in time with the child's own breath), one holds the child; from above four do. Leiden's two frames are hung
+for where we stand, so hands and child are in them and faces are not, until they open wide. Voices are balloons (109). When the camera gives up in Melbourne they all
+look at it, and go on giving breaths.
+**Kept.** **Learned:** look at the oldest scenes with the newest eyes: this one was made when the hands were still the hero. And read the answer next to the picture.
 
 ### 109. A year is a year, and who speaks has a balloon (2026-12-23)
 

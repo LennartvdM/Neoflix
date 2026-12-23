@@ -484,12 +484,14 @@ Parts: your hands, your words, your way with a patient.
   searches over the scene, finds the hands and settles there.
 - *Leiden: "Every birth, hands only."* Two frames, from two fixed arms,
   close on hands and child; the heads stay outside, pale. (Beat: now and
-  then a wider frame with the heads in it, for the other procedures.)
+  then a wider frame with the heads in it, for the other procedures.) The hands
+  are those of the two who stand there: one gives breaths with a mask, one
+  holds the child. No loose hands, no loop in the air.
 - *Vienna: "The longest list."* A calm procession: one piece of the work
   after another comes under the frame, lights up, and goes on.
 - *Philadelphia: "The bed, from above."* The camera rises, all the way,
-  and looks straight down: a bird's eye. The bed, the hands from all
-  sides, the monitor. Slow and grand.
+  and looks straight down: a bird's eye. The bed, four of them round it with
+  their hands on it, the monitor. Slow and grand.
 - *Melbourne: "One camera, on magnets."* One small camera drifts near the
   warmer's upright and is caught: it swings and snaps on (a tiny settle).
   Its view opens wide enough to take in the monitor. It overheats: it
