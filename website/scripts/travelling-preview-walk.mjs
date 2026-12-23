@@ -1,5 +1,7 @@
 // Walks the whole story in the preview (travelling-preview.mjs), and says what
-// breaks: what is not packed along only shows on the station that needs it.
+// breaks: what is not packed along only shows on the station that needs it, and
+// what goes wrong in leaving a scene only when you really travel (so with motion;
+// only the drawing itself is left out, as in travelling-sweep.mjs).
 //   node scripts/travelling-preview-walk.mjs <preview.html>
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -7,20 +9,26 @@ import { STORY } from '../travelling/places.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const page = await browser.newPage({ viewport: { width: 420, height: 300 }, reducedMotion: 'reduce' });
+const page = await browser.newPage({ viewport: { width: 420, height: 300 } });
+await page.addInitScript(() => {
+  for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {};
+});
 const wrong = [];
 page.on('pageerror', (e) => wrong.push(e.message));
 await page.goto(`file://${resolve(process.argv[2])}`);
 await page.waitForSelector('.trv-film.shown', { timeout: 60000 });
 const on = () => page.evaluate(() => [...document.querySelectorAll('.trv-words')].map((e) => e.dataset.words).pop());
 const seen = [];
+await page.waitForSelector('.trv-film[data-plays]', { timeout: 60000 });
 for (let i = 0; i < 40 && !wrong.length; i++) {
   const now = await on();
   if (!now) wrong.push(`nothing there after ${seen.at(-1)}`);
   if (now !== seen.at(-1)) seen.push(now);
   if (seen.length >= STORY.length + 1) break; // and the first question
   await page.keyboard.press('ArrowDown');
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(700);
+  await page.waitForFunction(() => !document.querySelector('.is-hopping'), null, { timeout: 30000 }).catch(() => wrong.push(`does not arrive after ${now}`));
+  await page.waitForTimeout(300);
 }
 await browser.close();
 if (seen.length < STORY.length + 1 && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);

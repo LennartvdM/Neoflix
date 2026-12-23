@@ -269,6 +269,11 @@ and then the other. A hand wants something without a word; the ring? no.
 Ends: the thought over their head, bright.
 
 ### beside: "If only you could just hand it over. Put into words, it blurs." (done)
+- *Journey*: a time-out (the owner, 2026-12-23: "more like a team coach taking
+  a T break and huddle", "his crew should be right behind him (but they have
+  inertia, he leads)"). The very three from the table; near, at walking pace,
+  past a bed and a balloon; heads together, a hand on two shoulders, and the
+  last one jumps to see over them.
 - *Place* (the owner, 2026-12-22: "the thought is sharp but when he tries to
   vocalize it's blurred"). Small white clouds out of the mouth, one to each
   of the three, that lose focus on the way (`same().blur`): thrown with both

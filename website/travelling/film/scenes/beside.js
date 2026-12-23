@@ -1,9 +1,13 @@
 /**
  * Beside you: "If only you could just hand it over. Put into words, it blurs."
  *
- * JOURNEY. The mask off, round the table, and on through the building, with the thought still
- * over their head, as sharp as ever: this has to be told. It swings along
- * behind them, and goes on a little when they stop.
+ * JOURNEY. A time-out (the owner, 2026-12-23: "The operation succeeded but not as smooth as
+ * he hoped so he's more like a team coach taking a T break and huddle […] Also his crew should
+ * be right behind him (but they have inertia, he leads)"). The mask off, and out goes the air.
+ * Come along, you three. It is near (`near`): round the corner, not another wing, and past who is about there.
+ * They look at each other, and set off, later each, and have to hurry (`crew`). He stops; they do not,
+ * quite. Heads together, a hand on two shoulders. And one step back, for he has something to say.
+ * The thought is over their head all the way, as sharp as ever; it swings along behind, and goes on a little when they stop.
  * PLACE, in seconds after arriving (the numbers in the code are those of the
  * piece itself: see `paced`). They tell it. (The owner, 2026-12-22: "Or
  * the thought is sharp but when he tries to vocalize it's blurred".)
@@ -38,7 +42,52 @@ import { thinker } from '../thinker.js';
 import { lived, walks } from './lives.js';
 import { EASY, from, since, springs, stretched, toward } from './troupe.js';
 
-const JOURNEY = 4.6;
+const JOURNEY = 6.9;
+const [WAITS, WALKS] = [0.7, 4.1];
+const STOPS = WAITS + WALKS;
+const HUDDLE = [5.0, 5.55, 6.35, 6.95];
+/**
+ * The three on their way. `from`: where they stood at the table (moment.js has them there); `goes`: when they
+ * set off; `late`: how many seconds behind him; `file`: where in the row; `close`: with their heads together.
+ */
+const CREW = [
+  { from: { x: -1.85, z: 0.55, turn: 1.4 }, goes: 1.5, late: 0.4, every: 0.44, file: { x: -1.35, z: 0.75 }, close: { x: -1.08, z: 0.82, turn: 1.1 } },
+  { from: { x: 1.22, z: 0.3, turn: -1.0 }, goes: 1.05, late: 0.15, every: 0.47, file: { x: -0.62, z: -0.3 }, close: { x: 1.12, z: 0.86, turn: -1.15 } },
+  { from: { x: 0.42, z: -0.85, turn: -0.35 }, goes: 1.25, late: 0.28, every: 0.5, file: { x: -1.15, z: -0.75 }, close: { x: 0.56, z: -0.78, turn: -0.5 } },
+];
+/** `trails(secs)`: how far back from here he was, so long ago. So they come after him, and not along with him. */
+function crew(i, t, trails) {
+  const { from: at, goes, late, every, file, close } = CREW[i];
+  const k = seg(t, goes - 0.1, goes + 1.9, ease.sine);
+  const stays = trails(Math.max(t, 0)); // the table, and who still stands there
+  const near = seg(t, STOPS - 0.35 + late, STOPS + 0.5 + late);
+  const back = seg(t, HUDDLE[2] + 0.06 * i, HUDDLE[3] + 0.06 * i);
+  const walk = steps(t, goes, STOPS + 0.35 + late, { every });
+  const on = seg(t, goes, goes + 0.35) * (1 - seg(t, STOPS + late, STOPS + 0.4 + late));
+  const brakes = span(t, STOPS + late - 0.25, STOPS + late, STOPS + late + 0.1, STOPS + late + 0.45);
+  const s = { x: mix(at.x + stays, file.x + trails(late), k), z: mix(at.z, file.z, k) };
+  // Round what stands there: the table, the screen.
+  const there = s.x - stays;
+  if (i === 0) s.z += 1.3 * span(there, -1.8, -0.4, 0.9, 2.9);
+  if (i) s.z += [0, 0.5, 0.9][i] * span(there, 0.6, 2.1, 3.3, 5);
+  // And to their side of him: round behind.
+  s.x = mix(s.x, close.x, near) + (i ? 0 : 0.2 * brakes);
+  s.z = mix(s.z, close.z, near) - (i === 1 ? 0.75 : 0) * Math.sin(Math.PI * near) ** 0.8;
+  const hops = Math.sin(Math.PI * back);
+  const both = span(t, ...HUDDLE);
+  // There is no room left for the last: up, to have a look over it.
+  const [peeps, dips] = i === 2 ? [Math.max(span(t, 5.42, 5.62, 5.68, 5.9), span(t, 5.98, 6.2, 6.28, 6.5)), Math.max(span(t, 5.28, 5.4, 5.42, 5.5), span(t, 5.86, 5.95, 5.98, 6.06))] : [0, 0];
+  return {
+    x: mix(s.x, BESIDE[i].x, back), z: mix(s.z, BESIDE[i].z, back),
+    turn: mix(mix(mix(at.turn, 1.4, seg(t, goes - 0.1, goes + 0.4)), close.turn, seg(near, 0.35, 1)), BESIDE[i].turn, back),
+    y: Math.max(walk.y, -0.2) * 0.085 * on + 0.1 * hops + 0.5 * peeps, roll: walk.roll * 0.05 * on,
+    tall: 1 + 0.05 * walk.y * on - 0.08 * brakes - 0.05 * both + 0.12 * peeps - 0.14 * dips + 0.06 * hops + 0.06 * span(t, goes - 0.3, goes - 0.1, goes, goes + 0.3),
+    lean: mix(0.1, 0.32, on) - 0.75 * brakes + 0.5 * both, swing: 0.22 * walk.x * on, both, on,
+    // Did you hear that? Each at another, before they go.
+    asks: span(t, 0.35, 0.6, goes - 0.15, goes + 0.1), look: [1.1, 0.9, 1.0][i] * (i === 1 ? -1 : 1) * 0.6,
+    mask: 1 - seg(t, goes + 0.55, goes + 0.9), pulls: span(t, goes + 0.35, goes + 0.55, goes + 0.85, goes + 1.15),
+  };
+}
 const DONE = 15.6;
 /** Saying it and throwing it wants some room: there the piece goes slower. */
 const paced = (s, from = 0.2, to = 5.2, slow = 1.36) => (s < from ? s : s < from + (to - from) * slow ? from + (s - from) / slow : s - (to - from) * (slow - 1));
@@ -205,11 +254,12 @@ export default function beside({ scene }) {
   return {
     group,
     lens,
-    waits: 0.4, // until they are round the table
-    arrive: 3,
+    near: 15,
+    waits: WAITS,
+    arrive: WALKS,
     journey: JOURNEY,
     still: JOURNEY + 11.9,
-    update({ t, entered: e, out, left, clock, hero, cam }) {
+    update({ t, entered: e, out, left, clock, hero, cam, trails }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
       Object.assign(cam, ROOMS.beside);
       const again = t - e > 0.5;
@@ -219,21 +269,26 @@ export default function beside({ scene }) {
       const settled = seg(now, DONE, DONE + 0.7);
 
       // ── they walk there, thinking; and there they tell it ──
-      const walk = steps(t, 0.7, 3.4, { every: 0.52 });
-      const strides = again ? 0 : seg(t, 0.55, 1.0) * (1 - seg(t, 3.0, 3.6));
-      const stops = again ? 0 : span(t, 3.1, 3.4, 3.5, 3.85);
-      const settles = again ? 0 : span(t, 3.5, 3.75, 3.8, 4.15);
+      const walk = steps(t, 0.9, STOPS, { every: 0.45 });
+      const strides = again ? 0 : seg(t, 0.85, 1.3) * (1 - seg(t, STOPS - 0.4, STOPS + 0.15));
+      const stops = again ? 0 : span(t, STOPS - 0.4, STOPS - 0.1, STOPS, STOPS + 0.35);
+      const settles = again ? 0 : span(t, STOPS, STOPS + 0.2, STOPS + 0.25, STOPS + 0.55);
       const doc = { x: MIDDLE.x, z: MIDDLE.z, ...body(now) };
       if (now < 0) {
         // Away from the table, round the front of it.
-        const round = again ? 0 : span(t, 0, 0.3, 0.95, 1.9);
+        const round = again ? 0 : span(t, 0.5, 0.95, 1.5, 2.4);
         doc.z += 1.45 * round;
-        doc.x -= 0.5 * (again ? 0 : span(t, 0, 0.1, 0.35, 0.9));
-        const off = span(t, 0.1, 0.35, 0.5, 0.75);
+        doc.x -= 0.75 * (again ? 0 : 1 - seg(t, 0.95, 1.8)); // (from where they stood)
+        const off = span(t, 0.02, 0.2, 0.28, 0.45);
+        const sags = again ? 0 : span(t, 0.3, 0.62, 0.78, 1.1); // and out goes the air
+        const minds = again ? 0 : seg(t, 1.3, 1.8) * (1 - seg(t, STOPS - 0.6, STOPS)); // he is still at it
+        const checks = again ? 0 : span(t, 2.5, 2.8, 3.25, 3.6); // are they coming?
+        const both = again ? 0 : span(t, ...HUDDLE);
+        const [to] = again ? [0] : jumps(t, [[0, [0]], [HUDDLE[0] + 0.35, [-0.55]], [HUDDLE[0] + 0.9, [0.55]], [HUDDLE[2] - 0.1, [0]]], { pace: 9 });
         Object.assign(doc, {
-          y: Math.max(walk.y, -0.2) * 0.09 * strides, roll: walk.roll * 0.04 * strides, turn: 1.45 * strides,
-          tall: 1 + 0.05 * strides * walk.y + 0.07 * off + 0.06 * stops - 0.13 * settles, lean: 0.16 * strides - 0.3 * off - 0.65 * stops + 0.3 * settles,
-          down: 0.05 - 0.3 * off,
+          y: Math.max(walk.y, -0.2) * 0.09 * strides, roll: walk.roll * 0.04 * strides, turn: (1.45 - 0.35 * checks) * strides, look: -1.15 * checks + to * both,
+          tall: 1 + 0.05 * strides * walk.y + 0.07 * off + 0.06 * stops - 0.13 * settles - 0.12 * sags - 0.05 * both, lean: 0.16 * strides - 0.3 * off - 0.65 * stops + 0.3 * settles + 0.35 * sags + 0.42 * both,
+          down: 0.05 - 0.3 * off + 0.6 * sags + 0.35 * minds * (1 - checks) + 0.12 * both,
         });
       } else if (rest) {
         // In between: at one of them, at what is over their own head.
@@ -294,9 +349,14 @@ export default function beside({ scene }) {
         const heard = them.heard[which];
         const base = BESIDE[i];
         const act = rest ? { ...gets[i](DONE), ...life.at['abc'[i]] } : gets[i](now);
-        const grown = had ? { size: 1, tall: 1 } : again ? { size: seg(e, 0.2 + i * 0.1, 1.0 + i * 0.1), tall: 1 } : springs(seg(t, 2.3 + i * 0.22, 3.3 + i * 0.22, line));
+        const grown = had ? { size: 1, tall: 1 } : again ? { size: seg(e, 0.2 + i * 0.1, 1.0 + i * 0.1), tall: 1 } : springs(seg(t, STOPS - 1.2 + i * 0.22, STOPS - 0.2 + i * 0.22, line));
         const [shifts, rocks] = rest ? shifted(now, { seed: 50 + i, every: [3, 9], takes: 0.8, many: 2 }).map((v) => v * 0.05 * settled) : [0, 0]; // from one foot to the other
         const one = { ...base, ...act, x: base.x + act.dx + shifts, z: base.z + (act.dz ?? 0) + rocks, turn: base.turn + act.turn, tall: act.tall * grown.tall };
+        const comes_ = again || t > JOURNEY + 0.3 ? null : crew(i, t, trails);
+        if (comes_) {
+          for (const f of ['x', 'z', 'turn', 'y', 'roll']) one[f] = comes_[f];
+          Object.assign(one, { tall: one.tall * comes_.tall, lean: comes_.lean, mask: had ? comes_.mask : 0 });
+        }
         const floats = 0.03 * Math.sin(clock * 1.3 + which * 2);
         const told = rest && life.is === 'tells' && life.more.to === i; // it is said once more, to them
         const goes = told ? life.more.goes : GOES[i];
@@ -335,6 +395,7 @@ export default function beside({ scene }) {
         const other = crosses ? swaps(3 - i, spot) : null;
         const grip = (s) => hold(s < 0 ? EASY.l : EASY.r, [
           [act.behind ?? 0, [s * 0.24, 0.6, -0.36]],
+          ...(comes_ ? [[1, [s * 0.4, 0.55, 0.12 + s * comes_.swing]], [s > 0 && had ? comes_.pulls : 0, [0.1, 0.98, 0.42]]] : []),
           [told || (now > 0 && !rest) ? span(at, throws + 0.15, caught - 0.2, caught, caught + 0.1) : 0, [s * 0.4, 1.2, 0.5]],
           // (Whoever looks to the left has their left hand on the side towards us.)
           [has * (1 - crosses), grasp(one, [x + s * cos, y + s * sin, z])],
@@ -343,7 +404,7 @@ export default function beside({ scene }) {
         ]);
         them.put(i, {
           ...one, size: grown.size * (1 - seg(out, i * 0.12, 0.76 + i * 0.12)),
-          look: side, down: dip + heads, tilt: act.tilt + tilts, l: grip(-1), r: grip(1),
+          look: comes_ ? mix(side, comes_.look, comes_.asks) : side, down: dip + heads + (comes_ ? 0.15 * comes_.both : 0), tilt: act.tilt + tilts, l: grip(-1), r: grip(1),
         }, clock);
 
         // Out of the mouth, thrown, and on the way it loses its edges.
@@ -379,16 +440,21 @@ export default function beside({ scene }) {
       if (now < 0) {
         const swing = walk.x * 0.24 * strides;
         // The mask: down, and off.
-        const pulls = again ? 0 : span(t, 0.02, 0.22, 0.52, 0.8);
+        const pulls = again ? 0 : span(t, 0.02, 0.16, 0.4, 0.62);
         hands.l = hold([-0.4, 0.55, 0.12 + swing], [[stops, [-0.6, 0.72, 0.05]]]);
-        hands.r = hold([0.4, 0.55, 0.12 - swing], [[stops, [0.6, 0.72, 0.05]], [pulls, [0.1, mix(1.12, 0.8, seg(t, 0.28, 0.55)), 0.4]]]);
+        // Come along, you three. And there: a hand on two shoulders.
+        const waves = again ? 0 : span(t, 0.95, 1.15, 1.75, 2.0);
+        const both = again ? 0 : span(t, HUDDLE[0] + 0.1, HUDDLE[1], HUDDLE[2] - 0.1, HUDDLE[2] + 0.25);
+        const on = (n) => (both ? grasp(doc, [crew(n, t, trails).x * 0.72, 1.0, crew(n, t, trails).z]) : null);
+        hands.l = hold(hands.l, [[waves, [-0.55, 1.3 + 0.16 * Math.sin(t * 13), -0.1]], [both, on(0)]]);
+        hands.r = hold([0.4, 0.55, 0.12 - swing], [[stops, [0.6, 0.72, 0.05]], [both, on(1)], [pulls, [0.1, mix(1.12, 0.8, seg(t, 0.2, 0.42)), 0.4]]]);
       }
       // The thought comes after them: later than they do, and then a little further.
       const late = now > 0.1 && !rest ? body(now - 0.09) : doc;
-      const drags = again ? 0 : jumps(t, [[0, 0], [0.8, -0.34], [3.25, 0.2], [3.7, 0]], { pace: 6, loose: 0.45 });
+      const drags = again ? 0 : jumps(t, [[0, 0], [1.1, -0.34], [STOPS - 0.15, 0.2], [STOPS + 0.3, 0]], { pace: 6, loose: 0.45 });
       const rises = 1.9 * Math.max((late.tall ?? 1) - 1, 0) * seg(now, 10, 10.4) + (late.y - doc.y) - (rest ? 0.05 * doc.knock : 0);
       lens.on = who.put({
-        ...doc, size: gone, mask: again ? 0 : 1 - seg(t, 0.28, 0.6),
+        ...doc, size: gone, mask: again ? 0 : 1 - seg(t, 0.2, 0.42),
         lx: hands.l[0], ly: hands.l[1], lz: hands.l[2], rx: hands.r[0], ry: hands.r[1], rz: hands.r[2],
         bx: MIDDLE.bx + drags + (rest ? doc.dodge : 0), by: MIDDLE.by + rises, bz: MIDDLE.bz, bubble: MIDDLE.bubble * gone,
       }, clock);

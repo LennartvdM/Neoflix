@@ -10,7 +10,7 @@
  * another floor, and the building goes up or down past you. The corridor
  * is laid out as you set off, and as long as the journey needs (`LONG`):
  * that is the magic in the distance. What you came past stays where it
- * was, so going back you meet it again.
+ * was, so going back you meet it again. Some places are near (`near` in a scene): round the corner, at walking pace.
  *
  *   .put(name, unit)              be there
  *   .go(name, t, seconds, wait)   travel there, from wherever it is now (after `wait`, if it stands still)
@@ -27,7 +27,7 @@ import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from
 import { SCENES, roomOf } from '../world.js';
 import { KINDS, passer } from './passers.js';
 
-export const LONG = 30; // from one place to the next
+export const LONG = 30; // from one place to the next, unless it is near (`go`, `long`)
 const OPEN = 5.5; // half of what is open at a place
 const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
@@ -100,9 +100,10 @@ function sign(n) {
 /** What there is along the wall between two places: `passed` are the questions in between, each its own door. */
 function along(seg, floor) {
   const a = seg.a + OPEN + 1.6;
-  const b = seg.b - OPEN - 4.6;
+  const near = seg.b - seg.a < LONG - 1;
+  const b = seg.b - OPEN - (near ? 1.6 : 4.6);
   const r = (n) => rnd(seg.seed * 31 + floor * 7.3 + n);
-  const count = Math.max(4, seg.passed.length);
+  const count = near ? Math.max(1, Math.round((b - a) / 3)) : Math.max(4, seg.passed.length);
   const gap = (b - a) / count;
   const things = [];
   const start = Math.floor(r(1) * 3);
@@ -118,6 +119,10 @@ function along(seg, floor) {
   // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
   const who = Object.keys(KINDS);
   const from = Math.floor(r(40) * who.length);
+  // Near, there is little wall: they are about at its ends as well, and at the place itself, well behind who
+  // stands there. (Not with a bed; and not who could be taken for the one it is about.)
+  const [starts, ends] = near ? [a - 2.6, b + 2.6] : [a, b];
+  const till = (kind, z) => (near && KINDS[kind].takes[1] < 0.8 && kind !== 'doctor' && z < -3.6 ? seg.b + OPEN - 0.5 : ends);
   const all = Array.from({ length: ABOUT }, (_, i) => ({ i, kind: who[(from + i * 2) % who.length] }));
   const room = ({ kind }) => KINDS[kind].takes[0] * KINDS[kind].takes[1];
   const taken = [];
@@ -126,7 +131,7 @@ function along(seg, floor) {
     const places = [];
     for (const far of pace ? [5, 4, 3, 2.2, 1.5] : [0]) {
       for (let z = FREE[0] + wide; z <= FREE[1] - wide + 0.01; z += 0.2) {
-        for (let lo = a + long; lo + far <= b - long; lo += 0.5) {
+        for (let lo = starts + long; lo + far <= till(kind, z) - long; lo += 0.5) {
           const floor_ = [lo - long, lo + far + long, z - wide, z + wide];
           if (taken.every((o) => o[0] >= floor_[1] || o[1] <= floor_[0] || o[2] >= floor_[3] || o[3] <= floor_[2])) places.push({ lo, hi: lo + far, z, floor_ });
         }
@@ -382,7 +387,7 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name_, t, seconds, wait) {
+    go(name_, t, seconds, wait, long = LONG) {
       const name = roomOf(name_);
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
@@ -395,7 +400,7 @@ export function makeBuilding() {
         const keep = stops.filter((s) => (s.x - target.x) * way <= 0 && Math.abs(s.x - target.x) < LONG * 1.5);
         segs = segs.filter((s) => (s.a + s.b - 2 * target.x) * way < 0 && Math.abs(s.a - target.x) < LONG * 1.5);
         stops = keep;
-        const to = target.x + way * LONG;
+        const to = target.x + way * long;
         const passed = asked.filter((q) => (ORDER.indexOf(q) - i) * way > 0 && (ORDER.indexOf(q) - j) * way < 0).map(numberOf);
         seed += 1;
         segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, things: {} });

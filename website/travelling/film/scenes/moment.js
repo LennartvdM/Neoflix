@@ -44,6 +44,7 @@ import { jumps } from '../handheld.js';
 import { glances, improv } from '../improv.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
+import { company } from '../company.js';
 import { EASY, from, since, springs, stands, toward } from './troupe.js';
 
 /**
@@ -336,6 +337,8 @@ export default function moment({ scene }) {
   const place = new THREE.Group(); // what stays in this room
   const who = thinker(scene);
   const table = work();
+  const them = company(scene); // who goes along with them, out of here
+  const ALSO = [1, 2, 0]; // who of those each of these is
   const screen = scope();
   // From its tower to the hand.
   const cable = thread({ r: 0.022, from: '#9fb0dc', to: '#9fb0dc', steps: 60 });
@@ -403,7 +406,10 @@ export default function moment({ scene }) {
       } else leftAt ??= clock;
       const there = left || !again ? 0 : away; // back again: they stand where they stood
       place.position.x = there;
+      const gone = them.lent(group);
+      const lends = (i, s) => !left && them.lends(group, ALSO[i], { x: s.x, y: s.y ?? 0, z: s.z, turn: s.turn, roll: s.roll ?? 0, size: s.size, look: s.look, down: s.down, lean: s.lean, mask: 1 }, clock);
       const comes = (i) => {
+        if (gone) return { size: 0, in: 1 };
         const s = again ? { size: seg(e, 0, 1), tall: 1 } : springs(seg(t, 0.35 + i * 0.16, 1.35 + i * 0.16, (k) => k));
         return { size: s.size * (1 - out), in: s.tall };
       };
@@ -497,6 +503,7 @@ export default function moment({ scene }) {
         ]);
         guy = p;
         stands(team[2], { ...p, size, tall: p.tall * k, lean: p.lean + breathes(2) * 0.6, tilt: wonders, l: both(-1), r: both(1) }, clock, 3);
+        lends(2, { ...p, size });
       }
 
       // The one with the tray.
@@ -533,6 +540,7 @@ export default function moment({ scene }) {
         const gets = isRing ? span(hand, a, b, f, 11.98) : span(hand, 11.98, b, d, f);
         const edge = (x) => grasp(me, onTray(x * 0.35, 0.02, spot).toArray());
         stands(team[1], { ...me, l: edge(-1), r: hold(edge(1), [[gets, grasp(me, gives.toArray())]]) }, clock, 2);
+        lends(1, me);
 
         // The two things.
         grow(ring, size);
@@ -603,6 +611,7 @@ export default function moment({ scene }) {
           points = seg(Math.max(goes.shows, goes.warns), 0.6, 1) * size;
         }
         stands(team[0], { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps, l, r }, clock, 1);
+        lends(0, { ...me, size, look, down });
         grow(finger, points);
       }
     },

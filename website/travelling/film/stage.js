@@ -197,7 +197,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
-        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits);
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, s.near);
       } else {
         building.put(name, unit);
         after.cuts();
@@ -255,7 +255,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       s.group.position.x = rides ? far : 0;
       told.now = -1;
       told.at = null;
-      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, ...state });
+      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails: (secs) => building.where(t - secs) - building.where(t), ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {
@@ -266,7 +266,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
-        if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        if (out < 1) was.update({ tells: {}, t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
       // On the way, in a window higher than wide.

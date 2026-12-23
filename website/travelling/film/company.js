@@ -10,6 +10,8 @@
  *   const them = company(scene)
  *   them.take(group, clock)     true: they were on already, and are simply there
  *   them.holds(group)
+ *   them.lends(group, i, how, clock)   a scene with a team of its own: this is how they stand, for who takes over
+ *   them.lent(group)            and somebody has: that team is them now
  *   them.put(i, { x, z, turn, … }, clock)
  *   them.heard[i]               what they have over their head (thinker.js, `same`)
  */
@@ -21,9 +23,9 @@ import { thinker } from './thinker.js';
 export const BESIDE = [
   { x: -2.45, z: 1.0, turn: 1.15, tone: ROLE.other },
   { x: 1.95, z: 1.35, turn: -0.95, tone: ROLE.nurse },
-  { x: 3.15, z: 0.3, turn: -1.05, tone: ROLE.doctor },
+  { x: 3.15, z: 0.3, turn: -1.05, tone: ROLE.guide },
 ];
-const REST = { x: 0, y: 0, z: 0, turn: 0, roll: 0, size: 1, look: 0, down: 0, lean: 0.1, lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 };
+const REST = { x: 0, y: 0, z: 0, turn: 0, roll: 0, size: 1, look: 0, down: 0, lean: 0.1, mask: 0, lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 };
 const TAKEN = 0.7;
 
 const made = new WeakMap();
@@ -41,6 +43,9 @@ function make(scene) {
   let since = -9;
   let seen = -9;
   let from = [];
+  let drawn = -9;
+  let lender = null;
+  let taken = false;
   const shown = [];
   return {
     heard,
@@ -48,12 +53,19 @@ function make(scene) {
       if (holder === group) return false;
       const on = !!holder && clock - seen < 0.5 && shown[0]?.size > 0.5;
       from = on ? shown.map((s) => ({ ...s })) : [];
+      taken = on && holder === lender;
       holder = group;
       since = clock;
       group.add(g);
       return on;
     },
     holds: (group) => holder === group,
+    lends(group, i, how, clock) {
+      if (Math.abs(clock - drawn) < 0.5) return; // they are still on elsewhere
+      [holder, lender, seen] = [group, group, clock];
+      shown[i] = { ...REST, ...how };
+    },
+    lent: (group) => taken && lender === group && holder !== group,
     put(i, how, clock) {
       const p = people[i];
       const s = { ...REST, ...BESIDE[i], ...how };
@@ -61,12 +73,13 @@ function make(scene) {
       const k = clamp((clock - since) / TAKEN);
       if (k < 1 && from[i]) for (const f in s) s[f] = mix(from[i][f], s[f], ease.io(k));
       shown[i] = s;
-      seen = clock;
+      [seen, drawn] = [clock, clock];
       grow(p, s.size);
       p.position.set(s.x, s.y, s.z);
       p.rotation.y = s.turn;
       p.rotation.z = s.roll;
       p.look(s.look, s.down).lean(s.lean).hands([s.lx, s.ly, s.lz], [s.rx, s.ry, s.rz]).bob(clock, i);
+      if (s.mask > 0 || p.parts.mask) p.mask(s.mask);
     },
   };
 }

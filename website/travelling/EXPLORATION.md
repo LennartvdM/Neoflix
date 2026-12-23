@@ -51,6 +51,28 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 96. A time-out (2026-12-23, the owner)
+
+**The owner**, of the second page: it "should feel like a time out. The operation succeeded but not as smooth as he
+hoped so he's more like a team coach taking a T break and huddle. Which means his current journey is too far […]
+But then we do miss that he's passing other hospital shenanigans which is fun. Also his crew should be right behind
+him (but they have inertia, he leads)".
+**What was there:** thirty metres on his own in three seconds, and three others who came up out of the floor.
+**Now** half as far, and at walking pace. The mask off, the air out of him, a wave; they look at each other, set off
+one after another, trail, hurry, and close in. Heads together, his hands on two shoulders, and the last one, for
+whom there is no room, jumps to see over it. One step back, and the piece that was there begins.
+**How:** the three at the table are the three of the company from now on (`lends` in company.js), so nobody
+appears or disappears. The third is grey-blue for that, as at the table; that leaves one in his blue. Behind him means later, not
+further: each is where he was so many tenths of a second ago (`trails`), and that gives the bunching up when he stops for nothing.
+**The shenanigans** came closer instead of going: on a short stretch they are at both ends of the wall as well, and somebody
+shuffles by behind the huddle (`near` in building.js). Not a bed there, and not a doctor in his blue: both were tried by accident, and both were in the way.
+**And a mistake of 95, found here:** leaving `wider` with motion on stopped the film (a scene that is being left got no
+`tells` to write to). It was in the preview for a few hours. No check had seen it: the sweeps open every place
+fresh, and the preview walk had motion off. Now a scene that is left gets them too, and the walk really travels (it finds the fault in the old file).
+**Small, and still there:** from `wider` to `teach`, one frame in which who comes up stands in the room that is going; and
+from `shown` to `staff` two people pass through each other, far off in the corner.
+**Next, perhaps:** the huddle once more as one of the things they do afterwards, with all hands in.
+
 ### 95. Who shows something comes to the front (2026-12-23)
 
 **Expected:** with a camera that stands still, what is small stays small; and in `wider` the three rooms that

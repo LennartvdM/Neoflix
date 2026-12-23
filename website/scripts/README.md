@@ -14,6 +14,7 @@ framework — so any of them can be run on its own while debugging.
 | `smoke-check.mjs` | Seven assertions against the finished build. Fails the deploy rather than shipping a site that compiled but is broken. |
 | `travelling-sweep.mjs` | Not part of the build (it needs a browser): opens the built page at all 32 places and measures the words themselves: text over text, text cut off, hanging out of its card or lying under another, a headline word broken in two, and at 800 px wide anything outside the window. `node scripts/travelling-sweep.mjs` after a build; about half a minute. |
 | `travelling-preview.mjs` | Not part of the build: packs the travelling interface into one HTML file for the shared preview page. `node scripts/travelling-preview.mjs <out.html>` |
+| `travelling-preview-walk.mjs` | Not part of the build: walks the whole story in that packed file, with motion, and fails on whatever breaks on the way. Run it before the preview is updated: `node scripts/travelling-preview-walk.mjs <preview.html>`. |
 
 `build-route-html.mjs` must run *after* Vite, because it rewrites the HTML
 Vite emits.
