@@ -2,7 +2,7 @@
  * Toolbars.jsx — the floating toolbars: formatting (on a text
  * selection), link (⌘K or caret in a link) and table (caret in a table).
  */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BubbleMenu } from '@tiptap/react/menus';
 import { useEditorState } from '@tiptap/react';
 import {
@@ -17,6 +17,7 @@ import { docAbs } from '../config.js';
 import { IconButton, Menu, Popover, Button, modKey } from '../components/ui.jsx';
 import { FloatingCard, claimCard, cardsWarm } from '../components/overlay.jsx';
 import { go } from '../lib/router.js';
+import { hashOf, useHeadings } from '../lib/headings.js';
 
 const SWATCH = { blue: '#3b6fd4', green: '#2d8a4e', orange: '#d27b2b', red: '#cf3f3f', purple: '#7b55d6', yellow: '#c9a400' };
 const BG = { blue: '#dbe7fb', green: '#d9f0e1', orange: '#fde5cc', red: '#fbdcdc', purple: '#e8e0fb', yellow: '#fbf1bf' };
@@ -35,12 +36,23 @@ export function FormattingToolbar({ editor, onComment }) {
       block: TURNABLE.find((b) => b.isActive?.(e))?.title || 'Text',
     }),
   });
-  useEffect(() => {
-    const on = () => setLinkMode(true);
-    const dom = editor.view.dom;
-    dom.addEventListener('studio:link', on);
-    return () => dom.removeEventListener('studio:link', on);
+  // This toolbar is there only for a selection. With the caret in a link, the
+  // whole link is what is being edited: select it.
+  const editLink = useCallback(() => {
+    if (editor.state.selection.empty) editor.chain().focus().extendMarkRange('link').run();
+    if (!editor.state.selection.empty) setLinkMode(true);
   }, [editor]);
+  useEffect(() => {
+    // Someone who walks away from the link field finds the toolbar again.
+    const moved = () => editor.state.selection.empty && setLinkMode(false);
+    const dom = editor.view.dom;
+    dom.addEventListener('studio:link', editLink);
+    editor.on('selectionUpdate', moved);
+    return () => {
+      dom.removeEventListener('studio:link', editLink);
+      editor.off('selectionUpdate', moved);
+    };
+  }, [editor, editLink]);
 
   return (
     <>
@@ -91,7 +103,7 @@ export function FormattingToolbar({ editor, onComment }) {
           </div>
         )}
       </BubbleMenu>
-      <LinkCard editor={editor} onEdit={() => setLinkMode(true)} hidden={linkMode} />
+      <LinkCard editor={editor} onEdit={editLink} hidden={linkMode} />
     </>
   );
 }
@@ -147,8 +159,16 @@ function LinkEditor({ editor, onDone }) {
   const pages = usePagesIndex((s) => s.pages);
   const input = useRef(null);
   useEffect(() => {
-    input.current?.focus();
-    input.current?.select();
+    // From the pencil, the toolbar this stands in comes a moment later.
+    let tries = 0;
+    let timer;
+    const take = () => {
+      input.current?.focus();
+      if (document.activeElement === input.current) input.current?.select();
+      else if (tries++ < 20) timer = setTimeout(take, 40);
+    };
+    take();
+    return () => clearTimeout(timer);
   }, []);
   const isUrl = /^([a-z]+:|\/|#|\.|www\.)/i.test(value.trim());
   const matches = useMemo(() => {
@@ -158,6 +178,11 @@ function LinkEditor({ editor, onDone }) {
       .filter((p) => p.title.toLowerCase().includes(q))
       .slice(0, 6);
   }, [pages, value, isUrl]);
+  // The value is a page (or starts with #: this page): offer its headings.
+  const page = resolveMd(rel, value.trim());
+  const headings = useHeadings(page || (value.trim().startsWith('#') ? rel : null));
+  const start = page ? value.trim().replace(/#.*$/, '') : '';
+  const places = headings?.length || (headings && hashOf(value)) ? [...(page ? [{ id: '', text: 'Top of the page' }] : []), ...headings] : [];
   const apply = (href) => {
     const c = editor.chain().focus().extendMarkRange('link');
     if (!href) c.unsetLink().run();
@@ -171,7 +196,7 @@ function LinkEditor({ editor, onDone }) {
         <input
           ref={input}
           value={value}
-          placeholder="Paste a link, or search pages"
+          placeholder="Paste a link, search pages, or # for this page"
           onChange={(e) => {
             setValue(e.target.value);
             setActive(0);
@@ -200,8 +225,28 @@ function LinkEditor({ editor, onDone }) {
           ))}
         </div>
       )}
+      {places.length > 0 && (
+        <div className="st-bubble-places" role="group" aria-label="Where on the page">
+          {places.map((h) => (
+            <button key={h.id} type="button" className="st-menu-item" aria-pressed={h.id === hashOf(value)} onMouseDown={(e) => e.preventDefault()} onClick={() => apply(h.id ? `${start}#${h.id}` : start)}>
+              <span className="st-menu-icon">{h.id ? <Hash size={15} /> : <FileText size={15} />}</span>
+              <span className="st-menu-label st-truncate">{h.text}</span>
+              {h.id === hashOf(value) && <Check size={14} aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
+}
+
+/** The heading a link goes to: { text, gone }, or null for a link to a page's top. */
+function useHeadingOf(href, page) {
+  const id = hashOf(href);
+  const headings = useHeadings(id ? page : null);
+  if (!id) return null;
+  const found = headings?.find((h) => h.id === id);
+  return { text: found?.text || id.replace(/-/g, ' '), gone: !!headings && !found };
 }
 
 /** Caret inside a link: show where it goes. */
@@ -210,6 +255,7 @@ function LinkCard({ editor, onEdit, hidden }) {
   const href = useEditorState({ editor, selector: ({ editor: e }) => (e.isActive('link') ? e.getAttributes('link').href : null) });
   const target = href ? resolveMd(rel, href) : null;
   const meta = usePagesIndex((s) => (target ? s.pages[docAbs(target)] : null));
+  const heading = useHeadingOf(href, target ? meta && target : href?.startsWith('#') ? rel : null);
   return (
     <BubbleMenu
       editor={editor}
@@ -220,12 +266,12 @@ function LinkCard({ editor, onEdit, hidden }) {
       <div className="st-bubble" style={{ maxWidth: 420 }} onMouseDown={(e) => e.preventDefault()}>
         <span className="st-row st-small" style={{ padding: '0 6px', minWidth: 0, flex: 1 }}>
           {target ? <FileText size={13} /> : <ExternalLink size={13} />}
-          <span className="st-truncate" style={{ color: target && !meta ? 'var(--st-danger)' : undefined }}>
-            {target ? meta?.title || `Missing page: ${target}` : href}
+          <span className="st-truncate" style={{ color: (target && !meta) || heading?.gone ? 'var(--st-danger)' : undefined }}>
+            {target && !meta ? `Missing page: ${target}` : heading?.gone ? `This heading is gone: ${heading.text}` : heading ? `${meta ? `${meta.title} › ` : ''}${heading.text}` : meta?.title || href}
           </span>
         </span>
         <IconButton icon={Pencil} label="Edit link" onClick={onEdit} />
-        {!target && href && <IconButton icon={ExternalLink} label="Open" onClick={() => window.open(href, '_blank', 'noopener')} />}
+        {!target && href && !href.startsWith('#') && <IconButton icon={ExternalLink} label="Open" onClick={() => window.open(href, '_blank', 'noopener')} />}
         <IconButton icon={Unlink} label="Remove link" onClick={() => editor.chain().focus().extendMarkRange('link').unsetLink().run()} />
       </div>
     </BubbleMenu>
@@ -253,6 +299,8 @@ export function LinkPeek({ editor }) {
       setOpen(false);
     };
     const show = (a) => {
+      // The caret is in it: its own card is there already (LinkCard), and this one would lie over it.
+      if (dom.contains(document.activeElement) && a.contains(window.getSelection()?.anchorNode)) return;
       release.current?.();
       release.current = claimCard(hide);
       setAnchor(a);
@@ -295,6 +343,7 @@ export function LinkPeek({ editor }) {
   const target = link ? resolveMd(rel, link) : null;
   const meta = usePagesIndex((s) => (target ? s.pages[docAbs(target)] : null));
   const inPage = link.startsWith('#');
+  const heading = useHeadingOf(link, target ? meta && target : inPage ? rel : null);
   let host = '';
   try {
     host = new URL(link, window.location.href).host;
@@ -313,7 +362,7 @@ export function LinkPeek({ editor }) {
           <div className="st-peek-title" data-missing={missing || undefined}>
             {target ? meta?.title || 'This page doesn’t exist' : inPage ? 'A heading on this page' : host || link}
           </div>
-          <div className="st-peek-sub">{target ? (meta?.description || target) : inPage ? link.slice(1) : link}</div>
+          <div className="st-peek-sub">{heading?.gone ? `Its heading is gone: ${heading.text}` : heading ? heading.text : target ? meta?.description || target : link}</div>
         </div>
       </div>
       {(meta || (!target && !inPage && link)) && (

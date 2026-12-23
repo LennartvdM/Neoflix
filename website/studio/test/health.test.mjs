@@ -209,6 +209,41 @@ test('classifyRef mirrors how the site resolves references', () => {
   assert.equal(H.classifyRef('nope/', ctx).type, 'unresolved');
 });
 
+test('notes to oneself and gaps are named, ordinary writing is not', () => {
+  const found = (t, whole) => H.findLeftovers(t, whole).map((f) => `${f.label}: ${f.quote.text.slice(f.quote.start, f.quote.end)}`);
+  assert.deepEqual(found('Questionnaire for users to fill in???'), ['Question marks: ???']);
+  assert.deepEqual(found('[worldmap]', true), ['Still to fill in: [worldmap]']);
+  assert.deepEqual(found('Ask the ward [insert phone number] first. TODO check this'), ['Still to fill in: [insert phone number]', 'Still to do: TODO']);
+  assert.deepEqual(found('[TODO]', true), ['Still to fill in: [TODO]']);
+  for (const t of ['Is this for you? Yes!', 'Dear [name of the parent], we film here.', 'As shown earlier [1], and again [2].', '[1]', '[2-4]', 'Your to-do list', 'See https://x.example/?a=??&b=TODO']) assert.deepEqual(found(t, true), [], t);
+});
+
+test('a text in another language than the site is listed, a page in two languages is left alone', () => {
+  const nl = 'Dit is een overzicht van wat er door de afdelingen is ingestuurd en nog niet op de site staat.';
+  const res = run({
+    'a.md': page('A', `${filler}\n\n${nl}`),
+    'b.md': page('B', filler.repeat(3)),
+    'c.md': page('C', filler.repeat(3)),
+  });
+  assert.deepEqual(group(res, 'leftovers').items.map((i) => [i.rel, i.kind]), [['a.md', 'In Dutch · Text']]);
+  const both = run({ 'a.md': page('A', `${filler}\n\n${[1, 2, 3, 4].map((k) => `${nl} (${k})`).join('\n\n')}`), 'b.md': page('B', `${filler}\n\n`.repeat(12)) });
+  assert.deepEqual(group(both, 'leftovers').items, []);
+  const noted = run({ 'a.md': page('A', `${filler}\n\n${nl.replace('.', '???')}`), 'b.md': page('B', filler.repeat(3)) });
+  assert.equal(group(noted, 'leftovers').items.length, 1, 'one line for one text');
+});
+
+test('a link to a heading that was renamed is named; one that finds its heading is not', () => {
+  const res = run({
+    'a.md': page('A', `${filler}\n\n## Safe storage\n\n[ok](b.md#who-may-see-it) [gone](b.md#who-can-see-it) [here](#safe-storage) [not here](#storage) [page](b.md) [away](https://x.example/#y)`),
+    'b.md': page('B', `${filler}\n\n## Who may see it?\n\n${filler}`),
+  });
+  const items = group(res, 'lost-headings').items;
+  assert.deepEqual(items.map((i) => i.target), ['who-can-see-it', 'storage']);
+  assert.match(items[0].detail, /“who can see it” on “B”/);
+  assert.match(items[1].detail, /on this page/);
+  assert.deepEqual(group(res, 'broken-links').items, []);
+});
+
 // The real toolbox: no crash, and the file-usage the checks compute matches
 // what the build publishes (an asset is "used" exactly when the build copies it).
 const DOCS = fileURLToPath(new URL('../../../docs-content/', import.meta.url));

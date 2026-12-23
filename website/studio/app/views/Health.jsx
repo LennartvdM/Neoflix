@@ -17,7 +17,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, Copy as CopyIcon, FileText,
+  RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, StickyNote, Unlink, Copy as CopyIcon, FileText,
   FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus,
   Image as ImageIcon, Film, File as FileIcon, Hash,
 } from 'lucide-react';
@@ -110,6 +110,20 @@ export const CHECKS = [
     title: 'Stray formatting',
     blurb: 'Formatting symbols that show up literally on the page, or bold that starts mid-word — often left behind by the GitBook export.',
     clear: 'No stray formatting symbols.',
+  },
+  {
+    id: 'leftovers',
+    severity: 'warning',
+    title: 'Notes left on the page',
+    blurb: 'What looks like a note to yourself or a gap still to fill, such as “???”, TODO or [map here]. Visitors read it as it stands.',
+    clear: 'No notes to yourself on the pages.',
+  },
+  {
+    id: 'lost-headings',
+    severity: 'warning',
+    title: 'Links to a heading that is gone',
+    blurb: 'These links open the right page, but at its top: the heading they should go to was renamed or removed.',
+    clear: 'Every link to a heading finds it.',
   },
   {
     id: 'insecure-links',
@@ -226,6 +240,16 @@ export function classifyRef(url, { pageSlugs, assets }) {
   return { type: 'unresolved' };
 }
 
+/** The heading an address names: what stands after its #. */
+function headingOf(url) {
+  const h = String(url || '').split('#')[1] || '';
+  try {
+    return decodeURIComponent(h);
+  } catch {
+    return h; // a stray %
+  }
+}
+
 function hostOf(u) {
   const m = String(u).match(/^(?:https?:)?\/\/([^/?#]+)/i);
   return m ? m[1].replace(/^www\./, '') : '';
@@ -310,6 +334,52 @@ export function findStrayFormatting(text) {
   return out.sort((a, b) => a.quote.start - b.quote.start);
 }
 
+/**
+ * What someone wrote for themselves, or left open, and forgot. `whole`: the
+ * text is a paragraph or a heading by itself, where "[map]" can only be a gap;
+ * inside a sentence or a sample letter, square brackets are often meant.
+ */
+export function findLeftovers(text, whole = false) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  const masked = maskUrls(clean);
+  const found = [
+    [/\?{2,}/g, 'Question marks'],
+    [/\b(?:TODO|TBD|TBC|FIXME|XXX+)\b/g, 'Still to do'],
+    [/\blorem ipsum\b/gi, 'Filler text'],
+    [/\[(?:insert|add|fill in|placeholder|to do|todo|vul|hier komt|nog)\b[^\[\]]{0,80}\]/gi, 'Still to fill in'],
+    ...(whole ? [[/^\[[^\[\]]*\p{L}[^\[\]]*\]$/gu, 'Still to fill in']] : []),
+  ].flatMap(([re, label]) => [...masked.matchAll(re)].map((m) => ({ label, start: m.index, end: m.index + m[0].length })));
+  return found
+    .sort((a, b) => a.start - b.start)
+    .filter((f, i) => !found.slice(0, i).some((g) => f.start < g.end))
+    .map((f) => ({ label: f.label, quote: snippet(clean, f.start, f.end) }));
+}
+
+/** Words that give a language away: one is in the text of nearly every sentence. */
+const TELLTALE = {
+  English: new Set('the and to for with that are from this which your by be or it'.split(' ')),
+  Dutch: new Set('de het een van die en niet voor zijn op met dat ook worden wordt bij naar maar aan om te er dit deze'.split(' ')),
+};
+/** { English, Dutch }: how many different telltale words a text has. */
+function languageOf(text) {
+  const words = new Set(String(text).toLowerCase().match(/\p{L}+/gu) || []);
+  return Object.fromEntries(Object.entries(TELLTALE).map(([name, set]) => [name, [...words].filter((w) => set.has(w)).length]));
+}
+/** A page with more than this many texts in the other language is in two languages on purpose. */
+const MEANT = 3;
+
+/** Texts in another language than the rest of the site: often a note between colleagues. */
+function otherLanguage(reports) {
+  const texts = { English: 0, Dutch: 0 };
+  for (const r of reports) for (const { tells } of r.texts) if (tells.English !== tells.Dutch) texts[tells.English > tells.Dutch ? 'English' : 'Dutch']++;
+  const [site, other] = texts.Dutch > texts.English ? ['Dutch', 'English'] : ['English', 'Dutch'];
+  if (texts[site] < 3 * texts[other]) return []; // a site in two languages
+  return reports.flatMap((r) => {
+    const hits = r.texts.filter((t) => t.tells[other] >= 3 && t.tells[other] >= 3 * t.tells[site]);
+    return hits.length > MEANT ? [] : hits.map((t) => ({ r, label: `In ${other}`, where: t.where, text: t.text }));
+  });
+}
+
 const LETTER_END = /[\p{L}\p{N}]$/u;
 const LETTER_START = /^[\p{L}\p{N}]/u;
 
@@ -365,11 +435,17 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     images: [], // { src, alt, kind }
     skips: [], // { from, to, text }
     stray: [], // { label, why, quote, where }
+    left: [], // { label, quote, where, text }: findLeftovers
+    texts: [], // { text, tells, where }: which language each is in
+    ids: new Set(), // what a link can go to with #…
     usedAssets,
   };
 
   const strayIn = (text, where) => {
     for (const s of findStrayFormatting(text)) r.stray.push({ ...s, where });
+    for (const s of findLeftovers(text, where === 'paragraph' || where === 'heading')) r.left.push({ ...s, where, text });
+    const tells = languageOf(text);
+    if (tells.English || tells.Dutch) r.texts.push({ text, tells, where });
   };
   strayIn(r.title, 'title');
   if (typeof frontmatter.cover === 'string' && frontmatter.cover) r.refs.push({ url: frontmatter.cover, text: '', kind: 'cover', where: 'cover' });
@@ -391,6 +467,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
     if (t === 'heading') {
       if (node.depth > prevDepth + 1) r.skips.push({ from: prevDepth, to: node.depth, text: visibleText(node).trim() });
       prevDepth = node.depth;
+      if (node.id) r.ids.add(node.id);
     }
 
     switch (t) {
@@ -446,6 +523,7 @@ export function inspectPage(raw, rel, { assetMap = new Map(), pageSlugs = new Se
         break;
       case 'html':
         // Raw HTML reaches the site untouched: whatever it points at is used verbatim.
+        for (const m of String(node.value || '').matchAll(/\bid="([^"]+)"/g)) r.ids.add(m[1]);
         for (const m of String(node.value || '').matchAll(/<(a|img)\b[^>]*?\b(href|src)="([^"]*)"/gi)) {
           const isImg = m[1].toLowerCase() === 'img';
           r.refs.push({ url: decodeEntities(m[3]), text: '', kind: isImg ? 'image' : 'html', where });
@@ -481,6 +559,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
   const rels = new Set(reports.map((r) => r.rel));
   const items = Object.fromEntries(CHECKS.map((c) => [c.id, []]));
   const used = new Map();
+  const bySlug = new Map(reports.map((r) => [r.slug, r]));
   const use = (name, rel) => (used.get(name) || used.set(name, new Set()).get(name)).add(rel);
 
   for (const r of reports) {
@@ -492,6 +571,13 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
       const key = `${r.rel}#ref${i}`;
       const quote = ref.text ? { text: ref.text, start: 0, end: ref.text.length } : null;
       if (c.type === 'asset') use(c.name, r.rel);
+      const heading = c.type === 'page' || c.type === 'anchor' ? headingOf(ref.url) : '';
+      if (heading) {
+        const to = c.type === 'page' ? bySlug.get(c.slug) : r;
+        if (to && !to.ids.has(heading)) {
+          items['lost-headings'].push({ ...page, key: `${key}h`, kind, quote, detail: `Should go to the heading “${heading.replace(/-/g, ' ')}” ${to === r ? 'on this page' : `on “${to.title || to.rel}”`}. Click the link in the editor, then the pencil, to choose one that is there.`, target: heading });
+        }
+      }
       if (c.type === 'missing-page') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.slug ? pathOf(c.slug) : 'the toolbox home'}”, which isn’t a page.`, target: c.slug });
       } else if (c.type === 'gitbook-broken') {
@@ -536,6 +622,10 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
       items.formatting.push({ ...page, key: `${r.rel}#f${i}`, kind: `${s.label} · ${WHERE_LABEL[s.where] || 'Text'}`, quote: s.quote, detail: s.why, bold: /mid-word/.test(s.label) });
     });
 
+    r.left.forEach((s, i) => {
+      items.leftovers.push({ ...page, key: `${r.rel}#l${i}`, kind: `${s.label} · ${WHERE_LABEL[s.where] || 'Text'}`, quote: s.quote });
+    });
+
     const typed = /^\s*(?:level\s+\d+\s*[:.–-]|\d+(?:\.\d+)*\.?(?=\s+\S))/i.exec(r.title || '');
     if (typed) {
       items['typed-numbers'].push({
@@ -550,6 +640,12 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     if (!r.words && !r.media) items.thin.push({ ...page, key: r.rel, kind: 'Empty', detail: 'This page has no content yet.' });
     else if (r.words < SHORT_PAGE_WORDS && !r.media) items.thin.push({ ...page, key: r.rel, kind: 'Very short', detail: `Only ${r.words} word${r.words === 1 ? '' : 's'}.` });
   }
+
+  otherLanguage(reports).forEach(({ r, label, where, text }, i) => {
+    if (r.left.some((s) => s.text === text)) return; // one text, one line: a note with question marks is listed already
+    const quote = { ...snippet(text.replace(/\s+/g, ' ').trim(), 0, 90), plain: true };
+    items.leftovers.push({ rel: r.rel, title: r.title || r.rel, key: `${r.rel}#t${i}`, kind: `${label} · ${WHERE_LABEL[where] || 'Text'}`, quote });
+  });
 
   // Duplicate titles
   const byTitle = new Map();
@@ -636,6 +732,8 @@ const GROUP_ICON = {
   headings: Heading,
   toc: ListTree,
   formatting: Highlighter,
+  leftovers: StickyNote,
+  'lost-headings': Unlink,
   'insecure-links': ShieldAlert,
   'duplicate-titles': CopyIcon,
   'typed-numbers': Hash,

@@ -141,9 +141,10 @@ What ties it to Neoflix, largest first:
       that button.
 - [x] A `CLAUDE.md` for new sites, and the shared rules it points to
       (`website/RULES.md`).
-- [ ] Site health naming what someone left behind on a page: a note to
-      oneself ("???"), a placeholder in square brackets. The toolbox as one
-      document shows them to whoever prints it.
+- [x] Site health names what someone left behind on a page, and links to a
+      heading that is gone. See the log.
+- [ ] A heading that is renamed takes the links to it along, or says that it
+      breaks them.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -935,3 +936,15 @@ iPad; as a PDF 111 sheets of A4 with links that work, and about 20 MB, nearly al
 *Learned:* reading it as a book shows what stands unnoticed on a page: a placeholder, notes to
 oneself. *Left:* the PDF came from Chromium; Safari and Firefox print it their own way, and may leave out the page
 numbers.
+
+**2026-12-23, does the Studio see what a reader trips over?** *Expected:* the leftovers of the last round
+can be found by rules. *Built:* two checks in Site health: notes left on a page (question marks in a
+row, TODO, a gap in square brackets, a text in another language than the site), and links to a
+heading that is gone. *Measured:* on the 74 real pages five findings, all five right, no false
+alarm; "[name]" in a sample letter and "[1]" are left alone, and so is a page in two languages. *Found on the way:*
+nobody could repair the second kind: the Studio had no way to choose a heading, and the pencil
+on a link did nothing at all, on the live Studio too. *Built as well:* the pencil works, and
+offers the headings of the page a link goes to. *Proven:* as an editor, from the list to a repaired
+link, after which it is off the list. *Learned:* walk the way from a finding to its repair before showing
+the finding. *Left:* only English and Dutch are told apart. *Neoflix:* has the checks and the pencil; its
+five findings are its editors' to settle.

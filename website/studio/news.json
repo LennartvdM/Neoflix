@@ -1,4 +1,5 @@
 [
+  { "id": "leftovers", "on": "2026-12-23", "what": "Site health lists notes left on a page, such as “???” or [map here], and links to a heading that is gone. A link can go to a heading: click it, then the pencil, and choose. That pencil did nothing before; now it opens the link." },
   { "id": "whole-toolbox", "on": "2026-12-23", "what": "Readers can print the whole toolbox, or save it as a PDF: a link under its navigation. They get a cover with the date, the contents and every page in order, and can leave levels out. It is made from the pages as they are, so nobody keeps it up to date." },
   { "id": "pause-button", "on": "2026-12-22", "what": "Visitors can stop what moves on the site: a small button at the bottom left, on pages with moving pictures. Faint text is darker, and every link has a name for people who have the page read to them." },
   { "id": "words-kept", "on": "2026-12-22", "what": "What you type is now kept in your browser while you type, also when the tab closes or the browser stops. Before, someone who wrote on without a pause could lose all of it. And when saving doesn’t work, for instance without internet, the Studio always says so." },
