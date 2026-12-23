@@ -34,6 +34,7 @@
  * Plain JS, no React, Node-safe: the build and the Studio read it too.
  * Tested by studio/test/toolbox-topology.test.mjs.
  */
+import { say } from '../../shared/say.js';
 
 /**
  * sections: the table of contents as the compiler gives it —
@@ -107,7 +108,7 @@ export function buildTopology(sections) {
 }
 
 /** What a block is called in a sentence: "Level 2 · In Action", "Welcome". */
-export const blockLabel = (block) => (block.kind === 'level' ? `Level ${block.number} · ${block.title}` : block.title);
+export const blockLabel = (block) => (block.kind === 'level' ? `${say('Level {n}', { n: block.number })} · ${block.title}` : block.title);
 
 /**
  * Where a page sits: { block, group, chain } — its block, its phase (or
@@ -180,5 +181,5 @@ export function numberOf(topology, slug) {
   const at = locate(topology, slug);
   if (!at) return '';
   if (at.chain.length) return at.chain[at.chain.length - 1].num;
-  return !at.group && at.block.kind === 'level' ? `Level ${at.block.number}` : '';
+  return !at.group && at.block.kind === 'level' ? say('Level {n}', { n: at.block.number }) : '';
 }

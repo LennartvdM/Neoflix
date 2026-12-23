@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CONTRIBUTIONS } from '../../site.contributions.js';
+import { LANG, say, sayCount, sayDay } from '../../shared/say.js';
 import { ROUTE_META } from '../../shared/routeMeta.js';
 import { staticRoutePaths } from '../../shared/pageMeta.js';
 import { answersTo, bylineOf, checkSent, dayInWords, onPage, pageKindOf, inWords, lastSwitched, newsFor, openKinds, remarkKind, usedKinds, tidy, worries } from '../../shared/contributions.js';
@@ -116,7 +117,7 @@ test('the check says per field what isn’t right', () => {
   assert.deepEqual(checkSent(KIND, good), { item: good.item, email: '', faults: {} });
   const { faults, item } = checkSent(KIND, { item: { title: 'x'.repeat(21), by: '', id: 'mine', on: '1999-01-01', extra: 'no' }, email: 'nope', agreed: 'yes' });
   assert.deepEqual(Object.keys(faults).sort(), ['agree', 'email', 'text', 'title']);
-  assert.match(faults.title, / 1 character too long/);
+  assert.ok(faults.title.includes(sayCount(1, '{n} character too long', '{n} characters too long')), faults.title);
   assert.deepEqual(Object.keys(item), ['title']); // only the kind's own fields
   assert.ok(checkSent(KIND, { ...good, item: { ...good.item, text: 'https://a.b www.c.d http://e.f' } }).faults.text);
   assert.deepEqual(checkSent(KIND, {}).item, {});
@@ -189,7 +190,7 @@ const REPLIES = { ...KIND, id: 'replies', at: undefined, answers: 'stories', one
 
 test('who asked to hear about it is written to: once it is on the site, and for each answer', async () => {
   const { c, store, at } = make({ kinds: [KIND, REPLIES] });
-  assert.equal((await (await c.send(post({ ...good, tell: true }))).json()).faults.email, 'We need your address to write to you.');
+  assert.equal((await (await c.send(post({ ...good, tell: true }))).json()).faults.email, say('We need your address to write to you.'));
   await c.send(post({ ...good, email: 'one@site.example', tell: true }));
   const [{ id, tell }] = await c.list();
   assert.equal(tell, true);
@@ -203,7 +204,10 @@ test('who asked to hear about it is written to: once it is on the site, and for 
   const [first] = await news();
   assert.deepEqual([first.onSite, first.answers.map((a) => a.id)], [true, ['answer-a']]);
   const mail = letter(first, { from: 'Ada', siteName: 'Site', siteUrl: 'https://site.example' }, kinds);
-  assert.match(mail.body, /“It worked” is on Site now[^]*\/stories#short-story-[^]*Dravna:\nhttps:\/\/site\.example\/stories#answer-a[^]*delete your address[^]*Ada$/);
+  const what = `${say('Your {thing}', { thing: 'short story' })} “It worked”`;
+  assert.ok(mail.body.includes(say('{what} is on {site} now. Thank you for sharing it.', { what, site: 'Site' })), mail.body);
+  assert.ok(mail.body.includes(say('If you would rather not hear about that, tell us and we delete your address.')), mail.body);
+  assert.match(mail.body, /\/stories#short-story-[^]*Dravna:\nhttps:\/\/site\.example\/stories#answer-a[^]*Ada$/);
   await c.told(id, [id, 'answer-a']);
   assert.deepEqual(await news(), []);
   live.replies.push({ id: 'answer-c', to: id, by: 'Halvermond' });
@@ -246,8 +250,10 @@ test('something with a day: a real day to come, the nearest first, and gone afte
   const day = (d) => checkSent(OPEN, { item: { title: 'A', day: d }, email: 'a@site.example', agreed: true }, '2026-12-22').faults.day;
   for (const d of ['2026-12-21', '2026-12-22', '2027-12-23']) assert.equal(day(d), undefined, d);
   for (const d of ['', '2026-12-20', '2027-12-24', '2027-02-30', '14 January', '<b>']) assert.ok(day(d), d);
-  assert.equal(dayInWords('2027-01-14'), 'Thursday 14 January 2027');
-  assert.deepEqual(bylineOf(OPEN, { day: '2027-01-14' }), ['Thursday 14 January 2027']);
+  const inFull = sayDay('2027-01-14', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+  assert.equal(dayInWords('2027-01-14'), inFull);
+  if (LANG === 'en') assert.equal(inFull, 'Thursday 14 January 2027');
+  assert.deepEqual(bylineOf(OPEN, { day: '2027-01-14' }), [inFull]);
   const items = [{ id: 'c', day: '2027-02-01' }, { id: 'a', day: '2026-12-21' }, { id: 'b', day: '2026-12-22' }, { id: 'd', day: '' }, { id: 'e' }];
   assert.deepEqual(onPage(OPEN, items, '2026-12-22').map((x) => x.id), ['b', 'c']);
   assert.equal(onPage(KIND, items), items);
@@ -270,7 +276,8 @@ test('who opens a session can be reached until two weeks after it, and a request
   assert.equal(join.tell, undefined);
   const mail = passOn(join, { id, title: 'Placing a line' }, { from: 'Ada', siteName: 'Site', siteUrl: 'https://site.example' }, kinds);
   for (const part of ['“Placing a line”', `/open#${id}`, 'Noor, nurse\nnoor@site.example', 'We start in spring.', 'Ada']) assert.ok(mail.body.includes(part), part);
-  assert.match(letter({ kind: 'open', item: { id, title: 'Placing a line' }, onSite: true, answers: [] }, { from: '', siteName: 'Site', siteUrl: 'https://site.example' }, kinds).body, /pass it on to you/);
+  const opened = letter({ kind: 'open', item: { id, title: 'Placing a line' }, onSite: true, answers: [] }, { from: '', siteName: 'Site', siteUrl: 'https://site.example' }, kinds).body;
+  assert.ok(opened.includes(say('When someone sends a {thing} about it, we pass it on to you, and you answer them yourself. If it changes or is called off, tell us.', { thing: say('request') })), opened);
   await c.remove(join.id);
   await c.told(id, [id]);
   at(Date.UTC(2027, 0, 14 + AFTER_DAYS, 12));

@@ -7,6 +7,7 @@ import { checkedOn, inWords } from './checked';
 import DocsNode from './DocsNode';
 import { ChecklistProvider } from './blocks/Checklist';
 import { PARENT_ORGANIZATION, SITE_HOST, SITE_URL, TOOLBOX_NAME } from '../../site.config.js';
+import { say, LOCALE } from '../../shared/say.js';
 import './docs.css';
 import './whole-toolbox.css';
 
@@ -71,12 +72,12 @@ export default function WholeToolbox() {
   };
 
   const now = new Date();
-  const day = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const day = now.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
   return (
     <div className="docs-scroll whole">
       <div className="whole__bar">
         <fieldset>
-          <legend>Print the toolbox, or save it as a PDF</legend>
+          <legend>{say('Print the toolbox, or save it as a PDF')}</legend>
           {parts.length > 1 && parts.map((p) => (
             <label key={p.key}>
               <input type="checkbox" checked={!left.has(p.key)} onChange={() => flip(p.key)} />
@@ -86,7 +87,7 @@ export default function WholeToolbox() {
         </fieldset>
         <button type="button" onClick={print} disabled={!ready || waiting || !shown.length}>
           <Printer size={16} aria-hidden="true" />
-          {waiting ? 'Getting the pictures…' : 'Print or save'}
+          {say(waiting ? 'Getting the pictures…' : 'Print or save')}
         </button>
       </div>
 
@@ -95,16 +96,16 @@ export default function WholeToolbox() {
           <h1>{TOOLBOX_NAME}</h1>
           {PARENT_ORGANIZATION && <p>{PARENT_ORGANIZATION}</p>}
           <p>
-            As it was on {SITE_HOST} on {day}. The toolbox changes; the newest version is always there.
+            {say('As it was on {site} on {day}. The toolbox changes; the newest version is always there.', { site: SITE_HOST, day })}
           </p>
           <p className="whole__cite">
-            <b>To refer to it</b>
+            <b>{say('To refer to it')}</b>
             {citeToolbox({ name: TOOLBOX_NAME, by: PARENT_ORGANIZATION, url: `${SITE_URL}/toolbox`, now })}
           </p>
         </header>
 
-        <nav className="whole__contents" aria-label="Contents">
-          <h2>Contents</h2>
+        <nav className="whole__contents" aria-label={say('Contents')}>
+          <h2>{say('Contents')}</h2>
           <ol>
             {shown.flatMap((p) =>
               p.pages.map((x) => (
@@ -141,7 +142,7 @@ const Page = React.memo(function Page({ slug, number, title, depth, version }) {
       <ChecklistProvider pageKey={`paper:${slug}`} ast={ast} persist={false}>
         <div className="docs-body">{ast ? <DocsNode node={ast} /> : null}</div>
       </ChecklistProvider>
-      {checked && <p className="docs-checked">Last checked on {inWords(checked)}</p>}
+      {checked && <p className="docs-checked">{say('Last checked on {day}', { day: inWords(checked, LOCALE) })}</p>}
     </article>
   );
 });

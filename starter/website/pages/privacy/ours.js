@@ -6,11 +6,12 @@
  * in the same commit.
  */
 import { PARENT_ORGANIZATION, SITE_NAME } from '../../site.config.js';
+import { say } from '../../shared/say.js';
 
 export const UPDATED = '2026-12-23';
 
 /** Who is behind the site, in a sentence. */
-export const WHO = PARENT_ORGANIZATION ? `${SITE_NAME} is made by ${PARENT_ORGANIZATION}.` : `This page is about ${SITE_NAME}.`;
+export const WHO = PARENT_ORGANIZATION ? say('{site} is made by {who}.', { site: SITE_NAME, who: PARENT_ORGANIZATION }) : say('This page is about {site}.', { site: SITE_NAME });
 
 /** What the site's own pages keep until the tab is closed, or ''. */
 export const UNTIL_TAB_CLOSES = '';

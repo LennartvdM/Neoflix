@@ -62,7 +62,7 @@
  *            kept),
  *            'choice' (one of another list on the page, `from`; the item's id
  *            is kept, `name` is the key it goes by, `none` stands for no
- *            choice),
+ *            choice; or, with `options`, one of those: { kept: 'its name' }),
  *            'page' (the address of a page of the toolbox that stands under a
  *            page with *Pages under this one*; `none` stands for no page),
  *            'picture' (its address on the site; `alt` is where the words

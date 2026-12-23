@@ -19,8 +19,8 @@ export function isDue(day, today) {
   return `${Number(y) + 1}-${rest.join('-')}` < today;
 }
 
-/** "23 December 2026" */
-export const inWords = (day) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
+/** "23 December 2026"; the site gives its own `locale` (LOCALE in shared/say.js). */
+export const inWords = (day, locale = 'en-GB') => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
 
 /**
  * Where someone going through the pages is: `pages` are { rel, checked } in

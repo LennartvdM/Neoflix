@@ -6,6 +6,7 @@
  */
 import { CONTRIBUTIONS } from '../site.contributions.js';
 import { PARTS } from '../site.parts.js';
+import { say, sayCount, sayDay } from './say.js';
 
 /** The kinds that are switched on. */
 export const openKinds = (all = CONTRIBUTIONS) => all.filter((k) => k.on);
@@ -66,7 +67,7 @@ export const today = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
 export function dayInWords(day) {
   const d = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T12:00:00Z`) : null;
   if (!d || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== day) return null; // no 31 February
-  return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d).replace(',', '');
+  return sayDay(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
 }
 
 /** What stands under the title, a text per answer; `line` leaves only those of that line (`byline` in site.contributions.js). */
@@ -79,9 +80,9 @@ export const onPage = (kind, items, now = today()) => (kind.until ? items.filter
 function dayFault(day, now) {
   const t = new Date(`${now}T12:00:00Z`).getTime();
   const at = (n) => new Date(t + n * 86400000).toISOString().slice(0, 10);
-  if (!dayInWords(day)) return 'This isn’t a day yet.';
-  if (day < at(-1)) return 'This day has passed.';
-  return day > at(366) ? 'This is more than a year away.' : undefined;
+  if (!dayInWords(day)) return say('This isn’t a day yet.');
+  if (day < at(-1)) return say('This day has passed.');
+  return day > at(366) ? say('This is more than a year away.') : undefined;
 }
 
 const MAX_LINKS = 2; // across all answers: more than that is nearly always advertising
@@ -100,7 +101,7 @@ export function tidy(value, long) {
 }
 
 /** '1 character too long' */
-export const tooLong = (n) => `${n} ${n === 1 ? 'character' : 'characters'} too long`;
+export const tooLong = (n) => sayCount(n, '{n} character too long', '{n} characters too long');
 
 const looksLikeEmail = (t) => t.length <= MAX_EMAIL && /^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:.]{2,}$/.test(t);
 
@@ -121,24 +122,24 @@ export function checkSent(kind, { item: given, email: from, agreed, to, page, te
   for (const f of kind.fields) {
     const text = tidy(given?.[f.at], f.type === 'long');
     if (text) item[f.at] = text;
-    if (!text && f.needed) faults[f.at] = 'This can’t be empty.';
+    if (!text && f.needed) faults[f.at] = say('This can’t be empty.');
     else if (text && f.type === 'day' && dayFault(text, now)) faults[f.at] = dayFault(text, now);
-    else if (text.length > f.max) faults[f.at] = `This is ${tooLong(text.length - f.max)}.`;
+    else if (text.length > f.max) faults[f.at] = say('This is {much}.', { much: tooLong(text.length - f.max) });
   }
   if (kind.subjects && isId(given?.about)) item.about = given.about;
   const links = kind.fields.filter((f) => /https?:\/\/|www\./i.test(item[f.at] || ''));
-  if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= `Use at most ${MAX_LINKS} web addresses in all.`;
+  if (links.reduce((n, f) => n + item[f.at].match(/https?:\/\/|www\./gi).length, 0) > MAX_LINKS) faults[links.at(-1).at] ??= say('Use at most {n} web addresses in all.', { n: MAX_LINKS });
   const email = tidy(from);
-  if (email && !looksLikeEmail(email)) faults.email = 'This isn’t an e-mail address yet.';
-  if (!email && (tell || kind.reach)) faults.email = 'We need your address to write to you.';
-  if (agreed !== true) faults.agree = 'Please confirm this first.';
+  if (email && !looksLikeEmail(email)) faults.email = say('This isn’t an e-mail address yet.');
+  if (!email && (tell || kind.reach)) faults.email = say('We need your address to write to you.');
+  if (agreed !== true) faults.agree = say('Please confirm this first.');
   const more = tell ? { tell } : {};
   if (kind.onPages) {
-    if (!isSlug(page)) faults.page = 'It isn’t clear which page this is about.';
+    if (!isSlug(page)) faults.page = say('It isn’t clear which page this is about.');
     return { item, email, faults, page };
   }
   if (!kind.answers) return { item, email, faults, ...more };
-  if (!isId(to)) faults.to = 'It isn’t clear what this answers.';
+  if (!isId(to)) faults.to = say('It isn’t clear what this answers.');
   return { item, email, faults, to, ...more };
 }
 

@@ -10,6 +10,7 @@ import { useLocation } from 'react-router-dom';
 import { DOCK, NAV } from '../../site.nav.js';
 import { menuPages, toolboxVersion, watchToolbox } from '../../pages/toolbox/docsIndex';
 import { pathOf } from '../../pages/toolbox/address.js';
+import { say } from '../../shared/say.js';
 
 const matches = (pathname, list = []) => list.some((p) => (p.endsWith('/*') ? pathname.startsWith(p.slice(0, -1)) : p === pathname));
 
@@ -29,7 +30,9 @@ function bar() {
 /** What the bar and the dock show; `more` is what goes under one button (shared/MorePages.jsx). Only the editor's preview ever sees it change. */
 export function useMenu() {
   useSyncExternalStore(watchToolbox, toolboxVersion, toolboxVersion);
-  return { bar: bar(), dock: DOCK, more: madeHere() };
+  const own = new Set(madeHere().map((p) => p.to)); // an owner's own page is called what the owner calls it
+  const named = (items) => items.map((x) => (own.has(x.to) ? x : { ...x, label: say(x.label) }));
+  return { bar: named(bar()), dock: named(DOCK), more: madeHere() };
 }
 
 export function getNavIndexForPath(pathname, surface = 'desktop') {

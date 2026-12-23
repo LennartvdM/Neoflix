@@ -4,6 +4,7 @@ import { assetUrl } from '../../../lib/utils/assetUrl';
 import { isFresh } from '../news.js';
 import { pathOf } from '../address.js';
 import { childrenOf, navTitle, pageMeta, toolboxVersion, watchToolbox } from '../docsIndex';
+import { say, sayDay } from '../../../shared/say.js';
 
 // {% pages %}: a card for every page right under this one, in the
 // navigation's order, with its cover picture, name and description. Nobody keeps the list:
@@ -14,7 +15,7 @@ import { childrenOf, navTitle, pageMeta, toolboxVersion, watchToolbox } from '..
 // (scripts/lib/latest-sent.mjs), the cards are rows instead: a row has the
 // room for it.
 const today = () => new Date().toLocaleDateString('sv-SE'); // 2026-12-22
-const month = (day) => new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
+const month = (day) => sayDay(day, { month: 'long', year: 'numeric' });
 
 export default function PageList({ of }) {
   useSyncExternalStore(watchToolbox, toolboxVersion);
@@ -51,7 +52,7 @@ export default function PageList({ of }) {
                     )}
                     {latest && (
                       <li>
-                        Latest {latest.one}:{' '}
+                        {say('Latest {one}:', { one: say(latest.one) })}{' '}
                         <a href={latest.to} onClick={follow(latest.to)}>
                           {latest.title}
                         </a>{' '}

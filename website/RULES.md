@@ -60,6 +60,9 @@ Most folders have a `README.md` with what is in them and which traps are there.
 6. `website/site.nav.js`, if it belongs in the navigation: the bar and the
    phone's dock.
 
+A sentence of the shared code goes through `say()` (`shared/say.js`), with its
+translation in `shared/languages/`. Your own pages say what they say.
+
 ## Rules
 
 1. **The toolbox is edited in `docs-content/`**, through the Studio or by

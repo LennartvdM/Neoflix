@@ -9,6 +9,8 @@
  * The page's own tree is never changed: a node that differs is a copy.
  * Plain JS (no JSX), so the tests can read it.
  */
+import { say } from '../../shared/say.js';
+
 export function paperAst(node) {
   if (!node || typeof node !== 'object') return node;
   if (node.type === 'worldmap' || node.type === 'pageList') return null;
@@ -29,7 +31,7 @@ export function paperAst(node) {
 export function partsOf(topology) {
   return topology.map((block) => {
     const pages = [];
-    if (block.slug != null) pages.push({ slug: block.slug, number: block.number ? `Level ${block.number}` : '', title: block.title, depth: 0 });
+    if (block.slug != null) pages.push({ slug: block.slug, number: block.number ? say('Level {n}', { n: block.number }) : '', title: block.title, depth: 0 });
     const add = (page, depth) => {
       pages.push({ slug: page.slug, number: page.num, title: page.title, depth });
       page.children.forEach((p) => add(p, depth + 1));
@@ -38,7 +40,7 @@ export function partsOf(topology) {
       if (group.slug != null) pages.push({ slug: group.slug, number: '', title: group.title, depth: 1 });
       group.pages.forEach((p) => add(p, 1));
     }
-    return { key: block.key, name: block.number ? `Level ${block.number}: ${block.title}` : block.title, pages };
+    return { key: block.key, name: block.number ? `${say('Level {n}', { n: block.number })}: ${block.title}` : block.title, pages };
   });
 }
 

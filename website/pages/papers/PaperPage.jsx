@@ -13,6 +13,7 @@ import { pdfFor, sections } from '../publications/sections';
 import { CITATION_STYLES, useCitation } from '../publications/useCitation';
 import { PUBLICATIONS_INTRO } from '../publications/content';
 import { PdfLink, useInternalLinks } from './PapersPage';
+import { say } from '../../shared/say.js';
 import './papers.css';
 
 const Out = ({ href, children, ...rest }) =>
@@ -28,8 +29,8 @@ function Cite({ record }) {
   const { style, setStyle, text, copy, copied, download } = useCitation(record, 'citation');
   return (
     <section aria-labelledby="cite">
-      <h2 id="cite">Cite this paper</h2>
-      <div className="papers__styles" role="group" aria-label="Citation style">
+      <h2 id="cite">{say('Cite this paper')}</h2>
+      <div className="papers__styles" role="group" aria-label={say('Citation style')}>
         {CITATION_STYLES.map((s) => (
           <button key={s.key} type="button" aria-pressed={style === s.key} onClick={() => setStyle(s.key)}>
             {s.label}
@@ -41,17 +42,17 @@ function Cite({ record }) {
       </p>
       <div className="papers__links">
         <button type="button" onClick={copy}>
-          {copied ? 'Copied' : 'Copy'}
+          {say(copied ? 'Copied' : 'Copy')}
         </button>
         <button type="button" onClick={() => download('ris')}>
-          Download RIS
+          {say('Download {what}', { what: 'RIS' })}
         </button>
         <button type="button" onClick={() => download('bib')}>
-          Download BibTeX
+          {say('Download {what}', { what: 'BibTeX' })}
         </button>
       </div>
       <span className="sr-only" aria-live="polite">
-        {copied ? 'Citation copied' : ''}
+        {copied ? say('Citation copied') : ''}
       </span>
     </section>
   );
@@ -83,7 +84,7 @@ export default function PaperPage() {
   return (
     <div className="papers" onClick={onClick}>
       <div className="papers__inner">
-        <nav aria-label="Breadcrumb">
+        <nav aria-label={say('Breadcrumb')}>
           <a href="/publications">← {PUBLICATIONS_INTRO.heading}</a>
         </nav>
         <header className="papers__head papers__head--paper">
@@ -102,20 +103,20 @@ export default function PaperPage() {
             })}
           </p>
           <p className="papers__cite">
-            {record.type || 'Published'} in{' '}
+            {say('{type} in', { type: say(record.type || 'Published') })}{' '}
             <Out href={record.journalUrl}>
               <cite>{record.journal}</cite>
             </Out>
             , {yearOf(record)}
           </p>
           <div className="papers__actions">
-            {doi && <Out href={doi}>Read at {record.publisher || 'the publisher'}</Out>}
+            {doi && <Out href={doi}>{say('Read at {name}', { name: record.publisher || say('the publisher') })}</Out>}
             {pdf && <PdfLink pdf={pdf} />}
           </div>
         </header>
         {abstract.length > 0 && (
           <section aria-labelledby="abstract">
-            <h2 id="abstract">Abstract</h2>
+            <h2 id="abstract">{say('Abstract')}</h2>
             <div className="papers__prose">
               {abstract.map((part, i) => (
                 <p key={i}>
@@ -128,16 +129,16 @@ export default function PaperPage() {
         )}
         {about && (
           <section aria-labelledby="summary">
-            <h2 id="summary">{abstract.length ? 'In plain words' : 'Summary'}</h2>
+            <h2 id="summary">{say(abstract.length ? 'In plain words' : 'Summary')}</h2>
             <div className="papers__prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(about) }} />
           </section>
         )}
         <section aria-labelledby="details">
-          <h2 id="details">Details</h2>
+          <h2 id="details">{say('Details')}</h2>
           <dl className="papers__facts">
             {facts.map(([label, value]) => (
               <div key={label}>
-                <dt>{label}</dt>
+                <dt>{say(label)}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
@@ -146,7 +147,7 @@ export default function PaperPage() {
         <Cite key={id} record={record} />
         {others.length > 0 && (
           <section aria-labelledby="others">
-            <h2 id="others">Other papers</h2>
+            <h2 id="others">{say('Other papers')}</h2>
             <ul className="papers__others">
               {others.map((x) => (
                 <li key={x}>

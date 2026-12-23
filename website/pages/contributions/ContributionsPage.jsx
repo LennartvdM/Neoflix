@@ -10,13 +10,14 @@ import { Link, useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { useContentVersion } from '../../lib/contentVersion';
 import { answersTo, bylineOf, onPage } from '../../shared/contributions.js';
+import { say, sayDay } from '../../shared/say.js';
 import { CONTACT_EMAIL } from '../../site.config.js';
 import ContributionForm from './ContributionForm';
 import './contributions.css';
 
 const paragraphs = (text) => String(text).split(/\n\s*\n/).filter((p) => p.trim());
 
-const month = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`)) : null);
+const month = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? sayDay(day, { month: 'long', year: 'numeric' }) : null);
 
 /** One of them as visitors see it; the Studio shows a waiting one with it too. */
 export function Contribution({ kind, item, as: Heading = 'h2', children }) {
@@ -39,7 +40,7 @@ export function Contribution({ kind, item, as: Heading = 'h2', children }) {
         .filter((f) => f.show && item[f.at])
         .map((f) => (
           <section key={f.at} className="contribution__part">
-            <h3>{f.show}</h3>
+            <h3>{say(f.show)}</h3>
             {paragraphs(item[f.at]).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -99,7 +100,7 @@ function Subjects({ all, subjects, chosen }) {
     </li>
   );
   return (
-    <nav className="contributions__subjects" aria-label="Subjects" ref={row}>
+    <nav className="contributions__subjects" aria-label={say('Subjects')} ref={row}>
       <ul>
         {link('', all)}
         {subjects.map((s) => link(s.id, s.name))}

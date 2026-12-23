@@ -63,7 +63,7 @@
  *            kept),
  *            'choice' (one of another list on the page, `from`; the item's id
  *            is kept, `name` is the key it goes by, `none` stands for no
- *            choice),
+ *            choice; or, with `options`, one of those: { kept: 'its name' }),
  *            'page' (the address of a page of the toolbox that stands under a
  *            page with *Pages under this one*; `none` stands for no page),
  *            'picture' (its address on the site; `alt` is where the words
@@ -247,9 +247,9 @@ export const SITE_PAGES = [
     admins: true,
     sub: 'What the site is called, and how people reach you',
     desc: 'The site’s name, contact address and organisation',
-    keys: 'parts remarks stories publications papers switch name title brand contact email address organisation organization about owner',
+    keys: 'language dutch nederlands taal parts remarks stories publications papers switch name title brand contact email address organisation organization about owner',
     files: {
-      'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
+      'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'SITE_LANG', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
       'website/site.parts.js': { label: 'Parts of the site', names: ['PARTS'], preview: false },
     },
     edit: {
@@ -260,6 +260,13 @@ export const SITE_PAGES = [
           label: 'Name and contact',
           fields: [
             { at: 'SITE_NAME', type: 'text', max: 30, needed: true, label: 'Name of the site', hint: 'In titles, in search results and on shared links.' },
+            {
+              at: 'SITE_LANG',
+              type: 'choice',
+              options: { en: 'English', nl: 'Nederlands (Dutch)' },
+              label: 'Language of the site',
+              hint: 'Of what the site says by itself: buttons, forms, dates and the privacy page. Your own words, the titles under Search & sharing included, you write in that language yourself. The Studio stays in English.',
+            },
             { at: 'CONTACT_EMAIL', type: 'email', needed: true, label: 'Contact address', hint: 'On the homepage, in the footer and on the privacy page. Visitors’ mail goes there, so check that it arrives.' },
             { at: 'PARENT_ORGANIZATION', type: 'text', label: 'Organisation behind it', hint: 'On the privacy page, and for search engines. It can stay empty.' },
           ],

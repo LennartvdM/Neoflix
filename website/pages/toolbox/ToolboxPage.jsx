@@ -22,6 +22,7 @@ import { useTabletLayout } from '../../lib/hooks/useTabletLayout';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
 import { TOOLBOX_DECK, toolboxIdxForSlug } from '../../shared/backdrop/decks';
 import { SITE_HOST, SITE_NAME } from '../../site.config.js';
+import { say, LOCALE } from '../../shared/say.js';
 import './docs.css';
 
 const WholeToolbox = lazy(() => import('./WholeToolbox'));
@@ -175,7 +176,7 @@ function ToolboxArticle({ raw }) {
                   <span className="docs-bar-here">{title}</span>
                 </span>
               </button>
-              <button type="button" className="docs-bar-search" aria-label="Search the toolbox" onClick={() => setSheet('search')}>
+              <button type="button" className="docs-bar-search" aria-label={say('Search the toolbox')} onClick={() => setSheet('search')}>
                 <Search size={18} aria-hidden="true" />
               </button>
             </header>
@@ -188,7 +189,7 @@ function ToolboxArticle({ raw }) {
 
           <div className="docs-main">
             {/* Keyed by page: each page arrives (docs.css, docs-arrive). */}
-            <article className="docs-article" key={slug} data-printed-from={`From the ${SITE_NAME} toolbox · ${SITE_HOST}/toolbox`}>
+            <article className="docs-article" key={slug} data-printed-from={`${say('From the {site} toolbox', { site: SITE_NAME })} · ${SITE_HOST}/toolbox`}>
               <ArticleHead crumbs={crumbs} number={number} title={title} description={description} />
 
               <ChecklistProvider pageKey={slug} ast={page?.ast}>
@@ -198,7 +199,7 @@ function ToolboxArticle({ raw }) {
                 <ChecklistBar />
               </ChecklistProvider>
 
-              {checked && <p className="docs-checked">Last checked on {inWords(checked)}</p>}
+              {checked && <p className="docs-checked">{say('Last checked on {day}', { day: inWords(checked, LOCALE) })}</p>}
 
               {page && <RemarkLine key={slug} slug={slug} />}
 
@@ -208,7 +209,7 @@ function ToolboxArticle({ raw }) {
                     <span className="docs-pn docs-pn-prev">
                       <ArrowLeft size={16} aria-hidden="true" />
                       <span className="docs-pn-text">
-                        <span className="docs-pn-label">Previous</span>
+                        <span className="docs-pn-label">{say('Previous')}</span>
                         <span className="docs-pn-title">{navTitle(prev)}</span>
                       </span>
                     </span>
@@ -218,7 +219,7 @@ function ToolboxArticle({ raw }) {
                   <DocsLink href={pathOf(next)} internal>
                     <span className="docs-pn docs-pn-next">
                       <span className="docs-pn-text">
-                        <span className="docs-pn-label">Next</span>
+                        <span className="docs-pn-label">{say('Next')}</span>
                         <span className="docs-pn-title">{navTitle(next)}</span>
                       </span>
                       <ArrowRight size={16} aria-hidden="true" />
@@ -239,7 +240,7 @@ function ToolboxArticle({ raw }) {
       {!compact && <PagePeek zone={side} resolve={peekPage} render={drawPeek} foot={peekFoot} measure={peekMeasure} onOpen={openPeeked} />}
 
       {compact && sheet && (
-        <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label="Toolbox pages">
+        <div ref={sheetRef} tabIndex={-1} className="docs-sheet" role="dialog" aria-modal="true" aria-label={say('Toolbox pages')}>
           <ToolboxNav topology={topology} activeSlug={slug} variant="sheet" focusSearch={sheet === 'search'} onNavigate={() => setSheet(null)} onClose={closeSheet} />
         </div>
       )}
@@ -271,13 +272,13 @@ function NotFound({ slug }) {
   const transitionNavigate = useTransitionNavigate();
   return (
     <div className="docs-not-found">
-      <h1>Page not found</h1>
-      <p>&ldquo;{slug}&rdquo; isn't part of the toolbox.</p>
+      <h1>{say('Page not found')}</h1>
+      <p>{say('“{page}” isn\'t part of the toolbox.', { page: slug })}</p>
       <a
         href="/toolbox"
         onClick={(e) => { e.preventDefault(); transitionNavigate('/toolbox'); }}
       >
-        Back to the toolbox
+        {say('Back to the toolbox')}
       </a>
     </div>
   );

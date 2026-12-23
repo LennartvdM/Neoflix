@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import DocsLink from './DocsLink';
+import { say } from '../../shared/say.js';
 
 /**
  * The top of a toolbox article: the way down to it, its number, its title
@@ -18,7 +19,7 @@ export default function ArticleHead({ crumbs = [], number = '', title, descripti
   return (
     <>
       {crumbs.length > 0 && (
-        <nav className="docs-crumbs" aria-label="You are here">
+        <nav className="docs-crumbs" aria-label={say('You are here')}>
           {crumbs.map((c, i) => (
             <React.Fragment key={i}>
               {i > 0 && <ChevronRight size={12} aria-hidden="true" />}

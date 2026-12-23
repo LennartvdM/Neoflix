@@ -9,6 +9,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_EMAIL } from '../../site.config.js';
 import { answersTo, checkSent, inWords, today, tooLong, worries } from '../../shared/contributions.js';
+import { say } from '../../shared/say.js';
+import Say from '../../shared/Say.jsx';
 import { PREVIEW_WINDOW, isSideWindow } from '../toolbox/previewChannel.js';
 
 const written = new Map(); // form → what is filled in, while the site stays open
@@ -16,15 +18,15 @@ const blank = { item: {}, email: '', tell: false, agreed: [], website: '' };
 
 async function post(body) {
   // The Studio's preview shows the page to an editor; nothing leaves it.
-  if (window.name === PREVIEW_WINDOW || isSideWindow(window.name)) return { message: 'This is a preview: nothing was sent.' };
+  if (window.name === PREVIEW_WINDOW || isSideWindow(window.name)) return { message: say('This is a preview: nothing was sent.') };
   try {
     const res = await fetch('/api/contribute', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const said = await res.json().catch(() => null);
     if (res.ok && said?.ok) return { ok: true };
-    if (res.status === 429) return { message: 'That was a bit quick. Wait a minute and send it again.' };
-    return { message: said?.message || 'It couldn’t be sent.', faults: said?.faults };
+    if (res.status === 429) return { message: say('That was a bit quick. Wait a minute and send it again.') };
+    return { message: say(said?.message || 'It couldn’t be sent.'), faults: said?.faults };
   } catch {
-    return { message: 'It couldn’t be sent. Are you online?' };
+    return { message: say('It couldn’t be sent. Are you online?') };
   }
 }
 
@@ -95,7 +97,7 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
         <p>{thanks}</p>
         {!to && !kind.onPages && (
           <button type="button" className="contributions__button contributions__button--quiet" onClick={() => setState('writing')}>
-            Write another
+            {say('Write another')}
           </button>
         )}
       </div>
@@ -109,9 +111,9 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
     return (
       <div className="contributions__field" key={f.at}>
         <label htmlFor={id}>
-          {f.ask} {!f.needed && <span>(optional)</span>}
+          {say(f.ask)} {!f.needed && <span>{say('(optional)')}</span>}
         </label>
-        {f.hint && <p id={`${id}-hint`}>{f.hint}</p>}
+        {f.hint && <p id={`${id}-hint`}>{say(f.hint)}</p>}
         <Tag
           id={id}
           name={f.at}
@@ -129,7 +131,7 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
             {fault}
           </p>
         ) : (
-          left < f.max * 0.15 && <p className={left < 0 ? 'contributions__fault' : undefined}>{left < 0 ? tooLong(-left) : `${left} characters left`}</p>
+          left < f.max * 0.15 && <p className={left < 0 ? 'contributions__fault' : undefined}>{left < 0 ? tooLong(-left) : say('{n} characters left', { n: left })}</p>
         )}
       </div>
     );
@@ -140,10 +142,10 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
       {subjects.length > 0 && (
         <div className="contributions__field">
           <label htmlFor={`${key}-about`}>
-            {ask} <span>(optional)</span>
+            {ask} <span>{say('(optional)')}</span>
           </label>
           <select id={`${key}-about`} name="about" value={chosen} onChange={(e) => change({ item: { about: e.target.value } }, 'about')}>
-            <option value="">Something else</option>
+            <option value="">{say('Something else')}</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -157,15 +159,15 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
       {!kind.reach && !kind.onPages && (
         <label className="contributions__tell">
           <input type="checkbox" name="tell" checked={form.tell} onChange={(e) => change({ tell: e.target.checked }, 'email')} />
-          <span>Write to me when it is on the site{answersTo(kind.id) && ', and when someone answers it'}.</span>
+          <span>{say(answersTo(kind.id) ? 'Write to me when it is on the site, and when someone answers it.' : 'Write to me when it is on the site.')}</span>
         </label>
       )}
       <div className="contributions__trap" aria-hidden="true">
-        <label htmlFor={`${key}-website`}>Leave this empty</label>
+        <label htmlFor={`${key}-website`}>{say('Leave this empty')}</label>
         <input id={`${key}-website`} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => change({ website: e.target.value })} />
       </div>
       {kind.agree.length > 0 && <fieldset className="contributions__agree">
-        <legend>Before you send it</legend>
+        <legend>{say('Before you send it')}</legend>
         {kind.agree.map((line, i) => (
           <label key={line}>
             <input
@@ -176,7 +178,7 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
               aria-invalid={(faults.agree && !form.agreed[i]) || undefined}
               aria-describedby={faults.agree ? `${key}-agree-fault` : undefined}
             />
-            <span>{line}</span>
+            <span>{say(line)}</span>
           </label>
         ))}
         {faults.agree && (
@@ -187,17 +189,17 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
       </fieldset>}
       {doubt && (
         <p className="contributions__doubt" role="alert">
-          There is {inWords(doubt)} in your text. Could that point to a patient or a colleague? Change it, or send it as it is.
+          {say('There is {what} in your text. Could that point to a patient or a colleague? Change it, or send it as it is.', { what: inWords(doubt.map((w) => say(w)), say('and')) })}
         </p>
       )}
       {failed && (
         <p className="contributions__doubt" role="alert">
-          {failed} What you wrote is still here. You can also mail it to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          {failed} <Say text="What you wrote is still here. You can also mail it to {mail}." mail={<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>} />
         </p>
       )}
       <div className="contributions__send">
         <button type="submit" className="contributions__button" disabled={state === 'sending'}>
-          {state === 'sending' ? 'Sending…' : doubt ? 'Send it as it is' : 'Send'}
+          {state === 'sending' ? say('Sending…') : doubt ? say('Send it as it is') : say('Send')}
         </button>
         <a
           href="/privacy#privacy-sending"
@@ -207,7 +209,7 @@ export default function ContributionForm({ kind, to, page, subjects = [], ask, a
             onPrivacy();
           }}
         >
-          What happens to it
+          {say('What happens to it')}
         </a>
       </div>
     </form>

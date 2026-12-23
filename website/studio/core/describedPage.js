@@ -114,7 +114,7 @@ export function problemsWith(page, valueAt) {
     if (f.type !== 'video' && !f.label) say(`“${f.at}” has no label`);
     if (f.type === 'video' && !(f.after && f.within)) say(`the video “${f.at}” needs \`after\` and \`within\``);
     if (f.type === 'switch' && !f.since) say(`the switch “${f.at}” needs \`since\`, where the day it was switched is kept`);
-    if (f.type === 'choice' && !(f.name && page.edit.blocks.some((b) => b.list === f.from) && fileOf(page, f.from) === fileOf(page, block.list || f.at))) say(`the choice “${f.at}” needs \`from\`, a list on the page in the same file, and \`name\``);
+    if (f.type === 'choice' && !f.options && !(f.name && page.edit.blocks.some((b) => b.list === f.from) && fileOf(page, f.from) === fileOf(page, block.list || f.at))) say(`the choice “${f.at}” needs \`from\`, a list on the page in the same file, and \`name\`; or \`options\``);
     if (f.type === 'picture') {
       if (!isPictureFolder(page.pictures)) say(`“${f.at}” is a picture, so the page needs \`pictures\`: a folder of its own in website/public/`);
       if (!f.alt && f.alt !== false) say(`the picture “${f.at}” needs \`alt\`, where its description is kept (or false, for one that is only decoration)`);

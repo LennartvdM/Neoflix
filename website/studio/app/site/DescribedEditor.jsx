@@ -212,7 +212,7 @@ function DayField({ field: f, file, path }) {
 
 /** One of the items of another list on the page. A choice whose item was removed counts as none. */
 function ChoiceField({ field: f, file, path }) {
-  const items = file.items(f.from);
+  const items = f.options ? Object.entries(f.options).map(([kept, name]) => ({ id: kept, name })) : file.items(f.from);
   const now = file.get(path);
   const id = useId();
   if (!items.length && !now) return null;
@@ -220,10 +220,10 @@ function ChoiceField({ field: f, file, path }) {
     <div className="st-field st-site-field">
       <label htmlFor={id}>{f.label}</label>
       <select id={id} className="st-input" value={items.some((x) => x?.id === now) ? now : ''} onChange={(e) => file.set(path, e.target.value)}>
-        <option value="">{f.none}</option>
+        {!f.options && <option value="">{f.none}</option>}
         {items.map((x) => (
           <option key={x.id} value={x.id}>
-            {String(x[f.name] || '').trim() || 'Without a name'}
+            {String(x[f.options ? 'name' : f.name] || '').trim() || 'Without a name'}
           </option>
         ))}
       </select>

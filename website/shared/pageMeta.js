@@ -14,6 +14,7 @@ import { SITE_NAME, SITE_URL, TOOLBOX_NAME } from '../site.config.js';
 import { isClosed } from './contributions.js';
 import { PRINT_SLUG, isOwnPage, slugAt } from '../pages/toolbox/address.js';
 import { OG_IMAGE_ALT, ROUTE_META } from './routeMeta.js';
+import { say } from './say.js';
 
 export const DEFAULT_OG_IMAGE = '/og-preview.png';
 
@@ -36,8 +37,8 @@ export function clampDescription(text, limit = DESCRIPTION_LIMIT) {
 /** "Review in Frontiers in Pediatrics (2022), by Heesters V, Witlox R, van Zanten HA, et al." */
 function paperFacts(paper) {
   const year = yearOf(paper);
-  const by = paper.authors?.length ? `, by ${shortAuthors(paper)}` : '';
-  return `${paper.type || 'Paper'} in ${paper.journal}${year ? ` (${year})` : ''}${by}`.replace(/\.?$/, '.');
+  const by = paper.authors?.length ? `, ${say('by {who}', { who: shortAuthors(paper) })}` : '';
+  return `${say('{type} in', { type: say(paper.type || 'Paper') })} ${paper.journal}${year ? ` (${year})` : ''}${by}`.replace(/\.?$/, '.');
 }
 
 /**
@@ -69,7 +70,7 @@ export function toolboxRouteMeta(slug, page, leadText) {
     description =
       authored ||
       lead ||
-      (isOwnPage(slug) ? `${title}, on ${SITE_NAME}.` : `${title}, in the ${TOOLBOX_NAME}.`);
+      (isOwnPage(slug) ? say('{title}, on {site}.', { title, site: SITE_NAME }) : say('{title}, in the {toolbox}.', { title, toolbox: TOOLBOX_NAME }));
   }
 
   return {

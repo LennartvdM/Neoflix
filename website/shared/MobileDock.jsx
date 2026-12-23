@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
 import { isCovered, useMenu } from '../lib/hooks/useNavIndex';
 import MorePages from './MorePages';
+import { say } from './say.js';
 import './mobile-dock.css';
 
 // A new name goes in site.nav.js's list as well (test/site-pages.test.mjs).
@@ -36,7 +37,7 @@ export default function MobileDock() {
   };
 
   return (
-    <nav className="mobile-dock" aria-label="Primary mobile navigation">
+    <nav className="mobile-dock" aria-label={say('Primary mobile navigation')}>
       {dock.map((item) => {
         const active = isCovered(item, path);
         const home = item.to === '/';
@@ -44,7 +45,7 @@ export default function MobileDock() {
           <MobileDockButton
             key={item.to}
             icon={ICONS[item.icon] || FileText}
-            label={home && active ? 'Back to first slide' : item.label}
+            label={home && active ? say('Back to first slide') : item.label}
             active={active}
             onClick={home ? goHome : () => !active && transitionNavigate(item.to)}
           />
@@ -55,7 +56,7 @@ export default function MobileDock() {
           pages={more}
           path={path}
           onGo={transitionNavigate}
-          button={({ open, active, toggle }) => <MobileDockButton icon={Ellipsis} label="More pages" active={open || active} aria-expanded={open} onClick={toggle} />}
+          button={({ open, active, toggle }) => <MobileDockButton icon={Ellipsis} label={say('More pages')} active={open || active} aria-expanded={open} onClick={toggle} />}
         />
       )}
     </nav>

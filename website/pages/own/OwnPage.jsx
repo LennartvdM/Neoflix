@@ -19,6 +19,7 @@ import { ChecklistBar, ChecklistProvider } from '../toolbox/blocks/Checklist';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { SITE_HOST, SITE_NAME } from '../../site.config.js';
 import NotFoundPage from '../not-found/NotFoundPage';
+import { say } from '../../shared/say.js';
 import '../toolbox/docs.css';
 import './own.css';
 
@@ -43,7 +44,7 @@ export default function OwnPage() {
     <div ref={scrollRef} className="docs-scroll own-page">
       <div className="docs-shell">
         <div className="docs-main">
-          <article className="docs-article" key={slug} data-printed-from={`From ${SITE_NAME} · ${SITE_HOST}${pathOf(slug)}`}>
+          <article className="docs-article" key={slug} data-printed-from={`${say('From {site}', { site: SITE_NAME })} · ${SITE_HOST}${pathOf(slug)}`}>
             <ArticleHead crumbs={crumbs} number="" title={page?.title ?? meta.title} description={meta.description} />
             <ChecklistProvider pageKey={slug} ast={page?.ast}>
               <div className="docs-body" onClick={follow} aria-busy={page ? undefined : 'true'}>

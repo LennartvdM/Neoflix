@@ -12,6 +12,7 @@ import { countView } from './lib/visits';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import ErrorBoundary from './shared/ErrorBoundary';
+import { say } from './shared/say.js';
 
 // Every page is its own chunk. Before this, one bundle carried all five
 // pages (each with both its desktop and mobile tree) plus the docs
@@ -75,7 +76,7 @@ function AppShell() {
   return (
     <div className={`min-h-screen ${isNeoflix || isPublications || isContact || isToolbox ? '' : 'bg-[var(--cool-page)]'}`}>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {say('Skip to content')}
       </a>
       <Navbar />
       <PauseButton />

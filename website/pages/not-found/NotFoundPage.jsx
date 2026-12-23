@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
+import { say } from '../../shared/say.js';
 
 // Top-level catch-all. Before this existed, an unknown URL rendered the
 // navbar over an empty fixed layer — a blank page at HTTP 200. The
@@ -26,10 +27,9 @@ export default function NotFoundPage() {
         fontFamily: 'Inter, system-ui, sans-serif',
       }}
     >
-      <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 600 }}>Page not found</h1>
+      <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 600 }}>{say('Page not found')}</h1>
       <p style={{ margin: 0, maxWidth: '46ch', color: '#55706f' }}>
-        There&rsquo;s nothing at &ldquo;{location.pathname}&rdquo;. It may have moved, or the
-        link may be out of date.
+        {say('There’s nothing at “{path}”. It may have moved, or the link may be out of date.', { path: location.pathname })}
       </p>
       <a
         href="/"
@@ -39,7 +39,7 @@ export default function NotFoundPage() {
         }}
         style={{ color: '#14797d', fontWeight: 500 }}
       >
-        Back to the homepage
+        {say('Back to the homepage')}
       </a>
     </div>
   );

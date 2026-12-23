@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useId, useMem
 import { Printer, RotateCcw } from 'lucide-react';
 import { followMoves, tasksIn } from './checklistKeys.js';
 import { MOVED_PAGES } from '../movedPages.js';
+import { say } from '../../../shared/say.js';
 
 /**
  * Checklists a reader can use. GitBook shows a task list as a picture of
@@ -120,22 +121,22 @@ export function ChecklistBar({ print = true }) {
   if (!ctx || !ctx.total) return null;
   const { done, total } = ctx;
   return (
-    <div className="docs-checklist-bar" role="group" aria-label="Checklist">
+    <div className="docs-checklist-bar" role="group" aria-label={say('Checklist')}>
       <span className="docs-checklist-meter" aria-hidden="true">
         <span style={{ width: `${Math.round((done / total) * 100)}%` }} />
       </span>
       <span className="docs-checklist-count" aria-live="polite">
-        {done} of {total} ticked
+        {say('{done} of {total} ticked', { done, total })}
       </span>
-      {print && <span className="docs-checklist-note">Kept on this device only</span>}
+      {print && <span className="docs-checklist-note">{say('Kept on this device only')}</span>}
       {done > 0 && (
         <button type="button" onClick={ctx.reset}>
-          <RotateCcw size={13} aria-hidden="true" /> Start over
+          <RotateCcw size={13} aria-hidden="true" /> {say('Start over')}
         </button>
       )}
       {print && (
         <button type="button" onClick={() => window.print()}>
-          <Printer size={13} aria-hidden="true" /> Print
+          <Printer size={13} aria-hidden="true" /> {say('Print')}
         </button>
       )}
     </div>

@@ -6,7 +6,7 @@
  *
  *   node website/scripts/new-site.mjs --to ../my-site \
  *     --name "My site" --url https://my-site.org \
- *     --email hello@my-site.org --repo my-account/my-site
+ *     --email hello@my-site.org --repo my-account/my-site --lang nl
  *
  * Only --to is needed. Without --url and --repo the site takes those from
  * Netlify when it is built there (fill-in.mjs), and the name and the contact
@@ -27,17 +27,19 @@ const stop = (message) => {
   process.exit(1);
 };
 
-const FLAGS = ['to', 'name', 'url', 'email', 'repo'];
+const FLAGS = ['to', 'name', 'url', 'email', 'repo', 'lang'];
 const given = {};
 for (let i = 2; i < process.argv.length; i += 2) {
   const flag = process.argv[i].replace(/^--/, '');
   const value = process.argv[i + 1];
-  if (!FLAGS.includes(flag) || value === undefined) stop(`usage: --to <folder> [--name …] [--url https://…] [--email …] [--repo account/name]`);
+  if (!FLAGS.includes(flag) || value === undefined) stop(`usage: --to <folder> [--name …] [--url https://…] [--email …] [--repo account/name] [--lang en|nl]`);
   given[flag] = value;
 }
 if (!given.to) stop('say where: --to <folder>');
 if (given.url && !/^https:\/\/[^/\s]+$/.test(given.url)) stop('--url is the address alone: https://my-site.org');
 if (given.repo && !/^[\w.-]+\/[\w.-]+$/.test(given.repo)) stop('--repo is account/name');
+
+if (given.lang && given.lang !== 'en' && !existsSync(path.join(ROOT, `website/shared/languages/${given.lang}.js`))) stop('--lang is en or nl');
 
 const to = path.resolve(given.to);
 if (!path.relative(ROOT, to).startsWith('..')) stop('the new site goes outside this repository');
@@ -62,7 +64,7 @@ const { setField } = await import('../studio/core/jsfields.js');
 const config = path.join(to, 'website/site.config.js');
 let text = readFileSync(config, 'utf8');
 const [account, repo] = (given.repo || '').split('/');
-for (const [at, value] of [['SITE_NAME', given.name], ['SITE_URL', given.url], ['CONTACT_EMAIL', given.email], ['REPO.owner', account], ['REPO.name', repo]]) {
+for (const [at, value] of [['SITE_NAME', given.name], ['SITE_URL', given.url], ['CONTACT_EMAIL', given.email], ['SITE_LANG', given.lang], ['REPO.owner', account], ['REPO.name', repo]]) {
   if (value) text = setField(text, at, value);
 }
 writeFileSync(config, text);

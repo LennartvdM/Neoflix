@@ -20,6 +20,12 @@ export const SITE_NAME = 'New site';
  */
 export const SITE_URL = 'https://example.org';
 
+/**
+ * The language the site is in, as browsers and search engines are told, and
+ * of the sentences it brings itself (shared/say.js): 'en' or 'nl'.
+ */
+export const SITE_LANG = 'en';
+
 /** Where visitors write to. */
 export const CONTACT_EMAIL = 'hello@example.org';
 

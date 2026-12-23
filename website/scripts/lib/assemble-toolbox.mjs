@@ -23,6 +23,7 @@ import { compilePage, normalizeAssetUrl, pageFileName, pageSlugFromRelPath, pars
 import { buildTopology } from "../../pages/toolbox/topology.js";
 import { newsOf } from "../../pages/toolbox/news.js";
 import { isOwnPage } from "../../pages/toolbox/address.js";
+import { say } from "../../shared/say.js";
 
 const isSummary = (rel) => rel.toLowerCase() === "summary.md";
 const isPage = (rel) => rel.endsWith(".md") && !isSummary(rel) && !rel.startsWith(".gitbook/");
@@ -94,7 +95,7 @@ export function assembleToolbox({ files, assetMap = new Map(), assetUrl, cache, 
   // A level's page is headed with its name alone ("In Action"); out of
   // context — a browser tab, a search result — it needs its number too.
   for (const block of buildTopology(sections)) {
-    if (block.kind === "level" && pageMeta[block.slug]) pageMeta[block.slug].label = `Level ${block.number}: ${block.title}`;
+    if (block.kind === "level" && pageMeta[block.slug]) pageMeta[block.slug].label = `${say('Level {n}', { n: block.number })}: ${block.title}`;
   }
 
   return { manifest: { sections, pages: pageMeta, ...(own.length ? { own } : {}) }, pages, usedAssets, hasSummary: summaryRel != null };

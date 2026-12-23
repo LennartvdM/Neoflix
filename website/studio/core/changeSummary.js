@@ -599,6 +599,7 @@ const SAY = {
 /** A choice is kept as an id; said, it is the name of what was chosen (or what stands for none). */
 function chosenByName(change, field, { before, after }) {
   if (field?.type !== 'choice') return change;
+  if (field.options) return { ...change, kind: 'changed', a: field.options[change.a] || change.a, b: field.options[change.b] || change.b };
   const items = [after, before].flatMap((src) => read(src, field.from) || []);
   const name = (id) => (id ? items.find((x) => x?.id === id)?.[field.name] || id : field.none);
   return { ...change, kind: 'changed', a: name(change.a), b: name(change.b) };

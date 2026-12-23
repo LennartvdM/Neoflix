@@ -82,6 +82,18 @@ test('a switch keeps the day it was switched, and back again is as if nobody tou
   assert.equal(describedAt(page, ['PARTS', 'stories', 'since']).field, field);
 });
 
+test('a choice between fixed things says them by name', () => {
+  const page = { id: 'site', name: 'Site', live: '/', files: { 'website/x.js': { label: 'Site', names: ['LANG'] } }, edit: { blocks: [{ label: 'It', fields: [{ at: 'LANG', type: 'choice', options: { en: 'English', nl: 'Dutch' }, label: 'Language' }] }] } };
+  const src = "export const LANG = 'en';\n";
+  assert.deepEqual(problemsWith(page, valueAt(src)), []);
+  SITE_FILES['website/x.js'] = { page, ...page.files['website/x.js'] };
+  try {
+    assert.match(summarize([{ path: 'website/x.js', before: src, after: setField(src, 'LANG', 'nl') }]).summary, /“English” → “Dutch”/);
+  } finally {
+    delete SITE_FILES['website/x.js'];
+  }
+});
+
 test('a choice keeps an id, and is said by name', () => {
   const field = { at: 'about', type: 'choice', from: 'SUBJECTS', name: 'name', none: 'No subject', label: 'Subject' };
   const notes = { list: 'NOTES', one: 'note', label: 'Notes', title: 'text', add: { text: '', about: '' }, fields: [{ at: 'text', type: 'long', label: 'Text' }, field] };

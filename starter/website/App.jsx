@@ -10,6 +10,7 @@ import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import { takes } from './shared/contributions.js';
 import { PARTS } from './site.parts.js';
+import { say } from './shared/say.js';
 
 // Every page is its own chunk. A new page: a line here and in the routes
 // below, its title in shared/routeMeta.js, its fields in site.pages.js, their
@@ -42,7 +43,7 @@ function AppShell() {
   return (
     <div className="min-h-screen">
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {say('Skip to content')}
       </a>
       <div aria-hidden="true" style={{ position: 'fixed', inset: 0, background: '#2f5d62' }} />
       <Navbar />

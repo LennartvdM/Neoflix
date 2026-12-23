@@ -53,6 +53,7 @@ import { scholarMeta } from '../pages/publications/citations.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
 import { PRINT_SLUG, awayTo, isOwnPage, neededSlugs, pathOf } from '../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../pages/toolbox/movedPages.js';
+import { say } from '../shared/say.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -368,8 +369,8 @@ function sitemap(paths) {
    so the visitor sees the router's NotFoundPage, navbar intact. */
 function notFoundHtml(template) {
   let html = applyMeta(template, {
-    title: `Page not found · ${SITE_NAME}`,
-    description: 'There is nothing at this address.',
+    title: `${say('Page not found')} · ${SITE_NAME}`,
+    description: say('There is nothing at this address.'),
     canonical: `${SITE_URL}/`,
     image: `${SITE_URL}/og-preview.png`,
     imageAlt: SITE_NAME,

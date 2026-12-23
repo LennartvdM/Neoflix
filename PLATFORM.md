@@ -154,8 +154,9 @@ What ties it to Neoflix, largest first:
 - [x] A word or name can be changed on every page at once. See the log.
 - [x] What holds and saves an editor's words, read again by someone who hadn't written it. See the log.
 - [x] A new site, made and filled by someone who had never seen it. See the log.
-- [ ] A site in another language than English: the bar, buttons, forms, the privacy
-      page and the language the page itself names. Next.
+- [x] A site in Dutch: the bar, buttons, forms, dates, the privacy page and the mails to senders. See the log.
+- [ ] The starter's own example texts in Dutch as well, for as long as nobody has changed them. Next.
+- [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
@@ -1095,3 +1096,10 @@ a name; a link to a part that was switched off stayed dead and Site health calle
 GitBook. *Built:* all of those put right. Site health reads the homepage and the other pages of the site's own now, not only the toolbox; names stand where file names stood; the retired sync is gone from the code. *Proved:*
 in a new site's Studio in a browser. *Broken and mended on the way:* the window to put something live with, by a name nobody had declared; build and tests were
 silent. A test compares the names in every file now. *Learned:* a list of traces doesn't find a sentence that is true for one site and wrong for the next; someone reading along does. *Left:* a site that isn't in English is half translated. That is the next round.
+
+**2026-12-23, a site in Dutch.** *Expected:* some two hundred sentences live in the shared code, and one file with their translations is less trouble than sentences in two places. *Built:* the code keeps its English and says it with
+`say()`; `shared/languages/nl.js` has the Dutch under that same sentence; one that is missing stays English. An admin chooses the language under *Site details*, `new-site.mjs` takes `--lang nl`. Bar, dock, search, checklists, forms, faults, dates,
+privacy page, print page, papers, 404 and the ready-made mails to senders follow it, and the page names its language to browsers and screen readers. *Proved:* every page of Neoflix and of a new site, on a laptop and a phone,
+says word for word what it said before; no Dutch is downloaded on an English site; a Dutch site was built, read page by page, and passes its own tests. *Found on the way:* five tests expected English sentences, so a Dutch site would
+have failed its own check from the first day. *Learned:* run the tests in the site the feature is for, not only in the one it was made in. *Kept English:* the Studio, and how a paper or the toolbox is cited (Vancouver style). *Not checked:* the Dutch of
+the privacy page by a lawyer or a privacy officer; it says what the English says. *Left:* the starter's example texts are still English until the owner replaces them. That is the next round.

@@ -17,8 +17,9 @@ template* at the top of this page makes one there.
 3. Open that address with `/studio/` behind it. The Studio takes it from
    there: first how to let people sign in, step by step, then what to write.
 
-The text the site itself brings (buttons, forms, the privacy page) is in English
-for now, also when you write in another language.
+Is the site in Dutch? Say so in the Studio, under *Site details*: the buttons, forms
+and privacy page the site brings itself follow. Other languages than English and Dutch
+aren't there yet.
 
 An address of your own comes later, at Netlify under **Domain management**.
 The site follows it by itself with the next deploy, but Google has to know the
@@ -26,7 +27,7 @@ new address too: add it where the old one stands, under *Clients*.
 
 ## What is where
 
-- **Whose site it is** (name, address, contact): `website/site.config.js`
+- **Whose site it is** (name, language, address, contact): `website/site.config.js`
 - **Its pages, and what can be edited on them:** `website/site.pages.js`
 - **The bar at the top and the dock on phones:** `website/site.nav.js`
 - **The first steps on the Studio's overview:** `website/site.start.js`

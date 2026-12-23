@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { studioDevApi } from './studio/server/devApi.js'
 import { SITE_NAME, SITE_URL, STUDIO_NAME } from './site.config.js'
 import { OG_IMAGE_ALT, ROUTE_META } from './shared/routeMeta.js'
+import { LANG } from './shared/say.js'
 
 // The two HTML shells take the site's name and address from site.config.js,
 // and the homepage's title and description from shared/routeMeta.js.
@@ -15,6 +16,8 @@ const names = {
   HOME_TITLE: ROUTE_META['/'].title,
   HOME_DESCRIPTION: ROUTE_META['/'].description,
   OG_IMAGE_ALT,
+  LANG,
+  OG_LOCALE: { en: 'en_US', nl: 'nl_NL' }[LANG] || LANG,
 }
 const siteNames = () => ({
   name: 'site-names',

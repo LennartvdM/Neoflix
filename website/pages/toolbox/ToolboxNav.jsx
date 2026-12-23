@@ -5,6 +5,7 @@ import { getPage, loadPages, navTitle, orderedSlugs, pageMeta, pagesReady, toolb
 import { PRINT_SLUG, pathOf } from './address.js';
 import { buildIndex, highlight, search } from './searchIndex';
 import { blockLabel, locate, openFor, trailOf } from './topology';
+import { say, sayCount } from '../../shared/say.js';
 
 /**
  * ToolboxNav — the toolbox's navigation: a search field over the course.
@@ -259,8 +260,8 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
             ref={inputRef}
             type="search"
             value={query}
-            placeholder="Search the toolbox"
-            aria-label="Search the toolbox"
+            placeholder={say('Search the toolbox')}
+            aria-label={say('Search the toolbox')}
             role="combobox"
             aria-expanded={searching}
             aria-controls={listId}
@@ -271,7 +272,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
             onKeyDown={onSearchKey}
           />
           {query ? (
-            <button type="button" className="docs-search-clear" aria-label="Clear the search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
+            <button type="button" className="docs-search-clear" aria-label={say('Clear the search')} onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
               <X size={14} aria-hidden="true" />
             </button>
           ) : (
@@ -279,7 +280,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
           )}
         </label>
         {onClose && (
-          <button type="button" className="docs-nav-close" onClick={onClose} aria-label="Close the menu">
+          <button type="button" className="docs-nav-close" onClick={onClose} aria-label={say('Close the menu')}>
             <X size={20} aria-hidden="true" />
           </button>
         )}
@@ -287,8 +288,8 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
 
       <div className="docs-nav-scroll" ref={scrollRef}>
         {searching ? (
-          <div className="docs-results" id={listId} role="listbox" aria-label="Search results">
-            {results.length === 0 && <p className="docs-results-none">Nothing in the toolbox mentions “{query.trim()}”.</p>}
+          <div className="docs-results" id={listId} role="listbox" aria-label={say('Search results')}>
+            {results.length === 0 && <p className="docs-results-none">{say('Nothing in the toolbox mentions “{words}”.', { words: query.trim() })}</p>}
             {results.map((r, i) => (
               <a
                 key={`${r.slug}#${r.id}`}
@@ -324,7 +325,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
             ))}
           </div>
         ) : (
-          <nav className="docs-tree" ref={treeRef} aria-label="Toolbox pages">
+          <nav className="docs-tree" ref={treeRef} aria-label={say('Toolbox pages')}>
             <div className="docs-nav-tab" ref={tabRef} hidden aria-hidden="true" data-sheet-tone="" />
             {topology.map((block, i) => (
               <Block key={block.key} block={block} first={i === 0} at={at} way={way} activeSlug={activeSlug} open={open} toggle={toggle} rivals={blockKeys} go={go} />
@@ -341,7 +342,7 @@ export default function ToolboxNav({ topology, activeSlug, variant = 'panel', on
           go(pathOf(PRINT_SLUG));
         }}
       >
-        Print or save the toolbox
+        {say('Print or save the toolbox')}
       </a>
     </div>
   );
@@ -360,11 +361,12 @@ const peekOf = (slug, isActive) => (slug == null || isActive ? { 'data-peek-quie
 function metaOf(block, first, count) {
   if (block.kind === 'level') {
     const c = block.chapters;
-    if (!c) return `Level ${block.number}`;
-    return `Level ${block.number} · ${c.from === c.to ? `chapter ${c.from}` : `chapters ${c.from}–${c.to}`}`;
+    const level = say('Level {n}', { n: block.number });
+    if (!c) return level;
+    return `${level} · ${c.from === c.to ? say('chapter {n}', { n: c.from }) : say('chapters {from}–{to}', c)}`;
   }
-  if (first) return 'Start here';
-  return !count ? '' : count === 1 ? '1 page' : `${count} pages`;
+  if (first) return say('Start here');
+  return !count ? '' : sayCount(count, '{n} page', '{n} pages');
 }
 
 /** A level, or the welcome: its header, and under it the rail with its chapters. */
@@ -416,7 +418,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
           </button>
         )}
         {hasBody && block.slug != null && (
-          <button type="button" className="docs-nav-fold" data-peek-quiet="" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} what is in ${label}`} onClick={flip}>
+          <button type="button" className="docs-nav-fold" data-peek-quiet="" aria-expanded={isOpen} aria-label={say(isOpen ? 'Hide what is in {name}' : 'Show what is in {name}', { name: label })} onClick={flip}>
             <ChevronRight size={15} aria-hidden="true" />
           </button>
         )}
@@ -501,7 +503,7 @@ function PageList({ pages, depth, numWidth, indents, rivals, way, activeSlug, op
                   className="docs-nav-fold"
                   data-peek-quiet=""
                   aria-expanded={isOpen}
-                  aria-label={`${isOpen ? 'Hide' : 'Show'} the pages under ${page.name}`}
+                  aria-label={say(isOpen ? 'Hide the pages under {name}' : 'Show the pages under {name}', { name: page.name })}
                   onClick={() => toggle(page.slug, rivals)}
                 >
                   <ChevronRight size={15} aria-hidden="true" />

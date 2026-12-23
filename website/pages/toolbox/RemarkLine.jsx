@@ -7,6 +7,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { remarkKind } from '../../shared/contributions.js';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
+import { say } from '../../shared/say.js';
 
 const RemarkForm = lazy(() => import('../contributions/RemarkForm'));
 const KIND = remarkKind();
@@ -22,11 +23,11 @@ export default function RemarkLine({ slug }) {
   }, [open]);
   if (!KIND) return null;
   return (
-    <section className="docs-remark" aria-label="Tell the editors about this page">
+    <section className="docs-remark" aria-label={say('Tell the editors about this page')}>
       <p>
-        Something unclear, missing or not right?{' '}
+        {say('Something unclear, missing or not right?')}{' '}
         <button ref={button} type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? 'Close' : 'Tell the editors'}
+          {say(open ? 'Close' : 'Tell the editors')}
         </button>
       </p>
       {open && (

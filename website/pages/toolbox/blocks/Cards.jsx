@@ -3,15 +3,16 @@ import { Check, X, TriangleAlert, Info } from 'lucide-react';
 import useTransitionNavigate from '../../../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../../../lib/utils/assetUrl';
 import { isPageHref } from '../docsIndex';
+import { say } from '../../../shared/say.js';
 
 // A card's mark says what its colour means, so the meaning never rests on
 // colour alone: a reader who can't tell red from green, or a black-and-white
 // print, still gets the ✓ and the ✗. `says` is what a screen reader hears.
 const MARKS = {
-  check: { icon: Check, says: 'Yes' },
-  cross: { icon: X, says: 'No' },
-  warning: { icon: TriangleAlert, says: 'Careful' },
-  info: { icon: Info, says: 'Note' },
+  check: { icon: Check, says: say('Yes') },
+  cross: { icon: X, says: say('No') },
+  warning: { icon: TriangleAlert, says: say('Careful') },
+  info: { icon: Info, says: say('Note') },
 };
 
 // Cards: GitBook's card view, plus a colour and a mark per card (the

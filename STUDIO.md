@@ -230,7 +230,11 @@ below it):
   left empty and an address has to be one: until it is right the site keeps
   the last good one. The web address and the repository aren't here; those
   move with the hosting (`MOVING-OUT.md`). The preview beside the editor
-  doesn't show these, the change request's own preview does.
+  doesn't show these, the change request's own preview does. A site made from
+  the starter also has its language here, English or Dutch: that is what the
+  buttons, forms, dates, privacy page and ready-made mails are written in
+  (`website/shared/say.js`). The site's own words stay as they were written,
+  and the Studio is in English.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 

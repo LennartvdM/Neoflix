@@ -1,13 +1,14 @@
 import React from 'react';
 import { CircleCheck, Info, OctagonAlert, TriangleAlert } from 'lucide-react';
+import { say } from '../../../shared/say.js';
 
 // GitBook's hint. Four kinds, each a tint from the same palette the cards
 // use (docs.css) and an icon that says what the colour means.
 const KINDS = {
-  info: { icon: Info, says: 'Note' },
-  success: { icon: CircleCheck, says: 'Tip' },
-  warning: { icon: TriangleAlert, says: 'Careful' },
-  danger: { icon: OctagonAlert, says: 'Warning' },
+  info: { icon: Info, says: say('Note') },
+  success: { icon: CircleCheck, says: say('Tip') },
+  warning: { icon: TriangleAlert, says: say('Careful') },
+  danger: { icon: OctagonAlert, says: say('Warning') },
 };
 
 export default function Hint({ style = 'info', children }) {

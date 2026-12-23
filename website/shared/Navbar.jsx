@@ -5,6 +5,7 @@ import useTransitionNavigate from '../lib/hooks/useTransitionNavigate';
 import { assetUrl } from '../lib/utils/assetUrl';
 import { isCovered, useMenu } from '../lib/hooks/useNavIndex';
 import MorePages from './MorePages';
+import { say } from './say.js';
 
 const BLOB_HEIGHT_FULL = 32;
 const BLOB_HEIGHT_FLAT = 8;
@@ -39,14 +40,14 @@ function FaviconLogo({ onClick }) {
       <motion.img
         key={spinKey}
         src={assetUrl("/favicon.svg")}
-        alt="Home"
+        alt={say('Home')}
         width="32"
         height="32"
         initial={spinKey > 0 ? { rotate: 0 } : false}
         animate={spinKey > 0 ? { rotate: 360 } : {}}
         transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
       />
-      <span className="sr-only">Home</span>
+      <span className="sr-only">{say('Home')}</span>
     </motion.div>
   );
 }
@@ -118,7 +119,7 @@ export default function Navbar() {
           className={`flex items-center justify-center rounded-full border-0 cursor-pointer ${active ? 'bg-[#3a7f7f] text-white' : 'bg-transparent text-[#232324]'}`}
           style={{ fontFamily: NAV_FONT, fontWeight: 500, fontSize: isMobile ? 16 : 18, padding: isMobile ? '0 10px' : '0 24px', height: navCellHeight }}
         >
-          More
+          {say('More')}
         </button>
       )}
     />
@@ -237,7 +238,7 @@ export default function Navbar() {
   if (isCompactMobile) return null;
 
   return (
-    <nav ref={navRef} data-app-navbar aria-label="Pages of the site" className="fixed inset-x-0 top-0 z-40 bg-white flex items-center justify-between" style={{ height: 60, borderBottom: '1px solid rgba(28, 54, 100, 0.08)', boxShadow: '0 1px 2px rgba(28, 54, 100, 0.05), 0 2px 8px -2px rgba(28, 54, 100, 0.06)' }}>
+    <nav ref={navRef} data-app-navbar aria-label={say('Pages of the site')} className="fixed inset-x-0 top-0 z-40 bg-white flex items-center justify-between" style={{ height: 60, borderBottom: '1px solid rgba(28, 54, 100, 0.08)', boxShadow: '0 1px 2px rgba(28, 54, 100, 0.05), 0 2px 8px -2px rgba(28, 54, 100, 0.06)' }}>
       {/* Logo */}
       <div className="flex items-center h-full pl-6 pr-4">
         <FaviconLogo onClick={() => {

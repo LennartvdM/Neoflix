@@ -1,4 +1,5 @@
 import React from 'react';
+import { say } from './say.js';
 
 // The route tree renders inside a full-viewport position:fixed layer
 // (RouteSlider), so an uncaught render error used to blank the whole
@@ -38,10 +39,10 @@ export default class ErrorBoundary extends React.Component {
         }}
       >
         <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 600 }}>
-          Something went wrong
+          {say('Something went wrong')}
         </h1>
         <p style={{ margin: 0, maxWidth: '46ch', color: '#55706f' }}>
-          The page hit an error while rendering. Reloading usually fixes it.
+          {say('The page hit an error while rendering. Reloading usually fixes it.')}
         </p>
         <button
           type="button"
@@ -58,7 +59,7 @@ export default class ErrorBoundary extends React.Component {
             cursor: 'pointer',
           }}
         >
-          Reload the page
+          {say('Reload the page')}
         </button>
       </div>
     );

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { citeToolbox, paperAst, partsOf } from '../../pages/toolbox/paperAst.js';
 import { PRINT_SLUG, neededSlugs, pathOf } from '../../pages/toolbox/address.js';
 import { buildTopology } from '../../pages/toolbox/topology.js';
+import { say } from '../../shared/say.js';
 import { resolveRouteMeta } from '../../shared/pageMeta.js';
 
 const page = (title, slug, children = [], kind) => ({ title, slug, children, kind });
@@ -20,10 +21,11 @@ test('every page of the toolbox is in it once, in order, with the number it has 
     },
   ]);
   const parts = partsOf(topology);
-  assert.deepEqual(parts.map((p) => p.name), ['Welcome', 'Level 1: Basics', 'Level 2: Doing']);
+  const [one, two] = [1, 2].map((n) => say('Level {n}', { n }));
+  assert.deepEqual(parts.map((p) => p.name), ['Welcome', `${one}: Basics`, `${two}: Doing`]);
   assert.deepEqual(
     parts.flatMap((p) => p.pages.map((x) => [x.slug, x.number, x.depth])),
-    [['', '', 0], ['welcome/who', '', 1], ['basics', 'Level 1', 0], ['basics/start', '1', 1], ['basics/start/team', '1.1', 2], ['doing', 'Level 2', 0], ['doing/record', '', 1], ['doing/record/consent', '2', 1], ['doing/loose', '3', 1]],
+    [['', '', 0], ['welcome/who', '', 1], ['basics', one, 0], ['basics/start', '1', 1], ['basics/start/team', '1.1', 2], ['doing', two, 0], ['doing/record', '', 1], ['doing/record/consent', '2', 1], ['doing/loose', '3', 1]],
   );
 });
 

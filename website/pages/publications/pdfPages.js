@@ -16,6 +16,7 @@
  * Studio in the browser, each handing over its own way to inflate a
  * zlib stream (`inflate(bytes) → Promise<Uint8Array>`).
  */
+import { sayCount } from '../../shared/say.js';
 
 const PAGES = /\/Type\s*\/Pages(?![A-Za-z])/;
 const COUNT = /\/Count\s+(\d+)/;
@@ -117,7 +118,7 @@ export function humanSize(bytes) {
 /** "9 pages · 1.8 MB" — what the site prints beside a PDF's download. */
 export function pdfMeta(pdf = {}) {
   const parts = [];
-  if (Number.isFinite(pdf?.pages) && pdf.pages > 0) parts.push(`${pdf.pages} page${pdf.pages === 1 ? '' : 's'}`);
+  if (Number.isFinite(pdf?.pages) && pdf.pages > 0) parts.push(sayCount(pdf.pages, '{n} page', '{n} pages'));
   if (pdf?.size) parts.push(pdf.size);
   return parts.join(' · ');
 }

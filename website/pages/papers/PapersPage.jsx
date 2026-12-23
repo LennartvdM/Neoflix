@@ -15,6 +15,7 @@ import { partsInOrder, sections } from '../publications/sections';
 import { doiUrl } from '../publications/paper';
 import { shortCitation } from '../publications/citations';
 import { pdfMeta } from '../publications/pdfPages';
+import { say } from '../../shared/say.js';
 import './papers.css';
 
 /** Links to the site's own pages open inside the app. */
@@ -32,7 +33,7 @@ export function PdfLink({ pdf, className }) {
   const guard = useDownloadGuard(pdf.src);
   return (
     <a className={className} href={assetUrl(pdf.src)} download aria-disabled={guard.cooling || undefined} onClick={guard.onClick}>
-      {guard.cooling ? `Ready again in ${guard.secondsLeft}s` : <>PDF <small>{pdfMeta(pdf)}</small></>}
+      {guard.cooling ? say('Ready again in {n}s', { n: guard.secondsLeft }) : <>PDF <small>{pdfMeta(pdf)}</small></>}
     </a>
   );
 }
@@ -47,13 +48,13 @@ function Paper({ paper: { title, path, paper: record, pdf, teaser } }) {
       <p className="papers__cite">{shortCitation(record)}</p>
       {teaser && <div className="papers__prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(teaser) }} />}
       <p className="papers__links">
-        <a href={path} aria-label={`About ${title}`}>
-          About this paper
+        <a href={path} aria-label={say('About {title}', { title })}>
+          {say('About this paper')}
         </a>
         {pdf && <PdfLink pdf={pdf} />}
         {doi && (
           <a href={doi} target="_blank" rel="noopener noreferrer">
-            At {record.publisher || record.journal}
+            {say('At {name}', { name: record.publisher || record.journal })}
           </a>
         )}
       </p>
@@ -89,7 +90,7 @@ export default function PapersPage() {
       </section>
     ),
   };
-  if (!preface && !papers.length) parts.papers = <p key="papers" className="papers__note">The papers will be here soon.</p>;
+  if (!preface && !papers.length) parts.papers = <p key="papers" className="papers__note">{say('The papers will be here soon.')}</p>;
   return (
     <div className="papers" onClick={onClick}>
       <div className="papers__inner">{partsInOrder().map((p) => parts[p])}</div>

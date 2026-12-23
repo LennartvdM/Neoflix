@@ -67,6 +67,9 @@ working in; they're short, and GitHub renders them when browsing too.
   words in the Studio (*Site details*); a page of `site.pages.js` with
   `admins: true` is closed to moderators, by the gate as well. Like
   `routeMeta.js` it must stay Node-safe, and it imports nothing.
+- **What the shared code says to visitors** → `say('…')` (`shared/say.js`), so a
+  site can be in Dutch (`SITE_LANG`). A new or changed sentence needs its line
+  in `shared/languages/nl.js`; `languages.test.mjs` names what is missing. Pages that only Neoflix has don't.
 - **What visitors can send in** → `website/site.contributions.js`: each kind
   described once, off until `site.parts.js` says it is on (on other sites an
   admin switches it in the Studio; here that isn't offered yet). The form and the server share one check

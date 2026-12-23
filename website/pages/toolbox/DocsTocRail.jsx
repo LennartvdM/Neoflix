@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { say } from '../../shared/say.js';
 
 // "On this page": the page's H2 + H3 headings, the one being read marked
 // (IntersectionObserver on the rendered headings). A page with fewer than
@@ -61,8 +62,8 @@ export default function DocsTocRail({ ast, scrollContainerRef }) {
   };
 
   return (
-    <nav className="docs-toc" aria-label="On this page">
-      <p className="docs-toc-label">On this page</p>
+    <nav className="docs-toc" aria-label={say('On this page')}>
+      <p className="docs-toc-label">{say('On this page')}</p>
       <ul>
         {headings.map((h) => (
           <li key={h.id} data-depth={h.depth} data-active={active === h.id ? '' : undefined}>

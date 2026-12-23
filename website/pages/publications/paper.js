@@ -6,6 +6,7 @@
  */
 import { isClosed } from '../../shared/contributions.js';
 import { orcids, publicationOrder, publicationRecords, publicationSlugs } from './records.js';
+import { say, sayDay, LANG } from '../../shared/say.js';
 
 /** The papers this site shows, in order: none while the page is switched off (site.parts.js). */
 export const papersShown = () => (isClosed('/publications') ? [] : publicationOrder.filter((id) => publicationRecords[id]));
@@ -51,8 +52,8 @@ export function formatDate(value) {
   if (!m) return value || '';
   const [, y, mo, d] = m;
   if (!mo) return y;
-  const month = MONTHS[Number(mo) - 1];
-  if (!month) return value;
+  if (!MONTHS[Number(mo) - 1]) return value;
+  const month = LANG === 'en' ? MONTHS[Number(mo) - 1] : sayDay(`${y}-${mo}-01`, { month: 'long' });
   return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`;
 }
 
@@ -94,14 +95,14 @@ export function orcidFor(name) {
  */
 export function authorLink(name, record) {
   const orcid = orcidFor(name);
-  if (orcid) return { href: `https://orcid.org/${orcid}`, kind: 'orcid', title: `${name} on ORCID (${orcid})` };
+  if (orcid) return { href: `https://orcid.org/${orcid}`, kind: 'orcid', title: say('{name} on ORCID ({orcid})', { name, orcid }) };
   if (!record?.pmid) return null;
   const { family, initials } = splitName(name);
   const term = encodeURIComponent(`${family} ${initials.replace(/-/g, '')}`).replace(/%20/g, '+');
   return {
     href: `https://pubmed.ncbi.nlm.nih.gov/?term=${term}&cauthor_id=${record.pmid}`,
     kind: 'pubmed',
-    title: `Papers by ${name} on PubMed`,
+    title: say('Papers by {name} on PubMed', { name }),
   };
 }
 

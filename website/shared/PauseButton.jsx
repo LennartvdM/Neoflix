@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Pause, Play } from 'lucide-react';
 import { lookAgain, setStill, useMoving, useStill } from '../lib/stillness';
+import { say } from './say.js';
 import './pause-button.css';
 
 /** Stops what moves by itself, and starts it again (lib/stillness.js). There only when something moves. */
@@ -13,7 +14,7 @@ export default function PauseButton() {
   useEffect(lookAgain, [pathname]);
   if (!moving && !(still && stopped)) return null;
   const Icon = still ? Play : Pause;
-  const label = still ? 'Let the pictures move' : 'Stop the moving pictures';
+  const label = say(still ? 'Let the pictures move' : 'Stop the moving pictures');
   return (
     <button
       type="button"

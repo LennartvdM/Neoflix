@@ -1,6 +1,7 @@
 import React from 'react';
 import { List, ListChecks } from 'lucide-react';
 import { pageOutline } from './peekAst';
+import { say } from '../../shared/say.js';
 
 /**
  * PeekFoot — the line under a page's thumbnail (PagePeek.jsx): what the
@@ -29,10 +30,10 @@ export default function PeekFoot({ ast, ticks = null, note = null }) {
         {ticks && (
           <span className="docs-peek-foot-ticks">
             <ListChecks size={12} aria-hidden="true" />
-            {ticks.done} of {ticks.total}
+            {say('{done} of {total}', ticks)}
           </span>
         )}
-        <span>{Math.max(1, Math.round(words / 220))} min read</span>
+        <span>{say('{n} min read', { n: Math.max(1, Math.round(words / 220)) })}</span>
       </span>
     </>
   );
