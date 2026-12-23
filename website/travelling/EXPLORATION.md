@@ -14,6 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
+- Kept, Vienna: somebody still looks under an empty calendar. Something to do for them too, as in 117?
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -32,15 +33,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
 - The new sentences of the story (round 47, and `notes` and `teach` in 61) are
-  Claude's, on your outline.
+  Claude's, on your outline. So are the eight lines that lead in, and the answers of the second half (117).
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
   among the eight questions; the researcher's film spends much of its time on
   both.
 
 - **The drawn map is out of sight** since round 29: with the film, stepping
   back shows the building. The network of the prototype (threads per unit,
-  links where two questions share a source) now only shows without WebGL. The
-  signposts still carry those links. To bring it back, or let it go.
+  links where two questions share a source) now only shows without WebGL.
+  To bring it back, or let it go.
 
 - "Who sees it first?", Leiden: the answer says people watch it with
   "the coordinator". The sources say the chair (paper 4). Not rewritten;
@@ -56,6 +57,24 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 117. The second half gets a plot
+The owner: the privacy part is "a lot of slides and … narratively hard to follow", "it's one chapter …
+they should feel all nearby", and the whole second half "slows to a crawl with lots of
+formalities. Like Lawrence of Arabia … Find the narrative, the plot in it."
+- **What was wrong.** Eight questions in a row are a form, not a story: each began anew, each a corridor away, each
+  answered in a stub ("Waived."). And round the answers stood bookkeeping: "Both rest on Paper 4", "Nobody has said".
+- **The plot.** You are not the only one in it. Your team, the family, looking after it, and
+  then the parents see their own child's birth. Order: staff, family, kept, shown (was family, staff, shown, kept). It ends on people.
+- **One line leads into each** (`lead`). Read by themselves the eight tell it.
+- **Whole sentences, spoken to you.** The facts are the pages' as before; each was held against its source again.
+- **One hall** instead of three corridors; the same two parents in it; on the route the four stand together on a strip.
+- **"Like a riddle or an accusation":** "Nobody has said" is gone everywhere, with the cross-references beside "Next". Without an
+  answer it now says "Their answer isn't here yet", who has told theirs, and somebody waters a plant.
+- **The ending** answers the first sentence: "Now it's in more heads than yours. What else is still only in there?" The
+  picture already showed that (one thought, over four heads); only the words did not know.
+- **Learned.** Fewer steps was not needed; less distance was. And where a caption is hard to follow, look first at
+  whether anything leads into it.
 
 ### 116. One thing at a time
 Eight remarks of the owner, in one afternoon; most of them say the same.

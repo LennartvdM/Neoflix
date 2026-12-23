@@ -1,8 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
-import { STORY, QUESTIONS, UNITS, SOURCES } from './places.js';
-import { STAGE, SEAMS_OPEN_AT, DEPTHS, cellOf, roomOf, sceneOf } from './world.js';
+import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
+import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 
 /**
@@ -20,18 +20,18 @@ export function saidAt(name) {
     return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof };
   }
   const [q, u] = [Number(a), Number(b)];
-  const [cell, unit] = [cellOf(q, u), UNITS[u]];
+  const [cell, unit] = [answerOf(q, u), UNITS[u]];
   return {
     scene: sceneOf(null, q),
     unit: u,
     tag: `${unit.name} · ${unit.where}`,
-    h: cell ? cell.h : 'Not said.',
-    b: cell ? (cell.parts ? cell.all : cell.b) : `${unit.name}’s page does not say.`,
-    parts: cell?.parts,
-    film: cell?.film,
-    open: !cell,
+    lead: QUESTIONS[q].lead,
+    h: cell.h,
+    b: cell.parts ? cell.all : cell.b,
+    parts: cell.parts,
+    film: cell.film,
+    open: cell.open,
     under: QUESTIONS[q].under,
-    edge: QUESTIONS[q].edge,
   };
 }
 
@@ -165,17 +165,11 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       {said.under && deep ? <Sources under={said.under} onLeave={onLeave} /> : null}
     </>
   );
-  const last = cue >= 2 && depth >= DEPTHS.length;
-  const edge = said.edge && last ? (
-    <div className="trv-words__edge" style={at.edge ? place(at.edge) : undefined}>
-      <span className="trv-words__tag">Nobody has said</span>
-      <p>{said.edge}</p>
-    </div>
-  ) : null;
   return (
     <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
+        {said.lead ? <p className={`trv-words__lead${on(1)}`}>{said.lead}</p> : null}
         <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>
         {at.turn ? null : turn}
         {said.parts && !labels ? (
@@ -185,14 +179,12 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
         ) : null}
         {said.b ? <p className={`trv-words__b${on(2)}`}>{said.b}</p> : null}
         {at.foot ? null : foot}
-        {at.edge || at.foot ? null : edge}
       </div>
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
-      {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}{at.edge ? null : edge}</div> : null}
+      {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
         <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
       )) : null}
-      {at.edge ? edge : null}
       {opens ? opens.map((_, n) => (
         <button
           key={said.parts[n]}

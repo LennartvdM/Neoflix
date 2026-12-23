@@ -59,7 +59,7 @@ this change.
 
 | | |
 |---|---|
-| `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, what nobody has said. Node-safe. Read its header on whose words these are. |
+| `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, the line that leads into it (`lead`), which are one chapter (`CHAPTER`). Node-safe. Read its header on whose words these are. |
 | `captions.js`, `Words.jsx` | Where the words are in the picture, place by place, and when; and the words. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
@@ -274,9 +274,8 @@ a hop the whole network is there at full strength.
 ## The signposts
 
 The second depth, "Further on", says where the tracks go that leave the
-window: the next question, and every question that rests on the same
-source (a cross-link, `LINKS`): a row along the foot of the film, the next
-one last (`signposts` in `world.js`). They are on the glass (window
+window: the next question, along the foot of the film (`signposts` in `world.js`; until
+2026-12-23 also every question that rests on the same source, `LINKS`: those are only on the map now). They are on the glass (window
 pixels), not on the map. A walked cross-link is drawn on its own track
 (`walked`).
 
@@ -402,7 +401,7 @@ a class:
 | `next` | one step away: the other answers round the hub, and the unit's answer to the next and the last question | white; can be taken (click; Tab stops at the ones round the hub, which are in the window) |
 | `off` / `soon` | two steps away | half faded; brighter after 1.2 s of staying (out of the window at rest: see "Not yet verified") |
 | `far` | further | faint |
-| `none` | a place a unit has not answered | a ghost card, "Not said.", still a station you can go to |
+| `none` | a place a unit has not answered | a ghost card, "Their answer isn't here yet." (`answerOf` in `places.js`), still a station you can go to |
 
 On a hop (`.is-hopping` on the map) every station is legible, so the
 pulled-out view reads as the whole map.
@@ -459,9 +458,8 @@ Depth by staying (`DEPTHS` in `world.js`), counted from the moment the
 camera has come down: the ways on at once; the stations two steps away
 brighten after 1.2 s; after 3 s the sources the question rests on slide
 out from under the station's lower edge and a film moment (Leiden only)
-from under its lower right corner (under = rests on); after 5.2 s, on the
-glass over the film, what nobody has said. Every move resets it. Space
-brings the next depth now; the four pills set it by hand (for
+from under its lower right corner (under = rests on). Every move resets it. Space
+brings the next depth now; the three pills set it by hand (for
 presenting) and stop the clock until the next move.
 
 A place has an address: `/travelling?q=the-staffs-say&unit=vienna`. It

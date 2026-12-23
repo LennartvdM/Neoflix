@@ -7,7 +7,7 @@ import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
 import WordsIn from './Words.jsx';
 import { arrange } from './captions.js';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import {
   STAGE,
@@ -41,7 +41,6 @@ import {
   wideCamera,
   SIGN,
   signposts,
-  edgeBox,
   sceneOf,
   FLIGHT,
   goesBack,
@@ -449,8 +448,7 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, g
   // The card in your hand is the station as you left it, not a station:
   // nothing to press, nothing for a screen reader (the pile's tab is).
   const Tag = carried ? 'span' : 'button';
-  const headline = cell ? cell.h : 'Not said.';
-  const body = cell ? cell.b : `${unit.name}’s page does not say.`;
+  const { h: headline, b: body } = answerOf(i, j);
   // The one you are on turns dark when the camera has come down on it.
   // The station you are going to is dark from the middle of the hop
   // (`coming`: turning dark while the camera comes down on it).
@@ -642,7 +640,7 @@ const tabLine = (beat) => (beat.turn && `${beat.h} ${beat.turn}`.length <= 64 ? 
 const tabOf = (name) => {
   const [a, b] = name.split(':');
   if (a === 's') return { tag: STORY[b].tag, headline: tabLine(STORY[b]) };
-  return { tag: `${UNITS[b].name} · ${QUESTIONS[a].short}`, headline: cellOf(Number(a), Number(b))?.h || 'Not said.' };
+  return { tag: `${UNITS[b].name} · ${QUESTIONS[a].short}`, headline: answerOf(Number(a), Number(b)).h };
 };
 /** A place without an answer is a pale card, in the pile too. */
 const isOpen = (name) => {
@@ -730,7 +728,6 @@ function Satellites({ q, u, depth, flow, onLeave }) {
           <span className="trv-sat__line">{cell.film.line}</span>
         </div>
       ) : null}
-      {flow && depth >= 4 ? <WhereItStops q={q} /> : null}
     </>
   );
 }
@@ -763,7 +760,7 @@ function LaidOut({ pile, u: unit, onGo }) {
               <span className="trv-st__tag">
                 {UNITS[u].name} · {QUESTIONS[q].short}
               </span>
-              <b>{cellOf(q, u)?.h || 'Not said.'}</b>
+              <b>{answerOf(q, u).h}</b>
             </>
           )}
         </button>
@@ -796,16 +793,6 @@ function Signposts({ signs, onGo, onStory }) {
       </button>
     );
   });
-}
-
-/** Where it stops: what nobody has said about this question. */
-function WhereItStops({ q, style }) {
-  return (
-    <div className="trv-edge" style={style}>
-      <span className="trv-st__tag">Nobody has said</span>
-      <span className="trv-st__hd">{QUESTIONS[q].edge}</span>
-    </div>
-  );
 }
 
 // The network's edges do not change: worked out once.
@@ -969,7 +956,7 @@ function Provenance({ q, u, tab, onLeave }) {
   );
   return (
     <p className="trv-console__note">
-      {cell ? 'Shortened from ' : 'Not mentioned on '}
+      {cell ? 'Shortened from ' : 'Not yet on '}
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}
@@ -1099,12 +1086,20 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
  * The route: the eight questions in the order a unit meets them, as a
  * line along the bottom. The story is walked along it: going down a
  * question is a stop further on, and the dark marker (with the unit you
- * are in) travels the line. What you have walked is drawn in blue.
+ * are in) travels the line. What you have walked is drawn in blue. The four that
+ * are one chapter stand closer together, on one strip (CHAPTER in places.js).
  */
+const STOPS = (() => {
+  const inIt = QUESTIONS.map((one) => CHAPTER.includes(one.slug));
+  const far = inIt.reduce((all, is, i) => [...all, i ? all[i - 1] + (is && inIt[i - 1] ? 0.72 : 1) : 0], []);
+  return far.map((x) => x / far.at(-1));
+})();
 function Route({ q, u, seen, shown, onGo }) {
-  const at = (i) => `${(i / (QUESTIONS.length - 1)) * 100}%`;
+  const at = (i) => `${(STOPS[i] * 100).toFixed(2)}%`;
+  const [from, to] = [CHAPTER[0], CHAPTER.at(-1)].map((slug) => STOPS[QUESTIONS.findIndex((one) => one.slug === slug)] * 100);
   return (
     <nav className={`trv-route${shown ? ' shown' : ''}`} aria-label="The questions, in the order a unit meets them">
+      <span className="trv-route__chapter" style={{ '--from': `${from}%`, '--wide': `${to - from}%` }} />
       <span className="trv-route__line" />
       <span className="trv-route__walked" style={{ width: at(q) }} />
       {QUESTIONS.map((question, i) => {
@@ -1571,7 +1566,6 @@ export default function Travelling() {
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
               {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u)} onGo={go} onStory={toStory} /> : null}
-              {noFilm && lit && !onStory && !wide && depth >= DEPTHS.length ? <WhereItStops q={q} style={{ left: edgeBox().x, top: edgeBox().y, width: edgeBox().w }} /> : null}
             </div>
           ) : null}
 
@@ -1632,7 +1626,7 @@ export default function Travelling() {
           <Route q={q} u={u} seen={seen} shown={!onStory} onGo={go} />
 
           <div className="trv-sr" aria-live="polite">
-            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${cell ? `${cell.h} ${cell.b}` : 'Not said.'}`}
+            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].lead} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
           </div>
         </div>
       </div>

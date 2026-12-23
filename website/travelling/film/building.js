@@ -100,6 +100,7 @@ function sign(n) {
 
 /** What there is along the wall between two places: `passed` are the questions in between, each its own door. */
 function along(seg, floor) {
+  if (seg.b - seg.a < 2 * OPEN + 2) return []; // one hall: there is no wall between them
   const a = seg.a + OPEN + 1.6;
   const near = seg.b - seg.a < LONG - 1;
   const b = seg.b - OPEN - (near ? 1.6 : 4.6);
@@ -298,9 +299,10 @@ function storey(line) {
       if (x1 - x0 < 1 || x1 < at + SEEN[0] || x0 > at + SEEN[1]) return;
       walls.next()?.lay(Math.max(x0, at - 30) - at, Math.min(x1, at + 30) - at);
     });
-    stops.forEach((s) => {
+    stops.forEach((s, i) => {
       const mid = s.x - OPEN - 1.8;
       if (!s.n || !seen(mid, 2)) return;
+      if (i && s.x - stops[i - 1].x < 2 * OPEN + 4) return; // in one hall there is no wall for it
       const m = numbers.next();
       if (!m) return;
       m.position.x = mid - at;

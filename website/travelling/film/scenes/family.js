@@ -15,7 +15,7 @@ import { HAIR, INK, ROLE, clamp, clay, grow, mesh, mix, seg, slab, span } from '
 import { screenOf } from '../carry.js';
 import { makeCalendar } from '../calendar.js';
 import { reel } from '../life.js';
-import { AWAY, FIRST, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, no, nod, on, saying, touch, yes } from './asks.js';
+import { AWAY, FIRST, NEAR, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, no, nod, on, saying, touch, yes } from './asks.js';
 
 /** The two of them stand close together. */
 const MUM = { ...FIRST, x: 2.5, z: 0.8 };
@@ -139,8 +139,8 @@ const AGAIN = [
 const DAYS_AT = { x: 4.0, z: -1.5 };
 
 export default ({ scene }) => asked({
-  scene, name: 'family', journey: 5, still: 5 + 14.2, places: PLACES, reels: AGAIN,
-  folk: [{ tone: '#e6ecf7', hair: HAIR.dark, bun: true, size: 1.02 }, { tone: '#c6d4ec', hair: HAIR.fair, size: 1.1 }, { tone: ROLE.guide, hair: HAIR.grey }, { tone: '#a5b4f5', hair: HAIR.dark }],
+  scene, name: 'family', journey: 3.4, near: NEAR, still: 3.4 + 14.2, places: PLACES, reels: AGAIN,
+  folk: [{ tone: '#d7e2f3', hair: HAIR.dark, bun: true, size: 1.02 }, { tone: '#d7e2f3', hair: HAIR.fair, size: 1.1 }, { tone: ROLE.guide, hair: HAIR.grey }, { tone: '#a5b4f5', hair: HAIR.dark }],
   props(group, film, wanted) {
     const days = makeCalendar({ word: 'DAY', heads: Array.from({ length: DAYS }, (_, i) => String(i + 1)) });
     const copies = [0, 1].map(() => screenOf(film, 1));

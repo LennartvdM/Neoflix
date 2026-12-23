@@ -1,11 +1,9 @@
 /**
  * The family sees it: "Can the family see it?"
  *
- * JOURNEY. The picture comes on in the box, and it is a screen: the recording
- * itself (headcam.js), hands and child only, as Leiden's parents get to see
- * it. It goes on, over stepping stones, and comes past two
- * seats where the parents wait with their child. It slows down there, and
- * all but turns its head. Will it turn round?
+ * JOURNEY. A few steps on, in the hall of the chapter it closes (CHAPTER in places.js). The
+ * same two parents, and now they sit there with their child. The recording, hands and
+ * child only, slows down, and all but turns its head. Will it turn round?
  * Somebody is with the recording, in all four: the answer is theirs to give.
  * LEIDEN. It turns to them and its light falls on them. A small copy goes
  * over his head and into his lap, and there it stays. They say something; it is
@@ -34,7 +32,7 @@ import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
 import { grasp } from '../acting.js';
-import { SIGNS, balloon } from './asks.js';
+import { NEAR, SIGNS, balloon } from './asks.js';
 import { improv, settles, whole } from '../improv.js';
 import { life, reel } from '../life.js';
 
@@ -73,6 +71,7 @@ export function blend(a, b, k) {
 
 // ── the places ───────────────────────────────────────────────────────
 const DEG = Math.PI / 180;
+const JOURNEY = 3.6;
 const LAP = 13; // seconds in which it is told
 const AGAIN = [
   null,
@@ -141,13 +140,6 @@ export default function shown({ scene }) {
   const by = brings(scene, group);
   const lens = { ...film, of: 'shown', on: false, whole: false };
 
-  // The stones it goes along.
-  const STONES = 12;
-  const stones = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 32, 16), clay(INK.mist), STONES);
-  stones.receiveShadow = true;
-  stones.frustumCulled = false;
-  const put = new THREE.Object3D();
-
   // The parents, each on a seat, their child in the arms of the first.
   const pair = new THREE.Group();
   const seatStuff = clay(INK.sky);
@@ -164,7 +156,7 @@ export default function shown({ scene }) {
   const child = infant({ size: 0.8 });
   child.parts.wrap.material.color.set('#c0d0ee'); // wrapped, so it is seen against their white
   parents[0].p.parts.upper.add(child);
-  group.add(stones, pair);
+  group.add(pair);
 
   // What falls on them.
   const lamp = new THREE.SpotLight('#c4ecff', 0, 9, 0.62, 1, 0.6);
@@ -205,60 +197,51 @@ export default function shown({ scene }) {
     group,
     lens,
     rides: true,
-    journey: 4.5,
+    journey: JOURNEY,
+    near: NEAR,
     turn: 1.9,
-    still: 13.4,
+    still: JOURNEY + 8.9,
     update(now) {
       const { t, unit, prev, since, out, clock, hero, cam } = now;
       const here = present(now);
       // Where everything is: on the way in, round the question, or there.
-      const come = seg(t, 2.7, 4.5, ease.sine);
+      const come = seg(t, 1.1, 2.9, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.9, ease.sine);
       const from = prev === null ? PLACES[unit] : PLACES[prev];
       const there = round < 1 ? step(from, PLACES[unit], round) : PLACES[unit];
-      const at = step(WAIT, there, come);
+      // They sit there already; and past Philadelphia's, who sit on this side, it goes by the front.
+      const at = { ...step({ ...WAIT, pair: there.pair }, there, come), pair: there.pair };
+      const far = now.left || t - now.entered > 0.5 ? 0 : now.away ?? 0;
+      const past = unit === 2 ? span(t, 0.1, 0.9, 2.3, JOURNEY) : 0;
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
-      const turnOf = (n) => AGAIN[n](loop(now, n, 4.5));
+      const turnOf = (n) => AGAIN[n](loop(now, n, JOURNEY));
       const lapOf = (n) => turnOf(n).p;
-      const T = loop(now, 0, 4.5); // Leiden's: once, and what is done stays done
+      const T = loop(now, 0, JOURNEY); // Leiden's: once, and what is done stays done
 
       // The recording: on its way, slower, all but a turn of the head.
-      const doubt = span(t, 1.9, 2.6, 2.7, 3.5);
-      const going = 1 - seg(t, 1.2, 2.8);
+      const doubt = span(t, 1.5, 2.1, 2.2, 2.9);
+      const going = 1 - seg(t, 1.0, 2.3);
       const { x, y, z, ry, s } = at.hero;
-      const start = seg(t, 0, 1.4);
+      const start = seg(t, 0, 1.1);
       const on = 0.09 * settles(clock, { seed: 25, every: [5, 10], takes: 2.4 })[0] * (P + M);
       Object.assign(hero, {
         x: mix(HOME.x, x, start) + on,
         y: y + 0.035 * Math.sin(clock * 0.8),
-        z: z - on * M * 2,
+        z: z - on * M * 2 + 1.5 * past,
         ry: ry * start + 0.22 * doubt,
         rz: -0.035 * start * going,
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1, says: 0, alone: 1 }));
-      by.goes(now, hero, { stops: 3.9 });
+      by.goes(now, hero, { stops: 3.1 });
       Object.assign(cam, there.cam); // the room's own picture, from the door on
-
-      // Stones go by under it.
-      const gone = 5.6 * (t < 2.9 ? 1 - (1 - clamp(t / 2.9)) ** 2 : 1);
-      for (let i = 0; i < STONES; i += 1) {
-        const px = -3.4 + i * 1.05 - gone;
-        const k = seg(t, 0.1, 0.9) * (1 - seg(t, 2.9 + i * 0.06, 3.7 + i * 0.06)) * clamp((4.6 - Math.abs(px)) / 0.9) * here;
-        put.position.set(px, 0.02, 0.1 * (i % 2 ? 1 : -1));
-        put.scale.set(Math.max(k, 1e-4), Math.max(k, 1e-4) * 0.16, Math.max(k, 1e-4) * 0.8);
-        put.updateMatrix();
-        stones.setMatrixAt(i, put.matrix);
-      }
-      stones.instanceMatrix.needsUpdate = true;
-      stones.visible = t < 4.6 && here > 0.01;
 
       // The parents: they come by from the right as it reaches them.
       const w = at.pair.a * DEG;
-      pair.position.set(Math.cos(w) * at.pair.r + 5.6 * (1 - gone / 5.6) + out * 0.6 * Math.cos(w), 0, Math.sin(w) * at.pair.r);
+      pair.position.set(Math.cos(w) * at.pair.r + far + out * 0.6 * Math.cos(w), 0, Math.sin(w) * at.pair.r);
       pair.rotation.y = at.pair.f * DEG;
-      grow(pair, seg(t, 0.2, 1.1) * seg(here, 0.05, 0.9), 1.1);
+      grow(pair, seg(here, 0.05, 0.9), 1.1);
 
       // Leiden, beat by beat.
       const lean = span(T, 2.6, 3.6, 5, 6);
@@ -271,9 +254,9 @@ export default function shown({ scene }) {
       const gaze = Math.max(span(T, 2.4, 3.2, 4.9, 5.7), 0.9 * whole(PAIR(Math.max(T - 7, 0)), 0.9) * (1 - ends(said, [0, 0.6, 5.5, 6.1])));
       // Vienna: one turns to the other, and the child is lifted to see.
       const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
-      const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, 4.5)), 0.9) * turnOf(1).rest) * V;
+      const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, JOURNEY)), 0.9) * turnOf(1).rest) * V;
       // No: once a round one of them looks up after it, and back to the child.
-      const looks = (n) => whole(LOOKS[n - 2](loop(now, n, 4.5)), 1.1);
+      const looks = (n) => whole(LOOKS[n - 2](loop(now, n, JOURNEY)), 1.1);
       const up = looks(2) * P + looks(3) * M;
       const down = at.down;
       const wide = at.pair.wide;
@@ -343,19 +326,18 @@ export default function shown({ scene }) {
       const behind = prev === 2 && unit === 0;
       const mine = behind ? seg(since, 0.65, 2.5, ease.sine) : round;
       const detour = prev === null ? 0 : behind ? 2.4 * Math.sin(Math.PI * clamp(mine / 0.5)) - 0.75 * Math.sin(Math.PI * clamp((mine - 0.42) / 0.58)) : (prev === 0 && unit === 2 ? 2.8 : -0.9) * Math.sin(Math.PI * round);
-      const far = 5.6 * (1 - gone / 5.6);
       const me = { x: mix(s0.x, s1.x, mine) + far, z: mix(s0.z, s1.z, mine) + detour, turn: mix(s0.turn, s1.turn, mine) };
       const onWay = Math.max(Math.sin(Math.PI * goes) * L, prev === null ? 0 : Math.sin(Math.PI * mine));
       const paces = (goes * 1.9 + mine * 2) * Math.PI * 1.6;
       const own = life(t, 431, { at: [[0, 0], [0.16, 0.08], [-0.14, 0], [0.05, 0.16]], every: [2.5, 6] });
       const writes = ends(said, NOTE.writes) * L;
       const sticks = ends(said, [...NOTE.sticks, ...NOTE.back]) * L;
-      const asked = (n) => LOOKS[n - 2](loop(now, n, 4.5));
+      const asked = (n) => LOOKS[n - 2](loop(now, n, JOURNEY));
       const denies = Math.max(...[2, 3].map((n) => { const q = asked(n); return q.is ? span(q.k, 1.7, 2.1, q.lasts - 0.5, q.lasts) * how(n) : 0; }));
-      const shows = V * whole(PAIR(loop(now, 1, 4.5)), 0.7);
+      const shows = V * whole(PAIR(loop(now, 1, JOURNEY)), 0.7);
       nurse.position.set(me.x, 0.07 * Math.abs(Math.sin(paces)) * onWay, me.z);
       nurse.rotation.set(0, me.turn, 0.05 * Math.sin(paces) * onWay + own.roll);
-      grow(nurse, seg(t, 0.2, 1.1) * seg(here, 0.05, 0.9), NURSE);
+      grow(nurse, seg(here, 0.05, 0.9), NURSE);
       const nods = 0.3 * talk * L * Math.max(Math.sin(said * 5), 0);
       nurse.look((0.32 * Math.sin(clock * 6.5) * denies) + own.look * (1 - writes) + 0.5 * sticks * L, own.down * 0.6 + 0.8 * writes + nods + 0.5 * (1 - over) * L).lean(0.1 + 0.3 * span(T, 0.3, 1.1, 2, 2.9) * L).bob(clock, 3);
       const stand = { x: me.x, y: nurse.position.y, z: me.z, turn: me.turn, lean: nurse.rotation.x / 0.3 };
@@ -368,7 +350,7 @@ export default function shown({ scene }) {
         pair.localToWorld(c.copy(copyAt(over, d)));
         copy.position.copy(c);
         copy.rotation.set(-0.35 * lap, at.pair.f * DEG, 0);
-        copy.scale.setScalar(Math.max(0.27 * L * here * seg(t, 0.2, 1.1), 0.001));
+        copy.scale.setScalar(Math.max(0.27 * L * here, 0.001));
         copy.follow();
       }
       const hands_ = [[-0.36, 0.55, 0.2], [0.36, 0.55, 0.2]];

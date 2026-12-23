@@ -349,7 +349,7 @@ export const CAPTION = {
 };
 export const SCENES = {
   story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'],
-  questions: ['recorded', 'firstlook', 'room', 'family', 'staff', 'shown', 'kept', 'changed'],
+  questions: ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'],
 };
 /** What happens in a room we were in already: nobody walks there. */
 export const roomOf = (scene) => ({ offer: 'beside', notes: 'desk', peer: 'desk', packet: 'together' })[scene] || scene;
@@ -483,7 +483,6 @@ export const DEPTHS = [
   { name: 'Next door', after: 0 }, // the ways on
   { name: 'Further on', after: 1200 }, // where the tracks go that leave the window (signposts)
   { name: 'Underneath', after: 3000 }, // what it rests on, the film moment
-  { name: 'Where it stops', after: 5200 }, // what nobody has said
 ];
 
 // The depth at which the place you are on comes apart into its parts:
@@ -641,8 +640,7 @@ export const stepsFromStory = (s, i, j) => (s === CLOSING ? 1 + LAST - i : LED_I
 /**
  * What comes up around a station while you stay, in map coordinates:
  * the sources it rests on and the film moment, tucked under its lower
- * edge (under = what it rests on). Where it stops is said on the glass
- * (`edgeBox`).
+ * edge (under = what it rests on).
  */
 /** The room a hub takes: its node and the label under it. */
 export function hubBox(q) {
@@ -691,20 +689,15 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
 /**
  * ON THE GLASS, in the window's own pixels, over the film's empty edges.
  *
- * FURTHER ON (`signposts`): the next question, and every question that
- * rests on the same source, as a row along the foot of the film, the
- * next one last. WHERE IT STOPS (`edgeBox`): what nobody has said, in
- * the upper right corner.
+ * FURTHER ON (`signposts`): the next question, along the foot of the film. (Until
+ * 2026-12-23 also every question that rests on the same source, and what nobody has
+ * said: bookkeeping, in the middle of a story. The map still has those tracks.)
  */
 export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
 const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
 export function signposts(q, u) {
   const ways = [
     q < LAST ? { goto: `${q + 1}:${u}`, tag: 'Next', name: QUESTIONS[q + 1].short } : { goto: `s:${CLOSING}`, tag: 'Next', name: STORY[CLOSING].tag },
-    ...LINKS.filter((l) => l.a === q || l.b === q).map((l) => {
-      const other = l.a === q ? l.b : l.a;
-      return { goto: `${other}:${u}`, tag: l.why, name: QUESTIONS[other].short };
-    }),
   ];
   let right = STAGE.w - SIGN.inset;
   // As many as there is room for: the others are on the route as well.
@@ -716,13 +709,6 @@ export function signposts(q, u) {
     return { ...way, box };
   });
 }
-export const edgeBox = () => {
-  if (!STAGE.upright) return glassEdge();
-  // Upright the film is above, and people stand there: beside the caption.
-  const x = CAPTION.x + STATION.w / 2 + 14;
-  return { x, y: CAPTION.top + 6, w: STAGE.w - x - 16, h: 170 };
-};
-const glassEdge = () => ({ x: STAGE.w - 40 - 290, y: 30, w: 290, h: 120 });
 
 /**
  * THE PILE, LAID OUT. At the closing station there is no next card to

@@ -38,10 +38,10 @@ import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, offstage, onFoot, reel } from '../life.js';
 import { makeCalendar } from '../calendar.js';
-import { balloon } from './asks.js';
+import { NEAR, balloon } from './asks.js';
 import { blend, loop, melt, present } from './shown.js';
 
-const JOURNEY = 5.4;
+const JOURNEY = 4.2;
 const LAP = 14;
 const DRAWER = 16; // Leiden's loop is a little longer
 const [FEW, MANY, YEARS] = [28, 45, 7];
@@ -361,6 +361,7 @@ export default function kept({ scene }) {
     parts.body.geometry = trunk;
   });
 
+  let gone = 0; // when we were last here
   const a = v3();
   /** It stands there when we arrive; from one unit to the other it is rolled in from the right, and off again. */
   const rolls = (o, { x, z, ry }, k, now) => {
@@ -375,6 +376,7 @@ export default function kept({ scene }) {
     lens,
     rides: true,
     journey: JOURNEY,
+    near: NEAR,
     still: JOURNEY + 6.9,
     turn: (a, b) => (a > 1 || b > 1 ? 2.7 : 1.8), // who belongs to it walks on, or off
     update(now) {
@@ -383,7 +385,7 @@ export default function kept({ scene }) {
       const run = (n) => AGAIN[n](loop(now, n, JOURNEY, 1.3));
       const lap = run(2).p; // Philadelphia's
       const other = turnOf(run(2)); // see PLACES[2]
-      const come = seg(t, 3.9, JOURNEY, ease.sine);
+      const come = seg(t, 2.8, JOURNEY, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.8, ease.sine);
       let there = layout(unit, run(unit));
       let free = round; // the hero's own way: out of the cabinet first, if that is where it was
@@ -406,13 +408,17 @@ export default function kept({ scene }) {
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1 - seg(at.rest, 0, 0.18), says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
-      by.goes(now, hero, { stops: 2.6 });
+      by.goes(now, hero, { stops: 3.0, behind: 1.55 });
       Object.assign(cam, there.cam);
+
+      // Left behind with the drawer open: it is shut, so the recording comes by clear of it.
+      if (!now.left) gone = clock;
+      else if (at.rest < 0.5) at.tray *= 1 - seg(clock - gone, 0, 0.3);
 
       // A day, and a night.
       let high = 0;
       sun.visible = moon.visible = false;
-      [[0.35, 2.55, sun], [2.4, 4.8, moon]].forEach(([from, to, one]) => {
+      [[0.3, 2.0, sun], [1.9, 3.8, moon]].forEach(([from, to, one]) => {
         const k = clamp((t - from) / (to - from));
         if (k <= 0 || k >= 1) return;
         const w = Math.PI * k;
@@ -427,7 +433,7 @@ export default function kept({ scene }) {
         rays.rotation.z = -k * 1.1;
         day.position.set(-Math.cos(w) * 11, 2.2 + Math.sin(w) * 8, -5.5);
       });
-      const dusk = span(t, 1.75, 3.05, 3.55, 5.0) * here;
+      const dusk = span(t, 1.4, 2.4, 2.8, 4.0) * here;
       evening.visible = dusk > 0.003;
       evening.material.uniforms.k.value = dusk;
       if (!sun.visible && !moon.visible) day.position.set(-11, 2.2, -5.5);

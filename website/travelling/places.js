@@ -25,15 +25,18 @@
  *   apart along its seams when you stay (see README, "Seams"). Same
  *   sentences as `b`, no new facts; keep the two in step.
  *
- * A `null` cell is a unit that has not answered. It is still a place:
- * it can be travelled to and renders "Not said."
+ * A `null` cell is a unit whose page does not say. It is still a place: it can
+ * be travelled to, and says so without blame (`answerOf`).
  *
  * `film`  = a moment with a line from the subtitles. `face` is where in
  *           the still the one who says it is (0-1), `wide` how wide the
  *           still is laid, so that the face is in the part of the card
  *           that shows. The quote must never stand by somebody else.
  * `under` = what the question rests on, as [source, short name].
- * `edge`  = what nobody has said.
+ * `lead`  = the one line that takes you there from the question before: read on their
+ *           own the eight are the plot of the second half.
+ * `edge`  = what nobody has said. Not shown since 2026-12-23 (the owner: "like a riddle or
+ *           an accusation"); kept for whoever looks for what is still to be found out.
  * `pages` = ids in TOOLBOX_TREE where the published toolbox holds
  *           pieces of the answer (the "As published" view).
  *
@@ -85,8 +88,8 @@
  * aligns"; and then what came of it is packed up for other groups, the
  * community and documentation, and then come those who already do it
  * (`units`: four of them, each in its own way, and that leads into the eight). The eight go from doing it to what it
- * takes: what you record, who sees it first, who is there; then the formalities
- * (family, staff, seeing it, keeping it); then what came of it. (The owner, 2026-12-23:
+ * takes: what you record, who sees it first, who is there; then the others who are in it, as one chapter (`CHAPTER`:
+ * your team, the family, looking after it, and last the parents who get to see it); then what came of it. (The owner, 2026-12-23:
  * "Privacy before recording techniques is a bit awkward in the narrative order. Privacy
  * is a formality and multi-view recording is a practicality.") In
  * between, what the LUMC and the researcher want said: surgery is only the
@@ -213,8 +216,8 @@ export const STORY = [
     closes: true,
     tag: "Your unit",
     mark: "Now",
-    h: "Film something you do well.",
-    turn: "Watch it with those beside you.",
+    h: "Now it’s in more heads than yours.",
+    turn: "What else is still only in there?",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
     leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
   },
@@ -232,6 +235,7 @@ export const QUESTIONS = [
     slug: "what-is-recorded",
     short: "What is recorded",
     question: "What do you record?",
+    lead: "First, the cameras.",
     cells: [
       {
         h: "Every birth, hands only.",
@@ -260,6 +264,7 @@ export const QUESTIONS = [
     slug: "the-first-look",
     short: "The first look",
     question: "Who sees it first?",
+    lead: "Then somebody has to watch it.",
     cells: [
       {
         h: "The people in it.",
@@ -285,6 +290,7 @@ export const QUESTIONS = [
     slug: "the-room",
     short: "The room",
     question: "Who is in the room?",
+    lead: "And then everybody does.",
     cells: [
       {
         h: "Doctors and nurses, together.",
@@ -312,52 +318,27 @@ export const QUESTIONS = [
     pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "the-familys-say",
-    short: "The family’s say",
-    question: "Does the family have to agree?",
-    cells: [
-      {
-        h: "Not asked.",
-        b: "Recording is for quality of care, so no consent is asked. If family are visible, they are asked before the video is reviewed.",
-      },
-      {
-        h: "An opt-out.",
-        b: "Parents are not asked, but receive a questionnaire that lets them opt out.",
-      },
-      {
-        h: "Inside admission consent.",
-        b: "Parents consent on admission, with an opt-out. Use after 28 or 45 days means asking again.",
-      },
-      {
-        h: "Waived.",
-        b: "A waiver since 2019 for teaching and quality. Research and conferences are asked for separately.",
-      },
-    ],
-    under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
-    edge: "Where the patient is an adult, and awake.",
-    pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
-  },
-  {
     slug: "the-staffs-say",
-    short: "The staff’s say",
-    question: "Do the staff have to agree?",
+    short: "Your team",
+    question: "Is your team all right with it?",
+    lead: "But you’re not the only one in it.",
     cells: [
       {
-        h: "Three times.",
-        b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and the video is then not used.",
+        h: "You ask them three times.",
+        b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and then the video isn’t used.",
         parts: ["Before recording.", "After it.", "Before a session."],
-        all: "Anyone can say no at any of the three, and the video is then not used.",
+        all: "Anyone can say no at any of the three, and then the video isn’t used.",
       },
       {
-        h: "Verbally.",
-        b: "Verbal consent from the staff involved.",
+        h: "You ask, they say so.",
+        b: "The staff involved give their consent out loud.",
       },
       {
-        h: "They are told.",
-        b: "Staff are informed. No consent is needed to record or review; it is needed to teach with the video outside the unit.",
+        h: "You let them know.",
+        b: "They don’t have to agree to being recorded, or to the review. To teach with the video outside the unit, you do ask.",
       },
       {
-        h: "A word, then a signature.",
+        h: "First a word, then a signature.",
         b: "A verbal yes before filming and a firmer one before review. The session’s sign-in sheet doubles as agreement to its rules.",
         parts: ["A verbal yes before filming.", "A firmer one before review."],
         all: "The session’s sign-in sheet doubles as agreement to its rules.",
@@ -368,24 +349,79 @@ export const QUESTIONS = [
     pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "the-family-sees-it",
-    short: "The family sees it",
-    question: "Can the family see it?",
+    slug: "the-familys-say",
+    short: "The family",
+    question: "Is the family all right with it?",
+    lead: "And then there’s the family.",
     cells: [
       {
-        h: "Yes, and they keep a copy.",
+        h: "If you can see them, you ask.",
+        b: "The recording is there to improve care, so nobody is asked for consent beforehand. Can you see family in it? Then you ask them before anyone reviews it.",
+      },
+      {
+        h: "They can say no.",
+        b: "Parents aren’t asked, but they do get a questionnaire. With that they can opt out.",
+      },
+      {
+        h: "They agree when they come in.",
+        b: "It’s part of the consent on admission, and they can opt out. To use a video after 28 or 45 days, you ask them again.",
+      },
+      {
+        h: "To teach, you don’t have to ask.",
+        b: "There’s been a waiver for teaching and quality since 2019. For research or a conference, you do ask.",
+      },
+    ],
+    under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
+    edge: "Where the patient is an adult, and awake.",
+    pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "kept-for",
+    short: "Keeping it",
+    question: "How long do you keep it?",
+    lead: "Now look after it.",
+    cells: [
+      {
+        h: "Until you’ve used it.",
+        b: "Recordings with faces are deleted after use. Hands-only recordings stay in the medical record.",
+        parts: ["Recordings with faces are deleted after use.", "Hands-only recordings stay in the medical record."],
+      },
+      null,
+      {
+        h: "A month, or a little longer.",
+        b: "Deleted after 28 days at one hospital and 45 at the other, unless parents consent to longer.",
+        parts: ["Deleted after 28 days at one hospital.", "After 45 at the other."],
+        all: "Unless parents consent to longer.",
+      },
+      {
+        h: "Seven years. The state says so.",
+        b: "All that time it’s kept under a project number.",
+      },
+    ],
+    under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
+    edge: "Whether a recording can be used in court.",
+    pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
+  },
+  {
+    slug: "the-family-sees-it",
+    short: "The family sees it",
+    question: "Can the family see it too?",
+    lead: "There’s one more audience.",
+    cells: [
+      {
+        h: "Yes. They can even have a copy.",
         b: "Parents can watch the hands-only recording of their child’s birth and ask for a copy. What they say goes into the sessions.",
       },
       {
-        h: "Yes.",
-        b: "Recordings are also used for review with parents.",
+        h: "Yes, you watch it with them.",
+        b: "The recordings are also there to go through with parents.",
       },
       {
-        h: "No.",
+        h: "No, not here.",
         b: "Videos are not shown to parents.",
       },
       {
-        h: "No.",
+        h: "No, not here.",
         b: "Recordings are not shared with parents.",
       },
     ],
@@ -394,38 +430,13 @@ export const QUESTIONS = [
     pages: ["c3.1", "c13.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
-    slug: "kept-for",
-    short: "Kept for",
-    question: "How long is it kept?",
-    cells: [
-      {
-        h: "Until the session.",
-        b: "Recordings with faces are deleted after use. Hands-only recordings stay in the medical record.",
-        parts: ["Recordings with faces are deleted after use.", "Hands-only recordings stay in the medical record."],
-      },
-      null,
-      {
-        h: "28 days, or 45.",
-        b: "Deleted after 28 days at one hospital and 45 at the other, unless parents consent to longer.",
-        parts: ["Deleted after 28 days at one hospital.", "After 45 at the other."],
-        all: "Unless parents consent to longer.",
-      },
-      {
-        h: "Seven years.",
-        b: "Kept under a project number for seven years, as the state requires.",
-      },
-    ],
-    under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
-    edge: "Whether a recording can be used in court.",
-    pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
-  },
-  {
     slug: "what-changed",
     short: "What changed",
     question: "What changed because of it?",
+    lead: "Was it worth it?",
     cells: [
       {
-        h: "Gloves, words, a time-out.",
+        h: "They do three things differently.",
         from: ["Paper 3"],
         b: "Sterile gloves moved away from the sink. Intubation commands got one meaning. A time-out before procedures. Each was checked on a later recording.",
         parts: ["Sterile gloves moved away from the sink.", "Intubation commands got one meaning.", "A time-out before procedures."],
@@ -433,7 +444,7 @@ export const QUESTIONS = [
         film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {
-        h: "What it saw in Leiden.",
+        h: "They took three things home.",
         from: ["Paper 6"],
         b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
         parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],
@@ -447,6 +458,21 @@ export const QUESTIONS = [
     pages: ["c12", "c13", "c13.3", "c18"],
   },
 ];
+
+/**
+ * One chapter of the eight: you are not the only one in it. Its places are a few steps
+ * from each other (`near` in the scenes) and close together on the route. The owner, 2026-12-23: "It's one
+ * chapter, scroll-ticks between each point are fine … but they should feel all nearby."
+ */
+export const CHAPTER = ["the-staffs-say", "the-familys-say", "kept-for", "the-family-sees-it"];
+
+/** What is said at a place, also where a unit's page does not say. */
+export function answerOf(q, u) {
+  const { cells } = QUESTIONS[q];
+  if (cells[u]) return cells[u];
+  const told = UNITS.filter((_, i) => cells[i]).map((unit) => unit.name);
+  return { h: "Their answer isn’t here yet.", b: `${told.slice(0, -1).join(", ")} and ${told.at(-1)} have told theirs.`, open: true };
+}
 
 // The published toolbox's own tree, as far as these questions touch it.
 /**

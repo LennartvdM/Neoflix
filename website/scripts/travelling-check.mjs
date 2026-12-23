@@ -8,7 +8,7 @@
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
-import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, edgeBox, laidOut, inWindow, CLOSING } from '../travelling/world.js';
+import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
 const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
@@ -130,7 +130,7 @@ function check(h) {
     landing(name(q, u), station, cameraAt(q, u));
   });
   // 5. On the glass: the signposts are a row at the foot of the film, clear
-  //    of the caption and of where it stops, which is above it.
+  //    of the caption.
   const window = { w: STAGE.w, h: VIEW.bottom - VIEW.top };
   // The words in the picture (captions.js): inside the stage, clear of the
   // panel and the route, and every place has them.
@@ -138,7 +138,7 @@ function check(h) {
   said.forEach(([scene, u, story]) => {
     const at = arrange(scene, u);
     const room = roomFor(story);
-    const spots = [at.words, at.turn, at.edge, at.foot].filter(Boolean);
+    const spots = [at.words, at.turn, at.foot].filter(Boolean);
     spots.forEach((b) => {
       if (b.x < 24 || b.x + b.w > STAGE.w - 24 || b.y < room.top || b.y > room.foot) problems.push(`${scene}, ${UNITS[u].name}: words outside the window`);
       if (b.w < 180) problems.push(`${scene}, ${UNITS[u].name}: only ${b.w} px for its words`);
@@ -151,15 +151,9 @@ function check(h) {
   });
   places.forEach(([q, u]) => {
     const signs = signposts(q, u);
-    // Where it stops is said clear of the card and what lies under it.
-    const cam = cameraAt(q, u);
-    [stationAt(q, u), ...around(q, u, DEPTHS.length).map((a) => a.box)].forEach((box) => {
-      if (overlap(edgeBox(), { ...inWindow(cam, box), w: box.w * cam.s, h: box.h * cam.s }, 8)) problems.push(`${name(q, u)}: where it stops runs into the card`);
-    });
     signs.forEach(({ name: to, box }, n) => {
       if (box.x < CAPTION.right + 20 || box.x + box.w > window.w || box.y + box.h > window.h) problems.push(`${name(q, u)}: no room for the signpost to "${to}"`);
       if (signs.slice(n + 1).some((other) => overlap(box, other.box))) problems.push(`${name(q, u)}: signposts overlap`);
-      if (overlap(box, edgeBox(), 40)) problems.push(`${name(q, u)}: the signpost to "${to}" runs into where it stops`);
     });
   });
   if (SCENES.questions.length !== QUESTIONS.length || SCENES.story.length !== STORY.length || String(ARRANGED.story) !== String(SCENES.story) || String(ARRANGED.questions) !== String(SCENES.questions)) problems.push('not every place has its scene in the film (SCENES in world.js)');

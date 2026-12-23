@@ -16,9 +16,12 @@
  * Vienna         The recording of Leiden and their own. Somebody from Leiden takes three
  *                things from their trolley, one by one, and shows on the table what
  *                each does; somebody from Vienna puts them on theirs.
- * Philadelphia   Not said. Somebody has seen the recording and wants to know what came of
- *                it. There is a board for it, with nothing on it. Behind it?
- * Melbourne      Nor here. A box, for what came of it. They hold it upside down and shake.
+ * Philadelphia   Their answer is not here yet. Somebody has seen the recording, and pins a clean
+ *                sheet on the board: there is the place for it. They come back to hang it straight.
+ * Melbourne      Nor is theirs. Something is growing, in a box on a table: somebody waters it, and
+ *                it is a little larger after every visit. (Until 2026-12-23 one looked behind an empty board, the
+ *                other shook an empty box, and both shrugged. The owner, of the words with it: "like a
+ *                riddle or an accusation".)
  *
  * What has changed stays so: nothing is told twice. Afterwards everybody goes on
  * with it (reel, life): a hand still goes to where the gloves always were, Vienna
@@ -668,12 +671,12 @@ function vienna(film) {
   return g;
 }
 
-// ── not said: somebody who wants to know ─────────────────────────────
+// ── not here yet: somebody who sees to it ─────────────────────────────
 /** They stay with it for a good while; then they go, and for some time there is nobody. */
 const VISIT = 17.5;
 const VISITS = [46, 47].map((seed) => reel((n, r) => [[0, VISIT, mix(4, 9, r(1))]], { seed }));
-/** Both: the recording first; then what should be there. Nothing. And at us. */
-const shrug = (p, k) => p.hands(hold(p.rest[0], [[k, [-0.52, 0.84, 0.28]]]), hold(p.rest[1], [[k, [0.52, 0.84, 0.28]]]));
+/** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
+const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 
 const BOARD = { x: 2.0, z: -0.1, ry: -0.18 };
 function board() {
@@ -687,7 +690,7 @@ function board() {
     o.position.set(x, y, 0);
     return o;
   });
-  const pins = [[-0.36, 1.78], [0.06, 1.82], [0.4, 1.74], [-0.12, 1.4]].map(([x, y], i) => {
+  const pins = [[-0.36, 1.78], [0.06, 1.82], [0.4, 1.74]].map(([x, y], i) => {
     const o = mesh(new THREE.SphereGeometry(0.045, 16, 12), i % 2 ? stuff : clay(INK.iris));
     o.position.set(x, y, 0.07);
     return o;
@@ -706,32 +709,53 @@ function board() {
   what.add(back, ...edges, ...pins, ...legs, ...feet);
   const p = actor({ tone: ROLE.other, hair: HAIR.dark, bun: true });
   g.add(what, p);
-  // The recording; the board; round it, behind it; and back out.
+  const sheet = slab(0.62, 0.72, 0.02, clay('#ffffff'), { r: 0.03, bevel: 0.006 });
+  const pin = mesh(new THREE.SphereGeometry(0.05, 16, 12), stuff);
+  pin.position.set(0, 0.29, 0.03);
+  sheet.add(pin);
+  sheet.rotation.order = 'YXZ';
+  g.add(sheet);
+  // The recording; the board; a step aside, for us to see it; and back out.
   const way = poses([
-    [0, { x: 6.6, z: 1.75 }], [3.2, { x: 0.8, z: 1.55 }], [5.2, { x: 0.8, z: 1.55 }], [6.5, { x: 2.0, z: 1.15 }], [8.4, { x: 2.0, z: 1.15 }], [9.8, { x: 3.15, z: 0.35 }], [11.6, { x: 3.15, z: 0.35 }], [12.4, { x: 3.05, z: 0.95 }], [14.2, { x: 3.05, z: 0.95 }], [VISIT, { x: 6.6, z: 1.3 }],
+    [0, { x: 6.6, z: 1.75 }], [3.2, { x: 0.8, z: 1.55 }], [5.2, { x: 0.8, z: 1.55 }], [6.5, { x: 2.8, z: 0.8 }], [9.2, { x: 2.8, z: 0.8 }], [10.2, { x: 3.3, z: 0.75 }], [14.2, { x: 3.3, z: 0.75 }], [VISIT, { x: 6.6, z: 1.3 }],
   ]);
   const turn = poses([
-    [0, { r: -1.57 }], [2.7, { r: -1.57 }], [3.4, { r: -2.7 }], [5.1, { r: -2.7 }], [5.6, { r: -4.6 }], [6.0, { r: -4.6 }], [6.7, { r: -3.2 }], [8.3, { r: -3.2 }], [8.7, { r: -4.4 }], [9.4, { r: -4.4 }], [10.0, { r: -2.35 }], [11.6, { r: -2.35 }], [12.3, { r: -0.15 }], [14.1, { r: -0.15 }], [14.7, { r: 1.57 }],
+    [0, { r: -1.57 }], [2.7, { r: -1.57 }], [3.4, { r: -2.7 }], [5.1, { r: -2.7 }], [5.6, { r: -4.4 }], [6.0, { r: -4.4 }], [6.7, { r: -2.45 }], [9.2, { r: -2.45 }], [10.4, { r: -0.35 }], [14.1, { r: -0.35 }], [14.7, { r: 1.57 }],
   ]);
+  const to = v3();
   g.draw = (far, inK, u, clock, second) => {
     g.visible = inK > 0.002;
     if (!g.visible) return;
     what.position.set(BOARD.x + far + 6.5 * (1 - inK), 0, BOARD.z);
     what.rotation.y = BOARD.ry;
-    const { p: v } = VISITS[0](u);
-    const s = way(v);
+    what.updateMatrixWorld(true);
+    const { p: v, n } = VISITS[0](u);
+    const s = { ...way(v), ...turn(v) };
     const w = pace(way, v);
     const own = life(clock, 650);
-    const reads = span(v, 6.5, 6.9, 8.2, 8.5);
-    const peeks = span(v, 9.9, 10.4, 11.3, 11.7);
-    const us = span(v, 12.2, 12.6, 13.8, 14.2);
-    stands(p, { x: s.x, z: s.z, turn: turn(v).r, walks: w, look: 0.45 * Math.sin((v - 6.5) * 2.4) * reads + 0.55 * peeks * Math.sin((v - 9.9) * 1.7), down: -0.3 * reads + 0.1 * peeks, lean: 0.25 * reads + 0.75 * peeks }, own, (1 - w) * (1 - Math.max(reads, peeks, us)));
-    const k = Math.max(us, 0);
-    shrug(p, k);
-    p.scale.y *= 1 + 0.04 * us;
-    // A finger along the pins; and a hand on its edge, to look round it.
-    if (reads > 0.01) p.parts.right.position.set(...hold(p.rest[1], [[reads, near(p, what, mix(-0.3, 0.4, seg(v, 6.9, 8.0)), 1.55, 0.16)]]));
-    if (peeks > 0.01) p.parts.left.position.set(...hold(p.rest[0], [[peeks, near(p, what, 0.72, 1.3, 0.1)]]));
+    const first = n === 0;
+    const hangs = first ? seg(v, 6.7, 7.5) : 1;
+    const press = span(v, 7.4, 7.6, 7.75, 8.0); // the pin goes in
+    const looks = span(v, 7.9, 8.2, 8.8, 9.1);
+    const shows = span(v, 10.7, 11.2, 13.4, 13.9);
+    const nods = span(v, 11.6, 11.8, 11.9, 12.2) + 0.7 * span(v, 12.2, 12.4, 12.5, 12.8);
+    stands(p, { x: s.x, z: s.z, turn: s.r, walks: w, look: 0.3 * looks * Math.sin((v - 7.9) * 5) - 0.55 * span(v, 10.9, 11.2, 11.4, 11.7), down: -0.2 * press + 0.4 * nods, lean: 0.3 * press - 0.25 * looks + 0.1 * shows }, own, (1 - w) * (1 - Math.max(press, shows, looks)));
+    p.scale.y *= 1 + 0.06 * press;
+    // It hangs a little askew each time they come, and straight when they go.
+    const askew = 0.12 * (first ? 1 - seg(v, 8.0, 8.7) : 1 - seg(v, 7.3, 8.2));
+    what.localToWorld(to.set(-0.04, 1.44, 0.1));
+    const mine = from(s, 0, 0.78, 0.5);
+    sheet.position.set(...mine.map((c, i) => mix(c, [to.x, to.y, to.z][i], hangs)));
+    // (Its front towards whoever has it: so it hangs with that side to us, and they never let go of its edges.)
+    sheet.rotation.set(0.25 * (1 - hangs), mix(s.r + Math.PI, BOARD.ry, hangs), askew * hangs);
+    sheet.visible = second > 0.02 && (hangs === 1 || s.x < 6.4);
+    pin.visible = !first || v > 7.6;
+    const has = first ? 1 - seg(v, 7.55, 8.1) : span(v, 6.9, 7.4, 8.2, 8.7);
+    const pins = first ? span(v, 7.2, 7.55, 7.7, 8.1) : 0;
+    p.hands(
+      hold(p.rest[0], [[has, near(p, sheet, 0.31, -0.05, 0.03)], [shows, [-0.62, 1.0, 0.1]]]),
+      hold(p.rest[1], [[has, near(p, sheet, -0.31, -0.05, 0.03)], [pins, near(p, sheet, 0, 0.29, 0.08)]]),
+    );
     p.visible = s.x < 6.5 && second > 0.02;
     onFoot(p, 1 - second, 1, true);
   };
@@ -768,38 +792,92 @@ function crate() {
   what.add(top, leg, foot, box);
   const p = actor({ tone: ROLE.guide, hair: HAIR.fair });
   g.add(what, p);
+  box.position.y = CRATE.y + H / 2 + T / 2;
+  const soil = slab(W - 0.05, D - 0.05, 0.05, clay('#8fa3d8'), { r: 0.03, bevel: 0.01 });
+  soil.rotation.x = Math.PI / 2;
+  soil.position.y = H / 2 - 0.07;
+  box.add(soil);
+  // What grows in it: a stem, and leaves on either side of it, one after another.
+  const plant = new THREE.Group();
+  const green = clay(INK.teal);
+  const stem = pill(0.034, 0.86, green);
+  stem.position.y = 0.43;
+  plant.add(stem);
+  const leaves = [[0.3, 1], [0.44, -1], [0.6, 1], [0.74, -1], [0.88, 1]].map(([y, side], i) => {
+    const leaf = new THREE.Group();
+    const blade = mesh(new THREE.SphereGeometry(0.21, 22, 14), clay(i % 2 ? INK.mint : INK.teal));
+    blade.scale.set(1, 0.22, 0.6);
+    blade.position.x = 0.2;
+    leaf.add(blade);
+    leaf.position.y = y;
+    leaf.rotation.set(0, side > 0 ? -0.35 : Math.PI + 0.35, 0.5);
+    plant.add(leaf);
+    return leaf;
+  });
+  plant.position.y = H / 2 - 0.06;
+  box.add(plant);
+  const can = new THREE.Group();
+  const tin = clay('#ffffff');
+  const pot = mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.24, 30), tin);
+  const spout = pill(0.026, 0.26, tin);
+  spout.position.set(0, 0.03, 0.25);
+  spout.rotation.x = 0.95;
+  const rose = mesh(new THREE.CylinderGeometry(0.06, 0.035, 0.05, 20), clay(INK.sky));
+  rose.position.set(0, 0.12, 0.37);
+  rose.rotation.x = 0.95;
+  const grip = mesh(new THREE.TorusGeometry(0.11, 0.022, 10, 24, Math.PI), clay(INK.sky));
+  grip.rotation.set(0, Math.PI / 2, 0);
+  grip.position.y = 0.12;
+  can.add(pot, spout, rose, grip);
+  can.scale.setScalar(1.3);
+  can.rotation.order = 'YXZ';
+  const water = motes(16, INK.iris, 0.024);
+  g.add(can, water);
+  const tip = v3();
   // From the left, past the recording, round the table; the box; and back out.
   const way = poses([
-    [0, { x: -7, z: 2.2 }], [3.4, { x: -0.55, z: 1.75 }], [5.0, { x: -0.55, z: 1.75 }], [6.0, { x: 0.15, z: 0.75 }, ease.sine], [6.7, { x: CRATE.x, z: 0.55 }], [14.0, { x: CRATE.x, z: 0.55 }], [14.8, { x: 0.15, z: 0.85 }], [VISIT, { x: -7, z: 2.0 }],
+    [0, { x: -7, z: 2.2 }], [3.4, { x: -0.55, z: 1.75 }], [5.0, { x: -0.55, z: 1.75 }], [5.9, { x: CRATE.x - 0.7, z: 0.45 }, ease.sine], [6.7, { x: CRATE.x + 0.7, z: 0.45 }, (k) => k], [7.2, { x: CRATE.x + 1.15, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.15, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
   ]);
   const turn = poses([
-    [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.3, { r: 2.4 }], [5.9, { r: 1.7 }], [6.8, { r: 0 }], [13.8, { r: 0 }], [14.3, { r: -1.4 }],
+    [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.4, { r: 1.5 }],
   ]);
   g.draw = (far, inK, u, clock, second) => {
     g.visible = inK > 0.002;
     if (!g.visible) return;
     what.position.set(CRATE.x + far + 6.5 * (1 - inK), 0, CRATE.z);
-    const { p: v } = VISITS[1](u);
-    const s = way(v);
+    const { p: v, n } = VISITS[1](u);
+    const s = { ...way(v), ...turn(v) };
     const w = pace(way, v);
     const own = life(clock, 660);
-    const peers = span(v, 6.8, 7.2, 7.9, 8.2);
-    const holds = span(v, 7.9, 8.3, 12.2, 12.6);
-    const up = span(v, 8.3, 8.9, 11.6, 12.2);
-    const over = span(v, 8.9, 9.7, 11.0, 11.6);
-    const shakes = span(v, 9.7, 9.9, 10.7, 10.9);
-    const us = span(v, 12.5, 12.8, 13.6, 13.9);
-    // Upside down, and shaken. Nothing falls out.
-    box.position.set(0, CRATE.y + H / 2 + T / 2 + 0.5 * up + 0.07 * shakes * Math.sin((v - 9.7) * 15), -0.12 * up);
-    box.rotation.x = Math.PI * over;
-    stands(p, { x: s.x, z: s.z, turn: turn(v).r, walks: w, look: 0, down: 0.75 * peers + 0.35 * holds * (1 - up) + 0.3 * shakes, lean: 0.75 * peers + 0.12 * holds }, own, (1 - w) * (1 - Math.max(peers, holds, us)));
-    shrug(p, us);
-    p.scale.y *= 1 + 0.04 * us;
-    if (holds > 0.01) {
-      const r = W / 2 + 0.07;
-      p.hands(hold(p.rest[0], [[holds, near(p, what, -r, box.position.y, box.position.z)]]), hold(p.rest[1], [[holds, near(p, what, r, box.position.y, box.position.z)]]));
-    }
-    p.visible = s.x > -6.9 && second > 0.02;
+    const lifts = span(v, 7.1, 7.8, 10.4, 11.1);
+    const pours = span(v, 7.7, 8.2, 9.9, 10.4);
+    const sees = span(v, 11.0, 11.5, 12.7, 13.2); // is it any larger? It is
+    const glad = span(v, 12.0, 12.2, 12.4, 12.7);
+    // It takes its time, and gets there: never larger than there is room for.
+    const size = 1.15 - 0.65 * 0.72 ** (n + seg(v, 9.4, 12.2, ease.out));
+    plant.scale.setScalar(size);
+    plant.rotation.z = 0.05 * Math.sin(clock * 0.9) + 0.05 * pours * Math.sin(v * 9);
+    leaves.forEach((leaf, i) => grow(leaf, seg(size, 0.2 + i * 0.12, 0.42 + i * 0.13)));
+    stands(p, { x: s.x, z: s.z, turn: s.r, walks: w, look: 0.35 * pours, down: 0.45 * Math.max(lifts, 0) + 0.5 * sees * (1 - glad), lean: 0.18 * lifts + 0.45 * sees * (1 - glad) }, own, (1 - w) * (1 - Math.max(lifts, sees)));
+    p.scale.y *= 1 + 0.07 * glad;
+    // In their hand, spout ahead; and over the box.
+    const carried = from(s, 0.44, 0.52, 0.2);
+    const over = [CRATE.x + 0.62, 1.15 + 0.6 * size, CRATE.z + 0.02];
+    can.position.set(...carried.map((c, i) => mix(c, over[i], lifts)));
+    can.position.y += w * 0.02 * Math.sin((s.x + s.z) * 3.8);
+    can.rotation.set(0.95 * pours, mix(s.r, -1.57, lifts), 0);
+    can.visible = second > 0.02 && Math.abs(s.x) < 6.8;
+    can.updateMatrixWorld(true);
+    can.localToWorld(tip.set(0, 0.14, 0.4));
+    water.set((i, at_) => {
+      const k = (v * 1.7 + i / 16) % 1;
+      const fell = v - k / 1.7; // when this drop left
+      if (fell < 7.95 || fell > 10.0) return 0;
+      at_.set(tip.x - 0.12 * k + (rnd(i) - 0.5) * 0.12, tip.y - (tip.y - CRATE.y - H) * k * k, tip.z + (rnd(i + 9) - 0.5) * 0.1);
+      return seg(k, 0, 0.12) * (second > 0.02 ? 1 : 0);
+    });
+    p.hands(p.rest[0], hold(near(p, can, 0, 0.24, 0), []));
+    p.visible = Math.abs(s.x) < 6.9 && second > 0.02;
     onFoot(p, 1 - second, -1, true);
   };
   return g;

@@ -196,9 +196,12 @@ export function chat(size = 0.9) {
   return g;
 }
 
+/** From one question to the next in the chapter they share (CHAPTER in places.js): across the hall, no corridor. */
+export const NEAR = 12;
 export const TURN = 2.1;
 const LEAD = 1.1;
-export function asked({ scene, name, journey, still, folk, places, reels, props }) {
+export function asked({ scene, name, journey, near, still, folk, places, reels, props }) {
+  const q = journey / 5; // (a few steps, or a corridor: what is done under way is done that much sooner)
   const group = new THREE.Group();
   const film = headcam(scene);
   const wanted = { need: [true, false], first: false };
@@ -217,6 +220,7 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
     lens,
     rides: true,
     journey,
+    near,
     turn: TURN,
     still,
     update({ t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam, away = 0, tells = {} }) {
@@ -234,16 +238,16 @@ export function asked({ scene, name, journey, still, folk, places, reels, props 
       const again = t - entered > 0.5;
 
       // On the way he walks ahead of it, a hand behind him on its edge.
-      const settle = seg(t, journey - 1.5, journey - 0.2, ease.sine);
-      const walk = again ? { y: 0, roll: 0 } : steps(t, 0.9, journey - 1.0, { every: 0.46 });
+      const settle = seg(t, journey - 1.5 * q, journey - 0.2 * q, ease.sine);
+      const walk = again ? { y: 0, roll: 0 } : steps(t, 0.9 * q, journey - 1.0 * q, { every: 0.46 });
       if (settle < 1 && !again) {
         const box = { ...s.box, x: mix(-0.7, s.box.x, settle), ry: mix(0, s.box.ry, settle) };
         // Whoever is not yet with it stands further on, and is caught up with.
-        const ahead = met ? 0 : 7.2 * (1 - seg(t, 0.35, 1.5, ease.sine));
-        const goes = touch({ ...DOC, x: 1.35 + ahead, z: mix(2.0, 0.15, seg(t, 1.3, 2.1, ease.sine)), ry: Math.PI / 2 - 0.25, lean: 0.25 }, 'l', on(box, 0.98, -0.1, 0.12), seg(t, 1.8, 2.3)); // (in front of whoever he leaves, and then beside it)
-        s = { ...s, box, doc: blend(goes, s.doc, settle), say: {}, blind: s.blind * seg(t, 2.0, 3.0) };
+        const ahead = met ? 0 : 7.2 * (1 - seg(t, 0.35 * q, 1.5 * q, ease.sine));
+        const goes = touch({ ...DOC, x: 1.35 + ahead, z: mix(2.0, 0.15, seg(t, 1.3 * q, 2.1 * q, ease.sine)), ry: Math.PI / 2 - 0.25, lean: 0.25 }, 'l', on(box, 0.98, -0.1, 0.12), seg(t, 1.8 * q, 2.3 * q)); // (in front of whoever he leaves, and then beside it)
+        s = { ...s, box, doc: blend(goes, s.doc, settle), say: {}, blind: s.blind * seg(t, 2.0 * q, 3.0 * q) };
       }
-      const there = again ? 1 : seg(t, 1.3, 2.0); // the blind: it comes up from behind the screen
+      const there = again ? 1 : seg(t, 1.3 * q, 2.0 * q); // the blind: it comes up from behind the screen
       Object.assign(hero, HERO, s.box);
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, alone: 1 - s.kin, kin: s.kin }));
       Object.assign(cam, s.cam);
