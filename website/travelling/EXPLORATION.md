@@ -20,8 +20,16 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
+- **No button to stop the movement** here, while the site's other pages have one (`lib/stillness.js`, on the Studio's branch; WCAG 2.2.2).
+
+**Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
+(`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
+data, a question's `slug` is `id`, an answer with `parts` has no `b`, and a scene with real footage has `clip: { name, on: true }`. Take those parts over
+first, or it is done twice. No check should depend on what the words are or how long.
+
 ## For the owner
 
+- **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
