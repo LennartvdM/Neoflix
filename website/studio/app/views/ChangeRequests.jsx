@@ -24,7 +24,7 @@ import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { href, go } from '../lib/router.js';
 import { STUDIO, isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
-import TopBar, { MergeDialog, MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import TopBar, { MergeDialog, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { AskCallout } from '../components/Waiting.jsx';
 import { Term } from '../components/glossary.jsx';
 import { AutoTextarea, Avatar, Badge, Button, IconButton, Empty, Menu, Segmented, Spinner, useAsk, toast, timeAgo, useTick } from '../components/ui.jsx';
@@ -485,7 +485,6 @@ function CRDetail({ cr }) {
   return (
     <>
       <TopBar title={cr.title} crumbs={[{ label: 'Change requests', href: href('changes') }]} />
-      {touchesDocs && cr.status === 'open' && <MirrorBanner />}
       <div className="st-scroll">
         <div className="st-panel-page">
           <a className="st-cr-back" href={href('changes')}>

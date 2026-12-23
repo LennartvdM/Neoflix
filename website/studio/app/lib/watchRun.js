@@ -11,7 +11,7 @@
  */
 import { ws, listFiles, readMany, readText } from '../state/workspace.js';
 import { ensurePagesIndex } from '../state/pages.js';
-import { checkSite } from '../views/Health.jsx';
+import { checkSite, closedNow } from '../views/Health.jsx';
 import { STUDIO, docRel, isDocPath } from '../config.js';
 import { describePath } from './describePath.js';
 import { getField } from '../../core/jsfields.js';
@@ -20,7 +20,6 @@ import { isOwnPage, pathOf } from '../../../pages/toolbox/address.js';
 import { MOVED_PAGES } from '../../../pages/toolbox/movedPages.js';
 import legacySlugMap from '../../../pages/toolbox/legacySlugMap.js';
 import { SITE_NAME } from '../../../site.config.js';
-import { isClosed } from '../../../shared/contributions.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 
 // The same files describePath.js names (rule 13 in CLAUDE.md).
@@ -48,7 +47,8 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   // The toolbox, read by Site health's checks.
   const prefix = `${STUDIO.assetsDir}/`;
   const library = listFiles().filter((f) => f.path.startsWith(prefix));
-  const res = checkSite({ pages: paths.filter((p) => texts[p] != null).map((p) => [docRel(p), texts[p]]), assetNames: library.map((f) => f.path.slice(prefix.length)) });
+  const closed = closedNow(await readText('website/site.parts.js').catch(() => null));
+  const res = checkSite({ pages: paths.filter((p) => texts[p] != null).map((p) => [docRel(p), texts[p]]), assetNames: library.map((f) => f.path.slice(prefix.length)), closed });
   const issues = {};
   const counts = {};
   for (const g of res.groups) {
@@ -74,13 +74,13 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   // The site's own pages, as Search & sharing has them.
   const routeMeta = field(routesText, 'ROUTE_META') || {};
   const sitePages = Object.entries(routeMeta)
-    .filter(([path, m]) => !isClosed(path) && (!m?.canonicalPath || m.canonicalPath === path)) // /contact is /neoflix's page
+    .filter(([path, m]) => !closed.has(path) && (!m?.canonicalPath || m.canonicalPath === path)) // /contact is /neoflix's page
     .map(([path, m]) => ({ path, label: label(path), title: String(m?.title || '').split('${SITE_NAME}').join(SITE_NAME), description: m?.description || '' }));
 
-  // The papers.
+  // The papers, while there is a page for them.
   const records = field(recordsText, 'publicationRecords') || {};
   const slugs = field(recordsText, 'publicationSlugs') || {};
-  const papers = Object.entries(records).map(([id, r]) => ({ id, path: slugs[id] && !isClosed('/publications') ? `/publications/${slugs[id]}` : null, ...r }));
+  const papers = Object.entries(closed.has('/publications') ? {} : records).map(([id, r]) => ({ id, path: slugs[id] ? `/publications/${slugs[id]}` : null, ...r }));
 
   // Every address the site answers, to tell a dead end from a page.
   const known = new Set([...Object.keys(routeMeta), '/toolbox', '/404']);

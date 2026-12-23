@@ -1,19 +1,20 @@
-# Neoflix Studio
+# The Studio
 
-**Neoflix Studio** is the editor for neoflix.care: one place to write the
+The Studio is this site's editor: one place to write the
 toolbox and the site's own pages, with a GitBook-style interface and
-nothing in between you and the published site.
+nothing in between you and the published site. It was made for
+neoflix.care, whose pages are the examples here; where this guide names a
+page your site doesn't have, skip it.
 
-- **Online:** https://neoflix.care/studio/ — sign in with Google (no
+- **Online:** your site's address with `/studio/` behind it — sign in with Google (no
   GitHub account needed) or with GitHub.
 - **On a computer with this repository:** `cd website && npm run studio`
   (no sign-in; saves go straight into your local copy).
 
-It is built for this site only. It knows that the homepage is drawn twice
-(laptop and phone), that the Neoflix page's sections are what the homepage
-sentences open, where each paper's citation lives, and how GitBook writes
-its markdown — so an edit in the Studio produces the same small change a
-careful person would have made by hand.
+It knows the site: which words stand on which page, where each paper's
+citation lives, and how the toolbox's markdown is written — so an edit in
+the Studio produces the same small change a careful person would have made
+by hand.
 
 ---
 
@@ -36,7 +37,7 @@ To publish without review, switch **Settings → Saving & publishing** to
 “Publish directly”. Change requests are the recommended default.
 
 Rest the mouse on things and the Studio explains them. Words with a dashed
-underline (*change request*, *merge*, *the GitBook sync*) open a short
+underline (*change request*, *merge*) open a short
 explanation while the rest of the screen blurs; the save state in the top
 bar lists exactly which pages are waiting to be saved; a link in the text
 shows where it goes. Menus and explanations go away by themselves once the
@@ -162,7 +163,7 @@ Four things the Studio and the toolbox do that GitBook does not:
 The course is written in `docs-content/SUMMARY.md` as one nested list,
 with `Level:` or `Phase:` in front of a link (`core/summary.js`); GitBook's
 own table of contents has neither, nor titles without numbers. That is one
-reason the sync from GitBook is off for good (*GitBook is retired*, below).
+reason nothing is taken over from GitBook any more.
 
 Coloured cards are written into the page in a way GitBook does not know
 (`<tr data-color="green" data-mark="check">` on a card's row). GitBook
@@ -378,7 +379,8 @@ page's date follows the switch.
 - **Site health** — broken links, missing images, images without alt text,
   pages without descriptions, notes left on a page (“???”, TODO, a gap in
   square brackets, a text in Dutch on an English site or the reverse), links to
-  a heading that is gone, typos (`core/spelling.js`), and similar housekeeping, each linked to the
+  a heading that is gone or to a part of the site that is switched off, also on
+  the homepage and the site's other own pages (`core/siteRefs.js`), typos (`core/spelling.js`), and similar housekeeping, each linked to the
   page that needs it. At the top, **the watch**: a short list of what
   needs her, ranked *Now / Soon / Later / Good news*, each with a link to
   where it's fixed and a *Why* that shows the reasoning. It combines the
@@ -504,14 +506,14 @@ what is filled in. When a sign-in fails because of one of these, the door
 has a link to the same list. The steps in full:
 
 1. **A Google sign-in client** — at console.cloud.google.com create a
-   project (say *Neoflix Studio*), then under *Google Auth Platform*:
-   - *Branding*: app name *Neoflix Studio*, your support address.
+   project (say *Our Studio*), then under *Google Auth Platform*:
+   - *Branding*: app name *Our Studio*, your support address.
    - *Audience*: **External**, then **Publish app**. With only the basic
      sign-in scopes (name and email) Google asks for no review; left in
      *Testing*, only addresses listed as test users can sign in.
    - *Clients* → *Create client* → **Web application**, with the
      authorized redirect URI
-     `https://neoflix.care/studio-api/google/callback`.
+     `https://YOUR-SITE.org/studio-api/google/callback`.
      It must be the address the site is actually served from: `www.`
      redirects to the bare domain before the Studio's server sees the
      request, so a `www.` redirect URI is never used. A deploy preview
@@ -522,14 +524,14 @@ has a link to the same list. The steps in full:
 2. **Something to do the GitHub work** — preferably a GitHub App:
    github.com → Settings → Developer settings → GitHub Apps → *New GitHub
    App*:
-   - name *Neoflix Studio* (any free name), homepage
-     `https://neoflix.care/studio/`; untick **Webhook → Active**;
+   - name *Our Studio* (any free name), homepage
+     `https://YOUR-SITE.org/studio/`; untick **Webhook → Active**;
    - repository permissions: **Contents**, **Pull requests**, **Issues**:
      read and write; **Commit statuses** and **Checks**: read-only (for the
      preview link); installable *only on this account*.
 
    Create it, note the **App ID**, *Generate a private key* (a `.pem`
-   file downloads), then *Install App* → only `LennartvdM/Neoflix`.
+   file downloads), then *Install App* → only this site's repository.
 
    The two-minute alternative is a fine-grained personal access token for
    the repository with the same permissions. It works the same in the
@@ -549,7 +551,7 @@ has a link to the same list. The steps in full:
    | `STUDIO_GITHUB_TOKEN` | *instead of the two above*, the token (secret) |
 
    Then *Deploys → Trigger deploy*. Optional: `STUDIO_COMMIT_EMAIL` (the
-   address on her commits, default `noreply@neoflix.care`),
+   address on her commits, default `noreply@` and the site's address),
    `STUDIO_GITHUB_APP_INSTALLATION_ID` (looked up when absent),
    `STUDIO_INVITES` (`off` locks out every invited moderator and stops
    invitations; see *Admins and moderators*).
@@ -669,15 +671,15 @@ take unrelated variables out of the *Functions* scope.
 
 ### Sign in with GitHub
 
-Anyone with **write access to `LennartvdM/Neoflix`** can edit this way; add
+Anyone with **write access to this site's repository** can edit this way; add
 an editor under the repository's **Settings → Collaborators** (they need a
 free GitHub account).
 
 1. **Create a GitHub OAuth App** — github.com → Settings → Developer
    settings → OAuth Apps → *New OAuth App*:
-   - Application name: `Neoflix Studio`
-   - Homepage URL: `https://neoflix.care/studio/`
-   - Authorization callback URL: `https://neoflix.care/studio/`
+   - Application name: `Our Studio`
+   - Homepage URL: `https://YOUR-SITE.org/studio/`
+   - Authorization callback URL: `https://YOUR-SITE.org/studio/`
      (required by the form; device sign-in doesn't use it)
    - Tick **Enable Device Flow**.
 
@@ -693,7 +695,7 @@ free GitHub account).
    `website/studio/app/config.js` to `repo`.
 
 Without step 2 the sign-in screen offers a **personal access token** instead:
-a fine-grained token for `LennartvdM/Neoflix` with read & write access to
+a fine-grained token for this site's repository with read & write access to
 *Contents*, *Pull requests* and *Issues*.
 
 **Comments** are stored as GitHub issues labelled `studio-comment`. If
@@ -760,57 +762,6 @@ posts on each commit.
   repository (`/studio-api/visits` in `gate.js`). Site health's diary is
   kept the same way and to the same people (`/studio-api/diary`); it is
   about the site, not about visitors.
-
----
-
-## GitBook is retired
-
-The toolbox used to be written in GitBook and copied into `docs-content/`
-by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`, which replaced
-the whole folder every time someone edited in GitBook. Since
-**5 December 2026** the Studio is the only place the toolbox is edited and
-`docs-content/` is the only copy that counts.
-
-What was done:
-
-- The mirror workflow in `NFLX-nieuwe-structuur` is **disabled** (Actions →
-  *Mirror to frmrduplicate/docs-content* shows “This workflow was disabled
-  manually”). Its file and its token are still there.
-- `mirror.active` is `false` in `website/studio/app/config.js`, so the
-  Studio no longer warns about it; *Settings* says the sync is off.
-- CLAUDE.md rule 1 now reads “`docs-content/` is the toolbox, and it is
-  edited here”.
-
-Nothing was deleted, so nothing is lost: the GitBook space and that
-repository still hold the toolbox as it stood at GitBook's last edit
-(January 2025). They are an archive.
-
-**It is a one-way door all the same.** The toolbox here has since gained
-things GitBook cannot hold — levels and phases, counted numbers, clean
-addresses with redirects, coloured cards — and the workflow copies with
-`rsync --delete`. Switching it back on and editing one word in GitBook
-would replace all of `docs-content/` with the January 2025 version. The
-build would then refuse to deploy (every redirect would point at a page
-that is gone), so the live site would stay as it was, but `main` would
-need the mirror's commit reverted. To take something from GitBook, copy
-the words across by hand.
-
-To make reopening it harder than one click, the owner can also (none of
-this is needed for the site to work):
-
-1. In GitBook, disconnect the space's **Git Sync** (space → *Configure* →
-   *Git Sync*), so GitBook stops writing to `NFLX-nieuwe-structuur`; or
-   make the space read-only, or archive it.
-2. In `NFLX-nieuwe-structuur` → *Settings* → *Secrets and variables* →
-   *Actions*, delete the secret the workflow pushes with, and revoke that
-   token under GitHub → *Settings* → *Developer settings*. Without it the
-   workflow cannot write here even if re-enabled.
-3. Archive `NFLX-nieuwe-structuur` (*Settings* → *Archive this
-   repository*): read-only, workflows cannot run.
-
-The pages still use GitBook's markdown dialect (`{% hint %}`, card tables,
-`.gitbook/assets/`). That is simply the file format; nothing in the build
-talks to GitBook.
 
 ---
 

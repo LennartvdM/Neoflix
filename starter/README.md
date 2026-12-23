@@ -17,6 +17,9 @@ template* at the top of this page makes one there.
 3. Open that address with `/studio/` behind it. The Studio takes it from
    there: first how to let people sign in, step by step, then what to write.
 
+The text the site itself brings (buttons, forms, the privacy page) is in English
+for now, also when you write in another language.
+
 An address of your own comes later, at Netlify under **Domain management**.
 The site follows it by itself with the next deploy, but Google has to know the
 new address too: add it where the old one stands, under *Clients*.

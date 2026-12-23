@@ -175,3 +175,51 @@ Add the route in `App.jsx`, an entry in `shared/routeMeta.js` (this also
 puts it in the sitemap and gives it its own HTML file), a folder for it under
 `pages/`, and a link in `site.nav.js` or `shared/Footer.jsx` if it should be
 reachable from the chrome.
+
+## GitBook is retired
+
+The toolbox used to be written in GitBook and copied into `docs-content/`
+by a GitHub Action in `LennartvdM/NFLX-nieuwe-structuur`, which replaced
+the whole folder every time someone edited in GitBook. Since
+**5 December 2026** the Studio is the only place the toolbox is edited and
+`docs-content/` is the only copy that counts.
+
+What was done:
+
+- The mirror workflow in `NFLX-nieuwe-structuur` is **disabled** (Actions →
+  *Mirror to frmrduplicate/docs-content* shows “This workflow was disabled
+  manually”). Its file and its token are still there.
+- The Studio no longer knows about it: its warnings are gone.
+- CLAUDE.md rule 1 now reads “`docs-content/` is the toolbox, and it is
+  edited here”.
+
+Nothing was deleted, so nothing is lost: the GitBook space and that
+repository still hold the toolbox as it stood at GitBook's last edit
+(January 2025). They are an archive.
+
+**It is a one-way door all the same.** The toolbox here has since gained
+things GitBook cannot hold — levels and phases, counted numbers, clean
+addresses with redirects, coloured cards — and the workflow copies with
+`rsync --delete`. Switching it back on and editing one word in GitBook
+would replace all of `docs-content/` with the January 2025 version. The
+build would then refuse to deploy (every redirect would point at a page
+that is gone), so the live site would stay as it was, but `main` would
+need the mirror's commit reverted. To take something from GitBook, copy
+the words across by hand.
+
+To make reopening it harder than one click, the owner can also (none of
+this is needed for the site to work):
+
+1. In GitBook, disconnect the space's **Git Sync** (space → *Configure* →
+   *Git Sync*), so GitBook stops writing to `NFLX-nieuwe-structuur`; or
+   make the space read-only, or archive it.
+2. In `NFLX-nieuwe-structuur` → *Settings* → *Secrets and variables* →
+   *Actions*, delete the secret the workflow pushes with, and revoke that
+   token under GitHub → *Settings* → *Developer settings*. Without it the
+   workflow cannot write here even if re-enabled.
+3. Archive `NFLX-nieuwe-structuur` (*Settings* → *Archive this
+   repository*): read-only, workflows cannot run.
+
+The pages still use GitBook's markdown dialect (`{% hint %}`, card tables,
+`.gitbook/assets/`). That is simply the file format; nothing in the build
+talks to GitBook.

@@ -38,7 +38,7 @@ Two things are worth knowing before you ask:
 - **The Toolbox is written here now, not in GitBook.** Everything under
   `/toolbox` is the markdown in `docs-content/`, edited in the Studio. It
   used to be copied in from GitBook; that copying was switched off in
-  December 2026 and must stay off (`STUDIO.md`, *GitBook is retired*).
+  December 2026 and must stay off (`CONTENT.md`, *GitBook is retired*).
 - **The homepage says everything twice.** Phones get a different layout from
   laptops, so a sentence on the homepage exists in two places. The assistant
   knows this (it's written down in `CLAUDE.md`), but if a change shows up on

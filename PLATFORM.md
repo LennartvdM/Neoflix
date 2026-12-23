@@ -153,10 +153,13 @@ What ties it to Neoflix, largest first:
 - [x] The visitor numbers of a year stay, and can be saved as a spreadsheet. See the log.
 - [x] A word or name can be changed on every page at once. See the log.
 - [x] What holds and saves an editor's words, read again by someone who hadn't written it. See the log.
-- [ ] Four traces of Neoflix the trial below still finds: the retired
+- [x] A new site, made and filled by someone who had never seen it. See the log.
+- [ ] A site in another language than English: the bar, buttons, forms, the privacy
+      page and the language the page itself names. Next.
+- [ ] The PDFs of papers stay in the build while the papers' page is switched off.
+- [ ] Three traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
-      `renderMarkdown.js`), the retired mirror's repository
-      (`studio/app/config.js`), the developer's credit in the footer, and
+      `renderMarkdown.js`), the developer's credit in the footer, and
       the contact section's own words (those are content, and right).
 
 ## For the owner of the platform
@@ -1085,3 +1088,10 @@ and in a caption it made the picture vanish without a word. *Built:* one way to 
 get two names; a paper's date and DOI are checked while typed, and a strange date no longer breaks the page; the PDF tab looks up what is on the site before it takes a mention away; a title given to a change request isn't
 overwritten by the summary; addresses typed without https:// work; restoring an older version takes the title in the menu along. *Proved:* the 74 pages compile to exactly what they did; odd words in eight kinds of block are a test now; the rest
 in a browser with the reader's own scripts. *Learned:* the build checks what we wrote, not what someone may write. A test that types odd things into everything finds more than one that repeats the pages we have.
+
+**2026-12-23, a site by a stranger.** *Expected:* whoever built the starter knows too much to see where it leaves someone alone. *Done:* a reader who knew nothing of it made a site for a
+hospital ward from the starter, filled it, switched parts on and off, and brought an old version up to date. *Found:* it works from beginning to end, but the manual sent people to Neoflix's own addresses; "Your site is up" came after typing
+a name; a link to a part that was switched off stayed dead and Site health called it well; a small PDF stopped the build; the privacy page kept silent about counted downloads when the papers were switched on; the Studio still spoke of
+GitBook. *Built:* all of those put right. Site health reads the homepage and the other pages of the site's own now, not only the toolbox; names stand where file names stood; the retired sync is gone from the code. *Proved:*
+in a new site's Studio in a browser. *Broken and mended on the way:* the window to put something live with, by a name nobody had declared; build and tests were
+silent. A test compares the names in every file now. *Learned:* a list of traces doesn't find a sentence that is true for one site and wrong for the next; someone reading along does. *Left:* a site that isn't in English is half translated. That is the next round.

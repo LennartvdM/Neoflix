@@ -46,7 +46,7 @@ was January 2025; the mirror had run only on the day it was set up). The
 mirror workflow in `NFLX-nieuwe-structuur` is disabled, `docs-content/`
 is canonical, and CLAUDE.md rule 1 says so. The toolbox has since been
 restructured in ways GitBook cannot hold, so this is not meant to be
-undone — STUDIO.md, *GitBook is retired*.
+undone — CONTENT.md, *GitBook is retired*.
 
 **Third pass (2026-08-19/20), from owner review of the deploy previews:**
 

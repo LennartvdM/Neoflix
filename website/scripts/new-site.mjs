@@ -17,7 +17,6 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { setField } from '../studio/core/jsfields.js';
 import { REPO } from '../site.config.js';
 import { isShared } from './lib/site-files.mjs';
 import { RECORD, blobId, serializeRecord } from './lib/update-plan.mjs';
@@ -44,6 +43,8 @@ const to = path.resolve(given.to);
 if (!path.relative(ROOT, to).startsWith('..')) stop('the new site goes outside this repository');
 if (existsSync(to) && readdirSync(to).length) stop(`${to} is not empty`);
 
+if (!existsSync(path.join(ROOT, 'website/node_modules'))) stop('first run: cd website && npm install');
+
 // What git knows about, plus new files not committed yet.
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
   .split('\0')
@@ -57,6 +58,7 @@ const own = files.filter((f) => f.startsWith('starter/')).map((f) => f.slice('st
 for (const f of shared) copy(f, f);
 for (const f of own) copy(`starter/${f}`, f);
 
+const { setField } = await import('../studio/core/jsfields.js');
 const config = path.join(to, 'website/site.config.js');
 let text = readFileSync(config, 'utf8');
 const [account, repo] = (given.repo || '').split('/');
@@ -78,3 +80,4 @@ writeFileSync(path.join(to, RECORD), serializeRecord(record));
 console.log(`[new-site] ${to}: ${shared.length} shared files, ${own.length} of its own`);
 const open = [['name', '--name'], ['url', '--url'], ['email', '--email'], ['repo', '--repo']].filter(([k]) => !given[k]).map(([, f]) => f);
 if (open.length) console.log(`[new-site] left open: ${open.join(', ')}. Netlify fills in the address and the repository, the Studio asks for the rest.`);
+console.log(`[new-site] Next: put ${to} in a repository of its own at GitHub, and follow its README.md. It says how the site gets online; the Studio takes it from there.`);

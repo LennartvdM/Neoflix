@@ -17,6 +17,7 @@
 import React from 'react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
 import { CONTACT_EMAIL, SITE_NAME } from '../../site.config.js';
+import { PARTS } from '../../site.parts.js';
 import { inWords, lastSwitched, openKinds, remarkKind } from '../../shared/contributions.js';
 import { AUTHORITY, CONTACT_PAGE, PAPERS, PUBLIC_SOURCE, UNTIL_TAB_CLOSES, UPDATED as OURS, VIMEO_FILM, WHO } from './ours.js';
 import './privacy.css';
@@ -89,7 +90,7 @@ export default function PrivacyPage() {
             <p>
               To see how the site is used, it counts. For each day it keeps totals: how many pages were viewed and which ones, how many visits
               began, which website a visit came from (only the name of the site, like <em>google.com</em>, never the page), whether the site was
-              shown in its phone, tablet or laptop layout, which country a visit came from,{PAPERS && ' which papers were downloaded,'} and which websites
+              shown in its phone, tablet or laptop layout, which country a visit came from,{(PAPERS || PARTS.publications?.on) && ' which papers were downloaded,'} and which websites
               people followed a link to.
             </p>
             <p>

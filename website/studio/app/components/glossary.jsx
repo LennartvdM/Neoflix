@@ -8,7 +8,7 @@
  * what it means for visitors, what to do.
  */
 import React from 'react';
-import { Radio, GitPullRequest, GitMerge, Eye, RefreshCw, ArrowDownToLine } from 'lucide-react';
+import { Radio, GitPullRequest, GitMerge, Eye, ArrowDownToLine } from 'lucide-react';
 import { HoverCard } from './overlay.jsx';
 import { STUDIO } from '../config.js';
 
@@ -60,18 +60,6 @@ export const TERMS = {
       <>
         <p>Copies everything published to Live since this change request began into it.</p>
         <p>Then what you merge is checked against the site as it is now, not as it was when you started.</p>
-      </>
-    ),
-  },
-  'gitbook-sync': {
-    icon: RefreshCw,
-    title: 'The GitBook sync',
-    body: (
-      <>
-        <p>An automatic task copies the toolbox from GitBook into this website whenever GitBook changes. It replaces whole pages.</p>
-        <p>
-          So a page edited here and then changed in GitBook loses the edit made here. <strong>Edit each page in one place</strong> until the sync is switched off.
-        </p>
       </>
     ),
   },

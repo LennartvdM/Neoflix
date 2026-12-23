@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Replace as ReplaceIcon, Undo2 } from 'lucide-react';
-import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Empty, Field, Spinner, toast } from '../components/ui.jsx';
 import { useWs } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -139,7 +139,6 @@ export default function Replace() {
   return (
     <>
       <TopBar title="Change a word" />
-      <MirrorBanner />
       <ChangeRequestStrip />
       <div className="st-scroll">
         <div className="st-panel-page">

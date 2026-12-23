@@ -36,17 +36,6 @@ export const STUDIO = {
     // goes private this must become 'repo'.
     scope: 'public_repo',
   },
-
-  // docs-content/ used to be overwritten from GitBook by a GitHub Action
-  // in another repository. That Action was switched off on 2026-12-05
-  // (CLAUDE.md rule 1; STUDIO.md, "GitBook is retired"), so this is false
-  // and the Studio shows no warning. It goes back to true only if the
-  // Action is ever switched on again — which would also undo the
-  // toolbox's structure and addresses, so don't.
-  mirror: {
-    active: false,
-    source: 'LennartvdM/NFLX-nieuwe-structuur',
-  },
 };
 
 /** Is this repo path part of the toolbox? */

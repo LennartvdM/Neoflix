@@ -8,9 +8,6 @@
  * Beside the editor (unless she closes it): the real page, in a frame,
  * with her working words in it as she types (components/SiteFrame.jsx).
  * Laptop, tablet or phone; videos show as still frames.
- *
- * These files are not part of the GitBook sync, so the mirror warning
- * doesn't apply here.
  */
 import React, { Suspense, useEffect } from 'react';
 import { lazyView } from '../lib/staleChunk.js';

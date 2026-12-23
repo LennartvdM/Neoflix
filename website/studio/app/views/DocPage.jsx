@@ -35,7 +35,7 @@ import { docAbs } from '../config.js';
 import { displayUrl, assetRef } from '../lib/assets.js';
 import { waitFor } from '../lib/steady.js';
 import { pickMedia } from '../components/pickers.jsx';
-import TopBar, { MirrorBanner, ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
+import TopBar, { ChangeRequestStrip, useDocCrumbs } from '../components/TopBar.jsx';
 import { ReadersSay } from '../components/Remarks.jsx';
 import { AutoTextarea, Button, IconButton, Popover, Empty, Spinner, Toggle, useAsk, Field } from '../components/ui.jsx';
 import EmojiPicker from '../components/EmojiPicker.jsx';
@@ -109,7 +109,6 @@ export default function DocPage({ rel }) {
   return (
     <>
       <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} rel={rel} />
-      <MirrorBanner />
       <ChangeRequestStrip />
       {/* The preview sits beside the page, not inside it: the editor is made
           afresh for every page, and the site in the frame shouldn't reload

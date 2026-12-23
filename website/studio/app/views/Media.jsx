@@ -19,7 +19,7 @@ import { STUDIO, docAbs } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetName, assetPath, formatBytes, readFileAsBase64 } from '../lib/assets.js';
 import { uploadFiles } from '../components/pickers.jsx';
-import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Dialog, Empty, Segmented, Menu, Spinner, useAsk, toast, Presence } from '../components/ui.jsx';
 import '../styles/library.css';
 
@@ -259,7 +259,6 @@ export default function Media() {
   return (
     <>
       <TopBar title="Files & media" />
-      <MirrorBanner />
       <ChangeRequestStrip />
       <div className="st-media-wrap" {...dragProps}>
         <div className="st-scroll">

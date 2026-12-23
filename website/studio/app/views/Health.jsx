@@ -21,7 +21,7 @@ import {
   FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus, CalendarClock, SpellCheck, Check,
   Image as ImageIcon, Film, File as FileIcon, Hash,
 } from 'lucide-react';
-import { useFiles, readMany, readVersion, refresh, writeText } from '../state/workspace.js';
+import { useFiles, useWs, readMany, readVersion, refresh, writeText } from '../state/workspace.js';
 import { findTypos, putRight } from '../../core/spelling.js';
 import { loadSpeller, wordIsFine, wordsFine } from '../lib/speller.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -34,8 +34,13 @@ import { assetUrl } from '../state/workspace.js';
 import { neededSlugs, pathOf, slugAt } from '../../../pages/toolbox/address.js';
 import { checkedOn, inWords, isDue } from '../../../pages/toolbox/checked.js';
 import { ROUTE_META } from '../../../shared/routeMeta.js';
+import { CONTRIBUTIONS } from '../../../site.contributions.js';
+import { PARTS } from '../../../site.parts.js';
+import { getField } from '../../core/jsfields.js';
+import { closedAt, siteRefs } from '../../core/siteRefs.js';
+import { SITE_FILES } from '../../core/sitePages.js';
 import { compilePage, pageSlugFromRelPath, publishedNames, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
-import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Spinner, timeAgo, useTick, toast } from '../components/ui.jsx';
 import { assetUsage } from './Media.jsx';
 import WatchPanel from '../components/WatchPanel.jsx';
@@ -229,9 +234,10 @@ const SITE_NEEDS = new Set(neededSlugs(Object.keys(ROUTE_META)));
  * What a reference points at, the way the published site resolves it.
  * Expects hrefs as compilePage leaves them: internal page links already
  * rewritten to /toolbox/<slug>, existing assets to ASSET_MARK + name,
- * everything the build could not resolve left as written.
+ * everything the build could not resolve left as written. `closed`: the
+ * addresses of parts that are switched off.
  */
-export function classifyRef(url, { pageSlugs, assets }) {
+export function classifyRef(url, { pageSlugs, assets, closed = closedAt(PARTS, CONTRIBUTIONS) }) {
   const u = String(url || '').trim();
   if (!u || u.startsWith('#')) return { type: 'anchor' };
   if (u.startsWith(ASSET_MARK)) return { type: 'asset', name: u.slice(ASSET_MARK.length) };
@@ -248,6 +254,8 @@ export function classifyRef(url, { pageSlugs, assets }) {
   if (/^https:\/\//i.test(u) || u.startsWith('//')) return { type: 'external', host: hostOf(u) };
   if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return { type: 'other' }; // mailto:, tel:
   if (u.startsWith('/')) {
+    const at = u.replace(/[#?].*$/, '').replace(/\/+$/, '');
+    if ([...closed].some((p) => at === p || at.startsWith(`${p}/`))) return { type: 'closed-page', at };
     // One of the site's own pages, a page of its code, or a file.
     const slug = slugAt(u);
     if (slug === null || pageSlugs.has(slug)) return slug ? { type: 'page', slug } : { type: 'site' };
@@ -577,10 +585,12 @@ const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
  *   usage       optional Map<assetName, Set<rel>> — which pages use each
  *               file. Defaults to what the compiled pages reference.
  *   order       optional Map<rel, index> to sort items like the sidebar
+ *   site        [{ id, title, refs, pictures }]: the site's own pages (core/siteRefs.js)
+ *   closed      the addresses that are switched off
  *
  * Returns { groups: [{ ...check, items, failing, checked }], totals, score }.
  */
-export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE'), speller = null, fine } = {}) {
+export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE'), speller = null, fine, site = [], closed } = {}) {
   const pageSlugs = new Set(reports.map((r) => r.slug));
   const assets = new Set(assetNames);
   const rels = new Set(reports.map((r) => r.rel));
@@ -593,7 +603,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     const page = { rel: r.rel, title: r.title || r.rel };
     for (const name of r.usedAssets || []) use(name, r.rel);
     r.refs.forEach((ref, i) => {
-      const c = classifyRef(ref.url, { pageSlugs, assets });
+      const c = classifyRef(ref.url, { pageSlugs, assets, closed });
       const kind = KIND_LABEL[ref.kind] || 'Link';
       const key = `${r.rel}#ref${i}`;
       const quote = ref.text ? { text: ref.text, start: 0, end: ref.text.length } : null;
@@ -607,6 +617,8 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
       }
       if (c.type === 'missing-page') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.slug ? pathOf(c.slug) : 'the toolbox home'}”, which isn’t a page.`, target: c.slug });
+      } else if (c.type === 'closed-page') {
+        items['broken-links'].push({ ...page, key, kind, quote, detail: `Goes to “${c.at}”, which is switched off. Take the link away, or switch that part on.`, target: c.at });
       } else if (c.type === 'gitbook-broken') {
         items['broken-links'].push({ ...page, key, kind, quote, detail: 'GitBook marked this link as broken: the page it pointed to was moved or deleted. Link it to a page again.' });
       } else if (c.type === 'gitbook-door') {
@@ -723,6 +735,21 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
   }
 
   // Sort like the sidebar, then by key for stability.
+  // The site's own pages: where they lead, and pictures without words for who can't see them.
+  for (const p of site) {
+    const page = { site: p.id, title: p.title };
+    p.refs.forEach((ref, i) => {
+      const url = ref.url.replace(/^www\./i, 'https://www.');
+      const c = classifyRef(url, { pageSlugs, assets, closed });
+      const item = { ...page, key: `site:${p.id}#ref${i}`, kind: 'Link', quote: ref.text ? { text: ref.text, start: 0, end: ref.text.length } : null, target: url };
+      if (c.type === 'closed-page') items['broken-links'].push({ ...item, detail: `Goes to “${c.at}”, which is switched off. Take the link away, or switch that part on.` });
+      else if (c.type === 'missing-page') items['broken-links'].push({ ...item, detail: `Goes to “${c.slug ? pathOf(c.slug) : 'the toolbox home'}”, which isn’t a page.` });
+      else if (c.type === 'unresolved') items['broken-links'].push({ ...item, detail: `Doesn’t lead anywhere: “${ref.url}”.` });
+      else if (c.type === 'insecure') items['insecure-links'].push({ ...item, detail: ref.url });
+    });
+    p.pictures.forEach((src, i) => items['alt-text'].push({ ...page, key: `site:${p.id}#img${i}`, kind: 'Image', quote: null, detail: src.split('/').pop() }));
+  }
+
   const rank = (it) => (it.rel != null && order?.has(it.rel) ? order.get(it.rel) : Number.MAX_SAFE_INTEGER);
   const groups = CHECKS.map((c) => {
     const list = items[c.id].sort((a, b) => rank(a) - rank(b) || String(a.rel ?? a.title).localeCompare(String(b.rel ?? b.title)));
@@ -752,11 +779,11 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
 }
 
 /** Convenience: inspect raw pages and run every check. pages: [[rel, raw], …]. */
-export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine }) {
+export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine, site, closed }) {
   const pageSlugs = new Set(pages.map(([rel]) => pageSlugFromRelPath(rel)));
   const assetMap = publishedNames(assetNames);
   const reports = pages.map(([rel, raw]) => inspectPage(raw, rel, { assetMap, pageSlugs }));
-  return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine }), reports };
+  return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine, site, closed }), reports };
 }
 
 // ===========================================================================
@@ -791,7 +818,19 @@ const SEVERITY = {
 
 const PREVIEW_ITEMS = 5;
 
+const PARTS_FILE = 'website/site.parts.js';
+/** What is switched off, as she has it; as it was built while the file can't be read. */
+export function closedNow(text) {
+  try {
+    return closedAt(getField(text, 'PARTS') || PARTS, CONTRIBUTIONS);
+  } catch {
+    return closedAt(PARTS, CONTRIBUTIONS);
+  }
+}
+
 export default function Health() {
+  const drafts = useWs((s) => s.drafts); // the site's own pages aren't in the index of pages
+
   useTick(30000);
   const files = useFiles();
   const tree = useSummary();
@@ -823,7 +862,7 @@ export default function Health() {
     const timer = setTimeout(async () => {
       try {
         const paths = Object.keys(pages).sort();
-        const texts = await readMany(paths);
+        const [texts, own] = await Promise.all([readMany(paths), readMany([...Object.keys(SITE_FILES), PARTS_FILE])]);
         const entries = flatten(tree);
         const result = checkSite({
           pages: paths.filter((p) => texts[p] != null).map((p) => [docRel(p), texts[p]]),
@@ -833,6 +872,8 @@ export default function Health() {
           order: new Map(entries.map((e, i) => [e.node.path, i])),
           speller,
           fine,
+          site: Object.entries(SITE_FILES).filter(([path]) => own[path] != null).map(([path, f]) => ({ id: f.page.id, title: f.page.name, ...siteRefs(own[path], f.names) })),
+          closed: closedNow(own[PARTS_FILE]),
         });
         if (live) setState({ status: 'ready', result, at: Date.now(), error: null });
       } catch (e) {
@@ -843,7 +884,7 @@ export default function Health() {
       live = false;
       clearTimeout(timer);
     };
-  }, [pages, pagesStatus, tree, assetKey, runId, speller, fine]);
+  }, [pages, pagesStatus, tree, assetKey, runId, speller, fine, drafts]);
 
   const rerun = async () => {
     setRerunning(true);
@@ -867,14 +908,13 @@ export default function Health() {
   return (
     <>
       <TopBar title="Site health" />
-      <MirrorBanner />
       <ChangeRequestStrip />
       <div className="st-scroll">
         <div className="st-panel-page">
           <div className="st-panel-head">
             <div style={{ flex: 1, minWidth: 220 }}>
               <h1>Site health</h1>
-              <p>The watch picks what matters; below it, every check over every toolbox page.</p>
+              <p>The watch picks what matters; below it, every check over every page.</p>
             </div>
             <div className="st-row">
               {state.at && (
@@ -957,7 +997,7 @@ function Report({ result, filter, setFilter, pages, onFine }) {
         <div className="st-health-summary-main">
           <h2 className="st-health-headline">{headline}</h2>
           <p className="st-small st-muted" style={{ margin: '2px 0 14px' }}>
-            {totals.passed} of {totals.checks} checks passed · {totals.pages} pages and {totals.files} files checked
+            {totals.passed} of {totals.checks} checks passed · {totals.pages} page{totals.pages === 1 ? '' : 's'} and {totals.files} file{totals.files === 1 ? '' : 's'} checked
           </p>
           <div className="st-health-stats" role="group" aria-label="Show issues">
             <StatButton active={filter === 'all'} onClick={() => setFilter('all')} label="All issues" value={totals.issues} />
@@ -1139,7 +1179,7 @@ function AssetThumb({ name }) {
 function Item({ item, group, page, onFine }) {
   const [busy, setBusy] = useState(false);
   const isFile = group.id === 'unused-files';
-  const target = isFile ? `${href('media')}?file=${encodeURIComponent(item.asset)}` : item.rel ? href('docs', item.rel) : null;
+  const target = isFile ? `${href('media')}?file=${encodeURIComponent(item.asset)}` : item.rel ? href('docs', item.rel) : item.site ? href('site', item.site) : null;
   const icon = isFile ? <AssetThumb name={item.asset} /> : item.asset && group.id === 'alt-text' ? <AssetThumb name={item.asset} /> : (
     <span className="st-health-page-icon" aria-hidden="true">
       {page?.icon || (group.id === 'alt-text' ? <ImageIcon size={15} /> : <FileText size={15} />)}

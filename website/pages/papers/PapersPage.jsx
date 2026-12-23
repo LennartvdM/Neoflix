@@ -89,6 +89,7 @@ export default function PapersPage() {
       </section>
     ),
   };
+  if (!preface && !papers.length) parts.papers = <p key="papers" className="papers__note">The papers will be here soon.</p>;
   return (
     <div className="papers" onClick={onClick}>
       <div className="papers__inner">{partsInOrder().map((p) => parts[p])}</div>

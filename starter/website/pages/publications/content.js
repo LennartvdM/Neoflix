@@ -6,7 +6,7 @@
  */
 export const PUBLICATIONS_INTRO = {
   heading: 'Publications',
-  lede: 'A sentence about the research these papers come from.',
+  lede: '',
 };
 
 // Above the list of papers.

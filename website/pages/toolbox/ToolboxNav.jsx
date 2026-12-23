@@ -364,7 +364,7 @@ function metaOf(block, first, count) {
     return `Level ${block.number} · ${c.from === c.to ? `chapter ${c.from}` : `chapters ${c.from}–${c.to}`}`;
   }
   if (first) return 'Start here';
-  return count === 1 ? '1 page' : `${count} pages`;
+  return !count ? '' : count === 1 ? '1 page' : `${count} pages`;
 }
 
 /** A level, or the welcome: its header, and under it the rail with its chapters. */
@@ -378,6 +378,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
   const here = at?.block === block;
   const isActive = block.slug != null && block.slug === activeSlug;
   const label = blockLabel(block);
+  const meta = metaOf(block, first, chapters.length);
   const Icon = first ? Compass : BookOpen;
   const flip = () => toggle(block.key, rivals);
 
@@ -388,7 +389,7 @@ function Block({ block, first, at, way, activeSlug, open, toggle, rivals, go }) 
       </span>
       <span className="docs-nav-blocktext">
         <span className="docs-nav-blockname">{block.title}</span>
-        <span className="docs-nav-blockmeta">{metaOf(block, first, chapters.length)}</span>
+        {meta && <span className="docs-nav-blockmeta">{meta}</span>}
       </span>
     </>
   );

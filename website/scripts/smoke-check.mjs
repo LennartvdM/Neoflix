@@ -156,7 +156,10 @@ await check('every paper has its page, with Scholar tags, JSON-LD and its PDF', 
     }
     if (!html.includes('"ScholarlyArticle"')) throw new Error(`${paperPath(id)} has no ScholarlyArticle JSON-LD`);
     if (!html.includes('<link rel="canonical" href="' + SITE_URL + paperPath(id) + '"')) throw new Error(`${paperPath(id)} canonical isn't itself`);
-    if (record.pdf) await mustExist(record.pdf.slice(1), 10_000);
+    if (record.pdf) {
+      const pdf = await fs.readFile(await mustExist(record.pdf.slice(1), 100));
+      if (!pdf.subarray(0, 1024).includes('%PDF-')) throw new Error(`${record.pdf} isn't a PDF`);
+    }
   }
 });
 

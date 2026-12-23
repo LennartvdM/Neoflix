@@ -19,7 +19,6 @@ const MAY = {
   'pages/neoflix/content.js': 'the page’s own words, edited in the Studio',
   'pages/toolbox/legacyGitbookUrls.js': 'addresses of the retired GitBook space',
   'lib/utils/renderMarkdown.js': 'turns those old addresses into today’s',
-  'studio/app/config.js': 'the retired mirror’s repository (mirror.source)',
 };
 
 function* sources(dir) {

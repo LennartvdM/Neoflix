@@ -26,8 +26,18 @@ test('a step is done when nothing in it says what it said on the first day', () 
   assert.deepEqual(done({ 'home.js': 'export let TAGLINE = ' }), [false, false, false]);
 });
 
-test('live is done when visitors can read any of it, and one step is next', () => {
+test('live is done when visitors can read what is written, and one step is next', () => {
   const mine = { 'home.js': home('Good care') };
   assert.deepEqual(done(mine, mine), [true, false, true]);
   assert.deepEqual(progress(steps, { ...fresh, ...mine }, fresh).map((s) => s.now), [false, true, false]);
+  assert.deepEqual(done({ ...mine, 'a.md': '# Hi\n\nOurs.\n' }, mine), [true, true, false], 'the page still waits');
+});
+
+test('what was filled in when the site was made doesn’t make it live', () => {
+  const made = [{ title: 'name', given: true, words: [{ file: 'site.js', at: 'NAME', is: 'New site' }] }, ...steps];
+  const texts = { ...fresh, 'site.js': "export const NAME = 'Ward 4';\n" };
+  assert.deepEqual(progress(made, texts, texts).map((s) => s.done), [true, false, false, false]);
+  const mine = { ...texts, 'home.js': home('Good care') };
+  assert.deepEqual(progress(made, mine, texts).map((s) => s.done), [true, true, false, false]);
+  assert.deepEqual(progress(made, mine, mine).map((s) => s.done), [true, true, false, true]);
 });

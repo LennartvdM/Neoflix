@@ -26,11 +26,15 @@ function changed({ file, at, is }, texts) {
 const written = (step, texts) => !!step.words?.length && step.words.every((w) => changed(w, texts));
 
 /**
- * The steps with `done`, and `now` at the first one that isn't.
+ * The steps with `done`, and `now` at the first one that isn't. Putting it
+ * live is done when everything she wrote so far is there; a step that may be
+ * filled in while the site is made (`given`) doesn't make it so by itself.
  * `texts` and `live`: path → text, as she has it and as the site has it.
  */
 export function progress(steps, texts, live) {
-  const list = steps.map((step) => ({ ...step, done: step.live ? steps.some((s) => written(s, live)) : written(step, texts) }));
+  const mine = steps.filter((s) => written(s, texts));
+  const up = mine.some((s) => !s.given) && mine.every((s) => written(s, live));
+  const list = steps.map((step) => ({ ...step, done: step.live ? up : written(step, texts) }));
   const at = list.findIndex((s) => !s.done);
   return list.map((s, i) => ({ ...s, now: i === at }));
 }

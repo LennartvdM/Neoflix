@@ -200,6 +200,9 @@ test('classifyRef mirrors how the site resolves references', () => {
   assert.equal(H.classifyRef('https://a.b', ctx).type, 'external');
   assert.equal(H.classifyRef('/privacy', ctx).type, 'site');
   assert.equal(H.classifyRef('/file.pdf', ctx).type, 'site');
+  const off = { ...ctx, closed: new Set(['/privacy']) };
+  assert.equal(H.classifyRef('/privacy#who', off).type, 'closed-page');
+  assert.equal(H.classifyRef('/privacy/part', off).type, 'closed-page');
   assert.equal(H.classifyRef('/no-such-page', ctx).type, 'missing-page');
   assert.equal(H.classifyRef('broken-reference/', ctx).type, 'gitbook-broken');
   assert.equal(H.classifyRef('https://app.gitbook.com/s/abc/page', ctx).type, 'gitbook-door');
@@ -279,4 +282,12 @@ test('typos are looked for once the dictionaries are there, and only in English'
   assert.deepEqual([it.rel, it.typo, it.detail], ['a.md', { word: 'wheter', better: 'whether', here: true }, 'Should it be “whether”?']);
   const dutch = { 'a.md': page('A', 'Dit is de zeifde tekst, en die is niet voor het team maar voor een van de ouders. '.repeat(3)) };
   assert.equal(group(run(dutch, { speller }), 'typos').skipped, true);
+});
+
+test('the site’s own pages: a link to a part that is off, a dead one, a picture without words', () => {
+  const site = [{ id: 'home', title: 'Homepage', refs: [{ url: '/stories', text: 'stories' }, { url: '/nowhere', text: '' }, { url: '/toolbox/a', text: '' }], pictures: ['/home/a.jpg'] }];
+  const res = run({ 'a.md': page('A', filler) }, { site, closed: new Set(['/stories']) });
+  const items = (id) => res.groups.find((g) => g.id === id).items.filter((it) => it.site === 'home');
+  assert.deepEqual(items('broken-links').map((it) => it.target), ['/nowhere', '/stories'].sort((a, b) => (a < b ? 1 : -1)));
+  assert.equal(items('alt-text').length, 1);
 });

@@ -113,8 +113,8 @@ working in; they're short, and GitHub renders them when browsing too.
    the Studio (the editor's way) or by hand; it is canonical. Until
    2026-12-05 it was a mirror: a GitHub Action in
    `LennartvdM/NFLX-nieuwe-structuur` overwrote it from GitBook on every
-   GitBook edit. That workflow is **disabled** (not deleted) and
-   `mirror.active` in `studio/app/config.js` is `false`. **Never
+   GitBook edit. That workflow is **disabled** (not deleted; `CONTENT.md`,
+   *GitBook is retired*). **Never
    re-enable it**: it replaces the whole folder (`rsync --delete`) with
    GitBook's copy from January 2025 — no levels or phases, typed
    numbers, the old numbered file paths, no coloured cards — and the

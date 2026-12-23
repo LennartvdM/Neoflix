@@ -37,7 +37,7 @@ file is public: write `owner` or `other` in it, never an address or a name.
 | Words, pages, pictures, videos in the repository, papers | Yes, they are files in the repository (step 8). |
 | History: every earlier version, and who made it | Yes, with the repository. |
 | Change requests and comments | Yes, if the repository is *transferred*: comments are GitHub issues, and those go with it. A copy made with git doesn't have them. |
-| The film on the homepage | No. It plays from Vimeo and stays in the Vimeo account it is in. Ask for the original file, or for the film to be moved to your account. |
+| A film on the homepage, if there is one | No. It plays from Vimeo and stays in the Vimeo account it is in. Ask for the original file, or for the film to be moved to your account. |
 | Visitor numbers, the diary, the moderators | They are kept in the Netlify project (Netlify Blobs), so they should go with it when the project is *transferred* (step 4). Netlify's documentation doesn't say so in as many words. Make the copy of step 2 first and look at them afterwards. In a newly made project they start empty. |
 | Admins | A setting at Netlify. Check it after step 4. |
 | Unsaved edits | No. They are in the browser of whoever made them. Ask everyone to save before step 8. |
@@ -141,7 +141,8 @@ way, for as long as the holder is in both teams.
 ## 6. Google sign-in
 
 1. In Google Cloud, with your own account, make a project and a sign-in
-   client in it, as in `STUDIO.md` (*Sign in with Google*, step 1). Set the
+   client in it. The Studio's door, `/studio/`, shows how, with this site's own
+   addresses to copy; the same is in `STUDIO.md` (*Sign in with Google*, step 1). Set the
    audience to *External* and publish the app, and copy the redirect address
    exactly from the old client. Google shows the client secret only once:
    keep it.

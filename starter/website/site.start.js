@@ -10,8 +10,10 @@
  *   words   [{ file, at, is }]: done when none of these still say what they
  *           said on the first day. `at` is the value's path in the file;
  *           without it, `is` is looked for anywhere in the text.
- *   live    true: done when the words of any step above are changed on the
- *           live site too
+ *   given   true: can be filled in already when the site is made, which
+ *           doesn't count as putting something live
+ *   live    true: done when what is written in the steps above is on the
+ *           live site
  *
  * An empty list, and the overview shows none.
  */
@@ -24,6 +26,7 @@ export const FIRST_STEPS = [
     hint: 'And the address people can write to. Both are used all over the site, so you fill them in once.',
     to: '/site/site',
     button: 'Open Site details',
+    given: true,
     words: [
       { file: SITE, at: 'SITE_NAME', is: 'New site' },
       { file: SITE, at: 'CONTACT_EMAIL', is: 'hello@example.org' },

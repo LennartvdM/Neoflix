@@ -14,7 +14,7 @@
  * the test can run it in Node: the repository's paths come in as `ctx`.
  */
 import { TITLE_FITS, DESCRIPTION_FITS } from './watch.js';
-import { TOOLBOX_NAME } from '../../../site.config.js';
+import { ABOUT, TOOLBOX_NAME } from '../../../site.config.js';
 
 /** What each level means, in one sentence. The panel shows the same words. */
 export const LEVEL_MEANS = {
@@ -59,7 +59,7 @@ const describe = {
   where: page,
   steps: (f) => [
     DESCRIBE_AIM[kindOf(f)],
-    'Read each page in full first. The toolbox is a practical guide to video review in clinical care; its readers are clinicians and researchers.',
+    `Read each page in full first. About this site, in its own words: ${ABOUT.replace(/\s+/g, ' ').trim()}`,
     `Draft two or three descriptions per page, ${SAYS_ENOUGH}–${DESCRIPTION_FITS} characters each, that say what the reader will get from the page.`,
     'Once the editor has chosen, write it as `description:` in the page’s front matter (the block between `---` lines at the top; add the block if the page has none, as other pages do).',
   ],

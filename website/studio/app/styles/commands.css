@@ -262,12 +262,6 @@
 .st-set-facts a { color: var(--st-accent); text-decoration: none; }
 .st-set-facts a:hover { text-decoration: underline; }
 
-.st-set-mirror { display: flex; gap: 14px; padding: 16px; }
-.st-set-mirror-icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--st-warning-soft); color: var(--st-warning); }
-.st-set-mirror[data-off] .st-set-mirror-icon { background: var(--st-success-soft); color: var(--st-success); }
-.st-set-mirror p { margin: 0; color: var(--st-text-2); font-size: 13.5px; line-height: 1.6; }
-.st-set-mirror p + p { margin-top: 8px; }
-.st-set-mirror ul { margin: 8px 0 0; padding-left: 18px; color: var(--st-text-2); font-size: 13.5px; line-height: 1.6; }
 
 .st-set-foot { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--st-muted); font-size: 12px; flex-wrap: wrap; }
 

@@ -18,7 +18,7 @@
  * Needs Node 22 and git, no packages. Tested in studio/test/moving-out.test.mjs.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BLANK } from '../studio/core/blankSite.js';
@@ -227,7 +227,10 @@ export function standsAlone(root) {
   } catch {
     out.push(['todo', 'netlify.toml is missing: Netlify won\'t know how to build the site.']);
   }
-  const frames = [...((/frame-src ([^;"]*)/.exec(toml) || [])[1] || '').matchAll(/https:\/\/([^\s'"]+)/g)].map((m) => m[1]);
+  // What may be shown in a frame is the same on every site; what counts is what this one shows.
+  const pages = ['pages', 'shared', 'App.jsx'].map((p) => join(root, 'website', p)).filter(existsSync).flatMap((p) => (statSync(p).isDirectory() ? readdirSync(p, { recursive: true }).map((f) => join(p, String(f))) : [p])).filter((f) => /\.jsx?$/.test(f));
+  const shows = (host) => pages.some((f) => readFileSync(f, 'utf8').includes(host));
+  const frames = [...((/frame-src ([^;"]*)/.exec(toml) || [])[1] || '').matchAll(/https:\/\/([^\s'"]+)/g)].map((m) => m[1]).filter(shows);
   if (frames.length) out.push(['cannot', `The site shows something kept elsewhere: ${frames.join(', ')}. It isn't in the repository, and whose account it is in can't be seen from here.`]);
 
   const licence = ['LICENSE', 'LICENCE', 'LICENSE.md', 'LICENCE.md', 'LICENSE.txt'].some((f) => existsSync(join(root, f)));

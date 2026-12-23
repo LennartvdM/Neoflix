@@ -3,9 +3,8 @@
  *
  * Everything here is stored by state/settings.js in localStorage and
  * applies the moment it changes; none of it touches the website or the
- * repository. Also shows who is signed in and how, lets the admins say
- * who else may (PeoplePanel), and explains the GitBook mirror (CLAUDE.md
- * rule 1) in plain words.
+ * repository. Also shows who is signed in and how, and lets the admins say
+ * who else may (PeoplePanel).
  */
 import React, { useId } from 'react';
 import {
@@ -58,7 +57,6 @@ export default function Settings() {
           )}
           <PeoplePanel />
           <NewsPanel />
-          <MirrorInfo />
 
           <div className="st-set-foot">
             <Button size="sm" variant="ghost" icon={Keyboard} onClick={() => ui.set({ shortcuts: true })}>
@@ -366,47 +364,6 @@ function Account() {
           </dd>
         </dl>
       </div>
-    </Panel>
-  );
-}
-
-function MirrorInfo() {
-  const { active, source } = STUDIO.mirror;
-  return (
-    <Panel icon={RefreshCw} title="About the toolbox sync">
-      {active ? (
-        <div className="st-set-mirror">
-          <span className="st-set-mirror-icon" aria-hidden="true">
-            <AlertTriangle size={18} />
-          </span>
-          <div>
-            <p>
-              <strong>The toolbox is still copied over from GitBook.</strong> An automatic task in <span className="st-mono">{source}</span> brings GitBook’s version of the toolbox
-              into this website. Each time it runs it can replace toolbox pages — so <strong>toolbox edits made here can be overwritten</strong> until it is switched off.
-            </p>
-            <ul>
-              <li>Until then, edit each toolbox page in one place only: here or in GitBook, not both.</li>
-              <li>The Home, Neoflix and Publications pages, and search &amp; sharing, are not affected — they only live here.</li>
-              <li>
-                How to switch it off is described under “GitBook is retired” in <span className="st-mono">STUDIO.md</span>. Once it is retired, the warnings in the Studio go
-                away.
-              </li>
-            </ul>
-          </div>
-        </div>
-      ) : (
-        <div className="st-set-mirror" data-off>
-          <span className="st-set-mirror-icon" aria-hidden="true">
-            <CheckCircle2 size={18} />
-          </span>
-          <div>
-            <p>
-              <strong>The GitBook sync is switched off.</strong> The toolbox pages here are the only copy: edits made in the Studio stay, and GitBook is no longer where the
-              toolbox comes from.
-            </p>
-          </div>
-        </div>
-      )}
     </Panel>
   );
 }

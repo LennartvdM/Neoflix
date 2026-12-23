@@ -270,6 +270,7 @@ export function MergeDialog(props) {
 
 /** What changed, then publish. */
 function MergeNow({ open, onClose, cr }) {
+  const pages = usePagesIndex((s) => s.pages);
   const live = useWs((s) => s.live);
   const drafts = useWs((s) => s.drafts);
   const kind = useWs((s) => s.kind);
@@ -377,12 +378,18 @@ function MergeNow({ open, onClose, cr }) {
             {cmp.behindBy > 0 && <Badge tone="warning">live has {cmp.behindBy} newer commit{cmp.behindBy > 1 ? 's' : ''}</Badge>}
           </div>
           <ul className="st-list" style={{ maxHeight: 260, overflow: 'auto' }}>
-            {cmp.files.map((f) => (
-              <li key={f.path}>
-                <Badge tone={f.status === 'added' ? 'success' : f.status === 'removed' ? 'danger' : 'info'}>{f.status}</Badge>
-                <span className="st-mono st-truncate">{f.path}</span>
-              </li>
-            ))}
+            {cmp.files.map((f) => {
+              const info = describePath(f.path, pages);
+              return (
+                <li key={f.path} title={f.path}>
+                  <Badge tone={f.status === 'added' ? 'success' : f.status === 'removed' ? 'danger' : 'info'}>{f.status}</Badge>
+                  <span className="st-truncate">
+                    {f.path === STUDIO.summaryPath ? 'Table of contents' : info.label}
+                    {info.kind !== 'doc' && info.sub !== info.label && <span className="st-muted"> · {info.sub}</span>}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
@@ -536,42 +543,6 @@ export function ChangeRequestStrip() {
           <X size={14} />
         </button>
       )}
-    </div>
-  );
-}
-
-/** The GitBook-mirror warning (CLAUDE.md rule 1), shown on toolbox pages. */
-export function MirrorBanner() {
-  const [hidden, setHidden] = useState(() => sessionStorage.getItem('neoflix-studio-mirror-ack') === '1');
-  const editor = useWs((s) => s.user?.via === 'google'); // someone who writes, not someone who runs the repository
-  if (!STUDIO.mirror.active || hidden) return null;
-  return (
-    <div className="st-banner">
-      <AlertTriangle size={15} color="var(--st-warning)" />
-      <div className="st-banner-body">
-        <strong>
-          The toolbox is still <Term k="gitbook-sync">synced from GitBook</Term>.
-        </strong>{' '}
-        {editor ? (
-          <>Until that sync is switched off, GitBook’s copy wins: a toolbox page edited here can be overwritten the next time it runs. The site pages (Home, Neoflix, Publications) are not affected.</>
-        ) : (
-          <>
-            An automatic copy from <span className="st-mono">{STUDIO.mirror.source}</span> can overwrite toolbox edits made here. Keep editing in one place until the sync is switched off — see “GitBook is retired” in STUDIO.md.
-          </>
-        )}
-      </div>
-      <button
-        type="button"
-        className="st-icon-btn"
-        data-size="sm"
-        aria-label="Hide for this session"
-        onClick={() => {
-          sessionStorage.setItem('neoflix-studio-mirror-ack', '1');
-          setHidden(true);
-        }}
-      >
-        <X size={14} />
-      </button>
     </div>
   );
 }

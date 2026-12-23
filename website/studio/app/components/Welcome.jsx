@@ -55,7 +55,7 @@ export default function Welcome() {
       <Dialog open={open} onClose={() => close()} labelledBy={id}>
         <div className="st-welcome">
           <div className="st-welcome-banner" aria-hidden="true">
-            <img src="/videos/stills/blurteam.webp" alt="" />
+            <img src="/videos/stills/blurteam.webp" alt="" onError={(e) => (e.currentTarget.hidden = true)} />
           </div>
           <span className="st-welcome-face">
             <Avatar user={user} size={64} />
@@ -68,7 +68,7 @@ export default function Welcome() {
                 <PenLine size={18} />
               </span>
               <div>
-                <strong>It writes like GitBook</strong>
+                <strong>You write on the page itself</strong>
                 <span>
                   Type <Kbd>/</Kbd> for blocks{user?.pages ? '' : ', drag pages to reorder them'}{user?.pages ? ' and' : ','} paste pictures straight in.
                 </span>

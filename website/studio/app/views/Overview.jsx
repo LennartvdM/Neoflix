@@ -8,14 +8,15 @@ import { useWs, currentCR } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { openPalette } from '../state/ui.js';
 import { href, go } from '../lib/router.js';
-import { STUDIO, docRel } from '../config.js';
+import { STUDIO } from '../config.js';
 import { SITE_PAGES } from '../../../site.pages.js';
-import TopBar, { MirrorBanner, ChangeRequestStrip } from '../components/TopBar.jsx';
+import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Badge, Button, Avatar, timeAgo, useTick, modKey, Kbd } from '../components/ui.jsx';
 import FirstSteps from '../components/FirstSteps.jsx';
 import { WaitingCard } from '../components/Waiting.jsx';
 import { NewsCard } from '../components/News.jsx';
 import { GoneLiveCard } from '../components/GoneLive.jsx';
+import { describePath } from '../lib/describePath.js';
 import { callName, greeting as greet } from '../lib/profile.js';
 
 export default function Overview() {
@@ -48,7 +49,6 @@ export default function Overview() {
   return (
     <>
       <TopBar title="Overview" />
-      <MirrorBanner />
       <ChangeRequestStrip />
       <div className="st-scroll st-void">
         <div className="st-panel-page">
@@ -126,13 +126,14 @@ export default function Overview() {
                     .sort((a, b) => b.updatedAt - a.updatedAt)
                     .slice(0, 8)
                     .map((d) => {
-                      const isDoc = d.path.startsWith(`${STUDIO.docsRoot}/`) && d.path.endsWith('.md') && d.path !== STUDIO.summaryPath;
+                      const info = describePath(d.path, pages);
                       const p = pages[d.path];
                       return (
-                        <li key={d.path} data-clickable={isDoc || undefined} onClick={() => isDoc && go('docs', docRel(d.path))}>
+                        <li key={d.path} data-clickable={!!info.href || undefined} onClick={() => info.href && (window.location.hash = info.href)}>
                           <span style={{ width: 18, textAlign: 'center' }}>{p?.icon || (d.base64 ? <ImageIcon size={14} /> : <FileText size={14} />)}</span>
                           <span className="st-truncate" style={{ flex: 1 }}>
-                            {p?.title || d.path.split('/').pop()}
+                            {d.path === STUDIO.summaryPath ? 'Table of contents' : info.label}
+                            {info.kind === 'site' && info.sub !== info.label && <span className="st-muted"> · {info.sub}</span>}
                           </span>
                           <Badge tone={d.delete ? 'danger' : 'warning'}>{d.delete ? 'deleted' : 'edited'}</Badge>
                         </li>
@@ -153,7 +154,7 @@ export default function Overview() {
             <div className="st-card-panel-body st-grid-3">
               <Quick icon={Home} title="Edit the homepage" desc={SITE_PAGES[0].sub} to={href('site', 'home')} />
               <Quick icon={ImageIcon} title="Files & media" desc="Upload, find where a file is used" to={href('media')} />
-              <Quick icon={HeartPulse} title="Site health" desc={status === 'ready' && stats.noDesc ? `${stats.noDesc} pages without a description` : 'Broken links, missing images, SEO'} to={href('health')} />
+              <Quick icon={HeartPulse} title="Site health" desc={status === 'ready' && stats.noDesc ? `${stats.noDesc} page${stats.noDesc === 1 ? '' : 's'} without a description` : 'Broken links, missing images, SEO'} to={href('health')} />
             </div>
           </div>
 
