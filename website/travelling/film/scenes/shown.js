@@ -6,14 +6,17 @@
  * it. It goes on, over stepping stones, and comes past two
  * seats where the parents wait with their child. It slows down there, and
  * all but turns its head. Will it turn round?
- * LEIDEN. It turns to them and its light falls on them. A small copy comes
- * loose, lands in their hands, and in the end goes with them, to the heart.
- * What they say goes back to the screen and winds round its edge.
- * VIENNA. It turns to them, and we sit behind them: they watch together.
+ * Somebody is with the recording, in all four: the answer is theirs to give.
+ * LEIDEN. It turns to them and its light falls on them. A small copy goes
+ * over his head and into his lap, and there it stays. They say something; it is
+ * written down, and the note goes on the edge of the screen. (Until 2026-12-23 a
+ * line came out of a mouth and wound round the screen.)
+ * VIENNA. It turns to them, and we sit behind them: they watch together, and
+ * who stands beside it tells.
  * PHILADELPHIA. It goes past with its plain back to them. They have the
- * child itself.
- * MELBOURNE. It is further on still, small, turned away; and we have come
- * close to the three of them. The breath in the arms is what glows.
+ * child itself. Now and then one asks; the answer is no.
+ * MELBOURNE. It is further on still, small, turned away, a hand on it; and we
+ * have come close to the three of them. The breath in the arms is what glows.
  *
  * Going from one unit to another is going round the recording: the pair is
  * placed by an angle and a distance from the middle, so it never crosses it.
@@ -25,11 +28,13 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, thread, v3, voice } from '../kit.js';
+import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, v3, ROLE, ball, slab } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
+import { grasp } from '../acting.js';
+import { SIGNS, balloon } from './asks.js';
 import { improv, settles, whole } from '../improv.js';
 import { life, reel } from '../life.js';
 
@@ -70,7 +75,7 @@ export function blend(a, b, k) {
 const DEG = Math.PI / 180;
 const LAP = 13; // seconds in which it is told
 const AGAIN = [
-  reel((n, r) => [[0, 10.3, mix(6, 12, r(1))], [10.3, LAP, mix(2.5, 5.5, r(2))]], { seed: 11 }), // it lies in their hands
+  null,
   reel((n, r) => [[0, 8.6, mix(9, 16, r(1))], [8.6, LAP, mix(2.5, 5, r(2))]], { seed: 12 }), // they watch it
 ];
 /** One of them looks up after it, now and then; or the one looks at the other. */
@@ -85,7 +90,7 @@ const WAIT = { pair: { a: -16, r: 2.75, f: -30, wide: 1 }, hero: { x: 0, y: 1.42
 const PLACES = [
   { pair: { a: 4, r: 2.2, f: -34, wide: 1.2 }, hero: { x: -1.3, y: 1.5, z: -0.15, ry: 0.74, s: 1 }, cam: { x: 0.7, y: 2.6, z: 11, tx: 0.05, ty: 1.3 }, light: 1, down: 0 },
   { pair: { a: 90, r: 2.6, f: 180, wide: 1.5 }, hero: { x: 0, y: 2.3, z: -0.7, ry: 0, s: 1.15 }, cam: { x: 0.5, y: 3.3, z: 12.2, tx: 0, ty: 1.62 }, light: 1, down: 0 },
-  { pair: { a: 196, r: 2.4, f: 36, wide: 1.12 }, hero: { x: 1.15, y: 1.5, z: 0.1, ry: 0.5, s: 1 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
+  { pair: { a: 196, r: 2.75, f: 36, wide: 1.12 }, hero: { x: 1.4, y: 1.5, z: 0.1, ry: 0.5, s: 1 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
   { pair: { a: 112, r: 3.0, f: 14, wide: 1.08 }, hero: { x: 2.1, y: 1.8, z: -3.6, ry: 2.1, s: 1 }, cam: { x: -0.7, y: 2.1, z: 10.8, tx: 0.15, ty: 1.2 }, light: 0, down: 1 },
 ];
 /** The same angle, written as near to `from` as it can be. */
@@ -108,16 +113,27 @@ export function loop({ t, unit, prev, since, prevSince }, n, journey, wait = 1.4
 }
 const only = (unit, n) => (unit === n ? 1 : 0);
 
-/** Once round the edge of the screen, from its upper right corner: point `k` (0..1), in the box's own space. */
-function rimAt(k, out) {
-  const [w, h] = [BOX.w / 2 - 0.05, BOX.h / 2 - 0.05];
-  let d = ((k % 1) + 1) % 1 * 4 * (w + h);
-  const z = BOX.d / 2 + 0.03;
-  if (d < 2 * w) return out.set(w - d, h, z);
-  if ((d -= 2 * w) < 2 * h) return out.set(-w, h - d, z);
-  if ((d -= 2 * h) < 2 * w) return out.set(-w + d, -h, z);
-  return out.set(w, -h + d - 2 * w, z);
-}
+/**
+ * Somebody is with the recording, everywhere: the answer is theirs to give.
+ * Leiden's hands the copy over, listens, and sticks what was said on the screen;
+ * `[from, which parent]`, seconds after they have sat down. The notes stay.
+ */
+const NURSE = 1.14;
+const NOTED = [[5.8, 0], [17, 1], [30, 0], [47, 1]];
+const NOTE = { talks: [0, 0.4, 2.4, 2.8], writes: [1.4, 1.8, 3.6, 3.9], sticks: [4.0, 5.0], back: [5.3, 6] };
+/** Where they stand: Vienna, Philadelphia, Melbourne; what the free hand is on. */
+const STANDS = [null, { x: 2.4, z: -0.2, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.5, turn: -0.35 }];
+const ends = (t, [a, b, c, d]) => span(t, a, b, c, d);
+
+/** Three dots: somebody is talking. */
+const DOTS = () => new THREE.Group().add(...[-0.18, 0, 0.18].map((x) => {
+  const dot = ball(0.055, clay(INK.indigo));
+  dot.position.x = x;
+  return dot;
+}));
+/** Leiden's copy, `k` of the way from who gives it, over his head, into his lap; in the pair's own space. */
+const copyAt = (k, out) => out.set(mix(0.42, 0.6, seg(k, 0, 0.5)), k < 0.5 ? mix(1.35, 2.25, seg(k, 0, 0.4)) : mix(2.25, 0.86, seg(k, 0.5, 1)), k < 0.5 ? mix(-0.5, 0.2, seg(k, 0.1, 0.5)) : mix(0.2, 0.62, seg(k, 0.5, 0.75)));
+const hold2 = (hands, k, to) => (k > 0.001 ? to().map((one, i) => one.map((v, n) => mix(hands[i][n], v, k))) : hands);
 
 export default function shown({ scene }) {
   const group = new THREE.Group();
@@ -166,13 +182,24 @@ export default function shown({ scene }) {
   pool.renderOrder = 1;
   group.add(lamp, lamp.target, pool);
 
-  // Leiden: the copy, their voices, and what comes of them.
+  // Leiden: the copy, and what comes of what they say. And who is with it.
   const copy = screenOf(film, 0);
-  const says = [0, 1].map(() => voice({ color: INK.teal, r: 0.26 }));
-  const said = thread({ r: 0.03, from: INK.teal, to: INK.mint, steps: 200 });
   const box = new THREE.Object3D();
-  group.add(copy, ...says, said, box);
-  const [a, b, c] = [v3(), v3(), v3()];
+  const nurse = person({ tone: ROLE.nurse });
+  const notes = NOTED.map((_, i) => {
+    const g = new THREE.Group();
+    g.add(slab(0.36, 0.34, 0.03, clay([INK.mint, '#ffffff', INK.sky, '#ffffff'][i]), { r: 0.03, bevel: 0.01 }));
+    [0.07, 0, -0.07].forEach((y, l) => {
+      const line = slab(l === 2 ? 0.13 : 0.22, 0.022, 0.012, clay(INK.indigo), { r: 0.01, bevel: 0.002 });
+      line.position.set(l === 2 ? -0.045 : 0, y, 0.026);
+      line.castShadow = false;
+      g.add(line);
+    });
+    return g;
+  });
+  const [theirs, answer] = [balloon({ ...SIGNS, talk: DOTS }), balloon({ ...SIGNS, talk: DOTS })];
+  group.add(copy, box, nurse, ...notes, theirs, answer);
+  const [a, b, c, d] = [v3(), v3(), v3(), v3()];
 
   return {
     group,
@@ -194,7 +221,7 @@ export default function shown({ scene }) {
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
       const turnOf = (n) => AGAIN[n](loop(now, n, 4.5));
       const lapOf = (n) => turnOf(n).p;
-      const lap = lapOf(0); // Leiden's
+      const T = loop(now, 0, 4.5); // Leiden's: once, and what is done stays done
 
       // The recording: on its way, slower, all but a turn of the head.
       const doubt = span(t, 1.9, 2.6, 2.7, 3.5);
@@ -234,13 +261,14 @@ export default function shown({ scene }) {
       grow(pair, seg(t, 0.2, 1.1) * seg(here, 0.05, 0.9), 1.1);
 
       // Leiden, beat by beat.
-      const lean = span(lap, 0.2, 1.7, 11.2, 12.6);
-      const touch = span(lap, 0.9, 2.1, 10.6, 11.6);
-      const loose = seg(lap, 1.9, 4.4);
-      const heart = seg(lap, 10.4, 12.2);
-      const held = L * (loose > 0 && heart < 1 ? 1 : 0);
-      const gaze = span(lap, 3.0, 4.4, 5.8, 6.6);
-      const talk = span(lap, 6.2, 6.8, 8.6, 9.4);
+      const lean = span(T, 2.6, 3.6, 5, 6);
+      const touch = seg(T, 3.6, 4.8);
+      const over = seg(T, 0.5, 2.8, ease.sine); // the copy, from behind him into his hands
+      const beat = NOTED.findLastIndex(([at_]) => T >= at_);
+      const said = beat < 0 ? -1 : T - NOTED[beat][0];
+      const speaker = beat < 0 ? 0 : NOTED[beat][1];
+      const talk = ends(said, NOTE.talks);
+      const gaze = Math.max(span(T, 2.4, 3.2, 4.9, 5.7), 0.9 * whole(PAIR(Math.max(T - 7, 0)), 0.9) * (1 - ends(said, [0, 0.6, 5.5, 6.1])));
       // Vienna: one turns to the other, and the child is lifted to see.
       const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
       const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, 4.5)), 0.9) * turnOf(1).rest) * V;
@@ -254,7 +282,7 @@ export default function shown({ scene }) {
         const side = i ? 1 : -1;
         one.position.x = (side * wide) / 2;
         one.rotation.y = -side * (0.16 + 0.12 * down) + (i ? -0.1 : 0.1) * V;
-        const turn = i ? -0.9 * aside - 0.75 * down * (1 - up) + 0.5 * up : 0.55 * gaze * L + 0.35 * aside + 0.2 * down;
+        const turn = i ? (-0.75 * talk) * L - 0.9 * aside - 0.75 * down * (1 - up) + 0.5 * up : 0.55 * gaze * L + 0.35 * aside + 0.2 * down - 0.5 * talk * L;
         const bow = i ? 0.95 * gaze * L + 0.75 * down * (1 - up) : 0.55 * gaze * L + 0.95 * down;
         // And small things: how one sits, where one looks. The hands have the child.
         const own = life(t, 400 + i, { at: [[0, 0], [0.12, 0.1], [-0.1, 0], [0.05, 0.18], [-0.05, -0.08]], every: [2.5, 6.5] });
@@ -271,12 +299,16 @@ export default function shown({ scene }) {
       const free = Math.max(touch * L, span(lapOf(1), 1, 2.6, 10, 12) * V, 0.75 * down); // the first one's free hand goes to the other
       const reachX = wide - 0.33;
       p0.hands([-0.2, 0.52 + 0.26 * lift, 0.52], [mix(0.32, reachX * 0.86, free * (1 - down)), mix(0.52, 0.5, free) + 0.3 * lift * (1 - free), mix(0.5, 0.46, free)]);
-      const tuck = heart * L; // the copy; the hands come back after it
-      const drawn = tuck * (1 - seg(lap, 12.2, 12.95));
-      const cup = span(lap, 1.9, 4.4, 12.2, 12.95) * L;
+      // He takes it over his head, and it stays in his lap.
+      const takes = seg(T, 1.3, 1.8) * L;
+      const lap = seg(over, 0.55, 1);
+      copyAt(over, d);
+      const high = [d.x - (wide / 2), d.y - 0.3, d.z];
+      const rest = [[mix(-0.32, -0.66 * wide, down * 0.95), mix(0.5, 0.56, down), mix(0.44, 0.5, down)], [0.34 + 0.02 * down, 0.48, 0.44]];
+      const says_ = talk * (speaker === 1 ? 1 : 0) * L;
       p1.hands(
-        [mix(mix(-0.32, -0.27, L), -0.66 * wide, down * 0.95), mix(0.5, 0.56, down) - 0.02 * L + 0.12 * drawn, mix(0.44, 0.5, down) - 0.05 * drawn],
-        [mix(0.34, 0.27, cup) + 0.02 * down, 0.48 + 0.12 * drawn, 0.44 - 0.05 * drawn]
+        rest[0].map((v, n) => mix(v, [high[0] - 0.42, high[1] - 0.02, high[2]][n], takes)),
+        rest[1].map((v, n) => mix(v, [high[0] + 0.42 + 0.1 * says_, high[1] - 0.02 + 0.22 * says_, high[2] + 0.05 * says_][n], takes))
       );
 
       // The light on them.
@@ -294,47 +326,87 @@ export default function shown({ scene }) {
       pool.material.uniforms.k.value = at.light * here * (0.8 + 0.12 * b1);
       pool.visible = at.light * here > 0.01;
 
-      // The copy: loose from the glass, over, into their hands, and to the heart.
-      copy.visible = held * here > 0.01;
+      // ── who is with it ──
+      pair.updateWorldMatrix(true, false);
+      const goes = seg(T, 3.2, 5.0, ease.sine);
+      pair.localToWorld(a.set(0.42, 0, -1.0)).setY(0);
+      box.localToWorld(b.set(BOX.w / 2 + 0.72, 0, 0.35)).setY(0);
+      const toThem = (px, pz) => Math.atan2(pair.position.x - px, pair.position.z - pz);
+      const spot = (n) => {
+        if (n) return STANDS[n];
+        const [px, pz] = [mix(a.x, b.x, goes), mix(a.z, b.z, goes)];
+        return { x: px, z: pz, turn: mix(at.pair.f * DEG, toThem(px, pz), goes) - 0.9 * Math.sin(Math.PI * goes) };
+      };
+      const [s0, s1] = [spot(prev ?? unit), spot(unit)];
+      // The pair goes round the back between Leiden and Philadelphia; then they go by the front,
+      // and into Leiden, where they stand behind the pair, a little later and round the end of it.
+      const behind = prev === 2 && unit === 0;
+      const mine = behind ? seg(since, 0.65, 2.5, ease.sine) : round;
+      const detour = prev === null ? 0 : behind ? 2.4 * Math.sin(Math.PI * clamp(mine / 0.5)) - 0.75 * Math.sin(Math.PI * clamp((mine - 0.42) / 0.58)) : (prev === 0 && unit === 2 ? 2.8 : -0.9) * Math.sin(Math.PI * round);
+      const far = 5.6 * (1 - gone / 5.6);
+      const me = { x: mix(s0.x, s1.x, mine) + far, z: mix(s0.z, s1.z, mine) + detour, turn: mix(s0.turn, s1.turn, mine) };
+      const onWay = Math.max(Math.sin(Math.PI * goes) * L, prev === null ? 0 : Math.sin(Math.PI * mine));
+      const paces = (goes * 1.9 + mine * 2) * Math.PI * 1.6;
+      const own = life(t, 431, { at: [[0, 0], [0.16, 0.08], [-0.14, 0], [0.05, 0.16]], every: [2.5, 6] });
+      const writes = ends(said, NOTE.writes) * L;
+      const sticks = ends(said, [...NOTE.sticks, ...NOTE.back]) * L;
+      const asked = (n) => LOOKS[n - 2](loop(now, n, 4.5));
+      const denies = Math.max(...[2, 3].map((n) => { const q = asked(n); return q.is ? span(q.k, 1.7, 2.1, q.lasts - 0.5, q.lasts) * how(n) : 0; }));
+      const shows = V * whole(PAIR(loop(now, 1, 4.5)), 0.7);
+      nurse.position.set(me.x, 0.07 * Math.abs(Math.sin(paces)) * onWay, me.z);
+      nurse.rotation.set(0, me.turn, 0.05 * Math.sin(paces) * onWay + own.roll);
+      grow(nurse, seg(t, 0.2, 1.1) * seg(here, 0.05, 0.9), NURSE);
+      const nods = 0.3 * talk * L * Math.max(Math.sin(said * 5), 0);
+      nurse.look((0.32 * Math.sin(clock * 6.5) * denies) + own.look * (1 - writes) + 0.5 * sticks * L, own.down * 0.6 + 0.8 * writes + nods + 0.5 * (1 - over) * L).lean(0.1 + 0.3 * span(T, 0.3, 1.1, 2, 2.9) * L).bob(clock, 3);
+      const stand = { x: me.x, y: nurse.position.y, z: me.z, turn: me.turn, lean: nurse.rotation.x / 0.3 };
+      const reach = (p) => grasp(stand, [p.x, p.y, p.z]).map((v_) => v_ / NURSE);
+
+      // The copy is in their hands, goes over his head, and is his.
+      copy.visible = L * here > 0.01;
+      const gives = L * (1 - seg(T, 1.9, 2.6));
       if (copy.visible) {
-        box.localToWorld(a.set(0.2, -0.05, 0.2));
-        p1.updateWorldMatrix(true, false);
-        p1.localToWorld(b.set(0.17, 0.56 + 0.14 * tuck, mix(0.56, 0.12, tuck)));
-        const k = loose;
-        // Over the first one's head, and down in front of the other: never before the child.
-        const ahead = ease.sine(clamp(k * 1.35));
-        c.set(mix(a.x, b.x, ahead), mix(a.y, b.y, k * k) + Math.sin(Math.PI * k) * 0.95, mix(a.z, b.z, k) + Math.sin(Math.PI * k) * 0.5);
+        pair.localToWorld(c.copy(copyAt(over, d)));
         copy.position.copy(c);
-        copy.rotation.set(-0.35 * k, mix(ry, at.pair.f * DEG + 0.3, k), 0);
-        copy.scale.setScalar(Math.max(mix(0.34, 0.27, k) * seg(loose, 0, 0.16) * (1 - tuck) * L * here, 0.001));
+        copy.rotation.set(-0.35 * lap, at.pair.f * DEG, 0);
+        copy.scale.setScalar(Math.max(0.27 * L * here * seg(t, 0.2, 1.1), 0.001));
         copy.follow();
       }
-
-      // What they say.
-      says.forEach((ring, i) => {
-        const k = talk * L * here * (i ? span(lap, 6.2, 6.6, 7.4, 7.9) : span(lap, 7.3, 7.8, 8.7, 9.3));
-        ring.visible = k > 0.01;
-        if (!ring.visible) return;
-        parents[i].p.updateWorldMatrix(true, false);
-        parents[i].p.localToWorld(ring.position.set(0, 1.16, 0.5));
-        ring.rotation.y = at.pair.f * DEG;
-        ring.say(clock, k);
+      const hands_ = [[-0.36, 0.55, 0.2], [0.36, 0.55, 0.2]];
+      const side = (dx) => pair.localToWorld(copyAt(over, d).add(b.set(dx, -0.02, -0.04)));
+      let [lh, rh] = hold2(hands_, gives, () => [reach(side(-0.4)), reach(side(0.4))]);
+      // What is said is written down, and what is written goes on the screen.
+      notes.forEach((note, i) => {
+        const k = T - NOTED[i][0];
+        note.visible = L * here > 0.01 && k > NOTE.writes[0];
+        if (!note.visible) return;
+        const put_ = seg(k, ...NOTE.sticks);
+        const front = nurse.localToWorld(b.set(0.02, 0.74, 0.5));
+        box.localToWorld(c.set(BOX.w / 2 - 0.13 - 0.05 * (i % 2), 0.62 - i * 0.42, BOX.d / 2 + 0.06));
+        note.position.lerpVectors(front, c, put_);
+        note.position.y += 0.1 * Math.sin(Math.PI * put_);
+        note.rotation.set(-0.5 * (1 - put_), mix(me.turn, ry, put_), 0.07 * (i % 2 ? 1 : -1) * put_);
+        note.scale.setScalar(Math.max(seg(k, NOTE.writes[0], NOTE.writes[1]) * L * here, 0.001));
+        if (i !== beat) return;
+        const jot = 0.05 * writes;
+        const at_ = reach(d.copy(note.position));
+        lh = lh.map((v_, n) => mix(v_, [at_[0] - 0.13, at_[1] - 0.06, at_[2]][n], writes * (1 - put_)));
+        rh = rh.map((v_, n) => mix(v_, [at_[0] + 0.05 + jot * Math.sin(k * 17), at_[1] + jot * 0.5 * Math.sin(k * 11), at_[2] + 0.07][n], Math.max(writes, sticks)));
       });
-      const flow = seg(lap, 6.9, 9.4, ease.sine);
-      const wound = L * here * (1 - seg(lap, 11.2, 12.8)) * (flow > 0 ? 1 : 0) * (1 - seg(out, 0, 0.35));
-      said.show(0, 0, 0);
-      if (wound > 0.004) {
-        const mouth = parents[0].p;
-        mouth.updateWorldMatrix(true, false);
-        const points = [mouth.localToWorld(v3(0, 1.16, 0.36)), mouth.localToWorld(v3(-0.1, 1.5, 1)), box.localToWorld(v3(1.2, 0.95, 1.2))];
-        const LAPS = 56;
-        for (let i = 0; i <= LAPS; i += 1) {
-          const turn = (i / LAPS) * Math.PI * 16;
-          points.push(box.localToWorld(rimAt(i / LAPS, v3()).add(v3(Math.cos(turn) * 0.045, Math.sin(turn) * 0.045, 0.04))));
-        }
-        // Its beginning follows: in the end all of it is inside.
-        said.run(points).show(seg(lap, 8.6, 10.2) * 0.34, flow, wound, 0.08);
-      }
+      // At the screen's edge, elsewhere; and there it is, look.
+      const edge = (n, dx, dy) => reach(box.localToWorld(c.set(dx, dy, BOX.d / 2 + 0.05)));
+      if (V > 0.01) rh = rh.map((v_, n) => mix(v_, edge(1, BOX.w / 2 - 0.02, -0.3)[n], shows));
+      if (M > 0.01) lh = lh.map((v_, n) => mix(v_, reach(box.localToWorld(c.set(BOX.w / 2 + 0.02, -0.5, 0.5)))[n], M));
+      nurse.hands(lh, rh);
+
+      // ── who says what ──
+      const asks = Math.max(...[2, 3].map((n) => { const q = asked(n); return q.is ? span(q.k, 0.5, 0.9, 1.7, 2.1) * how(n) : 0; }));
+      const speaks = Math.max(talk * L, asks) * here;
+      const who = asks > talk * L ? 1 : speaker;
+      parents[who].p.updateWorldMatrix(true, false);
+      theirs.draw({ x: 0, z: 0 }, asks > talk * L ? { asks: speaks } : { talk: speaks }, 0.85);
+      theirs.position.copy(parents[who].p.localToWorld(b.set(0.05, 1.42, 0.1)));
+      answer.draw({ x: 0, z: 0 }, denies > shows ? { no: denies * here } : { talk: shows * here }, 0.9);
+      answer.position.copy(nurse.localToWorld(b.set(0.05, 1.42, 0.1)));
     },
   };
 }

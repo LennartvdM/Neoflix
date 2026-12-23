@@ -14,7 +14,6 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **`shown`, Leiden: a green string comes out of a parent's mouth** and winds round the screen (110). The weirdest thing left among the eight questions. Let them say it, with a balloon, and somebody write it down.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -59,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 111. Somebody says yes, and somebody says no (2026-12-23)
+
+**Why:** in `shown`, Leiden, a green line came out of a parent's mouth and wound round the screen. In the other three a screen turned towards the parents or away from
+them, by itself. **Expected:** one person standing with the recording can do all four answers.
+**Built:** one of the unit's staff. Leiden: hands the copy over his head into his lap, walks round to the screen, listens, writes it down, and sticks the note on the
+edge (four of them in the first minute, and they stay). Vienna: tells, a hand on the screen's edge. Philadelphia and Melbourne: a parent asks, they shake their head.
+**Kept.** **Learned:** a "no" without anybody who says it is a riddle. That was so with the gates too (103).
 
 ### 110. The hands belong to somebody (2026-12-23)
 

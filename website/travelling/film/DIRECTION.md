@@ -531,18 +531,19 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
 
 (Since round 45 it is the recording itself, on a screen: the box becomes one
 as it sets off. Hands and child only, no voice, as Leiden's parents get it.
-What they say winds round the screen's edge.)
+Somebody of the unit stands with it in all four, and gives the answer.)
 - *Journey.* The recording goes on past the
   place where the parents wait, a little apart, on two seats. It slows
   down. Will it turn round?
 - *Leiden: "Yes, and they keep a copy."* It turns to them, and its light
-  falls on them. They lean in, one hand on the other's. A small copy comes
-  loose and settles in their hands. What they say (soft rings) goes back
-  into the box and colours the thread.
+  falls on them. They lean in, one hand on the other's. A small copy is
+  handed over his head into his lap, and stays there. What they say (a balloon) is
+  written down, and the note goes on the screen's edge: up to four, and they stay.
 - *Vienna: "Yes."* It turns to them, and they watch together.
 - *Philadelphia, Melbourne: "No."* It keeps its back to them (its plain
   porcelain back), and goes on a little. The parents have the child
-  itself: it is with them, breathing. Give the two a different angle or
+  itself: it is with them, breathing. Now and then one of them asks (a question mark), and
+  whoever stands with the recording says no (a cross, a shake of the head). Give the two a different angle or
   distance so a step from one to the other is a movement.
 - Ends: HOME.
 
