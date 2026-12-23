@@ -49,6 +49,10 @@ export default function DocPage({ rel }) {
   // with every write: a write still in flight after a switch belongs to the
   // branch it was typed on, and a draft records the version its writer saw.
   const version = useRef({ branch: undefined, baseSha: undefined });
+  // What the open editor holds: letters that aren't kept yet, and where her
+  // cursor is, for the editor that takes its place when the text changes.
+  const hand = useRef({ busy: false, missed: false, place: null, resume: null });
+  const [again, lookAgain] = useState(0);
   const rev = useWs((s) => s.rev);
   const branch = useWs((s) => s.branch);
   // The version she opened the page on. A save that starts a change request
@@ -70,8 +74,17 @@ export default function DocPage({ rel }) {
     readVersion(path)
       .then(({ text, baseSha }) => {
         if (!live) return;
+        const same = text != null && text === lastWritten.current;
+        // Someone else saved this page while she is in the middle of a word. Her
+        // letters go first, as an edit of the text she had; the save sees that
+        // there are two, and asks.
+        if (!same && hand.current.busy) {
+          hand.current.missed = true;
+          return;
+        }
         version.current = { branch, baseSha };
-        if (text != null && text === lastWritten.current) return;
+        if (same) return;
+        hand.current.resume = hand.current.place?.() || null;
         lastWritten.current = text;
         // Tagged with its page and version: until the new text arrives, the
         // previous one must never be mounted under the new path or branch.
@@ -82,7 +95,7 @@ export default function DocPage({ rel }) {
     return () => {
       live = false;
     };
-  }, [path, rev, branch, opened, draft?.updatedAt]);
+  }, [path, rev, branch, opened, draft?.updatedAt, again]);
 
   useEffect(() => {
     lastWritten.current = null;
@@ -110,6 +123,12 @@ export default function DocPage({ rel }) {
               text={loaded.text}
               dirty={!!draft}
               version={version}
+              hand={hand}
+              onKept={() => {
+                if (!hand.current.missed) return;
+                hand.current.missed = false;
+                lookAgain((n) => n + 1);
+              }}
               onWrite={(t) => {
                 lastWritten.current = t;
               }}
@@ -187,7 +206,7 @@ function InBar({ rel, fm, onChange }) {
   );
 }
 
-function Editor({ rel, path, text, dirty, version, onWrite }) {
+function Editor({ rel, path, text, dirty, version, hand, onKept, onWrite }) {
   const page = useMemo(() => parsePage(text), [text]);
   const fm0 = page.frontmatter?.data || {};
   const [title, setTitle] = useState(page.title || '');
@@ -203,6 +222,8 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   const outlineOn = useSettings((s) => s.outline);
   const rightPanel = useUi((s) => s.rightPanel);
   const latest = useRef({ title, fm });
+  const kept = useRef(onKept);
+  kept.current = onKept;
   latest.current = { title, fm };
   const timer = useRef(null);
   const since = useRef(0); // when the first letter not handed over yet was typed
@@ -224,17 +245,24 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
       onWrite(out);
       // A failed write (offline, say) must not pass silently: the words
       // would be lost when the tab closes.
-      return writeText(path, out, version.current).catch((e) => toast(`Couldn’t keep your last edit: ${e.message}`, { tone: 'error' }));
+      return writeText(path, out, version.current)
+        .catch((e) => toast(`Couldn’t keep your last edit: ${e.message}`, { tone: 'error' }))
+        .finally(() => {
+          if (timer.current) return; // she typed on
+          hand.current.busy = false;
+          kept.current();
+        });
     },
-    [page, path, onWrite, version],
+    [page, path, onWrite, version, hand],
   );
 
   const editorRef = useRef(null);
   const schedule = useCallback(() => {
     clearTimeout(timer.current);
+    hand.current.busy = true;
     since.current ||= Date.now();
     timer.current = setTimeout(() => flush(editorRef.current), waitFor(350, since.current));
-  }, [flush]);
+  }, [flush, hand]);
 
   const editor = useEditor(
     {
@@ -251,11 +279,26 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
       onCreate: ({ editor: e }) => {
         setHeadings(collectHeadings(e));
         setWords(countWords(e));
+        const from = hand.current.resume;
+        hand.current.resume = null;
+        if (from) e.commands.focus(samePlace(from, e.state.doc));
       },
     },
     [page, rel],
   );
   editorRef.current = editor;
+
+  useEffect(() => {
+    const h = hand.current;
+    const place = () => {
+      const e = editorRef.current;
+      return e && !e.isDestroyed && e.isFocused ? { doc: e.getJSON(), at: e.state.selection.head } : null;
+    };
+    h.place = place;
+    return () => {
+      if (h.place === place) h.place = null;
+    };
+  }, [hand]);
 
   // Flush pending edits when leaving the page, and before any save.
   useEffect(() => () => timer.current && flush(editorRef.current), [flush]);
@@ -443,6 +486,16 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
       </div>
     </div>
   );
+}
+
+/** Where the cursor of `from` ({ doc, at }) stands in `doc`, the same page with other words somewhere. */
+function samePlace({ doc: was, at }, doc) {
+  // Without the blocks' own ids, which are new each time a page is read.
+  const [old, now] = [was, doc.toJSON()].map((json) => doc.type.schema.nodeFromJSON(JSON.parse(JSON.stringify(json, (key, v) => (key === 'bid' ? null : v)))).content);
+  const start = old.findDiffStart(now);
+  if (start === null || at <= start) return at;
+  const end = old.findDiffEnd(now);
+  return at >= end.a ? at + end.b - end.a : Math.min(at, Math.max(start, end.b));
 }
 
 function collectHeadings(editor) {

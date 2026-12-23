@@ -26,6 +26,9 @@ export function useJsFile(path) {
   const since = useRef(0); // when the first letter not handed over yet was typed
   const pending = useRef(null);
   const handed = useRef(null); // the text last handed over
+  const keeping = useRef(0); // texts handed over that aren't kept yet
+  const missed = useRef(false); // someone else's text came in while she typed
+  const [again, lookAgain] = useState(0);
   // which branch and file version the text belongs to (see DocPage)
   const version = useRef({ branch: undefined, baseSha: undefined });
 
@@ -36,7 +39,15 @@ export function useJsFile(path) {
     pending.current = null;
     since.current = 0;
     handed.current = next;
-    return writeText(path, next, version.current).catch((e) => toast(e.message, { tone: 'error' }));
+    keeping.current++;
+    return writeText(path, next, version.current)
+      .catch((e) => toast(e.message, { tone: 'error' }))
+      .finally(() => {
+        keeping.current--;
+        if (!missed.current || keeping.current || pending.current != null) return;
+        missed.current = false;
+        lookAgain((n) => n + 1);
+      });
   }, [path]);
 
   // (Re)load when the version changes or the draft goes away (discard,
@@ -47,6 +58,12 @@ export function useJsFile(path) {
     readVersion(path)
       .then(({ text: t, baseSha }) => {
         if (!alive) return;
+        // Someone else saved this file while she types: her letters go first, as an
+        // edit of the text she had, or they would undo what the other wrote.
+        if ((pending.current != null || keeping.current) && ![pending.current, handed.current, lastWritten.current].includes(t)) {
+          missed.current = true;
+          return;
+        }
         version.current = { branch, baseSha };
         if (t != null && (t === lastWritten.current || t === pending.current)) return;
         // Handed over while they typed on: theirs is newer already.
@@ -59,7 +76,7 @@ export function useJsFile(path) {
     return () => {
       alive = false;
     };
-  }, [path, rev, branch, draftText]);
+  }, [path, rev, branch, draftText, again]);
 
   useEffect(() => flush, [flush]);
   useEffect(() => onBeforeSave(flush), [flush]);

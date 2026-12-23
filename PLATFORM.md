@@ -146,6 +146,10 @@ What ties it to Neoflix, largest first:
 - [x] A heading that is renamed takes the links to it along. See the log.
 - [x] Whoever writes on while the Studio saves keeps the cursor and every word.
       See the log.
+- [x] The same when a colleague saves meanwhile. See the log.
+- [ ] Two people who changed different parts of one page are still asked whose version to
+      keep, whole. The Studio can combine them already (`core/combining.js`, for a change
+      request that live has overtaken); a save could do that first, and ask only about the same sentence.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -969,3 +973,14 @@ made anew, no question asked; a save that really was someone else's still is ask
 the first save were gone. *Learned:* typing a line, stopping and then saving is not how people write; test with the
 keys going down during the save. *Left:* a heading that is removed and another put in its place counts as renamed. Tried
 in Chromium only.
+
+**2026-12-23, typing while something else happens.** *Expected:* more of what the round before found, at other moments. *Tried,*
+on a slow connection: a title, a field of a site page, another page opened during a save, publishing, a colleague who saves another
+page, and one who saves the same. The first five were right (publishing keeps its window open until it is done). The last was
+not, on the live Studio either. In the text the page was swapped in the middle of a word and the next letters landed nowhere. In a field
+of a site page it was worse: one to three letters at that moment undid what the colleague had saved, and nobody was
+asked. *Built:* what isn't kept yet goes first, as an edit of the text she had, so the save sees two versions and asks. When she only sits
+with her cursor in the text, the colleague's version comes in and the cursor stays at its place. *Proven:* eight timings in the text and eight
+in a field, no letter lost and nothing undone; with the version from before, all eight in the field lost one or the other.
+*Learned:* the Studio looks for a colleague's work every two minutes and whenever its tab comes to the front, so this is rare, and nobody
+would have known why a sentence was gone. *Left:* no lasting test, for it takes a browser; Chromium only.
