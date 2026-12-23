@@ -1,13 +1,14 @@
 // A draft edited from an older version never overwrites a newer one, however
 // the Studio's idea of "the head" moved meanwhile (tab focus, reopening,
-// bringing in live changes): the save stops and asks.
+// bringing in live changes): where both changed the same words the save stops
+// and asks, and otherwise both changes are in it (both-changed.mjs).
 import assert from 'node:assert/strict';
 import { setup, text } from '../support/workspace-env.mjs';
 
 const P = 'docs-content/page.md';
 const { gh, wsm, ws } = await setup({ 'docs-content/SUMMARY.md': '# TOC\n\n* [Page](page.md)\n', [P]: '# Page\n\nOriginal para.\n\nSecond para.\n' });
 
-await wsm.writeText(P, '# Page\n\nOriginal para.\n\nSecond para — MY EDIT.\n');
+await wsm.writeText(P, '# Page\n\nOriginal para, MY EDIT.\n\nSecond para.\n');
 gh.commitFiles('main', { [P]: '# Page\n\nTHEIR FIX to para 1.\n\nSecond para.\n' }, 'colleague edit');
 await wsm.refresh(); // tab focus moves ws.head to the colleague's commit
 await assert.rejects(wsm.save(), (e) => e.code === 'conflict');
@@ -37,7 +38,7 @@ await wsm.writeText(Q, 'Q one.\n\nQ two — MY UNSAVED EDIT.\n');
 gh.commitFiles('main', { [Q]: 'Q one — LIVE FIX.\n\nQ two.\n' }, 'live fix');
 const cr = ws.get().crs.find((x) => x.branch === ws.get().branch);
 await wsm.updateFromLive(cr);
-await assert.rejects(wsm.save(), (e) => e.code === 'conflict');
-assert.match(text(gh, cr.branch, Q), /LIVE FIX/, 'the live fix stays in the change request');
+await wsm.save();
+assert.equal(text(gh, cr.branch, Q), 'Q one — LIVE FIX.\n\nQ two — MY UNSAVED EDIT.\n', 'the live fix stays in the change request');
 await gh.close();
 process.exit(0);

@@ -147,9 +147,7 @@ What ties it to Neoflix, largest first:
 - [x] Whoever writes on while the Studio saves keeps the cursor and every word.
       See the log.
 - [x] The same when a colleague saves meanwhile. See the log.
-- [ ] Two people who changed different parts of one page are still asked whose version to
-      keep, whole. The Studio can combine them already (`core/combining.js`, for a change
-      request that live has overtaken); a save could do that first, and ask only about the same sentence.
+- [x] Two people who changed different parts of one page aren't asked anything any more. See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -984,3 +982,12 @@ with her cursor in the text, the colleague's version comes in and the cursor sta
 in a field, no letter lost and nothing undone; with the version from before, all eight in the field lost one or the other.
 *Learned:* the Studio looks for a colleague's work every two minutes and whenever its tab comes to the front, so this is rare, and nobody
 would have known why a sentence was gone. *Left:* no lasting test, for it takes a browser; Chromium only.
+
+**2026-12-23, two people on one page.** *Expected:* a save can put two people's work together as a change request does with
+live, and then hardly ever needs to ask. *Built:* `commitWithRebase` compares both with the version they came from (read by its own
+sha, which the gate already allowed) through `core/combining.js`. Different paragraphs, or different fields of a site page, go in
+together and a line says so. The same sentence is a question about that sentence, in the form change requests already had, where it was the
+whole page or nothing. *Proven:* `test/workspace/both-changed.mjs`, and in a browser on a slow connection: she typed on
+all through it, and every word of both was on the site and on her screen. *Learned:* right after it, her next words clashed with her own: they
+were compared with the version before both. What she typed on is remembered for that (`typedOn`). *Left:* a page a colleague moved
+or deleted, and pictures both replaced, are still asked whole; on a checkout on one's own computer (`npm run studio`) every clash is.

@@ -5,7 +5,7 @@
  * which all hang off the same state.
  */
 import { GoneLiveChip } from './GoneLive.jsx';
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import {
   PanelLeft, Menu as MenuIcon, ChevronRight, GitPullRequest, GitMerge, Check, CloudOff, Loader2, AlertTriangle, Plus, Radio,
@@ -25,7 +25,7 @@ import { usePagesIndex } from '../state/pages.js';
 import { describePath } from '../lib/describePath.js';
 import { Term } from './glossary.jsx';
 import AskToPublish from './AskToPublish.jsx';
-import CombineDialog from './CombineDialog.jsx';
+import CombineDialog, { Question, questions } from './CombineDialog.jsx';
 
 export default function TopBar({ title, crumbs = [], pageTools = false, threadCount = 0, rel = null, sitePath = null }) {
   const sidebar = useUi((s) => s.sidebar);
@@ -400,43 +400,68 @@ const Diff = lazyView(() => import('./Diff.jsx'));
 
 function ConflictDialog() {
   const s = useWs((st) => st.save);
-  const open = s.status === 'conflict' && s.conflicts?.length > 0;
+  const list = s.conflicts || [];
+  const open = s.status === 'conflict' && list.length > 0;
   return (
     <Dialog open={open} onClose={() => ws.set((st) => ({ save: { ...st.save, status: 'dirty' } }))} title="Someone else saved too" icon={AlertTriangle} size="lg">
-      <p style={{ marginTop: 0, color: 'var(--st-text-2)' }}>
-        While you were editing, another save changed {s.conflicts?.length === 1 ? 'this file' : 'these files'}. Choose which version to keep for each. Nothing is lost until you choose; if you need parts of both, keep yours, then copy their wording in from History.
+      <p className="st-combine-intro">
+        {list.every((c) => c.pieces)
+          ? 'While you were typing, someone else changed the same words. Which should stay? You can still edit them afterwards. Everything else is put together for you.'
+          : `While you were editing, another save changed ${list.length === 1 ? 'this file' : 'these files'}. Choose which version to keep. Nothing is lost until you choose; if you need parts of both, keep yours, then copy their wording in from History.`}
       </p>
-      <div style={{ display: 'grid', gap: 12 }}>
-        {(s.conflicts || []).map((c) => (
-          <ConflictItem key={c.path} c={c} single={s.conflicts.length === 1} />
-        ))}
-      </div>
+      {list.map((c) => (
+        <ConflictItem key={`${c.path}${c.theirSha}`} c={c} single={list.length === 1} />
+      ))}
     </Dialog>
   );
 }
 
 function ConflictItem({ c, single }) {
+  const pages = usePagesIndex((s) => s.pages);
   const [show, setShow] = useState(single);
+  const [picked, setPicked] = useState({});
+  const [busy, setBusy] = useState(false);
+  const ask = useMemo(() => (c.pieces ? questions(c) : []), [c]);
+  const go = (choice) => {
+    setBusy(true);
+    resolveConflict(c.path, choice).catch((e) => toast(e.message, { tone: 'error' })).finally(() => setBusy(false));
+  };
+  const name = c.path.endsWith('SUMMARY.md') ? 'The order of the toolbox' : describePath(c.path, pages).label;
+  if (c.pieces) {
+    return (
+      <section className="st-combine-file">
+        <h3>{name}</h3>
+        {ask.map((q) => (
+          <Question key={q.at} q={q} by={c.by} live="Theirs" mine="Yours" option={{ name: `${c.path}#${q.at}`, picked: picked[q.at], onPick: (v) => setPicked((p) => ({ ...p, [q.at]: v })) }} />
+        ))}
+        <div className="st-combine-go">
+          <Button variant="primary" disabled={Object.keys(picked).length < ask.length} loading={busy} onClick={() => go(ask.map((q) => picked[q.at]))}>
+            {ask.length === 1 ? 'Use this one' : 'Use these'}
+          </Button>
+        </div>
+      </section>
+    );
+  }
   const both = c.theirs != null && c.mine != null && !c.binary;
   let note = null;
   if (c.deleted) note = 'You deleted this file; they changed it.';
   else if (c.theirSha == null) note = 'They deleted this file; you changed it.';
   else if (c.binary) note = 'Both of you replaced this file.';
   return (
-    <div className="st-card-panel" style={{ padding: 12 }}>
+    <section className="st-combine-file">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span className="st-mono st-truncate" style={{ flex: 1 }}>
-          {c.path}
-        </span>
+        <h3 className="st-truncate" style={{ flex: 1 }} title={c.path}>
+          {name}
+        </h3>
         {both && (
           <Button size="sm" variant="ghost" onClick={() => setShow((v) => !v)}>
             {show ? 'Hide differences' : 'Show differences'}
           </Button>
         )}
-        <Button size="sm" onClick={() => resolveConflict(c.path, 'theirs')}>
+        <Button size="sm" disabled={busy} onClick={() => go('theirs')}>
           Use theirs
         </Button>
-        <Button size="sm" variant="primary" onClick={() => resolveConflict(c.path, 'mine')}>
+        <Button size="sm" variant="primary" loading={busy} onClick={() => go('mine')}>
           Keep mine
         </Button>
       </div>
@@ -451,7 +476,7 @@ function ConflictItem({ c, single }) {
           </Suspense>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

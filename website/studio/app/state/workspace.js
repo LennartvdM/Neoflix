@@ -43,7 +43,8 @@ import { toast, clearToasts } from '../components/toast.js';
 import { quote } from '../lib/quote.js';
 import { whyNotSaved } from '../../core/saveError.js';
 import { mayTouch } from '../../core/grants.js';
-import { changesFor, combining } from '../../core/combining.js';
+import { changesFor, combineFile, combining } from '../../core/combining.js';
+import { finish } from '../../core/combine.js';
 import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
 import { headingsOf, relinkHeadings, renamedHeadings } from '../../core/headings.js';
 
@@ -486,11 +487,12 @@ function dropDraft(path) {
 // Versions of a file that this tab's own saves replaced. An editor hears of a
 // save a moment after it is done: a letter typed in that moment still names
 // the version before it, and would be a conflict of hers with herself.
-const replaced = new Map(); // path → { was: Set(sha), now: sha }
+const replaced = new Map(); // path → { was: Set(sha, or null for a new file), now: sha }
 const sinceSaved = (path, sha) => (replaced.get(path)?.was.has(sha) ? replaced.get(path).now : sha);
 function rememberSaved(path, was, now) {
-  if (!was || !now) return replaced.delete(path);
-  const known = new Set(replaced.get(path)?.was).add(was);
+  if (!now) return replaced.delete(path);
+  // What a colleague saved in between isn't in what she has on her screen.
+  const known = new Set(replaced.get(path)?.now === was ? replaced.get(path).was : null).add(was ?? null);
   known.delete(now); // back to the text of before
   return replaced.set(path, { was: known, now });
 }
@@ -513,7 +515,10 @@ export async function writeText(path, content, { branch, baseSha } = {}) {
   // An edit on top of an edit: keep it at once, and only then ask the network
   // for the branch's text. The tab may be closing.
   const had = ws.get().drafts[path];
-  if (had && had.content != null && !cache.has(path) && had.content !== content) putDraft({ path, content, baseSha: had.baseSha, updatedAt: Date.now() });
+  // The writer knows best which version these words were typed in: the draft
+  // may stand on a colleague's since.
+  const from = (draft) => (baseSha !== undefined ? sinceSaved(path, baseSha) : draft?.baseSha);
+  if (had && had.content != null && !cache.has(path) && had.content !== content) putDraft({ path, content, baseSha: from(had), updatedAt: Date.now() });
   let loaded = null;
   try {
     loaded = await loadBase(path);
@@ -532,8 +537,7 @@ export async function writeText(path, content, { branch, baseSha } = {}) {
     return;
   }
   if (prev && !prev.delete && prev.content === content) return;
-  const from = prev ? prev.baseSha : baseSha !== undefined ? sinceSaved(path, baseSha) : base ? base.sha : null;
-  putDraft({ path, content, baseSha: from, updatedAt: Date.now() });
+  putDraft({ path, content, baseSha: from(prev || { baseSha: base ? base.sha : null }), updatedAt: Date.now() });
 }
 
 /** A write for a branch we've left: it becomes that branch's draft. */
@@ -626,6 +630,18 @@ function scheduleAutosave() {
 
 const BINARY = /\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|pdf|woff2?)$/i;
 
+// When a save put her words together with a colleague's, and she typed on
+// meanwhile: what she typed on. Compared with the older version, her own
+// words would be a change of hers and of theirs, and clash with themselves.
+const typedOn = new Map(); // path → { sha: the version her text was made from, text }
+
+/** A file's text at a version it had, or null where that can't be read. */
+async function textOf(path, sha) {
+  if (!sha) return null;
+  if (cache.get(path)?.sha === sha) return cache.get(path).content;
+  return (await backend.readVersionOf?.(sha).catch(() => null)) ?? null;
+}
+
 /**
  * The files these drafts were edited from: path → { content, sha }. What
  * isn't in memory (another version was opened, or the drafts were kept
@@ -636,10 +652,12 @@ async function basesOf(drafts, branch) {
   await Promise.all(
     drafts.map(async (d) => {
       const known = cache.get(d.path);
-      if (known) return bases.set(d.path, known);
+      if (known && known.sha === (d.baseSha ?? null)) return bases.set(d.path, known);
       if (d.baseSha == null) return null; // a new file
       if (d.base64 != null || BINARY.test(d.path)) return bases.set(d.path, { content: null, sha: d.baseSha });
-      const read = await backend.readFile(branch, d.path).catch(() => null);
+      const text = await textOf(d.path, d.baseSha);
+      if (text != null) return bases.set(d.path, { content: text, sha: d.baseSha });
+      const read = known || (await backend.readFile(branch, d.path).catch(() => null));
       return read && bases.set(d.path, read);
     }),
   );
@@ -896,15 +914,16 @@ async function doSave({ message, auto = false, crTitle } = {}) {
   }
 
   ws.set((s) => ({ save: { ...s.save, status: 'saving', error: null } }));
-  const changes = list.map((d) =>
-    d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
-  );
-  // Read against the versions they were edited from, before the save replaces them.
-  const sum = summaryOf(list, await basesOf(list, branch));
-  const msg = message || (sum.summary ? `${sum.title}\n\n${sum.summary}` : sum.title);
   inSave = new Map(list.map((d) => [d.path, d]));
   try {
-    const res = await commitWithRebase(branch, msg, changes, list);
+    const typed = inSave;
+    let res, sum, combined, moved;
+    ({ res, sum, list, combined, moved } = await commitWithRebase(branch, message, list));
+    if (moved || combined.size) {
+      // Someone else's work is in this version too: read it anew.
+      cache = new Map();
+      inflight = new Map();
+    }
     const entries = await Promise.all(
       list.map(async (d) => {
         if (d.delete) return { content: null, sha: null };
@@ -916,13 +935,16 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       const entry = entries[i];
       cache.set(d.path, entry);
       rememberSaved(d.path, d.baseSha, entry.sha);
+      if (combined.has(d.path)) typedOn.set(d.path, { sha: typed.get(d.path).baseSha, text: typed.get(d.path).content });
+      else typedOn.delete(d.path);
       // Only clear drafts that weren't edited again while we were saving;
       // one that was is now an edit on top of what we just committed.
       const cur = ws.get().drafts[d.path];
       if (cur && cur.updatedAt === d.updatedAt) dropDraft(d.path);
       else if (cur && !cur.delete && cur.content === entry.content) dropDraft(d.path);
       else if (cur && cur.delete && entry.sha == null) dropDraft(d.path); // removing what is now gone
-      else if (cur && cur.baseSha !== entry.sha) putDraft({ ...cur, baseSha: entry.sha });
+      // (after a colleague's words came in with this save, it still is one on the version before)
+      else if (cur && cur.baseSha !== entry.sha && !combined.has(d.path)) putDraft({ ...cur, baseSha: entry.sha });
     });
     inSave = null;
     if (ws.get().pending[branch]) {
@@ -932,11 +954,13 @@ async function doSave({ message, auto = false, crTitle } = {}) {
       ws.set((s) => ({ pending: { ...s.pending, [branch]: meta } }));
       await promotePending(branch, sum).catch((e) => toast(`Saved, but the change request couldn’t be opened for review (${e.message}). Your work is safe on its branch — use “Open for review” to try again.`, { tone: 'error' }));
     } else if (branch !== live) refreshSummary(branch).catch((e) => console.warn('[studio] summary', e));
+    if (combined.size) toast(`Someone else changed ${combined.size === 1 ? 'the same page' : 'the same pages'} meanwhile. Both your changes are in it now`, { tone: 'success', timeout: 9000 });
     if (opened) toast(`Saved as a new change request, ${quote(opened.title)} — nothing is live until it’s merged`);
     const files = await backend.listTree(branch, STUDIO.docsRoot).catch(() => ws.get().files);
     ws.set((s) => ({
       head: res.sha,
       files,
+      rev: moved || combined.size ? s.rev + 1 : s.rev,
       save: { status: Object.keys(s.drafts).length ? 'dirty' : 'saved', at: Date.now(), error: null, conflicts: null },
     }));
     if (Object.keys(ws.get().drafts).length) scheduleAutosave();
@@ -962,22 +986,45 @@ async function doSave({ message, auto = false, crTitle } = {}) {
  * expected parent, so nothing can land in between unchecked; if something
  * did, check again on top of it.
  */
-async function commitWithRebase(branch, message, changes, list) {
+async function commitWithRebase(branch, message, drafts) {
+  let list = drafts;
+  const combined = new Set();
+  const before = ws.get().head;
   for (let attempt = 0; attempt < 3; attempt++) {
     const head = await backend.head(branch);
-    const conflicts = await changedUnderneath(branch, list);
+    const conflicts = [];
+    for (const c of await changedUnderneath(branch, list)) {
+      const d = list.find((x) => x.path === c.path);
+      const both = await putTogether(c, d);
+      if (both.text === undefined) conflicts.push({ ...c, pieces: both.pieces, by: (await backend.history(branch, c.path, { limit: 1 }).catch(() => []))[0] || null });
+      else {
+        list = list.map((x) => (x === d ? { ...d, content: both.text, baseSha: c.theirSha } : x));
+        combined.add(c.path);
+      }
+    }
     if (conflicts.length) {
       throw new StudioError('conflict', `Someone else changed ${conflicts.length === 1 ? 'this file' : `${conflicts.length} of these files`} while you were editing.`, { conflicts, head });
     }
+    // Read against the versions they stand on, before the save replaces them.
+    const sum = summaryOf(list, await basesOf(list, branch));
+    const changes = list.map((d) => (d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content }));
     try {
-      const res = await backend.commit(branch, { message, changes, expectedHead: head });
+      const res = await backend.commit(branch, { message: message || (sum.summary ? `${sum.title}\n\n${sum.summary}` : sum.title), changes, expectedHead: head });
       ws.set({ head: res.sha });
-      return res;
+      return { res, sum, list, combined, moved: !!before && head !== before };
     } catch (e) {
       if (e.code !== 'conflict' || e.detail?.conflicts) throw e;
     }
   }
   throw new StudioError('conflict', 'The branch keeps moving — try again in a moment.');
+}
+
+/** What she and someone else made of one file → { text } when they changed different things, else { pieces } to choose from, or {} for one or the other whole. */
+async function putTogether(c, d) {
+  if (c.binary || c.mine == null || c.theirs == null) return {};
+  const since = typedOn.get(c.path);
+  const base = BINARY.test(c.path) ? null : since && since.sha === d.baseSha ? since.text : await textOf(c.path, d.baseSha);
+  return base == null ? {} : combineFile({ path: c.path, base, mine: c.mine, live: c.theirs });
 }
 
 /** Drafts whose file no longer is the version they were edited from. Read errors propagate. */
@@ -1004,15 +1051,20 @@ async function changedUnderneath(branch, list) {
   return out;
 }
 
-/** Resolve a save conflict for one file: keep 'mine' or take 'theirs'. */
+/** Resolve a save conflict for one file: keep 'mine', take 'theirs', or a list with 'mine' | 'live' | 'both' for each of its `pieces`. */
 export async function resolveConflict(path, choice) {
   const c = ws.get().save.conflicts?.find((x) => x.path === path);
   if (!c) return;
   cache.delete(path);
+  const d = ws.get().drafts[path];
   if (choice === 'theirs') dropDraft(path);
-  else {
-    const d = ws.get().drafts[path];
-    if (d) putDraft({ ...d, baseSha: c.theirSha });
+  else if (Array.isArray(choice)) {
+    // (words added since she was asked: the save puts it together again, and asks what is left)
+    if (d?.content === c.mine) putDraft({ ...d, content: finish(c.pieces, choice), baseSha: c.theirSha, updatedAt: Date.now() });
+  } else if (d) {
+    // The text on her screen now stands on theirs: her next letter isn't asked about again.
+    if (d.baseSha !== c.theirSha) replaced.set(path, { was: new Set([d.baseSha ?? null]), now: c.theirSha });
+    putDraft({ ...d, baseSha: c.theirSha });
   }
   const rest = ws.get().save.conflicts.filter((x) => x.path !== path);
   ws.set((s) => ({ rev: s.rev + 1, save: { ...s.save, conflicts: rest.length ? rest : null, status: rest.length ? 'conflict' : 'dirty' } }));

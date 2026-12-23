@@ -43,6 +43,8 @@
  *       every file (blobs only) under `prefix` (default: whole repo), recursive
  *   readFile(ref, path): Promise<{ content: string, sha } | null>
  *   readBinary(ref, path): Promise<{ base64: string, sha } | null>
+ *   readVersionOf?(sha): Promise<string>
+ *       the text of a file by its own sha, however long ago (GitHub only)
  *   rawUrl(ref, path): string
  *       a URL an <img>/<video> can load directly
  *   commit(ref, { message, changes, expectedHead?, onto? }): Promise<{ sha }>

@@ -377,6 +377,12 @@ export class GitHubBackend {
     return r && { content: base64ToText(r.base64), sha: r.sha };
   }
 
+  /** A file's text by its own sha: a version nothing points to any more. */
+  async readVersionOf(sha) {
+    const blob = await this.#get(this.#repoPath(`/git/blobs/${sha}`));
+    return base64ToText(String(blob.content || '').replace(/\s+/g, ''));
+  }
+
   async readBinary(ref, path) {
     return this.#readBase64(ref, path);
   }

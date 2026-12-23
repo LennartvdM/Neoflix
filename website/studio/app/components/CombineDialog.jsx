@@ -17,8 +17,14 @@ import '../styles/combine.css';
 
 const LONG = 600;
 
+/** Text as it reads on the page: a link as its words, unless the links are what differs. */
+function asRead(q) {
+  const read = (t) => t?.replace(/(?<!!)\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^#{1,6} /gm, '').replace(/\*\*(\S(?:[^*]*\S)?)\*\*/g, '$1');
+  return read(q.mine) === read(q.live) ? q : { ...q, mine: read(q.mine), live: read(q.live), both: read(q.both) };
+}
+
 /** The questions a file asks: [{ at, label, mine, live, both }], texts as she knows them. */
-function questions(file) {
+export function questions(file) {
   if (file.whole) {
     const { mine, live } = file.whole;
     const say = (v, other) => (v == null ? (other == null ? '' : 'Without this file') : file.binary ? 'This version of the file' : v.length > LONG ? `${v.slice(0, LONG).trimEnd()}…` : v);
@@ -29,7 +35,7 @@ function questions(file) {
   const text = (k, pick) => finish(file.pieces, everyLive.with(k, pick));
   return all.map((c, k) => {
     const q = { at: k, mine: c.mine.trim(), live: c.live.trim(), both: c.both?.trim() };
-    if (!SITE_FILES[file.path]) return q;
+    if (!SITE_FILES[file.path]) return file.path.endsWith('SUMMARY.md') ? q : asRead(q);
     // In a content module: the value itself, by its name.
     const [change, more] = valueChanges(file.path, text(k, 'live'), text(k, 'mine'));
     if (!change || more) return { ...q, label: change?.label };
@@ -57,6 +63,26 @@ function Option({ name, value, picked, onPick, title, note, children }) {
         <span className="st-combine-text">{children}</span>
       </span>
     </label>
+  );
+}
+
+/** One thing both changed: the two versions, and both together where they can stand together. */
+export function Question({ q, by, option, live, mine }) {
+  return (
+    <fieldset className="st-combine-ask">
+      <legend className={q.label ? undefined : 'st-sr'}>{q.label || 'Which should stay?'}</legend>
+      <Option {...option} value="live" title={live} note={by && `${by.author?.name || 'Someone'}, ${timeAgo(by.date)}`}>
+        <Marked text={q.live} other={q.mine} />
+      </Option>
+      <Option {...option} value="mine" title={mine}>
+        <Marked text={q.mine} other={q.live} />
+      </Option>
+      {q.both && q.both !== q.mine && q.both !== q.live && (
+        <Option {...option} value="both" title="Both changes">
+          {q.both}
+        </Option>
+      )}
+    </fieldset>
   );
 }
 
@@ -114,23 +140,7 @@ function Choose({ combine }) {
             {f.ask.map((q) => {
               const key = `${f.path}#${q.at}`;
               const option = { name: key, picked: picked[key], onPick: (v) => setPicked((p) => ({ ...p, [key]: v })) };
-              return (
-                <fieldset key={key} className="st-combine-ask">
-                  {q.label && <legend>{q.label}</legend>}
-                  {!q.label && <legend className="st-sr">Which should stay?</legend>}
-                  <Option {...option} value="live" title="On the site now" note={f.by && `${f.by.author?.name || 'Someone'}, ${timeAgo(f.by.date)}`}>
-                    <Marked text={q.live} other={q.mine} />
-                  </Option>
-                  <Option {...option} value="mine" title="In this change request">
-                    <Marked text={q.mine} other={q.live} />
-                  </Option>
-                  {q.both && q.both !== q.mine && q.both !== q.live && (
-                    <Option {...option} value="both" title="Both changes">
-                      {q.both}
-                    </Option>
-                  )}
-                </fieldset>
-              );
+              return <Question key={key} q={q} by={f.by} option={option} live="On the site now" mine="In this change request" />;
             })}
           </section>
         );
