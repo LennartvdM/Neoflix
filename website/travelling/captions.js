@@ -89,9 +89,10 @@ const ANSWERS = {
  */
 const SIDES = {
   moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
-  desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [8.9, -0.62],
-  plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], yours: [8.4, -0.2],
+  desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
+  plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], yours: [8.4, -0.2],
   'recorded:0': [8.6, 0], 'changed:0': [9.6, -0.35], 'firstlook:3': [8.3, 0],
+  'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],
 };
 
 /** Upright the film is at the top and the words are under it, wide. */

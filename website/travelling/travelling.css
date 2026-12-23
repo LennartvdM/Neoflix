@@ -791,6 +791,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-words__film,
 .pocket.upright .trv-words__under { margin-top: 10px !important; }
 .pocket.upright .trv-words__parts li { padding: 6px 0; }
+/* The story's are short: side by side, and clear of the button. */
+.pocket.upright .trv-words.story .trv-words__parts { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .pocket.upright .trv-words__edge { margin-top: 10px; }
 .pocket.upright .trv-words__label { font-size: 22px; width: 200px; }
 /* Where to next is a swipe there; the signs only take the words' room. */

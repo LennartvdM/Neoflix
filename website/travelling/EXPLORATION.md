@@ -51,6 +51,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 80. The phone, looked at (2026-12-23)
+
+**Looked at:** every stop of the story and all 32 answers in a window of 384 by 700, the
+owner's A25. The sweep calls this good, because words and buttons fit; what is cut off of the
+picture it does not see. **Seen:** at the colleague's the thought was half outside, at
+the four units the two outer screens, in Philadelphia the group further on (which is half
+the answer), in Leiden the father. All in `SIDES` now (captions.js). "Everyday care." stood beside the button: the
+story's short parts now stand side by side on a phone, so there is a line less.
+**Learnt:** a scene that is wider than 7.6 has to be in `SIDES`; the ones
+looked at here are.
+
 ### 79. And not at what changed either (2026-12-23)
 
 **The rest of 78 measured:** the last answers, and the whole story. **Seen:** at "What
