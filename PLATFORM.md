@@ -155,7 +155,7 @@ What ties it to Neoflix, largest first:
 - [x] What holds and saves an editor's words, read again by someone who hadn't written it. See the log.
 - [x] A new site, made and filled by someone who had never seen it. See the log.
 - [x] A site in Dutch: the bar, buttons, forms, dates, the privacy page and the mails to senders. See the log.
-- [ ] The starter's own example texts in Dutch as well, for as long as nobody has changed them. Next.
+- [x] The starter's own example texts in Dutch as well, for as long as nobody has changed them. See the log.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
@@ -1103,3 +1103,8 @@ privacy page, print page, papers, 404 and the ready-made mails to senders follow
 says word for word what it said before; no Dutch is downloaded on an English site; a Dutch site was built, read page by page, and passes its own tests. *Found on the way:* five tests expected English sentences, so a Dutch site would
 have failed its own check from the first day. *Learned:* run the tests in the site the feature is for, not only in the one it was made in. *Kept English:* the Studio, and how a paper or the toolbox is cited (Vancouver style). *Not checked:* the Dutch of
 the privacy page by a lawyer or a privacy officer; it says what the English says. *Left:* the starter's example texts are still English until the owner replaces them. That is the next round.
+
+**2026-12-23, the example texts in Dutch.** *Expected:* a Dutch site whose first page says "Say here who this site is for" feels half done, and the texts belong to the owner, so nothing may change them unasked. *Built:* under the choice of a
+language the Studio counts the example texts nobody has changed and offers to put them in that language, with an undo; `new-site.mjs --lang nl` starts with them. A text counts as untouched when it is still the example, letter for letter. *Proved:* in a new site's Studio
+in a browser: 39 texts in seven files, there and back with nothing left to save, a headline written before that stays, the first steps still ask for what is only an example, saved as one change request; a site made in Dutch builds and passes its tests. A test names an example
+without a translation. *Learned:* what tells whether a step is done compares with the English first day, so a translation alone would have ticked everything off.

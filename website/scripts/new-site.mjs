@@ -61,6 +61,7 @@ for (const f of shared) copy(f, f);
 for (const f of own) copy(`starter/${f}`, f);
 
 const { setField } = await import('../studio/core/jsfields.js');
+const { examplesIn, putPage, putWords } = await import('../studio/core/exampleWords.js');
 const config = path.join(to, 'website/site.config.js');
 let text = readFileSync(config, 'utf8');
 const [account, repo] = (given.repo || '').split('/');
@@ -68,6 +69,16 @@ for (const [at, value] of [['SITE_NAME', given.name], ['SITE_URL', given.url], [
   if (value) text = setField(text, at, value);
 }
 writeFileSync(config, text);
+
+// The example texts in the site's language too.
+if (given.lang && given.lang !== 'en') {
+  const map = examplesIn(given.lang);
+  const { SITE_PAGES } = await import('../../starter/website/site.pages.js');
+  const change = (rel, put) => writeFileSync(path.join(to, rel), put(readFileSync(path.join(to, rel), 'utf8')));
+  for (const [rel, { names }] of SITE_PAGES.flatMap((p) => Object.entries(p.files))) change(rel, (s) => putWords(s, names, map).text);
+  change('docs-content/README.md', (s) => putPage(s, map).text);
+  change('docs-content/SUMMARY.md', (s) => s.replace(/(?<=\[)[^\]]+(?=\]\(README\.md\))/, (title) => map.get(title) || title));
+}
 
 // What the site was given, so that update.mjs can tell later what the site
 // changed itself and what is new here.

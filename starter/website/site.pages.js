@@ -265,7 +265,7 @@ export const SITE_PAGES = [
               type: 'choice',
               options: { en: 'English', nl: 'Nederlands (Dutch)' },
               label: 'Language of the site',
-              hint: 'Of what the site says by itself: buttons, forms, dates and the privacy page. Your own words, the titles under Search & sharing included, you write in that language yourself. The Studio stays in English.',
+              hint: 'Of what the site says by itself: buttons, forms, dates and the privacy page. What you write yourself stays as you wrote it, and the Studio stays in English.',
             },
             { at: 'CONTACT_EMAIL', type: 'email', needed: true, label: 'Contact address', hint: 'On the homepage, in the footer and on the privacy page. Visitors’ mail goes there, so check that it arrives.' },
             { at: 'PARENT_ORGANIZATION', type: 'text', label: 'Organisation behind it', hint: 'On the privacy page, and for search engines. It can stay empty.' },

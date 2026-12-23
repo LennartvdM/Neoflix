@@ -14,6 +14,7 @@ import { TextField, CheckedField, MarkdownField, NumberField, StringListField, L
 import { pageIcon } from './pageIcons.js';
 import { stillFor } from './homeModel.js';
 import PictureField from './PictureField.jsx';
+import ExampleTexts from './ExampleTexts.jsx';
 import { SiteLoading, FileProblem } from './common.jsx';
 import { Badge, Button, IconButton, Toggle, useAsk } from '../components/ui.jsx';
 import { NAME_CHIP, NAME_TOKEN } from './nameToken.js';
@@ -228,6 +229,7 @@ function ChoiceField({ field: f, file, path }) {
         ))}
       </select>
       {f.hint && <div className="st-hint-text">{f.hint}</div>}
+      {f.at === 'SITE_LANG' && <ExampleTexts lang={now} />}
     </div>
   );
 }

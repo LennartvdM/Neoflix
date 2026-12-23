@@ -18,7 +18,8 @@ template* at the top of this page makes one there.
    there: first how to let people sign in, step by step, then what to write.
 
 Is the site in Dutch? Say so in the Studio, under *Site details*: the buttons, forms
-and privacy page the site brings itself follow. Other languages than English and Dutch
+and privacy page the site brings itself follow, and one click there puts the example
+texts you haven't changed yet in Dutch too. Other languages than English and Dutch
 aren't there yet.
 
 An address of your own comes later, at Netlify under **Domain management**.

@@ -2,6 +2,7 @@
  * firstSteps.js — how far a new site is, read from the site itself. The
  * steps are data in website/site.start.js; test/first-steps.test.mjs.
  */
+import { alsoSaid } from './exampleWords.js';
 import { getField } from './jsfields.js';
 
 /** The files the steps look at. */
@@ -13,14 +14,16 @@ const tidy = (v) => String(v).replace(/\s+/g, ' ').trim();
 function changed({ file, at, is }, texts) {
   const text = texts[file];
   if (text == null) return true;
-  if (!at) return tidy(text) !== '' && !tidy(text).includes(tidy(is));
+  // In another language it is still what it said on the first day.
+  const first = [is, ...alsoSaid(is)].map(tidy);
+  if (!at) return tidy(text) !== '' && !first.some((t) => tidy(text).includes(t));
   let value;
   try {
     value = getField(text, at);
   } catch {
     return false; // half a sentence of code: ask again later
   }
-  return value === undefined || (tidy(value) !== '' && tidy(value) !== tidy(is));
+  return value === undefined || (tidy(value) !== '' && !first.includes(tidy(value)));
 }
 
 const written = (step, texts) => !!step.words?.length && step.words.every((w) => changed(w, texts));

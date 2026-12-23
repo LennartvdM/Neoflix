@@ -116,12 +116,12 @@ export function changePage(raw, query, keys) {
 
 // --- the words of the site's other pages ------------------------------------
 
-/** Every text in the values `names` of a content module: [{ path, text }]. */
-function textsOf(source, names) {
+/** Every text in the values `names` of a content module: [{ path, text }]. `joined`: also those with a name of the code in them, `${…}`. */
+export function textsOf(source, names, { joined = false } = {}) {
   const out = [];
   const walk = (v, path) => {
     if (isWords(v)) {
-      if (!v.includes('${')) out.push({ path, text: v }); // put together by code
+      if (joined || !v.includes('${')) out.push({ path, text: v }); // put together by code
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, joinPath(path, i)));
     else if (v && typeof v === 'object' && !v.$ref && !v.$call && !v.$source) for (const [k, x] of Object.entries(v)) if (!MACHINE.test(k)) walk(x, joinPath(path, k));
   };

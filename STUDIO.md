@@ -233,8 +233,9 @@ below it):
   doesn't show these, the change request's own preview does. A site made from
   the starter also has its language here, English or Dutch: that is what the
   buttons, forms, dates, privacy page and ready-made mails are written in
-  (`website/shared/say.js`). The site's own words stay as they were written,
-  and the Studio is in English.
+  (`website/shared/say.js`). The example texts the site started with can go along
+  with one click, as long as nobody changed them (`core/exampleWords.js`).
+  What somebody wrote stays as it is, and the Studio is in English.
 - **Search & sharing** — each page's title and description, with live
   previews of the Google result and the shared-link card.
 

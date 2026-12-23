@@ -39,7 +39,8 @@ export function look(texts, query) {
     .filter((f) => f.places.length);
 }
 
-async function put(path, from, to) {
+/** Write `to`, if the file still says `from`. */
+export async function put(path, from, to) {
   const { text, baseSha } = await readVersion(path);
   if (text !== from) return false;
   await writeText(path, to, { baseSha });
