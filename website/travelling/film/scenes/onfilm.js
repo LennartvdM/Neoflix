@@ -103,6 +103,7 @@ export default function onfilm({ scene }) {
     arrive: 4,
     /** Told to go: they take the nearest door, however far that is. */
     ready: (clock) => (walks = inner.door(clock)),
+    level: true, // on the way one looks through the glasses: no climbing (stage.js, CLIMB)
     get journey() {
       return JOURNEY - THERE + walks;
     },

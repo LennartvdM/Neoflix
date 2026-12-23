@@ -173,9 +173,9 @@ function place() {
       g.add(o);
     });
   });
-  const floor = mesh(new THREE.PlaneGeometry(9.4, 7), clay('#aebfe2'), { cast: false });
+  const floor = mesh(new THREE.PlaneGeometry(9.4, 13), clay('#aebfe2'), { cast: false });
   floor.rotation.x = -Math.PI / 2;
-  floor.position.z = NEAR - 3.75;
+  floor.position.z = NEAR - 0.75; // also under who looks: a window higher than wide shows it
   g.add(floor);
   return g;
 }

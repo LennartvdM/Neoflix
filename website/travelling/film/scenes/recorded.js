@@ -516,6 +516,7 @@ export default function recorded({ scene }) {
   return {
     group,
     lens,
+    level: true, // on the way one looks through the glasses: no climbing (stage.js, CLIMB)
     journey: JOURNEY,
     turn: (from, to) => (to === 1 ? WORN : 2.4), // seconds a passage between two units takes
     still: 10.2 + IN,

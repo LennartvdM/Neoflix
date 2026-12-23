@@ -28,6 +28,18 @@ export const TURN = 1.5;
 export const ARRIVE = 0.68;
 export const BACK = 2.4;
 
+/**
+ * THE WAY CLIMBS (the owner, 2026-12-23, on a phone: "What if the route was
+ * slightly diagonal sloped upward. More screen"). In a window higher than
+ * wide a level corridor uses a strip of it. So there it goes up while one
+ * walks: what is ahead comes from above, what is left goes off below. It is
+ * the picture that is slanted, not the world: whoever stands stays upright.
+ * Where one arrives it is level again, as a landing between two flights of stairs.
+ * And as long as one is on the way there are no words, so the picture takes
+ * their room too: it comes down to the middle of the window (`to`) and grows.
+ */
+const CLIMB = { by: 0.17, eases: 2.4, level: 8, to: 0.52, grows: 1.32 };
+
 export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setClearAlpha(0);
@@ -77,6 +89,9 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let leaving = []; // the same, each with `left`: when it was told to go
   const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
   const by = operator();
+  let climbs = 0; // how far on the climb: 0 level, 1 on the way
+  let slants = 0; // and how steep: not everywhere
+  let drew = null;
   let caught = null; // what `shown` was when the visitor moved on
   let frame = { x: 0, y: 0, h: 1 };
 
@@ -209,11 +224,19 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         if (out < 1) was.update({ t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
+      // On the way, in a window higher than wide. Through somebody's eyes
+      // (`level`: rounds.js) there is no slope, but as much of the window.
+      const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / CLIMB.level)) : 0;
+      const slows = drew == null ? 0 : Math.exp(-CLIMB.eases * Math.max(0, t - drew));
+      climbs = mix(up, climbs, slows);
+      slants = mix(s.level ? 0 : up, slants, slows);
+      drew = t;
+      const seen = { ...frame, y: mix(frame.y, frame.h * CLIMB.to, climbs), tall: frame.tall * mix(1, CLIMB.grows, climbs) };
       // A camera in the picture (headcam.js) records first; while that is all
       // there is to see, the rest need not be there.
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
-      inner?.record(renderer, cel, frame, renderer.getPixelRatio(), key.castShadow, t);
+      inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
       if (whole) by.cuts();
@@ -227,10 +250,16 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       camera.lookAt(c.tx, c.ty, c.tz);
       if (c.roll) camera.rotateZ(c.roll);
       camera.fov = c.fov;
-      const { w, h, x, y, tall } = frame;
+      const { w, h, x, y, tall } = seen;
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
+      if (slants > 1e-4) {
+        // Every point goes up by how far it is to the right of the frame's middle.
+        const e = camera.projectionMatrix.elements;
+        for (let i = 0; i < 16; i += 4) e[i + 1] += CLIMB.by * slants * ((w / h) * e[i] + ((w - 2 * x) / h) * e[i + 3]);
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      }
       cel.render(scene, camera);
     },
     dispose() {

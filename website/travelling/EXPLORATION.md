@@ -61,6 +61,19 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 64. The way climbs (2026-12-23, the owner)
+
+**The owner**, looking at it on a phone: "What if the route was slightly diagonal
+sloped upward. More screen."
+
+**Now** in a window higher than wide the corridor goes up while one walks (`CLIMB`
+in `film/stage.js`): the picture is slanted, the people stay upright, and where one
+arrives it is level, a landing. There are no words on the way, so the picture takes
+their half of the screen as well: it comes down to the middle and grows by a third.
+Through the glasses there is no slope (`level` on a scene), but the same room.
+**Dead end:** half as steep again made skittles of the people.
+**Not done:** on a desktop it is level as it was; there the width is what there is.
+
 ### 63. On a phone (2026-12-23, the owner)
 
 **The owner:** "The mobile breakpoint doesn't allow yet", and: "I got an a25"
