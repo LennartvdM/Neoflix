@@ -21,7 +21,7 @@ const wordsOf = (node) => (typeof node?.value === 'string' ? node.value.replace(
 const wordsOfCard = (card) => String(card.body || '').replace(/<[^>]+>/g, ' ');
 
 /** FNV-1a over the words with their spaces evened out, folded to 24 bits: a link has to stay short enough for a mail program. '' for a passage without words. */
-function numberFor(words) {
+export function numberFor(words) {
   const text = words.replace(/\s+/g, ' ').trim();
   if (!text) return '';
   let h = 0x811c9dc5;

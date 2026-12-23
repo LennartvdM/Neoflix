@@ -19,16 +19,47 @@ import { makeReady } from '../site/PictureField.jsx';
 import { Button, Dialog, Field, Segmented, Spinner, toast } from './ui.jsx';
 import '../styles/word.css';
 
-const LARGEST = 60 * 1024 * 1024;
+export const LARGEST = 60 * 1024 * 1024;
 const LONG = 1500; // words; more than this reads better as a page for each chapter
 
 /** Why this file can't be read, with the way out. */
-function whyNot(file, e) {
+export function whyNot(file, e) {
   if (/\.(doc|odt|rtf|pages)$/i.test(file.name)) return 'This is another kind of file. Open it, choose Save as or Export, and pick “Word document (.docx)”.';
   if (/\.pdf$/i.test(file.name)) return 'A PDF only holds how the sheets look, not the text in its order. Use the Word file it was made from.';
   if (e instanceof NotAWordFile) return 'This isn’t a Word document, or it is locked with a password. Save it again as “Word document (.docx)”, without a password.';
   return 'This file couldn’t be read. Open it in Word, save it again as “Word document (.docx)” and try that one.';
 }
+
+/** A file from her computer, chosen or dropped. */
+export function WordDrop({ busy, onFile, children }) {
+  const [over, setOver] = useState(false);
+  const input = useRef(null);
+  const take = (file) => {
+    if (file && !busy) onFile(file);
+    if (input.current) input.current.value = '';
+  };
+  return (
+    <>
+      <button
+        type="button"
+        className="st-word-drop"
+        data-over={over || undefined}
+        disabled={!!busy}
+        onClick={() => input.current.click()}
+        onDragOver={(e) => (e.preventDefault(), setOver(true))}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => (e.preventDefault(), setOver(false), take(e.dataTransfer.files[0]))}
+      >
+        {busy ? <Spinner /> : <FileUp size={22} aria-hidden="true" />}
+        <strong>{busy ? 'Reading…' : 'Choose a Word file, or drop it here'}</strong>
+        <span>{children || 'From Google Docs: File → Download → Microsoft Word (.docx)'}</span>
+      </button>
+      <input ref={input} type="file" hidden accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => take(e.target.files[0])} />
+    </>
+  );
+}
+
+export const TOO_LARGE = 'This file is larger than 60 MB. Take the largest pictures out and add those on the page.';
 
 /** Put its pictures among the toolbox's files. → for each its name, or '' when the browser couldn't read it */
 async function addPictures(word, title) {
@@ -59,17 +90,18 @@ export default function WordDialog() {
   const [split, setSplit] = useState(false);
   const [busy, setBusy] = useState(null); // 'reading' | 'making'
   const [error, setError] = useState('');
-  const [over, setOver] = useState(false);
-  const input = useRef(null);
+  const [copyOf, setCopyOf] = useState(null); // the page it is a copy of, and the file
 
   const read = async (file) => {
     if (!file || busy) return;
     setError('');
-    if (file.size > LARGEST) return setError('This file is larger than 60 MB. Take the largest pictures out and add those on the page.');
+    if (file.size > LARGEST) return setError(TOO_LARGE);
     setBusy('reading');
     try {
       const found = await readWord(await file.arrayBuffer(), file.name);
       if (!found.blocks.length) return setError('There is no text in this file.');
+      const rel = found.made && (await (await import('../lib/asWord.js')).pageOfCopy(found));
+      setCopyOf(rel ? { rel, file } : null);
       setWord(found);
       setTitle(found.title);
       setSplit(found.chapters.length > 1 && wordCount(found) > LONG);
@@ -77,7 +109,6 @@ export default function WordDialog() {
       setError(whyNot(file, e));
     } finally {
       setBusy(null);
-      if (input.current) input.current.value = '';
     }
   };
 
@@ -130,25 +161,18 @@ export default function WordDialog() {
       }
     >
       {!word ? (
-        <>
-          <button
-            type="button"
-            className="st-word-drop"
-            data-over={over || undefined}
-            disabled={!!busy}
-            onClick={() => input.current.click()}
-            onDragOver={(e) => (e.preventDefault(), setOver(true))}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => (e.preventDefault(), setOver(false), read(e.dataTransfer.files[0]))}
-          >
-            {busy ? <Spinner /> : <FileUp size={22} aria-hidden="true" />}
-            <strong>{busy ? 'Reading…' : 'Choose a Word file, or drop it here'}</strong>
-            <span>From Google Docs: File → Download → Microsoft Word (.docx)</span>
-          </button>
-          <input ref={input} type="file" hidden accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => read(e.target.files[0])} />
-        </>
+        <WordDrop busy={busy} onFile={read} />
       ) : (
         <div className="st-word">
+          {copyOf && (
+            <div className="st-word-told">
+              <strong>This is a copy of a page you have already</strong>
+              <p>If someone corrected it, their changes can go onto that page.</p>
+              <Button size="sm" onClick={() => ui.set({ word: null, corrections: copyOf })}>
+                See what they changed
+              </Button>
+            </div>
+          )}
           <Field label="Name of the page" htmlFor="st-word-title">
             <input id="st-word-title" className="st-input" value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && make()} />
           </Field>

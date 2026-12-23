@@ -19,7 +19,7 @@ import { serializePage } from './gitbook/serialize.js';
 
 // Private characters that travel through mammoth as ordinary text.
 const NO_PICTURE = '\uE001'; // a chart or diagram stood here
-const [STEP, STEP_END] = ['\uE002', '\uE003']; // around the number Word gives a step
+export const [STEP, STEP_END] = ['\uE002', '\uE003']; // around the number Word gives a step, and around a note's name
 const [SIGN, SIGN_END] = ['\uE004', '\uE005']; // around a sign, to see whether mammoth knew it
 
 const SITE_SHOWS = /^image\/(png|jpeg|gif|webp)$/;
@@ -62,6 +62,23 @@ function stepCounter(numbering, styles) {
 }
 
 const RUN = /<w:r(?: [^>]*)?>(?:(?!<w:r[ >])[\s\S])*?<\/w:r>/g;
+
+const said = (xml) => (xml.match(/<w:(?:t(?: [^>]*)?>[^<]*(?=<\/w:t>)|tab\/>|br\/>)|<\/w:p>/g) || []).map((t) => (t.startsWith('<w:t>') || t.startsWith('<w:t ') ? t.slice(t.indexOf('>') + 1) : ' ')).join('').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+/** What was written in the margin: [{ by, text, about }], `about` being the passage it stands beside. */
+function marginNotes(xml, notes) {
+  const about = new Map();
+  for (const [p] of xml.matchAll(/<w:p[ >](?:(?!<w:p[ >])[\s\S])*?<\/w:p>/g)) for (const [, id] of p.matchAll(/<w:commentReference [^>]*w:id="([^"]*)"/g)) about.set(id, said(p));
+  return [...notes.matchAll(/<w:comment [\s\S]*?<\/w:comment>/g)].map(([c]) => ({ by: said(`<w:t>${attrOf(c, 'w:author') || ''}</w:t>`), text: said(c), about: about.get(attrOf(c, 'w:id')) || '' })).filter((c) => c.text);
+}
+
+/** What the Studio wrote in a file it made (corrections.js): { page, passages: Set }, or null. */
+function madeHere(xml) {
+  const props = Object.fromEntries([...xml.matchAll(/<property [^>]*name="(studio-[^"]*)"[^>]*>\s*<vt:lpwstr>([^<]*)</g)].map(([, k, v]) => [k, said(`<w:t>${v}</w:t>`)]));
+  if (!props['studio-page']) return null;
+  const parts = Object.keys(props).filter((k) => k.startsWith('studio-passages-')).sort((a, b) => a.slice(16) - b.slice(16));
+  return { page: props['studio-page'], passages: new Set(parts.flatMap((k) => props[k].split('.')).filter(Boolean)) };
+}
 
 /** One part of the file (the text, or its notes), ready for mammoth. `told` collects what was met. */
 function prepare(xml, step, told) {
@@ -137,7 +154,9 @@ function reader(notes) {
       }
       const inside = tidy(n.children || [], pictures);
       // Only links that lead somewhere from a website; the words of the others stay.
-      if (n.tagName === 'a') return /^(https?:|mailto:|tel:)/i.test(n.properties.href || '') ? [{ ...n, properties: { href: n.properties.href }, children: inside }] : inside;
+      // (Written as a field, its heading comes along as `" \l "heading`.)
+      const href = (n.properties.href || '').replace(/" \\l "/, '#');
+      if (n.tagName === 'a') return /^(https?:|mailto:|tel:)/i.test(href) ? [{ ...n, properties: { href }, children: inside }] : inside;
       return [{ ...n, children: inside }];
     });
 
@@ -279,8 +298,10 @@ export class NotAWordFile extends Error {}
  * Read a .docx: `data` an ArrayBuffer, `name` the file's name →
  *   { title, blocks, notes, chapters: [title], pictures: [{ type, base64 }], told }
  * A figure's src is 'word:3' for pictures[3], or '' for a place to fill.
+ * With `asIs` no headings are guessed; corrections.js compares two files.
+ * Also `comments` (marginNotes) and `made` (madeHere).
  */
-export async function readWord(data, name = '') {
+export async function readWord(data, name = '', { asIs = false } = {}) {
   const [{ default: JSZip }, { default: mammoth }] = await Promise.all([import('jszip'), import('mammoth')]);
   let zip;
   try {
@@ -292,11 +313,14 @@ export async function readWord(data, name = '') {
   const part = async (path) => (await zip.file(path)?.async('string')) || '';
 
   const told = { hidden: false, tracked: false, comments: 0, formulas: 0, charts: 0, pictures: 0, linked: 0, signs: 0, merged: false, letters: false, margins: false };
+  const xmlAsWritten = await part('word/document.xml');
   const step = stepCounter(await part('word/numbering.xml'), await part('word/styles.xml'));
   for (const path of ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml']) {
     if (zip.file(path)) zip.file(path, prepare(await part(path), path === 'word/document.xml' ? step : () => null, told));
   }
-  told.comments = ((await part('word/comments.xml')).match(/<w:comment /g) || []).length;
+  const margin = await part('word/comments.xml');
+  told.comments = (margin.match(/<w:comment /g) || []).length;
+  const comments = marginNotes(xmlAsWritten, margin);
   for (const f of zip.file(/^word\/(header|footer)\d*\.xml$/)) if (/<w:t(?: [^>]*)?>[^<]*[\p{L}]/u.test(await f.async('string'))) told.margins = true;
 
   const ready = await zip.generateAsync({ type: 'uint8array' });
@@ -340,13 +364,13 @@ export async function readWord(data, name = '') {
   const notes = Object.fromEntries(noteItems.map((li) => [li.properties.id, read(back(li.children))]));
 
   let blocks = read(tree);
-  if (!blocks.some((b) => b.type === 'heading' && !b.main)) blocks = blocks.map(asHeading);
+  if (!asIs && !blocks.some((b) => b.type === 'heading' && !b.main)) blocks = blocks.map(asHeading);
   const headings = blocks.filter((b) => b.type === 'heading');
   const tops = headings.filter((b) => !b.main && b.attrs.level === 1);
   const main = headings.find((b) => b.main) || (tops.length === 1 && blocks.find((b) => b.type !== 'figure') === tops[0] && headings.length > 1 ? tops[0] : null);
   const title = main ? withoutNumber(plain(main.content)) : name.replace(/\.[^.]*$/, '').replace(/[_\s]+/g, ' ').trim();
   blocks = blocks.filter((b) => b !== main && !(b.type === 'heading' && b.main && !plain(b.content)));
-  const word = { title, blocks, notes, pictures, told };
+  const word = { title, blocks, notes, pictures, told, comments, made: madeHere(await part('docProps/custom.xml')) };
   return { ...word, chapters: chaptersOf(word).chapters.map((c) => c.title) };
 }
 

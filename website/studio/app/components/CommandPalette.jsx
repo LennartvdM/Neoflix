@@ -21,7 +21,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import MiniSearch from 'minisearch';
 import {
-  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, FileDown, FileUp, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
+  Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, FileDown, FilePen, FileUp, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
   PackageOpen, Replace, QrCode,
@@ -414,7 +414,8 @@ export default function CommandPalette() {
           ]
         : []),
       ...(currentRel
-        ? [{ key: 'a:as-word', icon: FileDown, title: 'Save this page as a Word file', desc: 'For someone who reads and corrects in Word', keys: 'docx word export download send colleague supervisor', run: () => giveWord(currentRel) }]
+        ? [{ key: 'a:as-word', icon: FileDown, title: 'Save this page as a Word file', desc: 'For someone who reads and corrects in Word', keys: 'docx word export download send colleague supervisor', run: () => giveWord(currentRel) },
+            { key: 'a:corrections', icon: FilePen, title: 'Corrections from Word…', desc: 'What someone changed in the Word file of a page, back onto it', keys: 'docx word import tracked changes review colleague comments feedback', run: () => ui.set({ corrections: { rel: currentRel } }) }]
         : []),
       ...(onSite
         ? [{ key: 'a:qr', icon: QrCode, title: 'QR code of this page', desc: 'For a poster, a sticker or a slide', keys: 'qr code print poster sticker scan phone barcode', run: () => ui.set({ qr: onSite }) }]

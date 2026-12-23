@@ -12,7 +12,7 @@ import { lazyView } from '../lib/staleChunk.js';
 import {
   ChevronRight, Plus, MoreHorizontal, Search, QrCode, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
-  ArrowUp, ArrowDown, FilePlus2, FileDown, FileUp, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
+  ArrowUp, ArrowDown, FilePlus2, FileDown, FilePen, FileUp, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
 import { useWs, ws, currentCR } from '../state/workspace.js';
 import { waitingForMe } from './Waiting.jsx';
@@ -605,6 +605,7 @@ function TreeItem({ node, depth, ctx }) {
                 onSelect: () => navigator.clipboard.writeText(liveUrlFor(node.path)).then(() => toast('Link copied')),
               },
               { label: 'Save as a Word file', icon: FileDown, onSelect: () => giveWord(node.path) },
+              { label: 'Corrections from Word…', icon: FilePen, onSelect: () => ui.set({ corrections: { rel: node.path } }) },
               { label: 'QR code…', icon: QrCode, onSelect: () => ui.set({ qr: { title: node.title, path: sitePathFor(node.path) } }) },
               { label: `Open on ${STUDIO.siteHost}`, icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
               { label: 'Page history', icon: History, onSelect: () => go('history', node.path) },

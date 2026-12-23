@@ -162,7 +162,8 @@ What ties it to Neoflix, largest first:
 - [ ] The same on the homepage, /neoflix and the publications, and for a changed picture or caption.
 - [x] A page, or one for each chapter, from a Word file somebody has already. See the log.
 - [x] A page as a Word file, for whoever reads and corrects there. See the log.
-- [ ] What a colleague changed in that file, back onto its page: shown passage by passage, for the editor to take or leave.
+- [x] What a colleague changed in that file, back onto its page: shown passage by passage, for the editor to take or leave. See the log.
+- [ ] A new row in a table and a new picture from such a file, put on the page as well; now the editor does those.
 - [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
@@ -1142,3 +1143,8 @@ none missing; Word files from three other programs and the reader's own examples
 **2026-12-23, a page to Word.** *Expected:* last round brought Word files in; the other way may matter more. A supervisor, a committee or a protocol system asks for a Word file, and copying a page into Word by hand loses its lists and tables. *Built:* *Save as a Word file* in a page's menu: Word's own headings, lists and tables, the pictures, the page's
 address and the day at the top, and *track changes* on, so that what a colleague changes can be seen. What only a website can show becomes a line that says so. *Proved:* all 74 pages, 23,273 words, written to Word and read back with none missing; an ordinary page came back the same to the letter; all 74 files pass a check against the published rules of the format;
 three saved from the Studio in a browser and looked at, one with an unsaved sentence in it. *Found by looking:* a picture came out as a thin strip, because the lines of text around it had a fixed height; no test would have said so. *Not tried:* opened in Word itself; LibreOffice drew the pages. *Left:* the corrections don't come back by themselves. As a page survives the trip unchanged, that can be built: whatever differs is what the colleague did.
+
+**2026-12-23, corrections back from Word.** *Expected:* a page survives the trip to Word unchanged, so whatever differs in the file that comes back is what the colleague did. *Built:* *Corrections from Word*: each change with a tick, the comments from the margin, and a list of what the editor has to do by hand. The page is made into a Word file once more, in memory, and compared
+with the one that came back, so whatever Word does to a page is done to both. The file also holds a short number for each passage it had; without that, the editor's own later changes would have looked like the colleague undoing them. *Proved:* all 74 pages, sent and saved again by another program: no false change. Some 3,000 copies with random changes: every one came back right, after
+one fault was found and mended (a second paragraph in a list item ran into the first). A real one: corrected in LibreOffice with its changes tracked and a comment, put on the page in a browser on a laptop and a phone, undone again, with the editor's own new words left alone. *Found on the way:* a link to a heading came back broken when a program writes it as a field, and *From a Word file* had
+that fault too. *Not tried:* Word itself, and Google Docs, which may take the numbers out; the window then says that later changes of one's own are in the list. *Left:* new rows and pictures.

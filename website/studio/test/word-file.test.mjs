@@ -112,17 +112,20 @@ test('a page for each chapter, without typed numbers and each with its own notes
   assert.equal(page(bold), '# My old file\n\n## Before\n\nAsk.\n\n**Stop at once.**\n');
 });
 
+const field = (type) => `<w:r><w:fldChar w:fldCharType="${type}"/></w:r>`;
+
 test('tables, boxes and links', async () => {
   const w = await word(
     [
       table([cell(p('Who')), cell(p('What | how'))], [cell(p('Doctor'), '<w:vMerge w:val="restart"/>'), cell(p('looks'))], [cell(p(''), '<w:vMerge/>'), cell(step('talks'))]),
       table([cell(p('Stop when asked.'))]),
       p(`<w:hyperlink r:id="web">${r('Here')}</w:hyperlink>${r(' and ')}<w:hyperlink r:id="disk">${r('there')}</w:hyperlink>${r(' &lt;b&gt; *x*')}`),
+      p(`${field('begin')}<w:r><w:instrText xml:space="preserve"> HYPERLINK "https://example.org/a" \\l "steps" </w:instrText></w:r>${field('separate')}${r('The steps')}${field('end')}`),
     ].join(''),
   );
   assert.equal(
     page(w),
-    '# My old file\n\n| Who | What \\| how |\n| --- | --- |\n| Doctor | looks |\n| Doctor | 1. talks |\n\n{% hint style="info" %}\nStop when asked.\n{% endhint %}\n\n[Here](https://example.org/) and there \\<b> \\*x\\*\n',
+    '# My old file\n\n| Who | What \\| how |\n| --- | --- |\n| Doctor | looks |\n| Doctor | 1. talks |\n\n{% hint style="info" %}\nStop when asked.\n{% endhint %}\n\n[Here](https://example.org/) and there \\<b> \\*x\\*\n\n[The steps](https://example.org/a#steps)\n',
   );
   assert.equal(w.told.merged, true);
 });

@@ -38,6 +38,7 @@ const HistoryView = lazyView(() => import('./views/HistoryView.jsx'));
 const CommandPalette = lazyView(() => import('./components/CommandPalette.jsx'));
 const Shortcuts = lazyView(() => import('./components/Shortcuts.jsx'));
 const WordDialog = lazyView(() => import('./components/WordDialog.jsx'));
+const CorrectionsDialog = lazyView(() => import('./components/CorrectionsDialog.jsx'));
 const QrDialog = lazyView(() => import('./components/QrDialog.jsx'));
 
 // How long the stage takes to dissolve into the Studio (door.css: st-stage-out).
@@ -91,6 +92,7 @@ function Frame({ viaStage }) {
   const shortcuts = useUi((s) => s.shortcuts);
   const qr = useUi((s) => s.qr);
   const word = useUi((s) => s.word);
+  const corrections = useUi((s) => s.corrections);
   const preview = useSettings((s) => s.preview);
   const sitePreview = useSettings((s) => s.sitePreview);
   // One key for the preview beside the editor, whichever editor is open.
@@ -187,6 +189,9 @@ function Frame({ viaStage }) {
         </Presence>
         <Presence when={!!word} ms={200}>
           <WordDialog />
+        </Presence>
+        <Presence when={!!corrections} ms={200}>
+          <CorrectionsDialog />
         </Presence>
         <Presence when={!!qr} ms={200}>
           <QrDialog />

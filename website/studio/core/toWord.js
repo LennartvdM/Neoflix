@@ -31,9 +31,10 @@ const fileOf = (src) => {
  * page:       { title, description, blocks } — blocks as parsePage() reads them
  * linkTo(to): the whole web address of a link on this page, or null
  * pictureOf(src): Promise of { data, type: 'png'|'jpg', width, height }, or null
+ * marks:      [{ name, value }] kept in the file's properties (corrections.js)
  * → Uint8Array, a .docx
  */
-export async function toWord({ title, description, blocks }, { linkTo, pictureOf, from = '', language = 'en-GB' }) {
+export async function toWord({ title, description, blocks }, { linkTo, pictureOf, from = '', language = 'en-GB', marks = [] }) {
   const d = await import('docx');
   const pictures = new Map();
   const gather = async (nodes) => {
@@ -189,6 +190,7 @@ export async function toWord({ title, description, blocks }, { linkTo, pictureOf
     creator: from,
     lastModifiedBy: from,
     features: { trackRevisions: true },
+    customProperties: marks,
     numbering: { config: numbered },
     styles: {
       default: {

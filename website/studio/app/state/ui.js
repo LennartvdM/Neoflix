@@ -10,6 +10,7 @@ export const ui = createStore({
   rightPanel: null, // null | 'comments' | 'history' | 'info'
   shortcuts: false,
   word: null, // where the pages of a Word file go: { where } (components/WordDialog.jsx)
+  corrections: null, // a page's Word file that came back: { rel, file? } (components/CorrectionsDialog.jsx)
   qr: null, // the page whose QR code is open: { title, path } (components/QrDialog.jsx)
   tour: null, // null | the stop the tour is on (components/Welcome.jsx)
   focusThread: null,
