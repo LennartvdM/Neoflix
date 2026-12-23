@@ -144,6 +144,8 @@ const SCREENS = [
   { name: 'upright', width: 560, height: 880, least: 8, wide: 8, some: true },
   // A browser without 3D: the map and its cards.
   { name: 'no film', width: 1440, height: 900, least: 9.9, wide: 9.9, some: true, film: false },
+  // A phone, in the browser and beside its bars.
+  { name: 'phone', width: 384, height: 740, least: 9.4, wide: 9, touch: true },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -168,7 +170,7 @@ let visited = 0;
 
 async function visit(n) {
   const screen = SCREENS[n];
-  const page = await open({ viewport: { width: screen.width, height: screen.height } }, screen.film);
+  const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch }, screen.film);
   let at = '';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
   while (jobs[n].length) {
@@ -228,7 +230,7 @@ async function visit(n) {
 
 async function narrow() {
   const width = 800;
-  const page = await open({ viewport: { width, height: 900 }, isMobile: true, hasTouch: true });
+  const page = await open({ viewport: { width, height: 900 }, isMobile: true, hasTouch: true }, false);
   page.on('pageerror', (e) => found.push(`narrow: ${e.message}`));
   await page.goto(base);
   await page.waitForTimeout(1200);
@@ -242,6 +244,33 @@ async function narrow() {
   }, width);
   if (out) found.push(`narrow: ${out} cards stick out of the window`);
   if (panel > card || card > 900) found.push('narrow: the panel and the answer are not at the top');
+  await page.close();
+}
+
+/** On a phone the film is there, and a swipe is a step: one, however far it goes. */
+async function swipe() {
+  const page = await open({ viewport: { width: 384, height: 740 }, isMobile: true, hasTouch: true });
+  page.on('pageerror', (e) => found.push(`swipe: ${e.message}`));
+  try {
+    await page.goto(`${base}${addressOf(1, 0)}`);
+    await page.waitForSelector('.trv-film.shown');
+    await page.waitForTimeout(1500);
+    const touch = await page.context().newCDPSession(page);
+    const send = (type, ...at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.length ? [{ x: at[0], y: at[1] }] : [] });
+    for (const [dx, dy, to] of [[0, -1, addressOf(2, 0)], [-1, 0, addressOf(2, 1)], [0, 1, addressOf(1, 1)]]) {
+      await send('touchStart', 190, 380);
+      for (let k = 1; k <= 12; k += 1) await send('touchMove', 190 + dx * k * 14, 380 + dy * k * 14);
+      await send('touchEnd');
+      await page.waitForTimeout(400);
+      await page.keyboard.press(' ');
+      await page.waitForFunction(() => !document.querySelector('.is-hopping'));
+      await page.waitForTimeout(900);
+      const at = await page.evaluate(() => window.location.search);
+      if (at !== to) found.push(`swipe: it ends at ${at}, not at ${to}`);
+    }
+  } catch (e) {
+    found.push(`swipe: ${e.message.split('\n')[0]}`);
+  }
   await page.close();
 }
 
@@ -285,7 +314,7 @@ async function walk() {
 /** The story, sentence by sentence, to the closing station: in this window. */
 async function tale(n) {
   const screen = SCREENS[n];
-  const page = await open({ viewport: { width: screen.width, height: screen.height } });
+  const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch });
   let at = 'the story';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
   try {
@@ -352,11 +381,12 @@ async function flick() {
 }
 
 // All of it, or one part: `desk` (the large windows), `beside` (the small
-// ones, and no film), `tale` (the story), `walk`.
+// ones, and no film), `phone`, `tale` (the story), `walk`.
 const part = process.argv[2];
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), narrow()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3].map(tale));
+if (!part || part === 'phone') await Promise.all([visit(5), visit(5), swipe()]);
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5].map(tale));
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick()]);
 await browser.close();

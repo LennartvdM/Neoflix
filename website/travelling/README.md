@@ -194,7 +194,7 @@ from any unit's answer to that question, up goes back to the answer you
 came from, down does nothing, and its button goes to the toolbox's
 Quick-start. The three people of "Beside you" are in the film again, and
 now they see how. `LED_IN` counts the sentences on the way in; don't use
-`STORY.length` for that. In the list (a small touch screen) there is no story, so no way
+`STORY.length` for that. In the list (a small touch screen without 3D) there is no story, so no way
 out either (`ends` on the panel).
 
 Staying at the closing station lays the pile out (`laidOut`, `LAID`):
@@ -290,7 +290,7 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   and the first depth; a depth's name when you have stayed that long (a
   dot until then); the view switch and the small matrix after the first
   step (`.trv-console.walked`). On and back have no buttons in it, except
-  in the list (a small touch screen), where there is no route.
+  in the list (a small touch screen without 3D), where there is no route.
 - **It is one line** (`.trv-console.line`): question, units, "All four" and
   where the answer comes from. View, depth and the small matrix open under
   it, over the picture, with the button at its end. In the list it is a

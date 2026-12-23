@@ -15,6 +15,9 @@ import React, { useEffect, useRef, useState } from 'react';
  */
 const GLIDE = 1.6;
 const MOST = 2; // device pixels per pixel, at most
+/** A phone has three of them per pixel, and little to draw them with. */
+const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
+const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
 export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
@@ -29,7 +32,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     Promise.all([import('./stage.js'), import('./scenes/index.js')])
       .then(([{ makeStage }, { FILM }]) => {
         if (!live) return;
-        stageRef.current = makeStage(canvasRef.current, FILM);
+        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048 });
         setReady(true);
       })
       .catch(() => live && noneRef.current());
@@ -69,7 +72,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const placedRef = useRef(placed);
   placedRef.current = placed;
   const wasRef = useRef(null);
-  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * (window.devicePixelRatio || 1)) * ratioRef.current, placed());
+  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current, placed());
   const fitRef = useRef(fit);
   fitRef.current = fit;
 

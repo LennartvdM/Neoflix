@@ -168,16 +168,24 @@ function reducer(state, action) {
   }
 }
 
-/** A small touch screen gets a list; anything with a pointer the stage, however narrow (shapeStage). */
-const isList = () => window.innerWidth - 32 < 900 && !!window.matchMedia?.('(pointer: coarse)').matches;
+/** Under a finger: one swipes. On a phone also: from edge to edge, and larger letters (`.pocket`). */
+const isTouch = () => !!window.matchMedia?.('(pointer: coarse)').matches;
+const isPhone = () => isTouch() && Math.min(window.innerWidth, window.innerHeight) < 600;
+let can3D = null;
+const has3D = () => (can3D ??= !!document.createElement('canvas').getContext('webgl2'));
+/** A small touch screen that cannot show the film gets a list; everything else the stage (shapeStage). */
+const isList = () => isTouch() && window.innerWidth < 932 && !has3D();
+
+/** How far a finger goes before it is a step, in px. */
+const SWIPE = 36;
 
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
 function useFit() {
   const measure = () => {
-    const w = window.innerWidth - 32;
-    const scale = shapeStage(w, Math.max(window.innerHeight - 24, 520));
+    const phone = isPhone();
+    const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, Math.max(window.innerHeight - 24, 520));
     const flow = isList();
-    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: STAGE.upright ? ' upright' : isSnug() ? ' snug' : '' };
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}` };
   };
   const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {
@@ -1435,9 +1443,30 @@ export default function Travelling() {
       if (Math.abs(sum[0]) > Math.abs(sum[1])) step1('round', sum[0] > 0 ? 1 : -1);
       else step1('along', sum[1] > 0 ? 1 : -1);
     };
+    // One swipe, one step: as soon as it is clear where it goes, and no
+    // more until the finger has been lifted. Up is on, to the left the next unit.
+    let finger = null;
+    const onDown = (event) => {
+      const [t] = event.touches;
+      finger = event.touches.length === 1 && !idleRef.current ? [t.clientX, t.clientY] : null;
+    };
+    const onSwipe = (event) => {
+      if (idleRef.current || event.touches.length > 1) return;
+      event.preventDefault();
+      if (!finger) return;
+      const [x, y] = [finger[0] - event.touches[0].clientX, finger[1] - event.touches[0].clientY];
+      if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE) return;
+      finger = null;
+      if (Math.abs(x) > Math.abs(y)) step1('round', x > 0 ? 1 : -1);
+      else step1('along', y > 0 ? 1 : -1);
+    };
+    stage.addEventListener('touchstart', onDown, { passive: true });
+    stage.addEventListener('touchmove', onSwipe, { passive: false });
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('pointermove', onMove);
     return () => {
+      stage.removeEventListener('touchstart', onDown);
+      stage.removeEventListener('touchmove', onSwipe);
       stage.removeEventListener('wheel', onWheel);
       stage.removeEventListener('pointermove', onMove);
     };
@@ -1543,8 +1572,8 @@ export default function Travelling() {
                 </Link>
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: picture.x }} onClick={() => step1('along', 1)}>
-                  <span>{step === 0 ? 'Scroll to walk on' : STORY[s]?.on || 'On'}</span>
-                  <i aria-hidden="true">↓</i>
+                  <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : STORY[s]?.on || 'On'}</span>
+                  <i aria-hidden="true">{step === 0 && isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
             </div>

@@ -46,7 +46,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   key.castShadow = true;
   key.shadow.mapSize.set(shadows, shadows);
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 7, bottom: -5, near: 1, far: 28 });
-  key.shadow.radius = 9;
+  key.shadow.radius = (9 * shadows) / 2048;
   key.shadow.blurSamples = 16;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;

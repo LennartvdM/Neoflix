@@ -61,6 +61,22 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 63. On a phone (2026-12-23, the owner)
+
+**The owner:** "The mobile breakpoint doesn't allow yet", and: "I got an a25"
+(a Galaxy A25: 384 px wide, three device pixels to each, a modest chip).
+
+**It was** still a list on every touch screen under 932 px, without film or story.
+
+**Now** a phone gets the upright stage from edge to edge (`.pocket`). Swipe up is
+on, down is back, to the left is the next unit; one swipe is one step. Letters are
+about a third larger, the panel is made for a thumb, the route is only its dots and
+the "next" signs are gone (that is the swipe). The film draws two device pixels to
+a pixel at most and has a shadow map of a quarter of the size.
+The list is left for a small touch screen that has no 3D.
+**Checked** by `travelling-sweep.mjs phone` (every answer, stepped back, and
+swiping). Not on a real phone by us. On its side it works, but the letters are small.
+
 ### 62. Almost, but not quite (2026-12-22, the owner)
 
 His first drawing is wrong at one end: the line goes up and round where it should

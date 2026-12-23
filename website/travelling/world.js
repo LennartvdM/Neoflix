@@ -30,8 +30,8 @@ export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120 };
  * check"). A window that is not so wide first makes the stage less wide
  * (`snug`), and one that is higher than it is wide gets the stage UPRIGHT:
  * the film above, its caption under it, larger. There is no width at which
- * the film and the story go away; only a touch screen under 900 px gets the
- * list (`isList` in Travelling.jsx).
+ * the film and the story go away, and no kind of screen either: a phone gets
+ * the upright stage from edge to edge, with larger letters (`.pocket`).
  */
 export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
 export function shapeStage(w, h) {
