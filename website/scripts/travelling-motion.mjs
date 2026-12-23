@@ -66,6 +66,7 @@ const { outputFiles } = await build({
           scene.updateMatrixWorld(); if (!camera.parent) camera.updateMatrixWorld();
           if (frame < 0) return;
           const main = scene.children.includes(scene.children.find((o) => o.isMesh && o.material?.isShadowMaterial));
+          if (main && renderer.covered) return; // there is only a recording to be seen: where the camera stands meanwhile is its own business
           let where = '';
           if (!main) { const into = renderer.into ?? target; if (!targets.includes(into)) targets.push(into); where = 'film ' + (targets.indexOf(into) + 1) + ' · '; m.copy(camera.matrixWorld).invert(); }
           const c = camera.matrixWorld.elements; // where it is, and where it looks, ten units on

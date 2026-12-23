@@ -304,10 +304,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
+      renderer.covered = !!whole; // (nothing of this room is to be seen: the motion logger does not look at it either)
       if (whole) {
         by.cuts();
         after.cuts();
       }
+      // All the way in someone's eyes, or out of them: whoever holds it takes over from exactly there.
+      if (spare.cam.dives === 1) by.cuts();
       // They hold a picture, and walk along with who is in it: at their own discretion.
       off = after.goes(building, t, (frame.w * 5.6) / seen.tall);
       const c = whole ? shown.cam : { ...by.sees(state.cam, t, shown.cam) };

@@ -59,6 +59,45 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 112. What do you record? In through every lens, and out of the screen
+The owner, of 110: "This slide is also very abstract. I don't understand it";
+"show the FoV lines like you did with the first person transition, only now the
+FOV's from multiple points merge together into a single collage"; "Feel free to build an
+entirely new scene". So a new one: one room, real cameras, and what they
+see is really what they see (`record` puts the film's own camera there and looks, one small picture
+a frame).
+First try: the pictures let go of their lines and flew up to the screen while we stood and
+watched. Clear at last, but the owner: "Not quite yet, the sight line funnels should
+move in and out of it like the first person transition … it should use more first person
+transitions and not just as a secondary screen". So now we go in: along the lines,
+through the lens, the window is what it sees; and drawing back that was a picture on the
+screen. The screen is where you come out, not where you look.
+- What made it work: the picture we are in is recorded as large as the window and hangs, on the
+  way out, at its own place on the screen, at first far past its edges. So nothing has to
+  jump: `whole` in `recorded.js`.
+- Dead ends. Straight through the back of the camera: a blue disc and four bars
+  before our eyes; it makes way now, and we come from just over it. The glasses on somebody who only
+  watches: a neighbour's cap. On who does the work: your own hand. White hands on a white child
+  were blobs: they have gloves on. Melbourne's post stood before everybody else's lens: it is pushed in
+  until it is needed.
+- Who goes on in the middle of it comes out of it first, then the cameras move.
+- On a phone (upright) it is one picture as large as the window, plus the room only while we are in it: about
+  what the corridors cost.
+- The owner, while it was being made: "Vary the distance for some of the cameras. A few of the
+  cameras are meant to be wide-angled room shots purely to show coordination of the
+  entire crew". So a room camera high in the corner, with everybody in it (Leiden, Vienna,
+  Philadelphia), and Leiden's two fixed ones much closer: "hands only" is now
+  what you see. A recording leaves out the other cameras and their arms: one hung right through the wide one.
+- And of the glasses in Vienna: "These large gyroscope things read poorly, especially because they
+  don't seem to appear in the scene". It was a line, rolled up: three rings, held up
+  right before the glasses, and so as large as the window. Now a thing goes to
+  the child instead of to the eyes, as large as on the trolley, turned to who holds it and to
+  the room; and what you know at once comes first (a drip bag, a syringe).
+- Found by leaving halfway: in Vienna the film stopped with an error (a picture came out before
+  its turn and had no place on the screen). Its place is counted now. Left at seven
+  moments in each unit: it holds.
+- The motion logger no longer looks at the room while a recording is all there is to see.
+
 ### 111. Somebody says yes, and somebody says no (2026-12-23)
 
 **Why:** in `shown`, Leiden, a green line came out of a parent's mouth and wound round the screen. In the other three a screen turned towards the parents or away from

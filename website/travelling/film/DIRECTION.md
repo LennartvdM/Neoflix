@@ -474,29 +474,38 @@ Parts: your hands, your words, your way with a patient.
 - Ends: four boxes, the hero one of them (middle left, smaller).
 
 ### recorded: "What do you record?"
-- *Journey.* Out of the four, one comes at us, still running, until there is
-  nothing else: we are behind those eyes again (`headcam.js`). It lets go,
-  and we are at that table, in the room it was made in; we draw back. As long
-  as everything is in the picture everything has its colours. Then a bare
-  frame, a viewfinder, comes in from outside the window: what is inside it
-  keeps colour and life, what is outside goes pale, plain porcelain: the bed
-  with the child, three or four people round it, a monitor, a cart. It
-  searches over the scene, finds the hands and settles there.
-- *Leiden: "Every birth, hands only."* Two frames, from two fixed arms,
-  close on hands and child; the heads stay outside, pale. (Beat: now and
-  then a wider frame with the heads in it, for the other procedures.) The hands
-  are those of the two who stand there: one gives breaths with a mask, one
-  holds the child. No loose hands, no loop in the air.
-- *Vienna: "The longest list."* A calm procession: one piece of the work
-  after another comes under the frame, lights up, and goes on.
-- *Philadelphia: "The bed, from above."* The camera rises, all the way,
-  and looks straight down: a bird's eye. The bed, four of them round it with
-  their hands on it, the monitor. Slow and grand.
-- *Melbourne: "One camera, on magnets."* One small camera drifts near the
-  warmer's upright and is caught: it swings and snaps on (a tiny settle).
-  Its view opens wide enough to take in the monitor. It overheats: it
-  puffs up very slightly, a few pale wisps, cools, and goes on.
-- Ends: HOME, with the last thing it recorded.
+(Until 2026-12-23 a loose frame went over a pale room. The owner: "This slide
+is also very abstract. I don't understand it … show the FoV lines like you did
+with the first person transition, only now the FOV's from multiple points
+merge together into a single collage"; and of the first try: "the sight line
+funnels should move in and out of it like the first person transition … it
+should use more first person transitions and not just as a secondary screen".)
+- *Journey.* The recording is pushed in, on its stand, to behind a bed where
+  four people are at work. It is slid up on its pole, over their heads, and
+  is empty now.
+- *Every camera is a thing in the room, and we go in with it.* Its lines come
+  out (`beam`, as in `rounds`). Along them we go, past its body, into the lens: the
+  whole window is what it sees, with the frame round it that it had. We stay
+  there a moment. Then we draw back, and that was a picture on the
+  screen. Then the next, and it moves up. The room is the same in all four: **the
+  answer is which cameras there are, and what they have in their picture.**
+- *Leiden: "Every birth, hands only."* Two on arms from the ceiling, on
+  either side, so close that there are hands and a child and hardly a face. Later somebody brings a line: then
+  the room camera films too; that third picture goes when it is done.
+- *Some are close, some have everybody.* High in the corner hangs a room camera, wide:
+  the whole crew, and how they work together (the owner, 2026-12-23: "A few of the cameras are meant to be
+  wide-angled room shots purely to show coordination of the entire crew").
+- *Vienna: "The longest list."* The room camera, then the glasses, for longer, your own hand before you:
+  one thing after another is taken from the trolley, held at the child (never up before the
+  glasses: then it is a shape, not a thing), laid back. Each of them
+  stays behind as a picture of its own: nine, in the end.
+- *Philadelphia: "The bed, from above."* The arm holds it straight over the
+  bed. The room camera. And the monitor's own picture.
+- *Melbourne: "One camera, on magnets."* A post is slid up; somebody holds a
+  small camera to it and it leaps on. One wide picture, with the monitor in it. It gets warm:
+  wisps, the picture goes pale, they all look up and wait.
+- In the room the camera stands still; it only moves to go into a lens and out of the screen.
+- Ends: HOME, with the screen; what is next puts its own recording on it.
 
 ### family and staff: who is asked, and how they say it
 

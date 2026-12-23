@@ -57,7 +57,8 @@ const STORY = {
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
 };
 const ANSWERS = {
-  recorded: [{ ...LEFT, film: [0.665, 0.51, 0.76] }, OVER, { ...RIGHT, words: [0.69, 0.52, 0.27, 'middle'], edge: [0.69, 0.175, 0.24] }, LEFT],
+  // One room for all four; only its cameras are others. So nothing moves aside.
+  recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.625, 0.51, 0.79], edge: [0.808, 0.175, 0.162] })),
   family: [RIGHT, RIGHT, LEFT, RIGHT],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, edge: [0.05, 0.175, 0.19], on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
@@ -89,9 +90,10 @@ const ANSWERS = {
  */
 const SIDES = {
   moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
+  recorded: [6.5, -0.1],
   desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
   plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], yours: [8.4, -0.2],
-  'recorded:0': [8.6, 0], 'changed:0': [9.6, -0.35], 'firstlook:3': [8.3, 0],
+  'changed:0': [9.6, -0.35], 'firstlook:3': [8.3, 0],
   'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],
 };
 

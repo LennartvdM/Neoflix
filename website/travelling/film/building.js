@@ -352,6 +352,7 @@ function storey(line) {
 
 export function makeBuilding() {
   const group = new THREE.Group();
+  group.userData.building = true;
   const [here, other] = [storey(), storey()];
   // The line on the floor, and the ring it runs into at every place.
   const paint = new THREE.MeshBasicMaterial({ color: '#ffffff' });
