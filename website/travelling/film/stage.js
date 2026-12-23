@@ -10,14 +10,14 @@
  * and nothing is ever cut.
  */
 import * as THREE from 'three';
-import { operator } from './operator.js';
+import { follower, operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeBuilding } from './building.js';
 import { drawn } from './cel.js';
 
-export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, beat: 0, holds: 0 };
+export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, beat: 0, holds: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
@@ -27,6 +27,8 @@ export const TURN = 1.5;
 /** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
 export const ARRIVE = 0.68;
 export const BACK = 2.4;
+/** To the next slide in the same room: the camera goes up and over to it, this long. */
+const HOPS = 1.5;
 
 /**
  * On the way there are no words, so in a window higher than wide the picture
@@ -85,6 +87,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let leaving = []; // the same, each with `left`: when it was told to go
   const shown = { hero: { ...HOME }, cam: { ...CAMERA_HOME } };
   const by = operator();
+  const after = follower();
+  let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
   let opens = 0; // 0 where one is, 1 on the way
   let drew = null;
   let caught = null; // what `shown` was when the visitor moved on
@@ -161,8 +165,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
+        const { to } = building.trip();
         building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits);
-      } else building.put(name, unit);
+        if (building.trip().to === to) after.hops(t, HOPS); // in the same room
+      } else {
+        building.put(name, unit);
+        after.cuts();
+      }
       now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
@@ -177,7 +186,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     /** How far off the room of scene `name` is now, and where a point of the picture is: in pixels of the canvas. */
     away(name) {
       const x = building.away(name);
-      return x == null ? null : (x * frame.tall) / 5.6;
+      return x == null ? null : ((x - off.tx) * frame.tall) / 5.6;
     },
     /** Which part of an answer it is showing at this moment (`tells.now` in a scene's update), or -1. */
     says: (name) => (now?.name === name ? told.now : -1),
@@ -198,6 +207,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // Twice: whoever is taken over from another scene needs a moment to be there.
       api.draw(Math.max(t - 1.5, 0));
       by.cuts();
+      after.cuts();
       api.draw(t);
     },
     draw(t) {
@@ -208,11 +218,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       building.draw(t);
       s.group.visible = true;
       // Back to it: who stands there comes along with the room, as they had left with it.
-      const off = building.away(now.name) ?? 0;
+      const far = building.away(now.name) ?? 0;
       const rides = s.rides && t - now.start > t - now.from + 0.5;
-      s.group.position.x = rides ? off : 0;
+      s.group.position.x = rides ? far : 0;
       told.now = -1;
-      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : off, ...state });
+      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {
@@ -238,8 +248,18 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
-      if (whole) by.cuts();
-      const c = whole ? shown.cam : by.sees({ ...shown.cam, beat: spare.cam.beat, holds: spare.cam.holds }, t);
+      if (whole) {
+        by.cuts();
+        after.cuts();
+      }
+      // They hold a picture, and walk along with who is in it: at their own discretion.
+      off = after.goes(building, t, (frame.w * 5.6) / seen.tall);
+      const c = whole ? shown.cam : { ...by.sees({ ...shown.cam, beat: spare.cam.beat, holds: spare.cam.holds }, t) };
+      if (!whole) {
+        // Into someone's eyes is one movement, to the very end: no holding, no hopping, no discretion.
+        const free = 1 - (spare.cam.dives ?? 0);
+        for (const f in c) if (typeof shown.cam[f] === 'number') c[f] = mix(shown.cam[f], c[f] + (off[f] ?? 0), free);
+      }
       lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       hero.draw(shown.hero, t);
       building.group.visible = !whole;

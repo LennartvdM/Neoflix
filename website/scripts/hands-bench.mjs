@@ -3,7 +3,7 @@
  * from where one never sees them: whether they hold what they hold, and
  * where their elbows are.
  *
- *   node scripts/hands-bench.mjs <out.png> [--at 0,1.6,3.2] [--unit 0] [--views eye,side,top,grip,thumb] [--size 420x330] [--does drums] [--dress 2.6]
+ *   node scripts/hands-bench.mjs <out.png> [--at 0,1.6,3.2] [--unit 0] [--views eye,side,top,grip,thumb] [--size 420x330] [--holds 0.5] [--dress 2.6]
  *
  * Each row a view, each column a second. `eye` as in the film; `grip` and
  * `thumb` close by, from their own side and from the other.
@@ -24,15 +24,17 @@ const at = opt('at', '0,1.6,3.2,4.8').split(',').map(Number);
 const views = opt('views', 'eye,side,top,grip,thumb').split(',');
 const [w, h] = opt('size', '420x330').split('x').map(Number);
 const unit = Number(opt('unit', 0));
-const does = opt('does', '');
+const holds = Number(opt('holds', 1));
 const dress = opt('dress', '');
 const [out] = args;
 const { outputFiles } = await build({
   stdin: {
     contents: `import * as THREE from 'three';
-      import { handiwork, lingers, minds } from './travelling/film/handiwork.js';
-      import { INK, breath, clay, infant, pill, slab, v3 } from './travelling/film/kit.js';
-      import { path, ROUND } from './travelling/film/hero.js';
+      import { handiwork, lingers } from './travelling/film/handiwork.js';
+      import { INK, clay, infant, slab, thread, v3 } from './travelling/film/kit.js';
+      import { ROUND } from './travelling/film/hero.js';
+      import { TAKES } from './travelling/film/headcam.js';
+      const path = (k, o = v3()) => TAKES[${unit}].path(k * Math.PI * 2, o);
       const [w, h] = [${w}, ${h}];
       const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
       r.setSize(w, h); r.setClearColor('#e6edf8'); r.shadowMap.enabled = true;
@@ -44,7 +46,8 @@ const { outputFiles } = await build({
       const table = slab(2.4, 1.48, 0.12, clay('#c3d0ee'), { r: 0.3 }); table.rotation.x = -Math.PI / 2; table.position.set(0, -0.05, 0.2);
       const child = infant({ size: 1 }); child.position.y = 0.14; child.parts.wrap.material.color.set('#a9c4f7');
       const work = handiwork(clay(INK.iris)); s.add(bed, table, child, work.group);
-      const wayOf = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 80 }, (_, i) => { const p = path(i / 79, v3()); p.y += 0.62; return p; })), new THREE.LineBasicMaterial({ color: INK.indigo })); s.add(wayOf);
+      const loop = thread({ r: 0.036, closed: true, steps: 220 }); loop.position.y = 0.62; s.add(loop);
+      loop.run(Array.from({ length: 40 }, (_, i) => path(i / 40)));
       const EYE = v3(0, 1.93, 0.86 / 0.42 + 0.2);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 14), clay('#ffffff')); head.position.copy(EYE); s.add(head);
       const cam = new THREE.PerspectiveCamera(64, w / h, 0.05, 40);
@@ -53,8 +56,7 @@ const { outputFiles } = await build({
         const told = [];
         views.forEach((view, row) => times.forEach((t, col) => {
           const on = lingers(t / ROUND);
-          const does = ${JSON.stringify(does)};
-          work.draw({ n: ${unit}, on, act: does ? { is: does, k: t, lasts: 5, r: () => 0.6 } : { is: null }, clock: t, comes: 1, dress: ${dress ? `${dress} + t` : 'null'}, path: (a, o) => path(a / (Math.PI * 2), o), breath: breath(t), flesh: new THREE.Color('#dfe6ff') });
+          work.draw({ n: ${unit}, on, holds: ${holds}, clock: t, comes: 1, dress: ${dress ? `${dress} + t` : 'null'}, path: (a, o) => path(a / (Math.PI * 2), o), flesh: new THREE.Color('#dfe6ff') });
           s.updateMatrixWorld(true);
           const right = work.group.children[1];
           const p = right.position;
@@ -66,7 +68,8 @@ const { outputFiles } = await build({
           if (view === 'grip') set(26, p.x - 1.5, p.y + 1.0, p.z + 1.6, p.x - 0.1, p.y - 0.1, p.z - 0.15);
           if (view === 'thumb') set(26, p.x - 2.2, p.y + 0.15, p.z - 0.5, p.x - 0.1, p.y - 0.1, p.z - 0.15);
           if (view === 'back') set(26, p.x + 2.0, p.y + 1.1, p.z + 0.3, p.x - 0.1, p.y - 0.1, p.z - 0.1);
-          if (view === 'left') { const l = work.group.children[0].position; set(30, l.x + 0.4, l.y + 1.6, l.z + 1.9, l.x + 0.05, l.y, l.z); }
+          if (view === 'left') { const l = work.group.children[0].position; set(24, l.x + 0.5, l.y + 1.5, l.z + 1.9, l.x + 0.15, l.y, l.z - 0.15); }
+          if (view === 'under') { const l = work.group.children[0].position; set(24, l.x + 2.2, l.y + 0.1, l.z + 0.6, l.x + 0.1, l.y, l.z - 0.1); }
           cam.updateProjectionMatrix(); r.render(s, cam);
           c.drawImage(r.domElement, col * w, row * h);
           c.fillStyle = '#334'; c.font = '12px sans-serif'; c.fillText(view + ' ' + t.toFixed(2), col * w + 8, row * h + 16);

@@ -35,11 +35,11 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, breath, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
+import { HAIR, INK, ROLE, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
-import { DRESSES, SNAPS, handiwork, lingers, minds } from './handiwork.js';
-import { settles, whole } from './improv.js';
+import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
+import { settles } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
 
@@ -53,7 +53,7 @@ const LOOSE = 1.16;
 export const CLOSE = { fov: 26, reach: (LOOSE * SCREEN.h) / 2 / Math.tan((13 * Math.PI) / 180) };
 
 /** The same work, done differently: the way the hand goes, how fast, whose hands, who is with them. */
-const TAKES = [
+export const TAKES = [
   { cuff: INK.iris, tempo: ROUND, start: 0, path: (a, o) => path(a / (Math.PI * 2), o), mate: ROLE.nurse, side: 1, tall: 0 },
   { cuff: ROLE.nurse, tempo: 8, start: 0.3, path: (a, o) => o.set(Math.sin(a) * 0.62 + 0.02, 0.3 + 0.3 * Math.cos(a), 0.2 + 0.16 * Math.sin(a)), mate: ROLE.doctor, side: -1, tall: 0.08 },
   { cuff: ROLE.other, tempo: 7.2, start: 0.6, path: (a, o) => o.set(Math.sin(a) * 0.6 + 0.24 * Math.sin(2 * a), 0.3 + 0.28 * Math.sin(a * 2 + 0.4) * Math.cos(a * 0.5) ** 2 + 0.16 * Math.cos(a), 0.22 + 0.14 * Math.cos(a)), mate: ROLE.guide, side: 1, tall: -0.05 },
@@ -358,7 +358,6 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
-  const plans = TAKES.map((_, n) => minds(n % HANDS));
   const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
   const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0, kin: 0, asks: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
@@ -410,12 +409,6 @@ function recorder(outer) {
   /** Puts everything where it is at second `t` of recording `n`. */
   const pose = (n, t, clock) => {
     const who = TAKES[n];
-    const lone = !n && now.wants;
-    let act = t > ROUNDS.from ? plans[n](t - ROUNDS.from) : { is: null };
-    if (act.is === 'asks' && lone) act = { ...act, is: null }; // there is nobody to ask
-    const asks = act.is === 'asks' ? act.k : -1;
-    // They look up at whoever they ask; and back.
-    const sees = asks < 0 ? 0 : span(asks, 0.3, 0.85, act.lasts - 1.05, act.lasts - 0.4);
     // ── the work ──
     const on = lingers(clock / who.tempo + who.start);
     const dress = t < TAKE.works ? t - TAKE.hands : null;
@@ -432,7 +425,7 @@ function recorder(outer) {
       mate.position.set(who.side * 0.5, 0, -0.95);
       mate.rotation.y = -0.35 * who.side;
     }
-    hands.draw({ n: n % HANDS, on, act, clock, comes, dress, path: who.path, breath: breath(on * ROUND), flesh: skinOf.set(who.cuff).lerp(white, 0.72) });
+    hands.draw({ n: n % HANDS, on, holds: seg(t, TAKE.works + 1.7, TAKE.works + 2.6), clock, comes, dress, path: who.path, flesh: skinOf.set(who.cuff).lerp(white, 0.72) });
     const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
     work.parts.line.visible = ring > 0.01;
     who.path((on - 0.03) * Math.PI * 2, tip);
@@ -441,9 +434,9 @@ function recorder(outer) {
 
     // ── who is there ──
     const s = t - WORKS;
-    const nods = span(s, 4.9, 5.2, 5.25, 5.6) + span(s, 5.55, 5.85, 5.9, 6.3) + span(asks, 0.95, 1.25, 1.3, 1.65) + 0.7 * span(asks, 1.55, 1.85, 1.9, 2.3);
+    const nods = span(s, 4.9, 5.2, 5.25, 5.6) + span(s, 5.55, 5.85, 5.9, 6.3);
     const jumps_ = span(t, SNAP + 0.03, SNAP + 0.13, SNAP + 0.14, SNAP + 0.36); // the glove!
-    const up = Math.max(span(t, 1.5, 1.9, 2.9, 3.4), span(t, SNAP, SNAP + 0.25, SNAP + 0.9, SNAP + 1.4), span(s, 4.4, 4.8, 5.9, 6.4), asks < 0 ? 0 : span(asks, 0.1, 0.6, act.lasts - 0.7, act.lasts - 0.1));
+    const up = Math.max(span(t, 1.5, 1.9, 2.9, 3.4), span(t, SNAP, SNAP + 0.25, SNAP + 0.9, SNAP + 1.4), span(s, 4.4, 4.8, 5.9, 6.4));
     mate.position.y = 0.09 * jumps_;
     mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
     mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
@@ -506,16 +499,16 @@ function recorder(outer) {
       [WORKS + 4.55, [who.side * 0.42, 1.16, -0.9], 7], // "all right?"
       [WORKS + 5.35, [0, 0.9, -0.03], 6],
     ], { loose: 0.85 });
-    if (act.r) {
+    if (t > ROUNDS.from) {
       const [a, b] = settles(t, { seed: 5 + n * 9, every: [1.8, 4.5], takes: 0.7, many: 2 });
       const wanders = seg(t, ROUNDS.from, ROUNDS.from + 1);
-      [gx, gy, gz] = [mix(gx + 0.09 * a * wanders, who.side * 0.42, sees), mix(gy + 0.03 * b * wanders, 1.16, sees), mix(gz, -0.9, sees)];
+      [gx, gy] = [gx + 0.09 * a * wanders, gy + 0.03 * b * wanders];
     }
     // Their eyes go along with their hand, a moment behind.
-    const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(s, 4.4, 4.8, 5.2, 5.7)) * (1 - sees);
+    const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(s, 4.4, 4.8, 5.2, 5.7));
     gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
     // Eyes on the work: what is behind it grows paler, and the hands stand out. Eyes up: there they are again.
-    const intent = seg(t, TAKE.hands, TAKE.hands + 1.2, ease.sine) * (1 - Math.max(sees, span(s, 4.4, 4.9, 5.6, 6.3)));
+    const intent = seg(t, TAKE.hands, TAKE.hands + 1.2, ease.sine) * (1 - span(s, 4.4, 4.9, 5.6, 6.3));
     if (intent > 0) [scene.fog.near, scene.fog.far] = [HAZE.near, HAZE.near + HAZE.deep / Math.max(intent, 0.01)];
     if (enters) gaze.lerp(ahead3(low).lerp(nail.set(0, 1.15, NEAR - 1.4), walk.aims), 1 - seg(t, 1.0, 1.7));
     turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [WORKS + 4.55, 0.03], [WORKS + 5.35, -0.01]], { pace: 5, loose: 0.85 }) + 0.045 * settles(t, { seed: 8 + n * 9, every: [2.5, 6], takes: 0.9 })[0] * seg(t, ROUNDS.from, ROUNDS.from + 1), foot);
@@ -572,6 +565,11 @@ function recorder(outer) {
         came = holder ? look.melt.value : 1;
         holder = group;
         group.add(hung);
+        // Nobody was looking at it: nothing on it to be seen yet (it was black, for who skipped a place).
+        if (came > 0.995) {
+          pane.visible = false;
+          notes.forEach((o) => grow(o, 0, NOTE.on));
+        }
       }
       return came;
     },

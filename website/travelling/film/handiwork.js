@@ -15,11 +15,13 @@
  * it is worked out from the body: the shoulder stays where it is, the elbow
  * hangs from it (out of the picture), the forearm swings about the elbow, the
  * wrist takes up what is left (`works_`). Look at it from the side and from
- * above with scripts/hands-bench.mjs, not only from the eye. The left one looks after the
- * child, and does now this, now that (improv.js): it feels it breathe, drums,
- * walks across the blanket on two fingers, counts, strokes a head, tucks
- * something in; and now and then it comes up to say to whoever stands across:
- * all right.
+ * above with scripts/hands-bench.mjs, not only from the eye. The left one
+ * does one thing: it holds the loop, between thumb and forefinger, where that
+ * comes to a point furthest from the other hand, and keeps still. (It drummed,
+ * walked about on two fingers, counted, stroked, tucked in, put its thumb up;
+ * the owner, 2026-12-23: "His left hand needs to do less and his fingers
+ * shouldn't curl outward. Maybe simply carefully holding the loop he's drawing
+ * is enough".)
  *
  * Nothing in here goes to and fro at a changing tempo, and nothing begins or
  * ends at once: see improv.js, and look with scripts/travelling-motion.mjs.
@@ -28,13 +30,11 @@
  * other hands.
  *
  *   const work = handiwork(cloth); parent.add(work.group)
- *   work.draw({ n, on, act, clock, comes, dress, path, quiet, breath })     `dress`: seconds into putting them on, or null
+ *   work.draw({ n, on, holds, clock, comes, dress, path, flesh })     `dress`: seconds into putting them on, or null; `holds`: 1 when there is a loop to hold
  *   lingers(on, much)       the round they are in, slower where they linger
- *   minds(n)(t)             what the left one is at (`asks`: it says "all right")
  */
 import * as THREE from 'three';
 import { INK, clamp, clay, ease, mix, pill, seg, span, v3 } from './kit.js';
-import { improv, whole } from './improv.js';
 import { POSES, blend, elbow, gloved, sleeve } from './hands.js';
 
 const TURN = Math.PI * 2;
@@ -51,10 +51,6 @@ const HABITS = [
   { rolls: 0.7, bends: -0.45, fingers: 1.2, tilt: -0.38 },
   { rolls: 0.42, bends: -0.36, fingers: 0.8, tilt: -0.25 },
 ];
-/** What the left one does, and for how long. */
-const MINDS = { drums: [2.0, 3.2], walks: [5.4, 6.6], counts: [3.8, 4.4], strokes: [3.6, 5], tucks: [2.6, 3.2], asks: [2.9, 3.3] };
-export const minds = (n) => improv(MINDS, { seed: 3 + n * 11, pause: [0.7, 2.6] });
-
 /** Putting them on: this long, and when what happens. */
 export const DRESSES = 5.2;
 const PULL = { takes: 0.75, first: [1.0, 1.55], slips: 1.62, next: [2.15, 2.95], lets: 3.12, looks: [3.5, 4.5], down: 4.35 };
@@ -113,66 +109,26 @@ export function handiwork(cloth) {
     }
   };
 
-  /** The left one: how it lies there, and what it does on top of that. */
-  const mind = (it, clock, breath) => {
-    // It lies on the child, and goes up and down with it.
-    at.set(-0.13, 0.36 + 0.035 * breath, 0.13);
-    const how = { p: ripple(POSES.flat, 0.04, clock * 1.3), turn: -0.12, dip: 0.1, roll: 0.1 };
-    if (!it.is) return how;
-    const { k, lasts, r } = it;
-    const on = whole(it, 0.65);
-    const to = (p, x, y, z, more, arc = 0.12) => {
-      how.p = blend(how.p, p, on);
-      at.lerp(b.set(x, y, z), on);
-      at.y += arc * Math.sin(Math.PI * on);
-      for (const f in more) how[f] = mix(how[f], more[f], on);
-    };
-    if (it.is === 'drums') {
-      // Little finger first, and round again; not as hard every time.
-      const every = 1.05;
-      const s = k - 0.5;
-      const beat = Math.floor(s / every);
-      let p = POSES.flat;
-      if (s > 0 && (beat + 1) * every < lasts - 0.5) for (let f = 0; f < THUMB; f += 1) p = bent(p, f, -(0.3 + 0.16 * r(beat + 3)) * tap(s - beat * every - (3 - f) * 0.14, 0.52));
-      to(p, -0.13, 0.39 + 0.035 * breath, 0.12, { dip: 0.05 }, 0);
-    } else if (it.is === 'walks') {
-      // On two legs: to the head, a look, and back.
-      const [there, stays] = [0.36 * lasts, 0.62 * lasts];
-      const way = seg(k, 0.6, there, ease.sine) - seg(k, stays, lasts - 0.6, ease.sine);
-      const goes = span(k, 0.55, 0.85, there - 0.2, there + 0.1) + span(k, stays, stays + 0.3, lasts - 0.9, lasts - 0.6);
-      const step = Math.sin(k * 7) * goes;
-      const legs = [...POSES.legs];
-      legs[0] += 0.4 * step;
-      legs[1] += 0.28 * Math.max(-step, 0);
-      legs[4] -= 0.4 * step;
-      legs[5] += 0.28 * Math.max(step, 0);
-      const bows = 0.24 * tap(k - there - 0.15, 0.55) + (r(1) > 0.5 ? 0.18 * tap(k - there - 0.7, 0.5) : 0);
-      to(legs, mix(0.22, -0.24, way), 0.44 + 0.025 * step * step + 0.035 * breath, 0.1, { turn: -0.2, dip: 0.46 + bows, roll: 0.07 * step }, 0.2);
-    } else if (it.is === 'counts') {
-      // One … two … three: a finger more, each with a small nod.
-      const [two, three] = [seg(k, 1.35, 1.75, ease.sine), seg(k, 2.25, 2.65, ease.sine)];
-      const p = POSES.one.map((v, i) => (i > 3 && i < 8 ? mix(v, POSES.one[i - 4], two) : i > 7 && i < 12 ? mix(v, POSES.one[i - 8] - (i === 11 ? 0.1 : 0), three) : v));
-      const nods = tap(k - 0.55, 0.5) + tap(k - 1.4, 0.5) + tap(k - 2.3, 0.5);
-      to(p, -0.1, 0.66 + 0.05 * nods, 0.1, { dip: 0.14 - 0.24 * nods, turn: 0, roll: -0.22 });
-    } else if (it.is === 'strokes') {
-      // With the backs of its fingers, along a cheek: down slowly, back through the air.
-      const every = (lasts - 1.2) / 2;
-      const s = clamp((k - 0.6) / every, 0, 2);
-      const u = s >= 2 ? 0 : s % 1;
-      const down = u < 0.65 ? ease.sine(u / 0.65) : 1 - ease.sine((u - 0.65) / 0.35);
-      const lifts = s < 2 && u > 0.65 ? Math.sin((Math.PI * (u - 0.65)) / 0.35) ** 2 : 0;
-      to(POSES.soft, -0.3 + 0.17 * down, 0.5 - 0.03 * down + 0.08 * lifts + 0.02 * breath, 0.04 + 0.05 * down, { turn: 0.24 - 0.2 * down, dip: 0.12, roll: 0.55 - 0.15 * down });
-    } else if (it.is === 'tucks') {
-      // Something is not quite straight. Now it is.
-      const pinches = span(k, 0.55, 0.9, lasts - 1.0, lasts - 0.7);
-      const draws = seg(k, 0.95, 1.5, ease.sine) - 0.3 * seg(k, 1.5, 1.9, ease.sine);
-      to(blend(POSES.wide, POSES.dial, 0.35 + 0.65 * pinches), 0.02 - 0.16 * draws, 0.4 + 0.05 * tap(k - 0.95, 0.8), 0.24 + 0.05 * draws, { turn: -0.1, dip: 0.34, roll: 0.1 - 0.25 * draws });
-    } else if (it.is === 'asks') {
-      // All right.
-      const shakes = tap(k - 0.75, 0.5) + 0.7 * tap(k - 1.3, 0.5);
-      to(POSES.up, -0.34, 0.98 + 0.045 * shakes, 0.15, { dip: -0.12 + 0.12 * shakes, turn: 0.1, roll: 1.25 }, 0.14);
+  /** Where a loop is best held: far to the left, out of the way of who draws it; low; and where it goes across, so that thumb and forefinger can be on either side. */
+  const ends = new WeakMap();
+  const endOf = (path) => {
+    if (!ends.has(path)) {
+      const all = Array.from({ length: 120 }, (_, i) => path((i / 120) * TURN, v3()));
+      const [l, r] = [Math.min(...all.map((o) => o.x)), Math.max(...all.map((o) => o.x))];
+      const worst = (o, i) => (1.6 * (o.x - l)) / (r - l) + 0.7 * (1 - Math.abs(b.copy(all[(i + 1) % 120]).sub(all[(i + 119) % 120]).normalize().x)) + 0.5 * o.y - 0.5 * o.z;
+      const best = all.reduce((has, o, i) => (worst(o, i) < has[1] ? [o, worst(o, i)] : has), [null, 9])[0];
+      ends.set(path, best.clone().setY(best.y + 0.62));
     }
-    return how;
+    return ends.get(path);
+  };
+  /** The one that holds, so that what is between its fingers is at `to`: from the shoulder down, as `works_`. */
+  const holds_ = (to, turns, bends, rolls) => {
+    wrist.set(to.x - 0.3, to.y - 0.05, to.z + 0.8);
+    for (let i = 0; i < 5; i += 1) {
+      const [round, down] = along(0, wrist);
+      left.place(to, round + turns, down + bends, rolls);
+      left.wrist(wrist);
+    }
   };
 
   // ── putting them on ──
@@ -221,7 +177,7 @@ export function handiwork(cloth) {
 
   return {
     group,
-    draw({ n, on, act, clock, comes, dress = null, path, breath, flesh }) {
+    draw({ n, on, holds, clock, comes, dress = null, path, flesh }) {
       group.visible = comes > 0.01;
       if (!group.visible) return;
       const h = HABITS[n];
@@ -251,23 +207,24 @@ export function handiwork(cloth) {
       works_(at, short, h.bends + 0.12 * (next.y - 0.87), h.tilt - 0.3 * next.x, h.rolls + 0.12 * Math.sin(on * TURN));
 
       // ── left ──
-      const m = mind(act, clock, breath);
-      // Two hands, one child: it makes room when the other comes over to its side.
-      const yields = ease.sine(clamp(1 - (next.x + 0.01) / 0.62));
-      at.x -= 0.28 * yields;
-      at.y += 0.06 * Math.sin(Math.PI * yields);
-      at.z += 0.2 * yields;
+      // First beside it, open; then it has it, and stays. Only the other three are alive.
+      const has = ease.sine(clamp(holds));
+      at.copy(endOf(path));
+      at.x -= 0.1 * (1 - has);
+      at.y -= 0.12 * (1 - has);
+      at.z += 0.12 * (1 - has);
       arrives(at, -1);
-      left.shape(blend(POSES.wide, m.p, ready));
-      const [turns, dips] = along(0, at);
-      left.place(at, turns + m.turn, dips + m.dip, m.roll);
+      const held = blend(POSES.nears, POSES.holds, has);
+      const keeps = ripple(held, 0.03, clock * 0.9).map((v, i) => (i < 4 ? held[i] : v));
+      left.shape(blend(POSES.wide, keeps, ready));
+      holds_(at, -0.5, -0.4, 0.95);
 
       tool.visible = true;
       if (works < 1) {
         [[left, p0, q0], [right, p1, q1]].forEach(([o]) => (o.userData.to = { p: o.position.clone(), q: o.quaternion.clone() }));
         const [lp, rp] = dressing(dress, flesh);
         if (works > 0) {
-          left.shape(blend(lp, m.p, works));
+          left.shape(blend(lp, keeps, works));
           right.shape(blend(rp, show, works));
         }
         for (const o of [left, right]) {

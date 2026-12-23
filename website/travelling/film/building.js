@@ -48,10 +48,10 @@ const cruise = (k, a = 0.32) => {
   return (k - a / 2) / all;
 };
 
-/** Not as if on rails: from beat to beat, faster and slower, a good second each. (`k` stays the same at both ends.) */
+/** Not as if on rails: from beat to beat, a little faster and slower, a good second each. (It was more, while the camera was nailed to him: operator.js.) (`k` stays the same at both ends.) */
 const strides = (k, secs) => {
   const n = Math.max(Math.round(secs / 1.15), 1);
-  return k - (0.42 * Math.sin(2 * Math.PI * n * k)) / (2 * Math.PI * n);
+  return k - (0.18 * Math.sin(2 * Math.PI * n * k)) / (2 * Math.PI * n);
 };
 
 /** One thing that moves along one axis, and can be sent elsewhere under way without a jolt. */
@@ -65,6 +65,9 @@ function traveller(at = 0) {
     where,
     get to() {
       return to;
+    },
+    get from() {
+      return from;
     },
     put(x) {
       [from, to, v0] = [x, x, 0];
@@ -340,6 +343,7 @@ export function makeBuilding() {
   let target = null;
   let unit = 0;
   let was = 0; // the floor you left
+  let rose = 0; // all the way up and down there has been
   let seed = 1;
   const numberOf = (name) => (asked.includes(name) ? asked.indexOf(name) + 1 : null);
   const add = (name, at) => {
@@ -388,9 +392,14 @@ export function makeBuilding() {
       unit = u;
       // The floors count from the one you are going to.
       const from = -Math.sign(way) * FLOOR;
+      rose += y.where(t) - from;
       y.put(from);
       y.send(0, t, seconds);
     },
+    /** Where the one we follow is in it, at any second; and from where to where they are going. */
+    where: (t) => x.where(t),
+    rise: (t) => y.where(t) + rose,
+    trip: () => ({ from: x.from, to: x.to }),
     away(name) {
       const s = stops.find((p) => p.name === roomOf(name));
       return s ? s.x - at.x : null;

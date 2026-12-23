@@ -51,6 +51,26 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 89. Somebody with a weight (2026-12-23, the owner)
+
+**The owner**, of the camera: "bound to the protagonist rather than being its own agent. It should
+track the protagonist but at the camera man's discretion, which also means it has inertia and slight
+overshoots"; and "a mild vertical hop curve to each place". Of the left hand: "needs to do less and
+his fingers shouldn't curl outward. Maybe simply carefully holding the loop he's drawing is enough."
+**What was wrong:** he never went anywhere. He stood in the middle and the building came by.
+**Now** (`follower` in operator.js) whoever holds the camera has their own place in that building, a
+spring with a weight: he sets off and is ahead of them, they come after him, the look before the
+feet, up and over, a little past the place, and back. First too much (a sixth of the picture past
+it): slight is less. In the same room a hop to the next slide too; in the lift they come a floor
+late. He himself speeds up and slows down less than he did: that was there because the camera
+couldn't.
+**Found with it:** since the camera hops (75) it never got into his head in `rounds`: from a wide
+shot straight to plain blue. A cut, for weeks, on the main road; the logger said "leaps" and that
+was taken for what was meant. Now it goes in with him (`cam.dives`). And who skipped from `offer` to
+`onfilm` saw a black screen for half a second.
+**The left hand** holds the loop. That is all it does.
+**Rule from it:** a leap that is "meant" has to be looked at at 24 pictures a second, once.
+
 ### 88. Like a wardrobe (2026-12-23, the owner)
 
 **The owner**, of stepping in front (85): "needs to be more expressive and faster pace. Also it

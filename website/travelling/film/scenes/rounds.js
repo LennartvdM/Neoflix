@@ -132,6 +132,7 @@ export default function rounds({ scene }) {
           tz: mix(tz, eye.z, into),
           fov: mix(26, 44, seg(t, 0.6, 2.5)),
           roll: on * (0.02 * f.roll + 0.02 * sway(clock, 5)),
+          dives: seg(t, IN[0] - 0.1, mix(IN[0], IN[1], 0.6)),
         });
       } else {
         Object.assign(hero, OPEN, { deep: SCREEN_DEEP, box: again && e < 1.3 ? 1 : 0, doing: 0, lid: 0, rec: 0, keep: 1, hands: 0, glass: 0, light: 0 });

@@ -171,6 +171,14 @@ The owner, 2026-12-22, about three things at once. They hold for every scene.
   goes up when something happens. **Once it has been told, it holds still**
   (`cam.holds`; the owner, 2026-12-23): whoever idles is not followed, and may
   walk out of the picture and back.
+- **And they walk along themselves** (`follower`, same file; the owner,
+  2026-12-23: "The camera is bound to the protagonist rather than being its
+  own agent. It should track the protagonist but at the camera man's
+  discretion, which also means it has inertia and slight overshoots"). Between
+  two places whoever holds it has a place and a weight of their own in the
+  building: off a moment late, after him, a little past him, and back. And a
+  mild hop up and over to every next slide, also in the same room. Only into
+  someone's eyes is one movement, without any discretion: `cam.dives` (0 to 1).
 - **The words can follow.** Where the things an answer names come one after
   another, the scene says which it is showing (`tells.now`, from 0; -1 when
   none), and Words.jsx lets that part stand out.
@@ -335,7 +343,11 @@ Parts: your hands, your words, your way with a patient.
   is fine is held as a pen is: forefinger on it, thumb against it, middle
   finger under it, its tail in the web of the thumb; the thread comes from
   its point. Look with `scripts/hands-bench.mjs`, from the side and from above
-  too: from the eye alone a wrong arm only looks "weird". They put the gloves on first: two tugs, one far too long, and it snaps;
+  too: from the eye alone a wrong arm only looks "weird". *The other hand does
+  one thing* (the owner, 2026-12-23: "needs to do less and his fingers
+  shouldn't curl outward. Maybe simply carefully holding the loop he's
+  drawing is enough"): it holds the loop, between forefinger and thumb, from
+  below, the rest tucked under it, and it keeps still. They put the gloves on first: two tugs, one far too long, and it snaps;
   everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's.
 - *Place.* It has a weight: it leans over, they go after it.
 
