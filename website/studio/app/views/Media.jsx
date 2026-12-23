@@ -728,7 +728,8 @@ function Detail({ item, pages, pagesReady, onClose, whose, next, onNext }) {
     try {
       const bytes = await fileBytes(item.path, url);
       if (!bytes) throw new Error('it didn’t come in. Try again in a moment.');
-      ui.set({ inside: await inside(bytes, item.name) });
+      const seen = await inside(bytes, item.name);
+      if (!ui.get().inside?.answer) ui.set({ inside: seen }); // not over a question that waits
     } catch (e) {
       toast(`Couldn’t look inside “${item.name}”: ${e?.message || e}`, { tone: 'error' });
     } finally {

@@ -39,3 +39,12 @@ test('a change request says it in words', () => {
   assert.match(said, /Wrote down whose a\.png is, and whether people in it agreed/);
   assert.doesNotMatch(said, /files\.json/);
 });
+
+test('two people wrote in it, also when the file is new: each answer stays, without a question', () => {
+  const one = (people, on = '2026-12-20') => ({ whose: 'own', people, note: '', size: 9, on });
+  const both = (base, mine, live) => readWhose(combineFile({ path: WHOSE_FILE, base: base && writeWhose(base), mine: writeWhose(mine), live: writeWhose(live) }).text);
+  assert.deepEqual(Object.keys(both(null, { 'a.png': one('none') }, { 'b.png': one('none') })), ['a.png', 'b.png']);
+  const was = { 'a.png': one('unsure'), 'b.png': one('none'), 'c.png': one('none') };
+  const got = both(was, { 'a.png': one('agreed', '2026-12-22'), 'b.png': one('unsure') }, { ...was, 'a.png': one('none', '2026-12-21'), 'b.png': one('agreed') });
+  assert.deepEqual([got['a.png'].people, got['b.png'].people, got['c.png']], ['agreed', 'unsure', undefined]);
+});

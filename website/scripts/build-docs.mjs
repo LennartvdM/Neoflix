@@ -128,7 +128,8 @@ async function main() {
     const bytes = await fs.readFile(path.join(ASSETS_SRC, name));
     const clean = withoutCameraData(new Uint8Array(bytes));
     if (clean.place) console.log(`[build-docs] ${name} says where it was made: taken out of the copy on the site. Replace the file itself in the Studio, under Files & media.`);
-    await fs.writeFile(path.join(ASSETS_OUT, assetMap.get(name)), clean.turned ? bytes : clean.bytes);
+    if (!clean.followed) console.log(`[build-docs] ${name} doesn’t keep to the rules of its kind, so it may still say where it was made. Save it anew and replace it.`);
+    await fs.writeFile(path.join(ASSETS_OUT, assetMap.get(name)), clean.bytes);
   }
 
   console.log(

@@ -27,7 +27,9 @@ const PICTURE = '\uE010';
 const DOT = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0));
 
 const tidy = (s) => s.replace(/\s+/g, ' ').trim();
-const keyOf = (s) => tidy(s.normalize('NFKC'));
+const loose = (s) => tidy(s.normalize('NFKC'));
+/** The same, but 10⁶ isn't 106. */
+const keyOf = (s) => tidy(s.replace(/[^\u00b2\u00b3\u00b9\u2070-\u209f]+/g, (part) => part.normalize('NFKC')));
 const wordsIn = (html) => tidy(parseFragment(html || '').map(hastText).join(''));
 const isItem = (n) => n.type === 'listItem' || n.type === 'taskItem';
 const isList = (n) => /^(bullet|ordered|task)List$/.test(n.type);
@@ -39,27 +41,35 @@ const isList = (n) => /^(bullet|ordered|task)List$/.test(n.type);
 const NOTE = new RegExp(`${STEP}[^${STEP_END}]*${STEP_END}`, 'g');
 const flat = (inline) => (inline || []).map((n) => (n.type === 'text' ? n.text : n.type === 'hardBreak' ? ' ' : '')).join('');
 
-/** The words of a passage without what stands before them only in Word: a box to tick, a bullet in a table. */
+const BEFORE = [/^[☐☒] ?/, /^(?:[☐☒•]|\d+\.) /]; // what stands before the words only in Word: a box to tick, in a table also a bullet
+const noteless = (inline) => (inline || []).map((n) => (n.type === 'text' ? { ...n, text: n.text.replace(NOTE, '') } : n)).filter((n) => n.type !== 'text' || n.text);
+/** What stands there, but for a bullet. */
+const boxOf = (inline, inCell) => (BEFORE[inCell ? 1 : 0].exec(noteless(inline)[0]?.text || '')?.[0] || '').replace('•', '').trim();
+/** The words of a passage without it. */
 function bare(inline, inCell) {
-  const out = (inline || []).map((n) => (n.type === 'text' ? { ...n, text: n.text.replace(NOTE, '') } : n)).filter((n) => n.type !== 'text' || n.text);
-  if (out[0]?.type === 'text') out[0] = { ...out[0], text: out[0].text.replace(inCell ? /^(?:[☐☒•]|\d+\.) / : /^[☐☒] ?/, '') };
+  const out = noteless(inline);
+  if (out[0]?.type === 'text') out[0] = { ...out[0], text: out[0].text.replace(BEFORE[inCell ? 1 : 0], '') };
   return out.filter((n) => n.type !== 'text' || n.text);
 }
 
-/** [{ key, text, kind, inline, depth, … }] in reading order. */
+/** [{ key, text, kind, inline, depth, cell: { table, row, col }, … }] in reading order. */
 function passagesOf(word) {
   const out = [];
+  let tables = 0;
   const add = (p) => (p.key ??= keyOf(p.text)) && out.push(p);
   const walk = (nodes, at) => {
     for (const n of nodes || []) {
       if (n.type === 'paragraph' || n.type === 'heading') {
         const inline = bare(n.content, at.cell);
-        add({ ...at, kind: at.item && n === nodes[0] ? 'item' : n.type === 'heading' ? 'heading' : 'text', level: n.attrs?.level, inline, text: tidy(flat(inline)) });
+        add({ ...at, tick: boxOf(n.content, at.cell), kind: at.item && n === nodes[0] ? 'item' : n.type === 'heading' ? 'heading' : 'text', level: n.attrs?.level, inline, text: tidy(flat(inline)) });
       } else if (n.type === 'figure') {
         add({ ...at, kind: 'picture', key: PICTURE, text: '' });
         if (n.attrs.caption) add({ ...at, kind: 'caption', text: tidy(n.attrs.caption), inline: [{ type: 'text', text: tidy(n.attrs.caption) }] });
       } else if (isList(n)) n.content.forEach((li) => walk(li.content, { ...at, item: true, depth: at.depth + 1, ordered: n.type === 'orderedList' }));
-      else if (n.type === 'table') n.content.forEach((row) => row.content.forEach((c) => walk(c.content, { ...at, cell: true })));
+      else if (n.type === 'table') {
+        const table = tables++;
+        n.content.forEach((r, row) => r.content.forEach((c, col) => walk(c.content, { ...at, cell: { table, row, col } })));
+      }
       else if (n.type === 'hint') walk(n.content, { ...at, box: true });
       else if (n.type === 'blockquote') walk(n.content, { ...at, quote: true });
       else walk(n.content, at);
@@ -108,6 +118,79 @@ function same(a, b) {
 }
 
 // ---------------------------------------------------------------------------
+// Tables: a cell is compared with the cell in its place, never with its neighbours
+// ---------------------------------------------------------------------------
+
+/** The tables among the passages: [{ cols, rows: [Map(col → passages)] }], by their number. */
+function tablesOf(list) {
+  const out = [];
+  for (const p of list) {
+    if (!p.cell) continue;
+    const { table, row, col } = p.cell;
+    const t = (out[table] ||= { cols: 0, rows: [] });
+    t.cols = Math.max(t.cols, col + 1);
+    const r = (t.rows[row] ||= new Map());
+    r.set(col, [...(r.get(col) || []), p]);
+  }
+  return Array.from(out, (t) => t && { ...t, rows: Array.from(t.rows, (r) => r || new Map()) });
+}
+const cellText = (row, col) => (row?.get(col) || []).map((p) => p.key).join('\n');
+const rowText = (row, cols) => Array.from({ length: cols }, (_, c) => cellText(row, c)).join('\t');
+
+/** Which of the lines `a` became which of `b`, in order: those that are equal, and between them the likeliest. */
+function matched(a, b) {
+  const out = [];
+  let [i, j] = [0, 0];
+  for (const [x, y] of [...same(a, b), [a.length, b.length]]) {
+    const [gone, came] = [a.slice(i, x), b.slice(j, y)];
+    if (gone.length === came.length) gone.forEach((_, k) => out.push([i + k, j + k]));
+    else {
+      // A line is known by its first cell; what is left, by what it is most like.
+      const first = (list, side) => list.map((s, k) => s.split('\t')[0].trim() || `\uE011${side}${k}`);
+      let [g, c] = [0, 0];
+      for (const [p, q] of [...same(first(gone, 'a'), first(came, 'b')), [gone.length, came.length]]) {
+        out.push(...pairs(...[gone.slice(g, p), came.slice(c, q)].map((list) => list.map((key) => ({ kind: 'text', key })))).map(([m, n]) => [i + g + m, j + c + n]));
+        if (p < gone.length) out.push([i + p, j + q]);
+        [g, c] = [p + 1, q + 1];
+      }
+    }
+    if (x < a.length) out.push([x, y]);
+    [i, j] = [x + 1, y + 1];
+  }
+  return out;
+}
+
+/** Give every passage the name to compare it by (`at`): its words, or in a table that both have, its cell. */
+function placeCells(ours, theirs) {
+  for (const p of [...ours, ...theirs]) p.at = p.key;
+  const [mine, now] = [tablesOf(ours), tablesOf(theirs)];
+  const heads = (list) => list.map((t) => (t ? rowText(t.rows[0], t.cols) : ''));
+  for (const [x, y] of mine.length === now.length ? mine.map((_, k) => [k, k]) : matched(heads(mine), heads(now))) {
+    const [a, b] = [mine[x], now[y]];
+    if (!a || !b || a.cols !== b.cols) continue;
+    const cols = Array.from({ length: a.cols }, (_, c) => c);
+    const other = a.rows.length === b.rows.length ? a.rows.reduce((n, r, k) => n + cols.filter((c) => cellText(r, c) !== cellText(b.rows[k], c)).length, 0) : Infinity;
+    const rows = other * 2 <= a.rows.length * a.cols ? a.rows.map((_, k) => [k, k]) : matched(...[a, b].map((t) => t.rows.map((r) => rowText(r, t.cols))));
+    const name = (list, cell, whole) =>
+      list.forEach((p, k) => {
+        p.pair = cell;
+        p.at = `\uE011${cell}:${whole ? k : `|${p.key}`}`;
+      });
+    a.rows.forEach((r, k) => r.forEach((list, c) => name(list, `${x}:gone${k}:${c}`)));
+    b.rows.forEach((r, k) => r.forEach((list, c) => name(list, `${x}:came${k}:${c}`)));
+    for (const [k, l] of rows)
+      for (const c of cols) {
+        const [was, is] = [a.rows[k].get(c) || [], b.rows[l].get(c) || []];
+        const whole = was.length === is.length && was.every((p, n) => (p.kind === 'picture') === (is[n].kind === 'picture'));
+        for (const list of [was, is]) {
+          name(list, `${x}:${k}:${c}`, whole);
+          for (const p of list) p.stays = true; // the row does
+        }
+      }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Sending: what the file remembers
 // ---------------------------------------------------------------------------
 
@@ -150,7 +233,7 @@ const likeness = (a, b) => {
 
 /** Which of the passages that went became which of those that came: [[i, j]], in order, the likeliest together. */
 function pairs(gone, came) {
-  const fits = (a, b) => (a.kind === 'picture') === (b.kind === 'picture') && (a.kind === 'title') === (b.kind === 'title');
+  const fits = (a, b) => (a.kind === 'picture') === (b.kind === 'picture') && (a.kind === 'title') === (b.kind === 'title') && a.pair === b.pair;
   if (gone.length === 1 && came.length === 1) return fits(gone[0], came[0]) ? [[0, 0]] : [];
   const best = Array.from({ length: gone.length + 1 }, () => new Array(came.length + 1).fill(0));
   const like = gone.map((g) => came.map((c) => (!fits(g, c) ? 0 : g.kind === 'title' ? 1 : likeness(g.key, c.key))));
@@ -199,12 +282,13 @@ const address = (href) => {
 };
 /** Bold, italics and links, letter by letter. */
 const dress = (p) => (p.inline || []).flatMap((n) => [...(n.text || '')].filter((c) => /\S/.test(c)).map(() => (n.marks || []).map((m) => m.type + address(m.attrs?.href)).sort().join())).join('|');
-const tally = (list) => list.reduce((m, p) => m.set(p.key, (m.get(p.key) || 0) + 1), new Map());
+const tally = (list) => list.reduce((m, p) => m.set(p.at, (m.get(p.at) || 0) + 1), new Map());
 
 /**
  * What the colleague's file (`theirs`, from readBack) changes on the page:
  *   changes: [{ id, kind: 'edit'|'add'|'remove', what, was, now, parts, under, byHand, both }]
- *            byHand: why the editor has to do this one; both: she changed the passage as well
+ *            byHand: why the editor has to do this one; both: she changed the passage as well,
+ *            or ('perhaps') may have: the file remembers which words it had, not where
  *   moved, looks: how many passages only moved, or only got another look
  *   strange: this can't be a copy of the page
  *   trail:   for correct()
@@ -214,11 +298,14 @@ export async function compare(raw, theirs, { linkTo }) {
   const ours = await there(forWord, linkTo, async () => ({ data: DOT, type: 'png', width: 1, height: 1 }));
   const now = passagesOf(theirs);
   const places = placesOf(page);
-  const place = new Map(same(ours.map((x) => x.key), places.map((x) => x.key))); // passage → which place of the page
+  const place = new Map(same(ours.map((x) => loose(x.key)), places.map((x) => loose(x.key)))); // passage → which place of the page
   const base = theirs.made?.passages.size ? theirs.made.passages : null;
   const was = (p) => !base || base.has(numberFor(p.key));
+  // She changed nothing since: then all that differs is theirs.
+  const untouched = !base || (ours.every(was) && new Set(ours.map((p) => numberFor(p.key))).size === base.size);
 
-  const equal = same(ours.map((x) => x.key), now.map((x) => x.key));
+  placeCells(ours, now);
+  const equal = same(ours.map((x) => x.at), now.map((x) => x.at));
   const strange = !theirs.made && equal.length < Math.max(2, 0.2 * Math.min(ours.length, now.length));
   if (strange) return { strange, changes: [], moved: 0, looks: 0, trail: [] };
 
@@ -230,15 +317,22 @@ export async function compare(raw, theirs, { linkTo }) {
   let heading = '';
   const add = (c) => changes.push({ id: String(changes.length), under: heading, byHand: null, both: false, ...c });
 
+  /** A box that was ticked, or a number typed in a cell: the words are the same, and it still says something else. */
+  const ticked = (o, n) => {
+    if (o.tick === n.tick || o.tick == null || n.tick == null) return;
+    const [a, b] = [o, n].map((p) => `${p.tick} ${p.text}`.trim());
+    add({ kind: 'edit', what: n.kind, was: a, now: b, parts: parts(a, b), byHand: 'tick' });
+  };
+
   const gap = (i0, i1, j0, j1) => {
     const gone = [];
-    for (let i = i0; i < i1; i++) if ((has.get(ours[i].key) || 0) < had.get(ours[i].key)) gone.push(i);
+    for (let i = i0; i < i1; i++) if ((has.get(ours[i].at) || 0) < had.get(ours[i].at)) gone.push(i);
     const came = [];
     for (let j = j0; j < j1; j++) {
-      const n = had.get(now[j].key) || 0;
-      if (n && has.get(now[j].key) <= n) moved += now[j].kind === 'picture' ? 0 : 1;
+      const n = had.get(now[j].at) || 0;
+      if (n && has.get(now[j].at) <= n) moved += now[j].kind === 'picture' ? 0 : 1;
       // On the page when it was sent, and not any more: she took it off herself.
-      else if (n || !base || !was(now[j])) came.push(j);
+      else if (n || untouched || !was(now[j]) || now[j].stays) came.push(j);
     }
     const together = new Map(pairs(gone.map((i) => ours[i]), came.map((j) => now[j])).map(([g, c]) => [came[c], gone[g]]));
     const taken = new Set(together.values());
@@ -247,7 +341,7 @@ export async function compare(raw, theirs, { linkTo }) {
       const o = ours[i];
       const at = place.get(i);
       const kind = places[at]?.kind;
-      add({ kind: 'remove', what: o.kind, was: o.text, now: '', place: at, byHand: at == null ? 'only-word' : ['title', 'description', 'tab'].includes(kind) || places[at].node?.type === 'detailsSummary' ? 'needed' : null });
+      add({ kind: 'remove', what: o.kind, was: o.text, now: '', place: at, byHand: at == null ? 'only-word' : ['title', 'description', 'tab'].includes(kind) || places[at].node?.type === 'detailsSummary' ? 'needed' : o.cell && !o.pair ? 'columns' : null, both: !untouched && !!o.stays && 'perhaps' });
     };
     for (const j of came) {
       const n = now[j];
@@ -258,8 +352,9 @@ export async function compare(raw, theirs, { linkTo }) {
         const c = { kind: 'edit', what: n.kind, was: ours[i].text, now: n.text, parts: parts(ours[i].text, n.text), both: !was(ours[i]), inline: n.inline, place: at, byHand: at == null || n.kind === 'picture' ? 'only-word' : null };
         if (n.kind !== 'picture') add(c);
         trail[j] = at == null ? null : { place: at };
+        ticked(ours[i], n);
       } else {
-        add({ kind: 'add', what: n.kind, was: '', now: n.text, passage: n, at: j, byHand: n.kind === 'picture' || n.kind === 'caption' ? 'picture' : n.cell ? 'table' : null });
+        add({ kind: 'add', what: n.kind, was: '', now: n.text, passage: n, at: j, byHand: n.kind === 'picture' || n.kind === 'caption' ? 'picture' : n.cell ? 'table' : null, both: !untouched && !!n.stays && was(n) && 'perhaps' });
         trail[j] = { id: changes.at(-1).id };
       }
       if (n.kind === 'heading') heading = n.text;
@@ -271,9 +366,14 @@ export async function compare(raw, theirs, { linkTo }) {
   for (const [a, b] of [...equal, [ours.length, now.length]]) {
     if (a > i || b > j) gap(i, a, j, b);
     if (b < now.length) {
-      if (place.has(a)) trail[b] = { place: place.get(a) };
+      const [o, n, at] = [ours[a], now[b], place.get(a)];
+      if (at != null) trail[b] = { place: at };
+      const other = o.key !== n.key; // the same cell, with something else in it
+      // (On the page now and not when it was sent, while the file has what was sent: that is her own.)
+      if (other && (untouched || was(o) || !was(n))) add({ kind: 'edit', what: n.kind, was: o.text, now: n.text, parts: parts(o.text, n.text), both: !was(o) || (!untouched && was(n) && 'perhaps'), inline: n.inline, place: at, byHand: at == null ? 'only-word' : null });
+      ticked(o, n);
       if (now[b].kind === 'heading') heading = now[b].text;
-      if (dress(ours[a]) !== dress(now[b])) looks += 1;
+      if (!other && dress(o) !== dress(n)) looks += 1;
     }
     [i, j] = [a + 1, b + 1];
   }
@@ -303,8 +403,8 @@ function balanced(list) {
   return lone;
 }
 
-/** `old` with the words of `next`: letters that stayed keep all they had, new ones look as in Word. */
-export function rewrite(old, next, toPage) {
+/** `old` with the words of `next`: letters that stayed keep all they had, new ones look as in Word. `was`: how Word had them. */
+export function rewrite(old, next, toPage, was) {
   const before = atoms(old);
   const crooked = balanced(before);
   const after = atoms(next);
@@ -319,10 +419,19 @@ export function rewrite(old, next, toPage) {
     return out;
   };
   const [a, b] = [cut(before), cut(after)];
+  // "10<sup>6</sup>" on the page is "10⁶" in Word: each word of the page as Word had it.
+  const had = was == null ? [] : tokens(was);
+  for (const [x, y] of same(a.map((x) => loose(x.t) || ' '), had.map((t) => loose(t) || ' '))) a[x].form = had[y];
+  const equal = (...two) => {
+    const [mine, theirs] = two[0].mine ? two : [two[1], two[0]];
+    if (!mine.t.trim()) return !theirs.t.trim();
+    return mine.form ? mine.form === theirs.t : loose(mine.t) === loose(theirs.t);
+  };
+  a.forEach((x) => (x.mine = true));
   const out = [];
   let at = 0; // in `before`
   let [i, j] = [0, 0];
-  for (const part of diffArrays(a.map((x) => x.t), b.map((x) => x.t), { comparator: (x, y) => x === y || (/^\s+$/.test(x) ? /^\s+$/.test(y) : x.normalize('NFKC') === y.normalize('NFKC')) })) {
+  for (const part of diffArrays(a, b, { comparator: equal })) {
     if (part.added) {
       const right = before.slice(at).find((x) => x.ch && !x.node);
       const left = out.findLast((x) => x.ch && !x.node);
@@ -350,7 +459,10 @@ export function rewrite(old, next, toPage) {
   }
   out.push(...before.slice(at));
   const lone = balanced(out);
-  return inlineOf(out.filter((x) => !lone.has(x) || crooked.has(x)));
+  const tag = (x) => x?.node?.attrs?.html || '';
+  // (and a <sup> that lost its words)
+  const hollow = (x, k) => (/^<su[bp]>$/i.test(tag(x)) && /^<\/su[bp]>$/i.test(tag(out[k + 1]))) || (/^<\/su[bp]>$/i.test(tag(x)) && /^<su[bp]>$/i.test(tag(out[k - 1])));
+  return inlineOf(out.filter((x, k) => !hollow(x, k) && (!lone.has(x) || crooked.has(x))));
 }
 const inlineOf = (list) => mergeText(list.map((x) => x.node || { type: 'text', text: x.ch, ...(x.marks.length && { marks: x.marks }) }));
 
@@ -461,8 +573,7 @@ function removeFrom(doc, node) {
       box.content = [EMPTY()];
       const row = way[k - 2];
       if (box.type === 'tableHeader' || !row.content.every((c) => c.content.every(isBlank))) return;
-      k--; // and the whole row, now that nothing is in it
-      way[k - 1].content.splice(way[k - 1].content.indexOf(row), 1);
+      way[k - 3].content.splice(way[k - 3].content.indexOf(row), 1); // and the whole row, now that nothing is in it
       return;
     }
     if (box.type === 'paragraph') continue;
@@ -485,8 +596,8 @@ export function correct(raw, { changes, trail }, ids, toPage = (href) => href) {
     if (kind === 'title') next.title = c.now;
     else if (kind === 'description') next.frontmatter.description = c.now;
     else if (kind === 'tab') node.attrs.title = c.now;
-    else if (kind === 'caption') node.attrs.caption = c.now.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    else node.content = rewrite(node.content, c.inline, toPage);
+    else if (kind === 'caption') node.attrs.caption = c.now;
+    else node.content = rewrite(node.content, c.inline, toPage, c.was);
   }
   const made = new Map();
   for (const c of chosen.filter((x) => x.kind === 'add')) {

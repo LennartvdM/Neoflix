@@ -39,7 +39,8 @@ test('every word of every page is in its Word file', async () => {
     const back = await readWord(await word(raw), 'x.docx');
     const { title, doc } = parsePage(raw);
     assert.equal(back.title, title, f);
-    const there = words({ content: back.blocks });
+    // (a number typed before a heading is told, and left out)
+    const there = words({ content: [...back.blocks, { type: 'paragraph', content: [{ type: 'text', text: back.told.numbers.join(' ') }] }] });
     for (const [w, n] of words(doc)) assert.ok((there.get(w) || 0) >= n, `${f}: “${w}”`);
   }
 });

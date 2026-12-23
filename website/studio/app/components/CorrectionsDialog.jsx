@@ -22,6 +22,8 @@ const WHY = {
   needed: 'The page needs a text here. Change it on the page.',
   picture: 'Add the picture on the page yourself.',
   admin: 'An admin of the site names the pages: pass it on.',
+  columns: 'The table has other columns in the file. Change it on the page.',
+  tick: 'Only the tick or the number before it changed. Change it on the page.',
   table: 'Add the row or line to the table on the page.',
 };
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -39,7 +41,7 @@ function Row({ c, on, onTick }) {
       <small>
         {label}
         {c.under && c.what !== 'heading' && ` · under “${c.under}”`}
-        {c.both && <em>You changed this one too since you sent it</em>}
+        {c.both && <em>{c.both === 'perhaps' ? 'Perhaps you changed this one yourself since you sent it' : 'You changed this one too since you sent it'}</em>}
       </small>
       <span className="st-corr-words">
         <Words c={c} />

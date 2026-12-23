@@ -30,6 +30,12 @@ const attr = (xml, name) => {
 };
 /** The text of every `tag` in a piece of XML; a new paragraph is a space. */
 const textIn = (xml, tag) => tidy(plain([...xml.replace(/<\/(?:a|w):p>/g, (end) => `<${tag}> </${tag}>${end}`).matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([^<]*)</${tag}>`, 'g'))].map((m) => m[1]).join('')));
+/** Some programs write a sheet's tags with a name before them (<x:row>): without it. */
+function bareSheet(xml) {
+  const name = /\sxmlns:(\w+)="http:\/\/(?:schemas\.openxmlformats\.org|purl\.oclc\.org\/ooxml)\/spreadsheetml\/(?:2006\/)?main"/.exec(xml)?.[1];
+  return name ? xml.replace(new RegExp(`(</?)${name}:`, 'g'), '$1') : xml;
+}
+const FILE = [[/\.xls\w?$|^Excel/i, 'An Excel file'], [/\.do[ct]\w?$|^Word/i, 'A Word file'], [/\.(pp[ts]|pot)\w?$|^PowerPoint/i, 'A presentation'], [/\.pdf$|^Acro/i, 'A PDF']];
 const all = (xml, re) => [...xml.matchAll(re)].map((m) => m[0]);
 
 /** 'ppt/slides/slide1.xml' + '../media/a.png' → 'ppt/media/a.png' */
@@ -60,7 +66,7 @@ function finds() {
 }
 
 async function office(zip, found, JSZip) {
-  const part = async (path) => (await zip.file(path)?.async('string')) || '';
+  const part = async (path) => ((s) => (path.startsWith('xl/') ? bareSheet(s) : s))((await zip.file(path)?.async('string')) || '');
   const paths = (re) => Object.keys(zip.files).filter((p) => re.test(p));
   const linksOf = async (path) => {
     const rels = await part(path.replace(/([^/]+)$/, '_rels/$1.rels'));
@@ -93,15 +99,31 @@ async function office(zip, found, JSZip) {
   };
 
   /** A sheet that travels along behind a chart or an object. */
+  const looked = new Set();
   const sheetBehind = async (where, path) => {
+    looked.add(path);
     const inner = await JSZip.loadAsync(await zip.file(path).async('uint8array')).catch(() => null);
-    const strings = inner && (await inner.file('xl/sharedStrings.xml')?.async('string'));
+    const strings = inner && bareSheet((await inner.file('xl/sharedStrings.xml')?.async('string')) || '');
     const words = all(strings || '', /<si>[\s\S]*?<\/si>/g).map((si) => textIn(si, 't')).filter(Boolean);
     const rows = [];
-    for (const p of inner ? Object.keys(inner.files).filter((f) => /^xl\/worksheets\/[^/]+\.xml$/.test(f)) : []) rows.push(all(await inner.file(p).async('string'), /<row\s[^>]*[^/]>/g).length);
+    for (const p of inner ? Object.keys(inner.files).filter((f) => /^xl\/worksheets\/[^/]+\.xml$/.test(f)) : []) rows.push(all(bareSheet(await inner.file(p).async('string')), /<row\s[^>]*[^/]>/g).length);
     const n = rows.reduce((a, b) => a + b, 0);
     found.add('sheet', { where, quote: [n ? `${n} ${n === 1 ? 'row' : 'rows'}` : '', words.slice(0, 12).join(', ')].filter(Boolean).join(': ') || path.split('/').pop() });
   };
+
+  /** Any other file that was put in it, whole: a double click opens it. */
+  const embedded = async (path, xml, where) => {
+    for (const l of await linksOf(path)) {
+      if (!/\/embeddings\//.test(l.to) || !zip.file(l.to) || looked.has(l.to)) continue;
+      looked.add(l.to);
+      const owner = all(xml, /<(?:o:OLEObject|p:oleObj)\s[^>]*>/g).find((t) => attr(t, 'r:id') === l.id);
+      const made = (owner && (attr(owner, 'ProgID') || attr(owner, 'progId'))) || '';
+      if (/^(Equation|MathType)/i.test(made)) continue; // a formula
+      found.add('inside', { where, quote: FILE.find(([is]) => is.test(l.to) || is.test(made))?.[1] || '' });
+    }
+  };
+  /** And what nothing above led to. */
+  const left = () => paths(/^(ppt|word|xl)\/embeddings\/[^/]+$/).filter((p) => !looked.has(p)).forEach((p) => found.add('inside', { quote: FILE.find(([is]) => is.test(p))?.[1] || '' }));
 
   if (zip.file('ppt/presentation.xml')) {
     const links = await linksOf('ppt/presentation.xml');
@@ -127,7 +149,10 @@ async function office(zip, found, JSZip) {
           for (const behind of await linksOf(l.to)) if (/\.xls\w$/i.test(behind.to) && zip.file(behind.to)) await sheetBehind(n, behind.to);
         } else if (l.type === 'package' && /\.xls\w$/i.test(l.to) && zip.file(l.to)) await sheetBehind(n, l.to);
       }
+      await embedded(path, xml, n);
     }
+    for (const path of paths(/^ppt\/slide(Layouts|Masters)\/[^/]+\.xml$/)) await cropped(path, await part(path));
+    left();
     return 'presentation';
   }
 
@@ -149,7 +174,9 @@ async function office(zip, found, JSZip) {
         if (l.type === 'chart') for (const behind of await linksOf(l.to)) if (/\.xls\w$/i.test(behind.to) && zip.file(behind.to)) await sheetBehind(null, behind.to);
         if (l.type === 'package' && /\.xls\w$/i.test(l.to) && zip.file(l.to)) await sheetBehind(null, l.to);
       }
+      await embedded(path, xml);
     }
+    left();
     for (const c of all(await part('word/comments.xml'), /<w:comment\s[\s\S]*?<\/w:comment>/g)) found.add('comment', { quote: `${attr(c, 'w:author') ? `${attr(c, 'w:author')}: ` : ''}${textIn(c, 'w:t')}` });
     return 'text';
   }
@@ -174,6 +201,8 @@ async function office(zip, found, JSZip) {
       if (n) found.add('pivot', { quote: `${n} ${n === 1 ? 'row' : 'rows'}` });
     }
     for (const path of paths(/^xl\/drawings\/[^/]+\.xml$/)) await cropped(path, await part(path));
+    for (const path of paths(/^xl\/worksheets\/[^/]+\.xml$/)) await embedded(path, (await part(path)).replace(/<oleObject\s/g, '<p:oleObj '));
+    left();
     return 'workbook';
   }
   return null;
@@ -251,8 +280,8 @@ export async function withoutPlaces(bytes) {
   let places = 0;
   for (const file of zip.file(/^(ppt|word|xl)\/media\/[^/]+$/)) {
     const clean = withoutCameraData(await file.async('uint8array'));
-    if (!clean.place || clean.turned) continue;
-    zip.file(file.name, clean.bytes);
+    if (!clean.place) continue;
+    zip.file(file.name, clean.bytes, { createFolders: false });
     places += 1;
   }
   return places ? zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }) : null;
@@ -263,6 +292,7 @@ const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 export const SAYS = {
   crop: (f) => [`${n(f.count, 'picture was', 'pictures were')} cropped: the part cut away is still there`, 'Click the picture, then Picture Format → Compress Pictures. Tick “Delete cropped areas of pictures”.'],
   sheet: (f) => [`${n(f.count, 'sheet', 'sheets')} with the numbers behind a chart, all of it`, 'Cut the chart and paste it back as a picture.'],
+  inside: (f) => [`${n(f.count, 'other file is', 'other files are')} inside it, whole: a double click opens it`, 'Cut it, and paste it back as a picture.'],
   notes: (f) => [`Speaker notes under ${n(f.count, 'slide', 'slides')}`, 'Fine if they are meant for whoever gives the talk. If not, delete them.'],
   'hidden-slide': (f) => [n(f.count, 'hidden slide', 'hidden slides'), 'It is skipped in the show, and anyone can open it. Delete it if it isn’t meant for others.'],
   comment: (f) => [n(f.count, 'comment', 'comments'), 'Delete them under Review, or save the file without comments.'],

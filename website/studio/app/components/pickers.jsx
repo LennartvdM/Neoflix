@@ -64,8 +64,9 @@ const MAX_UPLOAD = 25 * 1024 * 1024;
 const tooLarge = (file) => `${file.name} is ${formatBytes(file.size)} — files over 25 MB don’t belong in the repository. Host large videos on Vimeo and embed them.`;
 
 /** Store browser File objects as assets (drafts), pictures and films made ready first (lib/ready.js). Returns their names. */
+const onTheirWay = new Set(); // names being written this moment
+
 export async function uploadFiles(files) {
-  const taken = new Set(listFiles().filter((f) => f.path.startsWith(`${STUDIO.assetsDir}/`)).map((f) => f.path.slice(STUDIO.assetsDir.length + 1)));
   const names = [];
   let places = 0;
   for (const chosen of files) {
@@ -86,9 +87,15 @@ export async function uploadFiles(files) {
       continue;
     }
     if (!(await mayGo(file))) continue;
-    const name = uniqueAssetName(file.name, taken);
-    taken.add(name);
-    await writeBinary(assetPath(name), await readFileAsBase64(file));
+    const base64 = await readFileAsBase64(file);
+    // Looked at now, not before: another upload may have taken the name meanwhile.
+    const name = uniqueAssetName(file.name, new Set([...onTheirWay, ...listFiles().filter((f) => f.path.startsWith(`${STUDIO.assetsDir}/`)).map((f) => f.path.slice(STUDIO.assetsDir.length + 1))]));
+    onTheirWay.add(name);
+    try {
+      await writeBinary(assetPath(name), base64);
+    } finally {
+      onTheirWay.delete(name);
+    }
     names.push(name);
     if (place) places += 1;
   }

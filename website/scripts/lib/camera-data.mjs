@@ -3,14 +3,13 @@
  * besides what you see: where it was made, when, and with which device. On a
  * website, and in a public repository, anybody can read that.
  *
- *   withoutCameraData(bytes) → { bytes, place, turned }
+ *   withoutCameraData(bytes) → { bytes, place, followed }
  *
  * takes it out without touching the picture: only the parts of the file a
- * browser needs to draw it stay. `place`: it said where it was made. `turned`:
- * a PNG or WebP noted that it lies on its side, and that note is gone, so
- * whoever stores it has to draw it upright first (a JPEG keeps the note, and
- * nothing else of it). A file of another kind, or one that can't be followed
- * to its end, comes back as it was.
+ * browser needs to draw it stay, and the note that a photo lies on its side.
+ * `place`: it said where it was made. A file of another kind comes back as it
+ * was; so does one that doesn't keep to its own rules (`followed`: false), and
+ * that one may still say anything.
  *
  * The Studio uses it when a file is added, the build when it puts files on the
  * site. No Node built-ins (as in compile-docs.mjs).
@@ -48,8 +47,21 @@ function readExif(b) {
   }
   return out;
 }
-/** An Exif block for a JPEG that only says how the picture lies. */
-const lies = (turned) => Uint8Array.from([0xff, 0xe1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 1, 0x12, 0, 3, 0, 0, 0, 1, 0, turned, 0, 0, 0, 0, 0, 0]);
+/** An Exif block that only says how the picture lies; and the same as a part of a JPEG, a PNG and a WebP. */
+const lies = (turned) => [0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 1, 0x12, 0, 3, 0, 0, 0, 1, 0, turned, 0, 0, 0, 0, 0, 0];
+const EXIF = [0x45, 0x78, 0x69, 0x66];
+const inJpeg = (turned) => Uint8Array.from([0xff, 0xe1, 0, 34, ...EXIF, 0, 0, ...lies(turned)]);
+const inWebp = (turned) => Uint8Array.from([0x45, 0x58, 0x49, 0x46, 26, 0, 0, 0, ...lies(turned)]);
+function inPng(turned) {
+  const said = [0x65, 0x58, 0x49, 0x66, ...lies(turned)];
+  let crc = -1;
+  for (const c of said) {
+    crc ^= c;
+    for (let k = 0; k < 8; k++) crc = crc & 1 ? (crc >>> 1) ^ 0xedb88320 : crc >>> 1;
+  }
+  crc = ~crc;
+  return Uint8Array.from([0, 0, 0, 26, ...said, crc >>> 24, (crc >>> 16) & 255, (crc >>> 8) & 255, crc & 255]);
+}
 const PLACE_IN_XMP = /GPSLatitude|GPSLongitude|location=|Location>/;
 const saysPlace = (b) => PLACE_IN_XMP.test(new TextDecoder('latin1').decode(b));
 
@@ -71,7 +83,7 @@ function jpeg(b) {
     if (kind === 0xd9) {
       // The end. A phone may put more pictures behind it, each with its own data.
       keep.push(b.subarray(at, at + 2));
-      return { bytes: joined(keep), place, turned: false };
+      return { bytes: joined(keep), place };
     }
     const size = (b[at + 2] << 8) | b[at + 3];
     let end = at + 2 + size;
@@ -83,7 +95,7 @@ function jpeg(b) {
       if (text(body, 0, 4) === 'Exif') {
         const said = readExif(body);
         place ||= said.place;
-        if (said.turned) keep.push(lies(said.turned));
+        if (said.turned) keep.push(inJpeg(said.turned));
       } else place ||= saysPlace(body);
     }
     // JFIF, the colours (ICC), and Adobe's note on how the colours are stored.
@@ -96,7 +108,7 @@ function jpeg(b) {
 const PNG_DRAWS = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'cHRM', 'gAMA', 'iCCP', 'sBIT', 'sRGB', 'cICP', 'bKGD', 'tRNS', 'pHYs', 'acTL', 'fcTL', 'fdAT']);
 function png(b) {
   const keep = [b.subarray(0, 8)];
-  let [place, turned] = [false, false];
+  let place = false;
   for (let at = 8; at + 12 <= b.length; ) {
     const end = at + 12 + view(b).getUint32(at);
     const kind = text(b, at + 4, 4);
@@ -106,10 +118,9 @@ function png(b) {
     else if (kind === 'eXIf') {
       const said = readExif(body);
       place ||= said.place;
-      turned ||= said.turned > 0;
-    }
-    else if (kind === 'iTXt') place ||= saysPlace(body);
-    if (kind === 'IEND') return { bytes: joined(keep), place, turned };
+      if (said.turned) keep.push(inPng(said.turned));
+    } else if (kind === 'iTXt') place ||= saysPlace(body);
+    if (kind === 'IEND') return { bytes: joined(keep), place };
     at = end;
   }
   return null;
@@ -118,7 +129,7 @@ function png(b) {
 const WEBP_DRAWS = new Set(['VP8 ', 'VP8L', 'VP8X', 'ALPH', 'ANIM', 'ANMF', 'ICCP']);
 function webp(b) {
   const keep = [];
-  let [place, turned] = [false, false];
+  let [place, turned] = [false, 0];
   const stop = Math.min(b.length, 8 + view(b).getUint32(4, true));
   for (let at = 12; at + 8 <= stop; ) {
     const size = view(b).getUint32(at + 4, true);
@@ -133,34 +144,39 @@ function webp(b) {
     } else if (kind === 'EXIF') {
       const said = readExif(body);
       place ||= said.place;
-      turned ||= said.turned > 0;
+      turned = said.turned;
     } else if (kind === 'XMP ') place ||= saysPlace(body);
     at = end;
   }
   if (!keep.length) return null;
+  if (turned && text(keep[0], 0, 4) === 'VP8X') {
+    keep[0][8] |= 0x08;
+    keep.push(inWebp(turned));
+  }
   const body = joined(keep);
   const head = b.slice(0, 12);
   view(head).setUint32(4, body.length + 4, true);
-  return { bytes: joined([head, body]), place, turned };
+  return { bytes: joined([head, body]), place };
 }
 
 // ---------------------------------------------------------------------------
 // Films (MP4, MOV): the same length, or every address in the file would be wrong
 // ---------------------------------------------------------------------------
 
-/** The boxes between two places: [{ kind, from, body, end }], or null when they don't add up. */
+/** The boxes between two places: [{ kind, from, body, end }]; `rest`: from where they don't add up. */
 function boxes(b, from, to) {
   const out = [];
+  const stop = (at) => Object.assign(out, { rest: at });
   for (let at = from; at < to; ) {
-    if (at + 8 > to) return null;
+    if (at + 8 > to) return stop(at);
     let size = view(b).getUint32(at);
     let head = 8;
     if (size === 1) {
-      if (at + 16 > to) return null;
+      if (at + 16 > to) return stop(at);
       size = Number(view(b).getBigUint64(at + 8));
       head = 16;
     } else if (size === 0) size = to - at;
-    if (size < head || at + size > to) return null;
+    if (size < head || at + size > to) return stop(at);
     out.push({ kind: text(b, at + 4, 4), from: at, body: at + head, end: at + size });
     at += size;
   }
@@ -173,12 +189,19 @@ const FILM_PLACE = /\u00a9xyz|loci\0|location\.ISO6709|GPSLatitude/;
 function film(source) {
   const b = source.slice();
   const v = view(b);
-  const top = boxes(b, 0, b.length);
-  const moov = top?.find((x) => x.kind === 'moov');
+  const saysIt = (from, to) => FILM_PLACE.test(new TextDecoder('latin1').decode(b.subarray(from, to)));
+  let lost = false; // a piece it can't read that says where the film was made
+  const within = (box) => {
+    const list = boxes(b, box.body, box.end);
+    if (list.rest != null && saysIt(list.rest, box.end)) lost = true;
+    return list;
+  };
+  const top = within({ body: 0, end: b.length });
+  const moov = top.find((x) => x.kind === 'moov');
   if (!moov) return null;
   let place = false;
   const empty = (box) => {
-    place ||= FILM_PLACE.test(new TextDecoder('latin1').decode(b.subarray(box.body, box.end)));
+    place ||= saysIt(box.body, box.end);
     b.set(FREE, box.from + 4);
     b.fill(0, box.body, box.end);
   };
@@ -209,18 +232,18 @@ function film(source) {
   };
 
   for (const x of top) if (x.kind === 'uuid' || x.kind === 'meta') empty(x);
-  for (const x of boxes(b, moov.body, moov.end) || []) {
+  for (const x of within(moov)) {
     if (x.kind === 'udta' || x.kind === 'meta') empty(x);
     else if (x.kind === 'mvhd') noTime(x);
     else if (x.kind === 'trak') {
-      const inside = boxes(b, x.body, x.end) || [];
+      const inside = within(x);
       const mdia = inside.find((y) => y.kind === 'mdia');
-      const media = (mdia && boxes(b, mdia.body, mdia.end)) || [];
+      const media = mdia ? within(mdia) : [];
       const hdlr = media.find((y) => y.kind === 'hdlr');
       if (hdlr && text(b, hdlr.body + 8, 4) === 'meta') {
         const minf = media.find((y) => y.kind === 'minf');
-        const stbl = minf && (boxes(b, minf.body, minf.end) || []).find((y) => y.kind === 'stbl');
-        emptyTrack(x, (stbl && boxes(b, stbl.body, stbl.end)) || []);
+        const stbl = minf && within(minf).find((y) => y.kind === 'stbl');
+        emptyTrack(x, stbl ? within(stbl) : []);
         continue;
       }
       for (const y of [...inside, ...media]) {
@@ -229,19 +252,20 @@ function film(source) {
       }
     }
   }
-  return { bytes: b, place, turned: false };
+  return lost ? null : { bytes: b, place };
 }
 
 export function withoutCameraData(bytes) {
-  const as = { bytes, place: false, turned: false };
+  const as = { bytes, place: false, followed: true };
   if (bytes.length < 16) return as;
+  const read = (one) => ({ ...as, ...(one || { followed: false }) });
   try {
-    if (bytes[0] === 0xff && bytes[1] === 0xd8) return jpeg(bytes) || as;
-    if (text(bytes, 1, 3) === 'PNG') return png(bytes) || as;
-    if (text(bytes, 0, 4) === 'RIFF' && text(bytes, 8, 4) === 'WEBP') return webp(bytes) || as;
-    if (text(bytes, 4, 4) === 'ftyp' && !/^(hei|hev|mif|msf|avi)/.test(text(bytes, 8, 4))) return film(bytes) || as;
+    if (bytes[0] === 0xff && bytes[1] === 0xd8) return read(jpeg(bytes));
+    if (text(bytes, 1, 3) === 'PNG') return read(png(bytes));
+    if (text(bytes, 0, 4) === 'RIFF' && text(bytes, 8, 4) === 'WEBP') return read(webp(bytes));
+    if (text(bytes, 4, 4) === 'ftyp' && !/^(hei|hev|mif|msf|avi)/.test(text(bytes, 8, 4))) return read(film(bytes));
   } catch {
-    // a file that doesn't keep to its own rules
+    return read(null);
   }
   return as;
 }

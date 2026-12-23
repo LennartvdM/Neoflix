@@ -82,7 +82,8 @@ function madeHere(xml) {
 
 /** One part of the file (the text, or its notes), ready for mammoth. `told` collects what was met. */
 function prepare(xml, step, told) {
-  let out = xml.replace(/<w:pPrChange [\s\S]*?<\/w:pPrChange>/g, '');
+  // How it looked before a change says nothing about now; and mammoth skips what stands in a field or a writing direction.
+  let out = xml.replace(/<w:([pr])PrChange [\s\S]*?<\/w:\1PrChange>/g, '').replace(/<\/?w:(?:fldSimple|bdo|dir)(?:\s[^>]*)?>/g, '');
   if (/<w:(ins|del|moveFrom|moveTo) /.test(out)) told.tracked = true;
   out = out.replace(/<m:oMathPara[ >][\s\S]*?<\/m:oMathPara>|<m:oMath[ >][\s\S]*?<\/m:oMath>/g, () => {
     told.formulas += 1;
@@ -129,8 +130,37 @@ const words = (node) => hastText(node).replace(/\s+/g, ' ').trim();
 const firstLink = (node) => (el(node, 'a') && node.properties.href ? node : (node.children || []).map(firstLink).find(Boolean));
 const text = (value) => ({ type: 'text', value });
 
-/** A number typed before a heading: the site counts chapters and pages by itself. */
-export const withoutNumber = (s) => s.replace(/^\s*(?:\d+(?:\.\d+)*[.)]|\d+(?:\.\d+)+)\s+(?=\S)/, '').trim();
+const TYPED = /^\s*([1-9]\d?(?:\.\d{1,2})*)([.)])?\s+(?=\S)/;
+const A_MEASURE = /^(?:[%‰°/×x*<>=±–-]|(?:[kcmµμnd]?(?:g|l|m|mol|Hz|Pa|bar|cal|J|W|V|A|Bq|Sv)|IU|IE|U|E|mEq|mmHg|cmH|Fr|Ch|ppm|bpm|min|sec|s|h|hrs?|hours?|uur|u|days?|dag(?:en)?|weeks?|weken|months?|maand(?:en)?|years?|jaar|times|keer|ml|cc)(?![\p{L}]))/iu;
+
+/**
+ * The numbers typed before headings, which go: the site counts chapters and pages by itself.
+ * `lines`: the text of every heading, in order → how many letters to take from each.
+ * "2.5 mg/kg" and "0.9 % NaCl" begin with a number too. So "2.5" is only a chapter's
+ * number when a heading has the one before it, 2.4 (and "2.1" beside a 2 or a 2.2).
+ */
+export function typedNumbers(lines) {
+  const met = lines.map((s) => TYPED.exec(s)).map((m, i) => (m && (m[2] || !A_MEASURE.test(lines[i].slice(m[0].length))) ? m : null));
+  const has = new Set(met.filter(Boolean).map((m) => m[1]));
+  return met.map((m) => {
+    if (!m) return 0;
+    const steps = m[1].split('.');
+    const n = Number(steps.pop());
+    const beside = (k) => has.has([...steps, k].join('.'));
+    const fits = m[2] || (steps.length > 0 && (n === 1 ? has.has(steps.join('.')) || beside(2) : beside(n - 1)));
+    return fits ? m[0].length : 0;
+  });
+}
+const MARKED = new RegExp(`${STEP}[^${STEP_END}]*${STEP_END}`, 'g');
+const unmarked = (inline) => (inline || []).map((n) => (n.text || '').replace(MARKED, '')).join('');
+const tidyTitle = (inline) => plain([{ text: plain(inline).replace(MARKED, '') }]);
+/** Inline text without its first `n` letters (marks of notes and steps aren't letters). */
+const cutFrom = (inline, n) =>
+  inline.flatMap((x) => {
+    if (n <= 0 || x.type !== 'text') return [x];
+    const text = x.text.replace(new RegExp(`${STEP}[^${STEP_END}]*${STEP_END}|[^]`, 'g'), (c) => (c[0] === STEP || n-- <= 0 ? c : ''));
+    return text ? [{ ...x, text }] : [];
+  });
 
 function reader(notes) {
   /** The words of a paragraph, tidied; its pictures are handed to `pictures`. */
@@ -312,7 +342,7 @@ export async function readWord(data, name = '', { asIs = false } = {}) {
   if (!zip.file('word/document.xml')) throw new NotAWordFile('no document');
   const part = async (path) => (await zip.file(path)?.async('string')) || '';
 
-  const told = { hidden: false, tracked: false, comments: 0, formulas: 0, charts: 0, pictures: 0, linked: 0, signs: 0, merged: false, letters: false, margins: false };
+  const told = { hidden: false, tracked: false, comments: 0, formulas: 0, charts: 0, pictures: 0, linked: 0, signs: 0, merged: false, letters: false, margins: false, numbers: [] };
   const xmlAsWritten = await part('word/document.xml');
   const step = stepCounter(await part('word/numbering.xml'), await part('word/styles.xml'));
   for (const path of ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml']) {
@@ -368,7 +398,15 @@ export async function readWord(data, name = '', { asIs = false } = {}) {
   const headings = blocks.filter((b) => b.type === 'heading');
   const tops = headings.filter((b) => !b.main && b.attrs.level === 1);
   const main = headings.find((b) => b.main) || (tops.length === 1 && blocks.find((b) => b.type !== 'figure') === tops[0] && headings.length > 1 ? tops[0] : null);
-  const title = main ? withoutNumber(plain(main.content)) : name.replace(/\.[^.]*$/, '').replace(/[_\s]+/g, ' ').trim();
+  if (!asIs) {
+    const lines = headings.map((b) => unmarked(b.content));
+    typedNumbers(lines).forEach((n, i) => {
+      if (!n) return;
+      told.numbers.push(lines[i].slice(0, n).trim());
+      headings[i].content = cutFrom(headings[i].content, n);
+    });
+  }
+  const title = main ? tidyTitle(main.content) : name.replace(/\.[^.]*$/, '').replace(/[_\s]+/g, ' ').trim();
   blocks = blocks.filter((b) => b !== main && !(b.type === 'heading' && b.main && !plain(b.content)));
   const word = { title, blocks, notes, pictures, told, comments, made: madeHere(await part('docProps/custom.xml')) };
   return { ...word, chapters: chaptersOf(word).chapters.map((c) => c.title) };
@@ -393,7 +431,7 @@ function chaptersOf({ blocks }) {
   const intro = [];
   const chapters = [];
   for (const b of blocks) {
-    if (b.type === 'heading' && b.attrs.level === top) chapters.push({ title: withoutNumber(plain(b.content)), blocks: [] });
+    if (b.type === 'heading' && b.attrs.level === top) chapters.push({ title: tidyTitle(b.content), blocks: [] });
     else (chapters.at(-1)?.blocks || intro).push(b);
   }
   return { intro, chapters };
@@ -420,8 +458,7 @@ function finish(blocks, notes) {
   const out = blocks.map((b) => {
     const { main, ...node } = visit(b);
     if (b.type !== 'heading') return node;
-    const [first, ...rest] = node.content;
-    return { ...node, attrs: { level: Math.min(DEEPEST, b.attrs.level - top + 2) }, content: first?.text ? [{ ...first, text: withoutNumber(first.text) || first.text }, ...rest] : node.content };
+    return { ...node, attrs: { level: Math.min(DEEPEST, b.attrs.level - top + 2) } };
   });
   if (used.length) {
     out.push({ type: 'horizontalRule' }, { type: 'orderedList', attrs: { start: 1, tight: true }, content: used.map((id) => ({ type: 'listItem', content: notes[id].length ? notes[id] : [{ type: 'paragraph' }] })) });
@@ -456,6 +493,7 @@ export function toldAs(told) {
     told.comments > 0 && `${count(told.comments, 'The comment', 'comments')} in the margin ${told.comments === 1 ? 'was' : 'were'} left out.`,
     told.tracked && 'The file has changes that nobody accepted or refused yet. They are taken as accepted.',
     told.merged && 'A table had merged cells. The site’s tables can’t, so look at that one.',
+    told.numbers?.length > 0 && `The site counts chapters and pages by itself, so the numbers typed before headings are left out: ${told.numbers.slice(0, 6).join(', ')}${told.numbers.length > 6 ? ' …' : ''}`,
     told.letters && 'A list counted with letters or Roman numerals. It has ordinary numbers now.',
     told.margins && 'What is at the top and bottom of every sheet, such as a version or a date, isn’t in it.',
   ].filter(Boolean);

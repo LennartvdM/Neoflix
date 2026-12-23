@@ -56,6 +56,21 @@ export function writeWhose(all) {
   return `{\n${lines.join('')}  "": "Written by the Studio, under Files & media. Names of people don’t belong here."\n}\n`;
 }
 
+/** Two people wrote in it: each file's answer from whoever changed it; from both, the last one, and on one day the one with a doubt. */
+export function mergeWhose(base, mine, live) {
+  const [was, hers, there] = [base, mine, live].map(readWhose);
+  const out = { ...there };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const name of new Set([...Object.keys(was), ...Object.keys(hers)])) {
+    const [b, m, l] = [was[name], hers[name], there[name]];
+    if (same(m, b) || same(m, l)) continue;
+    if (!same(l, b) && l && m && (l.on > m.on || (l.on === m.on && whoseState(m) === 'fine'))) continue;
+    if (m) out[name] = m;
+    else if (same(l, b)) delete out[name];
+  }
+  return writeWhose(out);
+}
+
 /** 'open': not written down (or of another file by this name); 'sort': something isn't right yet; 'fine'. */
 export function whoseState(entry, size) {
   if (!entry?.whose || !entry.people || (entry.size && size && Math.abs(entry.size - size) > 3)) return 'open';

@@ -6,6 +6,7 @@
  */
 import { MOVED, LEGACY, readMoved, slugOf } from './addresses.js';
 import { clashesIn, combineText, finish, plan } from './combine.js';
+import { WHOSE_FILE, mergeWhose } from './whose.js';
 import { namesIn, onlyWords, withWordsOf } from './onlyWords.js';
 
 const DOCS = 'docs-content/';
@@ -24,6 +25,7 @@ function settled(path, clash) {
 
 /** One file both changed → { path, pieces } or { path, whole: { mine, live } } (null: not there), or { path, text } when there is nothing to choose. */
 export function combineFile({ path, base, mine, live, binary }) {
+  if (path === WHOSE_FILE && mine != null && live != null) return { path, text: mergeWhose(base, mine, live) };
   if (binary || base == null || mine == null || live == null) return { path, whole: { mine, live }, binary: !!binary };
   const code = !!namesIn(path);
   const whole = { path, whole: { mine, live } };

@@ -188,7 +188,8 @@ test('an uploaded picture gets a plain name no other has, and a size that fits',
   assert.ok(isPictureIn(FOLDER, FOLDER + pictureName(`${'x'.repeat(39)}-${'y'.repeat(30)}.jpg`, 'jpg')));
   assert.deepEqual(fitWithin(4032, 3024), { w: 2000, h: 1500 });
   assert.deepEqual(fitWithin(300, 200), { w: 300, h: 200 });
-  assert.deepEqual(fitWithin(10000, 2), { w: 2000, h: 1 });
+  assert.deepEqual(fitWithin(10000, 2), { w: 6000, h: 1 });
+  assert.deepEqual(fitWithin(1000, 6000), { w: 1000, h: 6000 }); // a long flowchart stays readable
 });
 
 const ILLUSTRATED = {

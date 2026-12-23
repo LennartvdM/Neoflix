@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import JSZip from 'jszip';
-import { NotAWordFile, pagesFrom, pageText, readWord, toldAs, withoutNumber } from '../core/wordFile.js';
+import { NotAWordFile, pagesFrom, pageText, readWord, toldAs, typedNumbers } from '../core/wordFile.js';
 
 const NS =
   'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
@@ -76,7 +76,7 @@ test('what was hidden, deleted or said in the margin stays out, and what can’t
   assert.match(text, /^It is new$/m);
   assert.match(text, /^Dose: \\\[formula\\\] per kg$/m);
   assert.equal(text.match(/<img src=""/g).length, 3);
-  assert.deepEqual(w.told, { hidden: true, tracked: true, comments: 1, formulas: 1, charts: 1, pictures: 1, linked: 1, signs: 0, merged: false, letters: false, margins: true });
+  assert.deepEqual(w.told, { hidden: true, tracked: true, comments: 1, formulas: 1, charts: 1, pictures: 1, linked: 1, signs: 0, merged: false, letters: false, margins: true, numbers: [] });
   assert.equal(toldAs(w.told).length, 8);
   assert.deepEqual(toldAs((await word(p('Plain.'))).told), []);
 });
@@ -104,8 +104,19 @@ test('a page for each chapter, without typed numbers and each with its own notes
   assert.equal(page(w, 1, split), '# Before\n\nAsk. \\[1\\]\n\n## Who\n\n<figure><img src="../.gitbook/assets/p0.png" alt="A camera"><figcaption><p>The camera</p></figcaption></figure>\n\n***\n\n1. Note 1.\n');
   assert.equal(page(w, 2, split), '# After\n\nLook. \\[1\\]\n\n***\n\n1. Note 2.\n');
   assert.match(page(w), /## Before\n[^]*### Who\n[^]*## After\n[^]*\\\[2\\\]\n\n\*\*\*\n\n1\. Note 1\.\n2\. Note 2\.\n$/);
-  assert.equal(withoutNumber('3 steps'), '3 steps');
-  assert.equal(withoutNumber('2.1 Steps'), 'Steps');
+  assert.deepEqual(w.told.numbers, ['1.', '1.1', '2.']);
+
+  // A dose is no chapter's number.
+  const left = (...lines) => typedNumbers(lines).map((n, i) => lines[i].slice(n));
+  const doses = ['2.5 mg/kg caffeine', '0.9 % NaCl flush', '3 steps', '2.5 ET tube', '7.5 MHz probe', '0.5 Something', '37.5 °C'];
+  assert.deepEqual(left(...doses), doses);
+  assert.deepEqual(left('2 Doses', '2.1 Steps', '2.2 wat je nodig hebt', '2.3 mg caffeine', '10) Last', '2.2.1 Who', '2.2.2 Where'), ['2 Doses', 'Steps', 'wat je nodig hebt', '2.3 mg caffeine', 'Last', 'Who', 'Where']);
+  const dosed = await word([p('Doses', 'Title'), p('1. Caffeine', 'Heading1'), p('2.5 mg/kg caffeine', 'Heading2'), p('0.9 % NaCl flush', 'Heading2')].join(''));
+  assert.match(page(dosed), /## Caffeine\n[^]*### 2\.5 mg\/kg caffeine\n[^]*### 0\.9 % NaCl flush/);
+
+  // Words in a field, and words that used to be hidden, are words.
+  const field = await word(`<w:p>${r('Give ')}<w:fldSimple w:instr=" DOCPROPERTY dose ">${r('5 mg')}</w:fldSimple><w:r><w:rPr><w:rPrChange w:id="1" w:author="A"><w:rPr><w:vanish/></w:rPr></w:rPrChange></w:rPr><w:t xml:space="preserve"> now</w:t></w:r></w:p>`);
+  assert.match(page(field), /Give 5 mg now/);
 
   // A file whose writer made headings by making them bold.
   const bold = await word(p(r('Before:', '<w:b/>')) + p('Ask.') + p(r('Stop at once.', '<w:b/>')));

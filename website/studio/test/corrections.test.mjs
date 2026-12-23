@@ -137,3 +137,56 @@ test('a link and a title changed in Word', async () => {
   const found = await compare(PAGE, word, options);
   assert.equal(correct(PAGE, found, all(found), toPage), PAGE.replace('# Consent', '# Asking for consent').replace('[the form]', '[the short form]'));
 });
+
+const DOSES = `# Doses
+
+| Baby | Dose | Again |
+| --- | --- | --- |
+| Term | 5 | 10 |
+| Preterm | 10 | 20 |
+| Small | 20 | 5 |
+
+10<sup>6</sup> cells per ml, or 10⁶ in short, and 106 rooms.
+
+* [ ] Ask the parents
+* [x] Check the camera
+`;
+const cell = (n, words) => (xml) => {
+  let k = 0;
+  return xml.replace(/(<w:tc>.*?<w:t[^>]*>)([^<]*)(<\/w:t>)/gs, (all, a, was, b) => (k++ === n ? `${a}${words}${b}` : all));
+};
+
+test('a dose in a table is compared with the dose in its place', async () => {
+  // 5 becomes 10, which stands beside it and below it as well.
+  const found = await compare(DOSES, await sent(DOSES, cell(4, '10')), options);
+  assert.deepEqual([told(found), found.moved], [[['edit', '', '5', '10']], 0]);
+  assert.equal(correct(DOSES, found, all(found)), DOSES.replace('| Term | 5 | 10 |', '| Term | 10 | 10 |'));
+
+  // She changed another cell herself since: hers stays, and what could be either's isn't ticked.
+  const mine = DOSES.replace('| Small | 20 | 5 |', '| Small | 25 | 5 |');
+  const word = await sent(DOSES, cell(4, '10'));
+  const both = await compare(mine, word, options);
+  assert.deepEqual(both.changes.map((c) => [c.was, c.now, c.both]), [['5', '10', 'perhaps']]);
+  const fresh = await compare(mine, await sent(DOSES, cell(4, '7')), options);
+  assert.deepEqual(fresh.changes.map((c) => [c.was, c.now, c.both]), [['5', '7', false]]);
+
+  // A row less, and a dose changed in the row above it.
+  const less = await compare(DOSES, await sent(DOSES, (xml) => cell(5, '15')(xml).replace(paragraphRow('Preterm'), '')), options);
+  assert.equal(correct(DOSES, less, all(less)), DOSES.replace('| Term | 5 | 10 |', '| Term | 5 | 15 |').replace('| Preterm | 10 | 20 |\n', ''));
+});
+const paragraphRow = (words) => new RegExp(`<w:tr>(?:(?!<w:tr>).)*?${words}.*?</w:tr>`, 's');
+
+test('a power, a tick and a caption', async () => {
+  const power = await compare(DOSES, await sent(DOSES, (xml) => xml.replace('106 rooms', '10⁶ rooms')), options);
+  assert.equal(power.changes.length, 1);
+  assert.equal(correct(DOSES, power, all(power)), DOSES.replace('106 rooms', '10⁶ rooms'));
+  const less = await compare(DOSES, await sent(DOSES, (xml) => xml.replace('or 10⁶ in short', 'or 105 in short')), options);
+  assert.equal(correct(DOSES, less, all(less)), DOSES.replace('or 10⁶ in short', 'or 105 in short'));
+
+  const tick = await compare(DOSES, await sent(DOSES, (xml) => xml.replace('☐', '☒')), options);
+  assert.deepEqual(told(tick), [['edit', 'tick', '☐ Ask the parents', '☒ Ask the parents']]);
+
+  const picture = '# P\n\n<figure><img src="a.png" alt=""><figcaption><p>Mask &#x26; bag, SpO2 &#x3C; 90</p></figcaption></figure>\n';
+  const caption = await compare(picture, await sent(picture, (xml) => xml.replace('Mask', 'Masks')), options);
+  assert.match(correct(picture, caption, all(caption)), /<p>Masks &(#x26|amp); bag, SpO2 &(#x3C|lt); 90<\/p>/);
+});

@@ -25,6 +25,19 @@ export function kindOf(b) {
   return null;
 }
 
+/** Does it move? A canvas would keep only the first of its pictures. */
+function moves(b, kind) {
+  if (kind === 'image/webp') return String.fromCharCode(...b.subarray(12, 16)) === 'VP8X' && !!(b[20] & 2);
+  if (kind !== 'image/png') return false;
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  for (let at = 8; at + 12 <= b.length; at += 12 + v.getUint32(at)) {
+    const part = String.fromCharCode(...b.subarray(at + 4, at + 8));
+    if (part === 'acTL') return true;
+    if (part === 'IDAT') return false;
+  }
+  return false;
+}
+
 /**
  * A chosen picture → { blob, ext, place }, ready to store. `as`: the kind it has
  * to stay, when it takes the place of a file with that name.
@@ -41,21 +54,30 @@ export async function makeReady(file, { as } = {}) {
   try {
     const raw = new Uint8Array(await file.arrayBuffer());
     const kind = kindOf(raw);
-    const { bytes, place, turned } = withoutCameraData(raw);
+    const { bytes, place, followed } = withoutCameraData(raw);
     const { width, height } = bitmap;
     const { w, h } = fitWithin(width, height);
-    const clean = w === width && !turned && EXT[kind] && (!as || as === kind) ? new Blob([bytes], { type: kind }) : null;
-    if (clean && clean.size <= KEEP_UNDER) return { blob: clean, ext: EXT[kind], place };
+    const still = !moves(raw, kind);
+    if (!still && as && as !== kind) throw new Error(`${file.name} moves, and it would stand still under this name. Add it as a new file, and choose that one on the page.`);
+    const clean = (w === width || !still) && followed && EXT[kind] && (!as || as === kind) ? new Blob([bytes], { type: kind }) : null;
+    if (clean && (!still || clean.size <= KEEP_UNDER)) return { blob: clean, ext: EXT[kind], place };
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(bitmap, 0, 0, w, h);
+    /** A JPEG can't be see-through: without this it would be black there. */
+    const jpeg = () => {
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      return encode(canvas, 'image/jpeg', 0.88);
+    };
     // A browser that can't write WebP hands back a PNG: fine for a
     // drawing (it may be see-through), far too large for a photo.
-    let blob = await encode(canvas, as || 'image/webp', as === 'image/jpeg' ? 0.88 : 0.86);
-    if (!as && blob?.type !== 'image/webp' && kind !== 'image/png') blob = await encode(canvas, 'image/jpeg', 0.88);
+    let blob = as === 'image/jpeg' ? await jpeg() : await encode(canvas, as || 'image/webp', 0.86);
+    if (!as && blob?.type !== 'image/webp' && kind !== 'image/png') blob = await jpeg();
     if (clean && (!blob || blob.size >= clean.size || (as && blob.type !== as))) blob = clean;
     if (!blob || !EXT[blob.type] || (as && blob.type !== as)) throw new Error(`${file.name} couldn’t be made ready for the site.`);
     return { blob, ext: EXT[blob.type], place };
@@ -89,7 +111,8 @@ export async function readyFile(file, { keepName } = {}) {
     const out = await withoutPlaces(raw);
     return { file: out ? new File([out], file.name, { type: file.type }) : file, place: !!out };
   }
-  const { bytes, place } = withoutCameraData(raw);
+  const { bytes, place, followed } = withoutCameraData(raw);
+  if (!followed) toast(`The Studio can’t read ${file.name} to its end, so it may still say when and where it was made. Save it anew with another program to be sure.`, { timeout: 12000 });
   return { file: bytes === raw ? file : new File([bytes], file.name, { type: file.type }), place };
 }
 
@@ -104,6 +127,15 @@ export async function inside(bytes, name) {
   return { ...seen, name, found: insideAs(seen) };
 }
 
+/** One question at a time: two at once, and the first would never be answered. */
+let asking = Promise.resolve();
+const ask = (seen) => {
+  const mine = asking.then(() => new Promise((answer) => ui.set({ inside: { ...seen, answer } })));
+  // (A moment between two, or a double click answers both.)
+  asking = mine.then(() => new Promise((next) => setTimeout(next, 300)));
+  return mine;
+};
+
 /**
  * Before a document goes on the site: shows her what else is in it, if there is
  * anything. → false when she'd rather not add it.
@@ -113,7 +145,7 @@ export async function mayGo(file) {
   const seen = await inside(new Uint8Array(await file.arrayBuffer()), file.name).catch(() => null);
   if (!seen || seen.closed) toast(`The Studio can’t look inside ${file.name}. Check for yourself that it holds no comments, hidden parts or cropped pictures that aren’t meant for others.`, { timeout: 12000 });
   if (!seen?.found.length) return true;
-  return new Promise((answer) => ui.set({ inside: { ...seen, answer } }));
+  return ask(seen);
 }
 
 export const PLACE_OUT = 'It said where it was made; that is taken out.';

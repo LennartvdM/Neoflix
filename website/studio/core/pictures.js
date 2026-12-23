@@ -50,8 +50,13 @@ export function pictureName(fileName, ext, taken = new Set(), random = Math.rand
   return name;
 }
 
-/** The size to draw a w×h picture at so neither side passes `max`; never larger than it is. */
+/**
+ * The size to draw a w×h picture at so neither side passes `max`; never larger
+ * than it is. A flowchart far longer than it is wide would become unreadable:
+ * for such a one the short side counts.
+ */
 export function fitWithin(w, h, max = MAX_SIDE) {
-  const k = Math.min(1, max / Math.max(w, h));
+  const [short, long] = [Math.min(w, h), Math.max(w, h)];
+  const k = Math.min(1, long > 2.2 * short ? Math.min(max / short, (3 * max) / long) : max / long);
   return { w: Math.max(1, Math.round(w * k)), h: Math.max(1, Math.round(h * k)) };
 }
