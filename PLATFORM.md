@@ -165,7 +165,8 @@ What ties it to Neoflix, largest first:
 - [x] What a colleague changed in that file, back onto its page: shown passage by passage, for the editor to take or leave. See the log.
 - [ ] A new row in a table and a new picture from such a file, put on the page as well; now the editor does those.
 - [x] A photo or film no longer says where and when it was made. See the log.
-- [ ] Documents to download (PowerPoint, PDF) name who wrote them, and may hold comments: show an editor what is in one before it is stored.
+- [x] Documents to download may hold more than you see: an editor is shown what, before it is stored. See the log.
+- [ ] Site health could name the documents that hold comments or cropped pictures, for sites with many.
 - [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
@@ -1155,3 +1156,8 @@ that fault too. *Not tried:* Word itself, and Google Docs, which may take the nu
 picture, and hard for a film, which can't be made again in a browser. *Built:* one function that keeps only the parts of a file that draw it. A film keeps its length and has those parts blanked, an action camera's track with the place of every second included. The Studio uses it before anything is stored and says when there was a place; the build uses it for the copy on the site, which also covers
 files from before. Large photos become smaller on the way, as they already did elsewhere. *Proved:* on all 68 pictures and films here, picture and sound are the same to the last bit; photos and films made with a place in them, added, pasted and put in place of another file in a browser: nothing left, the right way up, small letters still sharp. *Learned:* a promise in a comment ("what the
 camera wrote is gone") held for most files and not for all; only a file made for the purpose showed it. *Not tried:* a file straight from an iPhone or an action camera; the shapes come from their descriptions. *Left:* WebM films and documents.
+
+**2026-12-23, what else is in a document.** *Expected:* the names of authors, and now and then a comment. *Found:* the one presentation on the site has twelve cropped pictures, each still whole in the file, and notes under three slides; nothing in them that matters, but nobody could have known that. *Built:* before a PowerPoint, Word, Excel or PDF file goes on the site, the
+Studio shows what it holds besides what you see: whole pictures with the part cut away in red, notes, comments, hidden slides, sheets, rows and words, deleted text, attachments, and the sheet behind a chart or pivot table, each with how to take it out. She chooses; the Studio takes nothing out itself, as notes are often meant to be there. Only the place in a document's photos goes, as in
+any photo. The same look is a button at a file that is there already, and a paper's PDF passes it too. *Proved:* on files made by five other programs, resaved by LibreOffice among them; the six papers raise nothing. *Learned:* a clean file must pass without a word, or nobody reads the dialog when it counts: an author's name alone doesn't open it. In a PDF the author is often who set
+the type, so it isn't mentioned. *Dead end:* pictures by address stayed blank under the Studio's own security rules; they are drawn on a canvas, and the rules stay as they are. *Not tried:* files saved by Microsoft Office itself other than that presentation. *Left:* OpenDocument, Keynote and the old .doc and .ppt: the Studio says it can't look inside.

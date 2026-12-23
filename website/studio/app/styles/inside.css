@@ -1,0 +1,13 @@
+/* What else is in a document (components/InsideDialog.jsx). */
+.st-inside { display: grid; gap: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.st-inside p { margin: 0; }
+.st-inside ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--st-border); border-radius: 10px; }
+.st-inside li { display: grid; gap: 4px; padding: 12px 14px; }
+.st-inside li + li { border-top: 1px solid var(--st-border); }
+.st-inside strong { font-weight: 600; }
+.st-inside :is(small, li > span, .st-inside-author) { color: var(--st-text-2); font-size: 13px; }
+.st-inside q { padding-left: 10px; border-left: 2px solid var(--st-border-strong); quotes: none; }
+.st-inside-crops { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); align-items: start; gap: 8px; margin: 4px 0; }
+.st-inside-crop { position: relative; display: block; overflow: hidden; border-radius: 4px; }
+.st-inside-crop canvas { display: block; width: 100%; }
+.st-inside-crop i { position: absolute; outline: 2px solid #fff; box-shadow: 0 0 0 999px rgb(190 30 30 / 0.45); }

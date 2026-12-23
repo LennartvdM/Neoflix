@@ -10,7 +10,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Upload, Search, FileText, Image as ImageIcon, Film, File as FileIcon, Check } from 'lucide-react';
 import { createStore, useStore } from '../state/store.js';
-import { PLACE_OUT, readyFile } from '../lib/ready.js';
+import { mayGo, PLACE_OUT, readyFile } from '../lib/ready.js';
 import { listFiles, useFiles, writeBinary } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
@@ -70,14 +70,13 @@ export async function uploadFiles(files) {
   let places = 0;
   for (const chosen of files) {
     let file = chosen;
+    let place = false;
     if (chosen.size > MAX_UPLOAD && !/^image\//.test(chosen.type)) {
       toast(tooLarge(chosen), { tone: 'error', timeout: 8000 });
       continue;
     }
     try {
-      const ready = await readyFile(chosen);
-      file = ready.file;
-      if (ready.place) places += 1;
+      ({ file, place } = await readyFile(chosen));
     } catch (e) {
       toast(e.message, { tone: 'error', timeout: 8000 });
       continue;
@@ -86,12 +85,14 @@ export async function uploadFiles(files) {
       toast(tooLarge(file), { tone: 'error', timeout: 8000 });
       continue;
     }
+    if (!(await mayGo(file))) continue;
     const name = uniqueAssetName(file.name, taken);
     taken.add(name);
     await writeBinary(assetPath(name), await readFileAsBase64(file));
     names.push(name);
+    if (place) places += 1;
   }
-  if (names.length) toast(`Added ${names.length === 1 ? `“${names[0]}”` : `${names.length} files`} — saved with your next save.${places ? ` ${places === 1 && names.length === 1 ? PLACE_OUT : `${places} of them said where they were made; that is taken out.`}` : ''}`, { timeout: places ? 8000 : undefined });
+  if (names.length) toast(`Added ${names.length === 1 ? `“${names[0]}”` : `${names.length} files`} — saved with your next save.${places ? ` ${names.length === 1 ? PLACE_OUT : `In ${places} of them it said where a photo or film was made; that is taken out.`}` : ''}`, { timeout: places ? 8000 : undefined });
   return names;
 }
 

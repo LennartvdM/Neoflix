@@ -12,7 +12,7 @@ import { base64ToBytes, bytesToBase64, gitBlobSha } from '../lib/gitsha.js';
 /** Inflate a zlib stream in the browser. PDF streams often carry a byte
  *  or two after the compressed data, which DecompressionStream reports
  *  as an error at the very end — by then the output is complete, so keep it. */
-async function inflate(data) {
+export async function inflate(data) {
   const ds = new DecompressionStream('deflate');
   const writer = ds.writable.getWriter();
   writer.write(data).catch(() => {});

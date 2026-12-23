@@ -27,6 +27,7 @@ import { useWs, getBackend, writeBinary, deleteFile, discard } from '../state/wo
 import { shortAuthors, doiUrl, formatDate, isDate, yearOf, licenceInfo } from '../../../pages/publications/paper.js';
 import { publicationsTabs, planPublicationsMove, singleMove } from './sortTabs.js';
 import { useSortable } from '../lib/useSortable.js';
+import { mayGo } from '../lib/ready.js';
 import { formatBytes } from '../lib/assets.js';
 import { lookupDoi, suggestions } from './crossref.js';
 import AddPaper from './AddPaper.jsx';
@@ -478,6 +479,7 @@ function PdfTab({ records, id, record, slug }) {
     }
     const facts = await pdfFacts(new Uint8Array(await file.arrayBuffer()));
     if (!facts.pdf) return toast(`${file.name} isn’t really a PDF, whatever its name says. Download it again from the publisher.`, { tone: 'error' });
+    if (!(await mayGo(file))) return undefined;
     await writeBinary(path, await fileToBase64(file));
     if (!has) records.set(`publicationRecords.${id}.pdf`, src);
     toast(`New PDF ready: ${facts.pages ? `${facts.pages} pages, ` : ''}${facts.size} — published with your next save`);

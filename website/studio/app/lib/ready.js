@@ -7,6 +7,8 @@
  */
 import { withoutCameraData } from '../../../scripts/lib/camera-data.mjs';
 import { fitWithin, KEEP_UNDER } from '../../core/pictures.js';
+import { toast } from '../components/toast.js';
+import { ui } from '../state/ui.js';
 import { formatBytes } from './assets.js';
 
 const MAX_INPUT = 40 * 1024 * 1024;
@@ -82,8 +84,36 @@ export async function readyFile(file, { keepName } = {}) {
     const name = TYPE[extOf(file.name)] === blob.type ? file.name : `${file.name.replace(/\.[^.]*$/, '') || 'picture'}.${ext}`;
     return { file: new File([blob], name, { type: blob.type }), place };
   }
+  if (/\.(pptx|ppsx|potx|pptm|docx|docm|dotx|xlsx|xlsm|xltx)$/i.test(file.name)) {
+    const { withoutPlaces } = await import('../../core/insideFile.js');
+    const out = await withoutPlaces(raw);
+    return { file: out ? new File([out], file.name, { type: file.type }) : file, place: !!out };
+  }
   const { bytes, place } = withoutCameraData(raw);
   return { file: bytes === raw ? file : new File([bytes], file.name, { type: file.type }), place };
+}
+
+const DOCUMENT = /\.(pptx?|pps|ppsx|potx|pptm|docx?|docm|dotx|xlsx?|xlsm|xltx|pdf|od[tps]|key|pages|numbers|rtf|zip)$/i;
+/** By its name: something with more in it than you see, perhaps. */
+export const isDocument = (name) => DOCUMENT.test(name);
+
+/** What a document holds besides what you see (core/insideFile.js). */
+export async function inside(bytes, name) {
+  const [{ lookInside, insideAs }, { inflate }] = await Promise.all([import('../../core/insideFile.js'), import('../site/paperPdf.js')]);
+  const seen = await lookInside(bytes, { inflate });
+  return { ...seen, name, found: insideAs(seen) };
+}
+
+/**
+ * Before a document goes on the site: shows her what else is in it, if there is
+ * anything. → false when she'd rather not add it.
+ */
+export async function mayGo(file) {
+  if (!isDocument(file.name)) return true;
+  const seen = await inside(new Uint8Array(await file.arrayBuffer()), file.name).catch(() => null);
+  if (!seen || seen.closed) toast(`The Studio can’t look inside ${file.name}. Check for yourself that it holds no comments, hidden parts or cropped pictures that aren’t meant for others.`, { timeout: 12000 });
+  if (!seen?.found.length) return true;
+  return new Promise((answer) => ui.set({ inside: { ...seen, answer } }));
 }
 
 export const PLACE_OUT = 'It said where it was made; that is taken out.';

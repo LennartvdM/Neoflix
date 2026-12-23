@@ -10,7 +10,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Upload, CloudUpload, Search, LayoutGrid, List, ArrowUpDown, Image as ImageIcon, Film, FileText, File as FileIcon, Presentation,
-  FileSpreadsheet, FileArchive, Copy, Trash2, FileUp, Download, Undo2, Play, CheckCircle2, ArrowRight, Info, X,
+  FileSpreadsheet, FileArchive, Copy, Trash2, FileUp, Download, Undo2, Play, CheckCircle2, ArrowRight, Info, ScanSearch, X,
 } from 'lucide-react';
 import { useWs, writeBinary, deleteFile, discard, assetUrl } from '../state/workspace.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -18,7 +18,9 @@ import { useRoute, href } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetName, assetPath, formatBytes, readFileAsBase64 } from '../lib/assets.js';
-import { PLACE_OUT, isPicture, readyFile } from '../lib/ready.js';
+import { fileBytes } from '../lib/takeCopy.js';
+import { ui } from '../state/ui.js';
+import { inside, isDocument, isPicture, mayGo, PLACE_OUT, readyFile } from '../lib/ready.js';
 import { uploadFiles } from '../components/pickers.jsx';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { Button, Badge, Dialog, Empty, Segmented, Menu, Spinner, useAsk, toast, Presence } from '../components/ui.jsx';
@@ -578,6 +580,7 @@ function Detail({ item, pages, pagesReady, onClose }) {
     setBusy('replace');
     try {
       const ready = await readyFile(file, { keepName: item.name });
+      if (!(await mayGo(ready.file))) return;
       await writeBinary(item.path, await readFileAsBase64(ready.file));
       setDims(null);
       setPlay(false);
@@ -625,6 +628,19 @@ function Detail({ item, pages, pagesReady, onClose }) {
       else toast(`Deleted “${item.name}” — it goes with your next save`, { action: { label: 'Undo', onClick: () => discard(item.path) } });
     } catch (e) {
       toast(`Couldn’t delete the file: ${e?.message || e}`, { tone: 'error' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const lookIn = async () => {
+    setBusy('inside');
+    try {
+      const bytes = await fileBytes(item.path, url);
+      if (!bytes) throw new Error('it didn’t come in. Try again in a moment.');
+      ui.set({ inside: await inside(bytes, item.name) });
+    } catch (e) {
+      toast(`Couldn’t look inside “${item.name}”: ${e?.message || e}`, { tone: 'error' });
     } finally {
       setBusy(null);
     }
@@ -700,6 +716,11 @@ function Detail({ item, pages, pagesReady, onClose }) {
               <Glyph size={44} strokeWidth={1.4} aria-hidden="true" />
               <span className="st-media-ext">{extOf(item.name) || 'file'}</span>
               <span className="st-small st-muted">No preview for this type — download it to have a look.</span>
+              {isDocument(item.name) && !deleted && (
+                <Button size="sm" icon={ScanSearch} onClick={lookIn} loading={busy === 'inside'} disabled={!!busy}>
+                  What else is in it?
+                </Button>
+              )}
             </div>
           )}
         </div>

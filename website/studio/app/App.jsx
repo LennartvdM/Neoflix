@@ -38,6 +38,7 @@ const HistoryView = lazyView(() => import('./views/HistoryView.jsx'));
 const CommandPalette = lazyView(() => import('./components/CommandPalette.jsx'));
 const Shortcuts = lazyView(() => import('./components/Shortcuts.jsx'));
 const WordDialog = lazyView(() => import('./components/WordDialog.jsx'));
+const InsideDialog = lazyView(() => import('./components/InsideDialog.jsx'));
 const CorrectionsDialog = lazyView(() => import('./components/CorrectionsDialog.jsx'));
 const QrDialog = lazyView(() => import('./components/QrDialog.jsx'));
 
@@ -92,6 +93,7 @@ function Frame({ viaStage }) {
   const shortcuts = useUi((s) => s.shortcuts);
   const qr = useUi((s) => s.qr);
   const word = useUi((s) => s.word);
+  const inside = useUi((s) => s.inside);
   const corrections = useUi((s) => s.corrections);
   const preview = useSettings((s) => s.preview);
   const sitePreview = useSettings((s) => s.sitePreview);
@@ -192,6 +194,9 @@ function Frame({ viaStage }) {
         </Presence>
         <Presence when={!!corrections} ms={200}>
           <CorrectionsDialog />
+        </Presence>
+        <Presence when={!!inside} ms={200}>
+          <InsideDialog />
         </Presence>
         <Presence when={!!qr} ms={200}>
           <QrDialog />

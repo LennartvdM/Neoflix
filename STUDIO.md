@@ -341,6 +341,12 @@ page's date follows the switch.
   is used, and which are unused. Upload, replace or delete. A picture or film is
   made ready first, here and on a page alike (`app/lib/ready.js`): what the camera
   wrote in it is out, and a picture is at most 2000 pixels wide or high.
+- **What else is in a document**: before a PowerPoint, Word, Excel or PDF file goes on
+  the site, the Studio shows what it holds besides what you see: notes, comments,
+  hidden slides or sheets, deleted text, the part of a picture that was cropped away, the
+  sheet behind a chart. She adds it or she doesn't; nothing is taken out for her but the
+  place in its photos. For a file that is there already: the button in Files & media
+  (`core/insideFile.js`, `InsideDialog.jsx`).
 - **QR code…** in a page's menu, beside the title of the site's own pages, and in
   the palette: the page's address as a code for paper, with or without its title,
   as a PNG or an SVG (`core/qr.js`). It leads straight to the site, through

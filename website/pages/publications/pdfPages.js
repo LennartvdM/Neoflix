@@ -22,7 +22,7 @@ const PAGES = /\/Type\s*\/Pages(?![A-Za-z])/;
 const COUNT = /\/Count\s+(\d+)/;
 
 /** Latin-1 view of the bytes: one character per byte, so offsets line up. */
-function latin1(bytes) {
+export function latin1(bytes) {
   let out = '';
   for (let i = 0; i < bytes.length; i += 0x8000) {
     out += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
@@ -54,7 +54,7 @@ function rootCount(text) {
 }
 
 /** The PDF with every stream's body blanked out, plus the streams. */
-function splitStreams(text) {
+export function splitStreams(text) {
   const streams = [];
   const re = /stream\r?\n/g;
   let plain = '';
