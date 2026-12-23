@@ -66,6 +66,7 @@ It comes as the third try, about 32 seconds in, and once in every round of nine 
 **Found on the way:** a ball for a hand can't point at us, so there is a finger for as long as
 it points. Four steps a second is trembling, two is walking. And a head that follows someone
 while its body turns away flips over at half a turn: the eyes let go first, then the body turns.
+And whoever scrolls on halfway sent the doctor right through the two of them: they now hop aside.
 
 ### 84. A virus over the table (2026-12-23)
 

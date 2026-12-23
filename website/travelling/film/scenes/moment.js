@@ -314,6 +314,16 @@ export default function moment({ scene }) {
   const finger = pill(0.046, 0.18, clay('#ffffff'));
   place.add(finger);
   const AHEAD = v3(0, 1, 0);
+  // He sets off, right through where they stand: they hop aside, to us, or back if they had hardly left.
+  let leftAt = null;
+  const goesTo = {};
+  const aside = (who, p, left, clock) => {
+    if (!left) return;
+    goesTo[who] ??= p.z > 1.45 ? 1.0 : -0.45 * seg(p.z, 0.8, 1.3);
+    const k = seg(clock - leftAt, 0, 0.26);
+    p.z += goesTo[who] * k;
+    p.y += 0.16 * Math.abs(goesTo[who]) * Math.sin(Math.PI * k);
+  };
   let guy = { ...BEHIND }; // how the one behind stands
 
   return {
@@ -332,6 +342,11 @@ export default function moment({ scene }) {
       const hand = rest ? piece(wants(now - DONE)) : now; // where in the hand's piece they are
       cam.holds = rest;
       cam.beat = [1.9, 3.1, 4.9, 6.2, 7.6, 9.6, 12.4, 15.4].filter((at) => now > at).length;
+      if (!left) {
+        leftAt = null;
+        delete goesTo.they;
+        delete goesTo.across;
+      } else leftAt ??= clock;
       const there = left || !again ? 0 : away; // back again: they stand where they stood
       place.position.x = there;
       const comes = (i) => {
@@ -403,6 +418,7 @@ export default function moment({ scene }) {
             const { up: y, sways } = walks(m.steps);
             onWay('they', m.way, spot);
             Object.assign(p, { x: spot.x, z: spot.z, y: p.y + y, roll: p.roll + sways });
+            aside('they', p, left, clock);
           }
         }
         const there_ = clamp(m.stool);
@@ -495,6 +511,7 @@ export default function moment({ scene }) {
           const { up: y, sways } = walks(goes.steps);
           onWay('across', goes.way, spot);
           Object.assign(p, { x: spot.x, z: spot.z, y: goes.y + y, roll: sways, turn: goes.turn, lean: goes.lean });
+          aside('across', p, left, clock);
         }
         const hands = at(p, { x: 0.1, z: 0.7 }, 0.75);
         const face = at(p, pose, -0.1);
