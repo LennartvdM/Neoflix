@@ -133,6 +133,29 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     tick();
     return () => cancelAnimationFrame(raf);
   }, [name, gone, cue >= 2]);
+  // Things that open: whoever points at one, or presses it, looks in there (`opens` in captions.js).
+  const opens = at.opens && cue >= 1 && !gone ? at.opens : null;
+  const openRef = useRef([]);
+  const [pressed, setPressed] = useState(-1);
+  const picks = (n) => flightRef.current.picks?.(said.scene, n);
+  useEffect(() => {
+    if (!opens) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      opens.forEach(([x, y, z, w, h], n) => {
+        const el = openRef.current[n];
+        const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
+        if (!el || !a || !b) return;
+        Object.assign(el.style, { left: `${a.x.toFixed(1)}px`, top: `${a.y.toFixed(1)}px`, width: `${(b.x - a.x).toFixed(1)}px`, height: `${(b.y - a.y).toFixed(1)}px` });
+      });
+    };
+    tick();
+    return () => {
+      cancelAnimationFrame(raf);
+      picks(-1);
+    };
+  }, [name, !!opens]);
   const on = (n) => (cue >= n ? ' on' : '');
   const turn = said.turn ? <p className={`trv-words__turn${on(2)}`}>{said.turn}</p> : null;
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
@@ -170,6 +193,21 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
         <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
       )) : null}
       {at.edge ? edge : null}
+      {opens ? opens.map((_, n) => (
+        <button
+          key={said.parts[n]}
+          type="button"
+          className="trv-opens"
+          ref={(el) => (openRef.current[n] = el)}
+          aria-label={`Look in: ${said.parts[n]}`}
+          aria-pressed={pressed === n}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && picks(n)}
+          onPointerLeave={(event) => event.pointerType === 'mouse' && picks(pressed)}
+          onFocus={(event) => event.target.matches(':focus-visible') && picks(n)}
+          onBlur={() => { setPressed(-1); picks(-1); }}
+          onClick={() => { const next = pressed === n ? -1 : n; setPressed(next); picks(next); }}
+        />
+      )) : null}
     </div>
   );
 }

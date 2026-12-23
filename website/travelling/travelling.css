@@ -635,6 +635,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    light goes with them, for where somebody walks behind them. */
 .trv-words { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 /* Their room takes them along out of sight; in the same room (another unit) they make way at once. */
+.trv-opens { position: absolute; z-index: 1; padding: 0; border: 0; background: none; border-radius: 22px; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.trv-opens:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .trv-words.gone { animation: trv-gone 0.8s 0.5s ease-in both; }
 .trv-words.gone.stays { animation: trv-gone 0.35s ease-out both; }
 @keyframes trv-gone { to { opacity: 0; } }

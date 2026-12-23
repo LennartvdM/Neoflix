@@ -50,7 +50,7 @@ const STORY = {
   plan: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.4, 1.2] },
   together: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.6, 3.8] },
   packet: { film: [0.645, 0.52, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.4], on: [[-3.45, 2.0, -2.3], [0, 4.75, -3.2], [3.2, 2.8, -1.8]], stalk: [10, 10, 10] },
-  wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-2.8, 2.95, 0.4], [0.05, 3.85, -1.2], [2.9, 2.95, 0.4]], stalk: [10, 10, 10] },
+  wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-3.05, 3.01, -0.9], [0, 3.01, -0.95], [3.05, 3.01, -0.9]], stalk: [10, 10, 10], opens: [[-3.05, 0.36, -0.5, 2.5, 2.35], [0, 0.36, -0.5, 3.2, 2.35], [3.05, 0.36, -0.5, 2.5, 2.35]] },
   teach: { film: [0.645, 0.51, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2.2] },
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2] },
   // The questions they will meet are laid along the foot (world.js, laidOut).
@@ -101,7 +101,7 @@ function upright(scene, story, unit) {
   const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, edge: null, on: null, at: STORY[scene]?.at || [-0.6, 0.5] };
+  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, edge: null, on: null, opens: STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
 export function arrange(scene, unit = 0) {
@@ -120,6 +120,7 @@ export function arrange(scene, unit = 0) {
     at: a.at || [-0.6, 0.5],
     on: a.on || null,
     stalk: a.stalk,
+    opens: a.opens,
   };
 }
 export const ARRANGED = { story: Object.keys(STORY), questions: Object.keys(ANSWERS) };

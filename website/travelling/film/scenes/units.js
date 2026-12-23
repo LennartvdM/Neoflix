@@ -4,10 +4,12 @@
  * come "all the data and consent questions that arise".) Over each of the
  * four stands that question, until their threads begin.
  *
- * JOURNEY. The recording goes back from us, and more
- * room comes into view: another recording beside it, and another, and
- * another. It was one of four. On each a unit's own head camera, all still
- * running: the same work, each in its own way, other hands, another tempo.
+ * JOURNEY. They fetch the recording from behind the whiteboard, come out at
+ * its other end with it over their head, and carry it to where the others
+ * are: three such recordings, each on its foot with its own people before it,
+ * and one foot still bare. They hang it on that, and step back among theirs.
+ * It was one of four. On each a unit's own head camera, all still running:
+ * the same work, each in its own way, other hands, another tempo.
  * PLACE. The four stand round one floor. A thread leaves one of them,
  * crosses to the next, and that one's leaves for the third: they watch
  * each other's, until the circle is closed. Then one of the four, each
@@ -19,27 +21,32 @@
  * neighbours to have a look for themselves, and is made room for.
  */
 import * as THREE from 'three';
-import { HEAD, ROLE, capGeometry, clamp, clay, ease, grow, mix, person, query, seg, span, thread, v3 } from '../kit.js';
-import { SCREEN_DEEP } from '../hero.js';
-import { OPEN, headcam } from '../headcam.js';
-import { screenOf } from '../carry.js';
+import { HEAD, INK, ROLE, capGeometry, clamp, clay, ease, grow, mesh, mix, person, pill, query, seg, span, thread, v3 } from '../kit.js';
+import { headcam } from '../headcam.js';
+import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
+import { poses } from '../acting.js';
 import { glances, improv } from '../improv.js';
+import { MEETS, thinker } from '../thinker.js';
+import { bake, together } from './changed-bits.js';
 import { facing } from './together.js';
 
-const JOURNEY = 5;
+const JOURNEY = 6.9;
+const WAITS = 1.75; // till they have it, behind the board
+const ARRIVES = 3.2;
+const WALK = [0.1, WAITS + ARRIVES + 0.1];
+const HANGS = [5.05, 5.75];
 const ROUND = 14; // the first: their threads go round, and one is asked
 const ASKED = 2.2; // the threads begin when that has been said
-const S = 0.8; // how large the four are
+const S = 0.7; // how large the four are
 
 /** Where the four stand, left to right; the second is the hero. */
 const PLACES = [
-  { x: -3.0, y: 1.12, z: 1.7, turn: 0.66 },
-  { x: -1.5, y: 2.2, z: -1.4, turn: 0.16 },
-  { x: 1.5, y: 2.2, z: -1.4, turn: -0.16 },
-  { x: 3.0, y: 1.12, z: 1.7, turn: -0.66 },
+  { x: -3.5, y: 2.2, z: 1.0, turn: 0.5 },
+  { x: -1.25, y: 2.55, z: -1.2, turn: 0.12 },
+  { x: 1.25, y: 2.55, z: -1.2, turn: -0.12 },
+  { x: 3.5, y: 2.2, z: 1.0, turn: -0.5 },
 ];
 const HERO = 1;
-const COMES = [1.8, 0, 1.2, 2.3];
 /** Whose thread goes to whom, in turn; together they go all the way round. */
 const VISITS = [[1, 2], [2, 0], [0, 3], [3, 1]];
 
@@ -50,8 +57,8 @@ const LIVES = improv({
   guest: [7.5, 9.5],
 }, { seed: 5, pause: [2, 5] });
 /** Who goes and has a look at the neighbours', and where they stand then. */
-const GUEST = 3;
-const LOOKS_IN = { x: -0.12, z: 1.15 };
+const GUEST = 1;
+const LOOKS_IN = { x: 0.22, z: 1.15 };
 
 /** Whose recording is on which: the second goes on from the scene before. */
 const TAKE = [1, 0, 2, 3];
@@ -107,19 +114,26 @@ function crowd(who) {
 
 /** Who stands before which: a place on the floor from the middle of their recording, in its own direction. */
 const PEOPLE = [
-  { of: HERO, tone: ROLE.other, at: [-0.42, 1.25] },
-  { of: HERO, tone: ROLE.nurse, at: [0.62, 1.75] },
-  { of: HERO, tone: ROLE.guide, at: [1.12, 1.3] },
-  { of: HERO, tone: ROLE.doctor, at: [0.06, 1.75] },
-  { of: 0, tone: ROLE.nurse, at: [-0.55, 1.35] },
-  { of: 0, tone: ROLE.doctor, at: [0.4, 1.5] },
-  { of: 2, tone: ROLE.other, at: [-1.0, 1.4] },
-  { of: 2, tone: ROLE.nurse, at: [-0.4, 1.75] },
-  { of: 2, tone: ROLE.guide, at: [0.22, 1.4] },
-  { of: 3, tone: ROLE.doctor, at: [-0.45, 1.5] },
-  { of: 3, tone: ROLE.nurse, at: [0.5, 1.35] },
+  { of: HERO, tone: ROLE.nurse, at: [-0.82, 1.45] },
+  { of: HERO, tone: ROLE.guide, at: [0.8, 1.55] },
+  { of: 0, tone: ROLE.nurse, at: [-0.46, 1.75] },
+  { of: 0, tone: ROLE.doctor, at: [0.46, 1.9] },
+  { of: 2, tone: ROLE.other, at: [-0.4, 1.5] },
+  { of: 2, tone: ROLE.guide, at: [0.55, 1.4] },
+  { of: 3, tone: ROLE.other, at: [-0.46, 1.9] },
+  { of: 3, tone: ROLE.nurse, at: [0.46, 1.75] },
+  { of: HERO, tone: ROLE.doctor, at: [0, 1.75] }, // the one we came with
 ];
-const SMALL = 0.66; // people, beside the recordings
+const OURS = PEOPLE.length - 1;
+const SMALL = 0.94; // (as everybody is, a little further off)
+/** His way: behind the board, out at its other end with it over his head, and to the one foot that is still bare. */
+const BOARD = { x: 0.75, y: 2.45, z: -1.75 };
+const way_ = poses([
+  [0, { x: -2.35, z: -0.1 }], [0.55, { x: -2.75, z: -1.5 }, ease.sine], [0.75, { x: -2.4, z: -1.75 }], [WAITS - 0.15, { x: BOARD.x, z: BOARD.z }, ease.sine], [WAITS + 0.1, {}],
+  [WAITS + 0.8, { x: 0.8, z: BOARD.z }], [WAITS + 1.9, { x: 0.1, z: -0.3 }, ease.sine], [WALK[1] - 0.7, { x: -0.5, z: -0.2 }], [WALK[1], { x: PLACES[1].x, z: -0.55 }, ease.sine],
+]);
+const walksX = (t) => way_(t).x;
+const walksZ = (t) => way_(t).z;
 /** The short way round. */
 const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 /** How far each has to turn to face us, as they stand; whoever stands with their back to us keeps to that side. */
@@ -141,7 +155,19 @@ export default function units({ scene }) {
     group.add(b);
     return b;
   });
-  const folk = crowd(PEOPLE);
+  const who = thinker(scene);
+  // Each on its own foot: nothing hangs in the air.
+  const feet = PLACES.map((p) => {
+    const g = new THREE.Group();
+    const pole = pill(0.05, p.y, clay(INK.sky));
+    pole.position.y = p.y / 2;
+    const foot = mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.07, 40), clay(INK.sky));
+    foot.position.y = 0.035;
+    g.add(bake(together(pole, foot)));
+    group.add(g);
+    return g;
+  });
+  const folk = crowd(PEOPLE.slice(0, OURS));
   group.add(folk);
   const visits = VISITS.map(() => {
     const line = thread({ r: 0.026, steps: 90 });
@@ -161,9 +187,11 @@ export default function units({ scene }) {
   return {
     group,
     lens,
-    rides: true,
+    alone: 'back',
     journey: JOURNEY,
-    still: 13.5,
+    arrive: ARRIVES,
+    waits: WAITS,
+    still: 15.4,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
@@ -196,70 +224,72 @@ export default function units({ scene }) {
       const sends = VISITS.map((_, i) => sent(i));
       const calls = is('guest') ? span(act.k, 0.3, 2.2, T - 2.3, T - 0.3) : 0; // someone is over there
 
-      // ── it goes back from us ──
-      const go = seg(t, 0.2, 3.6, ease.sine);
+      // ── they bring it ──
+      const there = left ? 0 : away; // all of it stands there when they come
+      const f = strides(t, WALK[0], WALK[1], clock);
+      const hung = again ? 1 : seg(t, ...HANGS);
+      const back_ = again ? 1 : seg(t, HANGS[1] + 0.1, JOURNEY - 0.15, ease.sine);
+      const mine = PLACES[HERO];
+      let bears = null;
+      let screen = { ...mine, x: mine.x + there, ry: mine.turn, s: S };
+      if (!again) {
+        const [x, z] = [walksX(t), walksZ(t)];
+        const toe = span(t, HANGS[0] - 0.25, HANGS[0] + 0.3, HANGS[1] - 0.1, HANGS[1] + 0.2);
+        const dips = span(t, WAITS - 0.35, WAITS - 0.15, WAITS - 0.12, WAITS + 0.15);
+        bears = {
+          x, z, y: f.y, roll: f.roll, tall: 1 - 0.12 * dips + 0.1 * toe, lean: 0.12,
+          turn: mix(mix(mix(1.2, Math.PI / 2, seg(t, 0.3, 0.8)), Math.PI + 0.12, seg(t, WALK[1] - 0.5, WALK[1] + 0.1)), 0, 0),
+        };
+        const over_ = overhead({ x, y: f.y + 0.12 * toe, z }, { tilt: f.tilt, s: S });
+        const picks = seg(t, WAITS - 0.2, WAITS + 0.05);
+        screen = blend(blend({ x: BOARD.x, y: BOARD.y, z: BOARD.z, s: S }, over_, picks), screen, hung);
+      }
+      feet.forEach((g, i) => g.position.set(PLACES[i].x + there - 0.12 * Math.sin(PLACES[i].turn), 0, PLACES[i].z - 0.12 * Math.cos(PLACES[i].turn)));
       PLACES.forEach((p, i) => {
         const o = now4[i];
         o.ask = i === turnOf ? asked : 0;
-        const lift = 0.02 * Math.sin(clock * 0.6 + i * 1.7);
-        if (i === HERO) {
-          o.x = mix(0, p.x, go);
-          o.y = mix(OPEN.y, p.y, go) + lift * go;
-          o.z = mix(0, p.z, go);
-          o.turn = mix(0, p.turn, go);
-          o.s = mix(OPEN.s, S, go);
-        } else {
-          // From outside, already as large as it is, and out that way again.
-          const k = (again ? seg(e, 0.15, 1.5, ease.out) : seg(t, COMES[i], COMES[i] + 2.7, ease.out)) - 1.15 * out;
-          const side = Math.sign(p.x);
-          o.x = p.x + side * 5.2 * (1 - k);
-          o.y = p.y + lift;
-          o.z = p.z + 1.2 * clamp(1 - k);
-          o.turn = p.turn;
-          o.s = S;
-        }
+        Object.assign(o, { x: p.x, y: p.y, z: p.z, turn: p.turn, s: S });
         // The others lean over to the one that is asked, as one does over a fence.
         const over = Math.sign(PLACES[turnOf].x - p.x);
         o.nosy = i === turnOf ? 0 : nosy(Math.abs(turnOf - i));
         o.tilt = -0.09 * over * o.nosy;
-        // Asked: it turns to us, and comes a little nearer.
+        // Asked: it turns to us on its foot, and grows a little.
         const toUs = Math.atan2(-o.x, 15 - o.z);
         o.turn = mix(o.turn, toUs, 0.85 * o.ask);
-        o.z += (Math.abs(p.x) < 2 ? 1.1 : 0.5) * o.ask;
-        o.x *= 1 - (Math.abs(p.x) < 2 ? 0.15 : 0.06) * o.ask;
-        o.s *= 1 + 0.1 * o.ask;
+        o.s *= 1 + 0.08 * o.ask;
         if (boxes[i]) {
           const b = boxes[i];
           // (Who leaves has nothing recorded any more: what was not there yet does not come.)
-          b.visible = out < 0.99 && Math.abs(o.x) < 8 && (!out || film.has(TAKE[i]));
-          b.position.set(o.x, o.y, o.z);
+          b.visible = out < 0.99 && (!left || film.has(TAKE[i]));
+          b.position.set(o.x + there, o.y, o.z);
           b.rotation.set(0, o.turn, o.tilt);
           b.scale.setScalar(o.s);
           wanted.need[TAKE[i]] = b.visible;
         }
       });
       const h = now4[HERO];
-      Object.assign(hero, { x: h.x, y: h.y, z: h.z, ry: h.turn, rz: h.tilt, s: h.s, glass: 0, light: 0, deep: SCREEN_DEEP, doing: 0, hands: 0 });
+      Object.assign(hero, placed({ ...screen, ry: mix(screen.ry ?? 0, h.turn, hung), rz: mix(screen.rz ?? 0, h.tilt, hung), s: screen.s * (h.s / S) }));
       // The picture that was on, goes on.
       const came = out ? 0 : film.take(group);
-      const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)), clamp(out * 3));
+      const melt = Math.max(came * (1 - seg(e, 0.4, 1.2)) * (again ? 1 : 0), clamp(out * 3));
       const holds = film.holds(group);
       lens.on = out < 0.99;
       wanted.need[0] = holds && melt < 0.995;
-      wanted.first = go < 1;
+      wanted.first = hung < 1;
       if (holds) {
         film.on(clock);
         film.show({ melt, lit: 0, noted: 3 * (1 - clamp(out * 3)) });
       }
       // (Whoever holds the camera: operator.js.)
-      Object.assign(cam, { x: 0, y: 3.9, z: 14.9, ty: 1.7 });
+      const wide = again ? 1 : seg(t, WAITS + 1.2, WAITS + ARRIVES + 0.2, ease.sine); // four of them take more room than one
+      Object.assign(cam, { x: 0, y: mix(2.5, 3.7, wide), z: mix(12.4, 14.2, wide), ty: mix(1.5, 1.75, wide) });
 
       // ── what they all had to decide ──
       asks.forEach((o, i) => {
         const at = now4[i];
-        o.position.set(at.x, at.y + 1.32 * at.s + 0.1 + 0.04 * Math.sin(clock * 1.6 + i), at.z + 0.1);
+        o.position.set(at.x + there, at.y + 1.32 * at.s + 0.1 + 0.04 * Math.sin(clock * 1.6 + i), at.z + 0.1);
         o.rotation.y = 0.35 * Math.sin(clock * 0.8 + i * 1.3);
-        grow(o, (again ? 0 : seg(t, 3.0 + i * 0.25, 3.7 + i * 0.25, ease.out) * (1 - seg(now, 2.2 + i * 0.15, 2.8 + i * 0.15))) * (1 - clamp(out * 4)), 1.15);
+        grow(o, (again ? 0 : seg(t, JOURNEY - 1.3 + i * 0.25, JOURNEY - 0.8 + i * 0.25, ease.out) * (1 - seg(now, 2.2 + i * 0.15, 2.8 + i * 0.15))) * (1 - clamp(out * 4)), 1.15);
       });
 
       // ── they watch each other's ──
@@ -278,7 +308,8 @@ export default function units({ scene }) {
         top(from, to, 1.0, p[0]);
         top(to, from, 1.0, p[4]);
         const far = Math.abs(from.x - to.x);
-        const high = Math.max(from.y, to.y) + 0.95 + far * (far > 5 ? 0.33 : 0.2);
+        const high = Math.max(from.y, to.y) + 1.15 + far * 0.12;
+        line.position.x = there;
         [0.2, 0.5, 0.8].forEach((u, n) => {
           p[n + 1].copy(p[0]).lerp(p[4], u);
           p[n + 1].y = mix(p[n + 1].y, high, [0.72, 1, 0.72][n]);
@@ -287,17 +318,17 @@ export default function units({ scene }) {
       });
 
       // ── those before them ──
+      if (!left && !again) who.take(group, clock);
+      else if (!left && e > MEETS) who.take(group, clock, 0.01);
       PEOPLE.forEach(({ of, at }, i) => {
-        // Before the hero they stand waiting: it comes to them.
-        const o = of === HERO && !again && t < 3.6 ? { ...now4[of], ...PLACES[HERO], s: S } : now4[of];
+        const o = now4[of];
         const [x, z] = at;
         const [c, s] = [Math.cos(o.turn), Math.sin(o.turn)];
         way.set(o.x + x * c + z * s, 0, o.z - x * s + z * c);
         const size = SMALL * (1 + 0.04 * o.ask);
         // They watch theirs; the one whose turn it is to be asked, turns with everyone.
         let turn = facing([way.x, way.z], [o.x, o.z]);
-        const grown = again ? seg(e, 0.4, 1.3) : of === HERO ? 1 : seg(t, COMES[of], COMES[of] + 0.35);
-        let [px, pz] = [way.x + (of === HERO && !left && !again ? away : 0), way.z];
+        let [px, pz] = [way.x, way.z];
         // A visitor's thread arrives: they look at where it came from.
         // Between times each looks now at one thing, now at another.
         let [look, down] = life > 0 ? glances(life, [[0, 0.1], [0.45, 0], [0, 0.25], [-0.45, 0], [0.05, -0.15]], { seed: 80 + i, every: [3, 10], takes: 0.7 }) : [0, 0.1];
@@ -325,9 +356,9 @@ export default function units({ scene }) {
         }
         if (of === 2 && is('guest')) {
           // Someone is behind them: the nearest looks round, and makes room.
-          const sees = span(act.k, 2.0 + (i - 6) * 0.35, 2.6 + (i - 6) * 0.35, 3.4 + (i - 6) * 0.2, 4.1 + (i - 6) * 0.2);
+          const sees = span(act.k, 2.0 + (i - 4) * 0.35, 2.6 + (i - 4) * 0.35, 3.4 + (i - 4) * 0.2, 4.1 + (i - 4) * 0.2);
           look = mix(look, clamp(near(facing([px, pz], [LOOKS_IN.x, LOOKS_IN.z]) - turn), -1.2, 1.2), sees);
-          if (i === 6) px += 0.16 * calls;
+          if (i === 4) px += 0.16 * calls;
         }
         if (o.ask > 0) {
           const us = facing([px, pz], [0, 15]);
@@ -340,8 +371,26 @@ export default function units({ scene }) {
           turn += by * 0.45 * o.nosy;
           look += by * 0.55 * o.nosy;
         }
-        folk.put(i, { x: px, y, z: pz, turn, lean: mix(0.3, 0.18, go) * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0][i], size: Math.abs(o.x) > 8 ? 0 : size * grown * (1 - seg(out, 0.4, 1)) }, clock);
+        if (i === OURS) {
+          // He steps back from it, and stands there with them.
+          if (!who.holds(group)) return;
+          const s = { x: px + there, y, z: pz, turn, lean: 0.1 * (1 - o.ask) + 0.4 * o.nosy, look, down, roll: 0, tall: 1, size: 1 };
+          const hands = { lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4 + 0.06 * o.ask, ry: 0.55 + 0.62 * o.ask, rz: 0.12 + 0.1 * o.ask };
+          if (bears) {
+            const holds = seg(t, WAITS - 0.45, WAITS - 0.15) * (1 - seg(t, HANGS[1], HANGS[1] + 0.3));
+            const g = grips(bears, screen, 0.25 * hung);
+            for (const q in hands) hands[q] = mix(hands[q], g[q], holds);
+            for (const q of ['x', 'y', 'z', 'turn', 'lean', 'roll', 'tall']) s[q] = mix(bears[q], q === 'turn' ? bears.turn + near(s.turn - bears.turn) : s[q], back_);
+            s.y += 0.07 * Math.abs(Math.sin(Math.PI * 2 * back_));
+            for (const q of ['look', 'down']) s[q] *= back_;
+            s.down -= 0.35 * hung * (1 - back_);
+          }
+          who.put({ ...s, ...hands, bubble: 0, cam: 0, mask: 0 }, clock);
+          return;
+        }
+        folk.put(i, { x: px, y, z: pz, turn, lean: 0.18 * (1 - o.ask) + 0.75 * o.nosy, look, down, raise: o.ask * [1, 0, 1, 0, 0, 1, 0, 1][i], size }, clock);
       });
+      folk.position.x = there;
       folk.done();
       folk.visible = out < 0.99;
     },

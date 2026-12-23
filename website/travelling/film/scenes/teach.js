@@ -36,7 +36,8 @@ import { jumps, steps } from '../handheld.js';
 import { note } from '../headcam.js';
 import { idly, life } from '../life.js';
 import { LASTS, SHEET, looks, marker } from '../marker.js';
-import { thinker } from '../thinker.js';
+import { placed } from '../carry.js';
+import { MEETS, thinker } from '../thinker.js';
 
 const JOURNEY = 5.0;
 const STOPS = 4.2;
@@ -55,6 +56,7 @@ const FROM = 0.85; // the second the drawing begins
 const END = FROM + LASTS;
 const WIPE = [END + 0.85, END + 4.65];
 const ROUND = END + 8.0;
+export const BEHIND = placed({ x: B.x, y: 2.45, z: B.z - 0.65, s: 0.7 });
 const at = (x, y, z = 0.05) => [B.x + x, B.y + EDGE + y, B.z + z];
 
 /** Where the cloth is, from the one side to the other: up, down, up. */
@@ -157,6 +159,7 @@ export default function teach({ scene }) {
     group,
     arrive: STOPS,
     journey: JOURNEY,
+    alone: true,
     still: JOURNEY + F + 25.8,
     dispose: () => film.dispose(),
     update({ t, entered: e, out, left, clock, hero, cam, away, short }) {
@@ -169,7 +172,7 @@ export default function teach({ scene }) {
       const here = (again ? 1 : 1) * (1 - clamp(out * 1.5));
       const offset = again ? (left ? 0 : away) : rolls(t); // (from the other side the stage has not brought it yet)
       const wheels = again ? 0 : seg(t, ENTERS, ENTERS + 0.3) * (1 - seg(t, STOPS - 0.3, STOPS + 0.2));
-      Object.assign(hero, { box: 0, glass: 0, light: 0, doing: 0, hands: 0, s: 0.001, y: -3 });
+      Object.assign(hero, BEHIND, { x: BEHIND.x + offset }); // (the recording is there all the time: behind the board, till they take it to the others)
 
       // ── the board, and what goes on on it ──
       board.position.x = B.x + offset;
@@ -272,7 +275,8 @@ export default function teach({ scene }) {
         [span(s, ROUND - 1.1, ROUND - 0.8, ROUND - 0.7, ROUND - 0.35), to(LEDGE)],
       ]);
 
-      if (!left) who.take(group, clock, 0.7);
+      if (!left && !again) who.take(group, clock, 0.7);
+      else if (!left && e > MEETS) who.take(group, clock, 0.01);
       if (who.holds(group)) {
         who.put({
           ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: here * (again || t > 0.72 ? 1 : 0), bubble: 0, cam: 0,
@@ -319,7 +323,7 @@ export default function teach({ scene }) {
       }
       const shown = here;
       grow(pen, who.holds(group) ? shown : 0);
-      grow(rag, shown);
+      grow(rag, who.holds(group) ? shown : 0);
 
       // ── the class ──
       const asker = Math.floor(luck(1) * 3) % 3;

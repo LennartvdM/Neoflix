@@ -21,6 +21,8 @@ import { INK, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3 }
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 import { wide } from './acting.js';
 
+/** Going back: the second at which the one room is out of the window and the other not in it yet. Till then they are still there, and then here. */
+export const MEETS = 1.05;
 export const REST = {
   x: 0, y: 0, z: 0, turn: 0, roll: 0, size: 1,
   look: 0, down: 0, lean: 0,

@@ -1312,13 +1312,15 @@ export default function Travelling() {
   //
   // During a flight the same step again is not one further: it lands you
   // now. The other way turns you round.
-  const step1 = (axis, d) => {
+  const step1 = (axis, d, sure = false) => {
     const here = stateRef.current;
     const heading = `${axis}:${d}`;
     if (flightRef.current.hurry && (!headingRef.current || headingRef.current === heading)) {
       flightRef.current.hurry();
       return;
     }
+    // Where there is something to look at yourself, the first step on only points that out.
+    if (d > 0 && !sure && here.s != null && here.s !== CLOSING && flightRef.current.holds?.(sceneOf(here.s))) return;
     take(axis, d, here);
     headingRef.current = heading;
   };
@@ -1571,7 +1573,7 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1)}>
+                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
                   <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">{step === 0 && isTouch() ? '↑' : '↓'}</i>
                 </button>

@@ -21,6 +21,7 @@ export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov:
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
 export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
+const ROOM = 5.8; // from the middle of a place to the last thing in it: a room that is left stays as it is until that is out of the window
 export const HANDOVER = 1.0;
 /** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
 export const TURN = 1.5;
@@ -97,6 +98,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     const { turn = TURN } = on(name);
     return typeof turn === 'function' ? turn(from, to) : turn;
   };
+  const inSight = (x) => Math.abs(x - off.tx) <= (frame.w * 5.6) / frame.tall / 2 + ROOM;
   const told = { now: -1 };
   let asked = null; // of the machine: see `done`
   const api = {
@@ -222,6 +224,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     says: (name) => (now?.name === name ? told.now : -1),
     /** Where the things are that an answer names, if they do not stay where they are (`tells.at`), or null. */
     names: (name) => (now?.name === name ? (told.at ?? null) : null),
+    /** The visitor points at thing `n` in scene `name` (-1: at none any more). */
+    picks: (name, n) => now?.name === name && now.start != null && built[name]?.picks?.(n),
+    /** They want to walk on. True: the scene has something to say about that first, and they stay for one more step. */
+    holds: (name) => !!(now?.name === name && built[name]?.holds?.()),
     where(...point) {
       const p = spare.point.set(...point).project(camera);
       return { x: ((p.x + 1) / 2) * frame.w, y: ((1 - p.y) / 2) * frame.h };
@@ -260,11 +266,20 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
+      // Who brings nothing along (`alone`): the hero stays in the room it was in, for as long as that is in the window.
+      const last = leaving[leaving.length - 1];
+      if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
+        const x = building.away(last.name);
+        Object.assign(shown.hero, x != null && inSight(x) ? { ...caught.hero, x: caught.hero.x + x - last.short } : state.hero);
+      }
       leaving = leaving.filter((old) => {
         // Left behind; or, where the next scene goes on with them, they come along.
         const along = s.along === old.name;
         const wait = along ? 0 : LEAVE * STAY;
-        const out = clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
+        const x = building.away(old.name);
+        // A room stays behind as it is. (Only where the next is in the same room, or is never far off, they clear it.)
+        const room = !along && x != null && t - old.left < LEAVE * 2.5;
+        const out = room ? +!inSight(x) : clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);

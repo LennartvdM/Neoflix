@@ -286,8 +286,9 @@ export default function plan({ scene }) {
   const [cloth, white] = [clay('#c6d1f6'), clay('#ffffff')];
   STOOLS.forEach(([x, z]) => {
     const seat = mesh(new THREE.CylinderGeometry(0.4, 0.37, 0.1, 40), cloth);
-    const leg = pill(0.05, 0.1, white);
-    const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), white);
+    const foot = clay('#a9b8ea'); // (as in meeting.js)
+    const leg = pill(0.07, 0.1, foot);
+    const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), foot);
     seat.position.set(x, STOOL - 0.03, z);
     leg.position.set(x, 0.13, z);
     base.position.set(x, 0.025, z);

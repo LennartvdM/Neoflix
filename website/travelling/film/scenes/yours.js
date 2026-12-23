@@ -3,11 +3,12 @@
  *
  * The first picture again, and now it goes the other way.
  *
- * JOURNEY. The recording itself comes forward, still running, grows small,
- * and is a phone. It comes to stand on the floor. Behind it is what it began with: the
- * table, the child, the one who is good at it with all of it over their
- * head, and the thread that is gone as soon as it is drawn. Those beside
- * them come and stand round, and nod, one after another: agreed.
+ * JOURNEY. They walk on from the four hospitals, and somebody comes running
+ * after them, past them, with a phone on its foot: the pale one, who gave them
+ * the camera once. And there is what it began with: the table, the child, and
+ * who stood round it. The one who is good at it goes and stands at it, with all
+ * of it over their head, and the thread that is gone as soon as it is drawn.
+ * The phone is put down before them, just so. They nod, one after another: agreed.
  * PLACE. And the phone, set up with such care, slowly tips over. Nobody
  * moves. Then one of them sets it upright, lets go, and gives it one more
  * small nudge. Until then there is on it who sets one up like that: someone
@@ -27,30 +28,38 @@ import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
-import { FLAT, placed } from '../carry.js';
 import { broll } from '../broll.js';
-import { hold } from '../acting.js';
+import { hold, poses } from '../acting.js';
+import { steps } from '../handheld.js';
 import { improv, whole } from '../improv.js';
 import { idly, life } from '../life.js';
-import { LEAVE } from '../stage.js';
-import { thinker } from '../thinker.js';
+import { MEETS, thinker } from '../thinker.js';
 import { work } from '../work.js';
 import { bake, together } from './changed-bits.js';
 
-const JOURNEY = 4.2;
-const SWAP = 2.5; // from here the screen is ours, not the hero's (the same one, in the same place)
-const SIZE = 0.33; // of the screen, once it is a phone; and then it stretches
-const PHONE = { x: 1.24, y: 0.66, z: 2.3, rx: -0.12, ry: 0.3, w: 0.36, h: 0.3 }; // w, h: of the screen
+const JOURNEY = 5.6;
+const WAITS = 0.3;
+const ARRIVES = 3.4;
+const LATER = 1.4; // what follows is told from there
+/** Him: from among the others to the table. And the pale one, past him, to where the phone must stand. */
+const walks = poses([
+  [0, { x: -1.2, z: 0.55, turn: Math.PI }], [0.55, { turn: Math.PI / 2 }], [0.6, { z: 1.6 }, ease.sine], [1.3, { x: -0.4, z: 1.6 }, ease.sine], [2.6, { z: -0.4 }, ease.sine], [WAITS + ARRIVES - 0.3, {}], [WAITS + ARRIVES + 0.6, { at: 0 }],
+]);
+const runs = poses([
+  [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],
+]);
+const PUTS = [WAITS + ARRIVES + 0.75, WAITS + ARRIVES + 1.25];
+const PHONE = { x: 1.85, y: 0.66, z: 2.2, rx: -0.12, ry: 0.16, w: 0.36, h: 0.3 }; // w, h: of the screen
 
 /** The same three as at the beginning (`moment`): where they stand, and which way. The second is the one who
  * stood behind that back, and gave them the camera (`offer`): who else would set the phone upright. */
 const PEOPLE = [
-  { x: 1.12, z: 0.1, turn: -1.0, tone: ROLE.guide, up: 2.3 },
-  { x: 2.5, z: 1.3, turn: -1.05, tone: ROLE.other, up: 2.28 },
+  { x: 0.98, z: 0.05, turn: -0.95, tone: ROLE.guide, up: 2.72 },
+  { x: 3.05, z: 1.2, turn: -1.05, tone: ROLE.other, up: 2.28 },
   { x: -2.5, z: 0.9, turn: 1.15, tone: ROLE.nurse, up: 2.3 },
 ];
 const KEEPER = 1;
-const SMALL = 0.44; // how large a thought is when four people have it
+const SMALL = 0.38; // how large a thought is when four people have it
 const FOOT = 0.17;
 const OVER = 0.67; // how far it tips: until its corner is on the floor
 const ON = 7.2; // the second its light comes on
@@ -63,10 +72,9 @@ const WORK = [0.1, 0.8];
 export default function yours({ scene }) {
   const group = new THREE.Group();
   const who = thinker(scene);
-  const recorded = headcam(scene);
-  // The recording on the screen, and the one over their head: never long at the same time.
   const wanted = { need: [false, false, false, false, false], first: false };
-  const lens = { ...recorded, of: 'yours', on: false, whole: false, hang: (...at) => wanted.need[0] && recorded.hang(...at), record: (...all) => recorded.record(...all, wanted) };
+  const recorded = headcam(scene);
+  const lens = { ...recorded, of: 'yours', on: false, whole: false, hang() {}, record: (...all) => recorded.record(...all, wanted) };
   const table = work();
   group.add(table.group);
 
@@ -115,27 +123,17 @@ export default function yours({ scene }) {
   return {
     group,
     lens,
+    alone: true,
     journey: JOURNEY,
-    still: 15,
-    update({ t, entered, out, left, clock, hero, cam }) {
-      const stay = 1 - clamp(out / 0.95);
-      const again = t - entered > 0.5;
-      const come = t - entered > 0.01 ? seg(entered, 0.1, 1.4) : 1;
-      const enter = come * stay;
-
-      // The recording they come with; on its way it grows small, and is a phone.
-      const off = seg(t, 1.0, 2.5, ease.sine);
-      const thin = seg(t, 1.2, 3.2);
-      const at = { x: mix(0, PHONE.x, thin), y: mix(1.42, PHONE.y, thin) + 0.25 * Math.sin(Math.PI * thin), z: mix(0, 2.35, off) + (PHONE.z - 2.35) * thin, rx: PHONE.rx * thin, ry: PHONE.ry * thin, s: mix(1, SIZE, thin) };
-      Object.assign(hero, FLAT, placed(at), { box: t < SWAP ? 1 : 0 });
-      const runs = t < 3.7 && !left;
-      const came = runs ? recorded.take(group) : 0;
-      const fades = Math.max(came * (1 - seg(entered, 0.2, 0.9)), seg(t, 3.0, 3.6), clamp(out * 3));
-      wanted.need[0] = wanted.first = recorded.holds(group) && t < 3.7 && fades < 0.995;
-      if (recorded.holds(group)) {
-        if (runs) recorded.on(clock);
-        recorded.show({ melt: t < 3.7 ? fades : 1, lit: 0, says: 0 });
-      }
+    arrive: ARRIVES,
+    waits: WAITS,
+    still: 15 + LATER,
+    update({ t: T, entered, out, left, clock, hero, cam, away }) {
+      const t = T - LATER;
+      const enter = 1 - out;
+      const again = T - entered > 0.5;
+      const there = left ? 0 : away; // it all stands there when they come
+      Object.assign(hero, { s: 0.001, y: -3, box: 0, light: 0, glass: 0 });
       const it = after(Math.max(t - DONE, 0));
       const rest = seg(t, DONE, DONE + 0.9);
       const w = whole(it, 0.6, 0.7);
@@ -145,22 +143,35 @@ export default function yours({ scene }) {
       Object.assign(cam, { x: 0, y: 2.2, z: 10.7, tx: 0.12, ty: 1.6 });
 
       // Who it is about: at work, with all of it over their head. Then it is over every head.
-      const there = seg(t, 2.1, 3.1) * enter;
       const shared = seg(t, ON + 0.9, ON + 2.1);
-      if (!left) who.take(group, clock);
-      wanted.need[4] = who.holds(group) && who.put({ ...table.pose(clock), size: there, bx: mix(1.35, 0.5, shared), by: mix(2.66, 2.32, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * seg(t, 2.9, 3.9, ease.out) * enter }, clock) && out < 0.99;
-      lens.on = wanted.need[0] || wanted.need[4];
+      if (!left && !again) who.take(group, clock);
+      else if (!left && entered > MEETS) who.take(group, clock, 0.01);
+      const pose = table.pose(clock);
+      const at_ = again ? 1 : seg(T, WAITS + ARRIVES - 0.35, WAITS + ARRIVES + 0.6, ease.sine);
+      const does = again ? 1 : seg(T, WAITS + ARRIVES + 0.45, WAITS + ARRIVES + 1.0);
+      const him = { ...pose, x: pose.x + (again ? there : 0) };
+      if (!again) {
+        const w = walks(T);
+        const f = steps(T, 0.45, WAITS + ARRIVES + 0.55, { every: 0.44 });
+        for (const k of ['x', 'z', 'turn']) him[k] = mix(w[k], pose[k], at_);
+        him.y = Math.max(f.y, -0.2) * 0.085;
+        him.roll = f.roll * 0.04;
+        him.lean = mix(0.14, pose.lean, does);
+        for (const k of ['down', 'look']) him[k] = pose[k] * does;
+        const rest = { lx: -0.4, ly: 0.55, lz: 0.12 + 0.2 * f.x, rx: 0.4, ry: 0.55, rz: 0.12 - 0.2 * f.x };
+        for (const k in rest) him[k] = mix(rest[k], pose[k], does);
+        him.mask = seg(T, 2.3, 2.8);
+      }
+      wanted.need[4] = who.holds(group) && who.put({ ...him, size: enter, bx: mix(1.35, 0.45, shared), by: mix(2.66, 2.28, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * (again ? 1 : seg(T, 3.7, 4.7, ease.out)) }, clock) && out < 0.99;
+      lens.on = wanted.need[4];
+      table.group.position.x = there;
       // The thread is lost again, as at the beginning. With the light on, it stays.
-      table.show({ here: there, keep: mix(0.3, 0.985, seg(t, ON + 0.2, ON + 1.4)), ink: seg(t, 3, 3.8) * enter }, clock);
+      table.show({ here: enter, keep: mix(0.3, 0.985, seg(t, ON + 0.2, ON + 1.4)), ink: (again ? 1 : seg(T, 4.6, 5.4)) * enter }, clock);
 
-      // (Who leaves before the screen is ours leaves with the hero's own: `out` tells when that was.)
-      const gone = out < 0.5 ? Math.cbrt(out / 4) : 1 - Math.cbrt(2 * (1 - out)) / 2;
-      phone.visible = t - gone * LEAVE >= SWAP - 1e-6;
-      phone.position.set(at.x, at.y, at.z).sub(PIVOT);
-      phone.rotation.set(at.rx, at.ry, 0);
-      const size = Math.max(enter, 0.001);
-      const slim = seg(t, 3.1, 3.7, ease.land);
-      phone.scale.set(mix(at.s, PHONE.w, slim) * size, mix(at.s, PHONE.h, slim) * size, mix(at.s, PHONE.h, slim) * size);
+      phone.position.set(PHONE.x, PHONE.y, PHONE.z).sub(PIVOT);
+      phone.rotation.set(PHONE.rx, PHONE.ry, 0);
+      phone.scale.set(PHONE.w, PHONE.h, PHONE.h);
+      rig.visible = out < 1;
       const face = (d / 2) * SCREEN_DEEP - 0.02;
       pane.position.z = face - 0.03;
       film.position.z = face + 0.03;
@@ -172,7 +183,6 @@ export default function yours({ scene }) {
       const lamp = seg(t, ON, ON + 0.3);
       grow(on, lamp * (0.85 + 0.15 * wave(clock, 1.8)));
       on.scale.z *= 0.4;
-      grow(stand, seg(t, 2.8, 3.5) * enter);
 
       // It tips over. Slowly at first; and then it lies there.
       const falls = clamp((t - 4.0) / 0.95);
@@ -187,13 +197,27 @@ export default function yours({ scene }) {
       tip.x += 0.18 * loose;
       tip.y += 0.04 * loose;
 
+      // On the way it is in the hands of the one who runs; and then it stands there.
+      const f = steps(T, 0.35, WAITS + ARRIVES + 0.7, { every: 0.42 });
+      const bears = again ? { x: PEOPLE[KEEPER].x + there, z: PEOPLE[KEEPER].z, turn: PEOPLE[KEEPER].turn } : runs(T);
+      const puts = again ? 1 : seg(T, ...PUTS);
+      const up_ = Math.max(f.y, -0.2) * 0.1 * (again ? 0 : 1);
+      const [sin, cos] = [Math.sin(bears.turn), Math.cos(bears.turn)];
+      rig.position.set(mix(bears.x + sin * 0.86 + FOOT, PIVOT.x + there, puts), (0.26 + up_) * (1 - puts), mix(bears.z + cos * 0.86, PIVOT.z, puts));
+      const inHands = again ? 0 : 1 - seg(T, PUTS[1], PUTS[1] + 0.25);
       people.forEach(({ p, same, i, x, z, up, toPhone, c, s }) => {
-        grow(p, seg(t, 2.4 + i * 0.25, 3.4 + i * 0.25) * (1 - clamp((out - i * 0.08) / 0.8)) * come);
+        const runner = i === KEEPER && !again;
+        p.position.set(x + there, 0, z);
+        if (runner) {
+          p.position.set(bears.x, up_, bears.z);
+          p.rotation.y = bears.turn;
+        }
+        grow(p, enter);
         const yes = span(t, 3.5 + i * 0.18, 3.7 + i * 0.18, 3.75 + i * 0.18, 4.05 + i * 0.18);
         const begins = ON + 1.5 + i * 0.45;
         const k = seg(t, begins, begins + 0.6, ease.out);
         // All eyes on the phone, also when it lies there; and then on the work.
-        const eyes = seg(t, 3.0, 3.6) * (1 - seg(t, ON + 0.8, ON + 1.4));
+        const eyes = seg(t, 3.2, 3.8) * (1 - seg(t, ON + 0.8, ON + 1.4));
         // Afterwards: the work, the phone, each other; up, at what is over their own head.
         const me = PEOPLE[i];
         const at = (j) => PEOPLE[(i + j) % 3];
@@ -208,14 +232,23 @@ export default function yours({ scene }) {
         side = mix(side, alarm * toPhone + nods * toward(me, pal.x, pal.z) + leans * toward(me, ...WORK) + us * Math.max(-1.2, Math.min(1.2, -me.turn)), busy);
         low = mix(s_.down, 0.45 * alarm + nods * 0.35 * Math.max(0, Math.sin(it.k * 5.5)) * within('nods', 0.8, 1.0, -1.0, -0.7) - 0.4 * draws + 0.5 * leans + us * 0.3 * within('us', 1.1, 1.3, 1.4, 1.7), busy);
         p.scale.y *= 1 + rest * ((s_.tall - 1) * (1 - busy) + 0.05 * leans);
-        p.rotation.z = rest * s_.roll * (1 - busy);
+        p.rotation.z = rest * s_.roll * (1 - busy) + (runner ? f.roll * 0.05 : 0);
         p.look(side, mix(0.35 * (1 - eyes), low, rest) + yes * 0.8 + eyes * (0.15 + 0.4 * span(t, 4.75 + i * 0.1, 5.0 + i * 0.1, 6.0, 6.5))).lean(0.1 + yes * 0.1 + (i === KEEPER ? 0.45 * near : 0) + 0.55 * leans + 0.06 * Math.sin(clock * 0.5 + i)).bob(clock, i);
-        same.position.set(x + (i === KEEPER ? 0.02 : 0.14), up + 0.03 * Math.sin(clock * 1.1 + i * 2), z - 0.1);
+        same.position.set(x + there + (i === KEEPER ? 0.02 : 0.14), up + 0.03 * Math.sin(clock * 1.1 + i * 2), z - 0.1);
         grow(same, k * enter, SMALL);
         const turns = it.k * 2.2;
         const [l, r] = idly([-0.4, 0.55, 0.12], hold([0.4, 0.55, 0.12], [[draws, [0.24 + 0.13 * Math.sin(turns), 0.86 + 0.07 * Math.sin(turns * 2), 0.44]]]), s_, own);
         p.hands(l, r);
         if (i !== KEEPER) return;
+        if (inHands > 0) {
+          // By its foot, with both hands.
+          const by = [-1, 1].map((side) => {
+            const [dx, dz] = [rig.position.x - FOOT - bears.x, rig.position.z - bears.z];
+            return [dx * cos - dz * sin + side * 0.13, rig.position.y - up_ + 0.24, dx * sin + dz * cos + 0.02];
+          });
+          p.hands(l.map((v, d) => mix(v, by[0][d], inHands)), r.map((v, d) => mix(v, by[1][d], inHands)));
+          return;
+        }
         const [dx, dz] = [tip.x - x, tip.z - z];
         const to = [dx * c - dz * s, tip.y, dx * s + dz * c];
         p.hands(l, r.map((v, d) => mix(v, to[d], near)));

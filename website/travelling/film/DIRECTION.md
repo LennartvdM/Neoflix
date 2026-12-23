@@ -143,6 +143,10 @@ faces. What we do learn from it:
   outside. Outside is further than it looks: a picture beside its words can
   show 9 units to one side (`../captions.js`), more where the camera turns. Colours blend slowly, and nothing large goes from dark to light
   or back while it is being looked at.
+- **What you leave stays as it is until it is out of the window, and what is at the next place already stands there.** Nothing flies
+  through the corridor by itself: somebody carries it. Everything stands on something. (The owner, 2026-12-23: "messy … buggy, incomplete, shoddy".)
+- **A visitor may look for themselves** (`picks`, `holds` in stage.js; `opens` in `../captions.js`): point at a room and it opens. Before they
+  walk past what they have not seen it nudges, once.
 - **The journey tells something too.** 3.5 to 5.5 seconds in which the
   last question turns into this one. It must make sense without words.
   The visitor flies as long as it lasts (`journey`), with the question in

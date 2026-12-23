@@ -53,6 +53,32 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 101. The last slides, made properly (2026-12-23)
+
+The owner: "The final parts are messy, and I mean buggy, incomplete, shoddy, narratively they're fine." Looked at frame by frame, and it was so:
+whoever was left shrank to a doll in full view; a box and a screen flew down the corridor by themselves; rooms popped out of a box and slid
+over one another; a screen came up out of the floor through the class; a table and three people grew out of the floor.
+
+- **Everywhere:** a room that is left stays as it is until it is out of the window (`inSight`, stage.js). It was one line, for all of them.
+  And a scene can come without the hero (`alone`): then that stays in the room it was in.
+- `packet`: the world comes down, the cabinet rolls in, the other group walks in. The stools have a leg you can see.
+- `wider`: they toss the box, he catches it over his head, carries it, puts it down and goes to fetch the whiteboard. The three rooms stand there
+  when he comes, side by side on a low step, and none hides another.
+- `units`: he goes behind the whiteboard, comes out with the recording over his head, and hangs it on the one foot that is still bare. All four stand on
+  a foot, and people are as large as everywhere else.
+- `yours`: he walks on, and the pale one runs past him with the phone. The table and the others stand there.
+- Going back, whoever is in both rooms no longer dashes from the one to the other (`MEETS`, thinker.js).
+
+**The three rooms can be looked into** (the owner: "gives the user no way to browse the other roles … maybe the initial scroll should give 'one last
+chance' where the three 'nudge' but don't yet fully reveal and then it's the next slide"). Point at one, tap it or tab to it: it opens, and its piece runs
+while you look. The first step on makes the three nudge, once in a visit, and the next one walks on; not if you have seen all three. The
+button "On" always goes on.
+Checked: build, tale 40, phone 32, questions 64, left halfway 516 times, back: nobody through anybody. On the way there two brushes are left, one sample
+each: the two in the third room of `wider` as it goes out of the window, and a cleaner behind the one with the screen in `units` (.15, at the back wall).
+The motion logger says the picture in the recording shakes 29/s in `units`; it said so before this round too. Not found out whether that is the logger
+(four recordings take turns in being drawn) or real.
+**What it taught:** I had looked at these scenes one by one, on their place, and there they were fine. What was wrong was all in between. So: strips begin a second before leaving.
+
 ### 100. Back to the table, all four (2026-12-23)
 
 **Expected:** a crew that is gone a moment too early when you turn back. **Found:** since 96 he and the whole team were gone for two seconds

@@ -31,6 +31,7 @@ import { BOX, SCREEN_DEEP, path } from '../hero.js';
 import { NOTES, OPEN, SCREEN, headcam, note } from '../headcam.js';
 import { FLAT } from '../carry.js';
 import { STOOL, TABLE, meeting } from '../meeting.js';
+import { steps } from '../handheld.js';
 import { thinker } from '../thinker.js';
 import { LARGE, STANDS, above, facing } from './together.js';
 import { glances, improv } from '../improv.js';
@@ -185,7 +186,7 @@ export default function packet({ scene }) {
   const box = new THREE.Group();
   const seal = band();
   box.add(seal);
-  group.add(box);
+
   const ribbon = clay('#7fcfd4');
   const ribbons = [0, 1, 2].map(() => {
     const o = slab(TAPE.w * S, 1, 0.03, ribbon, { r: 0.01, bevel: 0.008 });
@@ -207,6 +208,7 @@ export default function packet({ scene }) {
   });
   // What is there to send it to stands with the place.
   const place = new THREE.Group();
+  place.add(box); // (it comes with the room)
   group.add(place);
   const copies = ENDS.map(() => {
     const o = parcel();
@@ -215,6 +217,7 @@ export default function packet({ scene }) {
   });
 
   // Another group.
+  const others3 = [-0.62, 0, 0.62];
   const others = [[-0.62, 0.1, ROLE.nurse], [0, -0.35, ROLE.guide], [0.62, 0.05, ROLE.other]].map(([x, z, tone]) => {
     const p = person({ tone, size: 0.86 });
     p.position.set(GROUP.x + x, 0, GROUP.z + z);
@@ -309,6 +312,7 @@ export default function packet({ scene }) {
     lens,
     journey: JOURNEY,
     arrive: 1,
+    alone: 'back',
     still: JOURNEY + DONE + 0.6,
     update({ t: real, entered: e, out, left, clock, hero, cam, away }) {
       const again = real - e > 0.5;
@@ -329,7 +333,7 @@ export default function packet({ scene }) {
       const over_ = does('turns', 0.8, 2.2, T - 2.4, T - 1.2);
       const { lid } = lids(t);
       const open = seg(t, 2.5, 2.9) * (1 - clamp((lid - 0.8) / 0.2));
-      Object.assign(hero, FLAT, it, { lid, light: 0.8 * open });
+      Object.assign(hero, FLAT, it, { x: it.x + there, lid, light: 0.8 * open });
       box.position.set(it.x, it.y, it.z);
       box.rotation.set(it.rx, 0, it.rz);
       box.scale.setScalar(it.s);
@@ -439,7 +443,7 @@ export default function packet({ scene }) {
       seal.mark.show(0, again ? 1 : seg(t, TIPS[1] - 0.05, TIPS[1] + 0.6, ease.sine), t > TIPS[1] - 0.05 ? 1 : 0, 0);
       // It is only there with the box, and that goes on without us; and comes back from where it was.
       if (!left) gone = clock;
-      grow(seal, left ? 1 - seg(clock - gone, 0, 0.2) : again ? seg(e, 0.75, 1.05) : 1);
+      grow(seal, left ? 1 - seg(clock - gone, 0, 0.05) : 1);
 
       // ── three leave ──
       const comes = again ? 1 : seg(t, 8.5, 9.6, ease.out);
@@ -670,19 +674,29 @@ export default function packet({ scene }) {
           const [wx, wy, y] = [0.42 * Math.cos(Math.PI * 0.5 * over_), 0.42 * Math.sin(Math.PI * 0.5 * over_), 0.98 + 0.14 * over_];
           p.hands([mix(-0.4, -wx, reaches), mix(0.55, y + wy, reaches), mix(0.12, 0.98, reaches)], [mix(0.4, wx, reaches), mix(0.55, y - wy, reaches), mix(0.12, 0.98, reaches)]);
         }
-        p.position.y = again ? 0 : bump(t, LANDS[0] + 0.12 + i * 0.1, 0.08);
-        grow(p, seg(comes, i * 0.12, 0.7 + i * 0.12) * here, 0.86);
+        // Whoever stands furthest in goes first, or the others walk into them.
+        const from = 7.7 + (2 - i) * 0.14;
+        const walk = steps(t, from, from + 2.2, { every: 0.4 });
+        const come = again ? 1 : seg(t, from, from + 2.1, ease.sine);
+        p.position.x = GROUP.x + others3[i] - 5 * (1 - come);
+        p.position.y = again ? 0 : bump(t, LANDS[0] + 0.12 + i * 0.1, 0.08) + Math.max(walk.y, -0.2) * 0.08;
+        p.rotation.y = mix(Math.PI / 2, p.rotation.y, again ? 1 : seg(t, from + 1.7, from + 2.2));
+        grow(p, come > 0 ? here : 0, 0.86);
       });
       const swings = again || t < LANDS[1] ? 0 : Math.exp(-(t - LANDS[1]) * 2.4) * Math.sin((t - LANDS[1]) * 9);
-      globe.position.set(WORLD.x, WORLD.y - 0.07 * swings, WORLD.z - 0.12 * swings);
-      grow(globe, comes * here);
+      // From where such things come from: down, in, and on foot. (Nothing grows out of nothing.)
+      const down_ = again ? 1 : seg(t, 8.3, 9.7, ease.out);
+      globe.position.set(WORLD.x, WORLD.y + 3.4 * (1 - down_) - 0.07 * swings, WORLD.z - 0.12 * swings);
+      grow(globe, down_ > 0 ? here : 0);
       globe.scale.z *= dents;
       turns.rotation.y = overhead(2) + (t - LANDS[1]) * 0.12; // (we are here when it comes down)
       turns.rotation.x = 0.25;
       const spreads = t - LANDS[1] - 0.1;
       arcs.forEach((o, i) => o.show(0, again ? 1 : seg(spreads, i * 0.25, 0.9 + i * 0.25, ease.sine), again || spreads > i * 0.25 ? here : 0, 0.1));
       pins.forEach(({ pin }, i) => pin.scale.setScalar(1 + 0.5 * span(spreads, 0.3 + i * 0.2, 0.6 + i * 0.2, 0.8 + i * 0.2, 1.4 + i * 0.2) + 0.6 * does('travels', 0.6 + i * 0.35, 0.95 + i * 0.35, T - 1.6 - (8 - i) * 0.06, T - 0.9 - (8 - i) * 0.06)));
-      grow(cabinet, comes * here);
+      cabinet.position.x = CABINET.x + 5.2 * (1 - comes);
+      cabinet.rotation.z = -0.035 * span(t, 8.6, 9.0, 9.2, 9.6) * (again ? 0 : 1);
+      grow(cabinet, comes > 0 ? here : 0);
 
       Object.assign(cam, ROOMS.together);
     },
