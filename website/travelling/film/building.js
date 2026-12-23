@@ -20,10 +20,11 @@
  * Some scenes happen in a room we were in already (`roomOf` in world.js): then it stands still.
  *
  * Everything in it is quiet: it is what you travel through, not what you
- * look at. Who is about (passers.js) looks up as the recording comes by.
+ * look at: it stands in a light haze (haze.js). Who is about (passers.js) looks up as the recording comes by.
  */
 import * as THREE from 'three';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
+import { hazed } from './haze.js';
 import { SCENES, roomOf } from '../world.js';
 import { KINDS, passer } from './passers.js';
 
@@ -168,14 +169,16 @@ function strolls(o, clock) {
 function storey(line) {
   const g = new THREE.Group();
   const cut = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.001)]; // under the floor there is nothing to see
-  const stuff = (m) => Object.assign(m, { clippingPlanes: cut });
+  const stuff = (m) => hazed(Object.assign(m, { clippingPlanes: cut }));
+  const clear = (m) => Object.assign(m, { clippingPlanes: cut }); // the windows: no haze
   const wallStuff = stuff(clay('#c6d2e6'));
   const white = stuff(clay('#f4f7fc'));
   const band = stuff(clay('#ffffff'));
   const rail = stuff(clay('#ffffff'));
   const leaf = stuff(clay('#ffffff'));
   const light = stuff(glow('#ffffff', 0.35));
-  const day = stuff(glow('#cfe0fb', 0.25));
+  const day = clear(glow('#cfe0fb', 0.25));
+  const sash = clear(clay('#f4f7fc'));
   const box = new THREE.BoxGeometry(1, 1, 1);
   const post = new THREE.CylinderGeometry(WALL.d / 2, WALL.d / 2, 1, 20);
   const bar = new THREE.CylinderGeometry(0.055, 0.055, 1, 12).rotateZ(Math.PI / 2);
@@ -255,7 +258,7 @@ function storey(line) {
   });
   const windows = stock(4, () => {
     const w = new THREE.Group();
-    const frame = slab(2.3, 1.6, 0.24, white, { r: 0.3 });
+    const frame = slab(2.3, 1.6, 0.24, sash, { r: 0.3 });
     const pane = slab(1.95, 1.25, 0.06, day, { r: 0.2 });
     pane.position.z = 0.12;
     [frame, pane].forEach((m) => (m.castShadow = m.receiveShadow = false));

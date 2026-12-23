@@ -60,6 +60,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 107. Haze behind (2026-12-23)
+
+**The owner:** "Background elements (except the window) should have some fog/haze to make them compete less. Doesn't need in the first person corridor."
+**Built:** `haze.js`, on what belongs to the building only (walls, doors, numbers, who passes by, their shadows), more of it the further back. Not over the whole
+picture: whoever a scene is about walks to the back too (the coffee machine, the window), and has to stay clear. No haze on the windows, nor through his own eyes.
+**Learned:** the colour was only half of it. The drawn line round a passer-by was as sharp as ever, and that is what the eye goes to; now the line fades along
+with whatever it belongs to (what is solid says so by being a hair less than solid, `TELLS`).
+
 ### 106. What changed is what they do (2026-12-23)
 
 **Why:** the last of "very cerebral" (103, 105): a thread out of the recording, shapes over heads that became one, boxes closing round things, five arcs

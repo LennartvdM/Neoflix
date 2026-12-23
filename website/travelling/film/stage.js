@@ -18,6 +18,7 @@ import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
 import { makeBuilding } from './building.js';
 import { drawn } from './cel.js';
+import { hazed } from './haze.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -61,7 +62,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   key.shadow.blurSamples = 16;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), hazed(new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 })));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(sky, key, floor);

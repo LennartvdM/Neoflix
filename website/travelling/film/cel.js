@@ -13,13 +13,14 @@
  *
  * The line is drawn afterwards, over the finished picture, where one thing
  * is in front of another. It is the thing's own colour, a good deal deeper;
- * what is far away hardly has one.
+ * what is far away hardly has one, nor what stands in the haze (haze.js).
  *
  *   const cel = drawn(renderer)
  *   cel.render(scene, camera, target)   to the window, or into a picture (headcam.js)
  *   cel.lines = false                   without the line: for who has a slow machine
  */
 import * as THREE from 'three';
+import { TELLS } from './haze.js';
 
 const chunk = THREE.ShaderChunk;
 if (!chunk.celDone) {
@@ -52,6 +53,7 @@ export function drawn(renderer) {
       float at(vec2 o){ return texture2D(deep,vU+o*px).x; }
       void main(){
         vec4 c=texture2D(map,vU);
+        float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
         float d=at(vec2(0.)); float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
         float e=0.; float lim=.07+.006*z;
@@ -59,7 +61,7 @@ export function drawn(renderer) {
         e+=smoothstep(lim,lim*1.6,(at(vec2(0.,1.))+at(vec2(0.,-1.))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,.7))+at(vec2(-.7,-.7))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,-.7))+at(vec2(-.7,.7))-2.*d)*k);
-        e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*c.a*much;
+        e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*(1.-min(1.2*haze,1.))*c.a*much;
         gl_FragColor=vec4(mix(c.rgb,c.rgb*.35+ink*.5,e),c.a);
       }`,
   });
