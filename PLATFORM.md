@@ -157,6 +157,8 @@ What ties it to Neoflix, largest first:
 - [x] A site in Dutch: the bar, buttons, forms, dates, the privacy page and the mails to senders. See the log.
 - [x] The starter's own example texts in Dutch as well, for as long as nobody has changed them. See the log.
 - [x] A QR code for every page, made in the Studio. See the log.
+- [x] A colleague without the Studio can read a change before it is live. See the log.
+- [ ] In that preview, the changed words themselves marked for the reader.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
@@ -1120,3 +1122,6 @@ keep "their" files; whoever says yes had their old files kept on top of the new 
 those words were written on and puts only the words into today's file, or asks where both changed the same ones. The refusal says what to do, also in the old tab. *Proved:* the same steps in a browser, stuck before and saved after, with only the editor's three sentences changed; a test that fails without it.
 *Learned:* the first repair would have dropped new words that stood beside the editor's; the test found it. *Not covered:* Netlify itself.
 
+**2026-12-23, someone else reads it first.** *Expected:* in a hospital a text about care is often agreed on by somebody who will never open the Studio. Each change request had a copy of the site for that, but its button opened the homepage, said nothing about what had changed, and wasn't there while the copy was
+being made. *Built:* *Let someone read it first*: a message with a link to each changed page in that copy and the headings under which it changed, in the site's language, to copy or to open in one's own mail program. It asks to save first, and waits for the copy by itself. *Proved:* in a browser, with an edited page,
+a new page and the homepage; the message came once the copy was reported ready. The host does ask search engines to leave such copies out, checked on a real one. *Left:* the reader sees where it changed, not which words. Their answer comes by mail, and the editor puts it with the change. *Not tried:* the link in a message from a real save.

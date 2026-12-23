@@ -14,7 +14,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   GitPullRequest, GitPullRequestDraft, GitPullRequestClosed, GitMerge, Plus, Search, MessageSquare, ChevronRight, ArrowLeft,
   PencilLine, RefreshCw, MoreHorizontal, RotateCcw, Trash2, FileText, FileCode, Image as ImageIcon, ListTree, AlertTriangle,
-  CheckCircle2, Check, Send, FoldVertical, UnfoldVertical, Eye, FileDiff, CircleDot, XCircle, ArrowRightLeft,
+  CheckCircle2, Check, Send, FoldVertical, UnfoldVertical, Eye, FileDiff, MailQuestion, CircleDot, XCircle, ArrowRightLeft,
 } from 'lucide-react';
 import {
   ws, useWs, getBackend, switchBranch, refreshChangeRequests, refreshThreads, openChangeRequest, discardPending, mayPublish, updateChangeRequest,
@@ -26,6 +26,7 @@ import { STUDIO, isDocPath, docRel } from '../config.js';
 import { quote } from '../lib/quote.js';
 import TopBar, { MergeDialog, ChangeRequestStrip } from '../components/TopBar.jsx';
 import { AskCallout } from '../components/Waiting.jsx';
+import ReadFirst from '../components/ReadFirst.jsx';
 import { Term } from '../components/glossary.jsx';
 import { AutoTextarea, Avatar, Badge, Button, IconButton, Empty, Menu, Segmented, Spinner, useAsk, toast, timeAgo, useTick } from '../components/ui.jsx';
 import Diff, { ImageDiff, DiffStat, isImagePath, isBinaryPath, isProsePath, useDiffModel } from '../components/Diff.jsx';
@@ -422,12 +423,13 @@ function CRDetail({ cr }) {
     ensurePagesIndex().catch(() => {});
   }, []);
 
-  const files = cmp.status === 'ready' ? cmp.files : [];
+  const files = useMemo(() => (cmp.status === 'ready' ? cmp.files : []), [cmp]);
   const touchesDocs = files.some((f) => f.path.startsWith(`${STUDIO.docsRoot}/`));
   const nothingToMerge = cmp.status === 'ready' && files.length === 0 && !unsaved;
 
   const may = useWs(mayPublish);
   const [merging, setMerging] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(null);
 
   const edit = async () => {
@@ -524,6 +526,11 @@ function CRDetail({ cr }) {
                     <Eye size={16} /> Open preview
                   </a>
                 )}
+                {kind === 'github' && (
+                  <Button icon={MailQuestion} onClick={() => setAsking(true)} disabled={nothingToMerge || cmp.status !== 'ready'}>
+                    Let someone read it first
+                  </Button>
+                )}
                 <span className="st-spacer" />
                 <Menu
                   placement="bottom-end"
@@ -597,6 +604,7 @@ function CRDetail({ cr }) {
         </div>
       </div>
       <MergeDialog open={merging} onClose={() => setMerging(false)} cr={cr} />
+      <ReadFirst open={asking} onClose={() => setAsking(false)} cr={cr} files={files} sha={headHere} />
     </>
   );
 }

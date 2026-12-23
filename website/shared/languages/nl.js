@@ -189,6 +189,12 @@ export const nl = {
   // What an editor writes back (studio/core/writeBack.js)
   'Hello,': 'Hallo,',
   'Kind regards,': 'Met vriendelijke groet,',
+  'Would you read this before it goes on {site}?': 'Wil je dit lezen voordat het op {site} komt?',
+  'Visitors don’t see it yet: the link opens a copy of the site with the change in it.': 'Bezoekers zien het nog niet: de link opent een kopie van de site waar de wijziging in staat.',
+  '“{title}”, a new page': '“{title}”, een nieuwe pagina',
+  'Changed under: {headings}': 'Gewijzigd onder: {headings}',
+  'And {n} more pages.': 'En nog {n} pagina’s.',
+  'Is it right like this? If not, tell me what should be different.': 'Klopt het zo? Zo niet, laat me dan weten wat er anders moet.',
   'Your {thing}': 'Je {thing}',
   '{what} on {site}': '{what} op {site}',
   '{what} is on {site} now. Thank you for sharing it.': '{what} staat nu op {site}. Bedankt voor het delen.',

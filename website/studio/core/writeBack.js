@@ -10,7 +10,7 @@ import { CONTRIBUTIONS } from '../../site.contributions.js';
 /** What it is called: its title, or, for an answer, 'the answer from Dravna'. */
 export const nameOf = (kind, item) => (kind.answers ? `the ${kind.one} from ${item[kind.title]}` : `“${item[kind.title]}”`);
 
-const goodbye = (from) => (from ? `${say('Kind regards,')}\n${from}` : say('Kind regards,'));
+export const goodbye = (from) => (from ? `${say('Kind regards,')}\n${from}` : say('Kind regards,'));
 
 /** The message to them: { subject, body }, in the site's language (shared/say.js). */
 export function letter({ kind: id, item, onSite, answers }, { from, siteName: site, siteUrl }, all = CONTRIBUTIONS) {

@@ -45,6 +45,7 @@
 
 /* AskToPublish.jsx — the message to send an admin. */
 .st-ask-message { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--st-bg-subtle); border: 1px solid var(--st-border); color: var(--st-text); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; user-select: all; }
+.st-ask-lines { white-space: pre-wrap; max-height: 320px; overflow-y: auto; }
 .st-ask-done { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 600; color: var(--st-success); }
 
 .st-waiting { margin-bottom: 20px; }
