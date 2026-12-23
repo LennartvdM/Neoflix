@@ -149,13 +149,41 @@ const gets = [
 ];
 
 // ── and on it goes ──
-const DOC = { ...body(DONE), x: MIDDLE.x, z: MIDDLE.z, tilt: 0, dodge: 0, breath: 0, up: 0, wind: 0, behind: 0, knock: 0, at_ear: 0, draws: 0, asks: 0, shrugs: 0 };
-/** One of the three: `low` their cloud in their hands and not over their head, `grip` their hands on it, `wipes` one of them over it. */
-const ONE = { dx: 0, dz: 0, y: 0, turn: 0, tall: 1, lean: 0.1, roll: 0, tilt: 0, look: 0, down: 0, far: 0.62, high: 0.84, low: 0, grip: 0, wipes: 0, behind: 0, eyes: 1 };
+const DOC = { ...body(DONE), x: MIDDLE.x, z: MIDDLE.z, tilt: 0, dodge: 0, breath: 0, up: 0, wind: 0, behind: 0, knock: 0, at_ear: 0, draws: 0, asks: 0, shrugs: 0, calls: 0, puts: 0 };
+/** One of the three: `mind` whether they have that cloud at all, `puts` a hand in the middle, `low` their cloud in their hands and not over their head, `grip` their hands on it, `wipes` one of them over it. */
+const ONE = { dx: 0, dz: 0, y: 0, turn: 0, tall: 1, lean: 0.1, roll: 0, tilt: 0, look: 0, down: 0, far: 0.62, high: 0.84, low: 0, grip: 0, wipes: 0, behind: 0, eyes: 1, mind: 1, puts: 0, cheers: 0 };
 const REST = { doc: DOC, a: ONE, b: ONE, c: ONE };
 const [SAYS, THROWS, CAUGHT] = [1.15, 2.05, 2.95];
 const hop = (a, h, more = {}) => [[a, { tall: 0.8, wind: 1, y: 0 }], [a + 0.12, { tall: 0.75, lean: 0.18 }], [a + 0.36, { y: h, tall: 1.2, lean: -0.05, down: -1, wind: 0, up: 1, ...more }, quick], [a + 0.45, { y: h, tall: 1.17 }], [a + 0.7, { y: 0, tall: 1.07 }, falls], [a + 0.79, { tall: 0.8, down: -0.5, up: 0.5 }, quick], [a + 1.0, { up: 0 }]];
+/**
+ * Hands in: where, and how far down they all go before they fly up. Each from their own side, against each other:
+ * straight on top of one another they are the buttons of a coat. Below the chin, or it is a tongue.
+ */
+const PILE = [[0.02, 0.5, 1.1], [-0.13, 0.58, 1.14], [0.17, 0.59, 1.16], [0.03, 0.67, 1.08]];
+const wide = (k, x) => x * (0.3 + 0.36 * Math.sin(Math.PI * Math.min(k, 1))); // up beside the face, not across it
+const together = (k) => 0.15 * Math.max(span(k, 3.4, 3.62, 3.66, 3.86), span(k, 3.92, 4.14, 4.18, 4.38), span(k, 4.42, 4.62, 4.64, 4.74));
+const joins = (n, [a, b, many], to, puts, T) => {
+  const back = T - 1.75 + 0.09 * n;
+  return [
+    [0.4, { eyes: 1, mind: 1 }], [a, { mind: 1, turn: 0 }], [a + 0.35, { mind: 0 }], ...walks(a, b, many, { dx: 0, dz: 0 }, { dx: to.dx, dz: to.dz }), [b, { turn: to.turn }],
+    [puts - 0.22, { puts: 0, tall: 1.05, lean: 0.1, eyes: 1, down: 0.1 }], [puts, { puts: 1, tall: 0.97, lean: 0.5, eyes: 0.4, down: 0.5 }, quick],
+    [4.42, { tall: 0.98, lean: 0.5, eyes: 0.4, down: 0.5, puts: 1, cheers: 0, y: 0 }], [4.64, { tall: 0.8, lean: 0.35 }],
+    [4.92 + 0.02 * n, { puts: 0, cheers: 1, y: 0.3 + 0.05 * n, tall: 1.18, lean: -0.1, down: -0.5 }, quick], [5.24 + 0.02 * n, { y: 0, tall: 1.05 }, falls], [5.33 + 0.02 * n, { tall: 0.84, down: 0 }, quick], [5.6, { tall: 1.02, cheers: 1 }],
+    [back, { cheers: 0, turn: to.turn, tall: 1, lean: 0.1, eyes: 1 }], ...walks(back, back + 1.35, Math.min(many, 3), { dx: to.dx, dz: to.dz }, { dx: 0, dz: 0 }), [T - 0.45, { mind: 0 }], [T - 0.05, { mind: 1 }],
+  ];
+};
 const ACTS = {
+  // Once more, heads together. And all hands in: one, two, and …
+  huddles: [[7.5, 8.2], (r, T) => ({
+    doc: [[0.35, { turn: 0.4, look: 0.5, calls: 1 }], [0.8, { turn: 0.4, look: 0.5 }], [1.1, { turn: -0.35, look: -0.5, calls: 1 }], [1.6, { turn: -0.35, look: -0.4 }], [1.9, { calls: 0, turn: 0, look: 0 }],
+      [2.05, { puts: 0, tall: 1.05, lean: 0 }], [2.27, { puts: 1, tall: 0.97, lean: 0.35, down: 0.45 }, quick], [2.6, { look: -0.3 }], [2.85, { look: 0.3 }], [3.2, { look: 0.3 }], [3.4, { look: 0 }],
+      [4.42, { puts: 1, tall: 0.98, lean: 0.4, down: 0.45, y: 0, up: 0 }], [4.64, { tall: 0.78, lean: 0.25 }],
+      [4.9, { puts: 0, up: 1, y: 0.38, tall: 1.2, lean: -0.05, down: -0.6 }, quick], [5.24, { y: 0, tall: 1.06 }, falls], [5.33, { tall: 0.8, down: 0 }, quick], [5.6, { tall: 1.03, up: 1, down: 0 }], [6.0, { up: 0, tall: 1, lean: 0 }]],
+    a: joins(0, [0.95, 2.0, 3], { dx: 1.32, dz: -0.1, turn: 0.1 }, 2.6, T),
+    b: joins(1, [0.7, 1.5, 2], { dx: -0.52, dz: -0.35, turn: -0.2 }, 2.88, T),
+    // The last, with a hop.
+    c: joins(2, [0.85, 2.3, 4], { dx: -2.28, dz: -0.75, turn: 0.4 }, 3.2, T),
+  })],
   // Once more, then, to one of them. This time it will come over.
   tells: [[7.2, 8.8], (r, T) => {
     const i = Math.floor(r(1) * 2.999);
@@ -223,7 +251,7 @@ const ACTS = {
     doc: [[T - 3.1, { turn: 0, look: 0, tall: 1 }], [T - 2.6, { look: -1.1, turn: -0.2, tall: 1.03 }, quick], [T - 1.5, { look: -1.1, turn: -0.2 }], [T - 0.9, { look: 0, turn: 0 }]],
   })],
 };
-const lives = lived(ACTS, { rest: REST, seed: 6, pause: [1.3, 3.8] });
+const lives = lived(ACTS, { rest: REST, seed: 5, pause: [1.3, 3.8] });
 
 export default function beside({ scene }) {
   const group = new THREE.Group();
@@ -327,7 +355,9 @@ export default function beside({ scene }) {
           [doc.breath, [x * 0.28, 0.88, 0.44]],
           [doc.asks, [x * 0.46, 0.78, 0.4]],
           [doc.wind, [x * 0.44, 0.42, -0.34]],
-          [life.is === 'reaches' && x < 0 ? 0 : doc.up, [x * 0.24, 1.68, 0.05]],
+          [x < 0 ? doc.calls : 0, [-0.5, 1.28 + 0.16 * Math.sin(now * 13), 0.1]],
+          [x > 0 ? doc.puts : 0, doc.puts ? grasp(doc, [PILE[0][0], PILE[0][1] - together(life.k), PILE[0][2]]) : null],
+          [life.is === 'reaches' && x < 0 ? 0 : doc.up, [life.is === 'huddles' ? wide(doc.up, x) : x * 0.24, 1.68, 0.05]],
           [x > 0 ? doc.at_ear : 0, [0.52 - 0.11 * doc.knock, 1.34, 0.08]],
           [doc.draws, [x * 0.2 + 0.22 * Math.sin(u + (x < 0 ? 0.5 : 0)), 1.02 + 0.15 * Math.sin(u * 2 + (x < 0 ? 1 : 0)), 0.5]],
           [doc.shrugs, [x * 0.58, 0.86, 0.26]],
@@ -400,6 +430,8 @@ export default function beside({ scene }) {
           // (Whoever looks to the left has their left hand on the side towards us.)
           [has * (1 - crosses), grasp(one, [x + s * cos, y + s * sin, z])],
           [has * crosses, crosses ? grasp(one, [other.x + s * w, other.y, other.z]) : null],
+          [s === (i ? 1 : -1) ? act.puts ?? 0 : 0, act.puts ? grasp(one, [PILE[i + 1][0], PILE[i + 1][1] - together(life.k), PILE[i + 1][2]]) : null], // (the one towards us)
+          [act.cheers ?? 0, [wide(act.cheers ?? 0, s), 1.66, 0.1]],
           [s > 0 ? act.wipes ?? 0 : 0, grasp(one, [x + 0.22 * Math.sin(now * 5), y + 0.1 * Math.cos(now * 5), z + 0.14])],
         ]);
         them.put(i, {
@@ -408,7 +440,7 @@ export default function beside({ scene }) {
         }, clock);
 
         // Out of the mouth, thrown, and on the way it loses its edges.
-        const shows = (again ? seg(e, 0.45, 1.1) /* (once there is a picture in it) */ : now > GOES[i][0] ? 1 : 0) * (says_ ? 1 - seg(life.k, 0.15, 0.7) : 1);
+        const shows = (again ? seg(e, 0.45, 1.1) /* (once there is a picture in it) */ : now > GOES[i][0] ? 1 : 0) * (says_ ? 1 - seg(life.k, 0.15, 0.7) : 1) * (act.mind ?? 1);
         grow(heard, shows * (1 - Math.min(out * 3, 1)), c.size);
         const lands = span(at, caught - 0.02, caught + 0.08, caught + 0.1, caught + 0.4);
         const flies = c.k > 0 && c.k < 1 ? Math.sin(Math.PI * c.k) : 0;

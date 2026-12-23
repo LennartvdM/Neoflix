@@ -51,6 +51,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 97. All hands in (2026-12-23)
+
+**Expected:** the time-out is over in two seconds, and then the page goes on for as long as somebody reads. A team
+comes together more than once; and after telling it has failed, it is what he would do.
+**Now** it is one of the things they do afterwards (`huddles` in beside.js), and it comes second: a shrug, and then he calls
+them. Hands in, one, two, and up. What each has over their head is gone as long as they stand together, and back once they are apart.
+**What it taught:** a hand here is a white ball, so where it is decides what it is. In a pile before his face it was a tongue, in a
+pile on his chest the buttons of a coat. Against each other, each from their own side, they are four hands. And hands that go up
+or down go round the face, not across it.
+
 ### 96. A time-out (2026-12-23, the owner)
 
 **The owner**, of the second page: it "should feel like a time out. The operation succeeded but not as smooth as he
@@ -71,7 +81,7 @@ shuffles by behind the huddle (`near` in building.js). Not a bed there, and not 
 fresh, and the preview walk had motion off. Now a scene that is left gets them too, and the walk really travels (it finds the fault in the old file).
 **Small, and still there:** from `wider` to `teach`, one frame in which who comes up stands in the room that is going; and
 from `shown` to `staff` two people pass through each other, far off in the corner.
-**Next, perhaps:** the huddle once more as one of the things they do afterwards, with all hands in.
+**Next (done, 97):** the huddle once more as one of the things they do afterwards, with all hands in.
 
 ### 95. Who shows something comes to the front (2026-12-23)
 
