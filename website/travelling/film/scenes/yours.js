@@ -3,8 +3,8 @@
  *
  * The first picture again, and now it goes the other way.
  *
- * JOURNEY. The great recording comes forward, grows thin, and is a phone.
- * It comes to stand on the floor. Behind it is what it began with: the
+ * JOURNEY. The recording itself comes forward, still running, grows small,
+ * and is a phone. It comes to stand on the floor. Behind it is what it began with: the
  * table, the child, the one who is good at it with all of it over their
  * head, and the thread that is gone as soon as it is drawn. Those beside
  * them come and stand round, and nod, one after another: agreed.
@@ -25,7 +25,9 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
-import { BOX } from '../hero.js';
+import { BOX, SCREEN_DEEP } from '../hero.js';
+import { headcam } from '../headcam.js';
+import { FLAT, placed } from '../carry.js';
 import { broll } from '../broll.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
@@ -36,8 +38,9 @@ import { work } from '../work.js';
 import { bake, together } from './changed-bits.js';
 
 const JOURNEY = 4.2;
-const SWAP = 1.1; // from here the walls are ours, not the hero's (the same walls, in the same place)
-const PHONE = { x: 1.24, y: 0.66, z: 2.3, rx: -0.12, ry: 0.3, w: 0.36, h: 0.3, d: 0.07 }; // w, h, d: of the box
+const SWAP = 2.5; // from here the screen is ours, not the hero's (the same one, in the same place)
+const SIZE = 0.33; // of the screen, once it is a phone; and then it stretches
+const PHONE = { x: 1.24, y: 0.66, z: 2.3, rx: -0.12, ry: 0.3, w: 0.36, h: 0.3 }; // w, h: of the screen
 
 /** The same three as at the beginning (`moment`): where they stand, and which way. The second is the one who
  * stood behind that back, and gave them the camera (`offer`): who else would set the phone upright. */
@@ -60,7 +63,10 @@ const WORK = [0.1, 0.8];
 export default function yours({ scene }) {
   const group = new THREE.Group();
   const who = thinker(scene);
-  const lens = who.lens('yours');
+  const recorded = headcam(scene);
+  // The recording on the screen, and the one over their head: never long at the same time.
+  const wanted = { need: [false, false, false, false, false], first: false };
+  const lens = { ...recorded, of: 'yours', on: false, whole: false, hang: (...at) => wanted.need[0] && recorded.hang(...at), record: (...all) => recorded.record(...all, wanted) };
   const table = work();
   group.add(table.group);
 
@@ -68,9 +74,11 @@ export default function yours({ scene }) {
   const { w, h, d } = BOX;
   const phone = new THREE.Group();
   const walls = rim(w, h, d, 0.11, clay('#eef3fb'), { r: 0.3 });
-  const back = slab(w - 0.02, h - 0.02, 0.07, clay(INK.mist), { r: 0.3 });
+  const back = slab(w - 0.02, h - 0.02, 0.07, clay('#eef3fb'), { r: 0.3 });
+  walls.scale.z = SCREEN_DEEP;
+  back.position.z = (-d / 2) * SCREEN_DEEP + 0.04;
   const front = new THREE.Group(); // what is on it
-  const pane = slab(w - 0.2, h - 0.2, 0.5, clay('#bccbe8'), { r: 0.22, bevel: 0.01 });
+  const pane = slab(w - 0.2, h - 0.2, 0.05, clay('#bccbe8'), { r: 0.22, bevel: 0.01 });
   // What it films is what they see: the same picture as over their head.
   const film = who.filmed(((w - 0.2) * PHONE.w) / ((h - 0.2) * PHONE.h));
   film.scale.set(w - 0.2, h - 0.2, 1);
@@ -115,7 +123,19 @@ export default function yours({ scene }) {
       const come = t - entered > 0.01 ? seg(entered, 0.1, 1.4) : 1;
       const enter = come * stay;
 
-      Object.assign(hero, { box: t < SWAP ? 1 : 0, doing: 0, hands: 0, glass: 0, light: 0 });
+      // The recording they come with; on its way it grows small, and is a phone.
+      const off = seg(t, 1.0, 2.5, ease.sine);
+      const thin = seg(t, 1.2, 3.2);
+      const at = { x: mix(0, PHONE.x, thin), y: mix(1.42, PHONE.y, thin) + 0.25 * Math.sin(Math.PI * thin), z: mix(0, 2.35, off) + (PHONE.z - 2.35) * thin, rx: PHONE.rx * thin, ry: PHONE.ry * thin, s: mix(1, SIZE, thin) };
+      Object.assign(hero, FLAT, placed(at), { box: t < SWAP ? 1 : 0 });
+      const runs = t < 3.7 && !left;
+      const came = runs ? recorded.take(group) : 0;
+      const fades = Math.max(came * (1 - seg(entered, 0.2, 0.9)), seg(t, 3.0, 3.6), clamp(out * 3));
+      wanted.need[0] = wanted.first = recorded.holds(group) && t < 3.7 && fades < 0.995;
+      if (recorded.holds(group)) {
+        if (runs) recorded.on(clock);
+        recorded.show({ melt: t < 3.7 ? fades : 1, lit: 0, says: 0 });
+      }
       const wide = seg(t, 1.8, 4.0);
       const close = again ? 0 : seg(t, 3.4, 4.6) * (1 - seg(t, ON + 0.4, ON + 1.6)); // at the phone, until it runs
       const it = after(Math.max(t - DONE, 0));
@@ -130,39 +150,25 @@ export default function yours({ scene }) {
       const there = seg(t, 2.1, 3.1) * enter;
       const shared = seg(t, ON + 0.9, ON + 2.1);
       if (!left) who.take(group, clock);
-      lens.on = who.holds(group) && who.put({ ...table.pose(clock), size: there, bx: mix(1.35, 0.5, shared), by: mix(2.66, 2.32, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * seg(t, 2.9, 3.9, ease.out) * enter }, clock) && out < 0.99;
+      wanted.need[4] = who.holds(group) && who.put({ ...table.pose(clock), size: there, bx: mix(1.35, 0.5, shared), by: mix(2.66, 2.32, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * seg(t, 2.9, 3.9, ease.out) * enter }, clock) && out < 0.99;
+      lens.on = wanted.need[0] || wanted.need[4];
       // The thread is lost again, as at the beginning. With the light on, it stays.
       table.show({ here: there, keep: mix(0.3, 0.985, seg(t, ON + 0.2, ON + 1.4)), ink: seg(t, 3, 3.8) * enter }, clock);
 
-      // The walls come off, forward, and turn into a phone.
-      // (Who leaves before the walls are ours leaves with the hero's own: `out` tells when that was.)
+      // (Who leaves before the screen is ours leaves with the hero's own: `out` tells when that was.)
       const gone = out < 0.5 ? Math.cbrt(out / 4) : 1 - Math.cbrt(2 * (1 - out)) / 2;
       phone.visible = t - gone * LEAVE >= SWAP - 1e-6;
-      const off = seg(t, 1.4, 2.5, ease.sine);
-      const thin = seg(t, 1.8, 3.4);
-      phone.position.set(mix(0, PHONE.x, thin), mix(1.42, PHONE.y, thin) + 0.25 * Math.sin(Math.PI * thin), mix(0, 2.35, off) + (PHONE.z - 2.35) * thin);
-      phone.position.sub(PIVOT);
-      phone.rotation.set(PHONE.rx * thin, PHONE.ry * thin, 0);
+      phone.position.set(at.x, at.y, at.z).sub(PIVOT);
+      phone.rotation.set(at.rx, at.ry, 0);
       const size = Math.max(enter, 0.001);
-      const give = 1 + 0.17 * seg(t, SWAP, 1.6) * (1 - thin); // wide enough to come off the hands without touching them
-      phone.scale.set(mix(1, PHONE.w, thin) * give * size, mix(1, PHONE.h, thin) * give * size, mix(1, PHONE.h, thin) * size);
-      const flat = mix(1, PHONE.d / PHONE.h, thin);
-      walls.scale.z = flat;
-      const down = seg(t, SWAP, 1.5);
-      const plate = seg(t, 2.4, 3.2);
-      back.visible = down < 0.996;
-      back.scale.y = Math.max(1 - down, 0.001);
-      back.position.set(0, (-(h - 0.1) / 2) * down, -d / 2 + 0.04);
-      // The pane rises in it like a blind.
-      front.visible = plate > 0.004;
-      pane.scale.y = Math.max(plate, 0.001);
-      pane.position.y = (-(h - 0.2) / 2) * (1 - plate);
-      pane.scale.z = 0.4 * flat;
-      const face = (d / 2) * flat - 0.02;
+      const slim = seg(t, 3.1, 3.7, ease.land);
+      phone.scale.set(mix(at.s, PHONE.w, slim) * size, mix(at.s, PHONE.h, slim) * size, mix(at.s, PHONE.h, slim) * size);
+      const face = (d / 2) * SCREEN_DEEP - 0.02;
+      pane.position.z = face - 0.03;
       film.position.z = face + 0.03;
       film.melt(1 - seg(t, ON + 0.1, ON + 0.8) * enter);
       // Who comes back here has seen it: `entered` is behind `t` then.
-      real.position.z = face + 0.06;
+      real.position.z = face + 0.1; // over the recording, that is still melting
       real.plays(again ? 99 : t - REAL, enter);
       on.position.set(w / 2 - 0.36, h / 2 - 0.36, face + 0.02);
       const lamp = seg(t, ON, ON + 0.3);

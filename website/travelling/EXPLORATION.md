@@ -51,6 +51,16 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 72. The recording is the phone (2026-12-23)
+
+**Seen first:** looking at 71: between the last question and the end the recording
+turned into an empty white box, hung there for the whole corridor, and became a phone
+only then. **Now** it stays on, comes forward, grows small, and stands on the floor
+as the phone, stretching a little as it lands. That was the last place where the
+picture was let go of; from the first time it is recorded it goes on to the end.
+**Useful:** two pictures of the headcam in one scene (the screen, the thought) go
+through one lens with its own `need`.
+
 ### 71. Who sets it up (2026-12-23)
 
 **Expected:** the toolbox's clip of a doctor setting up the GoPro belongs behind one
