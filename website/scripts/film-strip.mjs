@@ -9,7 +9,7 @@
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
- * `--upright`: as in an upright window, the film at the top (try --size 370x600).
+ * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
@@ -40,18 +40,23 @@ const names = [...new Set(plan.map((p) => p.name))];
 const result = await build({
   stdin: {
     contents: `import { makeStage } from './travelling/film/stage.js';
+      import { arrange } from './travelling/captions.js';
+      import { shapeStage } from './travelling/world.js';
       ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
       const SCENES = { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} };
       const canvas = document.createElement('canvas');
       const stage = makeStage(canvas, SCENES, { shadows: 1024 });
-      stage.size(${w}, ${h}, 1${upright ? `, { x: ${w / 2}, y: ${h * 0.22}, tall: ${h * 0.26} }` : ''});
+stage.size(${w}, ${h}, 1);
+      // Upright: every place as the page frames it on a phone (captions.js).
+      const k = ${upright ? `shapeStage(${w}, ${h})` : 0};
+      const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };
       window.shoot = (plan, times) => {
         const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
         let next = 0; const took = [];
         // Draws the steps in between too, coarsely, as the site would.
         const all = [...new Set([...times, ...plan.map((p) => p.at)])].sort((a, b) => a - b);
         all.forEach((t) => {
-          while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
+          while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
           const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
           const n = times.indexOf(t); if (n < 0) return;
           const x = (n % ${cols}) * ${w}, y = Math.floor(n / ${cols}) * ${h};

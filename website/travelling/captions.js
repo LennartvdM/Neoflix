@@ -82,17 +82,30 @@ const ANSWERS = {
   ],
 };
 
+/**
+ * Upright there is less to see at the sides than the scenes were made for:
+ * 7.6 units of the 8.7. Where something stands there that matters (the
+ * whiteboard!), more: how wide, and how far the middle is moved, in units.
+ */
+const SIDES = {
+  moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
+  desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [8.9, -0.62],
+  plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], yours: [8.4, -0.2],
+  'recorded:0': [8.6, 0], 'changed:0': [9.6, -0.35], 'firstlook:3': [8.3, 0],
+};
+
 /** Upright the film is at the top and the words are under it, wide. */
-function upright(scene, story) {
+function upright(scene, story, unit) {
+  const [wide, aside] = SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
   const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
-  const tall = Math.round(Math.min((STAGE.w / 7.6) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
+  const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { film: { x: Math.round(STAGE.w / 2), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, edge: null, on: null, at: STORY[scene]?.at || [-0.6, 0.5] };
+  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, edge: null, on: null, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
 export function arrange(scene, unit = 0) {
   const story = !!STORY[scene];
-  if (STAGE.upright) return upright(scene, story);
+  if (STAGE.upright) return upright(scene, story, unit);
   const a = STORY[scene] || ANSWERS[scene][unit];
   const px = ([x, y, w, hold = 'top']) => ({ x: Math.round(x * STAGE.w), y: Math.round(y * STAGE.h), w: Math.round(w * STAGE.w), hold });
   const [x, y, tall] = a.film;

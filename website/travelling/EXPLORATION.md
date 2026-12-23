@@ -61,6 +61,15 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 65. Nothing half off a phone (2026-12-23)
+
+**Expected:** a window higher than wide shows 7.6 units of the 8.7 the scenes are
+made for, so somewhere somebody is cut off. **Seen**, all 47 places side by side: the
+whiteboard hung half outside just where the drawing is what it is about; one of the
+four at the first question, the plan board's screen, the last of Leiden's changes.
+**Now** those places have a frame of their own there (`SIDES` in `captions.js`).
+`film-strip.mjs --upright` now frames every place as the page does.
+
 ### 64. The way climbs (2026-12-23, the owner)
 
 **The owner**, looking at it on a phone: "What if the route was slightly diagonal

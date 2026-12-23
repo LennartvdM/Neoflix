@@ -1571,7 +1571,7 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: picture.x }} onClick={() => step1('along', 1)}>
+                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1)}>
                   <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">{step === 0 && isTouch() ? '↑' : '↓'}</i>
                 </button>
