@@ -721,7 +721,7 @@ export default function changed({ scene }) {
         film.show({ melt, lit: 0, ink: 0.2 * full, pale: true });
       }
       wanted.need[1] = here(1) > 0.002;
-      for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = mix(cam[f], of(CAM, f), g);
+      for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = of(CAM, f);
       const { p: v, rest, beat } = AGAIN(own(0));
       const it = unit === 1 ? OVER(own(1)) : unit > 1 ? VISITS[unit - 2](own(unit)) : { p: v, beat };
       if (unit === 1 && here(1) > 0.9) {

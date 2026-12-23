@@ -68,7 +68,6 @@ const NONE = { hero: {}, cam: {}, ink: 0, light: null, cast: [], minis: [] };
 /** How it is when the journey has gone dark, before anyone has come. */
 const dark = (t) => ({
   ...NONE,
-  cam: { x: 0.5 * seg(t, 0.4, J) },
   ink: ASLEEP * seg(t, 0.5, 1.7, ease.sine),
 });
 
@@ -290,7 +289,7 @@ export default function firstlook({ scene }) {
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
-      Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, w));
+      Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, prev === null ? 1 : w));
       // What happens is what whoever holds the camera goes along with.
       const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
       const { n, b: at } = [LOOKS, COMES, ALONE][unit]?.(L) ?? { n: Math.floor(TALKS(L).n / 3), b: 0 };

@@ -51,6 +51,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 94. Already framed when you walk in (2026-12-23)
+
+**Expected:** four question rooms (`firstlook`, `changed`, `room`, `shown`) still went to their picture after the door, in
+`room` by some seven units; and that they could do without, as the walk there is a movement already.
+**Now** they have their own picture from the door on, and `recorded` steps out of those eyes straight to where
+it stays, not by way of a wide one. Measured: 0 movements in the four, and one step back in `recorded`
+(besides the cut into the eyes, which is hidden).
+**What it taught:** the glide into a picture was made when every scene still opened on the same empty one
+(`CAMERA_HOME`). With a building to walk through it was a second arrival. Of the 22 scenes only `onfilm`,
+`recorded` (out of someone's eyes) and `plan` (out of the office) now move the camera in a room.
+
 ### 93. In a room, it stands still (2026-12-23, the owner)
 
 **The owner:** "The camera should also remain fixed during the scheduler frame. There's multiple moments

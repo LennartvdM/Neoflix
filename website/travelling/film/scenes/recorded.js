@@ -553,12 +553,12 @@ if (inside) Object.assign(hero, { y: OPEN.y, box: 0, glass: 0, hands: work * (wo
       const back = seg(t, 0.5, 3, ease.sine); // out of those eyes
       const sees = (much, at) => {
         const pose = (u) => (u ? CAMS[u] : blend(CAMS[0], wide, much));
-        const c = blend(blend(blend(EYES, wide, back), blend(pose(from), pose(unit), k), there), EYES, near);
+        const c = blend(blend(EYES, blend(pose(from), pose(unit), k), back), EYES, near);
         const [el, az] = [c.el * RAD, c.az * RAD];
         at.set(c.tx + Math.sin(az) * Math.cos(el) * c.dist, c.ty + Math.sin(el) * c.dist, c.tz + Math.cos(az) * Math.cos(el) * c.dist);
         return c;
       };
-      // Ours stands where both can be seen; it is the frames that open.
+      // Ours steps back out of those eyes to where it stays, where both can be seen; it is the frames that open.
       const c = sees(0.6, stands);
       sees(heads, eye);
       const fov = mix(mix(WIDE, CLOSE.fov, back), WIDE, near);

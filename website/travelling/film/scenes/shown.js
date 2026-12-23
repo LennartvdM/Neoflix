@@ -186,7 +186,8 @@ export default function shown({ scene }) {
       const come = seg(t, 2.7, 4.5, ease.sine);
       const round = prev === null ? 1 : seg(since, 0, 1.9, ease.sine);
       const from = prev === null ? PLACES[unit] : PLACES[prev];
-      const at = step(WAIT, round < 1 ? step(from, PLACES[unit], round) : PLACES[unit], come);
+      const there = round < 1 ? step(from, PLACES[unit], round) : PLACES[unit];
+      const at = step(WAIT, there, come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
       const [L, V, P, M] = [how(0), how(1), how(2), how(3)];
       const turnOf = (n) => AGAIN[n](loop(now, n, 4.5));
@@ -208,7 +209,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { says: 0, alone: 1 }));
-      Object.assign(cam, at.cam);
+      Object.assign(cam, there.cam); // the room's own picture, from the door on
 
       // Stones go by under it.
       const gone = 5.6 * (t < 2.9 ? 1 - (1 - clamp(t / 2.9)) ** 2 : 1);
