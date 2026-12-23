@@ -40,7 +40,7 @@ import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
-import { jumps } from '../handheld.js';
+import { jumps, steps } from '../handheld.js';
 import { glances, improv } from '../improv.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
@@ -127,6 +127,25 @@ const [ACROSS, HOLDS, BEHIND] = [
   { x: -1.85, z: 0.55, turn: 1.4, tone: ROLE.other, lean: 0.1 },
 ];
 const TEAM = [ACROSS, HOLDS, BEHIND];
+/** Back from the time-out they walk along as well, each in their own place about him: the pale one cannot wait. */
+const WALKS = [{ x: 0.5, z: 0.75, every: 0.42 }, { x: 1.45, z: -0.35, every: 0.46 }, { x: -2.25, z: 0.6, every: 0.38 }];
+const walksBack = (i, how, were, e, away) => { // (`how` is at the table, which is still `away`)
+  if (!were) return how;
+  const { x, z, every } = WALKS[i];
+  const [off, there] = [seg(e, 0.03 * i, 0.6 + 0.05 * i), seg(e, 1.5 + 0.06 * i, 2.3 + 0.06 * i)];
+  const walk = steps(e, 0.1, 2.15, { every });
+  const on = seg(e, 0.05, 0.35) * (1 - seg(e, 1.95, 2.3));
+  const s = { ...how };
+  for (const f of ['x', 'z', 'turn', 'lean', 'look', 'down']) s[f] = mix(mix(were[f], { x, z, turn: -1.35, lean: 0.22, look: 0, down: 0 }[f], off), how[f] ?? 0, there);
+  s.x -= away * (1 - there);
+  if (were.x < 0 && x > 0) s.z -= (1.5 - 0.6 * i) * Math.sin(Math.PI * off); // from his one side to the other: round behind him
+  s.y = mix(0, how.y ?? 0, there) + Math.max(walk.y, -0.2) * 0.09 * on;
+  s.roll = (how.roll ?? 0) * there + walk.roll * 0.05 * on;
+  s.tall = mix(1, how.tall ?? 1, there) + 0.05 * walk.y * on;
+  s.l = hold([-0.4, 0.55, 0.12 + 0.22 * walk.x * on], [[there, how.l]]);
+  s.r = hold([0.4, 0.55, 0.12 - 0.22 * walk.x * on], [[there, how.r]]);
+  return s;
+};
 /** Where the hand comes and asks: over the table, between two heads. And where it works with what it gets. */
 const ASKS = v3(-0.07, 1.36, -0.1);
 const WORKS = v3(0.14, 1.27, 0.86);
@@ -337,6 +356,8 @@ export default function moment({ scene }) {
   const place = new THREE.Group(); // what stays in this room
   const who = thinker(scene);
   const table = work();
+  let were = null; // how they stood, when they come back from there
+  let cameAt = -9;
   const them = company(scene); // who goes along with them, out of here
   const ALSO = [1, 2, 0]; // who of those each of these is
   const screen = scope();
@@ -406,11 +427,20 @@ export default function moment({ scene }) {
       } else leftAt ??= clock;
       const there = left || !again ? 0 : away; // back again: they stand where they stood
       place.position.x = there;
-      const gone = them.lent(group);
+      const gone = left && them.lent(group);
+      if (!again) were = null;
+      else if (!left && Math.abs(clock - e - cameAt) > 0.01) {
+        cameAt = clock - e;
+        were = them.leaves(group, clock);
+      }
+      if (were && !left) {
+        them.clears(seg(e, 0, 0.35));
+        team.forEach((p) => p.mask(seg(e, 1.3, 1.65)));
+      }
       const lends = (i, s) => !left && them.lends(group, ALSO[i], { x: s.x, y: s.y ?? 0, z: s.z, turn: s.turn, roll: s.roll ?? 0, size: s.size, look: s.look, down: s.down, lean: s.lean, mask: 1 }, clock);
       const comes = (i) => {
         if (gone) return { size: 0, in: 1 };
-        const s = again ? { size: seg(e, 0, 1), tall: 1 } : springs(seg(t, 0.35 + i * 0.16, 1.35 + i * 0.16, (k) => k));
+        const s = again ? { size: were ? 1 : seg(e, 0, 1), tall: 1 } : springs(seg(t, 0.35 + i * 0.16, 1.35 + i * 0.16, (k) => k));
         return { size: s.size * (1 - out), in: s.tall };
       };
 
@@ -502,7 +532,7 @@ export default function moment({ scene }) {
           [m.copies, x < 0 ? [-0.26, 0.66, 0.42] : [0.24 + 0.13 * Math.sin(turns), 0.82 + 0.07 * Math.sin(turns * 2), 0.44]],
         ]);
         guy = p;
-        stands(team[2], { ...p, size, tall: p.tall * k, lean: p.lean + breathes(2) * 0.6, tilt: wonders, l: both(-1), r: both(1) }, clock, 3);
+        stands(team[2], walksBack(2, { ...p, size, tall: p.tall * k, lean: p.lean + breathes(2) * 0.6, tilt: wonders, l: both(-1), r: both(1) }, were?.[ALSO[2]], e, there), clock, 3);
         lends(2, { ...p, size });
       }
 
@@ -539,7 +569,7 @@ export default function moment({ scene }) {
         gives.y += 0.12 * Math.sin(Math.PI * span(hand, b, c2, d, f));
         const gets = isRing ? span(hand, a, b, f, 11.98) : span(hand, 11.98, b, d, f);
         const edge = (x) => grasp(me, onTray(x * 0.35, 0.02, spot).toArray());
-        stands(team[1], { ...me, l: edge(-1), r: hold(edge(1), [[gets, grasp(me, gives.toArray())]]) }, clock, 2);
+        stands(team[1], walksBack(1, { ...me, l: edge(-1), r: hold(edge(1), [[gets, grasp(me, gives.toArray())]]) }, were?.[ALSO[1]], e, there), clock, 2);
         lends(1, me);
 
         // The two things.
@@ -610,7 +640,7 @@ export default function moment({ scene }) {
           finger.position.copy(from({ ...me, size }, r)).addScaledVector(goes.shows > 0 ? spot : you, 0.15);
           points = seg(Math.max(goes.shows, goes.warns), 0.6, 1) * size;
         }
-        stands(team[0], { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps, l, r }, clock, 1);
+        stands(team[0], walksBack(0, { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps, l, r }, were?.[ALSO[0]], e, there), clock, 1);
         lends(0, { ...me, size, look, down });
         grow(finger, points);
       }

@@ -14,8 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **Turned back halfway** (99): in `beside` the crew is gone at once, and in `moment` the thought is there before the one who has it;
-  in `wider` the box loses its bow for a moment.
+- **Turned back halfway** (99): in `wider` the box loses its bow for a moment.
 - Going back to a place, somebody or something still comes up out of the floor in some scenes; look at them one by one.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -53,6 +52,15 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 100. Back to the table, all four (2026-12-23)
+
+**Expected:** a crew that is gone a moment too early when you turn back. **Found:** since 96 he and the whole team were gone for two seconds
+on every way back from the time-out, and then stood at the table at once: the table went on believing that they were still elsewhere.
+**Now** they turn round and walk back, as they came: he in the middle, two behind, the pale one ahead, who cannot wait. The masks go on
+on the way, and what they had over their heads goes. It is the table's own team from the first step (`leaves` in company.js gives how they stood).
+**What it taught:** a handover has two directions. I had looked at going back when I opened the film on the second page, and there
+it is right; it only goes wrong for who came from the first, which is everybody. Strips of going back begin at the place before.
 
 ### 99. Turning back halfway (2026-12-23)
 

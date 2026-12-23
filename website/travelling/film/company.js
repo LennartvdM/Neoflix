@@ -12,6 +12,8 @@
  *   them.holds(group)
  *   them.lends(group, i, how, clock)   a scene with a team of its own: this is how they stand, for who takes over
  *   them.lent(group)            and somebody has: that team is them now
+ *   them.leaves(group, clock)  the other way round: a scene with a team of its own goes on with it from here. How they stood, or null
+ *   them.clears(k)              and what they had over their heads goes, 0..1
  *   them.put(i, { x, z, turn, … }, clock)
  *   them.heard[i]               what they have over their head (thinker.js, `same`)
  */
@@ -46,6 +48,7 @@ function make(scene) {
   let drawn = -9;
   let lender = null;
   let taken = false;
+  let sizes = [];
   const shown = [];
   return {
     heard,
@@ -65,6 +68,15 @@ function make(scene) {
       [holder, lender, seen] = [group, group, clock];
       shown[i] = { ...REST, ...how };
     },
+    leaves(group, clock) {
+      const on = holder && holder !== group && clock - seen < 0.5 && shown[0]?.size > 0.5;
+      const were = on ? shown.map((s) => ({ ...s })) : null;
+      if (on) people.forEach((p) => (p.visible = false));
+      sizes = heard.map((o) => o.scale.x);
+      holder = group;
+      return were;
+    },
+    clears: (k) => heard.forEach((o, i) => o.visible && grow(o, 1 - k, sizes[i])),
     lent: (group) => taken && lender === group && holder !== group,
     put(i, how, clock) {
       const p = people[i];
