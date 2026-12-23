@@ -324,9 +324,16 @@ Parts: your hands, your words, your way with a patient.
 - *The hands* (`hands.js`, `handiwork.js`): surgical gloves,
   thin and tight, no creases drawn on them ("a bit too literal", the owner,
   of white cartoon gloves). The arms are sturdy ("creepy like Tim Burton", of
-  thin ones) and have an elbow, in the picture, with folds on the inside of
-  it. They put the gloves on first: two tugs, one far too long, and it snaps;
-  everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's. The little finger is up.
+  thin ones). *What one sees follows from what one doesn't* (the owner,
+  2026-12-23: "the elbows don't need to be on screen. But they determine the
+  position and movement of the arms"): the shoulder stays, the elbow hangs
+  from it below the picture, the forearm (a hand and a quarter long) swings
+  about it and comes up from the corner, the wrist does the rest. And what
+  is fine is held as a pen is: forefinger on it, thumb against it, middle
+  finger under it, its tail in the web of the thumb; the thread comes from
+  its point. Look with `scripts/hands-bench.mjs`, from the side and from above
+  too: from the eye alone a wrong arm only looks "weird". They put the gloves on first: two tugs, one far too long, and it snaps;
+  everyone jumps. And they have habits. Not fast; sure, and unlike anyone else's.
 - *Place.* It has a weight: it leans over, they go after it.
 
 ### desk: "You see it first. And now?"

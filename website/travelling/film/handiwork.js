@@ -9,9 +9,13 @@
  * needed, and let go. Everyone in the room jumps. Then a look at the hand, back
  * and front, every finger.
  *
- * THEN the work. The right one leads the thread, with an instrument between
- * two fingers; where the way turns it lingers, and sometimes lets the
- * instrument go round once between its fingers. The left one looks after the
+ * THEN the work. The right one leads the thread with the point of an
+ * instrument, held as one holds a pen (`POSES.long`, `HELD` in hands.js); where
+ * the way turns it lingers, and there the fingers do it by themselves. All of
+ * it is worked out from the body: the shoulder stays where it is, the elbow
+ * hangs from it (out of the picture), the forearm swings about the elbow, the
+ * wrist takes up what is left (`works_`). Look at it from the side and from
+ * above with scripts/hands-bench.mjs, not only from the eye. The left one looks after the
  * child, and does now this, now that (improv.js): it feels it breathe, drums,
  * walks across the blanket on two fingers, counts, strokes a head, tucks
  * something in; and now and then it comes up to say to whoever stands across:
@@ -29,21 +33,23 @@
  *   minds(n)(t)             what the left one is at (`asks`: it says "all right")
  */
 import * as THREE from 'three';
-import { INK, clamp, clay, ease, mix, pill, rnd, seg, span, v3 } from './kit.js';
+import { INK, clamp, clay, ease, mix, pill, seg, span, v3 } from './kit.js';
 import { improv, whole } from './improv.js';
 import { POSES, blend, elbow, gloved, sleeve } from './hands.js';
 
 const TURN = Math.PI * 2;
-/** The one that works comes in from below: its elbow this low, and the hand lifted from the wrist. Coming in from above it hung there, like a claw. */
-const FROM_BELOW = { elbow: 1.7, lifts: 0.25 };
+/** Where their shoulders are, on either side of the eyes, below and a little behind; and how far each elbow is out. */
+const SHOULDER = { x: 0.95, y: 1.42, z: 2.35 };
+const WINGS = [0.55, 0.38];
+const TIP = 0.52; // from where it is held to the point of the instrument
 export const lingers = (on, much = 0.72) => on - (much / (TURN * 2)) * Math.sin(on * TURN * 2);
 
-/** What someone does with their hands: how they hold it, how far the wrist rolls and dips, how often the instrument goes round. */
+/** What someone does with their hands: how far it is turned onto its side (a pen lies in a hand whose palm looks at the other hand), how the wrist is bent, and how much the fingers do by themselves. */
 const HABITS = [
-  { hold: POSES.fine, roll: 0.32, dip: 0.3, twirls: 1, waves: 0.12, fan: 1 },
-  { hold: POSES.dial, roll: 0.6, dip: 0.42, twirls: -2, waves: 0.05, fan: 0.4 },
-  { hold: blend(POSES.fine, POSES.wide, 0.35), roll: 0.25, dip: 0.2, twirls: 2, waves: 0.18, fan: 1.2 },
-  { hold: blend(POSES.dial, POSES.fine, 0.5), roll: 0.45, dip: 0.36, twirls: -1, waves: 0.09, fan: 0.8 },
+  { rolls: 0.55, bends: -0.4, fingers: 1, tilt: -0.3 },
+  { rolls: 0.5, bends: -0.3, fingers: 0.6, tilt: -0.2 },
+  { rolls: 0.7, bends: -0.45, fingers: 1.2, tilt: -0.38 },
+  { rolls: 0.42, bends: -0.36, fingers: 0.8, tilt: -0.25 },
 ];
 /** What the left one does, and for how long. */
 const MINDS = { drums: [2.0, 3.2], walks: [5.4, 6.6], counts: [3.8, 4.4], strokes: [3.6, 5], tucks: [2.6, 3.2], asks: [2.9, 3.3] };
@@ -74,30 +80,44 @@ export function handiwork(cloth) {
   // The instrument: slim, with a grip.
   const tool = new THREE.Group();
   tool.name = 'instrument';
-  const [stem, grip, end] = [pill(0.024, 0.86, clay(INK.sky, { roughness: 0.3 })), pill(0.042, 0.26, clay(INK.indigo)), pill(0.034, 0.04, clay(INK.mint))];
-  grip.position.y = 0.06;
-  end.position.y = 0.47;
-  stem.position.y = 0.02;
+  // Held at its 0: the grip under the fingers, its tail past the web of the thumb.
+  const [stem, grip, end] = [pill(0.024, 1.08, clay(INK.sky, { roughness: 0.3 })), pill(0.041, 0.42, clay(INK.indigo)), pill(0.032, 0.05, clay(INK.mint))];
+  grip.position.y = -0.1;
+  end.position.y = TIP - 0.05;
+  stem.position.y = TIP - 0.6;
   tool.add(stem, grip, end);
   group.add(left, right, tool, ...arms);
 
-  const [bend, at, was, next, wrist, back, shoulder, out, low, a, b, axis] = Array.from({ length: 12 }, () => v3());
-  const [spin, stand] = [new THREE.Quaternion(), new THREE.Quaternion()];
-  const UP = v3(0, 1, 0);
-  /** Which way a hand points when it simply goes on from its arm. */
-  let under = 0; // how low the elbow of the one that works is
-  const along = (i, to, low = 0) => {
-    shoulder.set((i ? 1 : -1) * 0.86, 1.12 - low * 0.25, 2.2);
-    back.copy(to).sub(elbow(i ? 1 : -1, shoulder, to, null, bend, i * under));
+  const [bend, at, at0, next, wrist, back, shoulder, low, b] = Array.from({ length: 9 }, () => v3());
+  const from = (i) => shoulder.set((i ? 1 : -1) * SHOULDER.x, SHOULDER.y, SHOULDER.z);
+  /** Which way a hand points when it simply goes on from its arm: how far round, and how far down. */
+  const along = (i, to) => {
+    back.copy(to).sub(elbow(i ? 1 : -1, from(i), to, bend, WINGS[i]));
     return [Math.atan2(-back.x, -back.z), Math.atan2(-back.y, Math.hypot(back.x, back.z))];
   };
-  const arm = (i, h) => arms[i].reach(shoulder, h.wrist(wrist), h.back(back), i * under);
+  const arm = (i, h) => arms[i].reach(from(i), h.wrist(wrist), h.back(back), WINGS[i]);
+  /**
+   * The one that works, so that the point of what it holds is at `to`. From the
+   * shoulder down: where the elbow hangs, where the forearm goes from there, and
+   * the hand on the end of it, bent and turned no further than a wrist can.
+   */
+  const works_ = (to, k, bends, turns, rolls) => {
+    const { at: held, way } = right.lays(k);
+    at0.copy(held).addScaledVector(way, TIP / right.scale.x);
+    wrist.set(to.x + 0.35, to.y + 0.3, to.z + 0.8);
+    for (let i = 0; i < 5; i += 1) {
+      const [round, down] = along(1, wrist);
+      right.rotation.set(-down + bends, round + turns, -rolls);
+      right.position.copy(at0).multiplyScalar(-right.scale.x).applyQuaternion(right.quaternion).add(to);
+      right.wrist(wrist);
+    }
+  };
 
   /** The left one: how it lies there, and what it does on top of that. */
   const mind = (it, clock, breath) => {
     // It lies on the child, and goes up and down with it.
     at.set(-0.13, 0.36 + 0.035 * breath, 0.13);
-    const how = { p: ripple(POSES.flat, 0.04, clock * 1.3), turn: -0.12, dip: 0.1, roll: 0.1, drop: 0 };
+    const how = { p: ripple(POSES.flat, 0.04, clock * 1.3), turn: -0.12, dip: 0.1, roll: 0.1 };
     if (!it.is) return how;
     const { k, lasts, r } = it;
     const on = whole(it, 0.65);
@@ -150,7 +170,7 @@ export function handiwork(cloth) {
     } else if (it.is === 'asks') {
       // All right.
       const shakes = tap(k - 0.75, 0.5) + 0.7 * tap(k - 1.3, 0.5);
-      to(POSES.up, -0.34, 0.98 + 0.045 * shakes, 0.15, { dip: -0.12 + 0.12 * shakes, drop: 0.7, turn: 0.1, roll: 1.25 }, 0.14);
+      to(POSES.up, -0.34, 0.98 + 0.045 * shakes, 0.15, { dip: -0.12 + 0.12 * shakes, turn: 0.1, roll: 1.25 }, 0.14);
     }
     return how;
   };
@@ -215,24 +235,20 @@ export function handiwork(cloth) {
       /** From how they are while they dress into how they work. */
       const works = dress == null ? 1 : seg(dress, PULL.down, DRESSES, ease.sine);
       left.rubber({});
-      under = FROM_BELOW.elbow * works;
 
       // ── right ──
-      // Where the way turns it lingers: there the instrument may go round; once like this, once like that, and often not.
+      // Where the way turns it lingers, and there the fingers do it by themselves.
       const turn = Math.round(on * 2);
-      const k = on - turn / 2; // before or after that
-      const slow = ease.sine(1 - clamp(Math.abs(k) / 0.13));
-      const luck = rnd(turn * 3.1 + n * 17);
-      const round = ease.sine(clamp((k + 0.07) / 0.15)) * TURN * (luck < 0.3 ? 0 : luck < 0.8 ? h.twirls : -Math.sign(h.twirls));
+      const slow = ease.sine(1 - clamp(Math.abs(on - turn / 2) / 0.13));
       goes(on, next);
-      goes(on - 0.035, was);
-      const [vx, vy] = [(next.x - was.x) / 0.035, (next.y - was.y) / 0.035]; // the wrist comes after
       at.copy(next);
       arrives(at, 1);
-      const show = ripple(blend(h.hold, POSES.wide, 0.12 * h.fan * slow), h.waves, clock * 1.7);
+      const own = h.fingers * (0.5 * Math.sin(on * TURN * 2 + 0.6) + 0.32 * slow * Math.sin(clock * 2.6));
+      const short = clamp(0.5 + own * 0.5);
+      const show = blend(POSES.long, POSES.short, short);
       right.shape(blend(POSES.wide, show, ready));
-      let [turns, dips] = along(1, at);
-      right.place(at, turns + 0.1 + 0.02 * vx, dips + h.dip - FROM_BELOW.lifts - 0.03 * vy + 0.08 * slow, -h.roll * (0.35 + 0.65 * Math.sin(on * TURN)) - 0.03 * vx);
+      // The wrist takes up part of the way, so that the arm has less to do.
+      works_(at, short, h.bends + 0.12 * (next.y - 0.87), h.tilt - 0.3 * next.x, h.rolls + 0.12 * Math.sin(on * TURN));
 
       // ── left ──
       const m = mind(act, clock, breath);
@@ -243,7 +259,7 @@ export function handiwork(cloth) {
       at.z += 0.2 * yields;
       arrives(at, -1);
       left.shape(blend(POSES.wide, m.p, ready));
-      [turns, dips] = along(0, at, m.drop);
+      const [turns, dips] = along(0, at);
       left.place(at, turns + m.turn, dips + m.dip, m.roll);
 
       tool.visible = true;
@@ -264,20 +280,10 @@ export function handiwork(cloth) {
         }
         tool.visible = works > 0.6;
       }
-      along(1, right.position);
       arm(1, right);
-      along(0, left.position, m.drop);
       arm(0, left);
 
-      // What it holds turns about the line from thumb to finger.
-      right.tip(0, a);
-      right.thumb(b);
-      axis.copy(a).sub(b).normalize();
-      out.set(0.16, -0.72, -0.62).addScaledVector(axis, -out.dot(axis)).normalize().negate(); // (its point is ahead, and down)
-      stand.setFromUnitVectors(UP, out);
-      spin.setFromAxisAngle(axis, round);
-      tool.quaternion.copy(right.quaternion).multiply(spin).multiply(stand);
-      tool.position.copy(a).add(b).multiplyScalar(0.5 * right.scale.x).applyQuaternion(right.quaternion).add(right.position);
+      right.lays(short, tool);
       tool.scale.setScalar(clamp(works < 1 ? (works - 0.6) / 0.4 : 1, 0.001, 1));
     },
   };

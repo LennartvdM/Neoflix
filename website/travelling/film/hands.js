@@ -21,7 +21,7 @@
  *   h.pinch(out)                  between thumb and forefinger, in the hand's own space
  *   h.place(at, turn, dip, roll)  so that the pinch is at `at`
  *   h.wrist(out)                  where the arm begins, in the space the hand is in
- *   const a = sleeve(cloth, -1); a.reach(shoulder, wrist, back)    `back`: away from the fingers
+ *   const a = sleeve(cloth, -1); a.reach(shoulder, wrist, back, wings)    `back`: away from the fingers
  */
 import * as THREE from 'three';
 import { clamp, clay, mix, v3 } from './kit.js';
@@ -193,6 +193,15 @@ export const POSES = {
   wide: pose([-0.04, 0.1, 0.05, 0.14], [-0.08, 0.08, 0.04, 0.03], [-0.06, 0.1, 0.05, -0.08], [-0.02, 0.12, 0.06, -0.2], [-0.12, -0.02, -0.04, 0]),
   /** Between two fingers, the others one after the other out of the way. */
   fine: pose([0.8, 0.74, 0.4, 0.03], [0.44, 0.44, 0.26, 0.02], [0.1, 0.3, 0.18, -0.06], [-0.24, 0.24, 0.14, -0.22], [0.38, 0.32, 0.26, 0]),
+  /**
+   * As one holds a pen, or anything finer: the pad of the forefinger on it from
+   * above, the pad of the thumb from the side, the side of the middle finger
+   * under it, and further back it lies in the web of the thumb. The other two
+   * curl up under that. Not drawn by eye but worked out, so that all of them
+   * really touch it (`HELD`); `long` and `short` is what the fingers alone can do.
+   */
+  long: pose([0.199, 1.047, 0.085, 0.222], [0.61, 0.877, 0.338, 0.255], [0.84, 0.95, 0.42, 0.17], [0.92, 0.92, 0.42, 0.02], [0.11, 0.132, 0.534, 0.161]),
+  short: pose([0.403, 1.022, 0.094, 0.214], [0.822, 0.842, 0.325, 0.252], [1.0, 0.95, 0.42, 0.17], [1.04, 0.92, 0.42, 0.02], [0.19, 0.147, 0.47, 0.252]),
   /** All right: a fist, and the thumb up. */
   up: pose([1.2, 1.4, 0.8, -0.06], [1.2, 1.4, 0.8, 0], [1.2, 1.4, 0.8, 0], [1.2, 1.4, 0.8, 0.08], [-0.4, -0.22, -0.2, 0]),
   /** Flat, on something that breathes. */
@@ -205,6 +214,11 @@ export const POSES = {
   one: pose([0.02, 0.06, 0.03, 0], [1.1, 1.25, 0.8, 0], [1.15, 1.25, 0.8, 0], [1.2, 1.25, 0.8, 0], [0.55, 0.62, 0.5, 0]),
   /** A stroke, with the backs of the fingers. */
   soft: pose([0.5, 0.7, 0.4, 0.02], [0.55, 0.75, 0.42, 0], [0.6, 0.78, 0.42, 0], [0.62, 0.78, 0.42, -0.02], [0.3, 0.3, 0.2, 0]),
+};
+/** Where what is held like that goes, in the hand's own space: through `at`, its point toward `way`. */
+export const HELD = {
+  long: { at: v3(-0.175, -0.174, -0.203), way: v3(0.232, -0.788, -0.571).normalize() },
+  short: { at: v3(-0.163, -0.198, -0.172), way: v3(0.287, -0.869, -0.403).normalize() },
 };
 export const blend = (a, b, k) => (k <= 0 ? a : k >= 1 ? b : a.map((v, i) => mix(v, b[i], k)));
 
@@ -251,7 +265,7 @@ function bare(side) {
   for (let i = 0; i < p.count; i += 1) {
     let [x, y] = [p.getX(i) - n.getX(i) * 0.009, p.getY(i) - n.getY(i) * 0.009];
     const z = p.getZ(i) - n.getZ(i) * 0.009;
-    const most = mix(1, 0.092, clamp((z - 0.12) / 0.1)) / Math.max(Math.hypot(x, y), 1e-6);
+    const most = mix(1, 0.082, clamp((z - 0.12) / 0.1)) / Math.max(Math.hypot(x, y), 1e-6);
     if (most < 1) [x, y] = [x * most, y * most];
     p.setXYZ(i, x, y, z);
   }
@@ -330,6 +344,18 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
     }));
     return g;
   };
+  /** Lays `o` in it, held as a pen, `k` from `long` to `short`: `o` points along its own +y, and is held at its 0. In the space the hand is in. */
+  g.lays = (k, o = null) => {
+    a.copy(HELD.long.at).lerp(HELD.short.at, k);
+    b.copy(HELD.long.way).lerp(HELD.short.way, k).normalize();
+    a.x *= side;
+    b.x *= side;
+    if (o) {
+      o.quaternion.copy(g.quaternion).multiply(q.setFromUnitVectors(Y, b));
+      o.position.copy(a).multiplyScalar(g.scale.x).applyQuaternion(g.quaternion).add(g.position);
+    }
+    return { at: a, way: b };
+  };
   g.thumb = (out) => g.tip(LAST, out);
   g.pinch = (out) => out.copy(g.tip(0, a)).add(g.tip(LAST, b)).multiplyScalar(0.5);
   g.place = (at, turn, dip, roll, by = null) => { // `by`: with which finger it is there; 'palm': with the middle of the hand
@@ -347,25 +373,30 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
 }
 
 // ── the arm it is on ─────────────────────────────────────────────────
-/** An upper arm and a forearm (the owner: "his arms need elbows to make the first point of view work"). Sturdy: a thin one is creepy. */
-const [UPPER, FORE] = [1.2, 0.7];
+/**
+ * An upper arm and a forearm, as long to this hand (1.1) as they are to anyone's:
+ * the forearm a hand and a quarter. The elbow is hardly ever in the picture,
+ * and it decides everything that is (the owner, 2026-12-23: "the elbows don't
+ * need to be on screen. But they determine the position and movement of the
+ * arms"): the shoulder stays, the elbow hangs from it, the forearm swings
+ * about that, and the hand sits at its end.
+ */
+const [UPPER, FORE] = [1.28, 1.36];
 const BEND = 0.17; // so far before and after the elbow the sleeve is round
-const PARTS = [7, 9, 24, 9]; // rings: out of the glove, forearm, elbow, upper arm
+const PARTS = [7, 14, 20, 7]; // rings: out of the glove, forearm, elbow, upper arm
 const ALONG = PARTS.reduce((a, b) => a + b);
 const ROUND = 32;
 const [d3, pole] = [v3(), v3()];
-/** Where the elbow is, for a hand that is there: out to the side and a little down, as with anyone who works at a table. `back`: where the hand comes from; `under`: that much lower than usual. */
-export function elbow(side, shoulder, wrist, back, out, under = 0) {
+/** Where the elbow is, for a wrist that is there. `wings`: how far it is lifted out to the side, 0 against the body. */
+export function elbow(side, shoulder, wrist, out, wings = 0.5) {
   d3.copy(wrist).sub(shoulder);
   const far = d3.length();
   d3.divideScalar(far);
   // Who has to reach further has longer arms: it is a cartoon.
-  const more = Math.max(1, far / ((UPPER + FORE) * 0.955));
+  const more = Math.max(1, far / ((UPPER + FORE) * 0.97));
   const [u, f] = [UPPER * more, FORE * more];
   const a = (u * u - f * f + far * far) / (2 * far);
-  pole.set(side, -0.12 - under, -0.1);
-  // With a hand held up it hangs under it.
-  if (back) pole.addScaledVector(back, 0.2 + 2.4 * Math.max(-back.y - 0.25, 0));
+  pole.set(side * wings, -1, 0.25);
   pole.addScaledVector(d3, -pole.dot(d3)).normalize();
   return out.copy(shoulder).addScaledVector(d3, a).addScaledVector(pole, Math.sqrt(Math.max(u * u - a * a, 0)));
 }
@@ -392,8 +423,8 @@ export function sleeve(cloth, side = 1) {
   m.name = side < 0 ? 'elbow l' : 'elbow r';
   const at = (m.elbow = v3());
   const [w0, w1, f0, e0, e1, flat, over, p, tan, dir] = Array.from({ length: 10 }, () => v3());
-  m.reach = (shoulder, wrist, back, under) => {
-    elbow(side, shoulder, wrist, back, at, under);
+  m.reach = (shoulder, wrist, back, wings) => {
+    elbow(side, shoulder, wrist, at, wings);
     w0.copy(wrist).addScaledVector(back, -0.05);
     w1.copy(wrist).addScaledVector(back, 0.12);
     dir.copy(at).sub(w1);
@@ -415,8 +446,8 @@ export function sleeve(cloth, side = 1) {
         else p.copy(e1).lerp(shoulder, k), tan.copy(shoulder).sub(e1).normalize();
         // From the wrist (thin), over the belly of the forearm, to the elbow; and the upper arm.
         const f = part === 0 ? 0.25 * k : part === 1 ? 0.25 + 0.6 * k : 1;
-        let r = part < 2 ? 0.118 + 0.05 * Math.sin(Math.PI * Math.min(f * 0.72, 1)) : part === 2 ? mix(0.143, 0.158, k) : mix(0.158, 0.17, k);
-        if (part === 1) r = mix(r, 0.143, clamp((k - 0.6) / 0.4) ** 2 * (3 - 2 * clamp((k - 0.6) / 0.4)));
+        let r = part < 2 ? 0.126 + 0.081 * Math.sin(Math.PI * Math.min(f * 0.72, 1)) ** 1.4 : part === 2 ? mix(0.17, 0.18, k) : mix(0.18, 0.2, k);
+        if (part === 1) r = mix(r, 0.17, clamp((k - 0.6) / 0.4) ** 2 * (3 - 2 * clamp((k - 0.6) / 0.4)));
         const s = part === 2 ? (k - 0.5) * 2 : part < 2 ? -1 - (part === 1 ? 1 - k : 2) * 1.2 : 1 + k * 3; // -1..1 round the elbow
         const [point, folds] = [0.036 * Math.exp(-((s / 0.42) ** 2)), 0.017 * Math.exp(-((s / 0.85) ** 2)) * Math.cos(s * 9.5)];
         side_.copy(flat).addScaledVector(tan, -flat.dot(tan)).normalize();

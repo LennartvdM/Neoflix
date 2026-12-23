@@ -51,6 +51,25 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 87. From the shoulder down (2026-12-23, the owner)
+
+**The owner:** "The arms and hands are still terrible. That's not how you hold fine utensils and
+that's not how elbows work, the elbows don't need to be on screen. But they determine the
+position and movement of the arms, so they're needed off screen to ground the motion properly."
+**What was wrong, measured:** the forearm was 0.7 long with a hand of 1.1 on it (anyone's is a
+hand and a quarter), so the elbow could only be in the picture, and nothing could swing from it.
+The arms were hung on the hands: first the fingertips, then an arm to fit. And the instrument
+hung on the line between thumb and forefinger, from a hand that drooped over it.
+**Now the other way round.** Shoulders on either side of the eyes, a real upper arm and forearm,
+the elbow hanging below the picture; from there the forearm, the wrist within what a wrist can do,
+and the fingers' own small movement where the way turns. The grip is that of a pen, and it was
+not posed by eye but solved: the angles of three fingers for which all of them touch the shaft,
+from three sides, and it lies in the web of the thumb. The thread now comes from the point.
+The going round of the instrument between the fingers is gone; so is the raised little finger.
+**Learned:** from the eye alone one keeps repairing what one sees. `scripts/hands-bench.mjs`
+shows hands and arms from the side, from above and close by: there the fault was plain in one look.
+(82's elbow from below is superseded by this.)
+
 ### 86. What an endoscope shows (2026-12-23)
 
 **Expected:** the screen in `moment`, which they all look at, is recognised for what it is.

@@ -121,6 +121,7 @@ coherent to focus on and it makes the site feel more calmer."
   film and no veil: the page as it was.
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
+  Hands and arms alone, from five sides: `node scripts/hands-bench.mjs`.
 
 ## The way in: the story is the first stretch of the path
 
