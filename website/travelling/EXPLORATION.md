@@ -14,7 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **`changed` is still symbols** (105): shapes over heads, threads between recordings. People doing it, as in 103 and 105.
+- **`room` still draws lines** between seats (106): the last scene of the eight with a drawn thread in it. Look whether it says anything people cannot.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 106. What changed is what they do (2026-12-23)
+
+**Why:** the last of "very cerebral" (103, 105): a thread out of the recording, shapes over heads that became one, boxes closing round things, five arcs
+between two screens, and a thread lying on the floor for "not said". **Expected:** each of the six changes in the answers is something somebody does; then show that.
+**Built:** `changed.js` anew. Leiden: the box of gloves is carried away from the water; a word is said, two hold up two things, and the next time the same one; one says
+stop and all hands halt; somebody with the camera on has a look at each. Vienna: three things from Leiden's trolley, tried on the table, to their own. Not said: a board
+with pins and no notes, and somebody looks behind it; a box, held upside down and shaken.
+**Kept.** **Learned:** "it stays changed" was impossible with the old picture (it had to be told again and again); with people it is only natural, and what is left to do is
+living with it. The hand that still pats where the gloves were came along from the old one.
 
 ### 105. Time is a calendar (2026-12-23)
 

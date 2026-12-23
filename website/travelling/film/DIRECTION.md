@@ -604,20 +604,21 @@ a leaf is torn off, comes down, and lies there.)
 - Ends: the box as a screen (`s` 1.4, higher), people before it.
 
 ### changed: "What changed because of it?"
-- *Journey.* What they said gathers: threads rise from the seats, wind
-  into one, and go into the box. And then the thread does something new:
-  it comes **out of the front**, down to the floor, into the world.
-- *Leiden: "Gloves, words, a time-out."* Three small stages, one after the
-  other, the thread running through all three. A box of gloves slides away
-  from a basin (drops splash where it stood). Three voices in three
-  different shapes become one shape. All hands halt for one breath,
-  together, and go on. After each, a small new recording looks at it: seen.
-- *Vienna: "What it saw in Leiden."* Two recordings facing each other. The
-  thread crosses from one to the other and carries, one after another: a
-  small detector that lights up mint with the breath; a fan of ultrasound
-  that finds the tip of a line; a sheet that folds itself neatly.
-- *Philadelphia, Melbourne: not said.* The thread comes out, down to the
-  floor, and ends there, open, its end breathing.
+(Until 2026-12-23 a thread ran out of the recording, through shapes over heads,
+boxes and arcs. "Very cerebral", as the gates were. **What changes is what people
+do, so they do it**, and it stays changed: nothing here is told twice.)
+- *Journey.* Somebody pushes the recording there; they stand there already.
+- *Leiden: "Gloves, words, a time-out."* One room, three things. Somebody lifts the
+  box of gloves away from the water. A word is said and two hold up two different
+  things; said again, and it is the same one. Two at work; one says stop, all
+  hands halt. Somebody with the camera on comes by and has a look at each.
+  Afterwards a hand still goes to where the gloves always were.
+- *Vienna: "What it saw in Leiden."* Two recordings, a table between them. Somebody
+  from Leiden fetches a thing, shows what it does; somebody from Vienna puts it on
+  their own trolley. Three times. Later Vienna tries one of them again.
+- *Philadelphia: not said.* A board for it, with four pins and nothing else. They
+  read it, look behind it, and at us.
+- *Melbourne: not said.* A box for it. Held upside down, and shaken.
 - Ends: HOME.
 
 ### yours: "Film something you do well. Watch it with those beside you."

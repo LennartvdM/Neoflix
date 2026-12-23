@@ -75,7 +75,7 @@ const ANSWERS = {
   room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], edge: null, on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   // Leiden's three things take the whole floor, each with its own words before it.
   changed: [
-    { film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.12, 0, 2.12].map((x) => [x, 0.14, 1.3]) },
+    { film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 1.85]) },
     OVER,
     LEFT,
     RIGHT,

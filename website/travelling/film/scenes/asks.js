@@ -104,7 +104,7 @@ function speaks(stuff) {
   head.scale.y = 1.25;
   return new THREE.Group().add(head, bar(0.03, 0.17, stuff, 0, -0.13, 0));
 }
-const SIGNS = {
+export const SIGNS = {
   asks: () => { const g = query(INK.indigo); g.scale.setScalar(0.92); g.position.y = -0.05; return new THREE.Group().add(g); },
   yes: () => tick(clay(INK.teal), 1.15),
   no: () => cross(clay(INK.indigo)),
@@ -113,7 +113,7 @@ const SIGNS = {
   hall: () => speaks(clay(INK.indigo)),
 };
 /** What somebody says. `.draw(who, { sign: 0..1 }, side)`: over their head, its tail to them. */
-export function balloon() {
+export function balloon(all = SIGNS) {
   const g = new THREE.Group();
   const white = clay('#ffffff');
   const body = slab(0.86, 0.7, 0.14, white, { r: 0.28, bevel: 0.05 });
@@ -124,8 +124,8 @@ export function balloon() {
   tail.scale.z = 0.5;
   g.add(body, tail);
   const signs = {};
-  for (const name in SIGNS) {
-    signs[name] = SIGNS[name]();
+  for (const name in all) {
+    signs[name] = all[name]();
     signs[name].position.set(0, 0.55, 0.1);
     signs[name].traverse((o) => (o.castShadow = false));
     g.add(signs[name]);
