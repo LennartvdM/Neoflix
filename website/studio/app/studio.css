@@ -847,7 +847,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .st-code-head input { border: 0; background: transparent; outline: none; color: var(--st-text-2); font: 500 12px var(--st-mono); flex: 1; min-width: 0; }
 .st-code-head select { border: 0; background: transparent; color: var(--st-muted); font-size: 12px; cursor: pointer; }
 .st-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13px/1.6 var(--st-mono); tab-size: 2; }
-.st-code pre code { background: none; border: 0; padding: 0; font: inherit; }
+.st-editor .ProseMirror .st-code pre code { background: none; border: 0; padding: 0; font: inherit; }
 .st-code[data-line-numbers] pre { counter-reset: st-line; }
 .hljs-comment, .hljs-quote { color: #8a94a3; font-style: italic; }
 .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in { color: #a142a1; }

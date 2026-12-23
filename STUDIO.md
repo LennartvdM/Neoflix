@@ -91,6 +91,13 @@ save (`core/addresses.js`), because the build refuses to deploy a redirect
 to a page that isn't there. *Page history* of a moved page starts at the
 move; what came before stands under its old name on GitHub.
 
+**A heading's address** is made of its words, so a heading that gets others
+gets another address. The links to it go along when she saves, on that page and
+on every other (`core/headings.js`, `followHeadings` in `state/workspace.js`),
+and she is told how many. Links on pages that someone else looks after stay as
+they are, and she is told that too. Links on other websites can't follow: they
+open the page at its top.
+
 Pages are edited as blocks. Type <kbd>/</kbd> for the block menu, select
 text for formatting and links, and use the handle at the left of any block
 to drag it, duplicate it or turn it into something else.

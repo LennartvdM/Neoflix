@@ -12,7 +12,7 @@ import {
   Eye, AppWindow, MessageSquare, History, ExternalLink, RefreshCw, X, Save, Send, CircleDot, FileText, Globe, Image as ImageIcon, FileCode2,
 } from 'lucide-react';
 import {
-  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, updateFromLive, discardPending, openForReview, mayPublish,
+  useWs, ws, save, switchBranch, openChangeRequest, mergeChangeRequest, discardAll, resolveConflict, getBackend, currentCR, flushEdits, updateFromLive, discardPending, openForReview, mayPublish,
 } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useUi, toggleSidebar, setRightPanel } from '../state/ui.js';
@@ -238,7 +238,10 @@ function PrimaryAction() {
       setBusy(false);
     }
   };
-  useHotkey('mod+s', () => count && doSave());
+  useHotkey('mod+s', async () => {
+    if (!count) await flushEdits(); // letters typed a moment ago aren't an edit yet
+    if (Object.keys(ws.get().drafts).length) doSave();
+  });
   const isLive = branch === live;
   return (
     <>

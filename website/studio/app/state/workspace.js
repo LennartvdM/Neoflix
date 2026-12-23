@@ -45,6 +45,7 @@ import { whyNotSaved } from '../../core/saveError.js';
 import { mayTouch } from '../../core/grants.js';
 import { changesFor, combining } from '../../core/combining.js';
 import { ADDRESS_FILES, MOVED, LEGACY, readMoved, settle, slugOf } from '../../core/addresses.js';
+import { headingsOf, relinkHeadings, renamedHeadings } from '../../core/headings.js';
 
 export const ws = createStore({
   phase: 'boot', // 'boot' | 'signin' | 'ready' | 'fatal'
@@ -296,6 +297,8 @@ export async function switchBranch(branch, opts = {}) {
 // Set while drafts were just carried from one branch to another: an editor
 // whose write was already on its way still names the old branch.
 let carried = null;
+/** Did a save just take everyone's edits from the one branch to the other? Then an editor has the same text before it as a moment ago. */
+export const tookEdits = (from, to) => carried?.from === from && carried.to === to;
 
 /**
  * `carry`: take the current drafts along (in memory, so nothing typed
@@ -318,6 +321,7 @@ async function enterBranch(branch, { quiet = false, carry = false } = {}) {
     const entries = await idbEntries(draftPrefix(branch));
     drafts = Object.fromEntries(entries.map(([, d]) => [d.path, d]));
     carried = null;
+    replaced.clear();
   }
   cache = new Map();
   inflight = new Map();
@@ -479,6 +483,18 @@ function dropDraft(path) {
   });
 }
 
+// Versions of a file that this tab's own saves replaced. An editor hears of a
+// save a moment after it is done: a letter typed in that moment still names
+// the version before it, and would be a conflict of hers with herself.
+const replaced = new Map(); // path → { was: Set(sha), now: sha }
+const sinceSaved = (path, sha) => (replaced.get(path)?.was.has(sha) ? replaced.get(path).now : sha);
+function rememberSaved(path, was, now) {
+  if (!was || !now) return replaced.delete(path);
+  const known = new Set(replaced.get(path)?.was).add(was);
+  known.delete(now); // back to the text of before
+  return replaced.set(path, { was: known, now });
+}
+
 /**
  * Record new text for a file. Writing the branch's own text clears the draft.
  *
@@ -516,7 +532,7 @@ export async function writeText(path, content, { branch, baseSha } = {}) {
     return;
   }
   if (prev && !prev.delete && prev.content === content) return;
-  const from = prev ? prev.baseSha : baseSha !== undefined ? baseSha : base ? base.sha : null;
+  const from = prev ? prev.baseSha : baseSha !== undefined ? sinceSaved(path, baseSha) : base ? base.sha : null;
   putDraft({ path, content, baseSha: from, updatedAt: Date.now() });
 }
 
@@ -769,9 +785,77 @@ async function settleAddresses() {
   if (next.legacyText !== legacyText) await writeText(LEGACY, next.legacyText);
 }
 
+const openPages = new Map(); // path → async (renames) => whether links followed
+/** The page editor changes links on the page she has open itself: a write from here would make it afresh, and her cursor would be gone. */
+export function onLinksFollow(path, fn) {
+  openPages.set(path, fn);
+  return () => openPages.get(path) === fn && openPages.delete(path);
+}
+
+// What a page said when its links last followed, newest first; behind it the
+// text in which a heading that has no successor yet still stood (she may
+// have emptied it to write another).
+const followed = new Map(); // path → [text]
+
+/** Headings that got other words: the links to them go along, on every page she may change. → { went, stay } links. */
+async function linksFollow() {
+  const isPage = (path) => path.startsWith(`${STUDIO.docsRoot}/`) && path.endsWith('.md') && path !== STUDIO.summaryPath;
+  const rel = (path) => path.slice(STUDIO.docsRoot.length + 1);
+  const count = { went: 0, stay: 0 };
+  const renames = new Map();
+  for (const d of Object.values(ws.get().drafts)) {
+    const known = followed.get(d.path) || [];
+    if (!isPage(d.path) || d.delete || d.baseSha == null || d.content == null || known[0] === d.content) continue;
+    const texts = [...new Set([await readBase(d.path), ...known])].filter((t) => t != null && t !== d.content);
+    const found = new Map();
+    const still = []; // these name a heading that is gone, and nothing came for it
+    for (const text of texts) {
+      const to = renamedHeadings(text, d.content, rel(d.path));
+      for (const [id, h] of to) if (!found.has(id)) found.set(id, h);
+      const has = new Set(headingsOf(d.content, rel(d.path)).map((h) => h.id));
+      if (headingsOf(text, rel(d.path)).some((h) => !has.has(h.id) && !to.has(h.id))) still.push(text);
+    }
+    followed.set(d.path, [d.content, ...still].slice(0, 3));
+    if (found.size) renames.set(rel(d.path), found);
+  }
+  if (!renames.size) return count;
+  const texts = await readMany(listFiles().map((f) => f.path).filter(isPage));
+  for (const [path, text] of Object.entries(texts)) {
+    if (text == null) continue;
+    const next = relinkHeadings(text, rel(path), renames);
+    if (!next.links) continue;
+    if (notTheirs(path, true)) count.stay += next.links;
+    else if (openPages.has(path)) count.went += (await openPages.get(path)(renames)) ? next.links : 0;
+    else {
+      await writeText(path, next.text);
+      count.went += next.links;
+    }
+  }
+  return count;
+}
+
+/** The same until nothing she typed meanwhile is left behind, and in words. */
+async function followHeadings() {
+  const all = { went: 0, stay: 0 };
+  for (let i = 0; i < 4; i++) {
+    const before = ws.get().drafts;
+    const { went, stay } = await linksFollow();
+    all.went = Math.max(all.went, went);
+    all.stay = Math.max(all.stay, stay);
+    if (ws.get().drafts === before) break;
+  }
+  const links = (n) => (n === 1 ? '1 link' : `${n} links`);
+  const goes = (n) => (n === 1 ? 'goes' : 'go');
+  if (all.went) toast(`You renamed a heading: ${links(all.went)} to it ${goes(all.went)} along`);
+  if (all.stay) toast(`You renamed a heading. ${links(all.stay)} to it on pages you don’t look after still ${goes(all.stay)} to the old words: tell an admin`, { timeout: 9000 });
+}
+// Never keeps words from being saved: Site health finds the links that are left.
+const headingsFollow = () => followHeadings().catch((e) => console.warn('[studio] links to headings', e));
+
 async function doSave({ message, auto = false, crTitle } = {}) {
   clearTimeout(autosaveTimer);
   await flushEditors();
+  await headingsFollow();
   await settleAddresses();
   await flushPersist();
   let { branch, live } = ws.get();
@@ -806,6 +890,11 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     list = Object.values(ws.get().drafts);
   }
 
+  if (opened) {
+    await headingsFollow(); // she typed on while it was made
+    list = Object.values(ws.get().drafts);
+  }
+
   ws.set((s) => ({ save: { ...s.save, status: 'saving', error: null } }));
   const changes = list.map((d) =>
     d.delete ? { path: d.path, delete: true } : d.base64 != null ? { path: d.path, base64: d.base64 } : { path: d.path, content: d.content },
@@ -826,6 +915,7 @@ async function doSave({ message, auto = false, crTitle } = {}) {
     list.forEach((d, i) => {
       const entry = entries[i];
       cache.set(d.path, entry);
+      rememberSaved(d.path, d.baseSha, entry.sha);
       // Only clear drafts that weren't edited again while we were saving;
       // one that was is now an edit on top of what we just committed.
       const cur = ws.get().drafts[d.path];

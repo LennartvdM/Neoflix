@@ -17,7 +17,8 @@ import { docAbs } from '../config.js';
 import { IconButton, Menu, Popover, Button, modKey } from '../components/ui.jsx';
 import { FloatingCard, claimCard, cardsWarm } from '../components/overlay.jsx';
 import { go } from '../lib/router.js';
-import { hashOf, useHeadings } from '../lib/headings.js';
+import { hashOf } from '../../core/headings.js';
+import { useHeadings } from '../lib/headings.js';
 
 const SWATCH = { blue: '#3b6fd4', green: '#2d8a4e', orange: '#d27b2b', red: '#cf3f3f', purple: '#7b55d6', yellow: '#c9a400' };
 const BG = { blue: '#dbe7fb', green: '#d9f0e1', orange: '#fde5cc', red: '#fbdcdc', purple: '#e8e0fb', yellow: '#fbf1bf' };

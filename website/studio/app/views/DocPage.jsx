@@ -14,11 +14,12 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import { Smile, ImagePlus, FileQuestion, Trash2, RotateCcw, Replace, Hash, FilePlus2 } from 'lucide-react';
 import { parsePage } from '../../core/gitbook/parse.js';
 import { serializePage } from '../../core/gitbook/serialize.js';
+import { followHeading } from '../../core/headings.js';
 import { slugifyHeading } from '../../../scripts/lib/compile-docs.mjs';
 import { editorExtensions, commentKey } from '../editor/extensions.jsx';
 import { FormattingToolbar, TableToolbar, LinkPeek } from '../editor/Toolbars.jsx';
 import BlockHandle from '../editor/BlockHandle.jsx';
-import { ws, useWs, readVersion, writeText, discard, onBeforeSave } from '../state/workspace.js';
+import { ws, useWs, readVersion, writeText, discard, onBeforeSave, onLinksFollow, tookEdits } from '../state/workspace.js';
 import { toast } from '../components/toast.js';
 import { useSettings } from '../state/settings.js';
 import { useUi, ui, setRightPanel } from '../state/ui.js';
@@ -50,6 +51,12 @@ export default function DocPage({ rel }) {
   const version = useRef({ branch: undefined, baseSha: undefined });
   const rev = useWs((s) => s.rev);
   const branch = useWs((s) => s.branch);
+  // The version she opened the page on. A save that starts a change request
+  // moves her to its branch with her edits, in the middle of a word: that is
+  // the same text, so the editor stays, and her cursor with it.
+  const line = useRef({ at: branch, now: branch });
+  if (line.current.now !== branch) line.current = { at: tookEdits(line.current.now, branch) ? line.current.at : branch, now: branch };
+  const opened = line.current.at;
   const draft = useWs((s) => s.drafts[path]);
   const preview = useSettings((s) => s.preview);
   const { crumbs, title: navTitle } = useDocCrumbs(rel);
@@ -59,7 +66,7 @@ export default function DocPage({ rel }) {
   // when the change is the draft this editor just wrote.
   useEffect(() => {
     let live = true;
-    const of = `${path}@${branch}`;
+    const of = `${path}@${opened}`;
     readVersion(path)
       .then(({ text, baseSha }) => {
         if (!live) return;
@@ -75,13 +82,13 @@ export default function DocPage({ rel }) {
     return () => {
       live = false;
     };
-  }, [path, rev, branch, draft?.updatedAt]);
+  }, [path, rev, branch, opened, draft?.updatedAt]);
 
   useEffect(() => {
     lastWritten.current = null;
-  }, [path, branch]);
+  }, [path, opened]);
 
-  const state = loaded.of === `${path}@${branch}` ? loaded.status : 'loading';
+  const state = loaded.of === `${path}@${opened}` ? loaded.status : 'loading';
   return (
     <>
       <TopBar title={navTitle || rel} crumbs={crumbs} pageTools={state === 'ready'} threadCount={threads} rel={rel} />
@@ -97,7 +104,7 @@ export default function DocPage({ rel }) {
           {state === 'missing' && <MissingPage rel={rel} />}
           {state === 'ready' && (
             <Editor
-              key={`${path}@${branch}#${nonce}`}
+              key={`${path}@${opened}#${nonce}`}
               rel={rel}
               path={path}
               text={loaded.text}
@@ -253,6 +260,30 @@ function Editor({ rel, path, text, dirty, version, onWrite }) {
   // Flush pending edits when leaving the page, and before any save.
   useEffect(() => () => timer.current && flush(editorRef.current), [flush]);
   useEffect(() => onBeforeSave(() => (timer.current ? flush(editorRef.current) : null)), [flush]);
+
+  // A heading she renamed: the links to it on this page change under her hands, and her cursor stays.
+  useEffect(
+    () =>
+      onLinksFollow(path, async (renames) => {
+        const e = editorRef.current;
+        if (!e || e.isDestroyed) return false;
+        const { tr, schema } = e.state;
+        let changed = false;
+        e.state.doc.descendants((node, pos) => {
+          const link = node.marks.find((m) => m.type === schema.marks.link);
+          const next = link && followHeading(link.attrs.href, rel, renames);
+          if (!link || next === link.attrs.href) return;
+          tr.addMark(pos, pos + node.nodeSize, schema.marks.link.create({ ...link.attrs, href: next }));
+          changed = true;
+        });
+        if (changed) {
+          e.view.dispatch(tr.setMeta('addToHistory', false));
+          await flush(e);
+        }
+        return changed;
+      }),
+    [path, rel, flush],
+  );
 
   // Comment highlights for this page's open threads.
   const threads = useWs((s) => s.threads);

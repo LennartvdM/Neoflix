@@ -143,8 +143,9 @@ What ties it to Neoflix, largest first:
       (`website/RULES.md`).
 - [x] Site health names what someone left behind on a page, and links to a
       heading that is gone. See the log.
-- [ ] A heading that is renamed takes the links to it along, or says that it
-      breaks them.
+- [x] A heading that is renamed takes the links to it along. See the log.
+- [x] Whoever writes on while the Studio saves keeps the cursor and every word.
+      See the log.
 - [ ] Four traces of Neoflix the trial below still finds: the retired
       GitBook space's addresses (`legacyGitbookUrls.js`,
       `renderMarkdown.js`), the retired mirror's repository
@@ -155,7 +156,8 @@ What ties it to Neoflix, largest first:
 
 - **Putting this branch live.** Rehearsed on 2026-12-22 (see the log). Best at a moment nobody
   is writing in the Studio, and ask editors to reload it afterwards: the version that is live
-  now can reload itself while someone types, shortly after any publish. Change requests,
+  now can reload itself while someone types, shortly after any publish, and loses what is typed
+  as the first save starts a change request. Change requests,
   unsaved words, sign-ins and invited people all come through. No new setting is needed.
 - **Accessibility, for a public institution.** The automatic rules pass (see the log), but they
   find only part of it. If the hospital counts this site as one of its own, it will want an
@@ -948,3 +950,22 @@ offers the headings of the page a link goes to. *Proven:* as an editor, from the
 link, after which it is off the list. *Learned:* walk the way from a finding to its repair before showing
 the finding. *Left:* only English and Dutch are told apart. *Neoflix:* has the checks and the pencil; its
 five findings are its editors' to settle.
+
+**2026-12-23, which buttons do nothing?** *Expected:* after the dead pencil of the last round, more like
+it. *Done:* a script pressed every control in the Studio it could reach, about 1,000 at laptop width and
+700 on a phone, and noted where nothing changed on the screen. With the old pencil put back it found that. *Result:* no dead
+button and no error; what it named was a choice already made, or a list the script can't open. *Learned:*
+a button that works says nothing about what happens around it. The faults below came from typing on
+while something ran. *Left:* it was an admin who pressed; it takes half an hour, so it isn't among the checks.
+
+**2026-12-23, a heading gets other words.** *Expected:* the links to it can follow by themselves. *Built:* at a
+save the Studio sees which heading became which, and changes the links on every page the editor may change. She is told
+how many went along, and how many stand on pages somebody else looks after. *Found on the way, all three on the live
+Studio too:* the first save of a new edit, by itself after half a minute, built the editor anew: the cursor was gone, and what she typed next
+landed nowhere. Ctrl+S right after the first letters did nothing. And a letter typed at the moment a save finished
+led to the question which version to keep, hers or "someone else's", who was herself. *Repaired:* all three.
+*Proven:* in a browser, 150 words typed through 27 saves: every word on the screen and in the file, the editor never
+made anew, no question asked; a save that really was someone else's still is asked about. With the version from before, the words after
+the first save were gone. *Learned:* typing a line, stopping and then saving is not how people write; test with the
+keys going down during the save. *Left:* a heading that is removed and another put in its place counts as renamed. Tried
+in Chromium only.

@@ -1,4 +1,5 @@
 [
+  { "id": "writing-on", "on": "2026-12-23", "what": "You can write on while the Studio saves. When the first save started a change request, the cursor left the text and the words you typed next were lost. And when you give a heading other words, the links to it go along, on every page." },
   { "id": "leftovers", "on": "2026-12-23", "what": "Site health lists notes left on a page, such as “???” or [map here], and links to a heading that is gone. A link can go to a heading: click it, then the pencil, and choose. That pencil did nothing before; now it opens the link." },
   { "id": "whole-toolbox", "on": "2026-12-23", "what": "Readers can print the whole toolbox, or save it as a PDF: a link under its navigation. They get a cover with the date, the contents and every page in order, and can leave levels out. It is made from the pages as they are, so nobody keeps it up to date." },
   { "id": "pause-button", "on": "2026-12-22", "what": "Visitors can stop what moves on the site: a small button at the bottom left, on pages with moving pictures. Faint text is darker, and every link has a name for people who have the page read to them." },

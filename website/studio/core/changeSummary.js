@@ -35,6 +35,7 @@ import { newsOf } from '../../pages/toolbox/news.js';
 import { parseFrontmatter, splitFrontmatter, writeFrontmatter } from './gitbook/frontmatter.js';
 import { aOne, describedAt, itemTitle } from './describedPage.js';
 import { ADDRESS_FILES, MOVED, readMoved, relink, slugOf } from './addresses.js';
+import { relinkHeadings, renamedHeadings } from './headings.js';
 
 const DOCS = 'docs-content/';
 const CONTENTS = 'docs-content/SUMMARY.md';
@@ -124,11 +125,17 @@ export function summarize(files, { siteUrl = '' } = {}) {
       }
     }
     for (const [f, from] of moves) movedTo.set(relOf(from), relOf(f.path));
+    // Headings that got other words, on whichever page: the links to them went along.
+    const renames = new Map(pages.filter((f) => f.before != null && f.after != null).map((f) => [relOf(f.path), renamedHeadings(f.before, f.after, relOf(f.path))]).filter(([, m]) => m.size));
     for (const f of pages) {
       if (f.matched) continue; // shown as its move
       const { g, did, follow } = areaFor(f);
       if (movedTo.size && f.before != null && f.after != null && !moves.has(f) && relink(f.before, relOf(f.path), relOf(f.path), movedTo) === f.after) {
         follow.push(pageTitle(f.after, f.path)); // only the links to a moved page changed
+        continue;
+      }
+      if (renames.size && f.before != null && f.after != null && !renames.has(relOf(f.path)) && relinkHeadings(f.before, relOf(f.path), renames).text === f.after) {
+        follow.push(pageTitle(f.after, f.path)); // only the links to a renamed heading
         continue;
       }
       const name = pageTitle(f.after ?? f.before, f.path);

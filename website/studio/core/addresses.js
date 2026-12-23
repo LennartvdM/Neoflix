@@ -12,6 +12,8 @@
  *                   and every page filed under it
  *   relink          a page's text with its links and pictures still
  *                   pointing where they did, after files moved
+ *   mapLinks        the links and pictures in a page's text, one by one
+ *                   (headings.js uses it when a heading gets other words)
  *   recordMoves     the tables after a move
  *   settle          the tables after anything else (a deleted page, a
  *                   change she took back): run before every save
@@ -78,9 +80,9 @@ export function planMove({ node, parent, word, files, moved, legacy, needed = []
 
 // --- links ------------------------------------------------------------------
 
-const dirOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')).split('/') : []);
+export const dirOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')).split('/') : []);
 /** `target` seen from the folder `dir` → a path from the top; null when it climbs out. */
-function resolve(dir, target) {
+export function resolve(dir, target) {
   const out = [...dir];
   for (const part of target.split('/')) {
     if (part === '' || part === '.') continue;
@@ -96,13 +98,29 @@ function relative(dir, path) {
   while (i < dir.length && i < to.length - 1 && dir[i] === to[i]) i++;
   return [...dir.slice(i).map(() => '..'), ...to.slice(i)].join('/');
 }
-const plain = (s) => {
+export const plain = (s) => {
   try {
     return decodeURIComponent(s.replace(/\\(.)/g, '$1'));
   } catch {
     return s;
   }
 };
+
+/** A page's text with `fix` applied to what each link and picture goes to. What it leaves alone keeps its own characters. */
+export function mapLinks(text, fix) {
+  return text
+    .replace(/\[([^\]\n]*)\]\((<[^>\n]+>|[^)\s]+)/g, (all, label, t) => {
+      const bare = t.startsWith('<') ? t.slice(1, -1) : t;
+      const next = fix(bare);
+      if (next === bare) return all;
+      return `[${label === bare ? next : label}](${t.startsWith('<') ? `<${next}>` : next}`;
+    })
+    .replace(/\b(href|src|url)="([^"\n]+)"/g, (all, name, t, at, whole) => {
+      // GitBook's own mark in a heading, <a href="#x" id="x"></a>: no link
+      if (t.startsWith('#') && /^[^<>]*\sid="/.test(whole.slice(at + all.length, at + all.length + 300))) return all;
+      return `${name}="${fix(t)}"`;
+    });
+}
 
 /**
  * The text of the page at `was` (now at `now`), with every relative link
@@ -129,14 +147,7 @@ export function relink(text, was, now, files) {
     const next = relative(after, to || at) + (/\/$/.test(path) ? '/' : '');
     return resolve(after, path) === (to || at) ? target : next + (end < 0 ? '' : target.slice(end));
   };
-  return text
-    .replace(/\[([^\]\n]*)\]\((<[^>\n]+>|[^)\s]+)/g, (all, label, t) => {
-      const bare = t.startsWith('<') ? t.slice(1, -1) : t;
-      const next = fix(bare);
-      if (next === bare) return all;
-      return `[${label === bare ? next : label}](${t.startsWith('<') ? `<${next}>` : next}`;
-    })
-    .replace(/\b(href|src|url)="([^"\n]+)"/g, (all, name, t) => `${name}="${fix(t)}"`)
+  return mapLinks(text, fix)
     .replace(/^(---\n(?:[\s\S]*?\n)?cover:[ \t]*(?:>-?[ \t]*\n[ \t]+)?["']?)([^"'\n]+)/, (all, head, t) => head + fix(t));
 }
 
