@@ -51,6 +51,23 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 88. Like a wardrobe (2026-12-23, the owner)
+
+**The owner**, of stepping in front (85): "needs to be more expressive and faster pace. Also it
+looks like they're kissing."
+**It did:** the assistant came up to their shoulder, the pale one turned round, and there were
+two masks nose to nose, for a second and a half. And everyone waited for everyone: 21 seconds.
+**Now 12.4**, and it is a farce: three hops and there they are, arms up, all of it! The assistant
+looks at them, at us, at them, jumps; over the cable; no, no, no, both arms, from a good way off
+("oh, you too? come and look!"); THEM, a finger at us, twice. Round they turn. Oh. Then out,
+pushed from behind, head down, like a wardrobe: the first shove doesn't help. The last one
+does, all the way home. Hands dusted off; and who is standing in front of it now? Off, ducking.
+And when the pale one sets one foot out again: a finger. I saw that.
+**Rules from it:** two without faces who stand close and face each other are kissing. They argue
+from a distance, or one has the other's back. And who hurries here hops: faster steps tremble.
+(A track in `poses` without its own row just before a change fades in from the last one, however
+long ago: the "no" was invisible under a pointing hand that had been on its way for three seconds.)
+
 ### 87. From the shoulder down (2026-12-23, the owner)
 
 **The owner:** "The arms and hands are still terrible. That's not how you hold fine utensils and

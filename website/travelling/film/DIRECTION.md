@@ -107,6 +107,9 @@ faces. What we do learn from it:
   back with two strings of its colour. **A cap is for who is medical**:
   patients, families, the janitor have hair (`hair`); a newborn has its own
   little hat. **A mask is for the table**, nowhere else.
+- *Two who stand close and face each other are kissing* (the owner,
+  2026-12-23): without faces nothing says otherwise. Who argues does it from
+  a distance, with the arms; who comes close comes from behind.
 - **The picture holds still and one thing changes.** During a dry beat the
   camera, the frame and everybody else stand still.
 - **Nothing in the background**, two or three people, side by side, turned
