@@ -232,6 +232,7 @@ export default function staff({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: JOURNEY,
     turn: (a, b) => (onWay(a, b) ? WALK + 0.2 : TURN),
     still: 13,

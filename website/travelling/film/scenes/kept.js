@@ -395,6 +395,7 @@ export default function kept({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: JOURNEY,
     still: JOURNEY + 6.9,
     turn: (a, b) => (a > 1 || b > 1 ? 2.7 : 1.8), // who belongs to it walks on, or off

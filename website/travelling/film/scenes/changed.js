@@ -693,6 +693,7 @@ export default function changed({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: JOURNEY,
     still: 12.4,
     turn: 1.75,

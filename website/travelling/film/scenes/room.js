@@ -336,6 +336,7 @@ export default function room({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: J,
     turn: MOVE,
     still: 17,

@@ -212,9 +212,12 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       building.draw(t);
       s.group.visible = true;
-      s.group.position.x = 0;
+      // Back to it: who stands there comes along with the room, as they had left with it.
+      const off = building.away(now.name) ?? 0;
+      const rides = s.rides && t - now.start > t - now.from + 0.5;
+      s.group.position.x = rides ? off : 0;
       told.now = -1;
-      s.update({ tells: told, t: t - now.start, entered: t - now.from, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: building.away(now.name) ?? 0, ...state });
+      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : off, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       leaving = leaving.filter((old) => {

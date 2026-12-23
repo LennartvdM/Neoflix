@@ -161,6 +161,7 @@ export default function units({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: JOURNEY,
     still: 13.5,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {

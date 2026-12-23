@@ -35,6 +35,7 @@ function make(scene) {
   const g = new THREE.Group();
   const people = BESIDE.map(({ tone }) => person({ tone }));
   const heard = BESIDE.map(() => thinker(scene).same());
+  heard.forEach((o) => (o.visible = false)); // until a scene shows them: whoever opens the site further on and steps back has not been there
   g.add(...people, ...heard);
   let holder = null;
   let since = -9;

@@ -261,6 +261,7 @@ export default function family({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: JOURNEY,
     turn: TURN,
     still: 12.7,

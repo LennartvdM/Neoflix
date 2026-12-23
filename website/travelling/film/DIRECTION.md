@@ -206,7 +206,8 @@ arguments alone** (no state kept between frames, no `Math.random`, no
   side, so everything must also be right when it begins there.
 - `entered` seconds since the visitor came to this scene, from either
   side: coming back, `t` begins past the journey and `entered` at 0. Let
-  actors grow in on this one.
+  actors grow in on this one. Or give the scene `rides: true`: then all of it
+  comes along with the room, and it never notices (all questions but the first).
 - `unit` 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne; `prev` the unit
   before it in this same scene, or null; `since` seconds since this unit
   was chosen, `prevSince` the same for the one before. Let a unit's loop

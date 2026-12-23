@@ -15,8 +15,7 @@ is in `README.md`; this file is why they were tried.
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
 - First look: from Philadelphia on, one of the two still sinks into the floor; the small
-  pairs behind may (they are pictures of talks), this one not. And `out`, on to the next
-  question, still shrinks who is left standing.
+  pairs behind may (they are pictures of talks), this one not.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -53,6 +52,20 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 76. Stepping back (2026-12-23)
+
+**Looked at:** the whole walk backwards, and into every place as the first thing one does
+there; until now almost only forwards. **Seen, 1:** a black cloud, large, on the way back
+from the rounds to the offer: what the others hold at `beside` hung where it was made,
+without a picture, for whoever had opened the site further on. Hidden now until it is
+shown. **Seen, 2:** in the questions people came up out of the floor, in the middle of
+the window, while their room was still on its way. **Now** they come along with their room, as
+they had always left with it: `rides` on a scene (`stage.js`), and its own growing in is
+left out. Not at what is recorded: there the arms belong to the recording, which stays.
+**Learnt:** what scenes share has to be right before the first scene that uses it, not
+after. And at `units` the logger says 29 shakes a second: that is four recordings taking
+turns, no shake.
 
 ### 75. Who does not belong to the next answer walks off (2026-12-23)
 

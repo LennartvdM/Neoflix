@@ -262,6 +262,7 @@ export default function firstlook({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: J,
     turn: TURN,
     still: 10.2,

@@ -176,6 +176,7 @@ export default function shown({ scene }) {
   return {
     group,
     lens,
+    rides: true,
     journey: 4.5,
     turn: 1.9,
     still: 13.4,
