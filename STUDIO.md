@@ -335,6 +335,10 @@ page's date follows the switch.
 
 - **Files & media** — every image and file the toolbox uses, where each one
   is used, and which are unused. Upload, replace or delete.
+- **QR code…** in a page's menu, beside the title of the site's own pages, and in
+  the palette: the page's address as a code for paper, with or without its title,
+  as a PNG or an SVG (`core/qr.js`). It leads straight to the site, through
+  nobody else's. When the page isn't live yet it says so.
 - **Change a word** (`#/words`) — a name, a role or a term that has to become another one on every
   page. Search for the word and pick *Change “…” on every page*, or look for "replace". Each place is
   listed with the words around it and a tick. Capitals follow. Links, file names, code, the papers and

@@ -37,6 +37,7 @@ const SitePage = lazyView(() => import('./views/SitePage.jsx'));
 const HistoryView = lazyView(() => import('./views/HistoryView.jsx'));
 const CommandPalette = lazyView(() => import('./components/CommandPalette.jsx'));
 const Shortcuts = lazyView(() => import('./components/Shortcuts.jsx'));
+const QrDialog = lazyView(() => import('./components/QrDialog.jsx'));
 
 // How long the stage takes to dissolve into the Studio (door.css: st-stage-out).
 const STAGE_OUT_MS = 620;
@@ -87,6 +88,7 @@ function Frame({ viaStage }) {
   const sidebar = useUi((s) => s.sidebar);
   const palette = useUi((s) => s.palette);
   const shortcuts = useUi((s) => s.shortcuts);
+  const qr = useUi((s) => s.qr);
   const preview = useSettings((s) => s.preview);
   const sitePreview = useSettings((s) => s.sitePreview);
   // One key for the preview beside the editor, whichever editor is open.
@@ -180,6 +182,9 @@ function Frame({ viaStage }) {
         </Presence>
         <Presence when={shortcuts} ms={200}>
           <Shortcuts />
+        </Presence>
+        <Presence when={!!qr} ms={200}>
+          <QrDialog />
         </Presence>
       </Suspense>
       <Reauth />

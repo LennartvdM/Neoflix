@@ -12,7 +12,7 @@
 import React, { Suspense, useEffect } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import PreviewDock from '../components/PreviewDock.jsx';
-import { ExternalLink, AppWindow } from 'lucide-react';
+import { ExternalLink, AppWindow, QrCode } from 'lucide-react';
 import TopBar, { ChangeRequestStrip } from '../components/TopBar.jsx';
 import { ensurePagesIndex } from '../state/pages.js';
 import { STUDIO } from '../config.js';
@@ -21,6 +21,7 @@ import { openPathInTab } from '../lib/tabPreview.js';
 import { IconButton } from '../components/ui.jsx';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { mayEdit } from '../../core/sitePages.js';
+import { ui } from '../state/ui.js';
 import { useWs } from '../state/workspace.js';
 import { editorFor } from '../site/editors.js';
 import { pageIcon } from '../site/pageIcons.js';
@@ -58,6 +59,7 @@ export default function SitePage({ which }) {
                   <h1>{page.name}</h1>
                   <p>{page.sub}</p>
                 </div>
+                {page.live && !page.off && <IconButton icon={QrCode} label="QR code" onClick={() => ui.set({ qr: { title: page.live === '/' ? STUDIO.siteName : page.nav, path: page.live } })} />}
                 {page.live && (
                   <a className="st-btn" href={`${STUDIO.siteUrl}${page.live}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
                     <ExternalLink size={14} /> <span className="st-hide-narrow">View live</span>

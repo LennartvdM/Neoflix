@@ -1,0 +1,9 @@
+/* A page's QR code (components/QrDialog.jsx). White in the dark theme too: a phone wants dark on light. */
+.st-qr { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.st-qr canvas { width: 100%; height: auto; border: 1px solid var(--st-border); border-radius: 10px; background: #fff; }
+.st-qr p { margin: 0 0 10px; line-height: 1.5; color: var(--st-text-2); }
+.st-qr .st-qr-warning { padding: 8px 10px; border-radius: 8px; background: var(--st-warning-soft); color: var(--st-text); }
+@media (max-width: 560px) {
+  .st-qr { grid-template-columns: minmax(0, 1fr); }
+  .st-qr canvas { max-width: 240px; margin: 0 auto; }
+}

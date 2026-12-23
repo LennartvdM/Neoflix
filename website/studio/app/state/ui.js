@@ -9,6 +9,7 @@ export const ui = createStore({
   sidebar: narrow() ? 'closed' : 'open',
   rightPanel: null, // null | 'comments' | 'history' | 'info'
   shortcuts: false,
+  qr: null, // the page whose QR code is open: { title, path } (components/QrDialog.jsx)
   tour: null, // null | the stop the tour is on (components/Welcome.jsx)
   focusThread: null,
 });

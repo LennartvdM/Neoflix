@@ -156,6 +156,7 @@ What ties it to Neoflix, largest first:
 - [x] A new site, made and filled by someone who had never seen it. See the log.
 - [x] A site in Dutch: the bar, buttons, forms, dates, the privacy page and the mails to senders. See the log.
 - [x] The starter's own example texts in Dutch as well, for as long as nobody has changed them. See the log.
+- [x] A QR code for every page, made in the Studio. See the log.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
 - [ ] Three traces of Neoflix the trial below still finds: the retired
@@ -1108,3 +1109,7 @@ the privacy page by a lawyer or a privacy officer; it says what the English says
 language the Studio counts the example texts nobody has changed and offers to put them in that language, with an undo; `new-site.mjs --lang nl` starts with them. A text counts as untouched when it is still the example, letter for letter. *Proved:* in a new site's Studio
 in a browser: 39 texts in seven files, there and back with nothing left to save, a headline written before that stays, the first steps still ask for what is only an example, saved as one change request; a site made in Dutch builds and passes its tests. A test names an example
 without a translation. *Learned:* what tells whether a step is done compares with the English first day, so a translation alone would have ticked everything off.
+
+**2026-12-23, QR codes.** *Expected:* the toolbox's addresses are on printed QR codes and are kept alive for that reason, yet to make one an editor needed somebody else's website. Such codes often lead through that website, which counts who scans and can stop. *Built:* *QR code…* in a page's menu, in the
+palette and on the site's own pages: the code with its title and address, as a picture or as an SVG for a printer. It holds the page's own address and nothing else. It is drawn in the browser, and says so when the page isn't on the site yet. *Proved:* another program's decoder reads the code of all 74 pages
+and the homepage, the downloaded picture, the SVG and a screenshot of the window; the warning came for a page that was only just made, and for no other. *Learned:* the rule that an address is for ever was written for paper; now the paper can be made where the rule is kept. *Not tried:* a printed one with a real phone.

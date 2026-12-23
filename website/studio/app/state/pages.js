@@ -155,4 +155,5 @@ export function listedPages(tree, pages) {
     .map((e) => ({ slug: pageSlugFromRelPath(e.node.path), title: e.node.title }));
 }
 
-export const liveUrlFor = (rel) => `${STUDIO.siteUrl}${pathOf(pageSlugFromRelPath(rel))}`;
+export const sitePathFor = (rel) => pathOf(pageSlugFromRelPath(rel));
+export const liveUrlFor = (rel) => `${STUDIO.siteUrl}${sitePathFor(rel)}`;

@@ -10,7 +10,7 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyView } from '../lib/staleChunk.js';
 import {
-  ChevronRight, Plus, MoreHorizontal, Search, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
+  ChevronRight, Plus, MoreHorizontal, Search, QrCode, FileText, Pencil, Smile, Copy, Link2, ExternalLink, History, Trash2,
   Home, Clapperboard, BookOpen, Share2, GitPullRequest, Image as ImageIcon, HeartPulse, Settings as SettingsIcon,
   ArrowUp, ArrowDown, FilePlus2, Inbox, Globe, Laptop, Layers, Milestone, BarChart3, KeyRound,
 } from 'lucide-react';
@@ -18,11 +18,11 @@ import { useWs, ws, currentCR } from '../state/workspace.js';
 import { waitingForMe } from './Waiting.jsx';
 import { useSentIn, startSentIn } from '../state/sentIn.js';
 import { useWatch, startWatch, unseenUrgent } from '../state/watch.js';
-import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
+import { usePagesIndex, ensurePagesIndex, liveUrlFor, sitePathFor } from '../state/pages.js';
 import {
   useSummary, setPageKind, renameGroup, moveGroup, deleteGroup, renamePage, setPageIcon, movePage, deletePage,
 } from '../state/tree.js';
-import { openPalette, closeSidebarOnNarrow } from '../state/ui.js';
+import { openPalette, closeSidebarOnNarrow, ui } from '../state/ui.js';
 import { useSettings } from '../state/settings.js';
 import { SITE_PAGES } from '../../../site.pages.js';
 import { useSwitchedOn } from '../site/offPage.jsx';
@@ -602,6 +602,7 @@ function TreeItem({ node, depth, ctx }) {
                 icon: Link2,
                 onSelect: () => navigator.clipboard.writeText(liveUrlFor(node.path)).then(() => toast('Link copied')),
               },
+              { label: 'QR code…', icon: QrCode, onSelect: () => ui.set({ qr: { title: node.title, path: sitePathFor(node.path) } }) },
               { label: `Open on ${STUDIO.siteHost}`, icon: ExternalLink, onSelect: () => window.open(liveUrlFor(node.path), '_blank', 'noopener') },
               { label: 'Page history', icon: History, onSelect: () => go('history', node.path) },
               'sep',

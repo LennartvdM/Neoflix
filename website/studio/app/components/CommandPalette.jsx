@@ -24,10 +24,10 @@ import {
   Search, FileText, Hash, Home, Clapperboard, BookOpen, Share2, FilePlus2, GitPullRequestCreate, GitPullRequest, Save, Eye, EyeOff, Moon,
   Sun, PanelLeft, Image as ImageIcon, HeartPulse, BarChart3, Settings as SettingsIcon, Keyboard, Inbox, LayoutDashboard, Radio, ExternalLink,
   CornerDownLeft, Clock, Zap, AppWindow,
-  PackageOpen, Replace,
+  PackageOpen, Replace, QrCode,
 } from 'lucide-react';
 import { useUi, ui, closePalette, toggleSidebar } from '../state/ui.js';
-import { usePagesIndex, ensurePagesIndex, liveUrlFor } from '../state/pages.js';
+import { usePagesIndex, ensurePagesIndex, liveUrlFor, sitePathFor } from '../state/pages.js';
 import { useWs, mayPublish, save, switchBranch, openChangeRequest } from '../state/workspace.js';
 import { useSettings, setSetting } from '../state/settings.js';
 import { useSummary, findByPath } from '../state/tree.js';
@@ -297,6 +297,12 @@ export default function CommandPalette() {
   const actionsOnly = query.trimStart().startsWith('>');
   const q = (actionsOnly ? query.trimStart().slice(1) : query).trim();
   const currentRel = route.view === 'docs' ? route.rest : null;
+  // The page she is on, as visitors know it: { title, path }.
+  const onSite = useMemo(() => {
+    if (currentRel != null) return { title: pages[docAbs(currentRel)]?.title || currentRel, path: sitePathFor(currentRel) };
+    const page = route.view === 'site' && SITE_PAGES.find((p) => p.id === (route.rest || 'home'));
+    return page?.live && !page.off ? { title: page.live === '/' ? STUDIO.siteName : page.nav, path: page.live } : null;
+  }, [currentRel, pages, route.view, route.rest]);
 
   // --- actions ---------------------------------------------------------------
   const actions = useMemo(() => {
@@ -396,6 +402,9 @@ export default function CommandPalette() {
             },
           ]
         : []),
+      ...(onSite
+        ? [{ key: 'a:qr', icon: QrCode, title: 'QR code of this page', desc: 'For a poster, a sticker or a slide', keys: 'qr code print poster sticker scan phone barcode', run: () => ui.set({ qr: onSite }) }]
+        : []),
       { key: 'a:overview', icon: LayoutDashboard, title: 'Go to the overview', keys: 'home dashboard start', run: () => go('home') },
       { key: 'a:media', icon: ImageIcon, title: 'Open files & media', desc: 'Upload images and files, see where they are used', keys: 'media images pictures files uploads library assets', run: () => go('media') },
       { key: 'a:health', icon: HeartPulse, title: 'Open site health', desc: 'Broken links, missing images, search previews', keys: 'health check broken links seo problems', run: () => go('health') },
@@ -408,7 +417,7 @@ export default function CommandPalette() {
       { key: 'a:keys', icon: Keyboard, title: 'Keyboard shortcuts', keys: 'shortcuts keys hotkeys help cheat sheet', shortcut: [[modKey, '/']], run: () => ui.set({ shortcuts: true }) },
     ];
     return list.filter((a) => !granted || !WHOLE_SITE.has(a.key)).map((a) => ({ ...a, group: 'actions' }));
-  }, [granted, branch, live, publishMode, draftCount, preview, sidebar, currentRel, tree, ask, newPage]);
+  }, [granted, branch, live, publishMode, draftCount, preview, sidebar, currentRel, onSite, tree, ask, newPage]);
 
   const versions = useMemo(() => {
     const list = [];
