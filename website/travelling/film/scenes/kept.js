@@ -34,7 +34,7 @@ import { headcam } from '../headcam.js';
 import { plays, screenOf } from '../carry.js';
 import { hold } from '../acting.js';
 import { improv, whole } from '../improv.js';
-import { idly, life, reel } from '../life.js';
+import { idly, life, offstage, onFoot, reel } from '../life.js';
 import { blend, loop, melt, present } from './shown.js';
 
 const JOURNEY = 5.4;
@@ -397,7 +397,7 @@ export default function kept({ scene }) {
     lens,
     journey: JOURNEY,
     still: JOURNEY + 6.9,
-    turn: 1.8,
+    turn: (a, b) => (a > 1 || b > 1 ? 2.7 : 1.8), // who belongs to it walks on, or off
     update(now) {
       const { t, unit, prev, since, clock, hero, cam } = now;
       const here = present(now);
@@ -598,7 +598,8 @@ export default function kept({ scene }) {
       const lay = seg(lap, land - 1.7, land, ease.sine);
       const asks = span(lap, land - 3.1, land - 1.9, land + 0.6, land + 1.8);
       parents.forEach((p, i) => {
-        grow(p, seg(P * here, 0.2, 0.9), 0.84);
+        const [off, comes] = offstage(now, 2, { t0: JOURNEY - 2.2, takes: 2.4, late: (1 - i) * 0.14, after: i * 0.14 }); // whoever is nearest to the way out goes first
+        grow(p, off < 1 ? 1 - now.out : 0, 0.84);
         const side = i ? 1 : -1;
         const to = which ? 0.75 : -0.75;
         p.rotation.y = mix(Math.PI + side * 0.25, Math.PI - to, asks);
@@ -610,6 +611,9 @@ export default function kept({ scene }) {
         p.scale.y *= 1 + (own_.tall - 1) * free;
         p.look(own_.look * free, -0.5 * lay * asks + own_.down * free).lean(0.16 * asks).bob(clock, i + 5);
         p.hands(...idly([-0.38 + 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts], [0.38 - 0.12 * lifts, 0.55 + 0.35 * lifts, 0.14 + 0.32 * lifts], own_, free));
+        p.position.x = -0.62 + side * 0.4;
+        p.rotation.x = 0;
+        onFoot(p, off, -1, comes, 8);
       });
       own.forEach((bead, i) => {
         const mine = i === which;
@@ -640,18 +644,17 @@ export default function kept({ scene }) {
         ring.size((mix(i ? R - 0.3 : R, R, born) + 0.2 * sinks) * mix(0.8, 1, M), 0.055 * Math.min(k * 2.5, 1));
       });
       // Somebody has to stay with it.
-      guard.visible = M * here > 0.01;
+      const [away3, comes3] = offstage(now, 3, { t0: JOURNEY - 2.2, takes: 2.5 });
+      guard.visible = away3 < 1 && now.out < 0.99;
       if (guard.visible) {
-        const come3 = standing.n ? 1 : seg(mel, 0, 1.8, ease.sine);
-        const there3 = seg(come3, 0.6, 1);
         const toUs = span(mel, 9.2, 9.7, 11.2, 11.7);
         // In between: the head sinks, and comes up with a start; a yawn; for a moment they are very straight again.
         const it = TIRED(t);
         const is = (name, up, down) => (it.is === name ? standing.rest * whole(it, up, down) : 0);
         const [dozes, yawns, looks, pulls, shifts] = [it.is === 'dozes' ? standing.rest * Math.min(seg(it.k, 0, it.lasts - 0.6, (k) => k ** 1.5), 1 - seg(it.k, it.lasts - 0.45, it.lasts - 0.15, ease.out)) : 0, is('yawns', 0.7), is('looks', 0.7), is('pulls', 0.45, 1.8), is('shifts', 0.6)];
-        const tired = served * (1 - seg(mel, 11.7, 12.3)) * (1 - 0.85 * pulls) + 0.12 * dozes;
-        guard.position.set(2.02 + 3 * (1 - come3), 0, 0.45);
-        stroll(guard, mix(-Math.PI / 2, 0.8, there3), guard.position.x, 1 - there3);
+        const tired = served * (1 - seg(mel, 11.7, 12.3)) * (1 - 0.85 * pulls) * (1 - seg(away3, 0, 0.35)) + 0.12 * dozes;
+        guard.position.set(2.02, 0, 0.45 + 1.5 * seg(away3, 0, 0.3, ease.sine)); // round the cabinet, if that is coming
+        stroll(guard, 0.8, 0, 0);
         // From one foot to the other.
         guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07 + 0.06 * shifts * (it.r(1) < 0.5 ? -1 : 1) + 0.05 * dozes;
         guard.look(-0.75 * toUs - 1.0 * looks, mix(1.0 * tired * (1 - 0.8 * looks) + 0.45 * dozes - 0.9 * yawns, -0.5, toUs));
@@ -661,7 +664,8 @@ export default function kept({ scene }) {
         // The hands were behind the back.
         const drop = tired ** 2;
         guard.hands([-mix(0.08, 0.41, drop), mix(0.52, 0.42, drop), mix(-0.4, 0.1, drop)], hold([mix(0.08, 0.41, drop), mix(0.48, 0.42, drop), mix(-0.4, 0.1, drop)], [[yawns, [0.1, 1.0, 0.42]]]));
-        grow(guard, seg(M, 0.2, 0.9) * here * clamp(come3 * 4), 1);
+        grow(guard, 1 - now.out);
+        onFoot(guard, away3, 1, comes3);
       }
     },
   };

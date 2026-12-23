@@ -3,7 +3,7 @@
  *
  * JOURNEY. A thread is drawn in from where the parents stood and winds
  * round the hands in the recording. Whose are they? It runs on, out to
- * both sides, and there their owners rise: a doctor, a nurse.
+ * both sides, and there their owners come on: a doctor, a nurse.
  * PLACE. How often does it have to be yes?
  *   Leiden: three gates in depth, at each two who open it together. In
  *     one round of three somebody does not, and the recording is let go of.
@@ -22,11 +22,15 @@ import { HEAD, INK, ROLE, clamp, clay, ease, mesh, mix, person, seg, span, threa
 import { BOX } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { plays } from '../carry.js';
-import { idly, life, reel } from '../life.js';
+import { idly, life, offstage, onFoot, reel } from '../life.js';
 import { GATE, ONE, SMALL, TURN, back, blend, blendGate, drawOne, inBox, leaving, left, makeDust, makeGate, ring, round, touch } from './gate.js';
 
 const JOURNEY = 5.2;
 const EVERY = 14;
+/** Vienna asks two; the other four walk off, or in: that takes a little longer, and the round waits for them. */
+const WALK = 2.6;
+const four = (u) => u !== 1;
+const onWay = (a, b) => four(a) !== four(b);
 /** Where it stays for a while, per unit: all three open; through; past everybody; past the second. */
 const TOLD_AGAIN = [
   reel((n, r) => (isNo(n, r) ? [[0, EVERY, mix(3, 6, r(1))]] : [[0, 9.65, mix(7, 13, r(1))], [9.65, EVERY, mix(2, 5, r(2))]]), { seed: 3 }),
@@ -229,10 +233,11 @@ export default function staff({ scene }) {
     group,
     lens,
     journey: JOURNEY,
-    turn: TURN,
+    turn: (a, b) => (onWay(a, b) ? WALK + 0.2 : TURN),
     still: 13,
     update({ t, entered, unit, prev, since, prevSince, out, left: behind, clock, hero, cam, tells = {} }) {
-      const run = (u, s) => (([p, n]) => TOLD_AGAIN[u](p + n * EVERY))(round(t, s, JOURNEY, EVERY));
+      const lead = prev !== null && onWay(prev, unit) && four(unit) ? 2.2 : undefined;
+      const run = (u, s) => (([p, n]) => TOLD_AGAIN[u](p + n * EVERY))(round(t, s, JOURNEY, EVERY, u === unit ? lead : undefined));
       const now = run(unit, since);
       const old = prev === null ? now : run(prev, prevSince);
       const own = (u) => (unit === u ? now : prev === u ? old : NOTHING); // each unit in its own round
@@ -268,16 +273,19 @@ export default function staff({ scene }) {
 
       gates.forEach((g, i) => g.draw({ ...s.gates[i], up: s.gates[i].up * stay, light: s.gates[i].light * (1 - seg(gone, 0, 0.8, ease.sine)) }, clock));
       people.forEach((one, i) => {
-        const late = i < 2 ? 1.9 + i * 0.35 : 3.2 + i * 0.2;
         // Whoever has nothing to do has a life of their own; whoever has, does that.
-        const who = s.staff[i];
+        const [off, comes] = offstage({ t, entered, unit, prev, since }, i < 2 ? () => true : four, { t0: i < 2 ? 0.2 : 2.7, takes: i < 2 ? 2.4 : 2.3, late: (i >> 1) * 0.12 + (i % 2) * 0.1 });
+        const walks = seg(off, 0, 0.3, ease.sine);
+        let who = i < 2 || prev === null || !onWay(prev, unit) ? s.staff[i] : (four(unit) ? to : from).staff[i];
+        if (walks > 0) who = { ...who, ...blend({ side: who.side, down: who.down, lean: who.lean, l: who.l, r: who.r }, { side: 0, down: 0, lean: 0, l: ONE.l, r: ONE.r }, walks) };
         const busy = Math.abs(who.side) + Math.abs(who.down) + Math.abs(who.lean) + [0, 1, 2].reduce((sum, d) => sum + Math.abs(who.l[d] - ONE.l[d]) + Math.abs(who.r[d] - ONE.r[d]), 0);
-        const free = (1 - clamp(busy * 2.5)) * settle;
+        const free = (1 - clamp(busy * 2.5)) * settle * (1 - walks);
         const own_ = life(t, 300 + i, { at: LOOKS[i % 2], pause: [4, 12], every: [2.5, 7] });
         const [l, r] = idly(who.l, who.r, own_, free);
-        drawOne(one, { ...who, side: who.side + own_.look * free, down: who.down + own_.down * free, lean: who.lean + own_.lean * free, l, r, k: who.k * seg(t, late, late + 1.2) * seg(again, 0.1 + i * 0.1, 1.2 + i * 0.1) }, TALL[i], clock, i + 11, clamp((gone - (i % 3) * 0.08) / 0.84));
+        drawOne(one, { ...who, side: who.side + own_.look * free, down: who.down + own_.down * free, lean: who.lean + own_.lean * free, l, r, k: 1 }, TALL[i], clock, i + 11, clamp((gone - (i % 3) * 0.08) / 0.84));
         one.rotation.z = own_.roll * free;
         one.scale.y *= 1 + (own_.tall - 1) * free;
+        onFoot(one, off, i % 2 ? 1 : -1, comes);
       });
 
       // Round the hands, and on to whose they are.

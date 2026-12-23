@@ -257,8 +257,8 @@ const LEAD = 1.1;
  * `since` as the stage gives it; it starts at 60% of the journey, or a
  * minute ahead, for the unit one arrives at.
  */
-export function round(t, since, journey, every) {
+export function round(t, since, journey, every, lead = LEAD) {
   const arrived = Math.min(Math.abs(t - journey * 0.6 - since), Math.abs(t - journey + 60 - since)) < 1e-3 || t < journey * 0.6;
-  const p = Math.max(arrived ? t - journey : since - LEAD, 0);
+  const p = Math.max(arrived ? t - journey : since - lead, 0);
   return [p % every, Math.floor(p / every)];
 }

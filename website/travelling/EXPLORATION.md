@@ -14,6 +14,9 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
+- First look: from Philadelphia on, one of the two still sinks into the floor; the small
+  pairs behind may (they are pictures of talks), this one not. And `out`, on to the next
+  question, still shrinks who is left standing.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -50,6 +53,17 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 75. Who does not belong to the next answer walks off (2026-12-23)
+
+**Looked at:** every step from one unit to another, in a row; until now only the steps
+between places had been. **Seen:** at the staff's say and at how long it is kept, people
+sank to thimbles where they stood, and others came up out of the floor: what 68 had put
+right for arriving, but not here. **Now** they walk off along the corridor, or in from it
+(`offstage`, `onFoot` in `life.js`), and the round waits until they stand there. On the way
+to the staff's say the thread runs out to both sides, and its owners come to meet it.
+**Learnt:** two who go together have to go equally far, not to the same point: on the way
+to one point they walk into each other.
 
 ### 74. A day and a night (2026-12-23)
 

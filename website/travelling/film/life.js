@@ -16,7 +16,7 @@
  *       this, now that of `at`), `lean`, `roll`, `tall`, and `l`, `r`: where
  *       their hands go, for `hold` (acting.js). None of it is ever large.
  */
-import { rnd, seg } from './kit.js';
+import { clamp, ease, mix, rnd, seg } from './kit.js';
 import { hold } from './acting.js';
 import { glances, improv, settles, whole } from './improv.js';
 
@@ -81,3 +81,33 @@ export function life(t, seed, { at = [[0, 0]], pause = [3, 9], every = [2, 5.5] 
 }
 /** Two hands `l`, `r` (x, y, z) with someone's life on top of them, as far as `k`. */
 export const idly = (l, r, s, k = 1) => [hold(l, s.l.map(([a, to]) => [a * k, to])), hold(r, s.r.map(([a, to]) => [a * k, to]))];
+
+/**
+ * Not in the next answer: then on foot, and not into the floor. Call it when
+ * `p` stands as it should; `gone` is how far off it is, 0 here … 1 out of the
+ * window, on `side` (-1 left, 1 right). `back`: it is on its way in.
+ */
+export function onFoot(p, gone, side, back = false, far = side < 0 ? 6.9 : 8.2) {
+  p.visible = p.visible && gone < 0.999;
+  if (gone <= 0 || !p.visible) return p;
+  const k = seg(gone, 0, 0.3, ease.sine);
+  const to = (back ? -side : side) * (Math.PI / 2);
+  const y = p.rotation.y;
+  p.rotation.y = mix(y, to + Math.PI * 2 * Math.round((y - to) / (Math.PI * 2)), k);
+  p.position.x += side * far * gone ** 1.5; // (as far for each: two who go together stay as far apart)
+  p.rotation.x += 0.05 * k;
+  p.rotation.z = mix(p.rotation.z, 0.045 * Math.sin(p.position.x * 1.9), k);
+  p.scale.multiplyScalar(Math.min((1 - gone) * 14, 1));
+  return p;
+}
+/** How far off, for who belongs to unit `n` alone (or to `n` as a test): from what a scene is given, and `t0`, when they may set off on the way there; `late` for coming, `after` for going. */
+export const offstage = ({ t, entered, unit, prev, since }, n, { t0 = 0, takes = 2.6, late = 0, after = late } = {}) => {
+  const is = typeof n === 'function' ? n : (u) => u === n;
+  const [now, was] = [is(unit), prev === null ? is(unit) : is(prev)];
+  const changes = now === was ? (now ? 0 : 1) : now ? 1 - clamp((since - late) / takes) : clamp((since - after) / takes);
+  if (!now && !was) return [1, false];
+  const comes = 1 - clamp((t - t0 - late) / takes); // on the way here
+  const again = t - entered > 0.5 ? 1 - clamp((entered - 0.2 - late) / takes) : 0; // or back here, from the other side
+  const off = Math.max(changes, comes, again);
+  return [off, off > 0 && (now || off > changes)];
+};
