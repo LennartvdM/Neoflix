@@ -347,6 +347,13 @@ page's date follows the switch.
   sheet behind a chart. She adds it or she doesn't; nothing is taken out for her but the
   place in its photos. For a file that is there already: the button in Files & media
   (`core/insideFile.js`, `InsideDialog.jsx`).
+- **Whose a file is, and who is in it**: two questions at every file in Files & media:
+  whose it is, and whether the people in it (patients too) agreed. *To write down*
+  goes through the files without an answer and saves the list as a spreadsheet, for
+  whoever answers for privacy; Site health names those on a page. Kept in
+  `docs-content/.gitbook/files.json` (`core/whose.js`), which the build ignores and anyone
+  who can read the repository can read: no names in it. Replace a file and the question
+  is open again. An editor with certain pages only isn't asked.
 - **QR code…** in a page's menu, beside the title of the site's own pages, and in
   the palette: the page's address as a code for paper, with or without its title,
   as a PNG or an SVG (`core/qr.js`). It leads straight to the site, through

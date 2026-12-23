@@ -8,6 +8,7 @@
 import { STUDIO, isDocPath, docRel } from '../config.js';
 import { href } from './router.js';
 import { SITE_FILES, pageOfFile } from '../../core/sitePages.js';
+import { WHOSE_FILE } from '../../core/whose.js';
 import { ADDRESS_FILES } from '../../core/addresses.js';
 
 /** → { kind: 'doc'|'site'|'file'|'other', label, sub, href } */
@@ -21,6 +22,7 @@ export function describePath(path, pages = {}) {
   if (ADDRESS_FILES.includes(path)) return { kind: 'site', label: 'Old addresses', sub: 'Where the addresses of moved and deleted pages lead', href: null };
   const owner = pageOfFile(path);
   if (owner) return { kind: 'file', label: path.split('/').pop(), sub: `${owner.name} · ${path.split('.').pop().toUpperCase()}`, href: href('site', owner.id) };
+  if (path === WHOSE_FILE) return { kind: 'file', label: 'Whose the files are', sub: 'Files & media', href: `${href('media')}?filter=whose` };
   if (path.startsWith(`${STUDIO.assetsDir}/`)) return { kind: 'file', label: path.slice(STUDIO.assetsDir.length + 1), sub: 'Files & media', href: href('media') };
   return { kind: 'other', label: path.split('/').pop(), sub: path, href: null };
 }

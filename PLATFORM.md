@@ -167,6 +167,8 @@ What ties it to Neoflix, largest first:
 - [x] A photo or film no longer says where and when it was made. See the log.
 - [x] Documents to download may hold more than you see: an editor is shown what, before it is stored. See the log.
 - [ ] Site health could name the documents that hold comments or cropped pictures, for sites with many.
+- [x] For each file: whose it is, and whether the people in it agreed. See the log.
+- [ ] The same for the pictures and films of the homepage and the other pages of the site, which aren't in Files & media.
 - [ ] Several Word files at once, and a Word file into a page that exists.
 - [ ] A site from before 23 December 2026 gets the choice of a language only when its developer adds it.
 - [ ] The PDFs of papers stay in the build while the papers' page is switched off.
@@ -192,6 +194,9 @@ default applies.
 - **Remarks from readers on Neoflix.** `remarks` on in `website/site.parts.js` puts one line under
   each toolbox page. It asks for less than Lessons and shows nothing of anyone on the site, so it is the
   easiest to start with. Somebody has to read them. Default: off.
+- **When someone withdraws their consent.** Taking a picture away in the Studio takes it off the site. It
+  stays in the repository's older versions, which are public, until whoever has the rights there rewrites
+  them. The Studio says so when such a file is deleted. Who does that, and how soon, is worth agreeing on beforehand.
 - **Lessons on Neoflix.** `on: true` in `website/site.parts.js` opens the
   page and its form, and `lessonAnswers` the answers under each lesson; the Studio doesn't offer the switch here yet. The questions and what a sender confirms are a
   proposal. Default: off.
@@ -1161,3 +1166,7 @@ camera wrote is gone") held for most files and not for all; only a file made for
 Studio shows what it holds besides what you see: whole pictures with the part cut away in red, notes, comments, hidden slides, sheets, rows and words, deleted text, attachments, and the sheet behind a chart or pivot table, each with how to take it out. She chooses; the Studio takes nothing out itself, as notes are often meant to be there. Only the place in a document's photos goes, as in
 any photo. The same look is a button at a file that is there already, and a paper's PDF passes it too. *Proved:* on files made by five other programs, resaved by LibreOffice among them; the six papers raise nothing. *Learned:* a clean file must pass without a word, or nobody reads the dialog when it counts: an author's name alone doesn't open it. In a PDF the author is often who set
 the type, so it isn't mentioned. *Dead end:* pictures by address stayed blank under the Studio's own security rules; they are drawn on a canvas, and the rules stay as they are. *Not tried:* files saved by Microsoft Office itself other than that presentation. *Left:* OpenDocument, Keynote and the old .doc and .ppt: the Studio says it can't look inside.
+
+**2026-12-23, whose picture it is, and whether they agreed.** *Expected:* an organisation that shows patients and staff has to be able to say for each picture that it may. Nothing on the site or in the Studio did, on a site that is itself about consent. *Built:* two questions for each file, answered with a choice, and a remark for where the permission is kept. One goes from file to
+file; the list can be saved as a spreadsheet with the pages each file is on. Site health names what is open or isn't settled, for files on a page only. *Proved:* the eleven files of the toolbox in a browser, the sheet read back, two people who write at once put together without a question. *Learned:* "can you recognise anyone" was the wrong question: a patient nobody could recognise is
+still a patient. And deleting is less than it seems: older versions keep the file, so the Studio now says that when people are in it. *Kept out on purpose:* names, and the permission itself; the repository is public. *Left:* the homepage's films and pictures.

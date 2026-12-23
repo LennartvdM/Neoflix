@@ -18,6 +18,9 @@ import { useRoute, href } from '../lib/router.js';
 import { STUDIO, docAbs } from '../config.js';
 import { isImagePath, isVideoPath } from '../lib/gitsha.js';
 import { assetName, assetPath, formatBytes, readFileAsBase64 } from '../lib/assets.js';
+import { useGranted } from '../state/mine.js';
+import { setWhose, useWhose, whoseList } from '../lib/whoseFiles.js';
+import { NOTE_MAX, PEOPLE, WHOSE, whoseSays, whoseState } from '../../core/whose.js';
 import { fileBytes } from '../lib/takeCopy.js';
 import { ui } from '../state/ui.js';
 import { inside, isDocument, isPicture, mayGo, PLACE_OUT, readyFile } from '../lib/ready.js';
@@ -99,6 +102,7 @@ const FILTERS = [
   { value: 'video', label: 'Video' },
   { value: 'document', label: 'Documents' },
   { value: 'unused', label: 'Unused' },
+  { value: 'whose', label: 'To write down' },
 ];
 const validFilter = (v) => (FILTERS.some((f) => f.value === v) ? v : null);
 
@@ -155,6 +159,9 @@ export default function Media() {
   const pagesReady = pagesStatus === 'ready';
   const prefix = `${STUDIO.assetsDir}/`;
   const usage = useMemo(() => assetUsage(pages), [pages]);
+  const granted = useGranted();
+  const all = useWhose(); // whose each file is, and whether the people in it agreed
+  const whose = granted ? null : all; // someone with certain pages only adds files; an editor writes it down
 
   const items = useMemo(() => {
     const map = new Map();
@@ -173,15 +180,18 @@ export default function Media() {
     return [...map.values()].map((it) => ({ ...it, kind: fileKind(it.name), usedBy: [...(usage.get(it.name) || [])].sort() }));
   }, [baseFiles, drafts, usage, prefix]);
 
+  const isOpen = (it) => !!whose && it.status !== 'deleted' && whoseState(whose[it.name], it.size) !== 'fine';
   const isUnused = (it) => it.status !== 'deleted' && it.usedBy.length === 0;
   const counts = useMemo(() => {
-    const c = { all: items.length, image: 0, video: 0, document: 0, unused: 0 };
+    const c = { all: items.length, image: 0, video: 0, document: 0, unused: 0, whose: 0 };
     for (const it of items) {
       c[it.kind === 'pdf' ? 'document' : it.kind]++;
       if (isUnused(it)) c.unused++;
+      if (isOpen(it)) c.whose++;
     }
     return c;
-  }, [items]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, whose]);
   const kept = items.filter((it) => it.status !== 'deleted');
   const totalSize = kept.reduce((a, it) => a + (it.size || 0), 0);
   const marked = items.length - kept.length;
@@ -191,6 +201,7 @@ export default function Media() {
     const out = items
       .filter((it) => {
         if (filter === 'unused') return isUnused(it);
+        if (filter === 'whose') return isOpen(it);
         if (filter === 'document') return it.kind === 'document' || it.kind === 'pdf';
         return filter === 'all' || it.kind === filter;
       })
@@ -199,7 +210,8 @@ export default function Media() {
     const cmp = sort === 'size' ? (a, b) => (b.size || 0) - (a.size || 0) || byName(a, b) : sort === 'usage' ? (a, b) => b.usedBy.length - a.usedBy.length || byName(a, b) : byName;
     // Fresh uploads first, so you see what you just added.
     return out.sort((a, b) => (b.status === 'new') - (a.status === 'new') || (b.status === 'new' && a.status === 'new' ? (b.updatedAt || 0) - (a.updatedAt || 0) : 0) || cmp(a, b));
-  }, [items, filter, q, sort]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, filter, q, sort, whose]);
 
   const open = openPath ? items.find((it) => it.path === openPath) : null;
   const closeDetail = () => {
@@ -221,6 +233,20 @@ export default function Media() {
     }
   };
   const pick = () => input.current?.click();
+  const saveList = async () => {
+    try {
+      const files = kept.map((it) => ({ name: it.name, size: it.size, usedBy: it.usedBy.map((rel) => pages[docAbs(rel)]?.title || rel) })).sort((a, b) => a.name.localeCompare(b.name));
+      const { blob, name } = await whoseList(whose, files);
+      const url = URL.createObjectURL(blob);
+      Object.assign(document.createElement('a'), { href: url, download: name }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      toast(`Saved as ${name}`);
+    } catch (e) {
+      toast(`That didn’t work: ${e?.message || e}`, { tone: 'error' });
+    }
+  };
+  // The next file nobody wrote down, for whoever goes through them.
+  const next = openPath && whose ? [...items.filter((it) => it.path > openPath), ...items].find((it) => it.path !== openPath && isOpen(it)) : null;
   const setViewPersist = (v) => {
     setView(v);
     try {
@@ -301,7 +327,7 @@ export default function Media() {
                   label="Show"
                   value={filter}
                   onChange={setFilter}
-                  options={FILTERS.map((f) => ({
+                  options={FILTERS.filter((f) => f.value !== 'whose' || whose).map((f) => ({
                     value: f.value,
                     label: (
                       <>
@@ -333,6 +359,15 @@ export default function Media() {
                 ]}
               />
             </div>
+
+            {filter === 'whose' && (
+              <div className="st-media-whose-head">
+                <p>For each file: whose it is, and whether the people in it agreed. Whoever answers for privacy at your organisation will ask.</p>
+                <Button size="sm" icon={FileSpreadsheet} onClick={saveList} disabled={!whose || !pagesReady}>
+                  Save the list
+                </Button>
+              </div>
+            )}
 
             {filter === 'unused' && !pagesReady ? (
               <div className="st-row st-muted" style={{ padding: '40px 0', justifyContent: 'center' }}>
@@ -379,9 +414,51 @@ export default function Media() {
         )}
       </div>
       <Presence when={open}>
-        {open && <Detail key={open.path} item={open} pages={pages} pagesReady={pagesReady} onClose={closeDetail} />}
+        {open && <Detail key={open.path} item={open} pages={pages} pagesReady={pagesReady} onClose={closeDetail} whose={whose} next={next} onNext={() => setOpenPath(next.path)} />}
       </Presence>
     </>
+  );
+}
+
+const GONE = 'It goes from the site, but older versions of the site keep it at GitHub. Is this because someone in it changed their mind? Then tell whoever looks after the site, so that it goes there too.';
+
+/** Whose it is, and who is in it (core/whose.js). */
+function Whose({ item, entry, next, onNext }) {
+  const state = whoseState(entry, item.size);
+  const said = state === 'open' && entry?.whose && entry.people ? null : entry; // said of the file that was here before
+  const [note, setNote] = useState(said?.note || '');
+  const put = (change) => setWhose(item.name, { whose: said?.whose, people: said?.people, note, ...change }, item.size).catch((e) => toast(`Couldn’t write that down: ${e?.message || e}`, { tone: 'error' }));
+  const select = (id, label, key, options) => (
+    <label htmlFor={id}>
+      <span>{label}</span>
+      <select id={id} className="st-input" value={said?.[key] || ''} onChange={(e) => put({ [key]: e.target.value })}>
+        <option value="" disabled>
+          Choose…
+        </option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  return (
+    <div className="st-media-block st-media-whose">
+      {select('st-whose', item.kind === 'image' ? 'Whose picture is it?' : 'Whose is it?', 'whose', WHOSE)}
+      {select('st-whose-people', 'Are there people in it? Patients count too.', 'people', PEOPLE)}
+      <label htmlFor="st-whose-note">
+        <span>Remark, if it helps</span>
+        <input id="st-whose-note" className="st-input" value={note} maxLength={NOTE_MAX} placeholder="Where the permission is kept" onChange={(e) => setNote(e.target.value)} onBlur={() => note.trim() !== (said?.note || '') && put({ note: note.trim() })} />
+      </label>
+      <span className="st-hint-text">Others can read this: no names. It goes along with your next save.</span>
+      {state === 'sort' && <p className="st-media-whose-todo">{whoseSays(entry, item.size)}</p>}
+      {next && state !== 'open' && (
+        <Button size="sm" onClick={onNext}>
+          Next file <ArrowRight size={14} aria-hidden="true" />
+        </Button>
+      )}
+    </div>
   );
 }
 
@@ -399,6 +476,15 @@ function EmptyState({ items, filter, q, pick, clear }) {
           }
         >
           Drag images, videos or PDFs onto this page, or use Upload.
+        </Empty>
+      </div>
+    );
+  }
+  if (filter === 'whose' && !q.trim()) {
+    return (
+      <div className="st-card-panel st-media-empty" data-celebrate>
+        <Empty icon={CheckCircle2} title="Every file is written down">
+          For each one it says whose it is, and whether the people in it agreed.
         </Empty>
       </div>
     );
@@ -537,7 +623,7 @@ function Table({ list, pagesReady, onOpen }) {
 // One file: preview, reference, where it's used, replace / delete
 // ---------------------------------------------------------------------------
 
-function Detail({ item, pages, pagesReady, onClose }) {
+function Detail({ item, pages, pagesReady, onClose, whose, next, onNext }) {
   const ask = useAsk();
   const [busy, setBusy] = useState(null);
   const [dims, setDims] = useState(null);
@@ -611,10 +697,13 @@ function Detail({ item, pages, pagesReady, onClose }) {
               <li key={rel}>{page?.title || rel}</li>
             ))}
           </ul>
+          {inIt && <p>{GONE}</p>}
           <p>Those pages will show a missing {item.kind === 'image' ? 'image' : 'file'} until you change them. You can undo this until you save.</p>
         </div>
       ) : isNew ? (
         'The upload hasn’t been saved yet, so it’s simply dropped.'
+      ) : inIt ? (
+        `No page uses it. ${GONE}`
       ) : (
         'No page uses it. You can undo this until you save.'
       ),
@@ -633,6 +722,7 @@ function Detail({ item, pages, pagesReady, onClose }) {
     }
   };
 
+  const inIt = item.status !== 'new' && ['agreed', 'unsure'].includes(whose?.[item.name]?.people)
   const lookIn = async () => {
     setBusy('inside');
     try {
@@ -753,6 +843,8 @@ function Detail({ item, pages, pagesReady, onClose }) {
             <dt>Location</dt>
             <dd className="st-mono st-media-break">.gitbook/assets/{item.name}</dd>
           </dl>
+
+          {!deleted && whose && <Whose item={item} entry={whose[item.name]} next={next} onNext={onNext} />}
 
           {!deleted && (
             <div className="st-media-block">

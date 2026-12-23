@@ -30,6 +30,7 @@ import { getField } from './jsfields.js';
 import { parseSummary, flatten } from './summary.js';
 import { SITE_PAGES } from '../../site.pages.js';
 import { SITE_FILES, areaOf, pageNameAt, pageOfFile } from './sitePages.js';
+import { readWhose, WHOSE_FILE } from './whose.js';
 import { isOwnPage, pathOf } from '../../pages/toolbox/address.js';
 import { newsOf } from '../../pages/toolbox/news.js';
 import { checkedOn } from '../../pages/toolbox/checked.js';
@@ -241,6 +242,15 @@ export function summarize(files, { siteUrl = '' } = {}) {
   const [papersWere, papersAre] = ['before', 'after'].map((k) => site.reduce((all, f) => read(f[k], 'publicationRecords') || all, {}));
   const newPapers = new Set(Object.keys(papersAre).filter((id) => !(id in papersWere) && papersAre[id]?.pdf).map((id) => papersAre[id].pdf.split('/').pop()));
   for (const f of other) {
+    if (f.path === WHOSE_FILE) {
+      const [was, is] = [readWhose(f.before), readWhose(f.after)];
+      const names = Object.keys(is).filter((k) => JSON.stringify(is[k]) !== JSON.stringify(was[k]));
+      if (!names.length) continue;
+      const g = group('Files', '');
+      g.lines.push(`Wrote down whose ${names.length === 1 ? `${names[0]} is` : `${names.length} files are`}, and whether people in ${names.length === 1 ? 'it' : 'them'} agreed`);
+      g.heads.push(`whose ${names.length === 1 ? 'a file is' : 'files are'}`);
+      continue;
+    }
     const name = f.path.split('/').pop();
     const paper = /^website\/public\/papers\//.test(f.path);
     const page = !paper && pageOfFile(f.path); // a picture of one of the site's pages

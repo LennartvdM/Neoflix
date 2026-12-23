@@ -951,3 +951,13 @@ test('a page that names a folder for its pictures opens that folder, for picture
     SITE_PAGES.pop();
   }
 });
+
+test('whose the files are is written in one file of its own, and no other of its kind', async () => {
+  const { gate } = setup();
+  const session = await signIn(gate);
+  const sha = 'a'.repeat(40);
+  const write = async (path) =>
+    (await get(gate, `/studio-api/gate${R}/git/trees`, { method: 'POST', headers: { authorization: `Bearer ${session}`, 'content-type': 'application/json' }, body: JSON.stringify({ base_tree: sha, tree: [{ path, mode: '100644', type: 'blob', sha }] }) })).status;
+  assert.equal(await write('docs-content/.gitbook/files.json'), 200);
+  for (const no of ['docs-content/files.json', 'docs-content/.gitbook/other.json', 'docs-content/.gitbook/assets/files.json', 'package.json']) assert.equal(await write(no), 403, no);
+});

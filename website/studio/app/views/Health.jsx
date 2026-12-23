@@ -20,8 +20,9 @@ import {
   RefreshCw, Link2Off, ImageOff, ScanText, FileSearch, Heading, ListTree, Highlighter, ShieldAlert, StickyNote, Unlink, Copy as CopyIcon, FileText,
   FileQuestion, Globe, Archive, ChevronRight, CheckCircle2, AlertOctagon, AlertTriangle, Lightbulb, ArrowRight, PartyPopper, Plus, CalendarClock, SpellCheck, Check,
   Image as ImageIcon, Film, File as FileIcon, Hash,
+  UserCheck,
 } from 'lucide-react';
-import { useFiles, useWs, readMany, readVersion, refresh, writeText } from '../state/workspace.js';
+import { listFiles, useFiles, useWs, readMany, readVersion, refresh, writeText } from '../state/workspace.js';
 import { findTypos, putRight } from '../../core/spelling.js';
 import { loadSpeller, wordIsFine, wordsFine } from '../lib/speller.js';
 import { usePagesIndex, ensurePagesIndex } from '../state/pages.js';
@@ -37,6 +38,9 @@ import { ROUTE_META } from '../../../shared/routeMeta.js';
 import { CONTRIBUTIONS } from '../../../site.contributions.js';
 import { PARTS } from '../../../site.parts.js';
 import { getField } from '../../core/jsfields.js';
+import { whoseSays, whoseState } from '../../core/whose.js';
+import { loadWhose } from '../lib/whoseFiles.js';
+import { useGranted } from '../state/mine.js';
 import { closedAt, siteRefs } from '../../core/siteRefs.js';
 import { SITE_FILES } from '../../core/sitePages.js';
 import { compilePage, pageSlugFromRelPath, publishedNames, decodeEntities } from '../../../scripts/lib/compile-docs.mjs';
@@ -174,6 +178,14 @@ export const CHECKS = [
     title: 'Empty or very short pages',
     blurb: `Pages with no content, or fewer than ${SHORT_PAGE_WORDS} words and nothing else. Readers who land here may not find what they came for.`,
     clear: 'Every page has real content.',
+  },
+  {
+    id: 'whose',
+    severity: 'suggestion',
+    scope: 'files',
+    title: 'Whose is it, and did they agree?',
+    blurb: 'Pictures, films and documents on a page for which nobody wrote down whose they are and whether the people in them agreed, or where that isn’t settled.',
+    clear: 'For every file on a page it is written down whose it is, and that the people in it agreed.',
   },
   {
     id: 'unused-files',
@@ -590,7 +602,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
  *
  * Returns { groups: [{ ...check, items, failing, checked }], totals, score }.
  */
-export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE'), speller = null, fine, site = [], closed } = {}) {
+export function runChecks(reports, { assetNames = [], toc = null, usage = null, order = null, today = new Date().toLocaleDateString('sv-SE'), speller = null, fine, site = [], closed, whose } = {}) {
   const pageSlugs = new Set(reports.map((r) => r.slug));
   const assets = new Set(assetNames);
   const rels = new Set(reports.map((r) => r.rel));
@@ -734,6 +746,14 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     if (!usageMap.get(name)?.size) items['unused-files'].push({ rel: null, title: name, key: `asset:${name}`, asset: name, detail: null });
   }
 
+  // Whose they are, and whether the people in them agreed (core/whose.js).
+  if (whose) {
+    for (const { name, size } of whose.files) {
+      const says = usageMap.get(name)?.size && whoseSays(whose.all[name], size);
+      if (says) items.whose.push({ rel: null, title: name, key: `whose:${name}`, asset: name, detail: says, kind: whoseState(whose.all[name], size) === 'sort' ? 'To settle' : null });
+    }
+  }
+
   // Sort like the sidebar, then by key for stability.
   // The site's own pages: where they lead, and pictures without words for who can't see them.
   for (const p of site) {
@@ -755,7 +775,7 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
     const list = items[c.id].sort((a, b) => rank(a) - rank(b) || String(a.rel ?? a.title).localeCompare(String(b.rel ?? b.title)));
     const checked = c.scope === 'files' ? assetNames.length : reports.length;
     const failing = c.scope === 'files' ? list.length : new Set(list.map((it) => it.rel ?? it.key)).size;
-    const skipped = (c.id === 'toc' && !toc) || (c.id === 'typos' && !(speller && english));
+    const skipped = (c.id === 'toc' && !toc) || (c.id === 'whose' && !whose) || (c.id === 'typos' && !(speller && english));
     return { ...c, items: list, checked, failing: Math.min(failing, checked || failing), skipped };
   });
 
@@ -779,11 +799,11 @@ export function runChecks(reports, { assetNames = [], toc = null, usage = null, 
 }
 
 /** Convenience: inspect raw pages and run every check. pages: [[rel, raw], …]. */
-export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine, site, closed }) {
+export function checkSite({ pages, assetNames = [], toc = null, usage = null, order = null, today, speller, fine, site, closed, whose }) {
   const pageSlugs = new Set(pages.map(([rel]) => pageSlugFromRelPath(rel)));
   const assetMap = publishedNames(assetNames);
   const reports = pages.map(([rel, raw]) => inspectPage(raw, rel, { assetMap, pageSlugs }));
-  return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine, site, closed }), reports };
+  return { ...runChecks(reports, { assetNames, toc, usage, order, today, speller, fine, site, closed, whose }), reports };
 }
 
 // ===========================================================================
@@ -807,6 +827,7 @@ const GROUP_ICON = {
   'typed-numbers': Hash,
   thin: ScanText,
   'external-images': Globe,
+  whose: UserCheck,
   'unused-files': Archive,
 };
 
@@ -837,6 +858,7 @@ export default function Health() {
   const pagesStatus = usePagesIndex((s) => s.status);
   const pages = usePagesIndex((s) => s.pages);
   const [runId, setRunId] = useState(0);
+  const granted = useGranted();
   const [rerunning, setRerunning] = useState(false);
   const [state, setState] = useState({ status: 'idle', result: null, at: null, error: null });
   const [filter, setFilter] = useState('all');
@@ -874,6 +896,7 @@ export default function Health() {
           fine,
           site: Object.entries(SITE_FILES).filter(([path]) => own[path] != null).map(([path, f]) => ({ id: f.page.id, title: f.page.name, ...siteRefs(own[path], f.names) })),
           closed: closedNow(own[PARTS_FILE]),
+          whose: granted ? null : { all: await loadWhose(), files: listFiles().filter((f) => f.path.startsWith(`${STUDIO.assetsDir}/`)).map((f) => ({ name: f.path.slice(STUDIO.assetsDir.length + 1), size: f.size })) },
         });
         if (live) setState({ status: 'ready', result, at: Date.now(), error: null });
       } catch (e) {
@@ -884,7 +907,7 @@ export default function Health() {
       live = false;
       clearTimeout(timer);
     };
-  }, [pages, pagesStatus, tree, assetKey, runId, speller, fine, drafts]);
+  }, [pages, pagesStatus, tree, assetKey, runId, speller, fine, drafts, granted]);
 
   const rerun = async () => {
     setRerunning(true);
@@ -1121,6 +1144,13 @@ function Group({ group, pages, onFine }) {
       </h2>
       {open && (
         <div id={id}>
+          {group.id === 'whose' && (
+            <div className="st-health-group-note">
+              <a href={`${href('media')}?filter=whose`} className="st-health-link">
+                Go through them in Files &amp; media <ArrowRight size={13} />
+              </a>
+            </div>
+          )}
           {group.id === 'unused-files' && (
             <div className="st-health-group-note">
               <a href={`${href('media')}?filter=unused`} className="st-health-link">
@@ -1178,7 +1208,7 @@ function AssetThumb({ name }) {
 
 function Item({ item, group, page, onFine }) {
   const [busy, setBusy] = useState(false);
-  const isFile = group.id === 'unused-files';
+  const isFile = group.id === 'unused-files' || group.id === 'whose';
   const target = isFile ? `${href('media')}?file=${encodeURIComponent(item.asset)}` : item.rel ? href('docs', item.rel) : item.site ? href('site', item.site) : null;
   const icon = isFile ? <AssetThumb name={item.asset} /> : item.asset && group.id === 'alt-text' ? <AssetThumb name={item.asset} /> : (
     <span className="st-health-page-icon" aria-hidden="true">

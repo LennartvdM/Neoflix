@@ -291,3 +291,12 @@ test('the site’s own pages: a link to a part that is off, a dead one, a pictur
   assert.deepEqual(items('broken-links').map((it) => it.target), ['/nowhere', '/stories'].sort((a, b) => (a < b ? 1 : -1)));
   assert.equal(items('alt-text').length, 1);
 });
+
+test('files on a page for which nobody wrote down whose they are', () => {
+  const all = { 'one.png': { whose: 'own', people: 'none', size: 10 }, 'two.png': { whose: 'own', people: 'unsure', size: 10 } };
+  const opts = { assetNames: ['one.png', 'two.png', 'three.png', 'spare.png'], usage: new Map(['one.png', 'two.png', 'three.png'].map((n) => [n, new Set(['a.md'])])) };
+  const files = opts.assetNames.map((name) => ({ name, size: 10 }));
+  const found = group(run({ 'a.md': page('A', filler) }, { ...opts, whose: { all, files } }), 'whose');
+  assert.deepEqual(found.items.map((i) => [i.title, i.kind]).sort(), [['three.png', null], ['two.png', 'To settle']]);
+  assert.equal(group(run({ 'a.md': page('A', filler) }, opts), 'whose').skipped, true);
+});

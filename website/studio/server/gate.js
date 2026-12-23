@@ -91,6 +91,7 @@ import { ADDRESS_FILES } from '../core/addresses.js';
 import { namesIn, onlyWords } from '../core/onlyWords.js';
 import { AccountsError, emailOk, INVITES_PER_DAY, MAX_MODERATORS } from './accounts.js';
 import { isPictureIn } from '../core/pictures.js';
+import { WHOSE_FILE } from '../core/whose.js';
 import { readHolders } from './holders.js';
 import { readNews } from './news.js';
 import { readSetup } from './setup.js';
@@ -126,7 +127,7 @@ export const EDITABLE_PREFIX = 'docs-content/';
 // In the toolbox: pages, and what a page can show or offer to download.
 // Nothing a browser would run.
 const TOOLBOX_FILE = /\.(md|png|jpe?g|gif|webp|avif|svg|mp4|m4v|mov|webm|mp3|m4a|wav|ogg|vtt|srt|pdf|docx?|xlsx?|pptx?|odt|ods|odp|csv|txt|rtf|zip)$/i;
-const isToolboxFile = (path) => path.startsWith(EDITABLE_PREFIX) && TOOLBOX_FILE.test(path);
+const isToolboxFile = (path) => path.startsWith(EDITABLE_PREFIX) && (TOOLBOX_FILE.test(path) || path === WHOSE_FILE);
 // Plus the two tables that keep a moved or deleted page's address answered.
 export const EDITABLE_FILES = [...Object.keys(SITE_FILES), ...ADDRESS_FILES];
 // The papers' PDFs, which the publications editor can replace: one level
