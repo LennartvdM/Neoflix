@@ -46,38 +46,72 @@ import { thinker } from '../thinker.js';
 import { work } from '../work.js';
 import { EASY, from, since, springs, stands, toward } from './troupe.js';
 
-/** The endoscope's own screen: a tunnel, seen from the end of a tube. */
+/**
+ * The endoscope's own screen: a round picture on a deep ground, folds one
+ * behind the other to where it bends out of sight, and the tip of what the
+ * hand holds. (It was five circles in a pale rectangle: a washing machine. With
+ * a fork at the end, two dark holes: a snout.)
+ */
+const VIEW = 0.42; // half of how large the round picture is
+const flat = (points, color, z) => {
+  const o = new THREE.Mesh(new THREE.ShapeGeometry(points, 60), new THREE.MeshBasicMaterial({ color }));
+  o.position.z = z;
+  return o;
+};
+/** A fold: round, but not quite. */
+const fold = (i) => {
+  const at = (k) => {
+    const a = (k / 72) * Math.PI * 2;
+    const far = 1 + 0.085 * Math.cos(3 * a + 0.5 + i * 0.9) + 0.03 * Math.cos(5 * a + i * 2);
+    return new THREE.Vector2(far * Math.cos(a), far * Math.sin(a));
+  };
+  return new THREE.Shape(Array.from({ length: 72 }, (_, k) => at(k)));
+};
 const SCOPE = { x: 2.75, y: 1.5, z: -0.7, turn: -0.45 };
 function scope() {
   const g = new THREE.Group();
   const white = clay('#f3f6fc');
-  const body = slab(1.24, 0.98, 0.12, white, { r: 0.13 });
-  const glass = slab(1.08, 0.82, 0.04, clay('#aebcf0'), { r: 0.09, bevel: 0.01 });
-  glass.position.z = 0.055;
-  const rings = [0.36, 0.29, 0.22, 0.15, 0.09].map((r, i) => {
-    const o = new THREE.Mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color('#eaf1ff').lerp(new THREE.Color(INK.iris), i * 0.23) }));
-    o.position.z = 0.081 + i * 0.002;
-    g.add(o);
-    return o;
-  });
+  const body = slab(1.42, 1.1, 0.12, white, { r: 0.13 });
+  const inside = new THREE.Group();
+  const [pale, deep] = [new THREE.Color('#e6eeff'), new THREE.Color('#5f78e0')];
+  inside.add(flat(new THREE.Shape().absarc(0, 0, VIEW + 0.02, 0, Math.PI * 2), pale, 0));
+  const folds = [0, 1, 2, 3, 4].map((i) => flat(fold(i), pale.clone().lerp(deep, [0.14, 0.32, 0.52, 0.74, 1][i]), 0.002 + 0.002 * i));
+  const tip = new THREE.Group();
+  const rod = pill(0.036, 0.3, clay('#ffffff'));
+  rod.position.y = -0.2;
+  const end = pill(0.04, 0.07, clay(INK.teal));
+  tip.add(rod, end);
+  tip.scale.z = 0.12;
+  inside.add(...folds, tip);
+  inside.position.z = 0.064;
+  // Round it: it hides whatever sticks out.
+  const round = new THREE.Shape();
+  const [w, h, c] = [0.63, 0.47, 0.09];
+  round.moveTo(-w + c, -h).lineTo(w - c, -h).quadraticCurveTo(w, -h, w, -h + c).lineTo(w, h - c).quadraticCurveTo(w, h, w - c, h).lineTo(-w + c, h).quadraticCurveTo(-w, h, -w, h - c).lineTo(-w, -h + c).quadraticCurveTo(-w, -h, -w + c, -h);
+  round.holes.push(new THREE.Path().absarc(0, 0, VIEW, 0, Math.PI * 2, true));
+  const ground = flat(round, '#8196ea', 0.092);
   const pole = pill(0.04, SCOPE.y - 0.5, clay(INK.sky));
   pole.position.set(0, -SCOPE.y / 2, -0.08);
   const foot = mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.06, 44), clay(INK.sky));
   foot.position.set(0, -SCOPE.y + 0.03, -0.08);
   const rec = ball(0.028, glow(INK.mint, 0.9));
-  rec.position.set(0.46, 0.33, 0.085);
-  g.add(body, glass, pole, foot, rec);
+  rec.position.set(0.53, 0.37, 0.095);
+  g.add(body, inside, ground, pole, foot, rec);
   g.position.set(SCOPE.x, SCOPE.y, SCOPE.z);
   g.rotation.y = SCOPE.turn;
   /** It goes where the hand goes; but who would know. */
   g.sees = (clock) => {
     const u = (clock / 6.5) * Math.PI * 2;
-    rings.forEach((o, i) => {
-      const k = i / 4;
-      o.position.x = 0.13 * k * Math.sin(u);
-      o.position.y = 0.09 * k * Math.sin(u * 2 + 0.7);
-      o.scale.setScalar(1 + 0.05 * Math.sin(clock * 1.9 - i));
+    const [x, y, goes] = [0.13 * Math.sin(u), 0.08 * Math.sin(u * 2 + 0.7), 0.42 * Math.sin(u + 1.1)]; // where to, and how far in
+    folds.forEach((o, i) => {
+      const far = 1 / (1 + 0.5 * (i - goes));
+      const bends = 0.012 * i * i; // away to the side, the further the more
+      o.position.set((x + bends) * (1 - far) - 0.05, (y + 0.7 * bends) * (1 - far), o.position.z);
+      o.scale.setScalar(0.38 * far);
+      o.rotation.z = 0.1 * Math.sin(u + i);
     });
+    tip.position.set(0.15 + 0.05 * Math.sin(u + 2), -0.12 + 0.05 * Math.sin(u * 2 + 2.4), 0.017);
+    tip.rotation.z = 0.75 + 0.12 * Math.sin(u + 2);
   };
   return g;
 }

@@ -51,6 +51,15 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 86. What an endoscope shows (2026-12-23)
+
+**Expected:** the screen in `moment`, which they all look at, is recognised for what it is.
+**Now:** a round picture on a deeper ground, soft folds one behind the other to where it bends
+out of sight, and the tip of the instrument coming in from the edge. It goes further in and back
+with the hand. A little larger too. **Dead ends:** a fork at the end (what one sees in an airway):
+two dark holes side by side are a snout. And bending far: then the end slips off the picture.
+Whatever is round here, with two things in it, becomes a face.
+
 ### 85. You are in front of it (2026-12-23, the owner)
 
 **The owner:** "the eager guy should also try to move to the middle but then the assistants
@@ -76,7 +85,7 @@ the world, and that was a blue ball with knobs on it: in a hospital, a virus. **
 (`film/globe.js`) it has land on it, is a third larger, and the knobs are places, sunk into it:
 the four units in indigo and five others, and the lines go from the one to the other. It turns
 so that we are in front when the box comes down.
-**Next to look at by the same measure:** the endoscope's screen in `moment`, the first thing
+**Next to look at by the same measure (done, 86):** the endoscope's screen in `moment`, the first thing
 anyone sees: circles in a rectangle, which could as well be a washing machine.
 **Beware:** a second worktree with a link to `node_modules` in it empties the real one as soon
 as `build.sh` runs there (`npm ci`). Let it install its own.
