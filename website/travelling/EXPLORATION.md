@@ -57,6 +57,20 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 115. Doing it first, the formalities after; and a crew that looks up
+The owner, twice. **"Privacy before recording techniques is a bit awkward in the narrative
+order."** The story ended on "Who may see it? How long is it kept?" and only then came "What do
+you record?", with four questions about permission and keeping straight after it. Now: what you
+record, who sees it first, who is in the room; then family, staff, seeing it, keeping it; then
+what changed. `units` leads into it with "Where does the camera go? Who sees it first?". Nothing
+in the answers themselves changed, and the addresses are the same.
+- Three passages are new (recorded → firstlook, room → family, kept → changed). They needed nothing: whatever is at the next place already stands there.
+- **"Eerie when they're all standing facing away. Like the blair witch project, and there's too many."**
+  Eight became five: two towards him, two sideways at a machine, one with their back to him. And they look up when he comes in
+  (`greets`), one after another, and go on. A back that turns round for a moment is a colleague.
+- Found on the way: `wider` had never been built ahead. It writes down where its three stand (`tells`), and `prepare` gave it
+  nothing to write on: an error nobody saw, and a hitch when you got there. `travelling-leaves` now builds every scene ahead as well.
+
 ### 114. A button that stops it
 The film goes on by itself beside something to read, so it has to be stoppable (WCAG
 2.2.2), and there was no way to. Expected: a switch between "film" and the one

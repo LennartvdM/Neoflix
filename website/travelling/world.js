@@ -349,7 +349,7 @@ export const CAPTION = {
 };
 export const SCENES = {
   story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'],
-  questions: ['recorded', 'family', 'staff', 'shown', 'kept', 'firstlook', 'room', 'changed'],
+  questions: ['recorded', 'firstlook', 'room', 'family', 'staff', 'shown', 'kept', 'changed'],
 };
 /** What happens in a room we were in already: nobody walks there. */
 export const roomOf = (scene) => ({ offer: 'beside', notes: 'desk', peer: 'desk', packet: 'together' })[scene] || scene;

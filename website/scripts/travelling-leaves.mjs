@@ -28,6 +28,12 @@ const { outputFiles } = await build({
       const stage = makeStage(document.createElement('canvas'), FILM, { shadows: 64 });
       stage.size(640, 400, 1);
       stage.renderer.render = () => {}; stage.renderer.setRenderTarget = () => {};
+      // Built ahead, while something else is on: that stops nothing you can see, only the place is not ready when you come.
+      window.prepares = () => {
+        stage.renderer.compile = () => {};
+        stage.go(row[0], 0, 0, 'here');
+        return row.slice(1).flatMap((name) => { try { stage.prepare(name); return []; } catch (e) { return ['built ahead, ' + name + ': ' + e.message]; } });
+      };
       window.leaves = (name) => {
         const at = row.indexOf(name);
         const beside = [row[at - 1], row[at + 1]].filter(Boolean);
@@ -60,7 +66,8 @@ const first = await open();
 const row = await first.evaluate(() => window.names);
 const names = row.filter((n) => !only.length || only.includes(n));
 const count = names.length;
-const wrong = [];
+const ahead = await open();
+const wrong = await ahead.evaluate(() => window.prepares());
 let tries = 0;
 await Promise.all([first, ...(await Promise.all([1, 2, 3].map(open)))].map(async (page) => {
   while (names.length) {

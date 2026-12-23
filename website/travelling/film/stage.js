@@ -133,7 +133,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     prepare(name) {
       if (built[name]) return;
       const s = on(name);
-      s.update({ t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+      s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
       // Some scenes bring a light, and every material is made for the lights
       // there are: with the scene that is on beside it, and without.
       s.group.visible = true;

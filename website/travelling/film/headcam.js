@@ -102,24 +102,23 @@ const HAZE = { near: 0.9, deep: 1.15 };
  * Who else is there, besides the one across the table: x (toward `side`), z, which way they face (then x, z of
  * what), and what they look at in turn.
  *
- * NOBODY OF THESE CAN SEE WHAT HE DOES (the owner, 2026-12-23: "part of the point is that the assistants are
- * standing behind him or facing away from him (checking monitors or managing tools/drugs) so they can't
- * catch what he's doing […] But some of the crew should be in his shot still"). They have their backs to him
- * and work of their own (`busy`: how far they turn between the one thing and the other). The only one who
- * tries is here to learn, and stands behind the broad back of whoever is across (`tries`).
+ * NOBODY OF THESE CAN REALLY SEE WHAT HE DOES (the owner, 2026-12-23: "the assistants are standing behind him or
+ * facing away from him (checking monitors or managing tools/drugs) so they can't catch what he's doing […] But some
+ * of the crew should be in his shot still"), and yet they are no wall of backs: "eerie when they're all standing
+ * facing away. Like the blair witch project, and there's too many. So some should be facing away, some
+ * towards him, and some perpendicular minding a monitor or tools." So few, each at something of their own (`busy`: how
+ * far they turn between the one thing and the other), and when he comes in they look up, one after another (`greets`:
+ * when), and go on. Whoever is here to learn faces him, behind the broad back of whoever is across (`tries`).
  */
 const CREW = [
-  { x: 1.0, z: -1.72, tone: '#a5b4f5', to: [0, 0.1], holds: [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]], lean: 0.1, eyes: 0.25, tries: 0.26 },
-  // How is the child doing? They read it off.
-  { x: 2.0, z: -0.95, tone: ROLE.doctor, to: [1.95, -2.4], holds: [[-0.3, 0.86, 0.34], [0.4, 0.55, 0.12]], lean: 0.05, eyes: -0.1, busy: 0.12 },
-  // Sees to the breathing: a hand on the machine.
-  { x: -1.75, z: -0.6, tone: ROLE.other, to: [-2.3, -2.1], holds: [[-0.24, 0.92, 0.42], [0.26, 0.78, 0.42]], lean: 0.16, eyes: 0.2, busy: 0.16 },
-  // The medicines, and the instruments, at the bench along the wall.
-  { x: -0.95, z: -2.5, tone: ROLE.guide, to: [-0.95, -3.4], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.2, eyes: 0.6, busy: 0.42 },
-  { x: -0.1, z: -2.55, tone: '#a5b4f5', to: [0.05, -3.4], holds: [[-0.2, 0.9, 0.42], [0.2, 0.9, 0.42]], lean: 0.16, eyes: 0.55, busy: 0.34 },
-  // Beside him and behind him, once he stands there: seen on the way in, and never again.
-  { x: 2.25, z: 0.15, tone: ROLE.nurse, to: [3.4, 0.0], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.18, eyes: 0.6, busy: 0.3 },
-  { x: -2.4, z: 0.5, tone: ROLE.guide, to: [-3.5, 0.2], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.14, eyes: 0.5, busy: 0.26 },
+  // Towards him.
+  { x: 1.05, z: -1.7, tone: '#a5b4f5', to: [0, 0.1], holds: [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]], lean: 0.1, eyes: 0.25, tries: 0.26, greets: 0.5 },
+  // Sideways: how is the child doing? They read it off.
+  { x: 2.6, z: -1.75, tone: ROLE.doctor, to: [1.5, -2.05], holds: [[-0.3, 0.86, 0.34], [0.4, 0.55, 0.12]], lean: 0.05, eyes: -0.1, busy: 0.12, greets: 0.75 },
+  // Sideways: sees to the breathing, a hand on the machine.
+  { x: -1.3, z: -1.75, tone: ROLE.other, to: [-2.5, -1.8], holds: [[-0.24, 0.92, 0.42], [0.26, 0.78, 0.42]], lean: 0.16, eyes: 0.2, busy: 0.16, greets: 0.2 },
+  // With their back to him: the medicines, at the bench along the wall.
+  { x: -0.35, z: -2.6, tone: ROLE.guide, to: [-0.3, -3.4], holds: [[-0.24, 0.9, 0.42], [0.26, 0.9, 0.42]], lean: 0.2, eyes: 0.6, busy: 0.42, greets: 1.0 },
 ];
 /** A bench with what is kept ready on it: `w` wide, its front to z+. */
 function bench(w, many) {
@@ -485,7 +484,7 @@ function recorder(outer) {
     mate.visible = alone < 0.99;
     mate.position.x = who.side * (0.5 + 1.7 * alone);
     crew.forEach((p, i) => {
-      const { x, z, to: [tx, tz], lean, eyes, busy = 0, tries = 0 } = CREW[i];
+      const { x, z, to: [tx, tz], lean, eyes, busy = 0, tries = 0, greets } = CREW[i];
       p.visible = mate.visible;
       if (!p.visible) return;
       const at = who.side * x;
@@ -494,7 +493,11 @@ function recorder(outer) {
       const off = Math.sign(at) * 1.7 * (END + 0.3 - z) * alone;
       p.position.set(at + off + who.side * tries * (0.5 + 0.5 * a), 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z);
       p.rotation.y = Math.atan2(who.side * tx - at, tz - z) + busy * a;
-      p.look((busy ? 0.6 * busy : 0.25) * b, eyes + 0.2 * b).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2) + (busy ? 0.05 : 0.12) * b);
+      // Somebody comes in: a look over the shoulder, as far as a head goes.
+      const hi = span(t, greets, greets + 0.3, greets + 1.0, greets + 1.4);
+      const door = Math.atan2(-at, END - z) - p.rotation.y;
+      const over = clamp(Math.atan2(Math.sin(door), Math.cos(door)), -1.35, 1.35);
+      p.look(mix((busy ? 0.6 * busy : 0.25) * b, over, hi), mix(eyes + 0.2 * b, -0.05, hi)).lean(lean + 0.03 * Math.sin(clock * 0.7 + i * 2) + (busy ? 0.05 : 0.12) * b);
     });
     for (const [o, x, z, ry] of theirs) {
       o.position.set(who.side * x, 0, z);

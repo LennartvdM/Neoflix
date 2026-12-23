@@ -83,8 +83,12 @@
  * then a time has to be found ("he doesn't have a group of fans waiting
  * with bated breath"), then the table, where everyone asks and "finally
  * aligns"; and then what came of it is packed up for other groups, the
- * community and documentation, which is where the questions about data and
- * consent come from (`units` asks them, and leads into the eight). In
+ * community and documentation, and then the questions come (`units` asks the
+ * first two, and leads into the eight). The eight go from doing it to what it
+ * takes: what you record, who sees it first, who is there; then the formalities
+ * (family, staff, seeing it, keeping it); then what came of it. (The owner, 2026-12-23:
+ * "Privacy before recording techniques is a bit awkward in the narrative order. Privacy
+ * is a formality and multi-view recording is a practicality.") In
  * between, what the LUMC and the researcher want said: surgery is only the
  * example, it is about every kind of care (`wider`). And whoever began by
  * keeping it all in their head ends up teaching others how to get it out
@@ -154,7 +158,7 @@ export const STORY = [
     mark: "Two",
     h: "Then show one colleague.",
     turn: "Can they follow it?",
-    proof: { q: 5, u: 0 },
+    proof: { q: 1, u: 0 },
     on: "Plan a session",
   },
   {
@@ -201,8 +205,8 @@ export const STORY = [
     id: "units",
     tag: "Four units",
     mark: "Four",
-    h: "Who may see it? How long is it kept?",
-    turn: "Four neonatal units had to decide. Ask them how.",
+    h: "Where does the camera go? Who sees it first?",
+    turn: "Four neonatal units worked it out. Ask them how.",
   },
   {
     id: "yours",
@@ -251,6 +255,61 @@ export const QUESTIONS = [
     under: [["Paper 1", "Narrative review"], ["Toolbox 6", "Recording equipment"]],
     edge: "Outside a neonatal unit. No one has described theirs.",
     pages: ["w-quick", "c3.3", "c5.2", "c6", "u-P", "u-V", "u-M", "u-L"],
+  },
+  {
+    slug: "the-first-look",
+    short: "The first look",
+    question: "Who sees it first?",
+    cells: [
+      {
+        h: "The people in it.",
+        from: ["Toolbox 10"],
+        b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
+        film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
+      },
+      null,
+      {
+        h: "Whoever wants to.",
+        b: "Staff can watch their own recordings alone, or come to a session.",
+      },
+      {
+        h: "One to one.",
+        b: "Ten private coaching sessions so far, and a study of them under way.",
+      },
+    ],
+    under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
+    edge: "What Melbourne’s coaching study found.",
+    pages: ["c10", "c10.1", "u-P", "u-M"],
+  },
+  {
+    slug: "the-room",
+    short: "The room",
+    question: "Who is in the room?",
+    cells: [
+      {
+        h: "Doctors and nurses, together.",
+        from: ["own", "Toolbox 2.3"],
+        b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
+        film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
+      },
+      {
+        h: "Everyone who gives care.",
+        b: "Review with staff of all disciplines. How often is not said.",
+      },
+      {
+        h: "The fellows run it.",
+        b: "Unit-wide review six times a year, led by fellows.",
+      },
+      {
+        h: "Doctors and nurses, apart.",
+        b: "Sessions for junior doctors and for nurses are held separately. A few are mixed.",
+        parts: ["Sessions for junior doctors.", "Sessions for nurses."],
+        all: "Held separately. A few are mixed.",
+      },
+    ],
+    under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "The session"]],
+    edge: "Together or apart. No one has compared.",
+    pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
     slug: "the-familys-say",
@@ -359,61 +418,6 @@ export const QUESTIONS = [
     under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
     edge: "Whether a recording can be used in court.",
     pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
-  },
-  {
-    slug: "the-first-look",
-    short: "The first look",
-    question: "Who sees it first?",
-    cells: [
-      {
-        h: "The people in it.",
-        from: ["Toolbox 10"],
-        b: "They watch it with the coordinator before anyone else does, and decide whether it goes to a session.",
-        film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
-      },
-      null,
-      {
-        h: "Whoever wants to.",
-        b: "Staff can watch their own recordings alone, or come to a session.",
-      },
-      {
-        h: "One to one.",
-        b: "Ten private coaching sessions so far, and a study of them under way.",
-      },
-    ],
-    under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
-    edge: "What Melbourne’s coaching study found.",
-    pages: ["c10", "c10.1", "u-P", "u-M"],
-  },
-  {
-    slug: "the-room",
-    short: "The room",
-    question: "Who is in the room?",
-    cells: [
-      {
-        h: "Doctors and nurses, together.",
-        from: ["own", "Toolbox 2.3"],
-        b: "Thirty minutes every other week, at the nurses’ handover. About seventeen people, the recorded staff among them.",
-        film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
-      },
-      {
-        h: "Everyone who gives care.",
-        b: "Review with staff of all disciplines. How often is not said.",
-      },
-      {
-        h: "The fellows run it.",
-        b: "Unit-wide review six times a year, led by fellows.",
-      },
-      {
-        h: "Doctors and nurses, apart.",
-        b: "Sessions for junior doctors and for nurses are held separately. A few are mixed.",
-        parts: ["Sessions for junior doctors.", "Sessions for nurses."],
-        all: "Held separately. A few are mixed.",
-      },
-    ],
-    under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "The session"]],
-    edge: "Together or apart. No one has compared.",
-    pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {
     slug: "what-changed",

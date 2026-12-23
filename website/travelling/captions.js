@@ -59,6 +59,9 @@ const STORY = {
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
   recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.625, 0.51, 0.79], edge: [0.808, 0.175, 0.162] })),
+  firstlook: [LEFT, RIGHT, OVER, LEFT],
+  // In Vienna they fill the room from wall to wall; over their heads it is free.
+  room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], edge: null, on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   family: [RIGHT, RIGHT, LEFT, RIGHT],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, edge: [0.05, 0.175, 0.19], on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
@@ -71,9 +74,6 @@ const ANSWERS = {
     { ...LEFT, film: [0.645, 0.56, 0.76], edge: [0.05, 0.175, 0.19], on: [[-2.05, 2.62, 0], [1.28, 3.35, 0]], stalk: [10, 10] },
     OVER,
   ],
-  firstlook: [LEFT, RIGHT, OVER, LEFT],
-  // In Vienna they fill the room from wall to wall; over their heads it is free.
-  room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], edge: null, on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   // Leiden's three things take the whole floor, each with its own words before it.
   changed: [
     { film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 1.85]) },

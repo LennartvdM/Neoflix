@@ -1,7 +1,7 @@
 /**
- * Four units: "Who may see it? How long is it kept? Four neonatal units had
- * to decide. Ask them how." (The owner, 2026-12-22: once it is passed on
- * come "all the data and consent questions that arise".) Over each of the
+ * Four units: "Where does the camera go? Who sees it first? Four neonatal units
+ * worked it out. Ask them how." (Doing it comes first, the formalities after:
+ * the owner, 2026-12-23.) Over each of the
  * four stands that question, until their threads begin.
  *
  * JOURNEY. They fetch the recording from behind the whiteboard, come out at

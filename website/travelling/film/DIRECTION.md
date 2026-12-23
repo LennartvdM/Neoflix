@@ -332,11 +332,13 @@ one up like that, seen from the camera.
 **Who is in that room (the owner, 2026-12-23): "part of the point is that the
 assistants are standing behind him or facing away from him (checking monitors
 or managing tools/drugs) so they can't catch what he's doing […] But some of
-the crew should be in his shot still because it's compelling."** So: one across
-the table faces us, and someone who is here to learn tries to see past that
-back. All the others (six) have their backs to him and work of their own: a
-monitor, the breathing, two benches, the medicines. Whoever is added here gets
-something to do, away from the table. The same crew is in every recording.
+the crew should be in his shot still because it's compelling."** But not a
+wall of backs either: **"eerie when they're all standing facing away. Like the blair
+witch project, and there's too many. So some should be facing away, some towards him, and
+some perpendicular minding a monitor or tools."** So five: one across the table faces
+us, and behind that broad back somebody who is here to learn tries to see past it; two stand
+sideways, at the monitor and at the breathing; one has their back to us, at the medicines. When
+he comes in they look up, one after another, and go on with their work. The same crew is in every recording.
 
 Parts: your hands, your words, your way with a patient.
 - *Journey* ("then the doctor finds the closest door where miraculously the
@@ -463,7 +465,12 @@ Parts: your hands, your words, your way with a patient.
   before their eyes in good time. **This is the one place that loops**, because
   that is the point; who asks and who still writes is another one each time.
 
-### units: "Who may see it? How long is it kept? Four neonatal units had to decide. Ask them how."
+**The questions go from doing it to what it takes** (the owner, 2026-12-23: "Privacy before
+recording techniques is a bit awkward in the narrative order. Privacy is a formality and
+multi-view recording is a practicality"): recorded, firstlook, room; then the formalities,
+family, staff, shown, kept; then what came of it, changed.
+
+### units: "Where does the camera go? Who sees it first? Four neonatal units worked it out. Ask them how."
 - *Journey.* The recording comes out of the box, large, goes back from us,
   and is one of four; the others come in from outside the window.
 - *Place.* Over each hangs the question. Then threads go from one to the
@@ -506,6 +513,42 @@ should use more first person transitions and not just as a secondary screen".)
   wisps, the picture goes pale, they all look up and wait.
 - In the room the camera stands still; it only moves to go into a lens and out of the screen.
 - Ends: HOME, with the screen; what is next puts its own recording on it.
+
+### firstlook: "Who sees it first?"
+- *Journey.* The screen goes to sleep. Nobody has looked yet. Footsteps:
+  someone comes.
+- *Leiden: "The people in it."* Whoever is in the picture walks out at its
+  edge and comes round from behind the screen, with the one who wore the
+  camera; they turn round and look at themselves. The one who guides stands
+  beside them, a little back. Then they decide: a row of seats for the
+  others, or the screen off.
+- *Vienna: not said.* The screen asleep, an empty seat before it.
+- *Philadelphia: "Whoever wants to."* Several come and go: one sits down
+  before it alone, in his own time; others walk on to a group.
+- *Melbourne: "One to one."* Two seats, two people, the recording between
+  them. A quiet talk, rings to and fro. Behind them, small and pale, the
+  same two seats again and again: ten in all.
+- Ends: HOME, one person before it.
+
+### room: "Who is in the room?"
+- *Journey.* The one who looks alone is not alone: a second chair, a
+  third, and the box grows into a screen while rows of seats fill with
+  people coming from both sides.
+- *Leiden: "Doctors and nurses, together."* Seventeen people in curved
+  rows, the two tones mixed all through. (They come at the nurses'
+  handover: one shift comes in as the other goes.) Whoever says something has
+  a balloon over their head (`chat` in `asks.js`), and the one it is for looks up.
+- *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
+  of people, the rows running out into the void on both sides: how often
+  is not said, how many neither.
+- *Philadelphia: "The fellows run it."* A few of the younger ones step out
+  of the rows and stand at the front; from them the talk starts. Beside
+  the screen a year goes by on a calendar; every other month is marked, and then
+  the whole room is with them: six times a year.
+- *Melbourne: "Doctors and nurses, apart."* The rows part and drift to
+  two sides, each round its own screen, tone by tone. Now and then a few
+  cross over and sit mixed.
+- Ends: the box as a screen (`s` 1.4, higher), people before it.
 
 ### family and staff: who is asked, and how they say it
 
@@ -580,42 +623,6 @@ a leaf is torn off, comes down, and lies there.)
   slowly sags, and every year there is a candle more on the cake. At seven they
   look at us, pull themselves up, and blow them out.
 - Ends: HOME.
-
-### firstlook: "Who sees it first?"
-- *Journey.* The screen goes to sleep. Nobody has looked yet. Footsteps:
-  someone comes.
-- *Leiden: "The people in it."* Whoever is in the picture walks out at its
-  edge and comes round from behind the screen, with the one who wore the
-  camera; they turn round and look at themselves. The one who guides stands
-  beside them, a little back. Then they decide: a row of seats for the
-  others, or the screen off.
-- *Vienna: not said.* The screen asleep, an empty seat before it.
-- *Philadelphia: "Whoever wants to."* Several come and go: one sits down
-  before it alone, in his own time; others walk on to a group.
-- *Melbourne: "One to one."* Two seats, two people, the recording between
-  them. A quiet talk, rings to and fro. Behind them, small and pale, the
-  same two seats again and again: ten in all.
-- Ends: HOME, one person before it.
-
-### room: "Who is in the room?"
-- *Journey.* The one who looks alone is not alone: a second chair, a
-  third, and the box grows into a screen while rows of seats fill with
-  people coming from both sides.
-- *Leiden: "Doctors and nurses, together."* Seventeen people in curved
-  rows, the two tones mixed all through. (They come at the nurses'
-  handover: one shift comes in as the other goes.) Whoever says something has
-  a balloon over their head (`chat` in `asks.js`), and the one it is for looks up.
-- *Vienna: "Everyone who gives care."* More tones, more shapes and sizes
-  of people, the rows running out into the void on both sides: how often
-  is not said, how many neither.
-- *Philadelphia: "The fellows run it."* A few of the younger ones step out
-  of the rows and stand at the front; from them the talk starts. Beside
-  the screen a year goes by on a calendar; every other month is marked, and then
-  the whole room is with them: six times a year.
-- *Melbourne: "Doctors and nurses, apart."* The rows part and drift to
-  two sides, each round its own screen, tone by tone. Now and then a few
-  cross over and sit mixed.
-- Ends: the box as a screen (`s` 1.4, higher), people before it.
 
 ### changed: "What changed because of it?"
 (Until 2026-12-23 a thread ran out of the recording, through shapes over heads,
