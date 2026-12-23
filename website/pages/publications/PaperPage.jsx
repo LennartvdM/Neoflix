@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Copy, Download, ExternalLink, LockOpen } from 'lucide-react';
 import useTransitionNavigate from '../../lib/hooks/useTransitionNavigate';
@@ -6,7 +6,7 @@ import useDownloadGuard from '../../lib/hooks/useDownloadGuard';
 import { useBackdropTarget } from '../../shared/backdrop/useBackdrop';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
-import { sections, pdfFor } from './content';
+import { sections, pdfFor } from './sections';
 import { publicationRecords } from './records';
 import {
   recordForSlug,
@@ -24,7 +24,8 @@ import {
   papersWithPages,
   paperPath,
 } from './paper';
-import { vancouver, apa, apaText, bibtex, ris, citeKey } from './citations';
+import { apa } from './citations';
+import { CITATION_STYLES, useCitation } from './useCitation';
 import { pdfMeta } from './pdfPages';
 import PaperCover from './PaperCover';
 import PublisherGround from './PublisherGround';
@@ -369,57 +370,16 @@ function OrcidMark() {
   );
 }
 
-const STYLES = [
-  { key: 'vancouver', label: 'Vancouver' },
-  { key: 'apa', label: 'APA' },
-  { key: 'bibtex', label: 'BibTeX' },
-];
-
 /** "Cite this paper": a style, the citation in it, copy, and files for reference managers. */
 function Cite({ record, id }) {
-  const [style, setStyle] = useState('vancouver');
-  const [copied, setCopied] = useState(false);
-  const text = useMemo(() => {
-    if (style === 'apa') return apaText(record);
-    if (style === 'bibtex') return bibtex(record);
-    return vancouver(record);
-  }, [style, record]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Older browsers: select the text so ⌘C / Ctrl+C does it.
-      const el = document.getElementById(`cite-${id}`);
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      return;
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  };
-
-  const download = (content, ext, type) => {
-    const url = URL.createObjectURL(new Blob([content], { type }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${citeKey(record)}.${ext}`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
+  const { style, setStyle, text, copy, copied, download } = useCitation(record, `cite-${id}`);
   const apaParts = style === 'apa' ? apa(record) : null;
 
   return (
     <div className="paper-page__panel paper-page__cite">
       <h2 className="paper-page__panel-title">Cite this paper</h2>
       <div className="paper-page__styles" role="tablist" aria-label="Citation style">
-        {STYLES.map((s) => (
+        {CITATION_STYLES.map((s) => (
           <button
             key={s.key}
             type="button"
@@ -449,10 +409,10 @@ function Cite({ record, id }) {
         </button>
         <span className="paper-page__files">
           Download
-          <button type="button" onClick={() => download(ris(record), 'ris', 'application/x-research-info-systems')}>
+          <button type="button" onClick={() => download('ris')}>
             RIS
           </button>
-          <button type="button" onClick={() => download(bibtex(record), 'bib', 'application/x-bibtex')}>
+          <button type="button" onClick={() => download('bib')}>
             BibTeX
           </button>
         </span>

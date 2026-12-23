@@ -46,7 +46,8 @@ test('every file is there, with the values the Studio edits in it', () => {
 
 test('the preview can show every value it is sent', () => {
   // pages/draftContent.js puts the words in place; a file it doesn't know stays as published.
-  const put = read('website/pages/draftWords.js');
+  const words = read('website/pages/draftWords.js');
+  const put = words.includes('...PUT_PAPERS,') ? words + read('website/pages/publications/draft.js') : words;
   for (const [path, f] of Object.entries(SITE_FILES)) if (f.preview !== false) assert.ok(put.includes(`'${path}':`), `add ${path} to PUT in pages/draftWords.js`);
 });
 

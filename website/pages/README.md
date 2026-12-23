@@ -9,6 +9,7 @@ what's on screen to the file it lives in.
 | `home/` | `/` |
 | `neoflix/` | `/neoflix` and `/contact` (the same page, scrolled to a different place) |
 | `publications/` | `/publications` and `/publications/<paper>` |
+| `papers/` | the same addresses on a site without a design of its own for them. Not used by Neoflix |
 | `toolbox/` | `/toolbox` and everything under it |
 | `privacy/` | `/privacy`: what the site knows about readers and editors. Describes the code, so it changes with it; Google's sign-in screen links to it |
 | `own/` | the pages made in the Studio, at an address of their own (`/about-us`). Their text is in `docs-content/pages/`; this draws it |

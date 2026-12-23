@@ -26,7 +26,7 @@ function locator(record) {
 /** The short form under a paper's title: "Heesters V, … et al. Front Pediatr. 2022;10:931055." */
 export function shortCitation(record) {
   const where = locator(record);
-  return `${shortAuthors(record)} ${record.journalAbbrev || record.journal}. ${yearOf(record)}${where ? `;${where}` : ''}.`;
+  return `${shortAuthors(record).replace(/\.?$/, '.')} ${record.journalAbbrev || record.journal}. ${yearOf(record)}${where ? `;${where}` : ''}.`;
 }
 
 /**

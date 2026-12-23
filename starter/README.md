@@ -29,6 +29,8 @@ new address too: add it where the old one stands, under *Clients*.
 - **The first steps on the Studio's overview:** `website/site.start.js`
 - **What visitors can send in:** `website/site.contributions.js`. There is a page
   for stories, which is off; you switch it on in the Studio, under *Site details*
+- **Your papers:** `/publications`, off until you switch it on there too. Add them
+  in the Studio, by DOI; `website/pages/publications/` holds the words and records
 - **The homepage:** `website/pages/home/`
 - **What is particular to this site on the privacy page:** `website/pages/privacy/ours.js`
 - **The toolbox:** `docs-content/`, ordered by `docs-content/SUMMARY.md`

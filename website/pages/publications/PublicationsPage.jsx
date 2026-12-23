@@ -8,7 +8,7 @@
  * view. Words: content.js. Facts: records.js.
  */
 import React, { Suspense, lazy } from 'react';
-import { sections, bundle } from './content';
+import { sections, bundle } from './sections';
 
 const PublicationsIndex = lazy(() => import('./PublicationsIndex'));
 

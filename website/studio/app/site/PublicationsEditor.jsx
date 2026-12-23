@@ -64,7 +64,7 @@ function useLivePapers() {
   return slugs;
 }
 
-export default function PublicationsEditor() {
+export default function PublicationsEditor({ page }) {
   const live = useLivePapers();
   const ask = useAsk();
   const pubs = useJsFile(PUBS_FILE);
@@ -76,8 +76,8 @@ export default function PublicationsEditor() {
   if (pubs.status !== 'ready' || records.status !== 'ready') return <SiteLoading />;
 
   const sections = pubs.items('baseSections');
-  if (sel === 'intro') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><IntroEditor pubs={pubs} records={records} /></Shell>;
-  if (sel === 'papers') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><PapersHeadEditor pubs={pubs} /></Shell>;
+  if (sel === 'intro') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><IntroEditor page={page} pubs={pubs} records={records} /></Shell>;
+  if (sel === 'papers') return <Shell pubs={pubs} records={records} sections={sections} sel={sel} setSel={setSel}><PapersHeadEditor page={page} pubs={pubs} /></Shell>;
   if (sel === 'new') {
     const open = (id) => {
       setSel(id);
@@ -117,20 +117,14 @@ export default function PublicationsEditor() {
                 </Button>
               </>
             )}
-            {ownPage && !isNew && (
-              <a href={`${STUDIO.siteUrl}${ownPage}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                <Badge tone="success">
-                  <Globe size={11} /> {ownPage} <ExternalLink size={10} />
-                </Badge>
-              </a>
-            )}
+            {ownPage && !isNew && !page.off && <LiveLink to={ownPage} />}
           </header>
           {record && (
             <div className="st-paper-cite">
               <strong>{record.title}</strong>
               <span>
                 {record.type ? `${record.type} · ` : ''}
-                {shortAuthors(record)} <em>{record.journal}</em>. {yearOf(record)}.
+                {shortAuthors(record).replace(/\.?$/, '.')} <em>{record.journal}</em>. {yearOf(record)}.
               </span>
               {doiUrl(record) && (
                 <a href={doiUrl(record)} target="_blank" rel="noopener noreferrer">
@@ -254,17 +248,22 @@ function Shell({ pubs, records, sections, sel, setSel, children }) {
   );
 }
 
+/** The page as visitors have it; not shown while it isn't on the site. */
+const LiveLink = ({ to }) => (
+  <a href={`${STUDIO.siteUrl}${to}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+    <Badge tone="success">
+      <Globe size={11} /> {to.split('#')[0]} <ExternalLink size={10} />
+    </Badge>
+  </a>
+);
+
 /** The head of /publications: a heading and a sentence or two under it. */
-function IntroEditor({ pubs }) {
+function IntroEditor({ pubs, page }) {
   return (
     <article className="st-pair st-site-article">
       <header className="st-pair-head">
         <h3>Page heading</h3>
-        <a href={`${STUDIO.siteUrl}/publications`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-          <Badge tone="success">
-            <Globe size={11} /> /publications <ExternalLink size={10} />
-          </Badge>
-        </a>
+        {!page.off && <LiveLink to="/publications" />}
       </header>
       <div className="st-site-article-body">
         <TextField file={pubs} path="PUBLICATIONS_INTRO.heading" label="Heading" max={60} hint="The large line at the top of /publications." />
@@ -275,16 +274,12 @@ function IntroEditor({ pubs }) {
 }
 
 /** Above the list of papers: a heading and a sentence under it. */
-function PapersHeadEditor({ pubs }) {
+function PapersHeadEditor({ pubs, page }) {
   return (
     <article className="st-pair st-site-article">
       <header className="st-pair-head">
         <h3>Above the papers</h3>
-        <a href={`${STUDIO.siteUrl}/publications#pi-papers-title`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-          <Badge tone="success">
-            <Globe size={11} /> /publications <ExternalLink size={10} />
-          </Badge>
-        </a>
+        {!page.off && <LiveLink to="/publications#pi-papers-title" />}
       </header>
       <div className="st-site-article-body">
         <TextField file={pubs} path="PUBLICATIONS_PAPERS.heading" label="Heading" max={60} hint="The heading over the list of papers." />

@@ -9,6 +9,7 @@ import { countView } from './lib/visits';
 import useTabletLayout from './lib/hooks/useTabletLayout';
 import useDocumentMeta from './lib/hooks/useDocumentMeta';
 import { takes } from './shared/contributions.js';
+import { PARTS } from './site.parts.js';
 
 // Every page is its own chunk. A new page: a line here and in the routes
 // below, its title in shared/routeMeta.js, its fields in site.pages.js, their
@@ -17,6 +18,8 @@ const Home = lazy(() => import('./pages/home/Home'));
 const ToolboxPage = lazy(() => import('./pages/toolbox/ToolboxPage'));
 const PrivacyPage = lazy(() => import('./pages/privacy/PrivacyPage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
+const PapersPage = lazy(() => import('./pages/papers/PapersPage'));
+const PaperPage = lazy(() => import('./pages/papers/PaperPage'));
 // Pages made in the Studio, each at its own address, and “Page not found” for the rest.
 const OwnPage = lazy(() => import('./pages/own/OwnPage'));
 
@@ -52,6 +55,8 @@ function AppShell() {
                   <Route path="/" element={<Home />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   {takes('stories') && <Route path="/stories" element={<StoriesPage />} />}
+                  {PARTS.publications.on && <Route path="/publications" element={<PapersPage />} />}
+                  {PARTS.publications.on && <Route path="/publications/:slug" element={<PaperPage />} />}
                   <Route path="/toolbox/*" element={<ToolboxPage />} />
                   <Route path="*" element={<OwnPage />} />
                 </Routes>

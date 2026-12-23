@@ -27,8 +27,8 @@
  *   keys     words it is found by
  *   admins   true when only the site's admins may change it; the gate
  *            holds moderators to that
- *   part     a kind of site.contributions.js: the page is only on the site
- *            while that is switched on (site.parts.js). Until then the Studio
+ *   part     a part of site.parts.js: the page is only on the site
+ *            while that is switched on. Until then the Studio
  *            has it with `off: true`, so its words can be ready first
  *   files    { path: { label, names, preview } }: the files its words are
  *            in, what each is called, and the exported values the Studio
@@ -74,7 +74,7 @@
  *            it can't be left empty. test/site-pages.test.mjs checks every
  *            description against the files.
  */
-import { takes } from './shared/contributions.js';
+import { PARTS } from './site.parts.js';
 
 export const SITE_PAGES = [
   {
@@ -207,6 +207,24 @@ export const SITE_PAGES = [
     },
   },
   {
+    id: 'publications',
+    part: 'publications',
+    name: 'Publications',
+    nav: 'Publications',
+    icon: 'book',
+    live: '/publications',
+    below: true,
+    sub: 'The papers, their text and their citations',
+    desc: 'Papers and articles',
+    editor: 'publications',
+    keys: 'papers research articles studies references',
+    files: {
+      'website/pages/publications/content.js': { label: 'Text', names: ['PUBLICATIONS_INTRO', 'PUBLICATIONS_PAPERS', 'PUBLICATIONS_PARTS', 'baseSections'] },
+      'website/pages/publications/records.js': { label: 'Citations', names: ['publicationRecords', 'publicationSlugs', 'publicationOrder'] },
+    },
+    uploads: 'website/public/papers/',
+  },
+  {
     id: 'seo',
     name: 'Search & sharing',
     nav: 'Search & sharing',
@@ -229,7 +247,7 @@ export const SITE_PAGES = [
     admins: true,
     sub: 'What the site is called, and how people reach you',
     desc: 'The site’s name, contact address and organisation',
-    keys: 'parts stories switch name title brand contact email address organisation organization about owner',
+    keys: 'parts stories publications papers switch name title brand contact email address organisation organization about owner',
     files: {
       'website/site.config.js': { label: 'Name and contact', names: ['SITE_NAME', 'CONTACT_EMAIL', 'PARENT_ORGANIZATION', 'ABOUT'], preview: false },
       'website/site.parts.js': { label: 'Parts of the site', names: ['PARTS'], preview: false },
@@ -249,6 +267,13 @@ export const SITE_PAGES = [
         {
           label: 'Parts of the site',
           fields: [
+            {
+              at: 'PARTS.publications.on',
+              since: 'PARTS.publications.since',
+              type: 'switch',
+              label: 'Publications',
+              hint: 'A page with your papers, and one for each paper: its abstract, your summary, its PDF and how to cite it. You add a paper by its DOI. Add the first one before you switch this on.',
+            },
             {
               at: 'PARTS.stories.on',
               since: 'PARTS.stories.since',
@@ -273,4 +298,4 @@ export const SITE_PAGES = [
     },
   },
   // A page whose part is off isn't on the site, so it has no address there.
-].map((page) => (page.part && !takes(page.part) ? { ...page, live: null, off: true } : page));
+].map((page) => (page.part && !PARTS[page.part].on ? { ...page, live: null, off: true } : page));

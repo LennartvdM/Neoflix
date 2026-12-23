@@ -485,6 +485,8 @@ function how(change) {
   const { kind, a, b } = change;
   if (kind === 'added') return shown(b) ? `added: ${shown(b)}` : 'added';
   if (kind === 'removed') return shown(a) ? `removed (was ${shown(a)})` : 'removed';
+  if (a === '' && shown(b)) return `added: ${shown(b)}`;
+  if (b === '' && shown(a)) return `removed (was ${shown(a)})`;
   const sa = shown(a);
   const sb = shown(b);
   if (sa && sb) return `${sa} → ${sb}`;

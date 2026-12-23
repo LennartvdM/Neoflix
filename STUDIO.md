@@ -258,6 +258,15 @@ page gets a number after its name, and the Studio shows the address before it is
 made. Nor can an old address that leads to a page that moved. One that a deleted
 page left behind is free: *About us*, deleted and made again, is `/about-us` again.
 
+### The papers on a new site
+
+On a site made from the starter, `/publications` is a part an admin switches
+on under *Site details*. Before that, *Publications* in the sidebar is there to
+get it ready: the heading, the preface, and *Add a paper* by its DOI. Switched
+on, the site has the list, a page per paper (abstract, summary, PDF, how to
+cite it) and the tags Google Scholar reads. Switched off again, all of that is
+gone from the site and everything stays in the Studio.
+
 ### What visitors send in
 
 A site can let visitors send something in: a lesson, a story. Each kind is

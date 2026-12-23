@@ -37,6 +37,7 @@ import { resolveRouteMeta, canonicalUrl, staticRoutePaths } from '../shared/page
 import { ABOUT, CONTACT_EMAIL, GUIDES, PARENT_ORGANIZATION, SITE_NAME, SITE_URL } from '../site.config.js';
 import { publicationRecords, publicationOrder, publicationSlugs } from '../pages/publications/records.js';
 import {
+  papersShown,
   papersWithPages,
   recordForSlug,
   paperPath,
@@ -249,9 +250,8 @@ function withJsonLd(html, data) {
    no PDF to misparse, listing each paper with its DOI so an answer that
    draws on this work can attribute it correctly. */
 function llmsTxt() {
-  const papers = publicationOrder
+  const papers = papersShown()
     .map((id) => [id, publicationRecords[id]])
-    .filter(([, record]) => record)
     .map(([id, record]) => {
       const doi = doiUrl(record);
       return [
@@ -274,8 +274,8 @@ ${ABOUT}
 ${papers && `
 ## Publications
 
-The peer-reviewed work behind the method. Cite the publisher's copy of
-record via the DOI.
+The papers behind this site. Cite the publisher's copy of record via the
+DOI.
 
 ${papers}
 `}

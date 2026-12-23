@@ -80,7 +80,7 @@ export async function gatherAndRun({ traffic = null, now = Date.now() } = {}) {
   // The papers.
   const records = field(recordsText, 'publicationRecords') || {};
   const slugs = field(recordsText, 'publicationSlugs') || {};
-  const papers = Object.entries(records).map(([id, r]) => ({ id, path: slugs[id] ? `/publications/${slugs[id]}` : null, ...r }));
+  const papers = Object.entries(records).map(([id, r]) => ({ id, path: slugs[id] && !isClosed('/publications') ? `/publications/${slugs[id]}` : null, ...r }));
 
   // Every address the site answers, to tell a dead end from a page.
   const known = new Set([...Object.keys(routeMeta), '/toolbox', '/404']);

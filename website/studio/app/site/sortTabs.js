@@ -65,7 +65,7 @@ const PARTS = ['heading', 'preface', 'papers'];
 
 /**
  * The parts in their stored order, every one of them once. The site has
- * the same function in pages/publications/content.js, which the Studio
+ * the same function in pages/publications/sections.js, which the Studio
  * can't load in Node (it imports build output); draft-content.test.mjs
  * checks the two agree.
  */

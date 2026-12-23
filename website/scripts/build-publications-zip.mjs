@@ -6,7 +6,7 @@
  * publications page can offer "take all the papers" as one download.
  *
  * Outputs:
- *   public/papers/neoflix-publications.zip   the archive
+ *   public/papers/<site>-publications.zip    the archive
  *   generated/publications-bundle.json   what the UI needs to describe
  *                                            it (count, size, entry list)
  *                                            and each paper: its size and
@@ -27,13 +27,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import JSZip from 'jszip';
+import { SITE_NAME } from '../site.config.js';
+import { slugify } from '../studio/core/summary.js';
 import { countPdfPages, humanSize, isPdf } from '../pages/publications/pdfPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
 const PDF_DIR = path.join(WEBSITE_ROOT, 'public', 'papers');
 const GENERATED_DIR = path.join(WEBSITE_ROOT, 'generated');
-const ZIP_NAME = 'neoflix-publications.zip';
+const ZIP_NAME = `${slugify(SITE_NAME) || 'all'}-publications.zip`;
 const ZIP_OUT = path.join(PDF_DIR, ZIP_NAME);
 const MANIFEST_OUT = path.join(GENERATED_DIR, 'publications-bundle.json');
 // Fixed entry timestamp so a rebuild of unchanged PDFs produces a

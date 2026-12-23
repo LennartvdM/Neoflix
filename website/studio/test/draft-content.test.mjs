@@ -39,7 +39,8 @@ const bundled = await build({
       export { STORIES } from './pages/home/story/story.data.js';
       export { MOBILE_PANELS } from './pages/home/HomePhone.jsx';
       export { PHONE_INTRO, sections as neoflixSections } from './pages/neoflix/content.js';
-      export { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS, partsInOrder, sections as publicationSections } from './pages/publications/content.js';
+      export { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, PUBLICATIONS_PARTS } from './pages/publications/content.js';
+      export { partsInOrder, sections as publicationSections } from './pages/publications/sections.js';
       export { publicationRecords, publicationSlugs, publicationOrder } from './pages/publications/records.js';
     `,
     loader: 'js',

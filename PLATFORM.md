@@ -111,8 +111,7 @@ What ties it to Neoflix, largest first:
 - [x] Change a page's address from the Studio, with the redirect written
       for her.
 - [x] A moved page's history goes on under the names it had.
-- [ ] The papers (`/publications`) as a part a site can switch on. The
-      records, citations and Scholar tags are shared; the page isn't.
+- [x] The papers (`/publications`) as a part a site can switch on.
 - [ ] The editors of Neoflix's homepage and /neoflix still travel with the
       Studio to every site, unused.
 - [x] A guided start for a blank site: from the first headline to live.
@@ -998,3 +997,15 @@ this one's). An older version is shown and restored with its links going where t
 repository, all 66 got their older versions back and none of the 173 links in them is dead; in a browser, a moved page put back to its first
 version and saved. *Left:* a restored text from before December brings back a number typed in its title, which Site health points out;
 a page that moved before anyone could see it left no redirect, so its past starts at the move.
+
+**2026-12-23, the papers on every site.** *Expected:* most of it is shared already; what lacks is two pages and a switch.
+*Built:* `pages/papers/`: a list and a page per paper, plain, in the look of the other shared pages. A new site has them behind the
+switch *Publications*; Neoflix keeps its own design. What puts words, record and PDF together went out of Neoflix's `content.js` into shared
+`sections.js`, so a site's `content.js` holds words only. *Proven:* on a site from the starter, in the browser: an admin adds a paper by
+its DOI while the page is off, publishes, switches it on, publishes; then the list, the paper's page, the Scholar tags, `llms.txt` and the
+sitemap have it. With the switch off and papers in the file, none of them does. Neoflix's own pages came out of the build the same but for one
+sentence in `llms.txt`, which said "the method" and is now true of any site. *Found on the way:* with three authors or fewer, a short citation had no full stop
+after the names; no paper of Neoflix has so few. *Left:* a site made before this
+gets the pages with an update and still builds (tried), but the switch, the address and the bar are in its own files, which an update never
+touches: somebody has to add them. The list has no filter or search; a handful of papers doesn't need one, a
+department with eighty would.

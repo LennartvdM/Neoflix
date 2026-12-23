@@ -6,11 +6,14 @@
  *   since  the day it was last switched, or ''. The privacy page takes it
  *          for its own date when it is the later one.
  *
+ *   at     its address, for a part that is a page and takes nothing in
+ *
  * The site's admins switch them in the Studio, under Site details (the
  * `switch` fields in site.pages.js).
  * The build, the server and the Studio read this: plain data, no imports.
  */
 export const PARTS = {
   stories: { on: false, since: '' },
+  publications: { on: false, since: '', at: '/publications' },
   storyAnswers: { on: false, since: '' }, // answers under a story; only while the stories are on
 };

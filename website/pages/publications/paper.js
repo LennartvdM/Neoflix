@@ -4,11 +4,15 @@
  * The records themselves are data, in records.js; this is the same on
  * every site. The build reads it in Node: no import.meta.env, no assets.
  */
+import { isClosed } from '../../shared/contributions.js';
 import { orcids, publicationOrder, publicationRecords, publicationSlugs } from './records.js';
+
+/** The papers this site shows, in order: none while the page is switched off (site.parts.js). */
+export const papersShown = () => (isClosed('/publications') ? [] : publicationOrder.filter((id) => publicationRecords[id]));
 
 /** Ids that have their own page, in page order. */
 export function papersWithPages() {
-  return publicationOrder.filter((id) => publicationSlugs[id] && publicationRecords[id]);
+  return papersShown().filter((id) => publicationSlugs[id]);
 }
 
 export function recordForSlug(slug) {

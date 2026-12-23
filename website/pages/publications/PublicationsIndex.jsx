@@ -22,7 +22,8 @@ import { BLOG_DECK, blogIdxForSection } from '../../shared/backdrop/decks';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { renderMarkdown } from '../../lib/utils/renderMarkdown';
 import PublicationBundle from './PublicationBundle';
-import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS, partsInOrder } from './content';
+import { PUBLICATIONS_INTRO, PUBLICATIONS_PAPERS } from './content';
+import { partsInOrder } from './sections';
 import {
   authorLink,
   collectionFacts,

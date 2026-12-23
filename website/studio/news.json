@@ -1,4 +1,5 @@
 [
+  { "id": "papers-part", "on": "2026-12-23", "what": "A new site can have a page with your papers, and a page for each: abstract, your summary, the PDF and how to cite it. An admin switches it on under Site details. A site from before this has to be given the switch by whoever looks after its code." },
   { "id": "past-goes-along", "on": "2026-12-23", "what": "A page that got another address keeps its history. The clock icon also shows the versions from before it moved, and you can restore one: its links go to where those pages are now." },
   { "id": "both-changed", "on": "2026-12-23", "what": "Two people can work on the same page. What each of you changed goes in together when you save. Only where you both changed the same sentence does the Studio ask which one stays. Before, it made you choose one whole page, and a few letters could be lost." },
   { "id": "writing-on", "on": "2026-12-23", "what": "You can write on while the Studio saves. When the first save started a change request, the cursor left the text and the words you typed next were lost. And when you give a heading other words, the links to it go along, on every page." },

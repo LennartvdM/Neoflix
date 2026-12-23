@@ -14,8 +14,16 @@ citation box, details, the PDF).
 | `records.js` | **The facts**, once: type, title, authors, journal (and its address), volume/issue/pages, dates, DOI, PubMed and PubMed Central IDs, licence, keywords, abstract, PDF path. Plus what is read from them: names, ORCIDs, dates, licences, where each fact links to (`authorLink`, `pubmedUrl`, `pmcUrl`, `keywordUrl`, `publisherUrl`), the abstract's parts, the preface's parts, and `collectionFacts()` (which of the authors is the site's own, shown in bold). The page deliberately shows no tally of papers, journals or co-authors: an academic's list of work speaks for itself. |
 | `citations.js` | Everything generated from a record: the short citation, Vancouver, APA, BibTeX, RIS, and the `citation_*` tags Google Scholar reads |
 | `content.js` | The words: the heading and the sentence under it (`PUBLICATIONS_INTRO`), the heading and sentence above the list of papers (`PUBLICATIONS_PAPERS`), the preface, and each paper's plain-words summary. Also the order of the page's parts — heading, preface, the papers — in `PUBLICATIONS_PARTS` (the papers among themselves follow `publicationOrder` in `records.js`, which numbers them; `orderSections` sorts them, so their order in `baseSections` doesn't matter). Both orders are dragged in the Studio. The index shows a summary's opening paragraph; the article page shows all of it. PDF page counts and sizes come from the build's manifest, never typed. |
+| `sections.js` | The papers with all a page draws of them: words, record, address, PDF. Made from `content.js` and `records.js`; `draft.js` does the same with what the Studio's preview sends |
+| `useCitation.js` | *Cite this paper*: the style picked, copying, the files for reference managers |
 | `pdfPages.js` | Reads a PDF's page count from the file (shared by the build and the Studio, so both print the same number) and words it: `pdfMeta()` → "9 pages · 1.8 MB" |
 | `PublicationBundle.jsx` | "Download all the papers", on the glass and on the closing card |
+
+**Other sites.** The records, citations, `sections.js` and `useCitation.js` are
+shared with every site; the pages here are Neoflix's own. A new site has the
+plain ones in `../papers/`, off until an admin switches *Publications* on
+(`publications` in its `site.parts.js`). While it is off, `papersShown()` in
+`paper.js` is empty, so no page, tag or list has a paper.
 
 **One tree for every width.** Unlike Home and Neoflix there is no separate
 phone tree: below 1100px the glass gives way to a row of chips stuck to

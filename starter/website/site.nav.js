@@ -14,14 +14,17 @@
  *   near    addresses without an entry, which slide as if they were here
  */
 import { takes } from './shared/contributions.js';
+import { PARTS } from './site.parts.js';
 
 export const NAV = [
   ...(takes('stories') ? [{ label: 'Stories', to: '/stories' }] : []),
+  ...(PARTS.publications.on ? [{ label: 'Publications', to: '/publications', covers: ['/publications/*'] }] : []),
   { label: 'Toolbox', to: '/toolbox', covers: ['/toolbox/*'], strong: true },
 ];
 
 export const DOCK = [
   { label: 'Open Home', to: '/', icon: 'home' },
   ...(takes('stories') ? [{ label: 'Open Stories', to: '/stories', icon: 'people' }] : []),
+  ...(PARTS.publications.on ? [{ label: 'Open Publications', to: '/publications', icon: 'news', covers: ['/publications/*'] }] : []),
   { label: 'Open Toolbox', to: '/toolbox', icon: 'book', covers: ['/toolbox/*'] },
 ];

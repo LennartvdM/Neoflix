@@ -20,6 +20,10 @@ export const ROUTE_META = {
     title: `Privacy | ${SITE_NAME}`,
     description: 'What this site counts, what stays in your browser, and how editors who sign in with Google are handled. It sets no cookies and shows no ads.',
   },
+  '/publications': {
+    title: `Publications | ${SITE_NAME}`,
+    description: 'The papers behind this site: what each is about, its abstract, and how to cite it.',
+  },
   '/stories': {
     title: `Stories | ${SITE_NAME}`,
     description: 'Stories sent in by people who visit this site. You can share your own.',

@@ -112,7 +112,7 @@ test('reads every kind of value', () => {
   assert.equal(getField(RRR, 'WORDS[1].text'), ' Reflect,');
   assert.equal(getField(RRR, 'WORDS[id=2].text'), ' Refine:', '[id=2] matches a numeric id');
   assert.match(getField(RECORDS, 'publicationRecords.narrative.abstract'), /^As the complexity .* value of video-reflection\.$/);
-  assert.deepEqual(getField(PUBS, 'bundle'), { $source: 'bundleManifest?.count > 0 ? bundleManifest : null' });
+  assert.deepEqual(getField(read('pages/publications/sections.js'), 'bundle'), { $source: 'bundleManifest?.count > 0 ? bundleManifest : null' });
 
   const kinds = {
     'STORIES.pressure.headlines[0].firstLine': 'string',
@@ -127,7 +127,6 @@ test('reads every kind of value', () => {
   assert.equal(getFieldInfo(RECORDS, 'publicationRecords.providers.licence').kind, 'null');
   assert.equal(getFieldInfo(PHONE, 'MOBILE_PANELS[id=urgency].lines[1][0].accent').kind, 'boolean');
   assert.equal(getFieldInfo(NEOFLIX, 'sections[id=contact].content').kind, 'template');
-  assert.equal(getFieldInfo(PUBS, 'bundle').kind, 'other');
 
   const info = getFieldInfo(STORY, 'STORIES.reflection.header.line2highlight');
   assert.equal(info.value, 'reflection');
