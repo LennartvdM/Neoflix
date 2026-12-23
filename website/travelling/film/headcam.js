@@ -94,6 +94,8 @@ const [WORKS, SNAP] = [TAKE.works - 3.5, TAKE.hands + SNAPS];
 /** From here on they do now this, now that, as long as anyone is looking. (Watched back, the line at its foot is as long as `every`.) */
 const ROUNDS = { from: 6.6 + WORKS, every: 13 };
 const EYE = 1.42;
+/** Behind the hands, while they are at work (metres from the eye): from here on, and that much further it is at its palest. */
+const HAZE = { near: 0.9, deep: 1.15 };
 
 /** Who else is there: x (toward `side`), z, which way they face (then x, z of what), and what they look at in turn. */
 const CREW = [
@@ -512,6 +514,9 @@ function recorder(outer) {
     // Their eyes go along with their hand, a moment behind.
     const follows = 0.42 * seg(t, TAKE.works, TAKE.works + 0.5) * (1 - span(s, 4.4, 4.8, 5.2, 5.7)) * (1 - sees);
     gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
+    // Eyes on the work: what is behind it grows paler, and the hands stand out. Eyes up: there they are again.
+    const intent = seg(t, TAKE.hands, TAKE.hands + 1.2, ease.sine) * (1 - Math.max(sees, span(s, 4.4, 4.9, 5.6, 6.3)));
+    if (intent > 0) [scene.fog.near, scene.fog.far] = [HAZE.near, HAZE.near + HAZE.deep / Math.max(intent, 0.01)];
     if (enters) gaze.lerp(ahead3(low).lerp(nail.set(0, 1.15, NEAR - 1.4), walk.aims), 1 - seg(t, 1.0, 1.7));
     turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [WORKS + 4.55, 0.03], [WORKS + 5.35, -0.01]], { pace: 5, loose: 0.85 }) + 0.045 * settles(t, { seed: 8 + n * 9, every: [2.5, 6], takes: 0.9 })[0] * seg(t, ROUNDS.from, ROUNDS.from + 1), foot);
   };

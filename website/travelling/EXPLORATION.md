@@ -51,6 +51,17 @@ is in `README.md`; this file is why they were tried.
 
 ## Rounds
 
+### 81. Eyes on the work (2026-12-23)
+
+**Looked at:** the hands again, large, every half second (the owner: keep being
+sceptical). The gloves going on is good. The work was not to be read: an aqua hand right in front of a
+teal colleague, and on a small screen nothing was left of it. **Now** the recording has
+a depth to it (`HAZE` in headcam.js): what is behind the table grows paler while their eyes are on
+the work; when they look up at somebody, everybody is clear again. In every scene with a
+recording at once. **Dropped:** all the way, the people at the back were only lines then,
+ghosts; so it has a ceiling (`fog_fragment` in cel.js). **Learnt:** hands that were remodelled
+three times were not the trouble this time, what was behind them was.
+
 ### 80. The phone, looked at (2026-12-23)
 
 **Looked at:** every stop of the story and all 32 answers in a window of 384 by 700, the

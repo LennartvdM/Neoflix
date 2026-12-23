@@ -28,6 +28,8 @@ if (!chunk.celDone) {
     chunk[name] = chunk[name].replace(/\? (get(?:Point)?Shadow\((?:[^()]|\([^()]*\))*\))/g, '? smoothstep( 0.42, 0.58, $1 )');
   };
   ['lights_fragment_begin', 'shadowmask_pars_fragment'].forEach(sharp);
+  // The haze behind working hands (headcam.js) is a near one, and never takes anybody away altogether; the one at the end of a corridor does.
+  chunk.fog_fragment = chunk.fog_fragment.replace('gl_FragColor.rgb = mix(', 'fogFactor *= mix( 0.6, 1.0, smoothstep( 4.0, 27.0, fogFar ) );\n\tgl_FragColor.rgb = mix(');
   chunk.opaque_fragment = `#ifdef STANDARD
   {
     const vec3 seen = vec3( 0.25, 0.6, 0.15 );
