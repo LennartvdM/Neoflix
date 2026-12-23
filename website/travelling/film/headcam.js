@@ -575,6 +575,8 @@ function recorder(outer) {
       return came;
     },
     holds: (group) => holder === group,
+    /** Whether there is anything on that one yet: until then it is black. */
+    has: (n) => last[n] > -9,
     /** How much of the window it is before, past its own edges. */
     covers: () => look.all.value * (1 - look.melt.value),
     hang(box) {

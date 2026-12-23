@@ -230,7 +230,8 @@ export default function units({ scene }) {
         o.s *= 1 + 0.1 * o.ask;
         if (boxes[i]) {
           const b = boxes[i];
-          b.visible = out < 0.99 && Math.abs(o.x) < 8;
+          // (Who leaves has nothing recorded any more: what was not there yet does not come.)
+          b.visible = out < 0.99 && Math.abs(o.x) < 8 && (!out || film.has(TAKE[i]));
           b.position.set(o.x, o.y, o.z);
           b.rotation.set(0, o.turn, o.tilt);
           b.scale.setScalar(o.s);

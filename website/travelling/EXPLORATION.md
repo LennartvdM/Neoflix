@@ -14,7 +14,8 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **Left on the way** (98): do the other scenes that carry something leap as well when you scroll on halfway? `short` is there for them.
+- **Turned back halfway** (99): in `beside` the crew is gone at once, and in `moment` the thought is there before the one who has it;
+  in `wider` the box loses its bow for a moment.
 - Going back to a place, somebody or something still comes up out of the floor in some scenes; look at them one by one.
 
 - **The route and the signposts still both say "next".** The arrows in
@@ -52,6 +53,16 @@ is in `README.md`; this file is why they were tried.
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 99. Turning back halfway (2026-12-23)
+
+**Expected:** a few scenes that leap when they are left on their way. **Found:** worse. Turning back while they walk to the time-out
+(96) stopped the film, in the preview as well; and a screen in `units` that had not been recorded yet came up black.
+**Now** a scene that is being left gets all that it gets while it is on (stage.js), and what was never recorded is not shown.
+`scripts/travelling-leaves.mjs` enters every scene from both sides and leaves it both ways, at six moments: 516 times, in forty seconds.
+On the code of 98 it finds the fault seven times.
+**What it taught:** the same mistake twice in one day is a missing check, not bad luck. And: scrolling on during a journey
+never cuts it short on the page (it only goes faster), so only turning back does; the leap of 98 was rarer than it looked.
 
 ### 98. The board has wheels (2026-12-23)
 
