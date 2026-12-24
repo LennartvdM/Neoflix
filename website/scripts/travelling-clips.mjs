@@ -4,8 +4,9 @@
  * doesn't clip through them". A strip of pictures misses it: it lasts a
  * quarter of a second.
  *
- *   node website/scripts/travelling-clips.mjs <scene[:unit]>[@seconds[!]] … [--from 0] [--for 40] [--deep 0.12]
+ *   node website/scripts/travelling-clips.mjs <scene[:unit]>[@seconds[!]] … [--from 0] [--for …] [--deep 0.12]
  *
+ * Without `@seconds` a scene comes 14 seconds after the one before it, and it goes on for 40 after the last.
  * It plays the film at 12 pictures a second without drawing any, and takes of
  * everybody who is in the picture the ground they stand on: a person is round,
  * a bed with who pushes it a row of rounds. Two that share more than `--deep`
@@ -27,9 +28,16 @@ const opt = (name, other) => {
   const i = args.indexOf(`--${name}`);
   return i < 0 ? other : args.splice(i, 2)[1];
 };
-const [from, lasts, deep] = [Number(opt('from', 0)), Number(opt('for', 40)), Number(opt('deep', 0.12))];
+const EACH = 14; // seconds at a place
+const [from, lasts, deep] = [Number(opt('from', 0)), Number(opt('for', 0)), Number(opt('deep', 0.12))];
+if (!args.length) {
+  console.error('[travelling-clips] which scenes? e.g. onfilm desk notes peer');
+  process.exit(1);
+}
+let next = 0; // when the one after this begins, if it does not say
 const plan = args.map((s) => {
-  const [what, sec = '0'] = s.replace(/!$/, '').split('@');
+  const [what, sec = String(next)] = s.replace(/!$/, '').split('@');
+  next = Number(sec) + EACH;
   const [name, unit = '0'] = what.split(':');
   return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : 'start' };
 });
@@ -111,7 +119,7 @@ const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('ERR', e.message));
 await page.setContent('<body></body>');
 await page.addScriptTag({ content: outputFiles[0].text });
-const { hits, most } = await page.evaluate(([p, f, l, d]) => window.meet(p, f, l, d), [plan, from, lasts, deep]);
+const { hits, most } = await page.evaluate(([p, f, l, d]) => window.meet(p, f, l, d), [plan, from, lasts || plan[plan.length - 1].at + 40 - from, deep]);
 await browser.close();
 const lines = Object.entries(hits).map(([who, at]) => {
   const times = [];

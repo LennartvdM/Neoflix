@@ -125,7 +125,7 @@ coherent to focus on and it makes the site feel more calmer."
   film and no veil: the page as it was.
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
-  Whether anybody walks through anybody: `node scripts/travelling-clips.mjs`.
+  Whether anybody walks through anybody: `node scripts/travelling-clips.mjs onfilm desk notes …` (in the order they are visited).
   The same for who skips a question, all 56 ways: `node scripts/travelling-hops.mjs [unit]`.
   Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
   What a frame costs, in triangles and draw calls, everywhere: `node scripts/travelling-weight.mjs`.

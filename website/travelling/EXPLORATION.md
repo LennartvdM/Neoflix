@@ -63,6 +63,7 @@ Six story scenes watched for a minute each, long after the words have come (`bes
 One: the steam of the coffee. A cup in the hand is now right before the face, and three white puffs with a line round them were spots on it, all the way from the machine to the chair.
 **It steams where it stands.** `inHand` in `idle.js` says how much the hand is still at the table (`near`), so the puffs go as the cup is taken and come back as it is put down.
 - The note on the forehead in `notes` is meant (where the camera was), and still reads.
+- `travelling-clips` without `@seconds` put all scenes at second 0, and found people walking through each other who never meet; without scenes it passed. Now 14 s a place, and it wants scenes. The whole story, in order: nobody through anybody.
 - Not looked at for a whole minute yet: `offer`, `onfilm`, `packet`, `units`, and the answers.
 **Kept.**
 
