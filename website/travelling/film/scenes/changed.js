@@ -87,8 +87,6 @@ const pace = (way, t) => {
 const AT = [-2.3, 0, 2.3]; // the three
 const DEEP = 0.85; // and how far to the front they stand
 const FROM = [0.3, 3.6, 8]; // when each begins
-const LEIDEN = 16;
-const TOLD = reel((n, r) => [[n ? LEIDEN : 0, LEIDEN + 0.01, n ? 60 : mix(5, 8, r(1))]], { seed: 41 });
 /** That hand keeps coming for where the box always was. */
 const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const CALLS = improv({ says: [3.4, 3.4] }, { seed: 43, pause: [6, 13] });
@@ -312,10 +310,8 @@ function leiden() {
   g.draw = (gone, comes, u, clock) => {
     g.visible = gone < 0.999;
     if (!g.visible) return;
-    const { p: v, k } = TOLD(u);
-    const told = v + Math.max(k, 0);
     stages.forEach((it, i) => {
-      it.draw(told, clock, 1);
+      it.draw(u, clock, 1); // (told once; after that each goes on by itself, without end)
       // Everybody from the right and back there: one group after the other. What they stand at rolls along with them.
       it.position.x = AT[i] + 8.2 * gone ** 1.5;
       it.folk.forEach((p) => {

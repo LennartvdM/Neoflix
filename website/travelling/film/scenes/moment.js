@@ -520,7 +520,9 @@ export default function moment({ scene }) {
         stool.rotation.set(0, 0.3, p.roll * 0.5 * (p.y > 0.3 && there_ > 0.99 ? 1 : 0));
         grow(stool, seg(m.stool, 0, 0.5));
         const { size, in: k } = comes(2);
-        const air = seg(p.y, 0.14, 0.4) * (1 - there_);
+        // Up go the hands, and they come down a little after them.
+        const high = (ago) => (rest ? (plays ? plays.they(Math.max(act.k - ago, 0)).y ?? 0 : 0) : pale(now - ago).y ?? 0);
+        const air = (Array.from({ length: 15 }, (_, i) => seg(i ? high(i / 60) : p.y, 0.06, 0.4)).reduce((sum, h_) => sum + h_, 0) / 15) * (1 - there_);
         const says = Math.sin(clock * 9) * m.waves;
         const turns = clock * 2.2;
         const both = (x) => hold([x * 0.4, 0.55, 0.12], [

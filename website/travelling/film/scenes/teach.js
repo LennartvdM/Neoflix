@@ -327,9 +327,10 @@ export default function teach({ scene }) {
       grow(rag, who.holds(group) ? shown : 0);
 
       // ── the class ──
-      const asker = Math.floor(luck(1) * 3) % 3;
-      const second = (asker + 1) % 3;
-      const writer = (asker + 2) % 3;
+      // One writes it all down, always the same one (with the pad on their lap); the others take turns.
+      const writer = 1;
+      const asker = luck(1) < 0.5 ? 0 : 2;
+      const second = 2 - asker;
       const oh = seg(s, WIPE[0] + 0.15, WIPE[0] + 0.4, quick) * (1 - seg(s, WIPE[0] + 1.9, WIPE[0] + 2.6));
       const sad = span(s, WIPE[0] + 1.9, WIPE[0] + 2.7, ROUND - 1.6, ROUND - 0.9);
       const cloth_ = wipes > 0 && wipes < 1 ? [B.x + cx, B.y + cy] : [B.x + fx, B.y + fy];
@@ -354,7 +355,7 @@ export default function teach({ scene }) {
         let [hl, hr] = idly([-0.3, 0.52, 0.26], [0.3, 0.52, 0.26], calm, 1 - hand);
         hr = hold(hr, [[hand, [0.46 + 0.04 * Math.sin(s * 5), 1.92, 0.05]], [says, [0.4, 0.92 + 0.1 * Math.sin(s * 7), 0.3]]]);
         if (i === writer) {
-          const writing = (1 - oh) * (1 - sad) * span(s, 1.6, 2.2, ROUND, ROUND + 1);
+          const writing = (1 - oh) * (1 - sad) * span(s, 1.6, 2.2, ROUND - 0.8, ROUND);
           const looksUp = nowAndThen(clock * 0.8 + n);
           pose.down = mix(pose.down, 0.5, writing * looksUp);
           // Wait! They had not got that down yet!

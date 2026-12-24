@@ -57,6 +57,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 141. The second minute
+140 showed that the motion logger had only been run on Leiden, and it stops after half a minute. So: all 47 (each scene, each unit), and each from 28 to 88 seconds as well. Expected: footsteps, and perhaps one thing.
+- **Three real leaps**, all after most visitors have gone on, and all in plain sight for who stays. *What changed, Leiden*: at thirty seconds the clock of the three little scenes went back six seconds, and a hand was suddenly half a person further. (Their own time simply goes on now.)
+  *The whiteboard*: where the cartoon begins again another one of the class was suddenly the one who writes, pad and all. Now it is always the same one; the other two take turns asking. *The opening*: the eager one's hands came down from a jump in a single picture. Now a little after them.
+- What is left on the list are footsteps (a hundredth high), and somebody in the corridors who is put elsewhere round the corner, out of sight.
+- **How to run it on all of them**: `echo moment:0 … changed:3 | tr ' ' '\n' | xargs -P 4 -I{} node scripts/travelling-motion.mjs {} --from 28 --for 60`, about four minutes. After touching anything that goes on by itself, the second minute too.
+**Kept.**
+
 ### 140. Never an empty screen
 "What do you record?" from one unit to the next, which I had only photographed going in. Expected: fine, as nothing in it had been touched. It wasn't.
 - **The big screen stood blank for two to four seconds** between two units. The old picture now stays up and slides out of focus, as the lens of the real footage does, and goes when we are inside the first camera of the next unit.
