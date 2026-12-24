@@ -30,7 +30,8 @@
 import * as THREE from 'three';
 import { AGAIN, broll } from '../broll.js';
 import { ROOMS } from '../operator.js';
-import { INK, HEAD, clamp, clay, ease, grow, mix, pill, seg, span, thread, v3, voice } from '../kit.js';
+import { INK, HEAD, clamp, clay, ease, grow, mix, pill, seg, span, thread, v3 } from '../kit.js';
+import { SIGNS, balloon } from './asks.js';
 import { grasp, hold, poses } from '../acting.js';
 import { path } from '../hero.js';
 import { headcam } from '../headcam.js';
@@ -160,7 +161,8 @@ export default function together({ scene }) {
   });
   const pole = pill(0.05, STANDS.y - 0.4, clay(INK.sky));
   pole.position.set(0, (STANDS.y - 0.4) / 2, STANDS.z - 0.1);
-  const ask = voice({ rings: 3, r: 0.5 });
+  const ask = balloon({ asks: SIGNS.asks }); // what they thought, said aloud
+
   // What they draw in the air.
   const air = thread({ r: 0.034, closed: true, steps: 110 });
   air.run(Array.from({ length: 40 }, (_, i) => drawn(i / 40, v3())));
@@ -248,6 +250,7 @@ export default function together({ scene }) {
       const does = (is, ...when) => (now > DONE && act.is === is ? span(act.k, ...when) : 0);
       const turn = now > DONE && act.is === 'asks' ? 1 + Math.floor(act.r(1) * 3.99) : 2; // who has a question
       const asks = does('asks', 0.5, 1.0, 2.2, 2.7);
+      const asked = Math.max(asks, again ? 0 : span(now, 3.3, 3.6, 4.6, 4.85)) * (1 - clamp(out * 4)); // in the place of their cloud
       const answers = does('asks', 2.4, 3.0, T - 1.0, T - 0.3);
       const at = left || again ? 0 : away;
 
@@ -494,7 +497,7 @@ export default function together({ scene }) {
         const lit = i === 3 ? span(now, FITS[1] - 0.08, FITS[1] + 0.08, FITS[1] + 0.1, FITS[1] + 0.6) : SEES[i] ? span(now, SEES[i][1] - 0.2, SEES[i][1], SEES[i][1] + 0.05, SEES[i][1] + 0.5) : 0;
         const wave = span(now, 16.6 + i * 0.12, 16.75 + i * 0.12, 16.8 + i * 0.12, 17.1 + i * 0.12);
         const pops = again ? seg(e, 0.2, 0.8) : seg(now, 0.05 + i * 0.16, 0.5 + i * 0.16, ease.land);
-        grow(mind.o, pops * (1 - clamp(out * 4)), LARGE[i] * (1 + 0.14 * lit + 0.1 * wave));
+        grow(mind.o, pops * (1 - clamp(out * 4)) * (1 - (i === turn ? seg(asked, 0, 0.6) : 0)), LARGE[i] * (1 + 0.14 * lit + 0.1 * wave));
         if (i === 3) {
           // It lands on the table, and on a head.
           const lands = span(now, THUMP - 0.02, THUMP + 0.06, THUMP + 0.07, THUMP + 0.25) + 0.6 * span(now, THROW[1] - 0.02, THROW[1] + 0.06, THROW[1] + 0.07, THROW[1] + 0.3);
@@ -513,12 +516,8 @@ export default function together({ scene }) {
       air.show(0, ink, now > DRAW[0] && now < FITS[1] + 0.02 && !again ? 1 - clamp(out * 4) : 0, ink >= 1 ? 0 : 0.05);
 
       // ── who has the word ──
-      const first = span(now, 3.35, 3.6, 4.0, 4.2);
-      const asker = people_[turn];
-      ask.position.set(asker.x + at, asker.y + HEAD.y, asker.z);
-      ask.rotation.y = facing([asker.x, asker.z], now < DONE ? [2.1, 1.1] : [mine.x, mine.z]);
-      ask.translateZ(0.42);
-      ask.say(clock, Math.max(asks, again ? 0 : first) * here);
+      ask.draw(people_[turn], { asks: asked }, 0.92);
+      if (ask.visible) ask.position.copy(above(turn, stands(turn, now - 0.1), spot)).add(from.set(at, -0.6, 0.12));
 
       const back = goes || seg(t, 3.6, 6.4);
       Object.assign(cam, ROOMS.together);

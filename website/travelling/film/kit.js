@@ -548,26 +548,3 @@ export function query(tone = INK.indigo) {
   g.add(bow, stem, dot, end);
   return g;
 }
-
-/** A voice: rings that spread from a mouth. `.say(t, k)`, facing +z. */
-export function voice({ color = INK.teal, rings = 3, r = 0.5 } = {}) {
-  const g = new THREE.Group();
-  const all = Array.from({ length: rings }, () => {
-    const h = hoop(1, 0.028, veil(color, 0.9));
-    h.castShadow = false;
-    h.material.depthWrite = false;
-    g.add(h);
-    return h;
-  });
-  g.say = (t, k = 1) => {
-    all.forEach((h, i) => {
-      const p = (((t * 0.7 - i / rings) % 1) + 1) % 1;
-      h.scale.set(r * (0.15 + p), r * (0.15 + p), 1);
-      h.position.z = p * 0.25;
-      h.material.opacity = 0.9 * k * Math.sin(Math.PI * p);
-      h.visible = h.material.opacity > 0.01;
-    });
-    return g;
-  };
-  return g.say(0, 0);
-}

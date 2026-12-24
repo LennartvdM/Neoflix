@@ -15,12 +15,16 @@
  * going on in this screen now, or null.
  */
 import * as THREE from 'three';
-import { HAIR, HEAD, INK, PALM, ROLE, breath, clamp, clay, ease, infant, mesh, mix, onBody, person, seg, span, v3, voice, asDrawn } from '../kit.js';
+import { HAIR, HEAD, INK, PALM, ROLE, breath, clamp, clay, ease, infant, mesh, mix, onBody, person, seg, span, v3, asDrawn } from '../kit.js';
+import { chat } from './asks.js';
 import { hold, poses, wide } from '../acting.js';
 import { glances, improv, whole } from '../improv.js';
 import { worn } from '../thinker.js';
 import { ball, pill, put, slab } from '../light.js';
 import { bake, together } from './changed-bits.js';
+
+/** Where what the patient says hangs, from their mouth: over the bed, between the two. */
+const SAID = new THREE.Vector3(-0.12, 0.3, 0.1);
 
 export const LIVES = {
   bedside: { chuckles: [3.2, 4.4], sinks: [6.6, 7.6], papers: [4.4, 5.6], large: [4, 5.4], pats: [2.4, 3.2] },
@@ -137,8 +141,8 @@ export function bedside(into) {
   const foot = mesh(new THREE.CylinderGeometry(0.08, 0.19, 0.05, 28), steel);
   foot.position.y = 0.03;
   stool.add(seat, column, lever, foot);
-  const hums = voice({ rings: 2, r: 0.26 });
-  into.add(bake(together(...things, legs, knees)), patient.p, one.p, board, stool, hums);
+  const talk = chat(0.62);
+  into.add(bake(together(...things, legs, knees)), patient.p, one.p, board, stool, talk);
   const [a, q] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const e = new THREE.Euler();
 
@@ -205,10 +209,8 @@ export function bedside(into) {
       hold(patient.to([0.16, 0.67, 0.1]), [[seg(s, 9.7, 10.1), patient.to([HELD[0] + 0.02, HELD[1] - 0.035, HELD[2]])], [story, patient.to([0.3 + 0.1 * grows, 1.06 + 0.1 * grows + 0.04 * Math.sin(it.k * 5), 0.42])]])
     );
     // It is the patient who talks.
-    const mouth = patient.on([0, 1.14, 0.36]);
-    hums.position.set(...mouth);
-    hums.rotation.y = -1.45;
-    hums.say(clock, 0.8 * Math.max(tells, 0.9 * tries));
+    talk.say(v3(...patient.on([0, 1.14, 0.36])).add(SAID), Math.max(tells, tries));
+    talk.scale.x *= -1; // its tail to the one who talks
   };
 }
 

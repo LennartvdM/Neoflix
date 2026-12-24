@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 162. Who speaks, and a phone
+All 47 places upright, as on the owner's phone, for the first time since the heads (147) and the line (157). Expected: heads over the edge. Two: Leiden's first look and "your turn" now have a wider frame (`SIDES` in `captions.js`).
+**And seen there, but true of every screen:** who spoke had rings round the mouth. The head had grown through them: round the table they were a target on somebody's face, and at the bedside, seen from the side, a teal stick.
+First moved clear of the face: hoops still (of three rings the owner once said "these large gyroscope things read poorly"). So they are gone, `voice` with them: like everybody else who talks they have a white balloon.
+Round the table the thought becomes the question (cloud goes, "?" comes, in its place), which is what the words say there: "They ask." At the bedside the patient starts to say something to a doctor who is reading.
+- What was placed against a head before 147 is worth one more look wherever it is only there for a moment: the loggers judge hands, not this.
+**Kept.**
+
 ### 161. Whoever skips a question
 Left over from 160. Expected: one bad hop or two. **Seen**, with all 56 ways from a question to another walked as the site does it (`scripts/travelling-hops.mjs`, ten seconds a unit): up to 19 had a clash, nearly all of them out of
 the first question. He who brings the recording popped up behind the crew there and shot through the back row; the recording went through them too. The way was a matter of the room they come *into*, and only the first look had thought of who stands in the one that is *left*.
