@@ -13,13 +13,14 @@
 import * as THREE from 'three';
 import { HAIR, INK, ROLE, clamp, clay, grow, mesh, mix, seg, slab, span } from '../kit.js';
 import { screenOf } from '../carry.js';
+import { RAIL, makeCot } from '../cot.js';
 import { makeCalendar } from '../calendar.js';
 import { reel } from '../life.js';
 import { AWAY, FIRST, NEAR, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, no, nod, on, saying, touch, yes } from './asks.js';
 
 /** The two of them stand close together. */
 const MUM = { ...FIRST, x: 2.5, z: 0.8 };
-const DAD = { ...SECOND, x: 3.2, z: 0.45, ry: -1.0 };
+const DAD = { ...SECOND, x: 3.45, z: 0.45, ry: -1.0 };
 /** For a study; for a hall. */
 const STUDY = { ...ONE, x: -3.3, z: 0.7, ry: 0.9 };
 const HALL = { ...ONE, x: -3.3, z: 0.7, ry: 0.9 };
@@ -27,7 +28,18 @@ const DAYS = 28;
 
 const out = (who) => ({ ...who, x: -AWAY });
 const comes = (who, k, back) => ({ ...who, x: who.x - 5 * (1 - k), ry: mix((back ? -1 : 1) * (Math.PI / 2), who.ry, k > 0.999 ? 1 : clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
-const parents = (mum, dad) => [mum, dad, out(STUDY), out(HALL)];
+/**
+ * They are with their child, until something is asked of them: `heeds` 0..1.
+ * (It stands before them: "they simply obscure the table", the owner, 2026-12-23, of another one.)
+ */
+const COT = { x: 3.12, z: 1.72 };
+const withChild = (mum, dad, heeds) => {
+  const k = 1 - heeds;
+  const m = { ...mum, ry: mix(mum.ry, 0.42, k), side: mum.side - 0.1 * k, down: mum.down + 0.5 * k, lean: mum.lean + 0.3 * k };
+  const d = { ...dad, ry: mix(dad.ry, -0.12, k), side: dad.side - 0.15 * k, down: dad.down + 0.42 * k, lean: dad.lean + 0.25 * k };
+  return [touch(m, 'l', [COT.x - 0.16, RAIL + 0.12, COT.z - 0.06], k), touch(d, 'l', [COT.x + 0.45, RAIL + 0.05, COT.z - 0.36], k)];
+};
+const parents = (mum, dad, heeds) => [...withChild(mum, dad, heeds), out(STUDY), out(HALL)];
 const NONE = { ...STATE, days: 0, day: 0, dayOn: 0, gives: [0, 0] };
 const PAPER = { ...STATE.board, x: 1.8, y: 0.98, z: 1.15, ry: 0.3 };
 /** One hand each on the sheet between them. */
@@ -51,7 +63,7 @@ const PLACES = [
       ...NONE, kin: face, blind,
       doc: doctor({ asks: ask, turns: 0.7 * turns, pulls, blind }),
       say: { doc: { asks: ask }, 0: { yes: saying(p, 9.9) }, 1: { yes: saying(p, 10.4, 1.1) } },
-      folk: parents(mum, dad),
+      folk: parents(mum, dad, span(p, 3.5, 4.3, 12.4, 13.4)),
     };
   },
   // Vienna
@@ -75,7 +87,7 @@ const PLACES = [
     return {
       ...NONE, board, blind, doc,
       say: { 0: { no: not ? saying(p, 5.2, 1.8) : 0 } },
-      folk: parents(mum, dad),
+      folk: parents(mum, dad, span(p, 0.1, 0.8, 8.4, 9.3)),
     };
   },
   // Philadelphia
@@ -97,7 +109,7 @@ const PLACES = [
       ...NONE, board, blind, doc, wrote, writes,
       days: seg(p, 6.2, 7.0) - seg(p, 19.2, 20), day: DAYS * clamp((p - 7.4) / 4.0) * (1 - seg(p, 19.9, 20)), dayOn: Math.max(p - 11.4, 0),
       say: { doc: { asks: ask }, 0: { yes: saying(p, 15.0) }, 1: { yes: saying(p, 15.5, 1.1) } },
-      folk: parents(mum, dad),
+      folk: parents(mum, dad, span(p, 0.1, 0.8, 5.0, 5.9) + span(p, 12.5, 13.2, 16.9, 17.8)), // (and in between: twenty-eight days beside it)
     };
   },
   // Melbourne
@@ -121,7 +133,7 @@ const PLACES = [
       ...NONE, doc,
       gives: [s.gives, second ? h.gives : 0],
       say: { doc: { asks: ask }, 0: { yes: Math.max(saying(p, s.says), second ? saying(p, h.says) : 0), no: second ? 0 : saying(p, h.says) }, 1: { yes: saying(p, s.says + 0.4, 1.1) }, 2: { study: s.wants }, 3: { hall: h.wants } },
-      folk: [mum, dad, visitor(STUDY, s, true), visitor(HALL, h, second)],
+      folk: [...withChild(mum, dad, span(p, 3.2, 3.9, 7.6, 8.4) + span(p, 11.4, 12.1, 15.8, 16.6)), visitor(STUDY, s, true), visitor(HALL, h, second)],
       cam: { ...STATE.cam, x: 0, tx: 0.05, z: 12.6 },
     };
   },
@@ -136,7 +148,7 @@ const AGAIN = [
   reel((n, r) => [[0, 9.2, mix(1, 3, r(1))], [9.2, 18.4, mix(5, 9, r(2))]], { seed: 16 }),
 ];
 
-const DAYS_AT = { x: 4.0, z: -1.5 };
+const DAYS_AT = { x: 4.2, z: -2.4 }; // (behind the way of the recording, when it goes on)
 
 export default ({ scene }) => asked({
   scene, name: 'family', journey: 3.4, near: NEAR, still: 3.4 + 14.2, places: PLACES, reels: AGAIN,
@@ -144,8 +156,11 @@ export default ({ scene }) => asked({
   props(group, film, wanted) {
     const days = makeCalendar({ word: 'DAY', heads: Array.from({ length: DAYS }, (_, i) => String(i + 1)) });
     const copies = [0, 1].map(() => screenOf(film, 1));
-    group.add(days, ...copies);
-    return (s, { much }) => {
+    const cot = makeCot();
+    group.add(days, ...copies, cot);
+    return (s, { much, clock, far }) => {
+      cot.position.set(COT.x + far, 0, COT.z);
+      cot.sleeps(clock);
       // It is rolled in from the side, as the days begin to count.
       const here = s.days;
       days.visible = here > 0.01 && much > 0.01;

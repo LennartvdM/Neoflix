@@ -29,6 +29,7 @@ import { STAGE, VIEW } from './world.js';
 // Beside the picture, on either side of it; and over it.
 const LEFT = { film: [0.635, 0.51, 0.79], words: [0.05, 0.5, 0.275, 'middle'] };
 const RIGHT = { film: [0.375, 0.51, 0.79], words: [0.685, 0.46, 0.275, 'middle'] };
+const COT = { film: [0.335, 0.52, 0.72], words: [0.7, 0.46, 0.26, 'middle'] };
 const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true, foot: [0.05, 0.175, 0.17] };
 
 const STORY = {
@@ -63,7 +64,8 @@ const ANSWERS = {
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
-  family: [RIGHT, RIGHT, LEFT, RIGHT],
+  // The cot stands at the right: a smaller picture, further to the left.
+  family: [COT, COT, { ...LEFT, film: [0.61, 0.52, 0.73] }, COT],
   // What is thrown away goes off to the left, what stays goes into the cabinet: there.
   // Philadelphia's two hospitals each have their ring of days.
   kept: [
@@ -93,6 +95,7 @@ const SIDES = {
   recorded: [8.2, 0.1], // (everybody at their post, from the counter to the monitor)
   desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
   plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], yours: [8.4, -0.2],
+  'family:0': [8.1, -0.5], 'family:1': [8.1, -0.5], 'family:2': [8.1, -0.5], 'family:3': [9.1, -0.1], // (the cot; and who comes to ask)
   'changed:0': [9.6, -0.35], 'firstlook:3': [8.3, 0],
   'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],
 };

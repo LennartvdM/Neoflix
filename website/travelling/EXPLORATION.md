@@ -57,6 +57,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 144. An outline in their own colour (stills only)
+The owner, 2026-12-24: "Giving the charcters a slightly stronger outline in their own themed colour would be an interesting experiment, you don't have to build it into the animation yet just show me a few screens of various outlines." So nothing in the film has changed. Six rows sent: as it is; A fine (1.6 px); B firm (2.8); C firm and lighter; D firm, only round the outside (3.4); E bold, the same (4.6). Pixels at a picture 620 high.
+- Most is gained by who is pale: the parents and the fourth of the crew come off the wall. Whoever is blue or teal had an edge already.
+- With a line round every part the loose hands become rings; round the outside only, a hand before a body stays quiet.
+- **How:** every mesh of a `person` once more, inside out (`BackSide`), pushed outward along its normal in pixels, drawn after the rest without writing depth; its colour is the tone, deeper (lightness x0.62; C x0.86). Only round the outside: the same, pushed 0.75 back in depth. Near the floor it has to come forward instead, or the floor takes it; from B on there is still a small gap at the feet. The strings of a cap get thick: thinner there.
+**Waits for the owner's pick.**
+
+### 143. The child is there
+All 46 pictures side by side: "The family" was "Your team" once more with other hair. Four people standing about a form, four times. And the one it is about was not there. Expected: that a cot gives the place a face of its own, and the parents something else to do than to be asked.
+- **A cot on wheels stands before them** (`film/cot.js`), the child in it as on the recording beside it. They are with their child, bent over, a hand on it, and look up when something is asked of them; then back. In Philadelphia the twenty-eight days go by like that.
+- It breathes, wriggles, and now and then a fist comes out.
+- The calendar stood exactly on the way the recording takes when it goes on: found because this time I also left in the middle of the counting. Before that way the loose sheets fall through him; behind it nothing is in the way.
+- **A thing at the edge of a scene moves the words.** In the strips all was well; on the page the text ran over his head and the cot. So a smaller picture, further to the left (`COT` in `captions.js`), and on a phone a frame per unit. A strip is not the page: look at both.
+**Kept.**
+
 ### 142. What they put together goes along
 At "What do you record?" Leiden adds the monitor to the picture; one step on it was bare hands again. Expected: that it reads as the same recording, and that the line is too small to see on a carried screen.
 - **From there on it is in Leiden's recording**: a strip along its foot, written as it comes, at all seven questions after it. The room sees it, it goes into the drawer with it, and it is on the family's tablet. When it is on pause, the line stands still too.

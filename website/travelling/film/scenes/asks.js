@@ -189,7 +189,7 @@ function clipboard() {
 /**
  * The scene. `places`: per unit, (p, n, r) => STATE; `reels`: how it is told
  * again (life.js); `folk`: who they are (`person`'s options, `size`);
- * `props(group, film)`: what else there is, `(state, { much, own, clock }) => void`.
+ * `props(group, film)`: what else there is, `(state, { much, clock, far }) => void` (`far`: how far on the ones who are asked still are).
  */
 /** Somebody says something, whatever it is: `.say(where, k)`, `where` just over their head. */
 export function chat(size = 0.9) {
@@ -333,7 +333,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       board.wrote(s.wrote, s.writes ?? 0);
       board.checked(s.checks);
 
-      more?.(s, { much: melts, clock, left, again });
+      more?.(s, { much: melts, clock, left, again, far });
     },
   };
 }

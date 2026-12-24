@@ -690,7 +690,7 @@ export default function kept({ scene }) {
       const lay = seg(lap, land - 1.7, land, ease.sine);
       const asks = span(lap, land - 3.1, land - 1.9, land + 0.6, land + 1.8);
       parents.forEach((p, i) => {
-        const [off, comes] = offstage(now, 2, { t0: JOURNEY - 2.2, takes: 2.4, late: (1 - i) * 0.14, after: i * 0.14 }); // whoever is nearest to the way out goes first
+        const [off, comes] = offstage(now, 2, { t0: JOURNEY - 1.95, takes: 2.4, late: (1 - i) * 0.14, after: i * 0.14 }); // whoever is nearest to the way out goes first
         grow(p, off < 1 ? 1 - now.out : 0, 0.84);
         const side = i ? 1 : -1;
         const to = which ? 0.75 : -0.75;
