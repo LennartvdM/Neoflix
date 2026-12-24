@@ -1,26 +1,36 @@
 /**
  * outline.js — a line round everybody, in their own colour, calmer (the owner, 2026-12-24:
- * a stronger outline "in their own themed colour"; of the stills: "too saturated", and then colour "2").
+ * a stronger outline "in their own themed colour"; of the stills: "too saturated", then colour "2", "3.4 px", "slightly brighter", brightness "2").
  *
  * Round every part of a person (body, head, hands, mask, the camera on their forehead) a
  * second skin is drawn, a little larger and inside out, so only its rim is seen. It is not
  * in any scene: cel.js lays it round who is to be seen for as long as the drawing takes. So
  * nothing that walks through a scene (what fades, casts, or is measured by scripts/travelling-*) finds it.
  *
- *   LINE.wide                how wide, in px on a picture 620 high. 0: none at all, and it costs nothing
+ *   LINE.wide                how wide, in px on a picture 620 high. 0: none at all
  *   lined(mesh, material, on)  this has a line, of that material's colour, whatever that becomes later.
- *                            `on`: it lies on something else (a cap on a head): a line only where there is nothing behind it
+ *                            `on` (one of ON): it lies on something else, and has a line only where that is not right behind it
+ *   crowded(mesh, { on, pale })  the same for many in one mesh: of each their own colour; `pale`: it is the lighter one of a head or a hand
  *   const lines = outlines(); lines.round(scene, camera, high); … ; lines.off()
  */
 import * as THREE from 'three';
 import { HAZE, TELLS } from './haze.js';
 
-export const LINE = { wide: 0, saturation: 0.42, deep: 0.66, dark: 0.3 }; // deep: how light, of what they wear; and never under `dark`
+export const LINE = { wide: 3.4, saturation: 0.42, deep: 0.82, dark: 0.3 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner)
 
-export function lined(mesh, material = mesh.material, on = false) {
+const PALER = 0.72; // how much white there is in the colour of a head (kit.js)
+/** How far behind itself the line is of what lies on a head: a cap and its strings hardly (they also hang before a chair), a mask with its bands more. */
+export const ON = { cap: 0.05, mask: 0.16 };
+
+export function lined(mesh, material = mesh.material, on = 0) {
   mesh.userData.line = material;
   mesh.userData.lineOn = on;
   return mesh;
+}
+
+export function crowded(mesh, { on = 0, pale = false } = {}) {
+  mesh.userData.crowd = pale ? PALER : 0;
+  return lined(mesh, mesh.material, on);
 }
 
 const vertexShader = `
@@ -28,13 +38,30 @@ const vertexShader = `
   #include <fog_pars_vertex>
   #include <clipping_planes_pars_vertex>
   uniform vec2 px;
-  uniform float back;
+  uniform vec3 tone;
+  uniform float back, paler;
+  varying vec3 vTone;
   varying float vBack;
+  // The same hue, calmer and deeper.
+  vec3 line( vec3 c ) {
+    c = pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) );
+    float high = max( c.r, max( c.g, c.b ) ), low = min( c.r, min( c.g, c.b ) ), l = ( high + low ) / 2.0;
+    float to = max( l * ${LINE.deep.toFixed(3)}, ${LINE.dark.toFixed(3)} );
+    return pow( clamp( to + ( c - l ) / max( high - low, 0.001 ) * ( 1.0 - abs( 2.0 * to - 1.0 ) ) * ${LINE.saturation.toFixed(3)}, 0.0, 1.0 ), vec3( 2.2 ) );
+  }
   void main() {
-    vec3 transformed = position;
+    vec3 transformed = position, n = normal, wears = tone;
+    #ifdef USE_INSTANCING
+      transformed = ( instanceMatrix * vec4( position, 1.0 ) ).xyz;
+      n = mat3( instanceMatrix ) * normal;
+    #endif
+    #ifdef USE_INSTANCING_COLOR
+      wears = ( instanceColor - paler ) / ( 1.0 - paler );
+    #endif
+    vTone = line( wears );
     vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );
     gl_Position = projectionMatrix * mvPosition;
-    vec2 out_ = ( projectionMatrix * vec4( normalize( normalMatrix * normal ), 0.0 ) ).xy;
+    vec2 out_ = ( projectionMatrix * vec4( normalize( normalMatrix * n ), 0.0 ) ).xy;
     gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * gl_Position.w;
     vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - back, 1.0 );
     gl_Position.z = deeper.z / deeper.w * gl_Position.w;
@@ -46,65 +73,58 @@ const fragmentShader = `
   #include <common>
   #include <fog_pars_fragment>
   #include <clipping_planes_pars_fragment>
-  uniform vec3 tone, hazeIs;
+  uniform vec3 hazeIs;
+  varying vec3 vTone;
   uniform float haze;
   varying float vBack;
   void main() {
     #include <clipping_planes_fragment>
     float far_ = haze * smoothstep( ${HAZE.from.toFixed(1)}, ${HAZE.to.toFixed(1)}, vBack );
-    gl_FragColor = vec4( mix( tone, hazeIs, far_ ), 1.0 - ${TELLS.toFixed(3)} * far_ );
+    gl_FragColor = vec4( mix( vTone, hazeIs, far_ ), 1.0 - ${TELLS.toFixed(3)} * far_ );
     #include <colorspace_fragment>
     #include <fog_fragment>
   }`;
 
-const ON = 0.16; // how far behind itself the line of such a thing is
-const tones = new Map();
-const hsl = {};
-/** The line that goes with a colour. */
-function toneOf(color) {
-  const key = color.getHex();
-  if (!tones.has(key)) {
-    color.getHSL(hsl, THREE.SRGBColorSpace);
-    tones.set(key, new THREE.Color().setHSL(hsl.h, LINE.saturation, Math.max(hsl.l * LINE.deep, LINE.dark), THREE.SRGBColorSpace));
-  }
-  return tones.get(key);
-}
-
 export function outlines() {
   const all = new THREE.Group();
   all.matrixWorldAutoUpdate = false;
-  const pool = [];
+  const [pool, crowds] = [[], []];
   const hazeIs = new THREE.Color(HAZE.color);
-  const skin = () => {
+  const skin = (many) => {
     const stuff = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs } },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs } },
       vertexShader,
       fragmentShader,
     });
-    const o = new THREE.Mesh(undefined, stuff);
+    const o = many ? new THREE.InstancedMesh(undefined, stuff, 0) : new THREE.Mesh(undefined, stuff);
     o.matrixAutoUpdate = o.matrixWorldAutoUpdate = false;
-    pool.push(o);
+    o.frustumCulled = !many;
+    (many ? crowds : pool).push(o);
     return o;
   };
-  let used = 0;
+  let [used, full] = [0, 0];
   let where = null;
   const look = (o) => {
     if (!o.visible) return;
     const { line } = o.userData;
     const { material: m } = o;
     if (line && !(m.transparent && m.opacity < 0.99)) {
-      const s = pool[used] ?? skin();
-      used += 1;
+      const many = o.isInstancedMesh;
+      const s = many ? (crowds[full++] ?? skin(true)) : (pool[used++] ?? skin(false));
+      if (many) {
+        for (const f of ['instanceMatrix', 'instanceColor', 'count']) s[f] = o[f];
+        s.material.uniforms.paler.value = o.userData.crowd;
+      }
       s.geometry = o.geometry;
       s.matrixWorld.copy(o.matrixWorld);
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not: it leaves no depth.
       s.renderOrder = o.renderOrder + 2;
-      s.material.uniforms.tone.value = toneOf(line.color);
-      s.material.uniforms.back.value = o.userData.lineOn ? ON : 0;
+      s.material.uniforms.tone.value = line.color;
+      s.material.uniforms.back.value = o.userData.lineOn;
       s.material.uniforms.haze.value = m.customProgramCacheKey() === 'haze' ? HAZE.much : 0;
       s.material.clippingPlanes = m.clippingPlanes;
       all.children.push(s);
@@ -129,8 +149,8 @@ export function outlines() {
       where.children.pop();
       where.matrixWorldAutoUpdate = true;
       where = null;
-      all.children.length = used = 0;
+      all.children.length = used = full = 0;
     },
-    dispose: () => pool.forEach((s) => s.material.dispose()),
+    dispose: () => [...pool, ...crowds].forEach((s) => s.material.dispose()),
   };
 }

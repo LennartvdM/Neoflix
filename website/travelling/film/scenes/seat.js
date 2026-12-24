@@ -12,6 +12,7 @@
  * same shapes and tones as `person` in kit.js.
  */
 import * as THREE from 'three';
+import { ON, crowded } from '../outline.js';
 import { BODY, HEAD, INK, PALM, TRUNK, capGeometry, clamp, clay, mix, rnd, seg, v3 } from '../kit.js';
 
 /** Height of the cushion: how far one is lifted while sitting. */
@@ -75,9 +76,13 @@ export function crowd(n, { fine = false } = {}) {
     return m;
   };
   const body = many(lathe(TRUNK, a, b), n);
-  const head = many(new THREE.SphereGeometry(HEAD.r, b, fine ? 20 : 12), n);
-  const cap = many(fine ? capGeometry(8, 24) : capGeometry(7, 18), n);
-  const palm = many(new THREE.SphereGeometry(PALM, 10, 7), n * 2);
+  const head = many(new THREE.SphereGeometry(HEAD.r, 34, 20), n);
+  const cap = many(capGeometry(10, 34), n);
+  const palm = many(new THREE.SphereGeometry(PALM, 18, 12), n * 2);
+  crowded(body);
+  crowded(head, { pale: true });
+  crowded(cap, { on: ON.cap });
+  crowded(palm, { pale: true });
   const shell = many(shellGeometry(fine), n, SEAT);
   const cushion = many(lathe([[0, 0], [0.3, 0.004], [0.395, 0.03], [0.41, 0.1], [0.38, 0.175], [0.25, 0.2], [0, 0.205]], fine ? 14 : 7, fine ? 28 : 16), n, INK.sky);
 

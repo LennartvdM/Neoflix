@@ -54,7 +54,7 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
     head.geometry.userData.asIs = true;
     head.add(locks(hair, { bun }));
   } else {
-    const geo = capGeometry(8, 26);
+    const geo = capGeometry(10, 34);
     geo.userData.asIs = true;
     head.add(mesh(geo, clay(tone)));
   }

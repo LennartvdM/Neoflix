@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151), and with a line six times too thick, only to choose the colour by (round 154). **Colour picked: 2, calmer (0.42).** The width is not picked yet: 1, 1.6, 2.4, 3.4 or 4.8 px (round 155); Claude's own pick: 2.4. (Head size: picked, +70%, built in round 147.)
+- **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,12 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 157. The outline is on
+The owner, 2026-12-24: "3.4 px but i want to asjust brightness, slightly brighter", and of the four rows: "2 for brightness". So `LINE` in `film/outline.js` is 3.4 px, saturation 0.42, lightness x0.82 of what they wear.
+- Seen when it was on everywhere: the full halls had none. Those people are many in one mesh; now each of them has a line in their own colour (`crowded`), reckoned in the shader.
+- A line shows what a shape is made of: heads of eighteen sides were polygons, and strings ended in arrows before a chair. The crowds are rounder now, and what lies on a head has its line at two depths: a cap hardly behind itself, a mask more.
+**Kept.**
 
 ### 156. The outline, ready but not on
 The width is the owner's to pick (155), so nothing is to be seen of it yet. Expected: that everything but the number can be done. `film/outline.js`: `LINE.wide`, 0 for now; put the picked width there and the whole film has it.

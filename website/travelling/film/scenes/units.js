@@ -18,6 +18,7 @@
  * (Which unit watches how is not said here, nor meant: what they do say is in the eight questions.)
  */
 import * as THREE from 'three';
+import { ON, crowded } from '../outline.js';
 import { HEAD, INK, PALM, ROLE, capGeometry, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
@@ -76,9 +77,13 @@ function crowd(who) {
     return m;
   };
   const bodies = make(new THREE.LatheGeometry(lathe, 28), who.length);
-  const heads = make(new THREE.SphereGeometry(HEAD.r, 26, 18), who.length);
-  const caps = make(capGeometry(8, 22), who.length);
+  const heads = make(new THREE.SphereGeometry(HEAD.r, 34, 20), who.length);
+  const caps = make(capGeometry(10, 34), who.length);
   const hands = make(new THREE.SphereGeometry(PALM, 14, 10), who.length * 2);
+  crowded(bodies);
+  crowded(heads, { pale: true });
+  crowded(caps, { on: ON.cap });
+  crowded(hands, { pale: true });
   const c = new THREE.Color();
   who.forEach(({ tone }, i) => {
     bodies.setColorAt(i, c.set(tone));

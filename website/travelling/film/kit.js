@@ -10,7 +10,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { lined } from './outline.js';
+import { ON, lined } from './outline.js';
 
 export const INK = {
   porcelain: '#f6f8fc',
@@ -276,7 +276,7 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   upper.add(head, left, right);
   g.add(body, upper);
   [head, left, right].forEach((o) => lined(o, stuff));
-  head.traverse((o) => o.isMesh && o !== head && lined(o, stuff, true));
+  head.traverse((o) => o.isMesh && o !== head && lined(o, stuff, ON.cap));
   lined(body);
   g.scale.setScalar(size);
   // Whoever stretches or squashes does so in the body: a head this large that goes along with it is an egg.
@@ -313,7 +313,7 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
       if (!g.parts.mask) {
         if (k < 0.01) return g;
         masks ??= maskGeometry();
-        head.add((g.parts.mask = lined(mesh(masks, clay('#a4dce6')), undefined, true)));
+        head.add((g.parts.mask = lined(mesh(masks, clay('#a4dce6')), undefined, ON.mask)));
       }
       const { mask } = g.parts;
       mask.visible = k > 0.01;
