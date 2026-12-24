@@ -30,6 +30,7 @@
  */
 import * as THREE from 'three';
 import { HAIR, HEAD, INK, LARGE, PALM, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, onBody, person, rnd, seg, span, v3 } from './kit.js';
+import { tieOf } from './ties.js';
 import { wide } from './acting.js';
 import { improv, settles, whole } from './improv.js';
 import { ball, hoop, pill, plain, put, slab } from './light.js';
@@ -54,7 +55,7 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
     head.geometry.userData.asIs = true;
     head.add(locks(hair, { bun }));
   } else {
-    const geo = capGeometry(10, 34);
+    const geo = capGeometry(10, 34, tieOf(tone));
     geo.userData.asIs = true;
     head.add(mesh(geo, clay(tone)));
   }

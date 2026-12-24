@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 169. The same quiet string on every cap
+After 168 the hall was right, and the rest still had the bow with loops, one mould for all: most plainly the four in a row in "units", seen from behind. The owner had
+said it of the hall ("i like none or the boes", "too long", "its more about showing its not just a reused asset"); it goes for all of them.
+**Now** every cap in the film has the short strings of `ties.js`; the old bow is gone from `kit.js`. Who wears one colour always ties it one way (`tieOf`), so the one
+we follow has the same in every scene and the regular roles differ; in a row no two neighbours have the same.
+- By the way: at his desk the ends no longer hang into the back of his chair.
+**Kept.**
+
 ### 168. Everybody ties their own (the owner)
 "The cap strings shouldnt clip through the theater seats but it would be funny if they all were wearing caps, varied boe ties", and
 "The strings should have outlines, or thjnner strokes, across all the story".

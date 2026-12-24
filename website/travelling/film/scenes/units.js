@@ -20,6 +20,7 @@
 import * as THREE from 'three';
 import { ON, crowded } from '../outline.js';
 import { HEAD, INK, PALM, ROLE, capGeometry, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
+import { TIES } from '../ties.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -78,16 +79,19 @@ function crowd(who) {
   };
   const bodies = make(new THREE.LatheGeometry(lathe, 28), who.length);
   const heads = make(new THREE.SphereGeometry(HEAD.r, 34, 20), who.length);
-  const caps = make(capGeometry(10, 34), who.length);
+  const caps = make(capGeometry(10, 34, null), who.length);
+  // Next to each other no two are tied the same way.
+  const ties = TIES.map((tied, k) => make(tied(), who.filter((_, i) => i % TIES.length === k).length));
   const hands = make(new THREE.SphereGeometry(PALM, 14, 10), who.length * 2);
   crowded(bodies);
   crowded(heads, { pale: true });
-  crowded(caps, { on: ON.cap });
+  [caps, ...ties].forEach((m) => crowded(m, { on: ON.cap }));
   crowded(hands, { pale: true });
   const c = new THREE.Color();
   who.forEach(({ tone }, i) => {
     bodies.setColorAt(i, c.set(tone));
     caps.setColorAt(i, c);
+    ties[i % ties.length].setColorAt(Math.floor(i / ties.length), c);
     c.lerp(new THREE.Color('#ffffff'), 0.72);
     heads.setColorAt(i, c);
     hands.setColorAt(i * 2, c);
@@ -111,11 +115,11 @@ function crowd(who) {
     root.scale.setScalar(Math.max(size, 0.0001));
     root.updateMatrix();
     put(bodies, i, 0, 0, 0);
-    for (const m of [heads, caps]) put(m, i, Math.sin(look) * 0.05, HEAD.y - down * 0.04 + bob, Math.cos(look) * 0.03 + down * 0.09, look, down * 0.5);
+    for (const [m, n] of [[heads, i], [caps, i], [ties[i % ties.length], Math.floor(i / ties.length)]]) put(m, n, Math.sin(look) * 0.05, HEAD.y - down * 0.04 + bob, Math.cos(look) * 0.03 + down * 0.09, look, down * 0.5);
     put(hands, i * 2, ...onBody(l));
     put(hands, i * 2 + 1, ...onBody(r));
   };
-  g.done = () => [bodies, heads, caps, hands].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+  g.done = () => [bodies, heads, caps, hands, ...ties].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
   return g;
 }
 

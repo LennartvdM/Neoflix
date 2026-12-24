@@ -1,5 +1,5 @@
 /**
- * ties.js — how a cap is tied behind, for a hall full of them
+ * ties.js — how a cap is tied behind
  *
  * The owner, 2026-12-24, of the lecture theatre: "The cap strings shouldnt clip through the theater
  * seats", and everybody's tied in their own way. (First that was six bows, up to a gala bow and a hare: "i like
@@ -7,8 +7,8 @@
  * and it distracts and confuses, its more about showing its not just a reused asset", "too long".) So: two short thin strings and a
  * knot, and small differences. Whoever looks for it sees that no two are the same; nobody else sees anything.
  *
- * Round the origin of a head that looks along +z, as `capGeometry` in kit.js (with `bare`: these are its
- * strings). The knot is just above the back of a seat, and the ends go out over its edge and
+ * On every cap in the film. Who wears one colour ties it one way (`tieOf`): the one we follow has the same in every scene.
+ * Round the origin of a head that looks along +z, as `capGeometry` in kit.js. The knot is just above the back of a seat, and the ends go out over its edge and
  * hang down close behind it (`OVER`): in a hall the desk of the next row is right there. A seat is round (seat.js), so they
  * are free of it wherever the head turns.
  */
@@ -30,7 +30,7 @@ const end = (aside, more = 1) => {
   const tip = line.getPoint(1);
   return [at(new THREE.TubeGeometry(line, 14, THICK, 7)), at(new THREE.SphereGeometry(THICK, 8, 6), tip.x, tip.y, tip.z)];
 };
-const whole = (...parts) => string(mergeGeometries(parts.flat().map((p) => p.toNonIndexed())));
+const whole = (...parts) => string(mergeGeometries(parts.flat()));
 
 /** Every way of tying it there is. */
 export const TIES = [
@@ -41,3 +41,9 @@ export const TIES = [
   () => whole(knot(0.044), end(-0.12, 0.95), end(0.1, 0.8)),
   () => whole(knot(0.04), end(-0.09, 1.1), end(0.03, 0.75)),
 ];
+/** Which of them belongs to whoever wears this colour: the five one sees most (ROLE and the deeper teal, kit.js) all differ. */
+const worn = new THREE.Color();
+export const tieOf = (tone) => {
+  worn.set(tone);
+  return Math.round((worn.r * 31 + worn.g * 17 + worn.b * 7) * 11) % TIES.length;
+};

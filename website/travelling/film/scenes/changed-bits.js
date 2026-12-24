@@ -7,6 +7,7 @@
  */
 import * as THREE from 'three';
 import { capGeometry, clay, hand, mix, person, thread, v3 } from '../kit.js';
+import { tieOf } from '../ties.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
 function lighter(geo) {
@@ -85,7 +86,7 @@ export function figure({ tone, size = 1, hands = true, pose = null }) {
   const p = person({ tone });
   pose?.(p);
   const { head, cap, left, right } = p.parts;
-  cap.geometry = capGeometry(7, 22);
+  cap.geometry = capGeometry(7, 22, tieOf(tone));
   cap.geometry.userData.asIs = true; // it is tilted: not to be made again from its points
   left.visible = right.visible = hands;
   const at = head.position.clone();

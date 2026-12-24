@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ON, lined, string } from './outline.js';
+import { TIES, tieOf } from './ties.js';
 
 export const INK = {
   porcelain: '#f6f8fc',
@@ -166,11 +167,11 @@ export const PALM = 0.09;
  * The cap everyone on a ward wears, round the origin of a head that looks
  * along +z. It leaves the front free, and so a head without a face still
  * shows which way it looks. In the tone of the body. Behind, it is tied:
- * a bow and two ends (the owner, 2026-12-22: "little tied strings behind
- * their caps … available at all times"), part of every cap there is; except
- * `bare`, where they are tied each in their own way (ties.js).
+ * a knot and two ends (the owner, 2026-12-22: "little tied strings behind
+ * their caps … available at all times"), part of every cap there is; `tie` is
+ * which way (ties.js), and null: none, for who has them apart.
  */
-export function capGeometry(steps = 14, sides = 40, { bare = false } = {}) {
+export function capGeometry(steps = 14, sides = 40, tie = 0) {
   const points = [];
   const r = 0.31;
   const [out, end] = [r * 1.055, Math.PI * 0.53];
@@ -178,18 +179,8 @@ export function capGeometry(steps = 14, sides = 40, { bare = false } = {}) {
   // A soft edge, back onto the head.
   for (const [k, a] of [[1.05, 0.04], [1.02, 0.065], [0.97, 0.06]]) points.push(new THREE.Vector2(Math.sin(end + a) * r * k, Math.cos(end + a) * r * k));
   // The lathe wants to go up: from the edge to the crown.
-  return mergeGeometries([string(new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), 0), ...(bare ? [] : bow(steps > 9 ? 2 : 1).map((o) => string(o)))]).scale(LARGE, LARGE, LARGE);
+  return mergeGeometries([string(new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92).scale(LARGE, LARGE, LARGE), 0), ...(tie === null ? [] : [TIES[tie]()])]);
 }
-/** The strings of a cap, tied: a knot, two loops, two ends that hang free of the back. */
-function bow(fine) {
-  const [y, z] = [-0.19, -0.292]; // low, at the neck: higher up, and from the side, it is an ear
-  const knot = new THREE.SphereGeometry(0.034, 7 * fine, 5 * fine).translate(0, y, z);
-  return [knot, ...[-1, 1].flatMap((s) => [
-    new THREE.TorusGeometry(0.05, 0.016, 4 * fine, 9 * fine).scale(1.35, 0.5, 1).translate(s * 0.085, 0, 0).rotateZ(s * -0.5).rotateY(s * 0.35).translate(0, y, z - 0.015),
-    new THREE.CapsuleGeometry(0.02, 0.21 + 0.04 * s, fine, 5 * fine).scale(1, 1, 0.5).translate(0, -0.125 - 0.02 * s, 0).rotateZ(s * 0.3).rotateX(0.55).translate(s * 0.012, y, z - 0.01),
-  ])];
-}
-
 /**
  * What they wear over nose and mouth when they work at the table (the
  * owner, 2026-12-22): three folds, and a band round the head. Between it
@@ -270,7 +261,7 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   );
   const head = ball(HEAD.r, clay(new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.72)));
   head.rotation.order = 'YXZ';
-  const hat = mesh(capGeometry(), stuff);
+  const hat = mesh(capGeometry(14, 40, tieOf(tone)), stuff);
   hat.visible = cap;
   head.add(hat);
   if (locks) head.add(hair(locks, { bun }));

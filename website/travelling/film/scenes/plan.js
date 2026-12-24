@@ -27,6 +27,7 @@
 import * as THREE from 'three';
 import { ROOMS } from '../operator.js';
 import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, onBody, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { tieOf } from '../ties.js';
 import { grasp, hold, poses, wide } from '../acting.js';
 import { BOX, path } from '../hero.js';
 import { headcam } from '../headcam.js';
@@ -243,7 +244,7 @@ export default function plan({ scene }) {
   const heads = TEAM.map((tone, row) => {
     const g = new THREE.Group();
     const head = ball(HEAD.r, clay(new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.72)));
-    g.add(head, mesh(capGeometry(), clay(tone)));
+    g.add(head, mesh(capGeometry(14, 40, tieOf(tone)), clay(tone)));
     g.scale.setScalar(0.56);
     cell(-1, row, g.position).z = 0.17;
     g.position.x += 0.06;

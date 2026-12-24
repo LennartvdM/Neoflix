@@ -110,7 +110,7 @@ faces. What we do learn from it:
   one sees, so a small turn of it is an event. Ours wear a theatre cap in their own
   tone (`person`, `capGeometry` in `kit.js`), which leaves the front free:
   without a face one still sees at once who looks where. It is tied at the
-  back with two strings of its colour; in a hall they are short, lie over the edge of the seat, and differ a little (`ties.js`): not to be noticed, only not copies. **A cap is for who is medical**:
+  back with two short strings of its colour, no bow. They lie over the edge of a seat, and differ a little (`ties.js`): not to be noticed, only not copies. **A cap is for who is medical**:
   patients, families, the janitor have hair (`hair`); a newborn has its own
   little hat. **A mask is for the table**, nowhere else.
 - *Two who stand close and face each other are kissing* (the owner,

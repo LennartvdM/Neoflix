@@ -79,7 +79,7 @@ export function crowd(n, { fine = false } = {}) {
   };
   const body = many(lathe(TRUNK, a, b), n);
   const head = many(new THREE.SphereGeometry(HEAD.r, 34, 20), n);
-  const cap = many(capGeometry(10, 34, { bare: true }), n);
+  const cap = many(capGeometry(10, 34, null), n);
   // Everybody ties it their own way, and whoever sits next to them another.
   const ties = TIES.map((tied) => many(tied(), n));
   const palm = many(new THREE.SphereGeometry(PALM, 18, 12), n * 2);
