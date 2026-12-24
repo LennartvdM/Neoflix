@@ -53,6 +53,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 136. Each into their own room
+Philadelphia and Melbourne on one sheet, like Leiden and Vienna the round before. It showed something the loggers can't see, since nothing goes through anything: at "Who is in the room?" *every* unit first
+filled Leiden's lecture theatre; and when all sat, the theatre sank into the floor and they moved house. (From when all units still sat on the same flat floor.)
+- **They now walk into their own room at once** (`arrive` in `room.js` takes the unit's own places; who sits furthest in goes first). Vienna fills from both sides, all forty-one. In Philadelphia the three who lead it come last,
+  one behind the other, up onto what they stand on. In Melbourne doctors come from the left and nurses from the right, and the second screen slides out from behind the first.
+- It is calm two seconds sooner, too.
+- Going from one unit to another it is as it was: there the change is the point.
+**Kept.**
+
 ### 135. A real ward
 The whole second half on one sheet: every real glimpse is in the story, the questions have none. Expected: one or two in Leiden's answers (the footage is Leiden's, so nowhere else).
 - **Not in the questions.** Beside Leiden's answers there already is a real face from the session film, with what they said, word for word. A second one in the hall says the same twice, and that hall is full. Dropped before it was built.
