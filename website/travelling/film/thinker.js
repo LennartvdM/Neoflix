@@ -17,7 +17,7 @@
  *   one.put(how, clock)          stands, looks, thinks like this (see REST)
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3 } from './kit.js';
+import { INK, LARGE, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 import { wide } from './acting.js';
 
@@ -36,7 +36,7 @@ export const REST = {
 /** A place in the room, from where they stand (`x`, `y`, `z`, `turn`): what their hands want. */
 export const reach = ({ x, y = 0, z, turn = 0 }, [tx, ty, tz]) => {
   const [c, s, dx, dz] = [Math.cos(turn), Math.sin(turn), tx - x, tz - z];
-  return [dx * c - dz * s, ty - y, dx * s + dz * c];
+  return asDrawn([dx * c - dz * s, ty - y, dx * s + dz * c]);
 };
 const HANDS = new Set(['lx', 'ly', 'lz', 'rx', 'ry', 'rz']); // let go at once
 const TAKEN = 0.9; // seconds in which one scene's way becomes the next's
@@ -68,20 +68,23 @@ export function notion(mark) {
 }
 
 /** Where on a head the camera sits. */
-export const BROW = { y: 0.17, z: 0.325 };
+export const BROW = { y: 0.17 * LARGE, z: 0.325 * LARGE };
 /** The camera they wear, for on a head; or in someone's hands (`offer`). No band: it simply sits there (the owner). `.lit(k)`: its light. */
 export function headset() {
   const g = new THREE.Group();
+  const it = new THREE.Group(); // round its own middle
+  it.position.set(0, BROW.y, BROW.z);
+  it.scale.setScalar(LARGE * 0.92);
   const deep = clay('#5068d8'); // it is what this is about: it stands out from whoever wears it
   const body = slab(0.25, 0.165, 0.11, deep, { r: 0.045 });
-  body.position.set(0, BROW.y, BROW.z);
   const eye = glow(INK.mint, 0.8);
   const ring = hoop(0.058, 0.014, clay('#ffffff'));
-  ring.position.set(0.045, BROW.y, BROW.z + 0.058);
+  ring.position.set(0.045, 0, 0.058);
   const lens = ball(0.055, eye);
-  lens.position.set(0.045, BROW.y, BROW.z + 0.052);
+  lens.position.set(0.045, 0, 0.052);
   lens.scale.z = 0.5;
-  g.add(body, ring, lens);
+  it.add(body, ring, lens);
+  g.add(it);
   g.lit = (k) => {
     eye.color.set(INK.sky).lerp(MINT, k);
     eye.emissiveIntensity = 0.8 * k;
@@ -181,8 +184,8 @@ function make(scene) {
     put(how, clock) {
       const k = takes > 0.02 ? clamp((clock - since) / takes) : 1; // (at once is from the first picture on)
       const s = { ...REST, ...how };
-      const was = from || { ...s, size: 0, bubble: 0 };
-      if (k < 1) for (const f in s) s[f] = mix(was[f], s[f], ease.io(HANDS.has(f) ? clamp(k * 2.4) : k));
+      const old = from || { ...s, size: 0, bubble: 0 };
+      if (k < 1) for (const f in s) s[f] = mix(old[f], s[f], ease.io(HANDS.has(f) ? clamp(k * 2.4) : k));
       shown = s;
       seen = clock;
       one.visible = s.size > 0.004;
@@ -207,7 +210,7 @@ function make(scene) {
         const u = (i + 0.75) / 3.3;
         o.visible = b > 0.03 && one.visible;
         o.position.lerpVectors(head, low, u);
-        o.position.y += 0.22 * (1 - u) + 0.02 * Math.sin(clock * 1.3 + i);
+        o.position.y += 0.34 * (1 - u) + 0.02 * Math.sin(clock * 1.3 + i);
         o.scale.setScalar(clamp(b * 1.6));
       });
       need[4] = thought.visible;

@@ -104,8 +104,8 @@ const SENT = [[0.98, 0.34, TINT.teal], [1.42, 0.95, TINT.mist], [1.5, 1.68, TINT
  * behind them. (The owner, of people cut off at its edge: "the table should be in
  * front of them, so they simply obscure the table".)
  */
-const ROUND = { x: 0.12, y: 0.62, half: 1.98, deep: 0.13 };
-const NEAR = { y: 0.15, s: 0.9 };
+const ROUND = { x: 0.12, y: 0.45, half: 1.98, deep: 0.13 };
+const NEAR = { y: 0.15, s: 0.84 };
 
 export function marker() {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(SHEET.w * DOTS), height: Math.round(SHEET.h * DOTS) });
@@ -163,14 +163,21 @@ export function marker() {
   };
 
   /** Someone. `turn`: which way they look, -1 … 1 (the side), 2 from behind. `k`: how far they have been drawn. */
+  // (With the build of everybody in the film, `BUILD` in kit.js; hands are said as on a body that was drawn as high as before, and are never in a head.)
   const who = ({ x, y, s = 1, turn = 0, lean = 0, lx = -0.28, ly = 0.34, rx = 0.28, ry = 0.34, tint = TINT.iris, k = 1, cam = 0 }) => {
     if (k <= 0.01) return;
+    const [hx, hy, r] = [lean * 0.8, 0.645, 0.325];
+    const palm = (px, py) => {
+      const at = [px, py < 0.62 ? py * 0.62 : mix(0.384, 1.0, (py - 0.62) / 0.4)];
+      const d = Math.hypot(at[0] - hx, at[1] - hy);
+      const out = d < r + 0.05 ? (r + 0.05) / Math.max(d, 0.01) : 1;
+      return [hx + (at[0] - hx) * out, hy + (at[1] - hy) * out];
+    };
     inside(x, y, s, () => {
       const pen = 0.03 / s;
       const part = (from, to) => clamp((k - from) / (to - from));
       const top = lean * 0.75;
-      ink([[-0.25, 0.02], [-0.25, 0.14], [-0.2 + 0.4 * top, 0.36], [-0.11 + 0.8 * top, 0.56], [top, 0.62], [0.11 + 0.8 * top, 0.56], [0.2 + 0.4 * top, 0.36], [0.25, 0.14], [0.25, 0.02], [0, -0.025], [-0.25, 0.02]], { b: part(0, 0.5), w: pen, fill: tint });
-      const [hx, hy, r] = [lean * 1.05, 0.79, 0.215];
+      ink([[-0.21, 0.02], [-0.21, 0.1], [-0.17 + 0.4 * top, 0.24], [-0.09 + 0.8 * top, 0.36], [top, 0.39], [0.09 + 0.8 * top, 0.36], [0.17 + 0.4 * top, 0.24], [0.21, 0.1], [0.21, 0.02], [0, -0.025], [-0.25, 0.02]], { b: part(0, 0.5), w: pen, fill: tint });
       dot(hx, hy, r, PAPER, { b: part(0.4, 0.75), w: pen });
       // The cap: over the side they do not look to.
       if (k > 0.75) {
@@ -180,16 +187,16 @@ export function marker() {
         c.clip();
         const f = clamp(turn, -1, 1);
         if (turn > 1) dot(hx, hy, r * 1.1, tint, { w: 0 });
-        else dot(hx - f * 0.17, hy + 0.2 - 0.05 * Math.abs(f), 0.235, tint, { w: pen, b: 1 });
+        else dot(hx - f * 0.257, hy + 0.302 - 0.075 * Math.abs(f), 0.355, tint, { w: pen, b: 1 });
         c.restore();
         dot(hx, hy, r, null, { w: pen });
       }
-      if (cam > 0.01) inside(hx + 0.17 * clamp(turn, -1, 1), hy + 0.07, cam, () => {
+      if (cam > 0.01) inside(hx + 0.26 * clamp(turn, -1, 1), hy + 0.11, cam * 1.25, () => {
         box(0, 0, 0.17, 0.11, { w: pen, fill: PEN });
         dot(0.06 * Math.sign(turn || 1), 0, 0.03, TINT.teal, { w: pen * 0.6 });
       });
-      dot(lx + top * 0.6, ly, 0.062, PAPER, { b: part(0.8, 0.9), w: pen * 0.9 });
-      dot(rx + top * 0.6, ry, 0.062, PAPER, { b: part(0.88, 1), w: pen * 0.9 });
+      dot(...palm(lx + top * 0.6, ly), 0.062, PAPER, { b: part(0.8, 0.9), w: pen * 0.9 });
+      dot(...palm(rx + top * 0.6, ry), 0.062, PAPER, { b: part(0.88, 1), w: pen * 0.9 });
     });
   };
   /** The way the hand goes. */
@@ -219,8 +226,8 @@ export function marker() {
     // ── the table with the child; it goes when it is on film ──
     const work = [seg(u, 7.5, 8.2), seg(u, 0.9, 1.6)];
     if (work[0] < 1) {
-      table(0.42, 0.66, 0.46, work[1], work[0]);
-      child(0.42, 0.68, seg(u, 1.4, 1.75, quick) * (1 - seg(u, 7.5, 7.8)));
+      table(0.42, 0.55, 0.46, work[1], work[0]);
+      child(0.42, 0.57, seg(u, 1.4, 1.75, quick) * (1 - seg(u, 7.5, 7.8)));
     }
     // ── it is all in their head ──
     const cloud = [seg(u, 5.4, 5.95), seg(u, 1.7, 2.4)];
@@ -235,7 +242,7 @@ export function marker() {
     const framed = seg(u, 6.9, 7.4);
     const packed = seg(u, 20.3, 20.7);
     const beam = seg(u, 6.3, 6.7) * (1 - seg(u, 7.4, 7.8));
-    if (beam > 0.01) [[-0.05, 1.3, 0.4], [-0.05, 0.54, -0.4]].forEach(([, y]) => ink([[-0.38, 1.32], [mix(-0.38, -0.07, beam), mix(1.32, y, beam)]], { color: TEAL, w: 0.02, k: 0.8 }));
+    if (beam > 0.01) [[-0.05, 1.3, 0.4], [-0.05, 0.54, -0.4]].forEach(([, y]) => ink([[-0.3, 1.15], [mix(-0.3, -0.07, beam), mix(1.15, y, beam)]], { color: TEAL, w: 0.02, k: 0.8 }));
     const boxes = 1 - seg(u, 22.6, 23.1);
     if (framed > 0 && boxes > 0.01) box(f.x, f.y, f.w * boxes, f.h * boxes, { b: framed, fill: framed < 1 || u < 7.5 ? null : PAPER, w: 0.036 });
     if (u > 6.9 && u < 12.6) dot(f.x + f.w / 2 - 0.12, f.y + f.h / 2 - 0.11, 0.03, TEAL, { color: TEAL, k: (u < 8.6 ? (Math.sin(u * 7) > -0.2 ? 1 : 0.1) : 0) });
@@ -272,7 +279,7 @@ export function marker() {
       if (has) box(p.x - 0.5, 0.88, 0.19, 0.125, { fill: PEN });
       else if (u < 5) {
         const k = seg(u, 4.5, 5.0);
-        box(mix(p.x - 0.5, -0.42, k), mix(0.88, 1.24, k) + 0.35 * Math.sin(Math.PI * k), 0.19, 0.125, { fill: PEN });
+        box(mix(p.x - 0.5, -0.36, k), mix(0.88, 1.15, k) + 0.35 * Math.sin(Math.PI * k), 0.19, 0.125, { fill: PEN });
       }
       asks(p.x, 1.62, 0.9, span(u, 3.3, 3.5, 4.3, 4.5) * (deep ? 0 : 1));
     }
@@ -352,7 +359,7 @@ export function marker() {
     // ── and the one it is about ──
     const cam = seg(u, 4.98, 5.02) * (1 - seg(u, 7.7, 8.0));
     const seat = span(u, 8.8, 9.0, 15.5, 15.8);
-    if (seat > 0.01) ink([[me.x - 0.34, 1.02], [me.x - 0.33, 0.5], [me.x + 0.16, 0.44], [me.x + 0.16, 0.29]], { b: seat, w: 0.03 });
+    if (seat > 0.01) ink([[me.x - 0.36, 0.72], [me.x - 0.33, 0.43], [me.x + 0.16, 0.39], [me.x + 0.16, 0.29]], { b: seat, w: 0.03 });
     who({ ...me, y: me.y + steps(7.8, 8.7) + steps(15.7, 16.4, 4) + steps(20.1, 20.9, 4) + steps(23, 23.6, 3), k: seg(u, 0.3, 1.5), cam });
     if (cam > 0.5) oh(me.x + 0.3, me.y + 1.12, 0.9, span(u, 5.0, 5.12, 5.3, 5.45));
     // What the hand does while it works; and the hand at the board has a pen.

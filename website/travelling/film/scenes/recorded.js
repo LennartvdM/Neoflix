@@ -157,15 +157,15 @@ const BRING = [
 
 // ── who is there ─────────────────────────────────────────────────────
 const PEOPLE = [
-  { at: [-0.84, -1.24], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
-  { at: [0.8, -1.26], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
+  { at: [-0.94, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
+  { at: [0.92, -1.52], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
   { at: [-3.0, -1.0], turn: -1.57, tone: ROLE.nurse, lean: 0.15 }, // at the counter
   { at: [2.65, -0.5], turn: 0.05, tone: ROLE.doctor, lean: 0.25 }, // at the trolley
   { at: [2.55, -2.1], turn: 1.3, tone: '#93a5cf', lean: 0.05 }, // at the monitor
   { at: [-2.1, -2.5], turn: 0.9, tone: ROLE.other, lean: 0.05 }, // with the log
 ];
 /** What they get up for: where they are, `v` seconds into it (`r`: which way they face, never the long way round). */
-const BEDSIDE = { x: -1.95, z: -0.5, r: 1.25 };
+const BEDSIDE = { x: -2.2, z: -0.5, r: 1.25 };
 const at_ = (i) => ({ x: PEOPLE[i].at[0], z: PEOPLE[i].at[1], r: PEOPLE[i].turn });
 const ERRANDS = {
   // From the counter: something for whoever is at the head, a hand on the child, and back.
@@ -181,7 +181,7 @@ const WATCH = improv(Object.fromEntries(Object.entries(ERRANDS).map(([name, { la
 /** `x`, `y`, `z` as whoever stands like `s` has it. */
 const from_ = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 /** What is lying on the counter, and who takes it along. */
-const COUNTER = { x: -3.98, y: 1.04, z: -1.0 };
+const COUNTER = { x: -3.98, y: 0.68, z: -1.0 };
 const TRAY = [COUNTER.x + 0.2, COUNTER.y + 0.05, COUNTER.z + 0.05];
 /** Where the child's face is, and where each lays their hands (left, right). */
 const FACE = [-0.34, 1.17, -0.14];
@@ -195,7 +195,7 @@ const CHILD = [0, 1.14, -0.1];
 const POST = { x: -1.42, z: 0.5, tall: 2.3 };
 const DOCK = v3(POST.x + 0.2, POST.tall + 0.06, POST.z);
 const SCREENED = { x: 3.95, y: 2.0, z: -1.85, ry: -0.5 }; // the monitor's face
-const TROLLEY = { x: 2.85, y: 0.98, z: 0.62 };
+const TROLLEY = { x: 2.85, y: 0.62, z: 0.62 };
 /** Where thing `i` lies on it. */
 const lies = (i) => [TROLLEY.x + ((i % 3) - 1) * 0.46, TROLLEY.y + 0.14, TROLLEY.z + (i < 3 ? -0.17 : 0.2)];
 
@@ -567,7 +567,7 @@ export default function recorded({ scene }) {
   ), stuff);
   trolley.position.set(TROLLEY.x, 0, TROLLEY.z);
   const counter = bake(all(
-    put(slab(1.9, 0.94, 0.72, clay('#dbe4f7'), { r: 0.08 }), 0, 0.47, 0, 0, Math.PI / 2), put(slab(2.0, 0.82, 0.07, clay(WHITE), { r: 0.08 }), 0, COUNTER.y - 0.05, 0, Math.PI / 2, 0, Math.PI / 2),
+    put(slab(1.9, 0.58, 0.72, clay('#dbe4f7'), { r: 0.08 }), 0, 0.29, 0, 0, Math.PI / 2), put(slab(2.0, 0.82, 0.07, clay(WHITE), { r: 0.08 }), 0, COUNTER.y - 0.05, 0, Math.PI / 2, 0, Math.PI / 2),
     put(rod(0.1, 0.34, clay(MINT)), -0.12, 1.2, -0.72), put(rod(0.045, 0.1, clay(IRIS)), -0.12, 1.42, -0.72), put(rod(0.08, 0.26, clay(WHITE)), 0.06, 1.16, -0.5), put(rod(0.04, 0.08, clay(TEAL)), 0.06, 1.33, -0.5), put(slab(0.34, 0.26, 0.3, clay(SKY), { r: 0.05 }), -0.08, 1.17, 0.66),
   ), stuff);
   counter.position.set(COUNTER.x, 0, COUNTER.z);
@@ -728,7 +728,7 @@ export default function recorded({ scene }) {
       p.parts.head.position.y -= 0.06 * works_ * (1 - walks);
       const busy = 1.4 * busy_ * works_;
       const one = { x: at[0], z: at[1], turn: p.rotation.y, lean: p.rotation.x / 0.3 };
-      const on = ([x, y, z], more = 0) => grasp(one, [x, y, z + more]).map((w) => w / SIZE);
+      const on = ([x, y, z], more = 0) => grasp(one, [x, y, z + more], SIZE);
       const [hl, hr] = TOUCH[Math.min(i, 2)];
       const rest = [[-0.4, 0.55, 0.14], [0.4, 0.55, 0.14]];
       const me = { x: at[0], z: at[1], r: p.rotation.y };

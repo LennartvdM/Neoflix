@@ -10,7 +10,7 @@ import { INK, breath, clay, grow, infant, mesh, rim, slab, span } from './kit.js
 import { ball, pill } from './light.js';
 import { improv } from './improv.js';
 
-const [L, W, TOP] = [1.3, 0.74, 0.62];
+const [L, W, TOP] = [1.3, 0.74, 0.42];
 export const RAIL = TOP + 0.2;
 export function makeCot({ seed = 5 } = {}) {
   const g = new THREE.Group();

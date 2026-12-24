@@ -18,7 +18,7 @@
  * (Which unit watches how is not said here, nor meant: what they do say is in the eight questions.)
  */
 import * as THREE from 'three';
-import { HEAD, INK, ROLE, capGeometry, clamp, clay, ease, mesh, mix, person, pill, seg, slab, span } from '../kit.js';
+import { HEAD, INK, PALM, ROLE, capGeometry, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -40,13 +40,13 @@ const S = 0.7; // how large it is, carried
 const HALL = { x: 1.8, y: 3.05, z: -2.2, turn: -0.06, s: 0.8 };
 const ROWS = [-0.35, 0.45, 1.25];
 const STEP = 0.26; // each row a step higher: a lecture theatre
-const SEATS = ROWS.flatMap((z, n) => [-1, 0, 1, 2].map((i) => ({ x: HALL.x + (i - 0.5) * 0.62 + (n % 2 ? 0.12 : -0.12), y: n * STEP, z })));
+const SEATS = ROWS.flatMap((z, n) => [-1, 0, 1, 2].map((i) => ({ x: HALL.x + (i - 0.5) * 0.68 + (n % 2 ? 0.12 : -0.12), y: n * STEP, z })));
 /** Beside it, whoever brought it. */
-const TELLS = { x: 0.12, z: -1.55 };
+const TELLS = { x: 0.02, z: -1.75 };
 /** The others: what it is on, how large, and how it is held; recording `take` is on it. */
-const TABLET = { x: -3.3, y: 1.12, z: 0.72, s: 0.27, rx: -0.42, take: 1 };
-const PC = { x: -1.12, y: 1.62, z: -0.95, s: 0.4, turn: -0.12, take: 2 };
-const PHONE = { x: 3.3, y: 1.32, z: 1.25, s: 0.17, turn: 0.62, rx: -0.12, take: 3 };
+const TABLET = { x: -3.3, y: 0.74, z: 1.0, s: 0.27, rx: -0.62, take: 1 };
+const PC = { x: -1.12, y: 1.3, z: -0.95, s: 0.4, turn: -0.12, take: 2 };
+const PHONE = { x: 3.42, y: 0.98, z: 1.32, s: 0.17, turn: 0.62, rx: -0.12, take: 3 };
 /** Who watches: two, one, one. */
 const PAIR = [{ x: -4.02, z: 0.6, tone: ROLE.nurse }, { x: -2.58, z: 0.55, tone: ROLE.doctor }];
 const ALONE = { x: -1.88, z: -0.1, y: 0.16, tone: ROLE.guide };
@@ -78,7 +78,7 @@ function crowd(who) {
   const bodies = make(new THREE.LatheGeometry(lathe, 28), who.length);
   const heads = make(new THREE.SphereGeometry(HEAD.r, 26, 18), who.length);
   const caps = make(capGeometry(8, 22), who.length);
-  const hands = make(new THREE.SphereGeometry(0.085, 14, 10), who.length * 2);
+  const hands = make(new THREE.SphereGeometry(PALM, 14, 10), who.length * 2);
   const c = new THREE.Color();
   who.forEach(({ tone }, i) => {
     bodies.setColorAt(i, c.set(tone));
@@ -107,8 +107,8 @@ function crowd(who) {
     root.updateMatrix();
     put(bodies, i, 0, 0, 0);
     for (const m of [heads, caps]) put(m, i, Math.sin(look) * 0.05, HEAD.y - down * 0.04 + bob, Math.cos(look) * 0.03 + down * 0.09, look, down * 0.5);
-    put(hands, i * 2, ...l);
-    put(hands, i * 2 + 1, ...r);
+    put(hands, i * 2, ...onBody(l));
+    put(hands, i * 2 + 1, ...onBody(r));
   };
   g.done = () => [bodies, heads, caps, hands].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
   return g;
@@ -133,14 +133,14 @@ function furniture() {
   const pole = (r, h, x, z) => at(pill(r, h, sky), x, h / 2, z);
   return bake(together(
     // The desk, and a stool.
-    flat(1.9, 0.72, 0.08, white, PC.x - 0.05, 0.86, PC.z + 0.1), flat(0.1, 0.62, 0.82, iris, PC.x - 0.92, 0.42, PC.z + 0.1), flat(0.1, 0.62, 0.82, iris, PC.x + 0.82, 0.42, PC.z + 0.1),
-    round(0.2, 0.03, sky, PC.x, 0.915, PC.z - 0.03), at(pill(0.045, 0.5, sky), PC.x, 1.1, PC.z - 0.08), flat(0.62, 0.2, 0.03, mist, PC.x - 0.28, 0.92, PC.z + 0.34),
-    round(0.07, 0.15, iris, PC.x + 0.62, 0.975, PC.z + 0.3),
+    flat(1.9, 0.72, 0.08, white, PC.x - 0.05, 0.54, PC.z + 0.1), flat(0.1, 0.62, 0.5, iris, PC.x - 0.92, 0.26, PC.z + 0.1), flat(0.1, 0.62, 0.5, iris, PC.x + 0.82, 0.26, PC.z + 0.1),
+    round(0.2, 0.03, sky, PC.x, 0.595, PC.z - 0.03), at(pill(0.045, 0.5, sky), PC.x, 0.78, PC.z - 0.08), flat(0.62, 0.2, 0.03, mist, PC.x - 0.28, 0.6, PC.z + 0.34),
+    round(0.07, 0.15, iris, PC.x + 0.62, 0.655, PC.z + 0.3),
     round(0.27, 0.07, sky, ALONE.x, ALONE.y - 0.03, ALONE.z), round(0.22, 0.05, mist, ALONE.x, 0.025, ALONE.z),
     // The hall.
     pole(0.05, HALL.y, HALL.x, HALL.z - 0.14), round(0.27, 0.07, sky, HALL.x, 0.035, HALL.z - 0.14),
-    ...ROWS.flatMap((z, n) => [flat(2.75, 0.24, 0.05, white, HALL.x, 0.6 + n * STEP, z - 0.42), flat(2.6, 0.05, 0.5, iris, HALL.x, 0.33 + n * STEP, z - 0.46)]),
-    ...[1, 2].map((n) => at(slab(2.95, STEP, ROWS[2] + 0.42 - (ROWS[n] - 0.38), n % 2 ? mist : white, { r: 0.03, bevel: 0.015 }), HALL.x, (n - 0.5) * STEP, (ROWS[2] + 0.42 + ROWS[n] - 0.38) / 2)),
+    ...ROWS.flatMap((z, n) => [flat(2.95, 0.24, 0.05, white, HALL.x, 0.42 + n * STEP, z - 0.42), flat(2.8, 0.05, 0.34, iris, HALL.x, 0.23 + n * STEP, z - 0.46)]),
+    ...[1, 2].map((n) => at(slab(3.15, STEP, ROWS[2] + 0.42 - (ROWS[n] - 0.38), n % 2 ? mist : white, { r: 0.03, bevel: 0.015 }), HALL.x, (n - 0.5) * STEP, (ROWS[2] + 0.42 + ROWS[n] - 0.38) / 2)),
   ));
 }
 
@@ -246,7 +246,7 @@ export default function units({ scene }) {
       const puts = (i, s, [x, y, z], { l, r, mine = -1, sways = 0.1 } = {}) => {
         const turn = s.turn ?? facing([s.x, s.z], [x, z]);
         const [gx, gy] = glances(clock + i * 3.1, [[0, 0], [sways, 0.03], [-sways, 0.05], [0, 0.08]], { seed: 80 + i, every: [2.5, 8], takes: 0.6 });
-        const dips = Math.atan2((s.y ?? 0) + 1.15 - y, Math.hypot(x - s.x, z - s.z));
+        const dips = Math.atan2((s.y ?? 0) + HEAD.y - y, Math.hypot(x - s.x, z - s.z));
         const k = mine === sees ? us : 0;
         const by = clamp(near(facing([s.x, s.z], [0, 15]) - turn), -2.6, 2.6);
         folk.put(i, {
@@ -273,7 +273,7 @@ export default function units({ scene }) {
       const types = Math.max(0, Math.sin(clock * 0.5)) * (1 - creeps);
       const sits = { x: ALONE.x + 0.12 * creeps, y: ALONE.y, z: ALONE.z - 0.14 * creeps, lean: 0.2 + 1.0 * creeps };
       sits.turn = facing([sits.x, sits.z], [PC.x - 0.1, PC.z]);
-      const keys = (x) => grasp(sits, [PC.x - 0.28 + x, 0.99 + 0.02 * Math.sin(clock * 5 + x * 20) * types, PC.z + 0.4]);
+      const keys = (x) => grasp(sits, [PC.x - 0.28 + x, 0.67 + 0.02 * Math.sin(clock * 5 + x * 20) * types, PC.z + 0.4]);
       puts(2, sits, [PC.x, PC.y - 0.1, PC.z], { mine: 1, l: keys(-0.18), r: keys(0.18) });
       // And one with a phone.
       const walker = { x: WALKER.x, z: WALKER.z, turn: PHONE.turn + Math.PI, lean: 0.15 - 0.5 * far + 0.4 * close };
@@ -284,7 +284,7 @@ export default function units({ scene }) {
       SEATS.forEach((seat, n) => {
         const beside = Math.abs(n - asker) === 1 && n >> 2 === asker >> 2;
         const up = n === asker ? asks : 0;
-        puts(HALL_FROM + n, { x: seat.x, y: seat.y + 0.06 * up, z: seat.z, size: 0.78, look: beside ? Math.sign(asker - n) * -0.8 * asks : 0, lean: 0.05 }, [HALL.x, HALL.y - 0.4, HALL.z], { sways: 0.14, r: up ? hold([0.4, 0.55, 0.12], [[up, [0.44, 1.5 + 0.03 * Math.sin(act.k * 6), 0.1]]]) : null });
+        puts(HALL_FROM + n, { x: seat.x, y: seat.y + 0.06 * up, z: seat.z, size: 0.74, look: beside ? Math.sign(asker - n) * -0.8 * asks : 0, lean: 0.05 }, [HALL.x, HALL.y - 0.4, HALL.z], { sways: 0.14, r: up ? hold([0.4, 0.55, 0.12], [[up, [0.44, 1.5 + 0.03 * Math.sin(act.k * 6), 0.1]]]) : null });
       });
       folk.done();
       folk.visible = out < 0.99;

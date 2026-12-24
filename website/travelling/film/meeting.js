@@ -16,8 +16,8 @@ import { INK, ROLE, clay, grow, mesh, pill, person } from './kit.js';
 
 /** Who comes: the one whose film it is, the colleague who saw it first (peer.js), and those it was about from the start (beside.js). */
 export const TEAM = [ROLE.doctor, ROLE.nurse, ROLE.other, ROLE.guide, '#a5b4f5'];
-export const TABLE = { x: 0, y: 0.8, z: 0.75, r: 1.75 };
-export const STOOL = 0.27; // how much higher than standing
+export const TABLE = { x: 0, y: 0.53, z: 0.75, r: 1.75 };
+export const STOOL = 0.18; // how much higher than standing
 /** Round the table, from where it is nearest to us; in front it stays free, so that we see what they see. */
 const SEATS = [0.222, 0.362, -0.383, -0.217, 0.07].map((k) => k * Math.PI * 2);
 /** Over head `i`: of those at the back a little to the side and higher, so that no one hangs before another, or before the screen. */
@@ -48,10 +48,10 @@ function make() {
   const people = SEATS.map((a, i) => {
     const [x, z] = [TABLE.x + Math.sin(a) * (TABLE.r + 0.42), TABLE.z + Math.cos(a) * (TABLE.r + 0.42)];
     const stool = new THREE.Group();
-    const seat = mesh(new THREE.CylinderGeometry(0.4, 0.37, 0.1, 40), clay('#c6d1f6'));
+    const seat = mesh(new THREE.CylinderGeometry(0.36, 0.33, 0.08, 40), clay('#c6d1f6'));
     seat.position.y = STOOL - 0.03;
-    const leg = pill(0.07, 0.1, clay('#a9b8ea'));
-    leg.position.y = 0.13;
+    const leg = pill(0.07, 0.04, clay('#a9b8ea'));
+    leg.position.y = 0.09;
     const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), clay('#a9b8ea'));
     base.position.y = 0.025;
     stool.add(seat, leg, base);

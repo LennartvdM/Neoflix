@@ -30,7 +30,7 @@
  * tries one of the three once more, the camera comes by again.
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, veil } from '../kit.js';
+import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, onBody, person, pill, rnd, seg, slab, span, v3, veil, asDrawn } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { worn } from '../thinker.js';
@@ -66,7 +66,7 @@ const at = v3();
 const near = (p, of, x, y, z) => {
   p.updateWorldMatrix(true, true);
   of.updateWorldMatrix(true, false);
-  return p.parts.upper.worldToLocal(of.localToWorld(at.set(x, y, z))).toArray();
+  return asDrawn(p.parts.upper.worldToLocal(of.localToWorld(at.set(x, y, z))).toArray());
 };
 /** Somebody stands there: turned, on foot as far as `walks`, with a life of their own as far as `free`. */
 function stands(p, { x, z, turn, walks = 0, look = 0, down = 0, lean = 0 }, own, free = 0) {
@@ -543,7 +543,7 @@ function drape() {
 }
 
 
-const TABLE = { x: 0, y: 0.6, z: 1.0 };
+const TABLE = { x: 0, y: 0.4, z: 1.0 };
 const TROLLEY = { x: 2.35, y: 0.5, z: 1.15 };
 const STAND = { x: 1.14, z: 0.62 };
 const EVERY = 5.6; // so long after one the next is fetched
@@ -674,7 +674,7 @@ function vienna(film) {
 const VISIT = 17.5;
 const VISITS = [46, 47].map((seed) => reel((n, r) => [[0, VISIT, mix(4, 9, r(1))]], { seed }));
 /** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
-const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
+const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), onBody([x, y, z])[1], s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 
 /** Whoever walks off (`gone`) takes along what they had in their hand: `o`, to `x`, `y`, `z` of theirs. */
 function takes(p, o, gone, x, y, z) {
@@ -773,7 +773,7 @@ function board() {
   return g;
 }
 
-const CRATE = { x: 1.0, y: 0.48, z: 1.3 };
+const CRATE = { x: 1.0, y: 0.34, z: 1.3 };
 function crate() {
   const g = new THREE.Group();
   const what = new THREE.Group();
@@ -847,7 +847,7 @@ function crate() {
   const tip = v3();
   // From the left, past the recording, round the table; the box; and back out.
   const way = poses([
-    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.45 }, ease.sine], [6.7, { x: CRATE.x + 0.7, z: 0.45 }, (k) => k], [7.2, { x: CRATE.x + 1.15, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.15, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
+    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.25 }, ease.sine], [6.7, { x: CRATE.x + 0.75, z: 0.25 }, (k) => k], [7.2, { x: CRATE.x + 1.27, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.27, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
   ]);
   const turn = poses([
     [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.4, { r: 1.5 }],
@@ -900,7 +900,7 @@ function crate() {
 
 // ── and who is still watching ─────────────────────────────────────────
 /** Philadelphia and Melbourne: they have not got there yet, but they are at it. Two before the recording, and they talk about what they see. */
-const WATCH = [{ x: -2.3, z: 0.45, r: 2.1, tone: ROLE.nurse }, { x: -1.45, z: 1.08, r: 2.6, tone: ROLE.other }];
+const WATCH = [{ x: -2.22, z: 0.52, r: 2.1, tone: ROLE.nurse }, { x: -1.42, z: 1.12, r: 2.6, tone: ROLE.other }];
 const TALK = improv({ asks: [3.4, 4.6], points: [3.6, 5], tells: [3.8, 5.4], nods: [2.2, 3] }, { seed: 48, pause: [1.2, 3.6] });
 function watchers() {
   const g = new THREE.Group();
@@ -931,7 +931,7 @@ function watchers() {
       const hand = i ? 1 : 0;
       p.updateMatrixWorld(true);
       const spot = p.parts.upper.worldToLocal(to.set(screen.x - 0.35 + far, 1.75, screen.z + 0.3).add(g.getWorldPosition(v3())));
-      const reach = spot.setLength(1.12).toArray();
+      const reach = asDrawn(spot.setLength(1.0).toArray());
       p.hands(
         hold(p.rest[0], [[hand ? 0 : points, reach], [mine ? is('tells') : 0, [-0.42, 0.8 + 0.05 * Math.sin(it.k * 4.2), 0.42]]]),
         hold(p.rest[1], [[hand ? points : 0, reach], [mine ? is('asks') : 0, [0.42, 0.85, 0.42]]]),

@@ -280,7 +280,7 @@ export default function shown({ scene }) {
         p.look(turn + own.look * come, bow + own.down * 0.6 * come).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
       });
       const rock = 0.05 * Math.sin(clock * 0.7);
-      child.position.set(0.04 + rock, 0.5 + 0.26 * lift + 0.015 * b1, 0.34 + 0.04 * lift);
+      child.position.set(0.04 + rock, 0.3 + 0.2 * lift + 0.015 * b1, 0.4 + 0.04 * lift);
       child.rotation.set(0.75 + 0.15 * down, -0.42, -0.2 + rock);
       child.breathe(b1);
       child.parts.heart.scale.multiplyScalar(1.25);
@@ -346,7 +346,7 @@ export default function shown({ scene }) {
       const nods = 0.3 * talk * L * Math.max(Math.sin(said * 5), 0);
       nurse.look((0.32 * Math.sin(clock * 6.5) * denies) + own.look * (1 - writes) + 0.5 * sticks * L, own.down * 0.6 + 0.8 * writes + nods + 0.5 * (1 - over) * L).lean(0.1 + 0.3 * span(T, 0.3, 1.1, 2, 2.9) * L).bob(clock, 3);
       const stand = { x: me.x, y: nurse.position.y, z: me.z, turn: me.turn, lean: nurse.rotation.x / 0.3 };
-      const reach = (p) => grasp(stand, [p.x, p.y, p.z]).map((v_) => v_ / NURSE);
+      const reach = (p) => grasp(stand, [p.x, p.y, p.z], NURSE);
 
       // The copy is in their hands, goes over his head, and is his.
       copy.visible = L * here > 0.01;

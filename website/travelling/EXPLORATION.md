@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144) and head size (1 to 5, round 145)**: stills sent on 2026-12-24. Claude's own pick: outline A, head +20%.
+- **Outline (A to E, round 144)**: stills sent on 2026-12-24, not picked yet. Claude's own pick: A. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,17 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 147. Heads 70% larger, on small bodies: for real
+The owner, 2026-12-24, on the stills of round 145: "yeah 70% looks best. The reason it works is that you go all the way with it, anything less looks like you fumbled real proportions." And: "these new creatures will need their own proportioned furniture, but culturally they're the same thing so no need to reinvent everything."
+- **One place says how they are built** (`BUILD`, kit.js): head × 1.7, body × 0.68, all of them × 0.82, so that they keep their places and paths. Caps, masks, strings and the camera on the brow go along.
+- **The gestures did not have to be made again.** Where a hand goes is still written as on the old body; `onBody` puts it on this one (and never in a head), `asDrawn` is the way back for a hand that holds something in the room. Whoever squashes or stretches does so in the body: a head this large that goes along is an egg.
+- **The furniture is the same, at their size:** tables, desks, stools, the bed, the cot, the counter and the trolley come to under a chin (a chin is at 0.48 now). The coffee machine stayed as large as it was.
+- **Those drawn on the whiteboard** (marker.js) have the same build; so has the table they sit round.
+- **The corridor** (first person): heads as large as these need more floor, and `travelling-corridors.mjs` stopped the build over three passers-by. The one with the walking frame, the janitor and the children keep closer together now; doors, ceiling and handrail are lower. The height of the eyes is as it was: the hands are placed for it.
+- **The flow logger measured people as they used to be**, and found little. With the new outline (`PERSON`) it found 32 things over the three longest ways; what was plainly more than a graze has been moved: apart at the table and between the bars, off the wall in the corridor, further round the table with a copy.
+- Still in its list: a few short ones of 0.1 to 0.3, not to be seen on the photographs, or gone in a tenth of a second.
+- Looked at: every scene in stills, the questions on the page at 927 wide, the opening at 1440, 927 and 384.
 
 ### 146. "What changed": Philadelphia and Melbourne are at it
 The last question, and in two of the four units the room stood empty for seconds at a time: the one with the sheet or the watering can comes, and goes. Expected: with somebody there all the time "not here yet" reads as "busy with it" instead of "nobody home".

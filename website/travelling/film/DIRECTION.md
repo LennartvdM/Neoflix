@@ -103,8 +103,11 @@ faces. What we do learn from it:
 
 - **What people at work recognise** is the subject, with the relief of "so
   it is not just us".
-- **Large heads on small, plain bodies.** A head is most of what one sees,
-  so a small turn of it is an event. Ours wear a theatre cap in their own
+- **Very large heads on small, plain bodies** (the owner, 2026-12-24: "you go
+  all the way with it, anything less looks like you fumbled real
+  proportions"). `BUILD` in `kit.js` is the one place that says how large;
+  a chin is at 0.48, so furniture stays under that. A head is most of what
+  one sees, so a small turn of it is an event. Ours wear a theatre cap in their own
   tone (`person`, `capGeometry` in `kit.js`), which leaves the front free:
   without a face one still sees at once who looks where. It is tied at the
   back with two strings of its colour. **A cap is for who is medical**:

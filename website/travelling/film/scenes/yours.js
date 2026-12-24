@@ -30,7 +30,7 @@
  * phone, once in a while, thinks about falling over. Never the same twice.
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
+import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave, onBody } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { AGAIN, broll } from '../broll.js';
@@ -54,7 +54,7 @@ const runs = poses([
   [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],
 ]);
 const PUTS = [WAITS + ARRIVES + 0.75, WAITS + ARRIVES + 1.25];
-const PHONE = { x: 1.85, y: 0.66, z: 2.2, rx: -0.12, ry: 0.16, w: 0.36, h: 0.3 }; // w, h: of the screen
+const PHONE = { x: 1.85, y: 0.5, z: 2.2, rx: -0.12, ry: 0.16, w: 0.36, h: 0.3 }; // w, h: of the screen
 
 /** The same three as at the beginning (`moment`): where they stand, and which way. The second is the one who
  * stood behind that back, and gave them the camera (`offer`): who else would set the phone upright. */
@@ -287,7 +287,7 @@ export default function yours({ scene }) {
           const both = seg(out_, 0.6, 1);
           p.hands(l.map((v, d) => mix(v, [at_[0] - 0.3, at_[1], at_[2]][d], both)), at_);
           p.updateMatrixWorld(true);
-          gift.position.copy(group.worldToLocal(p.parts.upper.localToWorld(tip.set(at_[0] - 0.15 * both, at_[1] + 0.05 + 0.12 * both, at_[2] + 0.03 * both))));
+          gift.position.copy(group.worldToLocal(p.parts.upper.localToWorld(tip.set(...onBody([at_[0] - 0.15 * both, at_[1] + 0.05 + 0.12 * both, at_[2] + 0.03 * both])))));
           gift.rotation.set(-0.1 - 0.42 * both, // on their hands, not before their eye: it is for you
             p.rotation.y + 0.1, 0.06 * Math.sin(clock * 1.3) * both);
           return;

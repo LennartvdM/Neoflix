@@ -24,11 +24,11 @@ import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
 
 const D = 14; // from crossing to crossing
-const [W, H] = [1.75, 3.3]; // half the width; the height
+const [W, H] = [1.75, 2.9]; // half the width; the height
 const WALL = 0.3;
 const LAP = 0.03; // pieces overlap, or the light shines through between them
 const DOORS = [2.7, 5.35, D - 5.35, D - 2.7]; // along a corridor; both sides
-const DOOR = { w: 1.24, h: 2.3 };
+const DOOR = { w: 1.24, h: 1.95 };
 const PACE = 1.22; // not in a rush
 const SPARE = 0.95; // room they leave between their own middle and anyone's side
 const BEND = 1.1; // how early they cut a corner
@@ -92,8 +92,8 @@ export function corridors({ near, end }) {
       for (let i = 0; i < edges.length; i += 2) {
         const [a, b] = [edges[i], edges[i + 1]];
         block(parts, turn, WALL, H + 0.1, b - a + LAP, wall, x, H / 2, (a + b) / 2, 'x');
-        block(parts, turn, 0.05, 0.8, b - a + LAP, low, side * W, 0.4, (a + b) / 2, 'xy');
-        block(parts, turn, 0.08, 0.09, b - a + LAP, white, side * (W - 0.05), 1.0, (a + b) / 2, 'xy');
+        block(parts, turn, 0.05, 0.62, b - a + LAP, low, side * W, 0.31, (a + b) / 2, 'xy');
+        block(parts, turn, 0.08, 0.09, b - a + LAP, white, side * (W - 0.05), 0.78, (a + b) / 2, 'xy');
       }
       own.forEach((z, i) => {
         block(parts, turn, WALL, H - DOOR.h + 0.1, DOOR.w + LAP, wall, x, (H + DOOR.h) / 2, z, 'x');

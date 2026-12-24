@@ -153,7 +153,7 @@ const TAKES = [[10.0, 11.75], [11.15, 11.95, 12.85], [12.1, 13.45]];
 const SHELVED = [13.45, 13.75, 14.0, 14.2];
 const HANDED = 11.6;
 const LANDS = [HANDED, TAKES[1][2]];
-const AT = { group: { x: -2.6, z: -1.5, turn: -1.9 }, cabinet: { x: 3.9, z: -0.72, turn: 4.03 } };
+const AT = { group: { x: -2.34, z: -1.24, turn: -1.9 }, cabinet: { x: 3.9, z: -0.72, turn: 4.03 } };
 /** Who goes to the cabinet waits until the other one has come down on the world: their seconds run this much behind. */
 const WAITS = 0.6;
 const theirs = (i, t) => (i === 1 && t > 10 ? Math.max(10, t - WAITS) : t);

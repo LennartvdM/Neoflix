@@ -10,10 +10,11 @@
  *   const body = poses([[second, { x, turn, … }, ease], …])   each value is reached at that second, from where it was last named
  *   body(t)                      everything named, at t
  *   grasp(s, [x, y, z])          that place in the room, for a hand of someone who stands, leans and stretches like `s`
+ *                                (`size`: of who is drawn that much smaller, or larger)
  *   hold(rest, [[k, to], …])     one hand: from `rest` to each in turn, as far as k
  */
 import * as THREE from 'three';
-import { ease, mix } from './kit.js';
+import { ease, mix, asDrawn } from './kit.js';
 
 export function poses(rows) {
   const tracks = {};
@@ -40,11 +41,11 @@ stand.rotation.order = 'YXZ';
 const at = new THREE.Vector3();
 /** How wide someone is who is that `tall`: what goes up comes from the sides. */
 export const wide = (tall = 1) => 1 / Math.sqrt(tall);
-export function grasp({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, to) {
+export function grasp({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, to, size = 1) {
   stand.position.set(x, y, z);
   stand.rotation.set(lean * 0.3, turn, roll);
   stand.scale.set(wide(tall), tall, wide(tall));
   stand.updateMatrix();
-  return at.set(...to).applyMatrix4(stand.matrix.invert()).toArray();
+  return asDrawn(at.set(...to).applyMatrix4(stand.matrix.invert()).divideScalar(size).toArray());
 }
 export const hold = (rest, holds) => holds.reduce((h, [k, to]) => (k > 0.001 ? h.map((v, i) => mix(v, to[i], k)) : h), rest);

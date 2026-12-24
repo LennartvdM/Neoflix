@@ -30,7 +30,7 @@
  * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
+import { HAIR, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3, PALM, asDrawn } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
@@ -404,7 +404,7 @@ export default function kept({ scene }) {
   group.add(cake);
 
   // Seven people is a lot to draw: small as they are here, their hands and bodies can be coarser.
-  const palm = new THREE.SphereGeometry(0.085, 16, 12);
+  const palm = new THREE.SphereGeometry(PALM, 16, 12);
   const trunk = (({ points }) => new THREE.LatheGeometry(points.filter((_, i) => i % 2 === 0), 36))(visitor.parts.body.geometry.parameters);
   group.traverse(({ parts }) => {
     if (!parts?.upper) return;
@@ -568,7 +568,7 @@ export default function kept({ scene }) {
         p.scale.y *= one.tall;
         p.updateWorldMatrix(true, false);
         p.parts.upper.updateWorldMatrix(true, false);
-        const into = (x, y, z) => p.parts.upper.worldToLocal(group.localToWorld(a.set(x, y, z))).toArray();
+        const into = (x, y, z) => asDrawn(p.parts.upper.worldToLocal(group.localToWorld(a.set(x, y, z))).toArray());
         // Its sides to take it up, under it to carry it, its sides again to put it away.
         const under = span(lei, 10.0, 10.7, 12.6, 13.3);
         const at_ = (side) => into(at.hero.x - side * mix((BOX.w / 2) * at.hero.s + 0.03, 0.55, seg(under, 0.55, 1)), at.hero.y - mix(0.25, 1.04, seg(under, 0, 0.6)) * (BOX.h / 2) * at.hero.s, at.hero.z + 0.05);
@@ -651,7 +651,7 @@ export default function kept({ scene }) {
         duster.rotateZ(0.05 * (w.onTop + w.onEdge) * Math.sin(vie * 17));
         grow(duster, size);
 
-        const into = (p) => visitor.parts.upper.worldToLocal(group.localToWorld(p)).toArray();
+        const into = (p) => asDrawn(visitor.parts.upper.worldToLocal(group.localToWorld(p)).toArray());
         // The other one: under the leaf, or flat on it; and before the face when it comes.
         const drop = 0.7 - 0.18;
         const leaf = lift > pats ? 1.5 * lift : 0.12 * (1 - pats) + blown;

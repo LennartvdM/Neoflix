@@ -68,7 +68,13 @@ const MEANT = [
   [/recording # × (shown person #(6|0\.1\.1)|building passer bed #0\.28|room #6)/, 'its edge brushes past, deep in the room', 0.06],
   [/kept #8 is there/, 'it takes the place of the one in the drawer', 0.08],
   [/kept #[567] is|kept #(1[59]|22) is|beside #0 is gone|family #11 is gone/, 'behind something else, or no larger than a dot', 0.09],
-  [/packet #0 is gone|wider #5 is there/, 'gone small by then; or beside the window', 0.21],
+  [/packet #0 is gone|wider #5 is there/, 'gone small by then; or beside the window', 0.23],
+  // Looked at once more with everybody's heads as large as they are now (round 147).
+  [/shown:2 → kept:2 \(back\) .*shown (person|building).*recording|kept:2 \(back\) .*shown person.*recording/, 'it is brought along behind them, in a tenth of a second', 0.36],
+  [/shown person #6 is there/, 'half behind the picture', 0.03],
+  [/moment person #0\.7 × moment #0\.1/, 'grown together with the table, coming back', 0.2],
+  [/packet person #1\.[57] × packet (person )?#0/, 'a copy is handed over: from hand to hand', 0.18],
+  [/staff person #(14\.0|0) × staff #1[12]|family person #0 × family #9/, 'the clipboard, held close', 0.19],
   [/together #[45] is|teach #10 is|teach person #\d is there|offer #4 is there/, 'behind the table; or at the very edge of the window', 0.04],
 ];
 
@@ -196,7 +202,7 @@ const { outputFiles } = await build({
         const thing = (m) => { let x = m; while (!room(x.parent)) x = x.parent; return x; };
         const own = (o) => { for (let x = o; x; x = x.parent) if (x.name === 'its own') return true; return false; };
         // ── who moves: a few balls each ──
-        const PERSON = [[0, 0.36, 0, 0.29], [0, 0.66, 0, 0.23], [0, 1.2, 0, 0.29]];
+        const PERSON = [[0, 0.2, 0, 0.24], [0, 0.4, 0, 0.18], [0, 0.909, 0, 0.4]]; // (HEAD, in kit.js)
         const PANEL = []; for (let i = -4; i <= 4; i += 1) for (let j = -2; j <= 2; j += 1) PANEL.push([(i / 4) * (BOX.w / 2 - 0.06), (j / 2) * (BOX.h / 2 - 0.06), (BOX.d / 2) * (1 - SCREEN_DEEP), 0.06]);
         const balls = (o, list) => { const s = size(o); return list.map(([x, y, z, r]) => { p.set(x, y, z).applyMatrix4(o.matrixWorld); return [p.x, p.y, p.z, r * s]; }); };
         const past = new Map(); // of each pair: how they stood a moment ago

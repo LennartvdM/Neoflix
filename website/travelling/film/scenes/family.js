@@ -41,7 +41,7 @@ const withChild = (mum, dad, heeds) => {
 };
 const parents = (mum, dad, heeds) => [...withChild(mum, dad, heeds), out(STUDY), out(HALL)];
 const NONE = { ...STATE, days: 0, day: 0, dayOn: 0, gives: [0, 0] };
-const PAPER = { ...STATE.board, x: 1.8, y: 0.98, z: 1.15, ry: 0.3 };
+const PAPER = { ...STATE.board, x: 1.8, y: 0.66, z: 1.34, ry: 0.3 };
 /** One hand each on the sheet between them. */
 const holding = (who, board, k, which = 'r') => touch(who, which, [board.x - 0.27, board.y - 0.12, board.z + 0.06], k);
 
@@ -72,7 +72,7 @@ const PLACES = [
     const gets = seg(p, 1.4, 2.3); // from his hand into hers
     const back_ = seg(p, 7.2, 8.0);
     const k = span(p, 0.4, 0.9, 8.6, 9.1);
-    const board = { ...PAPER, k, x: mix(1.75, 2.18, gets - back_), y: mix(0.95, 1.02, gets - back_), ry: mix(0.35, -0.35, gets - back_), tip: 0.1 * (gets - back_) };
+    const board = { ...PAPER, k, x: mix(1.75, 2.18, gets - back_), y: mix(0.64, 0.7, gets - back_), ry: mix(0.35, -0.35, gets - back_), tip: 0.1 * (gets - back_) };
     const reads = span(p, 2.3, 2.9, not ? 4.8 : 6.2, not ? 5.4 : 6.8);
     const blind = not ? seg(p, 8.8, 9.7) - seg(p, 13.6, 14.5) : 0;
     const pulls = not ? span(p, 8.4, 8.8, 9.7, 10.1) + span(p, 13.2, 13.6, 14.5, 14.9) : 0;

@@ -25,7 +25,7 @@ import { steps, sway } from './handheld.js';
 import { reach } from './thinker.js';
 
 export const CARRIED = 0.9; // how large it is then
-const ABOVE = 1.7; // its lower edge, over the floor they walk on
+const ABOVE = 1.56; // its lower edge, over the floor they walk on
 export const FLAT = { deep: SCREEN_DEEP, box: 1, tone: 1, doing: 0, hands: 0, lid: 0, rec: 0, glass: 0, light: 0 };
 
 export function screenOf(film, n) {

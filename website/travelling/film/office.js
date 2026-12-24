@@ -29,11 +29,11 @@ import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, seg, person,
 import { wide } from './acting.js';
 import { path } from './hero.js';
 
-export const DESK = { x: -0.45, y: 0.8, z: -1.3 };
+export const DESK = { x: -0.45, y: 0.55, z: -1.3 };
 /** The screen, once it stands on it. */
 export const MONITOR = { x: DESK.x, y: DESK.y + 0.86, z: DESK.z - 0.1, rx: 0, ry: 0.06, rz: 0, s: 0.76 };
 /** Where they sit: beside it, so that we can see what they see. */
-export const SEAT = { x: 1.25, y: 0.3, z: 0.05, turn: 3.98 };
+export const SEAT = { x: 1.25, y: 0.22, z: 0.05, turn: 3.98 };
 export const PAD = { x: 0.98, y: DESK.y + 0.06, z: DESK.z + 0.36 };
 export const BOARD = { x: 2.95, y: 1.72, z: -0.75, turn: -0.5, w: 1.9, h: 1.55 };
 const LEDGE = { x: -0.5, y: -BOARD.h / 2 + 0.03, z: 0.11 };
@@ -76,8 +76,8 @@ const crosses = (k, out) => {
 };
 export { almost, crosses };
 /** Where their coffee stands, by the middle of the cup: on the desk, on the sill, in the machine; and what makes that go. */
-export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], guest: [-1.62, DESK.y + 0.1, -0.92], spare: [0.24, DESK.y + 0.1, -0.86], shelf: [0.9, 0.83, -5.5], sill: [-3.27, 0.92, -6.24], tray: [1.68, 0.83, -5.5], button: [2.02, 1.5, -5.2] };
-export const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
+export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], guest: [-1.62, DESK.y + 0.1, -0.92], spare: [0.24, DESK.y + 0.1, -0.86], shelf: [0.9, 0.6, -5.5], sill: [-3.27, 0.67, -6.24], tray: [1.68, 0.6, -5.5], button: [2.02, 1.27, -5.2] };
+export const WALL = { z: -6.6, half: 5.5, sill: 0.5, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
 const THROUGH = `varying vec3 vP; void through(){ float k=(modelMatrixZ-cameraPosition.z)/(vP.z-cameraPosition.z); vec3 o=mix(cameraPosition,vP,k); if(o.y<${WALL.sill.toFixed(2)}||o.y>${(WALL.head + 0.1).toFixed(2)}||abs(o.x-modelMatrixX)>${WALL.half.toFixed(2)}) discard; }`
@@ -335,11 +335,11 @@ function make() {
   const chair = new THREE.Group();
   const seat = mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.11, 40), clay('#aab8f4'));
   seat.position.y = SEAT.y - 0.02;
-  const back = slab(0.72, 0.62, 0.12, clay('#aab8f4'), { r: 0.24 });
-  back.position.set(0, SEAT.y + 0.5, -0.44);
+  const back = slab(0.66, 0.42, 0.12, clay('#aab8f4'), { r: 0.18 });
+  back.position.set(0, SEAT.y + 0.3, -0.42);
   back.rotation.x = -0.12;
-  const post = pill(0.05, 0.12, clay('#ffffff'));
-  post.position.y = 0.17;
+  const post = pill(0.05, 0.05, clay('#ffffff'));
+  post.position.y = 0.12;
   const base = mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.06, 40), clay('#ffffff'));
   base.position.y = 0.05;
   chair.add(seat, back, post, base);

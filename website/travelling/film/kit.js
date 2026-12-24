@@ -120,8 +120,45 @@ export function fade(obj, k) {
 }
 
 // ── people ───────────────────────────────────────────────────────────
-/** A head: large for its body, right on the shoulders. */
-export const HEAD = { r: 0.31, y: 1.2 };
+/**
+ * Everybody's build: a very large head on a small body, as in a comic (the owner, 2026-12-24, of the
+ * stills with the head 70% larger: "The reason it works is that you go all the way with it, anything
+ * less looks like you fumbled real proportions"). `head` and `body` are times what they were, `size` is
+ * all of them: a little smaller, so that they still fit beside each other.
+ */
+const BUILD = { head: 1.7, body: 0.68, size: 0.82 };
+/** How many times as large what is on a head is, than on the head it was drawn for (0.31). */
+export const LARGE = BUILD.head * BUILD.size;
+/** The body: how wide and how high it is, of the drawing. Its top is at `BODY.top`. */
+export const BODY = { w: BUILD.size, h: BUILD.body * BUILD.size, top: 0.965 * BUILD.body * BUILD.size };
+/** A head: right on the shoulders. */
+export const HEAD = { r: 0.31 * LARGE, y: BODY.top + 0.31 * LARGE - 0.075 * BUILD.size };
+/** Half of a body, from the floor to its top, to turn round. */
+export const TRUNK = [[0, 0], [0.2, 0.005], [0.33, 0.04], [0.365, 0.16], [0.345, 0.42], [0.28, 0.7], [0.19, 0.88], [0.08, 0.955], [0, 0.965]].map(([x, y]) => [x * BODY.w, y * BODY.h]);
+
+/**
+ * Hands are said in the heights of a body as it was drawn, 1.5 high (0.55 hangs, 0.9 is before the
+ * chest, 1.4 is at the ear), also after `grasp`, `reach` and `near`; and here is where that is on them. `asDrawn`: the other way round.
+ */
+const TALLER = [[0, 0], [0.55, 0.62 * BODY.top], [0.965, 1.04 * BODY.top], [1.2, HEAD.y], [1.51, HEAD.y + HEAD.r]];
+const along = (y, a, b) => {
+  let i = 1;
+  while (i < TALLER.length - 1 && y > TALLER[i][a]) i += 1;
+  const [p, q] = [TALLER[i - 1], TALLER[i]];
+  // (Over their head, or under their feet, it is as far as it is.)
+  if (y > TALLER.at(-1)[a]) return TALLER.at(-1)[b] + y - TALLER.at(-1)[a];
+  return y < 0 ? y : mix(p[b], q[b], (y - p[a]) / (q[a] - p[a]));
+};
+export const onBody = ([x, y, z]) => [x, along(y, 0, 1), z];
+export const asDrawn = ([x, y, z]) => [x, along(y, 1, 0), z];
+/** A hand is never in a head: then it is on it. */
+const beside = ([x, y, z], head) => {
+  const [dx, dy, dz] = [x - head.x, y - head.y, z - head.z];
+  const [d, r] = [Math.hypot(dx, dy, dz), HEAD.r + PALM * 0.8];
+  const k = d < r ? r / Math.max(d, 0.001) : 1;
+  return [head.x + dx * k, head.y + dy * k, head.z + dz * k];
+};
+export const PALM = 0.09;
 /**
  * The cap everyone on a ward wears, round the origin of a head that looks
  * along +z. It leaves the front free, and so a head without a face still
@@ -129,14 +166,15 @@ export const HEAD = { r: 0.31, y: 1.2 };
  * a bow and two ends (the owner, 2026-12-22: "little tied strings behind
  * their caps … available at all times"), part of every cap there is.
  */
-export function capGeometry(steps = 14, sides = 40, r = HEAD.r) {
+export function capGeometry(steps = 14, sides = 40) {
   const points = [];
+  const r = 0.31;
   const [out, end] = [r * 1.055, Math.PI * 0.53];
   for (let i = 0; i <= steps; i += 1) points.push(new THREE.Vector2(Math.sin((i / steps) * end) * out, Math.cos((i / steps) * end) * out));
   // A soft edge, back onto the head.
   for (const [k, a] of [[1.05, 0.04], [1.02, 0.065], [0.97, 0.06]]) points.push(new THREE.Vector2(Math.sin(end + a) * r * k, Math.cos(end + a) * r * k));
   // The lathe wants to go up: from the edge to the crown.
-  return mergeGeometries([new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), ...bow(steps > 9 ? 2 : 1).map((o) => o.scale(r / HEAD.r, r / HEAD.r, r / HEAD.r))]);
+  return mergeGeometries([new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), ...bow(steps > 9 ? 2 : 1)]).scale(LARGE, LARGE, LARGE);
 }
 /** The strings of a cap, tied: a knot, two loops, two ends that hang free of the back. */
 function bow(fine) {
@@ -154,7 +192,7 @@ function bow(fine) {
  * and the cap is a strip of face, and that is where they look from.
  */
 let masks = null;
-function maskGeometry(r = HEAD.r) {
+function maskGeometry(r = 0.31) {
   const [nx, ny] = [22, 14];
   const [pos, idx] = [[], []];
   for (let j = 0; j <= ny; j += 1) {
@@ -181,7 +219,7 @@ function maskGeometry(r = HEAD.r) {
     o.deleteAttribute('uv');
     return o;
   };
-  return mergeGeometries([front, band(1.0, r * 1.068, 0.012, 0.16), band(0.95, r * 0.9, -0.17, -0.1)]);
+  return mergeGeometries([front, band(1.0, r * 1.068, 0.012, 0.16), band(0.95, r * 0.9, -0.17, -0.1)]).scale(LARGE, LARGE, LARGE);
 }
 
 /** Who does not work in the ward has hair, and no cap (the owner, 2026-12-22: "patients and non-medical staff shouldn't wear caps"). */
@@ -190,7 +228,7 @@ export const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#b9c6df' };
 export function hair(tone, { bun = false } = {}) {
   const g = new THREE.Group();
   const stuff = clay(tone);
-  const top = mesh(new THREE.SphereGeometry(HEAD.r * 1.04, 36, 26), stuff);
+  const top = mesh(new THREE.SphereGeometry(0.31 * 1.04, 36, 26), stuff);
   top.scale.set(1.02, 0.95, 0.94);
   top.position.set(0, 0.055, -0.055);
   g.add(top);
@@ -200,16 +238,17 @@ export function hair(tone, { bun = false } = {}) {
     g.add(knot);
   }
   g.traverse((o) => o.isMesh && (o.geometry.userData.asIs = true));
+  g.scale.setScalar(LARGE);
   return g;
 }
 
 /**
  * A person: a head over a rounded body, two hands that float beside it.
  * No face. What they do is in where they look, how they lean and what
- * their hands do. Feet at y = 0, facing +z; about 1.5 high at size 1.
+ * their hands do. Feet at y = 0, facing +z; about 1.35 high at size 1, and a third of that is body.
  *   .look(x, y)   head turned (radians) sideways and down
  *   .lean(k)      the whole body, forward
- *   .hands(l, r)  two [x, y, z], from the person's own middle
+ *   .hands(l, r)  two [x, y, z], from the person's own middle, in the heights of `onBody`; after .look()
  *   .bob(t, n)    small life, never the same for two people
  *   .mask(k)      over nose and mouth, for at the table; below 1 it slips under the chin and is gone
  */
@@ -220,7 +259,7 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   const stuff = clay(tone);
   const body = mesh(
     new THREE.LatheGeometry(
-      new THREE.SplineCurve([[0, 0], [0.2, 0.005], [0.33, 0.04], [0.365, 0.16], [0.345, 0.42], [0.28, 0.7], [0.19, 0.88], [0.08, 0.955], [0, 0.965]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48),
+      new THREE.SplineCurve(TRUNK.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48),
       48
     ),
     stuff
@@ -231,11 +270,17 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   hat.visible = cap;
   head.add(hat);
   if (locks) head.add(hair(locks, { bun }));
-  const [left, right] = [ball(0.085, head.material), ball(0.085, head.material)];
+  const [left, right] = [ball(PALM, head.material), ball(PALM, head.material)];
   const upper = new THREE.Group();
   upper.add(head, left, right);
   g.add(body, upper);
   g.scale.setScalar(size);
+  // Whoever stretches or squashes does so in the body: a head this large that goes along with it is an egg.
+  g.updateMatrix = () => {
+    const long = g.scale.x > 0.001 ? g.scale.y / g.scale.x : 1;
+    head.scale.set(long ** 0.22, long ** -0.5, long ** 0.22);
+    THREE.Object3D.prototype.updateMatrix.call(g);
+  };
   // (What has a name is followed by scripts/travelling-motion.mjs.)
   [g.name, body.name, head.name, left.name, right.name] = ['person', 'body', 'head', 'hand l', 'hand r'];
   Object.assign(g, {
@@ -250,8 +295,8 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
       return g;
     },
     hands(l = [-0.4, 0.55, 0.12], r = [0.4, 0.55, 0.12]) {
-      left.position.set(...l);
-      right.position.set(...r);
+      left.position.set(...beside(onBody(l), head.position));
+      right.position.set(...beside(onBody(r), head.position));
       return g;
     },
     bob(t, n = 0) {

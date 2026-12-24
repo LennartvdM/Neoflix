@@ -134,7 +134,7 @@ const { out: quick, in: falls, land } = ease;
 const [ACROSS, HOLDS, BEHIND] = [
   { x: 1.22, z: 0.3, turn: -1.0, tone: ROLE.nurse, lean: 0.3 },
   { x: 0.42, z: -0.85, turn: -0.35, tone: ROLE.guide, lean: 0.12 },
-  { x: -1.85, z: 0.55, turn: 1.4, tone: ROLE.other, lean: 0.1 },
+  { x: -2.0, z: 0.58, turn: 1.4, tone: ROLE.other, lean: 0.1 },
 ];
 const TEAM = [ACROSS, HOLDS, BEHIND];
 /** Back from the time-out they walk along as well, each in their own place about him: the pale one cannot wait. */
@@ -157,8 +157,8 @@ const walksBack = (i, how, were, e, away) => { // (`how` is at the table, which 
   return s;
 };
 /** Where the hand comes and asks: over the table, between two heads. And where it works with what it gets. */
-const ASKS = v3(-0.07, 1.36, -0.1);
-const WORKS = v3(0.14, 1.27, 0.86);
+const ASKS = v3(-0.07, 0.98, -0.1);
+const WORKS = v3(0.14, 0.86, 0.86);
 const UP = 1.0; // the tray, when it is needed
 const LONG = 0.165; // from the middle of the instrument to where a hand has it
 
@@ -169,7 +169,7 @@ const back = poses([
   [9.4, { roll: 0, lean: 0 }], [9.95, { roll: -0.07, lean: 0.12 }], [12.3, { roll: -0.07, lean: 0.12 }], [12.9, { roll: 0, lean: 0.05 }],
   [14.8, { roll: 0 }], [15.2, { roll: -0.07, lean: 0.12 }], [16.1, { roll: -0.07, lean: 0.12 }], [16.7, { roll: 0, lean: 0 }],
 ]);
-const NEAR = { x: -1.56, z: 0.42, turn: 1.5 };
+const NEAR = { x: -1.76, z: 0.5, turn: 1.5 };
 const pale = poses([
   [0.9, { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0 }],
   // Nearer. Over the shoulder?
@@ -202,7 +202,7 @@ const holder = poses([
 /** How the pale one stands when nothing is going on. */
 const IDLE = { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0, perch: 0, crouch: 0, winds: 0, shrugs: 0, waves: 0, copies: 0, stool: 0 };
 const STILL = { way: 0, joy: 0, gasps: 0, heels: 0 }; // (only for `fronts`)
-const STOOL = 0.4;
+const STOOL = 0.28;
 /**
  * What they come up with: `they` do that, and `he` is in the way (a little
  * later: he has no idea). Rows as for `poses`, from second 0; `r` is chance.

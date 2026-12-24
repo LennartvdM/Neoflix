@@ -47,7 +47,7 @@ export const STATE = {
   set: 0, // the camera in his hand
   // His clipboard: `k` how far it is held out to somebody, there; `reads`: he has it before him; `checks`: what is ticked on it.
   reads: 0, checks: [0, 0, 0],
-  board: { k: 0, x: 1.7, y: 0.95, z: 0.95, ry: 0, tip: 0 }, wrote: 0,
+  board: { k: 0, x: 1.7, y: 0.64, z: 0.95, ry: 0, tip: 0 }, wrote: 0,
   cam: CAM, says: -1,
 };
 export function blend(a, b, k) {

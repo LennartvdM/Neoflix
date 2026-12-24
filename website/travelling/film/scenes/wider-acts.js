@@ -15,7 +15,7 @@
  * going on in this screen now, or null.
  */
 import * as THREE from 'three';
-import { HAIR, HEAD, INK, ROLE, breath, clamp, clay, ease, infant, mesh, mix, person, seg, span, v3, voice } from '../kit.js';
+import { HAIR, HEAD, INK, PALM, ROLE, breath, clamp, clay, ease, infant, mesh, mix, onBody, person, seg, span, v3, voice, asDrawn } from '../kit.js';
 import { hold, poses, wide } from '../acting.js';
 import { glances, improv, whole } from '../improv.js';
 import { worn } from '../thinker.js';
@@ -51,7 +51,7 @@ function actor(how, n) {
   const row = body.geometry.parameters.points;
   body.geometry = new THREE.LatheGeometry(row.filter((_, i) => i % 2 === 0 || i === row.length - 1), 34);
   head.geometry = new THREE.SphereGeometry(HEAD.r, 32, 22);
-  left.geometry = right.geometry = new THREE.SphereGeometry(0.085, 16, 12);
+  left.geometry = right.geometry = new THREE.SphereGeometry(PALM, 16, 12);
   let s = REST;
   const at = v3();
   return {
@@ -70,9 +70,9 @@ function actor(how, n) {
       return this;
     },
     /** A place in the room, for one of their hands. */
-    to: (place) => at.set(...place).applyMatrix4(p.userData.back).toArray(),
+    to: (place) => asDrawn(at.set(...place).applyMatrix4(p.userData.back).toArray()),
     /** A place on them, in the room. */
-    on: (place) => at.set(...place).applyMatrix4(p.matrix).toArray(),
+    on: (place) => at.set(...onBody(place)).applyMatrix4(p.matrix).toArray(),
     /** Which way `place` is. */
     toward: ([x, , z]) => Math.atan2(x - s.x, z - s.z),
   };
@@ -90,8 +90,8 @@ const beat = (s, at, long = 0.3) => Math.sin(Math.PI * clamp((s - at) / long));
  * goes, slowly, until their eyes are level. A hand on a hand. And another
  * on top of that, which is the patient's.
  */
-const BED = { y: 0.5, z: 0.2 };
-const HELD = [0.09, 0.8, 0.2]; // where their hands meet, on the blanket
+const BED = { y: 0.38, z: 0.2 };
+const HELD = [0.09, 0.68, 0.2]; // where their hands meet, on the blanket
 const HIGH = 0.5;
 const LOW = 0.2;
 const AT_BED = { x: -0.68, z: -0.06 };
@@ -116,16 +116,16 @@ const stoolMoves = poses([[4.15, { x: -0.2, z: -0.26, h: HIGH, spin: 0 }], [4.62
 export function bedside(into) {
   const [white, steel, frame] = [clay('#ffffff'), clay('#c5d2ea'), clay('#aebcf0')];
   const lies = -0.5; // how far back they lie
-  const backrest = put(slab(0.72, 0.56, 0.1, clay('#e3eafb'), { r: 0.1 }), 0.79, 0.84, BED.z, flat, -1.07, 0);
+  const backrest = put(slab(0.4, 0.56, 0.1, clay('#e3eafb'), { r: 0.1 }), 0.74, 0.5, BED.z, flat, -1.07, 0);
   const things = [
     put(slab(1.42, 0.56, 0.14, white, { r: 0.12 }), 0.36, BED.y, BED.z, flat), put(slab(1.42, 0.52, 0.18, steel, { r: 0.08 }), 0.36, BED.y - 0.15, BED.z, flat),
-    put(slab(0.07, 0.42, 0.54, frame, { r: 0.03 }), 1.07, 0.66, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.56, BED.z),
-    ...[-0.22, 0.94].flatMap((x) => [-0.18, 0.18].map((z) => put(pill(0.026, 0.3, steel), x, 0.16, BED.z + z))),
+    put(slab(0.07, 0.42, 0.54, frame, { r: 0.03 }), 1.07, 0.54, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.44, BED.z),
+    ...[-0.22, 0.94].flatMap((x) => [-0.18, 0.18].map((z) => put(pill(0.026, 0.18, steel), x, 0.12, BED.z + z))),
     backrest,
   ];
   const [legs, knees] = [pill(0.2, 0.5, clay('#a9bbf2')), ball(0.22, clay('#a9bbf2'))];
-  put(legs, 0.1, 0.6, BED.z, 0, 0, Math.PI / 2).scale.set(0.72, 1, 1.12);
-  put(knees, 0.1, 0.63, BED.z).scale.set(1.3, 0.75, 1.02);
+  put(legs, 0.1, 0.48, BED.z, 0, 0, Math.PI / 2).scale.set(0.72, 1, 1.12);
+  put(knees, 0.1, 0.51, BED.z).scale.set(1.3, 0.75, 1.02);
   const patient = actor({ tone: '#b9dfe6', hair: HAIR.grey }, 2);
   const one = actor({ tone: ROLE.doctor }, 1);
   worn(one.p);
@@ -166,7 +166,7 @@ export function bedside(into) {
     one.put({ ...m, see: mix(m.see + side * 0.8, 0.1, notices), down: m.down + nod + low * 0.7 + 0.5 * papers - 0.1 * slow * (1 - pumps) - 0.12 * notices, y: m.y + gives + jolt * 0.12 + 0.016 * laugh * Math.sin(clock * 11), tall: m.tall + 0.03 * notices + 0.05 * beat(it.k, act ? act.lasts - 2.5 : 1e9, 0.4) + 0.05 * beat(it.k, act ? act.lasts - 1.95 : 1e9, 0.4) + 0.03 * story, lean: m.lean - 0.5 * story - 0.35 * away_ + 0.1 * papers - 0.2 * laugh }, clock);
     const level = seg(s, 7.8, 9.2);
     patient.put({
-      x: 0.4, y: 0.41 + 0.012 * chuckle * Math.sin(clock * 11) + 0.07 * jolt, z: BED.z, turn: -1.42, size: 0.75, tall: 0.96 + 0.03 * tries + 0.02 * breath(clock), lean: lies / 0.3 + 0.35 * tries + 0.25 * seg(s, 10.6, 11.2) + 0.25 * story,
+      x: 0.4, y: 0.29 + 0.012 * chuckle * Math.sin(clock * 11) + 0.07 * jolt, z: BED.z, turn: -1.42, size: 0.75, tall: 0.96 + 0.03 * tries + 0.02 * breath(clock), lean: lies / 0.3 + 0.35 * tries + 0.25 * seg(s, 10.6, 11.2) + 0.25 * story,
       see: -1.35 + 0.25 * tells + 0.1 * side, down: 0.35 - 0.3 * tries + 0.35 * span(s, 1.2, 1.7, 2.0, 2.4) - 0.5 * seg(s, 5.2, 5.6) * (1 - level) - 0.15 * level + 0.1 * chuckle + 0.3 * slow * (1 - pumps) + 0.3 * papers - 0.12 * away_ - 0.12 * story,
     }, clock);
 
@@ -184,7 +184,7 @@ export function bedside(into) {
     const reads = 1 - seg(s, 3.0, 3.2);
     const [lh, rh] = [[-0.17, 0.72, 0.44], [0.17, 0.72, 0.44]];
     const down = seg(s, 2.6, 2.98);
-    const lies_ = [-0.17, 0.78, 0.29];
+    const lies_ = [-0.17, 0.66, 0.29];
     const held = lerp(one.on([0, 0.8, 0.46]), lies_, down);
     a.setFromEuler(e.set(-0.85, 0, 0)).premultiply(q.setFromEuler(e.set(one.p.rotation.x, one.p.rotation.y, 0, 'YXZ')));
     board.quaternion.copy(a).slerp(q.setFromEuler(e.set(-1.42, 0, 1.45, 'YXZ')), down);
@@ -201,8 +201,8 @@ export function bedside(into) {
     const over = seg(s, 11.2, 11.75);
     const grows = it.s('large', 1.2, 2.6); // and it was this large
     patient.p.hands(
-      hold(patient.to([0.2, 0.78, 0.4]), [[tries, patient.to([0.2, 1.06 + 0.03 * Math.sin(s * 9), 0.42])], [over, patient.to([HELD[0] + 0.02, HELD[1] + 0.14 - 0.03 * pat + 0.12 * Math.sin(Math.PI * over), HELD[2] + 0.03])], [story, patient.to([-0.02 - 0.12 * grows, 1.06 + 0.04 * Math.sin(it.k * 5), 0.42])]]),
-      hold(patient.to([0.16, 0.79, 0.1]), [[seg(s, 9.7, 10.1), patient.to([HELD[0] + 0.02, HELD[1] - 0.035, HELD[2]])], [story, patient.to([0.3 + 0.1 * grows, 1.18 + 0.1 * grows + 0.04 * Math.sin(it.k * 5), 0.42])]])
+      hold(patient.to([0.2, 0.66, 0.4]), [[tries, patient.to([0.2, 0.94 + 0.03 * Math.sin(s * 9), 0.42])], [over, patient.to([HELD[0] + 0.02, HELD[1] + 0.14 - 0.03 * pat + 0.12 * Math.sin(Math.PI * over), HELD[2] + 0.03])], [story, patient.to([-0.02 - 0.12 * grows, 0.94 + 0.04 * Math.sin(it.k * 5), 0.42])]]),
+      hold(patient.to([0.16, 0.67, 0.1]), [[seg(s, 9.7, 10.1), patient.to([HELD[0] + 0.02, HELD[1] - 0.035, HELD[2]])], [story, patient.to([0.3 + 0.1 * grows, 1.06 + 0.1 * grows + 0.04 * Math.sin(it.k * 5), 0.42])]])
     );
     // It is the patient who talks.
     const mouth = patient.on([0, 1.14, 0.36]);
@@ -220,8 +220,9 @@ export function bedside(into) {
  * behind them. And there it is the patient who holds out both hands. Only
  * then do they notice that they have let go.
  */
-const RAIL = { y: 0.66, front: 0.31, back: -0.33, from: -1.4, to: 0.18 };
-const BALL = { x: 1.16, z: -0.04, r: 0.26 };
+const RAIL = { y: 0.46, front: 0.31, back: -0.33, from: -1.4, to: 0.18 };
+const APART = 0.12; // (heads as large as these want some room between them)
+const BALL = { x: 1.28, z: -0.04, r: 0.26 };
 const steps = [[1.35, -0.97], [2.2, -0.79], [3.05, -0.6], [5.45, -0.41], [6.05, -0.23], [6.55, -0.06]];
 const walkRows = [[1.1, { x: -1.14 }]];
 steps.forEach(([at, x], i) => walkRows.push([at, { x: i ? steps[i - 1][1] : -1.14 }], [at + (i < 3 ? 0.62 : 0.42), { x }]));
@@ -302,6 +303,7 @@ export function walking(into) {
     const on = s > 6.97;
     const g = on ? lands(s) : guides(s);
     if (!on) g.x = w.x + g.gap;
+    g.x += APART;
     const nods = 0.35 * it.t('looks', 1.4, 1.7, 1.9, 2.3) + 0.3 * it.t('steps', -1.0, -0.7, -0.5, -0.1);
     Object.assign(g, { x: g.x + makesWay + 0.32 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: g.see + 0.7 * look2 });
     guide.put({ ...g, turn: -1.2, y: g.y + (on ? 0 : 0.03 * going) + 0.12 * jolt, roll: g.roll - (on ? 0.05 * Math.sin((s - 7.3) * 7) * (1 - seg(s, 7.4, 8.6)) : 0.05 * foot), down: g.down + nods }, clock);
@@ -321,14 +323,14 @@ export function walking(into) {
     const lifts = seg(s, 10.35, 10.7);
     const claps = seg(s, 10.86, 11.0, falls);
     const parts = seg(s, 11.05, 11.5);
-    const meet = (z) => [(w.x + 0.86) / 2, 1.34 - 0.02 * claps, z];
+    const meet = (z) => [(w.x + 0.86 + APART) / 2, 1.34 - 0.02 * claps, z];
     const ready = 1 - seg(s, 11.7, 12.3);
     // (Again. It was good.) Up, back a little, and together.
     const five1 = it.t('five', 0.2, 0.7, -0.8, -0.2);
-    const high = (z, me) => [mix(me < 0 ? w.x + 0.12 : 0.78, (w.x + 0.86) / 2 + 0.055 * me, it.t('five', 0.95, 1.15, 1.3, 1.6)), 1.34, z];
+    const high = (z, me) => [mix(me < 0 ? w.x + 0.12 : 0.78, (w.x + 0.86 + APART) / 2 + 0.055 * me, it.t('five', 0.95, 1.15, 1.3, 1.6)), 1.34, z];
     walker.p.hands(
-      hold(walker.to(along(LEFT, -0.94, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.66, -0.2])], [own, walker.to([w.x + 0.36, 0.78, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]], [Math.max(free, stands_), [-0.6, 0.86, 0.12]], [five1, walker.to(high(-0.1, -1))]]),
-      hold(walker.to(along(RIGHT, -0.92, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.66, 0.26])], [own, walker.to([w.x + 0.36, 0.78, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])], [Math.max(free, stands_), [0.6, 0.86, 0.12]], [five1, walker.to(high(0.2, -1))]])
+      hold(walker.to(along(LEFT, -0.94, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.46, -0.2])], [own, walker.to([w.x + 0.42, 0.5, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]], [Math.max(free, stands_), [-0.6, 0.86, 0.12]], [five1, walker.to(high(-0.1, -1))]]),
+      hold(walker.to(along(RIGHT, -0.92, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.46, 0.26])], [own, walker.to([w.x + 0.42, 0.5, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])], [Math.max(free, stands_), [0.6, 0.86, 0.12]], [five1, walker.to(high(0.2, -1))]])
     );
     const dart = span(s, 3.66, 3.88, 4.8, 5.3);
     const shows = span(s, 5.0, 5.35, 6.6, 6.95); // both palms: that was all you
@@ -339,8 +341,8 @@ export function walking(into) {
     const base = (k) => [k * 0.3, 0.74, 0.46 + beckon];
     const calm = seg(s, 11.7, 12.4);
     guide.p.hands(
-      hold(base(-1), [[dart, guide.to([w.x + 0.28, 0.66, 0.36])], [shows, [-0.42, 0.95, 0.34]], [flung, [-0.62, 1.15 + 0.08 * Math.sin(s * 12), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [-0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, 0.36])], [clap2, guide.to(meet(0.2).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [calm, [-0.09, 0.62, 0.42]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.66, 0.3])], [Math.max(copies, 0.8 * clamp(air)), [-0.62, 0.92 + 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [-0.3, 0.42, 0.3]], [five1, guide.to(high(0.2, 1))]]),
-      hold(base(1), [[dart, guide.to([w.x + 0.28, 0.68, -0.32])], [shows, [0.42, 0.95, 0.34]], [flung, [0.62, 1.15 + 0.08 * Math.sin(s * 12 + 1), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, -0.22])], [clap2, guide.to(meet(-0.1).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [calm, [0.09, 0.63, 0.43]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.68, -0.26])], [Math.max(copies, 0.8 * clamp(air)), [0.62, 0.92 - 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [0.3, 0.42, 0.3]], [five1, guide.to(high(-0.1, 1))]])
+      hold(base(-1), [[dart, guide.to([w.x + 0.28, 0.5, 0.36])], [shows, [-0.42, 0.95, 0.34]], [flung, [-0.62, 1.15 + 0.08 * Math.sin(s * 12), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [-0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, 0.36])], [clap2, guide.to(meet(0.2).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [calm, [-0.09, 0.62, 0.42]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.66, 0.3])], [Math.max(copies, 0.8 * clamp(air)), [-0.62, 0.92 + 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [-0.3, 0.42, 0.3]], [five1, guide.to(high(0.2, 1))]]),
+      hold(base(1), [[dart, guide.to([w.x + 0.28, 0.52, -0.32])], [shows, [0.42, 0.95, 0.34]], [flung, [0.62, 1.15 + 0.08 * Math.sin(s * 12 + 1), 0.05]], [span(s, 8.3, 8.7, 10.0, 10.2), [0.34, 0.36, 0.2]], [lift2, guide.to([gx - 0.03, 1.36, -0.22])], [clap2, guide.to(meet(-0.1).map((v, i) => v + (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [calm, [0.09, 0.63, 0.43]], [free, guide.to([w.x + 0.4 + 0.1 * there_, 0.68, -0.26])], [Math.max(copies, 0.8 * clamp(air)), [0.62, 0.92 - 0.08 * wobbles, 0.12]], [clamp(sits) * (1 - clamp(air)), [0.3, 0.42, 0.3]], [five1, guide.to(high(-0.1, 1))]])
     );
   };
 }

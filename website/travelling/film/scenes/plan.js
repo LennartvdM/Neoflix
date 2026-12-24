@@ -52,7 +52,7 @@ export const LEFT_AT = { x: -2.62, y: (BOX.h * 0.62) / 2 + 0.03, z: 0.35, rx: 0,
 export const PLANNER = { x: -1.2, z: 0.75, turn: 2.35 };
 
 // ── the calendar ──
-const BOARD = { x: 1.05, y: 2.8, z: -0.55, w: 4.9, h: 2.9, turn: -0.12 };
+const BOARD = { x: 1.05, y: 2.5, z: -0.55, w: 4.9, h: 2.9, turn: -0.12 };
 const [DAYS, ROWS] = [5, TEAM.length];
 const CELL = { w: 0.78, h: 0.44 };
 const column = (day) => -1.32 + day * (CELL.w + 0.06);

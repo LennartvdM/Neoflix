@@ -97,7 +97,7 @@ export default function onfilm({ scene }) {
     spot.set(px, py, 0.06).applyEuler(turned.set(s.rx, s.ry, s.rz));
     return grasp(one, [spot.x + s.x, spot.y + s.y, spot.z + s.z]);
   };
-  const before = { x: 0, y: OPEN.y, z: 0.69, rx: 0, ry: 0, rz: 0, s: OPEN.s };
+  const before = { x: 0, y: OPEN.y, z: 0.86, rx: 0, ry: 0, rz: 0, s: OPEN.s };
 
   group.add(real);
   return {
@@ -151,7 +151,7 @@ export default function onfilm({ scene }) {
       Object.assign(held, { ry: act.yaw });
       const screen = blend(before, held, up);
       screen.y -= 0.16 * heft;
-      screen.z += 0.7 * span(up, 0, 0.35, 0.6, 1); // round the front of their face, not through it (the camera on the brow came out through the picture)
+      screen.z += 0.95 * span(up, 0, 0.3, 0.68, 1); // round the front of their face, not through it (the camera on the brow came out through the picture)
       const there = again || t > FRAME[0] - 0.6;
       Object.assign(hero, placed(screen), { deep: SCREEN_DEEP, box: there ? 1 : 0 });
       if (!there) Object.assign(hero, OPEN, { x: 0, z: 0 });

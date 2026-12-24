@@ -13,7 +13,7 @@
  *   stretched(them)             the three of company.js, who can now stretch (`tall`) and hold their head to one side (`tilt`)
  */
 import * as THREE from 'three';
-import { HEAD, clamp, ease, grow, mix, seg, v3 } from '../kit.js';
+import { HEAD, asDrawn, clamp, ease, grow, mix, onBody, seg, v3 } from '../kit.js';
 import { wide } from '../acting.js';
 
 export const REST = { x: 0, y: 0, z: 0, turn: 0, roll: 0, look: 0, down: 0, tilt: 0, lean: 0, tall: 1, size: 1 };
@@ -22,12 +22,12 @@ export const EASY = { l: [-0.4, 0.55, 0.12], r: [0.4, 0.55, 0.12] };
 
 const stand = new THREE.Object3D();
 stand.rotation.order = 'YXZ';
-export function from({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, [lx, ly, lz], out = v3()) {
+export function from({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, place, out = v3()) {
   stand.position.set(x, y, z);
   stand.rotation.set(lean * 0.3, turn, roll);
   stand.scale.set(wide(tall), tall, wide(tall));
   stand.updateMatrix();
-  return out.set(lx, ly, lz).applyMatrix4(stand.matrix);
+  return out.set(...onBody(place)).applyMatrix4(stand.matrix);
 }
 const e3 = new THREE.Euler(0, 0, 0, 'YXZ');
 const p3 = v3();
@@ -35,7 +35,7 @@ const p3 = v3();
 export function onHead(s, [x, y, z], out = v3()) {
   const { look = 0, down = 0, tilt = 0 } = s;
   p3.set(x, y, z).applyEuler(e3.set(down * 0.5, look, tilt));
-  return from(s, [p3.x + Math.sin(look) * 0.05, p3.y + HEAD.y - down * 0.04, p3.z + Math.cos(look) * 0.03 + down * 0.09], out);
+  return from(s, asDrawn([p3.x + Math.sin(look) * 0.05, p3.y + HEAD.y - down * 0.04, p3.z + Math.cos(look) * 0.03 + down * 0.09]), out);
 }
 export const toward = ({ x, z, turn = 0 }, tx, tz) => {
   const a = Math.atan2(tx - x, tz - z) - turn;

@@ -121,7 +121,7 @@ function along(seg, floor) {
     if (n) things.push({ kind: 'door', x, n, ajar: 0 });
     else if ((i + start) % 3 === 1) things.push({ kind: 'window', x });
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
-    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.62 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
+    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.78 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
   }
   // And who is on their way: one of a kind, each on a piece of floor of their own, which nobody
   // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
