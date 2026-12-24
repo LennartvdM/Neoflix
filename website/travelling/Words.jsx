@@ -100,7 +100,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     let raf = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const names = flightRef.current.names?.(name);
+      const names = flightRef.current.names?.(said.scene);
       at.on.forEach((stands, n) => {
         const point = names?.[n] || stands;
         const p = flightRef.current.where?.(...point);
@@ -143,11 +143,13 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     let raf = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      opens.forEach(([x, y, z, w, h], n) => {
+      const now = flightRef.current.opens?.(said.scene);
+      opens.forEach((rests, n) => {
+        const [x, y, z, w, h, open = 0] = now?.[n] || rests;
         const el = openRef.current[n];
         const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
         if (!el || !a || !b) return;
-        Object.assign(el.style, { left: `${a.x.toFixed(1)}px`, top: `${a.y.toFixed(1)}px`, width: `${(b.x - a.x).toFixed(1)}px`, height: `${(b.y - a.y).toFixed(1)}px` });
+        Object.assign(el.style, { left: `${a.x.toFixed(1)}px`, top: `${a.y.toFixed(1)}px`, width: `${(b.x - a.x).toFixed(1)}px`, height: `${(b.y - a.y).toFixed(1)}px`, zIndex: open > 0.02 ? 2 : 1 }); // what lies over the others is what you point at
       });
     };
     tick();

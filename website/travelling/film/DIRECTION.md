@@ -446,8 +446,12 @@ Parts: your hands, your words, your way with a patient.
 - *Journey.* The screen with its ribbon goes along, over his head, and is set down
   before three small stages.
 - Each stage is one shell, front to back, with the round corners of its frame: nothing of it
-  sticks out. **Never sideways, never wider than its own place**: whatever is at the front, there is air
-  between any two (the owner, 2026-12-23: "still clipping and intersecting"). Its roof gives no shadow.
+  sticks out. Its roof gives no shadow.
+- **What is at the front is large and lies over the others, and hides them** (`masked`). (The owner, 2026-12-24, of
+  a version that kept them apart: "That's lame. I want you to solve it through masking magic. If anything
+  increase the hover scale so they intersect even more".) They are drawn from back to front, before all else, and each first
+  punches its own outline out of what is there. The outer side stays put; a name slides to
+  the middle of what is left to see of its room; and where one lies over another, that is the one you point at.
 - *Place.* Someone by a bed, listening to who lies in it. Someone walking
   backwards before a person who learns to walk again, hands out, not
   touching. Someone showing a parent how to hold their child, who then lets
@@ -520,6 +524,9 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   monitor, one with the log, at the back. **One errand at a time** (`WATCH`): something is brought;
   the monitor's numbers are written down; what was that?; a number called out, a nod. Each has a lane of their
   own, and is back at the post after it. When the camera gives up, all of them wait.
+- *Whose picture is the largest, that camera has its lines out*, always, one at a time (`leads`), and **the lines
+  come first**: it lights up, and from there its picture grows. Of the monitor the edge lights up. (The owner,
+  2026-12-24: the "fov funnel appearance" dragged "behind what's shown on screen".)
 - *Some are close, some have everybody.* From the ceiling hangs a room camera, wide:
   the whole crew, and how they work together (the owner, 2026-12-23: "A few of the cameras are meant to be
   wide-angled room shots purely to show coordination of the entire crew").

@@ -58,6 +58,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 119. A mask, and lines that come first
+Two remarks of the owner, on 118.
+- *"You solved the problem by spacing them far enough apart that they wouldn't intersect. That's lame … masking magic. If
+  anything increase the hover scale."* The one at the front is 1.7 times as large as the others now (it was 1.15) and lies over half
+  of its neighbour. The film is drawn in one pass with one depth, so a mask is cheap: before a room is drawn, a solid
+  of its size says "nothing here yet". The one that was open shrinks first, so nobody jumps before anybody.
+- *The funnel drags behind the screen.* The picture took the screen in 1.2 s, and only then did its camera light up; and
+  between two turns none was lit at all. Now the camera lights up 0.3 s ahead, and stays lit as long as its picture is the largest.
+- **Learned.** "They intersect" was a remark about what hides what, not about how close they stand. Taking
+  the closeness away took the fun away too. And cause goes before effect: first the camera, then what it sees.
+
 ### 118. Stations, and a hall as you find it
 Four remarks of the owner, on 117.
 - *"Still clipping and intersecting"* (the three rooms). Two causes. The rooms slid apart when one opened, and so into

@@ -15,8 +15,8 @@
  * papers down, sits down, and then sits lower, until their eyes are level.
  * One walks backwards before someone who is learning to walk again, hands
  * out, not touching. One shows a parent how to hold their child, and lets go.
- * The camera stands still, and nothing hides anything: whoever shows something
- * comes forward a little with room and all, and that is enough to know where to look.
+ * The camera stands still: whoever shows something comes forward with room and all, large,
+ * over the others, and that is enough to know where to look.
  * AND the visitor can look for themselves: whoever points at a room opens it. And
  * who wants to walk on before all three were seen gets one last chance: the
  * three nudge, once, and the next step is on. (The owner, 2026-12-23.)
@@ -50,20 +50,25 @@ const PLACES = [
   { x: 3.05, y: UP, z: -0.9, turn: -0.07, w: 2.5 },
 ];
 /**
- * As they stand there, and the one that shows something: that much nearer, and larger. **Never sideways, and
- * never wider than its own place**: whatever is at the front, there is air between any two of them.
+ * As they stand there, and the one that shows something: that much nearer, and larger, **over the others**. (The
+ * owner, 2026-12-23, of rooms kept clear of one another: "That's lame. I want you to solve it through masking
+ * magic. If anything increase the hover scale so they intersect even more".) What is in front hides what
+ * is behind, whatever goes through whatever: see `masked`. Its outer side stays where it was, so it
+ * grows over its neighbours and never over the words or out of the window.
  */
 const RESTS = 0.92;
-const FRONT = { z: 0.45, s: 1 };
+const OPENED = { z: 1.6, s: 1.36 };
+const EYE = 12.7; // how far off the camera is
+const FACE = 0.57; // how far the frame stands before the middle of a room
+/** How large a thing at `z` looks beside one at the front of a room that rests. */
+const nearer = (z) => (EYE + 0.9 - FACE * RESTS) / (EYE - z);
 /** Off the stool, under the box, along with it, down with it; and off, to what comes next. */
 const walks = poses([
   [0, { x: 2.14, y: 0.27, z: 1.13, turn: -0.9, tall: 1, lean: 0 }], [0.18, { tall: 0.86 }], [0.4, { x: 2.35, y: 0, z: 1.75, turn: -1.1, tall: 1.05 }], [CATCH[0] + 0.1, { tall: 0.92 }],
   [CATCH[1], { tall: 1.06 }], [CATCH[1] + 0.13, { tall: 0.84 }, ease.out], [CATCH[1] + 0.4, { tall: 1, turn: 0 }], [WAITS + 0.3, { turn: Math.PI / 2, x: 2.35 }], [WAITS + 1.6, { x: -0.1, z: 2.0 }],
   [WAITS + ARRIVES - 0.25, { turn: Math.PI / 2 }], [WAITS + ARRIVES + 0.1, { turn: 0, x: FLOOR_AT.x, z: 2.8 }], [PUTS[0], { tall: 1, lean: 0 }], [PUTS[1] - 0.1, { tall: 0.8, lean: 0.7 }], [PUTS[1] + 0.35, { tall: 1, lean: 0 }],
-  [PUTS[1] + 0.55, { turn: 0.1 }], [PUTS[1] + 0.8, { turn: 0.25 }], [PUTS[1] + 1.5, { turn: -Math.PI / 2, x: FLOOR_AT.x }], [PUTS[1] + 5.4, { x: -10.5, z: 2.6 }],
+  [PUTS[1] + 0.55, { turn: -0.1 }], [PUTS[1] + 0.8, { turn: -0.25 }], [PUTS[1] + 1.5, { turn: Math.PI / 2, x: FLOOR_AT.x }], [PUTS[1] + 5.4, { x: 10.5, z: 2.6 }], // (to the right: at the left are the words)
 ]);
-/** And the one the visitor points at: well before the others. */
-const OPENED = { z: 0.7, s: 1 };
 const COMES = 1.1; // seconds, to the front and back
 /** When each begins, after arriving. The one before stays at the front until its point is made: eyes level, off the ball. */
 const BEGINS = [0.2, 14.2, 26.4];
@@ -75,6 +80,35 @@ const lasts = (i) => ENDS[WHERE[i]] + 1;
 /** The same per room, for whoever looks in there themselves: at once, and hardly a pause. */
 const lives = WHERE.map((name, i) => improv(LIVES[name], { seed: 21 + i, pause: [0.5, 1.4] }));
 const WAITS_FOR = 2.6; // seconds after they have looked away, before it goes on by itself
+/**
+ * THE MASK. The rooms are drawn before everything else, from the back one to the front one, and just before a room
+ * is drawn its own outline is punched out of what is there: a solid of its size that has no colour and
+ * says "nothing here yet, as far as you can see" (depth 1). Then the room fills it. So no wall, bed or
+ * head of another room can come through it, also not while the two are in the same spot. What stands before
+ * them all (the recording, whoever carries it) is drawn afterwards, as ever.
+ */
+const PUNCH = new THREE.ShaderMaterial({
+  colorWrite: false,
+  depthFunc: THREE.AlwaysDepth,
+  vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'void main(){ gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }',
+});
+function masked(g, W) {
+  const hole = slab(W - 0.02, H - 0.02, 1.28, PUNCH, { r: 0.25, bevel: 0.01 });
+  hole.position.set(0, H / 2, -0.11);
+  hole.castShadow = hole.receiveShadow = false;
+  g.add(hole);
+  let is = null;
+  /** `n`: 0 for the one at the back. All of it, at once; what lies over what within a room stays so. */
+  return (n) => {
+    if (n === is) return;
+    is = n;
+    g.traverse((o) => {
+      o.userData.lies ??= o.renderOrder;
+      o.renderOrder = -40 + 4 * n + (o === hole ? -1 : o.userData.lies / 100);
+    });
+  };
+}
 /** A screen with depth: what is on it stands in it. */
 function stage(tone, W) {
   const g = new THREE.Group();
@@ -86,9 +120,7 @@ function stage(tone, W) {
   const floor = slab(W - 0.16, 1.1, 0.08, clay('#e8eefa'), { r: 0.05 });
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0.1, -0.12);
-  // One shell from front to back, with the frame's own round corners: nothing of it sticks out, and what
-  // stands beside it is not to be seen through it. (The owner, 2026-12-23: "they should mask each other in
-  // the backdrop", and, when there were loose walls in it with square corners: "still clipping and intersecting".)
+  // One shell from front to back, with the frame's own round corners: nothing of it sticks out.
   const shell = rim(W - 0.03, H - 0.03, 1.18, 0.07, clay(tone), { r: 0.245 });
   shell.position.set(0, H / 2, -0.17);
   const inside = new THREE.Group();
@@ -106,11 +138,12 @@ export default function wider({ scene }) {
     const { g, inside } = stage(tone, PLACES[i].w);
     group.add(g);
     if (act === bedside) inside.scale.setScalar(0.95); // (the bed is as long as the room is wide)
-    return { g, play: act(inside), at: PLACES[i] };
+    const play = act(inside);
+    return { g, play, at: PLACES[i], lies: masked(g, PLACES[i].w) };
   });
-  const step_ = slab(9.1, 2.5, UP, clay('#dfe7f7'), { r: 0.3 });
+  const step_ = slab(9.1, 3.3, UP, clay('#dfe7f7'), { r: 0.3 });
   step_.rotation.x = -Math.PI / 2;
-  step_.position.set(0, UP / 2, -0.55);
+  step_.position.set(0, UP / 2, -0.2);
   step_.receiveShadow = true;
   group.add(step_);
   const who = thinker(scene);
@@ -153,7 +186,9 @@ export default function wider({ scene }) {
       seen[open] = true;
       runs[open] += step;
     }
-    near_.forEach((v, i) => (near_[i] = clamp(v + (i === open ? 1 : -1) * step / 0.5)));
+    // The one that was open makes room first: there is never a moment at which one jumps before the other.
+    const free = near_.every((v, i) => i === open || v < 0.2);
+    near_.forEach((v, i) => (near_[i] = clamp(v + (i === open ? +free / 0.55 : -1 / 0.42) * step)));
   };
 
   return {
@@ -240,8 +275,9 @@ export default function wider({ scene }) {
       if (!left) [at_, clock_] = [now, clock];
       else [at_, points] = [-9, -1];
       const nudged = clock - nudgedAt;
-      tells.at = [];
+      [tells.at, tells.opens] = [[], []];
       step_.position.x = there;
+      const spans = [];
       acts.forEach(({ g, play, at: stands }, i) => {
         // To the front once the one before is as good as back.
         const [on, off] = [BEGINS[i], (BEGINS[i + 1] ?? DONE) - COMES];
@@ -251,18 +287,35 @@ export default function wider({ scene }) {
         // One last chance: each in turn comes up a little, and is back.
         const u = nudged - i * 0.16;
         const hop = u > 0 && u < 0.9 ? Math.sin(Math.PI * clamp(u / 0.42)) + 0.3 * Math.sin(Math.PI * clamp((u - 0.42) / 0.26)) : 0;
-        const front = mine ? OPENED : FRONT;
-        const grown = mix(RESTS, front.s, shows) * (1 + 0.05 * hop);
-        const z = stands.z + front.z * shows + 0.7 * hop;
+        const grown = mix(RESTS, OPENED.s, shows) * (1 + 0.05 * hop);
+        const z = stands.z + OPENED.z * shows + 0.7 * hop;
+        // Its outer side stays where it is, as we see it; the middle one grows to both sides.
+        const w = PLACES[i].w * grown;
+        const side = Math.sign(stands.x);
+        const looks = nearer(z + FACE * grown);
+        const x = side ? (stands.x + (side * PLACES[i].w * RESTS) / 2) / looks - (side * w) / 2 : 0;
+        spans.push({ i, shows: shows + 0.01 * hop, from: (x - w / 2) * looks, to: (x + w / 2) * looks, top: stands.y + H * grown + 0.3, z });
         if (mine ? open === i : shows > 0.5) tells.now = i;
-        tells.at.push([stands.x, stands.y + H * grown + 0.3, z]);
-        g.position.set(stands.x + there, stands.y + 0.26 * hop, z);
+        tells.opens.push([x + there, stands.y, z + FACE * grown, w, H * grown, shows]);
+        g.position.set(x + there, stands.y + 0.26 * hop, z);
         g.rotation.set(0, stands.turn, 0.025 * hop * (i % 2 ? -1 : 1));
         g.visible = here > 0.002;
         g.scale.setScalar(grown);
         if (!g.visible) return;
         if (mine) play(runs[i], clock, 0, lives[i](Math.max(runs[i] - lasts(i), 0)).is ? lives[i](runs[i] - lasts(i)) : null);
         else play(now - BEGINS[i], clock, 0, where === WHERE[i] ? { ...it, is } : null);
+      });
+      // Who lies over whom; and a name stands over what is left to see of its room.
+      const order = [...spans].sort((a, b) => a.shows - b.shows || b.i - a.i);
+      order.forEach(({ i }, n) => acts[i].lies(n));
+      spans.forEach((a) => {
+        let [from, to] = [a.from, a.to];
+        spans.forEach((b) => {
+          if (order.indexOf(b) < order.indexOf(a) || b === a) return;
+          if (b.i < a.i) from = Math.max(from, b.to);
+          else to = Math.min(to, b.from);
+        });
+        tells.at[a.i] = [(from + to) / 2 / nearer(a.z) + there, a.top, a.z];
       });
       const wide_ = again ? 1 : seg(t, WAITS + 1.4, WAITS + ARRIVES + 0.1, ease.sine);
       Object.assign(cam, { x: 0, y: mix(2.6, 3.5, wide_), z: mix(12.4, 12.7, wide_), tx: 0, ty: mix(1.5, 1.35, wide_), tz: 0 });

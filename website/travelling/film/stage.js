@@ -231,6 +231,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     says: (name) => (now?.name === name ? told.now : -1),
     /** Where the things are that an answer names, if they do not stay where they are (`tells.at`), or null. */
     names: (name) => (now?.name === name ? (told.at ?? null) : null),
+    /** And where what opens is at this moment (`tells.opens`): the middle of its foot, how wide and high, and how far it is open. */
+    opens: (name) => (now?.name === name ? (told.opens ?? null) : null),
     /** The visitor points at thing `n` in scene `name` (-1: at none any more). */
     picks: (name, n) => now?.name === name && now.start != null && built[name]?.picks?.(n),
     /** They want to walk on. True: the scene has something to say about that first, and they stay for one more step. */
@@ -275,6 +277,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       s.group.position.x = rides ? far : 0;
       told.now = -1;
       told.at = null;
+      told.opens = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);
       s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });

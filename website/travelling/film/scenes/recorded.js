@@ -61,7 +61,7 @@ import { brings } from '../brings.js';
 import { BROW, headset } from '../thinker.js';
 import { grasp, hold as lays, poses } from '../acting.js';
 import { improv, settles } from '../improv.js';
-import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
+import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
 import { chat } from './asks.js';
 
 const JOURNEY = 6.4;
@@ -293,7 +293,7 @@ const far = (shot, s) => ({ q: s - shot.from, dives: shot.dive != null });
  * again, takes it all. Every time others, now on this side, now on that.
  * Nothing crosses: the window over a wall of pictures goes from the one to all
  * and on to another, and what falls outside is cut off.
- * Gives where each of the `m` pictures is, and which one has it all (`one`), how far.
+ * Gives where each of the `m` pictures is (`at`); whose lines are out is `leads`.
  */
 const [ONE, FEW, GO] = [5.2, 6.4, 1.15];
 const ROUND = ONE + FEW + 2 * GO;
@@ -319,7 +319,7 @@ const split = (m, s) => {
   const n = Math.floor((s - FEW) / ROUND);
   const k = s < FEW ? 0 : s - FEW - n * ROUND;
   const at = s < FEW ? wall(m, -1) : null;
-  if (at) return { at, one: -1, k: 0 };
+  if (at) return { at };
   const who = heads_(m, n);
   const into = seg(k, 0, GO, ease.io);
   const opens = seg(k, GO + ONE, GO * 2 + ONE, ease.io);
@@ -335,8 +335,22 @@ const split = (m, s) => {
       const [[cx, cw], [cy, ch]] = [cut(x, w, view[0], view[2]), cut(y, h, view[1], view[3])];
       return cw > 0.001 && ch > 0.001 ? [cx, cy, cw, ch] : NOTHING;
     }),
-    one: who, k: span(k, GO, GO + 0.8, GO + ONE - 0.7, GO + ONE),
   };
+};
+/**
+ * Whose lines are out meanwhile: always of the camera that has the largest picture, and **the lines come first**. (The
+ * owner, 2026-12-24: the "fov funnel appearance" dragged "behind what's shown on screen".) It lights up, and
+ * from there its picture begins to grow; the one before went out just ahead of it.
+ */
+const LEAD = 0.3;
+const largest = (m) => LAID[m].reduce((best, [, , w, h], i) => (w * h > LAID[m][best][2] * LAID[m][best][3] + 0.001 ? i : best), 0);
+const leads = (m, s) => {
+  const n = Math.floor((s - FEW + LEAD) / ROUND); // the round whose lines these are
+  const since = s - FEW + LEAD - n * ROUND;
+  const [is, next] = [n < 0 ? largest(m) : heads_(m, n), heads_(m, n + 1)];
+  const was = n < 0 ? -1 : n === 0 ? largest(m) : heads_(m, n - 1);
+  const until = (n < 0 ? FEW - LEAD - s : ROUND - since);
+  return { one: is, k: (n < 0 || was === is ? 1 : seg(since, 0, 0.7)) * (is === next ? 1 : seg(until, 0, 0.35)) };
 };
 /** When they are all there. */
 const READY = SHOTS.map((of) => Math.max(...of.map((s) => s.from + (s.dive == null ? FLIES[1] : IN[1] + s.dive + OUT))) - 1.2);
@@ -491,7 +505,11 @@ export default function recorded({ scene }) {
     { cast: false }
   );
   glass.position.z = 0.083;
-  face.add(shell, glass);
+  // A monitor has no lines; its edge lights up instead, when what it says is the largest.
+  const edge = rim(1.27, 0.89, 0.02, 0.05, new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0, depthWrite: false }), { r: 0.13, bevel: 0.005 });
+  edge.castShadow = edge.receiveShadow = false;
+  edge.position.z = 0.095;
+  face.add(shell, glass, edge);
   face.position.y = SCREENED.y;
   monitor.add(stand, face);
   monitor.position.set(SCREENED.x, 0, SCREENED.z);
@@ -972,8 +990,10 @@ export default function recorded({ scene }) {
       // And when they are all there, they take turns.
       const ready = s_ - READY[u];
       const now_ = ready > 0 ? split(list.length, ready) : null;
+      const lead = now_ && leads(list.length, ready);
       slots.length = 0;
       const opens = beams.map(() => 0);
+      let signals = 0;
       list.forEach((shot, n) => {
         const q = qs[n];
         if (q > 0) {
@@ -983,13 +1003,19 @@ export default function recorded({ scene }) {
           const rect = full.map((v, i) => mix(before[i], v, room_));
           slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : fades * (1 - goes), lit: 0, pale: u === 3 ? 0.96 * warm : 0, says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
-        // Its lines, while it is being fetched; and again when it has the screen to itself. Never two at once.
-        if (shot.cam > 4) return;
-        const line = how[n].q;
-        const ends = shot.dive == null ? FLIES[1] : outAt(shot);
-        const k_ = Math.max(seg(line, 0, OPENS) * (1 - seg(line, ends - 0.1, ends + 0.6)), now_?.one === n && shot.held == null ? now_.k : 0);
+        // Its lines: out before we go in, and until the next one lights up. Never two at once.
+        const next = list[n + 1];
+        const goes_ = next ? 1 - seg(s_, next.from - 0.5, next.from - 0.05) : 1;
+        const first = seg(how[n].q, 0, OPENS) * goes_;
+        const k_ = !now_ ? first : shot.held != null ? 0 : lead.one === n ? (n === last ? lead.k : lead.k * seg(ready, 0.35, 0.9)) : first * (1 - seg(ready, 0, 0.35));
+        if (shot.cam === SIGNAL) {
+          signals = k_ * fades * (1 - goes);
+          return;
+        }
         opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - goes) * (shot.cam === SMALL ? 1 - warm : 1));
       });
+      edge.material.opacity = signals;
+      edge.visible = signals > 0.01;
       beams.forEach((g, n) => {
         const l = looks[n];
         g.position.copy(l.at);
