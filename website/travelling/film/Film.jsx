@@ -15,7 +15,9 @@ import React, { useEffect, useRef, useState } from 'react';
  * has comfortably loaded"): the page and its words; an empty room;
  * whatever is heavy, while nothing moves; the pictures come evenly; and they come. Whoever goes on before that
  * does not wait for it. Without WebGL there is
- * no film and `onNone` says so. `still`: no motion (lib/stillness.js). What you
+ * no film and `onNone` says so. A machine may take the graphics back (a phone does, from a tab
+ * that has been away); what was made on the card is gone then, the light in the room as well. `onLost` says so (and how long it played), once
+ * somebody is looking, and the film is put up anew (Travelling.jsx). `still`: no motion (lib/stillness.js). What you
  * were looking at stays as it is; anywhere you go meanwhile is one picture; and
  * when it may move again it goes on from the picture that is there.
  */
@@ -32,7 +34,7 @@ const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
-export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone }) {
+export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone, onLost }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -43,6 +45,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const playedRef = useRef('');
   const noneRef = useRef(onNone);
   noneRef.current = onNone;
+  const lostRef = useRef(onLost);
+  lostRef.current = onLost;
 
   useEffect(() => {
     let live = true;
@@ -59,6 +63,26 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       live = false;
       stageRef.current?.dispose();
       stageRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    let lost = false;
+    const tells = () => {
+      if (!lost || document.hidden) return;
+      lost = false;
+      lostRef.current(timeRef.current);
+    };
+    const loses = () => {
+      lost = true;
+      tells();
+    };
+    canvas.addEventListener('webglcontextlost', loses);
+    document.addEventListener('visibilitychange', tells);
+    return () => {
+      canvas.removeEventListener('webglcontextlost', loses);
+      document.removeEventListener('visibilitychange', tells);
     };
   }, []);
 

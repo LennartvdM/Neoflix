@@ -1,7 +1,8 @@
 // Walks the whole story in the preview (travelling-preview.mjs), and says what
 // breaks: what is not packed along only shows on the station that needs it, and
 // what goes wrong in leaving a scene only when you really travel (so with motion;
-// only the drawing itself is left out, as in travelling-sweep.mjs).
+// only the drawing itself is left out, as in travelling-sweep.mjs). At the end the
+// graphics are taken away once, and it has to come back.
 //   node scripts/travelling-preview-walk.mjs <preview.html>
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -29,6 +30,17 @@ for (let i = 0; i < 40 && !wrong.length; i++) {
   await page.waitForTimeout(700);
   await page.waitForFunction(() => !document.querySelector('.is-hopping'), null, { timeout: 30000 }).catch(() => wrong.push(`does not arrive after ${now}`));
   await page.waitForTimeout(300);
+}
+// A phone takes the graphics back from a tab that has been away: the film is put up anew, where you were.
+if (!wrong.length) {
+  const was = await on();
+  await page.evaluate(() => {
+    const film = document.querySelector('.trv-film');
+    film.dataset.old = 1;
+    film.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
+  });
+  await page.waitForSelector('.trv-film.shown[data-plays]:not([data-old])', { timeout: 30000 }).catch(() => wrong.push('the graphics were taken away, and the film does not come back'));
+  if ((await on()) !== was) wrong.push(`the graphics were taken away at ${was}, and now it is ${await on()}`);
 }
 await browser.close();
 if (seen.length < STORY.length + 1 && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);

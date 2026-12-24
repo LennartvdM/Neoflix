@@ -1190,6 +1190,8 @@ function useReducedMotion() {
   }, []);
   return useStill();
 }
+/** A film whose graphics are taken away is put up anew; `often` times in a row within `soon` seconds of film, and it is the map. */
+const REELS = { often: 4, soon: 20 };
 /** A device that spares data or has little memory gets pictures anyway: there is nothing to stop. */
 const SPARES = () => prefersReducedMedia() && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -1262,6 +1264,12 @@ export default function Travelling() {
   // (`hand` is where the card then is, seen from the station).
   const base = onStory ? storyBox(s) : stationAt(q, u);
   const [noFilm, setNoFilm] = useState(false);
+  const [reel, setReel] = useState({ nr: 0, soon: 0 }); // which film this is, and how many before it were over soon
+  const onLost = (played) => {
+    const soon = played < REELS.soon ? reel.soon + 1 : 0;
+    if (soon > REELS.often) setNoFilm(true);
+    else setReel({ nr: reel.nr + 1, soon });
+  };
   // With the film there are no cards: nothing is carried (Words.jsx).
   const hand = pile.length && (flow || published || noFilm) ? besideBox(base, sizeOfCard(pile[0]), goesBack(pile[0], place)) : null;
   // Stepped back from the place you are on, to see the question's four
@@ -1529,6 +1537,7 @@ export default function Travelling() {
           )}
           {flow ? null : (
             <Film
+              key={reel.nr}
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
               begins={s === 0}
@@ -1542,6 +1551,7 @@ export default function Travelling() {
               scale={scale}
               frame={picture}
               onNone={() => setNoFilm(true)}
+              onLost={onLost}
             />
           )}
           {flow || published || noFilm || onStory ? null : <CrossSection shown={outside} q={q} u={u} seen={seen} whole={whole} onGo={go} onIn={onWide} />}

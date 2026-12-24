@@ -58,6 +58,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 167. The light went out
+Not from the list: what had never been looked at. A machine may take the graphics back from a page; a phone does it to a tab
+that has been away for a while. Tried it (`WEBGL_lose_context`): the picture came back by itself, but gloomy, everybody grey, and stayed so.
+The light in the room is made on the card once (`scene.environment`), and is gone with it.
+**Now** the film is put up anew where you were (`onLost` in `Film.jsx`, `REELS` in `Travelling.jsx`): the words stay, the
+picture is there again after a few seconds, as when a link opens. Away while it happens: only once you are back. Walking on
+meanwhile is fine. A machine that does it over and over (five times, each within 20 seconds of film) gets the map.
+- `travelling-preview-walk` does it once at the end, and it has to come back.
+- Fits, for later: what else has never been looked at. The words' contrast over a moving picture; the page at 200% letters.
+- Seen and left: what is still in `travelling-flow units` are grazes, in half a second of travelling.
+**Kept.**
+
 ### 166. Not out of their head
 `travelling-flow units` told of somebody at "What do you record?" in Melbourne: from another unit to there, half a second through something. It was the camera they hang on the arm: it set off behind them and went through their head to come out, a route for a head two thirds as large (147).
 **Now** (`LIFTS` in `recorded.js`) it comes out from under their head, goes up before their face at arm's length with a hand under it, along the arm, and clicks on. They turn to the arm for it; they turned away before.
