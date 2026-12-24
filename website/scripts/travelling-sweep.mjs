@@ -146,6 +146,8 @@ const SCREENS = [
   { name: 'no film', width: 1440, height: 900, least: 9.9, wide: 9.9, some: true, film: false },
   // A phone, in the browser and beside its bars.
   { name: 'phone', width: 384, height: 740, least: 9.4, wide: 9, touch: true },
+  // As narrow, with a mouse: the same letters, and the sign to the next one.
+  { name: 'narrow', width: 400, height: 760, least: 9.4, wide: 9 },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -355,10 +357,11 @@ async function tale(n) {
  * The recorded double swipe, replayed over the map: two units on, not one,
  * not three. The second comes in the middle of the hop, so the unit in
  * between was not landed on and leaves no card.
+ * That is on the map. While the film is on its way, the same step again lands at once (README).
  */
-async function flick() {
+async function flick(film) {
   const { recordings } = JSON.parse(readFileSync(new URL('./wheel-recordings.json', import.meta.url)));
-  const page = await open({ viewport: SCREENS[1] });
+  const page = await open({ viewport: SCREENS[1] }, film);
   page.on('pageerror', (e) => found.push(`flick: ${e.message}`));
   await page.goto(`${base}${addressOf(1, 0)}`);
   await page.waitForTimeout(1500);
@@ -376,7 +379,7 @@ async function flick() {
   await page.waitForTimeout(2500);
   const at = await page.evaluate(() => window.location.search);
   const cards = await page.locator('.trv-pile__hd').count();
-  if (!addressOf(1, 2).endsWith(at) || cards !== 1) found.push(`flick: a double swipe ends at ${at} with ${cards} cards`);
+  if (!addressOf(1, film ? 1 : 2).endsWith(at) || cards !== 1) found.push(`flick, ${film ? 'with' : 'without'} the film: a double swipe ends at ${at} with ${cards} cards`);
   await page.close();
 }
 
@@ -385,10 +388,10 @@ async function flick() {
 const part = process.argv[2];
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), narrow()]);
-if (!part || part === 'phone') await Promise.all([visit(5), visit(5), swipe()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5].map(tale));
+if (!part || part === 'phone') await Promise.all([visit(5), visit(6), swipe()]);
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6].map(tale));
 // These two are about time: not while the others keep the machine busy.
-if (!part || part === 'walk') await Promise.all([walk(), flick()]);
+if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
 await browser.close();
 server.close();
 

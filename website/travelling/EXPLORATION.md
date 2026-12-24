@@ -57,6 +57,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 124. As narrow as a phone, with a mouse
+The same look at 384 wide. A phone was fine (letters of 10 to 26 px, nothing over anything). But a window just as narrow *without* a finger, a
+preview in a sidebar for one, got the small letters: 6 px, and in "Who is in the room?" the source ran over "All four".
+- Under 480 px wide it now has the phone's letters and edges (`.pocket`), and keeps the sign to the next one, larger: with a mouse there is no swipe (`.touch`).
+- "Swipe up to walk on ↑", and after that every button on the phone pointed down. Under a finger they all point up now.
+- In a browser without 3D "an open place" lay over the unit's name: it said what the headline under it says. Gone; the headline is a little smaller.
+- **Learned.** Photographs of "the phone" were made with a mouse, so they showed something else than a phone. The sweep now has both (`narrow`), in the
+  answers and the story. And the parts `beside` and `walk` had not been run for some rounds: that is how the last one stayed, and `walk` still
+  wanted a double swipe to be two steps, while with the film the same step again lands at once. All five parts, every round that touches the page.
+
 ### 123. The words come where the one who brought it went off
 The same look as 122, now for Vienna, Philadelphia and Melbourne: 24 answers on the page itself. The walls are clear. But on the left-hand
 answers whoever had pushed the screen into place walked off right through the headline that had just come up, two seconds long at `kept` and `shown`.

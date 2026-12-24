@@ -401,8 +401,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st__hd { font-family: var(--display); font-weight: 500; font-size: 40px; color: var(--brand); line-height: 1.08; margin-top: 10px; text-wrap: balance; flex: none; transition: color 0.5s; }
 .trv-st__bd { font-size: 21px; line-height: 1.42; color: var(--ink-soft); margin-top: 12px; flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; transition: color 0.5s; }
 .trv-whole { white-space: nowrap; }
-.trv-st__city,
-.trv-st__src { display: none; }
+.trv-st__city { display: none; }
 
 /* Near and far: the ways on are plain; further off fades with the
    distance; on a hop the whole map is legible. */
@@ -446,7 +445,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st.here .trv-st__hd { color: #fff; font-size: calc(var(--hs, 56px) * var(--fit, 1)); line-height: 1.04; }
 .trv-st.here .trv-st__bd { color: var(--night-soft); font-size: calc(21px * var(--fit, 1)); line-height: 1.55; padding-left: 20px; border-left: 3px solid #6fc7cf; margin-top: calc(24px * var(--fit, 1)); -webkit-line-clamp: unset; }
 .trv-st.here .trv-st__city { display: block; position: absolute; left: 34px; top: -6px; font: 600 168px/1 var(--display); letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; pointer-events: none; }
-.trv-st.here .trv-st__src { display: block; position: absolute; right: 30px; top: 12px; font-size: 16.5px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(230, 236, 251, 0.45); }
 
 /* THE PILE: the cards you carry. The camera holds the whole pile still
    in the window during a hop (Travelling.jsx, useCamera); here is only
@@ -578,13 +576,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-st.none .trv-st__tag { color: var(--ink-mute); }
 .trv-st.here.none { background: #e9f0f9; box-shadow: inset 0 0 0 3px #fff, var(--shadow-hi); color: var(--ink); }
 .trv-st.here.none { padding: 26px 30px; }
-.trv-st.here.none .trv-st__hd { color: var(--brand); font-size: 44px; }
+.trv-st.here.none .trv-st__hd { color: var(--brand); font-size: 36px; }
 .trv-st.here.none .trv-st__bd { font-size: 19px; margin-top: 14px; }
 .trv-st.here.none .trv-st__city { font-size: 110px; }
 .trv-st.here.none .trv-st__bd { color: var(--ink-soft); border-left-color: var(--ink-mute); }
 .trv-st.here.none .trv-st__city { color: rgba(28, 28, 110, 0.06); }
 .trv-st.here.none .trv-st__tag { color: var(--teal); }
-.trv-st.here.none .trv-st__src { color: var(--ink-mute); }
 
 /* When the page opens: the stations rise around the one you are on. */
 .trv.arriving .trv-st,
@@ -798,8 +795,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The story's are short: side by side, and clear of the button. */
 .pocket.upright .trv-words.story .trv-words__parts { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .pocket.upright .trv-words__label { font-size: 22px; width: 200px; }
-/* Where to next is a swipe there; the signs only take the words' room. */
-.pocket.upright .trv-sign { display: none; }
+/* Where to next is a swipe there; the signs only take the words' room. (With a mouse there is nothing to swipe.) */
+.pocket.upright.touch .trv-sign { display: none; }
+.pocket.upright .trv-sign { transform: translateY(68px) scale(1.35); transform-origin: right bottom; }
+.pocket.upright .trv-sign__tag { font-size: 13.5px; }
 .pocket.upright .trv-console { left: 0; right: 0; top: 0; width: 100%; border-radius: 0 0 26px 26px; }
 .pocket.upright .trv-console.line { height: 122px; }
 .pocket.upright .trv-console.line.open { height: 330px; }
@@ -868,7 +867,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv.flow .trv-st.here { min-height: 300px; padding: 28px 24px; }
 .trv.flow .trv-st.here .trv-st__hd { font-size: 40px; }
 .trv.flow .trv-st.here .trv-st__city { font-size: 96px; }
-.trv.flow .trv-st.here .trv-st__src { display: none; }
 .trv.flow .trv-parts__row { grid-auto-flow: row; }
 .trv.flow .trv-sat.film { background-size: cover !important; background-position: center top !important; }
 .trv.flow .trv-sat.slip { border-radius: 14px; padding: 12px 14px; }

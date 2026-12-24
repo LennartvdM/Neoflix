@@ -168,9 +168,12 @@ function reducer(state, action) {
   }
 }
 
-/** Under a finger: one swipes. On a phone also: from edge to edge, and larger letters (`.pocket`). */
+/**
+ * Under a finger: one swipes (`.touch`). On a phone, and in any window as narrow as one (a preview
+ * beside a conversation): from edge to edge, and larger letters (`.pocket`).
+ */
 const isTouch = () => !!window.matchMedia?.('(pointer: coarse)').matches;
-const isPhone = () => isTouch() && Math.min(window.innerWidth, window.innerHeight) < 600;
+const isPhone = () => (isTouch() ? Math.min(window.innerWidth, window.innerHeight) < 600 : window.innerWidth < 480);
 let can3D = null;
 const has3D = () => (can3D ??= !!document.createElement('canvas').getContext('webgl2'));
 /** A small touch screen that cannot show the film gets a list; everything else the stage (shapeStage). */
@@ -185,7 +188,7 @@ function useFit() {
     const phone = isPhone();
     const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, Math.max(window.innerHeight - 24, 520));
     const flow = isList();
-    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}` };
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
   };
   const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {
@@ -480,7 +483,6 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, g
       onClick={here ? onIn : () => onGo(i, j)}
     >
       <span className="trv-st__city">{unit.name}</span>
-      {cell ? null : <span className="trv-st__src">an open place</span>}
       {s == null && i === q && !carried ? (
         // Its face for when the reader steps back: who, and the answer in
         // short, large enough to read from there.
@@ -781,7 +783,7 @@ function Signposts({ signs, onGo, onStory }) {
         key={sign.goto}
         type="button"
         className="trv-sign"
-        style={{ transform: `translate(${sign.box.x}px, ${sign.box.y}px)`, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
+        style={{ left: sign.box.x, top: sign.box.y, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
         data-goto={sign.goto}
         onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
       >
@@ -1592,7 +1594,7 @@ export default function Travelling() {
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
                   <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : STORY[s]?.on || 'On'}</span>
-                  <i aria-hidden="true">{step === 0 && isTouch() ? '↑' : '↓'}</i>
+                  <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
             </div>
