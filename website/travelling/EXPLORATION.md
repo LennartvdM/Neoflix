@@ -53,6 +53,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 135. A real ward
+The whole second half on one sheet: every real glimpse is in the story, the questions have none. Expected: one or two in Leiden's answers (the footage is Leiden's, so nowhere else).
+- **Not in the questions.** Beside Leiden's answers there already is a real face from the session film, with what they said, word for word. A second one in the hall says the same twice, and that hall is full. Dropped before it was built.
+- **At "Four units already do this"**, though (`ward`): a corridor with the word on its wall and one of them walking by, over the desk, once he has hung up the recording. The first real place, after faces and tables.
+- First it hung at the very top, half behind the edge: a picture belongs near what it is about.
+- Of the film's stills p109 (somebody making a point at the table) is the best one not used.
+**Kept.**
+
 ### 134. Opened by its link
 A link to an answer has to be as good as walking there. Expected: several faults, one of them known ("The family sees it", Leiden).
 - **The known one was the logger's own.** The page opens a link as if they had just arrived; the logger let them set out from nowhere. `film-strip.mjs` and `travelling-flow.mjs` can now open it as the page does (`shown:0=`),

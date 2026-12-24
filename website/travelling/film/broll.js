@@ -44,6 +44,7 @@ export const BROLL = {
   asks: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p034' }, // before a screen, chin on the hand, and a colleague beside them
   plans: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p013' }, // on the wall: the next session, "#20"
   meets: { ratio: 720 / 406, lasts: 2.8, still: 'videos/session/p126' }, // round the table
+  ward: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p017' }, // a corridor, with the word on its wall, and one of them walking by
 };
 
 const [COMES, GOES] = [0.75, 0.5]; // seconds

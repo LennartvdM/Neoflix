@@ -25,6 +25,7 @@ import { grasp, hold, poses } from '../acting.js';
 import { glances, improv } from '../improv.js';
 import { MEETS, thinker } from '../thinker.js';
 import { bake, together } from './changed-bits.js';
+import { broll } from '../broll.js';
 import { near } from './round.js';
 import { facing } from './together.js';
 
@@ -150,6 +151,7 @@ export default function units({ scene }) {
   const lens = { ...film, of: 'units', on: false, record: (...all) => film.record(...all, wanted) };
   const place = new THREE.Group(); // it stands there when they come
   group.add(place);
+  const photo = broll('ward', { h: 1.9 }); // one of the four, as it really is
   const [tablet, pc, phone] = [TABLET, PC, PHONE].map(({ x, y, z, s, turn = 0, rx = 0, take }) => {
     const o = new THREE.Group();
     const screen = screenOf(film, take);
@@ -169,6 +171,7 @@ export default function units({ scene }) {
   /** The edge of what they hold: `side` -1 its left, 1 its right. */
   const at = (o, side, y = -0.2) => edge.set(side * 1.66, y, 0.05).applyMatrix4(o.matrix).toArray();
 
+  group.add(photo);
   return {
     group,
     lens,
@@ -318,6 +321,9 @@ export default function units({ scene }) {
         }
         who.put({ ...s, ...hands, size: 1, bubble: 0, cam: 0, mask: 0 }, clock);
       }
+
+      photo.plays(again ? 99 : now - 0.7, 1 - clamp(out * 6));
+      photo.position.set(-2.2 + there, 3.45, -2.4);
 
       // (Whoever holds the camera: operator.js.)
       const wide = again ? 1 : seg(t, WAITS + 1.2, WAITS + ARRIVES + 0.2, ease.sine); // four take more room than one
