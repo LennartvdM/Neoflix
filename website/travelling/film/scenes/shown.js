@@ -124,7 +124,7 @@ const NOTE = { talks: [0, 0.4, 2.4, 2.8], writes: [1.4, 1.8, 3.6, 3.9], sticks: 
 // From the one unit to the other whoever stands there walks round it all, and the screen turns: how far round (to the back is less than 0),
 // and in how many seconds. Round the back of the pair; between Vienna and Melbourne round the front. (Tried out with travelling-clips.)
 const ROUND = { 12: [-2.9, 2], 20: [-3, 1.9], '02': [-2.4, 2.2], 30: [-2.4, 2.2], 13: [2.6, 2.2], 31: [2.6, 2.2] };
-const STANDS = [null, { x: 2.4, z: 0.35, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.5, turn: -0.35 }];
+const STANDS = [null, { x: 2.4, z: 0.35, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.65, turn: -0.35 }];
 const ends = (t, [a, b, c, d]) => span(t, a, b, c, d);
 
 /** Three dots: somebody is talking. */

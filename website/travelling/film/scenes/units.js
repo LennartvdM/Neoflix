@@ -117,7 +117,7 @@ function crowd(who) {
 const BOARD = { x: 0.75, y: 2.45, z: -1.75 };
 const way_ = poses([
   [0, { x: -2.35, z: -0.1 }], [0.55, { x: -2.75, z: -1.5 }, ease.sine], [0.75, { x: -2.4, z: -1.75 }], [WAITS - 0.15, { x: BOARD.x, z: BOARD.z }, ease.sine], [WAITS + 0.1, {}],
-  [WAITS + 0.8, { x: 0.8, z: BOARD.z }], [WAITS + 1.9, { x: 0.2, z: -1.6 }, ease.sine], [WALK[1] - 0.7, { x: 0.7, z: -1.52 }], [WALK[1], { x: HALL.x, z: -1.52 }, ease.sine],
+  [WAITS + 0.8, { x: 0.8, z: BOARD.z }], [WAITS + 1.9, { x: 0.2, z: -1.15 }, ease.sine], [WALK[1] - 0.7, { x: 0.7, z: -1.52 }], [WALK[1], { x: HALL.x, z: -1.52 }, ease.sine],
 ]);
 
 /** What does not move: a desk with what is on it, the foot under its screen, the hall's foot and its rows. */

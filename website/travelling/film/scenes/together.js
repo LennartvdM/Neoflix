@@ -273,6 +273,7 @@ export default function together({ scene }) {
         one = { ...is, tall: is.tall * (again ? 1 : one.tall), lean: is.lean * (again ? 1 : seg(now, 0, 0.5)) };
       }
       let screen = blend(LEFT_AT, overhead(one, { tilt: f.tilt }), up);
+      screen.z -= 0.5 * Math.sin(Math.PI * up); // (round the back of his head)
       screen = blend(screen, STANDS, down);
       // It is up: it still sways a little; and it feels it when someone jumps at it.
       if (!again) {

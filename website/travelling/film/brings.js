@@ -28,8 +28,9 @@ const FAR = -7.6; // out of any window
  * Or it goes over their heads, where it hung there already (`y`).
  */
 const PASSES = [0, 0.32, 1.0, 1.6];
-export const clears = (hero, t, { z = -1.5, y = 0 } = {}) => {
-  const k = span(t, ...PASSES);
+export const RETURNS = [0, 0.3, 1.8, 2.4]; // going back it stays behind them until it is there
+export const clears = (hero, t, { z = -1.5, y = 0, when = PASSES } = {}) => {
+  const k = span(t, ...when);
   hero.z = mix(hero.z, Math.min(hero.z, z), k);
   hero.y = mix(hero.y, Math.max(hero.y, y), k);
 };

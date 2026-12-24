@@ -87,7 +87,7 @@ export default function rounds({ scene }) {
         const [side, down] = jumps(t, [[0, [0, 0]], [0.8, [-0.3, 0.05]], [1.25, [0.45, 0.1]], [1.8, [-0.3, 0.15]], [2.3, [0, 0.1]]], { pace: 8 });
         const press = span(t, 0.3, 0.6, 0.75, 1.05);
         who.put({
-          x: mix(MIDDLE.x, 1.0, go) + walk.x * 0.03 * on, y: Math.max(walk.y, -0.2) * 0.07 * on, z: mix(MIDDLE.z, 2.7, go),
+          x: mix(MIDDLE.x, 1.0, go) + walk.x * 0.03 * on, y: Math.max(walk.y, -0.2) * 0.07 * on, z: mix(MIDDLE.z, 2.7, seg(t, 0.7, 1.9, ease.sine)), // (first out of the row, then along it)
           turn: mix(0, Math.PI / 2, seg(t, 0.75, 1.7)), roll: walk.roll * 0.035 * on, lean: 0.16 * on,
           look: side, down, size: 1 - clamp(out * 1.4),
           lx: -0.38, ly: 0.56 + 0.72 * press, lz: 0.1 + swing * on, rx: 0.38, ry: 0.56 + 0.72 * press, rz: 0.1 - swing * on,

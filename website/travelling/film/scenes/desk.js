@@ -70,9 +70,10 @@ export default function desk({ scene }) {
       const one = lives ? life.one : {
         x: mix(mix(STAND.x, MONITOR.x, desk), SEAT.x, sits),
         y: f.y * (1 - down) + SEAT.y * seg(sits, 0.55, 1),
-        z: mix(mix(mix(STAND.z, 1.0, seg(t, 0.2, 1.2)), -0.3, desk), SEAT.z, sits),
+        z: mix(mix(mix(STAND.z, 1.0, seg(t, 0.75, 1.7)), -0.3, desk), SEAT.z, sits) - 0.45 * span(t, 0, 0.3, 0.5, 1.1), // (a step back from under it first)
         turn: mix(mix(mix(0, Math.PI / 2, seg(t, 0.1, 0.8)), Math.PI, seg(t, 4.3, 5.1)), SEAT.turn, sits),
-        tall: 1, lean: 0.06, roll: f.roll * (1 - down), look: life.one.look * sits, down: life.one.down * sits,
+        tall: 1 - 0.2 * span(t, 0.02, 0.28, 0.36, 0.62) + 0.1 * span(t, 0.5, 0.75, 0.8, 1.1), // he ducks for it, and up it goes
+        lean: 0.06, roll: f.roll * (1 - down), look: life.one.look * sits, down: life.one.down * sits,
       };
       const screen = blend(overhead(one, { tilt: f.tilt }), MONITOR, down);
       Object.assign(hero, placed(lives ? MONITOR : screen));

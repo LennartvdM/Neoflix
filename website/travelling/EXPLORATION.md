@@ -14,9 +14,6 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **From the film to the desk** (127): he lifts the screen over his head, and for a third of a second his brow comes through it.
-  And three grazes in the story, of one picture each: `offer` to `rounds`, `plan` to `together`, a wheelchair on the wall from `teach` to `units`.
-
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -58,6 +55,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 128. The last four
+The grazes in the story that 127 left. Each was somebody setting off a moment too early or in too straight a line.
+- `desk`: he stepped forward while the screen was still before his face. Now a step back, he ducks, and up it goes, the way he heaves it at `together`.
+- `rounds`: first out of the row, then along it. (**Dead end:** earlier still, and he runs into the other one: there is one line between the two.)
+- `together`: the screen comes up round the back of his head. `units`: half a step further from the wall, for a wheelchair.
+- Then the same check on the way back, which nobody had run since it knows the screen: through people again, in all four units. Nobody brings it
+  there, so the stage has the rule now (`RETURNS`): it stays behind them until it has arrived. Looks good too: the rooms go by in front of it.
+- Every step of the visit, there and back, is clean in `travelling-clips` now, but for one picture between `packet` and `together`, going back.
+- **Learned.** "There and back" was in this log before it was checked. It was not true yet.
 
 ### 127. The recording goes through nobody
 The check for people through people did not know the screen. Now it does (as far as it hangs lower than their heads), and it found the same thing at

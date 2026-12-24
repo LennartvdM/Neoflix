@@ -17,7 +17,8 @@ import { HOME, makeHero } from './hero.js';
 import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
 import { makeBuilding } from './building.js';
-import { roomOf } from '../world.js';
+import { SCENES, roomOf } from '../world.js';
+import { RETURNS, clears } from './brings.js';
 import { drawn } from './cel.js';
 import { hazed } from './haze.js';
 
@@ -286,6 +287,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
+      // Going back nobody brings it: it goes round the back of who is left, and of who comes by, by itself.
+      if (rides && SCENES.questions.includes(now.name)) clears(shown.hero, t - now.from, { when: RETURNS, z: -2.2 });
       // Who brings nothing along (`alone`): the hero stays in the room it was in, for as long as that is in the window.
       const last = leaving[leaving.length - 1];
       if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
