@@ -194,6 +194,9 @@ const CHILD = [0, 1.14, -0.1];
 /** The bracket on the bed: what Melbourne's camera is caught by. */
 const POST = { x: -1.42, z: 0.5, tall: 2.3 };
 const DOCK = v3(POST.x + 0.2, POST.tall + 0.06, POST.z);
+/** How it gets there, by whoever stands at the bed, turned to it: out from under their head, and up before them at arm's length (their right, height, ahead). */
+const TO_DOCK = Math.atan2(DOCK.x - BEDSIDE.x, DOCK.z - BEDSIDE.z);
+const LIFTS = new THREE.CatmullRomCurve3([v3(0.1, 0.5, 0.25), v3(0.08, 0.55, 0.92), v3(0.04, 1.4, 1.06), v3(0.02, DOCK.y - 0.02, 1.08)]);
 const SCREENED = { x: 3.95, y: 2.0, z: -1.85, ry: -0.5 }; // the monitor's face
 const TROLLEY = { x: 2.85, y: 0.62, z: 0.62 };
 /** Where thing `i` lies on it. */
@@ -667,6 +670,7 @@ export default function recorded({ scene }) {
     // Melbourne's camera: somebody holds it up to the post, and it leaps.
     const has = is[3] > 0 ? clamp(own(3) / 2.2) * (prev === 3 ? 1 - clamp(since / 1.2) : 1) : 0;
     const raised = seg(has, 0.1, 0.72, ease.sine);
+    const shows = seg(has, 0.05, 0.3) * (1 - seg(has, 0.92, 1)); // the hand is at it
     const caught = seg(has, 0.8, 0.9, ease.in);
     const [hot_, times] = own(3) >= 0 ? sometimes(own(3), HOT) : [-1, 0];
     const hot = hot_ < 0 ? 0 : hot_;
@@ -716,7 +720,7 @@ export default function recorded({ scene }) {
       b.set(DOCK.x - at[0], 0, DOCK.z - at[1]);
       const round = ((Math.atan2(b.x, b.z) - s.r + Math.PI * 5) % (Math.PI * 2)) - Math.PI;
       if (i > 1) s.r += (round - clamp(round, -0.6, 0.6)) * waits;
-      p.rotation.set(0, mix(s.r, toThing, fetches) + (i === 2 ? 0.55 * (raised * (1 - seg(has, 0.92, 1))) : 0), 0);
+      p.rotation.set(0, mix(s.r, toThing, fetches) + (i === 2 ? (TO_DOCK - s.r) * shows : 0), 0);
       p.lean((lean + 0.12 * bends) * works_ + 0.1 * fetches * (1 - there) + (i === 2 ? 0.12 * near : 0)).bob(clock, i);
       p.rotation.z = 0.045 * Math.sin(step) * walks;
       const aside = clamp(((Math.atan2(b.x, b.z) - p.rotation.y + Math.PI * 5) % (Math.PI * 2)) - Math.PI, -1.1, 1.1);
@@ -761,12 +765,14 @@ export default function recorded({ scene }) {
         r = lays(on(from_(me, 0.17, 0.66, 0.78)), [[writes, on(from_(me, -0.05 + 0.1 * Math.sin(v * 7), 0.84 - 0.05 * seg(v, 5, 7), 0.7))]]);
       }
       if (i === 2) {
-        const up = raised * (1 - seg(has, 0.92, 1));
         const fans = span(hot, 2.6, 3.2, 5.2, 5.8) * is[3] * (times % 2 ? 0 : 1);
         const wind = 0.16 * Math.sin(clock * 7.5);
-        const carried = [mix(-2.3, DOCK.x - 0.34, raised), mix(1.0, DOCK.y + 0.02, raised), mix(-0.95, DOCK.z + 0.1, raised) + 0.75 * Math.sin(Math.PI * raised)];
+        const mine = { x: at[0], z: at[1], r: TO_DOCK };
+        LIFTS.getPoint(raised, c);
+        const carried = from_(mine, c.x, c.y, c.z);
+        const under = from_(mine, c.x + 0.1, c.y - 0.2, c.z - 0.12);
         c.set(...carried);
-        r = lays(r, [[up, on([carried[0] - 0.16, carried[1] - 0.08, carried[2]])], [fans, on([DOCK.x - 0.42 + wind * 0.4, DOCK.y + 0.05, DOCK.z + 0.35 + wind])]]);
+        r = lays(r, [[shows, on(under)], [fans, on([DOCK.x - 0.42 + wind * 0.4, DOCK.y + 0.05, DOCK.z + 0.35 + wind])]]);
       }
       p.hands(lays(l, [[i < 2 || i === 5 ? 0 : waits * 0.8, rest[0]]]), lays(r, [[i === 3 || i === 4 ? waits * 0.8 : 0, rest[1]]]));
     });

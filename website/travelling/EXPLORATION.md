@@ -58,6 +58,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 166. Not out of their head
+`travelling-flow units` told of somebody at "What do you record?" in Melbourne: from another unit to there, half a second through something. It was the camera they hang on the arm: it set off behind them and went through their head to come out, a route for a head two thirds as large (147).
+**Now** (`LIFTS` in `recorded.js`) it comes out from under their head, goes up before their face at arm's length with a hand under it, along the arm, and clicks on. They turn to the arm for it; they turned away before.
+- It takes as long as before, but now somebody does it.
+**Kept.**
+
 ### 165. The last ring
 The other 25 answers watched for a minute too (after Vienna's, 164): somebody is alive in all of them.
 **What stood out instead:** the small screens at the back of "Who sees it first?" (Philadelphia's group, Melbourne's other nine talks) showed a loose blue ring, from when the recording itself was an abstract loop, and they hung in the air. People sat round it as round a film.
