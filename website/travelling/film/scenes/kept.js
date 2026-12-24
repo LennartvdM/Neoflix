@@ -9,10 +9,11 @@
  * evening falls over the building, blue; only the recording has its light
  * still on. And it is morning.
  * LEIDEN. Beside it stands one with a face in it. People come, watch, and
- * go. That one lets go of itself, bead by bead, from the top; the one with
- * hands only goes into the drawer of a white cabinet, and stays there. The
- * drawer shuts, and comes back open a crack. Somebody comes to push it shut,
- * stays to see that it is, and goes. It comes back open a crack.
+ * go; one stays. That recording lets go of itself, bead by bead, from the top,
+ * and an empty screen is left. The one with hands only is lifted off its stand, carried to
+ * a white cabinet, and put away in its drawer. Shut; and as they turn to us it comes open, against the back
+ * of their head. So they lean on it, and that is how it is kept. (It is not told again: it creeps
+ * open and is leant shut, or they try whether it will stay by itself. It will not.)
  * VIENNA. A calendar with nothing on it, and it is looked after all the same. Somebody
  * comes with a feather duster, and does its top, twice. That makes them sneeze, and up goes the leaf:
  * nothing under it either. (Another time they lift it, and dust there too.) They pat it flat, look
@@ -34,7 +35,7 @@ import { BOX, SCREEN_DEEP } from '../hero.js';
 import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
-import { plays, screenOf } from '../carry.js';
+import { overhead, plays, screenOf } from '../carry.js';
 import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, offstage, onFoot, reel } from '../life.js';
@@ -44,13 +45,13 @@ import { blend, loop, melt, present } from './shown.js';
 
 const JOURNEY = 4.2;
 const LAP = 14;
-const DRAWER = 16; // Leiden's loop is a little longer
+const KEPT = 17; // Leiden's is told once; after that somebody keeps it shut (`KEEPS`)
 const DUSTS = 21; // and so is Vienna's
 const [FEW, MANY, YEARS] = [28, 45, 7];
 const DAY = 0.165; // seconds a day takes in Philadelphia
 const AGAIN = [
-  // That drawer: it is pushed shut again and again (and now they wait long to see whether it stays, now hardly), before all of it is told once more.
-  reel((n, r) => [[0, DRAWER, mix(3.5, 7, r(1))], ...Array.from({ length: 1 + Math.floor(r(2) * 2.5) }, (_, i) => [[11.22, 13.9, 3.5 * r(6 + i)], [13.9, DRAWER, mix(3.5, 9, r(3 + i))]]).flat()], { seed: 31 }),
+  // Told once. From then on it creeps open, or they see whether it stays shut by itself.
+  reel((n, r) => (n ? [r(2) < 0.55 ? [KEPT, 20.5, mix(3, 8, r(1))] : [20.5, 25.5, mix(3, 8, r(1))]] : [[0, KEPT, mix(2.5, 4, r(1))]]), { seed: 31 }),
   reel((n, r) => [[0, DUSTS, mix(3, 9, r(1))]], { seed: 32 }),
   reel((n, r) => [[0, LAP, mix(6, 11, r(1))]], { seed: 33 }),
   reel((n, r) => [[0, 9.1, mix(14, 25, r(1))], [9.1, LAP, mix(2, 4, r(2))]], { seed: 34 }), // seven years: that is what there is to see
@@ -151,30 +152,40 @@ const WAIT = {
   lost: 0,
 };
 const SPOT = { hero: { x: 0.5, y: 1.92, s: 0.7 }, copy: { x: -2.05, y: 1.92, s: 0.7 } };
-const CAB = { x: 2.85, y: 1.5, z: -0.55, w: 1.6, h: 3, d: 1 };
-const CRACK = 0.36; // how far a drawer comes back
-const PUSH = [13, 13.5];
+const CAB = { x: 2.85, y: 1.725, z: -0.55, w: 1.6, h: 3, d: 1, s: 1.15 }; // (its drawer is as high as the back of a head)
+const RUNS = 0.95 * CAB.s; // how far the drawer comes out
+const LIP = CAB.z + 0.53 * CAB.s; // the front of it, shut
+/** The one who keeps it: `tray`, how far the drawer is out; the rest is them. Before 5 they are one of those who watch. */
+const KEEPS = poses([
+  [5.0, { x: 1.4, z: 2.35, turn: Math.PI, look: -0.65, down: -0.25, lean: 0, tall: 1, tray: 0 }],
+  [5.9, { look: 0.6 }], [8.2, { x: 1.4, z: 2.35, look: 0.6, down: -0.5 }], // there it goes
+  [8.8, { look: 0 }], [9.3, { x: 0.5, z: 0.98, down: 0 }],
+  [9.55, { tall: 1 }], [9.85, { tall: 0.86 }], [10.4, { tall: 1.07 }], [10.75, { tall: 1 }], // and up
+  [10.7, { x: 0.5, z: 0.98, turn: Math.PI }], [11.2, { turn: 1.95 }], [11.3, { tray: 0 }], [12.1, { turn: 1.95, tray: 1 }], [12.4, { x: CAB.x, z: 1.95 }], [12.6, { turn: Math.PI }],
+  [13.5, { z: 1.95, lean: 0, tray: 1 }], [14.2, { z: 1.0, lean: 0.6, tray: 0 }], [14.6, { z: 1.0, lean: 0, turn: Math.PI }],
+  [15.3, { z: 0.62, turn: Math.PI * 2 }], [15.55, { tray: 0, z: 0.62, down: 0, lean: 0 }], [15.75, { tray: 0.36, z: 0.72, down: 0.55, lean: 0.45 }], // there it comes
+  [16.3, { tray: 0.36, z: 0.72, down: 0.1, lean: 0.1 }], [16.65, { tray: 0, z: 0.45, lean: -0.5, tall: 0.95 }], [KEPT, { tall: 1, down: 0 }],
+  // It creeps open, and takes them along.
+  [17.2, { tray: 0, z: 0.45, lean: -0.5, down: 0 }], [18.9, { tray: 0.3, z: 0.76, lean: 0.1, down: 0.35 }], [19.3, { tray: 0.3, z: 0.76, lean: 0.1, down: 0, tall: 1 }], [19.65, { tray: 0, z: 0.45, lean: -0.5, tall: 0.93 }], [20.1, { tall: 1 }],
+  // They step away from it. It stays shut; until they look the other way.
+  [20.7, { z: 0.45, lean: -0.5, look: 0 }], [21.6, { z: 1.25, lean: 0 }], [21.9, { look: 0 }], [22.4, { look: 1.15 }], [23.1, { look: 1.15 }], [23.5, { look: 0, tray: 0 }],
+  [23.85, { tray: 0.36, tall: 1 }], [24.0, { tall: 1.09 }], [24.3, { tall: 1, z: 1.25, lean: 0 }], [24.62, { tray: 0.36 }], [24.95, { z: 0.45, lean: -0.5, tray: 0, tall: 0.93 }], [25.4, { tall: 1 }],
+]);
+const kept_ = (lap) => ({ x: CAB.x, y: 1.525 * CAB.s, z: CAB.z + 0.07 + RUNS * KEEPS(lap).tray, ry: 0, s: 0.39 * CAB.s });
 /** The four pictures, as plain numbers: where in the telling it is (`reel`). */
 const PLACES = [
   // Leiden
-  ({ p: lap, n }) => {
-    const again = n > 0; // the last round left it in the cabinet, the drawer open a crack
-    const go = Math.max(again ? 1 - seg(lap, 0.6, 2.2) : 0, seg(lap, 7.7, 9.5));
-    const crack = CRACK * (seg(lap, 10.65, 11.2, ease.out) - seg(lap, ...PUSH, ease.out) + seg(lap, 15.2, 15.9, ease.out));
-    const tray = lap < 5 ? (again ? mix(CRACK, 1, seg(lap, 0, 0.7)) * (1 - seg(lap, 1.6, 2.4)) : 0) : span(lap, 7.2, 8.1, 9.5, 10.6) + crack;
-    const inside = lap < 5 ? again && lap < 0.65 : lap > 9.5;
-    // Over the drawer first, then down into it, then in with it.
-    const over = ease.sine(clamp(go / 0.72));
-    const down = ease.sine(clamp((go - 0.62) / 0.38));
-    const shut = CAB.z + 0.06;
-    const front = CAB.z + 1.0;
-    const from = seg(lap, 0.2, 1.8);
+  ({ p: lap }) => {
+    const { x, z, tray } = KEEPS(lap);
+    const step = span(lap, 10.8, 11.1, 12.1, 12.4) * 0.05 * Math.cos(x * 1.9) ** 2;
+    const { y, s } = overhead({ x, z }, { s: 0.62 });
+    const up = blend({ ...SPOT.hero, z: 0, ry: 0 }, { x, y: y + step, z, ry: 0, s }, seg(lap, 9.9, 10.6));
     return {
-      hero: { x: mix(SPOT.hero.x, CAB.x, over), y: mix(SPOT.hero.y + 0.75 * Math.sin(Math.PI * clamp(over)) * 0.9, 1.525, down) + 0.55 * over * (1 - down), z: mix(0, inside ? mix(shut, front, tray) : front, over), ry: 0, s: mix(SPOT.hero.s, 0.39, over) },
-      cam: { ...CAM, x: -0.3, y: 3.6, z: 13.6, tx: 1.0, ty: 1.5 },
-      copy: { x: mix(-5.5, SPOT.copy.x, from), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k) },
+      hero: blend(up, kept_(lap), seg(lap, 12.6, 13.4, ease.sine)),
+      cam: { ...CAM, x: -0.3, y: 3.75, z: 13.8, tx: 1.0, ty: 1.72 },
+      copy: { x: mix(-5.5, SPOT.copy.x, seg(lap, 0.2, 1.8)), y: SPOT.copy.y, z: 0, s: SPOT.copy.s * seg(lap, 0.2, 1.4), gone: 2 * seg(lap, 5.4, 9.4, (k) => k) },
       tray,
-      rest: go,
+      rest: seg(lap, 9.8, 10.5),
       lost: 0,
     };
   },
@@ -267,7 +278,12 @@ export default function kept({ scene }) {
   const copy = screenOf(film, 1);
   const cut = cuttable(copy);
   const foot = makeStand();
-  group.add(foot);
+  // What Leiden's was on: that stays, with nothing on it.
+  const empty = new THREE.Group();
+  const bare = [slab(BOX.w - 0.1, BOX.h - 0.1, 0.05, clay('#dfe7f6'), { r: 0.28 }), rim(BOX.w - 0.02, BOX.h - 0.02, 0.1, 0.12, clay('#eef3fb'), { r: 0.3 })];
+  bare.forEach((o, i) => (o.position.z = BOX.d / 2 - BOX.d * SCREEN_DEEP + (i ? 0.03 : 0.045)));
+  empty.add(...bare);
+  group.add(foot, empty);
   // The hero cannot come apart itself: when it must, this one takes its place, to the pixel.
   const double = screenOf(film, 0);
   const cut2 = cuttable(double);
@@ -489,7 +505,10 @@ export default function kept({ scene }) {
       copy.scale.setScalar(Math.max(size, 0.001));
       wanted.need[1] = copy.visible;
       // (Its stand goes once there is nothing left on it.)
-      foot.under({ ...at.copy, s: size }, copy.visible ? 1 - seg(at.copy.gone, 0.9, 1.1) : 0);
+      foot.under({ ...at.copy, s: size }, copy.visible || L > 0.5 ? mix(1 - seg(at.copy.gone, 0.9, 1.1), 1, seg(L, 0.5, 1)) : 0);
+      empty.visible = L > 0.5 && at.copy.gone > 0 && size > 0.004;
+      empty.position.copy(copy.position);
+      empty.scale.copy(copy.scale);
       const top = at.copy.y + (BOX.h / 2) * s;
       cut.value = at.copy.gone > 0.001 ? top + 0.06 - at.copy.gone * (BOX.h * s + 0.1) : 99;
       const mine = at.hero.s * P * here;
@@ -508,6 +527,7 @@ export default function kept({ scene }) {
       // Leiden.
       const lei = run(0).p;
       crowd.forEach(({ p, x, from, early = 0, late = 0 }, i) => {
+        if (i === 2 && lei >= 5) return;
         const k = seg(lei, 0.9 + i * 0.2 - early, 2.4 + i * 0.2) * (1 - seg(lei, 4.5 + i * 0.2, 6 + i * 0.2 + late, ease.sine));
         const looks = mix(1, -1, seg(lei, 3 + i * 0.1, 3.7 + i * 0.1)); // first the one, then the other
         const way = (from < 0 ? -1 : 1) * (lei < 3.5 ? 1 : -1); // towards their place, and back
@@ -516,29 +536,46 @@ export default function kept({ scene }) {
         p.look((looks * 0.45 - 0.2 * (i - 1)) * k, -0.25 * k);
         grow(p, L * here * clamp(k * 5), 0.92);
       });
-      // The last one to go comes back for the drawer.
-      if (lei > 11.2) {
+      // One of them stays, and keeps it.
+      if (lei >= 5) {
         const { p } = crowd[2];
-        const near = seg(lei, 11.25, 12.8, ease.sine);
-        const off = seg(lei, 14.4, 15.95, ease.sine);
-        const reach = span(lei, 12.5, 13, 13.6, 14.1);
-        const turned = seg(lei, 14.1, 14.7);
-        p.position.set(mix(-3.6, 1.62, near) - 5.4 * off, 0, mix(2.6, 0.66, near) + 2 * off);
-        stroll(p, mix(Math.PI / 2 + 0.65 * seg(near, 0.7, 1), Math.PI * 1.5, turned), p.position.x, 1 - seg(near, 0.8, 1) + clamp(off * 4));
-        grow(p, L * here * clamp(near * 12) * clamp((1 - off) * 12), 0.92);
-        // One hand, on the grip, for as long as it takes; and then a look, whether it stays.
-        p.lean(0.4 * reach).look(0.1, 0.7 * seg(near, 0.7, 1) * (1 - turned));
+        const one = KEEPS(lei);
+        const next = KEEPS(lei + 0.05);
+        const walks = clamp(Math.hypot(next.x - one.x, next.z - one.z) / 0.06) * (1 - seg(-one.lean, 0, 0.5));
+        const small = run(0).rest * (lei >= KEPT ? 1 : 0);
+        const own = life(t, 520, { at: [[0, 0], [0.8, 0], [0, -0.6], [-0.5, 0.1], [0.3, 0.35]], pause: [2, 5] }); // at us, along the wall, up at it
+        p.position.set(one.x, 0, one.z);
+        stroll(p, one.turn, one.x + one.z, walks);
+        p.lean(one.lean + 0.2 * walks).look(one.look + own.look * small, one.down + own.down * small);
+        grow(p, (prev === 0 && unit !== 0 ? 1 : L) * here, 0.92);
+        p.scale.y *= one.tall;
         p.updateWorldMatrix(true, false);
         p.parts.upper.updateWorldMatrix(true, false);
-        a.set(CAB.x - 0.45, CAB.y - 0.34, CAB.z + 0.58 + 0.95 * at.tray);
-        p.parts.upper.worldToLocal(a);
-        p.parts.right.position.lerp(a, reach);
+        const into = (x, y, z) => p.parts.upper.worldToLocal(group.localToWorld(a.set(x, y, z))).toArray();
+        // Its sides to take it up, under it to carry it, its sides again to put it away.
+        const under = span(lei, 10.0, 10.7, 12.6, 13.3);
+        const at_ = (side) => into(at.hero.x - side * mix((BOX.w / 2) * at.hero.s + 0.03, 0.55, seg(under, 0.55, 1)), at.hero.y - mix(0.25, 1.04, seg(under, 0, 0.6)) * (BOX.h / 2) * at.hero.s, at.hero.z + 0.05);
+        const holds = span(lei, 9.2, 9.6, 13.35, 13.6);
+        const lip = LIP + RUNS * one.tray + 0.05;
+        const push = span(lei, 13.4, 13.65, 14.2, 14.6);
+        const claps = span(lei, 15.0, 15.2, 15.45, 15.6);
+        const rub = 0.05 * Math.sin((lei - 15) * 26);
+        const braced = lei > 16.2 ? seg(-one.lean, 0, 0.5) : 0; // the hands behind them, against it
+        const hands = [-1, 1].map((side) => hold([side * 0.4, 0.55, 0.12], [
+          [holds, at_(side)],
+          [push, into(CAB.x - side * 0.36, 1.15 * CAB.s, lip)],
+          [claps, [side * 0.07, 0.78 + side * rub, 0.42]],
+          [braced, [side * 0.33, 0.6, -0.16]],
+        ]));
+        p.hands(...hands);
+        const [off, comes] = prev === 0 && unit !== 0 ? offstage(now, 0, { takes: 2.2 }) : [0, false];
+        onFoot(p, off, -1, comes, 9);
       }
       // When it goes, it first draws back from round what stands in it.
       const stays = (prev === 0 && unit !== 0 ? 1 - free : L) * here;
       const back = prev === 0 && unit !== 0 ? seg(round, 0, 0.5) : seg(1 - here, 0, 0.22);
       cabinet.position.set(CAB.x + (1 - stays) * 3.2, CAB.y, CAB.z - 2.4 * back);
-      grow(cabinet, seg(stays, 0.02, 0.6));
+      grow(cabinet, seg(stays, 0.02, 0.6), CAB.s);
       drawer.position.z = 0.95 * at.tray;
 
       // Vienna: somebody who came to look.

@@ -13,7 +13,7 @@ is in `README.md`; this file is why they were tried.
   file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- Kept, Leiden: the drawer's crack is small.
+- Kept, Leiden, on to the next place: the recording leaves the cabinet through its back. Short, and behind it; the drawer would be the way out.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -55,6 +55,17 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 129. Somebody keeps it
+All eight questions side by side, at rest. The emptiest by far: "How long do you keep it?", Leiden. After ten seconds there was a small cabinet, a label that pointed
+at nothing, and a recording that had flown into its drawer by itself.
+- One of the three who watch stays. They see the one with a face in it go, lift the other off its stand, carry it over and put it away. They turn to us, the drawer
+  comes open against the back of their head, and so they lean on it. That is the picture that stays, and it says what the answer says: it is kept.
+- What was deleted leaves an **empty screen** on its stand. That label now points at something: nothing on it.
+- The cabinet is a sixth larger, so that its drawer is as high as the back of a head.
+- It is **not told again** any more: before, all of it came back out of the drawer to be shown once more. Now it creeps open and is leant shut, or they step away
+  to see whether it will stay by itself.
+- **Learned.** A scene is judged by what is left of it. This one was made for its ten seconds of happening, and most of the reading is done after that.
 
 ### 128. The last four
 The grazes in the story that 127 left. Each was somebody setting off a moment too early or in too straight a line.

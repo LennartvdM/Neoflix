@@ -67,7 +67,7 @@ const ANSWERS = {
   // What is thrown away goes off to the left, what stays goes into the cabinet: there.
   // Philadelphia's two hospitals each have their ring of days.
   kept: [
-    { ...RIGHT, on: [[-2.05, 2.75, 0], [2.85, 3.05, -0.55]], stalk: [18, 18] },
+    { ...RIGHT, on: [[-2.05, 2.75, 0], [2.85, 3.46, -0.55]], stalk: [18, 10] },
     { ...LEFT, ...after(0.55) },
     { ...LEFT, ...after(0.55), film: [0.645, 0.56, 0.76], on: [[-2.4, 2.66, 0], [1.28, 3.35, 0]], stalk: [10, 10] },
     OVER,
