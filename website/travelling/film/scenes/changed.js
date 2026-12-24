@@ -922,7 +922,7 @@ export default function changed({ scene }) {
       const of = (list, f) => list.reduce((sum, h, i) => sum + h[f] * W[i], 0);
       for (const f of ['x', 'y', 'z', 'ry', 's']) hero[f] = mix(START[f], of(HERO, f), g);
       Object.assign(hero, { ...FLAT, glass: 0, light: 0, stand: 1 });
-      by.goes(now, hero, { stops: 3.4, lane: -2.1 }); // (deep: behind whoever still sits in the room that is left)
+      by.goes(now, hero, { stops: 3.4, lane: -2.6, clear: { z: -2.0 } }); // (deep: behind whoever still sits in the room that is left)
       const came = left ? 0 : film.take(group);
       const melt = Math.max(came * (1 - seg(entered, 0.2, 0.9)), clamp(out * 3));
       lens.on = film.holds(group) && melt < 0.995;

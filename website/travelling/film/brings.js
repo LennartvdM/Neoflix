@@ -22,12 +22,25 @@ const LETS = 0.55; // from when it stands
 const GOES = 1.6;
 const FAR = -7.6; // out of any window
 
+/**
+ * Out of the room that is left the recording goes round the back of whoever stands or sits there: for a
+ * moment it is that deep (`z`), and it comes forward again once they are past. (It went right through them.)
+ * Or it goes over their heads, where it hung there already (`y`).
+ */
+const PASSES = [0, 0.32, 1.0, 1.6];
+export const clears = (hero, t, { z = -1.5, y = 0 } = {}) => {
+  const k = span(t, ...PASSES);
+  hero.z = mix(hero.z, Math.min(hero.z, z), k);
+  hero.y = mix(hero.y, Math.max(hero.y, y), k);
+};
+
 export function brings(scene, group) {
   const who = thinker(scene);
   let from = null; // where he came from
   return {
-    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5 } = {}) {
+    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5, clear } = {}) {
       if (left) return;
+      if (t - entered < 0.5) clears(hero, t, clear);
       const gone = stops + LETS + GOES;
       if (t - entered > 0.5 || t > gone + 0.2) {
         if (who.holds(group)) who.put({ ...(who.was() ?? {}), size: 0 }, clock);

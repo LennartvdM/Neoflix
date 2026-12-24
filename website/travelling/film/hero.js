@@ -68,6 +68,7 @@ export function makeHero() {
   const inner = new THREE.PointLight('#dff4ff', 0, 4, 1.4);
   inner.position.set(0, h / 2 - 0.3, 0.2);
   const box = new THREE.Group();
+  box.name = 'box';
   box.add(walls, back, lid, glass, rec);
   g.add(box, inner);
 

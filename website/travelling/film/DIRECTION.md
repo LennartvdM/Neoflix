@@ -89,6 +89,9 @@ the place, unless the next one says it goes on with them (`along: '<name>'`).
 - Nobody is a villain. A unit that answers "no" has its reasons: show the
   arrangement, not a judgement.
 
+- **The recording goes through nobody.** Out of a room it goes round the back of whoever is there (`clears` in
+  `brings.js`), or over their heads. `scripts/travelling-clips.mjs` watches it, like people among each other.
+
 ## The tone: recognisable, and dry
 
 The owner, 2026-12-22, asked for something of the spirit of the web comic

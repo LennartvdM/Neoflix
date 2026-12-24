@@ -23,6 +23,7 @@ import { plays } from '../carry.js';
 import { BROW, headset, thinker, MEETS } from '../thinker.js';
 import { idly, life } from '../life.js';
 import { steps } from '../handheld.js';
+import { clears } from '../brings.js';
 
 /** Someone, as numbers. */
 export const ONE = { x: 0, z: 0, ry: 0, side: 0, down: 0, lean: 0, tall: 1, l: [-0.4, 0.55, 0.12], r: [0.4, 0.55, 0.12], walks: 0 };
@@ -249,6 +250,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       }
       const there = again ? 1 : seg(t, 1.3 * q, 2.0 * q); // the blind: it comes up from behind the screen
       Object.assign(hero, HERO, s.box);
+      if (!again) clears(hero, t);
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, alone: 1 - s.kin, kin: s.kin }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);

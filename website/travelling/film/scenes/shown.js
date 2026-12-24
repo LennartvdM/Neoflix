@@ -121,7 +121,10 @@ const NURSE = 1.14;
 const NOTED = [[5.8, 0], [17, 1], [30, 0], [47, 1]];
 const NOTE = { talks: [0, 0.4, 2.4, 2.8], writes: [1.4, 1.8, 3.6, 3.9], sticks: [4.0, 5.0], back: [5.3, 6] };
 /** Where they stand: Vienna, Philadelphia, Melbourne; what the free hand is on. */
-const STANDS = [null, { x: 2.4, z: -0.2, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.5, turn: -0.35 }];
+// From the one unit to the other whoever stands there walks round it all, and the screen turns: how far round (to the back is less than 0),
+// and in how many seconds. Round the back of the pair; between Vienna and Melbourne round the front. (Tried out with travelling-clips.)
+const ROUND = { 12: [-2.9, 2], 20: [-3, 1.9], '02': [-2.4, 2.2], 30: [-2.4, 2.2], 13: [2.6, 2.2], 31: [2.6, 2.2] };
+const STANDS = [null, { x: 2.4, z: 0.35, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.5, turn: -0.35 }];
 const ends = (t, [a, b, c, d]) => span(t, a, b, c, d);
 
 /** Three dots: somebody is talking. */
@@ -199,7 +202,7 @@ export default function shown({ scene }) {
     rides: true,
     journey: JOURNEY,
     near: NEAR,
-    turn: 1.9,
+    turn: 2.2,
     still: JOURNEY + 8.9,
     update(now) {
       // What stands here is measured by where it is in the world, and put in the room: so with the room in the middle of it.
@@ -325,11 +328,9 @@ export default function shown({ scene }) {
         return { x: px, z: pz, turn: mix(at.pair.f * DEG, toThem(px, pz), goes) - 0.9 * Math.sin(Math.PI * goes) };
       };
       const [s0, s1] = [spot(prev ?? unit), spot(unit)];
-      // The pair goes round the back between Leiden and Philadelphia; then they go by the front,
-      // and into Leiden, where they stand behind the pair, a little later and round the end of it.
-      const behind = prev === 2 && unit === 0;
-      const mine = behind ? seg(since, 0.65, 2.5, ease.sine) : round;
-      const detour = prev === null ? 0 : behind ? 2.4 * Math.sin(Math.PI * clamp(mine / 0.5)) - 0.75 * Math.sin(Math.PI * clamp((mine - 0.42) / 0.58)) : (prev === 0 && unit === 2 ? 2.8 : -0.9) * Math.sin(Math.PI * round);
+      const [by_, long] = ROUND[`${prev}${unit}`] ?? [-2, 2.2];
+      const mine = prev === null ? 1 : seg(since, 0, long, ease.sine);
+      const detour = prev === null ? 0 : by_ * Math.sin(Math.PI * mine);
       const me = { x: mix(s0.x, s1.x, mine) + far, z: mix(s0.z, s1.z, mine) + detour, turn: mix(s0.turn, s1.turn, mine) };
       const onWay = Math.max(Math.sin(Math.PI * goes) * L, prev === null ? 0 : Math.sin(Math.PI * mine));
       const paces = (goes * 1.9 + mine * 2) * Math.PI * 1.6;

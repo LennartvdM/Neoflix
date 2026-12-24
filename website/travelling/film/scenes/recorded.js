@@ -70,6 +70,7 @@ const LEAVES = 1.25; // of which the unit you leave has so many, to come out of 
 const WAITS = 1.3; // and the cameras of the next begin then
 const K = 0.76;
 const SIZE = 1.52; // of the people
+const BACK = -3.2;
 const HANGS = { x: 0.12, y: 4.36, z: -2.1, s: 2.2 }; // the screen, over their heads: so large that its top is behind the bar
 
 /** The monitor's lines, on its own glass. */
@@ -940,17 +941,17 @@ export default function recorded({ scene }) {
       if (!left) gone = clock;
       const goes = seg(clock - gone, 0, 0.5); // the next has it
       const comes = seg(t, 0.2, 3.2, ease.sine);
-      // Low while he pushes it; and up it goes, on its pole, over their heads.
+      // Low while he pushes it, round the back of whoever is at their post (BACK); and up it goes, on its pole, over their heads.
       const rises = seg(t, 3.7, 4.9, ease.land);
       const { x, y, z, s: size_ } = HANGS;
-      const at = { x: mix(0.9, x, comes), y: mix(1.95, y, rises), z: mix(-0.45, z, seg(t, 2.6, 3.8, ease.sine)), s: mix(1.2, size_, rises) };
+      const at = { x: mix(0.9, x, comes), y: mix(1.95, y, rises), z: mix(mix(-0.45, BACK, seg(t, 2.4, 3.2, ease.sine)), z, rises), s: mix(1.2, size_, rises) };
       Object.assign(hero, placed(at), { stand: 1 - seg(t, 3.5, 4.3) });
       by.goes(now, hero, { stops: 3.3 });
       // Two cords come down for it, and take it up; the ceiling is far above what we see.
       const down = again ? 1 : seg(t, 2.6, 3.7, ease.sine);
       cords.forEach((it, n) => {
         it.visible = !left && down > 0.001;
-        it.position.set(at.x + (n ? 1 : -1) * 1.1 * at.s, mix(at.y + 9, at.y + (BOX.h / 2) * at.s - 0.05, down) + 4.5, z - 0.1);
+        it.position.set(at.x + (n ? 1 : -1) * 1.1 * at.s, mix(at.y + 9, at.y + (BOX.h / 2) * at.s - 0.05, down) + 4.5, at.z - 0.1);
       });
       const home = { x: 0, y: 3, z: 11.9, tx: 0, ty: 2.5, tz: 0, fov: 26 };
       Object.assign(cam, home);

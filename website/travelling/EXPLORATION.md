@@ -14,8 +14,8 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **The screen goes through people** when it leaves (seen in 126: Leiden's parents in `shown`, on to `changed`, half a second in). `travelling-clips`
-  only knows people against people: teach it the screen first, then look where else.
+- **From the film to the desk** (127): he lifts the screen over his head, and for a third of a second his brow comes through it.
+  And three grazes in the story, of one picture each: `offer` to `rounds`, `plan` to `together`, a wheelchair on the wall from `teach` to `units`.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -58,6 +58,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 127. The recording goes through nobody
+The check for people through people did not know the screen. Now it does (as far as it hangs lower than their heads), and it found the same thing at
+six of the eight questions: half a second after you leave, the screen goes straight through whoever sits or stands on the right.
+- One rule, one place: out of a room it goes round the back of them for a moment, and forward again (`clears`, `brings.js`). From the operating
+  table it stays over their heads until it is past. Better than only correct: who was cut in half is now the one you see, before the screen.
+- Coming to the first question it is pushed round the back of the crew, and up from there.
+- "Can the family see it too?": from the one unit to the other the colleague walked through the turning screen, in half of the switches. Which way
+  round and how fast was found by trying them all with the check (`ROUND`, `shown.js`), not by eye.
+- **Learned.** What a check leaves out in a comment ("who carries it is under it") is where to look next.
 
 ### 126. Nobody walks backwards
 Three walks through somebody were left (125), for who opens a link in the middle and goes back from there. The strips showed why: every journey is
