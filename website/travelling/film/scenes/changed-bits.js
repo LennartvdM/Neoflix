@@ -20,12 +20,12 @@ function lighter(geo) {
 
 function melt(obj) {
   obj.updateMatrixWorld(true);
-  const [pos, nor, col, idx] = [[], [], [], []];
+  const [pos, nor, col, idx, str] = [[], [], [], [], []];
   const [p, n, m] = [v3(), v3(), new THREE.Matrix3()];
   obj.traverse((o) => {
     if (!o.isMesh) return;
     const geo = lighter(o.geometry);
-    const { position, normal } = geo.attributes;
+    const { position, normal, string } = geo.attributes;
     const from = pos.length / 3;
     const c = o.material.color;
     m.getNormalMatrix(o.matrixWorld);
@@ -36,6 +36,7 @@ function melt(obj) {
       pos.push(p.x, p.y, p.z);
       nor.push(n.x, n.y, n.z);
       col.push(c.r, c.g, c.b);
+      str.push(string?.getX(i) ?? 0); // (outline.js)
     }
     const count = geo.index ? geo.index.count : position.count;
     for (let i = 0; i < count; i += 3) {
@@ -43,7 +44,7 @@ function melt(obj) {
       idx.push(a, flip ? d : b, flip ? b : d);
     }
   });
-  return { pos, nor, col, idx };
+  return { pos, nor, col, idx, str };
 }
 
 const painted = clay('#ffffff', { vertexColors: true });
@@ -55,6 +56,7 @@ export function bake(obj, then) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(one.pos, 3));
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(one.nor, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(one.col, 3));
+  if (one.str.some(Boolean)) geo.setAttribute('string', new THREE.Float32BufferAttribute(one.str, 1));
   geo.setIndex(one.idx);
   if (then) {
     then(obj);

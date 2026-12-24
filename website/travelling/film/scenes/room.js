@@ -79,6 +79,8 @@ const SEATED = [
   [1, 0], [1, 2], [1, 3], [1, 4], [3, 6], // 6-10: alone at the end; the three who came first; alone at the back
   [2, 0], [2, 1], [3, 2], [2, 4], [2, 5], [3, 1], // 11-16: a pair; at the back; a pair; at the back
 ];
+/** How they have tied their cap (ties.js): no two alike next to each other, at any of the four. */
+const TIED = [5, 1, 2, 4, 1, 4, 4, 0, 4, 1, 2, 0, 4, 1, 2, 0, 3];
 const HALL = SEATED.map(([row, n]) => seatAt(row, n));
 const FREE = HALL_ROWS.flatMap(([many], row) => Array.from({ length: many }, (_, n) => [row, n])).filter(([row, n]) => !SEATED.some(([r, m]) => r === row && m === n)).map(([row, n]) => seatAt(row, n));
 
@@ -86,6 +88,7 @@ const FREE = HALL_ROWS.flatMap(([many], row) => Array.from({ length: many }, (_,
 const STEP = 0.5;
 const HIGH = HALL_ROWS.map((_, row) => row * STEP);
 const DEEP = 0.62; // from the middle of a row to its edge
+const EDGE = 0.57; // and to its front one: the seats before it have the strings of a cap hanging over their back
 const spread = (row) => (((HALL_ROWS[row][0] - 1) / 2) * PITCH + 0.62) / HALL_ROWS[row][1];
 /** How high the floor is under who sits in, or goes to, `row`, at `x`: at its end there is a step down. */
 const floor = (row, x) => HIGH[row] * (1 - seg(Math.abs(x) - Math.sin(spread(row)) * HALL_ROWS[row][1], -0.05, 0.5, ease.sine));
@@ -139,8 +142,8 @@ function theatre() {
   const rows = HALL_ROWS.map(([, r], row) => {
     const [it, before] = [new THREE.Group(), new THREE.Group()];
     // (Each step goes on under the ones behind it: a stair, not three planks.)
-    if (row) it.add(bow(r - DEEP, last + DEEP, spread(row), HIGH[row] - HIGH[row - 1] + 0.02, step), nose(r - DEEP, spread(row)));
-    const [desk, board] = [bow(r - 0.66, r - 0.42, spread(row) - 0.04, 0.05, top), bow(r - 0.64, r - 0.6, spread(row) - 0.06, 0.5, front)];
+    if (row) it.add(bow(r - EDGE, last + DEEP, spread(row), HIGH[row] - HIGH[row - 1] + 0.02, step), nose(r - EDGE, spread(row)));
+    const [desk, board] = [bow(r - 0.66, r - 0.42, spread(row) - 0.04, 0.05, top), bow(r - EDGE, r - EDGE + 0.04, spread(row) - 0.06, 0.5, front)];
     desk.position.y = 0.6;
     board.position.y = 0.56;
     before.add(desk, board);
@@ -597,7 +600,7 @@ export default function room({ scene }) {
         const felt = unit === 2 && year.is && !who.at ? span(beatOf % 1, 0.24 + WIDE[i].row * 0.12, 0.36 + WIDE[i].row * 0.12, 0.42 + WIDE[i].row * 0.12, 0.6 + WIDE[i].row * 0.12) * go * 0.35 : 0;
         const gone = (1 - seg(out, (i % 6) * 0.04, 0.72 + (i % 6) * 0.04)) * returning(t, entered, (i % 6) * 0.05);
         const seat = who.seat ?? who.sit * who.on;
-        return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) * (1 - (i === talk.from || i === talk.to ? span(talk.s, -0.6, -0.1, 2.0, 2.6) : 0)) + meets(talk, i, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
+        return people.set(i, { ...who, tie: TIED[i], on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) * (1 - (i === talk.from || i === talk.to ? span(talk.s, -0.6, -0.1, 2.0, 2.6) : 0)) + meets(talk, i, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
       });
       // And the seats nobody took.
 FREE.forEach((it, n) => people.set(TOTAL + n, hall * stay > 0.01 ? { ...it, on: 0, size: 0.96, seat: stay * (built ? seatUp(it, hall) : seg(hall / BUILD, 0.45 + 0.05 * Math.abs(it.u), 0.75 + 0.05 * Math.abs(it.u))), y: tiers.high(it.row) } : null));

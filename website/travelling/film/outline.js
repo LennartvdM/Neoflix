@@ -16,11 +16,18 @@
 import * as THREE from 'three';
 import { HAZE, TELLS } from './haze.js';
 
-export const LINE = { wide: 3.4, saturation: 0.42, deep: 0.82, dark: 0.3 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner)
+export const LINE = { wide: 3.4, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string
 
 const PALER = 0.72; // how much white there is in the colour of a head (kit.js)
 /** How far behind itself the line is of what lies on a head: a cap and its strings hardly (they also hang before a chair), a mask with its bands more. */
 export const ON = { cap: 0.05, mask: 0.16 };
+
+/**
+ * A string (of a cap, of a mask) is hardly thicker than the line itself: round it the line is `LINE.fine` as wide. (The owner,
+ * 2026-12-24: "The strings should have outlines, or thinner strokes, across all the story".) Said on the geometry itself,
+ * so it goes along wherever that is used: `string(g)`, and `string(g, 0)` of what it is merged with.
+ */
+export const string = (g, is = 1) => g.setAttribute('string', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(is), 1));
 
 export function lined(mesh, material = mesh.material, on = 0) {
   mesh.userData.line = material;
@@ -41,6 +48,7 @@ const vertexShader = `
   uniform vec3 tone;
   uniform float back, paler;
   varying vec3 vTone;
+  attribute float string;
   varying float vBack;
   // The same hue, calmer and deeper.
   vec3 line( vec3 c ) {
@@ -62,7 +70,7 @@ const vertexShader = `
     vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );
     gl_Position = projectionMatrix * mvPosition;
     vec2 out_ = ( projectionMatrix * vec4( normalize( normalMatrix * n ), 0.0 ) ).xy;
-    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * gl_Position.w;
+    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * mix( 1.0, ${LINE.fine.toFixed(3)}, string ) * gl_Position.w;
     vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - back, 1.0 );
     gl_Position.z = deeper.z / deeper.w * gl_Position.w;
     vBack = ( modelMatrix * vec4( transformed, 1.0 ) ).z;

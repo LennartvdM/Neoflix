@@ -58,6 +58,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 168. Everybody ties their own (the owner)
+"The cap strings shouldnt clip through the theater seats but it would be funny if they all were wearing caps, varied boe ties", and
+"The strings should have outlines, or thjnner strokes, across all the story".
+**The seats.** A string went from the neck straight down, through the seat's back. Now (`ties.js`) the knot is above the back, and the ends go out over
+its edge and hang behind it. A seat is round, so that also holds with the head turned. Behind it there were 8 cm to the front of the next desk: the
+ends lie close, and that front stands a little further back under its top (`EDGE` in `room.js`).
+**The ties.** First that was read as bows: six, up to a gala bow, a hare and one curled along the scissors, over the whole hall. The owner: "I dont like the
+spiral boe either, in fact i like none or the boes i just lacked the word to expiress the different ties". Then plain strings, each a type of its own (one end far too long, pulled apart, cut
+off): "Its subtle you made it iconic and it distracts and confuses, its more about showing its not just a reused asset. And they're too long". Now half as long, and only small differences in
+length, direction and knot. No two alike next to each other (`TIED` in `room.js`).
+**The line.** Round a string the line was as thick as the string: a blot. Now it is a third as wide there (`string` and `LINE.fine` in `outline.js`), on every cap and
+round the bands of every mask, in the whole story. It is said on the geometry, per point, so it also goes along when a person is baked.
+- Learned: variation in the background is there to not be noticed. It only takes away that they are copies; whoever makes a joke of it takes the eye off the slide.
+**Kept.**
+
 ### 167. The light went out
 Not from the list: what had never been looked at. A machine may take the graphics back from a page; a phone does it to a tab
 that has been away for a while. Tried it (`WEBGL_lose_context`): the picture came back by itself, but gloomy, everybody grey, and stayed so.

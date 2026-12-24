@@ -8,11 +8,12 @@
  * settle into it, a little shorter and rounder. Getting up is the same
  * backwards.
  *
- * `crowd(n)` draws up to n people and n seats in six draw calls, in the
+ * `crowd(n)` draws up to n people and n seats in six draw calls, and one for every way to tie a cap (ties.js), in the
  * same shapes and tones as `person` in kit.js.
  */
 import * as THREE from 'three';
 import { ON, crowded } from '../outline.js';
+import { TIES } from '../ties.js';
 import { BODY, HEAD, INK, PALM, TRUNK, capGeometry, clamp, clay, mix, rnd, seg, v3 } from '../kit.js';
 
 /** Height of the cushion: how far one is lifted while sitting. */
@@ -56,6 +57,7 @@ const lathe = (points, steps, sides) => new THREE.LatheGeometry(new THREE.Spline
  *   slim             1, or less: drawn in to its own middle, so that it can
  *                    come up unseen inside someone who is leaving
  *   tone             THREE.Color
+ *   tie              which way their cap is tied (ties.js; else: another than their neighbour's)
  *   sit              0 standing, 1 seated (the seat rises with it)
  *   seat             the seat apart from its person, 0..1 (else: `sit`)
  *   at               where the seat is if not under them: { x, z, turn }
@@ -77,11 +79,13 @@ export function crowd(n, { fine = false } = {}) {
   };
   const body = many(lathe(TRUNK, a, b), n);
   const head = many(new THREE.SphereGeometry(HEAD.r, 34, 20), n);
-  const cap = many(capGeometry(10, 34), n);
+  const cap = many(capGeometry(10, 34, { bare: true }), n);
+  // Everybody ties it their own way, and whoever sits next to them another.
+  const ties = TIES.map((tied) => many(tied(), n));
   const palm = many(new THREE.SphereGeometry(PALM, 18, 12), n * 2);
   crowded(body);
   crowded(head, { pale: true });
-  crowded(cap, { on: ON.cap });
+  [cap, ...ties].forEach((m) => crowded(m, { on: ON.cap }));
   crowded(palm, { pale: true });
   const shell = many(shellGeometry(fine), n, SEAT);
   const cushion = many(lathe([[0, 0], [0.3, 0.004], [0.395, 0.03], [0.41, 0.1], [0.38, 0.175], [0.25, 0.2], [0, 0.205]], fine ? 14 : 7, fine ? 28 : 16), n, INK.sky);
@@ -91,9 +95,10 @@ export function crowd(n, { fine = false } = {}) {
   const [still, gaze] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const put = (m, i, x, y, z, sx, sy = sx, sz = sx) => m.setMatrixAt(i, part.compose(pos.set(x, y, z), still, size.set(sx, sy, sz)).premultiply(base));
   let [bodies, seats] = [0, 0];
+  const tied = ties.map(() => 0);
   g.set = (n, who, clock = 0) => {
     const { x = 0, y = 0, z = 0, turn: way = 0, on = 1, size: big = 1, wide = 1, slim = 1, tone = white, sit = 0, seat = sit * on, at = null, lean = 0, look = 0, nod = 0, tip = 0, tall = 1, reach = null, walk = 0 } = who ?? { on: 0, seat: 0 };
-    if (on > 0.004) someone(who.id ?? n, bodies++, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch: tall, reach, walk });
+    if (on > 0.004) someone(who.id ?? n, bodies++, clock, { tie: who.tie, x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch: tall, reach, walk });
     if (seat <= 0.004) return;
     // The seat comes up out of the floor.
     const up = clamp(seat);
@@ -106,7 +111,7 @@ export function crowd(n, { fine = false } = {}) {
     cushion.setMatrixAt(seats, o.matrix);
     seats += 1;
   };
-  const someone = (n, i, clock, { x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch, reach, walk }) => {
+  const someone = (n, i, clock, { tie, x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch, reach, walk }) => {
     const k = Math.max(on, 0.0001) * big;
     const life = Math.sin(clock * (0.9 + rnd(n) * 0.5) + n * 2.1);
     const step = (1 - sit) * Math.sin(walk * 5.2);
@@ -119,6 +124,9 @@ export function crowd(n, { fine = false } = {}) {
     part.compose(pos.set(Math.sin(look) * 0.05 + tip * 0.07, top - nod * 0.04 - Math.abs(tip) * 0.03, Math.cos(look) * 0.03 + nod * 0.09), gaze.setFromEuler(turn.set(nod * 0.5, look, -tip * 0.42, 'YXZ')), size.set(1, 1, 1)).premultiply(base);
     head.setMatrixAt(i, part);
     cap.setMatrixAt(i, part);
+    const kind = tie ?? (n + Math.floor(n / 6)) % ties.length;
+    ties[kind].setMatrixAt(tied[kind], part);
+    ties[kind].setColorAt(tied[kind]++, tone);
     [-1, 1].forEach((s, j) => {
       const up = reach?.[j] ?? 0;
       const low = mix(0.62 * BODY.top * tall + 0.01, 0.2, sit);
@@ -132,13 +140,14 @@ export function crowd(n, { fine = false } = {}) {
     palm.setColorAt(i * 2 + 1, pale);
   };
   g.done = () => {
-    for (const [m, count] of [[body, bodies], [head, bodies], [cap, bodies], [palm, bodies * 2], [shell, seats], [cushion, seats]]) {
+    for (const [m, count] of [[body, bodies], [head, bodies], [cap, bodies], [palm, bodies * 2], [shell, seats], [cushion, seats], ...ties.map((m, k) => [m, tied[k]])]) {
       m.count = count;
       m.visible = count > 0;
       m.instanceMatrix.needsUpdate = true;
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
     }
     bodies = seats = 0;
+    tied.fill(0);
     return g;
   };
   /** About where the head of `who` is, for a line that starts or ends there. */

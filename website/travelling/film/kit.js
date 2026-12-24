@@ -10,7 +10,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { ON, lined } from './outline.js';
+import { ON, lined, string } from './outline.js';
 
 export const INK = {
   porcelain: '#f6f8fc',
@@ -167,9 +167,10 @@ export const PALM = 0.09;
  * along +z. It leaves the front free, and so a head without a face still
  * shows which way it looks. In the tone of the body. Behind, it is tied:
  * a bow and two ends (the owner, 2026-12-22: "little tied strings behind
- * their caps … available at all times"), part of every cap there is.
+ * their caps … available at all times"), part of every cap there is; except
+ * `bare`, where they are tied each in their own way (ties.js).
  */
-export function capGeometry(steps = 14, sides = 40) {
+export function capGeometry(steps = 14, sides = 40, { bare = false } = {}) {
   const points = [];
   const r = 0.31;
   const [out, end] = [r * 1.055, Math.PI * 0.53];
@@ -177,7 +178,7 @@ export function capGeometry(steps = 14, sides = 40) {
   // A soft edge, back onto the head.
   for (const [k, a] of [[1.05, 0.04], [1.02, 0.065], [0.97, 0.06]]) points.push(new THREE.Vector2(Math.sin(end + a) * r * k, Math.cos(end + a) * r * k));
   // The lathe wants to go up: from the edge to the crown.
-  return mergeGeometries([new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), ...bow(steps > 9 ? 2 : 1)]).scale(LARGE, LARGE, LARGE);
+  return mergeGeometries([string(new THREE.LatheGeometry(points.reverse(), sides).rotateX(-0.92), 0), ...(bare ? [] : bow(steps > 9 ? 2 : 1).map((o) => string(o)))]).scale(LARGE, LARGE, LARGE);
 }
 /** The strings of a cap, tied: a knot, two loops, two ends that hang free of the back. */
 function bow(fine) {
@@ -222,7 +223,7 @@ function maskGeometry(r = 0.31) {
     o.deleteAttribute('uv');
     return o;
   };
-  return mergeGeometries([front, band(1.0, r * 1.068, 0.012, 0.16), band(0.95, r * 0.9, -0.17, -0.1)]).scale(LARGE, LARGE, LARGE);
+  return mergeGeometries([string(front, 0), string(band(1.0, r * 1.068, 0.012, 0.16)), string(band(0.95, r * 0.9, -0.17, -0.1))]).scale(LARGE, LARGE, LARGE);
 }
 
 /** Who does not work in the ward has hair, and no cap (the owner, 2026-12-22: "patients and non-medical staff shouldn't wear caps"). */
