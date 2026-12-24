@@ -58,6 +58,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 152. A logger for what they carry
+Three things were found by chance that still hung where hands used to be (148, 150). Expected: that there were more, and that a logger finds them all at once. `scripts/travelling-hands.mjs`: what goes along with a hand without touching it (`floats`), and what is before a face that is turned to us (`covers`). There were four more:
+- **"The family sees it", Leiden:** the tablet was before his chin for nineteen seconds. In his lap now, his hands on its sides.
+- **"What changed", Leiden:** the box of gloves went to the very spot behind which the face was. Smaller, further to the dry side, and they stand beside it.
+- **"Your team", Melbourne:** the form was still held out at the old height. Low enough to write on now.
+- **"On the calendar":** the session floated beside his head while his hand was at his hip; also where he catches it.
+- What did not work at first: it looked through the cameras of "What do you record?" as well, and took a place that slides in for something carried. Three things and more that go the same way are the place itself.
+- What is meant stands in the file with its reason (`MEANT`): bent over the child, a screen one cannot see past, one room before the next.
+**Kept.** Run it after anything that changes how people are built, or what they hold.
+
 ### 151. Outlines with less colour in them (stills only)
 The owner, 2026-12-24, of the sheets of round 149: "The outlines are too saturated." They were: the colour was pushed up (x1.15, at least 0.42) on top of being darkened. Now one fixed saturation for everybody, the hue their own: calmer (0.42, lightness x0.66 to 0.70) and nearly grey (0.26, x0.68 to 0.72), for A (1.6 px, every part) and D (now 3.0 px, only round the outside). Claude's pick: A, nearly grey; it sits with the shadows of the film and still belongs to who it is round.
 **Waits for the owner's pick.**

@@ -26,7 +26,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, v3, ROLE, ball, slab } from '../kit.js';
+import { asDrawn, HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, v3, ROLE, ball, slab } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
@@ -134,7 +134,7 @@ const DOTS = () => new THREE.Group().add(...[-0.18, 0, 0.18].map((x) => {
   return dot;
 }));
 /** Leiden's copy, `k` of the way from who gives it, over his head, into his lap; in the pair's own space. */
-const copyAt = (k, out) => out.set(mix(0.42, 0.6, seg(k, 0, 0.5)), k < 0.5 ? mix(1.35, 2.25, seg(k, 0, 0.4)) : mix(2.25, 0.86, seg(k, 0.5, 1)), k < 0.5 ? mix(-0.5, 0.2, seg(k, 0.1, 0.5)) : mix(0.2, 0.62, seg(k, 0.5, 0.75)));
+const copyAt = (k, out) => out.set(mix(0.42, 0.6, seg(k, 0, 0.5)), k < 0.5 ? mix(1.35, 2.25, seg(k, 0, 0.4)) : mix(2.25, 0.64, seg(k, 0.5, 1)), k < 0.5 ? mix(-0.5, 0.2, seg(k, 0.1, 0.5)) : mix(0.2, 0.7, seg(k, 0.5, 0.75)));
 const hold2 = (hands, k, to) => (k > 0.001 ? to().map((one, i) => one.map((v, n) => mix(hands[i][n], v, k))) : hands);
 
 export default function shown({ scene }) {
@@ -292,7 +292,7 @@ export default function shown({ scene }) {
       const takes = seg(T, 1.3, 1.8) * L;
       const lap = seg(over, 0.55, 1);
       copyAt(over, d);
-      const high = [d.x - (wide / 2), d.y - 0.3, d.z];
+      const high = asDrawn([d.x - wide / 2, d.y - 0.34, d.z]); // (on this body)
       const rest = [[mix(-0.32, -0.66 * wide, down * 0.95), mix(0.5, 0.56, down), mix(0.44, 0.5, down)], [0.34 + 0.02 * down, 0.48, 0.44]];
       const says_ = talk * (speaker === 1 ? 1 : 0) * L;
       p1.hands(
@@ -354,7 +354,7 @@ export default function shown({ scene }) {
       if (copy.visible) {
         pair.localToWorld(c.copy(copyAt(over, d)));
         copy.position.copy(c);
-        copy.rotation.set(-0.35 * lap, at.pair.f * DEG, 0);
+        copy.rotation.set(-0.5 * lap, at.pair.f * DEG, 0);
         copy.scale.setScalar(Math.max(0.27 * L * here, 0.001));
         copy.follow();
       }

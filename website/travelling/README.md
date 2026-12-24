@@ -126,6 +126,7 @@ coherent to focus on and it makes the site feel more calmer."
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
   Whether anybody walks through anybody: `node scripts/travelling-clips.mjs`.
+  Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
   And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`
   (`story`, `ask`, `back`, `units` or `here` for a part, about a minute each): who or what goes **through** anything
   solid, which thing stands **in** another, what is there or gone at **once**, and whether the recording fills its screen in every window.

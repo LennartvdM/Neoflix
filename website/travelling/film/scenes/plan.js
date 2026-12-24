@@ -26,7 +26,7 @@
  */
 import * as THREE from 'three';
 import { ROOMS } from '../operator.js';
-import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
+import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, onBody, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { grasp, hold, poses, wide } from '../acting.js';
 import { BOX, path } from '../hero.js';
 import { headcam } from '../headcam.js';
@@ -543,7 +543,7 @@ export default function plan({ scene }) {
       if (now >= IN) on(column(FREE), FOOT + h / 2, 0.075, session.position), session.quaternion.copy(flat);
       else {
         const inHand = () => {
-          held(one, l, session.position);
+          held(one, onBody(l), session.position);
           e_.set(-0.1, clamp(one.turn > 3.6 ? 0.35 : -0.1, -0.5, 0.5), 0.1 * Math.sin(now * 5) - 0.08);
           session.position.y += 0.05;
           session.position.z += 0.1;
@@ -574,7 +574,7 @@ export default function plan({ scene }) {
           // Up it goes; and it comes down where they are by then.
           const k = (now - LOOSE - 0.04) / (CATCH - LOOSE - 0.04);
           held(acts(LOOSE + 0.04), [0, HEAD.y + HEAD.r + 0.09, -0.12], session.position);
-          held(acts(CATCH), CAUGHT, at).z += 0.1;
+          held(acts(CATCH), onBody(CAUGHT), at).z += 0.1;
           session.position.lerp(at, k).y += 1.75 * 4 * k * (1 - k);
           session.quaternion.setFromEuler(e_.set(mix(-0.82, -0.1 - Math.PI * 2, k), (FLAT_ON - Math.PI) * (1 - k), Math.PI * (1 - k)));
         } else inHand();

@@ -93,6 +93,7 @@ const FROM = [0.3, 3.6, 8]; // when each begins
 const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const CALLS = improv({ says: [3.4, 3.4] }, { seed: 43, pause: [6, 13] });
 
+const SAFE = 0.68; // where the box goes: dry
 function gloves() {
   const g = new THREE.Group();
   const bowl = mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0.4], [0.2, 0.42], [0.33, 0.52], [0.36, 0.62], [0.33, 0.625], [0.27, 0.54], [0.14, 0.48], [0, 0.47]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 40), clay('#ffffff'));
@@ -125,6 +126,7 @@ function gloves() {
   glove.rotation.x = Math.PI / 2;
   glove.position.y = 0.36;
   const box = bake(together(pack, slot, glove));
+  box.scale.setScalar(0.8);
   g.add(basin, table, box);
   const p = actor({ tone: ROLE.nurse, size: 0.74 });
   g.add(p);
@@ -134,7 +136,7 @@ function gloves() {
   g.draw = (v, clock, free) => {
     const k = seg(v, 1.1, 2.3);
     const up = span(v, 0.75, 1.1, 2.3, 2.6);
-    box.position.set(mix(0.06, 0.57, k), 0.41 + 0.16 * up, -0.02);
+    box.position.set(mix(0.06, SAFE, k), 0.41 + 0.16 * up, -0.02);
     box.rotation.z = -0.05 * Math.sin(Math.PI * k);
     // Afterwards: comes for them, pats where the box was, once more; nothing; and over to where it is.
     const h = HABITS(v - 4);
@@ -143,10 +145,10 @@ function gloves() {
     const over = seg(does, 2.65, 3.35);
     const looks = span(does, 0, 0.6, 4.1, 4.6);
     const own = life(clock, 640);
-    const x = 0.32 - 0.24 * span(does, 0, 0.6, 2.7, 3.4);
+    const x = mix(0.32, 0.12, k) - 0.08 * span(does, 0, 0.6, 2.7, 3.4); // (beside it, not behind it)
     stands(p, { x, z: -0.62, turn: 0.15 * (1 - k), down: 0.55 * Math.max(up, seg(v, 0.2, 0.7) * (1 - seg(v, 2.8, 3.3))) + 0.6 * looks, look: 0.4 * over * looks, lean: 0.5 * up + 0.6 * looks }, own, free * (1 - looks));
     const both = span(v, 0.4, 0.8, 2.6, 3);
-    const reach = near(p, g, mix(0.06, 0.57, over), mix(0.62, 0.86, over) - 0.18 * pat - 0.06 * span(does, 3.35, 3.55, 3.7, 3.9), 0.02);
+    const reach = near(p, g, mix(0.06, SAFE, over), mix(0.6, 0.78, over) - 0.18 * pat - 0.06 * span(does, 3.35, 3.55, 3.7, 3.9), 0.02);
     p.hands(
       hold(p.rest[0], [[both, near(p, g, box.position.x - 0.25, box.position.y + 0.17, -0.02)]]),
       hold(p.rest[1], [[both, near(p, g, box.position.x + 0.25, box.position.y + 0.17, -0.02)], [span(does, 0.1, 0.75, 3.9, 4.5), reach]])
