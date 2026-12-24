@@ -13,7 +13,6 @@ is in `README.md`; this file is why they were tried.
   file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- Kept, Leiden, on to the next place: the recording leaves the cabinet through its back. Short, and behind it; the drawer would be the way out.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -55,6 +54,20 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 131. A logger that follows the whole visit
+The owner: "How about you use animation loggers that check the flows so you don't just have to rely on storyboards and keyframes. Such loggers could track intersections."
+- **`scripts/travelling-flow.mjs`** plays every way there is, forwards, back, and from unit to unit: 57,700 pictures, 68 minutes of film, on a desk and on a phone. It reports who or what goes through
+  something solid, what is there or gone at once, and a recording that does not fill its screen. Proven first: with round 130's repair taken out, it found the owner's letterboxes by itself, on the phone and the tablet only.
+- **Its first run named 161 things.** False alarms and things that are meant, and these, which are repaired:
+  - Lifting the screen (`onfilm`): **the camera on his brow came out through the picture.** It goes round the front of his face now.
+  - He walked through the office chair on his way to the plan, through the cabinet, through a calendar, and through the plant's table; the guard through the cake. They all go round.
+  - Kept, Leiden: the recording left the cabinet through its back. It **stays in its drawer**; the one brought to the next place is another copy.
+  - Going back: he vanished between the family and the staff (he walks along), the whole packet room vanished, the collage of cameras cut in, the operating table slid through the pale one, the cable was suddenly there.
+  - The lecture hall's steps were gone at once; a calendar was, while still in the window; two screens passed at the same depth.
+- **The rest is looked at and listed**, each with its reason and how large it was: larger than that, and it is reported again. Some of it is real but hard to see (an edge that brushes past somebody deep in the room, a few centimetres).
+- **Learned.** Nearly all of it is on the way between two places, half of it on the way back: where no photograph was ever taken. And the logger found one I had made myself while repairing another.
+- It cannot see: what goes behind something (it counts that as gone), how far a thread or a dissolve has come, and people in the hall's crowd.
 
 ### 130. The recording fills its screen
 The owner: "The video screen has vertical letterboxes while its being carried around". On a phone and a tablet, an empty strip down the side of it.

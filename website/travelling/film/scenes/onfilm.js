@@ -146,6 +146,7 @@ export default function onfilm({ scene }) {
       Object.assign(held, { ry: act.yaw });
       const screen = blend(before, held, up);
       screen.y -= 0.16 * heft;
+      screen.z += 0.7 * span(up, 0, 0.35, 0.6, 1); // round the front of their face, not through it (the camera on the brow came out through the picture)
       const there = again || t > FRAME[0] - 0.6;
       Object.assign(hero, placed(screen), { deep: SCREEN_DEEP, box: there ? 1 : 0 });
       if (!there) Object.assign(hero, OPEN, { x: 0, z: 0 });

@@ -19,7 +19,8 @@ import { AWAY, FIRST, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, 
 const THIRD = { ...ONE, x: 1.8, z: -1.2, ry: -0.75 };
 const FOURTH = { ...ONE, x: 3.0, z: -1.45, ry: -0.75 };
 const GUEST = { ...ONE, x: -3.35, z: 0.75, ry: 0.9 };
-const gone = (who, side = 1) => ({ ...who, x: side * AWAY });
+/** (Each as far as the other: who goes off beside somebody does not end up in them.) */
+const gone = (who, side = 1) => ({ ...who, x: side * (AWAY + Math.max(0, side * who.x - 1.8)) });
 /** On foot, from outside the window or to it: `k` 0 there, 1 here. */
 const comes = (who, k, side = 1, back = false) => ({ ...who, x: who.x + side * 5 * (1 - k), ry: k > 0.999 ? who.ry : mix((back ? side : -side) * (Math.PI / 2), who.ry, clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
 const only = (a, b) => [a, b, gone(THIRD), gone(FOURTH), gone(GUEST, -1)];

@@ -39,7 +39,7 @@ export function brings(scene, group) {
   const who = thinker(scene);
   let from = null; // where he came from
   return {
-    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5, clear } = {}) {
+    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5, leaves = null, clear } = {}) {
       if (left) return;
       if (t - entered < 0.5) clears(hero, t, clear);
       const gone = stops + LETS + GOES;
@@ -69,9 +69,11 @@ export function brings(scene, group) {
       // (`lane`: how deep they come in, clear of whoever stands in the room that is left.)
       // (Behind whoever still stands there: the room that is left goes by between him and us.)
       const z = (from ? mix(start.z, spot.z, k) - 1.75 * round : mix(lane, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
+      // (`leaves`: how deep they go off, clear of what stands on that side.)
+      const lanes = leaves === null ? z : mix(z, leaves, seg(t, stops + LETS - 0.1, stops + LETS + 0.65, ease.sine));
       // With his face to where he goes: round the back of it to the left, then to it; and off.
       const turn = from ? mix(mix(start.turn, Math.PI * 1.5, seg(t, 0.05, 0.4)), Math.PI * 2.5, seg(t, there - 0.45, there)) - Math.PI * 2 : Math.PI / 2;
-      const one = { x, z, turn: turn - Math.PI * back, look: 0.25 * pat, down: 0.1 * pushes, lean: 0.55 * pushes + 0.35 * (1 - k) * !from + 0.12 * back };
+      const one = { x, z: lanes, turn: turn - Math.PI * back, look: 0.25 * pat, down: 0.1 * pushes, lean: 0.55 * pushes + 0.35 * (1 - k) * !from + 0.12 * back };
       const f = steps(t, AT[0], gone, { every: 0.37 });
       const walks = 1 - span(t, stops - 0.2, stops + 0.1, stops + LETS, stops + LETS + 0.3);
       const hand = (side) => {

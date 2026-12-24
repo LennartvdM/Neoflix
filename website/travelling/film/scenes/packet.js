@@ -613,7 +613,7 @@ export default function packet({ scene }) {
         const [look, down] = feels(s, sees, free);
         const how = { ...s, look, down: down + 0.6 * nods, lean: s.lean + 0.04 * Math.sin(clock * 0.45 + i * 2) };
         if (own) {
-          if (who.holds(group)) who.put({ ...how, x: how.x + there, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
+          if (who.holds(group)) who.put({ ...how, x: how.x + there + (again ? 0 : 1.0 * Math.sin(Math.PI * seg(e, 0, 0.9))), z: how.z - (again ? 0 : 2.4 * Math.sin(Math.PI * seg(e, 0, 0.7))), /* round the back of who sits next to them, from where they stood before the screen */ lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
         } else if (room.holds(group)) cast_.put(i, { ...how, l, r, size: 1 - clamp(out * 1.3) }, clock); // `together` goes on with them
       });
 

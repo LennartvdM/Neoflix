@@ -128,7 +128,7 @@ const [ACROSS, HOLDS, BEHIND] = [
 ];
 const TEAM = [ACROSS, HOLDS, BEHIND];
 /** Back from the time-out they walk along as well, each in their own place about him: the pale one cannot wait. */
-const WALKS = [{ x: 0.5, z: 0.75, every: 0.42 }, { x: 1.45, z: -0.35, every: 0.46 }, { x: -2.25, z: 0.6, every: 0.38 }];
+const WALKS = [{ x: 0.5, z: 0.75, every: 0.42 }, { x: 1.45, z: -0.35, every: 0.46 }, { x: -2.25, z: 1.75, every: 0.38 }]; // (in front of the table, that comes by)
 const walksBack = (i, how, were, e, away) => { // (`how` is at the table, which is still `away`)
   if (!were) return how;
   const { x, z, every } = WALKS[i];
@@ -489,7 +489,7 @@ export default function moment({ scene }) {
       line[0].set(SCOPE.x - 0.25, SCOPE.y - 0.5, SCOPE.z + 0.1);
       line[1].set(2.05, 0.16, 0.5);
       line[2].set(0.55, 0.42, 1.15);
-      cable.run(line).show(0, up, up > 0.02 && Math.abs(there) < 0.05 ? 1 : 0, 0);
+      cable.run(line).show(0, again ? up * seg(e, 2.02, 2.7, ease.sine) : up, up > 0.02 && Math.abs(there) < 0.05 ? 1 : 0, 0);
 
       // ── and who is with them ──
       const wonders = rest ? 0 : 0.34 * (span(now, 7.85, 8.15, 8.45, 8.75) - span(now, 8.45, 8.75, 9.1, 9.4));

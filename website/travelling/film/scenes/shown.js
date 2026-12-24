@@ -240,7 +240,7 @@ export default function shown({ scene }) {
         s,
       });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1, says: 0, alone: 1 }));
-      by.goes(now, hero, { stops: 3.1 });
+      by.goes(now, hero, { stops: 3.1, lane: -2.6, clear: { z: -2.5 } }); // (deep: behind who and what stands in the room that is left)
       Object.assign(cam, there.cam); // the room's own picture, from the door on
 
       // The parents: they come by from the right as it reaches them.

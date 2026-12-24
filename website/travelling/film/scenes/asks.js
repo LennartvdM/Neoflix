@@ -214,6 +214,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
   const set = headset();
   group.add(...people, ...speaks_.map(([, b]) => b), board, set);
   const more = props?.(group, film, wanted);
+  let along = false;
   let met = false; // he was there already when we set off
 
   return {
@@ -224,7 +225,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
     near,
     turn: TURN,
     still,
-    update({ t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam, away = 0, tells = {} }) {
+    update({ t, entered, backs = 99, unit, prev, since, prevSince, out, left, clock, hero, cam, away = 0, tells = {} }) {
       const far = left || t - entered > 0.5 ? 0 : away; // who is asked stands in the room already
       const run = (u, s) => {
         const arrived = Math.min(Math.abs(t - journey * 0.6 - s), Math.abs(t - journey + 60 - s)) < 1e-3 || t < journey * 0.6;
@@ -250,7 +251,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       }
       const there = again ? 1 : seg(t, 1.3 * q, 2.0 * q); // the blind: it comes up from behind the screen
       Object.assign(hero, HERO, s.box);
-      if (!again) clears(hero, t);
+      if (!again) clears(hero, t, { z: -3.2 });
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, alone: 1 - s.kin, kin: s.kin }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
@@ -274,27 +275,34 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       });
 
       if (!left && !who.holds(group)) {
-        if (!again) {
+        if (backs < 60) {
+          // Going back he walks along, from the one to the other; or he stands there already.
+          along = who.near(clock) && who.was()?.size > 0.5;
+          who.take(group, clock, along ? 0.6 : 0.01);
+        } else if (!again) {
           met = who.near(clock) && who.was()?.size > 0.5;
           who.take(group, clock, met ? 0.6 : 0.01);
         } else if (entered > MEETS) who.take(group, clock, 0.01);
       }
       if (who.holds(group)) {
-        const d = s.doc;
+        const goes = along ? span(backs, 0, 0.35, 1.85, 2.4) : 0;
+        const strides = steps(backs, 0.05, 2.3, { every: 0.4 });
+        const d = goes > 0 ? { ...s.doc, ry: mix(s.doc.ry, -Math.PI / 2, goes), z: mix(s.doc.z, 2.1, goes) } : s.doc; // (before everybody he goes by)
         const own = life(t, 77 + name.length, { at: [[0, 0], [0.25, 0.05], [-0.3, 0]], pause: [4, 10], every: [2.5, 6] });
         const free = (1 - clamp((Math.abs(d.side) + Math.abs(d.down) + Math.abs(d.lean) + Math.abs(d.l[1] - 0.55) + Math.abs(d.r[1] - 0.55)) * 2.5)) * settle;
         const [l, r] = idly(d.l, d.r, own, free);
         who.put({
-          x: d.x, y: 0.05 * Math.max(walk.y, -0.2), z: d.z, turn: d.ry, roll: 0.04 * walk.roll + own.roll * free, look: d.side + own.look * free, down: d.down + own.down * free, lean: d.lean + own.lean * free, tall: d.tall,
+          x: d.x, y: 0.05 * Math.max(walk.y, -0.2) + 0.06 * goes * Math.max(strides.y, -0.2), z: d.z, turn: d.ry, roll: 0.04 * walk.roll + 0.04 * goes * strides.roll + own.roll * free, look: d.side + own.look * free, down: d.down + own.down * free, lean: d.lean + own.lean * free, tall: d.tall,
           lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], bubble: 0, cam: d.cam,
         }, clock);
+        if (along && backs < 60) who.one.position.x -= group.position.x; // (the room comes to him)
       }
 
-      speaks_.forEach(([id, b]) => b.draw(id === 'doc' ? s.doc : { ...s.folk[id], size: folk[id].size }, s.say[id], (id === 'doc' && !who.holds(group) ? 0 : 1) * melts));
+      speaks_.forEach(([id, b]) => b.draw(id === 'doc' ? s.doc : { ...s.folk[id], size: folk[id].size }, s.say[id], (id === 'doc' && (!who.holds(group) || (along && backs < 2.4)) ? 0 : 1) * melts));
       // The camera in his hand, before it goes on.
       const [hx, hy, hz] = s.doc.r;
       const [c, n] = [Math.cos(s.doc.ry), Math.sin(s.doc.ry)];
-      grow(set, s.set * (who.holds(group) ? 1 : 0), 1.15);
+      grow(set, s.set * (who.holds(group) && !(along && backs < 2.4) ? 1 : 0), 1.15);
       // (It is made to sit on a brow: that far off its own middle. Now it lies on his hand.)
       const z = hz + 0.03 - BROW.z * 1.15;
       set.position.set(s.doc.x + hx * c + z * n, hy + 0.15 - BROW.y * 1.15, s.doc.z - hx * n + z * c);

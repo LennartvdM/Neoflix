@@ -48,7 +48,7 @@ const ARRIVES = 3.4;
 const LATER = 1.4; // what follows is told from there
 /** Him: from among the others to the table. And the pale one, past him, to where the phone must stand. */
 const walks = poses([
-  [0, { x: -1.2, z: 0.55, turn: Math.PI }], [0.55, { turn: Math.PI / 2 }], [0.6, { z: 1.6 }, ease.sine], [1.3, { x: -0.4, z: 1.6 }, ease.sine], [2.6, { z: -0.4 }, ease.sine], [WAITS + ARRIVES - 0.3, {}], [WAITS + ARRIVES + 0.6, { at: 0 }],
+  [0, { x: -1.2, z: 0.55, turn: Math.PI }], [0.55, { turn: Math.PI / 2 }], [0.6, { z: 2.4 }, ease.sine], [1.05, { x: -0.4, z: 2.4 }, ease.sine], [1.5, { z: 1.25 }, ease.sine], [2.6, { z: -0.4 }, ease.sine], [WAITS + ARRIVES - 0.3, {}], [WAITS + ARRIVES + 0.6, { at: 0 }],
 ]);
 const runs = poses([
   [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],

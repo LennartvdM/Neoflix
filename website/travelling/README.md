@@ -126,6 +126,10 @@ coherent to focus on and it makes the site feel more calmer."
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
   Whether anybody walks through anybody: `node scripts/travelling-clips.mjs`.
+  And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`
+  (`story`, `ask`, `back` or `units` for a part, about a minute each): who or what goes **through** anything
+  solid, what is there or gone at **once**, and whether the recording fills its screen in every window.
+  With `--shots <dir>` it photographs what it finds. What is meant is listed in it (`MEANT`), with the reason.
   Hands and arms alone, from five sides: `node scripts/hands-bench.mjs`.
 
 ## The way in: the story is the first stretch of the path

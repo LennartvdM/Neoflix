@@ -79,7 +79,7 @@ const comes = poses([
   // And now with all of it.
   [LIFT[0], { tall: 0.76, lean: 0.45, down: 0.2 }], [1.42, { tall: 1.17, lean: -0.35, down: -0.2 }, quick], [LIFT[1], { tall: 1.12, tips: 0, roll: 0, ...TOOK, turn: Math.PI }],
   [1.76, { tall: 0.88 }], [1.86, { tips: 0.085, roll: -0.05 }], [1.95, { tall: 1.04, lean: 0.05, down: 0.02 }], [2.15, { tips: -0.05, roll: 0.03, tall: 1 }], [2.45, { tips: 0, roll: 0 }],
-  [2.3, { turn: Math.PI / 2 }], [2.6, { ...STOOD, lean: 0.14 }],
+  [2.3, { turn: Math.PI / 2 }], [2.1, { x: -0.3, z: 1.3 }], [2.6, { x: STOOD.x, z: 1.35, lean: 0.14 }], [3.4, { ...STOOD }], // (round the front of the chair, that comes by)
   // In they come. Here it is!
   [4.95, { turn: Math.PI / 2, lean: 0.14, tall: 1 }], [5.35, { turn: 0, lean: 0.05 }], [5.42, { high: 0 }], [5.56, { tall: 0.8, lean: 0.25, high: -0.2 }], [5.8, { tall: 1.15, lean: -0.3, high: 0.3, down: -0.1 }, quick],
   [5.92, { tips: 0 }], [6.02, { tips: 0.045 }], [6.14, { tips: -0.045 }], [6.26, { tips: 0 }],

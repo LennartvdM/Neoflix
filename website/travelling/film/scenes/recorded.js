@@ -957,10 +957,10 @@ export default function recorded({ scene }) {
       Object.assign(cam, home);
 
       // The recording that was on it goes on until the cameras have theirs.
-      const came = left || again || t > 5 ? 0 : film.take(group);
+      const came = left || (again ? entered > 1.2 : t > 5) ? 0 : film.take(group);
       const holds = film.holds(group);
       const first = SHOTS[unit][0].from; // it goes on until we are in the first of them
-      const melt = Math.max(came, seg(secs, first + 1.3, first + 2), prev == null ? 0 : seg(since, 0, 0.6), again ? 1 : 0);
+      const melt = again ? Math.max(came, seg(entered, 0.7, 1.15)) : Math.max(came, seg(secs, first + 1.3, first + 2), prev == null ? 0 : seg(since, 0, 0.6)); // (going back too it dissolves: never a cut)
       lens.film = holds && melt < 0.995 && !left;
       lens.others = t < 3;
       if (holds && !left) {
@@ -974,7 +974,7 @@ export default function recorded({ scene }) {
       const u = old ?? unit;
       const s_ = old == null ? secs : was.at;
       const in_ = left ? null : divesAt(u, s_);
-      const fades = old == null ? 1 : 1 - (in_ ? seg(since, 0.85, LEAVES) : seg(since, 0, 0.6));
+      const fades = old == null ? (again && !left ? seg(entered, 0, 0.7) : 1) : 1 - (in_ ? seg(since, 0.85, LEAVES) : seg(since, 0, 0.6));
       const list = SHOTS[u];
       const how = list.map((shot) => far(shot, s_));
       if (in_ && old != null) {

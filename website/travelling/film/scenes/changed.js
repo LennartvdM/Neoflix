@@ -582,13 +582,13 @@ function vienna(film) {
   const [from, to] = [actor({ tone: ROLE.nurse, size: 0.94 }), actor({ tone: ROLE.doctor, size: 0.94 })];
   g.add(from, to);
   const [a, b, c] = [v3(), v3(), v3()];
-  g.draw = (far, gone, comes, u, clock) => {
+  g.draw = (far, gone, comes, u, clock, before = 0) => {
     g.visible = gone < 0.999;
     if (!g.visible) return -1;
     // What stands there comes on its wheels, each from its own side.
     const off = 7 * gone ** 1.5;
     const h = HERO[1];
-    theirs.position.set(-h.x + far - off, h.y, h.z);
+    theirs.position.set(-h.x + far - off, h.y, h.z + 0.55 * before); // (`before`: the other one still has to come by, behind it)
     theirs.rotation.y = -h.ry;
     theirs.scale.setScalar(h.s);
     table.position.set(TABLE.x + far + off * 1.3, 0, TABLE.z);
@@ -936,7 +936,7 @@ export default function changed({ scene }) {
       const [l, back] = gone(0);
       places[0].position.x = far;
       const one = places[0].draw(l, back, own(0), clock);
-      const two = places[1].draw(far, ...gone(1), own(1), clock);
+      const two = places[1].draw(far, ...gone(1), own(1), clock, left || t - entered > 0.5 ? 0 : 1 - seg(t, 3.1, 4.2, ease.sine));
       if (unit < 2 && t > JOURNEY && gone(unit)[0] < 0.05) tells.now = (unit ? two : one) ?? -1;
       // Whoever wants to know comes on foot by themselves; in the middle of it they leave when we do.
       places[2].draw(far, 1 - gone(2)[0], own(2), clock, 1 - gone(2)[0]);

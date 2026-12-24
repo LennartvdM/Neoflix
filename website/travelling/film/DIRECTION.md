@@ -198,6 +198,11 @@ The owner, 2026-12-22, about three things at once. They hold for every scene.
   does the same again. The usual cause: `sin(t * fast)` where `fast` changes.
   One tempo; let how MUCH vary. The other one: `on ? a : b` where `a` and `b`
   are not in the same place at that moment.
+- **The way between two scenes is followed, not sampled.** A contact sheet shows the places; what goes wrong
+  goes wrong in the half second between them. After touching a scene: `node scripts/travelling-flow.mjs`, and
+  look at each thing it names on a photograph before calling it meant. Going back is a way too.
+- **What walks goes round.** Whoever comes or goes has a lane of their own (`brings.js`: `lane`, `leaves`,
+  `clear`): in front of, or behind, what stands in the room they leave, not only in the one they come to.
 
 ## How it is made
 

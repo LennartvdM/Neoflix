@@ -102,7 +102,9 @@ function bow(r0, r1, a, h, tone) {
 /** Per row its step, and before it the desk they sit at. */
 function theatre() {
   const g = new THREE.Group();
-  const [step, top, front] = [clay('#dfe7f8'), clay('#ffffff'), clay(INK.sky)];
+  // (The floor is only the shadows on it: what sinks into it has to stop there itself, or it is seen under it, and then gone at once.)
+  const clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.001)];
+  const [step, top, front] = [clay('#dfe7f8', { clippingPlanes }), clay('#ffffff', { clippingPlanes }), clay(INK.sky, { clippingPlanes })];
   const nose = (r, a) => {
     const m = bow(r - 0.02, r + 0.07, a, 0.07, front);
     m.position.y = 0.012;
@@ -529,7 +531,7 @@ export default function room({ scene }) {
         return people.set(i, { ...who, on: who.on * gone, seat: seat * gone, nod: (who.nod ?? 0) + 0.6 * nod + felt, lean: 0.35 * say, look: (who.look ?? 0) * (1 - (i === talk.from || i === talk.to ? span(talk.s, -0.6, -0.1, 2.0, 2.6) : 0)) + meets(talk, i, cast) * go, reach: say > 0.01 ? [0, say * 0.8] : null }, clock);
       });
       // And the seats nobody took.
-      FREE.forEach((it, n) => people.set(TOTAL + n, hall * stay > 0.01 ? { ...it, on: 0, size: 0.96, seat: stay * seg(hall, 0.1, 0.9), y: HIGH[it.row] * hall - 0.7 * (1 - hall) } : null));
+      FREE.forEach((it, n) => people.set(TOTAL + n, hall * stay > 0.01 ? { ...it, on: 0, size: 0.96, seat: stay * seg(hall, 0.1, 0.9) * seg(HIGH[it.row] * hall - 0.7 * (1 - hall), -0.3, 0), y: HIGH[it.row] * hall - 0.7 * (1 - hall) } : null));
       people.done();
 
       // Who says something, says it: over their head, and the one it is for looks up.

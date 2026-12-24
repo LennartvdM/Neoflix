@@ -412,6 +412,8 @@ export default function kept({ scene }) {
     parts.body.geometry = trunk;
   });
 
+  let away = false;
+  const lies = {}; // where in the drawer
   let gone = 0; // when we were last here
   const [a, b, c, e, f, q] = Array.from({ length: 6 }, () => v3());
   const UP = v3(0, 1, 0);
@@ -422,7 +424,7 @@ export default function kept({ scene }) {
   const rolls = (o, { x, z, ry }, k, now) => {
     const far = now.left || now.t - now.entered > 0.5 ? 0 : now.away ?? 0;
     o.visible = k > 0.004 && now.out < 0.99;
-    o.position.set(x + far + 6.5 * (1 - k), 0, z);
+    o.position.set(x + far + (7.5 + Math.max(-x, 0)) * (1 - k), 0, z); // (what stands on the left has further to go before it is out of the window)
     o.rotation.y = ry;
   };
 
@@ -430,6 +432,8 @@ export default function kept({ scene }) {
     group,
     lens,
     rides: true,
+    /** It lies in its drawer, for good (stage.js, `go`). */
+    put: () => away,
     journey: JOURNEY,
     near: NEAR,
     still: JOURNEY + 6.9,
@@ -463,11 +467,15 @@ export default function kept({ scene }) {
       Object.assign(hero, { ...at.hero, y: at.hero.y + calm, s: at.hero.s * at.back });
       Object.assign(hero, plays(film, lens, group, now, { stand: 1 - seg(at.rest, 0, 0.18), says: 0, alone: 1, ink: 0.4 * at.dim, pale: true }));
       hero.z -= (BOX.d / 2) * (1 - SCREEN_DEEP) * hero.s * at.rest; // thin as it is: into the middle of the drawer
-      by.goes(now, hero, { stops: 3.0, behind: 1.55 });
+      by.goes(now, hero, { stops: 3.0, behind: 1.55, leaves: unit === 2 ? 0.66 : null });
       Object.assign(cam, there.cam);
 
       // Left behind with the drawer open: it is shut, so the recording comes by clear of it.
-      if (!now.left) gone = clock;
+      if (!now.left) {
+        gone = clock;
+        away = at.rest > 0.99;
+        Object.assign(lies, { x: hero.x, y: hero.y, z: hero.z, s: hero.s });
+      }
       else if (at.rest < 0.5) at.tray *= 1 - seg(clock - gone, 0, 0.3);
 
       // A day, and a night.
@@ -519,6 +527,15 @@ export default function kept({ scene }) {
         double.follow();
         cut2.value = at.hero.y + (BOX.h / 2) * at.hero.s + 0.06 - at.lost * (BOX.h * at.hero.s + 0.1);
         cut2.thin.value = seg(at.lost, 0, 0.6, ease.sine) * 1.001;
+      }
+      // Put away: what is brought to the next place is another copy of it, this one stays where it lies.
+      if (now.left && away) {
+        double.visible = true;
+        double.position.set(lies.x, lies.y, lies.z);
+        double.scale.setScalar(lies.s);
+        double.follow();
+        cut2.value = 99;
+        cut2.thin.value = 0;
       }
       cut.thin.value = seg(at.copy.gone, 0, 0.6, ease.sine) * 1.001;
       freed.set((i, p) => letGo(i, at.copy.gone, at.copy, p) * mix(0.75, 1, L) * here * (s > 0.05 ? 1 : 0));
@@ -719,7 +736,7 @@ export default function kept({ scene }) {
         const is = (name, up, down) => (it.is === name ? standing.rest * whole(it, up, down) : 0);
         const [dozes, yawns, looks, pulls, shifts] = [it.is === 'dozes' ? standing.rest * Math.min(seg(it.k, 0, it.lasts - 0.6, (k) => k ** 1.5), 1 - seg(it.k, it.lasts - 0.45, it.lasts - 0.15, ease.out)) : 0, is('yawns', 0.7), is('looks', 0.7), is('pulls', 0.45, 1.8), is('shifts', 0.6)];
         const tired = served * (1 - seg(mel, 11.7, 12.3)) * (1 - 0.85 * pulls) * (1 - seg(away3, 0, 0.35)) + 0.12 * dozes;
-        guard.position.set(2.02, 0, 0.45 + 1.5 * seg(away3, 0, 0.3, ease.sine)); // round the cabinet, if that is coming
+        guard.position.set(2.02, 0, 0.45 + 1.8 * seg(away3, 0, 0.12, ease.sine)); // round the cake, and the cabinet if that is coming
         stroll(guard, 0.8, 0, 0);
         // From one foot to the other.
         guard.rotation.z += (seg(mel, 3.4, 3.8) - 2 * seg(mel, 5, 5.4) + 2 * seg(mel, 6.7, 7.1) - seg(mel, 11.7, 12.3)) * 0.07 + 0.06 * shifts * (it.r(1) < 0.5 ? -1 : 1) + 0.05 * dozes;
