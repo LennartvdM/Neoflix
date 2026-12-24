@@ -238,7 +238,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     },
     /** Which part of an answer it is showing at this moment (`tells.now` in a scene's update), or -1. */
     says: (name) => (now?.name === name ? told.now : -1),
-    /** Where the things are that an answer names, if they do not stay where they are (`tells.at`), or null. */
+    /** Where the things are that an answer names, if they do not stay where they are (`tells.at`: x, y, z, and if need be half the width a name has, and its free side), or null. */
     names: (name) => (now?.name === name ? (told.at ?? null) : null),
     /** And where what opens is at this moment (`tells.opens`): the middle of its foot, how wide and high, and how far it is open. */
     opens: (name) => (now?.name === name ? (told.opens ?? null) : null),

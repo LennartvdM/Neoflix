@@ -310,12 +310,15 @@ export default function wider({ scene }) {
       order.forEach(({ i }, n) => acts[i].lies(n));
       spans.forEach((a) => {
         let [from, to] = [a.from, a.to];
+        let free = 0;
         spans.forEach((b) => {
           if (order.indexOf(b) < order.indexOf(a) || b === a) return;
+          free += Math.sign(a.i - b.i);
           if (b.i < a.i) from = Math.max(from, b.to);
           else to = Math.min(to, b.from);
         });
-        tells.at[a.i] = [(from + to) / 2 / nearer(a.z) + there, a.top, a.z];
+        // With it: half of what is left, and on which side of it there is nobody. (A name may be wider: Words.jsx.)
+        tells.at[a.i] = [(from + to) / 2 / nearer(a.z) + there, a.top, a.z, (to - from) / 2 / nearer(a.z), Math.sign(free)];
       });
       const wide_ = again ? 1 : seg(t, WAITS + 1.4, WAITS + ARRIVES + 0.1, ease.sine);
       Object.assign(cam, { x: 0, y: mix(2.6, 3.5, wide_), z: mix(12.4, 12.7, wide_), tx: 0, ty: mix(1.5, 1.35, wide_), tz: 0 });

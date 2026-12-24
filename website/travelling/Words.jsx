@@ -107,6 +107,10 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
         const p = flightRef.current.where?.(...point);
         const el = labelRef.current[n];
         if (!p || !el) return;
+        // Wider than what is to be seen of its thing: then to the side where nothing is before it.
+        const [x, y, z, half, free] = point;
+        const over = free ? el.offsetWidth / 2 + 10 - (flightRef.current.where(x + half, y, z).x - p.x) : 0;
+        if (over > 0) p.x += free * over;
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
         // The camera may leave a thing behind; its words go before they are cut off.
         el.style.setProperty('--seen', Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - 100) / 60)).toFixed(2));

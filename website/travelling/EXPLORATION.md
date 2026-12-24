@@ -58,6 +58,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 159. The story once more, as a visitor sees it
+All fourteen stops at 927 wide (the owner's window), after the heads and the outline. Expected: a crowded place or two. One small thing: in "It isn't only about surgery" the name of the second room ran into the frame of the first. It stood in the middle of what is left to see of its room, but the words are wider than that. Now such a name moves over to the side where nothing is before it (`tells.at` in `wider.js` says how much there is and which side is free, `Words.jsx` does it).
+- The rest holds: nobody is before the words, no line is lost, the footage has room.
+- A story stop has no address of its own, so a photograph of the twelfth means walking there: two and a half minutes for two windows here. Look at a scene with `film-strip.mjs` first.
+**Kept.**
+
 ### 158. The child has a line too
 After 157: everybody had an outline but the child it is all about, a white shape on a white table. Expected: in the colour of its cap it is somebody, also small. So it is: on the table, in the cot, on an arm, in the recording.
 - His own hands in the recording have none, on purpose: those are the eyes of whoever is looking, not somebody they look at.
