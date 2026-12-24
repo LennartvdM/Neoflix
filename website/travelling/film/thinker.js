@@ -179,7 +179,7 @@ function make(scene) {
     /** How they stood there last. */
     was: () => shown,
     put(how, clock) {
-      const k = clamp((clock - since) / takes);
+      const k = takes > 0.02 ? clamp((clock - since) / takes) : 1; // (at once is from the first picture on)
       const s = { ...REST, ...how };
       const was = from || { ...s, size: 0, bubble: 0 };
       if (k < 1) for (const f in s) s[f] = mix(was[f], s[f], ease.io(HANDS.has(f) ? clamp(k * 2.4) : k));

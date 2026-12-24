@@ -3,8 +3,8 @@
  * about you use animation loggers that check the flows so you don't just have
  * to rely on storyboards and keyframes. Such loggers could track intersections."
  *
- *   node website/scripts/travelling-flow.mjs [story] [ask] [back] [units]      parts of the visit; none: all of it
- *   node website/scripts/travelling-flow.mjs <scene[:unit]>[@seconds[!]] …     or a way of your own (as film-strip.mjs takes it)
+ *   node website/scripts/travelling-flow.mjs [story] [ask] [back] [units] [here]      parts of the visit; none: all of it
+ *   node website/scripts/travelling-flow.mjs <scene[:unit]>[@seconds[!]] …     or a way of your own (as film-strip.mjs takes it; `shown:0=`: opened by its address)
  *        [--as desk,tablet,phone] [--from 0] [--for 30] [--deep 0.1] [--shots dir] [--only through,pops,bare] [--all]
  *
  * It plays the film without drawing any, 15 pictures a second, in the very
@@ -49,13 +49,13 @@ const MEANT = [
   [/offer #1/, 'the camera is taken out of its box'],
   [/× wider #4\.0/, 'the ribbon round the packet'],
   [/recording # × kept person/, 'its edge is dusted', 0.07],
-  [/recording # × kept #(2|20|21)$/, 'a loose leaf of the calendar brushes past it', 0.06],
+  [/recording # × kept #(2|16|20|21)$/, 'a loose leaf of the calendar, or the duster, brushes past it', 0.06],
   [/recording # × onfilm person/, 'his hands are on it, and it is before his face', 0.09],
   [/recorded picture/, 'the collage takes turns'],
   [/moment:0 moment #[01] is there/, 'the visit opens: they grow'],
   [/moment:0 \(back\) moment #1 is there/, 'the cable: it grows out of the monitor (how far is in its shader, not to be measured here)', 0.19],
   // Looked at, 2026-12-24, on photographs: nothing of it is to be seen in the window.
-  [/recorded:\d( \(back\))? (building recording #|recorded #10|firstlook #8) is/, 'one dissolves into the other, or the collage lies over it', 0.45],
+  [/recorded:\d( \((back|here)\))? (building recording #|recorded #10|firstlook #8) is/, 'one dissolves into the other, or the collage lies over it', 0.45],
   [/firstlook #8 is/, 'the cover over the picture: it is clear by then', 0.32],
   [/room #[03] is/, 'the steps come up behind who sits there already', 0.37],
   [/room #[1567] is/, 'behind who sits there, or the picture; or at the very edge', 0.11],
@@ -79,12 +79,15 @@ const PARTS = {
   story: () => pieces([...STORY, 'recorded'], 4).map((p) => row(p, 18)),
   ask: () => [0, 1, 2, 3].flatMap((u) => pieces([...ASK, 'yours'].map((n) => `${n}:${u}`), 4).map((p) => row(p, 18))),
   back: () => [...[0, 1, 2, 3].map((u) => row([...ASK].reverse().map((n) => `${n}:${u}`), 7, 'end')), ...pieces(['recorded', ...[...STORY].reverse()], 7).map((p) => row(p, 7, 'end'))],
+  // Opened by its own address: nobody comes from anywhere, it is on already.
+  here: () => [...ASK, 'yours'].flatMap((n) => [0, 1, 2, 3].filter((u) => n !== 'yours' || !u).map((unit) => ({ plan: [{ name: n, unit, at: 0, end: 'here' }], from: 0, lasts: 16 }))),
   units: () => ASK.map((n) => row([0, 1, 2, 3, 0, 2, 1, 3, 0].map((u) => `${n}:${u}`), 9)),
 };
-const own = args.filter((a) => !PARTS[a]);
+const said = args.filter((a) => !a.startsWith('--'));
+const own = said.filter((a) => !PARTS[a]);
 const jobs = own.length
-  ? [{ plan: own.map((s) => { const [what, sec = '0'] = s.replace(/!$/, '').split('@'); const [name, unit = '0'] = what.split(':'); return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : 'start' }; }), from, lasts }]
-  : (args.length ? args : Object.keys(PARTS)).flatMap((p) => PARTS[p]());
+  ? [{ plan: own.map((s) => { const [what, sec = '0'] = s.replace(/[!=]$/, '').split('@'); const [name, unit = '0'] = what.split(':'); return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : 'start' }; }), from, lasts }]
+  : (said.length ? said : Object.keys(PARTS)).flatMap((p) => PARTS[p]());
 const names = [...STORY, ...ASK, 'yours'];
 
 const { outputFiles } = await build({
@@ -270,7 +273,7 @@ await Promise.all(Array.from({ length: Math.min(todo.length, Math.max(1, os.cpus
       for (const s of times) {
         const i = job.plan.findLastIndex((p) => p.at <= s.from);
         const [a, b] = [job.plan[i - 1], job.plan[i]];
-        const way = `${a ? `${a.name}:${a.unit} → ` : ''}${b.name}:${b.unit}${b.end === 'end' ? ' (back)' : ''}`;
+        const way = `${a ? `${a.name}:${a.unit} → ` : ''}${b.name}:${b.unit}${b.end === 'end' ? ' (back)' : b.end === 'here' ? ' (here)' : ''}`;
         const line = `${kind.padEnd(8)}${way.padEnd(34)} +${(s.from - b.at).toFixed(1)}–${(s.to - b.at).toFixed(1)} s  ${who}  ${s.much.toFixed(2)}${s.where ? ` at ${s.where}` : ''}`;
         const same = `${kind}|${way.replace(/:\d/g, '')}|${who}`; // (what goes wrong in every unit goes wrong once)
         const had = lines.get(same);
@@ -291,7 +294,7 @@ if (shots) { // the moment itself, and just before and after
     while (left.length) {
       const [{ line, shot: { plan, t } }, i] = left.shift();
       const base = plan[0].at;
-      const way = plan.map((p) => `${p.name}:${p.unit}@${p.at - base}${p.end === 'end' && p !== plan[0] ? '!' : ''}`);
+      const way = plan.map((p) => `${p.name}:${p.unit}@${p.at - base}${p.end === 'here' ? '=' : p.end === 'end' && p !== plan[0] ? '!' : ''}`);
       const at = [-0.3, -0.1, 0.1, 0.3].map((d) => Math.max(0, t - base + d).toFixed(2)).join(',');
       const out = resolve(shots, `${String(i + 1).padStart(3, '0')}-${line.split(' ')[0]}.png`);
       await promisify(execFile)('node', [resolve(site, 'scripts/film-strip.mjs'), out, ...way, '--at', at, '--cols', '4', '--size', '480x310']).catch((e) => console.log(`(no picture of ${i + 1}: ${e.message.slice(0, 80)})`));

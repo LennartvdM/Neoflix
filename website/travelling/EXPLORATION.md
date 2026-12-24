@@ -11,8 +11,6 @@ is in `README.md`; this file is why they were tried.
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
-- **A question opened directly by its address**: `travelling-flow.mjs` skips the first place of a row, so these are not followed. At least one is wrong: "The family sees it", Leiden, where the
-  recording cuts through the parent with the child from 1.4 to 1.7 s. Let the logger do all 32 answers from a cold start, and repair what it finds.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -54,6 +52,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 134. Opened by its link
+A link to an answer has to be as good as walking there. Expected: several faults, one of them known ("The family sees it", Leiden).
+- **The known one was the logger's own.** The page opens a link as if they had just arrived; the logger let them set out from nowhere. `film-strip.mjs` and `travelling-flow.mjs` can now open it as the page does (`shown:0=`),
+  and the logger has a fifth part, `here`: all 32 answers and the closing station, opened by their address.
+- **One real fault in 66**: at the closing station he and his thought were not there for a second, and then all at once. He waited for a scene to let go of him, and there was none.
+  And whoever is there "at once" now is so in the very first picture, not in the second (`thinker.js`).
+- The rest was meant: a dissolve, and the duster along the edge of the screen.
+- `--all` was taken for the name of a scene.
+**Kept.**
 
 ### 133. What the glasses really see
 Going on with "start integrating these glimpses of real footage". Expected: two seconds in which the frame before his brow, that was empty, says "this is what it looks like, for real".

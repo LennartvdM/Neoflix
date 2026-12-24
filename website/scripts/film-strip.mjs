@@ -9,6 +9,7 @@
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
+ * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
@@ -32,8 +33,8 @@ const [w, h] = opt('size', '640x400').split('x').map(Number);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
-  const end = s.endsWith('!') ? 'end' : 'start';
-  const [what, sec = '0'] = s.replace(/!$/, '').split('@');
+  const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : 'start';
+  const [what, sec = '0'] = s.replace(/[!=]$/, '').split('@');
   const [name, unit = '0'] = what.split(':');
   return { name, unit: Number(unit), at: Number(sec), end };
 });

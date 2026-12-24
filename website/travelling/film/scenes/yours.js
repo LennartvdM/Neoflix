@@ -158,7 +158,7 @@ export default function yours({ scene }) {
       // Who it is about: at work, with all of it over their head. Then it is over every head.
       const shared = seg(t, ON + 0.9, ON + 2.1);
       if (!left && !again) who.take(group, clock);
-      else if (!left && entered > MEETS) who.take(group, clock, 0.01);
+      else if (!left && (entered > MEETS || !who.near(clock))) who.take(group, clock, 0.01); // (opened by its address: nobody else has them)
       const pose = table.pose(clock);
       const at_ = again ? 1 : seg(T, WAITS + ARRIVES - 0.35, WAITS + ARRIVES + 0.6, ease.sine);
       const does = again ? 1 : seg(T, WAITS + ARRIVES + 0.45, WAITS + ARRIVES + 1.0);
