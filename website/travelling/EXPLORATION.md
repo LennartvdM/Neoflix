@@ -57,7 +57,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 A link to an answer has to be as good as walking there. Expected: several faults, one of them known ("The family sees it", Leiden).
 - **The known one was the logger's own.** The page opens a link as if they had just arrived; the logger let them set out from nowhere. `film-strip.mjs` and `travelling-flow.mjs` can now open it as the page does (`shown:0=`),
   and the logger has a fifth part, `here`: all 32 answers and the closing station, opened by their address.
-- **One real fault in 66**: at the closing station he and his thought were not there for a second, and then all at once. He waited for a scene to let go of him, and there was none.
+- **One real fault in 66**: at the closing station he and his thought were not there for a second, and then all at once. He waited for a scene to let go of him, and there was none. (That station has no address yet, so nobody has seen this: `?q=yours` opens the beginning.)
   And whoever is there "at once" now is so in the very first picture, not in the second (`thinker.js`).
 - The rest was meant: a dissolve, and the duster along the edge of the screen.
 - `--all` was taken for the name of a scene.
