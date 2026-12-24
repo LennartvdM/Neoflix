@@ -57,6 +57,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 123. The words come where the one who brought it went off
+The same look as 122, now for Vienna, Philadelphia and Melbourne: 24 answers on the page itself. The walls are clear. But on the left-hand
+answers whoever had pushed the screen into place walked off right through the headline that had just come up, two seconds long at `kept` and `shown`.
+- They let go sooner and walk off briskly (`LETS`, `GOES` in brings.js), and the words wait until they are nearly out (`after` in captions.js).
+  To the right, and on a phone, nothing is in the way, so nothing waits.
+- Philadelphia's label at the 28 days stood where the calendar's leaves come flying: moved aside.
+- **Learned.** Going off to the right, or behind the screen, crosses everybody who is just coming in. Timing was the lighter hand.
+
 ### 122. The wall is for the words, and a slow machine sees the whole recording
 Looked at every station on the page itself, with its words and buttons, because a strip shows neither the words nor what is beside the frame.
 - **Something standing behind the words.** At `beside` and `offer` a bed, a window and two passers; at the desk, the first look and the room a

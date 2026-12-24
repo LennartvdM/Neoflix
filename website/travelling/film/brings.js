@@ -16,9 +16,10 @@ import { steps } from './handheld.js';
 import { grasp } from './acting.js';
 import { thinker } from './thinker.js';
 
-/** How long he takes to be at it, and to be gone again. */
+/** How long he takes to be at it, and to be gone again: briskly, for where he goes off the words are about to stand (captions.js, `after`). */
 const AT = [0.1, 1.15];
-const GOES = 2.3;
+const LETS = 0.55; // from when it stands
+const GOES = 1.6;
 const FAR = -7.6; // out of any window
 
 export function brings(scene, group) {
@@ -27,7 +28,7 @@ export function brings(scene, group) {
   return {
     goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5 } = {}) {
       if (left) return;
-      const gone = stops + 0.75 + GOES;
+      const gone = stops + LETS + GOES;
       if (t - entered > 0.5 || t > gone + 0.2) {
         if (who.holds(group)) who.put({ ...(who.was() ?? {}), size: 0 }, clock);
         return;
@@ -46,10 +47,10 @@ export function brings(scene, group) {
       // (`behind`: he stays behind it until that second, for whoever is still to go by before it.)
       const there = behind ? behind + 0.5 : AT[1];
       const round = behind ? span(t, AT[0], 0.55, behind, there) : Math.sin(Math.PI * k);
-      const pushes = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from) * (1 - seg(t, stops + 0.1, stops + 0.45));
-      const pat = span(t, stops + 0.4, stops + 0.55, stops + 0.6, stops + 0.8);
-      const off = seg(t, stops + 0.75, gone, ease.in);
-      const back = seg(t, stops + 0.6, stops + 1.1, ease.sine);
+      const pushes = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from) * (1 - seg(t, stops, stops + 0.3));
+      const pat = span(t, stops + 0.25, stops + 0.38, stops + 0.42, stops + 0.6);
+      const off = seg(t, stops + LETS, gone, ease.in);
+      const back = seg(t, stops + LETS - 0.15, stops + LETS + 0.3, ease.sine);
       const x = mix(mix(start.x, spot.x, k), FAR, off);
       // (`lane`: how deep they come in, clear of whoever stands in the room that is left.)
       // (Behind whoever still stands there: the room that is left goes by between him and us.)
@@ -58,7 +59,7 @@ export function brings(scene, group) {
       const turn = from ? mix(mix(start.turn, Math.PI * 1.5, seg(t, 0.05, 0.4)), Math.PI * 2.5, seg(t, there - 0.45, there)) - Math.PI * 2 : Math.PI / 2;
       const one = { x, z, turn: turn - Math.PI * back, look: 0.25 * pat, down: 0.1 * pushes, lean: 0.55 * pushes + 0.35 * (1 - k) * !from + 0.12 * back };
       const f = steps(t, AT[0], gone, { every: 0.37 });
-      const walks = 1 - span(t, stops - 0.2, stops + 0.1, stops + 0.8, stops + 1.1);
+      const walks = 1 - span(t, stops - 0.2, stops + 0.1, stops + LETS, stops + LETS + 0.3);
       const hand = (side) => {
         const rest = [side * 0.4, 0.56 + 0.02 * f.x * side * walks, 0.12 + 0.1 * f.x * side * walks];
         const to = grasp(one, on(-1.0, side < 0 ? 0.0 : -0.45, side < 0 ? 0.1 : 0.3));

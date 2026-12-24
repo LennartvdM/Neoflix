@@ -54,10 +54,12 @@ const STORY = {
   // The questions they will meet are laid along the foot (world.js, laidOut).
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
 };
+// To the left whoever brought the recording goes off (film/brings.js); the words come where they went.
+const after = (s) => ({ at: [s, s + 1.1] });
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
   recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.625, 0.51, 0.79] })),
-  firstlook: [LEFT, RIGHT, OVER, LEFT],
+  firstlook: [{ ...LEFT, ...after(-0.15) }, RIGHT, OVER, { ...LEFT, ...after(-0.15) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
@@ -66,17 +68,17 @@ const ANSWERS = {
   // Philadelphia's two hospitals each have their ring of days.
   kept: [
     { ...RIGHT, on: [[-2.05, 2.75, 0], [2.85, 3.05, -0.55]], stalk: [18, 18] },
-    LEFT,
-    { ...LEFT, film: [0.645, 0.56, 0.76], on: [[-2.05, 2.62, 0], [1.28, 3.35, 0]], stalk: [10, 10] },
+    { ...LEFT, ...after(0.55) },
+    { ...LEFT, ...after(0.55), film: [0.645, 0.56, 0.76], on: [[-2.4, 2.66, 0], [1.28, 3.35, 0]], stalk: [10, 10] },
     OVER,
   ],
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
-  shown: [{ ...RIGHT, film: [0.345, 0.5, 0.77] }, LEFT, RIGHT, RIGHT],
+  shown: [{ ...RIGHT, film: [0.345, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
   // Leiden's three things take the whole floor, each with its own words before it.
   changed: [
-    { film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 1.85]) },
+    { ...after(-0.05), film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 1.85]) },
     OVER,
-    LEFT,
+    { ...LEFT, ...after(-0.05) },
     RIGHT,
   ],
 };
