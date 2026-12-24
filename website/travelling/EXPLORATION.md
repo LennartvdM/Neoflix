@@ -13,6 +13,8 @@ is in `README.md`; this file is why they were tried.
   file: then they move.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
+- **A question opened directly by its address**: `travelling-flow.mjs` skips the first place of a row, so these are not followed. At least one is wrong: "The family sees it", Leiden, where the
+  recording cuts through the parent with the child from 1.4 to 1.7 s. Let the logger do all 32 answers from a cold start, and repair what it finds.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
