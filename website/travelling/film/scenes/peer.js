@@ -413,7 +413,7 @@ export default function peer({ scene }) {
         [guest.shy || 0, [0.5, 1.12 + 0.05 * Math.sin(now * 9 + 1), 0.42]],
         [guest.shows, grab([MONITOR.x - 0.5, MONITOR.y + 0.08, MONITOR.z + 0.62 * MONITOR.s + 0.14 + 0.1 * touches])],
       ]);
-      const mug = guest.has > 0.5 ? inHand(guest, guest.left, { side: -1, tip: guest.tip }) : null;
+      const mug = guest.has > 0.5 ? inHand(guest, guest.left, { side: -1, tip: guest.tip, near: guest.near }) : null;
       // ── what they make of it ──
       const lags = mate(now - 0.09);
       const wants = makes ? guest.wants : 0;
@@ -535,7 +535,7 @@ export default function peer({ scene }) {
         if (thrown) pen.lerp(from.set(one.x + 0.42, 1.75, one.z + 0.25), now < FLIES[0] ? thrown : 1);
         room.draw({
           at: there, chair: cook ? cook.chair : { x: one.x - there, z: one.z, turn: one.turn },
-          cup: cook ? (cook.other.held || pours > round.leaves ? cook.other : null) : one.has > 0.5 ? inHand(one, mine, { side: -1, tip: one.tip }) : null, other: mug || (makes ? (pours < round.over ? cook.cup : null) : null), pours: cook ? cook.pours : 0, both: cook ? 1 : 0, ink: again ? 0 : Math.max(had[0], seg(e, 0, 1)), wiped: again ? 1 : wiped, right: again ? 1 : adds,
+          cup: cook ? (cook.other.held || pours > round.leaves ? cook.other : null) : one.has > 0.5 ? inHand(one, mine, { side: -1, tip: one.tip, near: one.near }) : null, other: mug || (makes ? (pours < round.over ? cook.cup : null) : null), pours: cook ? cook.pours : 0, both: cook ? 1 : 0, ink: again ? 0 : Math.max(had[0], seg(e, 0, 1)), wiped: again ? 1 : wiped, right: again ? 1 : adds,
           pen: grip > 0 && !left ? pen : null, grip, spin: flies > 0 && flies < 1 ? 4 * flies * (1 - flies) : 0, guest, clock,
         });
       }

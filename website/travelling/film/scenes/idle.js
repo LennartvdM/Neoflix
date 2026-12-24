@@ -451,13 +451,13 @@ export const forCup = (one, [x, y, z], side = 1) => {
   const [c, n] = [Math.cos(one.turn), Math.sin(one.turn)];
   return grasp(one, [x - (EAR[0] * side * c + EAR[2] * n), y - EAR[1], z - (-EAR[0] * side * n + EAR[2] * c)]);
 };
-/** And the cup that is in that hand. */
-export function inHand(one, at, { side = 1, tip = 0 } = {}) {
+/** And the cup that is in that hand. `near`: how much the hand is (still, or again) where it is put down; `held` is never 0 here. */
+export function inHand(one, at, { side = 1, tip = 0, near = 0 } = {}) {
   placeOf(one, at, hand);
   const [c, n] = [Math.cos(one.turn), Math.sin(one.turn)];
   ear.set(EAR[0] * side * c + EAR[2] * n, EAR[1], -EAR[0] * side * n + EAR[2] * c);
   // (Its handle is where the hand is: in the other one it is the other way round.)
-  return { x: hand.x + ear.x, y: hand.y + ear.y, z: hand.z + ear.z, pitch: side * (tip > 0 ? -0.95 * tip : -tip), turn: one.turn + (side < 0 ? Math.PI : 0), held: 1 };
+  return { x: hand.x + ear.x, y: hand.y + ear.y, z: hand.z + ear.z, pitch: side * (tip > 0 ? -0.95 * tip : -tip), turn: one.turn + (side < 0 ? Math.PI : 0), held: 1 - 0.99 * near };
 }
 /** From all of that: how they stand, where their hands are, and the cup. */
 export function stands(s, t, clock) {
@@ -504,10 +504,10 @@ export function stands(s, t, clock) {
   ]);
   // The cup: in that hand; or where it was put.
   const cup = { x: s.px, y: s.py, z: s.pz, pitch: 0, turn: s.pt, held: 0 };
-  if (s.held) Object.assign(cup, inHand(one, r, { tip: s.tip }));
+  if (s.held) Object.assign(cup, inHand(one, r, { tip: s.tip, near: s.reach }));
   cup.level = s.level;
   const other = { x: s.qx, y: s.qy, z: s.qz, pitch: 0, turn: s.qt + Math.PI, held: 0 };
-  if (s.held2) Object.assign(other, inHand(one, l, { side: -1, tip: s.tip2 }));
+  if (s.held2) Object.assign(other, inHand(one, l, { side: -1, tip: s.tip2, near: s.reach2 }));
   other.level = s.level2;
   return { one: { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] }, tilt: s.tilt, chair: { x: SEAT.x, z: SEAT.z, turn: s.chair }, cup, other, pours: s.pours };
 }

@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 163. Spots
+Six story scenes watched for a minute each, long after the words have come (`beside`, `desk`, `notes`, `peer`, `plan`, `teach`), looking for what 162 warned of: things made for a smaller head. Expected: one or two.
+One: the steam of the coffee. A cup in the hand is now right before the face, and three white puffs with a line round them were spots on it, all the way from the machine to the chair.
+**It steams where it stands.** `inHand` in `idle.js` says how much the hand is still at the table (`near`), so the puffs go as the cup is taken and come back as it is put down.
+- The note on the forehead in `notes` is meant (where the camera was), and still reads.
+- Not looked at for a whole minute yet: `offer`, `onfilm`, `packet`, `units`, and the answers.
+**Kept.**
+
 ### 162. Who speaks, and a phone
 All 47 places upright, as on the owner's phone, for the first time since the heads (147) and the line (157). Expected: heads over the edge. Two: Leiden's first look and "your turn" now have a wider frame (`SIDES` in `captions.js`).
 **And seen there, but true of every screen:** who spoke had rings round the mouth. The head had grown through them: round the table they were a target on somebody's face, and at the bedside, seen from the side, a teal stick.

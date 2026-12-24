@@ -447,10 +447,12 @@ function make() {
         coffee.position.y = mix(-0.085, 0.075, is.level);
         coffee.scale.setScalar(mix(0.9, 1.02, is.level));
         coffee.visible = is.level > 0.02 && Math.abs(is.pitch) < 0.7;
+        // In a hand it is right before a face, and there the puffs are spots on it: it steams where it stands.
+        const stands = clamp(1 - 2 * is.held);
         steam.forEach((puff, i) => {
           const k = ((((clock * 0.28 + i / 3 + n * 0.17) % 1) + 1) % 1);
           puff.position.set(is.x + 0.05 * Math.sin(clock * 1.2 + i * 2 + n), is.y + 0.13 + k * 0.42, is.z);
-          grow(puff, Math.sin(Math.PI * k) * (0.55 + 0.45 * k), is.warm * size);
+          grow(puff, Math.sin(Math.PI * k) * (0.55 + 0.45 * k), is.warm * size * stands);
         });
       });
       streams.forEach((o, i) => {
