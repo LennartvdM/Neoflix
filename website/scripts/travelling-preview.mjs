@@ -38,6 +38,8 @@ const take = (path) => {
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
+// And those of the photographs that it takes from the session film.
+for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
 
 const shims = {
   react: 'module.exports = window.React;',
