@@ -57,6 +57,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 140. Never an empty screen
+"What do you record?" from one unit to the next, which I had only photographed going in. Expected: fine, as nothing in it had been touched. It wasn't.
+- **The big screen stood blank for two to four seconds** between two units. The old picture now stays up and slides out of focus, as the lens of the real footage does, and goes when we are inside the first camera of the next unit.
+- **The monitor's line is drawn in all four**, not only at Leiden: it was a blurred enlargement of a little screen. In a narrow picture it is no higher or quicker than in a wide one.
+- **A neighbour jumped** when the monitor's picture came (Philadelphia, Melbourne): the taking of turns began a second before the last one had its place. It was there for days; `travelling-motion.mjs` had only ever been run on `recorded:0`. Run it on all four units.
+**Kept.**
+
 ### 139. The picture is put together
 The owner on Leiden's "Every birth, hands only.": it "should be about assembling footage to enrich it, like by adding monitor data", and "that same scene to convey the point from Leiden in regards to privacy". Expected: less to say, more to see.
 - **"We add the monitor."** Hands in the picture; under them the monitor's line, written as it comes, and it rises at the very moment the hand squeezes. That is the whole point, and it is seen. Then the room beside it, with a voice. It is what

@@ -76,6 +76,7 @@ const WALLS = '(building #0\\.[0-9]+(\\.[0-9]+)?|(peer|desk|plan) #[05]\\.[0-6])
 MEANT.push(
   // One thing in another. (Looked at on photographs, 2026-12-24.)
   [new RegExp(`${WALLS} × ${WALLS}$`), 'one length of wall runs on into the next, a window into its frame; behind the haze it is one wall'],
+  [/room #0 × room #7/, 'the hall sinks, and is under the floor by then', 0.1],
   [/kept #16 × kept #19/, 'the duster goes over the calendar', 0.17],
   [/packet #(0\.4|1\.4) × packet #(0\.5|1\.5)/, 'the case: its lid, and who sits on it to get it shut', 0.16],
 );

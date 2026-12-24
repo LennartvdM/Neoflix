@@ -268,10 +268,10 @@ const KEPT = 3; // of Vienna's list so many stay as a picture, from the third
 const shot_ = (n) => FROM + n * EACH + EACH * SNAP;
 const SHOTS = [
   [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: SIGNAL, from: 5.9, drawn: 1 }, { cam: ROOM, from: 11.4, dive: 3.6, says: 1 }],
-  [{ cam: ROOM, from: 0.6, dive: 3.6, says: 1 }, { cam: WORN, from: 8.1, dive: 3, says: 1 }, { cam: SIGNAL, from: 14.6 },
+  [{ cam: ROOM, from: 0.6, dive: 3.6, says: 1 }, { cam: WORN, from: 8.1, dive: 3, says: 1 }, { cam: SIGNAL, from: 14.6, drawn: 1 },
     ...Array.from({ length: KEPT }, (_, i) => ({ cam: [LEFT, RIGHT, ROOM][i], from: shot_(i + 2) - 1, held: shot_(i + 2) + 0.2, thing: i + 2 }))],
-  [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.8, dive: 4.6, says: 1 }, { cam: SIGNAL, from: 15 }],
-  [{ cam: SMALL, from: 2.2, dive: 3, says: 1 }, { cam: SIGNAL, from: 9.2 }],
+  [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.8, dive: 4.6, says: 1 }, { cam: SIGNAL, from: 15, drawn: 1 }],
+  [{ cam: SMALL, from: 2.2, dive: 3, says: 1 }, { cam: SIGNAL, from: 9.2, drawn: 1 }],
 ];
 const MANY = Math.max(...SHOTS.map((s) => s.length));
 /** So many pictures on one screen, 1 by 1: [x, y, w, h] of each, from its middle. */
@@ -390,7 +390,7 @@ const leads = (m, s) => {
   return { one: is, k: (n < 0 || was === is ? 1 : seg(since, 0, 0.7)) * (is === next ? 1 : seg(until, 0, 0.35)) };
 };
 /** When they are all there. */
-const READY = SHOTS.map((of) => Math.max(...of.map((s) => s.from + (s.dive == null ? FLIES[1] : IN[1] + s.dive + OUT))) - 1.2);
+const READY = SHOTS.map((of) => Math.max(...of.map((s) => s.from + (s.dive == null ? mix(...FLIES, 0.8) : IN[1] + s.dive + OUT - 1.2)))); // (not before the last one has its place: the others make room for it)
 /** Which we are in at second `s`: { n, k: on the way in, o: on the way out }, 0..1. */
 const divesAt = (u, s) => {
   for (let n = 0; n < SHOTS[u].length; n += 1) {
@@ -468,17 +468,17 @@ function pane(target) {
         if(soft>.01){ vec3 all_=vec3(0.); for(int i=0;i<32;i++){ float f=float(i)+.5; float g=f*2.39996; all_+=texture2D(map,u+soft*.062*sqrt(f/32.)*vec2(cos(g)/${RATIO.toFixed(2)},sin(g))).rgb; } c=mix(mix(c,all_/32.,min(soft*4.,1.)),paper,.16*soft); }
         // What the monitor says, written down as it comes: a hand squeezes, and the line goes up (as the balloon does).
         if(drawn>.01){
-          float h=size.y; float now_=size.x*.5-.62*h; float ago=(now_-p.x)/(.3*size.x); // seconds
+          float h=size.y; float now_=size.x*.5-min(.62*h,.2*size.x); float wide_=max(.3*size.x,.8*h); float tall_=min(.5*h,.24*size.x); float ago=(now_-p.x)/wide_; // (a narrow picture: no higher or quicker)
           float e=.02; float t=clock-ago*3.4;
-          float y=(-.27+.5*breathes(t))*h; float dy=.5*h*(breathes(t+e)-breathes(t-e))/(2.*e)*3.4/(.3*size.x);
+          float y=-.02*h+tall_*(breathes(t)-.5); float dy=tall_*(breathes(t+e)-breathes(t-e))/(2.*e)*3.4/wide_;
           float beat=fract(t*2.1); float y2=(.33+.13*exp(-pow((beat-.3)/.035,2.))-.07*exp(-pow((beat-.4)/.04,2.)))*h;
-          float past=smoothstep(-w,w,ago*.3*size.x);
+          float past=smoothstep(-w,w,ago*wide_);
           vec3 s_=mix(paper,vec3(1.),.75);
           s_=mix(s_,paper*.93,(1.-smoothstep(.0,w,abs(fract(p.x/(.176*size.x)+clock*.5)-.5)*.176*size.x-.002))*.7*past);
-          s_=mix(s_,rim,.16*past*smoothstep(w,-w,p.y-y)*smoothstep(-.29*h-w,-.29*h,p.y));
+          s_=mix(s_,rim,.16*past*smoothstep(w,-w,p.y-y)*smoothstep(-w,0.,p.y+.04*h+.5*tall_));
           s_=mix(s_,teal,past*(1.-smoothstep(.012,.012+w,abs(p.y-y)/sqrt(1.+dy*dy))));
           s_=mix(s_,ink,past*(1.-smoothstep(.007,.007+w,abs(p.y-y2)/(1.+60.*abs(y2/h-.33))))*.9);
-          float yn=(-.27+.5*breathes(clock))*h;
+          float yn=-.02*h+tall_*(breathes(clock)-.5);
           s_=mix(s_,ink,(1.-smoothstep(.004,.004+w,abs(p.x-now_)))*.45);
           s_=mix(s_,ink,1.-smoothstep(.034,.034+w,length(p-vec2(now_,yn))));
           c=mix(c,s_,drawn);
@@ -883,7 +883,7 @@ export default function recorded({ scene }) {
       const skips = clock - looked > 0.4; // not every moment is drawn (a still, a strip): then all of them, now
       looked = clock;
       // The one that was longest ago goes first; what was never made as well.
-      const due = slots.filter((s) => s.q > 0 && (made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
+      const due = slots.filter((s) => s.q > 0 && !s.past && (made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
       if (dive && !skips) while (due.length > 1 || (due.length && (turn += 1) % 2)) due.splice(due.findIndex((p) => p.n !== dive.n) < 0 ? 0 : due.findIndex((p) => p.n !== dive.n), 1);
       due.sort((p, r) => (made[p.n].what === p.what ? made[p.n].when : -99) - (made[r.n].what === r.what ? made[r.n].when : -99));
       const inside = dive && dive.there > 0 && !dive.stays;
@@ -978,6 +978,17 @@ export default function recorded({ scene }) {
     },
   };
 
+  const flying = (shot, q) => shot.dive == null && q < FLIES[1];
+  /** What unit `u` had on the screen at its second `s`, as it stays there after somebody goes on to the next. */
+  const stayed = (u, s, there, blurs) => {
+    const at = divesAt(u, s);
+    const has = SHOTS[u].map((shot, n) => (at?.n === n ? true : shot.dive == null ? s - shot.from > FLIES[1] : s > outAt(shot) + shot.from));
+    const many = has.filter(Boolean).length;
+    const ready = s - READY[u];
+    const rects = ready > 0 ? (u ? split(SHOTS[u].length, ready) : together_(ready)).at : laidIn(u, many);
+    return SHOTS[u].flatMap((shot, n) => (has[n] && rects[n]?.[2] ? [{ n, shot, q: 99, past: true, flies: false, held: null, live: false, what: `${u}:${n}`, rect: rects[n], there, lit: 0, soft: at?.n === n ? blurs : 1, pale: (shot.drawn ? 0.7 : 0.3) * (at?.n === n ? blurs : 1), says: 0 }] : [])); // (the one you were in: only now)
+  };
+
   return {
     group,
     lens,
@@ -1035,6 +1046,9 @@ export default function recorded({ scene }) {
       const s_ = old == null ? secs : was.at;
       const in_ = left ? null : divesAt(u, s_);
       const fades = old == null ? (again && !left ? seg(entered, 0, 0.7) : 1) : 1 - (in_ ? seg(since, 0.85, LEAVES) : seg(since, 0, 0.6));
+      // Its pictures stay up, out of focus, until we are in the first camera of the next unit: never an empty screen.
+      const stay = prev == null || (secs - first - IN[0]) / (IN[1] - IN[0]) > 0.84 ? 0 : 1;
+      const blur = prev == null ? 0 : seg(since, 0.05, 0.75, ease.sine);
       const list = SHOTS[u];
       const how = list.map((shot) => far(shot, s_));
       if (in_ && old != null) {
@@ -1063,7 +1077,7 @@ export default function recorded({ scene }) {
           const before = now_ || n === last ? full : laidIn(u, began - 1)[n];
           const live = shot.held == null;
           const rect = full.map((v, i) => mix(before[i], v, room_));
-          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : fades * (1 - goes), lit: 0, soft: n === 2 && !u ? (now_?.soft ?? 0) : 0, pale: u === 3 ? 0.96 * warm : 0, says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
+          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : (old != null && !flying(shot, q) ? 1 : fades) * (1 - goes), lit: 0, soft: Math.max(n === 2 && !u ? (now_?.soft ?? 0) : 0, old == null ? 0 : blur), pale: Math.max(u === 3 ? 0.96 * warm : 0, old == null ? 0 : blur * (shot.drawn ? 0.7 : 0.3)), says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
         // Its lines: out before we go in, and until the next one lights up. Never two at once.
         const next = list[n + 1];
@@ -1076,6 +1090,7 @@ export default function recorded({ scene }) {
         }
         opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - goes) * (shot.cam === SMALL ? 1 - warm : 1));
       });
+      if (old == null && stay) slots.push(...stayed(prev, was.at, 1 - goes, seg(since, LEAVES, LEAVES + 0.6, ease.sine)));
       edge.material.opacity = signals;
       edge.visible = signals > 0.01;
       beams.forEach((g, n) => {
