@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151), and with a line six times too thick, only to choose the colour by (round 154); not picked yet. Claude's own pick: A, nearly grey. (Head size: picked, +70%, built in round 147.)
+- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151), and with a line six times too thick, only to choose the colour by (round 154). **Colour picked: 2, calmer (0.42).** The width is not picked yet: 1, 1.6, 2.4, 3.4 or 4.8 px (round 155); Claude's own pick: 2.4. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,10 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 155. The outline in five widths (stills only)
+The owner, 2026-12-24: "2, now stroke with comparison". Colour 2 (saturation 0.42, lightness x0.66) round every part, at 1, 1.6, 2.4, 3.4 and 4.8 px on a picture 620 high; up close and in three scenes.
+- 1 is hardly more than the film's own thin line; 2.4 is the first that is a line at the size of a scene and still leaves the hands and the strings alone. From 3.4 the small parts (hands, strings) become mostly line, and there are gaps at the feet.
 
 ### 154. The outline colours, thick enough to compare (stills only)
 The owner, 2026-12-24, of the sheets of round 151: "Outline colours are hard to compare atnsuch a thin stroke." Colour and thickness are two choices, so now one at a time: four characters, large, each side by side in four colours, the line 9 px instead of 1.6, the colour itself in a strip under it. A fourth step was added (greyer still, 0.13).
