@@ -44,7 +44,7 @@ const only = opt('only', '').split(',').filter(Boolean);
 /** What is meant or judged, and why: [who, the reason, how large it was then]. Larger than that: it is reported again. */
 const MEANT = [
   [/wider person/, 'they hop on a stool, lie in a bed, are lifted'],
-  [/together person #0\.7 × together #3|plan person #6\.0 × (together #7|peer #4)/, 'up, and down on their own stool or chair'],
+  [/together person #0\.7 × together #3|plan person #7\.0 × (together #8|peer #5)/, 'up, and down on their own stool or chair'],
   [/cloud/, 'what is said is swallowed by who hears it'],
   [/offer #1/, 'the camera is taken out of its box'],
   [/× wider #4\.0/, 'the ribbon round the packet'],

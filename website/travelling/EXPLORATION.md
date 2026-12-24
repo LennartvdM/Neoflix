@@ -7,10 +7,10 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **More footage** (50, 71), one to a scene, only where someone does the very same
-  thing. What is left are stills: "session #20" on the wall chart at `plan` (p013),
-  the recording on a desk's screen at `desk` (p032). Better with the film's own
-  file: then they move.
+- **More footage** (132): moving, once the film's own file is here (For the owner).
+  `opzetten tobii bril.mp4` in the toolbox has a real walk seen through the glasses
+  (39–46 s): try it at `onfilm` or in the corridor. Two of the film's stills (p032, p061)
+  show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - **A question opened directly by its address**: `travelling-flow.mjs` skips the first place of a row, so these are not followed. At least one is wrong: "The family sees it", Leiden, where the
@@ -56,6 +56,20 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 132. More of the real thing, through a lens that finds its focus
+The owner: "lets start integrating these glimpses of real footage into it"; on the one there was: it "is fading out too slowly, like we're remembering someone who has passed away"; "just shots of
+slice of life impressions that serve as evidence that this isn't theoretical".
+- **Four more**, each while the same is acted out: the camera runs, a selfie in the room itself (`onfilm`, p003); two before a screen, chin on the hand (`peer`, p034); writing the next session on the
+  wall (`plan`, p013: "The woman drawing on the white board is scheduling a meeting"; it stood at `notes` first); round the table (`together`, p126). Two or three seconds each, once.
+- **Tried: a print**, white edge, a little crooked, flicked in and out. Quick, but still a postcard. **Dropped** for the owner's own: "a fade + blur (baked) … a camera sliding in and out of focus rather
+  than a fading postcard of better days". In 0.75 s from blur to sharp, with one small hunt as autofocus does; out in 0.5. The blur is baked (`scripts/broll-soft.sh`), 10 to 20 KB a shot.
+- **The glasses are recut** (`scripts/broll-glasses.py`): "slightly too awkward for the slick animation … though the awkward fumbling is also excellent bleed material for blurs and fades". From 7.6 to 2.7 s:
+  they are picked up; the fumbling goes by in half a second, run together and out of focus; they are on, and the eyes come up, as the drawn camera goes on.
+- Found on the way: a clip that ran ahead of the film on a slow machine jumped back; it waits now. And a photograph that is told "over" while the stage makes the scenes ready never shows.
+- `film-strip.mjs` waits for photographs now. Not in a strip: a clip that moves.
+- For the owner: the desk and the notes have none (there is no picture of someone alone at it).
+**Kept.**
 
 ### 131. A logger that follows the whole visit
 The owner: "How about you use animation loggers that check the flows so you don't just have to rely on storyboards and keyframes. Such loggers could track intersections."

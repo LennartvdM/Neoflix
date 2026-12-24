@@ -24,7 +24,7 @@
  * close by, and stands up straight at once, and sees to their cap; at the
  * other two: the same. At us.
  * Behind them someone puts theirs on in the same seconds: a doctor in Leiden,
- * in the film's own footage (broll.js). Once.
+ * in the shots of real life (broll.js). Once.
  * AFTER THAT. How does it look? (The owner, 2026-12-22: they "are judging how
  * he looks, but it's not really a bold fashion statement so everyone is kind
  * of awkward about what they're even mean to feedback on, just subtle comedy";
@@ -54,7 +54,7 @@ const BEFORE = { x: -1.24, z: 0.66, turn: 1.75 };
 const ASIDE = { x: -1.72, z: 1.0, turn: 1.45 };
 const OUT = v3(-0.6, 0.96, 0.72);
 /** The footage: over the shoulders of who stands before it; and which second of it is on when we arrive. */
-const REAL = { x: 2.4, y: 2.85, z: -2.6, from: -2.3 };
+const REAL = { x: 2.75, y: 3.0, z: -2.6, from: -4.7 };
 const BIG = 1.7; // it is small, and it is what this is about
 const SIDE = 0.125; // from its middle to its side, where a hand has it
 const CLOUD = { x: -2.1, y: 2.5, z: 1.0, s: 0.42 };
@@ -196,7 +196,7 @@ export default function offer({ scene }) {
   const who = thinker(scene);
   const lens = who.lens('offer');
   const them = stretched(company(scene));
-  const real = broll('glasses', { h: 6 });
+  const real = broll('glasses', { h: 3.7 });
   real.position.set(REAL.x, REAL.y, REAL.z);
   // The idea, and the thing.
   const mark = headset();
@@ -234,7 +234,7 @@ export default function offer({ scene }) {
         who.take(group, since(e, clock));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      real.plays(again ? 99 : now + REAL.from, 1 - clamp(out * 2));
+      real.plays(again ? 99 : now + REAL.from, 1 - clamp(out * 6));
       real.position.x = REAL.x + there;
 
       // ── how everyone stands ──

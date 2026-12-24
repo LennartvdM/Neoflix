@@ -19,6 +19,7 @@
  */
 import * as THREE from 'three';
 import { clamp, ease, mix, seg, span, v3 } from '../kit.js';
+import { broll } from '../broll.js';
 import { grasp, hold } from '../acting.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { CLOSE, OPEN, SCREEN, TAKE, headcam } from '../headcam.js';
@@ -85,6 +86,7 @@ const lives = lived(ACTS, { rest: { one: ONE }, seed: 11, pause: [1.4, 3.8] });
 
 export default function onfilm({ scene }) {
   const group = new THREE.Group();
+  const real = broll('films', { h: 1.5 }); // beside them: somebody real, whose camera runs
   const inner = headcam(scene);
   const who = thinker(scene);
   const lens = { ...inner, of: 'onfilm', on: false, whole: false };
@@ -97,6 +99,7 @@ export default function onfilm({ scene }) {
   };
   const before = { x: 0, y: OPEN.y, z: 0.69, rx: 0, ry: 0, rz: 0, s: OPEN.s };
 
+  group.add(real);
   return {
     group,
     lens,
@@ -113,6 +116,8 @@ export default function onfilm({ scene }) {
       const t = since - walks + THERE;
       const again = since - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
+      real.plays(again ? 99 : now - 1.3, 1 - clamp(out * 6));
+      real.position.set(2.0, 1.35, -1.0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);
       cam.dives = again || t > FRAME[0] ? 0 : seg(e, 0.2, 0.8);

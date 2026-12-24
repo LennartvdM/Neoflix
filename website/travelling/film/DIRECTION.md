@@ -314,13 +314,15 @@ someone claps, alone; the pale one, who thought of it, looks at us.
 ### Footage of real people (`broll.js`)
 
 Snippets of the researcher's film and of the toolbox's own clips, large,
-behind the actors, without an edge, in their own colours. "Mainly there to
+behind the actors, in their own colours, seen through a lens that finds its
+focus: a blur, sharp within the second, and out of focus again. Never a slow
+fade, never a print: that is a memory, and this is happening. "Mainly there to
 prove that humans are already doing it": so only where someone in the scene
 does the very same thing, and in time with them. Each plays once and is gone for
 as long as you are there (the owner: "their job was to show evidence of real
-life people and that's all they ever had to do"). Never sound, one to a
+life people and that's all they ever had to do"), two to three seconds. Never sound, one to a
 scene. It is the only thing in the film that is not in its inks.
-On a screen it does have an edge: at the end (`yours`) the phone shows who sets
+At `offer`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
 one up like that, seen from the camera.
 
 ### rounds: "Show what you see. No more looking at your back."

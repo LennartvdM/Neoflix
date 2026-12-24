@@ -13,6 +13,7 @@
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
+import { existsSync } from 'node:fs';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -39,7 +40,8 @@ const plan = steps.map((s) => {
 const names = [...new Set(plan.map((p) => p.name))];
 const result = await build({
   stdin: {
-    contents: `import { makeStage } from './travelling/film/stage.js';
+    contents: `import { DefaultLoadingManager } from 'three';
+      import { makeStage } from './travelling/film/stage.js';
       import { arrange } from './travelling/captions.js';
       import { shapeStage } from './travelling/world.js';
       ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
@@ -50,20 +52,23 @@ stage.size(${w}, ${h}, 1);
       // Upright: every place as the page frames it on a phone (captions.js).
       const k = ${upright ? `shapeStage(${w}, ${h})` : 0};
       const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };
-      window.shoot = (plan, times) => {
+      // Photographs in it (broll.js) are fetched when they are to be seen: then the same moment once more.
+      let loading = 0; DefaultLoadingManager.itemStart = ((was) => (u) => { loading += 1; was(u); })(DefaultLoadingManager.itemStart); DefaultLoadingManager.itemEnd = ((was) => (u) => { loading -= 1; was(u); })(DefaultLoadingManager.itemEnd);
+      window.shoot = async (plan, times) => {
         const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
         let next = 0; const took = [];
         // Draws the steps in between too, coarsely, as the site would.
         const all = [...new Set([...times, ...plan.map((p) => p.at)])].sort((a, b) => a - b);
-        all.forEach((t) => {
+        for (const t of all) {
           while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
           const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
-          const n = times.indexOf(t); if (n < 0) return;
+          const n = times.indexOf(t); if (n < 0) continue;
+          for (let i = 0; loading > 0 && i < 40; i += 1) { await new Promise((r) => setTimeout(r, 50)); if (!loading) stage.draw(t); }
           const x = (n % ${cols}) * ${w}, y = Math.floor(n / ${cols}) * ${h};
           const g = c.createRadialGradient(x + ${w * 0.6}, y + ${h * 0.1}, 0, x + ${w * 0.5}, y + ${h * 0.5}, ${w * 0.8}); g.addColorStop(0, '#eef4fc'); g.addColorStop(1, '#d0ddec');
           c.fillStyle = g; c.fillRect(x, y, ${w}, ${h}); c.drawImage(canvas, x, y);
           c.fillStyle = '#55597a'; c.font = '13px sans-serif'; c.fillText(t.toFixed(2) + ' s', x + 10, y + 20);
-        });
+        }
         return { calls: stage.renderer.info.render.calls, triangles: stage.renderer.info.render.triangles, ms: Math.round(took.reduce((a, b) => a + b, 0) / took.length) };
       };`,
     resolveDir: site,
@@ -79,6 +84,8 @@ const page = await browser.newPage({ viewport: { width: cols * w, height: Math.c
 const wrong = [];
 page.on('pageerror', (e) => wrong.push(e.message));
 page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && wrong.push(m.text().slice(0, 600)));
+await page.route('http://film.test/**', (r) => { const file = resolve(site, 'public', new URL(r.request().url()).pathname.slice(1)); return existsSync(file) && file !== resolve(site, 'public') ? r.fulfill({ path: file }) : r.fulfill({ contentType: 'text/html', body: '' }); });
+await page.goto('http://film.test/');
 await page.setContent(`<body style="margin:0"><canvas id="sheet" width="${cols * w}" height="${Math.ceil(at.length / cols) * h}"></canvas></body>`);
 await page.addScriptTag({ content: result.outputFiles[0].text });
 const info = await page.evaluate(([p, t]) => window.shoot(p, t), [plan, at]);

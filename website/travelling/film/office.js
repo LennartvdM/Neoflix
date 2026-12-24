@@ -77,7 +77,7 @@ const crosses = (k, out) => {
 export { almost, crosses };
 /** Where their coffee stands, by the middle of the cup: on the desk, on the sill, in the machine; and what makes that go. */
 export const CUP = { desk: [0.6, DESK.y + 0.1, -0.87], guest: [-1.62, DESK.y + 0.1, -0.92], spare: [0.24, DESK.y + 0.1, -0.86], shelf: [0.9, 0.83, -5.5], sill: [-3.27, 0.92, -6.24], tray: [1.68, 0.83, -5.5], button: [2.02, 1.5, -5.2] };
-const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
+export const WALL = { z: -6.6, half: 5.5, sill: 0.75, head: 5.3, top: 7.9 };
 
 /** Only through the window: the floor of the film is glass, and there is no city under it. */
 const THROUGH = `varying vec3 vP; void through(){ float k=(modelMatrixZ-cameraPosition.z)/(vP.z-cameraPosition.z); vec3 o=mix(cameraPosition,vP,k); if(o.y<${WALL.sill.toFixed(2)}||o.y>${(WALL.head + 0.1).toFixed(2)}||abs(o.x-modelMatrixX)>${WALL.half.toFixed(2)}) discard; }`

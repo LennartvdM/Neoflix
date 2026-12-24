@@ -40,7 +40,8 @@ import { NOTES, headcam, note } from '../headcam.js';
 import { placed } from '../carry.js';
 import { path } from '../hero.js';
 import { playback } from '../playback.js';
-import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, almost, crosses, mugOf, office } from '../office.js';
+import { BOARD, CUP, DESK, MISSED, MONITOR, SEAT, WALL, almost, crosses, mugOf, office } from '../office.js';
+import { broll } from '../broll.js';
 import { notion, reach, thinker } from '../thinker.js';
 import { glances, settles } from '../improv.js';
 import { repertoire } from './repertoire.js';
@@ -242,6 +243,7 @@ const [ITS, THEIRS] = [[[0, 0], [0.22, 0], [-0.1, 0.12], [0.5, -0.02]], [[0, 0],
 
 export default function peer({ scene }) {
   const group = new THREE.Group();
+  const photo = broll('asks', { h: 2.35 }); // on the window: two real ones, before a screen (the other picture of them is with the words)
   const inner = headcam(scene);
   const film = playback(inner, SPEEDS);
   const who = thinker(scene);
@@ -276,6 +278,7 @@ export default function peer({ scene }) {
   });
   const [hangs, held, way, turned, size, e_] = [v3(), v3(), new THREE.Quaternion(), new THREE.Quaternion(), v3(), new THREE.Euler(0, 0, 0, 'YXZ')];
 
+  group.add(photo);
   return {
     group,
     lens,
@@ -284,6 +287,8 @@ export default function peer({ scene }) {
     still: JOURNEY + 2.95,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
+      photo.plays(again ? 99 : t - JOURNEY - 0.6, 1 - clamp(out * 6));
+      photo.position.set(0.4 + (left ? 0 : away), 3.62, WALL.z + 0.5);
       const real = t - JOURNEY + (again ? DONE + EXTRA : 0);
       const now = story(real);
       const wiped = seg(real, DRAW[0], DRAW[0] + WIPES - 0.15, (x) => x);

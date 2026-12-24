@@ -28,6 +28,7 @@
  * about how to handle that meeting which isn't fun").
  */
 import * as THREE from 'three';
+import { broll } from '../broll.js';
 import { ROOMS } from '../operator.js';
 import { INK, HEAD, clamp, clay, ease, grow, mix, pill, seg, span, thread, v3, voice } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -137,6 +138,7 @@ const thumps = (now) => bump(now, THUMP, 0.13);
 
 export default function together({ scene }) {
   const group = new THREE.Group();
+  const photo = broll('meets', { h: 2.0 }); // real ones, round a real table
   const inner = headcam(scene);
   const film = playback(inner, SPEEDS);
   const lens = { ...inner, of: 'together', on: false, whole: false };
@@ -225,6 +227,7 @@ export default function together({ scene }) {
     return [theirs.x + Math.cos(a) * 0.52 * Math.hypot(Math.cos(own), 0.62 * Math.sin(own)), theirs.y + Math.sin(a) * 0.52 * Math.hypot(Math.cos(own), 0.62 * Math.sin(own)), theirs.z + 0.04 + dz];
   };
 
+  group.add(photo);
   return {
     group,
     lens,
@@ -236,6 +239,8 @@ export default function together({ scene }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
+      photo.plays(again ? 99 : now + 1.5, 1 - clamp(out * 6));
+      photo.position.set(3.0 + (left ? 0 : away), 3.9, -3.2);
       const here = 1 - out;
       const act = LIVES(Math.max(now - DONE, 0));
       const T = act.lasts;
