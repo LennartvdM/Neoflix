@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144)**: stills sent on 2026-12-24, not picked yet. Claude's own pick: A. (Head size: picked, +70%, built in round 147.)
+- **Outline (A to E, round 144)**: stills sent on 2026-12-24, and once more on the new build (round 149), not picked yet. Claude's own pick: A. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,12 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 149. The outlines once more, on the new build (stills only)
+The owner, 2026-12-24: "show me stills with the fine outline on the new characters in plain view and in scenes", and then: all options. Nothing in the film has changed. Three sheets: the cast in a row (front, and turned round), three whole scenes, the same up close; each as it is now and A to E.
+- On a small body the bold ones weigh more: the loose hands become rings at once, and E makes stickers of them. A still separates the pale ones from the wall.
+- **Not covered by the experiment, to be made when one is picked:** the passers-by in the corridor (another way of drawing them: some get a line and some do not), the mask and the head camera (no line of their own), and with D and E gaps in the line at the feet.
+- Seen on these stills: at "The family" the clipboard comes up before his chin. Lower, next round.
 
 ### 148. What was still held at the old height
 After round 147: all fourteen stops of the story on the page, at 927 and 1440 wide. Expected: a head against the words here and there. There was none; what there was:
