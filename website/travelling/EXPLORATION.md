@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144)**: stills sent on 2026-12-24, and once more on the new build (round 149), not picked yet. Claude's own pick: A. (Head size: picked, +70%, built in round 147.)
+- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151); not picked yet. Claude's own pick: A, nearly grey. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,10 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 151. Outlines with less colour in them (stills only)
+The owner, 2026-12-24, of the sheets of round 149: "The outlines are too saturated." They were: the colour was pushed up (x1.15, at least 0.42) on top of being darkened. Now one fixed saturation for everybody, the hue their own: calmer (0.42, lightness x0.66 to 0.70) and nearly grey (0.26, x0.68 to 0.72), for A (1.6 px, every part) and D (now 3.0 px, only round the outside). Claude's pick: A, nearly grey; it sits with the shadows of the film and still belongs to who it is round.
+**Waits for the owner's pick.**
 
 ### 150. The clipboard hangs on his hand
 Seen on the outline stills: at "Your team" and "The family" the clipboard was before the doctor's face nearly all the time. The same as in 148: his hand came down with the new build (`onBody`), the thing in it was still reckoned from the old height. So was the camera he offers, which floated over his hand. Expected: hung on the hand itself, both come right at once.
