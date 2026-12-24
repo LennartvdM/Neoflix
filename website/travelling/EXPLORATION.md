@@ -22,6 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **Outline (A to E, round 144) and head size (1 to 5, round 145)**: stills sent on 2026-12-24. Claude's own pick: outline A, head +20%.
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -56,6 +57,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 145. Bigger heads (stills only)
+The owner, 2026-12-24: "I want to experiment with bigger heads as Veerle herself drew a few webcomics for her Phd like 'Work Chronicles) but that may require retooling a lot of animations later on so first in screenshots". Nothing in the film has changed. Sent: 1 head +20%; 2 +40%; 3 +40% with a body of 0.8, so as tall as now; 4 +70% with a body of 0.68; 5 is 3 with outline A of round 144.
+- **+20%** already reads as a comic and hardly anything has to move: pairs who stand close (the parents, the crew at the table) a hand's width apart, balloons and thought bubbles a little higher.
+- **+40%**: at the table the heads touch and hide who is behind them. Everybody would have to stand further apart, so also the tables, the seats and the frames.
+- **A shorter body** costs most: hands and all that is held (the clipboard goes into his chin), table, chairs and cot are at the height of now.
+- **+70%**: hands disappear under the head, at the table there is nothing left to see of the work. Would be another film.
+- **How:** in `person` (kit.js) scale the head, not `HEAD.r` (the strings of the cap are at fixed places); what sits on it (headset, mask, hair) comes along. Seats, the lecture hall and the passers have heads of their own: `seat.js`, `units.js`, `passers.js`, `wider-acts.js`, `plan.js`.
+**Waits for the owner's pick,** together with 144.
 
 ### 144. An outline in their own colour (stills only)
 The owner, 2026-12-24: "Giving the charcters a slightly stronger outline in their own themed colour would be an interesting experiment, you don't have to build it into the animation yet just show me a few screens of various outlines." So nothing in the film has changed. Six rows sent: as it is; A fine (1.6 px); B firm (2.8); C firm and lighter; D firm, only round the outside (3.4); E bold, the same (4.6). Pixels at a picture 620 high.
