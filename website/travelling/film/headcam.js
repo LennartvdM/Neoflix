@@ -562,7 +562,7 @@ function recorder(outer) {
   };
   /** The first is seen as large as the window, and has the stage's own frame; the others are only a screen. */
   const bends = () => FISH * (now.roams ? 1 : 1 - seg(now.t, TAKE.there - 1.2, TAKE.there + 1.4, ease.sine));
-  const aim = (n, { w, h, x, y, tall }, ratio) => {
+  const aim = (n, stage, ratio) => {
     if (n) {
       camera.clearViewOffset();
       camera.aspect = SCREEN.w / SCREEN.h;
@@ -570,12 +570,18 @@ function recorder(outer) {
       camera.updateProjectionMatrix();
       return;
     }
+    const { tall } = stage;
+    const unit = (2 * CLOSE.reach * Math.tan((CLOSE.fov * Math.PI) / 360)) / tall; // of one pixel, there
+    // Once it is a screen it is at least as large as that screen: in a window higher than it is wide there were bare
+    // strips on either side of it (the owner, 2026-12-24: "vertical letterboxes while its being carried around").
+    const least = look.all.value < 1 ? [SCREEN.w, SCREEN.h].map((v) => (0.51 * v) / unit) : [0, 0];
+    const [x, y] = [Math.max(stage.x, least[0]), Math.max(stage.y, least[1])];
+    const [w, h] = [x + Math.max(stage.w - stage.x, least[0]), y + Math.max(stage.h - stage.y, least[1])];
     const s = [Math.max(4, Math.round(w * ratio)), Math.max(4, Math.round(h * ratio))];
     if (size !== s.join()) {
       size = s.join();
       targets[0].setSize(...s);
     }
-    const unit = (2 * CLOSE.reach * Math.tan((CLOSE.fov * Math.PI) / 360)) / tall; // of one pixel, there
     pane.scale.set(w * unit, h * unit, 1);
     pane.position.set((w / 2 - x) * unit, (y - h / 2) * unit, 0);
     look.mid.value.set(x / w, 1 - y / h);

@@ -56,6 +56,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 130. The recording fills its screen
+The owner: "The video screen has vertical letterboxes while its being carried around". On a phone and a tablet, an empty strip down the side of it.
+- The first recording is filmed exactly as large as the window, for when we look through his eyes. Once it is a screen, a window that is
+  higher than it is wide, or whose picture sits off its middle while the frame moves on, did not reach that screen's edge. It is filmed at least as large as the screen now (`aim` in `headcam.js`).
+- **Learned.** The strips of the film are always photographed lying down; only the page on a phone stands up, and there I looked at the places, not at the way between them.
+
 ### 129. Somebody keeps it
 All eight questions side by side, at rest. The emptiest by far: "How long do you keep it?", Leiden. After ten seconds there was a small cabinet, a label that pointed
 at nothing, and a recording that had flown into its drawer by itself.
