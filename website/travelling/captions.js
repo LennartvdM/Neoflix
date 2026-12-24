@@ -78,7 +78,7 @@ const ANSWERS = {
   shown: [{ ...RIGHT, film: [0.345, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
   // Leiden's three things take the whole floor, each with its own words before it.
   changed: [
-    { ...after(-0.05), film: [0.5, 0.46, 0.72], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 1.85]) },
+    { ...after(-0.05), film: [0.5, 0.445, 0.88, 0.3], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.3]) },
     OVER,
     { ...LEFT, ...after(-0.05) },
     RIGHT,
@@ -114,9 +114,11 @@ export function arrange(scene, unit = 0) {
   if (STAGE.upright) return upright(scene, story, unit);
   const a = STORY[scene] || ANSWERS[scene][unit];
   const px = ([x, y, w, hold = 'top']) => ({ x: Math.round(x * STAGE.w), y: Math.round(y * STAGE.h), w: Math.round(w * STAGE.w), hold });
-  const [x, y, tall] = a.film;
+  // `stays`: in a narrow window, where the picture is smaller, what stands on its floor stays where it was.
+  const [x, y, share, stays = 0] = a.film;
+  const tall = Math.min(share * STAGE.h, share * STAGE.w * 0.62);
   return {
-    film: { x: Math.round(x * STAGE.w), y: Math.round(y * STAGE.h), tall: Math.round(tall * Math.min(STAGE.h, STAGE.w * 0.62)) },
+    film: { x: Math.round(x * STAGE.w), y: Math.round(y * STAGE.h + stays * (share * STAGE.h - tall)), tall: Math.round(tall) },
     words: px(a.words),
     turn: a.turn ? px(a.turn) : null,
     foot: a.foot ? px(a.foot) : null,

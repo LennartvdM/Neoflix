@@ -22,7 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151); not picked yet. Claude's own pick: A, nearly grey. (Head size: picked, +70%, built in round 147.)
+- **Outline (A to E, round 144)**: stills sent on 2026-12-24, once more on the new build (round 149), and with less colour because those were too saturated (round 151), and with a line six times too thick, only to choose the colour by (round 154); not picked yet. Claude's own pick: A, nearly grey. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
@@ -57,6 +57,18 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 154. The outline colours, thick enough to compare (stills only)
+The owner, 2026-12-24, of the sheets of round 151: "Outline colours are hard to compare atnsuch a thin stroke." Colour and thickness are two choices, so now one at a time: four characters, large, each side by side in four colours, the line 9 px instead of 1.6, the colour itself in a strip under it. A fourth step was added (greyer still, 0.13).
+- Only visible like this: "calmer" (0.42) is still plainly blue round the doctor and the guide, and greyer still (0.13) turns muddy round the teal one. Claude's pick stays nearly grey (0.26).
+- A thickness is only to be chosen once there is a colour.
+
+### 153. What changed, large enough to see
+Twelve pages looked at as a visitor sees them, after the heads. One fell short: in "What changed", Leiden, the three little scenes *are* the answer, and they were the smallest thing on the page. Expected: with smaller bodies there is room for a good deal more.
+- The picture from 0.72 to 0.88 of the window (`captions.js`); same camera, same scene. (0.95 was refused by `travelling-check`: its top fell outside the window. The rule stays.) The faucet, the box of gloves and the time-out can be told apart now.
+- What did not work at first: in a narrow window the picture gets smaller round its middle, so the groups went up into the words. A fourth number in `film` keeps what stands on its floor where it was.
+- The line of the floor ran through the middle label; the three stand below it now.
+**Kept.** Looked at in 1920, 1440, 1100 and 927 wide; the phone has its own framing and is as it was.
 
 ### 152. A logger for what they carry
 Three things were found by chance that still hung where hands used to be (148, 150). Expected: that there were more, and that a logger finds them all at once. `scripts/travelling-hands.mjs`: what goes along with a hand without touching it (`floats`), and what is before a face that is turned to us (`covers`). There were four more:
