@@ -22,6 +22,7 @@ import { INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, person, seg, slab,
 import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
+import { paint, portraits } from './portrait.js';
 
 const D = 14; // from crossing to crossing
 const [W, H] = [1.75, 2.9]; // half the width; the height
@@ -36,6 +37,10 @@ const GLANCE = 1.5; // every so many seconds they look at something else
 /** Whom they meet, in turn. */
 const MEET = { toward: ['kids', 'doctor', 'wheelchair', 'visitor'], along: ['drip', 'janitor', 'rollator'], across: ['bed', 'duo'] };
 const TONES = [ROLE.nurse, ROLE.other, ROLE.doctor, ROLE.guide];
+
+/** Between the two pairs of doors, across from whoever stands there, the great doctors of the house (portrait.js): in every other corridor. */
+const HIGH = 1.62;
+const hung = (k) => (k > 0 && k % 2 ? 1 + (((k - 1) / 2) % 3) : 0);
 
 const dice = (n) => {
   const x = Math.sin(n * 127.1 + 3.7) * 43758.5453;
@@ -131,6 +136,9 @@ export function corridors({ near, end }) {
   const panes = many(window_.geometry, glow('#e6fbf6', 0.45), TILES.length * doors.length);
   const [plain, pale] = [new THREE.Color(INK.sky), new THREE.Color('#aab9f3')];
 
+  const painted = paint();
+  const hangs = portraits().map((geo) => many(geo, painted, 3));
+
   // The one that opens.
   const gate = new THREE.Group();
   const glass = new THREE.Mesh(window_.geometry, panes.material);
@@ -193,6 +201,8 @@ export function corridors({ near, end }) {
     const k = Math.floor(s / D);
     const who = stands(k);
     const far = who.at - s;
+    const wall = k * D + HALF - s;
+    if (hung(k) && wall > 1.1 && wall < 3) return [who.side * Math.atan2(W, wall), 0.03];
     if (far > 0.9 && far < 4.6) return [-who.side * Math.atan2(1.1, far - 0.5), 0.02];
     const left = D - (s - k * D);
     if (left > 1.6 && left < 4) return [(dice(m + 7) < 0.5 ? -1 : 1) * 0.6, 0];
@@ -280,7 +290,20 @@ export function corridors({ near, end }) {
         i += 1;
       });
     });
-    [walls, light, ceiling, leaves, panes].forEach((o) => (o.instanceMatrix.needsUpdate = true));
+    // Where they will come, and where they came from: round the corners nobody looks.
+    hangs.forEach((o) => (o.count = 0));
+    const here = Math.round(s / D);
+    for (let k = here - 2; k <= here + 3; k += 1) {
+      if (!hung(k)) continue;
+      const o = hangs[hung(k) - 1];
+      const side = -stands(k).side;
+      const { dx, dz } = node(k);
+      turned.setFromAxisAngle(up, Math.atan2(dz * side, -dx * side));
+      raw(k * D + HALF, a);
+      o.setMatrixAt(o.count, matrix.compose(a.set(a.x - dz * side * W, HIGH, a.z + dx * side * W), turned, one));
+      o.count += 1;
+    }
+    [walls, light, ceiling, leaves, panes, ...hangs].forEach((o) => (o.instanceMatrix.needsUpdate = true));
     leaves.instanceColor.needsUpdate = true;
   };
   const meet = (s, clock, at) => {

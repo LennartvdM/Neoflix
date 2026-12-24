@@ -58,6 +58,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 170. The great doctors of the house
+The owner: "Corridor should have porttraits on the wall occasionally with famous doctors that look identical"; "Names are too kuch detail"; "They all either wear caps, masks.
+Or both"; "Varying the ysual colours buth muted".
+**Now** (`film/portrait.js`) the endless corridor has framed portraits in every other stretch, across from whoever stands there: three, three others, then one. It is one and the same
+figure each time; a cap, a mask or both, and a muted everyday colour, are all the difference. Whoever wears the camera gives them a glance in passing.
+- Hung by the dice first: then the first ones came after nearly a minute. Now the first row is there some ten seconds in.
+- A shallow relief at first. The owner: "Theres too much 3d so posterize it but tastefully cell shading" (taken as: the portraits, not the whole film). Now they are paintings: pressed flat, the
+  roundness painted in three clean tones, one shadow over head, cap and mask together, on a darker canvas. The hall lights them as the flat things they are.
+- Each wall is one piece, so it costs at most three calls.
+**Kept.** Not in the corridor between the places (building.js): there the wall is for the words.
+
 ### 169. The same quiet string on every cap
 After 168 the hall was right, and the rest still had the bow with loops, one mould for all: most plainly the four in a row in "units", seen from behind. The owner had
 said it of the hall ("i like none or the boes", "too long", "its more about showing its not just a reused asset"); it goes for all of them.
