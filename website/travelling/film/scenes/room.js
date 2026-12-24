@@ -500,7 +500,7 @@ export default function room({ scene }) {
       const big = seg(t, 1.4, 3.7);
       const [h, c] = [view('hero', HOME), prev === null ? { ...CAMERA_HOME, ...b.cam } : view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1 }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock, unit, prev, since }, { stand: 1 }));
       by.goes({ t, entered, left, clock }, hero, { stops: 2.7 });
       for (const f in c) cam[f] = c[f];
       // Coming back to it from the other side, it is not there all at once.

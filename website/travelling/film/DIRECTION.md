@@ -532,7 +532,8 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   enrich it, like by adding monitor data", and "that same scene to convey the point … in regards to privacy").
   The hands, close; under them, as wide as the screen, what the monitor says, written as it comes: **the hand squeezes
   the balloon and the line goes up**. Beside the hands the room, with a voice. Then the room goes out of focus, for that is where one
-  can be recognised, and goes; the hands and what they did stay sharp (`COMPOSED`, `together_`). It is what their paper shows (Paper 1, figure 2).
+  can be recognised, and goes; the hands and what they did stay sharp (`COMPOSED`, `together_`). It is what their paper shows (Paper 1, figure 2). From here on
+  that line is along the foot of Leiden's recording, at every question after it (`monitored` in `carry.js`).
   When both have been told, in the words: "Wait, do I have to become a film director?" (`aside`; our own note, and it says so).
 - *Everybody has a post* (the owner, 2026-12-23: "disciplined and purposeful and restrained, only moving
   when they need to … More like the bridge of a navy vessel on their stations"). One at the head

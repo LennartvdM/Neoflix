@@ -18,7 +18,7 @@
  *   strides(t, from, to)           walking with it: how it goes up and down and over
  */
 import * as THREE from 'three';
-import { clamp, clay, mix, rim, seg, slab } from './kit.js';
+import { clamp, clay, ease, mix, rim, seg, slab } from './kit.js';
 import { OPEN, SCREEN } from './headcam.js';
 import { BOX, SCREEN_DEEP } from './hero.js';
 import { steps, sway } from './handheld.js';
@@ -54,8 +54,10 @@ export function screenOf(film, n) {
  * The picture comes on in the box, and behind it the box becomes thin. Where
  * it was on already it simply stays on. `how`: as for `film.show`; `stand`: it stands on its wheels (stand.js).
  */
+/** Leiden adds the monitor to the picture (`recorded`); from there on it is in it. */
+export const monitored = (unit, prev = null, since = 9) => mix(prev === 0 ? 1 : 0, unit === 0 ? 1 : 0, prev == null ? 1 : seg(since, 0.2, 1.0, ease.sine));
 const SHOWS = [0.15, 1.0];
-export function plays(film, lens, group, { t, entered, out, left, clock }, { stand = 0, ...how } = {}) {
+export function plays(film, lens, group, { t, entered, out, left, clock, unit, prev = null, since = 9 }, { stand = 0, ...how } = {}) {
   const came = left ? 0 : film.take(group);
   const was = t - entered < 0.01 && !left ? 1 - came : 0;
   const pic = Math.max(seg(t, ...SHOWS), was);
@@ -66,7 +68,7 @@ export function plays(film, lens, group, { t, entered, out, left, clock }, { sta
     // On pause it stands still, too.
     if (!left && how.stops > 0.5) film.at(film.time().t, film.time().clock, clock);
     else if (!left) film.on(clock);
-    film.show({ melt, lit: 0, ...how });
+    film.show({ melt, lit: 0, monitor: monitored(unit, prev, since), ...how });
   }
   return { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat), stand: stand * Math.max(seg(t, 0.8, 1.7), was) };
 }

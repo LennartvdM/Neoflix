@@ -57,10 +57,11 @@
  * All places in the room are in its own measure, `K` of the film's.
  */
 import * as THREE from 'three';
+import { TRACE } from '../trace.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { headcam } from '../headcam.js';
 import { BOX, HOME, makeHero } from '../hero.js';
-import { placed } from '../carry.js';
+import { monitored, placed } from '../carry.js';
 import { brings } from '../brings.js';
 import { BROW, headset } from '../thinker.js';
 import { grasp, hold as lays, poses } from '../acting.js';
@@ -457,7 +458,7 @@ function pane(target) {
     uniforms: { map: { value: target.texture }, size: { value: new THREE.Vector2(1, 1) }, there: { value: 0 }, lit: { value: 0 }, pale: { value: 0 }, says: { value: 0 }, soft: { value: 0 }, drawn: { value: 0 }, lifts: { value: 0 }, clock: { value: 0 }, paper: { value: PAPER }, rim: { value: new THREE.Color(INK.mint) }, line: { value: new THREE.Color('#ffffff') }, ink: { value: new THREE.Color(INK.indigo) }, teal: { value: new THREE.Color(INK.teal) } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform sampler2D map; uniform vec3 ink,teal; uniform vec2 size; uniform float there,lit,pale,says,soft,drawn,lifts,clock; uniform vec3 paper,rim,line; varying vec2 vU;
-      float breathes(float t){ float k=fract(t/3.4); return k<.42?.5-.5*cos(3.14159*k/.42):.5+.5*cos(3.14159*(k-.42)/.58); }
+      ${TRACE}
       float edge(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
       void main(){
         vec2 p=(vU-.5)*size; float w=fwidth(p.y)*1.2; float r=min(.09,.25*min(size.x,size.y));
@@ -468,20 +469,7 @@ function pane(target) {
         if(soft>.01){ vec3 all_=vec3(0.); for(int i=0;i<32;i++){ float f=float(i)+.5; float g=f*2.39996; all_+=texture2D(map,u+soft*.062*sqrt(f/32.)*vec2(cos(g)/${RATIO.toFixed(2)},sin(g))).rgb; } c=mix(mix(c,all_/32.,min(soft*4.,1.)),paper,.16*soft); }
         // What the monitor says, written down as it comes: a hand squeezes, and the line goes up (as the balloon does).
         if(drawn>.01){
-          float h=size.y; float now_=size.x*.5-min(.62*h,.2*size.x); float wide_=max(.3*size.x,.8*h); float tall_=min(.5*h,.24*size.x); float ago=(now_-p.x)/wide_; // (a narrow picture: no higher or quicker)
-          float e=.02; float t=clock-ago*3.4;
-          float y=-.02*h+tall_*(breathes(t)-.5); float dy=tall_*(breathes(t+e)-breathes(t-e))/(2.*e)*3.4/wide_;
-          float beat=fract(t*2.1); float y2=(.33+.13*exp(-pow((beat-.3)/.035,2.))-.07*exp(-pow((beat-.4)/.04,2.)))*h;
-          float past=smoothstep(-w,w,ago*wide_);
-          vec3 s_=mix(paper,vec3(1.),.75);
-          s_=mix(s_,paper*.93,(1.-smoothstep(.0,w,abs(fract(p.x/(.176*size.x)+clock*.5)-.5)*.176*size.x-.002))*.7*past);
-          s_=mix(s_,rim,.16*past*smoothstep(w,-w,p.y-y)*smoothstep(-w,0.,p.y+.04*h+.5*tall_));
-          s_=mix(s_,teal,past*(1.-smoothstep(.012,.012+w,abs(p.y-y)/sqrt(1.+dy*dy))));
-          s_=mix(s_,ink,past*(1.-smoothstep(.007,.007+w,abs(p.y-y2)/(1.+60.*abs(y2/h-.33))))*.9);
-          float yn=-.02*h+tall_*(breathes(clock)-.5);
-          s_=mix(s_,ink,(1.-smoothstep(.004,.004+w,abs(p.x-now_)))*.45);
-          s_=mix(s_,ink,1.-smoothstep(.034,.034+w,length(p-vec2(now_,yn))));
-          c=mix(c,s_,drawn);
+          c=mix(c,trace(p,size,clock,w,1.,paper,rim,teal,ink),drawn);
         }
         c=mix(c,paper,pale);
         float i=floor(p.x/.045+.5); float said=.3+.7*smoothstep(-.3,.3,sin(clock*1.1)+.6*sin(clock*2.7+1.));
@@ -1036,7 +1024,7 @@ export default function recorded({ scene }) {
       lens.others = t < 3;
       if (holds && !left) {
         film.on(clock);
-        film.show({ melt, lit: 0, says: 0, noted: 3 * (1 - seg(t, 0.2, 0.9)) });
+        film.show({ melt, lit: 0, says: 0, noted: 3 * (1 - seg(t, 0.2, 0.9)), monitor: again ? monitored(unit) : 0 }); // (from the other side it is in it already)
       }
       lens.on = lens.film || !left || goes < 1;
 

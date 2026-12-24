@@ -57,6 +57,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 142. What they put together goes along
+At "What do you record?" Leiden adds the monitor to the picture; one step on it was bare hands again. Expected: that it reads as the same recording, and that the line is too small to see on a carried screen.
+- **From there on it is in Leiden's recording**: a strip along its foot, written as it comes, at all seven questions after it. The room sees it, it goes into the drawer with it, and it is on the family's tablet. When it is on pause, the line stands still too.
+- Thicker than on the large screen, and then it reads at a tenth of the window. It is the same drawing (`film/trace.js`), used by both.
+- Only Leiden: it is their answer. To another unit it slides down out of the picture, and back up.
+**Kept.**
+
 ### 141. The second minute
 140 showed that the motion logger had only been run on Leiden, and it stops after half a minute. So: all 47 (each scene, each unit), and each from 28 to 88 seconds as well. Expected: footsteps, and perhaps one thing.
 - **Three real leaps**, all after most visitors have gone on, and all in plain sight for who stays. *What changed, Leiden*: at thirty seconds the clock of the three little scenes went back six seconds, and a hand was suddenly half a person further. (Their own time simply goes on now.)

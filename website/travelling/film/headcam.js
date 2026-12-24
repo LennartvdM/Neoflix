@@ -32,11 +32,13 @@
  *   cam.show({ all, melt, ink, pale }) all: past the edges of the screen; melt: gone; ink: still in the dark (`pale`: in the light)
  *   cam.show({ alone })          hands and child only: who was with them has stepped out of the picture
  *   cam.show({ kin })            a parent beside the bed, in the picture
+ *   cam.show({ monitor })        what the monitor said along the foot of it (trace.js): Leiden's, once they added it
  *   cam.record(renderer, …)      records what is due
  *   cam.show({ …, lent: i })    note i is not there: somebody has it (cam.noteHangs(i, …): where it belongs)
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
+import { TRACE } from './trace.js';
 import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
@@ -309,6 +311,11 @@ function recorder(outer) {
     ink: { value: 0 },
     dark: { value: new THREE.Color(INK.iris) },
     red: { value: new THREE.Color(INK.mint) },
+    monitor: { value: 0 },
+    paper: { value: new THREE.Color('#e6edf8') },
+    rim: { value: new THREE.Color(INK.mint) },
+    teal: { value: new THREE.Color(INK.teal) },
+    line: { value: new THREE.Color(INK.iris) },
     lit: { value: 1 },
   });
   const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
@@ -322,7 +329,10 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops; uniform vec3 dark,red,marks; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops,monitor; uniform vec3 dark,red,marks,paper,rim,teal,line; varying vec2 vU;
+        #ifndef CLOUD
+        ${TRACE}
+        #endif
         #ifdef CLOUD
           uniform vec3 puffs[CLOUD];
         #endif
@@ -348,7 +358,7 @@ function recorder(outer) {
           // And they say what they do: a voice, along the foot.
           float i=floor(p.x/.05+.5); float said=.35+.65*smoothstep(-.35,.25,sin(voice*1.1)+.6*sin(voice*2.7+1.));
           float tall=(.012+.075*said*abs(sin(voice*7.+i*1.9)*sin(voice*4.3+i*.8)))*(1.-abs(i)/8.);
-          float bar=edge(vec2(p.x-i*.05,p.y+b.y-.17),vec2(.013,max(tall,.013)),.013);
+          float foot=.56*monitor; float bar=edge(vec2(p.x-i*.05,p.y+b.y-.17-foot),vec2(.013,max(tall,.013)),.013);
           c=mix(c,vec3(1.),(1.-smoothstep(0.,w,bar))*step(abs(i),6.5)*.95*says*(1.-melt));
           // Someone is watching it back: how far it is, what they marked, and that it stands still.
           vec2 q=vec2(p.x,p.y+b.y-.13); float L=b.x-.22; float to=mix(-L,L,gone);
@@ -356,6 +366,8 @@ function recorder(outer) {
           c=mix(c,vec3(1.),rail*(q.x<to?.95:.5)*rails);
           c=mix(c,vec3(1.),(1.-smoothstep(.042,.042+w,length(q-vec2(to,0.))))*rails);
           for(int n=0;n<3;n++){ float m=n==0?marks.x:n==1?marks.y:marks.z; if(m<0.) continue; float o=1.-smoothstep(0.,w,edge(q-vec2(mix(-L,L,m),.1),vec2(.036),.012)); c=mix(c,red,o*rails); }
+          // What the monitor said meanwhile, along the foot of it.
+          if(monitor>.001){ float over=p.y+b.y-foot; vec3 s_=trace(vec2(p.x,over+.28),vec2(2.*b.x,.56),voice,w,1.5,paper,rim,teal,line); c=mix(c,mix(s_,vec3(1.),smoothstep(-.03-w,-.03,over)),1.-smoothstep(-w,0.,over)); }
           float two=edge(vec2(abs(p.x)-.07,p.y),vec2(.027,.1),.02);
           c=mix(c,dark,(1.-smoothstep(.23,.23+w,length(p)))*.9*stops); c=mix(c,vec3(1.),(1.-smoothstep(0.,w,two))*stops);
           #endif
@@ -661,7 +673,7 @@ function recorder(outer) {
       front.position.z = SCREEN.z * k;
       front.scale.setScalar(k);
     },
-    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, lent = -1, alone = 0, kin: with_ = 0 }) {
+    show({ all = 0, melt = 0, ink = 0, lit = 1, says = 1, pale = false, bar = 0, stops = 0, marks = null, noted = 0, lent = -1, alone = 0, kin: with_ = 0, monitor = 0 }) {
       now.wants = alone;
       now.asks = with_;
       if (melt > 0.99) now.alone = alone;
@@ -673,6 +685,7 @@ function recorder(outer) {
       now.noted = noted;
       look.dark.value.set(pale ? '#d3def3' : INK.iris);
       look.says.value = says;
+      look.monitor.value = monitor;
       look.all.value = all;
       look.melt.value = melt;
       look.ink.value = ink;

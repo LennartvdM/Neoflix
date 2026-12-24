@@ -32,7 +32,7 @@ import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoo
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { worn } from '../thinker.js';
-import { FLAT, screenOf } from '../carry.js';
+import { FLAT, monitored, screenOf } from '../carry.js';
 import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, onFoot, reel } from '../life.js';
@@ -924,7 +924,7 @@ export default function changed({ scene }) {
       lens.on = film.holds(group) && melt < 0.995;
       if (film.holds(group)) {
         if (!left) film.on(clock);
-        film.show({ melt, lit: 0, ink: 0, pale: true });
+        film.show({ melt, lit: 0, ink: 0, pale: true, monitor: monitored(unit, prev, since) });
       }
       wanted.need[1] = here(1) > 0.002;
       for (const f of ['x', 'y', 'z', 'tx', 'ty', 'tz']) cam[f] = of(CAM, f);

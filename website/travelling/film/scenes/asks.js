@@ -264,7 +264,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       const there = again ? 1 : seg(t, 1.3 * q, 2.0 * q); // the blind: it comes up from behind the screen
       Object.assign(hero, HERO, s.box);
       if (!again) clears(hero, t, { z: -3.2 });
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, alone: 1 - s.kin, kin: s.kin }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock, unit, prev, since }, { stand: 1, says: 0, alone: 1 - s.kin, kin: s.kin }));
       Object.assign(cam, s.cam);
       tells.now = settle < 1 || k < 1 ? -1 : (to.says ?? -1);
       const melts = 1 - seg(out, 0, 0.8);
