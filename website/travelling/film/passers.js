@@ -33,6 +33,7 @@ import { HAIR, HEAD, INK, LARGE, PALM, ROLE, capGeometry, clamp, clay, hair as l
 import { wide } from './acting.js';
 import { improv, settles, whole } from './improv.js';
 import { ball, hoop, pill, plain, put, slab } from './light.js';
+import { lined } from './outline.js';
 import { bake, together } from './scenes/changed-bits.js';
 
 const GOWN = '#dcebf6';
@@ -59,11 +60,12 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
   }
   body.removeFromParent();
   head.removeFromParent();
+  const line = { color: new THREE.Color(tone) };
   const palm = () => ball(PALM, head.material);
   const [trunk, face, left, right] = [body, head, palm(), palm()].map((o) => {
     const m = bake(o);
     m.material = stuff;
-    return m;
+    return lined(m, line);
   });
   const g = new THREE.Group();
   g.rotation.order = 'YXZ';

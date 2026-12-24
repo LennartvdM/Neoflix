@@ -47,6 +47,7 @@ const names = [...STORY, ...ASK];
 const { outputFiles } = await build({
   stdin: {
     contents: `import { makeStage } from './travelling/film/stage.js';
+      import { LINE } from './travelling/film/outline.js'; LINE.wide = 0; // (it is about who is there, not about their line)
       import * as THREE from 'three';
       import { HEAD, PALM } from './travelling/film/kit.js';
       import { STAGE, shapeStage } from './travelling/world.js';

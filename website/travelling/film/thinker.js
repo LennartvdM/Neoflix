@@ -20,6 +20,7 @@ import * as THREE from 'three';
 import { INK, LARGE, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 import { wide } from './acting.js';
+import { lined } from './outline.js';
 
 /** Going back: the second at which the one room is out of the window and the other not in it yet. Till then they are still there, and then here. */
 export const MEETS = 1.05;
@@ -83,7 +84,7 @@ export function headset() {
   const lens = ball(0.055, eye);
   lens.position.set(0.045, 0, 0.052);
   lens.scale.z = 0.5;
-  it.add(body, ring, lens);
+  it.add(lined(body), ring, lens);
   g.add(it);
   g.lit = (k) => {
     eye.color.set(INK.sky).lerp(MINT, k);

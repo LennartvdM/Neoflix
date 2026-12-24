@@ -49,6 +49,7 @@ const names = [...new Set(plan.map((p) => p.name))];
 const { outputFiles } = await build({
   stdin: {
     contents: `import { makeStage } from './travelling/film/stage.js';
+      import { LINE } from './travelling/film/outline.js'; LINE.wide = 0; // (it is about who is there, not about their line)
       import * as THREE from 'three';
       ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
       const stage = makeStage(document.createElement('canvas'), { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} }, { shadows: 64 });

@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 156. The outline, ready but not on
+The width is the owner's to pick (155), so nothing is to be seen of it yet. Expected: that everything but the number can be done. `film/outline.js`: `LINE.wide`, 0 for now; put the picked width there and the whole film has it.
+- Not a skin on every body, as in the stills, but laid round who is to be seen for as long as the drawing takes (`cel.js`). So the shadows, what fades and the loggers never meet it, and whoever a scene adds has it by themselves: also in the recording, through his own eyes, in the three rooms and in the corridor (there in the same haze as they are).
+- Mask and head camera have a line of their own colour. What did not work at first: along the strings of the mask it came in patches. What lies on a head now has its line only where there is nothing behind it.
+- Looked at at 2.4 in twenty-odd places. Time to draw: the same with and without, as far as can be measured here (without a graphics card).
+**Kept**, off.
+
 ### 155. The outline in five widths (stills only)
 The owner, 2026-12-24: "2, now stroke with comparison". Colour 2 (saturation 0.42, lightness x0.66) round every part, at 1, 1.6, 2.4, 3.4 and 4.8 px on a picture 620 high; up close and in three scenes.
 - 1 is hardly more than the film's own thin line; 2.4 is the first that is a line at the size of a scene and still leaves the hands and the strings alone. From 3.4 the small parts (hands, strings) become mostly line, and there are gaps at the feet.

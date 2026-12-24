@@ -21,6 +21,7 @@
  */
 import * as THREE from 'three';
 import { TELLS } from './haze.js';
+import { outlines } from './outline.js';
 
 const chunk = THREE.ShaderChunk;
 if (!chunk.celDone) {
@@ -87,6 +88,7 @@ export function drawn(renderer) {
     return o;
   };
   const size = new THREE.Vector2();
+  const lines = outlines();
   const api = {
     lines: true,
     /**
@@ -113,7 +115,9 @@ export function drawn(renderer) {
       if (target) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
+      lines.round(scene, size, camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
       renderer.render(scene, camera);
+      lines.off();
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
       u.much.value = much;
       u.map.value = o.texture;
@@ -131,6 +135,7 @@ export function drawn(renderer) {
         o.depthTexture.dispose();
         o.dispose();
       });
+      lines.dispose();
       looks.dispose();
       quad.geometry.dispose();
     },

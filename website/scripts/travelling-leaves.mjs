@@ -21,6 +21,7 @@ const only = process.argv.slice(2);
 const { outputFiles } = await build({
   stdin: {
     contents: `import { makeStage } from './travelling/film/stage.js';
+      import { LINE } from './travelling/film/outline.js'; LINE.wide = 0; // (it is about who is there, not about their line)
       import { FILM } from './travelling/film/scenes/index.js';
       import { SCENES } from './travelling/world.js';
       const row = [...SCENES.story.filter((name) => name !== 'yours'), ...SCENES.questions, 'yours'];
