@@ -46,11 +46,11 @@ const TELLS = { x: 0.02, z: -1.75 };
 /** The others: what it is on, how large, and how it is held; recording `take` is on it. */
 const TABLET = { x: -3.3, y: 0.74, z: 1.0, s: 0.27, rx: -0.62, take: 1 };
 const PC = { x: -1.12, y: 1.3, z: -0.95, s: 0.4, turn: -0.12, take: 2 };
-const PHONE = { x: 3.42, y: 0.98, z: 1.32, s: 0.17, turn: 0.62, rx: -0.12, take: 3 };
+const PHONE = { x: 3.16, y: 0.96, z: 1.52, s: 0.17, turn: 0.62, rx: -0.12, take: 3 };
 /** Who watches: two, one, one. */
 const PAIR = [{ x: -4.02, z: 0.6, tone: ROLE.nurse }, { x: -2.58, z: 0.55, tone: ROLE.doctor }];
 const ALONE = { x: -1.88, z: -0.1, y: 0.16, tone: ROLE.guide };
-const WALKER = { x: 3.92, z: 1.8, tone: ROLE.other };
+const WALKER = { x: 3.66, z: 2.0, tone: ROLE.other };
 const TONES = [ROLE.nurse, ROLE.guide, ROLE.doctor, ROLE.other, '#a5b4f5'];
 const FOLK = [...PAIR, ALONE, WALKER, ...SEATS.map((_, i) => ({ tone: TONES[(i * 3 + (i >> 2)) % 5] }))];
 const HALL_FROM = 4;
@@ -327,7 +327,7 @@ export default function units({ scene }) {
 
       // (Whoever holds the camera: operator.js.)
       const wide = again ? 1 : seg(t, WAITS + 1.2, WAITS + ARRIVES + 0.2, ease.sine); // four take more room than one
-      Object.assign(cam, { x: 0, y: mix(2.5, 3.7, wide), z: mix(12.4, 14.2, wide), ty: mix(1.5, 1.6, wide) });
+      Object.assign(cam, { x: 0, y: mix(2.5, 3.7, wide), z: mix(12.4, 14.6, wide), ty: mix(1.5, 1.6, wide) });
     },
   };
 }

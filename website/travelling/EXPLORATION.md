@@ -58,6 +58,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 148. What was still held at the old height
+After round 147: all fourteen stops of the story on the page, at 927 and 1440 wide. Expected: a head against the words here and there. There was none; what there was:
+- **A hand goes along with the new build, a thing in it does not**, when the scene puts that thing somewhere in the room and the hand follows (`from_` in recorded.js). So the tray and the log were carried before a face. Lower now, and a little further off. The other scenes were searched for the same: nothing found.
+- **"Four units":** the one with the phone fell off the right-hand edge. Nearer, and the camera a little further back.
+- To photograph a stop far along the story quickly: do not draw on the way there (the four `draw…` calls of WebGL2 do nothing till then). The colours are not to be trusted on such a photograph, what stands where is.
+
 ### 147. Heads 70% larger, on small bodies: for real
 The owner, 2026-12-24, on the stills of round 145: "yeah 70% looks best. The reason it works is that you go all the way with it, anything less looks like you fumbled real proportions." And: "these new creatures will need their own proportioned furniture, but culturally they're the same thing so no need to reinvent everything."
 - **One place says how they are built** (`BUILD`, kit.js): head × 1.7, body × 0.68, all of them × 0.82, so that they keep their places and paths. Caps, masks, strings and the camera on the brow go along.

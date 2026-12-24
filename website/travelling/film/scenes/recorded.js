@@ -737,8 +737,8 @@ export default function recorded({ scene }) {
         // At the counter; with the tray; and at the child.
         const post2 = 1 - clamp(Math.hypot(at[0] - post_[0], at[1] - post_[1]) / 0.3);
         const own_ = [lays(rest[0], [[post2 * works_, on([COUNTER.x + 0.28, COUNTER.y + 0.09, COUNTER.z - 0.42 + 0.07 * busy])]]), lays(rest[1], [[post2 * works_, on([COUNTER.x + 0.24, COUNTER.y + 0.09, COUNTER.z + 0.34 + 0.09 * busy])]])];
-        const held_ = from_(me, 0.12, 1.24, 0.82);
-        c.set(-1.2, 1.5, -0.6);
+        const held_ = from_(me, 0.12, 0.8, 0.9);
+        c.set(-1.24, 1.14, -0.5);
         tray.position.set(...TRAY.map((w, n) => mix(w, mix(held_[n], c.getComponent(n), offers), carries)));
         tray.rotation.y = mix(Math.PI / 2, me.r, carries);
         const edge = (d_) => on(from_({ x: tray.position.x, z: tray.position.z, r: me.r }, d_, tray.position.y - 0.02, 0));
@@ -755,10 +755,10 @@ export default function recorded({ scene }) {
         r = lays(rest[1], [[works_ * clamp(0.5 + 1.3 * turns), on([3.32, 1.68, -2.0])]]);
       }
       if (i === 5) {
-        log.position.set(...from_(me, -0.1, 1.2, 0.68));
+        log.position.set(...from_(me, -0.1, 0.74, 0.8));
         log.rotation.set(-0.75, me.r + Math.PI, 0); // turned to who has it
-        l = on(from_(me, -0.36, 1.14, 0.66));
-        r = lays(on(from_(me, 0.17, 1.12, 0.66)), [[writes, on(from_(me, -0.05 + 0.1 * Math.sin(v * 7), 1.3 - 0.05 * seg(v, 5, 7), 0.56))]]);
+        l = on(from_(me, -0.36, 0.68, 0.78));
+        r = lays(on(from_(me, 0.17, 0.66, 0.78)), [[writes, on(from_(me, -0.05 + 0.1 * Math.sin(v * 7), 0.84 - 0.05 * seg(v, 5, 7), 0.7))]]);
       }
       if (i === 2) {
         const up = raised * (1 - seg(has, 0.92, 1));
