@@ -8,7 +8,8 @@
  * to: one more pat, and he goes. The place is for whoever came to see it.
  *
  *   const by = brings(scene, group)
- *   by.goes(now, hero, { stops: 3.6 })   after `hero` is where it should be; `stops`: when it stands (s)
+ *   by.goes(now, hero, { stops: 3.6 })   after `hero` is where it should be; `stops`: when it stands (s);
+ *                                        `now.came`: the place they come from (some are left in their own way)
  */
 import { clamp, ease, mix, seg, span } from './kit.js';
 import { BOX } from './hero.js';
@@ -35,12 +36,22 @@ export const clears = (hero, t, { z = -1.5, y = 0, when = PASSES } = {}) => {
   hero.y = mix(hero.y, Math.max(hero.y, y), k);
 };
 
+/** Some rooms are left in their own way, wherever it goes from there: round the table of the first question stands a whole crew, so he goes round the front of them, and it over their heads. */
+const OUT_OF = {
+  recorded: { lane: 2.3, clear: { y: 3.3 } },
+  staff: { bend: 2.9, clear: { y: 3.3 } }, // (`bend`: he was there already, and goes round behind them that wide)
+  family: { bend: 2.9, clear: { y: 3.3 } },
+};
+/** Going back nobody brings it. Out of here it goes over their heads then: they sit right where it would pass. */
+export const outOf = (name) => (name === 'shown' || name === 'changed' ? { y: 3.3 } : null);
+
 export function brings(scene, group) {
   const who = thinker(scene);
   let from = null; // where he came from
   return {
-    goes({ t, entered, left, clock }, hero, { stops = 3.6, behind = 0, lane = -1.5, leaves = null, clear } = {}) {
+    goes({ t, entered, left, clock, came }, hero, { stops = 3.6, behind = 0, leaves = null, ...way } = {}) {
       if (left) return;
+      const { lane = -1.5, bend = 1.75, clear } = { ...way, ...OUT_OF[came] };
       if (t - entered < 0.5) clears(hero, t, clear);
       const gone = stops + LETS + GOES;
       if (t - entered > 0.5 || t > gone + 0.2) {
@@ -56,10 +67,11 @@ export function brings(scene, group) {
       const on = (u, v, z) => [hero.x + (u * (BOX.w / 2) * c + z * n) * hero.s, hero.y + v * (BOX.h / 2) * hero.s, hero.z + (z * c - u * (BOX.w / 2) * n) * hero.s];
       const edge = on(-1, 0, 0);
       const spot = { x: edge[0] - 0.5, z: edge[2] + 0.12 };
-      const k = seg(t, ...AT, ease.sine);
+      const by = AT[1] + (bend > 2 ? 0.3 : 0); // the long way round takes longer
+      const k = seg(t, AT[0], by, ease.sine);
       const start = from ?? { x: FAR, z: lane, turn: Math.PI / 2 };
       // (`behind`: he stays behind it until that second, for whoever is still to go by before it.)
-      const there = behind ? behind + 0.5 : AT[1];
+      const there = behind ? behind + 0.5 : by;
       const round = behind ? span(t, AT[0], 0.55, behind, there) : Math.sin(Math.PI * k);
       const holds = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from);
       const pushes = holds * (1 - seg(t, stops, stops + 0.3));
@@ -71,7 +83,7 @@ export function brings(scene, group) {
       const x = mix(mix(start.x, spot.x, k), FAR, off);
       // (`lane`: how deep they come in, clear of whoever stands in the room that is left.)
       // (Behind whoever still stands there: the room that is left goes by between him and us.)
-      const z = (from ? mix(start.z, spot.z, k) - 1.75 * round : mix(lane, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
+      const z = (from ? mix(start.z, spot.z, k) - bend * round : mix(lane, spot.z, seg(t, 0.85, 1.5, ease.sine))) + 0.5 * off;
       // (`leaves`: how deep they go off, clear of what stands on that side.)
       const lanes = leaves === null ? z : mix(z, leaves, seg(t, stops + LETS - 0.1, stops + LETS + 0.65, ease.sine));
       // With his face to where he goes: round the back of it to the left, then to it; and off.

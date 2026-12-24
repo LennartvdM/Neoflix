@@ -487,7 +487,7 @@ export default function room({ scene }) {
     arrive: ARRIVES,
     turn: MOVE,
     still: 17,
-    update({ t, entered = t, unit, prev, since, prevSince = 60, out, left, clock, hero, cam, away = 0 }) {
+    update({ t, entered = t, unit, prev, since, prevSince = 60, out, left, clock, came, hero, cam, away = 0 }) {
       const before = prev ?? unit;
       const fills = prev === null && since < GATHER + 1; // on arrival: they come in, each to their own place in this unit's room
       const w = before === unit ? 1 : seg(since, 0, MOVE);
@@ -501,7 +501,7 @@ export default function room({ scene }) {
       const [h, c] = [view('hero', HOME), prev === null ? { ...CAMERA_HOME, ...b.cam } : view('cam', CAMERA_HOME)];
       for (const f in h) hero[f] = mix(HOME[f], h[f], big);
       Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock, unit, prev, since }, { stand: 1 }));
-      by.goes({ t, entered, left, clock }, hero, { stops: 2.7 });
+      by.goes({ t, entered, left, clock, came }, hero, { stops: 2.7 });
       for (const f in c) cam[f] = c[f];
       // Coming back to it from the other side, it is not there all at once.
       const back = returning(t, entered);

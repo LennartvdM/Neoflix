@@ -11,7 +11,6 @@ is in `README.md`; this file is why they were tried.
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near a million triangles and 450 draw calls, all passes together (160; `travelling-weight.mjs`).
-- **Skipping a question** (160): from `recorded` straight to `room`, and from `family` to `changed`, some go through each other for a split second (`travelling-clips.mjs recorded room:3@14`). In the order of the story and the questions nobody does.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -58,6 +57,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 161. Whoever skips a question
+Left over from 160. Expected: one bad hop or two. **Seen**, with all 56 ways from a question to another walked as the site does it (`scripts/travelling-hops.mjs`, ten seconds a unit): up to 19 had a clash, nearly all of them out of
+the first question. He who brings the recording popped up behind the crew there and shot through the back row; the recording went through them too. The way was a matter of the room they come *into*, and only the first look had thought of who stands in the one that is *left*.
+**Now** the room that is left says how (`OUT_OF` in `brings.js`; a scene gets `came`): out of the first question he goes round the front of the crew and it over their heads, wherever he goes; out of the staff's and the family's room he takes a wider bend behind them; and going back out of the last two it goes over their heads.
+None left in any unit, but for a graze of a twelfth of a second here and there.
+- Who passes by in the haze may still brush past somebody, now and then: when they meet depends on the clock.
+- Testing the first time I had every hop go forward, and got 26: a test has to go the way the site goes.
+**Kept.**
 
 ### 160. What a frame weighs, now that everybody has a line
 The line draws everybody once more. Expected: a tenth more. **Seen**, with a logger that counts all passes of a frame at every place (`scripts/travelling-weight.mjs`):

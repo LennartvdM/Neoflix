@@ -18,7 +18,7 @@ import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
 import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
-import { RETURNS, clears } from './brings.js';
+import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
 import { hazed } from './haze.js';
 
@@ -219,7 +219,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         building.put(name, unit);
         after.cuts();
       }
-      now = { name, unit, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
+      now = { name, unit, came: now?.name ?? null, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at, unit) {
@@ -289,11 +289,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       told.opens = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);
-      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), backs: rides ? t - now.from : 99, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
+      s.update({ tells: told, t: t - now.start, entered: t - (rides ? now.start : now.from), backs: rides ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
       const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
       // Going back nobody brings it: it goes round the back of who is left, and of who comes by, by itself.
-      if (rides && SCENES.questions.includes(now.name)) clears(shown.hero, t - now.from, { when: RETURNS, z: -1.95 });
+      if (rides && SCENES.questions.includes(now.name)) clears(shown.hero, t - now.from, { z: -1.95, ...outOf(now.came), when: RETURNS });
       // Who brings nothing along (`alone`): the hero stays in the room it was in, for as long as that is in the window.
       const last = leaving[leaving.length - 1];
       if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
