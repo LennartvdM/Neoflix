@@ -1563,7 +1563,7 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={returns} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
+          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={returns && !!told?.[sceneOf(s, q)]} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}

@@ -17,6 +17,7 @@ import { HOME, makeHero } from './hero.js';
 import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
 import { makeBuilding } from './building.js';
+import { roomOf } from '../world.js';
 import { drawn } from './cel.js';
 import { hazed } from './haze.js';
 
@@ -206,7 +207,9 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
       if (now) {
         building.lift(unit, t, TURN);
-        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, s.near);
+        // How far they are apart is said by the one that comes after; so it is as far back as it was there.
+        const { near } = building.before(name) ? on(roomOf(now.name)) : s;
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, near);
       } else {
         building.put(name, unit);
         after.cuts();

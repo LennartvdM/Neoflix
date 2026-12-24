@@ -25,17 +25,19 @@
 import * as THREE from 'three';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
 import { hazed } from './haze.js';
+import { sideOf } from '../captions.js';
 import { SCENES, roomOf } from '../world.js';
 import { KINDS, passer } from './passers.js';
 
 export const LONG = 30; // from one place to the next, unless it is near (`go`, `long`)
+const MORE = 3; // how much further it is when words stand on the wall at both ends, or there is no room for anybody in between
 const OPEN = 5.5; // half of what is open at a place
 const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
 const FLOOR = 7.9; // from one floor to the next
 const ABOUT = 7; // how many are on their way between two places
 const FREE = [-5.5, -1.6]; // the floor they have, from the ones along the wall to where the screen comes by
-const WORDS = 8.6; // how much of the wall is for the words, where you arrive
+const WORDS = { left: 8.6, right: 5.8 }; // how much of the wall is for the words, on their side of a place (to the right the window ends sooner)
 const SEEN = [-14, 11]; // what of it can be in the picture
 
 const [story, asked] = [SCENES.story.filter((name) => roomOf(name) === name), SCENES.questions];
@@ -102,13 +104,14 @@ function sign(n) {
 /** What there is along the wall between two places: `passed` are the questions in between, each its own door. */
 function along(seg, floor) {
   if (seg.b - seg.a < 2 * OPEN + 2) return []; // one hall: there is no wall between them
-  const a = seg.a + OPEN + 1.6;
   const near = seg.b - seg.a < LONG - 1;
-  // Where you arrive the words stand on the wall to the left: nothing hangs there, and nobody is
-  // about before it (WORDS). The last place stands furthest to the right in the window.
-  const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : WORDS);
+  // Where the words stand beside a place nothing hangs on the wall, and nobody is about before it (WORDS):
+  // to the left of it at the end, to the right of it at the beginning. The last place stands furthest to the right in the window.
+  const [from_, to_] = seg.names.map((name) => sideOf(name, floor));
+  const a = seg.a + OPEN + (from_ === 'right' ? WORDS.right : 1.6);
+  const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : to_ === 'left' ? WORDS.left : 4.6);
   const r = (n) => rnd(seg.seed * 31 + floor * 7.3 + n);
-  const count = near ? 0 : Math.max(3, seg.passed.length); // (near, all the wall there is is for the words)
+  const count = near ? 0 : Math.max(Math.min(3, Math.floor((b - a) / 2.2)), seg.passed.length); // (near, all the wall there is is for the words)
   const gap = (b - a) / count;
   const things = [];
   const start = Math.floor(r(1) * 3);
@@ -409,10 +412,13 @@ export function makeBuilding() {
         const keep = stops.filter((s) => (s.x - target.x) * way <= 0 && Math.abs(s.x - target.x) < LONG * 1.5);
         segs = segs.filter((s) => (s.a + s.b - 2 * target.x) * way < 0 && Math.abs(s.a - target.x) < LONG * 1.5);
         stops = keep;
-        const to = target.x + way * long;
+        const names = way > 0 ? [target.name, name] : [name, target.name];
+        // Words on the wall at both ends: then it is further, or there would be nobody in between.
+        const both = long === LONG && sideOf(names[0], unit) === 'right' && sideOf(names[1], unit) === 'left';
+        const to = target.x + way * (both ? LONG + MORE : long);
         const passed = asked.filter((q) => (ORDER.indexOf(q) - i) * way > 0 && (ORDER.indexOf(q) - j) * way < 0).map(numberOf);
         seed += 1;
-        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), things: {} });
+        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), things: {} });
         target = add(name, to);
       }
       x.send(target.x, t, seconds, wait);
@@ -429,6 +435,8 @@ export function makeBuilding() {
       y.put(from);
       y.send(0, t, seconds);
     },
+    /** Is it to the left of where we are going now? */
+    before: (name) => !!target && ORDER.indexOf(roomOf(name)) < ORDER.indexOf(target.name),
     /** Where the one we follow is in it, at any second; and from where to where they are going. */
     where: (t) => x.where(t),
     rise: (t) => y.where(t) + rose,

@@ -124,6 +124,12 @@ export function arrange(scene, unit = 0) {
     opens: a.opens,
   };
 }
+/** On which side of the picture they are there: 'left' or 'right', or neither (over it, or on both). */
+export function sideOf(scene, unit = 0) {
+  const { film, words, turn, middle } = STORY[scene] || ANSWERS[scene][unit];
+  if (middle || turn) return null;
+  return words[0] < film[0] ? 'left' : 'right';
+}
 export const ARRANGED = { story: Object.keys(STORY), questions: Object.keys(ANSWERS) };
 /** The room on the stage the words may take: clear of the panel and of the route. */
 export const roomFor = (story) => (story ? { top: 70, foot: STAGE.h - 30 } : { top: VIEW.top, foot: VIEW.bottom - 8 });

@@ -14,6 +14,7 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
+- **Going back from a link in the middle** (125): three walks through somebody, in `family`, `staff` and `recorded`.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -56,6 +57,20 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 125. The walk back
+Nobody had looked at the eight questions from the last to the first. Going back, things of the corridor stood behind the words: a door and
+two people through "We let them know". And whoever brought the recording walked off through the sources of "A month, or a little longer".
+- The wall was kept bare (122) only to the left of where you arrive. Now it is bare on the side where the words stand, at either end of a
+  corridor (`sideOf` in captions.js, `WORDS` in building.js).
+- Two places that are near each other going there (the chapter on privacy) were a whole corridor apart going back. As near both ways now.
+- Going back the words came with the arrival, all at once, for who "has heard it". But who opens a link in the middle and goes back from there
+  has not, and there somebody still brings the recording. Now the words go by what the film goes by: has it been told here?
+- Where words stand at both ends there was no room left for anybody in between, a deserted corridor. It is 3 longer (`MORE`). **Dead end:** 8 and 5
+  longer; the screen then sets off so fast that people go through each other. Who brings it now walks deeper (`lane`), behind who still sits there.
+- Still there, and older: going back from a link in the middle, whoever brings it walks through somebody in `family`, `staff` and `recorded` (for
+  a tenth of a second). `travelling-clips` was only ever run forwards.
+- **Learned.** A rule about the corridor has two ends and two directions. Check a new one backwards too.
 
 ### 124. As narrow as a phone, with a mouse
 The same look at 384 wide. A phone was fine (letters of 10 to 26 px, nothing over anything). But a window just as narrow *without* a finger, a
