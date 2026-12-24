@@ -74,6 +74,7 @@ const MEANT = [
   [/shown person #6 is there/, 'half behind the picture', 0.03],
   [/moment person #0\.7 × moment #0\.1/, 'grown together with the table, coming back', 0.2],
   [/packet person #1\.[57] × packet (person )?#0/, 'a copy is handed over: from hand to hand', 0.18],
+  [/staff person #14\.0 × staff #12/, 'the camera goes on his forehead', 0.27],
   [/staff person #(14\.0|0) × staff #1[12]|family person #0 × family #9/, 'the clipboard, held close', 0.19],
   [/together #[45] is|teach #10 is|teach person #\d is there|offer #4 is there/, 'behind the table; or at the very edge of the window', 0.04],
 ];

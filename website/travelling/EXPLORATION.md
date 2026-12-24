@@ -58,11 +58,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 150. The clipboard hangs on his hand
+Seen on the outline stills: at "Your team" and "The family" the clipboard was before the doctor's face nearly all the time. The same as in 148: his hand came down with the new build (`onBody`), the thing in it was still reckoned from the old height. So was the camera he offers, which floated over his hand. Expected: hung on the hand itself, both come right at once.
+- They do. The clipboard is a little smaller, at his side, his hand on the sheet; when he ticks something off it lies flat before him, under his chin. In Vienna it stands lower with the mother too.
+- **Round 148 searched for this and found nothing**, because it searched for `from_`; here it is written out with a sine and a cosine. Search for what is done, not for how it is called: everything that reads `.l` or `.r` of a pose and puts a thing there.
+**Kept.**
+
 ### 149. The outlines once more, on the new build (stills only)
 The owner, 2026-12-24: "show me stills with the fine outline on the new characters in plain view and in scenes", and then: all options. Nothing in the film has changed. Three sheets: the cast in a row (front, and turned round), three whole scenes, the same up close; each as it is now and A to E.
 - On a small body the bold ones weigh more: the loose hands become rings at once, and E makes stickers of them. A still separates the pale ones from the wall.
 - **Not covered by the experiment, to be made when one is picked:** the passers-by in the corridor (another way of drawing them: some get a line and some do not), the mask and the head camera (no line of their own), and with D and E gaps in the line at the feet.
-- Seen on these stills: at "The family" the clipboard comes up before his chin. Lower, next round.
+- Seen on these stills: at "The family" the clipboard is before his face. Round 150.
 
 ### 148. What was still held at the old height
 After round 147: all fourteen stops of the story on the page, at 927 and 1440 wide. Expected: a head against the words here and there. There was none; what there was:

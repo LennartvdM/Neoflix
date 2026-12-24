@@ -14,7 +14,7 @@
  * unit's can go over into another's (`blend`) and nothing pops.
  */
 import * as THREE from 'three';
-import { HEAD, INK, clamp, clay, ease, grow, mesh, mix, person, query, seg, slab, span } from '../kit.js';
+import { HEAD, INK, clamp, clay, ease, grow, mesh, mix, onBody, person, query, seg, slab, span } from '../kit.js';
 import { ball } from '../light.js';
 import { BOX } from '../hero.js';
 import { bar, tick } from '../blind.js';
@@ -313,7 +313,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
 
       speaks_.forEach(([id, b]) => b.draw(id === 'doc' ? s.doc : { ...s.folk[id], size: folk[id].size }, s.say[id], (id === 'doc' && (!who.holds(group) || (along && backs < 2.4)) ? 0 : 1) * melts));
       // The camera in his hand, before it goes on.
-      const [hx, hy, hz] = s.doc.r;
+      const [hx, hy, hz] = onBody(s.doc.r);
       const [c, n] = [Math.cos(s.doc.ry), Math.sin(s.doc.ry)];
       grow(set, s.set * (who.holds(group) && !(along && backs < 2.4) ? 1 : 0), 1.15);
       // (It is made to sit on a brow: that far off its own middle. Now it lies on his hand.)
@@ -323,13 +323,13 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       set.lit(1);
 
       // In his hand at his side, its sheet to us; before him when he reads or ticks; or held out to somebody.
-      const [lx, ly, lz] = s.doc.l;
-      const [bx, by, bz] = [mix(lx + 0.1, lx + 0.26, s.reads), ly * (s.doc.tall || 1) + mix(0.13, 0.1, s.reads), lz + mix(0, 0.04, s.reads)];
+      const [lx, ly, lz] = onBody(s.doc.l); // (where his hand is on this body)
+      const [bx, by, bz] = [mix(lx + 0.02, lx + 0.3, s.reads), ly * (s.doc.tall || 1) + mix(-0.07, 0.0, s.reads), lz + mix(0.02, 0.14, s.reads) + 0.3 * Math.sin(Math.PI * clamp(s.reads))]; // (round his belly, not through it)
       const held = who.holds(group) && !(along && backs < 2.4) ? 1 : 0;
       const o = s.board;
-      grow(board, held * melts, mix(0.86, 1.22, o.k));
-      board.position.set(mix(s.doc.x + bx * c + bz * n, o.x, o.k), mix(by, o.y, o.k), mix(s.doc.z - bx * n + bz * c, o.z, o.k));
-      board.rotation.set(mix(mix(-0.22, -0.62, s.reads), -0.55 + o.tip, o.k), mix(s.doc.ry - mix(0.95, 0.75, s.reads), o.ry, o.k), mix(mix(0.16, 0, s.reads), 0, o.k), 'YXZ');
+      grow(board, held * melts, mix(0.72, 1.0, o.k));
+      board.position.set(mix(s.doc.x + bx * c + bz * n, o.x, o.k), mix(by, o.y, o.k), mix(s.doc.z - bx * n + bz * c - 0.13 * (1 - seg(s.reads, 0, 0.3)), o.z, o.k));
+      board.rotation.set(mix(mix(-0.12, -0.85, s.reads), -0.55 + o.tip, o.k), mix(s.doc.ry - mix(0.95, 0.75, s.reads), o.ry, o.k), mix(mix(0.16, 0, s.reads), 0, o.k), 'YXZ');
       board.wrote(s.wrote, s.writes ?? 0);
       board.checked(s.checks);
 
