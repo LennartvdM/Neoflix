@@ -180,8 +180,11 @@ export function pool(color = '#ffffff') {
   return m;
 }
 
-/** Small copies of the recording, for far away: a frame, its picture and a loop of the thread. `.set(x, y, z, s, turn)` for each, then `.done()` */
-export function copies(n) {
+/**
+ * Small screens on a foot, for far away, with the recording of one of the four units (headcam.js) on each.
+ * `.set({ x, y, z, s, ry, take }, k)` for each, `k` of the way up out of the floor, then `.done()`; `.takes` is which of them are to be recorded.
+ */
+export function copies(film, n) {
   const g = new THREE.Group();
   const round = (w, h, r, Kind = THREE.Shape) => {
     const s = new Kind();
@@ -190,31 +193,56 @@ export function copies(n) {
   };
   const cut = (shape, depth) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 1, curveSegments: 4 }).translate(0, 0, -depth / 2);
   const edge = round(3.24, 2.1, 0.34);
-  edge.holes.push(round(2.9, 1.76, 0.2, THREE.Path));
-  const parts = [[cut(edge, 0.7), SEAT, 0], [cut(round(3.1, 1.96, 0.3), 0.05), INK.sky, -0.3], [new THREE.TorusGeometry(0.52, 0.075, 6, 24).scale(1.25, 0.9, 1), INK.iris, 0.15]].map(([geometry, color, z]) => {
-    const m = new THREE.InstancedMesh(geometry.translate(0, 0, z), clay(color), n);
+  edge.holes.push(round(2.96, 1.82, 0.2, THREE.Path));
+  const many = (geometry, color) => {
+    const m = new THREE.InstancedMesh(geometry, clay(color), n);
     m.castShadow = m.receiveShadow = true;
     m.frustumCulled = false;
     g.add(m);
     return m;
+  };
+  const [frame, back] = [many(cut(edge, 0.24), SEAT), many(cut(round(3.1, 1.96, 0.3), 0.05).translate(0, 0, -0.1), SEAT)];
+  const [pole, foot] = [many(new THREE.CylinderGeometry(0.07, 0.07, 1, 10).translate(0, 0.5, 0), INK.sky), many(new THREE.CylinderGeometry(0.5, 0.56, 0.09, 24).translate(0, 0.045, 0), SEAT)];
+  const panes = Array.from({ length: n }, () => {
+    const pane = film.panes[1].clone();
+    pane.scale.set(3, 1.86, 1);
+    pane.position.z = 0.03;
+    const at = new THREE.Group().add(pane);
+    g.add(at);
+    return { at, pane };
   });
   const o = new THREE.Object3D();
   let count = 0;
-  g.set = (x, y, z, s, turn = 0) => {
+  g.takes = new Set();
+  g.set = ({ x, y: high, z, s: large, ry = 0, take = 1 }, k = 1) => {
+    const [y, s] = [high * k, large * k];
     if (s <= 0.004) return;
     o.position.set(x, y, z);
-    o.rotation.y = turn;
+    o.rotation.y = ry;
     o.scale.setScalar(s);
     o.updateMatrix();
-    parts.forEach((m) => m.setMatrixAt(count, o.matrix));
+    [frame, back].forEach((m) => m.setMatrixAt(count, o.matrix));
+    const { at, pane } = panes[count];
+    at.position.copy(o.position);
+    at.rotation.copy(o.rotation);
+    at.scale.copy(o.scale);
+    pane.material = film.panes[take].material;
+    g.takes.add(take);
+    o.position.y = 0;
+    o.updateMatrix();
+    foot.setMatrixAt(count, o.matrix);
+    o.scale.y = Math.max(y - s, 0.001);
+    o.updateMatrix();
+    pole.setMatrixAt(count, o.matrix);
     count += 1;
   };
   g.done = () => {
-    parts.forEach((m) => {
+    [frame, back, pole, foot].forEach((m) => {
       m.count = count;
       m.visible = count > 0;
       m.instanceMatrix.needsUpdate = true;
     });
+    panes.forEach(({ at }, i) => (at.visible = i < count));
     count = 0;
     return g;
   };

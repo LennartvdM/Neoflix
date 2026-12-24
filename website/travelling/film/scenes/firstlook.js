@@ -206,7 +206,7 @@ const philadelphia = (t, since) => {
     stops: 1 - open,
     light: { x: -0.6, z: 1.9, w: 2.4, d: 1.5, k: 0.3 + 0.6 * open },
     cast: [one, null, null, ...seated],
-    minis: [{ x: 3.1, y: 1.5, z: -4.4, ry: -0.05, s: 0.6 * seg(since, 0.2, 1.1) }],
+    minis: [{ x: 3.1, y: 1.5, z: -4.4, ry: -0.05, s: 0.6, k: seg(since, 0.2, 1.1), take: 2 }],
   };
 };
 
@@ -232,7 +232,7 @@ const melbourne = (t, since, prev) => {
       const px = x + side * 0.55;
       cast[8 + n * 2 + i] = { x: px, z: z + 0.3, turn: facing(px, z + 0.3, x - side * 0.1, z + 0.12), tone: TONE.pale, size: small, on: k, sit: 1, seat: k, nod: idle(L, 30 + n * 2 + i)[1] * 1.2, look: idle(L, 30 + n * 2 + i)[0] * 0.8 };
     });
-    return { x, y: 0.66, z: z - 0.25, ry: 0, s: 0.2 * k };
+    return { x, y: 0.66, z: z - 0.25, ry: 0, s: 0.2, k, take: 1 + (n % 3) };
   });
   return {
     hero: { s: 0.94, y: 1.42, z: -0.35 },
@@ -281,13 +281,13 @@ export default function firstlook({ scene }) {
   const group = new THREE.Group();
   const film = headcam(scene);
   const by = brings(scene, group);
-  const wanted = { need: [true, false], first: false };
+  const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'firstlook', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(SLOTS + 7, { fine: true }); // and up to seven who are on their way out
   const light = pool('#ffffff');
   const talk = chat();
   const voices = [0, 1].map(() => chat());
-  const small = copies(PAIRS.length);
+  const small = copies(film, PAIRS.length);
   group.add(people, light, talk, small, ...voices);
   const [from, to] = [v3(), v3()];
 
@@ -334,12 +334,14 @@ export default function firstlook({ scene }) {
         people.set(i, who && { ...who, on: (who.on ?? 1) * k, seat: (who.seat ?? (who.sit ?? 0) * (who.on ?? 1)) * k }, clock);
       });
       people.done();
+      small.takes.clear();
       for (let i = 0; i < PAIRS.length; i += 1) {
         const [p, q] = [a.minis[i], b.minis[i]];
-        if (q) small.set(q.x, q.y, q.z, q.s * stay * (prev === null ? 1 : seg(w, 0.5, 1)), q.ry);
-        if (p) small.set(p.x, p.y, p.z, p.s * stay * (1 - seg(w, 0, 0.5)), p.ry);
+        if (q) small.set(q, q.k * stay * (prev === null ? 1 : seg(w, 0.5, 1)));
+        if (p) small.set(p, p.k * stay * (1 - seg(w, 0, 0.5)));
       }
       small.done();
+      for (let n = 1; n < 4; n += 1) wanted.need[n] = small.takes.has(n);
 
       const said = w >= 1 && b.say && b.say.s > 0;
       talk.say(said ? people.crown(cast[b.say.from], from, 0.36) : from, said ? span(b.say.s, 0, 0.3, 2.0, 2.4) * stay : 0);

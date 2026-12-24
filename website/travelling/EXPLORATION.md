@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 165. The last ring
+The other 25 answers watched for a minute too (after Vienna's, 164): somebody is alive in all of them.
+**What stood out instead:** the small screens at the back of "Who sees it first?" (Philadelphia's group, Melbourne's other nine talks) showed a loose blue ring, from when the recording itself was an abstract loop, and they hung in the air. People sat round it as round a film.
+**Now each has a recording on it** (`copies` in `seat.js`): those of the other units, which are there already and take turns being recorded; and a foot under it. In Melbourne it reads at once as ten talks about ten recordings.
+- They come up out of the floor as a whole; at first a tiny screen grew on top of a full-length pole, like a match.
+- Old signs survive in what is small. The strips of a whole minute show them because nothing else asks for attention by then.
+**Kept.**
+
 ### 164. Whose chair is this?
 The other half of 163: `offer`, `onfilm`, `packet`, `units`, `yours` and one unit of each question, a minute each. Nothing left on anybody's face.
 **But one place stood dead still:** Vienna at "Who sees it first?", an empty seat before a paused film, a minute long. The header of the scene said somebody comes, stands there too long and goes; they were rings on the floor, and went when the screen stopped going dark. Everywhere else where an answer is not here yet, somebody looks after the place.
