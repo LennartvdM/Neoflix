@@ -103,7 +103,8 @@ function along(seg, floor) {
   if (seg.b - seg.a < 2 * OPEN + 2) return []; // one hall: there is no wall between them
   const a = seg.a + OPEN + 1.6;
   const near = seg.b - seg.a < LONG - 1;
-  const b = seg.b - OPEN - (near ? 1.6 : 4.6);
+  // The last place stands far to the right in the window: there the wall beside it is for the words.
+  const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : 4.6);
   const r = (n) => rnd(seg.seed * 31 + floor * 7.3 + n);
   const count = near ? Math.max(1, Math.round((b - a) / 3)) : Math.max(4, seg.passed.length);
   const gap = (b - a) / count;
@@ -409,7 +410,7 @@ export function makeBuilding() {
         const to = target.x + way * long;
         const passed = asked.filter((q) => (ORDER.indexOf(q) - i) * way > 0 && (ORDER.indexOf(q) - j) * way < 0).map(numberOf);
         seed += 1;
-        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, things: {} });
+        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), things: {} });
         target = add(name, to);
       }
       x.send(target.x, t, seconds, wait);

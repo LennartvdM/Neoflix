@@ -703,3 +703,5 @@ Parts: agree on it first; a routine procedure; a phone will do.
   the second, the third. In front of each a small thread of their own
   begins to draw itself. Hold on that. It is the last picture: let it be
   the most beautiful one.
+- *And then you.* The one who gave him the camera comes up to the front and holds one out to whoever is watching;
+  the others look round too. Never pressing: nobody takes it, and they go back with it, till another time.

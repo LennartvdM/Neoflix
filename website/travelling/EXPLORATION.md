@@ -57,6 +57,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 121. The last picture turns to you
+Expected: at `yours` everything had happened after 12 seconds, and then four people stood there with a thought. The words ask
+"What else is still only in there?", and nobody in the picture was asking.
+- The pale one, who once gave the doctor the camera (`offer`), comes up to the front, gets a camera from behind their back and holds it out
+  to whoever is watching. The others look round at you too. They hold it out once more, and again; nobody takes it, so they go back with it, and
+  try again some other time (improvised, about once a minute).
+- And behind the headline there stood a corridor window, in a wide window even a bed (`last` in building.js): seen only on the page itself, not in a strip.
+- **Learned.** With the lens before the chin it was somebody taking your picture. Low, far out, lying on two hands: then it is given.
+
 ### 120. Vienna's empty calendar is dusted
 Expected: whoever looked at a calendar with nothing on it only told you that something is missing. Somebody who looks after it all
 the same says "Now look after it", and is funnier.
