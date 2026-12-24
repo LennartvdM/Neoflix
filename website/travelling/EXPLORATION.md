@@ -10,7 +10,7 @@ is in `README.md`; this file is why they were tried.
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
-  heaviest frames are near 340,000 triangles and 156 draw calls.
+  heaviest frames are near a million triangles and 450 draw calls, all passes together (160; `travelling-weight.mjs`).
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
@@ -57,6 +57,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 160. What a frame weighs, now that everybody has a line
+The line draws everybody once more. Expected: a tenth more. **Seen**, with a logger that counts all passes of a frame at every place (`scripts/travelling-weight.mjs`):
+the line is a tenth to a fifth, but the frame itself was far heavier than this log said (340,000 was one pass of it): some 800,000 triangles in an ordinary place, 1,450,000 in the four units.
+Where they were: every rounded corner had 18 steps and every ball as many as a head, a button and a hand too.
+**Now** the size decides how many (`fine` in `kit.js`): about 30% fewer in the story, a quarter in the answers. Nine pictures before and after: at most 5 pixels in 100,000 differ to the eye, and enlarged there is nothing to find.
+- Still the most: `units` (1,090,000, two of its four recordings at every frame) and the full hall. Draw calls are what they were, 200 to 450.
+- A logger that steps coarsely counts wrong here: four recordings take turns, and only do so in frames that follow each other closely.
+**Kept.**
 
 ### 159. The story once more, as a visitor sees it
 All fourteen stops at 927 wide (the owner's window), after the heads and the outline. Expected: a crowded place or two. One small thing: in "It isn't only about surgery" the name of the second room ran into the frame of the first. It stood in the middle of what is left to see of its room, but the words are wider than that. Now such a name moves over to the side where nothing is before it (`tells.at` in `wider.js` says how much there is and which side is free, `Words.jsx` does it).

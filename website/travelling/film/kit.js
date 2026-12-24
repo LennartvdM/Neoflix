@@ -68,7 +68,9 @@ export function mesh(geometry, material, { cast = true, take = true } = {}) {
   m.receiveShadow = take;
   return m;
 }
-export const ball = (r, material) => mesh(new THREE.SphereGeometry(r, 40, 28), material);
+/** How many steps a round thing needs: the larger, the more. (Everything had as many as a head: a button too. scripts/travelling-weight.mjs) */
+const fine = (r, much, least, most) => Math.round(clamp(much * Math.sqrt(r), least, most));
+export const ball = (r, material) => mesh(new THREE.SphereGeometry(r, fine(r, 76, 16, 40), fine(r, 54, 12, 28)), material);
 export const pill = (r, length, material) => mesh(new THREE.CapsuleGeometry(r, length, 10, 24), material);
 function roundRect(w, h, r, Kind = THREE.Shape) {
   const s = new Kind();
@@ -84,10 +86,10 @@ function roundRect(w, h, r, Kind = THREE.Shape) {
   s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
   return s;
 }
-const soft = (depth, bevel) => ({ depth: Math.max(depth - 2 * bevel, 0.001), bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5, curveSegments: 18 });
+const soft = (depth, bevel, r) => ({ depth: Math.max(depth - 2 * bevel, 0.001), bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: fine(bevel, 26, 2, 5), curveSegments: fine(r, 36, 5, 18) });
 /** A slab with round corners and soft edges, centred. `many`: there are a hundred of it, far away. */
 export function slab(w, h, d, material, { r = Math.min(w, h) * 0.16, bevel = Math.min(0.04, d * 0.4), many = false } = {}) {
-  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, Math.max(r - bevel, 0.001)), { ...soft(d, bevel), ...(many ? { bevelSegments: 1, curveSegments: 5 } : null) });
+  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, Math.max(r - bevel, 0.001)), { ...soft(d, bevel, r), ...(many ? { bevelSegments: 1, curveSegments: 5 } : null) });
   g.center();
   return mesh(g, material);
 }
@@ -95,7 +97,7 @@ export function slab(w, h, d, material, { r = Math.min(w, h) * 0.16, bevel = Mat
 export function rim(w, h, d, thick, material, { r = Math.min(w, h) * 0.16, bevel = 0.03 } = {}) {
   const shape = roundRect(w - 2 * bevel, h - 2 * bevel, r - bevel);
   shape.holes.push(roundRect(w - 2 * thick + 2 * bevel, h - 2 * thick + 2 * bevel, Math.max(r - thick + bevel, 0.02), THREE.Path));
-  const g = new THREE.ExtrudeGeometry(shape, soft(d, bevel));
+  const g = new THREE.ExtrudeGeometry(shape, soft(d, bevel, r));
   g.center();
   return mesh(g, material);
 }
