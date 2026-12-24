@@ -660,8 +660,8 @@ child only.)
 (Until 2026-12-23 the days were beads in rings and the years were rings on the floor.
 "Very cerebral", as the gates were. **Time is a calendar now** (`calendar.js`):
 a leaf is torn off, comes down, and lies there.)
-- *Vienna: not said.* A calendar with nothing on it. Somebody comes, looks,
-  lifts the leaf: nothing under it either. They look round at us.
+- *Vienna: not said.* A calendar with nothing on it, looked after all the same: somebody dusts it, sneezes, and
+  up goes the leaf. Nothing under it either. They pat it flat, do the recording's edge too, and go.
 - *Philadelphia: "A month, or a little longer."* Two recordings, a calendar beside each. The
   leaves fly off. At the last one its recording lets go of itself; or the
   parents say yes, and it begins again at 1.

@@ -17,6 +17,7 @@ const [W, H] = [0.92, 0.94];
 const LEAF = { w: W - 0.1, h: H - 0.24 };
 const LIES = 9; // so many leaves are seen at most, in the air and on the floor
 const FALLS = 1.5;
+const [WHITE, SHADE] = [new THREE.Color('#ffffff'), new THREE.Color('#cfdaf3')];
 
 export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, marks = () => false } = {}) {
   const g = new THREE.Group();
@@ -91,6 +92,7 @@ export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, mar
     under.shows(Math.min(i + 1, n - 1));
     over.shows(i);
     over.rotation.x = -k * 2.2 - lift;
+    under.material.color.copy(WHITE).lerp(SHADE, clamp(lift)); // the shade of the one above it
     loose.forEach((o, slot) => {
       // The last one that was torn off in this one's turn.
       const m = loose.length;

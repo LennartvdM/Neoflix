@@ -14,7 +14,6 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- Kept, Vienna: somebody still looks under an empty calendar. Something to do for them too, as in 117?
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -57,6 +56,14 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 120. Vienna's empty calendar is dusted
+Expected: whoever looked at a calendar with nothing on it only told you that something is missing. Somebody who looks after it all
+the same says "Now look after it", and is funnier.
+- They come with a long feather duster and do its top, twice. The dust gets into their nose, and up goes the leaf: nothing under it either.
+  Another time they lift it, and dust there too. Then they pat it flat, look round at us, do the recording's edge, and go.
+- Kept. The duster first hung before the very leaf that blew up; now they hold it away, low, to the right.
+- **Learned.** White on white does not lift: what is under a leaf needs its shade (`calendar.js`).
 
 ### 119. A mask, and lines that come first
 Two remarks of the owner, on 118.

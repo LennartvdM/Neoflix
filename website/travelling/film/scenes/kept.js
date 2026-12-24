@@ -13,9 +13,10 @@
  * hands only goes into the drawer of a white cabinet, and stays there. The
  * drawer shuts, and comes back open a crack. Somebody comes to push it shut,
  * stays to see that it is, and goes. It comes back open a crack.
- * VIENNA. A calendar with nothing on it. Somebody comes to look, first at the
- * recording, then at the calendar; lifts a leaf: nothing under it either. Looks
- * round at us, and goes.
+ * VIENNA. A calendar with nothing on it, and it is looked after all the same. Somebody
+ * comes with a feather duster, and does its top, twice. That makes them sneeze, and up goes the leaf:
+ * nothing under it either. (Another time they lift it, and dust there too.) They pat it flat, look
+ * round at us, do the edge of the recording as well, and go.
  * PHILADELPHIA. Two recordings, and beside each a calendar (calendar.js): the leaves
  * fly off, to 28 and to 45. In one round the first is up and its recording
  * is gone, while for the other the parents say yes, and that one begins again
@@ -34,7 +35,7 @@ import { makeStand } from '../stand.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays, screenOf } from '../carry.js';
-import { hold } from '../acting.js';
+import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, offstage, onFoot, reel } from '../life.js';
 import { makeCalendar } from '../calendar.js';
@@ -44,12 +45,13 @@ import { blend, loop, melt, present } from './shown.js';
 const JOURNEY = 4.2;
 const LAP = 14;
 const DRAWER = 16; // Leiden's loop is a little longer
+const DUSTS = 21; // and so is Vienna's
 const [FEW, MANY, YEARS] = [28, 45, 7];
 const DAY = 0.165; // seconds a day takes in Philadelphia
 const AGAIN = [
   // That drawer: it is pushed shut again and again (and now they wait long to see whether it stays, now hardly), before all of it is told once more.
   reel((n, r) => [[0, DRAWER, mix(3.5, 7, r(1))], ...Array.from({ length: 1 + Math.floor(r(2) * 2.5) }, (_, i) => [[11.22, 13.9, 3.5 * r(6 + i)], [13.9, DRAWER, mix(3.5, 9, r(3 + i))]]).flat()], { seed: 31 }),
-  reel((n, r) => [[0, LAP, mix(2, 6.5, r(1))]], { seed: 32 }),
+  reel((n, r) => [[0, DUSTS, mix(3, 9, r(1))]], { seed: 32 }),
   reel((n, r) => [[0, LAP, mix(6, 11, r(1))]], { seed: 33 }),
   reel((n, r) => [[0, 9.1, mix(14, 25, r(1))], [9.1, LAP, mix(2, 4, r(2))]], { seed: 34 }), // seven years: that is what there is to see
 ];
@@ -121,6 +123,22 @@ function stroll(p, turn, x, k, step = 1.9) {
   p.parts.upper.position.set(0, 0.02 * k * Math.cos(x * step) ** 2, 0);
   return p.look(0, 0).hands();
 }
+
+// ── Vienna's visit ───────────────────────────────────────────────────
+const REACH = 1.35; // from the hand to the middle of the feathers
+const GRAINS = 34;
+const SNEEZE = 10.1;
+// In from the right along the front, to the calendar; and on the way back the recording's edge. (On the left are the words.)
+const visitsAt = poses([
+  [0, { x: 5.6, z: 1.5, turn: -1.57 }], [4.0, { z: 1.5, turn: -1.57 }], [4.6, { x: -1.42, z: 0.62, turn: -2.25 }],
+  [8.4, { turn: -2.25 }], [9.1, { turn: -1.7 }], [12.6, { turn: -1.7 }], [13.0, { turn: -1.1 }], [14.0, { turn: -1.1 }], [14.5, { x: -1.42, z: 0.62, turn: 1.57 }],
+  [15.2, { z: 1.45 }], [16.6, { x: 2.55, z: 1.2, turn: 1.57 }], [17.0, { turn: 3.5 }], [18.9, { x: 2.55, z: 1.2, turn: 3.5 }], [19.4, { turn: 1.57 }], [DUSTS, { x: 5.8, z: 1.5 }],
+]);
+// Where the feathers go: along the top of the calendar (`top`, from its right to its left), or up the recording's edge (`edge`).
+const wipes = poses([
+  [0, { top: 0, edge: 0, onTop: 0, onEdge: 0 }], [4.7, { onTop: 0 }], [5.3, { onTop: 1, top: 0 }], [6.5, { top: 1 }], [6.8, { top: 1 }], [7.9, { top: 0 }], [8.3, { onTop: 1 }], [8.9, { onTop: 0 }],
+  [16.9, { onEdge: 0 }], [17.4, { onEdge: 1, edge: 0 }], [18.1, { edge: 1 }], [18.7, { edge: 0.25, onEdge: 1 }], [19.2, { onEdge: 0 }],
+]);
 
 // ── the places ───────────────────────────────────────────────────────
 const CAM = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0 };
@@ -271,6 +289,23 @@ export default function kept({ scene }) {
   const guard = person({ tone: ROLE.doctor, hair: HAIR.dark });
   crowd.forEach(({ p }) => group.add(p));
   group.add(visitor, guard);
+  // A long handle, and a bush of feathers; it points along +y, held at its lower end.
+  const duster = new THREE.Group();
+  const handle = pill(0.032, REACH - 0.3, clay('#ffffff'));
+  handle.position.y = (REACH - 0.3) / 2;
+  duster.add(handle);
+  const collar = pill(0.055, 0.16, clay(INK.iris));
+  collar.position.y = REACH - 0.36;
+  duster.add(collar);
+  [[0, -0.16, 0, 0.13], [0.09, -0.06, 0.03, 0.13], [-0.08, -0.05, 0.05, 0.13], [0.01, -0.04, -0.09, 0.13], [0.02, 0.06, 0.02, 0.15], [0, 0.18, 0, 0.11]].forEach(([x, y, z, size], i) => {
+    const tuft = mesh(new THREE.SphereGeometry(size, 20, 14), clay(i % 2 ? INK.sky : INK.mint));
+    tuft.position.set(x, REACH - 0.04 + y, z);
+    tuft.scale.y = 1.25;
+    duster.add(tuft);
+  });
+  const dust = motes(GRAINS, INK.sky, 0.034);
+  dust.castShadow = dust.receiveShadow = false;
+  group.add(duster, dust);
   const cabinet = new THREE.Group();
   const white = clay('#f1f5fc');
   const shade = clay(INK.mist);
@@ -362,7 +397,11 @@ export default function kept({ scene }) {
   });
 
   let gone = 0; // when we were last here
-  const a = v3();
+  const [a, b, c, e, f, q] = Array.from({ length: 6 }, () => v3());
+  const UP = v3(0, 1, 0);
+  /** On the top of Vienna's calendar, 0 at its right end; and up the recording's right edge. */
+  const topOf = (k, p) => p.set(mix(0.4, -0.42, k), 1.62 + 0.62, 0.03).applyMatrix4(blank.matrix);
+  const edgeOf = (k, { x, y, s }, p) => p.set(x + (BOX.w / 2) * s + 0.13, y + mix(-0.6, 0.78, k) * (BOX.h / 2) * s * 1.2, 0.14);
   /** It stands there when we arrive; from one unit to the other it is rolled in from the right, and off again. */
   const rolls = (o, { x, z, ry }, k, now) => {
     const far = now.left || now.t - now.entered > 0.5 ? 0 : now.away ?? 0;
@@ -504,35 +543,85 @@ export default function kept({ scene }) {
 
       // Vienna: somebody who came to look.
       const { p: vie, n: visits, r: chance } = run(1);
-      // Always from the right, and back there: on the left are the words.
-      const far = 5.6;
-      const [turnsRound, twice] = [visits === 0 || chance(5) < 0.5, visits > 0 && chance(6) < 0.5];
-      const lift = span(vie, 7.4, 8.2, 8.7, 9.2) + (twice ? 0.6 * span(vie, 9.4, 9.8, 10.1, 10.5) : 0);
+      const sneezes = visits === 0 || chance(5) < 0.6; // or they dust under it as well
+      const since_ = sneezes ? vie - SNEEZE : -1;
+      const blown = since_ > 0 ? 2.1 * ease.out(clamp(since_ / 0.22)) * Math.exp(-0.75 * since_) * (0.68 + 0.32 * Math.cos(5 * since_)) * (1 - seg(vie, 11.9, 12.3)) : 0;
+      const lift = sneezes ? 0 : span(vie, 9.2, 9.9, 11.3, 12.0);
       rolls(blank, BLANK, inV, now);
-      blank.day(0, { lift: 1.5 * lift });
-      visitor.visible = V * here > 0.01;
+      blank.day(0, { lift: blown + 1.5 * lift });
+      visitor.visible = duster.visible = V * here > 0.01;
       if (visitor.visible) {
-        const by_ = -1.32; // beside the calendar
-        const x = mix(mix(mix(far, 1.5, seg(vie, 0.1, 3.4, ease.sine)), by_, seg(vie, 4.4, 6.6, ease.sine)), far, seg(vie, 11.6, 14, ease.sine));
-        const walks = Math.max(1 - seg(vie, 2.6, 3.4), span(vie, 4.4, 4.9, 6.1, 6.6), seg(vie, 11.5, 12.1));
-        // Nothing. Then the head, over the shoulder; the rest hardly follows. And off.
-        const round = turnsRound ? span(vie, 9.5, 10, 11, 11.5) : 0;
-        const at_ = seg(vie, 6, 6.8) * (1 - seg(vie, 11.4, 11.9));
-        visitor.position.set(x, 0, mix(1.5, 0.5, at_));
-        // To the left on the way there, with their back to us when they look; to the right on the way off.
-        const goes = vie < 11.5 ? -1 : 1;
-        stroll(visitor, mix(mix(Math.PI, goes < 0 ? Math.PI * 1.5 : Math.PI * 0.5, walks), Math.PI * 1.27, at_ * (1 - walks)) + 0.5 * round, x, walks);
-        visitor.look(1.3 * round, -0.45 * (1 - walks) * (1 - round) + 0.1 * walks).lean(0.17 * walks + 0.35 * lift);
-        const reaches = Math.max(lift, span(vie, 6.9, 7.4, 9.2, 9.5));
+        const [s, w] = [visitsAt(vie), wipes(vie)];
+        const ahead = visitsAt(vie + 0.05);
+        const walks = clamp(Math.hypot(ahead.x - s.x, ahead.z - s.z) / 0.05);
+        const size = V * here * clamp((5.6 - s.x) * 1.2);
+        const winds = sneezes ? span(vie, SNEEZE - 1.1, SNEEZE - 0.12, SNEEZE - 0.1, SNEEZE + 0.02) : 0;
+        const bursts = sneezes ? span(vie, SNEEZE - 0.1, SNEEZE + 0.06, SNEEZE + 0.35, SNEEZE + 1.0) : 0;
+        const wonders = sneezes ? span(vie, SNEEZE + 0.7, SNEEZE + 1.1, 11.8, 12.2) : lift; // nothing under it
+        const pats = span(vie, 11.7, 12.05, 12.3, 12.6);
+        const round = span(vie, 12.7, 13.2, 13.7, 14.1); // at us, over the shoulder
+        visitor.position.set(s.x, 0, s.z);
+        stroll(visitor, s.turn, s.x, walks);
+        visitor
+          .look(0.9 * round - 0.25 * w.onTop * (w.top - 0.5), 0.12 * walks - 0.42 * w.onTop - 0.3 * w.onEdge - 0.5 * winds + 0.45 * bursts - 0.25 * wonders * (1 - round))
+          .lean(0.1 * walks - 0.22 * winds + 0.42 * bursts + 0.16 * Math.max(wonders, pats));
+        grow(visitor, size, 1.04);
+        visitor.scale.y *= 1 + 0.07 * winds - 0.08 * bursts;
         visitor.updateMatrixWorld(true);
         blank.updateMatrixWorld(true);
+
+        // The duster: upright in front of them, or its feathers where they have to be, and the hand follows.
+        const held = [0.3, 0.72 + 0.03 * walks * Math.cos(s.x * 1.9) ** 2, 0.36];
+        const turned = [Math.cos(s.turn), Math.sin(s.turn)];
+        const hand = b.set(s.x + turned[0] * held[0] + turned[1] * held[2], held[1] + 0.12 * winds - 0.1 * bursts, s.z - turned[1] * held[0] + turned[0] * held[2]);
+        const tip = c.copy(hand);
+        tip.x += 0.1 * REACH * turned[0];
+        tip.z -= 0.1 * REACH * turned[1];
+        tip.y += REACH;
+        const under = lift * (1 - Math.max(w.onTop, w.onEdge));
+        const reach = (k, to, from) => {
+          if (k < 0.001) return;
+          tip.lerp(to, k);
+          hand.lerp(from, k);
+        };
+        // Out of the way of what there is to see: low, to the right.
+        const away = sneezes ? span(vie, 8.5, 9.2, 13.9, 14.6) : 0;
+        reach(away, e.set(s.x + 1.55, 0.5 + 0.3 * bursts, s.z + 0.62), f.set(s.x + 0.4, 0.78 + 0.1 * winds, s.z + 0.4));
+        reach(w.onTop, topOf(w.top, e), f.set(s.x - 0.34, 1.6, s.z + 0.12));
+        reach(under, e.set(-0.02 + 0.2 * Math.sin((vie - 9.9) * 5.2), 1.42, 0.24).applyMatrix4(blank.matrix), f.set(s.x - 0.1, 0.72, s.z + 0.42));
+        reach(w.onEdge, edgeOf(w.edge, hero, e), f.set(s.x - 0.28, mix(0.8, 1.6, w.edge), s.z - 0.28));
+        const along = f.copy(tip).sub(hand).normalize();
+        duster.position.copy(tip).addScaledVector(along, -REACH);
+        duster.quaternion.setFromUnitVectors(UP, along);
+        // It gives a little, and shivers as it goes.
+        duster.rotateZ(0.05 * (w.onTop + w.onEdge) * Math.sin(vie * 17));
+        grow(duster, size);
+
+        const into = (p) => visitor.parts.upper.worldToLocal(group.localToWorld(p)).toArray();
+        // The other one: under the leaf, or flat on it; and before the face when it comes.
         const drop = 0.7 - 0.18;
-        a.set(0.16, 1.62 + 0.29 - drop * Math.cos(1.5 * lift), 0.12 + drop * Math.sin(1.5 * lift));
-        visitor.parts.upper.worldToLocal(blank.localToWorld(a));
-        visitor.scale.y = 1;
-        visitor.hands([-0.075, 0.5, -0.42], hold([0.075, 0.46, -0.42], [[reaches, a.toArray()]]));
-        grow(visitor, V * here * clamp((far - x) * 1.2), 1.04);
+        const leaf = lift > pats ? 1.5 * lift : 0.12 * (1 - pats) + blown;
+        const free = into(a.set(-0.16, 1.62 + 0.29 - drop * Math.cos(leaf), 0.13 + drop * Math.sin(leaf)).applyMatrix4(blank.matrix));
+        visitor.hands(
+          hold([-0.3, 0.52, 0.26], [[Math.max(winds, bursts), [-0.06, 0.98, 0.4]], [Math.max(span(vie, 8.8, 9.25, 11.3, 12.0) * (sneezes ? 0 : 1), pats), free]]),
+          into(q.copy(duster.position).addScaledVector(along, 0.06))
+        );
       }
+      // What comes off: down, slowly; and when the sneeze gets it, off it goes.
+      dust.set((i, p) => {
+        const last = i >= GRAINS - 10; // off the recording
+        const born = last ? mix(17.5, 18.6, (i - GRAINS + 10) / 10) : mix(5.4, 8.1, i / (GRAINS - 10));
+        const age = vie - born;
+        if (age < 0 || age > 4.6 || !visitor.visible) return 0;
+        const o = wipes(born);
+        (last ? edgeOf(o.edge, hero, p) : topOf(o.top, p));
+        const off = sneezes && !last ? Math.max(vie - SNEEZE, 0) : 0;
+        const far = 1 - Math.exp(-2.2 * off);
+        p.x += 0.3 * (rnd(i + 0.4) - 0.5) + 0.1 * Math.sin(age * 1.7 + i) - far * (0.9 + 1.2 * rnd(i + 2.2));
+        p.y += 0.12 * ease.out(clamp(age * 3)) - 0.3 * age * (0.6 + 0.5 * rnd(i + 5.1)) + far * 0.5 * (rnd(i + 8.3) - 0.2);
+        p.z += 0.12 + 0.35 * rnd(i + 3.3) * clamp(age) - far * 0.4;
+        return V * here * (0.6 + 0.7 * rnd(i + 6.6)) * seg(age, 0, 0.2) * (1 - seg(age, 3, 4.6)) * (1 - seg(off, 0.3, 1.3));
+      });
 
       // Philadelphia: the days.
       const days = (lap - 1) / DAY;
