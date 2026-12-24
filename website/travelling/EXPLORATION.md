@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 146. "What changed": Philadelphia and Melbourne are at it
+The last question, and in two of the four units the room stood empty for seconds at a time: the one with the sheet or the watering can comes, and goes. Expected: with somebody there all the time "not here yet" reads as "busy with it" instead of "nobody home".
+- **Two before the recording** (`watchers`, changed.js): they ask, point, tell, nod; when the sheet is hung or the plant watered they look that way. From Philadelphia to Melbourne they are the same two, and stay. The words have not changed.
+- **Found on the way, there before:** whoever left in the middle of it left the can or the sheet hanging in the air (`takes`); both walked out backwards; and the one with the can went through the table. They leave to the right now, with the table.
+- **The pat on the screen** (`brings.js`, so at nearly every question): the hand dropped, shot up and dropped within a third of a second. It stays on it now, one pat, and down.
+- **Learnt:** the log says *that* something meets, not that somebody walks backwards. What they hold gives it away in a photo: it trails behind.
+
 ### 145. Bigger heads (stills only)
 The owner, 2026-12-24: "I want to experiment with bigger heads as Veerle herself drew a few webcomics for her Phd like 'Work Chronicles) but that may require retooling a lot of animations later on so first in screenshots". Nothing in the film has changed. Sent: 1 head +20%; 2 +40%; 3 +40% with a body of 0.8, so as tall as now; 4 +70% with a body of 0.68; 5 is 3 with outline A of round 144.
 - **+20%** already reads as a comic and hardly anything has to move: pairs who stand close (the parents, the crew at the table) a hand's width apart, balloons and thought bubbles a little higher.

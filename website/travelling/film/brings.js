@@ -61,8 +61,11 @@ export function brings(scene, group) {
       // (`behind`: he stays behind it until that second, for whoever is still to go by before it.)
       const there = behind ? behind + 0.5 : AT[1];
       const round = behind ? span(t, AT[0], 0.55, behind, there) : Math.sin(Math.PI * k);
-      const pushes = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from) * (1 - seg(t, stops, stops + 0.3));
-      const pat = span(t, stops + 0.25, stops + 0.38, stops + 0.42, stops + 0.6);
+      const holds = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from);
+      const pushes = holds * (1 - seg(t, stops, stops + 0.3));
+      const pat = span(t, stops + 0.05, stops + 0.25, stops + 0.45, stops + 0.7);
+      // The left hand stays on it: off it a little, one pat, and only then down. (It dropped, shot up and dropped within a third of a second.)
+      const pats = holds * (1 - 0.3 * span(t, stops + 0.02, stops + 0.2, stops + 0.24, stops + 0.42)) * (1 - seg(t, stops + 0.42, stops + 0.9));
       const off = seg(t, stops + LETS, gone, ease.in);
       const back = seg(t, stops + LETS - 0.15, stops + LETS + 0.3, ease.sine);
       const x = mix(mix(start.x, spot.x, k), FAR, off);
@@ -79,7 +82,7 @@ export function brings(scene, group) {
       const hand = (side) => {
         const rest = [side * 0.4, 0.56 + 0.02 * f.x * side * walks, 0.12 + 0.1 * f.x * side * walks];
         const to = grasp(one, on(-1.0, side < 0 ? 0.0 : -0.45, side < 0 ? 0.1 : 0.3));
-        const taps = side < 0 ? Math.max(pushes, pat) : pushes;
+        const taps = side < 0 ? pats : pushes;
         return rest.map((v, i) => mix(v, to[i], ease.sine(clamp(taps))));
       };
       const [l, r] = [hand(-1), hand(1)];

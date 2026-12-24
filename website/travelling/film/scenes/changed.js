@@ -23,6 +23,8 @@
  *                other shook an empty box, and both shrugged. The owner, of the words with it: "like a
  *                riddle or an accusation".)
  *
+ * In those two, two others stay before the recording all the time, and talk about what they see: they are at it.
+ *
  * What has changed stays so: nothing is told twice. Afterwards everybody goes on
  * with it (reel, life): a hand still goes to where the gloves always were, Vienna
  * tries one of the three once more, the camera comes by again.
@@ -37,7 +39,7 @@ import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, onFoot, reel } from '../life.js';
 import { bake, together } from './changed-bits.js';
-import { balloon } from './asks.js';
+import { balloon, chat } from './asks.js';
 
 const JOURNEY = 5.2;
 const BEGINS = 3; // seconds after a unit was chosen its story starts: everybody is there then
@@ -674,6 +676,16 @@ const VISITS = [46, 47].map((seed) => reel((n, r) => [[0, VISIT, mix(4, 9, r(1))
 /** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
 const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 
+/** Whoever walks off (`gone`) takes along what they had in their hand: `o`, to `x`, `y`, `z` of theirs. */
+function takes(p, o, gone, x, y, z) {
+  const k = seg(gone, 0, 0.1);
+  if (k <= 0) return;
+  const to = from({ x: p.position.x, z: p.position.z, r: p.rotation.y }, x, y, z);
+  o.position.set(...o.position.toArray().map((c, i) => mix(c, to[i], k)));
+  o.rotation.set(o.rotation.x * (1 - k), p.rotation.y + (1 - k) * Math.atan2(Math.sin(o.rotation.y - p.rotation.y), Math.cos(o.rotation.y - p.rotation.y)), o.rotation.z * (1 - k));
+  o.visible = o.visible && p.visible;
+}
+
 const BOARD = { x: 2.0, z: -0.1, ry: -0.18 };
 function board() {
   const g = new THREE.Group();
@@ -719,7 +731,8 @@ function board() {
     [0, { r: -1.57 }], [2.7, { r: -1.57 }], [3.4, { r: -2.7 }], [5.1, { r: -2.7 }], [5.6, { r: -4.4 }], [6.0, { r: -4.4 }], [6.7, { r: -2.45 }], [9.2, { r: -2.45 }], [10.4, { r: -0.35 }], [14.1, { r: -0.35 }], [14.7, { r: 1.57 }],
   ]);
   const to = v3();
-  g.draw = (far, inK, u, clock, second) => {
+  g.draw = (far, [off, comes], u, clock) => {
+    const inK = 1 - off;
     g.visible = inK > 0.002;
     if (!g.visible) return;
     what.position.set(BOARD.x + far + 6.5 * (1 - inK), 0, BOARD.z);
@@ -744,7 +757,7 @@ function board() {
     sheet.position.set(...mine.map((c, i) => mix(c, [to.x, to.y, to.z][i], hangs)));
     // (Its front towards whoever has it: so it hangs with that side to us, and they never let go of its edges.)
     sheet.rotation.set(0.25 * (1 - hangs), mix(s.r + Math.PI, BOARD.ry, hangs), askew * hangs);
-    sheet.visible = second > 0.02 && (hangs === 1 || s.x < 6.4);
+    sheet.visible = inK > 0.02 && (hangs === 1 || s.x < 6.4);
     pin.visible = !first || v > 7.6;
     const has = first ? 1 - seg(v, 7.55, 8.1) : span(v, 6.9, 7.4, 8.2, 8.7);
     const pins = first ? span(v, 7.2, 7.55, 7.7, 8.1) : 0;
@@ -752,8 +765,10 @@ function board() {
       hold(p.rest[0], [[has, near(p, sheet, 0.31, -0.05, 0.03)], [shows, [-0.62, 1.0, 0.1]]]),
       hold(p.rest[1], [[has, near(p, sheet, -0.31, -0.05, 0.03)], [pins, near(p, sheet, 0, 0.29, 0.08)]]),
     );
-    p.visible = s.x < 6.5 && second > 0.02;
-    onFoot(p, 1 - second, 1, true);
+    p.visible = s.x < 6.5 && inK > 0.02;
+    onFoot(p, off, 1, comes);
+    if (hangs < 0.5) takes(p, sheet, off, 0, 0.78, 0.5);
+    return shows * inK;
   };
   return g;
 }
@@ -832,12 +847,13 @@ function crate() {
   const tip = v3();
   // From the left, past the recording, round the table; the box; and back out.
   const way = poses([
-    [0, { x: -7, z: 2.2 }], [3.4, { x: -0.55, z: 1.75 }], [5.0, { x: -0.55, z: 1.75 }], [5.9, { x: CRATE.x - 0.7, z: 0.45 }, ease.sine], [6.7, { x: CRATE.x + 0.7, z: 0.45 }, (k) => k], [7.2, { x: CRATE.x + 1.15, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.15, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
+    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.45 }, ease.sine], [6.7, { x: CRATE.x + 0.7, z: 0.45 }, (k) => k], [7.2, { x: CRATE.x + 1.15, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.15, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
   ]);
   const turn = poses([
     [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.4, { r: 1.5 }],
   ]);
-  g.draw = (far, inK, u, clock, second) => {
+  g.draw = (far, [off, comes], u, clock) => {
+    const inK = 1 - off;
     g.visible = inK > 0.002;
     if (!g.visible) return;
     what.position.set(CRATE.x + far + 6.5 * (1 - inK), 0, CRATE.z);
@@ -862,19 +878,67 @@ function crate() {
     can.position.set(...carried.map((c, i) => mix(c, over[i], lifts)));
     can.position.y += w * 0.02 * Math.sin((s.x + s.z) * 3.8);
     can.rotation.set(0.95 * pours, mix(s.r, -1.57, lifts), 0);
-    can.visible = second > 0.02 && Math.abs(s.x) < 6.8;
+    can.visible = inK > 0.02 && Math.abs(s.x) < 6.8;
     can.updateMatrixWorld(true);
     can.localToWorld(tip.set(0, 0.14, 0.4));
     water.set((i, at_) => {
       const k = (v * 1.7 + i / 16) % 1;
       const fell = v - k / 1.7; // when this drop left
-      if (fell < 7.95 || fell > 10.0) return 0;
+      if (fell < 7.95 || fell > 10.0 || inK < 0.95) return 0;
       at_.set(tip.x - 0.12 * k + (rnd(i) - 0.5) * 0.12, tip.y - (tip.y - CRATE.y - H) * k * k, tip.z + (rnd(i + 9) - 0.5) * 0.1);
-      return seg(k, 0, 0.12) * (second > 0.02 ? 1 : 0);
+      return seg(k, 0, 0.12) * (inK > 0.02 ? 1 : 0);
     });
     p.hands(p.rest[0], hold(near(p, can, 0, 0.24, 0), []));
-    p.visible = Math.abs(s.x) < 6.9 && second > 0.02;
-    onFoot(p, 1 - second, -1, true);
+    p.visible = Math.abs(s.x) < 6.9 && inK > 0.02;
+    onFoot(p, off, 1, comes); // (to the right, as the table does: to the left they went through it)
+    takes(p, can, off, 0.44, 0.52, 0.2);
+    if (off > 0) p.hands(p.rest[0], hold([0.44, 0.76, 0.2], []));
+    return Math.max(pours, sees) * inK;
+  };
+  return g;
+}
+
+// ── and who is still watching ─────────────────────────────────────────
+/** Philadelphia and Melbourne: they have not got there yet, but they are at it. Two before the recording, and they talk about what they see. */
+const WATCH = [{ x: -2.3, z: 0.45, r: 2.1, tone: ROLE.nurse }, { x: -1.45, z: 1.08, r: 2.6, tone: ROLE.other }];
+const TALK = improv({ asks: [3.4, 4.6], points: [3.6, 5], tells: [3.8, 5.4], nods: [2.2, 3] }, { seed: 48, pause: [1.2, 3.6] });
+function watchers() {
+  const g = new THREE.Group();
+  const two = WATCH.map((who, i) => actor({ tone: who.tone, size: i ? 1.04 : 0.98 }));
+  const says = two.map(() => chat(0.72));
+  g.add(...two, ...says);
+  const to = v3();
+  /** `aside`: how far to the left the recording stands; `calls`: over there something is to be seen. */
+  g.draw = (far, [off, comes], aside, clock, calls, screen) => {
+    g.visible = off < 0.999;
+    if (!g.visible) return;
+    const it = TALK(clock);
+    const w = whole(it, 0.5, 0.6);
+    const one = it.r(3) < 0.5 ? 0 : 1; // whose turn it is
+    const is = (name) => (it.is === name ? w * (1 - calls) * (1 - clamp(off * 6)) : 0);
+    two.forEach((p, i) => {
+      const who = WATCH[i];
+      const own = life(clock, 670 + i);
+      const mine = i === one;
+      const speaks = is('asks') + is('tells');
+      // To each other when one speaks; to the board, or the plant, when there is something.
+      const other = (i ? 0.95 : -0.95) * (mine ? 0.75 : 1) * speaks;
+      const there = (i ? -0.9 : -0.6) * calls;
+      const nod = is('nods') * 0.35 * Math.max(0, Math.sin(it.k * 6)) + (mine ? 0 : is('tells') * 0.3 * Math.max(0, Math.sin(it.k * 5)) * seg(it.k, 1.4, 2));
+      const points = mine ? is('points') : 0;
+      const busy = clamp(speaks + points + calls + is('nods'));
+      stands(p, { x: who.x - aside + far, z: who.z, turn: who.r + 0.25 * other + 0.3 * there, look: 0.75 * other + 0.7 * there, down: nod, lean: 0.35 * points + 0.2 * (mine ? 0 : is('points')) + 0.15 * (mine ? is('asks') : 0) }, own, 1 - busy);
+      const hand = i ? 1 : 0;
+      p.updateMatrixWorld(true);
+      const spot = p.parts.upper.worldToLocal(to.set(screen.x - 0.35 + far, 1.75, screen.z + 0.3).add(g.getWorldPosition(v3())));
+      const reach = spot.setLength(1.12).toArray();
+      p.hands(
+        hold(p.rest[0], [[hand ? 0 : points, reach], [mine ? is('tells') : 0, [-0.42, 0.8 + 0.05 * Math.sin(it.k * 4.2), 0.42]]]),
+        hold(p.rest[1], [[hand ? points : 0, reach], [mine ? is('asks') : 0, [0.42, 0.85, 0.42]]]),
+      );
+      onFoot(p, off, -1, comes);
+      says[i].say(to.set(p.position.x, 1.5 * p.size, p.position.z + 0.1), mine ? speaks : 0);
+    });
   };
   return g;
 }
@@ -887,7 +951,8 @@ export default function changed({ scene }) {
   const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const places = [leiden(), vienna(film), board(), crate()];
-  group.add(...places);
+  const still = watchers();
+  group.add(...places, still);
 
   return {
     group,
@@ -935,8 +1000,9 @@ export default function changed({ scene }) {
       const two = places[1].draw(far, ...gone(1), own(1), clock, left || t - entered > 0.5 ? 0 : 1 - seg(t, 3.1, 4.2, ease.sine));
       if (unit < 2 && t > JOURNEY && gone(unit)[0] < 0.05) tells.now = (unit ? two : one) ?? -1;
       // Whoever wants to know comes on foot by themselves; in the middle of it they leave when we do.
-      places[2].draw(far, 1 - gone(2)[0], own(2), clock, 1 - gone(2)[0]);
-      places[3].draw(far, 1 - gone(3)[0], own(3), clock, 1 - gone(3)[0]);
+      const calls = Math.max((places[2].draw(far, gone(2), own(2), clock) ?? 0) * W[2], (places[3].draw(far, gone(3), own(3), clock) ?? 0) * W[3]);
+      const stay = unit > 1 && prev > 1; // from the one to the other: the same two
+      still.draw(far, stay && out < 0.99 ? [0, false] : unit > 1 ? gone(unit) : prev > 1 ? gone(prev) : [1, false], 0.6 * (W[3] / Math.max(W[2] + W[3], 0.01)), clock, calls, hero);
     },
   };
 }
