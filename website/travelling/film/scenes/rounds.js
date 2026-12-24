@@ -3,7 +3,8 @@
  *
  * JOURNEY. The camera is on (`offer`), and the thought went in behind it.
  * They start it, and walk on; what it sees goes
- * ahead of them as a pyramid of light. We go after them, into the back of
+ * ahead of them as a pyramid of light, and in its frame is what somebody
+ * real saw through theirs. We go after them, into the back of
  * their head, and out through the lens.
  * PLACE. The corridors, as they see them. They walk about, left, right,
  * on, look round corners and at whoever stands there, for as long as you
@@ -17,6 +18,7 @@ import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
 import { jumps, steps, sway } from '../handheld.js';
 import { thinker } from '../thinker.js';
 import { MIDDLE } from './beside.js';
+import { broll } from '../broll.js';
 
 /** When we go into the head, and are in it. */
 const IN = [2.4, 3.05];
@@ -42,6 +44,7 @@ function beam() {
     m.quaternion.setFromUnitVectors(v3(0, 1, 0), b.clone().sub(a).normalize());
     return m;
   };
+  [ink, edge].forEach((m) => (m.depthWrite = false));
   g.add(sides, ...corners.map((c) => rod(v3(), c, 0.005, ink)), ...corners.map((c, i) => rod(c, corners[(i + 1) % 4], 0.011, edge)));
   g.show = (k, seen, framed) => {
     g.visible = k > 0.01 && framed > 0.01;
@@ -61,6 +64,12 @@ export default function rounds({ scene }) {
   const sees = beam();
   sees.position.set(0, 0.17, 0.37);
   maker.parts.head.add(sees);
+  const real = broll('sees', { h: SIGHT.h * 2, round: 0.004, solid: true });
+  real.renderOrder = 1;
+  real.position.z = 0.99;
+  real.rotation.y = Math.PI; // to whoever looks along with them
+  sees.children.slice(1).forEach((o) => (o.renderOrder = 2)); // over the light, and its frame over it
+  sees.add(real);
   const inner = headcam(scene);
   const lens = { ...inner, of: 'rounds', on: false, whole: false };
   const eye = v3();
@@ -96,6 +105,9 @@ export default function rounds({ scene }) {
         }, clock);
       }
       sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - clamp(out * 3) : 0);
+
+      // (Ready before it is asked for; and it goes as we go in.)
+      real.plays(again ? 99 : left ? 0 : t - 0.75, left ? 0 : 1 - seg(t, IN[0] + 0.25, IN[1] - 0.05));
 
       // ── what it sees ──
       const came = left ? 0 : inner.take(group);

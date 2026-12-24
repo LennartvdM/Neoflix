@@ -322,13 +322,14 @@ does the very same thing, and in time with them. Each plays once and is gone for
 as long as you are there (the owner: "their job was to show evidence of real
 life people and that's all they ever had to do"), two to three seconds. Never sound, one to a
 scene. It is the only thing in the film that is not in its inks.
-At `offer`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
+At `offer`, `rounds`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
 one up like that, seen from the camera.
 
 ### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is
   a camera. They walk on, what it sees going ahead of them as a pyramid of
-  light. We go after them and into the back of their head.
+  light; in its frame, for two seconds, what somebody real saw through theirs
+  (`broll.js`). We go after them and into the back of their head.
 - *Place* (the owner, 2026-12-22: "the doctor can roam the corridors at
   random in a loop until the user scrolls forwards"). A hospital without an
   end (`corridors.js`): one crossing over and over, left, right or on, a

@@ -29,6 +29,7 @@ still() { sheet "$1" "session/$2.webp" "session/$2.webp" 284 160; }
 
 clip glasses 0 2.6 160 284
 clip setup 0 5.7 304 160
+clip sees 0 2.2 248 160
 still films p003
 still plans p013
 still asks p034

@@ -7,9 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **More footage** (132): moving, once the film's own file is here (For the owner).
-  `opzetten tobii bril.mp4` in the toolbox has a real walk seen through the glasses
-  (39–46 s): try it at `onfilm` or in the corridor. Two of the film's stills (p032, p061)
+- **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
@@ -57,6 +55,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 133. What the glasses really see
+Going on with "start integrating these glimpses of real footage". Expected: two seconds in which the frame before his brow, that was empty, says "this is what it looks like, for real".
+- **The real view through the real glasses** (`sees`), out of the toolbox's own clip of putting them on: up from the table, the room, and round to a colleague. It fills the frame that goes ahead of
+  him, and drops out of focus as we go in through the lens; behind it are the drawn corridors. No patient is in view: the incubator is under its cover.
+- Brighter than it was filmed: it was dark in there, and beside this film it read as a black hole. The one place where the colours are not as they were.
+- Lines of the floor ran through it: a shot that is `solid` hides what is behind it.
+- On a phone its right-hand side falls outside the picture for part of the hop, as the frame did.
+- All cuts now come out of one script, `scripts/broll-cut.py`.
+**Kept.**
+
 ### 132. More of the real thing, through a lens that finds its focus
 The owner: "lets start integrating these glimpses of real footage into it"; on the one there was: it "is fading out too slowly, like we're remembering someone who has passed away"; "just shots of
 slice of life impressions that serve as evidence that this isn't theoretical".
@@ -64,7 +72,7 @@ slice of life impressions that serve as evidence that this isn't theoretical".
   wall (`plan`, p013: "The woman drawing on the white board is scheduling a meeting"; it stood at `notes` first); round the table (`together`, p126). Two or three seconds each, once.
 - **Tried: a print**, white edge, a little crooked, flicked in and out. Quick, but still a postcard. **Dropped** for the owner's own: "a fade + blur (baked) … a camera sliding in and out of focus rather
   than a fading postcard of better days". In 0.75 s from blur to sharp, with one small hunt as autofocus does; out in 0.5. The blur is baked (`scripts/broll-soft.sh`), 10 to 20 KB a shot.
-- **The glasses are recut** (`scripts/broll-glasses.py`): "slightly too awkward for the slick animation … though the awkward fumbling is also excellent bleed material for blurs and fades". From 7.6 to 2.7 s:
+- **The glasses are recut** (`scripts/broll-cut.py`): "slightly too awkward for the slick animation … though the awkward fumbling is also excellent bleed material for blurs and fades". From 7.6 to 2.7 s:
   they are picked up; the fumbling goes by in half a second, run together and out of focus; they are on, and the eyes come up, as the drawn camera goes on.
 - Found on the way: a clip that ran ahead of the film on a slow machine jumped back; it waits now. And a photograph that is told "over" while the stage makes the scenes ready never shows.
 - `film-strip.mjs` waits for photographs now. Not in a strip: a clip that moves.

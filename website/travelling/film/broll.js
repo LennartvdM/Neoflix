@@ -38,6 +38,7 @@ import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
 export const BROLL = {
   glasses: { ratio: 360 / 640, lasts: 2.65 },
   setup: { ratio: 640 / 336, lasts: 5.9 }, // sets the camera up, seen from the camera; lets go of it at 4.2
+  sees: { ratio: 640 / 412, lasts: 2.25 }, // through such glasses: up from the table, the room, round to a colleague
   // From the researcher's session film, of which we have single pictures only: so these are photographs.
   films: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p003' }, // the camera runs: they are in it themselves, and the room behind them
   asks: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p034' }, // before a screen, chin on the hand, and a colleague beside them
@@ -50,7 +51,7 @@ const ROOM = 0.2; // round it, in parts of its height: out of focus its edge is 
 /** How far out of focus, 0 to 1: it is there, not quite, and there. */
 const finds = (k) => (1 - clamp(k / 0.62)) ** 1.6 + 0.2 * Math.sin(Math.PI * clamp((k - 0.62) / 0.38)) ** 2;
 
-export function broll(name, { h = 4, round = 0 } = {}) {
+export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
   const { ratio, still, lasts } = BROLL[name];
   const uniforms = {
     map: { value: null },
@@ -131,7 +132,7 @@ export function broll(name, { h = 4, round = 0 } = {}) {
     if (!over && second > -4 && !asked) fetch_();
     uniforms.k.value = k;
     uniforms.blur.value = uniforms.blurs.value ? blur : 0;
-    o.material.depthWrite = !round && k >= 1 && blur < 0.4; // (once it is there, no line of what is behind it runs through it)
+    o.material.depthWrite = solid && k >= 1 && blur < 0.4; // (once it is there, no line of what is behind it runs through it)
     uniforms.row.value = goes < 1 ? 0 : 1; // (the sheet's lower row is what it ends with)
     if (!round) o.scale.setScalar(1 + 0.05 * blur); // a lens that focuses breathes
     o.visible = k > 0.003 && !!uniforms.map.value;
