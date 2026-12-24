@@ -63,7 +63,9 @@ export function plays(film, lens, group, { t, entered, out, left, clock }, { sta
   const melt = Math.max(1 - pic, t - entered > 0.5 ? came * (1 - seg(entered, 0.3, 0.9)) : 0, clamp(out * 3));
   lens.on = film.holds(group) && melt < 0.995;
   if (film.holds(group)) {
-    if (!left) film.on(clock);
+    // On pause it stands still, too.
+    if (!left && how.stops > 0.5) film.at(film.time().t, film.time().clock, clock);
+    else if (!left) film.on(clock);
     film.show({ melt, lit: 0, ...how });
   }
   return { deep: mix(1, SCREEN_DEEP, flat), doing: 1 - flat, hands: 1 - Math.max(seg(t, 0, 0.4), was), glass: 1 - flat, light: 0.5 * (1 - flat), stand: stand * Math.max(seg(t, 0.8, 1.7), was) };

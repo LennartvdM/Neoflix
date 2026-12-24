@@ -14,7 +14,7 @@ import { cellOf, isSnug, STAGE } from './world.js';
  * into it (a scale round that room). In a window that is not so wide the
  * questions are the floors, and the units stand side by side.
  */
-const headlineOf = (q, u) => answerOf(q, u).h;
+const headlineOf = (q, u) => answerOf(q, u).brief ?? answerOf(q, u).h; // (`brief`: where the title is too long for a room)
 const BOX = { x: 40, y: 100, foot: 116, name: 104, roof: 46, open: 330 };
 const TOWER = { x: 40, y: 124, foot: 116, nr: 52, roof: 40, open: 1.7 }; // `open`: times as high as the others
 

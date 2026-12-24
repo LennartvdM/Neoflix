@@ -685,6 +685,18 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__under a:hover { text-decoration-color: currentColor; }
 .trv-words__under a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .trv-words__under small { margin-left: 6px; font: 400 13px var(--text); color: var(--ink-soft); }
+.trv-words__aside { margin-top: 18px !important; padding: 13px 16px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); box-shadow: var(--shadow); font: 400 15px/1.45 var(--text); color: var(--ink-soft); text-align: left; animation: trv-appear 0.8s ease-out both; }
+.trv-words__aside b { display: block; margin-bottom: 3px; font: 500 16.5px/1.3 var(--display); color: var(--brand); }
+.trv-words__aside a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.trv-words__aside small { display: block; margin-top: 6px; font: 400 12.5px var(--text); color: var(--ink-mute); }
+.snug .trv-words__aside { padding: 10px 13px 11px; font-size: 14px; line-height: 1.4; margin-top: 12px !important; }
+.snug .trv-words__aside + .trv-words__under { margin-top: 14px !important; }
+/* A low window: smaller, and what it rests on waits (it is in the header too). */
+@media (max-height: 800px) {
+  .trv-words__aside { margin-top: 12px !important; padding: 9px 13px 10px; font-size: 13.5px; line-height: 1.4; }
+  .trv-words__aside b { font-size: 15px; }
+  .trv-words__aside + .trv-words__under { display: none; }
+}
 .trv-words__film { display: flex; align-items: center; gap: 14px; margin: 22px 0 0; animation: trv-appear 0.8s ease-out both; text-align: left; }
 .trv-words__film i { flex: none; border-radius: 10px; background-repeat: no-repeat; box-shadow: 0 0 0 3px #fff, var(--shadow); }
 .trv-words__film figcaption { font: 400 14.5px/1.38 var(--text); color: var(--ink-soft); }
@@ -727,7 +739,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line .trv-console__units { left: 474px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
-.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: 158px; white-space: normal; font-size: 11px; line-height: 1.2; }
+.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: 158px; white-space: normal; font-size: 11px; line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
+.snug .trv-words__label { font-size: 14px; }
 .snug .line .trv-console__switch { left: 700px; }
 .snug .line.published .trv-console__switch { left: auto; right: 74px; }
 
@@ -789,6 +802,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-words__film figcaption { font-size: 23px; }
 .pocket.upright .trv-words__b,
 .pocket.upright .trv-words__parts { margin-top: 14px !important; }
+.pocket.upright .trv-words__aside { margin-top: 18px !important; padding: 16px 20px 18px; border-radius: 20px; font-size: 25px; line-height: 1.36; }
+.pocket.upright .trv-words__aside b { font-size: 27px; }
+.pocket.upright .trv-words__aside small { font-size: 20px; }
+.pocket.upright .trv-words__aside + .trv-words__under { display: none; }
 .pocket.upright .trv-words__film,
 .pocket.upright .trv-words__under { margin-top: 10px !important; }
 .pocket.upright .trv-words__parts li { padding: 6px 0; }

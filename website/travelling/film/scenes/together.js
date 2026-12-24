@@ -28,7 +28,7 @@
  * about how to handle that meeting which isn't fun").
  */
 import * as THREE from 'three';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { ROOMS } from '../operator.js';
 import { INK, HEAD, clamp, clay, ease, grow, mix, pill, seg, span, thread, v3, voice } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -239,7 +239,7 @@ export default function together({ scene }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
-      photo.plays(again ? 99 : now + 1.5, 1 - clamp(out * 6));
+      photo.plays(again ? e - AGAIN : now + 1.5, 1 - clamp(out * 4));
       photo.position.set(3.0 + (left ? 0 : away), 3.9, -3.2);
       const here = 1 - out;
       const act = LIVES(Math.max(now - DONE, 0));

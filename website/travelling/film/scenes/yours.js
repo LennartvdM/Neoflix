@@ -33,7 +33,7 @@ import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { hold, poses } from '../acting.js';
 import { steps } from '../handheld.js';
 import { improv, whole } from '../improv.js';
@@ -189,9 +189,8 @@ export default function yours({ scene }) {
       pane.position.z = face - 0.03;
       film.position.z = face + 0.03;
       film.melt(1 - seg(t, ON + 0.1, ON + 0.8) * enter);
-      // Who comes back here has seen it: `entered` is behind `t` then.
       real.position.z = face + 0.1; // over the recording, that is still melting
-      real.plays(again ? 99 : t - REAL, enter);
+      real.plays(again ? entered - AGAIN : t - REAL, enter);
       on.position.set(w / 2 - 0.36, h / 2 - 0.36, face + 0.02);
       const lamp = seg(t, ON, ON + 0.3);
       grow(on, lamp * (0.85 + 0.15 * wave(clock, 1.8)));

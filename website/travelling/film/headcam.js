@@ -23,6 +23,7 @@
  *   cam.take(group)              from here on the first picture hangs in this scene
  *   cam.hang(box)                on the front of the box (the hero), wherever that goes
  *   cam.panes[1..3]              the others', each as large as a screen
+ *   cam.sight(w, h)              a pane of that size with the first picture on it, as large as when it is all there is to see
  *   cam.thought                  the same, in the shape of a thought (thinker.js)
  *   cam.at(t, clock)             second t of the recording; cam.on(clock): it just goes on
  *   cam.roam(clock)              or: it walks the corridors, without end; cam.door(clock): and takes the nearest door
@@ -627,6 +628,28 @@ function recorder(outer) {
       return came;
     },
     holds: (group) => holder === group,
+    /** What it takes in, in a frame ahead of it (`rounds`): whoever then goes in through the lens is in that very picture. */
+    sight(w, h) {
+      const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { ...Object.fromEntries(['map', 'mid', 'halfOf', 'ratio', 'fish', 'wide'].map((k) => [k, look[k]])), holds: { value: new THREE.Vector2(w / h, 1).multiplyScalar(LOOSE) }, k: { value: 0 } },
+        vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+        fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf,holds; uniform float ratio,fish,wide,k; varying vec2 vU;
+          void main(){
+            // As much of it as there is on both sides of the middle: on a phone that is less.
+            vec2 most=min(mid,1.-mid)/halfOf*vec2(ratio,1.); vec2 p=(vU-.5)*2.*holds*min(1.,min(most.x/holds.x,most.y/holds.y));
+            gl_FragColor=vec4(texture2D(map,mid+p/vec2(ratio,1.)*halfOf*(1.+fish*dot(p,p))/wide).rgb,k);
+            #include <colorspace_fragment>
+          }`,
+      }));
+      o.show = (k) => {
+        o.visible = k > 0.004;
+        o.material.uniforms.k.value = k;
+        o.material.depthWrite = k >= 1; // (and nothing behind it runs through it)
+      };
+      return o;
+    },
     /** Whether there is anything on that one yet: until then it is black. */
     has: (n) => last[n] > -9,
     /** How much of the window it is before, past its own edges. */

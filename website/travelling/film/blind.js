@@ -1,6 +1,6 @@
 /**
  * blind.js — what can hang on the screen the recording is on: a blind, for
- * when it is not to be seen, and three plates for three times yes (scenes/asks.js).
+ * when it is not to be seen, and three plates for the three times that is asked (scenes/asks.js).
  *
  * It belongs to the screen, as its foot does (stand.js): it goes where that goes, and
  * is rolled away on the way out. While it was its scene's, it stayed hanging in the

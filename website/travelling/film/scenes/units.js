@@ -25,7 +25,7 @@ import { grasp, hold, poses } from '../acting.js';
 import { glances, improv } from '../improv.js';
 import { MEETS, thinker } from '../thinker.js';
 import { bake, together } from './changed-bits.js';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { near } from './round.js';
 import { facing } from './together.js';
 
@@ -322,7 +322,7 @@ export default function units({ scene }) {
         who.put({ ...s, ...hands, size: 1, bubble: 0, cam: 0, mask: 0 }, clock);
       }
 
-      photo.plays(again ? 99 : now - 0.7, 1 - clamp(out * 6));
+      photo.plays(again ? e - AGAIN : now - 0.7, 1 - clamp(out * 4));
       photo.position.set(-2.2 + there, 3.45, -2.4);
 
       // (Whoever holds the camera: operator.js.)

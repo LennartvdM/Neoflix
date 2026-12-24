@@ -315,21 +315,23 @@ someone claps, alone; the pale one, who thought of it, looks at us.
 
 Snippets of the researcher's film and of the toolbox's own clips, large,
 behind the actors, in their own colours, seen through a lens that finds its
-focus: a blur, sharp within the second, and out of focus again. Never a slow
+focus: a blur, sharp within the second, and out of focus again. The lens does that live, over the moving picture (`KEYS`),
+and only once in and once out: a cut has to fall while it is sharp and calm, at least half a second from either. (A blur baked into
+the clip as well, or a still of another moment under it, reads as a misplaced keyframe.) Never a slow
 fade, never a print: that is a memory, and this is happening. "Mainly there to
 prove that humans are already doing it": so only where someone in the scene
-does the very same thing, and in time with them. Each plays once and is gone for
-as long as you are there (the owner: "their job was to show evidence of real
+does the very same thing, and in time with them. Each plays once a visit, and again the next time you come by, from
+either side (`AGAIN`); then it is gone for as long as you are there (the owner: "their job was to show evidence of real
 life people and that's all they ever had to do"), two to three seconds. Never sound, one to a
 scene. It is the only thing in the film that is not in its inks.
-At `offer`, `rounds`, `units`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
+At `offer`, `units`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
 one up like that, seen from the camera.
 
 ### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is
   a camera. They walk on, what it sees going ahead of them as a pyramid of
-  light; in its frame, for two seconds, what somebody real saw through theirs
-  (`broll.js`). We go after them and into the back of their head.
+  light; in its frame are the very corridors they walk (`sight` in `headcam.js`; the owner, 2026-12-24:
+  "the actual corridors he walks through"). We go after them and into the back of their head, and are in that same picture.
 - *Place* (the owner, 2026-12-22: "the doctor can roam the corridors at
   random in a loop until the user scrolls forwards"). A hospital without an
   end (`corridors.js`): one crossing over and over, left, right or on, a
@@ -526,9 +528,12 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   there a moment. Then we draw back, and that was a picture on the
   screen. Then the next, and it moves up. The room is the same in all four: **the
   answer is which cameras there are, and what they have in their picture.**
-- *Leiden: "Every birth, hands only."* Two, on
-  either side, so close that there are hands and a child and hardly a face; the monitor; and
-  the room camera, for when somebody brings a line.
+- *Leiden: "We add the monitor."* It puts one picture together (the owner, 2026-12-24: "about assembling footage to
+  enrich it, like by adding monitor data", and "that same scene to convey the point … in regards to privacy").
+  The hands, close; under them, as wide as the screen, what the monitor says, written as it comes: **the hand squeezes
+  the balloon and the line goes up**. Beside the hands the room, with a voice. Then the room goes out of focus, for that is where one
+  can be recognised, and goes; the hands and what they did stay sharp (`COMPOSED`, `together_`). It is what their paper shows (Paper 1, figure 2).
+  When both have been told, in the words: "Wait, do I have to become a film director?" (`aside`; our own note, and it says so).
 - *Everybody has a post* (the owner, 2026-12-23: "disciplined and purposeful and restrained, only moving
   when they need to … More like the bridge of a navy vessel on their stations"). One at the head
   and one across have their hands on the child, and stay. One at the counter, one behind the trolley, one at the
@@ -554,14 +559,14 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
 - Ends: HOME, with the screen; what is next puts its own recording on it.
 
 ### firstlook: "Who sees it first?"
-- *Journey.* The screen goes to sleep. Nobody has looked yet. Footsteps:
-  someone comes.
+- *Journey.* The recording stops: a pause sign on it, once it stands there. Nobody has looked yet. (It used to go to sleep under a
+  blue veil, with footsteps as rings on the floor. The owner: "I don't understand why the screen mutes".)
 - *Leiden: "The people in it."* Whoever is in the picture walks out at its
   edge and comes round from behind the screen, with the one who wore the
   camera; they turn round and look at themselves. The one who guides stands
   beside them, a little back. Then they decide: a row of seats for the
   others, or the screen off.
-- *Vienna: not said.* The screen asleep, an empty seat before it.
+- *Vienna: not said.* The recording on pause, an empty seat before it.
 - *Philadelphia: "Whoever wants to."* Several come and go: one sits down
   before it alone, in his own time; others walk on to a group.
 - *Melbourne: "One to one."* Two seats, two people, the recording between
@@ -574,8 +579,9 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   third, and the box grows into a screen while rows of seats fill with
   people coming from both sides.
 - *Leiden: "Doctors and nurses, together."* A lecture theatre (the owner: "not on
-  a flat floor"): four rows with desks, each a step higher. For another unit it sinks
-  into the floor. Thirty seats and seventeen people, sat down as in any lecture hall (the owner: "some
+  a flat floor"): four rows with desks, each a step higher. **It builds itself** (the owner, 2026-12-24: "assemble or flow out of the ground like a
+  Red Alert building"): out of the floor a block, that folds open to both sides, out of that the next, then the desks, then the seats from the
+  middle; and only then do they walk in (`build`). To another unit and back it sinks and rises whole, with everybody on it (`rise`). Thirty seats and seventeen people, sat down as in any lecture hall (the owner: "some
   participants cluster some disperse arbitrarily"): a few together, a few alone, hardly anybody at the front,
   empty chairs between (`HALL`, `FREE`), the two tones mixed all through. (They come at the nurses'
   handover: one shift comes in as the other goes.) Whoever says something has
@@ -601,7 +607,7 @@ should feel all nearby"; "Find the narrative, the plot in it".) You are not the 
 - **The same two parents** all through it: they are asked, they are there when the days
   are counted, and last they sit there with their child and see it. That is where it goes:
   the chapter ends on them, not on a term of keeping.
-- **A line leads in** (`lead` in `places.js`), and the lines read on their own: First, the cameras. Then
+- **A line leads in** (`lead` in `places.js`), and the lines read on their own: First, what goes in the picture. Then
   somebody has to watch it. And then everybody does. But you're not the only one in it. And then
   there's the family. Now look after it. There's one more audience. Was it worth it?
 
@@ -625,10 +631,13 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   calendar counts to 28: down goes the blind, and he asks again.
 - *Melbourne: "To teach, we don't have to ask."* It plays. Someone comes for a study, someone for a
   hall; for each he asks. A yes is a small copy to take along.
-- *staff, Leiden: "We ask them three times."* With the camera in his hand, with the
+- *The doctor has a clipboard*, always, in his left hand on our side (the owner, 2026-12-24); what he does, he does with
+  his right. It is also the sheet that is held out and signed.
+- *staff, Leiden: "Three opportunities to opt out."* With the camera in his hand, with the
   recording, with the others there to see it. Three plates, three ticks. (The
   third time she looks at us first.) In one round of three somebody says no: the
-  blind stays down. No blame, no drama.
+  blind stays down. No blame, no drama. And three is how often he asks, not where it ends (the owner: "people have the right to
+  opt out in hindsight as well"): they are all watching it, and one of them would rather not after all. A nod, and it is gone.
 - *Vienna: "We ask, they say so."* The one says it, the other says it. Later both begin
   to speak, and both stop.
 - *Philadelphia: "We let them know."* He says it, they nod. When someone from

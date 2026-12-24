@@ -13,6 +13,8 @@
  *
  *   through   somebody, or the recording, goes through something solid: a wall, a door, a cabinet, a board, somebody
  *             (ground they share while the one moves past the other; who sits on a chair does not go through it)
+ *   into      one thing is in another: a cable in a table, a lamp in a cupboard (the owner, the same day, of the tube that went
+ *             through the table and the child: "I don't trust your intersect logger". It had only looked at people and the recording)
  *   pops      something that is there all at once, or gone all at once, in the middle of the picture
  *   bare      a recording that does not reach the edge of its screen
  *
@@ -52,11 +54,11 @@ const MEANT = [
   [/recording # × kept #(2|16|20|21)$/, 'a loose leaf of the calendar, or the duster, brushes past it', 0.06],
   [/recording # × onfilm person/, 'his hands are on it, and it is before his face', 0.09],
   [/recorded picture/, 'the collage takes turns'],
-  [/moment:0 moment #[01] is there/, 'the visit opens: they grow'],
-  [/moment:0 \(back\) moment #1 is there/, 'the cable: it grows out of the monitor (how far is in its shader, not to be measured here)', 0.19],
+  [/moment:0 moment (cable )?#[01] is there/, 'the visit opens: they grow'],
+  [/moment:0 \(back\) moment cable #1 is there/, 'the cable: it grows out of the monitor (how far is in its shader, not to be measured here)', 0.19],
   // Looked at, 2026-12-24, on photographs: nothing of it is to be seen in the window.
-  [/recorded:\d( \((back|here)\))? (building recording #|recorded #10|firstlook #8) is/, 'one dissolves into the other, or the collage lies over it', 0.45],
-  [/firstlook #8 is/, 'the cover over the picture: it is clear by then', 0.32],
+  [/recorded:\d( \((back|here)\))? (building recording #|recorded #10|firstlook #1) is/, 'one dissolves into the other, or the collage lies over it', 0.45],
+  [/firstlook #1 is/, 'the cover over the picture: it is clear by then', 0.32],
   [/room #[03] is/, 'the steps come up behind who sits there already', 0.37],
   [/room #[1567] is/, 'behind who sits there, or the picture; or at the very edge', 0.11],
   [/shown #3 is/, 'the second screen, beside the window on a phone', 0.25],
@@ -69,6 +71,14 @@ const MEANT = [
   [/packet #0 is gone|wider #5 is there/, 'gone small by then; or beside the window', 0.21],
   [/together #[45] is|teach #10 is|teach person #\d is there|offer #4 is there/, 'behind the table; or at the very edge of the window', 0.04],
 ];
+
+const WALLS = '(building #0\\.[0-9]+(\\.[0-9]+)?|(peer|desk|plan) #[05]\\.[0-6])';
+MEANT.push(
+  // One thing in another. (Looked at on photographs, 2026-12-24.)
+  [new RegExp(`${WALLS} × ${WALLS}$`), 'one length of wall runs on into the next, a window into its frame; behind the haze it is one wall'],
+  [/kept #16 × kept #19/, 'the duster goes over the calendar', 0.17],
+  [/packet #(0\.4|1\.4) × packet #(0\.5|1\.5)/, 'the case: its lid, and who sits on it to get it shut', 0.16],
+);
 
 const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units'];
 const ASK = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
@@ -123,12 +133,13 @@ const { outputFiles } = await build({
           titles.set(o, s); return s;
         };
         // ── what is solid: its triangles, in its own measure ──
-        const shape = (m) => (m.geometry.userData.flat ??= (() => {
+        const shape = (m) => { const g = m.geometry; const v = g.attributes.position.version; if (g.userData.of !== v) { g.userData.of = v; g.userData.flat = g.userData.dots = null; } return (g.userData.flat ??= (() => {
           const at = m.geometry.attributes.position; const ix = m.geometry.index; const n = ix ? ix.count : at.count; const out = new Float32Array(n * 3);
           for (let i = 0; i < n; i += 1) { const j = ix ? ix.getX(i) : i; out[i * 3] = at.getX(j); out[i * 3 + 1] = at.getY(j); out[i * 3 + 2] = at.getZ(j); }
           m.geometry.computeBoundingBox(); m.geometry.computeBoundingSphere(); return out;
-        })());
-        const solid = (m) => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && m.geometry.attributes.position && !m.material.isShaderMaterial && !m.material.isShadowMaterial && !(m.material.transparent && m.material.opacity < 0.9) && m.name !== 'hand l' && m.name !== 'hand r';
+        })()); };
+        const cable = (m) => m.parent?.name === 'cable' && m === m.parent.children[0]; // (drawn by a shader of its own, and as solid as the rest)
+        const solid = (m) => cable(m) || m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && m.geometry.attributes.position && !m.material.isShaderMaterial && !m.material.isShadowMaterial && !(m.material.transparent && m.material.opacity < 0.9) && m.name !== 'hand l' && m.name !== 'hand r';
         /** How deep a ball is in a mesh. */
         const depth = (m, [x, y, z, r]) => {
           const flat = shape(m); if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const e = m.matrixWorld.elements;
@@ -150,6 +161,38 @@ const { outputFiles } = await build({
           }
           return r - best;
         };
+        // ── things: one in another ──
+        /** Points all over it, evenly; of a cable those in the middle of it, but for its two ends: those are held. */
+        const dots = (m) => { const flat = shape(m); return (m.geometry.userData.dots ??= (() => {
+          const out = [];
+          if (cable(m)) { const at = m.geometry.attributes.position; const row = 11; const n = at.count / row; for (let i = 4; i < n - 4; i += 1) { a.set(0, 0, 0); for (let j = 0; j < 10; j += 1) a.add(b.fromBufferAttribute(at, i * row + j)); a.divideScalar(10); out.push(a.x, a.y, a.z); } return out; }
+          const areas = []; let all = 0;
+          for (let i = 0; i < flat.length; i += 9) { a.fromArray(flat, i); b.fromArray(flat, i + 3).sub(a); c.fromArray(flat, i + 6).sub(a); all += b.cross(c).length(); areas.push(all); }
+          let i = 0;
+          for (let n = 0; n < 160; n += 1) { const want = ((n + 0.5) / 160) * all; while (areas[i] < want) i += 1; let [u, v] = [(n * 0.618) % 1, (n * 0.414) % 1]; if (u + v > 1) [u, v] = [1 - u, 1 - v]; for (let d = 0; d < 3; d += 1) out.push(flat[i * 9 + d] * (1 - u - v) + flat[i * 9 + 3 + d] * u + flat[i * 9 + 6 + d] * v); }
+          return out;
+        })()); };
+        /** Is a point in it: how much of what is round that point is this mesh (all of it: 1), also when it has a hole somewhere. */
+        const holds = (flat, p) => { let w = 0; for (let i = 0; i < flat.length; i += 9) { a.fromArray(flat, i).sub(p); b.fromArray(flat, i + 3).sub(p); c.fromArray(flat, i + 6).sub(p); const [x, y, z] = [a.length(), b.length(), c.length()]; w += Math.atan2(a.dot(ab.crossVectors(b, c)), x * y * z + a.dot(b) * z + b.dot(c) * x + c.dot(a) * y); } return Math.abs(w) / (2 * Math.PI); };
+        const rel = new THREE.Matrix4(); const known = new Map();
+        /** How far m is into o, in the world: the deepest of its points. */
+        const into = (m, o) => {
+          const [mine, flat] = [dots(m), shape(o)]; inv.copy(o.matrixWorld).invert(); rel.multiplyMatrices(inv, m.matrixWorld);
+          const key = m.id + ' ' + o.id; const is = [...rel.elements.map((x) => Math.round(x * 250)), m.geometry.attributes.position.version, o.geometry.attributes.position.version].join();
+          const was = known.get(key); if (was?.is === is) return was; // (as it stood)
+          const bb = o.geometry.boundingBox; const s = size(o); const it = { is, much: 0, at: null, n: 0 };
+          for (let i = 0; i < mine.length; i += 3) {
+            p.fromArray(mine, i).applyMatrix4(rel); if (!bb.containsPoint(p) || holds(flat, p) < 0.6) continue;
+            it.n += 1; let best = 9;
+            for (let j = 0; j < flat.length; j += 9) { tri.a.fromArray(flat, j); tri.b.fromArray(flat, j + 3); tri.c.fromArray(flat, j + 6); tri.closestPointToPoint(p, near); best = Math.min(best, near.distanceTo(p)); }
+            if (best * s > it.much) { it.much = best * s; it.at = p.clone().applyMatrix4(o.matrixWorld); }
+          }
+          known.set(key, it); return it;
+        };
+        /** What holds several things: a scene, a building, anything with people in it. A thing is what hangs in one of those. */
+        const roomy = new WeakMap();
+        const room = (g) => { if (!g || g.isScene || g.userData.scene) return true; if (!roomy.has(g)) { let any = false; if (g.name !== 'person' && !g.name.startsWith('passer')) g.traverse((x) => (any ||= x !== g && (x.name === 'person' || x.name.startsWith('passer')))); roomy.set(g, any); } return roomy.get(g); };
+        const thing = (m) => { let x = m; while (!room(x.parent)) x = x.parent; return x; };
         const own = (o) => { for (let x = o; x; x = x.parent) if (x.name === 'its own') return true; return false; };
         // ── who moves: a few balls each ──
         const PERSON = [[0, 0.36, 0, 0.29], [0, 0.66, 0, 0.23], [0, 1.2, 0, 0.29]];
@@ -174,7 +217,7 @@ const { outputFiles } = await build({
             if (solid(o) && size(o) > 0.02) solids.push({ m: o, of: mine });
             // The recording: does it reach the edge of its screen?
             const u = o.isMesh && o.material.uniforms;
-            if (u?.halfOf && u.melt.value < 0.5 && u.all.value < 0.5 && o.scale.x > 0.01) {
+            if (u?.halfOf && u.melt && u.melt.value < 0.5 && u.all.value < 0.5 && o.scale.x > 0.01) {
               const [m, h] = [u.mid.value, u.halfOf.value]; const short = Math.max(h.x - m.x, m.x + h.x - 1, h.y - m.y, m.y + h.y - 1) / Math.min(h.x, h.y);
               if (short > 0.01) tell('bare', title(o), short, '');
             }
@@ -198,6 +241,19 @@ const { outputFiles } = await build({
                 if (was && t - was.t < 0.2 && gone > 0.12) tell('through', title(m.o) + ' × ' + title(of && of !== mesh ? of : mesh.parent?.isScene || mesh.parent?.userData.scene ? mesh : mesh.parent), most, [a.x, a.z].map((n) => n.toFixed(1)).join(','));
               }
             });
+          }
+          // ── one thing in another, three times a second ──
+          if (meets && !renderer.covered && k % 5 === 0) {
+            const those = solids.filter(({ m, of }) => of?.name !== 'person' && of?.name !== 'recording' && !own(m)).map(({ m }) => { shape(m); const ball = m.geometry.boundingSphere; const e = m.matrixWorld.elements; return { m, at: ball.center.clone().applyMatrix4(m.matrixWorld), r: ball.radius * Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])), is: thing(m) }; });
+            const worst = new Map();
+            those.forEach((x, i) => those.forEach((y, j) => {
+              if (i === j || x.is === y.is || x.at.distanceTo(y.at) > x.r + y.r || (cable(y.m) && !cable(x.m))) return;
+              const it = into(x.m, y.m); const much = cable(x.m) ? it.n * 0.05 : it.much; // (a cable is thin: how much of it, then)
+              if (much < 0.09 || !inside(it.at)) return;
+              const name = [title(x.is), title(y.is)].sort().join(' × ');
+              if (much > (worst.get(name)?.much ?? 0)) worst.set(name, { much, at: it.at });
+            }));
+            worst.forEach(({ much, at }, name) => tell('into', name, much, at.toArray().map((n) => n.toFixed(1)).join(',')));
           }
           // ── what is there all at once ──
           const now = new Map();
@@ -267,7 +323,7 @@ await Promise.all(Array.from({ length: Math.min(todo.length, Math.max(1, os.cpus
       const times = [];
       for (const [t, much, where] of at) {
         const last = times.at(-1);
-        if (last && t - last.to < 0.35) Object.assign(last, { to: t, much: Math.max(last.much, much) });
+        if (last && t - last.to < 0.5) Object.assign(last, { to: t, much: Math.max(last.much, much) });
         else times.push({ from: t, to: t, much, where });
       }
       for (const s of times) {

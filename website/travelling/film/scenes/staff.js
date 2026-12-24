@@ -1,10 +1,14 @@
 /**
  * The staff's say: "Do the staff have to agree?" (asks.js: he asks, they say it)
  *
- *   Leiden: three times. The camera in his hand: may I? Then the recording:
- *     still? Then the others come in to see it: and now? Three plates on the
- *     screen, and each yes is a tick on one. In one round of three somebody
- *     says no: then the blind stays down.
+ *   Leiden: three opportunities to opt out. The camera in his hand: may I? Then
+ *     the recording: still? Then the others come in to see it: and now? Three
+ *     plates on the screen, and each yes is a tick on one, and on the list he
+ *     carries. In one round of three somebody says no: then the blind stays down.
+ *     And three is only how often he asks. (The owner, 2026-12-24: "of course people
+ *     have the right to opt out in hindsight as well".) They have been watching it
+ *     together for a while, and one of the two would rather not, after all: a nod,
+ *     and it is gone from the screen, the ticks with it.
  *   Vienna: he asks, they say so. Late in it both begin to speak, and stop.
  *   Philadelphia: nobody is asked, they are told. But when somebody from
  *     elsewhere would have it, to teach with, there is a hand up: first ask.
@@ -25,7 +29,10 @@ const gone = (who, side = 1) => ({ ...who, x: side * (AWAY + Math.max(0, side * 
 const comes = (who, k, side = 1, back = false) => ({ ...who, x: who.x + side * 5 * (1 - k), ry: k > 0.999 ? who.ry : mix((back ? side : -side) * (Math.PI / 2), who.ry, clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
 const only = (a, b) => [a, b, gone(THIRD), gone(FOURTH), gone(GUEST, -1)];
 
-const LEIDEN = 17.2;
+const LEIDEN = 20.6;
+const SITS = 16.2; // they are watching it, for as long as that takes
+/** Afterwards one takes it back. (The first time always.) */
+const takesBack = (n, r) => n === 0 || r(7) < 0.5;
 /** In some rounds somebody does not. */
 const isNo = (n, r) => n === 1 || (n > 2 && r(5) < 0.33);
 
@@ -35,45 +42,58 @@ const PLACES = [
     const stop = isNo(n, r) ? (n === 1 || r(6) < 0.5 ? 1 : 2) : 3;
     const at = [0.4, 5.2, 10.0]; // when he asks
     const until = (i) => i < stop; // so far they say yes
+    const w = [1.9, 2.2, 2.9]; // how long they think about it
     const end = stop < 3 ? at[stop] + 4.4 : 99;
+    const sorry = stop === 3 && takesBack(n, r) ? SITS + 0.5 : 99; // after all
     const over = stop < 3 ? seg(p, end, end + 1) : 0;
     const late = LEIDEN - 1.5;
     const reset = Math.max(seg(p, late, LEIDEN - 0.1), over);
     const ask = at.map((s, i) => (i <= stop ? asking(p, s) : 0));
-    const tick = at.map((s, i) => (until(i) ? seg(p, s + 2.5, s + 2.9) * (1 - reset) : 0));
+    const tick = at.map((s, i) => (until(i) ? seg(p, s + w[i] + 0.35, s + w[i] + 0.75) * (1 - reset) : 0));
+    // The same on his list. (The first one when he has his hand free again.)
+    const marks = [4.15, 7.55, 13.35].map((s, i) => (until(i) ? s : 99));
+    const checks = marks.map((s) => seg(p, s + 0.2, s + 0.5) * (1 - reset));
+    const marking = marks.map((s) => span(p, s - 0.25, s + 0.1, s + 0.4, s + 0.65));
     const on = until(0) ? seg(p, 3.3, 3.9) - seg(p, 4.7, 5.2) : 0;
     const holds = seg(p, 0, 0.35) * (1 - seg(p, 3.4, 3.8));
     // The blind: up a little to show it after it was made, all the way for the session.
-    const peek = until(0) ? span(p, 5.0, 5.7, 8.4, 9.1) * 0.62 : 0;
-    const blind = clamp(1 - peek - (stop === 3 ? seg(p, 12.9, 13.8) : 0) + seg(p, late, LEIDEN - 0.3));
-    const pulls = Math.max(until(0) ? span(p, 4.7, 5.0, 5.6, 5.9) + span(p, 8.1, 8.4, 9.1, 9.4) : 0, stop === 3 ? span(p, 12.5, 12.9, 13.8, 14.1) : 0, stop === 3 ? span(p, late - 0.35, late, LEIDEN - 0.35, LEIDEN) : 0);
+    const peek = until(0) ? span(p, 5.1, 5.8, 8.6, 9.3) * 0.62 : 0;
+    const blind = clamp(1 - peek - (stop === 3 ? seg(p, 14.4, 15.3) : 0) + seg(p, late, LEIDEN - 0.3));
+    const pulls = Math.max(until(0) ? span(p, 4.8, 5.1, 5.7, 6.0) + span(p, 8.25, 8.6, 9.3, 9.6) : 0, stop === 3 ? span(p, 14.0, 14.4, 15.3, 15.6) : 0, stop === 3 ? span(p, late - 0.35, late, LEIDEN - 0.35, LEIDEN) : 0);
     let doc = doctor({ asks: ask[0] + ask[1] + ask[2], pulls: clamp(pulls), blind, cam: on });
     // It is held out, and then it goes on, to his forehead.
     doc = { ...doc, r: mixed(mixed(doc.r, [0.34, 0.98, 0.6], holds), [0.05, 1.42, 0.42], span(p, 3.0, 3.35, 3.6, 4.0) * (until(0) ? 1 : 0)) };
+    const reads = Math.max(...marking, ...marks.map((s) => span(p, s - 0.6, s - 0.25, s + 0.4, s + 0.9)));
+    doc = { ...doc, down: doc.down + 0.45 * reads + (sorry < 99 ? nod(p, sorry + 1.1) : 0), l: mixed(doc.l, [-0.36, 0.66, 0.5], reads) };
+    doc.r = mixed(doc.r, [-0.04, 0.9, 0.66], Math.max(...marking));
     let [a, b] = [FIRST, SECOND];
     const say = { doc: { asks: Math.max(...ask) }, 0: {}, 1: {} };
     at.forEach((s, i) => {
       if (i > stop) return;
-      const w = [1.9, 2.2, 2.9][i];
       if (until(i)) {
-        a = yes(a, p, s + w);
-        say[0].yes = Math.max(say[0].yes || 0, saying(p, s + w));
+        a = yes(a, p, s + w[i]);
+        say[0].yes = Math.max(say[0].yes || 0, saying(p, s + w[i]));
       } else {
-        a = no(a, p, s + w);
-        say[0].no = saying(p, s + w, 2);
+        a = no(a, p, s + w[i]);
+        say[0].no = saying(p, s + w[i], 2);
       }
-      b = yes(b, p, s + w + 0.35);
-      say[1].yes = Math.max(say[1].yes || 0, saying(p, s + w + 0.35, 1.2));
+      b = yes(b, p, s + w[i] + 0.35);
+      say[1].yes = Math.max(say[1].yes || 0, saying(p, s + w[i] + 0.35, 1.2));
     });
     // The third time: again? She looks at us, and then says it once more.
     if (stop === 3) {
       const [us, sigh] = [span(p, 10.9, 11.3, 12.1, 12.6), span(p, 11.5, 11.8, 12.0, 12.4)];
       a = { ...a, ry: a.ry + 0.75 * us, down: a.down + 0.35 * sigh, tall: a.tall - 0.05 * sigh };
     }
+    if (sorry < 99) {
+      a = no(a, p, sorry);
+      say[0].no = saying(p, sorry, 1.7);
+      b = { ...b, side: b.side - 0.5 * span(p, sorry, sorry + 0.4, sorry + 1.6, sorry + 2.1) };
+    }
     const here = p < 11 ? seg(p, 7.4, 10.0) * (stop >= 2 ? 1 : 0) : (stop >= 2 ? 1 : 0) * (1 - seg(p, Math.min(late, end + 0.2), Math.min(late, end + 0.2) + 1.5));
     return {
       ...STATE,
-      box: { ...SCREEN, y: 1.32 }, plates: 1, ticks: tick, blind, doc, set: holds, say,
+      box: { ...SCREEN, y: 1.32 }, plates: 1, ticks: tick, blind, doc, set: holds, say, checks, reads,
       folk: [a, b, comes(THIRD, here, 1, p > 11), comes(FOURTH, clamp(here * 1.05), 1, p > 11), gone(GUEST, -1)],
       says: ask.findIndex((_, i) => i <= stop && p > at[i] - 0.3 && p < at[i] + 4.2),
     };
@@ -106,7 +126,7 @@ const PLACES = [
     const pushes = Math.max(span(p, 6.9, 7.4, 8.1, 8.6), span(p, 11.6, 12.0, 13.0, 13.4), span(p, 13.9, 14.2, 15.6, 15.9));
     const box = { ...SCREEN, x: SCREEN.x - 0.5 * goes, z: SCREEN.z + 0.3 * goes };
     let doc = doctor({ asks: Math.max(ask, told), x: 1.05 - 0.45 * goes, z: 0.3 + 0.2 * goes, side: -0.75 * Math.max(wants, pushes) * (1 - ask), box });
-    doc = touch(doc, 'l', [box.x + 1.5, 1.2, box.z + 0.55], pushes);
+    doc = touch(doc, 'r', [box.x + 1.5, 1.2, box.z + 0.55], pushes);
     let [a, b] = [yes(FIRST, p, 10.9), yes(SECOND, p, 11.2)];
     a = { ...a, down: a.down + nod(p, 1.6), lean: a.lean + 0.25 * stop, tall: a.tall + 0.06 * stop, l: mixed(a.l, [-0.4, 1.6, 0.3], stop) };
     b = { ...b, down: b.down + nod(p, 2.0) };
@@ -133,7 +153,7 @@ const PLACES = [
     const pen = [board.x - 0.12 + 0.3 * wrote, board.y - 0.02 + 0.03 * Math.sin(p * 9) * writes, board.z + 0.2];
     let doc = doctor({ asks: ask, pulls, blind, cam: on, side: 0.1 * writes });
     doc = { ...doc, r: mixed(mixed(doc.r, [0.34, 0.98, 0.6], holds), [0.05, 1.42, 0.42], span(p, 3.1, 3.5, 3.75, 4.15)) };
-    doc = touch(doc, 'r', [board.x - 0.27, board.y - 0.1, board.z + 0.06], out);
+    doc = touch(doc, 'l', [board.x - 0.27, board.y - 0.1, board.z + 0.06], out);
     let a = yes(FIRST, p, 2.0);
     a = touch({ ...a, lean: a.lean + 0.25 * writes, down: a.down + 0.5 * writes }, 'l', pen, writes);
     a = touch(a, 'r', [board.x + 0.28, board.y - 0.12, board.z + 0.08], span(p, 7.4, 7.9, 12.9, 13.3));
@@ -147,7 +167,7 @@ const PLACES = [
   },
 ];
 const TOLD_AGAIN = [
-  reel((n, r) => (isNo(n, r) ? [[0, LEIDEN, mix(1.5, 3, r(1))]] : [[0, 15.4, mix(6, 11, r(1))], [15.4, LEIDEN, mix(1.5, 3, r(2))]]), { seed: 3 }),
+  reel((n, r) => (isNo(n, r) ? [[0, LEIDEN, mix(1.5, 3, r(1))]] : [[0, SITS, mix(6, 11, r(1))], [SITS, LEIDEN, mix(1.5, 3, r(2))]]), { seed: 3 }),
   reel((n, r) => [[0, 9.4, mix(3, 6, r(1))], [9.4, 13, mix(3, 7, r(3))], [13, 14.8, mix(1.5, 3, r(2))]], { seed: 4 }),
   reel((n, r) => [[0, 4.2, mix(1, 2, r(1))], [4.2, 13.2, mix(3, 6, r(3))], [13.2, 16, mix(6, 10, r(2))]], { seed: 5 }),
   reel((n, r) => [[0, 14.6, mix(6, 11, r(1))], [14.6, 16.7, mix(1.5, 3, r(2))]], { seed: 6 }),

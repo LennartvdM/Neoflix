@@ -19,7 +19,7 @@
  */
 import * as THREE from 'three';
 import { clamp, ease, mix, seg, span, v3 } from '../kit.js';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { grasp, hold } from '../acting.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { CLOSE, OPEN, SCREEN, TAKE, headcam } from '../headcam.js';
@@ -116,7 +116,7 @@ export default function onfilm({ scene }) {
       const t = since - walks + THERE;
       const again = since - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
-      real.plays(again ? 99 : now - 1.3, 1 - clamp(out * 6));
+      real.plays(again ? e - AGAIN : now - 1.3, 1 - clamp(out * 4));
       real.position.set(2.0, 1.35, -1.0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);

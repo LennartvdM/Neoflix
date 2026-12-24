@@ -29,7 +29,9 @@ import { clears } from '../brings.js';
 export const ONE = { x: 0, z: 0, ry: 0, side: 0, down: 0, lean: 0, tall: 1, l: [-0.4, 0.55, 0.12], r: [0.4, 0.55, 0.12], walks: 0 };
 /** Where the screen stands, he beside it, and the two who are asked. */
 export const SCREEN = { x: -1.05, y: 1.42, z: -0.5, s: 0.92, ry: 0.12 };
-export const DOC = { ...ONE, x: 1.05, z: 0.3, ry: 0.95, cam: 0 };
+/** (The clipboard is in his left hand, on our side, all the time: "the blue lead doctor should carry a clipboard", the owner, 2026-12-24. So what he does, he does with his right.) */
+export const CARRIES = [-0.55, 0.56, 0.24];
+export const DOC = { ...ONE, x: 1.05, z: 0.3, ry: 0.95, l: CARRIES, cam: 0 };
 export const FIRST = { ...ONE, x: 2.45, z: 0.85, ry: -1.0 };
 export const SECOND = { ...ONE, x: 3.3, z: 0.05, ry: -0.9 };
 const CAM = { x: 0.15, y: 2.6, z: 11.6, tx: 0.45, ty: 1.42, tz: 0 };
@@ -43,6 +45,8 @@ export const STATE = {
   say: {}, // who: { asks, yes, no, shows }, each 0..1
   ticks: [0, 0, 0], plates: 0,
   set: 0, // the camera in his hand
+  // His clipboard: `k` how far it is held out to somebody, there; `reads`: he has it before him; `checks`: what is ticked on it.
+  reads: 0, checks: [0, 0, 0],
   board: { k: 0, x: 1.7, y: 0.95, z: 0.95, ry: 0, tip: 0 }, wrote: 0,
   cam: CAM, says: -1,
 };
@@ -80,9 +84,9 @@ export const mixed = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 /** He, who asks (`k`), looks at the screen (`turns`), and has the blind in his hand (`pulls`) while it is at `blind`. */
 export function doctor({ asks = 0, turns = 0, pulls = 0, blind = 0, box = SCREEN, ...more }) {
   let who = { ...DOC, ...more };
-  who = { ...who, ry: mix(who.ry, -0.75, turns), lean: who.lean + 0.3 * asks, side: who.side + 0.1 * asks, r: mixed(who.r, [0.42, 0.92, 0.48], asks), l: mixed(who.l, [-0.34, 0.8, 0.42], 0.7 * asks) };
-  // Seen from him the screen is on his left; when he has turned to it, on his right.
-  return touch(who, 'l', on(box, 0.86, mix(0.86, -0.86, blind), 0.2), pulls);
+  who = { ...who, ry: mix(who.ry, -0.75, turns), lean: who.lean + 0.3 * asks, side: who.side + 0.1 * asks, r: mixed(who.r, [0.42, 0.92, 0.48], asks), l: mixed(who.l, [-0.5, 0.66, 0.4], 0.7 * asks) };
+  // (It is right behind him: for the one hand as far as for the other.)
+  return touch(who, 'r', on(box, 0.86, mix(0.86, -0.86, blind), 0.2), pulls);
 }
 
 // ── what there is ────────────────────────────────────────────────────
@@ -162,7 +166,15 @@ function clipboard() {
   const all = ink.geometry.index.count;
   ink.castShadow = false;
   const pen = bar(0.022, 0.26, clay(INK.indigo), 0, 0, 0);
-  g.add(under, sheet, clip, ink, pen);
+  // Before each line, a tick.
+  const checks = [0, 1, 2].map((i) => {
+    const o = tick(clay(INK.teal), 0.34);
+    o.position.set(-0.2, 0.155 - i * 0.095, 0.07);
+    o.traverse((m) => (m.castShadow = false));
+    return o;
+  });
+  g.checked = (all) => checks.forEach((o, i) => grow(o, all[i], 0.34));
+  g.add(under, sheet, clip, ink, pen, ...checks);
   g.wrote = (k, writes) => {
     ink.visible = k > 0.01;
     ink.geometry.setDrawRange(0, Math.floor((all / 18) * clamp(k)) * 18);
@@ -246,7 +258,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
         const box = { ...s.box, x: mix(-0.7, s.box.x, settle), ry: mix(0, s.box.ry, settle) };
         // Whoever is not yet with it stands further on, and is caught up with.
         const ahead = met ? 0 : 7.2 * (1 - seg(t, 0.35 * q, 1.5 * q, ease.sine));
-        const goes = touch({ ...DOC, x: 1.35 + ahead, z: mix(2.0, 0.15, seg(t, 1.3 * q, 2.1 * q, ease.sine)), ry: Math.PI / 2 - 0.25, lean: 0.25 }, 'l', on(box, 0.98, -0.1, 0.12), seg(t, 1.8 * q, 2.3 * q)); // (in front of whoever he leaves, and then beside it)
+        const goes = touch({ ...DOC, x: 1.35 + ahead, z: mix(2.0, 0.15, seg(t, 1.3 * q, 2.1 * q, ease.sine)), ry: Math.PI / 2 - 0.25, lean: 0.25 }, 'r', on(box, 0.98, -0.1, 0.12), seg(t, 1.8 * q, 2.3 * q)); // (in front of whoever he leaves, and then beside it)
         s = { ...s, box, doc: blend(goes, s.doc, settle), say: {}, blind: s.blind * seg(t, 2.0 * q, 3.0 * q) };
       }
       const there = again ? 1 : seg(t, 1.3 * q, 2.0 * q); // the blind: it comes up from behind the screen
@@ -289,8 +301,9 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
         const strides = steps(backs, 0.05, 2.3, { every: 0.4 });
         const d = goes > 0 ? { ...s.doc, ry: mix(s.doc.ry, -Math.PI / 2, goes), z: mix(s.doc.z, 2.1, goes) } : s.doc; // (before everybody he goes by)
         const own = life(t, 77 + name.length, { at: [[0, 0], [0.25, 0.05], [-0.3, 0]], pause: [4, 10], every: [2.5, 6] });
-        const free = (1 - clamp((Math.abs(d.side) + Math.abs(d.down) + Math.abs(d.lean) + Math.abs(d.l[1] - 0.55) + Math.abs(d.r[1] - 0.55)) * 2.5)) * settle;
-        const [l, r] = idly(d.l, d.r, own, free);
+        const free = (1 - clamp((Math.abs(d.side) + Math.abs(d.down) + Math.abs(d.lean) + Math.abs(d.l[1] - CARRIES[1]) + Math.abs(d.r[1] - 0.55)) * 2.5)) * settle;
+        const r = idly(d.l, d.r, own, free)[1];
+        const l = d.l; // (what he has in it)
         who.put({
           x: d.x, y: 0.05 * Math.max(walk.y, -0.2) + 0.06 * goes * Math.max(strides.y, -0.2), z: d.z, turn: d.ry, roll: 0.04 * walk.roll + 0.04 * goes * strides.roll + own.roll * free, look: d.side + own.look * free, down: d.down + own.down * free, lean: d.lean + own.lean * free, tall: d.tall,
           lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], bubble: 0, cam: d.cam,
@@ -309,10 +322,16 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       set.rotation.set(0, s.doc.ry, 0);
       set.lit(1);
 
-      grow(board, s.board.k * melts, 1.22);
-      board.position.set(s.board.x, s.board.y, s.board.z);
-      board.rotation.set(-0.55 + s.board.tip, s.board.ry, 0, 'YXZ');
+      // In his hand at his side, its sheet to us; before him when he reads or ticks; or held out to somebody.
+      const [lx, ly, lz] = s.doc.l;
+      const [bx, by, bz] = [mix(lx + 0.1, lx + 0.26, s.reads), ly * (s.doc.tall || 1) + mix(0.13, 0.1, s.reads), lz + mix(0, 0.04, s.reads)];
+      const held = who.holds(group) && !(along && backs < 2.4) ? 1 : 0;
+      const o = s.board;
+      grow(board, held * melts, mix(0.86, 1.22, o.k));
+      board.position.set(mix(s.doc.x + bx * c + bz * n, o.x, o.k), mix(by, o.y, o.k), mix(s.doc.z - bx * n + bz * c, o.z, o.k));
+      board.rotation.set(mix(mix(-0.22, -0.62, s.reads), -0.55 + o.tip, o.k), mix(s.doc.ry - mix(0.95, 0.75, s.reads), o.ry, o.k), mix(mix(0.16, 0, s.reads), 0, o.k), 'YXZ');
       board.wrote(s.wrote, s.writes ?? 0);
+      board.checked(s.checks);
 
       more?.(s, { much: melts, clock, left, again });
     },

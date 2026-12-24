@@ -3,9 +3,10 @@
  *
  * JOURNEY. The camera is on (`offer`), and the thought went in behind it.
  * They start it, and walk on; what it sees goes
- * ahead of them as a pyramid of light, and in its frame is what somebody
- * real saw through theirs. We go after them, into the back of
- * their head, and out through the lens.
+ * ahead of them as a pyramid of light, and in its frame are the corridors they
+ * walk (the owner, 2026-12-24: "ideally it contains the actual corridors he
+ * walks through"; it was what somebody real saw through theirs). We go after
+ * them, into the back of their head, and out through the lens: into that picture.
  * PLACE. The corridors, as they see them. They walk about, left, right,
  * on, look round corners and at whoever stands there, for as long as you
  * like (corridors.js). There is nothing to wait for. Going on is what
@@ -18,7 +19,6 @@ import { CLOSE, OPEN, SCREEN, headcam } from '../headcam.js';
 import { jumps, steps, sway } from '../handheld.js';
 import { thinker } from '../thinker.js';
 import { MIDDLE } from './beside.js';
-import { broll } from '../broll.js';
 
 /** When we go into the head, and are in it. */
 const IN = [2.4, 3.05];
@@ -64,13 +64,13 @@ export default function rounds({ scene }) {
   const sees = beam();
   sees.position.set(0, 0.17, 0.37);
   maker.parts.head.add(sees);
-  const real = broll('sees', { h: SIGHT.h * 2, round: 0.004, solid: true });
-  real.renderOrder = 1;
-  real.position.z = 0.99;
-  real.rotation.y = Math.PI; // to whoever looks along with them
-  sees.children.slice(1).forEach((o) => (o.renderOrder = 2)); // over the light, and its frame over it
-  sees.add(real);
   const inner = headcam(scene);
+  const ahead = inner.sight(SIGHT.w * 2, SIGHT.h * 2);
+  ahead.renderOrder = 1;
+  ahead.position.z = 0.99;
+  ahead.rotation.y = Math.PI; // to whoever looks along with them
+  sees.children.slice(1).forEach((o) => (o.renderOrder = 2)); // over the light, and its frame over it
+  sees.add(ahead);
   const lens = { ...inner, of: 'rounds', on: false, whole: false };
   const eye = v3();
   let gone = 0;
@@ -106,8 +106,6 @@ export default function rounds({ scene }) {
       }
       sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - clamp(out * 3) : 0);
 
-      // (Ready before it is asked for; and it goes as we go in.)
-      real.plays(again ? 99 : left ? 0 : t - 0.75, left ? 0 : 1 - seg(t, IN[0] + 0.25, IN[1] - 0.05));
 
       // ── what it sees ──
       const came = left ? 0 : inner.take(group);
@@ -116,8 +114,13 @@ export default function rounds({ scene }) {
       const all = again ? seg(e, 0.6, 1.2) : 1;
       lens.on = inner.holds(group) && !outside && melt < 0.995;
       lens.whole = lens.on && all === 1 && !(again && e < 1.3);
-      if (outside && inner.holds(group)) inner.show({ melt: 1 });
-      if (lens.on) {
+      const looks = outside && !left && inner.holds(group) && t > 0.6;
+      ahead.show(looks ? seg(t, 0.85, 1.15) : 0);
+      if (outside && inner.holds(group)) inner.show({ all: 0.5, melt: 1 }); // (not to be seen itself; all of it recorded)
+      if (looks) {
+        inner.roam(clock);
+        lens.on = true;
+      } else if (lens.on) {
         const back = again && e < BLINK[1];
         if (back) inner.on(clock);
         else inner.roam(clock);

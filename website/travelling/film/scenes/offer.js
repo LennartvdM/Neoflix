@@ -35,7 +35,7 @@ import * as THREE from 'three';
 import { ROOMS } from '../operator.js';
 import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { BESIDE, company } from '../company.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps } from '../handheld.js';
@@ -234,7 +234,7 @@ export default function offer({ scene }) {
         who.take(group, since(e, clock));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      real.plays(again ? 99 : now + REAL.from, 1 - clamp(out * 6));
+      real.plays(again ? e - AGAIN : now + REAL.from, 1 - clamp(out * 4));
       real.position.x = REAL.x + there;
 
       // ── how everyone stands ──

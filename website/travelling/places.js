@@ -236,12 +236,15 @@ export const QUESTIONS = [
     slug: "what-is-recorded",
     short: "What is recorded",
     question: "What do you record?",
-    lead: "First, the cameras.",
+    lead: "First, what goes in the picture.",
     cells: [
       {
-        h: "Every birth, hands only.",
-        b: "Two fixed cameras film each stabilization: hands and infant, no sound. We film intubations, surfactant and lines with a room camera or glasses, with faces and sound.",
-        parts: ["Two fixed cameras film each stabilization: hands and infant, no sound.", "We film intubations, surfactant and lines with a room camera or glasses, with faces and sound."],
+        h: "We add the monitor.",
+        b: "Hands, monitor, room and sound in one picture: what we did, and what it did for the baby. With only our hands in view, nobody can be recognised. And it stays on our own server.",
+        parts: ["Hands, monitor, room and sound in one picture: what we did, and what it did for the baby.", "With only our hands in view, nobody can be recognised. And it stays on our own server."],
+        from: ["own", "Paper 1"],
+        // The owner's own thought, not Leiden's: it comes afterwards, and says so. (2026-12-24: "an afterthought in case people say 'wait a minute you're asking me to become a film director'".)
+        aside: { ask: "Wait, do I have to become a film director?", says: "No. Trimming and blurring is simple. AI can help put it together, as long as it runs on a computer of your own.", to: "/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing", name: "Simple video editing" },
         film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
       {
@@ -325,10 +328,12 @@ export const QUESTIONS = [
     lead: "But you’re not the only one in it.",
     cells: [
       {
-        h: "We ask them three times.",
-        b: "Before recording, after it, and before a session. Anyone can say no at any of the three, and then the video isn’t used.",
+        h: "Three opportunities to opt out.",
+        brief: "Three times to opt out.",
+        b: "Before recording, after it, and before a session. And it doesn’t end there: a yes can still be taken back later.",
         parts: ["Before recording.", "After it.", "Before a session."],
-        all: "Anyone can say no at any of the three, and then the video isn’t used.",
+        all: "And it doesn’t end there: a yes can still be taken back later.",
+        from: ["own", "Toolbox 3.1"],
       },
       {
         h: "We ask, they say so.",
@@ -346,7 +351,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Paper 2", "What it is like"], ["Paper 4", "The guideline"]],
-    edge: "Whether asking three times is what fills the room.",
+    edge: "Whether three opportunities to opt out are what fills the room.",
     pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
   {

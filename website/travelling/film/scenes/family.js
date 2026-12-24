@@ -31,7 +31,7 @@ const parents = (mum, dad) => [mum, dad, out(STUDY), out(HALL)];
 const NONE = { ...STATE, days: 0, day: 0, dayOn: 0, gives: [0, 0] };
 const PAPER = { ...STATE.board, x: 1.8, y: 0.98, z: 1.15, ry: 0.3 };
 /** One hand each on the sheet between them. */
-const holding = (who, board, k, which = 'r') => touch(who, which, [board.x + (which === 'l' && who.x > board.x ? 0.28 : -0.27) * (which === 'r' ? 1 : 1), board.y - 0.12, board.z + 0.06], k);
+const holding = (who, board, k, which = 'r') => touch(who, which, [board.x - 0.27, board.y - 0.12, board.z + 0.06], k);
 
 const PLACES = [
   // Leiden
@@ -65,7 +65,7 @@ const PLACES = [
     const blind = not ? seg(p, 8.8, 9.7) - seg(p, 13.6, 14.5) : 0;
     const pulls = not ? span(p, 8.4, 8.8, 9.7, 10.1) + span(p, 13.2, 13.6, 14.5, 14.9) : 0;
     let doc = doctor({ pulls, blind, side: 0.1 });
-    doc = holding(doc, board, span(p, 0.2, 0.6, 1.9, 2.4) + span(p, 7.0, 7.5, 9.0, 9.4));
+    doc = holding(doc, board, span(p, 0.2, 0.6, 1.9, 2.4) + span(p, 7.0, 7.5, 9.0, 9.4), 'l');
     doc = { ...doc, down: doc.down + (not ? nod(p, 6.8) : nod(p, 8.0)) };
     let mum = not ? no(MUM, p, 5.2) : { ...MUM, down: nod(p, 6.7) };
     mum = { ...mum, down: mum.down + 0.75 * reads };
@@ -88,7 +88,7 @@ const PLACES = [
     const pulls = span(p, 5.2, 5.6, 6.5, 6.9) + span(p, 11.7, 12.1, 13.0, 13.4) + span(p, 16.2, 16.6, 17.5, 17.9) + span(p, 20, 20.4, 21.3, 21.6);
     const ask = asking(p, 13.3);
     let doc = doctor({ asks: ask, pulls: clamp(pulls), blind, turns: 0.45 * span(p, 10.6, 11.2, 11.9, 12.6) });
-    doc = holding(doc, board, k);
+    doc = holding(doc, board, k, 'l');
     let mum = yes(MUM, p, 15.0);
     mum = { ...mum, lean: mum.lean + 0.2 * writes, down: mum.down + 0.5 * writes + nod(p, 3.9) };
     mum = touch(mum, 'l', [board.x - 0.12 + 0.3 * wrote, board.y - 0.02 + 0.03 * Math.sin(p * 9) * writes, board.z + 0.2], writes);

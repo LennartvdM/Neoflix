@@ -17,8 +17,12 @@
  * a secondary screen.") Some that come later let go of their lines and fly
  * there. Some are close, some have everybody in them. The room is always the
  * same; the answer is in the cameras.
- *   Leiden        two, close: hands and child. When somebody brings a line, the
- *                 one that sees the room films too: everybody, with a voice.
+ *   Leiden        puts it together (the owner, 2026-12-24: "This slide should be about assembling
+ *                 footage to enrich it, like by adding monitor data. BUT then you can use that same scene to
+ *                 convey the point from Leiden in regards to privacy"). The one on the hands; under it what
+ *                 the monitor says, in the same seconds: with every squeeze of the balloon its line
+ *                 comes up; beside it the one that sees the room, with a voice. Then what anybody could be
+ *                 recognised in goes out of focus, and away; the hands, and what they did, stay (`COMPOSED`).
  *   Vienna        that one and the glasses, and one piece of the work after
  *                 another: some stay behind as a picture. A long list.
  *   Philadelphia  one straight over the bed, everybody, and the monitor.
@@ -206,7 +210,7 @@ const AWAY = (s) => ({ ...CLOSE(s, 0.2), on: 0 }); // not in this unit
 const OVERSEES = { at: [1.7, 7.0, 5.6], to: [-0.3, 0.9, -1.2], open: 0.39, ends: 0.5 };
 /** The two near the bed, in each unit. */
 const ARMS = [
-  [{ ...CLOSE(-1, 0.2), to: HANDS }, { ...CLOSE(1, 0.155), to: HANDS }], // hands only: no faces, as they say
+  [{ ...CLOSE(-1, 0.2), to: HANDS }, AWAY(1)], // hands only: no faces, as they say; and the other one is that of the room
   [{ ...CLOSE(-1, 0.42), to: [0.25, 1.3, -0.3] }, CLOSE(1, 0.27)],
   [AWAY(-1), { at: [0, 2.74, -0.2], to: [0, 1.0, -0.27], open: 0.5, ends: 0.9, up: [0, 0, -1], on: 1 }],
   [AWAY(-1), AWAY(1)],
@@ -263,7 +267,7 @@ const outAt = (shot) => IN[1] + shot.dive;
 const KEPT = 3; // of Vienna's list so many stay as a picture, from the third
 const shot_ = (n) => FROM + n * EACH + EACH * SNAP;
 const SHOTS = [
-  [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: RIGHT, from: 6 }, { cam: SIGNAL, from: 8.4 }, { cam: ROOM, from: 10.6, dive: 5, says: 1 }],
+  [{ cam: LEFT, from: 0.6, dive: 1.9 }, { cam: SIGNAL, from: 5.9, drawn: 1 }, { cam: ROOM, from: 11.4, dive: 3.6, says: 1 }],
   [{ cam: ROOM, from: 0.6, dive: 3.6, says: 1 }, { cam: WORN, from: 8.1, dive: 3, says: 1 }, { cam: SIGNAL, from: 14.6 },
     ...Array.from({ length: KEPT }, (_, i) => ({ cam: [LEFT, RIGHT, ROOM][i], from: shot_(i + 2) - 1, held: shot_(i + 2) + 0.2, thing: i + 2 }))],
   [{ cam: RIGHT, from: 0.6, dive: 2.4, says: 1 }, { cam: ROOM, from: 6.8, dive: 4.6, says: 1 }, { cam: SIGNAL, from: 15 }],
@@ -281,6 +285,38 @@ const laid = (n, big = 0) => {
   return [[(big ? 1 : -1) * (SIDE / 2), 0, 1 - SIDE, 1], ...Array.from({ length: m }, (_, i) => [(big ? -1 : 1) * ((1 - SIDE) / 2), 0.5 - (i + 0.5) / m, SIDE, 1 / m])];
 };
 const LAID = Array.from({ length: MANY + 1 }, (_, n) => (n ? laid(n) : []));
+/** Leiden's: the hands and the room side by side, and under both, as wide as they are, what the monitor said. */
+const UNDER = 0.28;
+const HIGH = [0.5 - (1 - UNDER) / 2, 1 - UNDER];
+const LINES = [0, UNDER / 2 - 0.5, 1, UNDER];
+const COMPOSED = [[], [[0, 0, 1, 1]], [[0, HIGH[0], 1, HIGH[1]], LINES], [[-0.24, HIGH[0], 0.52, HIGH[1]], LINES, [0.26, HIGH[0], 0.48, HIGH[1]]]];
+/** The room's picture has gone, to its side. */
+const ALONE = [COMPOSED[2][0], LINES, [0.5 + 0.0005, HIGH[0], 0.001, HIGH[1]]];
+const laidIn = (u, m) => (u ? LAID : COMPOSED)[m];
+/**
+ * And once it is all there, `s` seconds ago: together; out of focus, what has faces in it; without that;
+ * and together again. Never for as long as the time before.
+ */
+const together_ = (s) => {
+  let at = 0;
+  for (let n = 0; ; n += 1) {
+    const [all_, soft, alone] = [mix(7, 10, rnd(n * 3.7 + 2)), mix(4.6, 6, rnd(n * 5.1 + 3)), mix(6, 9, rnd(n * 7.9 + 4))];
+    const k = s - at;
+    if (k < all_ + soft + alone) {
+      const goes = seg(k, all_ + soft, all_ + soft + GO, ease.io);
+      const back = n ? 1 - seg(k, 0, GO, ease.io) : 0;
+      const off = Math.max(goes, back);
+      return {
+        at: COMPOSED[3].map((to, i) => to.map((v, j) => mix(v, ALONE[i][j], off))),
+        soft: n && k < 1 ? 0 : seg(k, all_, all_ + 0.9, ease.sine),
+        part: k < all_ ? 0 : 1,
+        // The lines come first here too: the room's a little before it is there again.
+        lead: k < all_ ? { one: 2, k: n ? seg(k, -0.3, 0.4) : 1 - seg(k, all_ - 0.4, all_) } : { one: 0, k: seg(k, all_ + 0.2, all_ + 0.9) * (1 - seg(k, all_ + soft + alone - 0.5, all_ + soft + alone)) },
+      };
+    }
+    at += all_ + soft + alone;
+  }
+};
 /** How far whoever stands like `s` has to turn to see `to`. */
 function swingTo(s, to) {
   return ((Math.atan2(to[0] - s.x, to[1] - s.z) - s.r + Math.PI * 5) % (Math.PI * 2)) - Math.PI;
@@ -418,15 +454,36 @@ function pane(target) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { map: { value: target.texture }, size: { value: new THREE.Vector2(1, 1) }, there: { value: 0 }, lit: { value: 0 }, pale: { value: 0 }, says: { value: 0 }, clock: { value: 0 }, paper: { value: PAPER }, rim: { value: new THREE.Color(INK.mint) }, line: { value: new THREE.Color('#ffffff') } },
+    uniforms: { map: { value: target.texture }, size: { value: new THREE.Vector2(1, 1) }, there: { value: 0 }, lit: { value: 0 }, pale: { value: 0 }, says: { value: 0 }, soft: { value: 0 }, drawn: { value: 0 }, lifts: { value: 0 }, clock: { value: 0 }, paper: { value: PAPER }, rim: { value: new THREE.Color(INK.mint) }, line: { value: new THREE.Color('#ffffff') }, ink: { value: new THREE.Color(INK.indigo) }, teal: { value: new THREE.Color(INK.teal) } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform vec2 size; uniform float there,lit,pale,says,clock; uniform vec3 paper,rim,line; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform vec3 ink,teal; uniform vec2 size; uniform float there,lit,pale,says,soft,drawn,lifts,clock; uniform vec3 paper,rim,line; varying vec2 vU;
+      float breathes(float t){ float k=fract(t/3.4); return k<.42?.5-.5*cos(3.14159*k/.42):.5+.5*cos(3.14159*(k-.42)/.58); }
       float edge(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
       void main(){
         vec2 p=(vU-.5)*size; float w=fwidth(p.y)*1.2; float r=min(.09,.25*min(size.x,size.y));
         float d=edge(p,size*.5,r); float in_=1.-smoothstep(-w,w,d);
-        float a=size.x/size.y; vec2 u=(vU-.5)*(a>${RATIO.toFixed(2)}?vec2(1.,${RATIO.toFixed(2)}/a):vec2(a/${RATIO.toFixed(2)},1.))+.5;
-        vec3 c=mix(texture2D(map,u).rgb,paper,pale);
+        float a=size.x/size.y; vec2 u=(vU-.5)*(a>${RATIO.toFixed(2)}?vec2(1.,${RATIO.toFixed(2)}/a):vec2(a/${RATIO.toFixed(2)},1.))+.5; u.y+=lifts*.5*max(1.-${RATIO.toFixed(2)}/a,0.); // (what is cut off, below: the hands are at the top)
+        vec3 c=texture2D(map,u).rgb;
+        // Out of focus: nobody to be recognised.
+        if(soft>.01){ vec3 all_=vec3(0.); for(int i=0;i<32;i++){ float f=float(i)+.5; float g=f*2.39996; all_+=texture2D(map,u+soft*.062*sqrt(f/32.)*vec2(cos(g)/${RATIO.toFixed(2)},sin(g))).rgb; } c=mix(mix(c,all_/32.,min(soft*4.,1.)),paper,.16*soft); }
+        // What the monitor says, written down as it comes: a hand squeezes, and the line goes up (as the balloon does).
+        if(drawn>.01){
+          float h=size.y; float now_=size.x*.5-.62*h; float ago=(now_-p.x)/(.3*size.x); // seconds
+          float e=.02; float t=clock-ago*3.4;
+          float y=(-.27+.5*breathes(t))*h; float dy=.5*h*(breathes(t+e)-breathes(t-e))/(2.*e)*3.4/(.3*size.x);
+          float beat=fract(t*2.1); float y2=(.33+.13*exp(-pow((beat-.3)/.035,2.))-.07*exp(-pow((beat-.4)/.04,2.)))*h;
+          float past=smoothstep(-w,w,ago*.3*size.x);
+          vec3 s_=mix(paper,vec3(1.),.75);
+          s_=mix(s_,paper*.93,(1.-smoothstep(.0,w,abs(fract(p.x/(.176*size.x)+clock*.5)-.5)*.176*size.x-.002))*.7*past);
+          s_=mix(s_,rim,.16*past*smoothstep(w,-w,p.y-y)*smoothstep(-.29*h-w,-.29*h,p.y));
+          s_=mix(s_,teal,past*(1.-smoothstep(.012,.012+w,abs(p.y-y)/sqrt(1.+dy*dy))));
+          s_=mix(s_,ink,past*(1.-smoothstep(.007,.007+w,abs(p.y-y2)/(1.+60.*abs(y2/h-.33))))*.9);
+          float yn=(-.27+.5*breathes(clock))*h;
+          s_=mix(s_,ink,(1.-smoothstep(.004,.004+w,abs(p.x-now_)))*.45);
+          s_=mix(s_,ink,1.-smoothstep(.034,.034+w,length(p-vec2(now_,yn))));
+          c=mix(c,s_,drawn);
+        }
+        c=mix(c,paper,pale);
         float i=floor(p.x/.045+.5); float said=.3+.7*smoothstep(-.3,.3,sin(clock*1.1)+.6*sin(clock*2.7+1.));
         float tall=(.008+.055*said*abs(sin(clock*7.+i*1.9)*sin(clock*4.3+i*.8)))*(1.-abs(i)/7.);
         float bar=edge(vec2(p.x-i*.045,p.y+size.y*.5-.13),vec2(.011,max(tall,.011)),.011);
@@ -909,6 +966,9 @@ export default function recorded({ scene }) {
         u.lit.value = Math.max(1 - fly, s.lit);
         u.pale.value = s.pale;
         u.says.value = s.says * fly;
+        u.soft.value = s.soft;
+        u.lifts.value = s.what === '0:0' ? 1 : 0;
+        u.drawn.value = s.shot.drawn ? seg(fly, 0.45, 1) : 0;
         u.clock.value = state.clock;
       });
     },
@@ -925,7 +985,7 @@ export default function recorded({ scene }) {
     turn: TURNS,
     still: JOURNEY + 11,
     update(now) {
-      const { t, entered = t, unit, prev, since, prevSince = since, out, left, clock, hero, cam, away = 0 } = now;
+      const { t, entered = t, unit, prev, since, prevSince = since, out, left, clock, hero, cam, away = 0, tells = {} } = now;
       const again = t - entered > 0.5; // from the other side
       // The cameras' own seconds: they begin once you are there, and after a passage once they are.
       if (!left) waited[unit] = prev == null ? 0 : WAITS;
@@ -990,19 +1050,20 @@ export default function recorded({ scene }) {
       const room_ = !began ? 0 : how[last].dives ? 1 : seg(qs[last], mix(...FLIES, 0.1), mix(...FLIES, 0.8), ease.sine);
       // And when they are all there, they take turns.
       const ready = s_ - READY[u];
-      const now_ = ready > 0 ? split(list.length, ready) : null;
-      const lead = now_ && leads(list.length, ready);
+      const now_ = ready > 0 ? (u ? split(list.length, ready) : together_(ready)) : null;
+      const lead = now_ && (now_.lead ?? leads(list.length, ready));
+      if (!left) tells.now = u !== unit || u ? -1 : s_ < 0.6 ? -1 : (now_?.part ?? 0);
       slots.length = 0;
       const opens = beams.map(() => 0);
       let signals = 0;
       list.forEach((shot, n) => {
         const q = qs[n];
         if (q > 0) {
-          const full = now_ ? now_.at[n] : LAID[began][n];
-          const before = now_ || n === last ? full : LAID[began - 1][n];
+          const full = now_ ? now_.at[n] : laidIn(u, began)[n];
+          const before = now_ || n === last ? full : laidIn(u, began - 1)[n];
           const live = shot.held == null;
           const rect = full.map((v, i) => mix(before[i], v, room_));
-          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : fades * (1 - goes), lit: 0, pale: u === 3 ? 0.96 * warm : 0, says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
+          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : fades * (1 - goes), lit: 0, soft: n === 2 && !u ? (now_?.soft ?? 0) : 0, pale: u === 3 ? 0.96 * warm : 0, says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
         // Its lines: out before we go in, and until the next one lights up. Never two at once.
         const next = list[n + 1];
@@ -1030,7 +1091,7 @@ export default function recorded({ scene }) {
         const l = looks[list[in_.n].cam];
         fronts(hero);
         const place = in_.n;
-        const rect = LAID[place + 1][place];
+        const rect = laidIn(u, place + 1)[place];
         const size = [rect[2] * screen.x - GAP, rect[3] * screen.y - GAP];
         const open = (l.open * Math.min(1, RATIO / (size[0] / size[1]))) / FILLS;
         const inside = in_.k >= 1;

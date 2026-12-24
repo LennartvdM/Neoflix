@@ -33,7 +33,7 @@ import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
 import { LONG } from '../building.js';
 import { MONITOR, SEAT, office } from '../office.js';
-import { broll } from '../broll.js';
+import { AGAIN, broll } from '../broll.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
 import { glances, settles } from '../improv.js';
@@ -335,7 +335,7 @@ export default function plan({ scene }) {
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       const rests = now > DONE;
-      real.plays(again ? 99 : now - 2.3, 1 - clamp(out * 6));
+      real.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4));
       real.position.set(-2.75 + (left ? 0 : away), 3.45, -1.5);
       const life = lives(now - DONE);
       const here = left ? 0 : away;

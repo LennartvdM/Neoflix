@@ -3,12 +3,13 @@
  *
  * It is the recording itself, on a screen (headcam.js).
  *
- * JOURNEY. The screen goes to sleep. Nobody has looked yet. Then footsteps
- * on the floor, without anyone: someone is coming.
- * PLACE. Leiden: it wakes, and who is in the picture walks out at its edge
+ * JOURNEY. They bring the screen along, and it plays.
+ * PLACE. As long as nobody watches it stands on pause. (It used to go dark on the
+ * way: "I don't understand why the screen mutes", the owner, 2026-12-24.)
+ * Leiden:  who is in the picture walks out at its edge
  * and comes round from behind it, with whoever wore the camera; they turn
  * round and look at themselves, the one who guides beside them; and they
- * decide: seats for the others, or the screen off. Vienna: a screen asleep
+ * decide: seats for the others, or the screen off. Vienna: a screen on pause
  * and an empty seat before it. Philadelphia: one after another, each
  * in their own time; others walk on to a group. Melbourne: two seats and
  * a talk, and behind them the same two seats, ten times in all.
@@ -22,13 +23,13 @@
  * it stays off, and nobody looks the same way twice.
  */
 import * as THREE from 'three';
-import { INK, ROLE, breath, clamp, ease, hoop, mix, seg, span, veil, v3 } from '../kit.js';
+import { INK, ROLE, breath, clamp, ease, mix, seg, span, v3 } from '../kit.js';
 import { HOME } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { plays } from '../carry.js';
 import { CAMERA_HOME } from '../stage.js';
-import { glances, improv, settles } from '../improv.js';
+import { glances, improv } from '../improv.js';
 import { copies, crowd, facing, pool, returning, swing } from './seat.js';
 import { chat } from './asks.js';
 
@@ -43,8 +44,6 @@ const first = (t, s) => Math.abs(t - s - START) < 0.01 || s > t + 30;
 const running = (t, s) => (s > t + 30 ? s - LAST + 5 : s);
 const col = (c) => new THREE.Color(c);
 const TONE = { doctor: col(ROLE.doctor), nurse: col(ROLE.nurse), guide: col(ROLE.guide), other: col(ROLE.other), pale: col('#d5dfef') };
-/** How much of the picture is gone when the screen is asleep. */
-const ASLEEP = 0.8;
 const SLOTS = 27;
 /** Nine more pairs, small and pale, behind the first: ten talks so far. */
 const PAIRS = [[-2.6, -2.7], [2.6, -2.7], [-4.15, -2.3], [4.15, -2.3], [-3.5, -5], [3.5, -5], [0, -7.4], [-4.9, -7], [4.9, -7]];
@@ -65,13 +64,8 @@ const ALONE = times(15, { seed: 9, pause: [0.2, 4] }, [3, 12]);
 const TALKS = improv({ one: [2.9, 5.2], other: [2.9, 5.2], both: [2.4, 3.2] }, { seed: 14, pause: [0.4, 1.8] });
 /** Small life of who only sits there: where they look, and how far down. */
 const idle = (L, i) => (L > 0 ? glances(L, [[0, 0], [0.4, 0], [0, 0.35], [-0.4, 0], [0, 0.1]], { seed: 160 + i, every: [2.5, 8], takes: 0.6 }) : [0, 0]);
-const NONE = { hero: {}, cam: {}, ink: 0, light: null, cast: [], minis: [] };
+const NONE = { hero: {}, cam: {}, stops: 0, light: null, cast: [], minis: [] };
 
-/** How it is when the journey has gone dark, before anyone has come. */
-const dark = (t) => ({
-  ...NONE,
-  ink: ASLEEP * seg(t, 0.5, 1.7, ease.sine),
-});
 
 const leiden = (t, since, prev) => {
   const s = since - 0.3;
@@ -121,13 +115,13 @@ const leiden = (t, since, prev) => {
   const [aside, nods] = idle(L, 0);
   const guide = { look: aside * (1 - ask), x: mix(5.6, 3.5, comes), z: mix(1.2, -0.35, comes), turn: swing(-1.9, -1.35, seg(since, 2, 3)), tone: TONE.guide, size: 1.04, walk: 2.6 * comes, nod: 0.6 * span(beat, 7.4, 7.7, 7.9, 8.4) * go + 0.6 * nods * (1 - ask) };
   const row = [-2, -1, 0, 1, 2].map((n, i) => ({ x: 0.3 + n * 1.06, z: 4.1 - Math.abs(n) * 0.16, turn: Math.PI + n * 0.12, on: 0, size: 0.92, seat: seg(show, 0.08 * i, 0.68 + 0.08 * i) }));
-  return { hero, alone, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, ink: ASLEEP * Math.max(1 - lit, shut), light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
+  return { hero, alone, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, stops: shut, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
 };
 
 const vienna = (t, since) => ({
   hero: {},
   cam: { x: 2.95, y: 1.15, z: 11.4, tx: -0.35, tz: 0.8, ty: 1.3 },
-  ink: ASLEEP + 0.05 * settles(Math.max(since, 0), { seed: 71, every: [3, 7], takes: 2.4 })[0],
+  stops: 1,
   light: { x: 0, z: 1.9, w: 2.7 + 0.12 * breath(t), d: 2.2 + 0.1 * breath(t), k: 0.95 },
   cast: Object.assign([], { 26: { x: -0.15, z: 3.0, turn: Math.PI - 0.2, on: 0, seat: seg(since, 0.9, 2) } }),
   minis: [],
@@ -184,7 +178,7 @@ const philadelphia = (t, since) => {
   return {
     hero: { s: 0.96, x: -0.55, y: 1.44, z: -0.2 },
     cam: { x: 0.9, y: 3.1, z: 12.6, tx: 0.2, ty: 1.2 },
-    ink: ASLEEP * (1 - open),
+    stops: 1 - open,
     light: { x: -0.6, z: 1.9, w: 2.4, d: 1.5, k: 0.3 + 0.6 * open },
     cast: [one, null, null, ...seated],
     minis: [{ x: 3.1, y: 1.5, z: -4.4, ry: -0.05, s: 0.6 * seg(since, 0.2, 1.1) }],
@@ -218,7 +212,7 @@ const melbourne = (t, since, prev) => {
   return {
     hero: { s: 0.94, y: 1.42, z: -0.35 },
     cam: { x: 0, y: 5.2, z: 12.4, ty: 1.05, tz: -0.4 },
-    ink: ASLEEP * (1 - open),
+    stops: 1 - open,
     light: { x: 0, z: 1.3, w: 2.9, d: 1.3, k: 0.7 * open },
     cast, minis,
     voices: [a * seg(since, 2.8, 3.6), b * seg(since, 2.8, 3.6)],
@@ -266,13 +260,6 @@ export default function firstlook({ scene }) {
   const lens = { ...film, of: 'firstlook', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
   const people = crowd(SLOTS + 7, { fine: true }); // and up to seven who are on their way out
   const light = pool('#ffffff');
-  const steps = Array.from({ length: 7 }, () => {
-    const h = hoop(1, 0.05, veil(INK.iris, 0.9));
-    h.rotation.x = -Math.PI / 2;
-    h.castShadow = false;
-    group.add(h);
-    return h;
-  });
   const talk = chat();
   const voices = [0, 1].map(() => chat());
   const small = copies(PAIRS.length);
@@ -288,10 +275,10 @@ export default function firstlook({ scene }) {
     still: 10.2,
     update({ t, entered = t, unit, prev, since, prevSince = LAST, out, left, clock, hero, cam }) {
       const b = UNIT[unit](t, since, prev);
-      const a = prev === null ? dark(t) : UNIT[prev](t, prevSince, first(t, prevSince) ? null : (prev + 3) % 4); // most come from the one before
+      const a = prev === null ? NONE : UNIT[prev](t, prevSince, first(t, prevSince) ? null : (prev + 3) % 4); // most come from the one before
       const w = seg(since, 0, prev === null ? 1.4 : TURN);
       Object.assign(hero, number({ ...HOME, ...a.hero }, { ...HOME, ...b.hero }, w));
-      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, ink: mix(a.ink, b.ink, w), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
+      Object.assign(hero, plays(film, lens, group, { t, entered, out, left, clock }, { stand: 1, says: 0, stops: mix(a.stops, b.stops, w) * (prev === null ? seg(t, J - 0.3, J + 0.1) : 1), alone: t < 1.0 ? 1 : (b.alone ?? 0) }));
       by.goes({ t, entered, left, clock }, hero, { stops: 2.6, lane: 2.3, clear: { y: 3.3 } }); // (he round the front, it over their heads: at the back everybody is at their post)
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, prev === null ? 1 : w));
       // What happens is what whoever holds the camera goes along with.
@@ -328,27 +315,6 @@ export default function firstlook({ scene }) {
         if (p) small.set(p.x, p.y, p.z, p.s * stay * (1 - seg(w, 0, 0.5)), p.ry);
       }
       small.done();
-
-      // Footsteps: someone comes, and there is nobody to see yet. In Vienna
-      // they come again: up to the seat, stop, and in the end go away.
-      const again = unit === 1 ? running(t, since) - 4.5 : -1; // (`COMES`)
-      const [fromX, toX, toZ] = [[3.9, 2.6, 1.3], [-3.9, -0.95, 2.9], [-3.9, -1.3, 2.9], [-3.9, -2, 2.2]][unit];
-      steps.forEach((h, i) => {
-        const waits = again > 0 && i > 4;
-        const u = waits ? 0.92 : i / (steps.length - 1);
-        let [k, stands] = [clamp((t - 1.5 - i * 0.34) / 1.7), false];
-        if (again > 0) {
-          const { b } = COMES(again);
-          const [came, left] = [b - i * 0.45, b - 7.4 - (6 - i) * 0.45];
-          k = clamp((left > 0 ? left : came) / 1.7);
-          // The last two stand still, side by side, until it has been too long.
-          if (i > 4) [k, stands] = left > 0 ? [mix(0.45, 1, clamp(left / 1.3)), false] : [Math.min(k, 0.45), k > 0];
-        }
-        h.position.set(mix(fromX, toX, u), 0.03, mix(3.2, toZ, u) + (i % 2 ? 0.17 : -0.17) * (waits ? 1.3 : 1));
-        h.scale.set(0.07 + 0.2 * k, 0.05 + 0.15 * k, 0.3);
-        h.material.opacity = (stands ? Math.sin(Math.PI * k ** 0.6) : k > 0 && k < 1 ? Math.sin(Math.PI * k ** 0.6) : 0) * 0.9 * stay;
-        h.visible = h.material.opacity > 0.01;
-      });
 
       const said = w >= 1 && b.say && b.say.s > 0;
       talk.say(said ? people.crown(cast[b.say.from], from, 0.36) : from, said ? span(b.say.s, 0, 0.3, 2.0, 2.4) * stay : 0);

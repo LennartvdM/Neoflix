@@ -127,8 +127,8 @@ coherent to focus on and it makes the site feel more calmer."
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).
   Whether anybody walks through anybody: `node scripts/travelling-clips.mjs`.
   And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`
-  (`story`, `ask`, `back` or `units` for a part, about a minute each): who or what goes **through** anything
-  solid, what is there or gone at **once**, and whether the recording fills its screen in every window.
+  (`story`, `ask`, `back`, `units` or `here` for a part, about a minute each): who or what goes **through** anything
+  solid, which thing stands **in** another, what is there or gone at **once**, and whether the recording fills its screen in every window.
   With `--shots <dir>` it photographs what it finds. What is meant is listed in it (`MEANT`), with the reason.
   Hands and arms alone, from five sides: `node scripts/hands-bench.mjs`.
 
@@ -506,7 +506,7 @@ follows the reader with `replaceState`, so Back leaves the interface.
   inline `transform` React renders is only where the camera is now. A touch
   screen under 900 px (`isList`) falls back to a stack that is not designed, only made not to
   break.
-- **The answers are paraphrased by Claude, in the unit's own voice ("We ask them three times."); not the researcher's
+- **The answers are paraphrased by Claude, in the unit's own voice ("We let them know."); not the researcher's
   wording and nobody's literal words, so never in quotation marks**,
   and the panel says so for the answer you are at, with a link to where
   it was paraphrased from (the unit's own page, or `from`). Keep that label or replace the sentences

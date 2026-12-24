@@ -24,7 +24,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
-  moving. From here the player's page is refused.
+  moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
+  counted from the stills, so roughly: the corridor with the word on its wall (0:40, p017); the camera starts, "it's working" (0:05, p003); two before a screen (1:23, p034);
+  the next session on the wall (0:30, p013); round the table (5:13, p126).
+- **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
+- **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
 - The new sentences of the story (round 47, and `notes` and `teach` in 61) are
@@ -52,6 +56,33 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 139. The picture is put together
+The owner on Leiden's "Every birth, hands only.": it "should be about assembling footage to enrich it, like by adding monitor data", and "that same scene to convey the point from Leiden in regards to privacy". Expected: less to say, more to see.
+- **"We add the monitor."** Hands in the picture; under them the monitor's line, written as it comes, and it rises at the very moment the hand squeezes. That is the whole point, and it is seen. Then the room beside it, with a voice. It is what
+  Leiden's own paper shows (Paper 1, figure 2).
+- **Privacy in the same picture**: the room, where one can be recognised, goes out of focus and then goes; hands and monitor stay.
+- The hands fell off the top of the wide strip at first: what is cut off is now cut off below.
+- **The afterthought** ("in case people say 'wait a minute you're asking me to become a film director'") comes when both parts have been told, in place of the clip from the film, and says it is not Leiden's. It first ran into the route in a small window: a third shorter.
+**Kept.**
+
+### 138. Three opportunities, and one afterwards
+The owner: "'Three opportunities to opt out' is probably better than 'we ask them three times'. But also … people have the right to opt out in hindsight as well." And: "the blue lead doctor should carry a clipboard".
+- The words say so, and the scene too: after the third yes, while they are all watching, one takes it back. A nod, and it is gone.
+- The clipboard was only there when something had to be signed. Now always, in his left hand, at "Your team" and "The family", in all units; the camera, the blind and pushing are for his right.
+- In his window the header was too tight: "All four" lay over "Paraphrased from". Now at 927 wide too it is clear.
+**Kept.**
+
+### 137. Six remarks
+- **The tube went through the table and the baby**, and my logger had not seen it. Rightly distrusted: it only measured whether somebody *walks* through something and whether the recording does; a thing that simply stands in another it never asked about, and the cable is
+  bent in its shader, where it can't be measured at all. The tube now has a course of its own (`cable.js`): out of the monitor, an arc above everybody, down to the mask. And the logger has a kind `into`. What it found was looked at: walls that run on into walls behind
+  the haze, a duster over a calendar, and grazes. (A thing bent in a shader it still can't see: draw those from points.)
+- **The real footage "like when I mess up in Premiere"**: three things on top of each other, a fade in the clip itself, one in the page, and a blurred still of another moment under it. Now one: the lens, live, once in and once out, and the cut falls while it is sharp.
+- **In the frame ahead of them are the corridors they really walk**, no longer somebody else's desk.
+- **Once a visit** was once for ever: coming back it plays again.
+- **"I don't understand why the screen mutes"**: neither did anyone. No veil, no rings; a pause sign, only when it stands still.
+- **The lecture theatre builds itself out of the floor** ("like a Red Alert building"), and people walk in when it stands.
+**Kept.**
 
 ### 136. Each into their own room
 Philadelphia and Melbourne on one sheet, like Leiden and Vienna the round before. It showed something the loggers can't see, since nothing goes through anything: at "Who is in the room?" *every* unit first

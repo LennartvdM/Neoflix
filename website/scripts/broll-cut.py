@@ -7,7 +7,7 @@ and at its own speed; what lies between goes by in half a second, its pictures
 run into each other and out of focus: "the awkward fumbling is also excellent
 bleed material for blurs and fades" (the owner).
 
-    python3 scripts/broll-cut.py [name]     (from website/; then broll-soft.sh)
+    python3 scripts/broll-cut.py [name]     (from website/)
 """
 import subprocess
 import sys
@@ -20,19 +20,14 @@ HERE = Path(__file__).resolve().parent.parent
 FROM = HERE.parent / 'docs-content/.gitbook/assets'
 FPS = 30
 CUTS = {
-    # Up they go; and on they are, and the eyes come up. Between those: a strap.
+    # They take them; and on they are, and the eyes come up. Between those: a strap.
+    # In and out it goes in and out of focus as well (KEYS in travelling/film/broll.js, 0.6 s): the cut lies in the
+    # middle of what is left, with a good second sharp on either side of it.
     'glasses': {
         'film': 'Ruben zet bril op.mp4', 'size': (360, 640),
         # second of the cut -> second of what was filmed; at every one of these it runs at `speed`
-        'cut': [(0, 6.0), (0.8, 7.2), (1.3, 10.2), (2.7, 11.6)], 'speed': 1.1,
-        'soft': (0.6, 1.5, 10),  # out of focus from, to; and how far at its worst, in pixels
-    },
-    # What such glasses see: up from the table, the room, and round to a colleague.
-    # It was dark in there; as an eye would have seen it.
-    'sees': {
-        'film': 'opzetten tobii bril.mp4', 'size': (640, 412), 'crop': 'crop=ih*640/412:ih', 'grade': "curves=all='0/0.1 0.15/0.38 0.35/0.66 0.6/0.86 1/1',eq=saturation=1.25",
-        'cut': [(0, 38.25), (0.8, 39.35), (1.15, 41.8), (2.3, 43.1)], 'speed': 1.2,
-        'soft': (0.75, 1.3, 4),
+        'cut': [(0, 5.55), (1.6, 7.25), (2.1, 10.3), (4.2, 12.4)], 'speed': 1.0,
+        'soft': (1.55, 2.15, 10),  # out of focus from, to; and how far at its worst, in pixels
     },
 }
 

@@ -31,6 +31,7 @@ export function saidAt(name) {
     parts: cell.parts,
     film: cell.film,
     open: cell.open,
+    aside: cell.aside,
     under: QUESTIONS[q].under,
   };
 }
@@ -116,6 +117,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
   }, [name, gone, at.words.x, at.words.y]);
   // Of an answer in parts, the one the film is showing just now stands out.
   const partRef = useRef([]);
+  const [asked, setAsked] = useState(null);
   useEffect(() => {
     if (!said.parts || gone || cue < 2) return undefined;
     let raf = 0;
@@ -124,6 +126,8 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       raf = requestAnimationFrame(tick);
       const now = flightRef.current.says?.(said.scene) ?? -1;
       if (now === was) return;
+      // All parts of it have been told once: then what somebody may well say to that.
+      if (said.aside && was === said.parts.length - 1) setAsked(name);
       was = now;
       partRef.current.forEach((el, n) => {
         el?.classList.toggle('told', n === now);
@@ -161,9 +165,17 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
   const on = (n) => (cue >= n ? ' on' : '');
   const turn = said.turn ? <p className={`trv-words__turn${on(2)}`}>{said.turn}</p> : null;
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
+  const aside = said.aside && asked === name && !gone ? said.aside : null;
   const foot = (
     <>
-      {said.film && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
+      {aside ? (
+        <p className="trv-words__aside">
+          <b>{aside.ask}</b>
+          {aside.says}
+          <small>Our own note, not {UNITS[said.unit].name}’s. <Link to={aside.to} onClick={onLeave}>{aside.name}</Link></small>
+        </p>
+      ) : null}
+      {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
       {said.under && deep ? <Sources under={said.under} onLeave={onLeave} /> : null}
     </>
   );

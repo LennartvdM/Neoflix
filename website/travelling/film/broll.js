@@ -8,15 +8,21 @@
  * says.
  *
  * So: large, behind whoever is acting it out, in the colours it has, and seen
- * through a camera that finds its focus: it comes in as a blur, is sharp within
- * half a second (and hunts a little, as they do), and goes by losing it again.
+ * through a camera that finds its focus: it comes in as a blur, stands sharp
+ * for as long as there is to see, and goes by losing it again.
  * "It's just shots of slice of life impressions that serve as evidence that
  * this isn't theoretical". (It only faded, and slowly: "like we're
  * remembering someone who has passed away", "a fading postcard of better
  * days". Then it was a print with a white edge, flicked in: still a postcard.
- * The blur is the owner's, and baked: scripts/broll-soft.sh.) "Their job was
+ * The blur is the owner's.) And one thing at a time (the owner, 2026-12-24: "poorly
+ * placed transition keyframes, I recognise them when I mess up in Adobe Premiere"):
+ * it hunted for its focus, ran into the blur that was in the clip itself and went
+ * again, with a third of a second sharp between; and what was blurred was one still
+ * of it, that lay over the moving picture as a second one. Now it comes, holds, goes,
+ * each eased (`KEYS`), and what is out of focus is what is there, moving. "Their job was
  * to show evidence of real life people and that's all they ever had to do..
- * No need to sustain the story further." So once, and it does not come back.
+ * No need to sustain the story further." So it does not loop: once, and once more
+ * for who comes back to the slide (the owner, 2026-12-24).
  * Never with sound.
  *
  *   const real = broll('glasses', { h: 4.4 })   public/videos/broll/glasses.mp4, and .webp: the one picture of it
@@ -36,9 +42,8 @@ import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
 
 /** What there is: how wide for its height; `still`: there is only the picture. */
 export const BROLL = {
-  glasses: { ratio: 360 / 640, lasts: 2.65 },
+  glasses: { ratio: 360 / 640, lasts: 4.1 }, // takes them; a cut, half a second out of focus (scripts/broll-cut.py); has them on
   setup: { ratio: 640 / 336, lasts: 5.9 }, // sets the camera up, seen from the camera; lets go of it at 4.2
-  sees: { ratio: 640 / 412, lasts: 2.25 }, // through such glasses: up from the table, the room, round to a colleague
   // From the researcher's session film, of which we have single pictures only: so these are photographs.
   films: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p003' }, // the camera runs: they are in it themselves, and the room behind them
   asks: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p034' }, // before a screen, chin on the hand, and a colleague beside them
@@ -47,10 +52,16 @@ export const BROLL = {
   ward: { ratio: 720 / 406, lasts: 2.6, still: 'videos/session/p017' }, // a corridor, with the word on its wall, and one of them walking by
 };
 
-const [COMES, GOES] = [0.75, 0.5]; // seconds
+/**
+ * Seconds. In: whole within the first part, sharp at the end of it. Out: the other way round. (Seen is a lens, not a fade.)
+ * Everything between those is as it was filmed, and stands still; a cut in a clip stays well off both.
+ */
+export const KEYS = { comes: 0.6, goes: 0.55 };
+const soft = (k) => k * k * (3 - 2 * k);
 const ROOM = 0.2; // round it, in parts of its height: out of focus its edge is wide
-/** How far out of focus, 0 to 1: it is there, not quite, and there. */
-const finds = (k) => (1 - clamp(k / 0.62)) ** 1.6 + 0.2 * Math.sin(Math.PI * clamp((k - 0.62) / 0.38)) ** 2;
+
+/** Who comes back to a scene sees it again, once: so many seconds after setting off for it. */
+export const AGAIN = 2.6;
 
 export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
   const { ratio, still, lasts } = BROLL[name];
@@ -59,9 +70,7 @@ export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
     k: { value: 0 },
     ratio: { value: ratio },
     room: { value: round ? 0 : ROOM },
-    blurs: { value: null },
     blur: { value: 0 },
-    row: { value: 1 },
     corner: { value: round },
   };
   const o = new THREE.Mesh(new THREE.PlaneGeometry(h * (ratio + (round ? 0 : 2 * ROOM)), h * (round ? 1 : 1 + 2 * ROOM)), new THREE.ShaderMaterial({
@@ -69,18 +78,17 @@ export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
     transparent: true,
     depthWrite: false,
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform sampler2D blurs; uniform float k,ratio,room,corner,blur,row;
-      // One step of the baked blur; not over its border into the next.
-      vec3 soft(vec2 u, float n){ u=clamp(u,.012,.988); return texture2D(blurs,vec2((u.x+n)/3.,(u.y+row)*.5)).rgb; } varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform float k,ratio,room,corner,blur; varying vec2 vU;
       void main(){
         vec2 p=(vU-.5)*(vec2(ratio,1.)+2.*room); // from its middle, in parts of its height
         vec2 u=p/vec2(ratio,1.)+.5;
         vec3 ink=texture2D(map,clamp(u,0.,1.)).rgb; // as it was filmed: no light of ours on it
-        float b=blur*3.;
-        if (b>0.) {
-          ink=mix(ink,soft(u,0.),min(b,1.));
-          ink=mix(ink,soft(u,1.),clamp(b-1.,0.,1.));
-          ink=mix(ink,soft(u,2.),clamp(b-2.,0.,1.));
+        // Out of focus: all that lies round it, as far as that goes; each of these out of a coarser picture of it, so that they join up.
+        if (blur>.001) {
+          vec3 all=vec3(0.); float far=.16*blur; float lod=log2(max(far*.3*float(textureSize(map,0).y),1.));
+          float turn=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));
+          for (int i=0;i<20;i++) { float a=float(i)*2.4+turn; float d=far*sqrt((float(i)+.5)/20.); all+=textureLod(map,clamp(u+d*vec2(cos(a)/ratio,sin(a)),0.,1.),lod).rgb; }
+          ink=mix(ink,all/20.,min(blur*12.,1.));
         }
         float r=max(corner,.03);
         vec2 c=abs(p)-vec2(ratio,1.)*.5+r;
@@ -95,51 +103,39 @@ export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
   o.visible = false;
   let video = null;
   let asked = false;
-  let wanted = 0;
-  let over = false; // it has been
+  let ready = null; // the video, once it can be shown
   let moving = null;
   let was = -1;
   const fetch_ = () => {
     asked = true;
-    const picture = new THREE.TextureLoader().load(assetUrl(`${still ?? `videos/broll/${name}`}.webp`), (t) => (uniforms.map.value ??= t));
-    new THREE.TextureLoader().load(assetUrl(`videos/broll/${name}-soft.webp`), (t) => {
-      t.generateMipmaps = false;
-      t.minFilter = THREE.LinearFilter;
-      uniforms.blurs.value = t;
-    });
+    new THREE.TextureLoader().load(assetUrl(`${still ?? `videos/broll/${name}`}.webp`), (t) => (uniforms.map.value ??= t));
     if (still || prefersReducedMedia()) return;
     video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous', src: assetUrl(`videos/broll/${name}.mp4`) });
-    // Until it is where it should be there is the one picture, not its beginning.
-    const on = () => {
-      moving = new THREE.VideoTexture(video);
-      moving.needsUpdate = true;
-      uniforms.map.value = moving;
-      picture.dispose();
-    };
     video.addEventListener('loadeddata', () => {
-      if (wanted < 0.3) return on();
-      video.addEventListener('seeked', on, { once: true });
-      video.currentTime = Math.min(wanted, video.duration - 0.05);
+      ready = new THREE.VideoTexture(video);
+      Object.assign(ready, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); // (to be out of focus with)
+      ready.needsUpdate = true;
     }, { once: true });
   };
   o.plays = (second, left = 1) => {
-    if (second > lasts) over = true;
-    const comes = clamp(second / COMES);
-    const goes = Math.min(clamp((lasts - second) / GOES), left);
-    // (Whole well before it is sharp, and sharp no longer well before it is gone: seen is a lens, not a fade.)
-    const k = over ? 0 : Math.min(clamp(comes / 0.4), clamp(goes / 0.55));
-    const blur = Math.min(Math.max(finds(comes), (1 - goes) ** 1.3), 1);
-    wanted = Math.max(second, 0);
-    if (!over && second > -4 && !asked) fetch_();
+    const comes = clamp(second / KEYS.comes);
+    const goes = Math.min(clamp((lasts - second) / KEYS.goes), left);
+    const k = Math.min(soft(clamp(comes / 0.6)), soft(clamp(goes / 0.6)));
+    const blur = Math.max(1 - soft(comes), 1 - soft(goes));
+    if (second > -4 && second < lasts && !asked) fetch_();
     uniforms.k.value = k;
-    uniforms.blur.value = uniforms.blurs.value ? blur : 0;
+    uniforms.blur.value = blur;
     o.material.depthWrite = solid && k >= 1 && blur < 0.4; // (once it is there, no line of what is behind it runs through it)
-    uniforms.row.value = goes < 1 ? 0 : 1; // (the sheet's lower row is what it ends with)
     if (!round) o.scale.setScalar(1 + 0.05 * blur); // a lens that focuses breathes
     o.visible = k > 0.003 && !!uniforms.map.value;
+    // The video takes over before there is anything to see, or not at all this time: then it is a photograph. (Halfway it
+    // was a jump: the picture is of a later moment.)
+    if (ready && !moving && second < 0.05) uniforms.map.value = moving = ready;
     if (!moving) return o;
     if (k <= 0 || second < 0) {
       if (!video.paused) video.pause();
+      // Ready for the next visit: at its beginning again. (Once a visit, not once and never again.)
+      if (video.currentTime > 0.02 && !video.seeking) video.currentTime = 0;
       return o;
     }
     // (On a slow machine the film falls behind it: then it waits, and does not jump back. And if it lags itself it

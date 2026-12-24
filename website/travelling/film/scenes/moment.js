@@ -37,13 +37,14 @@
  * gently escorts him to his default position"): `fronts`. (Gently was too slow.)
  */
 import * as THREE from 'three';
-import { INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, thread, v3 } from '../kit.js';
+import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps, steps } from '../handheld.js';
 import { glances, improv } from '../improv.js';
 import { thinker } from '../thinker.js';
 import { work } from '../work.js';
+import { cable } from '../cable.js';
 import { company } from '../company.js';
 import { EASY, from, since, springs, stands, toward } from './troupe.js';
 
@@ -69,6 +70,11 @@ const fold = (i) => {
   return new THREE.Shape(Array.from({ length: 72 }, (_, k) => at(k)));
 };
 const SCOPE = { x: 2.75, y: 1.5, z: -0.7, turn: -0.45 };
+/** Where in its front the tube is plugged in, which way it goes from there, and which way it comes down to the hand. */
+const [PLUG, sin, cos] = [{ x: -0.52, y: -0.43, z: 0.12 }, Math.sin(SCOPE.turn), Math.cos(SCOPE.turn)];
+const FIXED = v3(SCOPE.x + PLUG.x * cos + PLUG.z * sin, SCOPE.y + PLUG.y, SCOPE.z - PLUG.x * sin + PLUG.z * cos);
+const RISES = v3(-0.1, 0.7, 0.75).normalize();
+const COMES_IN = v3(-0.6, -0.8, 0.05).normalize();
 function scope() {
   const g = new THREE.Group();
   const white = clay('#f3f6fc');
@@ -91,13 +97,17 @@ function scope() {
   round.moveTo(-w + c, -h).lineTo(w - c, -h).quadraticCurveTo(w, -h, w, -h + c).lineTo(w, h - c).quadraticCurveTo(w, h, w - c, h).lineTo(-w + c, h).quadraticCurveTo(-w, h, -w, h - c).lineTo(-w, -h + c).quadraticCurveTo(-w, -h, -w + c, -h);
   round.holes.push(new THREE.Path().absarc(0, 0, VIEW, 0, Math.PI * 2, true));
   const ground = flat(round, '#8196ea', 0.092);
+  // What the tube comes out of.
+  const plug = pill(0.045, 0.12, clay('#ffffff'));
+  plug.position.set(PLUG.x, PLUG.y, PLUG.z);
+  plug.rotation.x = 0.8;
   const pole = pill(0.04, SCOPE.y - 0.5, clay(INK.sky));
   pole.position.set(0, -SCOPE.y / 2, -0.08);
   const foot = mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.06, 44), clay(INK.sky));
   foot.position.set(0, -SCOPE.y + 0.03, -0.08);
   const rec = ball(0.028, glow(INK.mint, 0.9));
   rec.position.set(0.53, 0.37, 0.095);
-  g.add(body, inside, ground, pole, foot, rec);
+  g.add(body, inside, ground, plug, pole, foot, rec);
   g.position.set(SCOPE.x, SCOPE.y, SCOPE.z);
   g.rotation.y = SCOPE.turn;
   /** It goes where the hand goes; but who would know. */
@@ -263,7 +273,7 @@ const TRIES = {
  */
 const WAYS = {
   they: [[BEHIND.x, BEHIND.z], [-1.72, 1.3], [-0.95, 1.95], [0.02, 2.0]],
-  // Over the cable, to where one can be seen; behind them; and as far as the pushing goes.
+  // Round the end of the table, to where one can be seen; behind them; and as far as the pushing goes.
   across: [[ACROSS.x, ACROSS.z], [1.62, 0.95], [1.72, 1.65], [1.38, 2.08], [0.45, 2.05]],
 };
 const ways = Object.fromEntries(Object.entries(WAYS).map(([who, row]) => [who, new THREE.CatmullRomCurve3(row.map(([x, z]) => v3(x, 0, z)))]));
@@ -313,7 +323,7 @@ TRIES.fronts = [[FRONT_LASTS, FRONT_LASTS], () => ({
     [2.3, { way: 0, turn: ACROSS.turn, lean: ACROSS.lean, tall: 1, y: 0, see: 0, us: 0, duck: 0, no: 0, shows: 0, pushes: 0, warns: 0, dusts: 0 }],
     // Them? Us? Them!
     [2.5, { see: 1 }, quick], [2.75, { see: 1, us: 0 }], [2.9, { us: 1 }, quick], [3.1, { us: 1, turn: ACROSS.turn, no: 0 }], [3.22, { us: 0, turn: -0.3, lean: 0 }, quick], ...starts(3.12, 0.3), [3.3, { no: 1 }, quick], [3.5, { no: 1 }], [3.65, { no: 0 }],
-    // Over the cable.
+    // In two bounds.
     ...bound(3.62, 3.92, [0, 0.55], 0.16), ...bound(3.98, 4.36, [0.55, 2], 0.4), [3.6, { turn: -0.3 }], [4.3, { turn: -0.35 }],
     // No, no, no!
     [4.3, { no: 0 }], [4.45, { no: 1, lean: 0 }, quick], [5.05, { no: 1 }], [5.18, { no: 0 }], [4.6, { tall: 1.06 }], [5.1, { tall: 0.88, us: 0, turn: -0.35, shows: 0 }],
@@ -361,9 +371,8 @@ export default function moment({ scene }) {
   const them = company(scene); // who goes along with them, out of here
   const ALSO = [1, 2, 0]; // who of those each of these is
   const screen = scope();
-  // From its tower to the hand.
-  const cable = thread({ r: 0.022, from: '#9fb0dc', to: '#9fb0dc', steps: 60 });
-  cable.children[1].visible = false;
+  // From the front of its screen to the hand: over them, as in a real one (cable.js).
+  const tube = cable({ long: 3.5 });
   const team = TEAM.map(({ tone }) => person({ tone }).mask());
   // What the one behind the table keeps ready: two things.
   const tray = new THREE.Group();
@@ -386,9 +395,10 @@ export default function moment({ scene }) {
     stool.add(leg);
   });
   place.add(table.group, screen, tray, ring, tool, stool, ...team);
-  group.add(place, cable);
+  group.add(place, tube);
   const lens = who.lens('moment');
-  const line = [v3(), v3(), v3(), v3()];
+  const [held, lag] = [v3(), v3()];
+  const heads = [{}, {}];
   const [tip, rests, off, plateAt, has, gives, spot] = Array.from({ length: 7 }, () => v3());
   // What the one across the table points at us with.
   const finger = pill(0.046, 0.18, clay('#ffffff'));
@@ -484,12 +494,6 @@ export default function moment({ scene }) {
       screen.sees(clock);
       const up = again ? 1 - out : seg(t, 0.3, 1.2, land) * here;
       grow(screen, up);
-      line[3].copy(tip);
-      line[3].y += 0.02;
-      line[0].set(SCOPE.x - 0.25, SCOPE.y - 0.5, SCOPE.z + 0.1);
-      line[1].set(2.05, 0.16, 0.5);
-      line[2].set(0.55, 0.42, 1.15);
-      cable.run(line).show(0, again ? up * seg(e, 2.02, 2.7, ease.sine) : up, up > 0.02 && Math.abs(there) < 0.05 ? 1 : 0, 0);
 
       // ── and who is with them ──
       const wonders = rest ? 0 : 0.34 * (span(now, 7.85, 8.15, 8.45, 8.75) - span(now, 8.45, 8.75, 9.1, 9.4));
@@ -644,6 +648,16 @@ export default function moment({ scene }) {
         lends(0, { ...me, size, look, down });
         grow(finger, points);
       }
+
+      // And the tube, over all that. (Where the hand was a moment ago, the middle of it still is.)
+      const p0 = table.pose(clock - 0.22);
+      lag.set(p0.x + p0.lx * c + p0.lz * s, p0.ly, p0.z - p0.lx * s + p0.lz * c).sub(tip).add(held.copy(tip).setY(tip.y + 0.02));
+      heads.forEach((o, i) => { // (who jumps up under it lifts it)
+        team[i].updateWorldMatrix(true, true);
+        group.worldToLocal(team[i].parts.head.getWorldPosition(spot));
+        Object.assign(o, { x: spot.x, y: spot.y, z: spot.z, r: HEAD.r * 1.06 });
+      });
+      tube.hangs(FIXED, RISES, held, COMES_IN, lag, heads).show(0, again ? up * seg(e, 2.02, 2.7, ease.sine) : up, up > 0.02 && Math.abs(there) < 0.05 ? 1 : 0, 0);
     },
   };
 }
