@@ -58,6 +58,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 158. The child has a line too
+After 157: everybody had an outline but the child it is all about, a white shape on a white table. Expected: in the colour of its cap it is somebody, also small. So it is: on the table, in the cot, on an arm, in the recording.
+- His own hands in the recording have none, on purpose: those are the eyes of whoever is looking, not somebody they look at.
+- Looked at on the way from one place to the next (six ways, sixteen pictures): nobody's line stays behind or comes too early, and who passes by in the haze has a hazy one.
+**Kept.**
+
 ### 157. The outline is on
 The owner, 2026-12-24: "3.4 px but i want to asjust brightness, slightly brighter", and of the four rows: "2 for brightness". So `LINE` in `film/outline.js` is 3.4 px, saturation 0.42, lightness x0.82 of what they wear.
 - Seen when it was on everywhere: the full halls had none. Those people are many in one mesh; now each of them has a line in their own colour (`crowded`), reckoned in the shader.

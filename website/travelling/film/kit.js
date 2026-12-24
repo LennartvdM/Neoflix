@@ -344,6 +344,8 @@ export function infant({ size = 1 } = {}) {
   cap.rotation.z = Math.PI / 2;
   const heart = ball(0.13, glow(INK.mint, 0.9));
   heart.position.set(0.02, 0.3, 0);
+  [wrap, head].forEach((o) => lined(o, cap.material)); // the colour of its cap, as everybody (outline.js)
+  lined(cap, cap.material, ON.cap);
   g.add(wrap, head, cap, heart);
   g.scale.setScalar(size);
   g.parts = { wrap, head, cap, heart };
