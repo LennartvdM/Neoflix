@@ -97,6 +97,12 @@ export function drawn(renderer) {
       renderer.into = target; // (what is drawn in between is drawn on a sheet they all share: the motion logger asks for whom)
       if (target) size.set(target.width, target.height);
       else renderer.getDrawingBufferSize(size);
+      // Also without the lines: what was looked at last is somewhere else by now, and the rest would be black.
+      const only = (on) => {
+        on.scissorTest = !!part;
+        if (part) on.scissor.set(...part.map((v, i) => Math.round(v * (i % 2 ? size.y : size.x))));
+      };
+      if (target) only(target);
       if (!api.lines) {
         renderer.setRenderTarget(target);
         if (target) renderer.clear();
@@ -104,10 +110,7 @@ export function drawn(renderer) {
         return;
       }
       const o = sheet(size.x, size.y, target);
-      if (target) for (const on of [o, target]) {
-        on.scissorTest = !!part;
-        if (part) on.scissor.set(...part.map((v, i) => Math.round(v * (i % 2 ? size.y : size.x))));
-      }
+      if (target) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
       renderer.render(scene, camera);

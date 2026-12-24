@@ -57,6 +57,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 122. The wall is for the words, and a slow machine sees the whole recording
+Looked at every station on the page itself, with its words and buttons, because a strip shows neither the words nor what is beside the frame.
+- **Something standing behind the words.** At `beside` and `offer` a bed, a window and two passers; at the desk, the first look and the room a
+  sliver of a door or a window. Now nothing hangs or walks there where you arrive (`WORDS` in building.js), and at `beside` the passers are
+  behind the four instead. The corridor before it is as busy as it was.
+- **And a real fault: recordings that were partly black**, on five of the eight questions, a third of the screen and more. A machine that
+  cannot keep up lets go of its shadows and lines (Film.jsx); from then on `cel.js` went on cutting the recording to where the film stood
+  *before*, and what lay outside that was never drawn. So it was there for whoever has a slow computer or phone, after a minute or so.
+- **Learned.** Every check was over before a page gets that far. `scripts/travelling-slow.mjs` waits until it does, and then walks the
+  questions looking for black.
+
 ### 121. The last picture turns to you
 Expected: at `yours` everything had happened after 12 seconds, and then four people stood there with a thought. The words ask
 "What else is still only in there?", and nobody in the picture was asking.

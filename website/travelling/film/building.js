@@ -35,6 +35,7 @@ const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it run
 const FLOOR = 7.9; // from one floor to the next
 const ABOUT = 7; // how many are on their way between two places
 const FREE = [-5.5, -1.6]; // the floor they have, from the ones along the wall to where the screen comes by
+const WORDS = 8.6; // how much of the wall is for the words, where you arrive
 const SEEN = [-14, 11]; // what of it can be in the picture
 
 const [story, asked] = [SCENES.story.filter((name) => roomOf(name) === name), SCENES.questions];
@@ -103,10 +104,11 @@ function along(seg, floor) {
   if (seg.b - seg.a < 2 * OPEN + 2) return []; // one hall: there is no wall between them
   const a = seg.a + OPEN + 1.6;
   const near = seg.b - seg.a < LONG - 1;
-  // The last place stands far to the right in the window: there the wall beside it is for the words.
-  const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : 4.6);
+  // Where you arrive the words stand on the wall to the left: nothing hangs there, and nobody is
+  // about before it (WORDS). The last place stands furthest to the right in the window.
+  const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : WORDS);
   const r = (n) => rnd(seg.seed * 31 + floor * 7.3 + n);
-  const count = near ? Math.max(1, Math.round((b - a) / 3)) : Math.max(4, seg.passed.length);
+  const count = near ? 0 : Math.max(3, seg.passed.length); // (near, all the wall there is is for the words)
   const gap = (b - a) / count;
   const things = [];
   const start = Math.floor(r(1) * 3);
@@ -122,10 +124,10 @@ function along(seg, floor) {
   // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
   const who = Object.keys(KINDS);
   const from = Math.floor(r(40) * who.length);
-  // Near, there is little wall: they are about at its ends as well, and at the place itself, well behind who
-  // stands there. (Not with a bed; and not who could be taken for the one it is about.)
-  const [starts, ends] = near ? [a - 2.6, b + 2.6] : [a, b];
-  const till = (kind, z) => (near && KINDS[kind].takes[1] < 0.8 && kind !== 'doctor' && z < -3.6 ? seg.b + OPEN - 0.5 : ends);
+  // Near, they are about at the place itself, well behind who stands there.
+  // (Not with a bed; and not who could be taken for the one it is about.)
+  const [starts, ends] = near ? [seg.b - OPEN + 0.6, seg.b + OPEN - 0.5] : [a, b];
+  const till = (kind, z) => (near && !(KINDS[kind].takes[1] < 0.8 && kind !== 'doctor' && z < -3.6) ? starts : ends);
   const all = Array.from({ length: ABOUT }, (_, i) => ({ i, kind: who[(from + i * 2) % who.length] }));
   const room = ({ kind }) => KINDS[kind].takes[0] * KINDS[kind].takes[1];
   const taken = [];
