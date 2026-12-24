@@ -16,8 +16,8 @@
  *
  * What one recognises. Leiden: do I really stand like that? A straight
  * back, for a while; the one in the picture stays as crooked as ever.
- * Vienna: someone comes, stops, stands there a little too long, and goes
- * away again. Philadelphia: the seat is taken.
+ * Vienna: someone comes, stops, stands there a little too long, sets the
+ * seat straight, and goes away again. The next one sets it straight as well. Philadelphia: the seat is taken.
  *
  * None of it goes round (improv.js): now it lasts longer, now they wait, now
  * it stays off, and nobody looks the same way twice.
@@ -59,7 +59,7 @@ const times = (lasts, how, [from, to] = [0, lasts]) => {
   };
 };
 const LOOKS = times(13.4, { seed: 4, pause: [0.4, 3.5] });
-const COMES = times(13, { seed: 6, pause: [1, 5] });
+const COMES = times(13, { seed: 6, pause: [0.4, 4] }, [3, 7]);
 const ALONE = times(15, { seed: 9, pause: [0.2, 4] }, [3, 12]);
 const TALKS = improv({ one: [2.9, 5.2], other: [2.9, 5.2], both: [2.4, 3.2] }, { seed: 14, pause: [0.4, 1.8] });
 /** Small life of who only sits there: where they look, and how far down. */
@@ -118,14 +118,39 @@ const leiden = (t, since, prev) => {
   return { hero, alone, cam: { x: 1, y: 3.2, z: 12.2, tx: 0.1, ty: 1.12, tz: 0.4 }, stops: shut, light: { x: 0, z: 1.7 + 1.3 * show, w: 2.9 + 1.4 * show, d: 1.5 + 1.5 * show, k: lit * (0.55 + 0.4 * show) * (1 - shut) }, cast: [two[0], two[1], guide, ...row], minis: [], say: { from: 0, to: 1, s: go ? beat - 5.8 : 0 } };
 };
 
-const vienna = (t, since) => ({
-  hero: {},
-  cam: { x: 2.95, y: 1.15, z: 11.4, tx: -0.35, tz: 0.8, ty: 1.3 },
-  stops: 1,
-  light: { x: 0, z: 1.9, w: 2.7 + 0.12 * breath(t), d: 2.2 + 0.1 * breath(t), k: 0.95 },
-  cast: Object.assign([], { 26: { x: -0.15, z: 3.0, turn: Math.PI - 0.2, on: 0, seat: seg(since, 0.9, 2) } }),
-  minis: [],
-});
+/** How the seat in Vienna is left, by one after another: each has an idea of their own of what is straight. */
+const STANDS = [Math.PI + 1.15, Math.PI - 0.1, Math.PI - 1.05, Math.PI + 0.1];
+const SEATED = { x: -0.15, z: 3.0 };
+const BY = { x: -1.3, z: 3.1 }; // where one stands who has come to look at it
+const vienna = (t, since) => {
+  // Somebody comes by, and it is not for them. They look round for whoever it is for, at us as well;
+  // set the seat straight, and go. The next one thinks it was not straight.
+  const { n, b, on, r } = COMES(running(t, since) - 2.4);
+  const [come, go] = [seg(b, 0, 2.6), seg(b, 10.4, 13)];
+  const [toFilm, toSeat, toUs] = [facing(BY.x, BY.z, 0.2, -0.7), facing(BY.x, BY.z, SEATED.x, SEATED.z), 0.45];
+  const moves = seg(b, 8.1, 9, ease.sine);
+  const bends = span(b, 7.5, 8.1, 9, 9.5);
+  let turn = swing(Math.PI / 2, toFilm, seg(b, 1.8, 2.7));
+  turn = swing(turn, toSeat, seg(b, 4, 4.6));
+  turn = swing(turn, toUs, seg(b, 5.4, 6.1));
+  turn = swing(turn, toSeat, seg(b, 7, 7.6));
+  turn = swing(turn, -Math.PI / 2, seg(b, 10.2, 10.9));
+  const one = {
+    x: mix(mix(-8.4, BY.x, come), -8.6, go) + 0.16 * bends, z: BY.z + 0.3 * go, turn, on: on ? 1 : 0,
+    tone: [TONE.nurse, TONE.other, TONE.doctor][n % 3], size: [0.98, 0.94, 1.04][n % 3], walk: 7.1 * come + 7.3 * go,
+    look: 0.7 * span(b, 0.8, 1.4, 1.8, 2.7) - 0.8 * span(b, 4.7, 5.1, 5.3, 5.7) + 0.45 * span(b, 6.5, 6.8, 6.9, 7.2) + 0.9 * span(b, 10.6, 11, 11.3, 11.8), // (and once more, over the shoulder)
+    nod: 0.7 * span(b, 4.2, 4.6, 4.8, 5.1) + 0.8 * bends + 0.5 * span(b, 9.5, 9.65, 9.7, 9.95),
+    lean: 0.4 * span(b, 2.7, 3.2, 3.6, 4) + 0.9 * bends, tip: (r(4) < 0.5 ? 1 : -1) * 0.5 * span(b, 6.1, 6.4, 6.9, 7.2), reach: [0.3 * bends, 0.3 * bends],
+  };
+  return {
+    hero: {},
+    cam: { x: 2.6, y: 3, z: 11.2, tx: -0.35, tz: 0.8, ty: 1.2 },
+    stops: 1,
+    light: { x: 0, z: 1.9, w: 2.7 + 0.12 * breath(t), d: 2.2 + 0.1 * breath(t), k: 0.95 },
+    cast: Object.assign([], { 0: one, 26: { ...SEATED, turn: mix(STANDS[n % 4], STANDS[(n + 1) % 4], moves), on: 0, seat: seg(since, 0.9, 2) } }),
+    minis: [],
+  };
+};
 
 /** The one who finds the seat taken: they come to it, and later go round behind it all to the group. */
 const FINDS = new THREE.CatmullRomCurve3([v3(-5.4, 0, 3.3), v3(-3.6, 0, 3), v3(-2.3, 0, 2.5)]);
@@ -282,7 +307,7 @@ export default function firstlook({ scene }) {
       by.goes({ t, entered, left, clock, came }, hero, { stops: 2.6, lane: 2.3, clear: { y: 3.3 } }); // (he round the front, it over their heads: at the back everybody is at their post)
       Object.assign(cam, number({ ...CAMERA_HOME, ...a.cam }, { ...CAMERA_HOME, ...b.cam }, prev === null ? 1 : w));
       // What happens is what whoever holds the camera goes along with.
-      const L = Math.max(running(t, since) - [3.9, 4.5, 0, 1.8][unit], 0);
+      const L = Math.max(running(t, since) - [3.9, 2.4, 0, 1.8][unit], 0);
       const { n, b: at } = [LOOKS, COMES, ALONE][unit]?.(L) ?? { n: Math.floor(TALKS(L).n / 3), b: 0 };
       const back = returning(t, entered);
       const stay = (1 - seg(out, 0, 0.7)) * back;

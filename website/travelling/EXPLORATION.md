@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 164. Whose chair is this?
+The other half of 163: `offer`, `onfilm`, `packet`, `units`, `yours` and one unit of each question, a minute each. Nothing left on anybody's face.
+**But one place stood dead still:** Vienna at "Who sees it first?", an empty seat before a paused film, a minute long. The header of the scene said somebody comes, stands there too long and goes; they were rings on the floor, and went when the screen stopped going dark. Everywhere else where an answer is not here yet, somebody looks after the place.
+**Now somebody comes by** and it is not for them. They look at the film, at the seat, round for whoever it is for (at us, too), set the seat straight, and go. The next one thinks it was not straight.
+Nobody sits down in it: that would be an answer.
+- From as low as the camera was a seat is a lump, and nobody sees it turn. The camera is higher, and the seat really crooked to begin with.
+- In a strip with large steps somebody slides into a film that is on pause. With small ones they do not: `film-strip` draws only the moments you ask for, and what takes its time in the recording needs the ones between.
+**Kept.**
+
 ### 163. Spots
 Six story scenes watched for a minute each, long after the words have come (`beside`, `desk`, `notes`, `peer`, `plan`, `teach`), looking for what 162 warned of: things made for a smaller head. Expected: one or two.
 One: the steam of the coffee. A cup in the hand is now right before the face, and three white puffs with a line round them were spots on it, all the way from the machine to the chair.
