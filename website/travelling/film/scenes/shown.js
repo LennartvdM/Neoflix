@@ -202,6 +202,9 @@ export default function shown({ scene }) {
     turn: 1.9,
     still: JOURNEY + 8.9,
     update(now) {
+      // What stands here is measured by where it is in the world, and put in the room: so with the room in the middle of it.
+      const shifted = group.position.x;
+      group.position.x = 0;
       const { t, unit, prev, since, out, clock, hero, cam } = now;
       const here = present(now);
       // Where everything is: on the way in, round the question, or there.
@@ -313,6 +316,7 @@ export default function shown({ scene }) {
       pair.updateWorldMatrix(true, false);
       const goes = seg(T, 3.2, 5.0, ease.sine);
       pair.localToWorld(a.set(0.42, 0, -1.0)).setY(0);
+      a.x -= far; // (the pair has it already, and it is added below for whoever stands here)
       box.localToWorld(b.set(BOX.w / 2 + 0.72, 0, 0.35)).setY(0);
       const toThem = (px, pz) => Math.atan2(pair.position.x - px, pair.position.z - pz);
       const spot = (n) => {
@@ -389,6 +393,7 @@ export default function shown({ scene }) {
       theirs.position.copy(parents[who].p.localToWorld(b.set(0.05, 1.42, 0.1)));
       answer.draw({ x: 0, z: 0 }, denies > shows ? { no: denies * here } : { talk: shows * here }, 0.9);
       answer.position.copy(nurse.localToWorld(b.set(0.05, 1.42, 0.1)));
+      group.position.x = shifted;
     },
   };
 }

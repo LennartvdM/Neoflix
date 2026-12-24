@@ -14,7 +14,8 @@ is in `README.md`; this file is why they were tried.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near 340,000 triangles and 156 draw calls.
 - Kept, Leiden: the drawer's crack is small.
-- **Going back from a link in the middle** (125): three walks through somebody, in `family`, `staff` and `recorded`.
+- **The screen goes through people** when it leaves (seen in 126: Leiden's parents in `shown`, on to `changed`, half a second in). `travelling-clips`
+  only knows people against people: teach it the screen first, then look where else.
 
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
@@ -57,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 126. Nobody walks backwards
+Three walks through somebody were left (125), for who opens a link in the middle and goes back from there. The strips showed why: every journey is
+made for going on, to the right. Made to the left the doctor walks backwards, with the screen after him, through whoever sits there.
+- Going back is always the short way now, also to what was not seen yet (`comesBack`, Travelling.jsx). Looked at all eight and the story: after the
+  short way the answer is still told from its beginning. The exception is the story's own beginning: whoever has not seen it gets it whole.
+- "Can the family see it too?", Leiden: who hands them the copy was twice as far away as they were whenever the room came by, and the copy hung over
+  them with two loose hands on it. It was measured in the world and put in the room, so what the room had moved was added twice. Measured in the room now.
+- **Learned.** A clip was a sign of something larger: ask which way somebody faces before moving them aside.
 
 ### 125. The walk back
 Nobody had looked at the eight questions from the last to the first. Going back, things of the corridor stood behind the words: a door and

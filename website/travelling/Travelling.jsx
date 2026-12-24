@@ -104,8 +104,8 @@ const nameOf = (state) => (state.s != null ? `s:${state.s}` : `${state.q}:${stat
 // A card is in one place only: the one you go to is not in the pile.
 // Passing over a place without landing leaves the pile as it was.
 const carry = (state, to, landed) => [...(landed ? [nameOf(state)] : []), ...state.pile].filter((name, n, all) => name !== to && all.indexOf(name) === n);
-// What the film showed where you landed has been told: going back it is there
-// at once. Going on, its journey is made again, every time (the owner,
+// What the film showed where you landed has been told: whoever comes back to the beginning
+// has had it (`comesBack`). Going on, its journey is made again, every time (the owner,
 // 2026-12-22: the walk is the best part, and it could not be had back).
 const toldBy = (state, landed) => (landed ? { ...state.told, [sceneOf(state.s, state.q)]: true } : state.told);
 
@@ -1237,6 +1237,9 @@ export default function Travelling() {
   const worldRef = useRef(null);
   const groundRef = useRef(null);
   const { s, led, closed, q, u, depth, held, step, trail, seen, told, returns, pile } = state;
+  // Every journey is made for going on, to the right: made to the left whoever brings the recording walks backwards, and through people.
+  // So going back is the short way, also to what was not seen yet (a link opened in the middle). But the story begins with its beginning.
+  const comesBack = returns && (s !== 0 || !!told?.[sceneOf(0)]);
   const pileRef = useRef(null);
   const onStory = s != null;
   const closing = s === CLOSING;
@@ -1529,7 +1532,7 @@ export default function Travelling() {
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
               begins={s === 0}
-              back={returns && !!told?.[sceneOf(s, q)]}
+              back={comesBack}
               flightRef={flightRef}
               next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}
               shown={filmed}
@@ -1563,7 +1566,7 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={returns && !!told?.[sceneOf(s, q)]} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
+          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}

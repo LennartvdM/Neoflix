@@ -90,8 +90,8 @@ coherent to focus on and it makes the site feel more calmer."
   `film/DIRECTION.md` before touching a scene.**
 - **A unit is a change within the scene**, not another scene: round the
   hub the film stays where it is and becomes that unit's answer.
-- **Going back**, a scene has already been told: it is there at its
-  place, without its journey (`goesBack`). **Going on, the journey is
+- **Going back**, a scene is there at its place, without its journey (`comesBack`), also
+  one that was not seen yet: the journeys are made for going on. Only the story's beginning is always told whole. **Going on, the journey is
   always made again**, also the second time (the owner, 2026-12-22:
   "scrolling back and forth loses the fun corridor walk, which is the best
   part, I can't retrieve it anymore"); who is in a hurry scrolls again and
@@ -222,8 +222,8 @@ questions are tied is on the signpost.
 
 A step lasts as long as the film's journey (`FLIGHT` in `world.js`,
 `useCamera`, `lasts` in `film/stage.js`): the question at take-off, the
-words when `captions.js` says so, mostly with the landing. The same step again lands at once; going back to a
-scene already told is a short hop.
+words when `captions.js` says so, mostly with the landing. The same step again lands at once; going back
+is a short hop.
 
 THE BUILDING (`film/building.js`): while the film plays you travel in the
 film, not over the map: a corridor goes by and opens at every place, another
