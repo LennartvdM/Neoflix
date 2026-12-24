@@ -11,6 +11,7 @@ is in `README.md`; this file is why they were tried.
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
   heaviest frames are near a million triangles and 450 draw calls, all passes together (160; `travelling-weight.mjs`).
+- **Skipping a question** (160): from `recorded` straight to `room`, and from `family` to `changed`, some go through each other for a split second (`travelling-clips.mjs recorded room:3@14`). In the order of the story and the questions nobody does.
 - **The route and the signposts still both say "next".** The arrows in
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
