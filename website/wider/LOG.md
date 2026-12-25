@@ -24,6 +24,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 15 · "Does it work?" against its sources
+
+Expected: nothing much. Found two mistakes, both mine. **Kept.**
+
+- Two studies had become one: better teamwork (Nadler, resuscitation teams), and an effect that lasted two years (Raphael, the time-out in an endoscopy unit). They stand apart now, each with its field.
+- "We already talk it through afterwards" named as unknown what paper 1 has studies about: video against spoken feedback in trauma care (Scherer), and debriefing with recordings (Nadler). In the text now.
+- 63 to 77 percent isn't in paper 1 but in the toolbox (1.4), after the same study. The source is named now.
+- All of these are as paper 1 and the toolbox report them; the studies themselves weren't read.
+
+**Next:** "Is your team all right with it?" and "I have been asked to be recorded", against the interviews.
+
 ### 14 · Which pages want a drawing
 
 Made: `DRAWINGS.md`, the hand-over for whoever draws, and the storyboards gone through once more. Nine pages want one, in an order; six are better without, and say why; one is done. **Kept.**

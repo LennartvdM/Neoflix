@@ -81,10 +81,11 @@ export const PLACES = {
     title: 'We already talk it through afterwards',
     text: [
       'That is worth keeping, and recordings can make it better. The trouble with talking afterwards is that everybody works from memory, and people who were concentrating on their own part remember mostly that. Notes don’t solve it: when researchers compared the medical file with the recording of the same resuscitation, the file was often inaccurate.',
+      'There is some research on what a recording adds. In a trauma team, people followed the guidelines better after reviewing video than after spoken feedback alone. And in a study with recordings of newborn resuscitations, teams that used them in their debriefings worked together better the next time.',
       'Practising in a simulation is useful for another reason, and it has a similar limit. It shows what people do when they know it is an exercise. The habits you no longer notice, and the solutions you find on a busy evening, only turn up in real work.',
       'A recording doesn’t have the last word either. It shows what was in view, and it can miss what was obvious to the people in the room. That is why [the people who were there](the-first-look) have to be part of the conversation.',
     ],
-    open: 'How much a recording adds to a debriefing that is already done well.',
+    open: 'How much it adds in a unit where debriefing already goes very well.',
     from: ['Paper 1'],
     draw: 1,
     after: 1,
@@ -93,12 +94,12 @@ export const PLACES = {
   'does-it-work': {
     title: 'Does it work?',
     text: [
-      'That depends on what you want it to do. There is reasonable evidence that teams who review their recordings follow their guidelines more closely. In Leiden that went from 63 to 77 percent after weekly sessions began, and correct documentation from 39 to 65 percent. Studies elsewhere found better teamwork, and in one case the effect was still there two years later.',
+      'That depends on what you want it to do. There is reasonable evidence that teams who review their recordings follow their guidelines more closely. In Leiden that went from 63 to 77 percent after weekly sessions began, and correct documentation from 39 to 65 percent. Elsewhere, teams worked together better in later resuscitations after going through recordings. And in an endoscopy unit that used video to improve its check before each procedure, the improvement was still there after two years.',
       'The people who take part are positive about it as well. In Leiden they were asked to fill in a short questionnaire after every session, and about six in ten did. Nearly all of those were positive, and nine in ten thought the session contributed to better care.',
       'What nobody in our material has measured is whether patients end up better off. We would like to know that too. If you are putting a case to your department, leave that claim out. The rest is enough to start on.',
     ],
-    open: 'Patient outcomes, and whether changes last over the years.',
-    from: ['Paper 1', 'Paper 4'],
+    open: 'Patient outcomes, and how long the changes last in neonatal care.',
+    from: ['Paper 1', 'Paper 4', 'Toolbox 1.4'],
     plain: 'Numbers and a reservation. A picture would make it look more certain than it is.',
   },
   'what-it-costs': {
@@ -299,6 +300,7 @@ export const LINKS = {
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
   'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
   'Toolbox 1.3': '/toolbox/level-1-fundamentals/1.-preproduction/1.3-history-of-videorecording-in-healthcare',
+  'Toolbox 1.4': '/toolbox/level-1-fundamentals/1.-preproduction/1.4-unburdening-the-process',
   'Toolbox 2.1': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team',
   'Toolbox 5.3': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations',
   'Toolbox 8.2': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.2-settings',
@@ -309,6 +311,6 @@ export const LINKS = {
 export const NAMES = {
   'Paper 1': 'Narrative review (2022)', 'Paper 2': 'What it is like, 28 interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',
-  'Toolbox 1.1': 'Toolbox 1.1: Beyond the procedure', 'Toolbox 1.3': 'Toolbox 1.3: History', 'Toolbox 2.1': 'Toolbox 2.1: Pioneer team',
+  'Toolbox 1.1': 'Toolbox 1.1: Beyond the procedure', 'Toolbox 1.3': 'Toolbox 1.3: History', 'Toolbox 1.4': 'Toolbox 1.4: The studies', 'Toolbox 2.1': 'Toolbox 2.1: Pioneer team',
   'Toolbox 5.3': 'Toolbox 5.3: Privacy', 'Toolbox 8.2': 'Toolbox 8.2: Settings', 'Toolbox 9': 'Toolbox 9: After the intervention',
 };
