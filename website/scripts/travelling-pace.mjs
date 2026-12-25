@@ -13,6 +13,7 @@ const MACHINES = [
   { name: 'just enough', base: 14, fill: 6, shade: 8, hz: 60, wants: (s) => s.ratio === 1 && s.shadows },
   { name: 'shadows are too much', base: 14, fill: 8, shade: 14, hz: 120, wants: (s) => s.ratio === 1 && s.thrift && s.shadows },
   { name: 'few pixels a second', base: 6, fill: 60, shade: 8, hz: 60, wants: (s) => s.ratio < 1 && s.ratio > 0.4 },
+  { name: 'hardly any pixels', base: 6, fill: 130, shade: 16, hz: 60, wants: (s) => s.ratio < 0.5 && !s.shadows },
   { name: 'slow at everything else', base: 60, fill: 4, shade: 12, hz: 60, wants: (s) => s.ratio === 1 && !s.shadows },
 ];
 let bad = 0;

@@ -3,9 +3,10 @@
  * triangles of all its passes together (shadows, the picture in the picture, the sheet
  * at the end), and how much of that is the line round everybody (film/outline.js).
  *
- *   node scripts/travelling-weight.mjs [scene[:unit] …] [--top 12] [--what 15] [--thrift]
+ *   node scripts/travelling-weight.mjs [scene[:unit] …] [--top 12] [--what 15] [--thrift] [--bare]
  *
  * --thrift: as on a machine that cannot keep up (film/pace.js).
+ * --bare: as on one that cannot do that either: no shadows, no line round things.
  * --what: which shapes it goes to, at that heaviest moment (one frame, all passes).
  * Without a scene: all of them, also on the way there. It tells the heaviest moment of each,
  * the heaviest first. Counts, not milliseconds: those say nothing here, without a graphics card.
@@ -21,6 +22,7 @@ const args = process.argv.slice(2);
 const i = args.indexOf('--top');
 const top = i < 0 ? 12 : Number(args.splice(i, 2)[1]);
 const thrift = args.includes('--thrift') && !!args.splice(args.indexOf('--thrift'), 1);
+const bare = args.includes('--bare') && !!args.splice(args.indexOf('--bare'), 1);
 const j = args.indexOf('--what');
 const what = j < 0 ? 0 : Number(args.splice(j, 2)[1]);
 const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork'];
@@ -34,7 +36,7 @@ const code = await build({
       import { LINE } from './travelling/film/outline.js';
       ${names.map((n, k) => `import s${k} from './travelling/film/scenes/${n}.js';`).join('\n')}
       const stage = makeStage(document.createElement('canvas'), { ${names.map((n, k) => `${JSON.stringify(n)}: s${k}`).join(', ')} }, { shadows: 256 });
-      stage.size(96, 62, 1); if (${thrift}) stage.thrift(true);
+      stage.size(96, 62, 1); if (${thrift || bare}) stage.thrift(true); if (${bare}) stage.shadows(false);
       const { info } = stage.renderer; info.autoReset = false;
       const wide = LINE.wide;
       const count = (t, on) => { LINE.wide = on ? wide : 0; info.reset(); stage.draw(t); return { calls: info.render.calls, triangles: info.render.triangles }; };

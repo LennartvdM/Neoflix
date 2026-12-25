@@ -7,8 +7,8 @@
  *    sees it, and it is a fifth to a third of the work.
  * 2. Fewer pixels, in two steps; and then it looks whether that helped. It does when it is the filling in
  *    that takes long. When it is not, they come back: a coarse picture that is as slow as it was is only coarse.
- *    When it did help, a little further if need be.
- * 3. No shadows.
+ * 3. No shadows, and no line round things: half of what is left of the work. (People keep theirs, outline.js.)
+ * 4. And if the pixels helped, fewer once more: that is when it begins to look blurred, so it comes last.
  */
 const SLOW = 0.03; // seconds a frame: not quite 60 of them a second any more, but 30. For that only what nobody sees goes
 const TOO_SLOW = 0.036; // under 30: for that also what one does see
@@ -52,7 +52,7 @@ export function makePace() {
       pixels = mean() < before * HELPS ? 'help' : 'no help';
       if (pixels === 'no help') return now({ ratio: 1, shadows: false });
     }
-    if (pixels === 'help' && is.ratio * COARSER > LEAST - 0.03) return now({ ratio: is.ratio * COARSER });
-    return is.shadows ? now({ shadows: false }) : null;
+    if (is.shadows) return now({ shadows: false });
+    return pixels === 'help' && is.ratio * COARSER > LEAST - 0.03 ? now({ ratio: is.ratio * COARSER }) : null;
   };
 }

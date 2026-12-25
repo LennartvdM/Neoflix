@@ -97,7 +97,7 @@ const ANSWERS = {
  * whiteboard!), more: how wide, and how far the middle is moved, in units.
  */
 const SIDES = {
-  moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
+  packet: [8.9, -0.05], moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
   recorded: [8.2, 0.1], // (everybody at their post, from the counter to the monitor)
   desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
   plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], fork: [8.75, 0], yours: [9.1, -0.35],

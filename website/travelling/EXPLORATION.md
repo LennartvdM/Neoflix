@@ -59,6 +59,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 203 · Who is slow keeps the line (2026-12-25)
+
+Walked the story on a phone's screen, and the last stretch (all eight, the wall, the end). Both hold. But on this slow machine the film had gone to its last
+resort (`pace.js`), and there nobody had an outline any more: the one the owner picked. It went out with the shadows, by a switch from before there was one.
+
+**Now** people keep theirs, always: it is drawn with them, and does not need the sheet the other line is made on. Without the shadows a frame is still half the
+work (`travelling-weight.mjs --bare`: `units` 609k triangles instead of 1177k). And as that is so much, the shadows go before the last cut in pixels, the one that looks blurred.
+
+- What a slow machine gives up is a design too: look at every step of it, not at the numbers only. `film-strip.mjs --bare` shows the last one.
+- `packet` on a phone was as wide as any other: the other group fell off its left side. It has a line in `SIDES` now.
+
 ### 202 · Where it goes is to be seen (2026-12-25)
 
 Walked the whole story as a visitor, a few seconds in every place. It reads. The one picture that was hard to parse was "Pack up what you learned": three
