@@ -289,7 +289,7 @@ export const QUESTIONS = [
       null,
       {
         h: "Whoever wants to.",
-        b: "At our University hospital, staff can watch their own recordings alone, or come to a session.",
+        b: "At our University hospital, staff can watch the recordings by themselves, or come to a session.",
       },
       {
         h: "One to one.",
@@ -340,9 +340,9 @@ export const QUESTIONS = [
       {
         h: "Three opportunities to opt out.",
         brief: "Three times to opt out.",
-        b: "Before recording, after it, and before a session. And it doesn’t end there: a yes can still be taken back later.",
+        b: "Before recording, after it, and before a session, when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
         parts: ["Before recording.", "After it.", "Before a session."],
-        all: "And it doesn’t end there: a yes can still be taken back later.",
+        all: "That’s when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
         from: ["own", "Toolbox 3.1"],
       },
       {

@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 212 · Two answers that said too much (2026-12-25)
+
+The session of the wider site had a cold reader, who tripped over two of ours. Checked on the units' pages: both right.
+
+- **Leiden, the staff:** the three opportunities to opt out are for recordings in which people can be recognised. Hands only is standard care there;
+  staff know, and can still say no. Our own first answer ("Every birth, hands only") contradicted it. The heading is the owner's and stays; the line under it now says when it holds.
+- **Philadelphia, the first look:** staff can watch the recordings by themselves, not only their own ones.
+
+**Learnt:** 207 held every answer against its source, but not against the unit's other answers. Two that are each nearly right can still contradict each other.
+
 ### 211 · Two rooms in the fork that hid a face (2026-12-25)
 
 **Expected:** 210 left three things of the loggers. With heads this large, what stood behind something in a little room is now hidden by it.
