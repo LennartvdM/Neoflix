@@ -59,6 +59,24 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 208 · A study gets forms (2026-12-25)
+
+**Expected:** in 207 a scene turned out to act out a mistake of the words. So the thirty-two pictures (`told.js`) beside the units'
+pages too, not only the sentences.
+
+**One was wrong:** Melbourne, the family. Whoever came for a study asked the parents. Their page: for research "additional ethics
+applications"; the parents are asked for a conference, a case or a publication.
+
+**Now** the one for a hall comes first, and for that the parents are asked, as before. Then somebody comes for a study, the case
+open already. Nobody asks the parents, who are with their child. The doctor turns round and off the clipboard come forms, one after the other,
+over everybody's heads into the case, until the lid will not come down. That is how it leaves.
+
+- What somebody gets *instead* says more than a no.
+- A sheet in an arc went through the face of whoever held the case. Over first, and only then down.
+- The doctor's hand gives from in front, not from beside: from beside, the sheet hung before his face.
+
+The other thirty-one hold.
+
 ### 207 · The other three, held against their own pages (2026-12-25)
 
 **Expected:** after Philadelphia (206) more of the kind. All 32 answers read beside
