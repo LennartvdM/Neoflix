@@ -2,6 +2,8 @@
 
 Newest first. What was expected, what was made, what it looked like, kept or dropped.
 
+The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `scripts/wider-stills.mjs` and `scripts/wider-page.mjs`). Update that one, never a second.
+
 ## For the owner
 
 - **Vienna and the parents.** The story and Vienna's page say that parents aren't asked and can opt out. The newest paper (6) says that consent was
