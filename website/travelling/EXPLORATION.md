@@ -59,6 +59,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 201 · Who else can be asked this (2026-12-25)
+
+Walked it as a visitor: from the wall into "The room", to the right along the units, on, and back to the wall. It holds together; but that four units answer
+the *same* question, which is what this part is made of, was only to be seen from four small names in the panel. At the foot stood one way on: the next question.
+
+**Now** there are two signposts: "Same question · Ask Vienna →" and "Next · Your team ↓". The arrows are the keys that do it. The first names
+the nearest unit you have not heard about this one, and is gone when you have heard all four: then only the next question is left.
+
+- "We do three things differently" lost its third label under the new one: that picture is a little smaller and higher now. Upright both stand 14 px lower.
+- The sweep found two more: a low window (780), and one as narrow as a phone, where there is room for one sign only: the names of the units are above it there.
+- Not a list of the other three: the names are in the panel already. One invitation is enough.
+
 ### 200 · The ring draws itself while the film is on its way (2026-12-25)
 
 First all thirty-two answers beside each other once more: every one has a picture of its own now. Nothing to do there.

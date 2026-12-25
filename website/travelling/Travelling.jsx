@@ -781,7 +781,7 @@ function Signposts({ signs, onGo, onStory }) {
       <button
         key={sign.goto}
         type="button"
-        className="trv-sign"
+        className={`trv-sign${sign.same ? ' same' : ''}`}
         style={{ left: sign.box.x, top: sign.box.y, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
         data-goto={sign.goto}
         onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
@@ -789,7 +789,7 @@ function Signposts({ signs, onGo, onStory }) {
         <span className="trv-sign__face">
           <span className="trv-sign__tag">{sign.tag}</span>
           <b>{sign.name}</b>
-          <i aria-hidden="true">→</i>
+          <i aria-hidden="true">{sign.way}</i>
         </span>
       </button>
     );

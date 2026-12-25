@@ -82,9 +82,9 @@ const ANSWERS = {
   ],
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
   shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
-  // Leiden's three things take the whole floor, each with its own words before it.
+  // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
-    { ...after(-0.05), film: [0.5, 0.445, 0.88, 0.3], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.3]) },
+    { ...after(-0.05), film: [0.5, 0.4, 0.8, 0.3], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
     OVER,
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,

@@ -706,7 +706,9 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
 /**
  * ON THE GLASS, in the window's own pixels, over the film's empty edges.
  *
- * FURTHER ON (`signposts`): the next question, along the foot of the film. (Until
+ * FURTHER ON (`signposts`): the next question, along the foot of the film; and beside it who else can be asked
+ * this one, as long as there is somebody you have not heard about it (since 2026-12-25: that four units answer the
+ * same question was only to be seen from their names in the panel). (Until
  * 2026-12-23 also every question that rests on the same source, and what nobody has
  * said: bookkeeping, in the middle of a story. The map still has those tracks.)
  */
@@ -714,13 +716,16 @@ export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
 const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
 export function signposts(q, u, seen = {}) {
   const next = nextAsk(seen, q);
+  const other = [1, 2, 3].map((d) => roundHub(u, d)).find((j) => cellOf(q, j) && !seen[`${q}:${j}`]);
   const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the wall' }];
+  ways[0].way = '↓'; // as one scrolls
+  if (other != null) ways.push({ goto: `${q}:${other}`, tag: 'Same question', name: `Ask ${UNITS[other].name}`, way: '→', same: true });
   let right = STAGE.w - SIGN.inset;
   // As many as there is room for: the others are on the route as well.
   return ways.flatMap((way) => {
     const w = signWidth(way.tag, way.name);
     if (right - w < CAPTION.right + 20) return [];
-    const box = { x: right - w, y: VIEW.bottom - VIEW.top - SIGN.inset - SIGN.h, w, h: SIGN.h };
+    const box = { x: right - w, y: VIEW.bottom - VIEW.top - (STAGE.upright ? 12 : SIGN.inset) - SIGN.h, w, h: SIGN.h };
     right -= w + SIGN.gap;
     return { ...way, box };
   });

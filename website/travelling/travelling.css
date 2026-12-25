@@ -849,7 +849,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-words.story .trv-words__parts { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .pocket.upright .trv-words__label { font-size: 22px; width: 200px; }
 /* Where to next is a swipe there; the signs only take the words' room. (With a mouse there is nothing to swipe.) */
-.pocket.upright.touch .trv-sign { display: none; }
+.pocket.upright.touch .trv-sign,
+.pocket.upright .trv-sign.same { display: none; } /* (as narrow as a phone there is room for one) */
 .pocket.upright .trv-sign { transform: translateY(68px) scale(1.35); transform-origin: right bottom; }
 .pocket.upright .trv-sign__tag { font-size: 13.5px; }
 .pocket.upright .trv-console { left: 0; right: 0; top: 0; width: 100%; border-radius: 0 0 26px 26px; }

@@ -296,7 +296,8 @@ a hop the whole network is there at full strength.
 ## The signposts
 
 The second depth, "Further on", says where the tracks go that leave the
-window: the next question, along the foot of the film (`signposts` in `world.js`; until
+window: the next question, along the foot of the film, and beside it the nearest unit you have not heard
+about this one ("Same question · Ask Vienna"; gone when you have heard all four) (`signposts` in `world.js`; until
 2026-12-23 also every question that rests on the same source, `LINKS`: those are only on the map now). They are on the glass (window
 pixels), not on the map. A walked cross-link is drawn on its own track
 (`walked`).
