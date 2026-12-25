@@ -492,7 +492,7 @@ function pane(target) {
 }
 
 const GAP = 0.05;
-const FILLS = 0.84; // so much of the picture's height is that frame, when we are in it
+const FILLS = 0.75; // so much of the picture's height is that frame, when we are in it (at 0.84 its line ran through the last word of the text)
 /** What one of them sees, as large as the window; `all` 1: also what is outside its frame. On the side of the words it is paler. */
 function whole(target) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({

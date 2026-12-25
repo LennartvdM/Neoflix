@@ -59,7 +59,7 @@ const STORY = {
 const after = (s) => ({ at: [s, s + 1.1] });
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
-  recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.625, 0.51, 0.79] })),
+  recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.63, 0.51, 0.79] })),
   firstlook: [{ ...LEFT, ...after(-0.15) }, RIGHT, OVER, { ...LEFT, ...after(-0.15) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [LEFT, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
@@ -67,11 +67,11 @@ const ANSWERS = {
   // The cot stands at the right: a smaller picture, further to the left.
   family: [COT, COT, { ...LEFT, film: [0.61, 0.52, 0.73] }, COT],
   // What is thrown away goes off to the left, what stays goes into the cabinet: there.
-  // Philadelphia's two hospitals each have their ring of days.
+  // Philadelphia's two hospitals each have their ring of days. (Its first words on a long stalk: over the leaves that fly.)
   kept: [
     { ...RIGHT, on: [[-2.05, 2.75, 0], [2.85, 3.46, -0.55]], stalk: [18, 10] },
     { ...LEFT, ...after(0.55) },
-    { ...LEFT, ...after(0.55), film: [0.645, 0.56, 0.76], on: [[-2.4, 2.66, 0], [1.28, 3.35, 0]], stalk: [10, 10] },
+    { ...LEFT, ...after(0.55), film: [0.645, 0.56, 0.76], on: [[-2.4, 2.66, 0], [1.28, 3.35, 0]], stalk: [62, 10] },
     OVER,
   ],
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.

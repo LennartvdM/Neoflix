@@ -58,6 +58,25 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 184 · The words at the owner's window size, from one step to the next
+
+Expected: the doctor, who stands a little further left since 183, gets in the
+way of the words that come on that side. Looked at the real page at 927 x 800,
+stepping from place to place (opened by address the doctor isn't there).
+
+- The doctor is not in the way: at the three places looked at (first look,
+  kept, what changed) the words come once they have gone. Nothing changed there.
+- **The top bar did collide**: with "All four" there, "Paraphrased from Toolbox
+  10" lay over it. The note was allowed 158 wide where about 135 is free; now 130,
+  so it breaks. Measured for all 32 answers at 927, 1024 and 1440 wide: smallest
+  gap 6 px. At 760 wide the bar is laid out otherwise; nothing found there.
+- **`recorded`**: the frame of a lens we are in ran through the last word of the
+  text. `FILLS` 0.84 -> 0.75.
+- **`kept` Philadelphia**: the leaves of the calendar flew over the first label;
+  it stands on a longer stalk now.
+- Left: at `kept` Leiden the grains of the deleted recording drift through the
+  small label for a moment. The hall's stair at `room` Leiden comes close to the quote.
+
 ### 183. Hands that go round a head
 182 found one hand that went through its own head, by chance. So `travelling-hands.mjs` looks for it now: *flips* (a hand is on another side of its owner's head a fortieth of a second later) and *into* (it is in its owner's body).
 It was not one hand. **83 times** in the whole film, 32 of them by more than 90 degrees, and in every question as the recording is brought in. Three causes, all from the day everybody got a large head (147):
