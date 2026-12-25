@@ -25,6 +25,19 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 10 · Read out loud
+
+Expected: a few stiff sentences. Found two real things. **Kept.**
+
+- **A wrong fact:** "179 of the 297 people". There were 297 visits, by 101 people. The same number on the old pages ("177 of 179") hides it too.
+- **Somebody was missing:** all of it spoke to the one who organises. Nothing was said to the colleague who has just been asked to be recorded, while they are the ones who decide whether it works. They have a paragraph now, under "your team".
+- Dry or warm? The warmth isn't in adjectives; it is in saying what somebody may expect ("you will be the first to see it").
+- A line that comforted but had no source ("harder on themselves than their colleagues") was replaced by what people in Leiden said.
+- Three sentences that knew more than the papers are weaker now (what a first look "usually" gives, why the nurses came, what is skipped first).
+- Merged the story's branch: each question can now be the first there.
+
+**Next:** the words between the story and here: does the short answer in the story agree with the page behind it, for all eight?
+
 ### 9 · From the old toolbox to the new one
 
 Made: `content/from-toolbox.js` says for each of the 74 pages where its question is answered now, and the old page has one line that leads there. The old text is untouched. The build fails when a page leads nowhere. **Kept.**
