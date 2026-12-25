@@ -254,8 +254,8 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   const stuff = clay(tone);
   const body = mesh(
     new THREE.LatheGeometry(
-      new THREE.SplineCurve(TRUNK.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48),
-      48
+      new THREE.SplineCurve(TRUNK.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(26),
+      40
     ),
     stuff
   );

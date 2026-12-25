@@ -22,6 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
@@ -57,6 +58,26 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 199 · What a slow phone gives up (2026-12-25)
+
+**Expected:** the fork is the heaviest place now (a million triangles in nine little rooms), and the owner looks at it on a Galaxy A25. What
+happens there when it cannot keep up? **Seen:** it lost pixels, a quarter at a time, down to under half, *whether that helped or not*. A machine
+that has trouble with the number of things and not with the filling in got a coarse picture that was as slow as before.
+
+**Now** (`film/pace.js`, tried by `scripts/travelling-pace.mjs` on five machines that are not there, in the build):
+
+1. First what nobody sees: the shadows every other frame, and a recording that is only on a screen as well. That is a fifth to a third of all
+   the work (`moment` 356 draw calls to 261, `desk` 425 to 316).
+2. Then pixels, two steps, and then it looks whether that helped. If not: they come back.
+3. Then the shadows. And a steady thirty frames a second is good enough to stay sharp.
+
+And everybody's body has 2,080 triangles instead of 4,608. Beside each other nobody can tell. The fork: 956,000 to 867,000 all in all.
+
+- A picture on a screen may only skip a frame while it is where it was in the window: it is drawn for exactly that place.
+- `travelling-weight.mjs --what 15` tells which shapes the triangles go to; `--thrift` weighs, and `film-strip.mjs --thrift` draws, as on a slow machine.
+- A forgotten import goes through the whole build: only opening the page shows it. So open the page, also after a round that changes nothing one sees.
+- **Not known:** how it runs on the A25 itself. There is no graphics card here. (For the owner.)
 
 ### 198 · Four units, and which four (2026-12-25)
 

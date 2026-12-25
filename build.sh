@@ -28,6 +28,8 @@ node scripts/travelling-check.mjs
 node scripts/travelling-gestures.mjs
 # Whoever walks the hospital's corridors walks round everyone in them
 node scripts/travelling-corridors.mjs
+# And whether a machine that cannot keep up gives up the right things
+node scripts/travelling-pace.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
 npx vite build --outDir "../$OUT"
