@@ -33,6 +33,9 @@ const RIGHT = { film: [0.375, 0.51, 0.79], words: [0.685, 0.46, 0.275, 'middle']
 const COT = { film: [0.335, 0.52, 0.72], words: [0.7, 0.46, 0.26, 'middle'] };
 const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true, foot: [0.05, 0.175, 0.17] };
 
+/** The nine rooms of the fork, as they are at rest: where the middle of each one's foot is, and how large it is. */
+const nine = (high) => standing(Array(9).fill(0), [], high).map(({ x, y, z, s, w }) => [x, y, z + 0.57 * s, w, H * s]);
+
 const STORY = {
   // What is in the head on the one side; who cannot see it on the other.
   moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.79, 0.3, 0.17, 'middle'], at: [0, 1.6] },
@@ -53,7 +56,7 @@ const STORY = {
   wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-3.05, 2.82, -0.9], [0, 2.82, -0.95], [3.05, 2.82, -0.9]], stalk: [10, 10, 10], opens: [[-3.05, 0.36, -0.5, 2.4, 2.25], [0, 0.36, -0.5, 3.05, 2.25], [3.05, 0.36, -0.5, 2.4, 2.25]] },
   teach: { film: [0.645, 0.51, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2.2] },
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2] },
-  fork: { film: [0.645, 0.5, 0.735], words: [0.045, 0.42, 0.245, 'middle'], at: [-1.2, 1.2], opens: standing(Array(9).fill(0)).map(({ x, y, z, s, w }) => [x, y, z + 0.57 * s, w, H * s]) },
+  fork: { film: [0.645, 0.5, 0.735], words: [0.045, 0.42, 0.245, 'middle'], at: [-1.2, 1.2], opens: nine(false) },
   // The questions they will meet are laid along the foot (world.js, laidOut).
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
 };
@@ -108,7 +111,7 @@ function upright(scene, story, unit) {
   const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
+  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
 export function arrange(scene, unit = 0) {

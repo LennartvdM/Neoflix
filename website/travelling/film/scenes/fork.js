@@ -20,7 +20,7 @@ import { strides } from '../carry.js';
 import { niche } from '../niche.js';
 import { thinker } from '../thinker.js';
 import { SCENES } from '../../world.js';
-import { H, MID, ROOMS, standing } from '../wall.js';
+import { H, ROOMS, middleOf, standing } from '../wall.js';
 import { ACTS } from './fork-acts.js';
 
 const JOURNEY = 6.4;
@@ -63,7 +63,7 @@ export default function fork({ scene }) {
     arrive: ARRIVES,
     waits: WAITS,
     still: JOURNEY + 4,
-    update({ tells, t, entered: e, out, left, to, came, clock, hero, cam, away }) {
+    update({ tells, t, entered: e, out, left, to, came, clock, hero, cam, away, high }) {
       const again = t - e > 0.5;
       const there = left ? 0 : away;
       const now = again ? e + 3 : t - JOURNEY;
@@ -104,7 +104,8 @@ export default function fork({ scene }) {
         o.k = i === open || i === itself ? o.k + step : o.by > 0.01 ? o.k + step : 0;
       });
       rooms.forEach((o, i) => (o.into = i === goes ? o.into + step : 0));
-      const all = standing(rooms.map((o) => ease.io(o.near)), rooms.map((o) => seg(o.into, 0, 0.9)));
+      const all = standing(rooms.map((o) => ease.io(o.near)), rooms.map((o) => seg(o.into, 0, 0.9)), high);
+      const middle = middleOf(high);
       tells.opens = [];
       all.forEach((at, i) => {
         const o = rooms[i];
@@ -124,7 +125,7 @@ export default function fork({ scene }) {
       [...rooms.keys()].sort((a, b) => all[a].z - all[b].z || a - b).forEach((i, n) => rooms[i].lies(n));
       Object.assign(hero, { x: -24, y: 1.42, z: 0, s: 1 }); // (so far off that not even its shadow is in the room)
       const wide = again ? 1 : seg(t, WAITS + 0.8, WAITS + ARRIVES, ease.sine);
-      Object.assign(cam, { x: 0, y: mix(2.5, MID + 0.1, wide), z: mix(12.4, 12.9, wide), tx: 0, ty: mix(1.4, MID - 0.02, wide), tz: 0 });
+      Object.assign(cam, { x: 0, y: mix(2.5, middle + 0.1, wide), z: mix(12.4, 12.9, wide), tx: 0, ty: mix(1.4, middle - 0.02, wide), tz: 0 });
     },
   };
 }

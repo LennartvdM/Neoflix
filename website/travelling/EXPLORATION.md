@@ -58,6 +58,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 191 · On a phone the names stand between the rooms (2026-12-25)
+
+The names at the fork lay over what the little rooms show, on a phone: over the box, the calendar, the screen. Upright there
+is room above and below the wall, and none in it. So there its rows stand apart (`APART` in `film/wall.js`; the scene is told
+`high`), on the same floor, and each name stands above its own room, without a label round it. The one that is open keeps
+its dark label. In a wide window nothing changed.
+
+- **Next:** on the closing station ("The questions your unit will meet") a tile can say "Their answer isn't here yet", twice
+  if one comes from Vienna. There, where it is about your own unit, that is no use to anybody: another unit's answer is.
+
 ### 190 · The fork: a box that is just too high (2026-12-25)
 
 Looked again at the wall of nine, at rest and pointed at. Two of them were not right.
@@ -70,8 +80,7 @@ Looked again at the wall of nine, at rest and pointed at. Two of them were not r
   leaf's fall from how many had gone after it. It can now be told when each of them was torn off (`since`), and whatever is
   begun is torn off.
 - The glove was a white ball in a white ball first. At that size a thing needs its own outline: five fingers and a cuff.
-- **Next:** on a phone (384 wide) the names lie over what the little rooms show: over the box, the calendar, the screen of
-  `shown`. A lower shelf did not solve it. The names smaller, under the rooms, or only a number until one is touched.
+- On a phone the names lie over what the little rooms show, and a lower shelf did not solve it: 191.
 
 ### 189 · Philadelphia had an answer too, and what "Rests on" meant (2026-12-25)
 

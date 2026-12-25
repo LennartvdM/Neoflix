@@ -15,6 +15,8 @@ const [WIDE, SLIM, GAP] = [4.3, 3.45, 0.17];
 const ROWS = [[WIDE, SLIM, SLIM], [SLIM, WIDE, SLIM], [SLIM, SLIM, WIDE]];
 const ALL = { w: (WIDE + 2 * SLIM + 2 * GAP) * REST, h: (3 * H + 2 * GAP) * REST };
 export const MID = 2.68; // the middle of the wall, above the floor
+/** In a window that is higher than wide the rooms are small, and a name would lie over what they show: there the rows stand apart, with the names in between. */
+const APART = 0.47 * REST;
 const Z = -0.4;
 /** The one pointed at: how much larger, and how much nearer; and what the others do: smaller, further, and out of its way. */
 const OPENED = { s: 0.5, z: 1.5 };
@@ -27,16 +29,21 @@ export const ROOMS = ROWS.flatMap((row, r) => row.map((w, c) => {
   return { w, r, c, x: (left + w / 2) * REST - ALL.w / 2, y: MID + ((1 - r) * (H + GAP)) * REST };
 }));
 
+export const middleOf = (high) => MID + (high ? APART : 0); // (it stands on the same floor)
+
 const [mix, held] = [(a, b, k) => a + (b - a) * k, (v, most) => Math.max(-most, Math.min(most, v))];
 /**
  * Where all nine are: `near[i]`, how far each is pointed at; `into[i]`, how far it is gone into. Of each: the middle of its
- * foot (`x`, `y`, `z`) and its size. It grows within the wall: over its neighbours, never over the words.
+ * foot (`x`, `y`, `z`) and its size. `high`: in a window that is higher than wide. It grows within the wall: over its neighbours, never over the words.
  */
-export function standing(near, into = []) {
-  return ROOMS.map((room, i) => {
+export function standing(near, into = [], high = false) {
+  const [by, middle] = [high ? APART : 0, middleOf(high)];
+  const tall = ALL.h + 2 * by;
+  const rooms = by ? ROOMS.map((room) => ({ ...room, y: room.y - MID + middle + (1 - room.r) * by })) : ROOMS;
+  return rooms.map((room, i) => {
     const [n, d] = [near[i], into[i] || 0];
     let [others, ax, ay] = [0, 0, 0];
-    ROOMS.forEach((o, j) => {
+    rooms.forEach((o, j) => {
       if (j === i || !near[j]) return;
       const [dx, dy] = [room.x - o.x, room.y - o.y];
       const far = Math.hypot(dx, dy);
@@ -49,7 +56,7 @@ export function standing(near, into = []) {
     const [w, h] = [room.w * s, H * s];
     // Nearer is larger, and further out: so it stays that much further in.
     const x = mix(room.x + ax * YIELDS.aside * (1 - n), held(room.x, Math.max((ALL.w * 0.94 - w) / 2, 0)) * mix(1, 0.87, n), n) * (1 - d);
-    const y = mix(room.y + ay * YIELDS.aside * (1 - n), MID + held(room.y - MID, Math.max((ALL.h * 0.96 - h) / 2, 0)) * mix(1, 0.9, n), n);
-    return { x, y: mix(y, MID, d) - h / 2, z: Z + OPENED.z * n - YIELDS.z * others + ENTERED.z * d, s, w, h };
+    const y = mix(room.y + ay * YIELDS.aside * (1 - n), middle + held(room.y - middle, Math.max((tall * 0.96 - h) / 2, 0)) * mix(1, 0.9, n), n);
+    return { x, y: mix(y, middle, d) - h / 2, z: Z + OPENED.z * n - YIELDS.z * others + ENTERED.z * d, s, w, h };
   });
 }
