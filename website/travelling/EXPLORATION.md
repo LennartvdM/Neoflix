@@ -58,15 +58,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 192 · The questions your unit will meet are questions now (2026-12-25)
+
+Under that heading, at the closing station, stood eight answers: "They can say no.", "We ask, they say so.", and from Vienna
+twice "Their answer isn't here yet". On a phone without even saying to what. Now each tile has the question, large, and under it
+in small what the unit you read said ("Vienna: They can say no."); where that unit has none yet, another one's. In a narrow
+window and on a phone only the questions: that is what the heading promises, and what a unit takes home.
+
+- Looked into, and left: in photos made here a few pixels at the window's rounded edge are yellow. The film is see-through, and
+  its light adds to the page behind it; without a graphics card the browser lets such a pixel run over (255 + 1 = 0). A graphics
+  card stops at white. Holding the light in for that would dull it for everybody.
+
 ### 191 · On a phone the names stand between the rooms (2026-12-25)
 
 The names at the fork lay over what the little rooms show, on a phone: over the box, the calendar, the screen. Upright there
 is room above and below the wall, and none in it. So there its rows stand apart (`APART` in `film/wall.js`; the scene is told
 `high`), on the same floor, and each name stands above its own room, without a label round it. The one that is open keeps
 its dark label. In a wide window nothing changed.
-
-- **Next:** on the closing station ("The questions your unit will meet") a tile can say "Their answer isn't here yet", twice
-  if one comes from Vienna. There, where it is about your own unit, that is no use to anybody: another unit's answer is.
 
 ### 190 · The fork: a box that is just too high (2026-12-25)
 
