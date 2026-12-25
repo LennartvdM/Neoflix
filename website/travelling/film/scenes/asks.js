@@ -353,7 +353,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       board.wrote(s.wrote, s.writes ?? 0);
       board.checked(s.checks);
 
-      more?.(s, { much: melts, clock, left, again, far });
+      more?.(s, { much: melts, clock, left, again, far, unit });
     },
   };
 }

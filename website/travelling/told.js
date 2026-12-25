@@ -57,7 +57,7 @@ const ANSWERS = {
     'The recording shows only hands, and the parents are not asked. When the mother is in the picture herself, the blind goes down, and they are asked first.',
     'The parents get a sheet to read. Mostly they give it back. Now and then it is a no, and that recording is covered.',
     'The parents sign when they come in. The days go by, and after twenty-eight they are asked again.',
-    'The recording plays, and nobody is asked. Whoever wants it for a study or for a hall has to ask for that.',
+    'Two come to learn from the recording, and the parents are not asked. Then somebody comes with a suitcase, open already, who wants to take it along for a study, and later another one for a hall. For that they are asked. After a no the suitcase goes home empty.',
   ],
   kept: [
     'A recording with a face in it dissolves. The one with only hands goes into a drawer that will not stay shut.',

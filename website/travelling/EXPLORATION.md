@@ -58,6 +58,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 197 · Whoever takes it out of the house brings a suitcase (2026-12-25)
+
+The last of the eight that looked alike: Melbourne's family, "To teach, we don't have to ask". There was no teaching in the picture, only
+two visitors who got a copy or did not. And the line in the answer is not between two kinds of visitor, it is between in the house (waiver:
+teaching, quality) and out of it (research, a conference).
+
+Now two juniors come to learn at the screen, he points things out, and the parents are with their child; nobody asks anybody anything.
+Then somebody comes with a suitcase (`film/scenes/suitcase.js`), open before anyone has said yes. For that they *are* asked. The
+recording goes over their head into the case, and shut; or the case goes home empty.
+
+- The half of the sentence that says "not" has to be in the picture too: here, people who learn while nothing is asked.
+- What stands off to the side before it comes in still swings through the room on the way there: a junior went through him. Who comes on
+  foot starts beyond the window (`-AWAY`), not five units from their place.
+- The block of eight is done with: megaphone, full hands, suitcase, three plates, cot and calendar. The next look at all of it: the thirty-two again.
+
 ### 196 · Telling is loud, asking is not (2026-12-25)
 
 The next of the eight that looked alike: Philadelphia's team. Its page has two different things in one line: providers "are informed
