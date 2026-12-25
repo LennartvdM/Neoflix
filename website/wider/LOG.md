@@ -21,6 +21,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 4 · Read by a stranger, and cut
+
+Expected: a third of the words can go. It was about a fifth: what was left over had something to say. **Kept.**
+
+- Gone: how many came each time, CO₂ detectors and cord clamps, a sentence that explained the picture beside it. "A line" is explained now, in five words.
+- Four rows of picture beside text in a row had become a rhythm of their own. "Lift" now has the whole width, with its text in the picture.
+- The photograph is smaller and says who is Ruben.
+- **There is a door on both sides** (the story's session made its half): "The whole story" under the answer leads here; the crumb and the foot lead back to the wall of eight.
+- **Mistake:** on a phone the drawing of "Lift" was gone altogether, 0 by 0, and only a picture showed it. `scripts/wider-check.mjs` now looks in three windows whether every drawing
+  is there; it found this one on the old build.
+- On a phone it went from 7.9 to 7.6 screens only: there the drawings are what is long, and they carry it.
+
+**Next:** the second page, "Who is in the room?", with the scene from the film; it will show what of this page is a shape, and what was only this story.
+
 ### 3 · One page, all the way: "What changed because of it?"
 
 Expected: the drawings would only need to move. Made: the real page at `/questions/what-changed` (`pages/WhatChanged.jsx`), with eight small acts (`film/changed.js`),
