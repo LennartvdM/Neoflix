@@ -12,7 +12,6 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **Melbourne's pictures** in the toolbox show a newborn in full view. May they be used on a new page? Until then: no.
 - **The network** (toolbox 18.1): is there one, and how does one join? If not, it goes.
 - **"Before you decide"**: three questions the story doesn't ask (does it work, what does it cost, what if a mistake is on it). Do they get a place on the wall, or a door beside it?
-- **How often staff are asked**: three times (toolbox, story) or twice (the guideline's own figure)?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (GitBook writes to it: see CLAUDE.md, rule 1.)
 - **Who made it** (`WELCOME.who`): is that sentence right, and are the names meant to be there?
 - **The PowerPoint** compares care to Formula 1. Keep that?
@@ -24,6 +23,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 11 · Does the page agree with the answer that led to it?
+
+All eight answers of the story, for all four units, laid beside the pages behind them. Expected: a contradiction or two. **Kept.**
+
+- No fact contradicts another. But five pages told Leiden's way as if it were the only one, right after a story in which four units each have their own. Philadelphia, Melbourne and Vienna are in the pages now, by name.
+  The clearest: "your team" said that you ask; Philadelphia doesn't, it tells them.
+- **Three times or twice, settled:** three. The guideline's figure has them all: consent before recording, a check afterwards whether everybody agreed, and consent before showing. (Paper 2 counts only the first and the last.)
+- Where we advise something ourselves ("if you are starting, we would ask"), it says "we".
+
+**Next:** the contents page as a door: who comes in there, from the story, from a search, from an old link, and does each find their way in one step?
 
 ### 10 · Read out loud
 

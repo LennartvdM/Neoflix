@@ -108,9 +108,9 @@ export const PLACES = {
     title: 'What do you record?',
     text: [
       'Start with something your team does often and knows well. The first recordings are as much about getting used to the camera as about the procedure.',
-      'Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Melbourne manages with a single wide lens that also takes in the monitor.',
+      'Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Philadelphia looks straight down on the bed and records the monitor as well. Melbourne manages with a single wide lens that takes in both, although that camera does overheat now and then.',
       'Sound is worth a thought of its own. Without it you miss how people talk to each other, and that is a large part of working together. With it, everybody is recognisable. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.',
-      'The hardest part turns out to be remembering to press the button. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on. The picture itself doesn’t need to be special; ordinary HD will do.',
+      'The hardest part turns out to be remembering to press the button. Philadelphia sometimes misses the beginning because of it, and in Leiden it was one of the main reasons nothing was recorded. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on. The picture itself doesn’t need to be special; ordinary HD will do.',
     ],
     open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
@@ -119,7 +119,7 @@ export const PLACES = {
   'the-first-look': {
     title: 'Who sees it first?',
     text: [
-      'The people who are in it, before anybody else. In Leiden the chair sits down with them, they watch it together, and they decide whether it goes to a session.',
+      'The people who are in it, before anybody else. In Leiden the chair sits down with them, they watch it together, and they decide whether it goes to a session. It can be lighter than that. In Philadelphia staff can look at their own recordings whenever they like, and Melbourne offers one-to-one coaching with a recording.',
       'This does more than settle permission. It gives the people in the recording time to get past seeing themselves, which takes a moment for most of us. It brings up what the camera missed, such as how busy the ward was that evening. And it is the moment to find out what they would like to ask their colleagues.',
       'People in Leiden thought highly of this step. It does take time, for the chair in particular, so it will be tempting to skip it when the unit is busy. Try to hold on to it. Without it, the first time somebody sees their own recording is in front of a full room.',
     ],
@@ -131,9 +131,9 @@ export const PLACES = {
   'the-room': {
     title: 'Who is in the room?',
     text: [
-      'Everybody who gives hands-on care, and in particular doctors and nurses together. That took some doing. In 2018 a session in Leiden drew about fourteen doctors and one nurse. Once the nurses were properly invited, at a time that suits both, it became about seven doctors and eight nurses.',
+      'Everybody who gives hands-on care, and in particular doctors and nurses together. That took some doing. In 2018 a session in Leiden drew about fourteen doctors and one nurse. Once the nurses were properly invited, and the session was held around their handover, it became about seven doctors and eight nurses.',
       'People say that this is where the value is. There are few other moments when doctors and nurses go through their work together in this much detail, and each side finds out why the other does things the way they do.',
-      'You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was.',
+      'You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was. How often you meet is up to you. Leiden does it every other week, and in Philadelphia the fellows lead a session for the whole unit six times a year.',
       'It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In the session film a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.',
       'Melbourne has everybody sign for its own version of this: everyone in the room and on the video is smart, well trained, trying their best and wants to improve, and what is said stays in the room.',
       'Of those who filled in the questionnaire, 97 percent felt safe enough to speak up. What held people back, if anything, was mostly a lack of experience. A chair can do something about that by asking the quieter ones what they saw.',
@@ -148,20 +148,19 @@ export const PLACES = {
     text: [
       'Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people were more willing to be recorded once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part.',
       'What people said about being filmed is fairly reassuring. Several were nervous beforehand. All of them forgot about the camera once the work began. People who know they are being watched may work a little differently, and where that has been studied it was usually for the better.',
-      'The agreement itself is simple. You ask before you record, you watch it together, and you ask again before you show it. A no is accepted at any point and has no consequences. Somebody can also have their recording for themselves only.',
+      'How you arrange it differs. Leiden asks three times: before recording, afterwards, and before the recording is shown. Vienna and Melbourne ask as well, mostly out loud. Philadelphia doesn’t ask but informs people, and only needs their agreement to use a recording outside the unit. If you are starting, we would ask. A no should then be accepted at any point and without consequences, and somebody can also have their recording for themselves only.',
       'There are two things to promise out loud: recordings are never used to assess somebody’s performance, and only a few named people can open them. If you can’t promise that in your hospital, sort it out first.',
       'During the nine months of the study nobody refused. The researchers add that they can’t be sure whether people felt obliged. Keep that in mind in your own unit, particularly if the person asking is also somebody’s supervisor.',
       'And if you are the one being asked: you don’t have to be good at this, and you don’t have to decide today. Go and sit in on a session first. If you do let yourself be recorded, you will be the first to see it, and nobody else will unless you agree. Several people in Leiden were nervous as well, and those who had been recorded more than once didn’t mind any more.',
     ],
     open: 'Whether people feel free to say no.',
-    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3'],
-    check: 'Two moments of asking or three: the toolbox and the story say three, the guideline’s own figure two.',
+    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
     board: ['One is asked, and hesitates.', 'They sit at the back of a session, and watch how it goes.', 'They put the camera on themselves.'],
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
     text: [
-      'The four units handle this in four different ways, and each fits its own hospital and country. One asks when a family can be seen in the recording, one has a form for opting out, one includes it in the agreement on admission, and one has a waiver for teaching and quality.',
+      'The four units handle this in four different ways, and each fits its own hospital and country. Leiden asks when a family can be seen in the recording. Vienna gives parents a form with which they can opt out. Philadelphia includes it in the agreement on admission, and Melbourne has a waiver for teaching and quality.',
       'So we can’t tell you what the rule is. We can tell you what to ask at your own hospital: whether recordings for quality improvement need consent, what changes when somebody can be recognised, and what changes when you want to use a recording for teaching or research. That last step usually asks for more.',
       'In an emergency there is often no time to ask anything. That is one of the reasons units arrange this beforehand, and one of the reasons to record only hands where that will do.',
     ],
@@ -184,7 +183,7 @@ export const PLACES = {
   'the-family-sees-it': {
     title: 'Can the family see it too?',
     text: [
-      'In Leiden and Vienna they can. In Leiden, parents watch the recording of their child’s first minutes with a member of staff, and they can ask for a copy.',
+      'In Leiden and Vienna they can. In Leiden, parents can watch the recording of their child’s first minutes with a member of staff. It is the one that shows only hands, and they can ask for a copy.',
       'You might expect this to lead to complaints. The parents who were asked said they appreciated the openness, and that it made them less inclined to hold the staff responsible if something had gone wrong.',
       'It has also been useful to the team. What parents said about those first minutes was shared in the sessions, and later recordings showed more attention for the parents while the work was going on.',
       'Philadelphia and Melbourne don’t show recordings to parents. If you are just starting, there is no need to settle this straight away.',
