@@ -102,12 +102,23 @@ const bars = (stuff) => new THREE.Group().add(...[0.1, 0.2, 0.32].map((h, i) => 
   o.position.set((i - 1) * 0.135, h / 2 - 0.16, 0);
   return o;
 }));
-/** For a hall: something to speak into. */
-function speaks(stuff) {
-  const head = ball(0.105, stuff);
-  head.position.y = 0.09;
-  head.scale.y = 1.25;
-  return new THREE.Group().add(head, bar(0.03, 0.17, stuff, 0, -0.13, 0));
+/**
+ * For a hall: a screen, and two who sit before it, from the back. (Until 2026-12-25 something to speak
+ * into: it looked like a spoon. Heads without shoulders, under the screen, were the buttons of a pager.)
+ */
+function hallOf(stuff, light, folk) {
+  const [frame, picture] = [slab(0.6, 0.4, 0.03, stuff, { r: 0.05, bevel: 0.01 }), slab(0.52, 0.32, 0.02, light, { r: 0.03, bevel: 0.005 })];
+  frame.position.y = 0.06;
+  picture.position.set(0, 0.06, 0.03);
+  const g = new THREE.Group().add(frame, picture);
+  for (const x of [-0.145, 0.145]) {
+    const [head, body] = [ball(0.088, folk), ball(0.125, folk)];
+    head.position.set(x, -0.03, 0.09);
+    body.position.set(x, -0.19, 0.08);
+    body.scale.set(1, 0.72, 0.5);
+    g.add(head, body);
+  }
+  return g;
 }
 export const SIGNS = {
   asks: () => { const g = query(INK.indigo); g.scale.setScalar(0.92); g.position.y = -0.05; return new THREE.Group().add(g); },
@@ -115,7 +126,7 @@ export const SIGNS = {
   no: () => cross(clay(INK.indigo)),
   shows: () => plays_(clay(INK.indigo)),
   study: () => bars(clay(INK.indigo)),
-  hall: () => speaks(clay(INK.indigo)),
+  hall: () => hallOf(clay(INK.indigo), clay('#dfe7ff'), clay(INK.teal)),
 };
 /** What somebody says. `.draw(who, { sign: 0..1 }, side)`: over their head, its tail to them. */
 export function balloon(all = SIGNS) {

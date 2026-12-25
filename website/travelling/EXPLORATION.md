@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 175. Not a spoon
+First what was overdue since round 168: the sweeps at desk and phone size, 64 places each, all good. Then all 32 answers again, now forty-four seconds in.
+One sign could not be read. In Melbourne ("Is the family all right with it?") somebody wants the recording for a hall, and in their balloon was a microphone, which looked like a spoon.
+**Now** it is two people, from the back, before a screen (`hallOf` in `asks.js`).
+- First tried: a screen with three heads under it. That was a pager with three buttons. Heads need shoulders, and have to be in front of the screen, partly over it.
+**Kept.**
+
 ### 174. The twenty-eight stays in sight
 All 32 answers looked at next to each other, seventeen seconds in. One thing wrong: in Philadelphia ("Is the family all right with it?") the parents say yes just as the calendar
 stands at 28, and their two balloons came up right over the number, which is the answer.
