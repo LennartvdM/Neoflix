@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 178. Somebody in a hurry
+A step every 1.6 seconds, all the way: nobody had looked at that, and a visitor who only wants to see how long it is does exactly this. Three things came out of it.
+- The green light of the camera on his brow stayed on for five scenes, through the office and the meeting. `rounds` hangs it on his head, and was out of sight at once, so it had no moment to put it away. **Now** `who.wears(o)` in `thinker.js`: whoever puts him down puts it away, and only the scene it belongs to shows it again.
+- A thought hung in the corridor with nobody under it (`offer`): they came along with their room, and it did not.
+- The recording hung in the corridor by itself, on its way to the desk (`notes`, and `peer` the same): the desk came along with the room, and it did not.
+All three are the same mistake: something that is where it should be only because everybody has long arrived. What stands in a room gets `+ there`.
+**Kept.** Left as it is: at that pace the corridor is empty now and then, for he is ahead of us.
+
 ### 177. Back, over the table
 The whole story backwards, half a second at a time: a step every visitor takes, and that is hardly ever looked at. Two things were wrong.
 From the meeting back to the calendar he went in a straight line from his stool to his place there, through the table and through a colleague.

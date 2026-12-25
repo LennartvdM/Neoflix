@@ -331,6 +331,7 @@ export default function peer({ scene }) {
         one.down += down * quiet;
       }
       Object.assign(hero, placed(MONITOR));
+      if (t - e < 0.5) hero.x += there; // (as in `notes`: it stands on that desk)
 
       // ── what is on ──
       const came = left ? 0 : inner.take(group);

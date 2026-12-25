@@ -247,6 +247,7 @@ export default function notes({ scene }) {
         Object.assign(one, { x, y, z, turn: SEAT.turn + near(turn - SEAT.turn), tall, lean, roll });
       }
       Object.assign(hero, placed(MONITOR));
+      hero.x += there; // (it stands on that desk: it was in the air by itself, in the corridor, for who scrolls on at once)
 
       // ── the room ──
       if (!left) room.take(group);

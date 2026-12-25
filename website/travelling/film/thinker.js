@@ -129,8 +129,14 @@ function make(scene) {
   const [head, low] = [v3(), v3()];
   const need = [false, false, false, false, false];
 
+  const extra = []; // what one scene hangs on them
   return {
     one,
+    /** Hangs `o` on their head, for the scene that shows it after `put`. Any `put` puts it away first: a scene that is left in a hurry has no moment to do it. */
+    wears(o) {
+      extra.push(o);
+      one.parts.head.add(o);
+    },
     /** For the scene that has them: the picture in the bubble is recorded while it is there (`lens` in stage.js). */
     lens: (of) => ({ ...film, of, on: false, hang() {}, record: (...all) => film.record(...all, { need, first: false }) }),
     take(group, clock, seconds = TAKEN) {
@@ -190,6 +196,7 @@ function make(scene) {
       shown = s;
       seen = clock;
       one.visible = s.size > 0.004;
+      extra.forEach((o) => (o.visible = false));
       const slim = s.size * wide(s.tall);
       one.scale.set(Math.max(slim, 0.001), Math.max(s.size * s.tall, 0.001), Math.max(slim, 0.001));
       one.position.set(s.x, s.y, s.z);

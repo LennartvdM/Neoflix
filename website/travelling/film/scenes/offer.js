@@ -281,7 +281,7 @@ export default function offer({ scene }) {
       // ── the thing: in the thought, in their hands, held out, in the other's, on the head ──
       const has = again ? 0 : seg(t, 0.95, 1.4, ease.land);
       const plucked = now >= PLUCK;
-      idea.position.set(CLOUD.x, CLOUD.y + 0.03 * Math.sin(clock * 1.4) * (1 - seg(now, PLUCK - 0.3, PLUCK)), CLOUD.z);
+      idea.position.set(CLOUD.x + there, CLOUD.y + 0.03 * Math.sin(clock * 1.4) * (1 - seg(now, PLUCK - 0.3, PLUCK)), CLOUD.z);
       grow(idea, has * (1 - seg(now, PLUCK + 0.08, PLUCK + 0.42)) * (1 - clamp(out * 3)), CLOUD.s);
       const tugs = span(now, PLUCK - 0.04, PLUCK + 0.08, PLUCK + 0.09, PLUCK + 0.3);
       idea.scale.y *= 1 + 0.16 * tugs;

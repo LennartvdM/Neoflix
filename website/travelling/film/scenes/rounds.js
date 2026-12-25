@@ -63,7 +63,7 @@ export default function rounds({ scene }) {
   const maker = who.one;
   const sees = beam();
   sees.position.set(0, 0.17, 0.37);
-  maker.parts.head.add(sees);
+  who.wears(sees);
   const inner = headcam(scene);
   const ahead = inner.sight(SIGHT.w * 2, SIGHT.h * 2);
   ahead.renderOrder = 1;
