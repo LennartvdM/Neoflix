@@ -691,6 +691,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__parts li.told { color: var(--brand); }
 .trv-words__parts li.told::before { transform: none; }
 .trv-words__label { transition: color 0.9s; }
+.trv-words__label.name { width: max-content; font-size: 21px; }
 .trv-words__label.waits { color: var(--ink-soft); }
 /* Over a thing: a line runs down to it. */
 .trv-words__label { padding-bottom: calc(var(--stalk, 0px) + 6px); }
@@ -769,6 +770,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
 .snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: 130px; white-space: normal; font-size: 11px; line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
 .snug .trv-words__label { font-size: 14px; }
+.snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }
 .snug .line.published .trv-console__switch { left: auto; right: 74px; }
 

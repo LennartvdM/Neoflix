@@ -58,6 +58,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 198 · Four units, and which four (2026-12-25)
+
+The whole story laid out side by side, fifteen stations. It holds. One line had no picture of its own: "Four units already do this. Each in
+its own way" stood over four *devices*, nobody's, with a note in the code that it was not said who they were. And right after it the
+visitor is asked "What do you want to ask them?". Them?
+
+Now they are there, with their names on the floor: Leiden in the hall together, Vienna with a mother at the tablet, Philadelphia alone
+behind a desk, Melbourne one to one with a coach. All four from their own page or a paper, and the same as what they say further on.
+The devices stay as the owner asked for them; what stands on what is ours.
+
+- Nearly everything was there already: a mother instead of a nurse, and a coach beside the one with the phone.
+- With heads this size nothing can be held *before* two people who have their backs to us. Turn them round, and it lies between them.
+- `hair()` is enlarged by its own scale; whoever sets its matrix has to take that along, or it disappears inside the head.
+- A label in the scene went out at 100 from the edge, whatever its width. By its own width now: a name may stand nearer to it than a sentence.
+
 ### 197 · Whoever takes it out of the house brings a suitcase (2026-12-25)
 
 The last of the eight that looked alike: Melbourne's family, "To teach, we don't have to ask". There was no teaching in the picture, only

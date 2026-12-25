@@ -20,7 +20,8 @@
  *                                   under the words
  *   on     [[x, y, z], …]           for an answer in parts: the things in the
  *                                   scene itself that the parts are said at
- *                                   (`stalk`: how far a line runs down to it)
+ *                                   (`stalk`: how far a line runs down to it;
+ *                                   `names`: they are names, no sentences)
  *
  * Everything but `at` and `on` is a share of the stage. Node-safe.
  */
@@ -55,7 +56,7 @@ const STORY = {
   packet: { film: [0.645, 0.52, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.4], on: [[-3.45, 2.0, -2.3], [0, 4.75, -3.2], [3.2, 2.8, -1.8]], stalk: [10, 10, 10] },
   wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-3.05, 2.82, -0.9], [0, 2.82, -0.95], [3.05, 2.82, -0.9]], stalk: [10, 10, 10], opens: [[-3.05, 0.36, -0.5, 2.4, 2.25], [0, 0.36, -0.5, 3.05, 2.25], [3.05, 0.36, -0.5, 2.4, 2.25]] },
   teach: { film: [0.645, 0.51, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2.2] },
-  units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2] },
+  units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2], on: [1.1, -3.3, -1.25, 3.1].map((x) => [x, 0, 2.5]), names: true },
   fork: { film: [0.645, 0.5, 0.735], words: [0.045, 0.42, 0.245, 'middle'], at: [-1.2, 1.2], opens: nine(false) },
   // The questions they will meet are laid along the foot (world.js, laidOut).
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
@@ -132,6 +133,7 @@ export function arrange(scene, unit = 0) {
     at: a.at || [-0.6, 0.5],
     on: a.on || null,
     stalk: a.stalk,
+    names: a.names,
     opens: a.opens,
   };
 }

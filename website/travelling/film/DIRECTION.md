@@ -502,12 +502,13 @@ the chapter below (staff, family, kept, shown); then what came of it, changed.
 screens don't convey any message at all … use different devices".)
 - *Journey.* They fetch the recording from behind the whiteboard and hang it
   on the bare foot in a small lecture hall.
-- *Place.* The same recording, four ways: two bend over a tablet, one is alone
-  behind a desk, a hall watches together, one has it on the phone. Which unit
-  watches how is not said, and not meant.
+- *Place.* The same recording, in four units, their names on the floor before them (since 2026-12-25; until
+  then it was four devices, and nobody's). How each of them watches is from their own page or a paper, the same as in the
+  questions after it; what it is *on* is ours. Leiden: a hall, together. Vienna: a mother and a doctor over a tablet
+  (parents watch too). Philadelphia: whoever wants to, alone, behind a desk. Melbourne: one to one, someone with a coach, on the phone.
 - *It lives on:* the tablet is turned and so are two heads; the phone is too
   small, further off, no, nearer; somebody in the hall has a question; the one at the
-  desk creeps into the screen; one of them sees us.
+  desk creeps into the screen; one of them sees us. The name of whoever's turn it is stands out.
 
 ### recorded: "What do you record?"
 (Until 2026-12-23 a loose frame went over a pale room. The owner: "This slide

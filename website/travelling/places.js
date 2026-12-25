@@ -212,6 +212,7 @@ export const STORY = [
     mark: "Four",
     h: "Four units already do this.",
     turn: "Each in its own way. Ask them how.",
+    parts: ["Leiden", "Vienna", "Philadelphia", "Melbourne"],
   },
   {
     id: "fork",
