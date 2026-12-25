@@ -323,6 +323,7 @@ export default function teach({ scene }) {
         });
       }
       const shown = here;
+      if (!who.holds(group)) slips.forEach((o) => grow(o, 0)); // (going back: till he is there. One lay in the middle of the way.)
       grow(pen, who.holds(group) ? shown : 0);
       grow(rag, who.holds(group) ? shown : 0);
 

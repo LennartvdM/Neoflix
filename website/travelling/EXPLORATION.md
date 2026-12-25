@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 177. Back, over the table
+The whole story backwards, half a second at a time: a step every visitor takes, and that is hardly ever looked at. Two things were wrong.
+From the meeting back to the calendar he went in a straight line from his stool to his place there, through the table and through a colleague.
+**Now** he goes over them in one leap (`LEAP` in `plan.js`). Round it was not possible: they sit close, and there is half a second.
+From the four units back to the whiteboard a note lay in the middle of the way, and came along: until he is there nobody says where the notes are. **Now** they are not there until he is (`teach.js`).
+- `travelling-clips` does not know tables either. Together with seated crowds (176) that is what it misses.
+- A leap that is a real curve while somebody is being taken over: what is added has to be `4 * height * (1 - k)`, for the taking over makes `k` of it.
+**Kept.**
+
 ### 176. Before them, not through them
 This time the way in, not the place: all questions, changing unit, and far jumps along the route, forwards and back, half a second at a time.
 From "Who sees it first?" straight to "Can the family see it too?" the screen went right through the group that sits at the back (Philadelphia, Melbourne), and so did he: that place asks for a

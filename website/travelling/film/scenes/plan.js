@@ -49,6 +49,8 @@ const WALK = [1.6, 5.3];
 const DOWN = [7.46, 7.92];
 const JOURNEY = 8.0;
 /** Where they put it down, how large it is there, and where they stand then: `together` goes on from here. */
+const TAKES = 0.6; // seconds in which he is taken over from where he was
+const LEAP = 1.9; // how high he goes over the table, going back
 export const LEFT_AT = { x: -2.62, y: (BOX.h * 0.62) / 2 + 0.03, z: 0.35, rx: 0, ry: 0.22, rz: 0, s: 0.62 };
 export const PLANNER = { x: -1.2, z: 0.75, turn: 2.35 };
 
@@ -453,7 +455,7 @@ export default function plan({ scene }) {
       }
 
       // ── who looks for it ──
-      if (!left) who.take(group, clock, 0.6);
+      if (!left) who.take(group, clock, TAKES);
       const mine = who.holds(group);
       const it = (o, dx = 0, dy = 0, dz = 0) => grasp(one, [o.x + dx, o.y + dy, o.z + dz]);
       let r = [0.4, 0.55, 0.12];
@@ -534,6 +536,11 @@ export default function plan({ scene }) {
         const how = { ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] };
         for (const f in late_.one) how[f] = f === 'turn' ? how.turn + Math.atan2(Math.sin(late_.one.turn - how.turn), Math.cos(late_.one.turn - how.turn)) * (1 - k) : mix(late_.one[f], how[f] ?? 0, k);
         if (mine) who.put({ ...how, size: 1, bubble: 0 }, clock);
+      } else if (mine && again && !left && e < TAKES) {
+        // Back from the meeting, in one leap over the table: it stands right between his stool and here. (He went through it.)
+        const k = ease.io(clamp(e / TAKES)); // (as he is taken over from there: so it is a real curve)
+        const up = 4 * k * (1 - k);
+        who.put({ ...one, y: (one.y ?? 0) + LEAP * 4 * (1 - k), tall: 1 + 0.12 * up, lx: -0.5, ly: 0.55 + 0.75 * up, lz: 0.1, rx: 0.5, ry: 0.55 + 0.75 * up, rz: 0.1, size: 1, bubble: 0 }, clock);
       } else if (mine) who.put({ ...one, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], size: 1 - clamp(out * 1.4), bubble: 0 }, clock);
 
       // ── the session: in their hand, on their head, in the air, on the calendar ──
