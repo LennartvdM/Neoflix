@@ -145,7 +145,7 @@ const SCREENS = [
   // A browser without 3D: the map and its cards.
   { name: 'no film', width: 1440, height: 900, least: 9.9, wide: 9.9, some: true, film: false },
   // A phone, in the browser and beside its bars.
-  { name: 'phone', width: 384, height: 740, least: 9.4, wide: 9, touch: true },
+  { name: 'phone', width: 384, height: 700, least: 9.4, wide: 9, touch: true },
   // As narrow, with a mouse: the same letters, and the sign to the next one.
   { name: 'narrow', width: 400, height: 760, least: 9.4, wide: 9 },
   // A phone on its side, under its browser's bar.

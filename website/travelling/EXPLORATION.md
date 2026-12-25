@@ -59,6 +59,22 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 214 · Who comes to the session is to be seen (2026-12-25)
+
+**Expected:** 211 found faces behind things in the fork, since the heads grew. The hands logger looks for things before faces, not for people before
+people. So all thirty-two answers beside each other, each at two moments.
+
+**Seen:** almost everywhere every face is there, or a back that is meant to be one. Not at Leiden, *your team*: the two who come in for the session went to
+stand behind the two who are asked, and one of them was not to be seen at all. Just where the third question is about them ("before a session").
+
+**Now** they walk in before everybody and stand in front, before the screen, with their backs to us: who comes to a session is an audience. They look
+round when it is asked. And when somebody would rather not after all, they look at each other, and leave.
+
+**Learnt:** whoever stands with their back to us takes no face away, and says "we are watching this". In a full scene the front is free sooner than the back.
+
+And the line of 212 was a line too long. The sweep looked at a phone 740 high; the owner's is about 700 as long as the browser's bar is there. It looks at 700 now, and found
+one more: Leiden's *what changed*, with its sources against the route. In so low a window "More on this" goes, under a moment from the film, and they are one line.
+
 ### 213 · Each unit's eight answers side by side (2026-12-25)
 
 **Expected:** 212 found two answers that contradicted each other, by accident. So all eight of each unit under one another, with the unit's own page.

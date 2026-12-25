@@ -644,7 +644,7 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   recording, with the others there to see it. Three plates, three ticks. (The
   third time she looks at us first.) In one round of three somebody says no: the
   blind stays down. No blame, no drama. And three is how often he asks, not where it ends (the owner: "people have the right to
-  opt out in hindsight as well"): they are all watching it, and one of them would rather not after all. A nod, and it is gone.
+  opt out in hindsight as well"): they are all watching it (the two who come for the session in front, with their backs to us), and one of those who were asked would rather not after all. A nod, and it is gone.
 - *Vienna: "We ask, they say so."* Their hands are full: a tower of towels, a tray. So all they
   can do is say it. A nod, and there goes the topmost towel; he catches it, asks on with it in his hand, and lays it back.
   Later both begin to speak, and both stop.

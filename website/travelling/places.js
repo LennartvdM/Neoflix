@@ -340,9 +340,9 @@ export const QUESTIONS = [
       {
         h: "Three opportunities to opt out.",
         brief: "Three times to opt out.",
-        b: "Before recording, after it, and before a session, when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
+        b: "Before recording, after it, and before a session, when we can be recognised in it. Hands only is standard care; there we can say no too. A yes can be taken back later.",
         parts: ["Before recording.", "After it.", "Before a session."],
-        all: "That’s when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
+        all: "When we can be recognised in it. Hands only is standard care; there we can say no too. A yes can be taken back later.",
         from: ["own", "Toolbox 3.1"],
       },
       {
