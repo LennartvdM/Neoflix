@@ -11,8 +11,9 @@
  * line came out of a mouth and wound round the screen.)
  * VIENNA. It turns to them, and we sit behind them: they watch together, and
  * who stands beside it tells.
- * PHILADELPHIA. It goes past with its plain back to them. They have the
- * child itself. Now and then one asks; the answer is no.
+ * PHILADELPHIA. It stops beside them, and they have the child itself. One
+ * asks; the answer is no, and whoever is with it turns it away from them.
+ * Now and then one asks again: a shake of the head.
  * MELBOURNE. It is further on still, small, turned away, a hand on it; and we
  * have come close to the three of them. The breath in the arms is what glows.
  *
@@ -89,7 +90,7 @@ const WAIT = { pair: { a: -16, r: 2.75, f: -30, wide: 1 }, hero: { x: 0, y: 1.42
 const PLACES = [
   { pair: { a: 4, r: 2.2, f: -34, wide: 1.2 }, hero: { x: -1.3, y: 1.5, z: -0.15, ry: 0.74, s: 1 }, cam: { x: 0.7, y: 2.6, z: 11, tx: 0.05, ty: 1.3 }, light: 1, down: 0 },
   { pair: { a: 90, r: 2.6, f: 180, wide: 1.5 }, hero: { x: 0, y: 2.3, z: -0.7, ry: 0, s: 1.15 }, cam: { x: 0.5, y: 3.3, z: 12.2, tx: 0, ty: 1.62 }, light: 1, down: 0 },
-  { pair: { a: 196, r: 2.75, f: 36, wide: 1.12 }, hero: { x: 1.4, y: 1.5, z: 0.1, ry: 0.5, s: 1 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
+  { pair: { a: 196, r: 2.75, f: 36, wide: 1.12 }, hero: { x: 1.22, y: 1.42, z: 0.1, ry: 0.12, s: 0.9 }, cam: { x: -0.5, y: 2.5, z: 12, tx: -0.1, ty: 1.3 }, light: 0, down: 1 },
   { pair: { a: 112, r: 3.0, f: 14, wide: 1.08 }, hero: { x: 2.1, y: 1.8, z: -3.6, ry: 2.1, s: 1 }, cam: { x: -0.7, y: 2.1, z: 10.8, tx: 0.15, ty: 1.2 }, light: 0, down: 1 },
 ];
 /** The same angle, written as near to `from` as it can be. */
@@ -124,7 +125,22 @@ const NOTE = { talks: [0, 0.4, 2.4, 2.8], writes: [1.4, 1.8, 3.6, 3.9], sticks: 
 // From the one unit to the other whoever stands there walks round it all, and the screen turns: how far round (to the back is less than 0),
 // and in how many seconds. Round the back of the pair; between Vienna and Melbourne round the front. (Tried out with travelling-clips.)
 const ROUND = { 12: [-2.9, 2], 20: [-3, 1.9], '02': [-2.4, 2.2], 30: [-2.4, 2.2], 13: [2.6, 2.2], 31: [2.6, 2.2] };
-const STANDS = [null, { x: 2.4, z: 0.35, turn: -0.55 }, { x: -0.72, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.65, turn: -0.35 }];
+const STANDS = [null, { x: 2.4, z: 0.35, turn: -0.55 }, { x: -0.95, z: -0.75, turn: -1.3 }, { x: 0.75, z: -3.65, turn: -0.35 }];
+/**
+ * Philadelphia's: when one of them first asks, whoever is with it says no, goes to its near edge
+ * and turns it away from them; and stays there. After that a shake of the head is enough. In
+ * seconds after the question began. `away`: how far it is turned; `by`: where they stand, from that edge.
+ */
+const TURNS = { goes: [2.4, 3.3], turns: [3.3, 5], back: [5.1, 5.9], away: 0.84, by: [-0.76, -0.34], faces: 1.12, then: -1.42 };
+const RIM = BOX.d / 2 - 0.12; // how far to the front the screen itself hangs
+const FIRST = (() => {
+  let at = 0;
+  while (!LOOKS[0](at).is) at += 0.05;
+  return at - LOOKS[0](at).k;
+})();
+/** The time their asking goes by: Philadelphia's first one comes at once, or who walks on never sees the answer given. */
+const SOON = 1.2;
+const timeOf = (now, n) => loop(now, n, JOURNEY) + (n === 2 ? FIRST - SOON : 0);
 const ends = (t, [a, b, c, d]) => span(t, a, b, c, d);
 
 /** Three dots: somebody is talking. */
@@ -228,7 +244,9 @@ export default function shown({ scene }) {
       // The recording: on its way, slower, all but a turn of the head.
       const doubt = span(t, 1.5, 2.1, 2.2, 2.9);
       const going = 1 - seg(t, 1.0, 2.3);
-      const { x, y, z, ry, s } = at.hero;
+      const { x, y, z, s } = at.hero;
+      const since2 = timeOf(now, 2) - FIRST; // Philadelphia's: since it was asked
+      const ry = at.hero.ry + TURNS.away * seg(since2, ...TURNS.turns, ease.sine) * P;
       const start = seg(t, 0, 1.1);
       const on = 0.09 * settles(clock, { seed: 25, every: [5, 10], takes: 2.4 })[0] * (P + M);
       Object.assign(hero, {
@@ -262,7 +280,7 @@ export default function shown({ scene }) {
       const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
       const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, JOURNEY)), 0.9) * turnOf(1).rest) * V;
       // No: once a round one of them looks up after it, and back to the child.
-      const looks = (n) => whole(LOOKS[n - 2](loop(now, n, JOURNEY)), 1.1);
+      const looks = (n) => whole(LOOKS[n - 2](timeOf(now, n)), 1.1);
       const up = looks(2) * P + looks(3) * M;
       const down = at.down;
       const wide = at.pair.wide;
@@ -323,6 +341,12 @@ export default function shown({ scene }) {
       box.localToWorld(b.set(BOX.w / 2 + 0.72, 0, 0.35)).setY(0);
       const toThem = (px, pz) => Math.atan2(pair.position.x - px, pair.position.z - pz);
       const spot = (n) => {
+        if (n === 2) {
+          const [near_, back] = [seg(since2, ...TURNS.goes, ease.sine), seg(since2, ...TURNS.back, ease.sine)];
+          box.localToWorld(b.set(-BOX.w / 2, 0, RIM));
+          const there_ = [b.x + TURNS.by[0], b.z + TURNS.by[1]];
+          return { x: mix(STANDS[2].x, there_[0], near_), z: mix(STANDS[2].z, there_[1], near_), turn: mix(mix(STANDS[2].turn, TURNS.faces, near_), TURNS.then, back) };
+        }
         if (n) return STANDS[n];
         const [px, pz] = [mix(a.x, b.x, goes), mix(a.z, b.z, goes)];
         return { x: px, z: pz, turn: mix(at.pair.f * DEG, toThem(px, pz), goes) - 0.9 * Math.sin(Math.PI * goes) };
@@ -332,12 +356,12 @@ export default function shown({ scene }) {
       const mine = prev === null ? 1 : seg(since, 0, long, ease.sine);
       const detour = prev === null ? 0 : by_ * Math.sin(Math.PI * mine);
       const me = { x: mix(s0.x, s1.x, mine) + far, z: mix(s0.z, s1.z, mine) + detour, turn: mix(s0.turn, s1.turn, mine) };
-      const onWay = Math.max(Math.sin(Math.PI * goes) * L, prev === null ? 0 : Math.sin(Math.PI * mine));
-      const paces = (goes * 1.9 + mine * 2) * Math.PI * 1.6;
+      const onWay = Math.max(Math.sin(Math.PI * goes) * L, 0.7 * span(since2, TURNS.goes[0], TURNS.goes[0] + 0.3, TURNS.turns[1] - 0.3, TURNS.turns[1]) * P, prev === null ? 0 : Math.sin(Math.PI * mine));
+      const paces = (goes * 1.9 + mine * 2 + 1.6 * clamp((since2 - TURNS.goes[0]) / (TURNS.turns[1] - TURNS.goes[0])) * P) * Math.PI * 1.6;
       const own = life(t, 431, { at: [[0, 0], [0.16, 0.08], [-0.14, 0], [0.05, 0.16]], every: [2.5, 6] });
       const writes = ends(said, NOTE.writes) * L;
       const sticks = ends(said, [...NOTE.sticks, ...NOTE.back]) * L;
-      const asked = (n) => LOOKS[n - 2](loop(now, n, JOURNEY));
+      const asked = (n) => LOOKS[n - 2](timeOf(now, n));
       const denies = Math.max(...[2, 3].map((n) => { const q = asked(n); return q.is ? span(q.k, 1.7, 2.1, q.lasts - 0.5, q.lasts) * how(n) : 0; }));
       const shows = V * whole(PAIR(loop(now, 1, JOURNEY)), 0.7);
       nurse.position.set(me.x, 0.07 * Math.abs(Math.sin(paces)) * onWay, me.z);
@@ -383,6 +407,11 @@ export default function shown({ scene }) {
       const edge = (n, dx, dy) => reach(box.localToWorld(c.set(dx, dy, BOX.d / 2 + 0.05)));
       if (V > 0.01) rh = rh.map((v_, n) => mix(v_, edge(1, BOX.w / 2 - 0.02, -0.3)[n], shows));
       if (M > 0.01) lh = lh.map((v_, n) => mix(v_, reach(box.localToWorld(c.set(BOX.w / 2 + 0.02, -0.5, 0.5)))[n], M));
+      const holds = span(since2, TURNS.goes[1] - 0.5, TURNS.turns[0], TURNS.turns[1], TURNS.turns[1] + 0.4) * P;
+      if (holds > 0.001) {
+        const on_ = (dy) => reach(box.localToWorld(c.set(-BOX.w / 2 - 0.07, dy, RIM + 0.1)));
+        [lh, rh] = hold2([lh, rh], holds, () => [on_(-0.86), on_(-0.56)]);
+      }
       nurse.hands(lh, rh);
 
       // ── who says what ──

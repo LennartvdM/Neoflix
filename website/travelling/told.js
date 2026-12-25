@@ -68,7 +68,7 @@ const ANSWERS = {
   shown: [
     'The recording turns towards two parents with their child, and they get a small copy to keep.',
     'The parents watch the recording together, and somebody beside it explains.',
-    'The recording goes past with its back to the parents. They have their child in their arms.',
+    'Two parents sit with their child in their arms. One of them asks about the recording; whoever stands beside it says no and turns the screen away.',
     'The recording is far off and turned away. We are close to the parents and their child.',
   ],
   changed: [
