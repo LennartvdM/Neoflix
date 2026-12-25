@@ -6,6 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
+- **Leiden's hands-only recordings**: staff are told and can object, and aren't asked each time. The story's answer ("Three opportunities to opt out") doesn't make that difference either. We say it now; is it still like that?
 - **The session film**: was that session real, or acted out for the film (in part)? The new page introduces it and should say so if it was.
 - **The papers' introductions** (`content/papers.js`, at the end of the preview's "all text"): new wording, plainer, with what each study can't tell you. Will you show them to Veerle? They would replace hers.
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
@@ -21,6 +22,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-25 (round 28): two of its answers on Leiden's staff and Philadelphia's first look, see there.
 - The Studio's session, 2026-12-25 (round 26): six small things from my sheets that its forms don't have (`TOGETHER.md`).
 - The Studio's session and the story's, 2026-12-25: `TOGETHER.md`. The Studio: 179 are forms, not people; the leaflet promises better care. The story: Philadelphia is two hospitals, and "coordinator" is the chair.
 - The story's session, 2026-12-25 (round 3): a way on from "What changed because of it?" to `/questions/what-changed`, and an address for the fork, so that a page here can lead back to it.
@@ -30,6 +32,22 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 28 · Somebody who had never seen it
+
+A reader without our notes, as an uneasy nurse, a head of department with ten minutes, and a paediatrician in a small hospital; and then the claims against the sources. Expected: words. Found: gaps I had read past for ten rounds.
+**Kept**, every point checked at its source first.
+
+- The nurse was told that she can say no. True where people can be recognised. The recordings with only hands are made at nearly every birth that needs help, without asking each time. That stands there now, and it is the most honest thing on that page.
+- "Nobody has measured whether patients are better off": one study did see newborns breathe sooner, after training and recordings together. It says that now.
+- The head of department got a promise ("can be settled") that another page took back (nobody knows about court). And got no total: four to six hours a month for the chair, seventeen for the others. Now they do.
+- Philadelphia: *everybody* can open the recordings, not only their own.
+- The one from the small hospital read only in the last line that all four have a university behind them. It is in the first paragraph now. And how a recording gets off a phone was nowhere.
+- Out: a handful of sentences that sounded wise ("a session stays a conversation"). "Chair" and "fellows" are explained.
+
+What it taught: checking sentences against sources finds what is wrong, not what is missing. For that somebody else has to read.
+
+**Next:** corrections, and following the story.
 
 ### 27 · Does somebody still find their question?
 

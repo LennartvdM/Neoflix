@@ -76,7 +76,7 @@ export default function WhatChanged() {
           <figure className="wd-panel wd-wide">
             <figcaption>
               <h2>One command, two meanings</h2>
-              <p>During an intubation, people act on short commands. It turned out that not everybody understood “lift” in exactly the same way. The team made a short training film that shows what each command asks for, and it didn’t come up again in later sessions.</p>
+              <p>While somebody puts in a breathing tube, people act on short commands. It turned out that not everybody understood “lift” in exactly the same way. The team made a short training film that shows what each command asks for, and it didn’t come up again in later sessions.</p>
             </figcaption>
             <Act name="words" alt="One says a word, the two others each hold up something different. It is said again, and they hold up the same." />
           </figure>
@@ -89,7 +89,7 @@ export default function WhatChanged() {
           </section>
           <section className="wd-say s12">
             <h2>Some points were questions</h2>
-            <p>Six of the 120 points were of that kind, and went to an expert, another unit or the research team. Now and then such a question turns into a study. Recordings of births had shown where knowledge was lacking, and one question was whether closed vocal cords keep air out of the lungs of very premature babies. The Leiden team looked at that with ultrasound, in twenty babies. In those who weren’t breathing, the cords were closed for a median of 93 percent of the time they were being ventilated. <Source name="Paper 5">The study</Source></p>
+            <p>Six of the 120 points were of that kind, and went to an expert, another unit or the research team. Such a question can turn into a study. An example from before these sessions: earlier recordings of births had shown where knowledge was lacking, and one question was whether closed vocal cords keep air out of the lungs of very premature babies. The Leiden team looked at that with ultrasound, in twenty babies. In those who weren’t breathing, the cords were closed for a median of 93 percent of the time they were being ventilated. <Source name="Paper 5">The study</Source></p>
           </section>
           <From>The 120 points: Leiden, 2021 to 2022, after <Source name="Paper 3">“Record, reflect and refine”</Source> (2024). The words are ours, and so is what the people in the drawings hold up or carry.</From>
 

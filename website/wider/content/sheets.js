@@ -27,7 +27,7 @@ export const SHEETS = {
       { name: 'During', lines: ['Begin with what went well.', 'Ask people who haven’t spoken yet what they saw.', 'If a remark gets personal, step in straight away and ask for it to be put as an observation or a question.'] },
       { name: 'The last five minutes', lines: ['Sum up what was said.', 'Ask what we can conclude from this.', 'Agree on who takes each point further.', 'Ask everybody to fill in the questions afterwards, before they leave.'] },
     ],
-    note: 'If you remember one thing: people should be willing to come back, and to be recorded again.',
+    note: 'What matters most is that people are willing to come back, and to be recorded again.',
     from: ['level-2-in-action/11.-lets-neoflix/11.3-tasks-of-the-chair', 'level-2-in-action/11.-lets-neoflix/11.2-a-safe-learning-environment', 'level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session'],
   },
   afterwards: {
