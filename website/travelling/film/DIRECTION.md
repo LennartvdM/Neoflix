@@ -611,9 +611,9 @@ should feel all nearby"; "Find the narrative, the plot in it".) You are not the 
 - **The same two parents** all through it: they are asked, they are there when the days
   are counted, and last they sit there with their child and see it. That is where it goes:
   the chapter ends on them, not on a term of keeping.
-- **A line leads in** (`lead` in `places.js`), and the lines read on their own: First, what goes in the picture. Then
-  somebody has to watch it. And then everybody does. But you're not the only one in it. And then
-  there's the family. Now look after it. There's one more audience. Was it worth it?
+- **A line leads in** (`lead` in `places.js`), and the lines read on their own: It starts with a picture. Somebody
+  goes first. Who gets a chair? You're not the only one in it. It's somebody's child. It has to live
+  somewhere. There's one more audience. Was it worth it? (Since the fork each also has to stand alone.)
 
 ### family and staff: who is asked, and how they say it
 (The answers are said by the unit itself: "we", in the present, a paraphrase and never a quote. The owner:

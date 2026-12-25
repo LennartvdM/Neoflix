@@ -743,9 +743,8 @@ function Satellites({ q, u, depth, flow, onLeave }) {
 }
 
 /**
- * The pile laid out at the closing station: the questions a unit meets,
- * with the answer you read on each, or, where you read none, the
- * question itself. Each goes to its place on the map.
+ * The pile laid out at the closing station: the questions a unit meets, and
+ * under each the answer you read, where there is room for it (a wide window). Each goes to its place.
  */
 function LaidOut({ pile, u: unit, onGo }) {
   const { title, cards } = laidOut(pile);
@@ -763,16 +762,8 @@ function LaidOut({ pile, u: unit, onGo }) {
           data-goto={`${q}:${u ?? unit}`}
           onClick={() => onGo(q, u ?? unit)}
         >
-          {u == null ? (
-            <b>{QUESTIONS[q].question}</b>
-          ) : (
-            <>
-              <span className="trv-st__tag">
-                {UNITS[u].name} · {QUESTIONS[q].short}
-              </span>
-              <b>{answerOf(q, u).h}</b>
-            </>
-          )}
+          <b>{QUESTIONS[q].question}</b>
+          {u == null ? null : <small>{UNITS[u].name}: {answerOf(q, u).brief ?? answerOf(q, u).h}</small>}
         </button>
       ))}
     </div>

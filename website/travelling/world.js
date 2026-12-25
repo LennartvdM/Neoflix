@@ -728,28 +728,32 @@ export function signposts(q, u, seen = {}) {
 
 /**
  * THE PILE, LAID OUT. At the closing station there is no next card to
- * go under, so the pile comes apart: the answers you carried, one per
- * question (the last one you read), in the questions' order. A question
- * you have no answer to has its place among them (`u` is null). The story's
+ * go under, so the pile comes apart: the questions, in their order, each with
+ * the answer you carried (the last one you read; and where that unit has none yet,
+ * another's). A question you did not ask has its place among them (`u` is null). The story's
  * own sentences stay out of it. In the window's pixels, along the foot of
  * the stage (there is no route here), under the film's last picture.
  * `from` is where they lay: the pile's top; `by` the point they pass on
  * their way, so that none of them slides over the sentence the reader
  * has just begun.
  */
-export const LAID = { from: 2, h: 70, gap: 10, cols: 4, title: 26, right: 34, foot: 30 };
+export const LAID = { from: 2, h: 70, tall: 88, gap: 10, cols: 4, title: 26, right: 34, foot: 30 };
 export function laidOut(pile) {
   const read = pile.filter((name) => !name.startsWith('s:')).map((name) => name.split(':').map(Number));
-  const cards = QUESTIONS.map((_, q) => ({ q, u: read.find(([i]) => i === q)?.[1] ?? null }));
+  const cards = QUESTIONS.map(({ cells }, q) => {
+    const u = read.find(([i]) => i === q)?.[1] ?? null;
+    return { q, u: u == null || cells[u] ? u : cells.findIndex(Boolean) };
+  });
+  const h = isSnug() ? LAID.h : LAID.tall; // (in a wide window there is room for the answer too)
   const rows = Math.ceil(cards.length / LAID.cols);
   const x0 = CAPTION.right + 24;
   const w = Math.floor((STAGE.w - LAID.right - x0 - (LAID.cols - 1) * LAID.gap) / LAID.cols);
-  const top = STAGE.h - VIEW.top - LAID.foot - rows * LAID.h - (rows - 1) * LAID.gap;
+  const top = STAGE.h - VIEW.top - LAID.foot - rows * h - (rows - 1) * LAID.gap;
   const from = inWindow(storyCamera(CLOSING), pileBox(storyBox(CLOSING), pile.length));
   return {
     title: { x: x0, y: top - LAID.title },
     cards: cards.map((card, n) => {
-      const box = { x: x0 + (n % LAID.cols) * (w + LAID.gap), y: top + Math.floor(n / LAID.cols) * (LAID.h + LAID.gap), w, h: LAID.h };
+      const box = { x: x0 + (n % LAID.cols) * (w + LAID.gap), y: top + Math.floor(n / LAID.cols) * (h + LAID.gap), w, h };
       return { ...card, box, from: { x: Math.round(from.x - box.x), y: Math.round(from.y - box.y) }, by: { x: x0 - box.x, y: Math.round(from.y - box.y) } };
     }),
   };

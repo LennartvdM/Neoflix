@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { INK, ROLE, HAIR, ball, breath, clamp, clay, ease, glow, grow, infant, mesh, mix, person, pill, query, rim, seg, slab, span } from '../kit.js';
 import { grasp, hold, wide } from '../acting.js';
 import { life } from '../life.js';
-import { settles } from '../improv.js';
+import { improv, settles, whole } from '../improv.js';
 import { headset, worn } from '../thinker.js';
 import { makeCalendar } from '../calendar.js';
 import { makeCot } from '../cot.js';
@@ -207,15 +207,23 @@ function kept(room) {
   const one = person({ tone: ROLE.nurse });
   room.add(days, one);
   let [day, last] = [0, 0];
+  const off = []; // when each of them was torn off
   return (clock, h, k) => {
     const step = clamp(clock - last, 0, 0.1);
     last = clock;
     const flies = h * span(k, 0.2, 1, 3.4, 4.6);
-    // One at a time: now and then, unless somebody looks.
-    const idle = (clock % 5.2) / 5.2 > 0.9 ? 1 / 0.52 : 0;
-    day += step * Math.max(idle, 9 * flies);
-    if (day > 58) day -= 31;
-    days.day(day, { per: flies > 0.05 ? 0.13 : 0.6 });
+    // One at a time, now and then, unless somebody looks; and whatever is begun is torn off.
+    const begun = day % 1 > 0.001;
+    const was = Math.floor(day);
+    if (flies > 0.05) day += step * Math.max(9 * flies, 2);
+    else if (begun) day = Math.min(day + step / 0.52, was + 1);
+    else if (clock % 5.2 < 0.1) day += step / 0.52;
+    for (let n = was; n < Math.floor(day); n++) off[n] = clock;
+    if (day > 58) {
+      day -= 31;
+      off.splice(0, 31);
+    }
+    days.day(day, { since: (n) => clock - (off[n] ?? -9) });
     const ducks = h * seg(k, 0.4, 0.9);
     stands(one, clock, 61, { x: -0.85, z: 0.1, turn: 1.05 - 0.15 * ducks, down: -0.1 - 0.1 * ducks, look: 0.12 * Math.sin(k * 5) * flies, lean: -0.3 * ducks, tall: 1 - 0.06 * ducks, free: 1 - h, l: [[ducks, [-0.45, 0.5, -0.32]]], r: [[ducks, [-0.72, 0.5, 0.6]]] });
   };
@@ -240,53 +248,56 @@ function shown(room) {
     stands(two, clock, 72, { x: -0.42, z: -0.42, turn: 1.05, lean: 0.25 * leans, free: 1 - leans, l: [[leans, [-0.86, 0.62, -0.1]]] });
   };
 }
-/** What changed: somebody waters it, and waits. And it grows. */
+/**
+ * What changed: what they need has always been up there, and just too far. Until somebody has seen it, and puts it where
+ * the hands are. (Until 2026-12-25 a plant was watered here, for as long as there were units without an answer.)
+ */
+const SHELF = [0.9, 1.37, -0.1]; // (above a head, and under the name on a phone)
+const NEAR = [0.36, 0.67, 0.2];
 function changed(room) {
-  const one = person({ tone: ROLE.other });
-  const pot = at(mesh(new THREE.CylinderGeometry(0.27, 0.19, 0.4, 32), clay('#ffffff')), 0.72, 0.2, 0.05);
-  const earth = at(mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.04, 28), clay(INK.slate)), 0.72, 0.39, 0.05);
-  const green = clay('#5fb3a8');
-  const stem = mesh(new THREE.CylinderGeometry(0.03, 0.04, 1, 14).translate(0, 0.5, 0), green);
-  const leaves = Array.from({ length: 6 }, (_, i) => {
-    const o = ball(0.2, green);
-    o.geometry = o.geometry.clone().translate(0.2, 0, 0);
-    o.rotation.set(0, i * 2.4, 0.5);
-    return o;
-  });
-  const flower = ball(0.15, glow('#a9b8ff', 0.25));
-  const can = new THREE.Group();
-  const belly = mesh(new THREE.CylinderGeometry(0.14, 0.17, 0.26, 28), clay(INK.iris));
-  const spout = at(pill(0.03, 0.26, clay(INK.iris)), 0.24, 0.05, 0);
-  spout.rotation.z = -0.95;
-  can.add(belly, spout);
-  const drops = [0, 1, 2, 3].map(() => ball(0.026, glow('#9fc3ff', 0.3)));
-  room.add(one, pot, earth, stem, ...leaves, flower, can, ...drops);
+  const [one, other] = [person({ tone: ROLE.doctor }), person({ tone: ROLE.nurse })];
+  const top = at(slab(1.05, 0.1, 0.6, clay('#ffffff'), { r: 0.04 }), 0.12, 0.5, 0.18);
+  const leg = at(slab(0.4, 0.46, 0.3, clay(INK.sky), { r: 0.08 }), 0.12, 0.23, 0.14);
+  const shelf = at(slab(0.62, 0.07, 0.4, clay('#ffffff'), { r: 0.03 }), SHELF[0], SHELF[1] - 0.16, -0.18);
+  const box = new THREE.Group();
+  const sticks = at(ball(0.1, clay('#ffffff')), 0, 0.14, 0);
+  sticks.scale.set(1.1, 0.8, 0.7);
+  box.add(slab(0.44, 0.24, 0.26, clay(INK.mint), { r: 0.05 }), at(slab(0.24, 0.03, 0.12, clay('#5fb3a8'), { r: 0.012 }), 0, 0.12, 0), sticks);
+  // One of them, held by its cuff: a glove at that size is five fingers and a colour.
+  const glove = new THREE.Group();
+  const rubber = clay(INK.mint);
+  glove.add(at(slab(0.2, 0.2, 0.07, rubber, { r: 0.06 }), 0, -0.14, 0), at(slab(0.17, 0.09, 0.075, clay('#5fb3a8'), { r: 0.03 }), 0, -0.02, 0));
+  [-0.075, -0.025, 0.025, 0.075].forEach((x, i) => glove.add(at(pill(0.026, 0.1 + 0.03 * (i % 3 > 0), rubber), x, -0.27 - 0.012 * (i % 3 > 0), 0)));
+  const thumb = at(pill(0.028, 0.09, rubber), -0.13, -0.15, 0);
+  thumb.rotation.z = -0.7;
+  glove.add(thumb);
+  room.add(one, other, top, leg, shelf, box, glove);
+  const tries = improv({ reaches: [2.2, 3], hops: [1.6, 2.2] }, { seed: 83, pause: [1.2, 3], first: 'reaches' });
   return (clock, h, k) => {
-    const grows = h * seg(k, 0.5, 2.1, ease.sine);
-    const pours = Math.max(1 - h, h * (1 - seg(k, 0.7, 1.1))) * (h > 0 ? 1 : span((clock + 3) % 9, 0, 0.8, 4.2, 5));
-    const back = h * seg(k, 1.0, 1.6);
-    const tall = 0.32 + 0.95 * grows;
-    at(stem, 0.72, 0.38, 0.05).scale.set(1, tall, 1);
-    leaves.forEach((o, i) => {
-      const up = (i + 1.2) / 7;
-      const out = clamp((grows * 1.25 - up * 0.55) * 2.4 + (i < 2 ? 0.75 : 0));
-      at(o, 0.72, 0.38 + tall * mix(up, 0.35 + 0.1 * i, 1 - grows), 0.05);
-      grow(o, pops(out));
-      o.scale.set(o.scale.x, o.scale.y * 0.28, o.scale.z * 0.6);
-      o.rotation.z = 0.45 + 0.12 * Math.sin(clock * 1.1 + i);
-    });
-    grow(flower, pops(clamp((grows - 0.8) / 0.2)));
-    at(flower, 0.72, 0.42 + tall, 0.05);
-    const hand = [mix(-0.12, -0.55, back), mix(0.86, 0.62, back) + 0.05 * pours, 0.16];
-    at(can, ...hand);
-    can.position.x += 0.14;
-    can.rotation.z = -0.85 * pours;
-    stands(one, clock, 81, { x: -0.72 - 0.15 * back, z: 0.02, turn: 1.25 - 0.2 * back, down: mix(0.35, -0.5, grows * back), lean: 0.15 * (1 - back) - 0.1 * back, free: 0.3, r: [[1, hand]], }); // (a hand up in wonder was a nose)
-    drops.forEach((o, i) => {
-      const f = (clock * 1.6 + i / 4) % 1;
-      o.visible = pours > 0.75;
-      at(o, 0.45 + 0.17 * f, 0.92 - 0.5 * f * f, 0.12);
-    });
+    const it = tries(clock);
+    const on = whole(it, 0.5, 0.4) * (1 - h);
+    const hop = it.is === 'hops' ? on * Math.abs(Math.sin(it.k * 6)) : 0;
+    const strains = on * (0.5 + 0.5 * Math.sin(clock * 11)) * 0.05;
+    // Who looks: the other one comes, has a look at it, takes it down and puts it there.
+    const comes = h * seg(k, 0.05, 0.7, ease.sine);
+    const takes = h * seg(k, 0.65, 0.95);
+    const brings = h * seg(k, 1.0, 1.65, ease.io);
+    const lets = h * seg(k, 1.7, 2.0);
+    const picks = h * seg(k, 2.0, 2.35);
+    const up = h * seg(k, 2.35, 2.8, ease.out);
+    const where = [mix(SHELF[0], NEAR[0], brings), mix(SHELF[1], NEAR[1], brings) + 0.12 * Math.sin(Math.PI * brings), mix(SHELF[2], NEAR[2], brings) + 0.25 * Math.sin(Math.PI * brings)];
+    at(box, ...where);
+    const far = [0.4 + 0.09 * hop + strains, 1.3 + 0.12 * hop, 0.05]; // as far as it goes: a hand short of it
+    const hand = [mix(NEAR[0], 0.2, up), mix(0.88, 1.24, up), mix(NEAR[2], 0.5, up)];
+    glove.visible = picks > 0.95;
+    at(glove, hand[0], hand[1] - 0.05, hand[2] + 0.07);
+    glove.rotation.z = 0.22 * Math.sin(k * 4.5) * Math.exp(-Math.max(k - 2.4, 0) * 0.7);
+    glove.scale.setScalar(1.15);
+    const glad = h * span(k, 2.6, 2.8, 3.0, 3.2);
+    stands(one, clock, 81, { x: -0.62 + 0.12 * on, y: 0.13 * hop + 0.06 * glad, z: 0.02, turn: 1.15 - 0.35 * h * seg(k, 0.4, 0.9), look: -0.15 * up, down: mix(mix(0.25, -0.35, on), mix(-0.3, 0.3, brings), h) - 0.2 * up, lean: 0.35 * on + 0.1 * picks * (1 - up), tall: 1 + 0.07 * on + 0.04 * glad, free: (1 - on) * (1 - 0.6 * h), l: [[on, [-0.18, 0.63, 0.42]]], r: [[on, far], [picks, hand]] });
+    const side = (n) => [where[0] + n * 0.22, where[1] - 0.02, where[2] + 0.1];
+    stands(other, clock, 82, { x: mix(1.95, 1.1, comes), z: 0.05, turn: -1.25 + 0.2 * takes * (1 - brings), down: mix(-0.35 * comes, 0.3, brings) - 0.15 * lets, lean: 0.2 * brings * (1 - lets), size: 0.94, free: 1 - h, l: [[takes * (1 - lets), side(1)]], r: [[takes * (1 - lets), side(-1)]] });
+    other.visible = comes > 0.01;
   };
 }
 /** And yours: somebody has a camera left. It is for you. */

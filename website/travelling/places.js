@@ -34,7 +34,8 @@
  *           still is laid, so that the face is in the part of the card
  *           that shows. The quote must never stand by somebody else.
  * `under` = where one can read more about the question (not what an answer rests on: that is `from`), as [source, short name].
- * `lead`  = the one line that takes you there from the question before: read on their
+ * `lead`  = the one line that takes you there. From anywhere (since the fork no question comes after another one
+ *           for everybody), so none of them says "then", "but" or "and"; and still, read on their
  *           own the eight are the plot of the second half.
  * `edge`  = what nobody has said. Not shown since 2026-12-23 (the owner: "like a riddle or
  *           an accusation"); kept for whoever looks for what is still to be found out.
@@ -244,7 +245,7 @@ export const QUESTIONS = [
     slug: "what-is-recorded",
     short: "What is recorded",
     question: "What do you record?",
-    lead: "First, what goes in the picture.",
+    lead: "It starts with a picture.",
     cells: [
       {
         h: "We add the monitor.",
@@ -276,7 +277,7 @@ export const QUESTIONS = [
     slug: "the-first-look",
     short: "The first look",
     question: "Who sees it first?",
-    lead: "Then somebody has to watch it.",
+    lead: "Somebody goes first.",
     cells: [
       {
         h: "The people in it.",
@@ -302,7 +303,7 @@ export const QUESTIONS = [
     slug: "the-room",
     short: "The room",
     question: "Who is in the room?",
-    lead: "And then everybody does.",
+    lead: "Who gets a chair?",
     cells: [
       {
         h: "Doctors and nurses, together.",
@@ -333,7 +334,7 @@ export const QUESTIONS = [
     slug: "the-staffs-say",
     short: "Your team",
     question: "Is your team all right with it?",
-    lead: "But you’re not the only one in it.",
+    lead: "You’re not the only one in it.",
     cells: [
       {
         h: "Three opportunities to opt out.",
@@ -366,7 +367,7 @@ export const QUESTIONS = [
     slug: "the-familys-say",
     short: "The family",
     question: "Is the family all right with it?",
-    lead: "And then there’s the family.",
+    lead: "It’s somebody’s child.",
     cells: [
       {
         h: "If we can see them, we ask.",
@@ -393,7 +394,7 @@ export const QUESTIONS = [
     slug: "kept-for",
     short: "Keeping it",
     question: "How long do you keep it?",
-    lead: "Now look after it.",
+    lead: "It has to live somewhere.",
     cells: [
       {
         h: "Until we’ve used it.",

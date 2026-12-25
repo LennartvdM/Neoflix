@@ -58,6 +58,54 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 193 · Each question can be the first (2026-12-25)
+
+Went through every way the fork made possible (after a question the first one not asked yet: 13 new pairs, in two units) with
+the collision logger. It found a dozen, and all of them were its own: the first place it is given comes from nowhere, and in its
+first seconds everybody comes up at once. It leaves those out now. Begun at the fork: nobody through anybody, but for one
+picture here and there (a twelfth of a second). That is also what "leaving `shown`, the recording brushes somebody" was (187).
+
+What was broken was not in the film but in the words. Read in order, the line that leads into a question went on from the one
+before it: "And then everybody does.", "But you're not the only one in it.", "And then there's the family." Whoever comes from
+the fork has not read that one. So none of them leans on another now, and in order they still are a small story: It starts
+with a picture. Somebody goes first. Who gets a chair? You're not the only one in it. It's somebody's child. It has to live
+somewhere. There's one more audience. Was it worth it?
+
+- A change in how one walks is a change in what every sentence may assume. Reading the text aloud, in another order, finds it.
+- **For the owner:** these lines are ours, like the ones before them.
+
+### 192 · The questions your unit will meet are questions now (2026-12-25)
+
+Under that heading, at the closing station, stood eight answers: "They can say no.", "We ask, they say so.", and from Vienna
+twice "Their answer isn't here yet". On a phone without even saying to what. Now each tile has the question, large, and under it
+in small what the unit you read said ("Vienna: They can say no."); where that unit has none yet, another one's. In a narrow
+window and on a phone only the questions: that is what the heading promises, and what a unit takes home.
+
+- Looked into, and left: in photos made here a few pixels at the window's rounded edge are yellow. The film is see-through, and
+  its light adds to the page behind it; without a graphics card the browser lets such a pixel run over (255 + 1 = 0). A graphics
+  card stops at white. Holding the light in for that would dull it for everybody.
+
+### 191 · On a phone the names stand between the rooms (2026-12-25)
+
+The names at the fork lay over what the little rooms show, on a phone: over the box, the calendar, the screen. Upright there
+is room above and below the wall, and none in it. So there its rows stand apart (`APART` in `film/wall.js`; the scene is told
+`high`), on the same floor, and each name stands above its own room, without a label round it. The one that is open keeps
+its dark label. In a wide window nothing changed.
+
+### 190 · The fork: a box that is just too high (2026-12-25)
+
+Looked again at the wall of nine, at rest and pointed at. Two of them were not right.
+
+- **What changed** still had the plant that is watered: from when there were units without an answer to it. Now every unit
+  has one, and the wall says so: somebody reaches for a box of gloves on a shelf, a hand short of it, tries again, hops.
+  Look at them, and a nurse comes, takes it down and puts it where the hands are. It is Leiden's answer (the gloves moved),
+  as small as it can be told; and it says what the word means: not that something grows, but that something is put right.
+- **Keeping it**: a leaf that was torn off hung in the air for seconds, until the next one went. The calendar counted a
+  leaf's fall from how many had gone after it. It can now be told when each of them was torn off (`since`), and whatever is
+  begun is torn off.
+- The glove was a white ball in a white ball first. At that size a thing needs its own outline: five fingers and a cuff.
+- On a phone the names lie over what the little rooms show, and a lower shelf did not solve it: 191.
+
 ### 189 · Philadelphia had an answer too, and what "Rests on" meant (2026-12-25)
 
 All 32 answers held against the units' own pages. What they say is right. What stood under them was not: "Rests on Paper 4"
@@ -100,7 +148,7 @@ that is what 380 people look like.
 - Under the answer stood "Rests on Paper 3, Paper 6", which it does not. An answer can now say what it rests on itself
   (`under`, null: only their own page).
 - **Next:** the same question for the other answers: `under` belongs to the question, not to the unit. Go through all 32.
-  And: leaving `shown`, the recording brushes somebody for a third of a second (it did before this).
+  (Leaving `shown`, the logger saw the recording brush somebody: that was the logger, 193.)
 
 ### 186 · The fork (2026-12-25)
 
