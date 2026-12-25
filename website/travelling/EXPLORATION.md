@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 176. Before them, not through them
+This time the way in, not the place: all questions, changing unit, and far jumps along the route, forwards and back, half a second at a time.
+From "Who sees it first?" straight to "Can the family see it too?" the screen went right through the group that sits at the back (Philadelphia, Melbourne), and so did he: that place asks for a
+deep way in (-2.5), behind whoever stands there, and there they sit. The one step that everybody takes, to the next question, was right already.
+**Now** whoever leaves the first look goes before those groups (`OUT_OF.firstlook` in `brings.js`).
+- `travelling-clips` does not see this: a seated crowd is drawn in one go and is not in its count. Look, for those.
+- A strip that begins with `recorded` shows the screen going through two people. On the site nobody arrives there out of nothing: begin with the place before it.
+**Kept.**
+
 ### 175. Not a spoon
 First what was overdue since round 168: the sweeps at desk and phone size, 64 places each, all good. Then all 32 answers again, now forty-four seconds in.
 One sign could not be read. In Melbourne ("Is the family all right with it?") somebody wants the recording for a hall, and in their balloon was a microphone, which looked like a spoon.

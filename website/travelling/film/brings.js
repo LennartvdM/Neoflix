@@ -39,6 +39,7 @@ export const clears = (hero, t, { z = -1.5, y = 0, when = PASSES } = {}) => {
 /** Some rooms are left in their own way, wherever it goes from there: round the table of the first question stands a whole crew, so he goes round the front of them, and it over their heads. */
 const OUT_OF = {
   recorded: { lane: 2.3, clear: { y: 3.3 } },
+  firstlook: { lane: -1.5, clear: { z: -1.5 } }, // before the groups that sit at the back, he as well: deeper is right through them
   staff: { bend: 2.9, clear: { y: 3.3 } }, // (`bend`: he was there already, and goes round behind them that wide)
   family: { bend: 2.9, clear: { y: 3.3 } },
 };
