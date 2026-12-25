@@ -71,7 +71,7 @@ The [legal and privacy questions](/questions/a-mistake) are real, and they can b
 
 There are good reasons to wait. If you can’t make that promise, if nobody can be given the time to prepare, or if there is a conflict in the team that a camera would be drawn into, we would deal with that first. This is our own advice and not something that has been studied.
 
-If you say yes, agree on a date to look at it again together. And do come to a session yourself. The rules are the same for everybody.`,
+If you say yes, agree on a date to look at it again together. And do come to a session yourself; the rules are the same for everybody. If you want to see one before you decide, [there is a film of seven minutes](/questions/a-session).`,
     open: 'What makes a unit stop. What we know comes from four units that kept going, and not from any that gave up.',
     from: ['Paper 3', 'Paper 4', 'Toolbox 2.3', 'Toolbox 3.2'],
     sheets: ['proposal'],
@@ -86,7 +86,7 @@ If you only have two minutes, start at the third of these moments.`,
     moments: [
       { at: 57, still: 'p023', text: 'Ruben watches his recording with one colleague first. The question is what he remembers, and not what he did wrong.' },
       { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
-      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair steps in. She asks it again in another way, and now he can answer.' },
+      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.' },
       { at: 270, still: 'p109', text: 'Somebody noticed the bend he put in the catheter, and wonders whether others do that too. This is how a good idea gets round.' },
       { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
@@ -140,7 +140,7 @@ The other risk is a session that turns into finding fault. That is why there are
   },
   'being-recorded': {
     title: 'I have been asked to be recorded',
-    text: `You can say no, and you can also say “not yet”. If you haven’t seen a session, ask whether you can sit in on one first. In Leiden that gave people confidence, nurses in particular.
+    text: `You can say no, and you can also say “not yet”. If you haven’t seen a session, ask whether you can sit in on one first, or [watch the film of one](/questions/a-session). Sitting in gave people in Leiden confidence, nurses in particular.
 
 If you do agree, you simply do your work, and afterwards you watch the recording with the person who will chair the session. Nobody else has seen it at that point. You can explain what was going on, say what you would like to ask your colleagues, and decide whether it can be shown. If you prefer to keep it to yourself, that is where it ends. This is how Leiden does it, so do ask how it is arranged in your own unit.
 
@@ -185,7 +185,7 @@ People say that this is where the value is. There are few other moments when doc
 
 You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was. How often you meet is up to you. Leiden does it every other week, and in one of the hospitals in Philadelphia the fellows lead a session for the whole unit six times a year.
 
-It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In [the session film](/questions/a-session) a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.
+It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. You can see that happen in [the film of a session](/questions/a-session).
 
 Melbourne has everybody sign for its own version of this: everyone in the room and on the video is smart, well trained, trying their best and wants to improve, and what is said stays in the room.
 
@@ -204,7 +204,7 @@ What people said about being filmed is fairly reassuring. Of the 28 who were int
 
 How you arrange it differs. Leiden asks three times: before recording, afterwards, and before the recording is shown. Vienna and Melbourne ask as well, mostly out loud. One of the two hospitals in Philadelphia doesn’t ask but informs people, and only needs their agreement to use a recording for teaching elsewhere. If you are starting, we would ask. A no should then be accepted at any point and without consequences, and somebody can also have their recording for themselves only.
 
-There are two things to promise out loud: recordings are never used to assess somebody’s performance, and [only a few named people can open them](/questions/kept-for). If you can’t promise that in your hospital, sort it out first.
+There are two things to promise out loud: recordings are never used to assess somebody’s performance, and [only the people you have named can open them](/questions/kept-for). If you can’t promise that in your hospital, sort it out first.
 
 Trainees are a case of their own. Consultants in Leiden were careful about recording them, while the trainees themselves saw it as one more chance to learn. It is best to ask them.
 
@@ -270,13 +270,13 @@ Each of these pages ends with an address, and an invitation to write if you have
   },
   'how-to-begin': {
     title: 'How do we begin?',
-    text: `With a few people who are trusted, from more than one profession. (If you would like an example first, see [which of the four units is most like yours](/questions/like-ours).) They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
+    text: `With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
 
 Before you record anything, tell the team what it is for and [what will happen to the recordings](/questions/kept-for), and get the agreement of your management. There is [a proposal you can adapt](/sheets/proposal). Expect to explain it more than once; that is normal, and it says little about whether people will come round.
 
 Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one. Don’t be surprised if it feels a little awkward the first time.
 
-Leiden calls its sessions Neoflix, because the name has a positive ring to it. Call yours whatever suits your unit.`,
+Leiden calls its sessions Neoflix, because the name has a positive ring to it. Call yours whatever suits your unit. And if you would like an example to hold on to, see [which of the four units is most like yours](/questions/like-ours).`,
     open: 'A unit where it didn’t catch on, and why. And what to do if you are the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['proposal'],

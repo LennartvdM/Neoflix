@@ -30,6 +30,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 25 · All nineteen in a row
+
+Read as one text, beginning to end. The voice holds and no fact contradicts another. **Kept**, with small repairs:
+
+- The scene from the film was told twice, now that it has its own page. It is there, with the nurse's better question; "Who is in the room?" only points to it, and is shorter for it.
+- We told people to promise that "only a few people" can open a recording. In one of the units the whole staff can. What you can promise is that they are named.
+- The one who decides and the one who is asked can both see a session first, and are now told so.
+- An aside at "How do we begin?" had cut its first step in two. Moved to the end.
+
+**Next:** the four sheets once more beside the Studio's forms: does anything on mine deserve to go into theirs before mine go?
+
 ### 24 · What does a session look like?
 
 The film was a link in a list of sources, though it answers what most people would ask first. It has a page now, under "Before you decide": what to look at, and five moments to go to. **Kept.**
