@@ -6,6 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
+- **The papers' introductions** (`content/papers.js`, at the end of the preview's "all text"): new wording, plainer, with what each study can't tell you. Will you show them to Veerle? They would replace hers.
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **Vienna and the parents.** The story and Vienna's page say that parents aren't asked and can opt out. The newest paper (6) says that consent was
   obtained before recording. Somebody has to ask Vienna. Leiden's rule reads differently in that paper too.
@@ -27,6 +28,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 22 · What the six papers say, without the brochure
+
+Whoever follows a source from one of these pages lands on an introduction that says "revolutionize", "undeniable" and "blueprint". The pages before it had been careful for nothing. **Kept**, as an offer.
+
+- Six introductions, each in the same four steps: what was asked, what was done, what came out, what it can't tell you. Checked against the papers.
+- Mind: 61 percent filled in the questionnaire of the guideline paper, so "almost everybody was positive" is about those.
+- The vocal cords paper doesn't say itself that its question came from a session. So neither do we.
+
+**Next:** the four units, a short portrait each, beside each other: which of them is most like yours?
 
 ### 21 · Does it stand on the Studio's version?
 

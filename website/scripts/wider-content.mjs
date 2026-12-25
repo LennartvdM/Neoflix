@@ -5,6 +5,8 @@
 import { writeFileSync } from 'node:fs';
 import { GROUPS, NAMES, PLACES, cut, paragraphs } from '../wider/content/places.js';
 import { LINE, NOTES, WHY } from '../wider/content/notes.js';
+import { PAPERS } from '../wider/content/papers.js';
+import { publicationRecords } from '../pages/publications/records.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -59,7 +61,7 @@ footer{height:70px}
 @media(max-width:720px){section,nav{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.f p{grid-template-columns:1fr;gap:0}.b li{min-height:0}}
 </style></head><body>
 <div class="top"><header><h1>${esc(LINE.title)}</h1>${p(LINE.text)}<ol>${LINE.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></header></div>
-<nav aria-label="All places">${GROUPS.map((g) => `<div><b>${esc(g.name)}</b>${g.places.map((s) => `<a href="#${s}">${esc(PLACES[s].title)}</a>`).join('')}${g === GROUPS.at(-1) ? `<b style="margin-top:18px">To take along</b>${Object.entries(SHEETS).map(([id, x]) => `<a href="#sheet-${id}">${esc(x.title)}</a>`).join('')}` : ''}</div>`).join('')}</nav>
-<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(WHY[g.name] || '')}</p>${g.places.map(place).join('')}</div>`).join('')}<div class="g"><h2>To take along</h2><p>One page each, for the moment you need it.</p><div class="sh">${Object.entries(SHEETS).map(sheet).join('')}</div></div></main><footer></footer>
+<nav aria-label="All places">${GROUPS.map((g) => `<div><b>${esc(g.name)}</b>${g.places.map((s) => `<a href="#${s}">${esc(PLACES[s].title)}</a>`).join('')}${g === GROUPS.at(-1) ? `<b style="margin-top:18px">To take along</b>${Object.entries(SHEETS).map(([id, x]) => `<a href="#sheet-${id}">${esc(x.title)}</a>`).join('')}<a href="#papers">The six papers, introduced</a>` : ''}</div>`).join('')}</nav>
+<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(WHY[g.name] || '')}</p>${g.places.map(place).join('')}</div>`).join('')}<div class="g"><h2>To take along</h2><p>One page each, for the moment you need it.</p><div class="sh">${Object.entries(SHEETS).map(sheet).join('')}</div></div><div class="g" id="papers"><h2>The six papers, introduced</h2><p>An offer for the papers’ own pages. Not on the site: the researcher decides.</p>${PAPERS.map((x) => `<section><div class="t"><h3>${esc(publicationRecords[x.id].title)}</h3>${p(paragraphs(x.text))}</div><p class="nb">${esc(publicationRecords[x.id].journal)}, ${publicationRecords[x.id].year}</p></section>`).join('')}</div></main><footer></footer>
 </body></html>`);
 console.log(process.argv[2], known.length, 'places');

@@ -25,7 +25,7 @@ The Studio's session answered on 2026-12-25: it agrees with this page, and corre
 | My sheets *first look*, *for the chair*, *the questions afterwards* / the Studio's `/session` | **`/session` wins**: it can be filled in, saved, printed, and is in Dutch too. My sheets go when it is on; `the-first-look` and `the-room` lead to it. |
 | My sheet *a proposal* / the Studio's `/proposal` | **`/proposal` wins**, for the same reasons, and it has what a privacy officer asks. `to-decide` and `how-to-begin` lead to it. |
 | Nothing of mine / the Studio's `/parents` | `the-familys-say` and `the-family-sees-it` lead to it. |
-| Introductions to the six papers | The Studio's `pages/publications/content.js` holds them, and the researcher edits them there. I write no second set; I offer new wording for that file, and it is hers to take. |
+| Introductions to the six papers | The Studio's `pages/publications/content.js` holds them, and the researcher edits them there. New wording is offered in `wider/content/papers.js`, ready to go in as `content`; it is hers to take, change or leave. |
 | The privacy table in `/proposal` / the story's answers / my pages | One set of facts, below. |
 | What came in the toolbox's place (`wider/content/from-toolbox.js`) | Uses the addresses from before 2026-12-05. When the branches join, they go through `movedPages.js`. |
 
