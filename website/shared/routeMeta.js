@@ -20,6 +20,8 @@
 import { FILMS } from '../system/content/films.js';
 import { PATHS } from '../system/content/paths.js';
 import { PAPER_NOTES } from '../system/content/papers.js';
+import { PLACES, WELCOME } from '../wider/content/places.js';
+import { SHEETS } from '../wider/content/sheets.js';
 import { publicationSlugs } from '../pages/publications/records.js';
 
 // Canonical origin, no trailing slash. This must match the host Netlify
@@ -36,6 +38,20 @@ const DESCRIPTION_LIMIT = 158;
 // Below this, an authored description is treated as a subtitle rather
 // than a description, and the page's opening paragraph is added to it.
 const SUBSTANTIAL_DESCRIPTION = 80;
+
+/**
+ * The pages behind the story (website/wider), and their sheets. They go with /travelling, and like it stay out of the sitemap
+ * for now (canonical at the homepage). A function, for ROUTE_META is made while this file is read.
+ */
+function widerRoutes() {
+  const cut = (text) => (text.length > 155 ? `${text.slice(0, 154).replace(/\s+\S*$/, '')}…` : text);
+  const page = (title, text) => ({ title: `${title} | ${SITE_NAME}`, description: cut(text), canonicalPath: '/' });
+  return {
+    '/questions': page('What do you want to know?', WELCOME.text[0]),
+    ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, x.text[0])])),
+    ...Object.fromEntries(Object.entries(SHEETS).map(([id, x]) => [`/sheets/${id}`, page(x.title, x.use)])),
+  };
+}
 
 /**
  * The routes the app defines itself. Toolbox pages aren't here — they
@@ -94,13 +110,7 @@ export const ROUTE_META = {
     // stays out of the sitemap.
     canonicalPath: '/',
   },
-  '/questions/what-changed': {
-    title: `What changed because of it? | ${SITE_NAME}`,
-    description:
-      'What a neonatal unit changed after watching its own recordings: 120 things, most of them not mistakes, and how the next recording showed whether it helped.',
-    // Goes with /travelling, and like it stays out of the sitemap for now.
-    canonicalPath: '/',
-  },
+  ...widerRoutes(),
   '/toolbox': {
     title: `Toolbox | ${SITE_NAME}`,
     description:

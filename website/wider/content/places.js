@@ -24,20 +24,33 @@ export const LINE = {
   ],
 };
 
+/** What stands above them all, for a visitor. */
+export const WELCOME = {
+  title: 'What do you want to know?',
+  text: [
+    'Neoflix is what the neonatal unit in Leiden calls its sessions in which doctors and nurses watch recordings of their own work. Three other units, in Vienna, Philadelphia and Melbourne, do something similar in their own way.',
+    'This is what they have learned about it: what it takes, what it gives you, and what nobody knows yet. You can start with whichever question is yours.',
+  ],
+};
+
+/** `why`: for whoever works on this. `intro`: for the visitor. */
 export const GROUPS = [
   {
     name: 'Before you decide',
     why: 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
+    intro: 'What a colleague or a head of department is likely to ask first.',
     places: ['we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake'],
   },
   {
     name: 'The eight questions',
     why: 'Each continues from the short answer in the story. How long a page gets depends on how much there is to say.',
+    intro: 'How four units do it, and what we would point out to a unit that is starting.',
     places: ['what-is-recorded', 'the-first-look', 'the-room', 'the-staffs-say', 'the-familys-say', 'kept-for', 'the-family-sees-it', 'what-changed'],
   },
   {
     name: 'When you want to go on',
     why: 'For whoever has made up their mind, and for the unit that has been doing it for a while.',
+    intro: 'For when you have made up your mind, or have been doing it for a while.',
     places: ['how-to-begin', 'two-units', 'elsewhere'],
   },
 ];
@@ -225,7 +238,17 @@ export const PLACES = {
   },
 };
 
-/** Where `from` can be read. */
+/** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
+export const LINKS = {
+  units: '/toolbox/level-1-fundamentals/4.-learning-from-success-stories', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
+  film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
+  'Toolbox 1.3': '/toolbox/level-1-fundamentals/1.-preproduction/1.3-history-of-videorecording-in-healthcare',
+  'Toolbox 2.1': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team',
+  'Toolbox 5.3': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations',
+  'Toolbox 9': '/toolbox/level-2-in-action/9.-after-the-intervention',
+};
+
+/** What each of `from` is called. */
 export const NAMES = {
   'Paper 1': 'Narrative review (2022)', 'Paper 2': 'What it is like, 28 interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',

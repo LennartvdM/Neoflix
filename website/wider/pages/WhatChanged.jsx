@@ -10,8 +10,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { QUESTIONS, SOURCES, UNITS } from '../../travelling/places';
-import { FORK_ADDRESS, addressOf } from '../../travelling/world';
 import Act, { Acts, Pause } from '../Act';
+import { Crumb, On } from '../Around';
 import '../wider.css';
 
 const load = () => Promise.all([import('../film/small.js'), import('../film/changed.js')]).then(([{ small }, acts]) => ({ small, acts }));
@@ -33,14 +33,7 @@ export default function WhatChanged() {
   return (
     <Acts from="changed" load={load}>
       <div className="wd">
-        <nav className="wd-crumb" aria-label="Where you are">
-          <Link to="/travelling">Neoflix</Link>
-          <span aria-hidden="true">›</span>
-          <Link to={`/travelling${FORK_ADDRESS}`}>Eight questions</Link>
-          <span aria-hidden="true">›</span>
-          <b aria-current="page">{QUESTIONS[HERE].short}</b>
-          <Pause />
-        </nav>
+        <Crumb here={QUESTIONS[HERE].short}><Pause /></Crumb>
 
         <article className="wd-page">
           <header className="wd-head">
@@ -121,10 +114,7 @@ export default function WhatChanged() {
           </section>
         </article>
 
-        <nav className="wd-on" aria-label="On from here">
-          <Link to={`/travelling${addressOf(HERE, 0)}`}><span>Back to</span> the short answer</Link>
-          <Link to={`/travelling${FORK_ADDRESS}`}><span>All eight questions</span> What else do you want to ask them?</Link>
-        </nav>
+        <On slug="what-changed" />
       </div>
     </Acts>
   );

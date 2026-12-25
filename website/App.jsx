@@ -28,8 +28,8 @@ const Composition = lazy(() => import('./composition/Composition'));
 // to the same questions, as places you move between. Its own chrome,
 // like the composition, so it renders outside the navbar and the slide.
 const Travelling = lazy(() => import('./travelling/Travelling'));
-// Behind a question of the travelling interface (website/wider): a page like a comic. Its own chrome too.
-const WhatChanged = lazy(() => import('./wider/pages/WhatChanged'));
+// Behind a question of the travelling interface (website/wider): the wider pages and their sheets. Their own chrome too.
+const Wider = lazy(() => import('./wider/Wider'));
 const PackPage = lazy(() => import('./system/pages/PackPage'));
 // The library's interface over the intro and the elaboration, growing as
 // the reader ripens (system/ripeness.js). Outside the page slide, like the
@@ -41,7 +41,7 @@ const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 const SPACE_ROUTES = /^\/(?:$|toolbox(?:\/|$)|films\/|publications\/[^/]|paths(?:\/|$)|search\/?$)/;
 
 const TRAVELLING_ROUTE = /^\/travelling\/?$/;
-const WIDER_ROUTE = /^\/questions\/what-changed\/?$/;
+const WIDER_ROUTE = /^\/(?:questions|sheets)(?:\/|$)/;
 
 function AppShell() {
   const location = useLocation();
@@ -89,7 +89,7 @@ function AppShell() {
       <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
         <ErrorBoundary>
           <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#e6edf7' }} />}>
-            <WhatChanged />
+            <Wider />
           </Suspense>
         </ErrorBoundary>
       </main>

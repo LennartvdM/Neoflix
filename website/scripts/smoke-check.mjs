@@ -73,6 +73,24 @@ await check('every source and way on of the travelling interface has a page', as
   for (const to of pages) await mustExist(`${to.slice(1)}/index.html`);
 });
 
+await check('every page behind the story is there, and so is what it leads to', async () => {
+  const { GROUPS, LINKS, NAMES, PLACES } = await import('../wider/content/places.js');
+  const { SHEETS } = await import('../wider/content/sheets.js');
+  const listed = GROUPS.flatMap((g) => g.places);
+  for (const slug of new Set([...listed, ...Object.keys(PLACES), ...QUESTIONS.map((q) => q.slug)])) {
+    if (!PLACES[slug] || !listed.includes(slug)) throw new Error(`"${slug}" has no text, or is in no group`);
+    await mustExist(`questions/${slug}/index.html`, 500);
+    for (const name of PLACES[slug].from) {
+      const to = LINKS[name] || SOURCES[name]?.to;
+      if (!to) throw new Error(`${slug}: no address for "${name}"`);
+      if (!NAMES[name] && !name.startsWith('Toolbox')) throw new Error(`${slug}: "${name}" has no name`);
+      if (to.startsWith('/')) await mustExist(`${to.slice(1)}/index.html`);
+    }
+    for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
+  }
+  for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
+});
+
 await check('sitemap.xml exists and lists this site', async () => {
   const p = await mustExist('sitemap.xml', 200);
   const xml = await fs.readFile(p, 'utf8');

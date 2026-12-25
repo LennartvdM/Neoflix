@@ -23,6 +23,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 8 · Every text its address
+
+Made: `/questions` (the contents), `/questions/<slug>` for all fifteen, `/sheets/<id>` for the four, set plainly (`pages/Plain.jsx`). The story's "The whole story" finds them by itself, so all
+eight questions lead on now, once the branches meet. The preview is the site itself, to walk through; all text with its storyboards is one click away. **Kept.**
+
+- The contents begin with what Neoflix is, in two sentences. Nowhere on the site did it say so.
+- The first sentence of each page stands under its title in the contents. Where that said nothing, the page began badly; none did, by luck.
+- **A page that was fine by its address broke when one came to it from another** (`scrollTo` gives a promise back in a new browser, and React called it). The build couldn't see that: `scripts/wider-walk.mjs`
+  walks the whole round by its links.
+- `?board` behind an address shows the rough storyboard, for whoever draws.
+- Text only is quiet, on purpose. "What changed" is the example of where it goes once there are drawings.
+
+**Next:** the toolbox itself: what happens to somebody who arrives at one of the 74 old pages, from a search or an old link.
+
 ### 7 · Four sheets to take along
 
 Made: `content/sheets.js`, new wording after the toolbox pages it names: questions for a first look, for the chair, the questions afterwards, a proposal for the management. **Kept.**
