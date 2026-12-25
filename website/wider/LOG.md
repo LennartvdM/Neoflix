@@ -23,6 +23,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 7 · Four sheets to take along
+
+Made: `content/sheets.js`, new wording after the toolbox pages it names: questions for a first look, for the chair, the questions afterwards, a proposal for the management. **Kept.**
+
+- The proposal has two kinds of gaps: what the unit decides, and what has to be settled with legal, privacy and IT. The toolbox's sample states Dutch rules ("not mandatory for quality improvement") as if they held anywhere.
+- Every line had a box to tick at first. That turned a conversation into a form; only the chair's list has them now.
+- `wider-content.mjs` stops when nothing leads to a sheet, or when the page it comes from isn't there.
+
+**Next:** give the text its place on the site: each place an address, plain, with its storyboard as a note for whoever draws it.
+
 ### 6 · Read by somebody who doubts it
 
 Expected: mostly repetition to take out. The larger problem was what wasn't there. **Kept.**

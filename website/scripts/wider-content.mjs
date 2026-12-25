@@ -4,6 +4,10 @@
  */
 import { writeFileSync } from 'node:fs';
 import { GROUPS, LINE, NAMES, PLACES } from '../wider/content/places.js';
+import { SHEETS } from '../wider/content/sheets.js';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const p = (all) => all.map((x) => `<p>${esc(x)}</p>`).join('');
@@ -14,9 +18,19 @@ const place = (slug) => {
   const x = PLACES[slug];
   return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(x.text)}
 ${x.page ? `<p><a class="go" href="${x.page}">Open the finished page</a></p>` : ''}
-<dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheet ? `<dt>To take along</dt><dd>${esc(x.sheet)}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
+<dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
 <ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></section>`;
 };
+// A sheet nobody leads to, or one after a page that isn't there, is a mistake.
+const docs = resolve(dirname(fileURLToPath(import.meta.url)), '../../docs-content');
+const led = Object.values(PLACES).flatMap((x) => x.sheets || []);
+for (const [id, x] of Object.entries(SHEETS)) {
+  if (!led.includes(id)) throw new Error(`nothing leads to the sheet ${id}`);
+  for (const f of x.from) if (!existsSync(`${docs}/${f}.md`)) throw new Error(`${id}: no toolbox page ${f}`);
+}
+const sheet = ([id, x]) => `<article id="sheet-${id}"><h3>${esc(x.title)}</h3><p>${esc(x.use)}</p>
+${x.parts.map((part) => `<h4>${esc(part.name)}</h4>${part.lines ? `<ul${x.ticks ? ' class="k"' : ''}>${part.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : `<div class="f">${part.fill.map(([a, b]) => `<p><b>${esc(a)}</b> <span>${esc(b)}</span></p>`).join('')}</div>`}`).join('')}
+<p class="n">${esc(x.note)}</p></article>`;
 writeFileSync(process.argv[2], `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Neoflix wider site</title>
 <meta name="claude:search" content="Draft text for the pages behind the Neoflix story: fifteen questions about recording and reviewing care, each answered in a few paragraphs with its sources, what is not known and a rough storyboard. One question links to a finished page.">
@@ -36,11 +50,14 @@ section{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp
 dl{margin:20px 0 0;display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;font-size:14px;line-height:1.5;color:#454a6c;max-width:46rem}dt{color:#1c1c6e;font-weight:500}dd{margin:0}.c{color:#0c6a70}
 .b{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}.b li{border:1.5px dashed #a9b8de;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;color:#454a6c;min-height:76px}
 .go{display:inline-block;background:#1c1c6e;color:#fff;border-radius:22px;padding:9px 18px;text-decoration:none;font-size:15px}
+.sh{display:grid;gap:22px;margin-top:26px}article{background:#e6edf7;border-radius:14px;padding:clamp(20px,4vw,44px)}h4{font:600 16px/1.3 Inter,system-ui,sans-serif;color:#1c1c6e;margin:24px 0 8px}
+article ul{margin:0;padding-left:1.2em;max-width:66ch}article li{padding:4px 0}article .k{list-style:none;padding:0}.k li{padding:5px 0 5px 28px;position:relative}.k li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border:1.5px solid #5c6084;border-radius:3px;background:#fff}
+.f p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin:0;padding:10px 0;border-bottom:1.5px dotted #8f9bc0;max-width:none}.f b{font-weight:500}.f span{font-size:15px;color:#454a6c}.n{margin:24px 0 0;color:#454a6c;font-size:15px}
 footer{height:70px}
-@media(max-width:720px){section,nav{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.b li{min-height:0}}
+@media(max-width:720px){section,nav{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.f p{grid-template-columns:1fr;gap:0}.b li{min-height:0}}
 </style></head><body>
 <div class="top"><header><h1>${esc(LINE.title)}</h1>${p(LINE.text)}<ol>${LINE.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></header></div>
-<nav aria-label="All places">${GROUPS.map((g) => `<div><b>${esc(g.name)}</b>${g.places.map((s) => `<a href="#${s}">${esc(PLACES[s].title)}</a>`).join('')}</div>`).join('')}</nav>
-<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(g.why)}</p>${g.places.map(place).join('')}</div>`).join('')}</main><footer></footer>
+<nav aria-label="All places">${GROUPS.map((g) => `<div><b>${esc(g.name)}</b>${g.places.map((s) => `<a href="#${s}">${esc(PLACES[s].title)}</a>`).join('')}${g === GROUPS.at(-1) ? `<b style="margin-top:18px">To take along</b>${Object.entries(SHEETS).map(([id, x]) => `<a href="#sheet-${id}">${esc(x.title)}</a>`).join('')}` : ''}</div>`).join('')}</nav>
+<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(g.why)}</p>${g.places.map(place).join('')}</div>`).join('')}<div class="g"><h2>To take along</h2><p>One page each, for the moment you need it.</p><div class="sh">${Object.entries(SHEETS).map(sheet).join('')}</div></div></main><footer></footer>
 </body></html>`);
 console.log(process.argv[2], known.length, 'places');

@@ -7,7 +7,8 @@
  * No slogans, no punchlines, no questions put for effect.
  *
  * Every fact is from `from`; the words are ours. `open`: what the material doesn't answer. `board`: a rough storyboard for
- * whoever draws it, not more than what happens. `check`: to be settled before this goes out.
+ * whoever draws it, not more than what happens. `sheets`: what goes with it (sheets.js).
+ * `check`: to be settled before this goes out.
  */
 export const LINE = {
   title: 'What this layer has to get across',
@@ -108,7 +109,7 @@ export const PLACES = {
     ],
     open: 'What Melbourne’s study of one-to-one coaching found.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
-    sheet: 'Questions for a first look',
+    sheets: ['first-look'],
     board: ['Two people before a screen. One looks through their fingers.', 'A little later: both lean forward.', 'One points at something, and writes down a question.'],
   },
   'the-room': {
@@ -122,7 +123,7 @@ export const PLACES = {
     ],
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
-    sheet: 'For the chair, and the questions afterwards',
+    sheets: ['chair', 'afterwards'],
     board: ['Fourteen doctors, one nurse. An empty row.', 'Half and half. Somebody stands up and points at a colleague.', 'The chair raises a hand. The same person now points at the screen.'],
   },
   'the-staffs-say': {
@@ -189,13 +190,13 @@ export const PLACES = {
     title: 'How do we begin?',
     text: [
       'With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.',
-      'Before you record anything, tell the team what it is for and what will happen to the recordings, and get the agreement of your management. The toolbox has a sample protocol you can take to them. Expect to explain it more than once.',
+      'Before you record anything, tell the team what it is for and what will happen to the recordings, and get the agreement of your management. There is a proposal below that you can adapt. Expect to explain it more than once.',
       'Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one.',
       'Leiden calls its sessions Neoflix, because the name has a positive ring to it. You are welcome to call it something else.',
     ],
     open: 'A unit where it didn’t catch on, and why. And what to do if you are the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
-    sheet: 'A sample protocol, and the fourteen steps',
+    sheets: ['proposal'],
     check: '"You are welcome to call it something else" is ours, and for the owner to decide.',
     board: ['Three people from different professions round one phone.', 'The phone against a box of gloves, filming.', 'The same three, watching. One waves a fourth over.'],
   },
