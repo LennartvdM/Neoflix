@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 171. Can one read it?
+Never measured: how the words stand out from the moving picture behind them. Measured now at every place (the letters made invisible for one picture, and compared with what is really there).
+**The picture is not the trouble.** The large sentences pass everywhere. The small letters did not: the tags stood at 3.5 to 1, the route's labels and "Rests on" at 2.2, where 4.5 is
+comfortable. That was two colours, not the film.
+**Now** `--ink-mute` and `--teal` are deeper (and `--ink-soft` with them, so that there is still a difference). One place was apart: in the corridor the film is all round the words, and the patch of
+light behind them, an oval, left its corners out: "A camera on" stood on a dark wall. There (`within`, captions.js) it reaches the corners.
+- Dead end: not drawing between two measurements makes it quick, but from the very start it also leaves out the light of the surroundings, and every picture comes out far too dark.
+**Kept.**
+
 ### 170. The great doctors of the house
 The owner: "Corridor should have porttraits on the wall occasionally with famous doctors that look identical"; "Names are too kuch detail"; "They all either wear caps, masks.
 Or both"; "Varying the ysual colours buth muted".

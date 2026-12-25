@@ -184,7 +184,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     </>
   );
   return (
-    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
+    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
         {said.lead ? <p className={`trv-words__lead${on(1)}`}>{said.lead}</p> : null}

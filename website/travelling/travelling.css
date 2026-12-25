@@ -13,11 +13,12 @@
 
 .trv {
   --ink: #16163a;
-  --ink-soft: #55597a;
-  --ink-mute: #8d91ae;
+  /* Small letters are in soft, mute and teal: each at least 4.5 to 1 on the wall and on the page (EXPLORATION.md, round 171). */
+  --ink-soft: #454a6c;
+  --ink-mute: #5c6084;
   --brand: #1c1c6e;
   --accent: #3b5bdb;
-  --teal: #14868c;
+  --teal: #0c6a70;
   --mint: #9fdde3;
   --night: #0f1628;
   --night-soft: #cfd8ee;
@@ -644,6 +645,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at { position: absolute; z-index: 1; }
 .trv-words__at::before { content: ''; position: absolute; z-index: -1; inset: -56px -76px; background: radial-gradient(closest-side, rgba(233, 240, 250, 0.86) 45%, rgba(233, 240, 250, 0)); opacity: 0; transition: opacity 0.7s; }
 .trv-words__at.on::before { opacity: 1; }
+/* Where the film is all round them (the corridor), the light reaches the corners too. */
+.trv-words.within .trv-words__at::before { inset: -40px -64px -46px; border-radius: 45%; background: rgba(233, 240, 250, 0.86); filter: blur(36px); }
 .trv-words p,
 .trv-words ul { margin: 0; }
 .trv-words__tag { display: block; font: 600 13px/1.2 var(--text); letter-spacing: 0.11em; text-transform: uppercase; color: var(--teal); }

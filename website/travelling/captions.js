@@ -123,6 +123,7 @@ export function arrange(scene, unit = 0) {
     turn: a.turn ? px(a.turn) : null,
     foot: a.foot ? px(a.foot) : null,
     middle: !!a.middle,
+    within: share > 0.9, // the picture is all round the words
     at: a.at || [-0.6, 0.5],
     on: a.on || null,
     stalk: a.stalk,
