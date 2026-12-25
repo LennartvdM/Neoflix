@@ -6,18 +6,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
+- **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **Vienna and the parents.** The story and Vienna's page say that parents aren't asked and can opt out. The newest paper (6) says that consent was
   obtained before recording. Somebody has to ask Vienna. Leiden's rule reads differently in that paper too.
 - **Leiden deletes "after use" or "at the end of the project"?** The sources say both.
 - **Melbourne's pictures** in the toolbox show a newborn in full view. May they be used on a new page? Until then: no.
 - **The network** (toolbox 18.1): is there one, and how does one join? If not, it goes.
 - **"Before you decide"**: three questions the story doesn't ask (does it work, what does it cost, what if a mistake is on it). Do they get a place on the wall, or a door beside it?
-- **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (GitBook writes to it: see CLAUDE.md, rule 1.)
+- **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **Who made it** (`WELCOME.who`): is that sentence right, and are the names meant to be there?
 - **The PowerPoint** compares care to Formula 1. Keep that?
 
 ## Asked
 
+- The Studio's session and the story's, 2026-12-25: `TOGETHER.md`. The Studio: 179 are forms, not people; the leaflet promises better care. The story: Philadelphia is two hospitals, and "coordinator" is the chair.
 - The story's session, 2026-12-25 (round 3): a way on from "What changed because of it?" to `/questions/what-changed`, and an address for the fork, so that a page here can lead back to it.
 - The story's session, 2026-12-25: Vienna *updated* its checklist, it isn't new (paper 6); Vienna's parents, as above; Melbourne does have an answer to
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
@@ -25,6 +27,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 19 · One product
+
+The owner: "Coordinate with the other sessions, its all one product." So: read what the others have. **Kept**, as `TOGETHER.md`.
+
+- The Studio's session has made, better, what my four sheets are: `/session` and `/proposal` can be filled in, saved and printed, and there is a leaflet for parents. Mine give way when those go on.
+- The papers' introductions are in the Studio, the researcher's to edit. I don't write a second set; new wording is an offer for that file.
+- Beside each other the facts didn't all agree. Philadelphia is two hospitals, and four things I said of both are said by one. Corrected on five pages.
+- The branches: 84 conflicts on paper, 24 places in 8 files in truth. The story and these pages can be laid on the Studio's branch as two folders.
+
+**Next:** try that in a scratch copy: do the two folders build on the Studio's branch?
 
 ### 18 · Does it convince whoever has to say yes?
 
