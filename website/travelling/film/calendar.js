@@ -7,7 +7,8 @@
  *
  *   const c = makeCalendar({ word: 'DAY', heads: ['1', '2', …] })   `size` of what is on it; `marks(i)`: a leaf that is circled in colour
  *   c.day(d, { per, on, lift })   `d` leaves are off (2.5: the third is halfway); one takes `per` seconds;
- *                                 `on`: since the counting stopped; `lift`: somebody looks under the top one
+ *                                 `on`: since the counting stopped; `lift`: somebody looks under the top one;
+ *                                 or `since(j)`: for how long leaf `j` has been off, when they do not go at one speed
  */
 import * as THREE from 'three';
 import { INK, clamp, clay, ease, mesh, mix, rnd, slab } from './kit.js';
@@ -86,7 +87,7 @@ export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, mar
   loose.forEach((o) => (o.rotation.order = 'YXZ'));
   g.add(block, pole, foot, ...loose);
 
-  g.day = (d, { per = 0.15, on = 0, lift = 0 } = {}) => {
+  g.day = (d, { per = 0.15, on = 0, lift = 0, since = null } = {}) => {
     const i = Math.min(Math.floor(d), n - 1);
     const k = i < n - 1 ? d - i : 0;
     under.shows(Math.min(i + 1, n - 1));
@@ -99,7 +100,7 @@ export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, mar
       const j = i - 1 - ((((i - 1 - slot) % m) + m) % m);
       o.visible = j >= 0;
       if (!o.visible) return;
-      const age = clamp(((d - j - 1) * per + on) / FALLS);
+      const age = clamp((since ? since(j) : (d - j - 1) * per + on) / FALLS);
       const [a, b, c] = [rnd(j + 0.3) - 0.5, rnd(j + 7.1), rnd(j + 3.7) - 0.5];
       const down = ease.in(age);
       const swing = Math.sin(age * 9 + j) * (1 - age);

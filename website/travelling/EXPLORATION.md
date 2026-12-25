@@ -58,6 +58,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 190 · The fork: a box that is just too high (2026-12-25)
+
+Looked again at the wall of nine, at rest and pointed at. Two of them were not right.
+
+- **What changed** still had the plant that is watered: from when there were units without an answer to it. Now every unit
+  has one, and the wall says so: somebody reaches for a box of gloves on a shelf, a hand short of it, tries again, hops.
+  Look at them, and a nurse comes, takes it down and puts it where the hands are. It is Leiden's answer (the gloves moved),
+  as small as it can be told; and it says what the word means: not that something grows, but that something is put right.
+- **Keeping it**: a leaf that was torn off hung in the air for seconds, until the next one went. The calendar counted a
+  leaf's fall from how many had gone after it. It can now be told when each of them was torn off (`since`), and whatever is
+  begun is torn off.
+- The glove was a white ball in a white ball first. At that size a thing needs its own outline: five fingers and a cuff.
+- **Next:** on a phone (384 wide) the names lie over what the little rooms show: over the box, the calendar, the screen of
+  `shown`. A lower shelf did not solve it. The names smaller, under the rooms, or only a number until one is touched.
+
 ### 189 · Philadelphia had an answer too, and what "Rests on" meant (2026-12-25)
 
 All 32 answers held against the units' own pages. What they say is right. What stood under them was not: "Rests on Paper 4"
