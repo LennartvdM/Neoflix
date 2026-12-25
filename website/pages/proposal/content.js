@@ -26,7 +26,7 @@ export const PROPOSAL_TEXT = {
   about:
     'We would like to record care on our unit and watch it back together, to learn from what goes well and from the differences between us. It isn’t meant to judge anyone. Taking part is voluntary for staff, and they can say no at three moments: before recording, afterwards, and before the recording is shown to colleagues.',
   evidence:
-    'In a study at the neonatal intensive care unit of the Leiden University Medical Center, 17 people came to a session on average, both nurses and doctors. Of the 179 who filled in the questionnaire, 177 were positive about the sessions. Nobody who had been recorded refused to have the recording used, and no medicolegal issues came up during the study.',
+    'In a study at the neonatal intensive care unit of the Leiden University Medical Center, 17 people came to a session on average, both nurses and doctors. Of the 179 questionnaires that were filled in, 177 were positive about the sessions. Nobody who had been recorded refused to have the recording used, and no medicolegal issues came up during the study.',
   source: 'BMJ Open Quality, doi.org/10.1136/bmjoq-2023-002588',
 };
 
