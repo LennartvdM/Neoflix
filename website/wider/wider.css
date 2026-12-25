@@ -1,0 +1,77 @@
+/* The second layer (SHAPE.md): a page of a comic. Every class is prefixed wd-. The ink and paper are travelling.css's. */
+.wd {
+  --ink: #16163a; --soft: #454a6c; --mute: #5c6084; --brand: #1c1c6e; --blue: #3b5bdb;
+  --show: 'Space Grotesk', Inter, system-ui, sans-serif;
+  min-height: 100vh; color: var(--ink); font: 17px/1.6 Inter, system-ui, sans-serif;
+  background: linear-gradient(#eaf0f9, #dde6f2 60%, #d3deed);
+}
+.wd *, .wd *::before { box-sizing: border-box; min-width: 0; }
+.wd h1, .wd h2 { margin: 0; font-family: var(--show); font-weight: 500; letter-spacing: -0.01em; color: var(--brand); text-wrap: balance; }
+.wd h1 { font-size: clamp(36px, 6.2vw, 68px); line-height: 1.02; }
+.wd h2 { font-size: clamp(25px, 3.1vw, 34px); line-height: 1.12; margin-bottom: 14px; }
+.wd p { margin: 0 0 0.85em; max-width: 60ch; }
+.wd a { color: var(--blue); text-underline-offset: 3px; }
+.wd :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+.wd-crumb { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px max(16px, 3vw); font-size: 15px; background: #eaf0f9; }
+.wd-crumb a { color: var(--soft); text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.wd-crumb a:hover { color: var(--blue); text-decoration: underline; }
+.wd-crumb span { color: var(--mute); }
+.wd-crumb b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wd-pause, .wd-again { border: 0; border-radius: 20px; background: #fff; color: var(--brand); font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.wd-pause { margin-left: auto; min-height: 40px; padding: 0 14px; flex: none; }
+
+.wd-page { max-width: 1180px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) max(16px, 3vw) 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.wd-page > * { grid-column: span 12; margin: 0; }
+.wd-page > .s4 { grid-column: span 4; } .wd-page > .s5 { grid-column: span 5; } .wd-page > .s6 { grid-column: span 6; } .wd-page > .s7 { grid-column: span 7; } .wd-page > .s8 { grid-column: span 8; }
+.wd-head { padding-bottom: 10px; }
+.wd-say { align-self: center; padding: 16px clamp(0px, 2vw, 26px) 16px 0; }
+.wd-panel + .wd-say, .wd-film + .wd-say { padding: 16px 0 16px clamp(0px, 2vw, 26px); }
+.wd-big { font: 500 clamp(21px, 2.5vw, 28px)/1.32 var(--show); color: var(--brand); max-width: 26em; }
+.wd p.wd-from { font-size: 14px; color: var(--soft); padding: 4px 0 26px; max-width: 78ch; }
+.wd blockquote { margin: 0; }
+
+.wd-panel { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: linear-gradient(#f7faff, #e0e9f6); }
+.wd-panel figcaption { padding: 16px 18px 0; font: 500 19px/1.3 var(--show); color: var(--brand); }
+.wd-act { position: relative; flex: 1 0 clamp(200px, 25vw, 310px); }
+.wd-act > img, .wd-act > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.left .wd-act > img, .left .wd-act > canvas { object-position: 14% 45%; }
+.wd-again { position: absolute; right: 10px; bottom: 10px; min-height: 36px; padding: 0 13px; opacity: 0; transition: opacity 0.2s; }
+.wd-act:hover .wd-again, .wd-again:focus-visible { opacity: 1; }
+.wd-piles .wd-act { flex: none; aspect-ratio: 1100 / 430; }
+.wd-piles .wd-act > img, .wd-piles .wd-act > canvas { object-position: 50% 52%; }
+.wd-piles .wd-act > b { position: absolute; bottom: 1%; transform: translateX(-50%); font: 600 clamp(19px, 2.4vw, 27px)/1 var(--show); color: var(--brand); }
+.wd-piles figcaption { padding: 14px 20px 18px; font: 15px/1.45 Inter, system-ui, sans-serif; color: var(--ink); }
+.wd-piles ul { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.wd-piles li b { font-weight: 600; color: var(--brand); }
+
+.wd-film { overflow: hidden; border-radius: 18px; }
+.wd-film img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 30% 0; }
+.wd-units { padding-top: 40px; }
+.wd-units dl { margin: 0; display: grid; gap: 18px; }
+.wd-units dl > div { display: grid; grid-template-columns: minmax(130px, 2fr) 10fr; gap: 14px; }
+.wd-units dt { font: 500 21px/1.3 var(--show); color: var(--brand); }
+.wd-units dd { margin: 0; max-width: 68ch; }
+.wd-page > .wd-unknown { margin-top: 26px; padding: clamp(22px, 3.4vw, 40px); border-radius: 18px; background: #fff; }
+.wd-unknown p { margin: 0; }
+
+.wd-on { max-width: 1180px; margin: 0 auto; padding: 10px max(16px, 3vw) 60px; display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
+.wd-on a { padding: 20px 24px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 21px/1.25 var(--show); text-decoration: none; }
+.wd-on a:last-child { background: var(--brand); color: #fff; }
+.wd-on a:hover { text-decoration: underline; }
+.wd-on span { display: block; font: 14px/1.6 Inter, system-ui, sans-serif; opacity: 0.85; }
+
+@media (hover: none) { .wd-again { opacity: 1; background: rgba(255, 255, 255, 0.75); } }
+@media (max-width: 700px) {
+  .wd-page { gap: 12px; }
+  .wd-page > .wd-say, .wd-page > .wd-panel, .wd-page > .wd-film { grid-column: span 12; }
+  .wd-say, .wd-panel + .wd-say, .wd-film + .wd-say { padding: 18px 0 6px; }
+  .wd-act { flex: none; aspect-ratio: 1.62; }
+  .wd-piles ul { grid-template-columns: 1fr; }
+  .wd-units dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .wd-on { grid-template-columns: 1fr; }
+  .wd-crumb a:first-child, .wd-crumb a:first-child + span, .wd-crumb b { display: none; }
+  .wd-crumb span { display: none; }
+  .wd-crumb a::before { content: '‹ '; }
+}
+@media (prefers-reduced-motion: reduce) { .wd-again { transition: none; } }

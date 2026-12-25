@@ -115,6 +115,9 @@ working in; they're short, and GitHub renders them when browsing too.
   things on it overlap or fall outside the window. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers
   are paraphrased by Claude in each unit's own voice ("we"), not the researcher's wording, and it says so.
+- **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
+  question of the story, a page like a comic, with the same characters in small acts.
+  The first is `/questions/what-changed`.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a
   desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
   **`/travelling` is the exception (the owner, 2026-12-23, who looks at it on a

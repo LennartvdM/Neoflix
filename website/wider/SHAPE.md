@@ -23,7 +23,7 @@ A question leads to its sheets and sources; those lead back to the question you 
 
 ## Threads and breadcrumbs
 
-- **At the top, always:** Neoflix › Eight questions › this one. The middle one is the fork.
+- **At the top, always:** Neoflix › the short answer in the story › this one. (To be the fork, once that has an address.)
 - **At the foot:** the next question in the story's order, and back to the fork. Never more than those two.
 - **The same people:** whoever is blue in the story is the doctor here. What stood in the story's room stands here too (the sink, the box of gloves, the notice).
 - **Each part says where it is from**, at the part, and whether it is our wording. What nobody knows has a place of its own on every page, not in small print.
@@ -33,4 +33,4 @@ A question leads to its sheets and sources; those lead back to the question you 
 - No two rows alike, and never a grid of equal boxes. A picture is as wide as what happens in it.
 - One short line in a picture. If it needs two sentences, it is text.
 - The text says what the picture can't: who, when, how many, how we know.
-- The drawings move once, when you get to them, and then stay (to be tried in the next round).
+- The drawings play once, one after another, and then only one lives on (`director.js`).

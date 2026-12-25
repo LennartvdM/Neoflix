@@ -94,6 +94,13 @@ export const ROUTE_META = {
     // stays out of the sitemap.
     canonicalPath: '/',
   },
+  '/questions/what-changed': {
+    title: `What changed because of it? | ${SITE_NAME}`,
+    description:
+      'What a neonatal unit changed after watching its own recordings: 120 things, most of them not mistakes, and how the next recording showed whether it helped.',
+    // Goes with /travelling, and like it stays out of the sitemap for now.
+    canonicalPath: '/',
+  },
   '/toolbox': {
     title: `Toolbox | ${SITE_NAME}`,
     description:

@@ -2,7 +2,7 @@
 
 Newest first. What was expected, what was made, what it looked like, kept or dropped.
 
-The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `scripts/wider-stills.mjs` and `scripts/wider-page.mjs`). Update that one, never a second.
+The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `scripts/wider-preview.mjs`; the three shapes of round 2 with `wider-stills.mjs` and `wider-page.mjs`). Update that one, never a second.
 
 ## For the owner
 
@@ -15,10 +15,28 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-25 (round 3): a way on from "What changed because of it?" to `/questions/what-changed`, and an address for the fork, so that a page here can lead back to it.
 - The story's session, 2026-12-25: Vienna *updated* its checklist, it isn't new (paper 6); Vienna's parents, as above; Melbourne does have an answer to
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 3 · One page, all the way: "What changed because of it?"
+
+Expected: the drawings would only need to move. Made: the real page at `/questions/what-changed` (`pages/WhatChanged.jsx`), with eight small acts (`film/changed.js`),
+sources at each part, the other three units, what nobody has measured, and a way on. **Kept.**
+
+- **One place to look at a time** (`director.js`): the acts play in the order of the page; the next begins when the one before has made its point. When all are done
+  only one lives on, the one you point at or the one in the middle. First version: each waited until the last had ended. The fourth would then begin after some sixteen seconds.
+- The rows the acts tell by themselves need hardly any words. "The next recordings." is a whole caption, for the drops fall on the gloves again.
+- The pile of 84 sways when the last sheet is laid, very carefully, on the pile of six.
+- **Mistakes on the way:** each drawing was painted over the last without wiping, so everybody had a ghost and a black shadow. And the time-out was drawn in the middle of the work, while the paper
+  has it before. Look at the source once more when a drawing is done, not only at the text.
+- Whoever wants no motion, or has no WebGL, gets the pictures (`public/wider/changed/`). After a change to an act: `node scripts/wider-stills.mjs <dir> stacks stacks@0 …`, and copy them there.
+- **Not good yet:** how smoothly it moves was not to be judged here (no graphics card: 5 to 8 frames a second); the middle of the page is text beside picture four times in a row;
+  on a phone it is eight screens long; the photograph has three people in it, and it isn't said which one is Ruben; the crumb goes to the short answer, not to the wall of eight.
+
+**Next:** look at it as a stranger, and cut. Then the second page: "Who is in the room?", with the scene from the film.
 
 ### 2 · Three shapes for what is behind a question
 

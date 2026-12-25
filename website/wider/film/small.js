@@ -7,7 +7,7 @@
  *
  *   const s = small(canvas, acts); s.size(w, h, ratio); s.draw('gloves', t)
  *
- * An act is `() => ({ group, update(t), cam: { y, z, ty, x?, tx? } })`. It draws from `t` alone.
+ * An act is `() => ({ group, update(t), still, lasts, cam: { y, z, ty, x?, tx? } })`. It draws from `t` alone.
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -44,8 +44,13 @@ export function small(canvas, acts, { shadows = 1024 } = {}) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
     },
-    draw(name, t) {
+    /** The act itself: `still`, `lasts`. */
+    act(name) {
       if (!built[name]) scene.add((built[name] = acts[name]()).group);
+      return built[name];
+    },
+    draw(name, t) {
+      this.act(name);
       for (const n in built) built[n].group.visible = n === name;
       const { cam, update } = built[name];
       update(t);

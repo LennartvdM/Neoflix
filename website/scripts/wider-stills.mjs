@@ -1,7 +1,7 @@
 /**
  * wider-stills.mjs — draws moments of the wider site's acts (wider/film/) as pictures, see-through behind.
  *
- *   node scripts/wider-stills.mjs <dir> gloves@0 gloves@1 stacks … [--size 900x640]
+ *   node scripts/wider-stills.mjs <dir> gloves1 gloves1@0 stacks@2.5 …    (no `@`: the moment that tells it best) [--size 900x640]
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -19,7 +19,7 @@ mkdirSync(dir, { recursive: true });
 const { outputFiles } = await build({
   stdin: { contents: `import { small } from './wider/film/small.js'; import * as acts from './wider/film/changed.js';
     const c = document.createElement('canvas'); const s = small(c, acts); s.size(${w}, ${h}, 1);
-    window.shoot = (name, t) => { s.draw(name, t); return c.toDataURL('image/webp', 0.9); };`, resolveDir: site },
+    window.shoot = (name, t) => { s.draw(name, t === 'still' ? s.act(name).still : Number(t)); return c.toDataURL('image/webp', 0.86); };`, resolveDir: site },
   bundle: true, write: false, format: 'iife', target: 'es2022', define: { 'import.meta.env.BASE_URL': '"/"' },
 });
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -29,8 +29,8 @@ page.on('pageerror', (e) => wrong.push(e.message));
 await page.setContent('<body></body>');
 await page.addScriptTag({ content: outputFiles[0].text });
 for (const want of wants) {
-  const [name, t = '0'] = want.split('@');
-  const url = await page.evaluate(([n, s]) => window.shoot(n, s), [name, Number(t)]);
+  const [name, t = 'still'] = want.split('@');
+  const url = await page.evaluate(([n, s]) => window.shoot(n, s), [name, t]);
   writeFileSync(resolve(dir, `${name}-${t}.webp`), Buffer.from(url.split(',')[1], 'base64'));
 }
 await browser.close();
