@@ -6,18 +6,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Leiden's hands-only recordings**: staff are told and can object, and aren't asked each time. The story's answer ("Three opportunities to opt out") doesn't make that difference either. We say it now; is it still like that?
-- **The session film**: was that session real, or acted out for the film (in part)? The new page introduces it and should say so if it was.
-- **The papers' introductions** (`content/papers.js`, at the end of the preview's "all text"): new wording, plainer, with what each study can't tell you. Will you show them to Veerle? They would replace hers.
+- **Eight questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
-- **Vienna and the parents.** The story and Vienna's page say that parents aren't asked and can opt out. The newest paper (6) says that consent was
-  obtained before recording. Somebody has to ask Vienna. Leiden's rule reads differently in that paper too.
-- **Leiden deletes "after use" or "at the end of the project"?** The sources say both.
-- **Melbourne's pictures** in the toolbox show a newborn in full view. May they be used on a new page? Until then: no.
-- **The network** (toolbox 18.1): is there one, and how does one join? If not, it goes.
-- **"Before you decide"**: three questions the story doesn't ask (does it work, what does it cost, what if a mistake is on it). Do they get a place on the wall, or a door beside it?
+- **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
-- **Who made it** (`WELCOME.who`): is that sentence right, and are the names meant to be there?
 - **The PowerPoint** compares care to Formula 1. Keep that?
 
 ## Asked
@@ -32,6 +24,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 30 · Who can answer what
+
+The list "For the owner" had twelve points, and eight of them only the researcher can answer. They are a message now, ready to send, with what each answer changes. Four are left that are the owner's. No text changed. **Kept.**
 
 ### 29 · What was left of that
 
