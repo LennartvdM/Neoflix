@@ -30,7 +30,7 @@ await Promise.all([[1440, 900], [927, 800], [384, 780]].map(async ([width, heigh
   await page.waitForTimeout(1500);
   const tall = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < tall; y += height * 0.8) {
-    await page.evaluate((to) => scrollTo(0, to), y);
+    await page.evaluate((to) => window.scrollTo(0, to), y);
     await page.waitForTimeout(500);
   }
   const found = await page.evaluate(() => {
@@ -49,7 +49,7 @@ await Promise.all([[1440, 900], [927, 800], [384, 780]].map(async ([width, heigh
   wrong.push(...found.map((f) => `${width}: ${f}`));
   console.log(`${width}: ${(tall / height).toFixed(1)} screens`);
   if (shots) {
-    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: join(shots, `wider-${width}.png`), fullPage: true });
   }
 }));

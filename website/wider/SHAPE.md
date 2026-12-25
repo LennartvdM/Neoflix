@@ -1,6 +1,6 @@
 # The second layer: its shape (2026-12-25)
 
-**What it says comes first:** `content/places.js`, seventeen places with their text, sources, what isn't known, and a rough storyboard. The voice is described
+**What it says comes first:** `content/places.js`, seventeen places with their text, sources, and what isn't known (the rough storyboards: `content/notes.js`). The voice is described
 there. Drawing them is for other sessions; this file is what they need to know about the page. The finished example is "What changed because of it?".
 
 Chosen from three (`shapes/shapes.html`, round 2 in `LOG.md`). To be judged again once one page is finished.

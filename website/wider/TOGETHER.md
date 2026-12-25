@@ -16,6 +16,8 @@ site's session; the others answer, and what is the owner's stays the owner's (la
 As a visitor sees it: **the story** makes you want it, **a question** answers you, **a form** lets you do it, **a paper or a unit's page** is what it
 rests on. Each leads to the next, and one never repeats what the next one is for.
 
+The Studio's session answered on 2026-12-25: it agrees with this page, and corrected its two sentences (bb6efac, 14e5599). The story's hasn't answered yet.
+
 ## Where two of us say the same thing
 
 | | The proposal |
@@ -34,8 +36,8 @@ Checked against the units' own pages and the papers on 2026-12-25.
 | | Holds | To change |
 |---|---|---|
 | **Philadelphia is two hospitals** | Not showing it to parents, informing staff without asking, staff watching their own, and the fellows' six sessions a year are said by **one** of them (the University hospital) only | Story: `the-first-look`, `the-room`, `the-staffs-say`, `the-family-sees-it` speak for both. My pages did too, corrected. The Studio's table has it right. |
-| **179 are forms, not people** | 179 of 297 attendances; 101 different people came | Studio, `PROPOSAL_TEXT.evidence`: "Of the 179 who filled in the questionnaire, 177 …" could be "Of the 179 questionnaires that were filled in, 177 …" |
-| **Patients being better off** | Nobody measured it | Studio, the parents' leaflet: "so that the next baby … get even better care" promises it. "to learn from it, for the next baby and the next parents" doesn't. |
+| **179 are forms, not people** | 179 of 297 attendances; 101 different people came | Studio, `PROPOSAL_TEXT.evidence`: done. |
+| **Patients being better off** | Nobody measured it | Studio, the parents' leaflet promised it: done. |
 | **Vienna's parents** | Its page: not asked, can opt out. Paper 6: consent beforehand | Nobody changes anything until Vienna has been asked. |
 | **Leiden deletes** | "After use", and elsewhere "at the end of the project" | The same: to ask. |
 
@@ -55,9 +57,23 @@ Measured on 2026-12-25, not guessed:
 - `travelling/` and `wider/` need almost nothing from outside: `assetUrl`, `reducedMedia`, `stillness`, `routeMeta` and the not-found page. So they can be **laid on the Studio's branch as two folders**, without the older experiments that came with ours (`composition/`, `system/`, `space/`).
 
 So the order we propose: (1) the platform goes live, as its session advises; (2) the story moves onto it, with those 24 places settled once; (3) the
-wider site after it, with its text described for the Studio in `site.pages.js`. Until then every round on `travelling/places.js` makes (2) a little bigger. Not tried yet: whether (2) and (3) build there.
+wider site after it, with its text described for the Studio in `site.pages.js`. Until then every round on `travelling/places.js` makes (2) a little bigger. The Studio's session laid both folders on its branch in a scratch copy: it
+compiles (not opened in a browser yet).
 
-For (3): `content/places.js` is plain data already. A list for the Studio needs items with an `id`, so `PLACES` becomes an array, and links inside a text (`[words](slug)`) need checking there as they are here.
+What (3) has to do there, from that try:
+
+- `ROUTE_META` stays plain data, or the Studio can't save *Search & sharing* any more. So these pages' titles get a list of their own that `build-route-html.mjs` reads, as
+  the papers have. Mind: the story finds out from `ROUTE_META` whether there is a page behind a question (`travelling/Words.jsx`), so it needs another way to know.
+- `wider`, `questions` and `sheets` reserved in `pages/toolbox/address.js`.
+- `WELCOME.mail` comes from `site.config.js`.
+- `wider/`, `public/wider/` and `wider-*.mjs` in the NEOFLIX list of `site-files.mjs`, so that a new site doesn't get them.
+- The old toolbox addresses through `movedPages.js`.
+
+**How the text gets into the Studio:** not as form fields but as pages, `docs-content/pages/questions/<slug>.md`, with the real text editor, link checks, history and Word. That needs a
+hook in `pages/own/OwnPage.jsx` to draw them in this design; the Studio's session can build it once the platform is live. `content/places.js` is made for it already: a page is one markdown
+text, links are full addresses, and what is for makers is in `notes.js`.
+
+**The addresses don't change any more**, and no check depends on what the words say or how long they are.
 
 ## The owner's
 

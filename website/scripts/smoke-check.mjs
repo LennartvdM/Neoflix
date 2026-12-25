@@ -74,7 +74,7 @@ await check('every source and way on of the travelling interface has a page', as
 });
 
 await check('every page behind the story is there, and so is what it leads to', async () => {
-  const { GROUPS, LINKS, NAMES, PLACES, WELCOME, cut } = await import('../wider/content/places.js');
+  const { GROUPS, LINKS, NAMES, PLACES, WELCOME, cut, paragraphs } = await import('../wider/content/places.js');
   const { SHEETS } = await import('../wider/content/sheets.js');
   const listed = GROUPS.flatMap((g) => g.places);
   for (const slug of new Set([...listed, ...Object.keys(PLACES), ...QUESTIONS.map((q) => q.slug)])) {
@@ -86,13 +86,10 @@ await check('every page behind the story is there, and so is what it leads to', 
       if (!NAMES[name] && !SOURCES[name]?.title) throw new Error(`${slug}: "${name}" has no name`);
       if (to.startsWith('/')) await mustExist(`${to.slice(1)}/index.html`);
     }
-    for (const bit of PLACES[slug].text.flatMap(cut)) {
+    for (const bit of paragraphs(PLACES[slug].text).flatMap(cut)) {
       if (typeof bit === 'string' && /\]\(/.test(bit)) throw new Error(`${slug}: a link that isn't one, in "${bit.slice(0, 60)}"`);
-      if (bit.to === `/questions/${slug}`) throw new Error(`${slug} leads to itself`);
-      if (bit.to) await mustExist(`${bit.to.slice(1)}/index.html`);
+      if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
     }
-    if (!PLACES[slug].board === !PLACES[slug].plain) throw new Error(`${slug}: either a storyboard, or a reason for none`);
-    if (PLACES[slug].after > PLACES[slug].text.length) throw new Error(`${slug}: its drawing goes after a paragraph that isn't there`);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);

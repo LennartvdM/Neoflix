@@ -6,14 +6,16 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SOURCES } from '../../travelling/places';
 import { Crumb, On } from '../Around';
-import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, cut } from '../content/places';
+import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../content/places';
+import { NOTES } from '../content/notes';
 import { SHEETS } from '../content/sheets';
 
 function Source({ name }) {
   const to = LINKS[name] || SOURCES[name].to;
   const title = NAMES[name] || `${name}: ${SOURCES[name]?.title || 'the page'}`.replace(': the page', '');
-  return to.startsWith('/') ? <Link to={to}>{title}</Link> : <a href={to} target="_blank" rel="noopener">{title}</a>;
+  return <Way to={to}>{title}</Way>;
 }
+const Way = ({ to, children }) => (to.startsWith('/') ? <Link to={to}>{children}</Link> : <a href={to} target="_blank" rel="noopener">{children}</a>);
 const leads = (text) => (text.length > 0 ? text.split(/(?<=[.?!])\s/)[0] : '');
 
 export function Contents() {
@@ -22,13 +24,13 @@ export function Contents() {
       <Crumb />
       <header className="wd-top">
         <h1>{WELCOME.title}</h1>
-        {WELCOME.text.map((p) => <p key={p}>{p}</p>)}
+        {paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}
         <ul className="wd-doors" aria-label="Where to begin">{WELCOME.doors.map(([who, to]) => <li key={to}><Link to={to}>{who}</Link></li>)}</ul>
       </header>
       {GROUPS.map((g) => (
         <section key={g.name} className="wd-group">
           <div><h2>{g.name}</h2><p>{g.intro}</p></div>
-          <ul>{g.places.map((slug) => <li key={slug}><Link to={`/questions/${slug}`}><b>{PLACES[slug].title}</b><span>{leads(bare(PLACES[slug].text[0]))}</span></Link></li>)}</ul>
+          <ul>{g.places.map((slug) => <li key={slug}><Link to={`/questions/${slug}`}><b>{PLACES[slug].title}</b><span>{leads(bare(paragraphs(PLACES[slug].text)[0] || ''))}</span></Link></li>)}</ul>
         </section>
       ))}
       <section className="wd-group">
@@ -41,14 +43,15 @@ export function Contents() {
 }
 
 export function Place({ slug }) {
-  const { title, text, open, from, sheets, board } = PLACES[slug];
+  const { title, text, open, from, sheets } = PLACES[slug];
+  const { board } = NOTES[slug] || {};
   const { search } = useLocation();
   return (
     <div className="wd wd-plain">
       <Crumb here={title} />
       <article className="wd-read">
         <h1>{title}</h1>
-        <div className="wd-text">{text.map((p) => <p key={p}>{cut(p).map((bit) => (bit.to ? <Link key={bit.at} to={bit.to}>{bit.words}</Link> : bit))}</p>)}</div>
+        <div className="wd-text">{paragraphs(text).map((p) => <p key={p}>{cut(p).map((bit) => (bit.to ? <Way key={bit.to} to={bit.to}>{bit.words}</Way> : bit))}</p>)}</div>
         <aside>
           {sheets ? <><h2>To take along</h2><ul>{sheets.map((id) => <li key={id}><Link to={`/sheets/${id}`}>{SHEETS[id].title}</Link></li>)}</ul></> : null}
           <h2>What we don’t know</h2>

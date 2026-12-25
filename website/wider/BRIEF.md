@@ -42,7 +42,7 @@ Later, 2026-12-25, after the first page:
 
 > Oh no dont get bogged down in animations. Crude storyboards are enough well delegate that to other sessions focus on the content at the highest level. And for the copy try a casual business yet conversational tone for prose. No quirks or forced comedy. You're not trying to entertain (any opportunities are acted out by the characters), You're the dry but warm grounding that provide the stable foundations to the well meaning, competent but naive characters
 
-So here: content and text. Drawings are rough storyboards in words (`content/places.js`, `board`); other sessions make them.
+So here: content and text. Drawings are rough storyboards in words (`content/notes.js`, `board`); other sessions make them.
 This goes before anything below or in `SHAPE.md` that says otherwise (short, punchy, comic captions).
 
 ## Who does what

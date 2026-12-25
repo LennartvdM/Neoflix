@@ -3,23 +3,24 @@
  *   node scripts/wider-content.mjs <out.html>
  */
 import { writeFileSync } from 'node:fs';
-import { GROUPS, LINE, NAMES, PLACES, cut } from '../wider/content/places.js';
+import { GROUPS, NAMES, PLACES, cut, paragraphs } from '../wider/content/places.js';
+import { LINE, NOTES, WHY } from '../wider/content/notes.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="#${bit.at.replace(':', '-')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
+const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="#${bit.to.replace('/questions/', '').replace('/sheets/', 'sheet-')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
 const nameOf = (n) => NAMES[n] || n;
 const known = GROUPS.flatMap((g) => g.places);
 for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Error(`${slug} is in no group`);
 const place = (slug) => {
-  const x = PLACES[slug];
-  return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(x.text)}
+  const x = { ...PLACES[slug], ...NOTES[slug] };
+  return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(paragraphs(x.text))}
 ${x.page ? `<p><a class="go" href="index.html#what-changed">Open the finished page</a></p>` : ''}
 <dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
-${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : `<p class="nb">No drawing. ${esc(x.plain)}</p>`}</section>`;
+${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : x.plain ? `<p class="nb">No drawing. ${esc(x.plain)}</p>` : ''}</section>`;
 };
 // A sheet nobody leads to, or one after a page that isn't there, is a mistake.
 const docs = resolve(dirname(fileURLToPath(import.meta.url)), '../../docs-content');
@@ -59,6 +60,6 @@ footer{height:70px}
 </style></head><body>
 <div class="top"><header><h1>${esc(LINE.title)}</h1>${p(LINE.text)}<ol>${LINE.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></header></div>
 <nav aria-label="All places">${GROUPS.map((g) => `<div><b>${esc(g.name)}</b>${g.places.map((s) => `<a href="#${s}">${esc(PLACES[s].title)}</a>`).join('')}${g === GROUPS.at(-1) ? `<b style="margin-top:18px">To take along</b>${Object.entries(SHEETS).map(([id, x]) => `<a href="#sheet-${id}">${esc(x.title)}</a>`).join('')}` : ''}</div>`).join('')}</nav>
-<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(g.why)}</p>${g.places.map(place).join('')}</div>`).join('')}<div class="g"><h2>To take along</h2><p>One page each, for the moment you need it.</p><div class="sh">${Object.entries(SHEETS).map(sheet).join('')}</div></div></main><footer></footer>
+<main>${GROUPS.map((g) => `<div class="g"><h2>${esc(g.name)}</h2><p>${esc(WHY[g.name] || '')}</p>${g.places.map(place).join('')}</div>`).join('')}<div class="g"><h2>To take along</h2><p>One page each, for the moment you need it.</p><div class="sh">${Object.entries(SHEETS).map(sheet).join('')}</div></div></main><footer></footer>
 </body></html>`);
 console.log(process.argv[2], known.length, 'places');

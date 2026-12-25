@@ -28,6 +28,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 20 · Ready for the researcher to edit
+
+The Studio's session answered: it agrees, corrected both its sentences, and would have these pages edited as real pages rather than form fields. **Kept.**
+
+- Each page is one markdown text now, with full addresses for links; what is for makers moved to `content/notes.js`. Not a word changed (compared by script).
+- The build no longer fails when somebody shortens a page.
+- What joining still asks is listed in `TOGETHER.md`.
+
+**Next:** these pages on the Studio's branch in a scratch copy, opened in a browser.
+
 ### 19 · One product
 
 The owner: "Coordinate with the other sessions, its all one product." So: read what the others have. **Kept**, as `TOGETHER.md`.

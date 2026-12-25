@@ -1,7 +1,7 @@
 # The drawings: for whoever makes them
 
 The text is there, on seventeen pages, and reads without a single picture. A drawing has to earn its place by showing something the text can only
-describe. The rough storyboards are in `content/places.js` (`board`), or on the page itself with `?board` behind its address; `after` says after which paragraph
+describe. The rough storyboards are in `content/notes.js` (`board`), or on the page itself with `?board` behind its address; `after` says after which paragraph
 they go. They say what happens. How it looks, moves and is staged is yours.
 
 The voices are divided (the owner, 2026-12-25): the text is "the dry but warm grounding", and anything funny is "acted out by the characters", who are

@@ -20,7 +20,7 @@
 import { FILMS } from '../system/content/films.js';
 import { PATHS } from '../system/content/paths.js';
 import { PAPER_NOTES } from '../system/content/papers.js';
-import { PLACES, WELCOME, bare } from '../wider/content/places.js';
+import { PLACES, WELCOME, bare, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { publicationSlugs } from '../pages/publications/records.js';
 
@@ -47,8 +47,8 @@ function widerRoutes() {
   const cut = (text) => (text.length > 155 ? `${text.slice(0, 154).replace(/\s+\S*$/, '')}…` : text);
   const page = (title, text) => ({ title: `${title} | ${SITE_NAME}`, description: cut(text), canonicalPath: '/' });
   return {
-    '/questions': page('What do you want to know?', WELCOME.text[0]),
-    ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, bare(x.text[0]))])),
+    '/questions': page('What do you want to know?', paragraphs(WELCOME.text)[0]),
+    ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, bare(paragraphs(x.text)[0] || ''))])),
     ...Object.fromEntries(Object.entries(SHEETS).map(([id, x]) => [`/sheets/${id}`, page(x.title, x.use)])),
   };
 }
