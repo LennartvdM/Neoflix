@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 188 · Where the second layer comes in (2026-12-25)
+
+The session of the wider site has its first page, `/questions/what-changed`, and asked for a way there and a way back.
+There: "The whole story", under the answer, only when that page exists on this branch (it looks in `routeMeta`), so nothing
+leads nowhere while the branches are apart. Tried with the page put in by hand: it fits beside the film line in Leiden and at
+927 px. Back: `/travelling?at=questions` opens on the wall, with what was asked still ticked. A reload stays there too.
+
+- **Next:** when the branches meet, the packed preview has to know that page: its links go to the live site, where it is not.
+
 ### 187 · Melbourne did have an answer (2026-12-25)
 
 "What changed because of it?" said of Melbourne that their answer was not here yet, and it was on their own toolbox page all

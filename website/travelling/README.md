@@ -209,6 +209,10 @@ They can be entered in any order. On from a question goes to the next one that w
 to the questions" and the small wall at the beginning of the route all lead here. The first scroll on from it, without
 choosing, takes them in order.
 
+It has an address: `/travelling?at=questions` (`FORK_ADDRESS`). Who comes back by it from a page they went to from here
+finds the wall as they left it, ticks and all. The page behind a question (`website/wider`) is `/questions/<slug>`: as soon
+as that is in `shared/routeMeta.js`, "The whole story" stands under its answers (`pageOf` in `Words.jsx`), and not before.
+
 ## The way out
 
 The ninth room, or a step on from the fork when all eight were asked, is a closing sentence (`closes` in
