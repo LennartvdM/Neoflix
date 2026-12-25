@@ -20,9 +20,10 @@ export const LINE = {
 
 /** Why each group of questions is there. */
 export const WHY = {
-  'Before you decide': 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
-  'The eight questions': 'Each continues from the short answer in the story. How long a page gets depends on how much there is to say.',
-  'When you want to go on': 'For whoever has made up their mind, and for the unit that has been doing it for a while.',
+  'Is it worth it?': 'What a colleague who isn’t sure asks. The story makes somebody curious; this has to hold up when they doubt it.',
+  'How is it done?': 'Three of the story’s eight, each from its short answer onwards.',
+  'Is everybody all right with it?': 'Everything about consent, privacy and safety in one place, because one worry leads to the next.',
+  'Shall we?': 'For whoever decides, whoever starts, and the unit that has been doing it for a while.',
 };
 
 export const NOTES = {

@@ -31,6 +31,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 27 · Does somebody still find their question?
+
+Looked at the contents as a visitor. One heading said "The eight questions", which means something to us and nothing to them; and everything about consent and safety was in two places. **Kept:** four groups by what
+somebody wants to know (Is it worth it? How is it done? Is everybody all right with it? Shall we?). "Next" at the foot of a page follows that order now. The eight still lead back to their own answer in the story.
+
+On a phone it is five and a half screens, with the four doors on the first two; nothing sticks out.
+
+**Next:** the text is where I can bring it alone. What moves it on now is the owner, Veerle, or the platform going live; otherwise only corrections, and following the story.
+
 ### 26 · Four sheets beside two forms
 
 Before mine go: what would be lost? Line by line beside `/session` and `/proposal`. **Six things**, all small, offered to the Studio's session. The rest of my sheets is in the forms already, and better: with a clock, a place for

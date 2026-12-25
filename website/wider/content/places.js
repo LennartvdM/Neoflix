@@ -42,19 +42,24 @@ This is what they have learned about it: what it takes, what it gives you, and w
 
 export const GROUPS = [
   {
-    name: 'Before you decide',
-    intro: 'What a colleague or a head of department is likely to ask first.',
-    places: ['to-decide', 'a-session', 'we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
+    name: 'Is it worth it?',
+    intro: 'What it looks like, what it gives you and what it takes.',
+    places: ['a-session', 'we-debrief', 'does-it-work', 'what-changed', 'what-it-costs'],
   },
   {
-    name: 'The eight questions',
-    intro: 'How four units do it, and what we would point out to a unit that is starting.',
-    places: ['what-is-recorded', 'the-first-look', 'the-room', 'the-staffs-say', 'the-familys-say', 'kept-for', 'the-family-sees-it', 'what-changed'],
+    name: 'How is it done?',
+    intro: 'From the camera to the conversation.',
+    places: ['what-is-recorded', 'the-first-look', 'the-room'],
   },
   {
-    name: 'When you want to go on',
-    intro: 'For when you have made up your mind, or have been doing it for a while.',
-    places: ['like-ours', 'how-to-begin', 'two-units', 'elsewhere'],
+    name: 'Is everybody all right with it?',
+    intro: 'The people in the recording, the family, and what happens to it afterwards.',
+    places: ['being-recorded', 'the-staffs-say', 'the-familys-say', 'the-family-sees-it', 'kept-for', 'a-mistake'],
+  },
+  {
+    name: 'Shall we?',
+    intro: 'For when you are about to decide, or have already begun.',
+    places: ['to-decide', 'like-ours', 'how-to-begin', 'two-units', 'elsewhere'],
   },
 ];
 
