@@ -24,6 +24,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 17 · The other five, against their sources
+
+Cost, what you record, how long you keep it, two units, the family sees it. They hold. **Kept**, with three corrections: Philadelphia misses a beginning "rarely", not "sometimes"; that Leiden and Vienna "saw no reason to switch" was
+an intention nobody wrote down, only that nothing changed; and we know of one pair, which isn't the same as there being one.
+
+With that every page has been beside its sources once, except the family's, which waits for Vienna.
+
+**Next:** nothing pressing. What is left is the owner's (the list above) or another session's (`DRAWINGS.md`). Merge the story's branch now and then; otherwise wait for a steer rather than polish.
+
 ### 16 · Your team, against the interviews
 
 "Is your team all right with it?", "I have been asked to be recorded" and "Who sees it first?" beside paper 2, read whole this time. **Kept.**
