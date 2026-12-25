@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 211 · Two rooms in the fork that hid a face (2026-12-25)
+
+**Expected:** 210 left three things of the loggers. With heads this large, what stood behind something in a little room is now hidden by it.
+
+- **The family** (room 5): the other parent stood behind the cot, and the child lay before their face, for as long as anybody looked. Now one
+  stands on either side of it, bent over it, and when they look up they look at each other. Two and a child between them: that needs no words.
+- **The family sees it** (room 7): the doctor stood half behind the frame, and when the screen was turned round it was before their face.
+  The screen is lower and further in: who turns it looks over it, at the ones it is for.
+- The bed that passes between `fork` and `changed` grazes somebody for a fifth of a second. Grazes are fine (the owner): left as it is.
+
+**Learnt:** a room that was laid out for small heads is not right because nothing goes through anything. Of every little picture: how many
+faces do you see, and is that all of them?
+
 ### 210 · Feet on the floor, also on a slow machine (2026-12-25)
 
 **Expected:** 209 found the slow mode's walls paler than they are, by accident. So all twenty-four places beside each other, ordinary and
