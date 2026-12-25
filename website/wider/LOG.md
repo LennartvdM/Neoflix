@@ -29,6 +29,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 23 · Which of the four is most like us?
+
+The pages quote four units all the time, but nobody could see them as four different situations. One new page, the eighteenth. **Kept.**
+
+- Each unit by what it is a good example of: little to work with (Melbourne), doctors and nurses together (Leiden), arranged by the hospital (Philadelphia), more than resuscitations (Vienna). Each leads to its own page.
+- That matching is ours; the facts are theirs. A table was dropped: it invites picking a winner, and the Studio's `/proposal` has one where it is needed.
+- What it showed: all four have a university behind them. For a small hospital we have no example, and the page says so.
+
+**Next:** the session film: what somebody should know before watching it.
+
 ### 22 · What the six papers say, without the brochure
 
 Whoever follows a source from one of these pages lands on an introduction that says "revolutionize", "undeniable" and "blueprint". The pages before it had been careful for nothing. **Kept**, as an offer.

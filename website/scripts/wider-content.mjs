@@ -36,7 +36,7 @@ ${x.parts.map((part) => `<h4>${esc(part.name)}</h4>${part.lines ? `<ul${x.ticks 
 <p class="n">${esc(x.note)}</p></article>`;
 writeFileSync(process.argv[2], `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>All text, with storyboards</title>
-<meta name="claude:search" content="Draft text for the pages behind the Neoflix story: seventeen questions about recording and reviewing care, each answered in a few paragraphs with its sources, what is not known and a rough storyboard. One question links to a finished page.">
+<meta name="claude:search" content="Draft text for the pages behind the Neoflix story: eighteen questions about recording and reviewing care, each answered in a few paragraphs with its sources, what is not known and a rough storyboard. One question links to a finished page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>

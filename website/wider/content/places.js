@@ -54,7 +54,7 @@ export const GROUPS = [
   {
     name: 'When you want to go on',
     intro: 'For when you have made up your mind, or have been doing it for a while.',
-    places: ['how-to-begin', 'two-units', 'elsewhere'],
+    places: ['like-ours', 'how-to-begin', 'two-units', 'elsewhere'],
   },
 ];
 
@@ -234,9 +234,25 @@ The rest led to training, to a change in a protocol or a piece of equipment, or 
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6', 'units'],
   },
+  'like-ours': {
+    title: 'Which of the four is most like us?',
+    text: `The four units have the same idea and quite different circumstances. You don’t have to follow one of them all the way, but it helps to know whose situation looks like yours before you borrow something.
+
+[Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) is the one to look at if you have little to work with. It has one action camera, fixed to the resuscitation table with magnets. In four and a half years it recorded 108 resuscitations and went through 37 of them in formal sessions, mostly with junior doctors. That is less than one recording a fortnight, and it was enough for sessions, coaching and a film that is used in resuscitation training.
+
+[Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands) is the one to look at if you want doctors and nurses to learn from each other’s daily work. It records people recognisably, with sound, and has built everything around their say in it: they are asked three times. That takes time, and there was a researcher to help. It is also the unit that has written most about it, so you can look up nearly every step.
+
+[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals, and shows what it looks like when the hospital arranges it. Rooms have cameras in place, parents are asked as part of admission, and recordings are deleted after a fixed number of days. In one of the two, staff are informed and not asked each time. That has to be agreed with the hospital first, so it suits a unit whose management is already behind it.
+
+[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) is the one to look at if you want to record more than resuscitations. Its list is the longest of the four and runs from breathing support to lumbar punctures and surgery, partly with cameras in glasses. Its own page is open about what was hard: getting approval on privacy, and arranging consent.
+
+Each of these pages ends with an address, and an invitation to write if you have questions.`,
+    open: 'How a small hospital does this, without a university or a research group behind it. All four have one.',
+    from: ['units', 'Paper 4'],
+  },
   'how-to-begin': {
     title: 'How do we begin?',
-    text: `With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
+    text: `With a few people who are trusted, from more than one profession. (If you would like an example first, see [which of the four units is most like yours](/questions/like-ours).) They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
 
 Before you record anything, tell the team what it is for and [what will happen to the recordings](/questions/kept-for), and get the agreement of your management. There is [a proposal you can adapt](/sheets/proposal). Expect to explain it more than once; that is normal, and it says little about whether people will come round.
 

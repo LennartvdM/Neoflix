@@ -1,6 +1,6 @@
 # The drawings: for whoever makes them
 
-The text is there, on seventeen pages, and reads without a single picture. A drawing has to earn its place by showing something the text can only
+The text is there, on eighteen pages, and reads without a single picture. A drawing has to earn its place by showing something the text can only
 describe. The rough storyboards are in `content/notes.js` (`board`), or on the page itself with `?board` behind its address; `after` says after which paragraph
 they go. They say what happens. How it looks, moves and is staged is yours.
 

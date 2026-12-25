@@ -86,6 +86,9 @@ export const NOTES = {
     page: 'what-changed.html',
     board: ['Done: eight scenes on the page itself.'],
   },
+  'like-ours': {
+    plain: 'It compares four situations, and the story has drawn all four. A map or a table would invite picking a winner.',
+  },
   'how-to-begin': {
     draw: 3,
     after: 3,
