@@ -67,6 +67,13 @@ export function touch(who, which, [x, y, z], k = 1) {
   const to = [dx * c - dz * s, y / (who.tall || 1), dx * s + dz * c];
   return { ...who, [which]: who[which].map((v, i) => mix(v, to[i], k)) };
 }
+/** A right hand from the one place to the other (as its owner has them), round by the outside: what is behind them, a straight line reaches through their own head. */
+const around = (from, to, k) => {
+  const [a, b] = [Math.atan2(from[2], from[0]), Math.atan2(to[2], to[0])];
+  const turn = mix(a, b > 2.8 ? b - 2 * Math.PI : b, k);
+  const far = mix(Math.hypot(from[0], from[2]), Math.hypot(to[0], to[2]), k) + 0.9 * k * (1 - k);
+  return [Math.cos(turn) * far, mix(from[1], to[1], k), Math.sin(turn) * far];
+};
 /** A place on the front of the screen: `u`, `v` from -1 to 1. */
 export const on = (box, u, v, out = 0.12) => {
   const [x, z, c, s] = [(u * BOX.w) / 2, BOX.d / 2 + out, Math.cos(box.ry), Math.sin(box.ry)];
@@ -86,7 +93,9 @@ export function doctor({ asks = 0, turns = 0, pulls = 0, blind = 0, box = SCREEN
   let who = { ...DOC, ...more };
   who = { ...who, ry: mix(who.ry, -0.75, turns), lean: who.lean + 0.3 * asks, side: who.side + 0.1 * asks, r: mixed(who.r, [0.42, 0.92, 0.48], asks), l: mixed(who.l, [-0.5, 0.66, 0.4], 0.7 * asks) };
   // (It is right behind him: for the one hand as far as for the other.)
-  return touch(who, 'r', on(box, 0.86, mix(0.86, -0.86, blind), 0.2), pulls);
+  if (pulls <= 0) return who;
+  const { r: to } = touch(who, 'r', on(box, 0.86, mix(0.86, -0.86, blind), 0.2));
+  return { ...who, r: around(who.r, to, pulls) };
 }
 
 // ── what there is ────────────────────────────────────────────────────

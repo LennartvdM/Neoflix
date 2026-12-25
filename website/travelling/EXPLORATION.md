@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 182. The hand goes round
+The second minute (141) once more, now that everybody has another build: all 47 places, 90 seconds each through the clip logger, and 28 to 88 seconds through the motion logger. Nobody through anybody. One hand on the list that was not a footstep.
+At "What does your team say?" and "What does the family say?" the blind hangs behind the doctor, and the hand took the straight way there: through their own head, in a fifth of a second. **Now** it goes up on its own side and round the back (`around` in `asks.js`, so for both questions and all units), and has a quarter of a second more for it, there and back.
+- Neither logger looks for a hand through its *own* head: the clip logger compares people with each other. It was found because it was fast.
+- What is left on the list are footsteps, and the one in the corridor who is put elsewhere round the corner.
+**Kept.**
+
 ### 181. The cleaner walks off too
 The kind of step not yet looked at this way: the same question, from one unit to the next. All eight, all four units round, at normal pace (256 pictures).
 One stood out: at "How long is it kept?", leaving Vienna, the one with the feather duster shrank to nothing where they stood, duster and all, while everybody else in this film goes off on foot. **Now** they stop what they are at, take the duster upright and go off to the right, along the front, before the calendars or the cabinet roll in (`leaves` in `kept.js`). Tried from three moments of their visit (dusting the calendar, just in, dusting the recording's edge): nobody through anybody.

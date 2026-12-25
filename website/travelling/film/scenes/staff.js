@@ -59,7 +59,7 @@ const PLACES = [
     // The blind: up a little to show it after it was made, all the way for the session.
     const peek = until(0) ? span(p, 5.1, 5.8, 8.6, 9.3) * 0.62 : 0;
     const blind = clamp(1 - peek - (stop === 3 ? seg(p, 14.4, 15.3) : 0) + seg(p, late, LEIDEN - 0.3));
-    const pulls = Math.max(until(0) ? span(p, 4.8, 5.1, 5.7, 6.0) + span(p, 8.25, 8.6, 9.3, 9.6) : 0, stop === 3 ? span(p, 14.0, 14.4, 15.3, 15.6) : 0, stop === 3 ? span(p, late - 0.35, late, LEIDEN - 0.35, LEIDEN) : 0);
+    const pulls = Math.max(until(0) ? span(p, 4.55, 5.1, 5.7, 6.25) + span(p, 8, 8.6, 9.3, 9.85) : 0, stop === 3 ? span(p, 13.75, 14.4, 15.3, 15.85) : 0, stop === 3 ? span(p, late - 0.6, late, LEIDEN - 0.35, LEIDEN) : 0);
     let doc = doctor({ asks: ask[0] + ask[1] + ask[2], pulls: clamp(pulls), blind, cam: on });
     // It is held out, and then it goes on, to his forehead.
     doc = { ...doc, r: mixed(mixed(doc.r, [0.34, 0.98, 0.6], holds), [0.05, 1.42, 0.42], span(p, 3.0, 3.35, 3.6, 4.0) * (until(0) ? 1 : 0)) };
@@ -104,7 +104,7 @@ const PLACES = [
     const both = span(p, 10.2, 10.45, 10.8, 11.3);
     const after = span(p, 11.2, 11.7, 12.3, 12.9);
     const blind = 1 - seg(p, 6.7, 7.6) + seg(p, 13.4, 14.3);
-    const pulls = Math.max(span(p, 6.2, 6.7, 7.6, 8.0), span(p, 13.0, 13.4, 14.3, 14.7));
+    const pulls = Math.max(span(p, 5.95, 6.7, 7.6, 8.25), span(p, 12.75, 13.4, 14.3, 14.8));
     let [a, b] = [yes(FIRST, p, 2.1), yes(SECOND, p, 5.0)];
     a = { ...a, ry: a.ry - 0.35 * after, side: a.side + 0.9 * after - 0.2 * both, lean: a.lean + 0.2 * both, r: mixed(a.r, [0.5, 0.85, 0.3], after) };
     b = { ...b, side: b.side - 0.8 * after, lean: b.lean + 0.2 * both, l: mixed(b.l, [-0.5, 0.85, 0.3], after) };
@@ -148,7 +148,7 @@ const PLACES = [
     const wrote = (0.7 * clamp((p - 8.4) / 1.9) + 0.3 * seg(p, 11.2, 12.2)) * (1 - seg(p, 14.6, 15.2));
     const writes = span(p, 7.9, 8.3, 12.3, 12.7);
     const blind = 1 - 0.1 * span(p, 10.7, 10.95, 11.0, 11.25) - seg(p, 12.9, 13.8) + seg(p, 15.4, 16.3);
-    const pulls = Math.max(span(p, 10.3, 10.7, 13.8, 14.2), span(p, 15.0, 15.4, 16.3, 16.6));
+    const pulls = Math.max(span(p, 10.05, 10.7, 13.8, 14.45), span(p, 14.75, 15.4, 16.3, 16.7));
     const board = { ...STATE.board, k: out, x: mix(1.75, 1.95, out), y: mix(0.6, 0.56, out), z: 1.2, ry: 0.35, tip: 0 };
     const pen = [board.x - 0.12 + 0.3 * wrote, board.y - 0.02 + 0.03 * Math.sin(p * 9) * writes, board.z + 0.2];
     let doc = doctor({ asks: ask, pulls, blind, cam: on, side: 0.1 * writes });
