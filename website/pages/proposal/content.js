@@ -120,7 +120,7 @@ export const PROPOSAL_PRIVACY = [
     id: 'incident',
     short: 'If something went wrong',
     ask: 'What happens when a recording shows that something went wrong?',
-    hint: 'Agree on it beforehand: whether it still may be deleted, who decides, and that it isn’t used to assess or discipline staff.',
+    hint: 'A mistake is reported the usual way, recorded or not. Agree beforehand on the rest: whether it still may be deleted, who decides, and that it isn’t used to assess or discipline staff.',
     leiden: '',
     philadelphia: '',
     vienna: '',

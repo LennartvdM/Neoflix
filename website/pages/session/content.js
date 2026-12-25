@@ -31,7 +31,7 @@ export const SESSION_PAGE = {
 
 /** The page's parts, in order. Their order and ids are fixed in SessionPage.jsx. */
 export const SESSION_STEPS = [
-  { id: 'session', title: 'The session', titleNl: 'De sessie', text: 'Choose a time when both nurses and doctors can come, and keep it to half an hour.', textNl: 'Kies een moment waarop verpleegkundigen en artsen allebei kunnen, en houd het op een half uur.' },
+  { id: 'session', title: 'The session', titleNl: 'De sessie', text: 'Choose a time when both nurses and doctors can come, and the people in the recording too. Keep it to half an hour.', textNl: 'Kies een moment waarop verpleegkundigen en artsen allebei kunnen, en de mensen in de opname ook. Houd het op een half uur.' },
   { id: 'consent', title: 'Consent', titleNl: 'Toestemming', text: 'If anyone says no, at any moment, the recording isn’t used. Then you choose another one.', textNl: 'Zegt iemand nee, op welk moment ook, dan wordt de opname niet gebruikt. Je kiest dan een andere.' },
   { id: 'preview', title: 'Watch it first with the people in it', titleNl: 'Kijk eerst met de mensen in de opname', text: 'They know what the camera didn’t see. Your notes aren’t printed unless you ask for it below.', textNl: 'Zij weten wat de camera niet zag. Je aantekeningen worden niet geprint, tenzij je dat hieronder aanvinkt.' },
   { id: 'fragments', title: 'What you’ll show', titleNl: 'Wat je laat zien', text: 'Choose short pieces, 15 minutes in all at most, so there is time to talk.', textNl: 'Kies korte fragmenten, samen hoogstens 15 minuten, zodat er tijd is om te praten.' },
@@ -40,7 +40,7 @@ export const SESSION_STEPS = [
 ];
 
 export const SESSION_CONSENT = [
-  { id: 'recorded', text: 'Everyone in the recording agreed to being recorded.', textNl: 'Iedereen in de opname vond het goed om gefilmd te worden.' },
+  { id: 'recorded', text: 'Everyone in the recording agreed to being recorded, also those who only walked in.', textNl: 'Iedereen in de opname vond het goed om gefilmd te worden, ook wie alleen even binnenliep.' },
   { id: 'watched', text: 'Everyone in the recording has been able to watch it back, and still agrees.', textNl: 'Iedereen in de opname heeft die kunnen terugkijken en vindt het nog steeds goed.' },
   { id: 'shown', text: 'Everyone in the recording agrees that it is shown in this session.', textNl: 'Iedereen in de opname vindt het goed dat die in deze sessie wordt getoond.' },
   { id: 'patient', text: 'What our hospital asks for the patient or family has been arranged.', textNl: 'Wat ons ziekenhuis vraagt voor de patiënt of familie is geregeld.' },
@@ -63,7 +63,7 @@ export const SESSION_RULES = [
 
 export const SESSION_PROGRAMME = [
   { id: 'open', title: 'Welcome', titleNl: 'Welkom', minutes: 5, text: 'Thank the people in the recording. Say that this is about learning, not about perfection. Read the feedback rules aloud.', textNl: 'Bedank de mensen in de opname. Zeg dat het om leren gaat, niet om perfectie. Lees de feedbackregels voor.' },
-  { id: 'watch', title: 'Watch and discuss', titleNl: 'Kijken en bespreken', minutes: 20, text: 'Let the people in the recording go first. Ask who hasn’t spoken yet. Step in when a rule is broken.', textNl: 'Laat de mensen in de opname beginnen. Vraag wie nog niets heeft gezegd. Grijp in als een regel niet wordt gevolgd.' },
+  { id: 'watch', title: 'Watch and discuss', titleNl: 'Kijken en bespreken', minutes: 20, text: 'Let the people in the recording go first, and begin with what went well. Ask who hasn’t spoken yet. If someone breaks a rule, step in: ask them what they saw, or what they would like to know.', textNl: 'Laat de mensen in de opname beginnen, en begin met wat goed ging. Vraag wie nog niets heeft gezegd. Grijp in als een regel niet wordt gevolgd: vraag wat iemand zag, of wat diegene zou willen weten.' },
   { id: 'close', title: 'Close', titleNl: 'Afronden', minutes: 5, text: 'Sum up what was said. Ask: what can we conclude from this session? Hand out the feedback form.', textNl: 'Vat samen wat er is gezegd. Vraag: wat kunnen we uit deze sessie concluderen? Deel het feedbackformulier uit.' },
 ];
 
