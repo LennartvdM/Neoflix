@@ -28,6 +28,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 21 · Does it stand on the Studio's version?
+
+Both folders laid on that branch in a scratch copy, and opened beside ours. **It does.** Same pages, same wall, today's homepage next to them, no errors; only the heading font has to come along.
+What it does show: the homepage and the story don't look like one site (another logo, other type, a bar at the top). That is for after the owner has chosen the homepage.
+
+The story's session corrected Philadelphia as well.
+
 ### 20 · Ready for the researcher to edit
 
 The Studio's session answered: it agrees, corrected both its sentences, and would have these pages edited as real pages rather than form fields. **Kept.**

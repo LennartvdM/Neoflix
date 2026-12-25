@@ -106,7 +106,7 @@ The half hour matters. They found it important to stay within it, discussion inc
 
 Then there is the follow-up. In Leiden a small group from different professions met every two weeks to decide [what to do with what came up](/questions/what-changed). That was during a study, with a researcher to keep things moving, so you may be able to do it more lightly. Without anybody responsible for it, though, a session stays a conversation.
 
-Equipment can cost as much as you let it. A phone that belongs to the ward is enough to start with. Eye-tracking glasses run from ten to twenty thousand, and nobody needs them for a first recording. Philadelphia adds that eye-tracking also takes a lot of time, to set up and to analyse.`,
+Equipment can cost as much as you let it. A phone that belongs to the ward is enough to start with. Eye-tracking glasses run from ten to twenty thousand, and nobody needs them for a first recording. The page from Philadelphia adds that eye-tracking also takes a lot of time, to set up and to analyse.`,
     open: 'What it costs in money, and how little follow-up a unit can do with. None of the four says.',
     from: ['Paper 4', 'Toolbox 6', 'units'],
   },

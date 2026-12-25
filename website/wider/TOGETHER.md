@@ -16,7 +16,7 @@ site's session; the others answer, and what is the owner's stays the owner's (la
 As a visitor sees it: **the story** makes you want it, **a question** answers you, **a form** lets you do it, **a paper or a unit's page** is what it
 rests on. Each leads to the next, and one never repeats what the next one is for.
 
-The Studio's session answered on 2026-12-25: it agrees with this page, and corrected its two sentences (bb6efac, 14e5599). The story's hasn't answered yet.
+The Studio's session answered on 2026-12-25: it agrees with this page, and corrected its two sentences (bb6efac, 14e5599). The story's agrees too, corrected Philadelphia (11c458a), and leaves "coordinator" and its data shape until the owner has decided.
 
 ## Where two of us say the same thing
 
@@ -35,7 +35,7 @@ Checked against the units' own pages and the papers on 2026-12-25.
 
 | | Holds | To change |
 |---|---|---|
-| **Philadelphia is two hospitals** | Not showing it to parents, informing staff without asking, staff watching their own, and the fellows' six sessions a year are said by **one** of them (the University hospital) only | Story: `the-first-look`, `the-room`, `the-staffs-say`, `the-family-sees-it` speak for both. My pages did too, corrected. The Studio's table has it right. |
+| **Philadelphia is two hospitals** | Not showing it to parents, informing staff without asking, staff watching their own, and the fellows' six sessions a year are said by **one** of them (the University hospital) only | Corrected in the story and on my pages. The Studio's table had it right. |
 | **179 are forms, not people** | 179 of 297 attendances; 101 different people came | Studio, `PROPOSAL_TEXT.evidence`: done. |
 | **Patients being better off** | Nobody measured it | Studio, the parents' leaflet promised it: done. |
 | **Vienna's parents** | Its page: not asked, can opt out. Paper 6: consent beforehand | Nobody changes anything until Vienna has been asked. |
@@ -57,13 +57,15 @@ Measured on 2026-12-25, not guessed:
 - `travelling/` and `wider/` need almost nothing from outside: `assetUrl`, `reducedMedia`, `stillness`, `routeMeta` and the not-found page. So they can be **laid on the Studio's branch as two folders**, without the older experiments that came with ours (`composition/`, `system/`, `space/`).
 
 So the order we propose: (1) the platform goes live, as its session advises; (2) the story moves onto it, with those 24 places settled once; (3) the
-wider site after it, with its text described for the Studio in `site.pages.js`. Until then every round on `travelling/places.js` makes (2) a little bigger. The Studio's session laid both folders on its branch in a scratch copy: it
-compiles (not opened in a browser yet).
+wider site after it, with its text described for the Studio in `site.pages.js`. Until then every round on `travelling/places.js` makes (2) a little bigger. Tried twice in a scratch copy, by the Studio's session
+(it compiles) and by me in a browser: the contents, a question, a sheet, `what-changed` and the wall of the story all work beside today's homepage, without errors. Page titles
+and the old toolbox addresses weren't part of that try.
 
 What (3) has to do there, from that try:
 
 - `ROUTE_META` stays plain data, or the Studio can't save *Search & sharing* any more. So these pages' titles get a list of their own that `build-route-html.mjs` reads, as
   the papers have. Mind: the story finds out from `ROUTE_META` whether there is a page behind a question (`travelling/Words.jsx`), so it needs another way to know.
+- The headings' font, Space Grotesk, isn't on that branch: it has to come along in `shared/fonts.css` and `public/fonts/`. It was the only thing that looked different.
 - `wider`, `questions` and `sheets` reserved in `pages/toolbox/address.js`.
 - `WELCOME.mail` comes from `site.config.js`.
 - `wider/`, `public/wider/` and `wider-*.mjs` in the NEOFLIX list of `site-files.mjs`, so that a new site doesn't get them.
