@@ -186,7 +186,7 @@ const SWIPE = 36;
 function useFit() {
   const measure = () => {
     const phone = isPhone();
-    const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, Math.max(window.innerHeight - 24, 520));
+    const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, window.innerHeight - 24);
     const flow = isList();
     return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
   };

@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 172. With the browser at 200%
+Never looked at: somebody who has the page enlarged. An ordinary laptop then leaves a window of 960 x 600 (150%) or 720 x 450 (200%).
+At 150% all was well. At 200% the stage stood still at a height of 520 and stuck out below: half of "Next", all of the route and "Scroll to walk on" were out of the window, and the page
+does not scroll. The words themselves held.
+**Now** the stage always fits the window, and in one lower than 520 it gets lower than it does elsewhere (730, `least` in world.js), so that the letters lose less.
+- What it does not solve: the stage is one piece, so at 200% the letters are only about a fifth larger than at 100%. Really large letters are there in an upright window (`.pocket`),
+  not in a low one; a low one would need its own arrangement, with less in it.
+**Kept.**
+
 ### 171. Can one read it?
 Never measured: how the words stand out from the moving picture behind them. Measured now at every place (the letters made invisible for one picture, and compared with what is really there).
 **The picture is not the trouble.** The large sentences pass everywhere. The small letters did not: the tags stood at 3.5 to 1, the route's labels and "Rests on" at 2.2, where 4.5 is
@@ -109,7 +118,7 @@ The light in the room is made on the card once (`scene.environment`), and is gon
 picture is there again after a few seconds, as when a link opens. Away while it happens: only once you are back. Walking on
 meanwhile is fine. A machine that does it over and over (five times, each within 20 seconds of film) gets the map.
 - `travelling-preview-walk` does it once at the end, and it has to come back.
-- Fits, for later: what else has never been looked at. The words' contrast over a moving picture; the page at 200% letters.
+- Fits, for later: what else has never been looked at. The words' contrast over a moving picture (done, 171); the page at 200% letters (done, 172).
 - Seen and left: what is still in `travelling-flow units` are grazes, in half a second of travelling.
 **Kept.**
 

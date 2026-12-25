@@ -23,7 +23,8 @@ export const STAGE = { w: 1440, h: 900, upright: false };
  * (the map can do with `low`), and then wider, and only then smaller.
  * Everything here reads STAGE and VIEW when it is asked, not before.
  */
-export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120 };
+/** `least`: and in a window as low as this, as with a browser at 200%, it gets lower still, for the letters' sake. */
+export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 } };
 /**
  * NEXT TO SOMETHING ELSE (the owner, 2026-12-22: "an awkward breakpoint
  * that requires me to move the preview in the sidebar every time we want to
@@ -37,7 +38,7 @@ export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
 export function shapeStage(w, h) {
   const ratio = w / h;
   STAGE.upright = ratio < UPRIGHT.below;
-  const to = STAGE.upright ? UPRIGHT : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio) };
+  const to = STAGE.upright ? UPRIGHT : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
   const scale = Math.min(w / to.w, h / to.low);
   STAGE.w = Math.round(Math.max(to.w, Math.min(to.wide, w / scale)));
   STAGE.h = Math.round(Math.max(to.low, Math.min(to.h, h / scale)));
