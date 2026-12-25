@@ -196,7 +196,7 @@ function useFit() {
     const phone = isPhone();
     const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, window.innerHeight - 24);
     const flow = isList();
-    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : STAGE.lying ? ' lying' : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
   };
   const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {

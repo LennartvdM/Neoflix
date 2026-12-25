@@ -15,7 +15,7 @@
 import { QUESTIONS, UNITS, STORY } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
-export const STAGE = { w: 1440, h: 900, upright: false };
+export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
 /**
  * The stage takes the window's shape before it shrinks. What the letters'
  * size depends on is its height, and the panel and the route take the
@@ -35,10 +35,19 @@ export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least:
  * the upright stage from edge to edge, with larger letters (`.pocket`).
  */
 export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
+/**
+ * A PHONE ON ITS SIDE: wide, and hardly any height. A stage as high as a
+ * desk's comes out at less than half its size there, and its small letters
+ * at 6 px. So a stage of its own (`.lying`), a little over half as high:
+ * one line at the top, the route only its dots, the words down one side
+ * and the picture beside them.
+ */
+export const LYING = { at: 430, w: 960, wide: 1600, low: 560, h: 560 };
 export function shapeStage(w, h) {
   const ratio = w / h;
   STAGE.upright = ratio < UPRIGHT.below;
-  const to = STAGE.upright ? UPRIGHT : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
+  STAGE.lying = !STAGE.upright && h < LYING.at;
+  const to = STAGE.upright ? UPRIGHT : STAGE.lying ? LYING : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
   const scale = Math.min(w / to.w, h / to.low);
   STAGE.w = Math.round(Math.max(to.w, Math.min(to.wide, w / scale)));
   STAGE.h = Math.round(Math.max(to.low, Math.min(to.h, h / scale)));
@@ -296,9 +305,11 @@ export const MAP = {
  * width of the stage. The camera's point sits in its middle.
  */
 export const VIEW = {
-  top: 128,
+  get top() {
+    return STAGE.lying ? 70 : 128;
+  },
   get bottom() {
-    return STAGE.h - 108;
+    return STAGE.h - (STAGE.lying ? 44 : 108);
   },
 };
 const VIEW_MID = {

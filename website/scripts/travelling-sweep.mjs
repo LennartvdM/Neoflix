@@ -148,6 +148,8 @@ const SCREENS = [
   { name: 'phone', width: 384, height: 740, least: 9.4, wide: 9, touch: true },
   // As narrow, with a mouse: the same letters, and the sign to the next one.
   { name: 'narrow', width: 400, height: 760, least: 9.4, wide: 9 },
+  // A phone on its side, under its browser's bar.
+  { name: 'lying', width: 832, height: 330, least: 8.7, wide: 8, touch: true },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -395,8 +397,8 @@ async function flick(film) {
 const part = process.argv[2];
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), narrow()]);
-if (!part || part === 'phone') await Promise.all([visit(5), visit(6), swipe()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6].map(tale));
+if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7].map(tale));
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
 await browser.close();

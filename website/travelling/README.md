@@ -501,6 +501,12 @@ follows the reader with `replaceState`, so Back leaves the interface.
   in ten shapes. The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
+- **A phone on its side** (a window under 430 px high) has a stage of its own,
+  960 to 1600 wide and only 560 high (`LYING` in `world.js`, `.lying`,
+  `lying()` in `captions.js`): the words down the side they are on anyway,
+  every label in the scene as a line under them, one line at the top, and of
+  the route the dots. `BESIDE` holds the places that want more width there.
+  `travelling-sweep.mjs phone` and `tale` look at it.
 - **`.trv-st.here` can be two elements.** The card in the hand is drawn
   by the same components as a station (`carried`), so it carries the
   same classes, plus `carried`. Anything that looks for the station you

@@ -59,6 +59,31 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 204 · A phone on its side (2026-12-25)
+
+**Expected:** after the story at phone size, the 32 answers: at 384 wide the
+heads have grown, so something will have fallen off the glass.
+
+**Seen:** one of 32 did (Leiden's "Keeping it", the lead doctor cut in half
+at the left; `SIDES` moves it). But held on its side nothing was cut off and
+nothing could be read either: the desk's stage at half its size, labels
+and links at 6 px, the body text at 9. No sweep looked at that window.
+
+**Built:** a third stage beside the wide and the upright one, `lying`: 560
+high instead of 730. The words go down the side they are on anyway, the picture
+gets the rest, labels in the scene become lines under the text (as
+upright), the bar is one line, the route its dots. "All four" uses the
+rows layout, which fits it exactly: four units wide, eight lines high. The closing's cards lie beside
+its words instead of under them.
+
+**Kept.** At 832×360 the body text went from 9.4 to 12.9 px, the smallest
+letter from 5.7 to 9.6.
+`travelling-sweep` has the window (`lying`) in `phone` and in `tale`.
+It also serves a browser zoomed far in, whose window is as low.
+
+**Learned:** a screen nobody measures is a screen nobody has seen; "nothing
+falls off" is not the same as "it can be read".
+
 ### 203 · Who is slow keeps the line (2026-12-25)
 
 Walked the story on a phone's screen, and the last stretch (all eight, the wall, the end). Both hold. But on this slow machine the film had gone to its last
