@@ -91,6 +91,8 @@ await check('every page behind the story is there, and so is what it leads to', 
       if (bit.to === `/questions/${slug}`) throw new Error(`${slug} leads to itself`);
       if (bit.to) await mustExist(`${bit.to.slice(1)}/index.html`);
     }
+    if (!PLACES[slug].board === !PLACES[slug].plain) throw new Error(`${slug}: either a storyboard, or a reason for none`);
+    if (PLACES[slug].after > PLACES[slug].text.length) throw new Error(`${slug}: its drawing goes after a paragraph that isn't there`);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);

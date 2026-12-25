@@ -57,7 +57,7 @@ export function Place({ slug }) {
           <ul>{from.map((n) => <li key={n}><Source name={n} /></li>)}</ul>
           <p className="wd-small">The wording is ours, not the researchers’.</p>
         </aside>
-        {new URLSearchParams(search).has('board') ? <ol className="wd-board">{board.map((b) => <li key={b}>{b}</li>)}</ol> : null}
+        {new URLSearchParams(search).has('board') && board ? <ol className="wd-board">{board.map((b) => <li key={b}>{b}</li>)}</ol> : null}
       </article>
       <On slug={slug} />
     </div>

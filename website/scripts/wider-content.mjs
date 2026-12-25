@@ -19,7 +19,7 @@ const place = (slug) => {
   return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(x.text)}
 ${x.page ? `<p><a class="go" href="index.html#what-changed">Open the finished page</a></p>` : ''}
 <dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
-<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></section>`;
+${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : `<p class="nb">No drawing. ${esc(x.plain)}</p>`}</section>`;
 };
 // A sheet nobody leads to, or one after a page that isn't there, is a mistake.
 const docs = resolve(dirname(fileURLToPath(import.meta.url)), '../../docs-content');
@@ -49,6 +49,7 @@ nav{padding-block:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1f
 section{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);padding:34px 0;border-top:1px solid #d3deed}
 dl{margin:20px 0 0;display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;font-size:14px;line-height:1.5;color:#454a6c;max-width:46rem}dt{color:#1c1c6e;font-weight:500}dd{margin:0}.c{color:#0c6a70}
 .b{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}.b li{border:1.5px dashed #a9b8de;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;color:#454a6c;min-height:76px}
+.nb{font-size:14px;line-height:1.5;color:#5c6084}
 .go{display:inline-block;background:#1c1c6e;color:#fff;border-radius:22px;padding:9px 18px;text-decoration:none;font-size:15px}
 .sh{display:grid;gap:22px;margin-top:26px}article{background:#e6edf7;border-radius:14px;padding:clamp(20px,4vw,44px)}h4{font:600 16px/1.3 Inter,system-ui,sans-serif;color:#1c1c6e;margin:24px 0 8px}
 article ul{margin:0;padding-left:1.2em;max-width:66ch}article li{padding:4px 0}article .k{list-style:none;padding:0}.k li{padding:5px 0 5px 28px;position:relative}.k li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border:1.5px solid #5c6084;border-radius:3px;background:#fff}

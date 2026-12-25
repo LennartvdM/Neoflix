@@ -24,6 +24,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 14 · Which pages want a drawing
+
+Made: `DRAWINGS.md`, the hand-over for whoever draws, and the storyboards gone through once more. Nine pages want one, in an order; six are better without, and say why; one is done. **Kept.**
+
+- Expected that every page would want one. Asked what a picture would show that the text can't, six had no answer. Two of my own rough storyboards would have done harm: care going wrong, and a
+  camera in a field nobody has told us about.
+- The best one is a count: fourteen doctors and one nurse.
+
+**Next:** nothing big is left to write. Look at what the owner says; until then small rounds: one page at a time against its sources, as the numbers of round 10 showed that is not wasted.
+
 ### 13 · Links in the text
 
 Expected: a dozen or so would do. It became thirteen on sixteen pages. **Kept.**

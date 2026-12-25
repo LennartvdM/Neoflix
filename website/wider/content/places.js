@@ -10,7 +10,8 @@
  * would want to go there, at most a few a page (`cut` below; `bare` for where there can be no links).
  *
  * Every fact is from `from`; the words are ours. `open`: what the material doesn't answer. `board`: a rough storyboard for
- * whoever draws it, not more than what happens. `sheets`: what goes with it (sheets.js).
+ * whoever draws it, not more than what happens; `draw` how much the page needs it (1 most), `after` which paragraph it goes. `plain`: why
+ * this page is better without. See DRAWINGS.md. `sheets`: what goes with it (sheets.js).
  * `check`: to be settled before this goes out.
  */
 export const LINE = {
@@ -85,7 +86,9 @@ export const PLACES = {
     ],
     open: 'How much a recording adds to a debriefing that is already done well.',
     from: ['Paper 1'],
-    board: ['Four people round a table, four different versions over their heads.', 'The recording is switched on. Three versions change a little.', 'The fourth points at something just outside the picture.'],
+    draw: 1,
+    after: 1,
+    board: ['Four people round a table. Over each head the same moment, and it is a different one each time.', 'The recording is put on. Three of the four pictures change a little.', 'The fourth points at something just outside the edge of the screen. The others turn to look there.'],
   },
   'does-it-work': {
     title: 'Does it work?',
@@ -96,7 +99,7 @@ export const PLACES = {
     ],
     open: 'Patient outcomes, and whether changes last over the years.',
     from: ['Paper 1', 'Paper 4'],
-    board: ['A manager behind a desk. A doctor puts down two sheets of paper.', 'The manager points at the empty place beside them. The doctor nods: that one isn’t there.', 'The manager reads the two.'],
+    plain: 'Numbers and a reservation. A picture would make it look more certain than it is.',
   },
   'what-it-costs': {
     title: 'What does it cost us?',
@@ -108,7 +111,9 @@ export const PLACES = {
     ],
     open: 'What it costs in money, and how little follow-up a unit can do with. None of the four says.',
     from: ['Paper 4', 'Toolbox 6'],
-    board: ['A week as a wall calendar. One half-hour block, filled.', 'A second, larger block appears for one person: the preparation.', 'Three colleagues each take a turn at that block.'],
+    draw: 2,
+    after: 1,
+    board: ['A fortnight as a calendar. One small block for everybody.', 'A larger block appears in front of it, with one person carrying it.', 'Next fortnight somebody else picks that block up.'],
   },
   'a-mistake': {
     title: 'What if a mistake is on it?',
@@ -119,7 +124,7 @@ export const PLACES = {
     ],
     open: 'Whether a recording can be used in court.',
     from: ['Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
-    board: ['During work something is dropped. Everybody has seen it.', 'One fills in a form. The camera is still on, beside them.', 'Form and recording go to two different places.'],
+    plain: 'The film never shows care going wrong (DIRECTION.md), and this is the last place to begin with that.',
   },
   'being-recorded': {
     title: 'I have been asked to be recorded',
@@ -133,7 +138,9 @@ export const PLACES = {
     ],
     open: 'Whether everybody who agreed felt free to refuse. The researchers in Leiden raise this themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
-    board: ['Somebody is handed a camera, and holds it at arm’s length.', 'They sit in at the back of a session. A colleague shifts to make room.', 'They watch their own recording with one other person, and lean forward.'],
+    draw: 1,
+    after: 1,
+    board: ['Somebody is offered the camera, and holds it at arm’s length.', 'They sit at the back of a session. A colleague moves a bag off the next seat for them.', 'They watch their own recording with one other person, first leaning back, then forward.'],
   },
   'what-is-recorded': {
     title: 'What do you record?',
@@ -145,7 +152,9 @@ export const PLACES = {
     ],
     open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
-    board: ['One bed, seen from above: the whole team.', 'The same moment through somebody’s glasses: two hands.', 'Afterwards all look at the camera. It was never switched on.'],
+    draw: 1,
+    after: 2,
+    board: ['One moment at a bed, from above: five people, and what each is doing.', 'The same moment from somebody’s forehead: two hands, and nothing of the others.', 'The same moment with the monitor in the picture: the hand squeezes, the line goes up.', 'They walk off, content. The camera was never switched on.'],
   },
   'the-first-look': {
     title: 'Who sees it first?',
@@ -157,7 +166,9 @@ export const PLACES = {
     open: 'What Melbourne’s study of one-to-one coaching found.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
     sheets: ['first-look'],
-    board: ['Two people before a screen. One looks through their fingers.', 'A little later: both lean forward.', 'One points at something, and writes down a question.'],
+    draw: 3,
+    after: 2,
+    board: ['Two people before a screen. One looks through their fingers.', 'A little later the hands are down, and they point at something.', 'They write down a question.'],
   },
   'the-room': {
     title: 'Who is in the room?',
@@ -172,7 +183,9 @@ export const PLACES = {
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
-    board: ['Fourteen doctors, one nurse. An empty row.', 'Half and half. Somebody stands up and points at a colleague.', 'The chair raises a hand. The same person now points at the screen.'],
+    draw: 1,
+    after: 1,
+    board: ['A row of seats: fourteen doctors, and one nurse at the end. The nurse looks along the row.', 'The clock on the wall is moved. Half the doctors go, seven nurses come in, and the one at the end makes room.', 'Somebody stands up and points at a colleague. Everybody sits very still.', 'The chair raises a hand. The same person now points at the screen, and the colleague leans forward to look.'],
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
@@ -185,7 +198,7 @@ export const PLACES = {
     ],
     open: 'Whether people feel free to say no.',
     from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
-    board: ['One is asked, and hesitates.', 'They sit at the back of a session, and watch how it goes.', 'They put the camera on themselves.'],
+    plain: 'The story shows this answer already, and the one who hesitates is drawn at “I have been asked to be recorded”.',
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
@@ -197,7 +210,7 @@ export const PLACES = {
     open: 'How this works when the patient is an adult who can speak for themselves.',
     from: ['units', 'Toolbox 3.1', 'FAQ'],
     check: 'Vienna: its page says opt-out, paper 6 says consent beforehand. To ask Vienna.',
-    board: ['Four doors, four desks, the same question at each.', 'At one, parents sign. At another, they are told.', 'A doctor walks past all four, to the desk of their own hospital.'],
+    plain: 'The story shows it for each unit. Here the reader wants to compare, and has to be able to look things up.',
   },
   'kept-for': {
     title: 'How long do you keep it?',
@@ -208,7 +221,7 @@ export const PLACES = {
     ],
     open: 'How long Vienna keeps its recordings.',
     from: ['units', 'Toolbox 3.2', 'Toolbox 9'],
-    board: ['A shelf with four recordings, each with its own calendar.', 'One is gone after a day. One stays while the pages turn.'],
+    plain: 'As the family’s: the story has the calendars, and here it is about the terms.',
   },
   'the-family-sees-it': {
     title: 'Can the family see it too?',
@@ -220,7 +233,9 @@ export const PLACES = {
     ],
     open: 'What parents said, in their own words.',
     from: ['Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
-    board: ['Two parents at the edge of a busy room, behind everybody’s backs.', 'Later, on a sofa with a nurse, watching the same moment.', 'The next time: somebody in that room turns round to the parents.'],
+    draw: 2,
+    after: 3,
+    board: ['Two parents at the edge of a busy room, behind everybody’s backs.', 'Later, on a sofa with a nurse, they watch the same moment.', 'The next time: one of the people at that table turns round to the parents.'],
   },
   'what-changed': {
     title: 'What changed because of it?',
@@ -231,6 +246,8 @@ export const PLACES = {
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6', 'units'],
     page: 'what-changed.html',
+    draw: 1,
+    after: 0,
     board: ['Done: eight scenes on the page itself.'],
   },
   'how-to-begin': {
@@ -244,7 +261,9 @@ export const PLACES = {
     open: 'A unit where it didn’t catch on, and why. And what to do if you are the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['proposal'],
-    board: ['Three people from different professions round one phone.', 'The phone against a box of gloves, filming.', 'The same three, watching. One waves a fourth over.'],
+    draw: 3,
+    after: 3,
+    board: ['Three people from different professions, and one phone between them.', 'The phone stands against a box of gloves, filming.', 'The same three watch it. One waves a fourth over.'],
   },
   'two-units': {
     title: 'Can two units watch together?',
@@ -256,7 +275,9 @@ export const PLACES = {
     ],
     open: 'Whether the changes lasted. Only one pair has tried it.',
     from: ['Paper 6'],
-    board: ['Two rooms, two screens, each showing the other.', 'The same step on both sides, done differently.', 'Both look at their own hands.'],
+    draw: 2,
+    after: 2,
+    board: ['Two rooms side by side, each with the other on its screen.', 'The same step on both sides, done differently.', 'Both look down at their own hands.'],
   },
   elsewhere: {
     title: 'We are not a neonatal unit',
@@ -267,7 +288,7 @@ export const PLACES = {
     ],
     open: 'A first account from outside neonatal care.',
     from: ['Paper 1', 'Toolbox 1.3'],
-    board: ['The camera on somebody in a physiotherapy room.', 'They ask the patient. The patient answers.'],
+    plain: 'Nobody outside neonatal care has told us how it went. A picture would suggest that somebody has.',
   },
 };
 
