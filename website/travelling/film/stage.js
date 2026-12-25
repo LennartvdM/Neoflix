@@ -298,7 +298,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const last = leaving[leaving.length - 1];
       if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
         const x = building.away(last.name);
-        Object.assign(shown.hero, x != null && inSight(x) ? { ...caught.hero, x: caught.hero.x + x - last.short } : state.hero);
+        // (Or, if they never got there, on the way to it: it is about where it stands, and not about that room.)
+        const at = x == null ? null : caught.hero.x + x - last.short;
+        last.holds = at != null && (inSight(x) || inSight(at));
+        Object.assign(shown.hero, last.holds ? { ...caught.hero, x: at } : state.hero);
       }
       leaving = leaving.filter((old) => {
         // Left behind; or, where the next scene goes on with them, they come along.
@@ -306,9 +309,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const wait = along ? 0 : LEAVE * STAY;
         const x = building.away(old.name);
         // A room stays behind as it is. (Only where the next is in the same room, or is never far off, they clear it.)
-        const same = x != null && Math.abs(x - (building.away(now.name) ?? 99)) < 1;
+        // (Once it is being cleared, it is: whoever goes on at once had it all back, at full size.)
+        if (x != null && Math.abs(x - (building.away(now.name) ?? 99)) < 1) old.clears = true;
+        const same = !!old.clears;
         const room = !along && !same && x != null && t - old.left < LEAVE * 2.5;
-        const out = room ? +!inSight(x) : clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
+        const out = room ? +!(inSight(x) || old.holds) : clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);

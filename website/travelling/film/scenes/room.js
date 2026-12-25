@@ -180,8 +180,6 @@ function theatre() {
   return g;
 }
 const FIRST = 8;
-/** Where the one who looked alone was sitting (Philadelphia, in `firstlook`). */
-const ALONE = { x: -1.15, z: 2.9 };
 const DOCTORS = [0, 2, 5, 7, 9, 12, 14, 15]; // eight; the other nine are nurses
 const isDoctor = (i) => DOCTORS.includes(i);
 const TONES = SPOTS.map((_, i) => (isDoctor(i) ? DOC : NUR));
@@ -458,24 +456,17 @@ export default function room({ scene }) {
       const n = FRONT.findIndex(({ x }) => x === q.x);
       const k = seg(t, 1.9 + n * 0.4, 4.4 + n * 0.4, ease.sine);
       const x = q.x + (1 - k) * 7.6;
-      return { ...q, x, y: STAGE * (1 - seg(x, 2.1, 2.75, ease.sine)), turn: swing(-1.5, q.turn, seg(k, 0.85, 1)), walk: k * 4.2 };
+      return { ...q, x, y: STAGE * (1 - seg(x, 2.1, 2.75, ease.sine)), turn: swing(-1.5, q.turn, seg(k, 0.85, 1)), walk: k * 4.2, seat: seg(t, 3.0 + n * 0.12, 3.5 + n * 0.12, ease.land) }; // (their seats are free: up with those of the others)
     }
-    const home = homeOf(unit, FIRST);
-    // The one who sat there alone, and one on either side of them. (Not where the rows part.)
-    const near = unit === 3 || hall ? 9 : Math.abs(i - FIRST);
-    if (near === 0) {
-      const k = seg(t, 1.5, 3.6);
-      return { ...q, x: mix(ALONE.x, q.x, k), z: mix(ALONE.z, q.z, k), sit: 1, on: seg(t, 0, 0.5), slim: mix(0.55, 1, seg(t, 0.4, 0.75)), turn: q.turn - 0.12 * (1 - k) };
-    }
-    const mid = near === 1;
-    const side = mid ? i - FIRST : Math.sign(unit ? q.x : HALL[i].u) || 1;
+    // (The one who sat there alone in Philadelphia comes in like anybody else. They were here at once, a second time,
+    // and went all through the corridor on their chair.)
+    const side = Math.sign(unit ? q.x : HALL[i].u) || 1;
     const u = unit ? Math.abs(q.x) / PITCH : Math.abs(HALL[i].u); // how far from the middle, in seats
     const goes = 1.9;
-    const at = mid ? 0.35 + (side < 0 ? 0.6 : 0) : 1.07 + u * 0.16 + q.row * 0.22 + rnd(i) * 0.15;
+    const at = 1.07 + u * 0.16 + q.row * 0.22 + rnd(i) * 0.15;
     const k = seg(t, at, at + goes, ease.sine);
-    const glide = mid ? 1 - seg(t, 1.5, 3.6) : 0;
-    const x = q.x + side * (1 - k) * (6.4 - u * 0.5) + (ALONE.x - home.x) * glide;
-    return { ...q, x, y: q.y ? floor(q.row, x) : q.y, z: q.z + (ALONE.z - home.z) * glide, sit: seg(t, at + goes - 0.15, at + goes + 0.65), on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 3.8, ...(hall && { at: q, seat: seatUp(HALL[i], t - 0.35) }) };
+    const x = q.x + side * (1 - k) * (6.4 - u * 0.5);
+    return { ...q, x, y: q.y ? floor(q.row, x) : q.y, z: q.z, sit: seg(t, at + goes - 0.15, at + goes + 0.65), on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 3.8, ...(hall && { at: q, seat: seatUp(HALL[i], t - 0.35) }) };
   };
 
   return {

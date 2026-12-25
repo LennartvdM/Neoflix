@@ -58,6 +58,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 179. In a hurry, the other way; and through the questions
+As 178, but back, and in Philadelphia and Melbourne. One mistake of the stage, one that only shows here, and one that everybody could see.
+- Going back past the meeting the globe, the bookcase and the case are cleared away; one more step, and they were back at full size. Whether something is cleared or stays behind with its room was decided anew every moment. **Now** what is being cleared stays so (`old.clears` in `stage.js`).
+- On to the last place before the one before it was reached: the recording went blank at once, with its own pole through it. **Now** it stays where it was left, with its picture, until it is out of the window (`last.holds`).
+- Philadelphia, from the first look to the room, at any pace: the one who sits there alone was there twice. The second one unfolded next to the first, as thin as a leaf, and slid all the way through the corridor on their chair, with an empty one beside it. It was made when there were no corridors yet, and the room filled up round them. **Now** they walk in like the others, and the empty seats come up with the rest (`arrive` in `room.js`).
+- What is taken over from one scene to the next has to be looked at again whenever the way between the two changes. The clip logger saw nothing: they stood neatly beside each other.
+**Kept.**
+
 ### 178. Somebody in a hurry
 A step every 1.6 seconds, all the way: nobody had looked at that, and a visitor who only wants to see how long it is does exactly this. Three things came out of it.
 - The green light of the camera on his brow stayed on for five scenes, through the office and the meeting. `rounds` hangs it on his head, and was out of sight at once, so it had no moment to put it away. **Now** `who.wears(o)` in `thinker.js`: whoever puts him down puts it away, and only the scene it belongs to shows it again.

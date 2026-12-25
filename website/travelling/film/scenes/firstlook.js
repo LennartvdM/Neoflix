@@ -329,7 +329,7 @@ export default function firstlook({ scene }) {
         return goes(i) ? null : between(a.cast[i], b.cast[i], prev === null || (i < 7 && !stays(prev, unit, i) && !a.cast[i]) ? 1 : w, i);
       });
       cast.forEach((who, i) => {
-        // The one who sits alone goes last: `room` begins with them.
+        // The one who sits alone goes last.
         const k = (unit === 2 && i === 0 ? 1 - seg(out, 0.6, 1) : 1 - seg(out, (i % 5) * 0.05, 0.75 + (i % 5) * 0.05)) * back;
         people.set(i, who && { ...who, on: (who.on ?? 1) * k, seat: (who.seat ?? (who.sit ?? 0) * (who.on ?? 1)) * k }, clock);
       });
