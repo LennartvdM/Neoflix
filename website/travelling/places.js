@@ -401,7 +401,10 @@ export const QUESTIONS = [
         b: "We delete recordings with faces after use. Hands-only recordings stay in the medical record.",
         parts: ["We delete recordings with faces after use.", "Hands-only recordings stay in the medical record."],
       },
-      null,
+      {
+        h: "On one locked computer.",
+        b: "Names off, behind a password, and only our study team gets in. It isn’t part of the medical record. How long we keep it, our page doesn’t say.",
+      },
       {
         h: "A month, or a little longer.",
         b: "One of our hospitals deletes it after 28 days and the other after 45, unless parents consent to longer.",

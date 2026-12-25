@@ -6,9 +6,8 @@
  * "very cerebral". A calendar needs no explaining.)
  *
  *   const c = makeCalendar({ word: 'DAY', heads: ['1', '2', …] })   `size` of what is on it; `marks(i)`: a leaf that is circled in colour
- *   c.day(d, { per, on, lift })   `d` leaves are off (2.5: the third is halfway); one takes `per` seconds;
- *                                 `on`: since the counting stopped; `lift`: somebody looks under the top one;
- *                                 or `since(j)`: for how long leaf `j` has been off, when they do not go at one speed
+ *   c.day(d, { per, on })   `d` leaves are off (2.5: the third is halfway); one takes `per` seconds;
+ *                                 `on`: since the counting stopped; or `since(j)`: for how long leaf `j` has been off, when they do not go at one speed
  */
 import * as THREE from 'three';
 import { INK, clamp, clay, ease, mesh, mix, rnd, slab } from './kit.js';
@@ -18,7 +17,6 @@ const [W, H] = [0.92, 0.94];
 const LEAF = { w: W - 0.1, h: H - 0.24 };
 const LIES = 9; // so many leaves are seen at most, in the air and on the floor
 const FALLS = 1.5;
-const [WHITE, SHADE] = [new THREE.Color('#ffffff'), new THREE.Color('#cfdaf3')];
 
 export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, marks = () => false } = {}) {
   const g = new THREE.Group();
@@ -87,13 +85,12 @@ export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, mar
   loose.forEach((o) => (o.rotation.order = 'YXZ'));
   g.add(block, pole, foot, ...loose);
 
-  g.day = (d, { per = 0.15, on = 0, lift = 0, since = null } = {}) => {
+  g.day = (d, { per = 0.15, on = 0, since = null } = {}) => {
     const i = Math.min(Math.floor(d), n - 1);
     const k = i < n - 1 ? d - i : 0;
     under.shows(Math.min(i + 1, n - 1));
     over.shows(i);
-    over.rotation.x = -k * 2.2 - lift;
-    under.material.color.copy(WHITE).lerp(SHADE, clamp(lift)); // the shade of the one above it
+    over.rotation.x = -k * 2.2;
     loose.forEach((o, slot) => {
       // The last one that was torn off in this one's turn.
       const m = loose.length;

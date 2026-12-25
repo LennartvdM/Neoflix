@@ -583,7 +583,7 @@ numbers as in `docs-content/SUMMARY.md`; "4" is the four unit pages).
 | **5** | **Does the family have to agree?** | 3.1, 4, FAQ | Where the patient is an adult and awake |
 | **6** | **Do the staff have to agree?** | 3.1, 5, 5.1, 5.3, 2.3, FAQ | Whether asking three times is what fills the room |
 | 7 | Who can be recognized? | 3.3, 4, 5.3, 9.2 | |
-| **8** | **Where does the file live, how long, can the family see it?** (two demo questions: "Can the family see it?", "How long is it kept?") | 3.2, 4, 9.1, 9.3, 13.3, FAQ | How long Vienna keeps them; whether a recording can be used in court |
+| **8** | **Where does the file live, how long, can the family see it?** (two demo questions: "Can the family see it?", "How long is it kept?") | 3.2, 4, 9.1, 9.3, 13.3, FAQ | How long Vienna keeps them (where, its page does say); whether a recording can be used in court |
 | 9 | What if a mistake is on the recording? | FAQ, 8.3, 2.3 | |
 | **10** | **What do you record first?** (demo: "What do you record?") | Quick-start, 3.3, 5.2, 6, 4 | |
 | 11 | With what? | 6 and its five sub-pages, 7, 8.1, 8.2, 3.2, 4 | How to record the breathing monitor alongside ("MEER UITLEG") |

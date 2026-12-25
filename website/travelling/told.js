@@ -61,7 +61,7 @@ const ANSWERS = {
   ],
   kept: [
     'A recording with a face in it dissolves. The one with only hands goes into a drawer that will not stay shut.',
-    'Beside the recording hangs a calendar with nothing on it. Somebody dusts it, and sneezes.',
+    'A blind comes down over the recording, with a padlock on it. A colleague tries four numbers, and the lock shakes its head. Somebody of the team opens it, while the colleague politely looks the other way, and shuts it again.',
     'Two recordings, each beside a calendar whose leaves fly off, to 28 and to 45.',
     'Somebody stands guard beside the recording. Every year there is one more candle on a cake, up to seven.',
   ],

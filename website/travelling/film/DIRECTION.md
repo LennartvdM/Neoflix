@@ -570,7 +570,8 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   camera; they turn round and look at themselves. The one who guides stands
   beside them, a little back. Then they decide: a row of seats for the
   others, or the screen off.
-- *Vienna: not said.* The recording on pause, an empty seat before it. Somebody comes by, looks round for whoever it is for (at us, too), sets the seat straight, and goes. The next one thinks it was not.
+- *Vienna: "On one locked computer."* The blind comes down and there hangs a lock. A colleague tries four numbers; it shakes
+  its head. Somebody of the team types, they politely look the other way, and by the time they dare to look it is shut.
 - *Philadelphia: "Whoever wants to."* Several come and go: one sits down
   before it alone, in his own time; others walk on to a group.
 - *Melbourne: "One to one."* Two seats, two people, the recording between
