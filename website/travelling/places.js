@@ -465,10 +465,14 @@ export const QUESTIONS = [
         all: "After five joint sessions.",
       },
       null,
-      null,
+      {
+        h: "Our recordings now teach a course.",
+        b: "We made a 45-minute film of highlights for the advanced newborn resuscitation training. In 16 training days, an estimated 380 people saw it.",
+        under: null,
+      },
     ],
     under: [["Paper 3", "Record, reflect, refine"], ["Paper 6", "Two units"]],
-    edge: "What Philadelphia and Melbourne changed.",
+    edge: "What Philadelphia changed.",
     pages: ["c12", "c13", "c13.3", "c18"],
   },
 ];

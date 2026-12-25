@@ -590,7 +590,7 @@ numbers as in `docs-content/SUMMARY.md`; "4" is the four unit pages).
 | 16 | Who runs it, and by what rules? | 11.2, 11.3, Quick-start, 4 | |
 | 17 | What do you look for? | 11.4, 10.1, 1.1, FAQ | |
 | 18 | How do you know it felt safe? | 11.4 | What the other units ask, if anything |
-| **19** | **What is done with what was said?** (demo: "What changed because of it?") | 12, 13 and its four sub-pages | What Philadelphia and Melbourne changed |
+| **19** | **What is done with what was said?** (demo: "What changed because of it?") | 12, 13 and its four sub-pages | What Philadelphia changed |
 | 20 | How do you know a change held? | 13, 13.1 | Whether patients are better off |
 | 21 | What else can a recording do? | 13.2–13.4, 14, 15, 16, 4 | |
 | 22 | How does it stay alive? | 17, FAQ, Welcome | Whether any programme has stopped, and why |

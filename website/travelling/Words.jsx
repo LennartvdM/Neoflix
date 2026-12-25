@@ -32,7 +32,7 @@ export function saidAt(name) {
     film: cell.film,
     open: cell.open,
     aside: cell.aside,
-    under: QUESTIONS[q].under,
+    under: cell.under === undefined ? QUESTIONS[q].under : cell.under, // (null: their own page is all there is)
   };
 }
 

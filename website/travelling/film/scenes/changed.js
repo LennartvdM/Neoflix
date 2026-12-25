@@ -18,12 +18,11 @@
  *                each does; somebody from Vienna puts them on theirs.
  * Philadelphia   Their answer is not here yet. Somebody has seen the recording, and pins a clean
  *                sheet on the board: there is the place for it. They come back to hang it straight.
- * Melbourne      Nor is theirs. Something is growing, in a box on a table: somebody waters it, and
- *                it is a little larger after every visit. (Until 2026-12-23 one looked behind an empty board, the
- *                other shook an empty box, and both shrugged. The owner, of the words with it: "like a
- *                riddle or an accusation".)
+ * Melbourne      The recordings teach a course: a queue of people who look at the recording, then try it on a
+ *                doll, one after another, with somebody beside them who has done it before. (Until
+ *                2026-12-25 we thought there was no answer, and a plant was watered.)
  *
- * In those two, two others stay before the recording all the time, and talk about what they see: they are at it.
+ * In Philadelphia two others stay before the recording all the time, and talk about what they see: they are at it.
  *
  * What has changed stays so: nothing is told twice. Afterwards everybody goes on
  * with it (reel, life): a hand still goes to where the gloves always were, Vienna
@@ -49,13 +48,13 @@ const HERO = [
   { x: 0, y: 2.5, z: -1.5, ry: 0, s: 0.62 },
   { x: 2.55, y: 1.72, z: -0.75, ry: -0.42, s: 0.72 },
   { x: -0.45, y: 1.85, z: -0.7, ry: 0.1, s: 0.86 },
-  { x: -1.05, y: 1.85, z: -0.7, ry: 0.22, s: 0.86 },
+  { x: -0.75, y: 2.12, z: -0.95, ry: 0.1, s: 0.86 },
 ];
 const CAM = [
   { x: 0, y: 3.0, z: 12.1, tx: 0, ty: 1.4, tz: 0 },
   { x: 0, y: 2.7, z: 13, tx: 0, ty: 1.02, tz: 0 },
   { x: 0, y: 2.9, z: 12.4, tx: 0, ty: 1.4, tz: 0 },
-  { x: 0, y: 2.9, z: 12.4, tx: 0, ty: 1.4, tz: 0 },
+  { x: -0.1, y: 2.7, z: 11.2, tx: -0.1, ty: 1.45, tz: 0 },
 ];
 const START = { x: 0, y: 1.95, z: 0, ry: 0, s: 1.4 };
 
@@ -178,9 +177,9 @@ function tube(stuff = clay(INK.teal)) {
   g.add(mesh(new THREE.TubeGeometry(way, 24, 0.032, 10), stuff), end);
   return g;
 }
-function cup() {
+function cup(tone = INK.sky) {
   const g = new THREE.Group();
-  const dome = mesh(new THREE.SphereGeometry(0.15, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), clay(INK.sky));
+  const dome = mesh(new THREE.SphereGeometry(0.15, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), clay(tone));
   const edge = hoop(0.15, 0.032, clay('#ffffff'));
   edge.rotation.x = Math.PI / 2;
   const top = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 18), clay(INK.iris));
@@ -674,8 +673,7 @@ function vienna(film) {
 // ── not here yet: somebody who sees to it ─────────────────────────────
 /** They stay with it for a good while; then they go, and for some time there is nobody. */
 const VISIT = 17.5;
-const WATERS = 20; // (theirs goes all the way back)
-const VISITS = [[46, VISIT], [47, WATERS]].map(([seed, long]) => reel((n, r) => [[0, long, mix(4, 9, r(1))]], { seed }));
+const VISITS = reel((n, r) => [[0, VISIT, mix(4, 9, r(1))]], { seed: 46 });
 /** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
 const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), onBody([x, y, z])[1], s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 
@@ -741,7 +739,7 @@ function board() {
     what.position.set(BOARD.x + far + 6.5 * (1 - inK), 0, BOARD.z);
     what.rotation.y = BOARD.ry;
     what.updateMatrixWorld(true);
-    const { p: v, n } = VISITS[0](u);
+    const { p: v, n } = VISITS(u);
     const s = { ...way(v), ...turn(v) };
     const w = pace(way, v);
     const own = life(clock, 650);
@@ -776,133 +774,109 @@ function board() {
   return g;
 }
 
-const CRATE = { x: 1.0, y: 0.34, z: 1.3 };
-function crate() {
+// ── Melbourne: the recordings teach ──────────────────────────────────
+/**
+ * Whoever learns it here looks first, and then does it: a queue that comes in on the left, one at a time before the
+ * recording, one at a time at the table with the practice doll, and round behind the recording out again. There is
+ * always a next one. (Their own page: a film of highlights in the course, 16 days, an estimated 380 people.)
+ */
+const DOLL = { x: 0.5, y: 0.39, z: 0.95, s: 1.0 };
+const HEAD = [DOLL.x - 0.34 * DOLL.s, DOLL.y + 0.04 + 0.3 * DOLL.s, DOLL.z]; // where the mask belongs
+const REST = [DOLL.x + 0.02, DOLL.y + 0.03, DOLL.z + 0.27]; // and where it lies
+const STEP = 10.4; // seconds: then everybody is one place further
+const AHEAD = 2.7; // the story begins with somebody at the table
+const LINE = [{ x: -7.4, z: 1.75, r: 1.5 }, { x: -3.35, z: 1.55, r: 1.9 }, { x: -2.05, z: 1.2, r: 2.45 }, { x: -0.62, z: 0.95, r: 1.5 }];
+/** From one place to the next, `v` seconds into a step: who is in front goes first. */
+const QUEUES = [[2.0, 5.2], [1.6, 3.1], [0.9, 2.4]].map(([from_, to], i) => poses([[from_, LINE[i]], [to, LINE[i + 1], ease.sine]]));
+/** And out: past the table, behind the recording. */
+const OUT = poses([[0, LINE[3]], [0.9, { x: -0.1, z: 0.0, r: 1.9 }, ease.sine], [2.0, { x: 1.35, z: -0.6, r: 1.9 }, (k) => k], [2.7, { x: 1.5, z: -1.5, r: 3.4 }, (k) => k], [3.4, { x: 0.8, z: -2.2, r: 4.6 }, (k) => k], [9.6, { x: -7.4, z: -2.2, r: 4.71 }, (k) => k]]);
+const PUPILS = [ROLE.other, INK.mint, ROLE.guide, ROLE.nurse, ROLE.other, ROLE.nurse];
+function course() {
   const g = new THREE.Group();
   const what = new THREE.Group();
-  const top = mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 40), clay('#ffffff'));
-  top.position.y = CRATE.y - 0.03;
-  const leg = pill(0.05, CRATE.y - 0.15, clay(INK.sky));
-  leg.position.y = CRATE.y / 2;
-  const foot = mesh(new THREE.CylinderGeometry(0.27, 0.31, 0.06, 32), clay(INK.sky));
-  foot.position.y = 0.03;
-  const box = new THREE.Group();
-  const [out, inn] = [clay(INK.iris), clay('#dfe7fb')];
-  const [W, H, D, T] = [0.56, 0.4, 0.42, 0.035];
-  [[W, H, 0, 0, D / 2, 0], [W, H, 0, 0, -D / 2, 0], [D, H, W / 2, 0, 0, Math.PI / 2], [D, H, -W / 2, 0, 0, Math.PI / 2]].forEach(([w, h, x, y, z, ry]) => {
-    const [a, b] = [slab(w, h, T, out, { r: 0.03, bevel: 0.01 }), slab(w - 0.06, h - 0.03, T, inn, { r: 0.02, bevel: 0.005 })];
-    a.position.set(x, y, z);
-    b.position.set(x * 0.93, y + 0.012, z * 0.93);
-    a.rotation.y = b.rotation.y = ry;
-    box.add(a, b);
-  });
-  const floor = slab(W, D, T, inn, { r: 0.03, bevel: 0.01 });
-  floor.rotation.x = Math.PI / 2;
-  floor.position.y = -H / 2 + T;
-  const under = slab(W, D, T, out, { r: 0.03, bevel: 0.01 });
-  under.rotation.x = Math.PI / 2;
-  under.position.y = -H / 2;
-  box.add(floor, under);
-  what.add(top, leg, foot, box);
-  const p = actor({ tone: ROLE.guide, hair: HAIR.fair });
-  g.add(what, p);
-  box.position.y = CRATE.y + H / 2 + T / 2;
-  const soil = slab(W - 0.05, D - 0.05, 0.05, clay('#8fa3d8'), { r: 0.03, bevel: 0.01 });
-  soil.rotation.x = Math.PI / 2;
-  soil.position.y = H / 2 - 0.07;
-  box.add(soil);
-  // What grows in it: a stem, and leaves on either side of it, one after another.
-  const plant = new THREE.Group();
-  const green = clay(INK.teal);
-  const stem = pill(0.034, 0.86, green);
-  stem.position.y = 0.43;
-  plant.add(stem);
-  const leaves = [[0.3, 1], [0.44, -1], [0.6, 1], [0.74, -1], [0.88, 1]].map(([y, side], i) => {
-    const leaf = new THREE.Group();
-    const blade = mesh(new THREE.SphereGeometry(0.21, 22, 14), clay(i % 2 ? INK.mint : INK.teal));
-    blade.scale.set(1, 0.22, 0.6);
-    blade.position.x = 0.2;
-    leaf.add(blade);
-    leaf.position.y = y;
-    leaf.rotation.set(0, side > 0 ? -0.35 : Math.PI + 0.35, 0.5);
-    plant.add(leaf);
-    return leaf;
-  });
-  plant.position.y = H / 2 - 0.06;
-  box.add(plant);
-  const can = new THREE.Group();
-  const tin = clay('#ffffff');
-  const pot = mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.24, 30), tin);
-  const spout = pill(0.026, 0.26, tin);
-  spout.position.set(0, 0.03, 0.25);
-  spout.rotation.x = 0.95;
-  const rose = mesh(new THREE.CylinderGeometry(0.06, 0.035, 0.05, 20), clay(INK.sky));
-  rose.position.set(0, 0.12, 0.37);
-  rose.rotation.x = 0.95;
-  const grip = mesh(new THREE.TorusGeometry(0.11, 0.022, 10, 24, Math.PI), clay(INK.sky));
-  grip.rotation.set(0, Math.PI / 2, 0);
-  grip.position.y = 0.12;
-  can.add(pot, spout, rose, grip);
-  can.scale.setScalar(1.3);
-  can.rotation.order = 'YXZ';
-  const water = motes(16, INK.iris, 0.024);
-  g.add(can, water);
-  const tip = v3();
-  // From the left, past the recording, round the table; the box; and back the way they came (on the right are the words: they went straight through the links).
-  const way = poses([
-    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.25 }, ease.sine], [6.7, { x: CRATE.x + 0.75, z: 0.25 }, (k) => k], [7.2, { x: CRATE.x + 1.27, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.27, z: 0.95 }], [15.1, { x: CRATE.x + 0.85, z: 2.5 }, ease.sine], [15.7, { x: CRATE.x + 0.1, z: 2.75 }, (k) => k], [WATERS, { x: -7, z: 2.6 }, (k) => k],
-  ]);
-  const turn = poses([
-    [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.3, { r: -0.25 }], [14.9, { r: -0.35 }], [15.6, { r: -1.5 }], [WATERS, { r: -1.57 }],
-  ]);
+  const top = slab(1.36, 0.8, 0.08, clay('#ffffff'), { r: 0.2 });
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = DOLL.y - 0.02;
+  const post = slab(0.26, DOLL.y, 0.26, clay(INK.sky), { r: 0.1 });
+  post.position.y = DOLL.y / 2 - 0.04;
+  const doll = infant({ size: DOLL.s });
+  doll.position.y = DOLL.y + 0.02;
+  what.add(top, post, doll);
+  const mask = cup(INK.iris);
+  const pupils = PUPILS.map((tone, i) => actor({ tone, size: [0.98, 1.04, 1, 0.95, 1.02, 1][i] }));
+  const teacher = actor({ tone: ROLE.guide, size: 1.04 });
+  g.add(what, mask, teacher, ...pupils);
+
   g.draw = (far, [off, comes], u, clock) => {
     const inK = 1 - off;
     g.visible = inK > 0.002;
     if (!g.visible) return;
-    what.position.set(CRATE.x + far + 6.5 * (1 - inK), 0, CRATE.z);
-    const { p: v, n } = VISITS[1](u);
-    const s = { ...way(v), ...turn(v) };
-    const w = pace(way, v);
-    const own = life(clock, 660);
-    const lifts = span(v, 7.1, 7.8, 10.4, 11.1);
-    const pours = span(v, 7.7, 8.2, 9.9, 10.4);
-    const sees = span(v, 11.0, 11.5, 12.7, 13.2); // is it any larger? It is
-    const glad = span(v, 12.0, 12.2, 12.4, 12.7);
-    // It takes its time, and gets there: never larger than there is room for.
-    const size = 1.15 - 0.65 * 0.72 ** (n + seg(v, 9.4, 12.2, ease.out));
-    plant.scale.setScalar(size);
-    plant.rotation.z = 0.05 * Math.sin(clock * 0.9) + 0.05 * pours * Math.sin(v * 9);
-    leaves.forEach((leaf, i) => grow(leaf, seg(size, 0.2 + i * 0.12, 0.42 + i * 0.13)));
-    stands(p, { x: s.x, z: s.z, turn: s.r, walks: w, look: 0.35 * pours, down: 0.45 * Math.max(lifts, 0) + 0.5 * sees * (1 - glad), lean: 0.18 * lifts + 0.45 * sees * (1 - glad) }, own, (1 - w) * (1 - Math.max(lifts, sees)));
-    p.scale.y *= 1 + 0.07 * glad;
-    // In their hand, spout ahead; and over the box.
-    const carried = from(s, 0.44, 0.52, 0.2);
-    const over = [CRATE.x + 0.62, 1.15 + 0.6 * size, CRATE.z + 0.02];
-    can.position.set(...carried.map((c, i) => mix(c, over[i], lifts)));
-    can.position.y += w * 0.02 * Math.sin((s.x + s.z) * 3.8);
-    can.rotation.set(0.95 * pours, mix(s.r, -1.57, lifts), 0);
-    can.visible = inK > 0.02 && Math.abs(s.x) < 6.8;
-    can.updateMatrixWorld(true);
-    can.localToWorld(tip.set(0, 0.14, 0.4));
-    water.set((i, at_) => {
-      const k = (v * 1.7 + i / 16) % 1;
-      const fell = v - k / 1.7; // when this drop left
-      if (fell < 7.95 || fell > 10.0 || inK < 0.95) return 0;
-      at_.set(tip.x - 0.12 * k + (rnd(i) - 0.5) * 0.12, tip.y - (tip.y - CRATE.y - H) * k * k, tip.z + (rnd(i + 9) - 0.5) * 0.1);
-      return seg(k, 0, 0.12) * (inK > 0.02 ? 1 : 0);
+    const slides = far + 8.2 * off ** 1.5; // (as fast as whoever stands behind it: onFoot)
+    const there = 1 - clamp(off * 8);
+    what.position.set(DOLL.x + slides, 0, DOLL.z);
+    const n = Math.floor((u + AHEAD) / STEP);
+    const v = u + AHEAD - n * STEP;
+    // One has it at once; most need to look once more before the mask sits right.
+    const knows = n > 0 && rnd(n * 3.7 + 1) < 0.3;
+    const takes_ = seg(v, 2.8, 3.5);
+    const askew = knows ? 0 : 1 - seg(v, 5.7, 6.2);
+    const looks = knows ? 0 : span(v, 4.3, 4.7, 5.3, 5.7);
+    const puts = seg(v, 8.7, 9.3);
+    const tries = knows ? 0 : span(v, 3.7, 3.9, 4.0, 4.2); // pressed, and nothing happens
+    const breaths = [knows ? 4.4 : 6.4, knows ? 5.5 : 7.2, knows ? 6.6 : 8.0].reduce((sum, b) => sum + span(v, b, b + 0.25, b + 0.35, b + 0.7), 0);
+    doll.breathe(breaths);
+    doll.parts.heart.visible = breaths > 0.02;
+    const on = takes_ * (1 - puts);
+    const press = Math.max(tries, breaths);
+    const spot = [HEAD[0] + 0.12 * askew, HEAD[1] - 0.02 * press, HEAD[2] + 0.08 * askew];
+    mask.position.set(...REST.map((c, i) => mix(c, spot[i], on) + (i === 0 ? slides : 0)));
+    mask.position.y += 0.28 * Math.sin(Math.PI * on) * (on < 1 ? 1 : 0);
+    mask.rotation.set(0, 0, -0.42 * askew * on);
+    mask.scale.set(1.25, 1.25 - 0.2 * press, 1.25);
+
+    pupils.forEach((p, i) => {
+      // Which place they leave, or stand at: 0 outside … 3 at the table, 4 on the way out, 5 not there.
+      const k = (((n + 2 - i) % 6) + 6) % 6;
+      const own = life(clock, 660 + i);
+      if (k === 4 && n === 0) return void (p.visible = false);
+      // (Place k is where they are going in this step.)
+      p.visible = k !== 5;
+      if (!p.visible) return;
+      const way = k === 4 ? OUT : k === 0 ? null : QUEUES[k - 1];
+      const s = way ? way(v) : LINE[0];
+      const w = way ? pace(way, v) : 0;
+      const working = k === 3 ? on : 0;
+      const sees = k === 3 ? looks : 0;
+      const glad = k === 3 ? span(v, 9.3, 9.5, 9.6, 9.9) : 0;
+      const waits = k === 2 ? 1 - w : 0; // before the recording
+      // Who is next leans over to see what the one at the table does, as they try it.
+      const peeks = k === 2 ? span(v, 6.3, 6.7, 8.2, 8.7) : k === 1 ? 0.6 * span(v, 7.0, 7.4, 8.6, 9.1) : 0;
+      stands(p, { x: s.x + far, z: s.z, turn: s.r + 0.75 * sees - 0.45 * peeks, walks: w, look: 0.6 * sees - 0.35 * peeks, down: 0.62 * working * (1 - sees) - 0.12 * waits * (1 - peeks) - 0.2 * sees, lean: 0.34 * working * (1 - 0.6 * sees) + 0.22 * peeks }, own, (1 - w) * (1 - Math.max(working, sees, peeks)));
+      p.scale.y *= 1 + 0.08 * glad;
+      if (k === 3) {
+        const m = mask.position;
+        p.hands(
+          hold(p.rest[0], [[working * there, near(p, g, DOLL.x - 0.36 + far, DOLL.y + 0.2, DOLL.z - 0.24)]]),
+          hold(p.rest[1], [[span(v, 2.4, 2.8, 9.3, 9.7) * there, near(p, g, m.x, m.y + 0.29, m.z + 0.05)]]),
+        );
+      }
+      p.visible = Math.abs(s.x) < 7.2;
+      onFoot(p, off, -1, comes);
     });
-    p.hands(p.rest[0], hold(near(p, can, 0, 0.24, 0), []));
-    p.visible = Math.abs(s.x) < 6.9 && inK > 0.02;
-    onFoot(p, off, 1, comes); // (to the right, as the table does: to the left they went through it)
-    takes(p, can, off, 0.44, 0.52, 0.2);
-    if (off > 0) p.hands(p.rest[0], hold([0.44, 0.76, 0.2], []));
-    return Math.max(pours, sees) * inK;
+    // Beside it: points at the recording when it does not work, and nods when it does.
+    const own = life(clock, 668);
+    const points = knows ? 0 : span(v, 3.9, 4.4, 5.3, 5.8);
+    const nods = span(v, 8.3, 8.5, 8.6, 8.85) + 0.8 * span(v, 8.85, 9.05, 9.15, 9.4);
+    const minds = span(v, 2.6, 3.1, 8.9, 9.5);
+    stands(teacher, { x: 1.86 + far, z: 0.7, turn: -1.2 - 0.55 * points, look: -0.3 * points, down: 0.35 * minds * (1 - points) + 0.4 * nods, lean: 0.12 * minds }, own, 1 - Math.max(points, minds * 0.7));
+    teacher.hands(teacher.rest[0], hold(teacher.rest[1], [[points, [0.5, 1.12, 0.62]]]));
+    onFoot(teacher, off, 1, comes);
   };
   return g;
 }
 
 // ── and who is still watching ─────────────────────────────────────────
-/** Philadelphia and Melbourne: they have not got there yet, but they are at it. Two before the recording, and they talk about what they see. */
+/** Philadelphia: they have not got there yet, but they are at it. Two before the recording, and they talk about what they see. */
 const WATCH = [{ x: -2.22, z: 0.52, r: 2.1, tone: ROLE.nurse }, { x: -1.42, z: 1.12, r: 2.6, tone: ROLE.other }];
 const TALK = improv({ asks: [3.4, 4.6], points: [3.6, 5], tells: [3.8, 5.4], nods: [2.2, 3] }, { seed: 48, pause: [1.2, 3.6] });
 function watchers() {
@@ -911,8 +885,8 @@ function watchers() {
   const says = two.map(() => chat(0.72));
   g.add(...two, ...says);
   const to = v3();
-  /** `aside`: how far to the left the recording stands; `calls`: over there something is to be seen. */
-  g.draw = (far, [off, comes], aside, clock, calls, screen) => {
+  /** `calls`: over there something is to be seen. */
+  g.draw = (far, [off, comes], clock, calls, screen) => {
     g.visible = off < 0.999;
     if (!g.visible) return;
     const it = TALK(clock);
@@ -924,13 +898,13 @@ function watchers() {
       const own = life(clock, 670 + i);
       const mine = i === one;
       const speaks = is('asks') + is('tells');
-      // To each other when one speaks; to the board, or the plant, when there is something.
+      // To each other when one speaks; to the board, when there is something.
       const other = (i ? 0.95 : -0.95) * (mine ? 0.75 : 1) * speaks;
       const there = (i ? -0.9 : -0.6) * calls;
       const nod = is('nods') * 0.35 * Math.max(0, Math.sin(it.k * 6)) + (mine ? 0 : is('tells') * 0.3 * Math.max(0, Math.sin(it.k * 5)) * seg(it.k, 1.4, 2));
       const points = mine ? is('points') : 0;
       const busy = clamp(speaks + points + calls + is('nods'));
-      stands(p, { x: who.x - aside + far, z: who.z, turn: who.r + 0.25 * other + 0.3 * there, look: 0.75 * other + 0.7 * there, down: nod, lean: 0.35 * points + 0.2 * (mine ? 0 : is('points')) + 0.15 * (mine ? is('asks') : 0) }, own, 1 - busy);
+      stands(p, { x: who.x + far, z: who.z, turn: who.r + 0.25 * other + 0.3 * there, look: 0.75 * other + 0.7 * there, down: nod, lean: 0.35 * points + 0.2 * (mine ? 0 : is('points')) + 0.15 * (mine ? is('asks') : 0) }, own, 1 - busy);
       const hand = i ? 1 : 0;
       p.updateMatrixWorld(true);
       const spot = p.parts.upper.worldToLocal(to.set(screen.x - 0.35 + far, 1.75, screen.z + 0.3).add(g.getWorldPosition(v3())));
@@ -953,7 +927,7 @@ export default function changed({ scene }) {
   const by = brings(scene, group);
   const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
-  const places = [leiden(), vienna(film), board(), crate()];
+  const places = [leiden(), vienna(film), board(), course()];
   const still = watchers();
   group.add(...places, still);
 
@@ -1003,9 +977,9 @@ export default function changed({ scene }) {
       const two = places[1].draw(far, ...gone(1), own(1), clock, left || t - entered > 0.5 ? 0 : 1 - seg(t, 3.1, 4.2, ease.sine));
       if (unit < 2 && t > JOURNEY && gone(unit)[0] < 0.05) tells.now = (unit ? two : one) ?? -1;
       // Whoever wants to know comes on foot by themselves; in the middle of it they leave when we do.
-      const calls = Math.max((places[2].draw(far, gone(2), own(2), clock) ?? 0) * W[2], (places[3].draw(far, gone(3), own(3), clock) ?? 0) * W[3]);
-      const stay = unit > 1 && prev > 1; // from the one to the other: the same two
-      still.draw(far, stay && out < 0.99 ? [0, false] : unit > 1 ? gone(unit) : prev > 1 ? gone(prev) : [1, false], 0.6 * (W[3] / Math.max(W[2] + W[3], 0.01)), clock, calls, hero);
+      const calls = (places[2].draw(far, gone(2), own(2), clock) ?? 0) * W[2];
+      places[3].draw(far, gone(3), own(3), clock);
+      still.draw(far, gone(2), clock, calls, hero);
     },
   };
 }

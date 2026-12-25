@@ -58,6 +58,24 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 187 · Melbourne did have an answer (2026-12-25)
+
+"What changed because of it?" said of Melbourne that their answer was not here yet, and it was on their own toolbox page all
+along: highlights of their recordings became a 45-minute film in the advanced newborn resuscitation training, seen on 16
+training days by an estimated 380 people. (Found by the session of the wider site.) So the plant goes, and there is a course
+(`course` in `changed.js`): a queue. One looks at the recording, one is at the table with the practice doll: the mask goes on
+askew, nothing happens, a look back at the recording, the mask sits right, and the chest rises. Whoever is next leans over to
+see. Then round behind the recording and out, and everybody moves up. Now and then one has it at once. It does not end:
+that is what 380 people look like.
+
+- What a queue says cannot be said with a number: that there is always a next one.
+- A hand that works at something has to let go when its owner walks off (`there`), and what slides out has to go as fast as
+  who stands behind it (`onFoot` is no straight line): else a hand floats, and the table goes through the teacher.
+- Under the answer stood "Rests on Paper 3, Paper 6", which it does not. An answer can now say what it rests on itself
+  (`under`, null: only their own page).
+- **Next:** the same question for the other answers: `under` belongs to the question, not to the unit. Go through all 32.
+  And: leaving `shown`, the recording brushes somebody for a third of a second (it did before this).
+
 ### 186 · The fork (2026-12-25)
 
 The owner: "The eight questions could be a fork." So after "Ask them how" there is a wall of nine little rooms

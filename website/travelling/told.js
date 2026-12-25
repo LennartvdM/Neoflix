@@ -75,7 +75,7 @@ const ANSWERS = {
     'Three things change in one room: the gloves move to a dry table, two people now mean the same thing by one word, and somebody says stop, and all hands halt.',
     'Somebody from Leiden shows what three things from their trolley are for. Somebody from Vienna puts them on theirs.',
     'Two people talk in front of the recording. Somebody pins an empty sheet on the board, for the answer to come.',
-    'Two people talk in front of the recording. Beside them a small plant is watered, and grows.',
+    'People queue up before the recording. One by one they look at it, and then try it on a practice doll, with somebody beside them who has done it before.',
   ],
 };
 

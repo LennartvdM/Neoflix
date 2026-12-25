@@ -709,7 +709,8 @@ do, so they do it**, and it stays changed: nothing here is told twice.)
   their own trolley. Three times. Later Vienna tries one of them again.
 - *Philadelphia: not here yet.* Somebody pins a clean sheet on the board, steps aside and shows it to us:
   there is the place for it. Later they come back to hang it straight.
-- *Melbourne: not here yet.* A plant in a box. Somebody waters it, and it grows a little with every visit.
+- *Melbourne: "Our recordings now teach a course."* A queue before the recording: look, try it on the doll, look once more,
+  and it works. The next one steps up.
 - (Until 2026-12-23 the one looked behind an empty board and the other shook an empty box, under "Nobody has said". The
   owner: "like a riddle or an accusation". Who has no answer is not at fault: give them something to do.)
 - Ends: HOME.
