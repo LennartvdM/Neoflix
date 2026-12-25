@@ -59,6 +59,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 200 · The ring draws itself while the film is on its way (2026-12-25)
+
+First all thirty-two answers beside each other once more: every one has a picture of its own now. Nothing to do there.
+
+**Then** what nobody had looked at: the first seconds on a phone with a slow line (1.6 Mbit/s). All of it is 667 kB, words and film; that is not
+much. But the pieces were asked for one after the other, and until the film was built the larger half of the window was simply empty.
+
+**Now**
+- the HTML of `/travelling` names the page's chunk and the film's (`filmLinks` in `build-route-html.mjs`), the film's with low priority: they come
+  beside each other, and nothing of it runs any earlier than before. The film is in half a second sooner, the words not a moment later (2.0 s).
+- the ring on the floor is there at once and draws itself, in the page, without three.js (`film/ring.js`): the same ring, seen by the same camera. When
+  the film opens, with its empty room, its own lies exactly over it (10,798 of its 10,951 white pixels at 1440 wide). Then they come and stand in it.
+
+- What is on its way can be announced by the first thing of it, instead of by something that turns round.
+- Most of the waiting here is building, not fetching; how long that takes on a real phone is not known (no graphics card here).
+- Whoever goes on before there is a film: the ring goes, and the next place starts with its words, as it did.
+
 ### 199 · What a slow phone gives up (2026-12-25)
 
 **Expected:** the fork is the heaviest place now (a million triangles in nine little rooms), and the owner looks at it on a Galaxy A25. What

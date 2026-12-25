@@ -37,6 +37,7 @@
  * gently escorts him to his default position"): `fronts`. (Gently was too slow.)
  */
 import * as THREE from 'three';
+import { FIRST } from '../ring.js';
 import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
@@ -423,7 +424,7 @@ export default function moment({ scene }) {
     still: JOURNEY + 2.6,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
-      Object.assign(cam, { x: -0.4, y: 2.05, z: 9.6, tx: 0.1, ty: 1.72, tz: 0 });
+      Object.assign(cam, FIRST);
       const here = seg(e, 0, 1) * (1 - out);
       const again = t - e > 0.5;
       const now = t - JOURNEY + (again ? DONE : 0);

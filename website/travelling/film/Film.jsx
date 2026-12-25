@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { makePace } from './pace.js';
+import { ringIn } from './ring.js';
 
 /**
  * The film: one canvas over the whole stage, behind the caption and the
@@ -232,5 +233,20 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     return () => cancelAnimationFrame(raf);
   }, [ready, plays, shown, still]);
 
-  return <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />;
+  // Until then: the ring they will stand in, and it draws itself.
+  const [first] = useState(begins);
+  const line = first && !plays ? ringIn(frame) : null;
+  return (
+    <>
+      {line ? (
+        <svg className={`trv-ring${open || !shown || !begins ? ' gone' : ''}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+          <mask id="trv-ring" maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}>
+            <path d={line.round} pathLength="1" fill="none" stroke="#fff" strokeWidth={line.wide} />
+          </mask>
+          <path d={line.ring} fill="#fff" fillRule="evenodd" mask="url(#trv-ring)" />
+        </svg>
+      ) : null}
+      <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
+    </>
+  );
 }
