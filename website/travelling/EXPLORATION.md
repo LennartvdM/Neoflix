@@ -65,6 +65,7 @@ deep way in (-2.5), behind whoever stands there, and there they sit. The one ste
 **Now** whoever leaves the first look goes before those groups (`OUT_OF.firstlook` in `brings.js`).
 - `travelling-clips` does not see this: a seated crowd is drawn in one go and is not in its count. Look, for those.
 - A strip that begins with `recorded` shows the screen going through two people. On the site nobody arrives there out of nothing: begin with the place before it.
+- Left as it is: in Melbourne, from the last question back to the first look, two graze in the corridor at the far back, in the haze, for less than half a second.
 **Kept.**
 
 ### 175. Not a spoon
