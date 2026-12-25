@@ -23,6 +23,7 @@ export function Contents() {
       <header className="wd-top">
         <h1>{WELCOME.title}</h1>
         {WELCOME.text.map((p) => <p key={p}>{p}</p>)}
+        <ul className="wd-doors" aria-label="Where to begin">{WELCOME.doors.map(([who, to]) => <li key={to}><Link to={to}>{who}</Link></li>)}</ul>
       </header>
       {GROUPS.map((g) => (
         <section key={g.name} className="wd-group">

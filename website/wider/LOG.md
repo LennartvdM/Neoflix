@@ -24,6 +24,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 12 · Four doors, and a page for whoever is asked
+
+Expected: the contents page needs a better order. It needed another way in: people come with a part to play as often as with a question. Four doors above the list now: asked to be recorded, wanting to start, having to decide, going to chair. **Kept.**
+
+- The one who is asked had a paragraph at the end of a page for organisers (round 10). It is a page now, the sixteenth place: can I say no, what happens, how will it feel, what do I get out of it, what about the session, what to ask first.
+  It is the only one that says "you" to somebody who didn't choose this.
+- It tells Leiden's way and says so, for in Philadelphia it goes otherwise.
+- The links between pages are still only "next" and "back". Where a text leans on another page (consent, the chair, a mistake) it doesn't lead there yet.
+
+**Next:** those links, in the running text, only where somebody would really want to go there.
+
 ### 11 · Does the page agree with the answer that led to it?
 
 All eight answers of the story, for all four units, laid beside the pages behind them. Expected: a contradiction or two. **Kept.**

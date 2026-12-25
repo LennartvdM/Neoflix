@@ -31,6 +31,13 @@ export const WELCOME = {
     'Neoflix is what the neonatal unit in Leiden calls its sessions in which doctors and nurses watch recordings of their own work. Three other units, in Vienna, Philadelphia and Melbourne, do something similar in their own way.',
     'This is what they have learned about it: what it takes, what it gives you, and what nobody knows yet. You can start with whichever question is yours.',
   ],
+  // Whoever comes in with a part to play rather than a question: one step to where they should be.
+  doors: [
+    ['You have been asked to be recorded', '/questions/being-recorded'],
+    ['You would like to start this in your unit', '/questions/how-to-begin'],
+    ['You have to decide whether it goes ahead', '/questions/does-it-work'],
+    ['You are going to chair a session', '/sheets/chair'],
+  ],
   // After pages/neoflix/content.js (contact) and the toolbox's first page.
   who: 'This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website.',
   mail: 'info@neoflix.care',
@@ -42,7 +49,7 @@ export const GROUPS = [
     name: 'Before you decide',
     why: 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
     intro: 'What a colleague or a head of department is likely to ask first.',
-    places: ['we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake'],
+    places: ['we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
   },
   {
     name: 'The eight questions',
@@ -104,6 +111,20 @@ export const PLACES = {
     from: ['Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
     board: ['During work something is dropped. Everybody has seen it.', 'One fills in a form. The camera is still on, beside them.', 'Form and recording go to two different places.'],
   },
+  'being-recorded': {
+    title: 'I have been asked to be recorded',
+    text: [
+      'You can say no, and you can also say “not yet”. If you haven’t seen a session, ask whether you can sit in on one first. In Leiden that gave people confidence, nurses in particular.',
+      'If you do agree, you simply do your work, and afterwards you watch the recording with the person who will chair the session. Nobody else has seen it at that point. You can explain what was going on, say what you would like to ask your colleagues, and decide whether it can be shown. If you prefer to keep it to yourself, that is where it ends. This is how Leiden does it, so do ask how it is arranged in your own unit.',
+      'Being nervous about it is quite normal. Several people in Leiden were, and all of them said they forgot about the camera once the work began. Those who had been recorded more than once no longer minded.',
+      'What you get out of it is mostly practical. People noticed things they did without being aware of it, saw how long something really took, and picked up a trick or two from colleagues.',
+      'You are welcome at the session where your recording is shown, and it helps if you come, because you know what was happening. Everybody keeps to the same rules: they are specific, they don’t judge, and they talk about what was done and not about you. If somebody forgets, it is the chair’s job to step in, and not yours.',
+      'There are two things to ask before you agree: who can open the recording, and when it will be deleted.',
+    ],
+    open: 'Whether everybody who agreed felt free to refuse. The researchers in Leiden raise this themselves.',
+    from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
+    board: ['Somebody is handed a camera, and holds it at arm’s length.', 'They sit in at the back of a session. A colleague shifts to make room.', 'They watch their own recording with one other person, and lean forward.'],
+  },
   'what-is-recorded': {
     title: 'What do you record?',
     text: [
@@ -151,7 +172,6 @@ export const PLACES = {
       'How you arrange it differs. Leiden asks three times: before recording, afterwards, and before the recording is shown. Vienna and Melbourne ask as well, mostly out loud. Philadelphia doesn’t ask but informs people, and only needs their agreement to use a recording outside the unit. If you are starting, we would ask. A no should then be accepted at any point and without consequences, and somebody can also have their recording for themselves only.',
       'There are two things to promise out loud: recordings are never used to assess somebody’s performance, and only a few named people can open them. If you can’t promise that in your hospital, sort it out first.',
       'During the nine months of the study nobody refused. The researchers add that they can’t be sure whether people felt obliged. Keep that in mind in your own unit, particularly if the person asking is also somebody’s supervisor.',
-      'And if you are the one being asked: you don’t have to be good at this, and you don’t have to decide today. Go and sit in on a session first. If you do let yourself be recorded, you will be the first to see it, and nobody else will unless you agree. Several people in Leiden were nervous as well, and those who had been recorded more than once didn’t mind any more.',
     ],
     open: 'Whether people feel free to say no.',
     from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
