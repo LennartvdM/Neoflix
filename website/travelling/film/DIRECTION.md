@@ -707,8 +707,8 @@ do, so they do it**, and it stays changed: nothing here is told twice.)
 - *Vienna: "We took three things home."* Two recordings, a table between them. Somebody
   from Leiden fetches a thing, shows what it does; somebody from Vienna puts it on
   their own trolley. Three times. Later Vienna tries one of them again.
-- *Philadelphia: not here yet.* Somebody pins a clean sheet on the board, steps aside and shows it to us:
-  there is the place for it. Later they come back to hang it straight.
+- *Philadelphia: "It gets us talking."* Two groups with their backs to each other. The recording makes them turn round and
+  cross over; from then on everybody talks to somebody of the other group.
 - *Melbourne: "Our recordings now teach a course."* A queue before the recording: look, try it on the doll, look once more,
   and it works. The next one steps up.
 - (Until 2026-12-23 the one looked behind an empty board and the other shook an empty box, under "Nobody has said". The

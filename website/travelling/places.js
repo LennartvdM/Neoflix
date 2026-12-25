@@ -33,7 +33,7 @@
  *           the still the one who says it is (0-1), `wide` how wide the
  *           still is laid, so that the face is in the part of the card
  *           that shows. The quote must never stand by somebody else.
- * `under` = what the question rests on, as [source, short name].
+ * `under` = where one can read more about the question (not what an answer rests on: that is `from`), as [source, short name].
  * `lead`  = the one line that takes you there from the question before: read on their
  *           own the eight are the plot of the second half.
  * `edge`  = what nobody has said. Not shown since 2026-12-23 (the owner: "like a riddle or
@@ -464,15 +464,17 @@ export const QUESTIONS = [
         parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "An updated draping checklist."],
         all: "After five joint sessions.",
       },
-      null,
+      {
+        h: "It gets us talking.",
+        b: "Doctors and nurses come to our review sessions in great numbers. And they get the conversation going between professions.",
+      },
       {
         h: "Our recordings now teach a course.",
         b: "We made a 45-minute film of highlights for the advanced newborn resuscitation training. In 16 training days, an estimated 380 people saw it.",
-        under: null,
       },
     ],
     under: [["Paper 3", "Record, reflect, refine"], ["Paper 6", "Two units"]],
-    edge: "What Philadelphia changed.",
+    edge: "Which way of doing it lasts.",
     pages: ["c12", "c13", "c13.3", "c18"],
   },
 ];

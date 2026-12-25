@@ -23,6 +23,7 @@ import {
   START,
   LED_IN,
   FORK,
+  FORK_ADDRESS,
   askedOf,
   nextAsk,
   CLOSING,
@@ -115,7 +116,7 @@ const toldBy = (state, landed) => (landed ? { ...state.told, [sceneOf(state.s, s
 
 function init(start, onStory) {
   return {
-    s: onStory ? 0 : null,
+    s: onStory ? start.s ?? 0 : null,
     led: 0,
     closed: null,
     q: start.q,
@@ -696,13 +697,13 @@ function Slip({ source: [name, short], onLeave, style }) {
   const { to, doi, title } = SOURCES[name];
   const face = (
     <>
-      <span>Rests on</span>
+      <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
       <b>{name}</b>
       {short}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `Rests on ${name}: ${title}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${name}, ${title}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}
@@ -1234,10 +1235,12 @@ export default function Travelling() {
   // Back from a source: the walk as it was left.
   const [back] = useState(() => {
     const left = leftWalk()?.state;
-    return left && linked && left.q === linked.q && left.u === linked.u ? left : null;
+    if (!left || !linked) return null;
+    if (linked.s != null) return isList() ? null : { ...left, s: linked.s, depth: 1, held: false, path: [] }; // at the fork, with what was asked
+    return left.q === linked.q && left.u === linked.u ? left : null;
   });
   useEffect(endWalk, []);
-  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, !linked && !isList()));
+  const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, (!linked || linked.s != null) && !isList()));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
   const [arriving, setArriving] = useState(!back);
@@ -1415,15 +1418,15 @@ export default function Travelling() {
 
   // A place has an address. It follows the reader without filling the
   // history: Back leaves the interface, the trail is the way back in it.
-  // The way in has none: it is where everyone without a link starts.
+  // The way in has none, but for the fork: it is where everyone without a link starts.
   useEffect(() => {
-    if (step === 0 || onStory) return;
+    if (step === 0 || (onStory && s !== FORK)) return;
     try {
-      window.history.replaceState(window.history.state, '', window.location.pathname + addressOf(q, u));
+      window.history.replaceState(window.history.state, '', window.location.pathname + (s === FORK ? FORK_ADDRESS : addressOf(q, u)));
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
     }
-  }, [step, q, u, onStory]);
+  }, [step, s, q, u, onStory]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -1627,8 +1630,8 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'Start yourself' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].short.toLowerCase()}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
+                <button type="button" className={`trv-wayin__on${step === 0 && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
+                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'Start yourself' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].short.toLowerCase()}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}

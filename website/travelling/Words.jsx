@@ -4,6 +4,7 @@ import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
 import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
+import { ROUTE_META } from '../shared/routeMeta.js';
 
 /**
  * The words, in the picture (captions.js says where and when). They belong
@@ -32,7 +33,8 @@ export function saidAt(name) {
     film: cell.film,
     open: cell.open,
     aside: cell.aside,
-    under: cell.under === undefined ? QUESTIONS[q].under : cell.under, // (null: their own page is all there is)
+    under: QUESTIONS[q].under,
+    more: pageOf(q),
   };
 }
 
@@ -45,13 +47,16 @@ const place = ({ x, y, w, hold }) => ({ left: x, top: y, width: w, translate: ho
 /** A headline never breaks inside a word: "opt-out" stays whole. */
 const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
 
+/** The page behind a question (website/wider), once it is there: every route is in routeMeta. */
+const pageOf = (q) => (ROUTE_META[`/questions/${QUESTIONS[q].slug}`] ? `/questions/${QUESTIONS[q].slug}` : null);
+
 function Sources({ under, onLeave }) {
   return (
     <p className="trv-words__under">
-      <span>Rests on</span>
+      <span>More on this</span>
       {under.map(([name, short]) => {
         const { to, doi, title } = SOURCES[name];
-        const props = { key: name, title, 'aria-label': `Rests on ${name}: ${title}` };
+        const props = { key: name, title, 'aria-label': `More on this: ${name}, ${title}` };
         return to ? (
           <Link to={to} onClick={onLeave} {...props}>{name}<small>{short}</small></Link>
         ) : (
@@ -197,6 +202,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
         </p>
       ) : null}
       {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
+      {said.more && deep ? <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link> : null}
       {said.under && deep ? <Sources under={said.under} onLeave={onLeave} /> : null}
     </>
   );
