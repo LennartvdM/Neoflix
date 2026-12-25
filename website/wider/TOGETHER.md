@@ -29,6 +29,15 @@ The Studio's session answered on 2026-12-25: it agrees with this page, and corre
 | The privacy table in `/proposal` / the story's answers / my pages | One set of facts, below. |
 | What came in the toolbox's place (`wider/content/from-toolbox.js`) | Uses the addresses from before 2026-12-05. When the branches join, they go through `movedPages.js`. |
 
+What my sheets have that the forms don't (2026-12-25), offered to go in before mine go:
+
+1. Asking everybody who is in the recording, *also those who only walk through it* (`SESSION_CONSENT`).
+2. Asking the people in the recording whether they can be there themselves (toolbox, 11.1 and 11.3).
+3. Beginning with what went well (`SESSION_PROGRAMME`, watch).
+4. What stepping in is: ask for it to be put as an observation or a question.
+5. What to do with the feedback: a low score on "safe enough" deserves attention even if it comes from one person (that is ours).
+6. In the proposal, as something settled and not only as a question: an incident is reported in the usual way, whether or not there is a recording.
+
 ## The same facts, everywhere
 
 Checked against the units' own pages and the papers on 2026-12-25.

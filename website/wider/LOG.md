@@ -21,6 +21,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The Studio's session, 2026-12-25 (round 26): six small things from my sheets that its forms don't have (`TOGETHER.md`).
 - The Studio's session and the story's, 2026-12-25: `TOGETHER.md`. The Studio: 179 are forms, not people; the leaflet promises better care. The story: Philadelphia is two hospitals, and "coordinator" is the chair.
 - The story's session, 2026-12-25 (round 3): a way on from "What changed because of it?" to `/questions/what-changed`, and an address for the fork, so that a page here can lead back to it.
 - The story's session, 2026-12-25: Vienna *updated* its checklist, it isn't new (paper 6); Vienna's parents, as above; Melbourne does have an answer to
@@ -29,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 26 · Four sheets beside two forms
+
+Before mine go: what would be lost? Line by line beside `/session` and `/proposal`. **Six things**, all small, offered to the Studio's session. The rest of my sheets is in the forms already, and better: with a clock, a place for
+what is still open from last time, and Dutch. So nothing is worked on in my sheets any more.
+
+**Next:** the contents page: with nineteen questions, does somebody still find theirs?
 
 ### 25 · All nineteen in a row
 
