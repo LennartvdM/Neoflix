@@ -44,7 +44,7 @@ const MEANT = [
   [/(staff:0|family:2) into .*#0 hand r/, 'on its way to the blind, behind him: not to be seen'],
   [/(family:0|recorded:3) into/, 'against the front of them'],
 ];
-const STORY = ['moment', 'beside', 'offer', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'];
+const STORY = ['moment', 'beside', 'offer', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork', 'yours'];
 const ASK = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
 const said = args.filter((a) => !a.startsWith('--'));
 const todo = (said.length ? said : [...STORY, ...ASK.flatMap((n) => [0, 1, 2, 3].map((u) => `${n}:${u}`))]).map((s) => { const [name, unit = 0] = s.split(':'); return { name, unit: Number(unit) }; });

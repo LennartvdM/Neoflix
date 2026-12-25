@@ -92,9 +92,10 @@ working in; they're short, and GitHub renders them when browsing too.
   questions rest on the same source. There is no intro: the visit opens
   on a station, and the story (why, said to the one who is good at the
   work) is the first fourteen stations of the path, on a track that leads to
-  the first question; the control panel and the route arrive there, with
+  **the fork** (a wall of nine little rooms: the eight questions in any order, and a way to
+  begin; `film/scenes/fork.js`); from a question on to the ones not asked yet, and back to it; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
-  one station), staying goes deeper. One step past the last question a closing station hands it over and goes on to the
+  one station), staying goes deeper. From the fork a closing station hands it over and goes on to the
   Quick-start. **The slide is a film, and the words stand in it** (the owner,
   2026-12-22; there are no cards: `travelling/captions.js` says per place
   where picture and words are): one abstract 3D cartoon (`travelling/film/`, three.js, read

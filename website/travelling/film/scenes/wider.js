@@ -24,14 +24,14 @@
  * same: a stool that gives way, a hand that wants its papers back, on one foot.
  */
 import * as THREE from 'three';
-import { clamp, clay, ease, mix, rim, seg, slab, span } from '../kit.js';
+import { clamp, clay, ease, mix, seg, slab, span } from '../kit.js';
 import { poses, wide } from '../acting.js';
 import { BOX } from '../hero.js';
 import { grips, placed, strides } from '../carry.js';
 import { headcam } from '../headcam.js';
 import { thinker } from '../thinker.js';
 import { SET, packed, parcel } from './packet.js';
-import { bake, together } from './changed-bits.js';
+import { FACE, niche } from '../niche.js';
 import { improv } from '../improv.js';
 import { ENDS, LIVES, bedside, holding, walking } from './wider-acts.js';
 
@@ -53,13 +53,12 @@ const PLACES = [
  * As they stand there, and the one that shows something: that much nearer, and larger, **over the others**. (The
  * owner, 2026-12-23, of rooms kept clear of one another: "That's lame. I want you to solve it through masking
  * magic. If anything increase the hover scale so they intersect even more".) What is in front hides what
- * is behind, whatever goes through whatever: see `masked`. Its outer side stays where it was, so it
+ * is behind, whatever goes through whatever: see niche.js. Its outer side stays where it was, so it
  * grows over its neighbours and never over the words or out of the window.
  */
 const RESTS = 0.92;
 const OPENED = { z: 1.6, s: 1.36 };
 const EYE = 12.7; // how far off the camera is
-const FACE = 0.57; // how far the frame stands before the middle of a room
 /** How large a thing at `z` looks beside one at the front of a room that rests. */
 const nearer = (z) => (EYE + 0.9 - FACE * RESTS) / (EYE - z);
 /** Off the stool, under the box, along with it, down with it; and off, to what comes next. */
@@ -80,66 +79,14 @@ const lasts = (i) => ENDS[WHERE[i]] + 1;
 /** The same per room, for whoever looks in there themselves: at once, and hardly a pause. */
 const lives = WHERE.map((name, i) => improv(LIVES[name], { seed: 21 + i, pause: [0.5, 1.4] }));
 const WAITS_FOR = 2.6; // seconds after they have looked away, before it goes on by itself
-/**
- * THE MASK. The rooms are drawn before everything else, from the back one to the front one, and just before a room
- * is drawn its own outline is punched out of what is there: a solid of its size that has no colour and
- * says "nothing here yet, as far as you can see" (depth 1). Then the room fills it. So no wall, bed or
- * head of another room can come through it, also not while the two are in the same spot. What stands before
- * them all (the recording, whoever carries it) is drawn afterwards, as ever.
- */
-const PUNCH = new THREE.ShaderMaterial({
-  colorWrite: false,
-  depthFunc: THREE.AlwaysDepth,
-  vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: 'void main(){ gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }',
-});
-function masked(g, W) {
-  const hole = slab(W - 0.02, H - 0.02, 1.28, PUNCH, { r: 0.25, bevel: 0.01 });
-  hole.position.set(0, H / 2, -0.11);
-  hole.castShadow = hole.receiveShadow = false;
-  g.add(hole);
-  let is = null;
-  /** `n`: 0 for the one at the back. All of it, at once; what lies over what within a room stays so. */
-  return (n) => {
-    if (n === is) return;
-    is = n;
-    g.traverse((o) => {
-      o.userData.lies ??= o.renderOrder;
-      o.renderOrder = -40 + 4 * n + (o === hole ? -1 : o.userData.lies / 100);
-    });
-  };
-}
-/** A screen with depth: what is on it stands in it. */
-function stage(tone, W) {
-  const g = new THREE.Group();
-  const white = clay('#f3f6fc');
-  const frame = rim(W, H, 0.3, 0.1, white, { r: 0.26 });
-  frame.position.set(0, H / 2, 0.42);
-  const back = slab(W - 0.1, H - 0.1, 0.06, clay(tone), { r: 0.21 });
-  back.position.set(0, H / 2, -0.72);
-  const floor = slab(W - 0.16, 1.1, 0.08, clay('#e8eefa'), { r: 0.05 });
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.set(0, 0.1, -0.12);
-  // One shell from front to back, with the frame's own round corners: nothing of it sticks out.
-  const shell = rim(W - 0.03, H - 0.03, 1.18, 0.07, clay(tone), { r: 0.245 });
-  shell.position.set(0, H / 2, -0.17);
-  const inside = new THREE.Group();
-  inside.position.set(0, 0.14, -0.15);
-  // It stays light in there: its roof and frame give no shadow. (With these soft shadows whatever
-  // receives one gives one too, so both are off.) On the back and the floor the people have theirs.
-  const round = bake(together(frame, shell));
-  round.castShadow = round.receiveShadow = false;
-  g.add(round, bake(together(back, floor)), inside);
-  return { g, inside };
-}
 export default function wider({ scene }) {
   const group = new THREE.Group();
   const acts = [[bedside, '#aebff2'], [walking, '#aed6dc'], [holding, '#bccaf0']].map(([act, tone], i) => {
-    const { g, inside } = stage(tone, PLACES[i].w);
+    const { g, inside, lies } = niche(tone, PLACES[i].w, H);
     group.add(g);
     if (act === bedside) inside.scale.setScalar(0.95); // (the bed is as long as the room is wide)
     const play = act(inside);
-    return { g, play, at: PLACES[i], lies: masked(g, PLACES[i].w) };
+    return { g, play, at: PLACES[i], lies };
   });
   const step_ = slab(9.1, 3.3, UP, clay('#dfe7f7'), { r: 0.3 });
   step_.rotation.x = -Math.PI / 2;

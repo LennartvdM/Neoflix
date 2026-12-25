@@ -18,7 +18,7 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const i = args.indexOf('--top');
 const top = i < 0 ? 12 : Number(args.splice(i, 2)[1]);
-const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units'];
+const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork'];
 const ASKED = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
 const every = [...STORY, ...ASKED.flatMap((s) => [0, 1, 2, 3].map((u) => `${s}:${u}`)), 'yours'];
 const plan = (args.length ? args : every).map((s) => s.split(':')).map(([name, unit = '0']) => ({ name, unit: Number(unit) }));

@@ -11,6 +11,8 @@
  * `beside@3!` comes back to it from the other side: already arrived.
  * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
+ * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
+ * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
@@ -30,6 +32,8 @@ const opt = (name, other) => {
 const at = opt('at', '0,0.6,1.2,1.8,2.4,3,3.6,4.2,5,6,7.5,9').split(',').map(Number);
 const cols = Number(opt('cols', 4));
 const [w, h] = opt('size', '640x400').split('x').map(Number);
+const step = Number(opt('step', 0));
+const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
@@ -55,13 +59,15 @@ stage.size(${w}, ${h}, 1);
       const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };
       // Photographs in it (broll.js) are fetched when they are to be seen: then the same moment once more.
       let loading = 0; DefaultLoadingManager.itemStart = ((was) => (u) => { loading += 1; was(u); })(DefaultLoadingManager.itemStart); DefaultLoadingManager.itemEnd = ((was) => (u) => { loading -= 1; was(u); })(DefaultLoadingManager.itemEnd);
-      window.shoot = async (plan, times) => {
+      window.shoot = async (plan, times, points) => {
         const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
         let next = 0; const took = [];
         // Draws the steps in between too, coarsely, as the site would.
-        const all = [...new Set([...times, ...plan.map((p) => p.at)])].sort((a, b) => a - b);
+        const all = [...new Set([...times, ...plan.map((p) => p.at), ...points.map((p) => p.at)${step ? `, ...Array.from({ length: Math.ceil((Math.max(...times) - plan.at(-1).at + 1) / ${step}) }, (_, i) => +(plan.at(-1).at - 1 + i * ${step}).toFixed(3))` : ''}])].sort((a, b) => a - b).filter((t) => t >= plan[0].at && t <= Math.max(...times));
+        let pointed = 0;
         for (const t of all) {
           while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
+          while (pointed < points.length && points[pointed].at <= t) { stage.picks(points[pointed].name, points[pointed].n); pointed += 1; }
           const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
           const n = times.indexOf(t); if (n < 0) continue;
           for (let i = 0; loading > 0 && i < 40; i += 1) { await new Promise((r) => setTimeout(r, 50)); if (!loading) stage.draw(t); }
@@ -89,7 +95,7 @@ await page.route('http://film.test/**', (r) => { const file = resolve(site, 'pub
 await page.goto('http://film.test/');
 await page.setContent(`<body style="margin:0"><canvas id="sheet" width="${cols * w}" height="${Math.ceil(at.length / cols) * h}"></canvas></body>`);
 await page.addScriptTag({ content: result.outputFiles[0].text });
-const info = await page.evaluate(([p, t]) => window.shoot(p, t), [plan, at]);
+const info = await page.evaluate(([p, t, o]) => window.shoot(p, t, o), [plan, at, points]);
 await page.locator('#sheet').screenshot({ path: out });
 await browser.close();
 console.log(out, info, wrong.length ? `\n✗ ${[...new Set(wrong)].join('\n✗ ')}` : 'no errors');

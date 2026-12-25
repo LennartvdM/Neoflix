@@ -22,6 +22,9 @@ import {
   SEAMS_OPEN_AT,
   START,
   LED_IN,
+  FORK,
+  askedOf,
+  nextAsk,
   CLOSING,
   LAST,
   stationAt,
@@ -125,6 +128,7 @@ function init(start, onStory) {
     told: {}, // the scenes of the film that have been seen
     seen: onStory ? {} : { [`${start.q}:${start.u}`]: true },
     pile: [],
+    path: onStory ? [] : [start.q], // the questions as they were asked, one after another, since the fork: the way back
   };
 }
 
@@ -146,7 +150,9 @@ function reducer(state, action) {
         trail: [...state.trail, [q, u]],
         seen: { ...state.seen, [`${q}:${u}`]: true },
         told: toldBy(state, action.landed),
-        returns: goesBack(nameOf(state), `${q}:${u}`),
+        // On is on, also from the last question to one that was passed over.
+        returns: action.way === 'on' ? false : action.way === 'back' || goesBack(nameOf(state), `${q}:${u}`),
+        path: action.way === 'back' ? state.path.slice(0, -1) : q === state.path.at(-1) ? state.path : [...(state.s === FORK ? [] : state.path), q],
         pile: carry(state, `${q}:${u}`, action.landed),
       };
     }
@@ -1013,13 +1019,12 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
         <h2>{question.question}</h2>
         {narrow ? (
           <span className="trv-console__steps">
-            <button type="button" aria-label="Previous question" disabled={q === 0} tabIndex={tab} onClick={() => onStep(-1)}>
+            <button type="button" aria-label="Previous question" tabIndex={tab} onClick={() => onStep(-1)}>
               ↑
             </button>
             <button
               type="button"
               aria-label="Next question"
-              disabled={q === LAST}
               tabIndex={tab}
               onClick={() => onStep(1)}
             >
@@ -1087,9 +1092,8 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
 
 /**
  * The route: the eight questions in the order a unit meets them, as a
- * line along the bottom. The story is walked along it: going down a
- * question is a stop further on, and the dark marker (with the unit you
- * are in) travels the line. What you have walked is drawn in blue. The four that
+ * line along the bottom, in whatever order they are asked (the fork). The dark marker (with the unit you
+ * are in) travels the line. What you have asked is drawn in blue; the little wall at its beginning goes back to all of them. The four that
  * are one chapter stand closer together, on one strip (CHAPTER in places.js).
  */
 const STOPS = (() => {
@@ -1097,16 +1101,20 @@ const STOPS = (() => {
   const far = inIt.reduce((all, is, i) => [...all, i ? all[i - 1] + (is && inIt[i - 1] ? 0.72 : 1) : 0], []);
   return far.map((x) => x / far.at(-1));
 })();
-function Route({ q, u, seen, shown, onGo }) {
+function Route({ q, u, asked, shown, onGo, onAll }) {
   const at = (i) => `${(STOPS[i] * 100).toFixed(2)}%`;
   const [from, to] = [CHAPTER[0], CHAPTER.at(-1)].map((slug) => STOPS[QUESTIONS.findIndex((one) => one.slug === slug)] * 100);
   return (
     <nav className={`trv-route${shown ? ' shown' : ''}`} aria-label="The questions, in the order a unit meets them">
       <span className="trv-route__chapter" style={{ '--from': `${from}%`, '--wide': `${to - from}%` }} />
       <span className="trv-route__line" />
-      <span className="trv-route__walked" style={{ width: at(q) }} />
+      {/* What was asked, wherever they began: between two of those it is walked. */}
+      {STOPS.slice(1).map((x, i) => <span key={x} className={`trv-route__walked${asked[i] && asked[i + 1] ? ' on' : ''}`} style={{ left: at(i), width: `${((x - STOPS[i]) * 100).toFixed(2)}%` }} />)}
+      <button type="button" className="trv-route__all" onClick={onAll} tabIndex={shown ? 0 : -1} title="All eight questions" aria-label="Back to all eight questions" data-goto={`s:${FORK}`}>
+        <svg viewBox="0 0 20 20" aria-hidden="true">{[3, 8.5, 14].flatMap((y) => [3, 8.5, 14].map((x) => <rect key={`${x} ${y}`} x={x} y={y} width="3.4" height="3.4" rx="1" />))}</svg>
+      </button>
       {QUESTIONS.map((question, i) => {
-        const been = UNITS.some((unit, j) => seen[`${i}:${j}`]);
+        const been = asked[i];
         return (
           <button
             key={question.slug}
@@ -1321,12 +1329,12 @@ export default function Travelling() {
     const name = here.s != null ? `s:${here.s}` : `${here.q}:${here.u}`;
     leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
-  const go = (nq, nu) => {
+  const go = (nq, nu, way) => {
     headingRef.current = null;
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
     setWideAt(null);
-    dispatch({ type: 'go', q: nq, u: nu, landed: litRef.current });
+    dispatch({ type: 'go', q: nq, u: nu, way, landed: litRef.current });
   };
   const toStory = (k) => {
     headingRef.current = null;
@@ -1357,15 +1365,26 @@ export default function Travelling() {
   };
   const take = (axis, d, here) => {
     if (here.s === CLOSING) {
-      if (d < 0) go(here.q, here.u);
-    } else if (here.s != null) {
-      if (here.s + d >= LED_IN) go(START.q, START.u);
-      else toStory(here.s + d);
-    } else if (axis === 'round') go(here.q, roundHub(here.u, d));
-    else if (d < 0 && here.q === 0) toStory(LED_IN - 1);
-    else if (d > 0 && here.q === LAST) toStory(CLOSING);
-    else go(here.q + d, here.u);
+      if (d < 0) toStory(FORK);
+    } else if (here.s === FORK && d > 0) {
+      // Who does not choose gets them in order; and after the eighth, what comes after that.
+      const next = nextAsk(here.seen);
+      if (next != null) go(next, here.u, 'on');
+      else toStory(CLOSING);
+    } else if (here.s != null) toStory(here.s + d);
+    else if (axis === 'round') go(here.q, roundHub(here.u, d));
+    else if (d < 0) {
+      // The way they came: the question before, and before the first the fork.
+      if (here.path.length > 1) go(here.path.at(-2), here.u, 'back');
+      else toStory(FORK);
+    } else {
+      const next = nextAsk(here.seen, here.q);
+      if (next != null) go(next, here.u, 'on');
+      else toStory(FORK);
+    }
   };
+  /** From the fork: into one of the eight, or to what is yours. */
+  const onPath = (n) => (n < QUESTIONS.length ? go(n, stateRef.current.u, 'on') : toStory(CLOSING));
 
   useEffect(() => {
     if (!arriving) return undefined;
@@ -1418,7 +1437,7 @@ export default function Travelling() {
       else if (event.key === 'ArrowDown') step1('along', 1);
       else if (event.key === 'ArrowUp') step1('along', -1);
       else if (event.key === 'Escape' && wideRef.current) setWideAt(null);
-      else if (event.key === 'Escape' && here.s != null) here.s === CLOSING ? go(here.q, here.u) : go(START.q, START.u);
+      else if (event.key === 'Escape' && here.s !== FORK) toStory(FORK); // to all eight, from anywhere
       else if (event.key === ' ' && !onButton) {
         // Space lands you, brings the next depth now, or, stepped back, goes in again.
         if (flightRef.current.hurry) flightRef.current.hurry();
@@ -1505,6 +1524,8 @@ export default function Travelling() {
     };
   }, []);
 
+  const asked = askedOf(seen);
+  const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
@@ -1544,7 +1565,7 @@ export default function Travelling() {
               begins={s === 0}
               back={comesBack}
               flightRef={flightRef}
-              next={onStory ? (s < LED_IN - 1 ? sceneOf(s + 1) : sceneOf(null, START.q)) : q < LAST ? sceneOf(null, q + 1) : sceneOf(CLOSING)}
+              next={onStory && s < FORK ? sceneOf(s + 1) : ahead != null ? sceneOf(null, ahead) : sceneOf(onStory ? CLOSING : FORK)}
               shown={filmed}
               still={reduced || prefersReducedMedia()}
               w={stageW}
@@ -1577,11 +1598,11 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} />}
+          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
-              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, seen)} onGo={go} onStory={toStory} /> : null}
             </div>
           ) : null}
 
@@ -1597,9 +1618,9 @@ export default function Travelling() {
                 Neoflix
               </p>
               {noFilm ? null : <Moves />}
-              <button type="button" className="trv-wayin__skip" onClick={() => (closing ? go(q, u) : go(START.q, START.u))}>
+              {s === FORK ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
-              </button>
+              </button>}
               {closing ? (
                 <Link className={`trv-wayin__on first${lit ? '' : ' later'}`} to={STORY[CLOSING].leads.to} onClick={onLeave}>
                   <span>{STORY[CLOSING].leads.label}</span>
@@ -1607,7 +1628,7 @@ export default function Travelling() {
                 </Link>
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : STORY[s]?.on || 'On'}</span>
+                  <span>{step === 0 ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'Start yourself' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].short.toLowerCase()}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
@@ -1622,7 +1643,7 @@ export default function Travelling() {
             narrow={flow}
             films={!noFilm}
             walked={flow || trail.length > 1}
-            onStep={(d) => go(q + d, u)}
+            onStep={(d) => take('along', d, state)}
             onHome={() => toStory(0)}
             onGo={go}
             depth={depth}
@@ -1639,7 +1660,7 @@ export default function Travelling() {
             <Mini q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
           </Console>
 
-          <Route q={q} u={u} seen={seen} shown={!onStory} onGo={go} />
+          <Route q={q} u={u} asked={asked} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} />
 
           <div className="trv-sr" aria-live="polite">
             {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].lead} ${answerOf(q, u).h} ${answerOf(q, u).b}`}

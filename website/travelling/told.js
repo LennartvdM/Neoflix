@@ -23,6 +23,7 @@ const STORY = {
   wider: 'Three rooms open one by one: a talk at a bedside, somebody learning to walk again, and a baby put into a parent’s arms. In each of them somebody wears the camera.',
   teach: 'The doctor shows others how it is done, on a whiteboard on which the drawings move: the whole story again, in marker.',
   units: 'The same recording in many places: on a tablet, on a computer, on a phone and in a lecture hall.',
+  fork: 'A wall of nine small open rooms, like a page of a comic. In each a few figures do one small thing: look at a screen, ask a nurse something, bend over a cot, tear a leaf off a calendar, water a plant. The last one holds out a camera to you.',
   yours: 'The first table again. A phone on a stand is put down before it to film, and slowly tips over.',
 };
 
@@ -74,7 +75,7 @@ const ANSWERS = {
     'Three things change in one room: the gloves move to a dry table, two people now mean the same thing by one word, and somebody says stop, and all hands halt.',
     'Somebody from Leiden shows what three things from their trolley are for. Somebody from Vienna puts them on theirs.',
     'Two people talk in front of the recording. Somebody pins an empty sheet on the board, for the answer to come.',
-    'Two people talk in front of the recording. Beside them a small plant is watered, and grows.',
+    'People queue up before the recording. One by one they look at it, and then try it on a practice doll, with somebody beside them who has done it before.',
   ],
 };
 

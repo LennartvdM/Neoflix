@@ -303,14 +303,18 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-view.is-going .trv-st { opacity: 0 !important; transition: opacity 0.3s; }
 
 /* ── the route ────────────────────────────────────────────────────── */
-.trv-route { position: absolute; left: 70px; right: 70px; bottom: 14px; height: 80px; z-index: 6; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.4s, transform 0.6s var(--ease); }
+.trv-route { position: absolute; left: 124px; right: 70px; bottom: 14px; height: 80px; z-index: 6; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.4s, transform 0.6s var(--ease); }
 .trv-route.shown { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.2s; }
 /* One chapter: the strip its stops stand on. */
 .trv-route__chapter { position: absolute; top: 19px; height: 57px; left: calc(var(--from) - 64px); width: calc(var(--wide) + 128px); border-radius: 20px; background: rgba(255, 255, 255, 0.42); }
 .trv-route__line,
 .trv-route__walked { position: absolute; left: 0; top: 34px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--dash) 0 14px, transparent 14px 31px); }
 .trv-route__line { right: 0; --dash: rgba(255, 255, 255, 0.85); }
-.trv-route__walked { --dash: rgba(59, 91, 219, 0.55); transition: width 1s cubic-bezier(0.65, 0, 0.35, 1); }
+.trv-route__walked { --dash: rgba(59, 91, 219, 0.55); opacity: 0; transition: opacity 0.8s; }
+.trv-route__walked.on { opacity: 1; }
+.trv-route__all { position: absolute; left: -100px; top: 17px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 13px; padding: 0; background: rgba(255, 255, 255, 0.7); box-shadow: var(--shadow); cursor: pointer; }
+.trv-route__all svg { width: 20px; fill: var(--accent); }
+.trv-route__all:hover { background: #fff; }
 .trv-route__stop { position: absolute; top: 27px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; border: 0; background: none; padding: 0; cursor: pointer; }
 .trv-route__dot { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
 .trv-route__dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 28, 110, 0.22); }
@@ -638,6 +642,19 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* Their room takes them along out of sight; in the same room (another unit) they make way at once. */
 .trv-opens { position: absolute; z-index: 1; padding: 0; border: 0; background: none; border-radius: 22px; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .trv-opens:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* The fork: a room is a way in, with its name in a corner, as a page of a comic has. */
+.trv-opens.path > span { position: absolute; left: 14px; top: 13px; max-width: calc(100% - 28px); padding: 4px 11px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.9); font: 500 15px/1.2 var(--display); color: var(--brand); white-space: nowrap; animation: trv-appear 0.5s 0.3s ease-out backwards; }
+.trv-opens.path.looks { z-index: 3 !important; }
+.trv-opens.path > span { transition: background-color 0.2s, color 0.2s, opacity 0.15s; }
+.trv-opens.path.under > span { opacity: 0; animation: none; }
+.trv-opens.path.looks > span { background: var(--night); color: #fff; }
+.trv-opens.path.asked > span { color: var(--ink-soft); }
+.trv-opens.path.asked.looks > span { color: #fff; }
+.trv-opens.path.asked > span::before { content: ''; display: inline-block; width: 5px; height: 10px; margin: 0 9px 1px 3px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.trv-opens.path.asked.looks > span::before { border-color: #a9f0e6; }
+.trv-opens.path.yours:not(.looks) > span { color: #fff; background: var(--accent); }
+.snug .trv-opens.path > span { left: 11px; top: 10px; font-size: 13.5px; padding: 3px 9px 4px; }
+.upright .trv-opens.path > span { left: 8px; top: 8px; font-size: 19px; padding: 3px 9px 4px; }
 .trv-words.gone { animation: trv-gone 0.8s 0.5s ease-in both; }
 .trv-words.gone.stays { animation: trv-gone 0.35s ease-out both; }
 @keyframes trv-gone { to { opacity: 0; } }
@@ -766,7 +783,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line.published .trv-console__switch { left: 18px; right: auto; top: 146px; }
 .upright .line.published:not(.open) .trv-console__switch { left: auto; right: 20px; top: 54px; }
 .upright .line .trv-console__whole { right: 22px; top: 104px; }
-.upright .trv-route { left: 60px; right: 60px; }
+.upright .trv-route { left: 104px; right: 60px; }
 .upright .trv-route__stop:not(.on) .trv-route__lab { opacity: 0; transition: opacity 0.2s; }
 .upright .trv-route__stop:not(.on):hover .trv-route__lab,
 .upright .trv-route__stop:focus-visible .trv-route__lab { opacity: 1; }

@@ -213,8 +213,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (now) {
         building.lift(unit, t, TURN);
         // How far they are apart is said by the one that comes after; so it is as far back as it was there.
-        const { near } = building.before(name) ? on(roomOf(now.name)) : s;
-        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, near);
+        const { near } = at !== 'start' && building.before(name) ? on(roomOf(now.name)) : s;
+        building.go(name, t, end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end ? 0 : s.waits, near, at === 'start');
       } else {
         building.put(name, unit);
         after.cuts();
@@ -317,7 +317,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const was = on(old.name);
         was.group.visible = out < 1;
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
-        if (out < 1) was.update({ tells: {}, away: 0, trails, short: old.short, t: t - old.start, entered: t - old.from, unit: old.unit, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
+        if (out < 1) was.update({ tells: {}, away: 0, trails, short: old.short, t: t - old.start, entered: t - old.from, unit: old.unit, to: now.name, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
       });
       // On the way, in a window higher than wide.

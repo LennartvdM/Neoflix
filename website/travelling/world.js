@@ -176,6 +176,22 @@ export const START = { q: 0, u: 0 };
  * station the next one shows at the window's edge, with the track to it.
  * The side is whichever has most room clear of the network.
  */
+// The fork: the last sentence, from which the eight questions can be entered in any order (scenes/fork.js).
+export const FORK = STORY.findIndex((beat) => beat.forks);
+/** Which questions have been asked, in whatever unit, of the places that were `seen`. */
+export const askedOf = (seen) => QUESTIONS.map((_, q) => UNITS.some((__, u) => seen[`${q}:${u}`]));
+/**
+ * On from question `q` (from the fork: -1): the next one, round and round, that has not been asked yet. Null: that was
+ * all of them. (The owner, 2026-12-25: "at the end it cycles through the rest and then back to the fork".)
+ */
+export const nextAsk = (seen, q = -1) => {
+  const asked = askedOf(seen);
+  for (let i = 1; i <= QUESTIONS.length; i += 1) {
+    const next = (q + i) % QUESTIONS.length;
+    if (next !== q && !asked[next]) return next;
+  }
+  return null;
+};
 export const LED_IN = STORY.filter((beat) => !beat.closes).length; // sentences on the way in
 export const CLOSING = STORY.findIndex((beat) => beat.closes); // the one past the last question
 export const LAST = QUESTIONS.length - 1;
@@ -349,7 +365,7 @@ export const CAPTION = {
   },
 };
 export const SCENES = {
-  story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'],
+  story: ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork', 'yours'],
   questions: ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'],
 };
 /** What happens in a room we were in already: nobody walks there. */
@@ -696,10 +712,9 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
  */
 export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
 const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
-export function signposts(q, u) {
-  const ways = [
-    q < LAST ? { goto: `${q + 1}:${u}`, tag: 'Next', name: QUESTIONS[q + 1].short } : { goto: `s:${CLOSING}`, tag: 'Next', name: STORY[CLOSING].tag },
-  ];
+export function signposts(q, u, seen = {}) {
+  const next = nextAsk(seen, q);
+  const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the wall' }];
   let right = STAGE.w - SIGN.inset;
   // As many as there is room for: the others are on the route as well.
   return ways.flatMap((way) => {

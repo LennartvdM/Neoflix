@@ -1,0 +1,55 @@
+/**
+ * wall.js — the fork: nine little rooms in a wall, one for every question and one for whoever
+ * wants to begin themselves. How they stand, and what they do when one is pointed at.
+ *
+ * (The owner, 2026-12-25: "The eight questions could be a fork. […] a hover animation (and a scale that
+ * grows the path while shrinking/pushing the rest backward)". And: "The fork shouldn't imply that these are
+ * mutually exlusive choicss so a 4x2 grid […] or a 9x9 and the last one leading to the toolbox".)
+ *
+ * Three rows of three, as a page of a comic: in every row another one is the wide one. Node-safe: captions.js
+ * has the places of the buttons from here, scenes/fork.js the rooms.
+ */
+export const H = 2.2; // how high a room is, before `REST`
+const REST = 0.735;
+const [WIDE, SLIM, GAP] = [4.3, 3.45, 0.17];
+const ROWS = [[WIDE, SLIM, SLIM], [SLIM, WIDE, SLIM], [SLIM, SLIM, WIDE]];
+const ALL = { w: (WIDE + 2 * SLIM + 2 * GAP) * REST, h: (3 * H + 2 * GAP) * REST };
+export const MID = 2.68; // the middle of the wall, above the floor
+const Z = -0.4;
+/** The one pointed at: how much larger, and how much nearer; and what the others do: smaller, further, and out of its way. */
+const OPENED = { s: 0.5, z: 1.5 };
+const YIELDS = { s: 0.13, z: 0.38, aside: 0.2 };
+/** The one that is gone into fills the picture. */
+const ENTERED = { s: 1.1, z: 1.2 };
+
+export const ROOMS = ROWS.flatMap((row, r) => row.map((w, c) => {
+  const left = row.slice(0, c).reduce((all, one) => all + one + GAP, 0);
+  return { w, r, c, x: (left + w / 2) * REST - ALL.w / 2, y: MID + ((1 - r) * (H + GAP)) * REST };
+}));
+
+const [mix, held] = [(a, b, k) => a + (b - a) * k, (v, most) => Math.max(-most, Math.min(most, v))];
+/**
+ * Where all nine are: `near[i]`, how far each is pointed at; `into[i]`, how far it is gone into. Of each: the middle of its
+ * foot (`x`, `y`, `z`) and its size. It grows within the wall: over its neighbours, never over the words.
+ */
+export function standing(near, into = []) {
+  return ROOMS.map((room, i) => {
+    const [n, d] = [near[i], into[i] || 0];
+    let [others, ax, ay] = [0, 0, 0];
+    ROOMS.forEach((o, j) => {
+      if (j === i || !near[j]) return;
+      const [dx, dy] = [room.x - o.x, room.y - o.y];
+      const far = Math.hypot(dx, dy);
+      others = Math.max(others, near[j]);
+      ax += (dx / far) * near[j];
+      ay += (dy / far) * near[j];
+    });
+    others *= 1 - n;
+    const s = REST * (1 + OPENED.s * n - YIELDS.s * others + ENTERED.s * d);
+    const [w, h] = [room.w * s, H * s];
+    // Nearer is larger, and further out: so it stays that much further in.
+    const x = mix(room.x + ax * YIELDS.aside * (1 - n), held(room.x, Math.max((ALL.w * 0.94 - w) / 2, 0)) * mix(1, 0.87, n), n) * (1 - d);
+    const y = mix(room.y + ay * YIELDS.aside * (1 - n), MID + held(room.y - MID, Math.max((ALL.h * 0.96 - h) / 2, 0)) * mix(1, 0.9, n), n);
+    return { x, y: mix(y, MID, d) - h / 2, z: Z + OPENED.z * n - YIELDS.z * others + ENTERED.z * d, s, w, h };
+  });
+}

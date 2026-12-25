@@ -13,6 +13,7 @@ import packet from './packet.js';
 import wider from './wider.js';
 import teach from './teach.js';
 import units from './units.js';
+import fork from './fork.js';
 import recorded from './recorded.js';
 import family from './family.js';
 import staff from './staff.js';
@@ -23,4 +24,4 @@ import room from './room.js';
 import changed from './changed.js';
 import yours from './yours.js';
 
-export const FILM = { moment, beside, offer, rounds, onfilm, desk, notes, peer, plan, together, packet, wider, teach, units, recorded, family, staff, shown, kept, firstlook, room, changed, yours };
+export const FILM = { moment, beside, offer, rounds, onfilm, desk, notes, peer, plan, together, packet, wider, teach, units, fork, recorded, family, staff, shown, kept, firstlook, room, changed, yours };

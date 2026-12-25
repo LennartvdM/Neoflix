@@ -213,6 +213,14 @@ export const STORY = [
     turn: "Each in its own way. Ask them how.",
   },
   {
+    id: "fork",
+    forks: true, // (from here to any of the eight questions, and back to it when they have all been asked)
+    tag: "Eight questions",
+    mark: "Ask",
+    h: "What do you want to ask them?",
+    turn: "Start anywhere.",
+  },
+  {
     id: "yours",
     closes: true,
     tag: "Your unit",
@@ -452,15 +460,19 @@ export const QUESTIONS = [
       {
         h: "We took three things home.",
         from: ["Paper 6"],
-        b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, a new draping checklist.",
-        parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "A new draping checklist."],
+        b: "After five joint sessions: more CO₂ detectors at intubation, ultrasound training for line tips, an updated draping checklist.",
+        parts: ["More CO₂ detectors at intubation.", "Ultrasound training for line tips.", "An updated draping checklist."],
         all: "After five joint sessions.",
       },
       null,
-      null,
+      {
+        h: "Our recordings now teach a course.",
+        b: "We made a 45-minute film of highlights for the advanced newborn resuscitation training. In 16 training days, an estimated 380 people saw it.",
+        under: null,
+      },
     ],
     under: [["Paper 3", "Record, reflect, refine"], ["Paper 6", "Two units"]],
-    edge: "What Philadelphia and Melbourne changed.",
+    edge: "What Philadelphia changed.",
     pages: ["c12", "c13", "c13.3", "c18"],
   },
 ];
