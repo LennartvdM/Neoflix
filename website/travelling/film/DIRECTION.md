@@ -645,8 +645,8 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
 - *Vienna: "We ask, they say so."* Their hands are full: a tower of towels, a tray. So all they
   can do is say it. A nod, and there goes the topmost towel; he catches it, asks on with it in his hand, and lays it back.
   Later both begin to speak, and both stop.
-- *Philadelphia: "We let them know."* He says it, they nod. When someone from
-  elsewhere wants it there is a hand up: first ask.
+- *Philadelphia: "We let them know."* He says it, with a megaphone and from much too near; they hold their ears, and nod. When someone from
+  elsewhere wants it there is a hand up: first ask. That is done without it.
 - *Melbourne: "First a word, then a signature."* A yes, and the camera goes on. A name,
   and the blind goes up; he was a little early, she had not finished.
 

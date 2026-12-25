@@ -58,6 +58,20 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 196 · Telling is loud, asking is not (2026-12-25)
+
+The next of the eight that looked alike: Philadelphia's team. Its page has two different things in one line: providers "are informed
+of video use, and no consent is required"; for external education it is. The picture had the same two nods for both.
+
+Now he tells them with a megaphone (`film/scenes/megaphone.js`), from a head's length away. They lean back, hands over their ears,
+and nod. He stands it on the floor on its mouth, where such things stand. When somebody from elsewhere wants the recording to teach
+with, a hand goes up, and then he *asks*: bent forward, empty-handed. From the second time on they cover their ears as soon as he reaches for it.
+
+- Two things that differ in a word (informed, asked) differ in the picture by how they are done, not by another sign in the balloon.
+- White on white it was a flask from a lab. Colour on the cone, white on the rim, and a loop to carry it by.
+- What a scene has in one unit only needs a rest state in the others (`NO_HORN`, `NO_LOAD`): arriving from another unit crashed on it.
+  A strip from the fork does not show that; one that goes from unit to unit does.
+
 ### 195 · Out loud, because their hands are full (2026-12-25)
 
 All thirty-two answers side by side, each at two moments. Most are a picture of their own by now. The weak spot is a block: "Your
@@ -71,8 +85,8 @@ hand like a waiter, and lays it back. The bottles rattle at the other one's yes.
 - What a sentence says should be the *reason* the picture is as it is. A tick over a head says "yes"; full hands say "out loud".
 - What somebody carries hangs on their own upper body, so it goes along when they lean or walk off; `full: 1` keeps their hands still.
 - Held before him, the towel was behind the pile. Beside his shoulder it is seen.
-- **Next in this block**: Philadelphia's team ("We let them know") and Melbourne's family ("To teach, we don't have to ask") are the
-  two that still look most like the others.
+- **Next in this block**: Philadelphia's team ("We let them know", done in 196) and Melbourne's family ("To teach, we don't have to
+  ask") are the two that still look most like the others.
 
 ### 194 · Vienna had half an answer (2026-12-25)
 

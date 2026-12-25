@@ -15,6 +15,9 @@ const [DEEP, HIGH, THICK, PILE] = [0.7, 0.47, 0.105, 7];
 export const UNDER = { l: asDrawn([-0.24, HIGH - 0.05, DEEP - 0.1]), r: asDrawn([0.24, HIGH - 0.05, DEEP - 0.1]) };
 export const ENDS = { l: asDrawn([-0.42, HIGH + 0.02, DEEP - 0.08]), r: asDrawn([0.42, HIGH + 0.02, DEEP - 0.08]) };
 
+/** Where nobody carries anything. */
+export const NO_LOAD = { k: 0, off: 0, shakes: [0, 0], by: [1.6, 1.2, 0.3], ry: 0.95 };
+
 function towel(tone) {
   const g = new THREE.Group();
   const [body, fold] = [slab(0.56, THICK - 0.012, 0.4, clay(tone), { r: 0.045, bevel: 0.02 }), slab(0.57, 0.014, 0.41, clay('#ffffff'), { r: 0.006, bevel: 0.003 })];
