@@ -59,6 +59,29 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 205 · No, not here (2026-12-25)
+
+**First tried:** turning the phone, now that both ways have a stage: standing
+still, halfway a walk, at the wall, and a tablet as well. All of it holds;
+nothing to do.
+
+**Seen:** "The family sees it" in Philadelphia says "No, not here", and the
+picture had the recording nearly facing the parents, playing, a step
+away from them. On paper its back was to them (by 16 degrees); nobody sees 16 degrees.
+
+**Built:** it now starts straight on, close by. The first time one of them asks,
+whoever is with it shakes their head, walks to its near edge, takes it by the
+edge and turns it away; then stays, turned to the parents. After that a shake of
+the head is enough: done stays done. The hands first missed the edge, because
+the screen hangs at the front of its box (`RIM`), not in the middle.
+The first question came after nine seconds of nothing, which few would wait for:
+now it comes at once (`SOON`).
+
+**Kept.** Melbourne's says the same words with another picture (far off, turned
+away from the start), so these two no longer look alike.
+
+**Learned:** an answer that is a "no" needs somebody doing it, not a prop at an angle.
+
 ### 204 · A phone on its side (2026-12-25)
 
 **Expected:** after the story at phone size, the 32 answers: at 384 wide the
