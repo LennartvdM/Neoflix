@@ -6,6 +6,8 @@
  *
  *   node website/scripts/travelling-clips.mjs <scene[:unit]>[@seconds[!]] … [--from 0] [--for …] [--deep 0.12]
  *
+ * Begin with the place before the one it is about: the first one comes from nowhere, so its first four seconds are left out
+ * (all of the 2026-12-25 round's "collisions" were there), unless it is the story's own beginning or `--from` says otherwise.
  * Without `@seconds` a scene comes 14 seconds after the one before it, and it goes on for 40 after the last.
  * It plays the film at 12 pictures a second without drawing any, and takes of
  * everybody who is in the picture the ground they stand on: a person is round,
@@ -29,7 +31,8 @@ const opt = (name, other) => {
   return i < 0 ? other : args.splice(i, 2)[1];
 };
 const EACH = 14; // seconds at a place
-const [from, lasts, deep] = [Number(opt('from', 0)), Number(opt('for', 0)), Number(opt('deep', 0.12))];
+const asked = opt('from', null);
+const [lasts, deep] = [Number(opt('for', 0)), Number(opt('deep', 0.12))];
 if (!args.length) {
   console.error('[travelling-clips] which scenes? e.g. onfilm desk notes peer');
   process.exit(1);
@@ -41,6 +44,7 @@ const plan = args.map((s) => {
   const [name, unit = '0'] = what.split(':');
   return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : 'start' };
 });
+const from = asked === null ? (plan[0].name === 'moment' || plan[0].at > 0 ? 0 : 4) : Number(asked);
 const names = [...new Set(plan.map((p) => p.name))];
 const { outputFiles } = await build({
   stdin: {

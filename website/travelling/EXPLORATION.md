@@ -58,6 +58,22 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 193 · Each question can be the first (2026-12-25)
+
+Went through every way the fork made possible (after a question the first one not asked yet: 13 new pairs, in two units) with
+the collision logger. It found a dozen, and all of them were its own: the first place it is given comes from nowhere, and in its
+first seconds everybody comes up at once. It leaves those out now. Begun at the fork: nobody through anybody, but for one
+picture here and there (a twelfth of a second). That is also what "leaving `shown`, the recording brushes somebody" was (187).
+
+What was broken was not in the film but in the words. Read in order, the line that leads into a question went on from the one
+before it: "And then everybody does.", "But you're not the only one in it.", "And then there's the family." Whoever comes from
+the fork has not read that one. So none of them leans on another now, and in order they still are a small story: It starts
+with a picture. Somebody goes first. Who gets a chair? You're not the only one in it. It's somebody's child. It has to live
+somewhere. There's one more audience. Was it worth it?
+
+- A change in how one walks is a change in what every sentence may assume. Reading the text aloud, in another order, finds it.
+- **For the owner:** these lines are ours, like the ones before them.
+
 ### 192 · The questions your unit will meet are questions now (2026-12-25)
 
 Under that heading, at the closing station, stood eight answers: "They can say no.", "We ask, they say so.", and from Vienna
@@ -132,7 +148,7 @@ that is what 380 people look like.
 - Under the answer stood "Rests on Paper 3, Paper 6", which it does not. An answer can now say what it rests on itself
   (`under`, null: only their own page).
 - **Next:** the same question for the other answers: `under` belongs to the question, not to the unit. Go through all 32.
-  And: leaving `shown`, the recording brushes somebody for a third of a second (it did before this).
+  (Leaving `shown`, the logger saw the recording brush somebody: that was the logger, 193.)
 
 ### 186 · The fork (2026-12-25)
 
