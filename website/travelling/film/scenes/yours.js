@@ -51,7 +51,7 @@ const walks = poses([
   [0, { x: -1.2, z: 0.55, turn: Math.PI }], [0.55, { turn: Math.PI / 2 }], [0.6, { z: 2.4 }, ease.sine], [1.05, { x: -0.4, z: 2.4 }, ease.sine], [1.5, { z: 1.25 }, ease.sine], [2.6, { z: -0.4 }, ease.sine], [WAITS + ARRIVES - 0.3, {}], [WAITS + ARRIVES + 0.6, { at: 0 }],
 ]);
 /** In from the left, past the front of whoever is still at it: he was not in that room any more. (He grew out of the floor, in between two who were talking.) */
-const comes = poses([[0, { x: -8.2, z: 2.95 }], [0.85, { z: 2.7 }], [1.12, { x: -0.4 }, ease.sine], [1.52, { z: 1.2 }, ease.sine]]);
+const comes = poses([[0, { x: -8.2, z: 2.95 }], [0.85, { z: 2.7 }], [1.12, { x: -0.4 }, ease.sine], [1.52, { z: 1.24 }, ease.sine]]);
 const runs = poses([
   [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],
 ]);

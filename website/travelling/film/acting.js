@@ -14,7 +14,7 @@
  *   hold(rest, [[k, to], …])     one hand: from `rest` to each in turn, as far as k
  */
 import * as THREE from 'three';
-import { ease, mix, asDrawn } from './kit.js';
+import { clamp, ease, mix, asDrawn } from './kit.js';
 
 export function poses(rows) {
   const tracks = {};
@@ -48,4 +48,19 @@ export function grasp({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, t
   stand.updateMatrix();
   return asDrawn(at.set(...to).applyMatrix4(stand.matrix.invert()).divideScalar(size).toArray());
 }
-export const hold = (rest, holds) => holds.reduce((h, [k, to]) => (k > 0.001 ? h.map((v, i) => mix(v, to[i], k)) : h), rest);
+export const hold = (rest, holds) => holds.reduce((h, [k, to]) => (k > 0.001 ? past(h, to, k, Math.sign(rest[0])) : h), rest);
+/**
+ * From the one place to the other (as a scene writes them), `k` of the way, and not through their own head: where the straight
+ * way would, it is a bow, by the front and by the hand's own side (`side`). Everybody's head became that large that nearly
+ * every way up went through it: the hand was pushed out (kit.js), and was on the other side of it from one picture to the next.
+ */
+const ROOM = 0.6; // how far off its middle a hand goes by
+export const past = (from, to, k, side) => {
+  const d = to.map((v, i) => v - from[i]);
+  // (The middle of a head is at 1.2 there, and its height counts for more: see `onBody`.)
+  const [fy, dy] = [(from[1] - 1.2) * 1.4, d[1] * 1.4];
+  const near = clamp(-(from[0] * d[0] + fy * dy + from[2] * d[2]) / (d[0] ** 2 + dy ** 2 + d[2] ** 2 + 1e-6));
+  const off = Math.hypot(from[0] + d[0] * near, fy + dy * near, from[2] + d[2] * near);
+  const bow = Math.max(ROOM - off, 0) * 4 * k * (1 - k) * Math.min(4 * near * (1 - near), 1);
+  return from.map((v, i) => mix(v, to[i], k) + bow * [side * 0.85, 0, 0.5][i]);
+};

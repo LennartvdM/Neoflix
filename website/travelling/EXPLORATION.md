@@ -58,6 +58,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 183. Hands that go round a head
+182 found one hand that went through its own head, by chance. So `travelling-hands.mjs` looks for it now: *flips* (a hand is on another side of its owner's head a fortieth of a second later) and *into* (it is in its owner's body).
+It was not one hand. **83 times** in the whole film, 32 of them by more than 90 degrees, and in every question as the recording is brought in. Three causes, all from the day everybody got a large head (147):
+- **The doctor turned away with a hand still on the recording**, and took hold of it while still turning. Now: let go, then turn; turn, then take hold (`brings.js`).
+- **They stood so close to it that its edge was in their face.** 0.72 off it now, was 0.5.
+- **The straight way from down here to up there is across one's own face.** A hand takes a bow now, by the front and by its own side, and only where the straight way goes through the head (`past` in `acting.js`; `hold` does it by itself, so nearly every reach in the film has it).
+Left: 33 above 45 degrees, 3 above 90, all of them leaps, claps and a spin in a chair. Looked at, and written down in `MEANT`.
+- **Dead end:** pushing the hand out of the head from another point than its middle (`beside` in `kit.js`), in five variants: it changes nothing. The way there was wrong, not the pushing.
+- **Ten pictures a second cannot tell quick from through**: the first count was mostly people who turned round. At forty it can.
+**Kept.**
+
 ### 182. The hand goes round
 The second minute (141) once more, now that everybody has another build: all 47 places, 90 seconds each through the clip logger, and 28 to 88 seconds through the motion logger. Nobody through anybody. One hand on the list that was not a footstep.
 At "What does your team say?" and "What does the family say?" the blind hangs behind the doctor, and the hand took the straight way there: through their own head, in a fifth of a second. **Now** it goes up on its own side and round the back (`around` in `asks.js`, so for both questions and all units), and has a quarter of a second more for it, there and back.

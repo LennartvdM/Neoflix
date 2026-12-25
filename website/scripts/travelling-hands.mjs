@@ -10,6 +10,8 @@
  *
  *   floats   a thing goes the way a hand goes, for half a second or longer, and does not touch it (nor another hand)
  *   covers   a thing close to somebody is before most of a face that is turned to us, for more than two seconds
+ *   flips    a hand on its own owner's head is somewhere else on it a fortieth of a second later (65 degrees or more; a quick wave is 50): it went through (kit.js pushes it out)
+ *   into     a hand is in its own owner's body
  */
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
@@ -37,6 +39,10 @@ const MEANT = [
   [/family:1 (covers|floats) family #9/, 'the mother reads what she signs'],
   [/shown:0 covers shown #4/, 'the copy comes down before him, into his hands'],
   [/changed:1 covers changed #1 #[13]/, 'they take their things off the table'],
+  // (On photographs, 2026-12-25.)
+  [/(packet|peer|plan|notes):0 flips/, 'a leap, or a spin in a chair, with the hands behind it: quick, and round it'],
+  [/(staff:0|family:2) into .*#0 hand r/, 'on its way to the blind, behind him: not to be seen'],
+  [/(family:0|recorded:3) into/, 'against the front of them'],
 ];
 const STORY = ['moment', 'beside', 'offer', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'yours'];
 const ASK = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
@@ -56,7 +62,7 @@ const { outputFiles } = await build({
       const titled = (name, make) => (o) => { const s = make(o); s.group.userData.scene = name; return s; };
       const scenes = { ${names.map((n, i) => `${JSON.stringify(n)}: titled(${JSON.stringify(n)}, s${i})`).join(', ')} };
       window.follow = ({ name, unit, lasts, least }) => {
-        const FPS = 10; const SPAN = 5; let t = 0; let k = 0; const found = {}; const track = new Map();
+        const FPS = 40; const SPAN = 5; let whole = true; let t = 0; let k = 0; const found = {}; const track = new Map(); const near_ = new Map();
         const tell = (kind, who, much) => (found[kind + '|' + who] ??= []).push([t, much]);
         const stage = makeStage(document.createElement('canvas'), { [name]: scenes[name] }, { shadows: 64 });
         const [p, q, dir] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]; const ray = new THREE.Raycaster();
@@ -77,6 +83,20 @@ const { outputFiles } = await build({
             o.children.forEach((x) => walk(x, who));
           };
           scene.children.forEach((o) => walk(o));
+          const hands = people.flatMap((g) => ['hand l', 'hand r'].map((n) => { const h = g.getObjectByName(n); return { g, h, at: new THREE.Vector3().setFromMatrixPosition(h.matrixWorld), r: PALM * size(h) }; }));
+          const inside = (v) => { p.copy(v).project(camera); return Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && p.z < 1; };
+          // Their own head, and their own body.
+          for (const { g, h, at } of hands) {
+            const head = g.getObjectByName('head'); const { body } = g.parts ?? {}; if (!head || !body || !inside(at)) continue;
+            const v = h.position.clone().sub(head.position); const d = v.length(); v.normalize();
+            const was = near_.get(h); near_.set(h, { t, v, d });
+            if (was && t - was.t < 1.5 / FPS && Math.min(d, was.d) < (HEAD.r + PALM) * 1.25) { const turn = (Math.acos(Math.min(1, Math.max(-1, v.dot(was.v)))) * 180) / Math.PI; if (turn > 65) tell('flips', title(g) + ' ' + h.name, turn); }
+            const points = body.geometry.parameters.points; if (!points || !whole) continue;
+            p.copy(at).applyMatrix4(body.matrixWorld.clone().invert());
+            const i = points.findIndex((o, n) => n && (points[n - 1].y - p.y) * (o.y - p.y) <= 0 && Math.max(o.x, points[n - 1].x) > 0.1); if (i < 1) continue;
+            const deep = Math.max(points[i].x, points[i - 1].x) - Math.hypot(p.x, p.z); if (deep > 0.03) tell('into', title(g) + ' ' + h.name, deep);
+          }
+          if (!whole) return; // (the rest ten times a second)
           const boxes = [];
           things.forEach((meshes, o) => {
             const list = meshes.map((m) => { m.geometry.boundingBox || m.geometry.computeBoundingBox(); return m; });
@@ -84,11 +104,9 @@ const { outputFiles } = await build({
           });
           /** How far a point is from a thing: to the boxes of its parts, each in its own measure. */
           const off = (meshes, at) => { let best = 9; for (const m of meshes) { const e = m.matrixWorld.elements; p.copy(at).applyMatrix4(m.matrixWorld.clone().invert()); m.geometry.boundingBox.clampPoint(p, q); p.sub(q); best = Math.min(best, Math.hypot(p.x * Math.hypot(e[0], e[1], e[2]), p.y * Math.hypot(e[4], e[5], e[6]), p.z * Math.hypot(e[8], e[9], e[10]))); } return best; };
-          const hands = people.flatMap((g) => ['hand l', 'hand r'].map((n) => { const h = g.getObjectByName(n); return { g, h, at: new THREE.Vector3().setFromMatrixPosition(h.matrixWorld), r: PALM * size(h) }; }));
           const here = new Map(); [...hands.map((h) => [h.h, h.at]), ...boxes.map((b) => [b.o, b.at])].forEach(([o, at]) => { const was = track.get(o)?.was ?? []; here.set(o, { was: [...was.slice(-SPAN), { k, at }] }); });
           track.clear(); here.forEach((v, o) => track.set(o, v));
           const ago = (o) => { const was = here.get(o).was; return was.length > SPAN && was[0].k === k - SPAN ? was[0].at : null; };
-          const inside = (v) => { p.copy(v).project(camera); return Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && p.z < 1; };
           for (const b of boxes) {
             const from = ago(b.o); if (!from || !inside(b.at)) continue;
             const went = b.at.clone().sub(from); if (went.length() < 0.15) continue;
@@ -117,7 +135,7 @@ const { outputFiles } = await build({
           }
         };
         stage.size(STAGE.w, STAGE.h, shapeStage(1440, 900), arrange(name, unit).film); stage.go(name, unit, 0, 'start');
-        for (k = 0; k < lasts * FPS; k += 1) { t = k / FPS; stage.draw(t); }
+        for (let n = 0; n < lasts * FPS; n += 1) { t = n / FPS; whole = n % 4 === 0; k = Math.floor(n / 4); stage.draw(t); }
         stage.dispose?.(); return found;
       };`,
     resolveDir: site,
@@ -136,7 +154,7 @@ await Promise.all(Array.from({ length: Math.min(todo.length, Math.max(1, os.cpus
     const found = await page.evaluate((o) => window.follow(o), { ...job, lasts, least }); await page.close();
     for (const [key, at] of Object.entries(found)) {
       const [kind, who] = key.split('|');
-      const long = (at.length / 10) * (kind === 'covers' ? 3 : 1); if (long < (kind === 'covers' ? 2 : 0.3)) continue;
+      const long = (at.length / 10) * (kind === 'covers' ? 3 : 1); if (long < ({ covers: 2, flips: 0, into: 0.15 }[kind] ?? 0.3)) continue;
       const why = MEANT.find(([re]) => re.test(`${job.name}:${job.unit} ${kind} ${who}`));
       if (why) judged += 1; if (why && !all) continue;
       lines.push([`${job.name}:${job.unit}`, `${why ? '·' : '✗'} ${kind}  ${`${job.name}:${job.unit}`.padEnd(12)} ${who.padEnd(46)} ${long.toFixed(1)} s, from ${at[0][0].toFixed(1)}  most ${Math.max(...at.map((x) => x[1])).toFixed(2)} at ${at.reduce((a, b) => (b[1] > a[1] ? b : a))[0].toFixed(1)}${why ? `  (${why[1]})` : ''}`]);

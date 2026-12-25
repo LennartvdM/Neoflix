@@ -42,6 +42,7 @@ const OUT_OF = {
   firstlook: { lane: -1.5, clear: { z: -1.5 } }, // before the groups that sit at the back, he as well: deeper is right through them
   staff: { bend: 2.9, clear: { y: 3.3 } }, // (`bend`: he was there already, and goes round behind them that wide)
   family: { bend: 2.9, clear: { y: 3.3 } },
+  shown: { bend: 2.1 },
 };
 /** Going back nobody brings it. Out of here it goes over their heads then: they sit right where it would pass. */
 export const outOf = (name) => (name === 'shown' || name === 'changed' ? { y: 3.3 } : null);
@@ -67,20 +68,21 @@ export function brings(scene, group) {
       // On its left edge: `u` of its half width, `v` of its half height, `z` before it.
       const on = (u, v, z) => [hero.x + (u * (BOX.w / 2) * c + z * n) * hero.s, hero.y + v * (BOX.h / 2) * hero.s, hero.z + (z * c - u * (BOX.w / 2) * n) * hero.s];
       const edge = on(-1, 0, 0);
-      const spot = { x: edge[0] - 0.5, z: edge[2] + 0.12 };
+      const spot = { x: edge[0] - 0.72, z: edge[2] + 0.12 };
       const by = AT[1] + (bend > 2 ? 0.3 : 0); // the long way round takes longer
       const k = seg(t, AT[0], by, ease.sine);
       const start = from ?? { x: FAR, z: lane, turn: Math.PI / 2 };
       // (`behind`: he stays behind it until that second, for whoever is still to go by before it.)
       const there = behind ? behind + 0.5 : by;
       const round = behind ? span(t, AT[0], 0.55, behind, there) : Math.sin(Math.PI * k);
-      const holds = seg(t, there - 0.25 + 0.35 * !from, there + 0.1 + 0.35 * !from);
-      const pushes = holds * (1 - seg(t, stops, stops + 0.3));
+      // (Turned first, and then a hand on it; and off it again before they turn away: else it is behind them, and gets there through their head.)
+      const holds = seg(t, there - 0.1 + 0.2 * !from, there + 0.3 + 0.15 * !from);
+      const pushes = holds * (1 - seg(t, stops, stops + 0.4));
       const pat = span(t, stops + 0.05, stops + 0.25, stops + 0.45, stops + 0.7);
       // The left hand stays on it: off it a little, one pat, and only then down. (It dropped, shot up and dropped within a third of a second.)
-      const pats = holds * (1 - 0.3 * span(t, stops + 0.02, stops + 0.2, stops + 0.24, stops + 0.42)) * (1 - seg(t, stops + 0.42, stops + 0.9));
+      const pats = holds * (1 - 0.3 * span(t, stops + 0.02, stops + 0.2, stops + 0.24, stops + 0.42)) * (1 - seg(t, stops + 0.36, stops + 0.72));
       const off = seg(t, stops + LETS, gone, ease.in);
-      const back = seg(t, stops + LETS - 0.15, stops + LETS + 0.3, ease.sine);
+      const back = seg(t, stops + LETS, stops + LETS + 0.42, ease.sine);
       const x = mix(mix(start.x, spot.x, k), FAR, off);
       // (`lane`: how deep they come in, clear of whoever stands in the room that is left.)
       // (Behind whoever still stands there: the room that is left goes by between him and us.)
@@ -96,7 +98,10 @@ export function brings(scene, group) {
         const rest = [side * 0.4, 0.56 + 0.02 * f.x * side * walks, 0.12 + 0.1 * f.x * side * walks];
         const to = grasp(one, on(-1.0, side < 0 ? 0.0 : -0.45, side < 0 ? 0.1 : 0.3));
         const taps = side < 0 ? pats : pushes;
-        return rest.map((v, i) => mix(v, to[i], ease.sine(clamp(taps))));
+        // (In a bow, out and forward: the straight way from down here to up there is across their own face.)
+        const at = ease.sine(clamp(taps));
+        const bow = 4 * at * (1 - at);
+        return rest.map((v, i) => mix(v, to[i], at) + bow * [side * 0.42, 0, 0.22][i]);
       };
       const [l, r] = [hand(-1), hand(1)];
       who.put({
