@@ -636,7 +636,8 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
 - *Philadelphia: "They agree when they come in."* She signs, the blind goes up. A
   calendar counts to 28: down goes the blind, and he asks again.
 - *Melbourne: "To teach, we don't have to ask."* Two come to learn from it, and nobody is asked. Then
-  someone with a suitcase, open already, for a study; later one for a hall. For each he asks. A yes flies into the case, and shut.
+  someone with a suitcase, open already, for a hall. For that he asks. A yes flies into the case, and shut.
+  Later one for a study: nobody asks the parents, and into the case go forms, until it will not shut.
 - *The doctor has a clipboard*, always, in his left hand on our side (the owner, 2026-12-24); what he does, he does with
   his right. It is also the sheet that is held out and signed.
 - *staff, Leiden: "Three opportunities to opt out."* With the camera in his hand, with the
