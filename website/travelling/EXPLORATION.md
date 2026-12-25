@@ -22,6 +22,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
@@ -57,6 +58,103 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 200 · The ring draws itself while the film is on its way (2026-12-25)
+
+First all thirty-two answers beside each other once more: every one has a picture of its own now. Nothing to do there.
+
+**Then** what nobody had looked at: the first seconds on a phone with a slow line (1.6 Mbit/s). All of it is 667 kB, words and film; that is not
+much. But the pieces were asked for one after the other, and until the film was built the larger half of the window was simply empty.
+
+**Now**
+- the HTML of `/travelling` names the page's chunk and the film's (`filmLinks` in `build-route-html.mjs`), the film's with low priority: they come
+  beside each other, and nothing of it runs any earlier than before. The film is in half a second sooner, the words not a moment later (2.0 s).
+- the ring on the floor is there at once and draws itself, in the page, without three.js (`film/ring.js`): the same ring, seen by the same camera. When
+  the film opens, with its empty room, its own lies exactly over it (10,798 of its 10,951 white pixels at 1440 wide). Then they come and stand in it.
+
+- What is on its way can be announced by the first thing of it, instead of by something that turns round.
+- Most of the waiting here is building, not fetching; how long that takes on a real phone is not known (no graphics card here).
+- Whoever goes on before there is a film: the ring goes, and the next place starts with its words, as it did.
+
+### 199 · What a slow phone gives up (2026-12-25)
+
+**Expected:** the fork is the heaviest place now (a million triangles in nine little rooms), and the owner looks at it on a Galaxy A25. What
+happens there when it cannot keep up? **Seen:** it lost pixels, a quarter at a time, down to under half, *whether that helped or not*. A machine
+that has trouble with the number of things and not with the filling in got a coarse picture that was as slow as before.
+
+**Now** (`film/pace.js`, tried by `scripts/travelling-pace.mjs` on five machines that are not there, in the build):
+
+1. First what nobody sees: the shadows every other frame, and a recording that is only on a screen as well. That is a fifth to a third of all
+   the work (`moment` 356 draw calls to 261, `desk` 425 to 316).
+2. Then pixels, two steps, and then it looks whether that helped. If not: they come back.
+3. Then the shadows. And a steady thirty frames a second is good enough to stay sharp.
+
+And everybody's body has 2,080 triangles instead of 4,608. Beside each other nobody can tell. The fork: 956,000 to 867,000 all in all.
+
+- A picture on a screen may only skip a frame while it is where it was in the window: it is drawn for exactly that place.
+- `travelling-weight.mjs --what 15` tells which shapes the triangles go to; `--thrift` weighs, and `film-strip.mjs --thrift` draws, as on a slow machine.
+- A forgotten import goes through the whole build: only opening the page shows it. So open the page, also after a round that changes nothing one sees.
+- **Not known:** how it runs on the A25 itself. There is no graphics card here. (For the owner.)
+
+### 198 · Four units, and which four (2026-12-25)
+
+The whole story laid out side by side, fifteen stations. It holds. One line had no picture of its own: "Four units already do this. Each in
+its own way" stood over four *devices*, nobody's, with a note in the code that it was not said who they were. And right after it the
+visitor is asked "What do you want to ask them?". Them?
+
+Now they are there, with their names on the floor: Leiden in the hall together, Vienna with a mother at the tablet, Philadelphia alone
+behind a desk, Melbourne one to one with a coach. All four from their own page or a paper, and the same as what they say further on.
+The devices stay as the owner asked for them; what stands on what is ours.
+
+- Nearly everything was there already: a mother instead of a nurse, and a coach beside the one with the phone.
+- With heads this size nothing can be held *before* two people who have their backs to us. Turn them round, and it lies between them.
+- `hair()` is enlarged by its own scale; whoever sets its matrix has to take that along, or it disappears inside the head.
+- A label in the scene went out at 100 from the edge, whatever its width. By its own width now: a name may stand nearer to it than a sentence.
+
+### 197 · Whoever takes it out of the house brings a suitcase (2026-12-25)
+
+The last of the eight that looked alike: Melbourne's family, "To teach, we don't have to ask". There was no teaching in the picture, only
+two visitors who got a copy or did not. And the line in the answer is not between two kinds of visitor, it is between in the house (waiver:
+teaching, quality) and out of it (research, a conference).
+
+Now two juniors come to learn at the screen, he points things out, and the parents are with their child; nobody asks anybody anything.
+Then somebody comes with a suitcase (`film/scenes/suitcase.js`), open before anyone has said yes. For that they *are* asked. The
+recording goes over their head into the case, and shut; or the case goes home empty.
+
+- The half of the sentence that says "not" has to be in the picture too: here, people who learn while nothing is asked.
+- What stands off to the side before it comes in still swings through the room on the way there: a junior went through him. Who comes on
+  foot starts beyond the window (`-AWAY`), not five units from their place.
+- The block of eight is done with: megaphone, full hands, suitcase, three plates, cot and calendar. The next look at all of it: the thirty-two again.
+
+### 196 · Telling is loud, asking is not (2026-12-25)
+
+The next of the eight that looked alike: Philadelphia's team. Its page has two different things in one line: providers "are informed
+of video use, and no consent is required"; for external education it is. The picture had the same two nods for both.
+
+Now he tells them with a megaphone (`film/scenes/megaphone.js`), from a head's length away. They lean back, hands over their ears,
+and nod. He stands it on the floor on its mouth, where such things stand. When somebody from elsewhere wants the recording to teach
+with, a hand goes up, and then he *asks*: bent forward, empty-handed. From the second time on they cover their ears as soon as he reaches for it.
+
+- Two things that differ in a word (informed, asked) differ in the picture by how they are done, not by another sign in the balloon.
+- White on white it was a flask from a lab. Colour on the cone, white on the rim, and a loop to carry it by.
+- What a scene has in one unit only needs a rest state in the others (`NO_HORN`, `NO_LOAD`): arriving from another unit crashed on it.
+  A strip from the fork does not show that; one that goes from unit to unit does.
+
+### 195 · Out loud, because their hands are full (2026-12-25)
+
+All thirty-two answers side by side, each at two moments. Most are a picture of their own by now. The weak spot is a block: "Your
+team" and "The family" are eight times a screen, him with his clipboard, and two who nod. The plainest was Vienna's: "The staff
+involved give us their consent out loud", and nothing in it that made it *out loud*.
+
+So now they have their hands full (`film/scenes/full.js`): the one a tower of towels, the other a tray with bottles. They cannot sign
+and cannot wave; all they can do is say it. A nod, and there goes the topmost towel; he catches it, asks the other one with it in his
+hand like a waiter, and lays it back. The bottles rattle at the other one's yes.
+
+- What a sentence says should be the *reason* the picture is as it is. A tick over a head says "yes"; full hands say "out loud".
+- What somebody carries hangs on their own upper body, so it goes along when they lean or walk off; `full: 1` keeps their hands still.
+- Held before him, the towel was behind the pile. Beside his shoulder it is seen.
+- **Next in this block**: Philadelphia's team ("We let them know", done in 196) and Melbourne's family ("To teach, we don't have to
+  ask") are the two that still look most like the others.
 
 ### 194 · Vienna had half an answer (2026-12-25)
 

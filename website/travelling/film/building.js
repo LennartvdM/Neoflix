@@ -23,6 +23,7 @@
  * look at: it stands in a light haze (haze.js). Who is about (passers.js) looks up as the recording comes by.
  */
 import * as THREE from 'three';
+import { LINE } from './ring.js';
 import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
 import { hazed } from './haze.js';
 import { sideOf } from '../captions.js';
@@ -33,7 +34,6 @@ export const LONG = 30; // from one place to the next, unless it is near (`go`, 
 const MORE = 3; // how much further it is when words stand on the wall at both ends, or there is no room for anybody in between
 const OPEN = 5.5; // half of what is open at a place
 const WALL = { z: -6.6, d: 0.5, h: 7.4 };
-const LINE = { z: 2.05, r: 3.35 }; // the line on the floor, and the ring it runs into at a place
 const FLOOR = 7.9; // from one floor to the next
 const ABOUT = 7; // how many are on their way between two places
 const FREE = [-5.5, -1.6]; // the floor they have, from the ones along the wall to where the screen comes by
@@ -368,7 +368,7 @@ export function makeBuilding() {
   line.material = paint.clone();
   line.material.transparent = true;
   line.position.set(0, 0.012, LINE.z);
-  const ringShape = new THREE.RingGeometry(LINE.r - 0.055, LINE.r + 0.055, 120).rotateX(-Math.PI / 2);
+  const ringShape = new THREE.RingGeometry(LINE.r - LINE.half, LINE.r + LINE.half, 120).rotateX(-Math.PI / 2);
   const rings = [0, 1, 2].map(() => new THREE.Mesh(ringShape, paint));
   group.add(here, other, line, ...rings);
 
@@ -463,7 +463,7 @@ export function makeBuilding() {
       line.visible = off > 0.02;
       rings.forEach((r, i) => {
         r.visible = !!stops[i] && Math.abs(stops[i].x - at.x) < 16;
-        if (r.visible) r.position.set(stops[i].x - at.x, 0.013, LINE.z - LINE.r);
+        if (r.visible) r.position.set(stops[i].x - at.x, LINE.y, LINE.z - LINE.r);
       });
     },
   };

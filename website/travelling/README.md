@@ -119,9 +119,10 @@ coherent to focus on and it makes the site feel more calmer."
   words; an empty room; everything heavy, while nothing moves, each until the
   graphics card says it is done (`done` in `stage.js`); and only then does the clock run and do they
   appear. `data-plays` on the canvas says it does.
+- **Until it is there** the ring on its floor draws itself in the page (`film/ring.js`, no three.js), exactly where the film's own will be.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
-  while it can be seen, and takes fewer pixels, then no shadows, on a
-  machine that cannot keep up. Reduced motion, Save-Data and little memory
+  while it can be seen, and on a machine that cannot keep up it gives something
+  up (`film/pace.js`): first what nobody sees, then pixels, but only if that helps, then the shadows. Reduced motion, Save-Data and little memory
   get one still picture per scene (`still`). Without WebGL there is no
   film and no veil: the page as it was.
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
@@ -130,7 +131,7 @@ coherent to focus on and it makes the site feel more calmer."
   The same for who skips a question, all 56 ways: `node scripts/travelling-hops.mjs [unit]`.
   Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
   What passes behind the words while the film plays: `node scripts/travelling-behind.mjs changed:3 --show out.png`.
-  What a frame costs, in triangles and draw calls, everywhere: `node scripts/travelling-weight.mjs`.
+  What a frame costs, in triangles and draw calls, everywhere: `node scripts/travelling-weight.mjs` (`--what 15`: and which shapes that goes to).
   And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`
   (`story`, `ask`, `back`, `units` or `here` for a part, about a minute each): who or what goes **through** anything
   solid, which thing stands **in** another, what is there or gone at **once**, and whether the recording fills its screen in every window.

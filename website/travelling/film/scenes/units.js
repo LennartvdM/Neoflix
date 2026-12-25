@@ -15,11 +15,14 @@
  * AFTER THAT it goes on, now this, now that (`LIVES`, improv.js). The tablet turns round, and the
  * picture with it, and so do two heads. The phone is too small: further away; no, nearer. Somebody in the hall
  * has a question. The one behind the desk creeps into the screen. And now and then one of them sees us: ask.
- * (Which unit watches how is not said here, nor meant: what they do say is in the eight questions.)
+ * WHICH UNIT WATCHES HOW (since 2026-12-25; each by its own page or a paper, and the same as in the
+ * eight questions): Leiden in a hall, doctors and nurses together; Vienna with the parents too; at
+ * Philadelphia whoever wants to, by themselves; at Melbourne one to one, someone and their coach. (What it
+ * is *on*, a tablet or a phone, is ours.) Their names lie on the floor before them (`captions.js`).
  */
 import * as THREE from 'three';
 import { ON, crowded } from '../outline.js';
-import { HEAD, INK, PALM, ROLE, capGeometry, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
+import { HAIR, HEAD, INK, PALM, ROLE, capGeometry, hair, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
 import { TIES } from '../ties.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
@@ -48,14 +51,20 @@ const TELLS = { x: 0.02, z: -1.75 };
 /** The others: what it is on, how large, and how it is held; recording `take` is on it. */
 const TABLET = { x: -3.3, y: 0.74, z: 1.0, s: 0.27, rx: -0.62, take: 1 };
 const PC = { x: -1.12, y: 1.3, z: -0.95, s: 0.4, turn: -0.12, take: 2 };
-const PHONE = { x: 3.16, y: 0.96, z: 1.52, s: 0.17, turn: 0.62, rx: -0.12, take: 3 };
-/** Who watches: two, one, one. */
-const PAIR = [{ x: -4.02, z: 0.6, tone: ROLE.nurse }, { x: -2.58, z: 0.55, tone: ROLE.doctor }];
-const ALONE = { x: -1.88, z: -0.1, y: 0.16, tone: ROLE.guide };
-const WALKER = { x: 3.66, z: 2.0, tone: ROLE.other };
+const PHONE = { x: 3.12, y: 0.86, z: 2.3, s: 0.19, turn: 0.08, rx: -0.5, take: 3 };
+/** Who watches: a mother and a doctor, one, and one with a coach. */
+const PAIR = [{ x: -4.02, z: 0.6, tone: '#d7e2f3', hair: HAIR.dark }, { x: -2.58, z: 0.55, tone: ROLE.doctor }];
+const ALONE = { x: -1.88, z: -0.1, y: 0.16, tone: ROLE.nurse };
+const WALKER = { x: 3.72, z: 1.8, tone: ROLE.other };
+const COACH = { x: 2.46, z: 1.86, tone: ROLE.guide };
 const TONES = [ROLE.nurse, ROLE.guide, ROLE.doctor, ROLE.other, '#a5b4f5'];
-const FOLK = [...PAIR, ALONE, WALKER, ...SEATS.map((_, i) => ({ tone: TONES[(i * 3 + (i >> 2)) % 5] }))];
-const HALL_FROM = 4;
+const FOLK = [...PAIR, ALONE, WALKER, COACH, ...SEATS.map((_, i) => ({ tone: TONES[(i * 3 + (i >> 2)) % 5] }))];
+const HALL_FROM = 5;
+/** From whoever has the phone to the phone. */
+const HOLDS = ((x, z) => [x / Math.hypot(x, z), z / Math.hypot(x, z)])(PHONE.x - WALKER.x, PHONE.z - WALKER.z);
+/** Whose turn it is, in the order of the units: of what goes on, and of who sees us. */
+const WHOSE = { asks: 0, turns: 1, creeps: 2, squints: 3 };
+const SEES = [1, 2, 0, 3];
 const SMALL = 0.94; // (as everybody is, a little further off)
 
 const LIVES = improv({
@@ -87,6 +96,14 @@ function crowd(who) {
   crowded(heads, { pale: true });
   [caps, ...ties].forEach((m) => crowded(m, { on: ON.cap }));
   crowded(hands, { pale: true });
+  const locks = who.map((p) => {
+    if (!p.hair) return null;
+    const o = hair(p.hair, { bun: true });
+    o.matrixAutoUpdate = false;
+    g.add(o);
+    return o;
+  });
+  const none = new THREE.Matrix4().makeScale(0, 0, 0);
   const c = new THREE.Color();
   who.forEach(({ tone }, i) => {
     bodies.setColorAt(i, c.set(tone));
@@ -116,6 +133,11 @@ function crowd(who) {
     root.updateMatrix();
     put(bodies, i, 0, 0, 0);
     for (const [m, n] of [[heads, i], [caps, i], [ties[i % ties.length], Math.floor(i / ties.length)]]) put(m, n, Math.sin(look) * 0.05, HEAD.y - down * 0.04 + bob, Math.cos(look) * 0.03 + down * 0.09, look, down * 0.5);
+    if (locks[i]) { // hair, and no cap
+      locks[i].matrix.copy(out).scale(locks[i].scale);
+      caps.setMatrixAt(i, none);
+      ties[i % ties.length].setMatrixAt(Math.floor(i / ties.length), none);
+    }
     put(hands, i * 2, ...onBody(l));
     put(hands, i * 2 + 1, ...onBody(r));
   };
@@ -189,7 +211,7 @@ export default function units({ scene }) {
     arrive: ARRIVES,
     waits: WAITS,
     still: JOURNEY + 1.4,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
       const now = again ? 6 + e : t - JOURNEY;
       const life = Math.max(now - 1.6, 0);
@@ -197,6 +219,7 @@ export default function units({ scene }) {
       const T = act.lasts;
       const does = (is, ...when) => (life > 0 && act.is === is ? span(act.k, ...when) : 0);
       const there = left ? 0 : away;
+      if (life > 0 && act.is && act.k > 0.3 && act.k < T - 0.4) tells.now = act.is === 'sees' ? SEES[Math.floor(act.r(1) * 3.99)] : WHOSE[act.is];
       place.position.x = there;
 
       // ── they bring it ──
@@ -244,7 +267,7 @@ export default function units({ scene }) {
       const far = does('squints', 0.4, 1.3, 2.4, 3.0);
       const close = does('squints', 2.4, 3.2, T - 1.3, T - 0.4);
       const reach = 0.36 * far - 0.27 * close;
-      phone.position.set(PHONE.x - Math.sin(PHONE.turn) * reach, PHONE.y + 0.05 * close + 0.012 * Math.sin(clock * 1.1 + 2), PHONE.z - Math.cos(PHONE.turn) * reach);
+      phone.position.set(PHONE.x + HOLDS[0] * reach, PHONE.y + 0.12 * close + 0.012 * Math.sin(clock * 1.1 + 2), PHONE.z + HOLDS[1] * reach);
       phone.updateMatrix();
 
       // ── who watches ──
@@ -285,8 +308,15 @@ export default function units({ scene }) {
       const keys = (x) => grasp(sits, [PC.x - 0.28 + x, 0.67 + 0.02 * Math.sin(clock * 5 + x * 20) * types, PC.z + 0.4]);
       puts(2, sits, [PC.x, PC.y - 0.1, PC.z], { mine: 1, l: keys(-0.18), r: keys(0.18) });
       // And one with a phone.
-      const walker = { x: WALKER.x, z: WALKER.z, turn: PHONE.turn + Math.PI, lean: 0.15 - 0.5 * far + 0.4 * close };
-      puts(3, walker, [phone.position.x, phone.position.y, phone.position.z], { mine: 3, l: grasp(walker, at(phone, 1, -0.3)), r: grasp(walker, at(phone, -1, -0.3)) });
+      const walker = { x: WALKER.x, z: WALKER.z, turn: Math.atan2(...HOLDS), lean: 0.2 - 0.5 * far + 0.4 * close };
+      puts(3, walker, [phone.position.x, phone.position.y, phone.position.z], { mine: 3, l: grasp(walker, at(phone, 1, -0.3)), r: grasp(walker, a.set(0.5, -1.15, 0.05).applyMatrix4(phone.matrix).toArray()) });
+      // Whoever teaches them looks along, and points at it.
+      const coach = { x: COACH.x, z: COACH.z, lean: 0.2 + 0.25 * far };
+      coach.turn = facing([coach.x, coach.z], [PHONE.x, PHONE.z]) - 0.1;
+      const shown = Math.max(span(now, 1.0, 1.6, 2.8, 3.4), does('squints', 0.9, 1.4, T - 2.2, T - 1.6), does('turns', 1.0, 1.6, 3.2, 3.8));
+      puts(4, coach, [phone.position.x, phone.position.y, phone.position.z], {
+        sways: 0.06, l: hold([-0.4, 0.55, 0.12], [[shown, grasp(coach, a.set(-1.1, 0.4 + 0.25 * Math.sin(clock * 2.1), 0.5).applyMatrix4(phone.matrix).toArray())]]),
+      });
       // The hall: it watches; one has a question, and those beside them look round.
       const asker = act.is === 'asks' ? Math.floor(act.r(2) * 11.99) : -1;
       const asks = does('asks', 0.3, 0.8, T - 2.4, T - 1.8);

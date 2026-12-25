@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { makePace } from './pace.js';
+import { ringIn } from './ring.js';
 
 /**
  * The film: one canvas over the whole stage, behind the caption and the
@@ -106,6 +108,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
+  const paceRef = useRef(null);
+  paceRef.current ||= makePace();
   // In the same window the picture glides to another place in it (`GLIDE`
   // seconds, with the journey); in another window it is simply there.
   const glideRef = useRef(null);
@@ -205,22 +209,22 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     if (!ready || !plays || !shown || still) return undefined;
     let raf = 0;
     let last = 0;
-    let slow = 0;
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       timeRef.current += step * flightRef.current.pace;
-      // A machine that cannot keep up gets fewer pixels, then no shadows.
+      // A machine that cannot keep up gives something up (pace.js).
       // Before it is drawn: another size empties the canvas.
-      slow = Math.max(0, slow + (step > 0.03 ? 1 : -1));
-      if (slow > 50) {
-        slow = 0;
-        if (ratioRef.current > 0.6) {
-          ratioRef.current *= 0.75;
+      const gives = step && paceRef.current(step);
+      if (gives) {
+        if (ratioRef.current !== gives.ratio) {
+          ratioRef.current = gives.ratio;
           fitRef.current();
-        } else stageRef.current.shadows(false);
+        }
+        stageRef.current.thrift(gives.thrift);
+        stageRef.current.shadows(gives.shadows);
       }
       if (glideRef.current) stageRef.current.look(placedRef.current());
       stageRef.current.draw(timeRef.current);
@@ -229,5 +233,20 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     return () => cancelAnimationFrame(raf);
   }, [ready, plays, shown, still]);
 
-  return <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />;
+  // Until then: the ring they will stand in, and it draws itself.
+  const [first] = useState(begins);
+  const line = first && !plays ? ringIn(frame) : null;
+  return (
+    <>
+      {line ? (
+        <svg className={`trv-ring${open || !shown || !begins ? ' gone' : ''}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+          <mask id="trv-ring" maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}>
+            <path d={line.round} pathLength="1" fill="none" stroke="#fff" strokeWidth={line.wide} />
+          </mask>
+          <path d={line.ring} fill="#fff" fillRule="evenodd" mask="url(#trv-ring)" />
+        </svg>
+      ) : null}
+      <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
+    </>
+  );
 }

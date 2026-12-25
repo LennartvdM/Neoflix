@@ -100,6 +100,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
   let opens = 0; // 0 where one is, 1 on the way
   let drew = null;
+  let shaded = false; // the shadows, in the last frame (`thrift`)
   let caught = null; // what `shown` was when the visitor moved on
   let frame = { x: 0, y: 0, h: 1 };
 
@@ -132,6 +133,13 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       key.castShadow = yes;
       cel.lines = yes;
       floor.visible = yes;
+    },
+    /** The shadows every other frame, and a recording that is only on a screen as well (headcam.js): nobody sees it. */
+    thrift(yes) {
+      renderer.thrift = yes;
+      if (yes === !key.shadow.autoUpdate) return;
+      key.shadow.autoUpdate = !yes;
+      key.shadow.needsUpdate = true;
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare(name) {
@@ -362,6 +370,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
+      if (!key.shadow.autoUpdate) key.shadow.needsUpdate = !whole && (shaded = !shaded);
       cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
     },
     dispose() {

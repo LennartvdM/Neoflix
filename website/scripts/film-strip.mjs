@@ -3,13 +3,14 @@
  * a scene (or of the passage from one to the next) on the stage's own
  * grey, as one contact sheet.
  *
- *   node scripts/film-strip.mjs <out.png> <scene[:unit]>[@seconds] ... [--at 0,0.5,1,…] [--cols 4] [--size 640x400] [--upright]
+ *   node scripts/film-strip.mjs <out.png> <scene[:unit]>[@seconds] ... [--at 0,0.5,1,…] [--cols 4] [--size 640x400] [--upright] [--thrift]
  *
  *   node scripts/film-strip.mjs a.png moment beside@3 --at 0,1,2,3,3.5,4,5,6
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
  * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
+ * `--thrift`: as on a machine that cannot keep up (film/pace.js). Take `--step 0.034` with it.
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
  * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
@@ -34,6 +35,7 @@ const cols = Number(opt('cols', 4));
 const [w, h] = opt('size', '640x400').split('x').map(Number);
 const step = Number(opt('step', 0));
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
+const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
@@ -53,7 +55,7 @@ const result = await build({
       const SCENES = { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} };
       const canvas = document.createElement('canvas');
       const stage = makeStage(canvas, SCENES, { shadows: 1024 });
-stage.size(${w}, ${h}, 1);
+stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift});
       // Upright: every place as the page frames it on a phone (captions.js).
       const k = ${upright ? `shapeStage(${w}, ${h})` : 0};
       const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };

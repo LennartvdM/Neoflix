@@ -9,25 +9,36 @@
  *     have the right to opt out in hindsight as well".) They have been watching it
  *     together for a while, and one of the two would rather not, after all: a nod,
  *     and it is gone from the screen, the ticks with it.
- *   Vienna: he asks, they say so. Late in it both begin to speak, and stop.
- *   Philadelphia: nobody is asked, they are told. But when somebody from
- *     elsewhere would have it, to teach with, there is a hand up: first ask.
+ *   Vienna: he asks, they say so: out loud, for their hands are full (full.js). A nod,
+ *     and there goes the topmost towel; he catches it. Late in it both begin to speak, and stop.
+ *   Philadelphia: nobody is asked, they are told: with a megaphone, from much too
+ *     near (megaphone.js). But when somebody from elsewhere would have it, to teach
+ *     with, there is a hand up: first ask. And that he does without it.
  *   Melbourne: a word before the camera goes on, and a name on paper before
  *     the blind goes up. (She turns out not to have finished it.)
  */
-import { ROLE, clamp, mix, seg, span } from '../kit.js';
+import { HEAD, ROLE, asDrawn, clamp, ease, mix, onBody, seg, span } from '../kit.js';
 import { reel } from '../life.js';
 import { AWAY, FIRST, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, no, nod, saying, touch, yes } from './asks.js';
+import { ENDS, NO_LOAD, UNDER, makeLoads } from './full.js';
+import { NO_HORN, STANDS, makeHorn } from './megaphone.js';
 
 /** Two more, for the session; and the one from elsewhere. */
 const THIRD = { ...ONE, x: 1.8, z: -1.2, ry: -0.75 };
 const FOURTH = { ...ONE, x: 3.0, z: -1.45, ry: -0.75 };
 const GUEST = { ...ONE, x: -3.35, z: 0.75, ry: 0.9 };
+/** Vienna's two, each with something to carry. */
+const TOWELS = { ...FIRST, x: 2.38 };
+const TRAY = { ...SECOND, x: 3.42, z: 0.5, ry: -0.75 };
 /** (Each as far as the other: who goes off beside somebody does not end up in them.) */
 const gone = (who, side = 1) => ({ ...who, x: side * (AWAY + Math.max(0, side * who.x - 1.8)) });
 /** On foot, from outside the window or to it: `k` 0 there, 1 here. */
 const comes = (who, k, side = 1, back = false) => ({ ...who, x: who.x + side * 5 * (1 - k), ry: k > 0.999 ? who.ry : mix((back ? side : -side) * (Math.PI / 2), who.ry, clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
 const only = (a, b) => [a, b, gone(THIRD), gone(FOURTH), gone(GUEST, -1)];
+
+/** Before his face; and theirs, over their ears. */
+const SPEAKS = asDrawn([0.05, 0.62, 0.74]);
+const EARS = [-1, 1].map((side) => asDrawn([side * (HEAD.r + 0.07), HEAD.y, 0.06]));
 
 const LEIDEN = 20.6;
 const SITS = 16.2; // they are watching it, for as long as that takes
@@ -98,26 +109,42 @@ const PLACES = [
       says: ask.findIndex((_, i) => i <= stop && p > at[i] - 0.3 && p < at[i] + 4.2),
     };
   },
-  // Vienna: by word of mouth
+  // Vienna: by word of mouth. They have their hands full.
   ({ p }) => {
     const [first, second] = [asking(p, 0.4), asking(p, 3.4, 1.4)];
     const both = span(p, 10.2, 10.45, 10.8, 11.3);
     const after = span(p, 11.2, 11.7, 12.3, 12.9);
-    const blind = 1 - seg(p, 6.7, 7.6) + seg(p, 13.4, 14.3);
-    const pulls = Math.max(span(p, 5.95, 6.7, 7.6, 8.25), span(p, 12.75, 13.4, 14.3, 14.8));
-    let [a, b] = [yes(FIRST, p, 2.1), yes(SECOND, p, 5.0)];
-    a = { ...a, ry: a.ry - 0.35 * after, side: a.side + 0.9 * after - 0.2 * both, lean: a.lean + 0.2 * both, r: mixed(a.r, [0.5, 0.85, 0.3], after) };
-    b = { ...b, side: b.side - 0.8 * after, lean: b.lean + 0.2 * both, l: mixed(b.l, [-0.5, 0.85, 0.3], after) };
+    const blind = 1 - seg(p, 7.6, 8.5) + seg(p, 13.4, 14.3);
+    const pulls = Math.max(span(p, 6.85, 7.6, 8.5, 9.15), span(p, 12.75, 13.4, 14.3, 14.8));
+    // She nods, and there goes the topmost. He has it; he asks the other one with it in his hand; and back it goes.
+    const off = seg(p, 2.6, 2.95, ease.in) - seg(p, 6.0, 6.5);
+    const has = span(p, 2.4, 2.8, 6.3, 6.8);
+    const reaches = span(p, 2.4, 2.8, 3.1, 3.5) + span(p, 5.6, 6.0, 6.3, 6.8);
+    let [a, b] = [yes(TOWELS, p, 2.1), yes(TRAY, p, 5.0)];
+    a = { ...a, ...UNDER, full: 1, ry: a.ry + 0.3 * after, side: a.side - 0.3 + 0.7 * after - 0.2 * both, lean: 0.12 * both, tall: a.tall + 0.03 * span(p, 2.6, 2.8, 3.0, 3.3) };
+    b = { ...b, ...ENDS, full: 1, side: b.side - 0.8 * after, lean: 0.1 * both };
+    let doc = doctor({ asks: Math.max(first, second), side: 0.12 * second, pulls, blind });
+    doc = { ...doc, ry: doc.ry - 0.2 * reaches, lean: doc.lean + 0.25 * reaches, down: doc.down + 0.25 * span(p, 2.7, 3.0, 3.2, 3.5) };
+    if (has > 0) doc.r = mixed(doc.r, [0.56, 1.2, 0.46], has);
+    doc = touch(doc, 'r', [1.55, 1.12, 1.1], clamp(reaches));
+    const [c, n] = [Math.cos(doc.ry), Math.sin(doc.ry)];
+    const [x, y, z] = onBody(doc.r);
     return {
-      ...STATE, blind,
-      doc: doctor({ asks: Math.max(first, second), side: 0.12 * second, pulls, blind }),
+      ...STATE, blind, doc,
+      load: { k: 1, off, shakes: [span(p, 2.2, 2.4, 2.8, 3.6) + 0.6 * both + 0.5 * span(p, 6.4, 6.5, 6.6, 7.2), span(p, 5.1, 5.3, 5.7, 6.4) + 0.6 * both], by: [doc.x + x * c + z * n, y + 0.15, doc.z - x * n + z * c], ry: doc.ry },
       say: { doc: { asks: Math.max(first, second) }, 0: { yes: saying(p, 2.1), shows: both * 0.9 }, 1: { yes: saying(p, 5.0), shows: both * 0.9 } },
       folk: only(a, b),
     };
   },
   // Philadelphia: they are told
-  ({ p }) => {
-    const told = span(p, 0.4, 0.75, 2.4, 2.8);
+  ({ p, n }) => {
+    const told = span(p, 1.25, 1.45, 2.7, 3.0);
+    const takes = span(p, 0.1, 0.55, 3.85, 4.25); // his hand is where it stands
+    const up = span(p, 0.6, 1.15, 3.05, 3.7);
+    // The first time they had not seen it coming.
+    const ears = span(p, n ? 0.5 : 1.35, n ? 0.95 : 1.6, 3.0, 3.5);
+    const loud = span(p, 1.25, 1.5, 2.6, 3.1);
+    const back = span(p, 1.3, 1.65, 3.5, 4.2);
     const here = p < 9 ? seg(p, 4.6, 6.4) : 1 - seg(p, 13.4, 15.2);
     const wants = span(p, 6.5, 6.9, 8.4, 8.8);
     const goes = 0.22 * seg(p, 7.4, 8.1) + 0.78 * seg(p, 12.0, 13.0) - seg(p, 14.2, 15.6);
@@ -125,17 +152,22 @@ const PLACES = [
     const ask = asking(p, 9.2, 1.5);
     const pushes = Math.max(span(p, 6.9, 7.4, 8.1, 8.6), span(p, 11.6, 12.0, 13.0, 13.4), span(p, 13.9, 14.2, 15.6, 15.9));
     const box = { ...SCREEN, x: SCREEN.x - 0.5 * goes, z: SCREEN.z + 0.3 * goes };
-    let doc = doctor({ asks: Math.max(ask, told), x: 1.05 - 0.45 * goes, z: 0.3 + 0.2 * goes, side: -0.75 * Math.max(wants, pushes) * (1 - ask), box });
+    let doc = doctor({ asks: ask, x: 1.05 - 0.45 * goes, z: 0.3 + 0.2 * goes, side: -0.75 * Math.max(wants, pushes) * (1 - ask), box });
     doc = touch(doc, 'r', [box.x + 1.5, 1.2, box.z + 0.55], pushes);
-    let [a, b] = [yes(FIRST, p, 10.9), yes(SECOND, p, 11.2)];
-    a = { ...a, down: a.down + nod(p, 1.6), lean: a.lean + 0.25 * stop, tall: a.tall + 0.06 * stop, l: mixed(a.l, [-0.4, 1.6, 0.3], stop) };
-    b = { ...b, down: b.down + nod(p, 2.0) };
+    doc = { ...touch(doc, 'r', [STANDS[0], STANDS[1], STANDS[2]], takes), lean: doc.lean + 0.4 * takes * (1 - up) + 0.12 * loud, side: doc.side + 0.35 * takes * (1 - up), down: doc.down + 0.35 * takes * (1 - up) };
+    doc.r = mixed(doc.r, SPEAKS, up);
+    const [c, s] = [Math.cos(doc.ry), Math.sin(doc.ry)];
+    const [hx, hy, hz] = onBody(doc.r);
+    let [a, b] = [yes(FIRST, p, 10.9), yes({ ...SECOND, x: 3.12, z: 0 }, p, 11.2)];
+    [a, b] = [a, b].map((who, i) => ({ ...who, l: mixed(who.l, EARS[0], ears), r: mixed(who.r, EARS[1], ears), x: who.x + (i ? 0 : 0.2) * back, z: who.z - (i ? 0.12 : 0.02) * back, lean: who.lean - (i ? 0.28 : 0.45) * loud, down: who.down + 0.12 * loud + nod(p, 3.4 + 0.3 * i) }));
+    a = { ...a, lean: a.lean + 0.25 * stop, tall: a.tall + 0.06 * stop, l: mixed(a.l, [-0.4, 1.6, 0.3], stop) };
     const guest = comes(GUEST, here, -1, p > 9);
     return {
       ...STATE, box, doc,
+      horn: { k: 1, up, ry: doc.ry, at: takes > 0.999 ? [doc.x + hx * c + hz * s, hy + 0.16 * up, doc.z - hx * s + hz * c] : STANDS },
       say: { doc: { shows: told, asks: ask }, 0: { yes: saying(p, 10.9) }, 1: { yes: saying(p, 11.2, 1.2) }, 4: { shows: wants } },
       folk: [a, b, gone(THIRD), gone(FOURTH), { ...guest, lean: 0.3 * wants, down: nod(p, 12.4), r: mixed(guest.r, [0.35, 0.95, 0.5], wants), l: mixed(guest.l, [-0.35, 0.95, 0.5], wants) }],
-      cam: { ...STATE.cam, x: 0, tx: 0.05, z: 13 },
+      cam: { ...STATE.cam, x: 0.3, tx: 0.35, z: 13 },
     };
   },
   // Melbourne: a word, then a signature
@@ -174,6 +206,15 @@ const TOLD_AGAIN = [
 ];
 
 export default ({ scene }) => asked({
-  scene, name: 'staff', journey: 5.2, still: 5.2 + 13.9, places: PLACES, reels: TOLD_AGAIN,
+  scene, name: 'staff', journey: 5.2, still: 5.2 + 13.9, places: PLACES.map((place) => (it) => ({ horn: NO_HORN, load: NO_LOAD, ...place(it) })), reels: TOLD_AGAIN,
   folk: [{ tone: ROLE.nurse, size: 1.04 }, { tone: ROLE.guide, size: 1.08 }, { tone: ROLE.other }, { tone: ROLE.nurse }, { tone: ROLE.guide, size: 1.05 }],
+  props(group, film, wanted, people) {
+    const loads = makeLoads(group, people);
+    const horn = makeHorn();
+    group.add(horn);
+    return (s, { much, clock }) => {
+      loads.draw(s.load, clock, much);
+      horn.draw(s.horn, much);
+    };
+  },
 });

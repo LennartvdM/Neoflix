@@ -381,6 +381,26 @@ function legacyRedirects() {
   return lines.join('\n') + '\n';
 }
 
+/* ── The film of /travelling ────────────────────────────────────────
+   The page asks for its chunks one after the other: the app, then the
+   page, then (when that is up) the film. Its HTML names them all, so they
+   come beside each other; the film's last (`low`), and nothing of it runs
+   before the page asks for it (travelling/film/Film.jsx). */
+async function filmLinks(outDir) {
+  const names = await fs.readdir(path.join(outDir, 'assets')).catch(() => []);
+  const page = names.find((name) => /^Travelling-\w+\.js$/.test(name));
+  if (!page) return '';
+  const code = await fs.readFile(path.join(outDir, 'assets', page), 'utf8');
+  const film = [...new Set([...code.matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1]))];
+  if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
+  const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
+  return [
+    `<link rel="modulepreload" crossorigin href="/assets/${page}">`,
+    styles && `<link rel="preload" as="style" href="/assets/${styles}">`,
+    ...film.map((name) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/assets/${name}">`),
+  ].filter(Boolean).map((link) => `    ${link}\n`).join('');
+}
+
 async function main() {
   const outDir = parseOutDir();
   const templatePath = path.join(outDir, 'index.html');
@@ -408,6 +428,7 @@ async function main() {
       .map((slug) => `/toolbox/${slug}`),
   ];
 
+  const film = await filmLinks(outDir);
   const sitemapPaths = [];
   for (const routePath of routePaths) {
     const meta = resolveRouteMeta(routePath, {
@@ -421,6 +442,7 @@ async function main() {
     // duplicate-content signal.
     if (meta.canonical === canonicalUrl(routePath)) sitemapPaths.push(routePath);
     let html = applyMeta(template, meta);
+    if (routePath === '/travelling') html = html.replace('  </head>', `${film}  </head>`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
     if (routePath === '/') {
       html = withJsonLd(html, siteJsonLd());
     } else if (routePath === '/publications') {

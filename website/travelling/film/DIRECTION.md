@@ -502,12 +502,13 @@ the chapter below (staff, family, kept, shown); then what came of it, changed.
 screens don't convey any message at all … use different devices".)
 - *Journey.* They fetch the recording from behind the whiteboard and hang it
   on the bare foot in a small lecture hall.
-- *Place.* The same recording, four ways: two bend over a tablet, one is alone
-  behind a desk, a hall watches together, one has it on the phone. Which unit
-  watches how is not said, and not meant.
+- *Place.* The same recording, in four units, their names on the floor before them (since 2026-12-25; until
+  then it was four devices, and nobody's). How each of them watches is from their own page or a paper, the same as in the
+  questions after it; what it is *on* is ours. Leiden: a hall, together. Vienna: a mother and a doctor over a tablet
+  (parents watch too). Philadelphia: whoever wants to, alone, behind a desk. Melbourne: one to one, someone with a coach, on the phone.
 - *It lives on:* the tablet is turned and so are two heads; the phone is too
   small, further off, no, nearer; somebody in the hall has a question; the one at the
-  desk creeps into the screen; one of them sees us.
+  desk creeps into the screen; one of them sees us. The name of whoever's turn it is stands out.
 
 ### recorded: "What do you record?"
 (Until 2026-12-23 a loose frame went over a pale room. The owner: "This slide
@@ -570,8 +571,7 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   camera; they turn round and look at themselves. The one who guides stands
   beside them, a little back. Then they decide: a row of seats for the
   others, or the screen off.
-- *Vienna: "On one locked computer."* The blind comes down and there hangs a lock. A colleague tries four numbers; it shakes
-  its head. Somebody of the team types, they politely look the other way, and by the time they dare to look it is shut.
+- *Vienna: not said.* The recording on pause, an empty seat before it. Somebody comes by, looks round for whoever it is for (at us, too), sets the seat straight, and goes. The next one thinks it was not.
 - *Philadelphia: "Whoever wants to."* Several come and go: one sits down
   before it alone, in his own time; others walk on to a group.
 - *Melbourne: "One to one."* Two seats, two people, the recording between
@@ -634,8 +634,8 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   it goes back; now and then it is a no, and that one is covered.
 - *Philadelphia: "They agree when they come in."* She signs, the blind goes up. A
   calendar counts to 28: down goes the blind, and he asks again.
-- *Melbourne: "To teach, we don't have to ask."* It plays. Someone comes for a study, someone for a
-  hall; for each he asks. A yes is a small copy to take along.
+- *Melbourne: "To teach, we don't have to ask."* Two come to learn from it, and nobody is asked. Then
+  someone with a suitcase, open already, for a study; later one for a hall. For each he asks. A yes flies into the case, and shut.
 - *The doctor has a clipboard*, always, in his left hand on our side (the owner, 2026-12-24); what he does, he does with
   his right. It is also the sheet that is held out and signed.
 - *staff, Leiden: "Three opportunities to opt out."* With the camera in his hand, with the
@@ -643,10 +643,11 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   third time she looks at us first.) In one round of three somebody says no: the
   blind stays down. No blame, no drama. And three is how often he asks, not where it ends (the owner: "people have the right to
   opt out in hindsight as well"): they are all watching it, and one of them would rather not after all. A nod, and it is gone.
-- *Vienna: "We ask, they say so."* The one says it, the other says it. Later both begin
-  to speak, and both stop.
-- *Philadelphia: "We let them know."* He says it, they nod. When someone from
-  elsewhere wants it there is a hand up: first ask.
+- *Vienna: "We ask, they say so."* Their hands are full: a tower of towels, a tray. So all they
+  can do is say it. A nod, and there goes the topmost towel; he catches it, asks on with it in his hand, and lays it back.
+  Later both begin to speak, and both stop.
+- *Philadelphia: "We let them know."* He says it, with a megaphone and from much too near; they hold their ears, and nod. When someone from
+  elsewhere wants it there is a hand up: first ask. That is done without it.
 - *Melbourne: "First a word, then a signature."* A yes, and the camera goes on. A name,
   and the blind goes up; he was a little early, she had not finished.
 
@@ -685,8 +686,8 @@ child only.)
 (Until 2026-12-23 the days were beads in rings and the years were rings on the floor.
 "Very cerebral", as the gates were. **Time is a calendar now** (`calendar.js`):
 a leaf is torn off, comes down, and lies there.)
-- *Vienna: not said.* A calendar with nothing on it, looked after all the same: somebody dusts it, sneezes, and
-  up goes the leaf. Nothing under it either. They pat it flat, do the recording's edge too, and go.
+- *Vienna: "On one locked computer."* The blind comes down and there hangs a lock. A colleague tries four numbers; it shakes
+  its head. Somebody of the team types, they politely look the other way, and by the time they dare to look it is shut.
 - *Philadelphia: "A month, or a little longer."* Two recordings, a calendar beside each. The
   leaves fly off. At the last one its recording lets go of itself; or the
   parents say yes, and it begins again at 1.

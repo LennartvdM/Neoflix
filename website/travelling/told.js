@@ -22,7 +22,7 @@ const STORY = {
   packet: 'The recording stands on the table with a ribbon round it. A copy goes into a bookcase, and a globe turns above them.',
   wider: 'Three rooms open one by one: a talk at a bedside, somebody learning to walk again, and a baby put into a parent’s arms. In each of them somebody wears the camera.',
   teach: 'The doctor shows others how it is done, on a whiteboard on which the drawings move: the whole story again, in marker.',
-  units: 'The same recording in many places: on a tablet, on a computer, on a phone and in a lecture hall.',
+  units: 'The same recording in four units. In Leiden a full hall watches it together. In Vienna a mother and a doctor bend over a tablet. In Philadelphia somebody watches alone, at a computer. In Melbourne somebody has it on a phone, with their coach beside them.',
   fork: 'A wall of nine small open rooms, like a page of a comic. In each a few figures do one small thing: look at a screen, ask a nurse something, bend over a cot, watch the leaves come off a calendar, reach for a box that is just too high. The last one holds out a camera to you.',
   yours: 'The first table again. A phone on a stand is put down before it to film, and slowly tips over.',
 };
@@ -49,15 +49,15 @@ const ANSWERS = {
   ],
   staff: [
     'The doctor, with a clipboard, asks two colleagues three times: before recording, after it, and before others come to watch. For every yes there is a tick. After a no the blind before the recording stays down.',
-    'The doctor asks two colleagues, and they say it aloud.',
-    'Nobody is asked, they are told. When somebody from elsewhere wants the recording to teach with, a hand goes up: first ask.',
+    'The doctor asks two colleagues who have their hands full, one with a pile of towels, one with a tray. They say it aloud. The topmost towel slides off at the nod; the doctor catches it and lays it back.',
+    'Nobody is asked, they are told: the doctor does it with a megaphone, from very near, and they hold their hands over their ears. When somebody from elsewhere wants the recording to teach with, a hand goes up: first ask. That the doctor does without the megaphone.',
     'A word before the camera goes on, and a name on paper before the blind goes up.',
   ],
   family: [
     'The recording shows only hands, and the parents are not asked. When the mother is in the picture herself, the blind goes down, and they are asked first.',
     'The parents get a sheet to read. Mostly they give it back. Now and then it is a no, and that recording is covered.',
     'The parents sign when they come in. The days go by, and after twenty-eight they are asked again.',
-    'The recording plays, and nobody is asked. Whoever wants it for a study or for a hall has to ask for that.',
+    'Two come to learn from the recording, and the parents are not asked. Then somebody comes with a suitcase, open already, who wants to take it along for a study, and later another one for a hall. For that they are asked. After a no the suitcase goes home empty.',
   ],
   kept: [
     'A recording with a face in it dissolves. The one with only hands goes into a drawer that will not stay shut.',

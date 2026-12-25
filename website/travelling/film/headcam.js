@@ -609,6 +609,7 @@ function recorder(outer) {
     camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
   };
   let frame = null;
+  const fits = []; // where in the window each was when it was drawn last
   /** Once it is only a screen, only what is on that has to be drawn: on a phone a quarter of the window. */
   const part = () => {
     if (look.all.value > 0) return null;
@@ -744,7 +745,15 @@ function recorder(outer) {
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
         // With one or two of them there is time for every picture; more take turns.
-        const due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
+        let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
+        if (renderer.thrift && due) {
+          if (n === 0) aim(n, stage, ratio);
+          // A machine that cannot keep up (pace.js): a picture that is on a screen goes at half the speed. But not while it is
+          // also somewhere else in the window than it was: then what was drawn does not fit any more.
+          const at = n ? 'there' : [stage.x, stage.y, stage.w, stage.h, stage.tall, ratio, look.all.value, look.fish.value].join();
+          due = at !== fits[n] || (n ? n % 2 === turn4 % 2 : look.all.value > 0 || turn4 % 2 === 0);
+          fits[n] = at;
+        }
         if (!due && Math.abs(clock - last[n]) < 0.12) return;
         last[n] = clock;
         aim(n, stage, ratio);
