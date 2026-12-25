@@ -16,6 +16,7 @@ import { cellOf, isSnug, STAGE } from './world.js';
  */
 const headlineOf = (q, u) => answerOf(q, u).brief ?? answerOf(q, u).h; // (`brief`: where the title is too long for a room)
 const BOX = { x: 40, y: 100, foot: 116, name: 104, roof: 46, open: 330 };
+const LOW = { y: 76, foot: 62, roof: 30 }; // a phone on its side
 const TOWER = { x: 40, y: 124, foot: 116, nr: 52, roof: 40, open: 1.7 }; // `open`: times as high as the others
 
 export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onGo, onIn }) {
@@ -29,12 +30,13 @@ export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onG
   const floor = (h - BOX.roof) / UNITS.length;
   const middle = { x: BOX.name + q * small + BOX.open / 2, y: BOX.roof + (UNITS.length - 1 - u + 0.5) * floor };
   const columns = QUESTIONS.map((_, i) => `${i === q ? BOX.open : small}px`).join(' ');
-  const tower = isSnug();
-  const high = STAGE.h - TOWER.y - TOWER.foot;
-  const row = (high - TOWER.roof) / (QUESTIONS.length - 1 + TOWER.open);
+  const tower = isSnug() || STAGE.lying;
+  const { y, foot, roof } = STAGE.lying ? LOW : TOWER;
+  const high = STAGE.h - y - foot;
+  const row = (high - roof) / (QUESTIONS.length - 1 + TOWER.open);
   const wing = (w - TOWER.nr) / UNITS.length;
   const box = tower
-    ? { left: TOWER.x, top: TOWER.y, width: w, height: high, gridAutoFlow: 'column', transformOrigin: `${TOWER.nr + (u + 0.5) * wing}px ${TOWER.roof + (q + TOWER.open / 2) * row}px`, gridTemplateColumns: `${TOWER.nr}px repeat(${UNITS.length}, ${wing}px)`, gridTemplateRows: `${TOWER.roof}px ${QUESTIONS.map((_, i) => `${row * (i === q ? TOWER.open : 1)}px`).join(' ')}` }
+    ? { left: TOWER.x, top: y, width: w, height: high, gridAutoFlow: 'column', transformOrigin: `${TOWER.nr + (u + 0.5) * wing}px ${roof + (q + TOWER.open / 2) * row}px`, gridTemplateColumns: `${TOWER.nr}px repeat(${UNITS.length}, ${wing}px)`, gridTemplateRows: `${roof}px ${QUESTIONS.map((_, i) => `${row * (i === q ? TOWER.open : 1)}px`).join(' ')}` }
     : { left: BOX.x, top: BOX.y, width: w, height: h, transformOrigin: `${middle.x}px ${middle.y}px`, gridTemplateColumns: `${BOX.name}px ${columns}`, gridTemplateRows: `${BOX.roof}px repeat(${UNITS.length}, ${floor}px)` };
   const order = tower ? [...UNITS.keys()] : [...UNITS.keys()].reverse();
   return (

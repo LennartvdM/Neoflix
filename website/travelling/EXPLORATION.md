@@ -59,6 +59,67 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 204 · A phone on its side (2026-12-25)
+
+**Expected:** after the story at phone size, the 32 answers: at 384 wide the
+heads have grown, so something will have fallen off the glass.
+
+**Seen:** one of 32 did (Leiden's "Keeping it", the lead doctor cut in half
+at the left; `SIDES` moves it). But held on its side nothing was cut off and
+nothing could be read either: the desk's stage at half its size, labels
+and links at 6 px, the body text at 9. No sweep looked at that window.
+
+**Built:** a third stage beside the wide and the upright one, `lying`: 560
+high instead of 730. The words go down the side they are on anyway, the picture
+gets the rest, labels in the scene become lines under the text (as
+upright), the bar is one line, the route its dots. "All four" uses the
+rows layout, which fits it exactly: four units wide, eight lines high. The closing's cards lie beside
+its words instead of under them.
+
+**Kept.** At 832×360 the body text went from 9.4 to 12.9 px, the smallest
+letter from 5.7 to 9.6.
+`travelling-sweep` has the window (`lying`) in `phone` and in `tale`.
+It also serves a browser zoomed far in, whose window is as low.
+
+**Learned:** a screen nobody measures is a screen nobody has seen; "nothing
+falls off" is not the same as "it can be read".
+
+### 203 · Who is slow keeps the line (2026-12-25)
+
+Walked the story on a phone's screen, and the last stretch (all eight, the wall, the end). Both hold. But on this slow machine the film had gone to its last
+resort (`pace.js`), and there nobody had an outline any more: the one the owner picked. It went out with the shadows, by a switch from before there was one.
+
+**Now** people keep theirs, always: it is drawn with them, and does not need the sheet the other line is made on. Without the shadows a frame is still half the
+work (`travelling-weight.mjs --bare`: `units` 609k triangles instead of 1177k). And as that is so much, the shadows go before the last cut in pixels, the one that looks blurred.
+
+- What a slow machine gives up is a design too: look at every step of it, not at the numbers only. `film-strip.mjs --bare` shows the last one.
+- `packet` on a phone was as wide as any other: the other group fell off its left side. It has a line in `SIDES` now.
+
+### 202 · Where it goes is to be seen (2026-12-25)
+
+Walked the whole story as a visitor, a few seconds in every place. It reads. The one picture that was hard to parse was "Pack up what you learned": three
+copies leave the table, and two of the three places they go to were behind the people at it. The other group had only half their heads above somebody's, and the
+shelf was behind a cap. (It was made before the heads grew by 70%.)
+
+**Now** the other group comes up out of the floor on a round step, as the hall does, and it is handed up to them; they hold it low, so that one sees three faces bent over
+it. And in the cabinet it goes on the empty shelf above the books. Their labels moved up along with them.
+
+- What is behind people has to be higher than people. Heads this large are a wall.
+- `travelling-hands` said it at once: a gift held at chest height by somebody on a step hides their face.
+
+### 201 · Who else can be asked this (2026-12-25)
+
+Walked it as a visitor: from the wall into "The room", to the right along the units, on, and back to the wall. It holds together; but that four units answer
+the *same* question, which is what this part is made of, was only to be seen from four small names in the panel. At the foot stood one way on: the next question.
+
+**Now** there are two signposts: "Same question · Ask Vienna →" and "Next · Your team ↓". The arrows are the keys that do it. The first names
+the nearest unit you have not heard about this one, and is gone when you have heard all four: then only the next question is left.
+
+- "We do three things differently" lost its third label under the new one: that picture is a little smaller and higher now. Upright both stand 14 px lower.
+- The sweep found two more: a low window (780), and one as narrow as a phone, where there is room for one sign only: the names of the units are above it there.
+- And what no sweep sees: with that picture higher, the colleague who comes by with the camera on walked through the last line of the words. Those are a little higher now too.
+- Not a list of the other three: the names are in the panel already. One invitation is enough.
+
 ### 200 · The ring draws itself while the film is on its way (2026-12-25)
 
 First all thirty-two answers beside each other once more: every one has a picture of its own now. Nothing to do there.

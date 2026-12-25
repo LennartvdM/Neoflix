@@ -45,11 +45,12 @@ export const SET = { x: -0.32, y: TABLE.y + (BOX.h * S) / 2, z: TABLE.z + 0.1, r
 let tiedUp = true;
 export const packed = () => tiedUp;
 const SMALL = 0.2;
-const GROUP = { x: -3.45, z: -2.3 };
+/** What is behind the table is seen over it, and those are large heads: the others stand on something, and it goes on the shelf above the books. */
+const GROUP = { x: -3.45, z: -2.3, r: 1.08, up: 0.86 };
 const WORLD = { x: 0, y: 3.95, z: -3.2, r: 0.8 };
-const CABINET = { x: 3.25, z: -1.9, w: 1.25, h: 2.5, d: 0.62, turn: -0.3 };
+const CABINET = { x: 3.25, z: -1.9, w: 1.25, h: 2.4, d: 0.62, turn: -0.3, shelves: [0.09, 0.74, 1.42] };
 const FILED = SMALL * 1.25;
-const ENDS = [[GROUP.x, 0.98, GROUP.z + 0.62], [WORLD.x, WORLD.y + 0.1, WORLD.z + WORLD.r], [CABINET.x, 0.9 + (BOX.h * FILED) / 2, CABINET.z + 0.12]];
+const ENDS = [[GROUP.x, GROUP.up + 0.46, GROUP.z + 0.7], [WORLD.x, WORLD.y + 0.1, WORLD.z + WORLD.r], [CABINET.x, CABINET.shelves[2] + 0.05 + (BOX.h * FILED) / 2, CABINET.z + 0.12]];
 
 /** The recording as it is passed on: a screen as large as BOX is wide and high, its middle at 0, with a ribbon round it. `.follow()` every frame. */
 export function parcel(film) {
@@ -180,7 +181,7 @@ const acts = [
 ];
 const focus = poses([
   [6.4, { x: STANDS.x, y: STANDS.y, z: STANDS.z }], [7.5, { x: 0, y: 2.6, z: -1.4 }], [LAID, { x: SET.x, y: SET.y, z: SET.z }], [9.95, { x: SET.x, y: SET.y, z: SET.z }],
-  [10.35, { x: -1.0, y: 1.6, z: -1.2 }], [11.0, { x: -1.8, y: 1.1, z: -1.7 }], [11.4, { x: -1.4, y: 1.2, z: 1.2 }], [11.95, { x: -1.6, y: 2.2, z: 0.8 }], [12.8, { x: 0, y: 3.9, z: -3 }], [13.2, { x: 0, y: 3.9, z: -3 }], [13.9, { x: 3.2, y: 1.2, z: -1.4 }], [15.0, { x: 3.2, y: 1.2, z: -1.4 }], [15.5, { x: SET.x, y: 1.4, z: SET.z }],
+  [10.35, { x: -1.0, y: 1.6, z: -1.2 }], [11.0, { x: -1.8, y: 1.6, z: -1.7 }], [11.4, { x: -1.4, y: 1.2, z: 1.2 }], [11.95, { x: -1.6, y: 2.2, z: 0.8 }], [12.8, { x: 0, y: 3.9, z: -3 }], [13.2, { x: 0, y: 3.9, z: -3 }], [13.9, { x: 3.2, y: 1.7, z: -1.4 }], [15.0, { x: 3.2, y: 1.7, z: -1.4 }], [15.5, { x: SET.x, y: 1.4, z: SET.z }],
 ]);
 
 // ── and on it goes ──
@@ -233,6 +234,9 @@ export default function packet({ scene }) {
     place.add(p);
     return p;
   });
+  // It comes up out of the floor with them on it.
+  const step_ = mesh(new THREE.CylinderGeometry(GROUP.r, GROUP.r + 0.04, GROUP.up, 64), clay('#ffffff'));
+  place.add(step_);
   // The community: the world, and who is in it.
   const globe = new THREE.Group();
   const { group: turns, places: pins, arcs } = earth(WORLD.r);
@@ -243,18 +247,18 @@ export default function packet({ scene }) {
   const back = slab(w - 0.04, h - 0.04, 0.06, clay(INK.mist), { r: 0.1 });
   back.position.z = -d / 2 + 0.03;
   cabinet.add(rim(w, h, d, 0.09, clay('#ffffff'), { r: 0.12 }), back);
-  [-0.42, 0.36].forEach((y) => {
+  CABINET.shelves.slice(1).forEach((y) => {
     const o = slab(w - 0.14, 0.06, d - 0.06, clay('#ffffff'), { r: 0.02, bevel: 0.01 });
-    o.position.y = y;
+    o.position.y = y - h / 2;
     cabinet.add(o);
   });
   const file = (x, y, tall, tone) => {
     const o = slab(0.13, tall, d - 0.2, clay(tone), { r: 0.03, bevel: 0.012 });
-    o.position.set(x, y + tall / 2, 0);
+    o.position.set(x, y + 0.03 + tall / 2 - h / 2, 0);
     cabinet.add(o);
   };
-  ['#a5b4f5', INK.sky, '#9ad4d8', INK.sky, '#a5b4f5', '#9ad4d8'].forEach((tone, i) => file(-0.42 + i * 0.165, 0.4, 0.56 + 0.08 * (i % 3), tone));
-  [INK.sky, '#9ad4d8', '#a5b4f5', INK.sky, INK.sky].forEach((tone, i) => file(-0.42 + i * 0.165, -1.13, 0.5 + 0.07 * ((i * 2) % 3), tone));
+  ['#a5b4f5', INK.sky, '#9ad4d8', INK.sky, '#a5b4f5', '#9ad4d8'].forEach((tone, i) => file(-0.42 + i * 0.165, CABINET.shelves[1], 0.46 + 0.06 * (i % 3), tone));
+  [INK.sky, '#9ad4d8', '#a5b4f5', INK.sky, INK.sky].forEach((tone, i) => file(-0.42 + i * 0.165, CABINET.shelves[0], 0.44 + 0.055 * ((i * 2) % 3), tone));
   cabinet.position.set(CABINET.x, h / 2, CABINET.z);
   cabinet.rotation.y = CABINET.turn;
   place.add(globe, cabinet);
@@ -429,7 +433,7 @@ export default function packet({ scene }) {
         o.follow();
         if (i === 0 && over_) {
           o.rotation.z = -Math.PI * 0.5 * over_;
-          o.position.y += 0.12 * over_;
+          o.position.y += 0.26 * over_;
         }
         if (i === 2 && slid) o.position.add(b.set(out3[0], 0, out3[1]).multiplyScalar(0.13 * slid));
         grow(o, t > from ? here : 0, size);
@@ -506,7 +510,7 @@ export default function packet({ scene }) {
             r = hold(r, [[push, g(i, hand.set(ENDS[2][0], 0, ENDS[2][2]).add(b.set(out3[0], 0, out3[1]).multiplyScalar(0.3 + 0.62 * 0.32 * (1 - seg(u, 14.08, SHELVED[3], quick)))).setY(ENDS[2][1]).toArray())]]);
             sees.push([span(u, 12.4, 12.8, 14.5, 14.8), ENDS[2]]);
           } else {
-            sees.push([span(t, 10.4, 10.8, 12.0, 12.4), [GROUP.x, 1.1, GROUP.z]]);
+            sees.push([span(t, 10.4, 10.8, 12.0, 12.4), [GROUP.x, GROUP.up + 1.1, GROUP.z]]);
             nods = 0.7 * span(t, 11.8, 11.9, 11.92, 12.05);
           }
         }
@@ -556,7 +560,7 @@ export default function packet({ scene }) {
             const k = does('waves', 0.8, 1.3, T - 2.0, T - 1.4);
             s.turn += near(-1.9 - s.turn) * 0.6 * does('waves', 0.2, 0.9, T - 1.1, T - 0.2);
             r = hold(r, [[k, [0.46 + 0.09 * Math.sin(act.k * 8), 1.45, 0.15]]]);
-            sees.push([does('waves', 0.1, 0.6, T - 0.9, T - 0.2), [GROUP.x, 1.1, GROUP.z]]);
+            sees.push([does('waves', 0.1, 0.6, T - 0.9, T - 0.2), [GROUP.x, GROUP.up + 1.1, GROUP.z]]);
           }
           if (i === 3) {
             // Down with it, and up it goes; and they look after it, as if there were anything.
@@ -609,7 +613,7 @@ export default function packet({ scene }) {
           if (i !== 3) sees.push([0.9 * does('packs', 1.0 + i * 0.22, 1.5 + i * 0.22, 9.9 - i * 0.12, 10.5 - i * 0.12), ofCase(0, CASE.h + 0.1 + 0.9 * upon, 0)]);
           sees.push([(i ? 0.8 : 1) * does('travels', 0.5 + i * 0.25, 1.1 + i * 0.25, T - 1.0 - i * 0.12, T - 0.3 - i * 0.12), [WORLD.x, WORLD.y, WORLD.z]]);
         }
-        const free = life ? glances(life, [feels(s, [[1, [SET.x, 1.7, SET.z - 0.6]]]), feels(s, [[1, [GROUP.x, 1.0, GROUP.z]]]), feels(s, [[1, [all[(i + 1) % 5].x, 1.4, all[(i + 1) % 5].z]]]), feels(s, [[1, [WORLD.x, WORLD.y, WORLD.z]]]), feels(s, [[1, [SET.x, 1.3, SET.z]]]), feels(s, [[1, [all[(i + 3) % 5].x, 1.4, all[(i + 3) % 5].z]]])], { seed: 60 + i, every: [3.5, 10], takes: 0.7 }) : undefined;
+        const free = life ? glances(life, [feels(s, [[1, [SET.x, 1.7, SET.z - 0.6]]]), feels(s, [[1, [GROUP.x, GROUP.up + 1, GROUP.z]]]), feels(s, [[1, [all[(i + 1) % 5].x, 1.4, all[(i + 1) % 5].z]]]), feels(s, [[1, [WORLD.x, WORLD.y, WORLD.z]]]), feels(s, [[1, [SET.x, 1.3, SET.z]]]), feels(s, [[1, [all[(i + 3) % 5].x, 1.4, all[(i + 3) % 5].z]]])], { seed: 60 + i, every: [3.5, 10], takes: 0.7 }) : undefined;
         const [look, down] = feels(s, sees, free);
         const how = { ...s, look, down: down + 0.6 * nods, lean: s.lean + 0.04 * Math.sin(clock * 0.45 + i * 2) };
         if (own) {
@@ -618,6 +622,9 @@ export default function packet({ scene }) {
       });
 
       // ── who gets it ──
+      const lifts = again ? 1 : seg(t, 9.75, 10.75, ease.sine);
+      step_.position.set(GROUP.x, GROUP.up * (lifts - 0.5) - 0.02 * (1 - lifts), GROUP.z);
+      grow(step_, lifts > 0 ? here : 0);
       others.forEach((p, i) => {
         const has = again ? 1 : seg(t, LANDS[0] - 0.3, LANDS[0] + 0.25 + i * 0.15);
         const sees = again ? 1 : seg(t, 10.7 + i * 0.12, 11.1 + i * 0.12); // someone comes, with something
@@ -630,15 +637,15 @@ export default function packet({ scene }) {
         if (i === 1) {
           const reaches = again ? 1 : seg(t, 11.15, LANDS[0] - 0.02);
           // At its ends, also when they turn it.
-          const [wx, wy, y] = [0.42 * Math.cos(Math.PI * 0.5 * over_), 0.42 * Math.sin(Math.PI * 0.5 * over_), 0.98 + 0.14 * over_];
-          p.hands([mix(-0.4, -wx, reaches), mix(0.55, y + wy, reaches), mix(0.12, 0.98, reaches)], [mix(0.4, wx, reaches), mix(0.55, y - wy, reaches), mix(0.12, 0.98, reaches)]);
+          const [wx, wy, y] = [0.42 * Math.cos(Math.PI * 0.5 * over_), 0.42 * Math.sin(Math.PI * 0.5 * over_), 0.46 + 0.3 * over_];
+          p.hands([mix(-0.4, -wx, reaches), mix(0.55, y + wy, reaches), mix(0.12, 1.05, reaches)], [mix(0.4, wx, reaches), mix(0.55, y - wy, reaches), mix(0.12, 1.05, reaches)]);
         }
         // Whoever stands furthest in goes first, or the others walk into them.
         const from = 7.7 + (2 - i) * 0.14;
         const walk = steps(t, from, from + 2.2, { every: 0.4 });
         const come = again ? 1 : seg(t, from, from + 2.1, ease.sine);
         p.position.x = GROUP.x + others3[i] - 5 * (1 - come);
-        p.position.y = again ? 0 : bump(t, LANDS[0] + 0.12 + i * 0.1, 0.08) + Math.max(walk.y, -0.2) * 0.08;
+        p.position.y = GROUP.up * lifts + (again ? 0 : bump(t, LANDS[0] + 0.12 + i * 0.1, 0.08) + Math.max(walk.y, -0.2) * 0.08);
         p.rotation.y = mix(Math.PI / 2, p.rotation.y, again ? 1 : seg(t, from + 1.7, from + 2.2));
         grow(p, come > 0 ? here : 0, 0.86);
       });

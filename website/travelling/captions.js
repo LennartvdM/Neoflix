@@ -53,7 +53,7 @@ const STORY = {
   peer: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.6] },
   plan: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.4, 1.2] },
   together: { film: [0.645, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.6, 3.8] },
-  packet: { film: [0.645, 0.52, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.4], on: [[-3.45, 2.0, -2.3], [0, 4.75, -3.2], [3.2, 2.8, -1.8]], stalk: [10, 10, 10] },
+  packet: { film: [0.645, 0.52, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.4], on: [[-3.45, 2.85, -2.3], [0, 4.75, -3.2], [3.2, 2.75, -1.8]], stalk: [10, 10, 10] },
   wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-3.05, 2.82, -0.9], [0, 2.82, -0.95], [3.05, 2.82, -0.9]], stalk: [10, 10, 10], opens: [[-3.05, 0.36, -0.5, 2.4, 2.25], [0, 0.36, -0.5, 3.05, 2.25], [3.05, 0.36, -0.5, 2.4, 2.25]] },
   teach: { film: [0.645, 0.51, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2.2] },
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2], on: [1.1, -3.3, -1.25, 3.1].map((x) => [x, 0, 2.5]), names: true },
@@ -82,9 +82,9 @@ const ANSWERS = {
   ],
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
   shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
-  // Leiden's three things take the whole floor, each with its own words before it.
+  // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
-    { ...after(-0.05), film: [0.5, 0.445, 0.88, 0.3], words: [0.05, 0.18, 0.3, 'top'], foot: [0.725, 0.18, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.3]) },
+    { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.3, 'top'], foot: [0.725, 0.162, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
     OVER,
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,
@@ -97,12 +97,12 @@ const ANSWERS = {
  * whiteboard!), more: how wide, and how far the middle is moved, in units.
  */
 const SIDES = {
-  moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
+  packet: [8.9, -0.05], moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
   recorded: [8.2, 0.1], // (everybody at their post, from the counter to the monitor)
   desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
   plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], fork: [8.75, 0], yours: [9.1, -0.35],
   'family:0': [8.1, -0.5], 'family:1': [8.1, -0.5], 'family:2': [8.1, -0.5], 'family:3': [9.1, -0.1], // (the cot; and who comes to ask)
-  'changed:0': [9.6, -0.35], 'firstlook:0': [8.3, -0.25], 'firstlook:3': [8.3, 0],
+  'kept:0': [7.9, 1], 'changed:0': [9.6, -0.35], 'firstlook:0': [8.3, -0.25], 'firstlook:3': [8.3, 0],
   'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],
 };
 
@@ -115,9 +115,25 @@ function upright(scene, story, unit) {
   return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
+/** Where that asks for another: the picture ends at the words on the one side and at the glass on the other. */
+const BESIDE = { 'kept:0': [8.9, 0.45], units: [9.5, -0.35] };
+/** A phone on its side: the words down the side they are on anyway, the picture in what is left. */
+function lying(scene, story, unit) {
+  const [wide, aside] = BESIDE[scene] || BESIDE[`${scene}:${unit}`] || SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
+  const column = Math.round(Math.min(470, STAGE.w * 0.36));
+  const right = sideOf(scene, unit) === 'right';
+  const [top, foot] = [story ? 20 : VIEW.top, story ? STAGE.h - ({ yours: 216, fork: 58 }[scene] || 20) : VIEW.bottom];
+  const room = STAGE.w - column - 60;
+  const tall = Math.round(Math.min((room / wide) * 5.6, (foot - top) * 1.06));
+  const words = { x: right ? STAGE.w - column - 34 : 44, y: story ? 96 : VIEW.top + 12, w: scene === 'yours' ? 362 : column, hold: 'top' };
+  const x = (right ? 0 : STAGE.w - room) + room / 2 + (aside * tall) / 5.6;
+  return { film: { x: Math.round(x), y: Math.round((top + foot) / 2), tall }, words, turn: null, foot: null, on: null, opens: STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
+}
+
 export function arrange(scene, unit = 0) {
   const story = !!STORY[scene];
   if (STAGE.upright) return upright(scene, story, unit);
+  if (STAGE.lying) return lying(scene, story, unit);
   const a = STORY[scene] || ANSWERS[scene][unit];
   const px = ([x, y, w, hold = 'top']) => ({ x: Math.round(x * STAGE.w), y: Math.round(y * STAGE.h), w: Math.round(w * STAGE.w), hold });
   // `stays`: in a narrow window, where the picture is smaller, what stands on its floor stays where it was.

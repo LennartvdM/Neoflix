@@ -122,7 +122,7 @@ coherent to focus on and it makes the site feel more calmer."
 - **Until it is there** the ring on its floor draws itself in the page (`film/ring.js`, no three.js), exactly where the film's own will be.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and on a machine that cannot keep up it gives something
-  up (`film/pace.js`): first what nobody sees, then pixels, but only if that helps, then the shadows. Reduced motion, Save-Data and little memory
+  up (`film/pace.js`): first what nobody sees, then pixels, but only if that helps, then the shadows (people keep their outline, always). Reduced motion, Save-Data and little memory
   get one still picture per scene (`still`). Without WebGL there is no
   film and no veil: the page as it was.
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
@@ -296,7 +296,8 @@ a hop the whole network is there at full strength.
 ## The signposts
 
 The second depth, "Further on", says where the tracks go that leave the
-window: the next question, along the foot of the film (`signposts` in `world.js`; until
+window: the next question, along the foot of the film, and beside it the nearest unit you have not heard
+about this one ("Same question · Ask Vienna"; gone when you have heard all four) (`signposts` in `world.js`; until
 2026-12-23 also every question that rests on the same source, `LINKS`: those are only on the map now). They are on the glass (window
 pixels), not on the map. A walked cross-link is drawn on its own track
 (`walked`).
@@ -500,6 +501,12 @@ follows the reader with `replaceState`, so Back leaves the interface.
   in ten shapes. The map has its own
   units (stations 480×400), seen through the camera; its text sizes are
   map units too, so they read at about 0.7 of what the CSS says.
+- **A phone on its side** (a window under 430 px high) has a stage of its own,
+  960 to 1600 wide and only 560 high (`LYING` in `world.js`, `.lying`,
+  `lying()` in `captions.js`): the words down the side they are on anyway,
+  every label in the scene as a line under them, one line at the top, and of
+  the route the dots. `BESIDE` holds the places that want more width there.
+  `travelling-sweep.mjs phone` and `tale` look at it.
 - **`.trv-st.here` can be two elements.** The card in the hand is drawn
   by the same components as a station (`carried`), so it carries the
   same classes, plus `carried`. Anything that looks for the station you

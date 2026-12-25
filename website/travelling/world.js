@@ -15,7 +15,7 @@
 import { QUESTIONS, UNITS, STORY } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
-export const STAGE = { w: 1440, h: 900, upright: false };
+export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
 /**
  * The stage takes the window's shape before it shrinks. What the letters'
  * size depends on is its height, and the panel and the route take the
@@ -35,10 +35,19 @@ export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least:
  * the upright stage from edge to edge, with larger letters (`.pocket`).
  */
 export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
+/**
+ * A PHONE ON ITS SIDE: wide, and hardly any height. A stage as high as a
+ * desk's comes out at less than half its size there, and its small letters
+ * at 6 px. So a stage of its own (`.lying`), a little over half as high:
+ * one line at the top, the route only its dots, the words down one side
+ * and the picture beside them.
+ */
+export const LYING = { at: 430, w: 960, wide: 1600, low: 560, h: 560 };
 export function shapeStage(w, h) {
   const ratio = w / h;
   STAGE.upright = ratio < UPRIGHT.below;
-  const to = STAGE.upright ? UPRIGHT : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
+  STAGE.lying = !STAGE.upright && h < LYING.at;
+  const to = STAGE.upright ? UPRIGHT : STAGE.lying ? LYING : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
   const scale = Math.min(w / to.w, h / to.low);
   STAGE.w = Math.round(Math.max(to.w, Math.min(to.wide, w / scale)));
   STAGE.h = Math.round(Math.max(to.low, Math.min(to.h, h / scale)));
@@ -296,9 +305,11 @@ export const MAP = {
  * width of the stage. The camera's point sits in its middle.
  */
 export const VIEW = {
-  top: 128,
+  get top() {
+    return STAGE.lying ? 70 : 128;
+  },
   get bottom() {
-    return STAGE.h - 108;
+    return STAGE.h - (STAGE.lying ? 44 : 108);
   },
 };
 const VIEW_MID = {
@@ -706,7 +717,9 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
 /**
  * ON THE GLASS, in the window's own pixels, over the film's empty edges.
  *
- * FURTHER ON (`signposts`): the next question, along the foot of the film. (Until
+ * FURTHER ON (`signposts`): the next question, along the foot of the film; and beside it who else can be asked
+ * this one, as long as there is somebody you have not heard about it (since 2026-12-25: that four units answer the
+ * same question was only to be seen from their names in the panel). (Until
  * 2026-12-23 also every question that rests on the same source, and what nobody has
  * said: bookkeeping, in the middle of a story. The map still has those tracks.)
  */
@@ -714,13 +727,16 @@ export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
 const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
 export function signposts(q, u, seen = {}) {
   const next = nextAsk(seen, q);
+  const other = [1, 2, 3].map((d) => roundHub(u, d)).find((j) => cellOf(q, j) && !seen[`${q}:${j}`]);
   const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the wall' }];
+  ways[0].way = '↓'; // as one scrolls
+  if (other != null) ways.push({ goto: `${q}:${other}`, tag: 'Same question', name: `Ask ${UNITS[other].name}`, way: '→', same: true });
   let right = STAGE.w - SIGN.inset;
   // As many as there is room for: the others are on the route as well.
   return ways.flatMap((way) => {
     const w = signWidth(way.tag, way.name);
     if (right - w < CAPTION.right + 20) return [];
-    const box = { x: right - w, y: VIEW.bottom - VIEW.top - SIGN.inset - SIGN.h, w, h: SIGN.h };
+    const box = { x: right - w, y: VIEW.bottom - VIEW.top - (STAGE.upright ? 12 : SIGN.inset) - SIGN.h, w, h: SIGN.h };
     right -= w + SIGN.gap;
     return { ...way, box };
   });

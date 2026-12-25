@@ -17,7 +17,7 @@
  *
  *   const cel = drawn(renderer)
  *   cel.render(scene, camera, target)   to the window, or into a picture (headcam.js)
- *   cel.lines = false                   without the line: for who has a slow machine
+ *   cel.lines = false                   without the line round things: for who has a slow machine. People keep theirs (outline.js)
  */
 import * as THREE from 'three';
 import { TELLS } from './haze.js';
@@ -89,6 +89,8 @@ export function drawn(renderer) {
   };
   const size = new THREE.Vector2();
   const lines = outlines();
+  /** How high the frame is in the picture, in real px. */
+  const tall = (camera) => (camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
   const api = {
     lines: true,
     /**
@@ -108,14 +110,16 @@ export function drawn(renderer) {
       if (!api.lines) {
         renderer.setRenderTarget(target);
         if (target) renderer.clear();
+        lines.round(scene, size, tall(camera)); // (whoever is there keeps theirs: the owner's)
         renderer.render(scene, camera);
+        lines.off();
         return;
       }
       const o = sheet(size.x, size.y, target);
       if (target) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
-      lines.round(scene, size, camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
+      lines.round(scene, size, tall(camera));
       renderer.render(scene, camera);
       lines.off();
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
