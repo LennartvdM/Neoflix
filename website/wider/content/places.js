@@ -11,7 +11,7 @@
  * most a few a page. No check may depend on what the words say, or how long they are: they will be changed.
  *
  * Every fact is from `from`; the words are ours. `open`: what the material doesn't answer. `sheets`: what goes with it
- * (sheets.js). What is for whoever makes the pages, and never for a visitor, is in notes.js.
+ * (sheets.js). `moments`: places in the session film, `at` in seconds, `still` in public/videos/session/. What is for whoever makes the pages, and never for a visitor, is in notes.js.
  */
 
 /** A text's paragraphs; and one of them in pieces: strings, and `{ words, to }` for what leads somewhere. */
@@ -44,7 +44,7 @@ export const GROUPS = [
   {
     name: 'Before you decide',
     intro: 'What a colleague or a head of department is likely to ask first.',
-    places: ['to-decide', 'we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
+    places: ['to-decide', 'a-session', 'we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
   },
   {
     name: 'The eight questions',
@@ -75,6 +75,24 @@ If you say yes, agree on a date to look at it again together. And do come to a s
     open: 'What makes a unit stop. What we know comes from four units that kept going, and not from any that gave up.',
     from: ['Paper 3', 'Paper 4', 'Toolbox 2.3', 'Toolbox 3.2'],
     sheets: ['proposal'],
+  },
+  'a-session': {
+    title: 'What does a session look like?',
+    text: `There is a film of one, and it takes less than seven minutes. Doctors and nurses in Leiden look back at how Ruben, one of the doctors, gave a very small baby medicine for the lungs through a thin catheter. They speak Dutch, with English subtitles.
+
+You don’t need to know the procedure to follow it. What is worth watching is how people talk to each other: who begins, what the chair does, and what happens when a remark comes out too sharply. Not everything in it goes smoothly, and that is what makes it useful.
+
+If you only have two minutes, start at the third of these moments.`,
+    moments: [
+      { at: 57, still: 'p023', text: 'Ruben watches his recording with one colleague first. The question is what he remembers, and not what he did wrong.' },
+      { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
+      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair steps in. She asks it again in another way, and now he can answer.' },
+      { at: 270, still: 'p109', text: 'Somebody noticed the bend he put in the catheter, and wonders whether others do that too. This is how a good idea gets round.' },
+      { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
+    ],
+    open: 'What a session looks like in Vienna, Philadelphia or Melbourne. We only have a film of the one in Leiden.',
+    from: ['film'],
+    sheets: ['chair'],
   },
   'we-debrief': {
     title: 'We already talk it through afterwards',
@@ -167,7 +185,7 @@ People say that this is where the value is. There are few other moments when doc
 
 You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was. How often you meet is up to you. Leiden does it every other week, and in one of the hospitals in Philadelphia the fellows lead a session for the whole unit six times a year.
 
-It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In the session film a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.
+It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In [the session film](/questions/a-session) a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.
 
 Melbourne has everybody sign for its own version of this: everyone in the room and on the video is smart, well trained, trying their best and wants to improve, and what is said stays in the room.
 

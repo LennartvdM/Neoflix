@@ -101,6 +101,13 @@
 .wd-read { display: grid; grid-template-columns: 7fr 3fr; gap: 0 clamp(28px, 6vw, 84px); padding-top: clamp(24px, 5vw, 64px); padding-bottom: 50px; }
 .wd-read h1 { grid-column: 1 / -1; margin-bottom: clamp(24px, 4vw, 44px); font-size: clamp(34px, 5.4vw, 58px); }
 .wd-text p { font-size: 18px; line-height: 1.68; margin-bottom: 1.1em; }
+.wd-moments { list-style: none; margin: 34px 0 0; padding: 0; }
+.wd-moments a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; padding: 12px 0; color: inherit; text-decoration: none; }
+.wd-moments img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.wd-moments span { font-size: 16px; line-height: 1.55; }
+.wd-moments b { display: block; color: #3b5bdb; font-weight: 600; }
+.wd-moments a:hover b { text-decoration: underline; }
+@media (max-width: 700px) { .wd-moments a { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 .wd-read aside { font-size: 15px; line-height: 1.55; color: var(--soft); }
 .wd-read aside h2 { font: 600 15px/1.4 Inter, system-ui, sans-serif; letter-spacing: 0; margin: 0 0 6px; }
 .wd-read aside p, .wd-read aside ul { margin-bottom: 26px; }

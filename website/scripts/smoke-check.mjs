@@ -90,6 +90,7 @@ await check('every page behind the story is there, and so is what it leads to', 
       if (typeof bit === 'string' && /\]\(/.test(bit)) throw new Error(`${slug}: a link that isn't one, in "${bit.slice(0, 60)}"`);
       if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
     }
+    for (const m of PLACES[slug].moments || []) await mustExist(`videos/session/${m.still}.webp`, 500);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);

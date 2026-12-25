@@ -29,6 +29,10 @@ export const NOTES = {
   'to-decide': {
     plain: 'Whoever comes here has a few minutes and a decision to make.',
   },
+  'a-session': {
+    check: 'Was this session acted out for the film, in part or whole? If so, the page should say it.',
+    plain: 'It has the real people. Drawn ones beside them would look like a comment on them.',
+  },
   'we-debrief': {
     draw: 1,
     after: 1,

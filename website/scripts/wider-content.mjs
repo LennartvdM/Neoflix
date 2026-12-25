@@ -20,6 +20,7 @@ for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Err
 const place = (slug) => {
   const x = { ...PLACES[slug], ...NOTES[slug] };
   return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(paragraphs(x.text))}
+${x.moments ? `<ul>${x.moments.map((m) => `<li>${Math.floor(m.at / 60)}:${String(m.at % 60).padStart(2, '0')} ${esc(m.text)}</li>`).join('')}</ul>` : ''}
 ${x.page ? `<p><a class="go" href="index.html#what-changed">Open the finished page</a></p>` : ''}
 <dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
 ${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : x.plain ? `<p class="nb">No drawing. ${esc(x.plain)}</p>` : ''}</section>`;
@@ -36,7 +37,7 @@ ${x.parts.map((part) => `<h4>${esc(part.name)}</h4>${part.lines ? `<ul${x.ticks 
 <p class="n">${esc(x.note)}</p></article>`;
 writeFileSync(process.argv[2], `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>All text, with storyboards</title>
-<meta name="claude:search" content="Draft text for the pages behind the Neoflix story: eighteen questions about recording and reviewing care, each answered in a few paragraphs with its sources, what is not known and a rough storyboard. One question links to a finished page.">
+<meta name="claude:search" content="Draft text for the pages behind the Neoflix story: nineteen questions about recording and reviewing care, each answered in a few paragraphs with its sources, what is not known and a rough storyboard. One question links to a finished page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>

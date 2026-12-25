@@ -6,6 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
+- **The session film**: was that session real, or acted out for the film (in part)? The new page introduces it and should say so if it was.
 - **The papers' introductions** (`content/papers.js`, at the end of the preview's "all text"): new wording, plainer, with what each study can't tell you. Will you show them to Veerle? They would replace hers.
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **Vienna and the parents.** The story and Vienna's page say that parents aren't asked and can opt out. The newest paper (6) says that consent was
@@ -28,6 +29,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 24 · What does a session look like?
+
+The film was a link in a list of sources, though it answers what most people would ask first. It has a page now, under "Before you decide": what to look at, and five moments to go to. **Kept.**
+
+- What helps somebody watch is not what the procedure is, but what to look for: how they talk to each other.
+- Times and lines are the subtitles'. The player can't be opened from here, so whether it jumps to the second has not been seen.
+
+**Next:** read all nineteen in a row once more, as one voice, and take out what is said twice.
 
 ### 23 · Which of the four is most like us?
 

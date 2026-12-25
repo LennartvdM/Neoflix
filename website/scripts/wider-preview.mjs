@@ -8,6 +8,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { PLACES } from '../wider/content/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +22,7 @@ const take = (path) => {
 };
 readdirSync(resolve(site, 'public/wider/changed')).forEach((name) => take(`/wider/changed/${name}`));
 take('/videos/session/p131.webp');
+Object.values(PLACES).forEach((x) => x.moments?.forEach((m) => take(`/videos/session/${m.still}.webp`)));
 const shims = {
   react: 'module.exports = window.React;',
   'react-dom/client': 'module.exports = window.ReactDOM;',
@@ -44,7 +46,7 @@ const result = await build({
 const text = (ext) => result.outputFiles.find((file) => file.path.endsWith(ext)).text.trim();
 writeFileSync(out, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Neoflix wider site</title>
-<meta name="claude:search" content="The pages behind the Neoflix story: eighteen questions about recording and reviewing care, each answered in a few paragraphs with its sources and what is not known, and four one-page sheets to take along. One page has small round figures without faces that act it out.">
+<meta name="claude:search" content="The pages behind the Neoflix story: nineteen questions about recording and reviewing care, each answered in a few paragraphs with its sources and what is not known, and four one-page sheets to take along. One page has small round figures without faces that act it out.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>:root{color-scheme:light}body{margin:0;background:#e6edf7}

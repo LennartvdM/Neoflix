@@ -4,6 +4,7 @@
  */
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { assetUrl } from '../../lib/utils/assetUrl';
 import { SOURCES } from '../../travelling/places';
 import { Crumb, On } from '../Around';
 import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../content/places';
@@ -43,7 +44,7 @@ export function Contents() {
 }
 
 export function Place({ slug }) {
-  const { title, text, open, from, sheets } = PLACES[slug];
+  const { title, text, open, from, sheets, moments } = PLACES[slug];
   const { board } = NOTES[slug] || {};
   const { search } = useLocation();
   return (
@@ -51,7 +52,9 @@ export function Place({ slug }) {
       <Crumb here={title} />
       <article className="wd-read">
         <h1>{title}</h1>
-        <div className="wd-text">{paragraphs(text).map((p) => <p key={p}>{cut(p).map((bit) => (bit.to ? <Way key={bit.to} to={bit.to}>{bit.words}</Way> : bit))}</p>)}</div>
+        <div className="wd-text">{paragraphs(text).map((p) => <p key={p}>{cut(p).map((bit) => (bit.to ? <Way key={bit.to} to={bit.to}>{bit.words}</Way> : bit))}</p>)}
+          {moments ? <ol className="wd-moments">{moments.map(({ at, still, text: says }) => <li key={at}><a href={`${LINKS.film}#t=${at}s`} target="_blank" rel="noopener"><img src={assetUrl(`/videos/session/${still}.webp`)} alt="" loading="lazy" width="720" height="405" /><span><b>{Math.floor(at / 60)}:{String(at % 60).padStart(2, '0')}</b> {says}</span></a></li>)}</ol> : null}
+        </div>
         <aside>
           {sheets ? <><h2>To take along</h2><ul>{sheets.map((id) => <li key={id}><Link to={`/sheets/${id}`}>{SHEETS[id].title}</Link></li>)}</ul></> : null}
           <h2>What we don’t know</h2>
