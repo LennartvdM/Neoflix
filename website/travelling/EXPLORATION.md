@@ -59,6 +59,29 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 207 · The other three, held against their own pages (2026-12-25)
+
+**Expected:** after Philadelphia (206) more of the kind. All 32 answers read beside
+the four units' pages and papers 3 and 6. Four were not right:
+
+- **Melbourne, the staff.** "First a word, then a signature." Their page: a spoken yes before,
+  and "a more formal verbal (or email/text) consent" before the review. Nobody signs for that.
+  The signature is on the session's list, which doubles as agreement to its rules. Now "First a
+  word, then a firm yes."
+- **Melbourne, the coaching.** "Ten so far, a study is under way" was true early in 2024. It now says when.
+- **Melbourne, the family.** "For research or a conference, we do ask": parents are asked for a conference;
+  for research there is another round of the ethics committee.
+- **Leiden, the family sees it.** The hands-only recording is of the first minutes, not of the birth.
+
+**The scene played the mistake too.** In Melbourne's round the blind went up on a signature. Now
+he asks a second time, both say yes and mean it, the blind goes up, and only then the list comes round.
+The joke that she had not finished writing stays, without him being too early at the blind: that said the name was what he waited for.
+
+**Learned:** the pages have dates in them ("through Jan 2024") and the answers had none. Anything with "so far" or "now" needs its year.
+
+**Looked at and left:** "We checked each on a later recording" (paper 3: "Later sessions showed
+whether the action had worked"); Vienna's three things (paper 6, sessions 2 and 3).
+
 ### 206 · Philadelphia is two hospitals (2026-12-25)
 
 **Seen by the wider site's session**, and checked here against the unit's own

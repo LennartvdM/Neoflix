@@ -293,7 +293,7 @@ export const QUESTIONS = [
       },
       {
         h: "One to one.",
-        b: "We’ve had ten private coaching sessions so far, and a study of them is under way.",
+        b: "By early 2024 we’d held ten private coaching sessions. That year we were studying what they bring.",
       },
     ],
     under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
@@ -354,7 +354,7 @@ export const QUESTIONS = [
         b: "At our University hospital, staff don’t have to agree to being recorded, or to the review. To teach with the video outside the unit, we do ask.",
       },
       {
-        h: "First a word, then a signature.",
+        h: "First a word, then a firm yes.",
         b: "We get a verbal yes before filming and a firmer one before review. Our sign-in sheet doubles as agreement to the session’s rules.",
         parts: ["A verbal yes before filming.", "A firmer one before review."],
         all: "Our sign-in sheet doubles as agreement to the session’s rules.",
@@ -384,7 +384,7 @@ export const QUESTIONS = [
       },
       {
         h: "To teach, we don’t have to ask.",
-        b: "We’ve had a waiver for teaching and quality since 2019. For research or a conference, we do ask.",
+        b: "We’ve had a waiver for teaching and quality since 2019. To show one at a conference, we do ask. For research we go back to the ethics committee.",
       },
     ],
     under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
@@ -429,7 +429,7 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Yes. They can even have a copy.",
-        b: "Parents can watch the hands-only recording of their child’s birth and ask for a copy. What they tell us goes into our sessions.",
+        b: "Parents can watch the hands-only recording of their child’s first minutes and ask for a copy. What they tell us goes into our sessions.",
       },
       {
         h: "Yes, we watch it with them.",

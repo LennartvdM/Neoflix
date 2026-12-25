@@ -649,7 +649,7 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   Later both begin to speak, and both stop.
 - *Philadelphia: "We let them know."* He says it, with a megaphone and from much too near; they hold their ears, and nod. When someone from
   elsewhere wants it there is a hand up: first ask. That is done without it.
-- *Melbourne: "First a word, then a signature."* A yes, and the camera goes on. A name,
+- *Melbourne: "First a word, then a firm yes."* A yes, and the camera goes on. A name,
   and the blind goes up; he was a little early, she had not finished.
 
 ### shown: "Can the family see it too?"
