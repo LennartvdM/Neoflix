@@ -69,6 +69,7 @@ the nearest unit you have not heard about this one, and is gone when you have he
 
 - "We do three things differently" lost its third label under the new one: that picture is a little smaller and higher now. Upright both stand 14 px lower.
 - The sweep found two more: a low window (780), and one as narrow as a phone, where there is room for one sign only: the names of the units are above it there.
+- And what no sweep sees: with that picture higher, the colleague who comes by with the camera on walked through the last line of the words. Those are a little higher now too.
 - Not a list of the other three: the names are in the panel already. One invitation is enough.
 
 ### 200 · The ring draws itself while the film is on its way (2026-12-25)
