@@ -209,7 +209,7 @@ function clipboard() {
 /**
  * The scene. `places`: per unit, (p, n, r) => STATE; `reels`: how it is told
  * again (life.js); `folk`: who they are (`person`'s options, `size`);
- * `props(group, film)`: what else there is, `(state, { much, clock, far }) => void` (`far`: how far on the ones who are asked still are).
+ * `props(group, film, wanted, people)`: what else there is, `(state, { much, clock, far }) => void` (`far`: how far on the ones who are asked still are).
  */
 /** Somebody says something, whatever it is: `.say(where, k)`, `where` just over their head. */
 export function chat(size = 0.9) {
@@ -245,7 +245,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
   const board = clipboard();
   const set = headset();
   group.add(...people, ...speaks_.map(([, b]) => b), board, set);
-  const more = props?.(group, film, wanted);
+  const more = props?.(group, film, wanted, people);
   let along = false;
   let met = false; // he was there already when we set off
 
@@ -293,10 +293,10 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
       people.forEach((one, i) => {
         const it = s.folk[i];
         const own = life(t, 340 + i + name.length * 10, { at: [[-0.2, 0], [0.1, 0.08], [0.35, 0], [-0.45, 0.02]], pause: [4, 11], every: [2.5, 6] });
-        const busy = clamp((Math.abs(it.side) + Math.abs(it.down) + Math.abs(it.lean) + Math.abs(it.walks) + Math.abs(it.l[1] - 0.55) + Math.abs(it.r[1] - 0.55)) * 2.5);
+        const busy = clamp((Math.abs(it.side) + Math.abs(it.down) + Math.abs(it.lean) + Math.abs(it.walks) + (it.full ? 0 : Math.abs(it.l[1] - 0.55) + Math.abs(it.r[1] - 0.55))) * 2.5);
         const free = 1 - busy;
         const f = steps(it.x / 0.9, -99, 99, { every: 1 });
-        const [l, r] = idly(it.l, it.r, own, free);
+        const [l, r] = idly(it.l, it.r, own, free * (1 - (it.full ?? 0))); // (`full`: there is something in them)
         one.position.set(it.x + far, 0.06 * Math.max(f.y, -0.2) * it.walks, it.z);
         one.rotation.set(0, it.ry, own.roll * free + 0.05 * f.roll * it.walks);
         const tall = it.tall * (1 + (own.tall - 1) * free);

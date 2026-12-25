@@ -570,8 +570,7 @@ one has it all. The window goes over a wall of pictures, so nothing ever crosses
   camera; they turn round and look at themselves. The one who guides stands
   beside them, a little back. Then they decide: a row of seats for the
   others, or the screen off.
-- *Vienna: "On one locked computer."* The blind comes down and there hangs a lock. A colleague tries four numbers; it shakes
-  its head. Somebody of the team types, they politely look the other way, and by the time they dare to look it is shut.
+- *Vienna: not said.* The recording on pause, an empty seat before it. Somebody comes by, looks round for whoever it is for (at us, too), sets the seat straight, and goes. The next one thinks it was not.
 - *Philadelphia: "Whoever wants to."* Several come and go: one sits down
   before it alone, in his own time; others walk on to a group.
 - *Melbourne: "One to one."* Two seats, two people, the recording between
@@ -643,8 +642,9 @@ answer any more: people ask, and people answer.** `scenes/asks.js`.)
   third time she looks at us first.) In one round of three somebody says no: the
   blind stays down. No blame, no drama. And three is how often he asks, not where it ends (the owner: "people have the right to
   opt out in hindsight as well"): they are all watching it, and one of them would rather not after all. A nod, and it is gone.
-- *Vienna: "We ask, they say so."* The one says it, the other says it. Later both begin
-  to speak, and both stop.
+- *Vienna: "We ask, they say so."* Their hands are full: a tower of towels, a tray. So all they
+  can do is say it. A nod, and there goes the topmost towel; he catches it, asks on with it in his hand, and lays it back.
+  Later both begin to speak, and both stop.
 - *Philadelphia: "We let them know."* He says it, they nod. When someone from
   elsewhere wants it there is a hand up: first ask.
 - *Melbourne: "First a word, then a signature."* A yes, and the camera goes on. A name,
@@ -685,8 +685,8 @@ child only.)
 (Until 2026-12-23 the days were beads in rings and the years were rings on the floor.
 "Very cerebral", as the gates were. **Time is a calendar now** (`calendar.js`):
 a leaf is torn off, comes down, and lies there.)
-- *Vienna: not said.* A calendar with nothing on it, looked after all the same: somebody dusts it, sneezes, and
-  up goes the leaf. Nothing under it either. They pat it flat, do the recording's edge too, and go.
+- *Vienna: "On one locked computer."* The blind comes down and there hangs a lock. A colleague tries four numbers; it shakes
+  its head. Somebody of the team types, they politely look the other way, and by the time they dare to look it is shut.
 - *Philadelphia: "A month, or a little longer."* Two recordings, a calendar beside each. The
   leaves fly off. At the last one its recording lets go of itself; or the
   parents say yes, and it begins again at 1.

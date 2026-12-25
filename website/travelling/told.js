@@ -49,7 +49,7 @@ const ANSWERS = {
   ],
   staff: [
     'The doctor, with a clipboard, asks two colleagues three times: before recording, after it, and before others come to watch. For every yes there is a tick. After a no the blind before the recording stays down.',
-    'The doctor asks two colleagues, and they say it aloud.',
+    'The doctor asks two colleagues who have their hands full, one with a pile of towels, one with a tray. They say it aloud. The topmost towel slides off at the nod; the doctor catches it and lays it back.',
     'Nobody is asked, they are told. When somebody from elsewhere wants the recording to teach with, a hand goes up: first ask.',
     'A word before the camera goes on, and a name on paper before the blind goes up.',
   ],

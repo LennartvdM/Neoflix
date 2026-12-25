@@ -58,6 +58,22 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 195 · Out loud, because their hands are full (2026-12-25)
+
+All thirty-two answers side by side, each at two moments. Most are a picture of their own by now. The weak spot is a block: "Your
+team" and "The family" are eight times a screen, him with his clipboard, and two who nod. The plainest was Vienna's: "The staff
+involved give us their consent out loud", and nothing in it that made it *out loud*.
+
+So now they have their hands full (`film/scenes/full.js`): the one a tower of towels, the other a tray with bottles. They cannot sign
+and cannot wave; all they can do is say it. A nod, and there goes the topmost towel; he catches it, asks the other one with it in his
+hand like a waiter, and lays it back. The bottles rattle at the other one's yes.
+
+- What a sentence says should be the *reason* the picture is as it is. A tick over a head says "yes"; full hands say "out loud".
+- What somebody carries hangs on their own upper body, so it goes along when they lean or walk off; `full: 1` keeps their hands still.
+- Held before him, the towel was behind the pile. Beside his shoulder it is seen.
+- **Next in this block**: Philadelphia's team ("We let them know") and Melbourne's family ("To teach, we don't have to ask") are the
+  two that still look most like the others.
+
 ### 194 · Vienna had half an answer (2026-12-25)
 
 After Melbourne (187) and Philadelphia (189): the two places where Vienna said nothing held against its own page and against
