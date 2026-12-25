@@ -18,7 +18,7 @@ export const LINE = {
   points: [
     'It is mostly about seeing how colleagues work, and much less about finding mistakes.',
     'It works because people keep a say in what happens to their recording.',
-    'It costs a modest and predictable amount of time, and somebody has to be given that time.',
+    'It takes time, most of it from a few people, and they have to be given that time.',
     'There is good reason to do it, and there are things nobody has measured yet. We say both.',
   ],
 };
@@ -27,7 +27,7 @@ export const GROUPS = [
   {
     name: 'Before you decide',
     why: 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
-    places: ['does-it-work', 'what-it-costs', 'a-mistake'],
+    places: ['we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake'],
   },
   {
     name: 'The eight questions',
@@ -42,12 +42,23 @@ export const GROUPS = [
 ];
 
 export const PLACES = {
+  'we-debrief': {
+    title: 'We already talk it through afterwards',
+    text: [
+      'That is worth keeping, and recordings can make it better. The trouble with talking afterwards is that everybody works from memory, and people who were concentrating on their own part remember mostly that. Notes don’t solve it: when researchers compared the medical file with the recording of the same resuscitation, the file was often inaccurate.',
+      'Practising in a simulation is useful for another reason, and it has a similar limit. It shows what people do when they know it is an exercise. The habits you no longer notice, and the solutions you find on a busy evening, only turn up in real work.',
+      'A recording doesn’t have the last word either. It shows what was in view, and it can miss what was obvious to the people in the room. That is why the people who were there have to be part of the conversation.',
+    ],
+    open: 'How much a recording adds to a debriefing that is already done well.',
+    from: ['Paper 1'],
+    board: ['Four people round a table, four different versions over their heads.', 'The recording is switched on. Three versions change a little.', 'The fourth points at something just outside the picture.'],
+  },
   'does-it-work': {
     title: 'Does it work?',
     text: [
       'That depends on what you want it to do. There is reasonable evidence that teams who review their recordings follow their guidelines more closely. In Leiden that went from 63 to 77 percent after weekly sessions began, and correct documentation from 39 to 65 percent. Studies elsewhere found better teamwork, and in one case the effect was still there two years later.',
       'The people who take part are positive about it as well. In Leiden, 179 of the 297 people who came to a session filled in a questionnaire. Nearly all of them were positive about the session, and nine in ten thought it contributed to better care.',
-      'What nobody in our material has measured is whether patients end up better off. It is a fair question, and it is still open. If you are putting a case to your department, we would leave that claim out and rely on the rest, which is solid enough.',
+      'What nobody in our material has measured is whether patients end up better off. If you are putting a case to your department, leave that claim out. The rest is enough to start on.',
     ],
     open: 'Patient outcomes, and whether changes last over the years.',
     from: ['Paper 1', 'Paper 4'],
@@ -58,9 +69,10 @@ export const PLACES = {
     text: [
       'Mostly time, and most of that is the chair’s. Preparing a session took two to three hours in Leiden, including watching the recording beforehand with the people in it. The session itself is half an hour, every other week. Leiden shares the chairing among several trained doctors and nurses, so that it doesn’t all land on one person.',
       'The half hour matters. They found it important to stay within it, discussion included, because that is what makes it possible for people to come during a working day.',
+      'Then there is the follow-up. In Leiden a small group from different professions met every two weeks to decide what to do with what came up. That was during a study, with a researcher to keep things moving, so you may be able to do it more lightly. Without anybody responsible for it, though, a session stays a conversation.',
       'Equipment can cost as much as you let it. A phone that belongs to the ward is enough to start with. Eye-tracking glasses run from ten to twenty thousand, and nobody needs them for a first recording.',
     ],
-    open: 'What a year of this costs in money. None of the four units says.',
+    open: 'What it costs in money, and how little follow-up a unit can do with. None of the four says.',
     from: ['Paper 4', 'Toolbox 6'],
     board: ['A week as a wall calendar. One half-hour block, filled.', 'A second, larger block appears for one person: the preparation.', 'Three colleagues each take a turn at that block.'],
   },
@@ -92,7 +104,7 @@ export const PLACES = {
     text: [
       'The people who are in it, before anybody else. In Leiden the chair sits down with them, they watch it together, and they decide whether it goes to a session.',
       'This does more than settle permission. It gives the people in the recording time to get past seeing themselves, which takes a moment for most of us. It brings up what the camera missed, such as how busy the ward was that evening. And it usually produces the question they would like to put to their colleagues.',
-      'People in Leiden thought highly of this step. It does take time, for the chair in particular, and it will be tempting to skip it when things are busy. We would keep it: the guideline counts it among the conditions for a session that feels safe.',
+      'People in Leiden thought highly of this step. It does take time, for the chair in particular, so it is the first thing to go when a unit is busy. Try to hold on to it. Without it, the first time somebody sees their own recording is in front of a full room.',
     ],
     open: 'What Melbourne’s study of one-to-one coaching found.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
@@ -104,11 +116,12 @@ export const PLACES = {
     text: [
       'Everybody who gives hands-on care, and in particular doctors and nurses together. That took some doing. In 2018 a session in Leiden drew about fourteen doctors and one nurse. After they moved it to a time that suits both, it was about seven doctors and eight nurses.',
       'People say that this is where the value is. There are few other moments when doctors and nurses go through their work together in this much detail, and each side finds out why the other does things the way they do.',
+      'You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was.',
       'It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In the session film a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.',
       'Of those who filled in the questionnaire, 97 percent felt safe enough to speak up. The most common reason not to was a lack of experience, so it is worth inviting the quieter people in.',
     ],
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
-    from: ['Paper 4', 'Paper 2', 'film', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheet: 'For the chair, and the questions afterwards',
     board: ['Fourteen doctors, one nurse. An empty row.', 'Half and half. Somebody stands up and points at a colleague.', 'The chair raises a hand. The same person now points at the screen.'],
   },
@@ -116,12 +129,13 @@ export const PLACES = {
     title: 'Is your team all right with it?',
     text: [
       'Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people were more willing to be recorded once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part.',
-      'What people said about being filmed is fairly reassuring. Several were nervous beforehand. All of them forgot about the camera once the work began.',
-      'The agreement itself is simple. You ask before you record, you watch it together, and you ask again before you show it. A no is accepted at any point and has no consequences. Somebody can also have their recording for themselves only, which is useful in its own right.',
+      'What people said about being filmed is fairly reassuring. Several were nervous beforehand. All of them forgot about the camera once the work began. People who know they are being watched may work a little differently, and where that has been studied it was usually for the better.',
+      'The agreement itself is simple. You ask before you record, you watch it together, and you ask again before you show it. A no is accepted at any point and has no consequences. Somebody can also have their recording for themselves only.',
+      'Two things are worth promising out loud: recordings are never used to assess somebody’s performance, and only a few named people can open them. If you can’t promise that in your hospital, sort it out first.',
       'During the nine months of the study nobody refused. The researchers add that they can’t be sure whether people felt obliged. That is worth keeping in mind in your own unit, particularly if the person asking is also somebody’s supervisor.',
     ],
     open: 'Whether people feel free to say no.',
-    from: ['Paper 2', 'Paper 4', 'Toolbox 5.3'],
+    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3'],
     check: 'Two moments of asking or three: the toolbox and the story say three, the guideline’s own figure two.',
     board: ['One is asked, and hesitates.', 'They sit at the back of a session, and watch how it goes.', 'They put the camera on themselves.'],
   },
@@ -179,7 +193,7 @@ export const PLACES = {
       'Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one.',
       'Leiden calls its sessions Neoflix, because the name has a positive ring to it. You are welcome to call it something else.',
     ],
-    open: 'A unit where it didn’t catch on, and why.',
+    open: 'A unit where it didn’t catch on, and why. And what to do if you are the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheet: 'A sample protocol, and the fourteen steps',
     check: '"You are welcome to call it something else" is ours, and for the owner to decide.',
@@ -191,7 +205,7 @@ export const PLACES = {
       'Leiden and Vienna did, five times. They chose a procedure both do often, wrote down beforehand how each does it, and then watched one recording from each side in an online meeting of half an hour to an hour.',
       'They found nineteen differences. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were, and that is a useful result too: Leiden stitches a breathing tube in place, Vienna tapes it, and neither saw a reason to switch.',
       'The recordings never left the hospital they were made in. Each side shared its screen, and patients were made unrecognisable first.',
-      'It took a good deal of organising, and both units had years of experience with their own sessions. We would see it as something for later.',
+      'It took a good deal of organising, and both units had years of experience with their own sessions. It makes more sense as a later step.',
     ],
     open: 'Whether the changes lasted. Only one pair has tried it.',
     from: ['Paper 6'],

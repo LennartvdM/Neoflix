@@ -23,6 +23,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 6 · Read by somebody who doubts it
+
+Expected: mostly repetition to take out. The larger problem was what wasn't there. **Kept.**
+
+- **A fifteenth place, the first of all:** "We already talk it through afterwards". It is what a good unit will say, and nothing answered it. The oldest paper does: memory, files that don't match the recording, and
+  what an exercise can't show. Also what a recording misses.
+- **The page about cost was too rosy.** In Leiden a group met every two weeks to follow things up, during a study, with a researcher. That is in it now. The third of the four main points no longer calls the time "modest".
+- To "your team": that recordings aren't used to assess people, that few can open them, and that people may work a little differently when watched.
+- To "the room": how a recording is chosen.
+- Out: a habit of ending each page on "we would …".
+- Not in the material, and now named so: what to do if you are the only one who wants it; how much a recording adds to a debriefing that is already good.
+
+**Next:** the four things to take along (questions for a first look; for the chair; the questions afterwards; what to give your manager), as text.
+
 ### 5 · What the whole layer says (the owner)
 
 The owner: no more animating here, content at the highest level, in a casual, business, conversational tone; "the dry but warm grounding" under the characters.
