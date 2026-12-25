@@ -59,6 +59,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 215 · The whole story read, in every window (2026-12-25)
+
+**Expected:** what 214 did for the answers, for the story: is anybody hidden behind somebody? And does it all fit a phone of 700 high?
+
+**Seen:** fifteen stations, three moments each: nobody is hidden who is meant to be seen. Backs are meant as backs, and in *wider* the open room covers the
+others on purpose. Nothing changed there.
+
+**But** `travelling-sweep.mjs tale` stopped at the seventh sentence: that was the whole story once. The seven after it (peer to units) had never been read by it, in
+any window. It goes to the fork now, and knows that *wider* holds the first step: 112 places instead of 63, all good, a phone of 700 included.
+
+**Learnt:** a check that counts itself goes on saying "all good" when the thing it checks has grown. Let it count from the list (`FORK`), not from a number.
+
 ### 214 · Who comes to the session is to be seen (2026-12-25)
 
 **Expected:** 211 found faces behind things in the fork, since the heads grew. The hands logger looks for things before faces, not for people before
