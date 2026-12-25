@@ -18,6 +18,23 @@ Newest first. What was expected, what was made, what it looked like, kept or dro
 
 ## Rounds
 
+### 2 · Three shapes for what is behind a question
+
+Expected: a picture that stays while the text goes by would win, for it is closest to the story. Made all three as real pages with the same facts and drawings
+(`shapes/shapes.html`): *the picture stays*, *a comic page*, *four piles*. **Kept: the comic page**; the four piles became its first picture. Why, and what the layer
+is: `SHAPE.md`.
+
+- **It has a stage of its own** (`film/small.js`): the story's people and outline, without its building, see-through behind. Seven drawings take three seconds.
+  Crops from the story's own scenes were tried first: everybody is a thumb high there.
+- Four boxes of the same size were the old grid again. One of them slid up beside its title by accident, and that was the page: text and pictures share the rows.
+- *The picture stays* shows one sentence in an empty screen at 927 wide. *Four piles* keeps three quarters of the answer shut.
+- The piles are true: 84, 20, 10 and 6 sheets.
+- Took out what the paper doesn't say: "one minute" for the time-out, and that everybody knew.
+- **Not good yet:** the drawings stand still; on a phone the four of the gloves are too small to see what happens; the time-out reads as "hands up!"; the title
+  takes four lines at 927; the way on at the foot isn't there.
+
+**Next:** that page all the way: the drawings move, the phone gets them large, sources and the way on.
+
 ### 1 · Reading everything
 
 Expected: a lot of text to cut. Found: the toolbox is mostly to be dropped, and what a visitor would ask for is in the papers, where nobody looks.

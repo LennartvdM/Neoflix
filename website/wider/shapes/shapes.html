@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Neoflix wider site</title>
+<meta name="claude:search" content="Three working sketches of the same page, side by side as tabs: what sits behind one question on the Neoflix site. One keeps a picture beside scrolling text, one reads like a comic page, one opens from piles of paper. Pale blue, with round abstract figures without faces.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16163a;--soft:#454a6c;--mute:#5c6084;--brand:#1c1c6e;--blue:#3b5bdb;--teal:#0c6a70;--mint:#9fdde3;--bg:#e6edf7;--deep:#d3deed;--show:"Space Grotesk",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--show);font-weight:500;color:var(--brand);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 .9em;max-width:62ch}img{display:block;width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pick{background:#fff;padding:12px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px}
+.pick span{color:var(--soft)}.pick div{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{border:0;background:var(--bg);border-radius:22px;padding:0 16px;min-height:44px}
+.pick [aria-pressed=true]{background:var(--brand);color:#fff}
+.crumb{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:10px max(16px,5vw);font-size:15px;color:var(--mute)}
+.crumb b{color:var(--ink);font-weight:500}.crumb i{font-style:normal;padding:0 6px}
+main{max-width:1180px;margin:auto;padding:clamp(24px,4vw,52px) max(16px,3vw) 60px}
+.src{font-size:14px;color:var(--mute)}.big{font:500 clamp(22px,2.6vw,28px)/1.35 var(--show);color:var(--brand);max-width:30ch}
+[hidden]{display:none!important}
+/* A */
+.long{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px)}
+.long figure{margin:0;position:sticky;top:12vh;align-self:start;height:70vh;display:grid;align-items:center}
+.long figure img{grid-area:1/1;opacity:0;transition:opacity .5s}.long figure .on{opacity:1}
+.long section{min-height:62vh;display:flex;flex-direction:column;justify-content:center}.long section h2{margin-bottom:16px}
+/* B */
+.comic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.comic>*{border-radius:18px;grid-column:span 12}
+.comic header{padding:0 0 10px}.comic .txt{padding:22px 0 6px;grid-column:1/8}
+.pan{margin:0;background:linear-gradient(#f4f8fe,#dfe8f5);overflow:hidden;display:flex;flex-direction:column}
+.pan figcaption{padding:16px 18px 0;font:500 19px/1.3 var(--show);color:var(--brand);min-height:4.1em}
+.pan img{margin-top:auto;aspect-ratio:1100/540;object-fit:cover;object-position:50% 60%}.gl img{aspect-ratio:auto;height:clamp(190px,24vw,290px);object-position:50% 45%}.gl.one img{object-position:14% 45%}.w3{grid-column:span 3!important}.w4{grid-column:span 4!important}.w5{grid-column:span 5!important}.w6{grid-column:span 6!important}.w7{grid-column:span 7!important}.w8{grid-column:span 8!important}
+.say{align-self:center;padding:10px clamp(0px,2vw,28px) 10px 0}.gl+.say{padding:10px 0 10px clamp(0px,2vw,28px)}.say h2{margin-bottom:14px}
+.piles .pic{position:relative;margin:auto 0}.piles.piles .pic{margin:0}.pan.piles{justify-content:center}.pan.piles img{aspect-ratio:1100/430;object-position:50% 52%}
+.piles .pic b{position:absolute;bottom:2%;transform:translateX(-50%);font:600 clamp(20px,2.4vw,26px)/1 var(--show);color:var(--brand)}
+.piles ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:0 20px 20px;margin:0;list-style:none;font-size:15px;line-height:1.4}.piles li b{color:var(--brand);font-weight:600}
+/* C */
+.desk{text-align:center}.desk h1,.desk p{margin-inline:auto}.desk .top{max-width:940px;margin:10px auto 0;position:relative}
+.desk .tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:left}
+.desk .tags button{background:#fff;border:0;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.3}
+.desk .tags b{display:block;font:600 28px/1.1 var(--show);color:var(--brand)}.desk .tags [aria-expanded=true]{background:var(--brand);color:#fff}.desk .tags [aria-expanded=true] b{color:#fff}
+.open{text-align:left;background:#fff;border-radius:22px;padding:clamp(18px,3vw,40px);margin-top:14px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.four p{font-size:15px;line-height:1.4;margin:6px 0 0}.four img{background:var(--bg);border-radius:12px}
+.why{background:var(--brand);color:#fff}.why div{max-width:1180px;margin:auto;padding:34px max(16px,3vw)}.why h2{color:#fff;margin-bottom:12px}.why p{color:#dfe6fb}
+@media(max-width:760px){.long{display:block}.long figure{top:44px;height:auto;background:var(--bg);z-index:2}.long section{min-height:52vh}
+.comic .w3,.comic .w4,.comic .w5,.comic .w7,.comic .w8,.comic .txt{grid-column:span 12!important}.comic .say,.comic .gl+.say{padding:14px 0 6px}.comic .gl{grid-column:span 6!important}.gl figcaption{font-size:16px;padding:12px 12px 0;min-height:7em}
+.gl img,.gl.one img{height:auto;aspect-ratio:1.45;object-position:50% 60%}.desk .tags,.four{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav class="pick" aria-label="Three sketches"><span>One page, three shapes:</span><div>
+<button data-go="stays">The picture stays</button><button data-go="comic">A comic page</button><button data-go="piles">Four piles</button></div></nav>
+<div class="crumb">Neoflix<i>›</i>Eight questions<i>›</i><b>What changed because of it?</b></div>
+
+<article id="p-stays"><main class="long"><div>
+<section data-img="s"><h1>What changed because of it?</h1><p style="margin-top:20px">In nine months the people of one unit in Leiden watched their own work eighteen times, and wrote down 120 things that could be better.</p><p>84 of those were not mistakes. They were colleagues who do the same thing differently, and now saw each other do it.</p></section>
+<section data-img="g0"><h2>The gloves by the sink</h2><p>Whoever puts in a line washes their hands first. The sterile gloves lay ready beside the sink. Everybody knew where to find them. Only on film could you see how close that is to the water.</p></section>
+<section data-img="g1"><p>So it went into the protocol: not by the sink any more. Everybody was told.</p></section>
+<section data-img="g2"><p>On the next recordings, the gloves lay by the sink.</p></section>
+<section data-img="g3"><p>It was said once more, in the newsletter. On the recordings after that, they lay somewhere else.</p><p>That is what the camera is good for: not only to find it, but to see whether it helped.</p></section>
+<section data-img="w"><h2>One word, two things</h2><p>During an intubation somebody says a word, and somebody else does what they think it means. It turned out not to mean the same to everyone. A short film now shows what goes with each word. It hasn’t come up since.</p></section>
+<section data-img="t"><h2>Hands off, first</h2><p>Talking clearly to each other stayed hard. It took three rounds, and up to six months, to come to this: a moment before the start in which everyone stops, and says who does what.</p></section>
+</div><figure aria-hidden="true"><img class="on" data-k="s" src="{{stacks-0}}" alt=""><img data-k="g0" src="{{gloves-0}}" alt=""><img data-k="g1" src="{{gloves-1}}" alt=""><img data-k="g2" src="{{gloves-2}}" alt=""><img data-k="g3" src="{{gloves-3}}" alt=""><img data-k="w" src="{{words-0}}" alt=""><img data-k="t" src="{{stop-0}}" alt=""></figure></main></article>
+
+<article id="p-comic"><main class="comic">
+<header class="w5" style="align-self:center"><h1>What changed because of it?</h1><p style="margin-top:20px">In nine months the people of one unit in Leiden watched their own work eighteen times. They wrote down 120 things that could be better.</p><p>Most of them were not mistakes.</p></header>
+<figure class="pan piles w7"><div class="pic"><img src="{{stacks-0}}" alt="Four piles of paper, one of them taller than the people beside it"><b style="left:28%">84</b><b style="left:45.7%">20</b><b style="left:59.5%">10</b><b style="left:73%">6</b></div><ul><li><b>84</b> the same thing, done differently</li><li><b>20</b> something to practise</li><li><b>10</b> a rule or a tool to change</li><li><b>6</b> a question for somebody else</li></ul></figure>
+<div class="say w7"><h2>The gloves by the sink</h2><p>One of the ten. Putting in a line has to be done sterile. This is what they saw when they watched themselves do it.</p></div>
+<figure class="pan gl one w5"><figcaption>Wash your hands, then your gloves. They lay ready, right beside the water.</figcaption><img src="{{gloves-0}}" alt="A nurse washes their hands; drops fall on the box of gloves"></figure>
+<figure class="pan gl w7"><figcaption>On film you could see how close. So a new rule: not by the sink.</figcaption><img src="{{gloves-1}}" alt="A colleague points at a notice"></figure>
+<figure class="pan gl w5"><figcaption>The next recordings.</figcaption><img src="{{gloves-2}}" alt="The gloves are by the sink again, the notice hangs behind"></figure>
+<figure class="pan gl w5"><figcaption>It was said once more, in the newsletter. And then they lay somewhere dry.</figcaption><img src="{{gloves-3}}" alt="The box is on another table"></figure>
+<div class="say w7"><p class="big">A camera finds it. The same camera sees whether it helped.</p><p>One in five of the 120 came back like this, and needed another round. Without the next recording nobody would have known.</p></div>
+<figure class="pan w7"><figcaption>During an intubation, one word turned out to mean two things.</figcaption><img src="{{words-0}}" alt="Two people hold up different things"></figure>
+<div class="w5" style="align-self:center;padding:10px"><h3>A film for each word</h3><p style="margin-top:10px">The team made a short film that shows what goes with each word. In the sessions after it, it didn’t come up again.</p></div>
+<div class="w5" style="align-self:center;padding:10px 0"><h3>Three rounds for one pause</h3><p style="margin-top:10px">Talking clearly to each other stayed hard. A training film didn’t solve it. In the third round came a checklist, tried out in front of the camera: before we begin, everyone stops, and we say who does what. That took up to six months.</p></div>
+<figure class="pan w7"><figcaption>Everybody stops, before it begins.</figcaption><img src="{{stop-0}}" alt="Three people around a child, hands up"></figure>
+<div class="txt" style="grid-column:1/9"><h2>What nobody has measured</h2><p style="margin-top:14px">Whether the babies are better off. The study counted what people noticed and what they did about it. Nobody has measured it in the other papers either.</p><p class="src">Told in our own words after Heesters and others, “Record, reflect and refine”, Pediatric Research, 2024. Leiden, December 2021 to September 2022.</p></div>
+</main></article>
+
+<article id="p-piles"><main class="desk"><h1>What changed because of it?</h1><p style="margin-top:16px">120 things that could be better, from eighteen times watching together. Each went onto one of four piles.</p>
+<div class="top"><img src="{{stacks-0}}" alt="Four piles of paper"><div class="tags"><button aria-expanded="false" data-o="a"><b>84</b>the same thing, done differently</button><button aria-expanded="false" data-o="b"><b>20</b>something to practise</button><button aria-expanded="true" data-o="c"><b>10</b>a rule or a tool</button><button aria-expanded="false" data-o="d"><b>6</b>a question for somebody else</button></div></div>
+<div class="open" id="o-a" hidden><h2>Not wrong, only different</h2><p style="margin-top:12px">How you put on a tourniquet, how you keep a baby warm, how you say that the oxygen is dropping. Colleagues saw each other do it another way, and took over what they liked. These went round as tips, not as rules: what works best depends on the child in front of you.</p></div>
+<div class="open" id="o-b" hidden><h2>One word, two things</h2><img src="{{words-0}}" alt="" style="max-width:520px"><p>During an intubation, a word turned out not to mean the same to everyone. A short film now shows what goes with each word.</p></div>
+<div class="open" id="o-c"><h2>The gloves by the sink</h2><div class="four"><div><img src="{{gloves-0}}" alt=""><p>The gloves lay ready, right beside the water.</p></div><div><img src="{{gloves-1}}" alt=""><p>So a new rule: not by the sink.</p></div><div><img src="{{gloves-2}}" alt=""><p>The next recordings.</p></div><div><img src="{{gloves-3}}" alt=""><p>Said once more. Then they lay somewhere dry.</p></div></div></div>
+<div class="open" id="o-d" hidden><h2>So they asked somebody</h2><p style="margin-top:12px">Whom do you call when a baby can’t be ventilated and can’t be intubated? The question came up while watching. They asked other units how they do it, worked out how it goes in their own, and told everybody.</p></div>
+</main></article>
+
+<footer class="why"><div><h2 id="wt"></h2><p id="wp"></p></div></footer>
+<script>{
+const why={stays:["What this one does","Calm, and close to the story: one picture, and the text goes by. But you see one thing at a time, so you can’t look ahead or find something back, and on a phone the picture takes half the screen."],
+comic:["What this one does","You see at once how much there is and what it is about. Each part takes the room it needs: the gloves four pictures, a sentence one line. It asks for more drawings than the other two."],
+piles:["What this one does","The whole answer in one picture, and you choose. But three quarters stays shut, and whoever doesn’t click misses the best of it. It only suits a question that comes in piles."]};
+const names=Object.keys(why),bs=[...document.querySelectorAll('[data-go]')];
+const show=()=>{const n=names.includes(location.hash.slice(1))?location.hash.slice(1):'comic';names.forEach(k=>document.getElementById('p-'+k).hidden=k!==n);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===n));wt.textContent=why[n][0];wp.textContent=why[n][1];scrollTo(0,0)};
+bs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});addEventListener('hashchange',show);
+const wt=document.getElementById('wt'),wp=document.getElementById('wp');show();
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.long figure img').forEach(i=>i.classList.toggle('on',i.dataset.k===e.target.dataset.img))}),{rootMargin:'-50% 0px -49% 0px'});
+document.querySelectorAll('.long section').forEach(s=>seen.observe(s));
+const os=[...document.querySelectorAll('[data-o]')];os.forEach(b=>b.onclick=()=>os.forEach(o=>{const y=o===b;o.setAttribute('aria-expanded',y);document.getElementById('o-'+o.dataset.o).hidden=!y}));
+}</script></body></html>
