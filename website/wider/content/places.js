@@ -46,7 +46,7 @@ export const WELCOME = {
   doors: [
     ['You have been asked to be recorded', '/questions/being-recorded'],
     ['You would like to start this in your unit', '/questions/how-to-begin'],
-    ['You have to decide whether it goes ahead', '/questions/does-it-work'],
+    ['You have to decide whether it goes ahead', '/questions/to-decide'],
     ['You are going to chair a session', '/sheets/chair'],
   ],
   // After pages/neoflix/content.js (contact) and the toolbox's first page.
@@ -60,7 +60,7 @@ export const GROUPS = [
     name: 'Before you decide',
     why: 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
     intro: 'What a colleague or a head of department is likely to ask first.',
-    places: ['we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
+    places: ['to-decide', 'we-debrief', 'does-it-work', 'what-it-costs', 'a-mistake', 'being-recorded'],
   },
   {
     name: 'The eight questions',
@@ -77,6 +77,21 @@ export const GROUPS = [
 ];
 
 export const PLACES = {
+  'to-decide': {
+    title: 'I have to decide whether it goes ahead',
+    text: [
+      'Then somebody in your department probably wants to record part of the work and watch it back with colleagues. What they need from you to begin with is modest: a trial with one procedure, a few volunteers, a camera or phone that belongs to the ward, and a short session at a time when both doctors and nurses can come.',
+      'What you can expect is a steady supply of small, practical improvements. In nine months Leiden noted 120 of them. Most were colleagues picking up how somebody else does the same thing, and ten led to a change in a protocol or a piece of equipment. There is also evidence that [people follow guidelines more closely](does-it-work). Nobody has shown that patients are better off, so be careful with anyone who promises you that.',
+      '[What it costs](what-it-costs) is mainly time: two to three hours for whoever prepares a session, half an hour for everybody who comes, and somebody who follows up on what was said. The time to prepare has to come from you. If it is left to spare hours, we wouldn’t count on it lasting.',
+      'The [legal and privacy questions](a-mistake) are real, and they can be settled before the first recording. What can’t be settled on paper is trust. People need to know that a recording will never be used to assess them, and you are the one who can promise that and keep to it.',
+      'There are good reasons to wait. If you can’t make that promise, if nobody can be given the time to prepare, or if there is a conflict in the team that a camera would be drawn into, we would deal with that first. This is our own advice and not something that has been studied.',
+      'If you say yes, agree on a date to look at it again together. And do come to a session yourself. The rules are the same for everybody.',
+    ],
+    open: 'What makes a unit stop. What we know comes from four units that kept going, and not from any that gave up.',
+    from: ['Paper 3', 'Paper 4', 'Toolbox 2.3', 'Toolbox 3.2'],
+    sheets: ['proposal'],
+    plain: 'Whoever comes here has a few minutes and a decision to make.',
+  },
   'we-debrief': {
     title: 'We already talk it through afterwards',
     text: [

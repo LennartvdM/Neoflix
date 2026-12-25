@@ -24,6 +24,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+(Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 18 · Does it convince whoever has to say yes?
+
+The seventeen read as one argument, by a head of department with little time. **Kept.**
+
+- Every page was for the one who wants it or the one who is asked. The one who decides was sent to the evidence, had to put the rest together from three pages, and nowhere read what is asked of *them*. They have a page now: what is wanted, what it brings, what it
+  costs, what only they can promise, when to wait, what to agree on.
+- "When to wait" is new on the whole site. It is ours and says so. An advice that is never "not yet" isn't one.
+- And a gap that nobody had named: what we know comes from four units that kept going, never from one that gave up.
+- The proposal now leads to this page's reader as well as to its writer.
+
+**Next:** the introductions to the six papers, in the same voice: whoever follows a source from a page now lands in a brochure.
+
 ### 17 · The other five, against their sources
 
 Cost, what you record, how long you keep it, two units, the family sees it. They hold. **Kept**, with three corrections: Philadelphia misses a beginning "rarely", not "sometimes"; that Leiden and Vienna "saw no reason to switch" was

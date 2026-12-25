@@ -44,7 +44,7 @@ const result = await build({
 const text = (ext) => result.outputFiles.find((file) => file.path.endsWith(ext)).text.trim();
 writeFileSync(out, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Neoflix wider site</title>
-<meta name="claude:search" content="The pages behind the Neoflix story: sixteen questions about recording and reviewing care, each answered in a few paragraphs with its sources and what is not known, and four one-page sheets to take along. One page has small round figures without faces that act it out.">
+<meta name="claude:search" content="The pages behind the Neoflix story: seventeen questions about recording and reviewing care, each answered in a few paragraphs with its sources and what is not known, and four one-page sheets to take along. One page has small round figures without faces that act it out.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>:root{color-scheme:light}body{margin:0;background:#e6edf7}
