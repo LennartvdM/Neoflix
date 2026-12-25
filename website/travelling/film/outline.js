@@ -14,7 +14,7 @@
  *   const lines = outlines(); lines.round(scene, camera, high); … ; lines.off()
  */
 import * as THREE from 'three';
-import { HAZE, TELLS } from './haze.js';
+import { HAZE, TELLS, telling } from './haze.js';
 
 export const LINE = { wide: 3.4, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string
 
@@ -82,13 +82,14 @@ const fragmentShader = `
   #include <fog_pars_fragment>
   #include <clipping_planes_pars_fragment>
   uniform vec3 hazeIs;
+  uniform float telling;
   varying vec3 vTone;
   uniform float haze;
   varying float vBack;
   void main() {
     #include <clipping_planes_fragment>
     float far_ = haze * smoothstep( ${HAZE.from.toFixed(1)}, ${HAZE.to.toFixed(1)}, vBack );
-    gl_FragColor = vec4( mix( vTone, hazeIs, far_ ), 1.0 - ${TELLS.toFixed(3)} * far_ );
+    gl_FragColor = vec4( mix( vTone, hazeIs, far_ ), 1.0 - telling * ${TELLS.toFixed(3)} * far_ );
     #include <colorspace_fragment>
     #include <fog_fragment>
   }`;
@@ -104,7 +105,7 @@ export function outlines() {
       depthWrite: false,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs } },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
       vertexShader,
       fragmentShader,
     });

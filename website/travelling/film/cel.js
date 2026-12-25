@@ -20,7 +20,7 @@
  *   cel.lines = false                   without the line round things: for who has a slow machine. People keep theirs (outline.js)
  */
 import * as THREE from 'three';
-import { TELLS } from './haze.js';
+import { TELLS, telling } from './haze.js';
 import { outlines } from './outline.js';
 
 const chunk = THREE.ShaderChunk;
@@ -55,6 +55,7 @@ export function drawn(renderer) {
       void main(){
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
+        c.rgb=min(c.rgb,c.a); // (at an edge: never brighter than it is there)
         float d=at(vec2(0.)); float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
         float e=0.; float lim=.07+.006*z;
@@ -107,6 +108,7 @@ export function drawn(renderer) {
         if (part) on.scissor.set(...part.map((v, i) => Math.round(v * (i % 2 ? size.y : size.x))));
       };
       if (target) only(target);
+      telling.value = api.lines ? 1 : 0;
       if (!api.lines) {
         renderer.setRenderTarget(target);
         if (target) renderer.clear();

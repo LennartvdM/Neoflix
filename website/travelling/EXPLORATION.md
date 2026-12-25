@@ -59,6 +59,24 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 209 · The press that did nothing (2026-12-25)
+
+**Expected:** nothing in particular; the whole story walked through once more at the owner's window size, one press every seven seconds. Two
+things came out of it.
+
+**One press was swallowed.** At "It isn't only about surgery" it is meant to be: the owner's "one last chance" (2026-12-23), "where the
+three 'nudge' but don't yet fully reveal and then it's the next slide". But the nudge was a hop of fourteen px, gone within a second, on a
+press that otherwise does nothing. That reads as a button that is stuck. **Now** the open room steps back, whichever has not been seen comes
+halfway forward, one after the other, with its name; and then it is as it was. Who has seen two of the three gets only the third.
+
+**A yellow line at the edge of the window**, a pixel wide, and in its corners. Not a colour of ours: what stands in the haze is stored a
+little less than solid, to tell the drawn line how far off it is (`TELLS`). Without that line (the slow machine's third step, 199) it went to the
+page like that: brighter than it was there. Along the rounded edge that ran over, and blue fell out; everywhere else the walls were paler than
+they are. Now nothing is told when nobody listens (`telling`, haze.js), and no pixel is brighter than it is solid (cel.js).
+
+- What is held back has to show *why* it is held back.
+- The pictures of the slow mode had never been laid beside the ordinary ones for colour, only for what was missing.
+
 ### 208 · A study gets forms (2026-12-25)
 
 **Expected:** in 207 a scene turned out to act out a mistake of the words. So the thirty-two pictures (`told.js`) beside the units'

@@ -18,8 +18,10 @@
  * The camera stands still: whoever shows something comes forward with room and all, large,
  * over the others, and that is enough to know where to look.
  * AND the visitor can look for themselves: whoever points at a room opens it. And
- * who wants to walk on before all three were seen gets one last chance: the
- * three nudge, once, and the next step is on. (The owner, 2026-12-23.)
+ * who wants to walk on before all three were seen gets one last chance: "the
+ * three 'nudge' but don't yet fully reveal and then it's the next slide". (The owner,
+ * 2026-12-23.) Which one is open steps back, and whichever has not been seen comes halfway, one after
+ * the other, with its name. (Until 2026-12-25 all three gave a hop: a press that did nothing.)
  * AFTER THAT now something happens in the one, now in the other, and never the
  * same: a stool that gives way, a hand that wants its papers back, on one foot.
  */
@@ -78,6 +80,10 @@ const WHERE = Object.keys(LIVES);
 const lasts = (i) => ENDS[WHERE[i]] + 1;
 /** The same per room, for whoever looks in there themselves: at once, and hardly a pause. */
 const lives = WHERE.map((name, i) => improv(LIVES[name], { seed: 21 + i, pause: [0.5, 1.4] }));
+/** The last chance: `each` comes halfway, `next` after the one before; `first` whatever is open makes room. */
+const PEEK = { first: 0.32, next: 0.62, each: 1.25, far: 0.55 };
+const peekOf = (u, n) => span(u, PEEK.first + n * PEEK.next, PEEK.first + n * PEEK.next + 0.42, PEEK.first + n * PEEK.next + PEEK.each - 0.4, PEEK.first + n * PEEK.next + PEEK.each);
+const peeksFor = (n) => PEEK.first + (n - 1) * PEEK.next + PEEK.each;
 const WAITS_FOR = 2.6; // seconds after they have looked away, before it goes on by itself
 export default function wider({ scene }) {
   const group = new THREE.Group();
@@ -110,6 +116,7 @@ export default function wider({ scene }) {
   let at_ = 0;
   let held = false; // the one last chance has been given
   let nudgedAt = -9;
+  let unseen = []; // who had not been seen by then
   let clock_ = 0;
   const seen = [false, false, false];
   const near_ = [0, 0, 0];
@@ -157,6 +164,7 @@ export default function wider({ scene }) {
       if (held || at_ < -0.3 || (mine ? seen.every(Boolean) : at_ > BEGINS[2])) return false;
       held = true;
       nudgedAt = clock_;
+      unseen = BEGINS.flatMap((from, i) => ((mine ? seen[i] : at_ > from) ? [] : [i]));
       return true;
     },
     journey: JOURNEY,
@@ -230,22 +238,23 @@ export default function wider({ scene }) {
         const [on, off] = [BEGINS[i], (BEGINS[i + 1] ?? DONE) - COMES];
         const told = now < DONE ? span(now, on - 0.1, on - 0.1 + COMES, off - 0.1, off - 0.1 + COMES) : where === WHERE[i] ? span(it.k, 0, COMES, it.lasts - COMES, it.lasts) : 0;
         if (!mine) near_[i] = told;
-        const shows = mine ? ease.io(near_[i]) : told;
-        // One last chance: each in turn comes up a little, and is back.
-        const u = nudged - i * 0.16;
-        const hop = u > 0 && u < 0.9 ? Math.sin(Math.PI * clamp(u / 0.42)) + 0.3 * Math.sin(Math.PI * clamp((u - 0.42) / 0.26)) : 0;
-        const grown = mix(RESTS, OPENED.s, shows) * (1 + 0.05 * hop);
-        const z = stands.z + OPENED.z * shows + 0.7 * hop;
+        // One last chance: what is open makes room, and who has not been seen comes halfway.
+        const n = unseen.indexOf(i);
+        const all = peeksFor(unseen.length);
+        const peeks = n < 0 ? 0 : peekOf(nudged, n);
+        const shows = Math.max((mine ? ease.io(near_[i]) : told) * (1 - span(nudged, 0, PEEK.first, all, all + 0.45)), PEEK.far * peeks);
+        const grown = mix(RESTS, OPENED.s, shows);
+        const z = stands.z + OPENED.z * shows;
         // Its outer side stays where it is, as we see it; the middle one grows to both sides.
         const w = PLACES[i].w * grown;
         const side = Math.sign(stands.x);
         const looks = nearer(z + FACE * grown);
         const x = side ? (stands.x + (side * PLACES[i].w * RESTS) / 2) / looks - (side * w) / 2 : 0;
-        spans.push({ i, shows: shows + 0.01 * hop, from: (x - w / 2) * looks, to: (x + w / 2) * looks, top: stands.y + H * grown + 0.3, z });
-        if (mine ? open === i : shows > 0.5) tells.now = i;
+        spans.push({ i, shows, from: (x - w / 2) * looks, to: (x + w / 2) * looks, top: stands.y + H * grown + 0.3, z });
+        if (nudged < all + 0.3 ? peeks > 0.5 : mine ? open === i : shows > 0.5) tells.now = i;
         tells.opens.push([x + there, stands.y, z + FACE * grown, w, H * grown, shows]);
-        g.position.set(x + there, stands.y + 0.26 * hop, z);
-        g.rotation.set(0, stands.turn, 0.025 * hop * (i % 2 ? -1 : 1));
+        g.position.set(x + there, stands.y, z);
+        g.rotation.set(0, stands.turn, 0);
         g.visible = here > 0.002;
         g.scale.setScalar(grown);
         if (!g.visible) return;

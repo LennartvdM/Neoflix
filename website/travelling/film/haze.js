@@ -18,7 +18,9 @@ import * as THREE from 'three';
 export const HAZE = { color: '#e3ebf8', much: 0.66, from: 0, to: -5.2 }; // from, to: how far back (z)
 /** What is solid tells the line that is drawn afterwards (cel.js) how much haze it is in: by being that little less than solid. */
 export const TELLS = 0.06;
-const uniforms = { hazeIs: { value: new THREE.Color(HAZE.color) }, hazeHow: { value: new THREE.Vector3(HAZE.from, HAZE.to, HAZE.much) } };
+/** 1, or 0 when there is no such line (cel.js): then what is solid is solid. Else a wall reaches the page brighter than it is there, and its edge comes out yellow (2026-12-25). */
+export const telling = { value: 1 };
+const uniforms = { telling, hazeIs: { value: new THREE.Color(HAZE.color) }, hazeHow: { value: new THREE.Vector3(HAZE.from, HAZE.to, HAZE.much) } };
 
 function patch(shader) {
   Object.assign(shader.uniforms, uniforms);
@@ -28,12 +30,12 @@ function patch(shader) {
   const shadow = shader.fragmentShader.includes('getShadowMask()') && !shader.fragmentShader.includes('#include <opaque_fragment>');
   const how = 'float haze = hazeHow.z * smoothstep( hazeHow.x, hazeHow.y, vBack );';
   shader.fragmentShader = shader.fragmentShader
-    .replace('#include <common>', '#include <common>\nvarying float vBack;\nuniform vec3 hazeIs, hazeHow;')
+    .replace('#include <common>', '#include <common>\nvarying float vBack;\nuniform vec3 hazeIs, hazeHow;\nuniform float telling;')
     .replace(shadow ? '#include <tonemapping_fragment>' : '#include <opaque_fragment>', shadow
       ? `${how}\ngl_FragColor.a *= 1.0 - haze;\n#include <tonemapping_fragment>`
       : `#include <opaque_fragment>\n${how}\ngl_FragColor.rgb = mix( gl_FragColor.rgb, hazeIs, haze );
 #ifdef OPAQUE
-  gl_FragColor.a = 1.0 - ${TELLS.toFixed(3)} * haze;
+  gl_FragColor.a = 1.0 - telling * ${TELLS.toFixed(3)} * haze;
 #endif`);
 }
 
