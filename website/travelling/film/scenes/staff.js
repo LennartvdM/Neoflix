@@ -2,7 +2,7 @@
  * The staff's say: "Do the staff have to agree?" (asks.js: he asks, they say it)
  *
  *   Leiden: three opportunities to opt out. The camera in his hand: may I? Then
- *     the recording: still? Then the others come in to see it: and now? Three
+ *     the recording: still? Then two others come in to see it, and stand before it: and now? Three
  *     plates on the screen, and each yes is a tick on one, and on the list he
  *     carries. In one round of three somebody says no: then the blind stays down.
  *     And three is only how often he asks. (The owner, 2026-12-24: "of course people
@@ -25,18 +25,19 @@ import { AWAY, FIRST, ONE, SCREEN, SECOND, STATE, asked, asking, doctor, mixed, 
 import { ENDS, NO_LOAD, UNDER, makeLoads } from './full.js';
 import { NO_HORN, STANDS, makeHorn } from './megaphone.js';
 
-/** Two more, for the session; and the one from elsewhere. */
-const THIRD = { ...ONE, x: 1.8, z: -1.2, ry: -0.75 };
-const FOURTH = { ...ONE, x: 3.0, z: -1.45, ry: -0.75 };
+/** Two more, for the session: in front, before the screen, with their backs to us. (Behind the first two, one of them was not to be seen.) And the one from elsewhere. */
+const THIRD = { ...ONE, x: -0.35, z: 2.05, ry: -2.88 };
+const FOURTH = { ...ONE, x: -1.85, z: 1.95, ry: -3.4 };
+const ACROSS = 7; // so far they walk, before everybody
 const GUEST = { ...ONE, x: -3.35, z: 0.75, ry: 0.9 };
 /** Vienna's two, each with something to carry. */
 const TOWELS = { ...FIRST, x: 2.38 };
 const TRAY = { ...SECOND, x: 3.42, z: 0.5, ry: -0.75 };
 /** (Each as far as the other: who goes off beside somebody does not end up in them.) */
-const gone = (who, side = 1) => ({ ...who, x: side * (AWAY + Math.max(0, side * who.x - 1.8)) });
+const gone = (who, side = 1, on = 0) => ({ ...who, x: side * (AWAY + on + Math.max(0, side * who.x - 1.8)) });
 /** On foot, from outside the window or to it: `k` 0 there, 1 here. */
-const comes = (who, k, side = 1, back = false) => ({ ...who, x: who.x + side * 5 * (1 - k), ry: k > 0.999 ? who.ry : mix((back ? side : -side) * (Math.PI / 2), who.ry, clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
-const only = (a, b) => [a, b, gone(THIRD), gone(FOURTH), gone(GUEST, -1)];
+const comes = (who, k, side = 1, back = false, from = 5) => ({ ...who, x: who.x + side * from * (1 - k), ry: k > 0.999 ? who.ry : mix((back ? side : -side) * (Math.PI / 2), who.ry, clamp((k - 0.8) / 0.2)), walks: k > 0.001 && k < 0.999 ? Math.min(1, (1 - k) * 8) : 0 });
+const only = (a, b) => [a, b, gone(THIRD, 1, 1.5), gone(FOURTH), gone(GUEST, -1)];
 
 /** Before his face; and theirs, over their ears. */
 const SPEAKS = asDrawn([0.05, 0.62, 0.74]);
@@ -103,11 +104,20 @@ const PLACES = [
       say[0].no = saying(p, sorry, 1.7);
       b = { ...b, side: b.side - 0.5 * span(p, sorry, sorry + 0.4, sorry + 1.6, sorry + 2.1) };
     }
-    const here = p < 11 ? seg(p, 7.4, 10.0) * (stop >= 2 ? 1 : 0) : (stop >= 2 ? 1 : 0) * (1 - seg(p, Math.min(late, end + 0.2), Math.min(late, end + 0.2) + 1.5));
+    // They come in for the session, in good time. They look round when it is asked; and when there is none after all, at each other, and go.
+    const leave = stop === 3 ? SITS + 1.6 : end + 0.2;
+    const here = (stop >= 2 ? 1 : 0) * (p < 11 ? seg(p, 7.5, 10.4, ease.sine) : 1 - seg(p, leave, leave + 2.8, ease.sine));
+    const round = span(p, 10.6, 11, 13, 13.5) + (stop < 3 ? 0 : span(p, SITS + 0.4, SITS + 0.6, SITS + 0.9, SITS + 1.1));
+    const well = span(p, leave - 0.55, leave - 0.35, leave - 0.05, leave + 0.15);
+    const [third, fourth] = [THIRD, FOURTH].map((who, i) => {
+      const it = comes({ ...who, ry: who.ry + (p > 11 ? 2 * Math.PI : 0) }, here, 1, p > 11, ACROSS);
+      return { ...it, side: -0.8 * round + (i ? -0.7 : 0.7) * well };
+    });
     return {
       ...STATE,
       box: { ...SCREEN, y: 1.32 }, plates: 1, ticks: tick, blind, doc, set: holds, say, checks, reads,
-      folk: [a, b, comes(THIRD, here, 1, p > 11), comes(FOURTH, clamp(here * 1.05), 1, p > 11), gone(GUEST, -1)],
+      folk: [a, b, third, fourth, gone(GUEST, -1)],
+      cam: { ...STATE.cam, x: 0.1, tx: 0.35, z: 12.3 },
       says: ask.findIndex((_, i) => i <= stop && p > at[i] - 0.3 && p < at[i] + 4.2),
     };
   },
@@ -168,7 +178,7 @@ const PLACES = [
       ...STATE, box, doc,
       horn: { k: 1, up, ry: doc.ry, at: takes > 0.999 ? [doc.x + hx * c + hz * s, hy + 0.16 * up, doc.z - hx * s + hz * c] : STANDS },
       say: { doc: { shows: told, asks: ask }, 0: { yes: saying(p, 10.9) }, 1: { yes: saying(p, 11.2, 1.2) }, 4: { shows: wants } },
-      folk: [a, b, gone(THIRD), gone(FOURTH), { ...guest, lean: 0.3 * wants, down: nod(p, 12.4), r: mixed(guest.r, [0.35, 0.95, 0.5], wants), l: mixed(guest.l, [-0.35, 0.95, 0.5], wants) }],
+      folk: [a, b, gone(THIRD, 1, 1.5), gone(FOURTH), { ...guest, lean: 0.3 * wants, down: nod(p, 12.4), r: mixed(guest.r, [0.35, 0.95, 0.5], wants), l: mixed(guest.l, [-0.35, 0.95, 0.5], wants) }],
       cam: { ...STATE.cam, x: 0.3, tx: 0.35, z: 13 },
     };
   },

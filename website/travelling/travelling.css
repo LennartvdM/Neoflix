@@ -833,6 +833,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-wayin .trv-moves { right: 24px; top: 13px; }
 .pocket.upright .line .trv-moves { right: 84px; top: 4px; }
 .pocket.upright .trv-wayin__on { font-size: 25px; padding: 20px 30px 20px 36px; }
+/* A phone with its browser's bar: under a moment from the film, what it rests on is one line. */
+@media (max-height: 730px) { .pocket.upright .trv-words__film + .trv-words__under > span { display: none; } }
 .pocket.upright .trv-words__under small,
 .pocket.upright .trv-words__film b { font-size: 18px; }
 .pocket.upright .trv-words__film figcaption { font-size: 23px; }

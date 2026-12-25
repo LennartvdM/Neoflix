@@ -48,7 +48,7 @@ const ANSWERS = {
     'The rows part, and each group goes to a screen of its own. Now and then two change places.',
   ],
   staff: [
-    'The doctor, with a clipboard, asks two colleagues three times: before recording, after it, and before others come to watch. For every yes there is a tick. After a no the blind before the recording stays down.',
+    'The doctor, with a clipboard, asks two colleagues three times: before recording, after it, and before a session, when two others have come to stand before the screen. For every yes there is a tick. After a no the blind before the recording stays down.',
     'The doctor asks two colleagues who have their hands full, one with a pile of towels, one with a tray. They say it aloud. The topmost towel slides off at the nod; the doctor catches it and lays it back.',
     'Nobody is asked, they are told: the doctor does it with a megaphone, from very near, and they hold their hands over their ears. When somebody from elsewhere wants the recording to teach with, a hand goes up: first ask. That the doctor does without the megaphone.',
     'A word before the camera goes on, and a firm yes from both before the blind goes up. After that a name on the list for the session.',

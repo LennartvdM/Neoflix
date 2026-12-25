@@ -15,7 +15,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUESTIONS, UNITS } from '../travelling/places.js';
-import { CLOSING, FORK, DEPTHS, addressOf } from '../travelling/world.js';
+import { CLOSING, FORK, SCENES, DEPTHS, addressOf } from '../travelling/world.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
@@ -145,7 +145,7 @@ const SCREENS = [
   // A browser without 3D: the map and its cards.
   { name: 'no film', width: 1440, height: 900, least: 9.9, wide: 9.9, some: true, film: false },
   // A phone, in the browser and beside its bars.
-  { name: 'phone', width: 384, height: 740, least: 9.4, wide: 9, touch: true },
+  { name: 'phone', width: 384, height: 700, least: 9.4, wide: 9, touch: true },
   // As narrow, with a mouse: the same letters, and the sign to the next one.
   { name: 'narrow', width: 400, height: 760, least: 9.4, wide: 9 },
   // A phone on its side, under its browser's bar.
@@ -340,8 +340,13 @@ async function tale(n) {
     };
     await page.goto(base);
     await page.waitForSelector('.trv-film.shown[data-plays]');
-    for (let k = 0; k < 7; k += 1) {
+    for (let k = 0; k < FORK; k += 1) {
       if (k) await on();
+      // (At `wider` the first step is held once: the rooms nobody opened come forward.)
+      if (k === SCENES.story.indexOf('wider') + 1) {
+        await page.waitForTimeout(1500);
+        await on();
+      }
       await said(`s:${k}`);
     }
     await page.goto(`${base}${addressOf(QUESTIONS.length - 1, 0)}`);

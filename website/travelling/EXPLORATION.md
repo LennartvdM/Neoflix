@@ -59,6 +59,34 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 215 · The whole story read, in every window (2026-12-25)
+
+**Expected:** what 214 did for the answers, for the story: is anybody hidden behind somebody? And does it all fit a phone of 700 high?
+
+**Seen:** fifteen stations, three moments each: nobody is hidden who is meant to be seen. Backs are meant as backs, and in *wider* the open room covers the
+others on purpose. Nothing changed there.
+
+**But** `travelling-sweep.mjs tale` stopped at the seventh sentence: that was the whole story once. The seven after it (peer to units) had never been read by it, in
+any window. It goes to the fork now, and knows that *wider* holds the first step: 112 places instead of 63, all good, a phone of 700 included.
+
+**Learnt:** a check that counts itself goes on saying "all good" when the thing it checks has grown. Let it count from the list (`FORK`), not from a number.
+
+### 214 · Who comes to the session is to be seen (2026-12-25)
+
+**Expected:** 211 found faces behind things in the fork, since the heads grew. The hands logger looks for things before faces, not for people before
+people. So all thirty-two answers beside each other, each at two moments.
+
+**Seen:** almost everywhere every face is there, or a back that is meant to be one. Not at Leiden, *your team*: the two who come in for the session went to
+stand behind the two who are asked, and one of them was not to be seen at all. Just where the third question is about them ("before a session").
+
+**Now** they walk in before everybody and stand in front, before the screen, with their backs to us: who comes to a session is an audience. They look
+round when it is asked. And when somebody would rather not after all, they look at each other, and leave.
+
+**Learnt:** whoever stands with their back to us takes no face away, and says "we are watching this". In a full scene the front is free sooner than the back.
+
+And the line of 212 was a line too long. The sweep looked at a phone 740 high; the owner's is about 700 as long as the browser's bar is there. It looks at 700 now, and found
+one more: Leiden's *what changed*, with its sources against the route. In so low a window "More on this" goes, under a moment from the film, and they are one line.
+
 ### 213 · Each unit's eight answers side by side (2026-12-25)
 
 **Expected:** 212 found two answers that contradicted each other, by accident. So all eight of each unit under one another, with the unit's own page.
