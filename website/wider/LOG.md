@@ -24,6 +24,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 16 · Your team, against the interviews
+
+"Is your team all right with it?", "I have been asked to be recorded" and "Who sees it first?" beside paper 2, read whole this time. **Kept.**
+
+- "More willing after sitting in" was my conclusion; the paper says they trusted it more. "Nobody refused" is about showing; 45 of the 125 were never recorded. Both say so now.
+- New, and useful to a chair: the worry about perfection, trainees (their consultants hesitate, they don't), taking part online, and that care about safety wears off with habit.
+- "Who sees it first?" holds. Its line about getting past seeing yourself is ours, as a remark, not a finding.
+- What is known comes from a unit that had recorded for years. That stands under "not known" now.
+
+**Next:** "What does it cost us?" and "What do you record?", against the guideline.
+
 ### 15 · "Does it work?" against its sources
 
 Expected: nothing much. Found two mistakes, both mine. **Kept.**
