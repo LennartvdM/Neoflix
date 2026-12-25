@@ -58,6 +58,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 194 · Vienna had half an answer (2026-12-25)
+
+After Melbourne (187) and Philadelphia (189): the two places where Vienna said nothing held against its own page and against
+paper 6. "How long do you keep it?" is really not there. But *where* is: "deidentified on password coded study team computer that
+is only accessible for study members", and not in the medical record. Since 193 the line above it is "It has to live somewhere."
+So now it says: On one locked computer. And that their page does not say how long.
+
+The scene (`kept-locked.js`; the empty calendar and its feather duster are gone): the blind comes down over the recording, and
+there falls a lock. Somebody who would like to see it looks for a gap, tries four numbers; it shakes its head. Somebody of the team
+comes and types, they politely turn round, hands before their face, and so they miss it. That is told once; then they wait, ask,
+look for that gap, and now and then it goes open again behind their back.
+
+- The rule in it is that not everybody may see it, and the joke is that somebody keeps to that. No sign, no shield.
+- "Who sees it first?" is the only place left without an answer (Vienna). Neither its page nor the paper has anything on it.
+- **For the owner:** paper 6 has parents and staff give consent for what was used there; Vienna's page says parents are not
+  asked. Both stay as they are, as noted before.
+
 ### 193 · Each question can be the first (2026-12-25)
 
 Went through every way the fork made possible (after a question the first one not asked yet: 13 new pairs, in two units) with
