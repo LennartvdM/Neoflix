@@ -27,8 +27,8 @@ export const PARENTS_PAGE = {
 export const LEAFLET_TEXT = {
   heading: 'We sometimes record the care for your baby',
   headingNl: 'Soms filmen we de zorg voor je baby',
-  intro: 'We watch the recording back with the team, to learn from it, so that the next baby and the next parents get even better care. Your baby gets the same care, whether we record it or not.',
-  introNl: 'We kijken de opname terug met het team, om ervan te leren. Zo wordt de zorg voor de volgende baby en de volgende ouders nog beter. Je baby krijgt dezelfde zorg, of we nu filmen of niet.',
+  intro: 'We watch the recording back with the team, to learn from it for the next baby and the next parents. Your baby gets the same care, whether we record it or not.',
+  introNl: 'We kijken de opname terug met het team, om ervan te leren voor de volgende baby en de volgende ouders. Je baby krijgt dezelfde zorg, of we nu filmen of niet.',
   questions: 'Do you have a question, or would you rather not have this? Tell us. You can always ask:',
   questionsNl: 'Heb je een vraag, of wil je dit liever niet? Zeg het ons. Je kunt altijd terecht bij:',
 };
