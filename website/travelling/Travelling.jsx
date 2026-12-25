@@ -697,13 +697,13 @@ function Slip({ source: [name, short], onLeave, style }) {
   const { to, doi, title } = SOURCES[name];
   const face = (
     <>
-      <span>Rests on</span>
+      <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
       <b>{name}</b>
       {short}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `Rests on ${name}: ${title}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${name}, ${title}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}

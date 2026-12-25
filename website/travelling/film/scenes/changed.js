@@ -16,20 +16,19 @@
  * Vienna         The recording of Leiden and their own. Somebody from Leiden takes three
  *                things from their trolley, one by one, and shows on the table what
  *                each does; somebody from Vienna puts them on theirs.
- * Philadelphia   Their answer is not here yet. Somebody has seen the recording, and pins a clean
- *                sheet on the board: there is the place for it. They come back to hang it straight.
+ * Philadelphia   Two groups with their backs to each other. The recording makes them turn round, and cross over; from
+ *                then on everybody talks to somebody of the other group. (Until 2026-12-25 we thought there was no
+ *                answer, and an empty sheet was pinned on a board.)
  * Melbourne      The recordings teach a course: a queue of people who look at the recording, then try it on a
  *                doll, one after another, with somebody beside them who has done it before. (Until
  *                2026-12-25 we thought there was no answer, and a plant was watered.)
- *
- * In Philadelphia two others stay before the recording all the time, and talk about what they see: they are at it.
  *
  * What has changed stays so: nothing is told twice. Afterwards everybody goes on
  * with it (reel, life): a hand still goes to where the gloves always were, Vienna
  * tries one of the three once more, the camera comes by again.
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, onBody, person, pill, rnd, seg, slab, span, v3, veil, asDrawn } from '../kit.js';
+import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, veil, asDrawn } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { worn } from '../thinker.js';
@@ -47,13 +46,13 @@ const BEGINS = 3; // seconds after a unit was chosen its story starts: everybody
 const HERO = [
   { x: 0, y: 2.5, z: -1.5, ry: 0, s: 0.62 },
   { x: 2.55, y: 1.72, z: -0.75, ry: -0.42, s: 0.72 },
-  { x: -0.45, y: 1.85, z: -0.7, ry: 0.1, s: 0.86 },
+  { x: 0, y: 2.2, z: -1.2, ry: 0, s: 0.9 },
   { x: -0.75, y: 2.12, z: -0.95, ry: 0.1, s: 0.86 },
 ];
 const CAM = [
   { x: 0, y: 3.0, z: 12.1, tx: 0, ty: 1.4, tz: 0 },
   { x: 0, y: 2.7, z: 13, tx: 0, ty: 1.02, tz: 0 },
-  { x: 0, y: 2.9, z: 12.4, tx: 0, ty: 1.4, tz: 0 },
+  { x: 0, y: 2.8, z: 11.8, tx: 0, ty: 1.45, tz: 0 },
   { x: -0.1, y: 2.7, z: 11.2, tx: -0.1, ty: 1.45, tz: 0 },
 ];
 const START = { x: 0, y: 1.95, z: 0, ry: 0, s: 1.4 };
@@ -670,106 +669,80 @@ function vienna(film) {
   return g;
 }
 
-// ── not here yet: somebody who sees to it ─────────────────────────────
-/** They stay with it for a good while; then they go, and for some time there is nobody. */
-const VISIT = 17.5;
-const VISITS = reel((n, r) => [[0, VISIT, mix(4, 9, r(1))]], { seed: 46 });
-/** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
-const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), onBody([x, y, z])[1], s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
-
-/** Whoever walks off (`gone`) takes along what they had in their hand: `o`, to `x`, `y`, `z` of theirs. */
-function takes(p, o, gone, x, y, z) {
-  const k = seg(gone, 0, 0.1);
-  if (k <= 0) return;
-  const to = from({ x: p.position.x, z: p.position.z, r: p.rotation.y }, x, y, z);
-  o.position.set(...o.position.toArray().map((c, i) => mix(c, to[i], k)));
-  o.rotation.set(o.rotation.x * (1 - k), p.rotation.y + (1 - k) * Math.atan2(Math.sin(o.rotation.y - p.rotation.y), Math.cos(o.rotation.y - p.rotation.y)), o.rotation.z * (1 - k));
-  o.visible = o.visible && p.visible;
-}
-
-const BOARD = { x: 2.0, z: -0.1, ry: -0.18 };
-function board() {
+// ── Philadelphia: the professions talk ───────────────────────────────
+/**
+ * Two groups that each talk among themselves, with their backs to each other. The recording is why they turn round: one
+ * points at it and asks across. Somebody goes over, and somebody comes back; and then they stand in one half circle, every
+ * doctor beside a nurse, and it goes on by itself: from now on every word is to somebody of the other group. (Their own
+ * page: the sessions are extremely well attended, and "are facilitating conversation across professions".)
+ */
+const HALF = [[-2.6, 0.5], [-1.72, 1.2], [-0.64, 1.5], [0.64, 1.5], [1.72, 1.2], [2.6, 0.5]]; // where they end: 0 … 5
+const SCREEN = [0, -1.4];
+const TOWARDS = { left: [-2.1, 0.85], right: [2.1, 0.85] };
+/** Per person: `[seconds, where, what they look at]`; nothing to look at: the way they go. */
+const TALKERS = [
+  { tone: ROLE.other, does: [[0, [-2.7, 0.75], TOWARDS.left], [2.3, null, TOWARDS.left], [3.0, null, [2.2, 0.6]], [8.6, null, [2.2, 0.6]], [9.6, HALF[0], SCREEN]] },
+  { tone: ROLE.guide, does: [[0, [-1.75, 0.3], TOWARDS.left], [1.0, null, TOWARDS.left], [1.7, null, [2.2, 0.6]], [4.4, null, [2.2, 0.6]], [5.6, HALF[2], [0.64, 1.5]], [8.8, null, [0.64, 1.5]], [9.8, null, SCREEN]] },
+  { tone: ROLE.other, does: [[0, [-1.8, 1.5], TOWARDS.left], [2.0, null, TOWARDS.left], [2.7, null, [2.2, 0.6]], [6.4, null, [2.2, 0.6]], [6.8, null, [-1.2, 2.45]], [7.5, [-1.2, 2.45], [1.1, 2.45]], [8.7, [1.1, 2.45], HALF[4]], [9.5, HALF[4], [2.6, 0.5]], [10.6, null, SCREEN]] },
+  { tone: ROLE.nurse, does: [[0, [1.75, 0.3], TOWARDS.right], [1.9, null, TOWARDS.right], [2.6, null, [-1.75, 0.3]], [4.6, null, [-1.75, 0.3]], [5.8, HALF[3], [-0.64, 1.5]], [8.8, null, [-0.64, 1.5]], [9.8, null, SCREEN]] },
+  { tone: INK.mint, does: [[0, [1.8, 1.5], TOWARDS.right], [2.5, null, TOWARDS.right], [3.2, null, [-2.2, 0.6]], [6.0, null, [-2.2, 0.6]], [6.4, null, [1.3, 0.22]], [7.1, [1.3, 0.22], [-1.3, 0.22]], [8.5, [-1.3, 0.22], HALF[1]], [9.2, HALF[1], HALF[0]], [10.4, null, SCREEN]] },
+  { tone: ROLE.nurse, does: [[0, [2.7, 0.75], TOWARDS.right], [2.8, null, TOWARDS.right], [3.5, null, [-2.2, 0.6]], [8.8, null, [-2.2, 0.6]], [9.8, HALF[5], SCREEN]] },
+];
+const PLACES = [0, 2, 4, 3, 1, 5]; // who ends where
+const WHO = PLACES.map((_, n) => PLACES.indexOf(n));
+const MIXED = 10.8; // from here on nobody is told what to say
+/** Before that: who speaks, from when to when. */
+const LINES = [[0, 0.0, 1.0], [5, 0.0, 1.3], [1, 1.5, 3.4], [3, 3.6, 5.0], [1, 5.7, 7.2], [3, 7.4, 8.9], [4, 9.4, 10.6], [2, 9.7, 10.8]];
+const TALK = improv({ asks: [2.6, 3.6], tells: [3, 4.6], points: [3, 4.2] }, { seed: 48, pause: [0.3, 1.4] });
+/** The rows of somebody as tracks: turned the short way, always. */
+const paths = (rows) => {
+  let [x, z, r] = [0, 0, null];
+  return poses(rows.map(([t, to, sees]) => {
+    if (to) [x, z] = to;
+    const want = Math.atan2(sees[0] - x, sees[1] - z);
+    r = r === null ? want : r + Math.atan2(Math.sin(want - r), Math.cos(want - r));
+    return [t, { x, z, r }];
+  }));
+};
+function professions() {
   const g = new THREE.Group();
-  const what = new THREE.Group();
-  const back = slab(1.3, 1.0, 0.08, clay('#c9d5f3'), { r: 0.08, bevel: 0.02 });
-  back.position.y = 1.5;
-  const [frame, stuff] = [clay('#ffffff'), clay(INK.teal)];
-  const edges = [[0, 2.0, 1.36, 0.09], [0, 1.0, 1.36, 0.09], [-0.65, 1.5, 0.09, 1.0], [0.65, 1.5, 0.09, 1.0]].map(([x, y, w, h]) => {
-    const o = slab(w, h, 0.13, frame, { r: 0.04, bevel: 0.02 });
-    o.position.set(x, y, 0);
-    return o;
-  });
-  const pins = [[-0.36, 1.78], [0.06, 1.82], [0.4, 1.74]].map(([x, y], i) => {
-    const o = mesh(new THREE.SphereGeometry(0.045, 16, 12), i % 2 ? stuff : clay(INK.iris));
-    o.position.set(x, y, 0.07);
-    return o;
-  });
-  const legs = [-0.5, 0.5].map((x) => {
-    const leg = pill(0.045, 1.0, clay(INK.sky));
-    leg.position.set(x, 0.5, 0);
-    return leg;
-  });
-  const feet = [-0.5, 0.5].map((x) => {
-    const foot = slab(0.12, 0.6, 0.07, clay(INK.sky), { r: 0.05, bevel: 0.02 });
-    foot.rotation.x = -Math.PI / 2;
-    foot.position.set(x, 0.04, 0);
-    return foot;
-  });
-  what.add(back, ...edges, ...pins, ...legs, ...feet);
-  const p = actor({ tone: ROLE.other, hair: HAIR.dark, bun: true });
-  g.add(what, p);
-  const sheet = slab(0.62, 0.72, 0.02, clay('#ffffff'), { r: 0.03, bevel: 0.006 });
-  const pin = mesh(new THREE.SphereGeometry(0.05, 16, 12), stuff);
-  pin.position.set(0, 0.29, 0.03);
-  sheet.add(pin);
-  sheet.rotation.order = 'YXZ';
-  g.add(sheet);
-  // The recording; the board; a step aside, for us to see it; and back out.
-  const way = poses([
-    [0, { x: 6.6, z: 1.75 }], [3.2, { x: 0.8, z: 1.55 }], [5.2, { x: 0.8, z: 1.55 }], [6.5, { x: 2.8, z: 0.8 }], [9.2, { x: 2.8, z: 0.8 }], [10.2, { x: 3.3, z: 0.75 }], [14.2, { x: 3.3, z: 0.75 }], [VISIT, { x: 6.6, z: 1.3 }],
-  ]);
-  const turn = poses([
-    [0, { r: -1.57 }], [2.7, { r: -1.57 }], [3.4, { r: -2.7 }], [5.1, { r: -2.7 }], [5.6, { r: -4.4 }], [6.0, { r: -4.4 }], [6.7, { r: -2.45 }], [9.2, { r: -2.45 }], [10.4, { r: -0.35 }], [14.1, { r: -0.35 }], [14.7, { r: 1.57 }],
-  ]);
+  const all = TALKERS.map(({ tone, does }, i) => ({ p: actor({ tone, size: [1, 1.04, 0.97, 1.02, 0.96, 1][i] }), way: paths(does), says: chat(0.66) }));
+  all.forEach(({ p, says }) => g.add(p, says));
   const to = v3();
-  g.draw = (far, [off, comes], u, clock) => {
-    const inK = 1 - off;
-    g.visible = inK > 0.002;
+  g.draw = (far, [off, comes], v, clock, screen) => {
+    g.visible = off < 0.999;
     if (!g.visible) return;
-    what.position.set(BOARD.x + far + 6.5 * (1 - inK), 0, BOARD.z);
-    what.rotation.y = BOARD.ry;
-    what.updateMatrixWorld(true);
-    const { p: v, n } = VISITS(u);
-    const s = { ...way(v), ...turn(v) };
-    const w = pace(way, v);
-    const own = life(clock, 650);
-    const first = n === 0;
-    const hangs = first ? seg(v, 6.7, 7.5) : 1;
-    const press = span(v, 7.4, 7.6, 7.75, 8.0); // the pin goes in
-    const looks = span(v, 7.9, 8.2, 8.8, 9.1);
-    const shows = span(v, 10.7, 11.2, 13.4, 13.9);
-    const nods = span(v, 11.6, 11.8, 11.9, 12.2) + 0.7 * span(v, 12.2, 12.4, 12.5, 12.8);
-    stands(p, { x: s.x, z: s.z, turn: s.r, walks: w, look: 0.3 * looks * Math.sin((v - 7.9) * 5) - 0.55 * span(v, 10.9, 11.2, 11.4, 11.7), down: -0.2 * press + 0.4 * nods, lean: 0.3 * press - 0.25 * looks + 0.1 * shows }, own, (1 - w) * (1 - Math.max(press, shows, looks)));
-    p.scale.y *= 1 + 0.06 * press;
-    // It hangs a little askew each time they come, and straight when they go.
-    const askew = 0.12 * (first ? 1 - seg(v, 8.0, 8.7) : 1 - seg(v, 7.3, 8.2));
-    what.localToWorld(to.set(-0.04, 1.44, 0.1));
-    const mine = from(s, 0, 0.78, 0.5);
-    sheet.position.set(...mine.map((c, i) => mix(c, [to.x, to.y, to.z][i], hangs)));
-    // (Its front towards whoever has it: so it hangs with that side to us, and they never let go of its edges.)
-    sheet.rotation.set(0.25 * (1 - hangs), mix(s.r + Math.PI, BOARD.ry, hangs), askew * hangs);
-    sheet.visible = inK > 0.02 && (hangs === 1 || s.x < 6.4);
-    pin.visible = !first || v > 7.6;
-    const has = first ? 1 - seg(v, 7.55, 8.1) : span(v, 6.9, 7.4, 8.2, 8.7);
-    const pins = first ? span(v, 7.2, 7.55, 7.7, 8.1) : 0;
-    p.hands(
-      hold(p.rest[0], [[has, near(p, sheet, 0.31, -0.05, 0.03)], [shows, [-0.62, 1.0, 0.1]]]),
-      hold(p.rest[1], [[has, near(p, sheet, -0.31, -0.05, 0.03)], [pins, near(p, sheet, 0, 0.29, 0.08)]]),
-    );
-    p.visible = s.x < 6.5 && inK > 0.02;
-    onFoot(p, off, 1, comes);
-    if (hangs < 0.5) takes(p, sheet, off, 0, 0.78, 0.5);
-    return shows * inK;
+    // Once they are mixed: a place in the half circle speaks, to the one beside it.
+    const it = TALK(Math.max(v - MIXED, 0));
+    const on = v > MIXED ? whole(it, 0.5, 0.6) * (1 - clamp(off * 6)) : 0;
+    const from = Math.min(Math.floor(it.r(3) * 6), 5);
+    const hears = from === 0 ? 1 : from === 5 ? 4 : from + (it.r(5) < 0.5 ? -1 : 1);
+    all.forEach(({ p, way, says }, i) => {
+      const s = way(v);
+      const w = pace(way, v);
+      const own = life(clock, 670 + i);
+      const line = LINES.reduce((most, [who, a, b]) => (who === i ? Math.max(most, span(v, a, a + 0.35, b - 0.35, b)) : most), 0) * (1 - clamp(off * 6));
+      const mine = i === WHO[from] ? on : 0;
+      const theirs = i === WHO[hears] ? on : 0;
+      const other = mine ? HALF[hears] : HALF[from];
+      const want = Math.atan2(other[0] - s.x, other[1] - s.z) - s.r;
+      const turns = Math.atan2(Math.sin(want), Math.cos(want)) * (mine || theirs);
+      const points = (it.is === 'points' ? mine : 0) + (i === 1 ? span(v, 1.9, 2.4, 3.0, 3.5) : 0);
+      const speaks = Math.max(line, mine);
+      const nod = theirs * 0.32 * Math.max(0, Math.sin(it.k * 5)) + (i === 3 ? 0.35 * (span(v, 6.0, 6.2, 6.3, 6.5) + span(v, 6.5, 6.7, 6.8, 7.0)) : 0);
+      const busy = Math.max(speaks, theirs, points);
+      stands(p, { x: s.x + far, z: s.z, turn: s.r + 0.5 * turns, walks: w, look: 0.5 * turns, down: nod, lean: 0.2 * theirs + 0.14 * speaks }, own, (1 - w) * (1 - busy));
+      p.updateMatrixWorld(true);
+      const left = screen.x < s.x; // the hand on the side of the recording
+      const reach = points > 0 ? asDrawn(p.parts.upper.worldToLocal(to.set(screen.x + far, 1.9, screen.z + 0.2).add(g.getWorldPosition(v3()))).setLength(1.0).toArray()) : null;
+      const says_ = [0.42, 0.8 + 0.06 * Math.sin(clock * 4.2 + i), 0.42];
+      p.hands(
+        hold(p.rest[0], [[speaks * 0.8, [-says_[0], says_[1] - 0.05, says_[2]]], ...(reach && !left ? [[points, reach]] : [])]),
+        hold(p.rest[1], [[speaks * (1 - points), says_], ...(reach && left ? [[points, reach]] : [])]),
+      );
+      onFoot(p, off, -1, comes, 9.6); // (all the same way, and as far as the last of them has to go)
+      says.say(to.set(p.position.x, 1.5 * p.size, p.position.z + 0.1), speaks);
+    });
   };
   return g;
 }
@@ -875,51 +848,6 @@ function course() {
   return g;
 }
 
-// ── and who is still watching ─────────────────────────────────────────
-/** Philadelphia: they have not got there yet, but they are at it. Two before the recording, and they talk about what they see. */
-const WATCH = [{ x: -2.22, z: 0.52, r: 2.1, tone: ROLE.nurse }, { x: -1.42, z: 1.12, r: 2.6, tone: ROLE.other }];
-const TALK = improv({ asks: [3.4, 4.6], points: [3.6, 5], tells: [3.8, 5.4], nods: [2.2, 3] }, { seed: 48, pause: [1.2, 3.6] });
-function watchers() {
-  const g = new THREE.Group();
-  const two = WATCH.map((who, i) => actor({ tone: who.tone, size: i ? 1.04 : 0.98 }));
-  const says = two.map(() => chat(0.72));
-  g.add(...two, ...says);
-  const to = v3();
-  /** `calls`: over there something is to be seen. */
-  g.draw = (far, [off, comes], clock, calls, screen) => {
-    g.visible = off < 0.999;
-    if (!g.visible) return;
-    const it = TALK(clock);
-    const w = whole(it, 0.5, 0.6);
-    const one = it.r(3) < 0.5 ? 0 : 1; // whose turn it is
-    const is = (name) => (it.is === name ? w * (1 - calls) * (1 - clamp(off * 6)) : 0);
-    two.forEach((p, i) => {
-      const who = WATCH[i];
-      const own = life(clock, 670 + i);
-      const mine = i === one;
-      const speaks = is('asks') + is('tells');
-      // To each other when one speaks; to the board, when there is something.
-      const other = (i ? 0.95 : -0.95) * (mine ? 0.75 : 1) * speaks;
-      const there = (i ? -0.9 : -0.6) * calls;
-      const nod = is('nods') * 0.35 * Math.max(0, Math.sin(it.k * 6)) + (mine ? 0 : is('tells') * 0.3 * Math.max(0, Math.sin(it.k * 5)) * seg(it.k, 1.4, 2));
-      const points = mine ? is('points') : 0;
-      const busy = clamp(speaks + points + calls + is('nods'));
-      stands(p, { x: who.x + far, z: who.z, turn: who.r + 0.25 * other + 0.3 * there, look: 0.75 * other + 0.7 * there, down: nod, lean: 0.35 * points + 0.2 * (mine ? 0 : is('points')) + 0.15 * (mine ? is('asks') : 0) }, own, 1 - busy);
-      const hand = i ? 1 : 0;
-      p.updateMatrixWorld(true);
-      const spot = p.parts.upper.worldToLocal(to.set(screen.x - 0.35 + far, 1.75, screen.z + 0.3).add(g.getWorldPosition(v3())));
-      const reach = asDrawn(spot.setLength(1.0).toArray());
-      p.hands(
-        hold(p.rest[0], [[hand ? 0 : points, reach], [mine ? is('tells') : 0, [-0.42, 0.8 + 0.05 * Math.sin(it.k * 4.2), 0.42]]]),
-        hold(p.rest[1], [[hand ? points : 0, reach], [mine ? is('asks') : 0, [0.42, 0.85, 0.42]]]),
-      );
-      onFoot(p, off, -1, comes);
-      says[i].say(to.set(p.position.x, 1.5 * p.size, p.position.z + 0.1), mine ? speaks : 0);
-    });
-  };
-  return g;
-}
-
 // ── together ─────────────────────────────────────────────────────────
 export default function changed({ scene }) {
   const group = new THREE.Group();
@@ -927,9 +855,8 @@ export default function changed({ scene }) {
   const by = brings(scene, group);
   const wanted = { need: [true, false, false, false], first: false };
   const lens = { ...film, of: 'changed', on: false, whole: false, record: (...all) => film.record(...all, wanted) };
-  const places = [leiden(), vienna(film), board(), course()];
-  const still = watchers();
-  group.add(...places, still);
+  const places = [leiden(), vienna(film), professions(), course()];
+  group.add(...places);
 
   return {
     group,
@@ -977,9 +904,8 @@ export default function changed({ scene }) {
       const two = places[1].draw(far, ...gone(1), own(1), clock, left || t - entered > 0.5 ? 0 : 1 - seg(t, 3.1, 4.2, ease.sine));
       if (unit < 2 && t > JOURNEY && gone(unit)[0] < 0.05) tells.now = (unit ? two : one) ?? -1;
       // Whoever wants to know comes on foot by themselves; in the middle of it they leave when we do.
-      const calls = (places[2].draw(far, gone(2), own(2), clock) ?? 0) * W[2];
+      places[2].draw(far, gone(2), own(2), clock, hero);
       places[3].draw(far, gone(3), own(3), clock);
-      still.draw(far, gone(2), clock, calls, hero);
     },
   };
 }

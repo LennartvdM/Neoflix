@@ -33,7 +33,7 @@ export function saidAt(name) {
     film: cell.film,
     open: cell.open,
     aside: cell.aside,
-    under: cell.under === undefined ? QUESTIONS[q].under : cell.under, // (null: their own page is all there is)
+    under: QUESTIONS[q].under,
     more: pageOf(q),
   };
 }
@@ -53,10 +53,10 @@ const pageOf = (q) => (ROUTE_META[`/questions/${QUESTIONS[q].slug}`] ? `/questio
 function Sources({ under, onLeave }) {
   return (
     <p className="trv-words__under">
-      <span>Rests on</span>
+      <span>More on this</span>
       {under.map(([name, short]) => {
         const { to, doi, title } = SOURCES[name];
-        const props = { key: name, title, 'aria-label': `Rests on ${name}: ${title}` };
+        const props = { key: name, title, 'aria-label': `More on this: ${name}, ${title}` };
         return to ? (
           <Link to={to} onClick={onLeave} {...props}>{name}<small>{short}</small></Link>
         ) : (

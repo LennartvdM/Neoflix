@@ -58,6 +58,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 189 · Philadelphia had an answer too, and what "Rests on" meant (2026-12-25)
+
+All 32 answers held against the units' own pages. What they say is right. What stood under them was not: "Rests on Paper 4"
+stood under every unit's answer, and it is reading about the *question*; what an answer comes from is at the top
+("Paraphrased from …"). So it says "More on this" now, and the exception made for Melbourne in 187 is gone again.
+
+And Philadelphia's page has an answer to "What changed because of it?", under its pros: the sessions are extremely well
+attended and "are facilitating conversation across professions". The scene (`professions` in `changed.js`): two groups of
+three, each talking among themselves, backs to each other, blue at the left and green at the right. One points at the
+recording and asks across. The others turn, two step up, two change sides, and they end in one half circle, every other one
+from the other group. After that nobody is told what to say, but every word goes to somebody of the other colour.
+
+- With this nobody is missing from the last question. Open now: Vienna at `firstlook` and at `kept`.
+- Colour carried it: with everybody in their own tint it was a crowd; with two families of tints it is a story.
+- **For the owner:** is "conversation across professions" an answer to "what changed", in Veerle's eyes? It is on their page as a
+  benefit, not as a change.
+
 ### 188 · Where the second layer comes in (2026-12-25)
 
 The session of the wider site has its first page, `/questions/what-changed`, and asked for a way there and a way back.
