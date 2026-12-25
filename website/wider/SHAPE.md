@@ -1,5 +1,8 @@
 # The second layer: its shape (2026-12-25)
 
+**What it says comes first:** `content/places.js`, fourteen places with their text, sources, what isn't known, and a rough storyboard. The voice is described
+there. Drawing them is for other sessions; this file is what they need to know about the page. The finished example is "What changed because of it?".
+
 Chosen from three (`shapes/shapes.html`, round 2 in `LOG.md`). To be judged again once one page is finished.
 
 **A question's second layer is one page, told like a page of a comic.** Pictures of different sizes with a line in each, and text between them where a
@@ -31,6 +34,6 @@ A question leads to its sheets and sources; those lead back to the question you 
 ## Rules for the page
 
 - No two rows alike, and never a grid of equal boxes. A picture is as wide as what happens in it.
-- One short line in a picture. If it needs two sentences, it is text.
+- One plain line in a picture, that says what happens. The humour is the characters', never the caption's.
 - The text says what the picture can't: who, when, how many, how we know.
 - The drawings play once, one after another, and then only one lives on (`director.js`).

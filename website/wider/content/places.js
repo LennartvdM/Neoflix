@@ -1,0 +1,217 @@
+/**
+ * places.js — what the second layer says, place by place. The one home of its text (node-safe, plain data).
+ *
+ * THE VOICE (the owner, 2026-12-25): "a casual business yet conversational tone for prose. No quirks or forced comedy.
+ * You're not trying to entertain (any opportunities are acted out by the characters), You're the dry but warm grounding".
+ * So: whole sentences, in the order somebody would tell it across a table. What it is, what came of it, what to watch out for.
+ * No slogans, no punchlines, no questions put for effect.
+ *
+ * Every fact is from `from`; the words are ours. `open`: what the material doesn't answer. `board`: a rough storyboard for
+ * whoever draws it, not more than what happens. `check`: to be settled before this goes out.
+ */
+export const LINE = {
+  title: 'What this layer has to get across',
+  text: [
+    'The story makes somebody curious. What sits behind it has to make them confident enough to try it, and it should be just as useful to the person who doubts it as to the one who is already convinced.',
+    'Four things need to come through, wherever somebody happens to enter:',
+  ],
+  points: [
+    'It is mostly about seeing how colleagues work, and much less about finding mistakes.',
+    'It works because people keep a say in what happens to their recording.',
+    'It costs a modest and predictable amount of time, and somebody has to be given that time.',
+    'There is good reason to do it, and there are things nobody has measured yet. We say both.',
+  ],
+};
+
+export const GROUPS = [
+  {
+    name: 'Before you decide',
+    why: 'What a head of department asks, or a colleague who isn’t sure. The story doesn’t cover these, and most people will want them first.',
+    places: ['does-it-work', 'what-it-costs', 'a-mistake'],
+  },
+  {
+    name: 'The eight questions',
+    why: 'Each continues from the short answer in the story. How long a page gets depends on how much there is to say.',
+    places: ['what-is-recorded', 'the-first-look', 'the-room', 'the-staffs-say', 'the-familys-say', 'kept-for', 'the-family-sees-it', 'what-changed'],
+  },
+  {
+    name: 'When you want to go on',
+    why: 'For whoever has made up their mind, and for the unit that has been doing it for a while.',
+    places: ['how-to-begin', 'two-units', 'elsewhere'],
+  },
+];
+
+export const PLACES = {
+  'does-it-work': {
+    title: 'Does it work?',
+    text: [
+      'That depends on what you want it to do. There is reasonable evidence that teams who review their recordings follow their guidelines more closely. In Leiden that went from 63 to 77 percent after weekly sessions began, and correct documentation from 39 to 65 percent. Studies elsewhere found better teamwork, and in one case the effect was still there two years later.',
+      'The people who take part are positive about it as well. In Leiden, 179 of the 297 people who came to a session filled in a questionnaire. Nearly all of them were positive about the session, and nine in ten thought it contributed to better care.',
+      'What nobody in our material has measured is whether patients end up better off. It is a fair question, and it is still open. If you are putting a case to your department, we would leave that claim out and rely on the rest, which is solid enough.',
+    ],
+    open: 'Patient outcomes, and whether changes last over the years.',
+    from: ['Paper 1', 'Paper 4'],
+    board: ['A manager behind a desk. A doctor puts down two sheets of paper.', 'The manager points at the empty place beside them. The doctor nods: that one isn’t there.', 'The manager reads the two.'],
+  },
+  'what-it-costs': {
+    title: 'What does it cost us?',
+    text: [
+      'Mostly time, and most of that is the chair’s. Preparing a session took two to three hours in Leiden, including watching the recording beforehand with the people in it. The session itself is half an hour, every other week. Leiden shares the chairing among several trained doctors and nurses, so that it doesn’t all land on one person.',
+      'The half hour matters. They found it important to stay within it, discussion included, because that is what makes it possible for people to come during a working day.',
+      'Equipment can cost as much as you let it. A phone that belongs to the ward is enough to start with. Eye-tracking glasses run from ten to twenty thousand, and nobody needs them for a first recording.',
+    ],
+    open: 'What a year of this costs in money. None of the four units says.',
+    from: ['Paper 4', 'Toolbox 6'],
+    board: ['A week as a wall calendar. One half-hour block, filled.', 'A second, larger block appears for one person: the preparation.', 'Three colleagues each take a turn at that block.'],
+  },
+  'a-mistake': {
+    title: 'What if a mistake is on it?',
+    text: [
+      'Then you do what you would have done without a camera: you report it. An incident has to be reported whether or not there is a recording, and it helps to say so clearly before you start. The recording is there to learn from, and that is a separate track.',
+      'People will also ask about the law. Leiden has reviewed recordings since 2014 without any legal trouble, and no cases have been reported from other neonatal units. Recordings made for quality improvement often have some legal protection, but it isn’t clear whether they could be used in court. That differs by country, so have this conversation with your own legal department early on.',
+      'The other risk is a session that turns into finding fault. That is why there are rules for feedback, and a chair who holds people to them.',
+    ],
+    open: 'Whether a recording can be used in court.',
+    from: ['Toolbox 3.2', 'Paper 4', 'FAQ'],
+    board: ['During work something is dropped. Everybody has seen it.', 'One fills in a form. The camera is still on, beside them.', 'Form and recording go to two different places.'],
+  },
+  'what-is-recorded': {
+    title: 'What do you record?',
+    text: [
+      'Start with something your team does often and knows well. The first recordings are as much about getting used to the camera as about the procedure.',
+      'Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Melbourne manages with a single wide lens that also takes in the monitor.',
+      'Sound is worth a thought of its own. Without it you miss how people talk to each other, which is often what the session ends up being about. With it, everybody is recognisable. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.',
+      'The hardest part turns out to be remembering to press the button. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on.',
+    ],
+    open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'units'],
+    board: ['One bed, seen from above: the whole team.', 'The same moment through somebody’s glasses: two hands.', 'Afterwards all look at the camera. It was never switched on.'],
+  },
+  'the-first-look': {
+    title: 'Who sees it first?',
+    text: [
+      'The people who are in it, before anybody else. In Leiden the chair sits down with them, they watch it together, and they decide whether it goes to a session.',
+      'This does more than settle permission. It gives the people in the recording time to get past seeing themselves, which takes a moment for most of us. It brings up what the camera missed, such as how busy the ward was that evening. And it usually produces the question they would like to put to their colleagues.',
+      'People in Leiden thought highly of this step. It does take time, for the chair in particular, and it will be tempting to skip it when things are busy. We would keep it: the guideline counts it among the conditions for a session that feels safe.',
+    ],
+    open: 'What Melbourne’s study of one-to-one coaching found.',
+    from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
+    sheet: 'Questions for a first look',
+    board: ['Two people before a screen. One looks through their fingers.', 'A little later: both lean forward.', 'One points at something, and writes down a question.'],
+  },
+  'the-room': {
+    title: 'Who is in the room?',
+    text: [
+      'Everybody who gives hands-on care, and in particular doctors and nurses together. That took some doing. In 2018 a session in Leiden drew about fourteen doctors and one nurse. After they moved it to a time that suits both, it was about seven doctors and eight nurses.',
+      'People say that this is where the value is. There are few other moments when doctors and nurses go through their work together in this much detail, and each side finds out why the other does things the way they do.',
+      'It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In the session film a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.',
+      'Of those who filled in the questionnaire, 97 percent felt safe enough to speak up. The most common reason not to was a lack of experience, so it is worth inviting the quieter people in.',
+    ],
+    open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
+    from: ['Paper 4', 'Paper 2', 'film', 'units'],
+    sheet: 'For the chair, and the questions afterwards',
+    board: ['Fourteen doctors, one nurse. An empty row.', 'Half and half. Somebody stands up and points at a colleague.', 'The chair raises a hand. The same person now points at the screen.'],
+  },
+  'the-staffs-say': {
+    title: 'Is your team all right with it?',
+    text: [
+      'Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people were more willing to be recorded once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part.',
+      'What people said about being filmed is fairly reassuring. Several were nervous beforehand. All of them forgot about the camera once the work began.',
+      'The agreement itself is simple. You ask before you record, you watch it together, and you ask again before you show it. A no is accepted at any point and has no consequences. Somebody can also have their recording for themselves only, which is useful in its own right.',
+      'During the nine months of the study nobody refused. The researchers add that they can’t be sure whether people felt obliged. That is worth keeping in mind in your own unit, particularly if the person asking is also somebody’s supervisor.',
+    ],
+    open: 'Whether people feel free to say no.',
+    from: ['Paper 2', 'Paper 4', 'Toolbox 5.3'],
+    check: 'Two moments of asking or three: the toolbox and the story say three, the guideline’s own figure two.',
+    board: ['One is asked, and hesitates.', 'They sit at the back of a session, and watch how it goes.', 'They put the camera on themselves.'],
+  },
+  'the-familys-say': {
+    title: 'Is the family all right with it?',
+    text: [
+      'The four units handle this in four different ways, and each fits its own hospital and country. One asks when a family can be seen in the recording, one has a form for opting out, one includes it in the agreement on admission, and one has a waiver for teaching and quality.',
+      'So we can’t tell you what the rule is. We can tell you what to ask at your own hospital: whether recordings for quality improvement need consent, what changes when somebody can be recognised, and what changes when you want to use a recording for teaching or research. That last step usually asks for more.',
+      'In an emergency there is often no time to ask anything. That is one of the reasons units arrange this beforehand, and one of the reasons to record only hands where that will do.',
+    ],
+    open: 'How this works when the patient is an adult who can speak for themselves.',
+    from: ['units', 'Toolbox 3.1', 'FAQ'],
+    check: 'Vienna: its page says opt-out, paper 6 says consent beforehand. To ask Vienna.',
+    board: ['Four doors, four desks, the same question at each.', 'At one, parents sign. At another, they are told.', 'A doctor walks past all four, to the desk of their own hospital.'],
+  },
+  'kept-for': {
+    title: 'How long do you keep it?',
+    text: [
+      'Anything from “until we have used it” to seven years. Leiden deletes recordings in which people can be recognised and keeps the ones that show only hands, as part of the medical record. The two hospitals in Philadelphia delete after 28 and 45 days unless parents agree to longer. Melbourne has to keep everything for seven years, because the state requires it.',
+      'What you choose follows from two things: whether people can be recognised, and whether the recording counts as part of the medical record. Decide both before the first recording, together with whoever is responsible for privacy and IT. It is also one of the first things your team will ask, and it helps to have an answer.',
+      'Keep it on the hospital’s own systems, limit who can open it, and don’t carry it around on a USB stick.',
+    ],
+    open: 'How long Vienna keeps its recordings.',
+    from: ['units', 'Toolbox 3.2', 'Toolbox 9'],
+    board: ['A shelf with four recordings, each with its own calendar.', 'One is gone after a day. One stays while the pages turn.'],
+  },
+  'the-family-sees-it': {
+    title: 'Can the family see it too?',
+    text: [
+      'In Leiden and Vienna they can. In Leiden, parents watch the recording of their child’s first minutes with a member of staff, and they can ask for a copy.',
+      'You might expect this to lead to complaints. The parents who were asked said they appreciated the openness, and that it made them less inclined to hold the staff responsible if something had gone wrong.',
+      'It has also been useful to the team. What parents said about those first minutes was shared in the sessions, and later recordings showed more attention for the parents while the work was going on.',
+      'Philadelphia and Melbourne don’t show recordings to parents. If you are just starting, there is no need to settle this straight away.',
+    ],
+    open: 'What parents said, in their own words.',
+    from: ['Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
+    board: ['Two parents at the edge of a busy room, behind everybody’s backs.', 'Later, on a sofa with a nurse, watching the same moment.', 'The next time: somebody in that room turns round to the parents.'],
+  },
+  'what-changed': {
+    title: 'What changed because of it?',
+    text: [
+      'In nine months Leiden noted 120 things that could be better. Most were small, and seven in ten were colleagues doing the same thing in a different way. Those went round as tips.',
+      'The rest led to training, to a change in a protocol or a piece of equipment, or to a question for somebody else. Twenty-five of them came back on a later recording and needed another round. That is the part a camera is particularly good at: it shows you what to change, and later on it shows you whether the change held.',
+    ],
+    open: 'Whether the changes made a difference to the babies.',
+    from: ['Paper 3', 'Paper 6', 'units'],
+    page: 'what-changed.html',
+    board: ['Done: eight scenes on the page itself.'],
+  },
+  'how-to-begin': {
+    title: 'How do we begin?',
+    text: [
+      'With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.',
+      'Before you record anything, tell the team what it is for and what will happen to the recordings, and get the agreement of your management. The toolbox has a sample protocol you can take to them. Expect to explain it more than once.',
+      'Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one.',
+      'Leiden calls its sessions Neoflix, because the name has a positive ring to it. You are welcome to call it something else.',
+    ],
+    open: 'A unit where it didn’t catch on, and why.',
+    from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
+    sheet: 'A sample protocol, and the fourteen steps',
+    check: '"You are welcome to call it something else" is ours, and for the owner to decide.',
+    board: ['Three people from different professions round one phone.', 'The phone against a box of gloves, filming.', 'The same three, watching. One waves a fourth over.'],
+  },
+  'two-units': {
+    title: 'Can two units watch together?',
+    text: [
+      'Leiden and Vienna did, five times. They chose a procedure both do often, wrote down beforehand how each does it, and then watched one recording from each side in an online meeting of half an hour to an hour.',
+      'They found nineteen differences. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were, and that is a useful result too: Leiden stitches a breathing tube in place, Vienna tapes it, and neither saw a reason to switch.',
+      'The recordings never left the hospital they were made in. Each side shared its screen, and patients were made unrecognisable first.',
+      'It took a good deal of organising, and both units had years of experience with their own sessions. We would see it as something for later.',
+    ],
+    open: 'Whether the changes lasted. Only one pair has tried it.',
+    from: ['Paper 6'],
+    board: ['Two rooms, two screens, each showing the other.', 'The same step on both sides, done differently.', 'Both look at their own hands.'],
+  },
+  elsewhere: {
+    title: 'We are not a neonatal unit',
+    text: [
+      'The four units here all are, so that is where our experience ends. Recording and reviewing isn’t new elsewhere, though. It has been studied in trauma care, obstetrics, paediatrics and resuscitation teams, and it goes back to the 1960s.',
+      'Much of this site is about people rather than about newborns: who gets asked, who watches first, how you talk about a colleague’s work. We expect that part to travel. The arrangements with patients are where you will have to do your own thinking, because an adult who is awake can be asked.',
+      'If you try it in another field, we would like to hear how it went.',
+    ],
+    open: 'A first account from outside neonatal care.',
+    from: ['Paper 1', 'Toolbox 1.3'],
+    board: ['The camera on somebody in a physiotherapy room.', 'They ask the patient. The patient answers.'],
+  },
+};
+
+/** Where `from` can be read. */
+export const NAMES = {
+  'Paper 1': 'Narrative review (2022)', 'Paper 2': 'What it is like, 28 interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
+  'Paper 4': 'The guideline (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',
+};

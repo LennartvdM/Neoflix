@@ -11,6 +11,8 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **Leiden deletes "after use" or "at the end of the project"?** The sources say both.
 - **Melbourne's pictures** in the toolbox show a newborn in full view. May they be used on a new page? Until then: no.
 - **The network** (toolbox 18.1): is there one, and how does one join? If not, it goes.
+- **"Before you decide"**: three questions the story doesn't ask (does it work, what does it cost, what if a mistake is on it). Do they get a place on the wall, or a door beside it?
+- **How often staff are asked**: three times (toolbox, story) or twice (the guideline's own figure)?
 - **The PowerPoint** compares care to Formula 1. Keep that?
 
 ## Asked
@@ -20,6 +22,18 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 5 · What the whole layer says (the owner)
+
+The owner: no more animating here, content at the highest level, in a casual, business, conversational tone; "the dry but warm grounding" under the characters.
+Made: `content/places.js`, the text of all fourteen places (some 2,000 words, for 74 toolbox pages of 22,700), in three groups: before you decide, the eight questions, and when you want
+to go on. Above it four things that have to come through everywhere. `scripts/wider-content.mjs` makes it one page to read. **Kept.** "What changed" is rewritten in the same voice.
+
+- The old captions ("The next recordings.") were trying to be funny. The drawing already is.
+- A conversational sentence easily says too much. Taken out: that one announcement is "rarely" enough (95 of the 120 needed no second round), that people valued the first look "most", that the last step asks more "in all four" units.
+- Two things are marked "to settle": Vienna's parents, and whether staff are asked two or three times.
+
+**Next:** read the fourteen as one text: what is said twice, what a doubter would still ask, whether the order holds. Then the sheets.
 
 ### 4 · Read by a stranger, and cut
 
