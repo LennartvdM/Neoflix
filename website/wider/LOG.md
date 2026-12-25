@@ -13,6 +13,8 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The network** (toolbox 18.1): is there one, and how does one join? If not, it goes.
 - **"Before you decide"**: three questions the story doesn't ask (does it work, what does it cost, what if a mistake is on it). Do they get a place on the wall, or a door beside it?
 - **How often staff are asked**: three times (toolbox, story) or twice (the guideline's own figure)?
+- **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (GitBook writes to it: see CLAUDE.md, rule 1.)
+- **Who made it** (`WELCOME.who`): is that sentence right, and are the names meant to be there?
 - **The PowerPoint** compares care to Formula 1. Keep that?
 
 ## Asked
@@ -22,6 +24,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 9 · From the old toolbox to the new one
+
+Made: `content/from-toolbox.js` says for each of the 74 pages where its question is answered now, and the old page has one line that leads there. The old text is untouched. The build fails when a page leads nowhere. **Kept.**
+
+- Making the list was the best check on the new text there has been. Four things turned out to have been lost: looking at how things usually go right (1.1), Melbourne's house rule, how a question becomes a study (13.2, paper 5),
+  and who made all this. All four are back. Also: ordinary HD is enough.
+- The four units' own pages get no such line: they are the sources.
+- The old pages still run out of the picture on the right at 927 wide. Not touched: they are to go, not to be repaired.
+
+**Next:** read the text out loud, once more, for the tone: is it dry *and* warm, or only dry?
 
 ### 8 · Every text its address
 

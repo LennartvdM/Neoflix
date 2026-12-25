@@ -676,3 +676,6 @@ button.rchip:hover { background: #fff; color: var(--accent); }
 .tr .fline__t { grid-row: 1 / span 2; align-self: start; padding-top: 2px; font-size: 12px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; text-align: left; }
 .tr .fline__t:hover { text-decoration: underline; }
 .tr .fline[data-who='vo'] span { font-family: var(--display); font-size: 16px; color: var(--brand); }
+
+/* A toolbox page's way on to where its question is answered now (wider/content/from-toolbox.js). */
+.now { padding: 12px 16px; border-radius: 12px; background: #fff; }

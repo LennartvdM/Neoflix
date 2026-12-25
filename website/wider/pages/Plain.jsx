@@ -34,6 +34,7 @@ export function Contents() {
         <div><h2>To take along</h2><p>One page each, for the moment you need it.</p></div>
         <ul>{Object.entries(SHEETS).map(([id, x]) => <li key={id}><Link to={`/sheets/${id}`}><b>{x.title}</b><span>{leads(x.use)}</span></Link></li>)}</ul>
       </section>
+      <footer className="wd-who"><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
     </div>
   );
 }

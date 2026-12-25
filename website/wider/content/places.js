@@ -31,6 +31,9 @@ export const WELCOME = {
     'Neoflix is what the neonatal unit in Leiden calls its sessions in which doctors and nurses watch recordings of their own work. Three other units, in Vienna, Philadelphia and Melbourne, do something similar in their own way.',
     'This is what they have learned about it: what it takes, what it gives you, and what nobody knows yet. You can start with whichever question is yours.',
   ],
+  // After pages/neoflix/content.js (contact) and the toolbox's first page.
+  who: 'This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website.',
+  mail: 'info@neoflix.care',
 };
 
 /** `why`: for whoever works on this. `intro`: for the visitor. */
@@ -95,10 +98,10 @@ export const PLACES = {
     text: [
       'Then you do what you would have done without a camera: you report it. An incident has to be reported whether or not there is a recording, and it helps to say so clearly before you start. The recording is there to learn from, and that is a separate track.',
       'People will also ask about the law. Leiden has reviewed recordings since 2014 without any legal trouble, and no cases have been reported from other neonatal units. Recordings made for quality improvement often have some legal protection, but it isn’t clear whether they could be used in court. That differs by country, so have this conversation with your own legal department early on.',
-      'The other risk is a session that turns into finding fault. That is why there are rules for feedback, and a chair who holds people to them.',
+      'The other risk is a session that turns into finding fault. That is why there are rules for feedback, and a chair who holds people to them. It also helps to look at the ordinary days. Most procedures go well, under circumstances no guideline foresaw, and finding out how people manage that is at least as instructive as going over the one time it went wrong.',
     ],
     open: 'Whether a recording can be used in court.',
-    from: ['Toolbox 3.2', 'Paper 4', 'FAQ'],
+    from: ['Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
     board: ['During work something is dropped. Everybody has seen it.', 'One fills in a form. The camera is still on, beside them.', 'Form and recording go to two different places.'],
   },
   'what-is-recorded': {
@@ -107,10 +110,10 @@ export const PLACES = {
       'Start with something your team does often and knows well. The first recordings are as much about getting used to the camera as about the procedure.',
       'Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Melbourne manages with a single wide lens that also takes in the monitor.',
       'Sound is worth a thought of its own. Without it you miss how people talk to each other, which is often what the session ends up being about. With it, everybody is recognisable. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.',
-      'The hardest part turns out to be remembering to press the button. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on.',
+      'The hardest part turns out to be remembering to press the button. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on. The picture itself doesn’t need to be special; ordinary HD will do.',
     ],
     open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
-    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
     board: ['One bed, seen from above: the whole team.', 'The same moment through somebody’s glasses: two hands.', 'Afterwards all look at the camera. It was never switched on.'],
   },
   'the-first-look': {
@@ -132,6 +135,7 @@ export const PLACES = {
       'People say that this is where the value is. There are few other moments when doctors and nurses go through their work together in this much detail, and each side finds out why the other does things the way they do.',
       'You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was.',
       'It needs a chair, and that is a real job. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. In the session film a senior nurse asks a colleague how it can be that he “just didn’t stop”. The chair interrupts, and asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.',
+      'Melbourne has everybody sign for its own version of this: everyone in the room and on the video is smart, well trained, trying their best and wants to improve, and what is said stays in the room.',
       'Of those who filled in the questionnaire, 97 percent felt safe enough to speak up. The most common reason not to was a lack of experience, so it is worth inviting the quieter people in.',
     ],
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
@@ -241,15 +245,18 @@ export const PLACES = {
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
   units: '/toolbox/level-1-fundamentals/4.-learning-from-success-stories', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
+  'Paper 5': '/publications/driving-research',
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
+  'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
   'Toolbox 1.3': '/toolbox/level-1-fundamentals/1.-preproduction/1.3-history-of-videorecording-in-healthcare',
   'Toolbox 2.1': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team',
   'Toolbox 5.3': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations',
+  'Toolbox 8.2': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.2-settings',
   'Toolbox 9': '/toolbox/level-2-in-action/9.-after-the-intervention',
 };
 
 /** What each of `from` is called. */
 export const NAMES = {
   'Paper 1': 'Narrative review (2022)', 'Paper 2': 'What it is like, 28 interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
-  'Paper 4': 'The guideline (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',
+  'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',
 };

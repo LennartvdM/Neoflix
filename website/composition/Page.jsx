@@ -31,6 +31,9 @@ import { CHAPTERS } from './tour';
 import Reading from './Reading';
 import { Moment, Transcript } from './SessionFilm';
 import { readings } from '../system/readings';
+import { Link } from 'react-router-dom';
+import { NOW } from '../wider/content/from-toolbox';
+import { PLACES } from '../wider/content/places';
 
 const ONTOLOGY = buildOntology({ catalog, graph, readings });
 
@@ -494,6 +497,12 @@ function RecordWords({ record, onDeeper }) {
       <p className="eyebrow">{eyebrow}</p>
       <h1 className={`title${title.length > 80 ? ' title--long' : ''}`}>{title}</h1>
       {sub}
+      {record.kind === 'guidance' && NOW[record.key.slice('guidance:'.length)] != null && (
+        <p className="prose now">
+          {NOW[record.key.slice('guidance:'.length)] === '' ? 'There is a newer, shorter version of this toolbox: ' : 'There is a newer, shorter answer to this: '}
+          <Link to={`/questions/${NOW[record.key.slice('guidance:'.length)]}`.replace(/\/$/, '')}>{PLACES[NOW[record.key.slice('guidance:'.length)]]?.title || 'all questions'}</Link>
+        </p>
+      )}
       <div className="actions">
         <button type="button" data-on={pinned ? '' : undefined} onClick={() => togglePin(record.key)}>{pinned ? '✓ In your pack' : '+ Pack'}</button>
         {record.kind !== 'film' && <button type="button" onClick={() => { navigator.clipboard?.writeText(cite); setCopied(true); setTimeout(() => setCopied(false), 1400); }}>{copied ? 'Citation copied' : 'Cite'}</button>}

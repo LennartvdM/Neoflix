@@ -12,6 +12,7 @@ import { assetUrl } from '../../lib/utils/assetUrl';
 import { QUESTIONS, SOURCES, UNITS } from '../../travelling/places';
 import Act, { Acts, Pause } from '../Act';
 import { Crumb, On } from '../Around';
+import { LINKS } from '../content/places';
 import '../wider.css';
 
 const load = () => Promise.all([import('../film/small.js'), import('../film/changed.js')]).then(([{ small }, acts]) => ({ small, acts }));
@@ -27,7 +28,7 @@ function Panel({ act, alt, say, className = '' }) {
   );
 }
 const From = ({ children }) => <p className="wd-from">{children}</p>;
-const Source = ({ name, children }) => <Link to={SOURCES[name].to}>{children}</Link>;
+const Source = ({ name, children }) => <Link to={LINKS[name] || SOURCES[name].to}>{children}</Link>;
 
 export default function WhatChanged() {
   return (
@@ -86,7 +87,11 @@ export default function WhatChanged() {
             <p>Communication was a theme that kept coming back. The team first added good examples to the training, and later recordings showed that this wasn’t enough.</p>
             <p>So they introduced a time-out before a procedure, to agree on who does what and check that everything is there. They tested the checklist on camera, discussed that recording as well, and adjusted it. All in all it took up to six months.</p>
           </section>
-          <From>These four: Leiden, 2021 to 2022, after <Source name="Paper 3">“Record, reflect and refine”</Source> (2024). The words are ours, and so is what the people in the drawings hold up or carry.</From>
+          <section className="wd-say s12">
+            <h2>Some points were questions</h2>
+            <p>Six of the 120 points were of that kind, and went to an expert, another unit or the research team. Now and then such a question turns into a study. Recordings of births had shown where knowledge was lacking, and one question was whether closed vocal cords keep air out of the lungs of very premature babies. The Leiden team looked at that with ultrasound, in twenty babies. In those who weren’t breathing, the cords were closed for a median of 93 percent of the time they were being ventilated. <Source name="Paper 5">The study</Source></p>
+          </section>
+          <From>The 120 points: Leiden, 2021 to 2022, after <Source name="Paper 3">“Record, reflect and refine”</Source> (2024). The words are ours, and so is what the people in the drawings hold up or carry.</From>
 
           <figure className="wd-film s4">
             <img src={assetUrl('/videos/session/p131.webp')} alt="Ruben at the table in the session, between two colleagues." loading="lazy" width="720" height="405" />

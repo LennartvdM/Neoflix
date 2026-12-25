@@ -89,6 +89,15 @@ await check('every page behind the story is there, and so is what it leads to', 
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
+  // Every page of the old toolbox leads on to one of them (or says why not).
+  const { NOW } = await import('../wider/content/from-toolbox.js');
+  const { pages } = JSON.parse(await fs.readFile(new URL('../generated/docs-manifest.json', import.meta.url), 'utf8'));
+  const slugs = (Array.isArray(pages) ? pages.map((p) => p.slug) : Object.keys(pages));
+  for (const slug of slugs) if (NOW[slug] === undefined) throw new Error(`the toolbox page "${slug}" leads nowhere (wider/content/from-toolbox.js)`);
+  for (const [slug, to] of Object.entries(NOW)) {
+    if (!slugs.includes(slug)) throw new Error(`from-toolbox.js names "${slug}", which is not in the toolbox`);
+    if (to && !PLACES[to]) throw new Error(`"${slug}" leads to "${to}", which isn't there`);
+  }
 });
 
 await check('sitemap.xml exists and lists this site', async () => {
