@@ -14,8 +14,10 @@
  *   Philadelphia: nobody is asked, they are told: with a megaphone, from much too
  *     near (megaphone.js). But when somebody from elsewhere would have it, to teach
  *     with, there is a hand up: first ask. And that he does without it.
- *   Melbourne: a word before the camera goes on, and a name on paper before
- *     the blind goes up. (She turns out not to have finished it.)
+ *   Melbourne: a word before the camera goes on, and a firm yes, of both, before
+ *     the blind goes up. Then the list for whoever comes to the session, which is also a yes to its
+ *     rules: a name on paper. (She turns out not to have finished it.) Until 2026-12-25 that name was the
+ *     second yes; the unit's page says that one is spoken, or sent.
  */
 import { HEAD, ROLE, asDrawn, clamp, ease, mix, onBody, seg, span } from '../kit.js';
 import { reel } from '../life.js';
@@ -170,31 +172,36 @@ const PLACES = [
       cam: { ...STATE.cam, x: 0.3, tx: 0.35, z: 13 },
     };
   },
-  // Melbourne: a word, then a signature
+  // Melbourne: a word, then a firm yes; and the list, for the session
   ({ p }) => {
-    const ask = asking(p, 0.4);
-    const on = seg(p, 3.5, 4.0) - seg(p, 6.0, 6.5);
+    const again = asking(p, 6.7);
+    const ask = Math.max(asking(p, 0.4), again);
+    const on = seg(p, 3.5, 4.0) - seg(p, 5.8, 6.3);
     const holds = seg(p, 0, 0.35) * (1 - seg(p, 3.5, 3.9));
-    const out = span(p, 6.8, 7.4, 13.2, 13.8);
-    // Written. He reaches for the blind. No: there is more.
-    const wrote = (0.7 * clamp((p - 8.4) / 1.9) + 0.3 * seg(p, 11.2, 12.2)) * (1 - seg(p, 14.6, 15.2));
-    const writes = span(p, 7.9, 8.3, 12.3, 12.7);
-    const blind = 1 - 0.1 * span(p, 10.7, 10.95, 11.0, 11.25) - seg(p, 12.9, 13.8) + seg(p, 15.4, 16.3);
-    const pulls = Math.max(span(p, 10.05, 10.7, 13.8, 14.45), span(p, 14.75, 15.4, 16.3, 16.7));
+    const out = span(p, 11.8, 12.4, 17.4, 18.0);
+    // Written. No: there is more.
+    const wrote = (0.7 * clamp((p - 13.4) / 1.7) + 0.3 * seg(p, 15.7, 16.5)) * (1 - seg(p, 18.4, 19));
+    const writes = span(p, 12.9, 13.3, 16.6, 17);
+    const blind = 1 - seg(p, 10.4, 11.3) + seg(p, 19.2, 20.1);
+    const pulls = Math.max(span(p, 9.75, 10.4, 11.3, 11.8), span(p, 18.55, 19.2, 20.1, 20.5));
     const board = { ...STATE.board, k: out, x: mix(1.75, 1.95, out), y: mix(0.6, 0.56, out), z: 1.2, ry: 0.35, tip: 0 };
     const pen = [board.x - 0.12 + 0.3 * wrote, board.y - 0.02 + 0.03 * Math.sin(p * 9) * writes, board.z + 0.2];
     let doc = doctor({ asks: ask, pulls, blind, cam: on, side: 0.1 * writes });
     doc = { ...doc, r: mixed(mixed(doc.r, [0.34, 0.98, 0.6], holds), [0.05, 1.42, 0.42], span(p, 3.1, 3.5, 3.75, 4.15)) };
     doc = touch(doc, 'l', [board.x - 0.27, board.y - 0.1, board.z + 0.06], out);
-    let a = yes(FIRST, p, 2.0);
+    // The second time both, and with all of themselves.
+    const firm = (s) => 0.07 * span(p, s - 0.2, s + 0.1, s + 0.9, s + 1.3);
+    let a = yes(yes(FIRST, p, 2.0), p, 8.6);
+    a = { ...a, tall: a.tall + firm(8.6) };
     a = touch({ ...a, lean: a.lean + 0.25 * writes, down: a.down + 0.5 * writes }, 'l', pen, writes);
-    a = touch(a, 'r', [board.x + 0.28, board.y - 0.12, board.z + 0.08], span(p, 7.4, 7.9, 12.9, 13.3));
-    const b = { ...SECOND, down: 0.35 * writes, side: -0.15 * writes };
+    a = touch(a, 'r', [board.x + 0.28, board.y - 0.12, board.z + 0.08], span(p, 12.4, 12.9, 17.1, 17.5));
+    let b = yes(SECOND, p, 8.95);
+    b = { ...b, tall: b.tall + firm(8.95), down: b.down + 0.35 * writes, side: b.side - 0.15 * writes };
     return {
       ...STATE, blind, doc, set: holds, board, wrote, writes,
-      say: { doc: { asks: ask }, 0: { yes: Math.max(saying(p, 2.0), saying(p, 12.6)) } },
+      say: { doc: { asks: ask }, 0: { yes: Math.max(saying(p, 2.0), saying(p, 8.6)) }, 1: { yes: saying(p, 8.95) } },
       folk: only(a, b),
-      says: p > 0.1 && p < 5 ? 0 : p > 6.8 && p < 14 ? 1 : -1,
+      says: p > 0.1 && p < 6 ? 0 : p > 6.4 && p < 11.6 ? 1 : -1,
     };
   },
 ];
@@ -202,7 +209,7 @@ const TOLD_AGAIN = [
   reel((n, r) => (isNo(n, r) ? [[0, LEIDEN, mix(1.5, 3, r(1))]] : [[0, SITS, mix(6, 11, r(1))], [SITS, LEIDEN, mix(1.5, 3, r(2))]]), { seed: 3 }),
   reel((n, r) => [[0, 9.4, mix(3, 6, r(1))], [9.4, 13, mix(3, 7, r(3))], [13, 14.8, mix(1.5, 3, r(2))]], { seed: 4 }),
   reel((n, r) => [[0, 4.2, mix(1, 2, r(1))], [4.2, 13.2, mix(3, 6, r(3))], [13.2, 16, mix(6, 10, r(2))]], { seed: 5 }),
-  reel((n, r) => [[0, 14.6, mix(6, 11, r(1))], [14.6, 16.7, mix(1.5, 3, r(2))]], { seed: 6 }),
+  reel((n, r) => [[0, 18.4, mix(6, 11, r(1))], [18.4, 20.5, mix(1.5, 3, r(2))]], { seed: 6 }),
 ];
 
 export default ({ scene }) => asked({
