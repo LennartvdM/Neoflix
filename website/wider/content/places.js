@@ -6,6 +6,9 @@
  * So: whole sentences, in the order somebody would tell it across a table. What it is, what came of it, what to watch out for.
  * No slogans, no punchlines, no questions put for effect.
  *
+ * In the text, `[words](slug)` leads to another place and `[words](sheet:id)` to a sheet: only where somebody reading that sentence
+ * would want to go there, at most a few a page (`cut` below; `bare` for where there can be no links).
+ *
  * Every fact is from `from`; the words are ours. `open`: what the material doesn't answer. `board`: a rough storyboard for
  * whoever draws it, not more than what happens. `sheets`: what goes with it (sheets.js).
  * `check`: to be settled before this goes out.
@@ -23,6 +26,13 @@ export const LINE = {
     'There is good reason to do it, and there are things nobody has measured yet. We say both.',
   ],
 };
+
+/** A text in pieces: strings, and `{ words, to }` for what leads somewhere. */
+export const cut = (text) => text.split(/(\[[^\]]+\]\([^)]+\))/).filter(Boolean).map((bit) => {
+  const [, words, at] = bit.match(/^\[([^\]]+)\]\(([^)]+)\)$/) || [];
+  return words ? { words, at, to: at.startsWith('sheet:') ? `/sheets/${at.slice(6)}` : `/questions/${at}` } : bit;
+});
+export const bare = (text) => cut(text).map((bit) => bit.words || bit).join('');
 
 /** What stands above them all, for a visitor. */
 export const WELCOME = {
@@ -71,7 +81,7 @@ export const PLACES = {
     text: [
       'That is worth keeping, and recordings can make it better. The trouble with talking afterwards is that everybody works from memory, and people who were concentrating on their own part remember mostly that. Notes don’t solve it: when researchers compared the medical file with the recording of the same resuscitation, the file was often inaccurate.',
       'Practising in a simulation is useful for another reason, and it has a similar limit. It shows what people do when they know it is an exercise. The habits you no longer notice, and the solutions you find on a busy evening, only turn up in real work.',
-      'A recording doesn’t have the last word either. It shows what was in view, and it can miss what was obvious to the people in the room. That is why the people who were there have to be part of the conversation.',
+      'A recording doesn’t have the last word either. It shows what was in view, and it can miss what was obvious to the people in the room. That is why [the people who were there](the-first-look) have to be part of the conversation.',
     ],
     open: 'How much a recording adds to a debriefing that is already done well.',
     from: ['Paper 1'],
@@ -91,9 +101,9 @@ export const PLACES = {
   'what-it-costs': {
     title: 'What does it cost us?',
     text: [
-      'Mostly time, and most of that is the chair’s. Preparing a session took two to three hours in Leiden, including watching the recording beforehand with the people in it. The session itself is half an hour, every other week. Leiden shares the chairing among several trained doctors and nurses, so that it doesn’t all land on one person.',
+      'Mostly time, and most of that is the chair’s. Preparing a session took two to three hours in Leiden, including [watching the recording beforehand](the-first-look) with the people in it. The session itself is half an hour, every other week. Leiden shares the chairing among several trained doctors and nurses, so that it doesn’t all land on one person.',
       'The half hour matters. They found it important to stay within it, discussion included, because that is what makes it possible for people to come during a working day.',
-      'Then there is the follow-up. In Leiden a small group from different professions met every two weeks to decide what to do with what came up. That was during a study, with a researcher to keep things moving, so you may be able to do it more lightly. Without anybody responsible for it, though, a session stays a conversation.',
+      'Then there is the follow-up. In Leiden a small group from different professions met every two weeks to decide [what to do with what came up](what-changed). That was during a study, with a researcher to keep things moving, so you may be able to do it more lightly. Without anybody responsible for it, though, a session stays a conversation.',
       'Equipment can cost as much as you let it. A phone that belongs to the ward is enough to start with. Eye-tracking glasses run from ten to twenty thousand, and nobody needs them for a first recording.',
     ],
     open: 'What it costs in money, and how little follow-up a unit can do with. None of the four says.',
@@ -105,7 +115,7 @@ export const PLACES = {
     text: [
       'Then you do what you would have done without a camera: you report it. An incident has to be reported whether or not there is a recording, and it helps to say so clearly before you start. The recording is there to learn from, and that is a separate track.',
       'People will also ask about the law. Leiden has reviewed recordings since 2014 without any legal trouble, and no cases have been reported from other neonatal units. Recordings made for quality improvement often have some legal protection, but it isn’t clear whether they could be used in court. That differs by country, so have this conversation with your own legal department early on.',
-      'The other risk is a session that turns into finding fault. That is why there are rules for feedback, and a chair who holds people to them. It also helps to look at the ordinary days. Most procedures go well, under circumstances no guideline foresaw, and finding out how people manage that is at least as instructive as going over the one time it went wrong.',
+      'The other risk is a session that turns into finding fault. That is why there are rules for feedback, and [a chair who holds people to them](the-room). It also helps to look at the ordinary days. Most procedures go well, under circumstances no guideline foresaw, and finding out how people manage that is at least as instructive as going over the one time it went wrong.',
     ],
     open: 'Whether a recording can be used in court.',
     from: ['Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
@@ -119,7 +129,7 @@ export const PLACES = {
       'Being nervous about it is quite normal. Several people in Leiden were, and all of them said they forgot about the camera once the work began. Those who had been recorded more than once no longer minded.',
       'What you get out of it is mostly practical. People noticed things they did without being aware of it, saw how long something really took, and picked up a trick or two from colleagues.',
       'You are welcome at the session where your recording is shown, and it helps if you come, because you know what was happening. Everybody keeps to the same rules: they are specific, they don’t judge, and they talk about what was done and not about you. If somebody forgets, it is the chair’s job to step in, and not yours.',
-      'There are two things to ask before you agree: who can open the recording, and when it will be deleted.',
+      'There are two things to ask before you agree: [who can open the recording, and when it will be deleted](kept-for).',
     ],
     open: 'Whether everybody who agreed felt free to refuse. The researchers in Leiden raise this themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
@@ -167,10 +177,10 @@ export const PLACES = {
   'the-staffs-say': {
     title: 'Is your team all right with it?',
     text: [
-      'Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people were more willing to be recorded once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part.',
+      'Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people were more willing to be recorded once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part. You can also point them to [a page written for them](being-recorded).',
       'What people said about being filmed is fairly reassuring. Several were nervous beforehand. All of them forgot about the camera once the work began. People who know they are being watched may work a little differently, and where that has been studied it was usually for the better.',
       'How you arrange it differs. Leiden asks three times: before recording, afterwards, and before the recording is shown. Vienna and Melbourne ask as well, mostly out loud. Philadelphia doesn’t ask but informs people, and only needs their agreement to use a recording outside the unit. If you are starting, we would ask. A no should then be accepted at any point and without consequences, and somebody can also have their recording for themselves only.',
-      'There are two things to promise out loud: recordings are never used to assess somebody’s performance, and only a few named people can open them. If you can’t promise that in your hospital, sort it out first.',
+      'There are two things to promise out loud: recordings are never used to assess somebody’s performance, and [only a few named people can open them](kept-for). If you can’t promise that in your hospital, sort it out first.',
       'During the nine months of the study nobody refused. The researchers add that they can’t be sure whether people felt obliged. Keep that in mind in your own unit, particularly if the person asking is also somebody’s supervisor.',
     ],
     open: 'Whether people feel free to say no.',
@@ -193,7 +203,7 @@ export const PLACES = {
     title: 'How long do you keep it?',
     text: [
       'Anything from “until we have used it” to seven years. Leiden deletes recordings in which people can be recognised and keeps the ones that show only hands, as part of the medical record. The two hospitals in Philadelphia delete after 28 and 45 days unless parents agree to longer. Melbourne has to keep everything for seven years, because the state requires it.',
-      'What you choose follows from two things: whether people can be recognised, and whether the recording counts as part of the medical record. Decide both before the first recording, together with whoever is responsible for privacy and IT. It is also one of the first things your team will ask, and it helps to have an answer.',
+      'What you choose follows from two things: whether people can be recognised, and whether the recording counts as part of the medical record. Decide both before the first recording, together with whoever is responsible for privacy and IT. It is also one of the first things [your team](the-staffs-say) will ask, and it helps to have an answer.',
       'Keep it on the hospital’s own systems, limit who can open it, and don’t carry it around on a USB stick.',
     ],
     open: 'How long Vienna keeps its recordings.',
@@ -227,7 +237,7 @@ export const PLACES = {
     title: 'How do we begin?',
     text: [
       'With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.',
-      'Before you record anything, tell the team what it is for and what will happen to the recordings, and get the agreement of your management. There is a proposal you can adapt. Expect to explain it more than once; that is normal, and it says little about whether people will come round.',
+      'Before you record anything, tell the team what it is for and [what will happen to the recordings](kept-for), and get the agreement of your management. There is [a proposal you can adapt](sheet:proposal). Expect to explain it more than once; that is normal, and it says little about whether people will come round.',
       'Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one. Don’t be surprised if it feels a little awkward the first time.',
       'Leiden calls its sessions Neoflix, because the name has a positive ring to it. Call yours whatever suits your unit.',
     ],
@@ -252,7 +262,7 @@ export const PLACES = {
     title: 'We are not a neonatal unit',
     text: [
       'The four units here all are, so that is where our experience ends. Recording and reviewing isn’t new elsewhere, though. It has been studied in trauma care, obstetrics, paediatrics and resuscitation teams, and it goes back to the 1960s.',
-      'Much of this site is about people rather than about newborns: who gets asked, who watches first, how you talk about a colleague’s work. We expect that part to travel. The arrangements with patients are where you will have to do your own thinking, because an adult who is awake can be asked.',
+      'Much of this site is about people rather than about newborns: [who gets asked](the-staffs-say), [who watches first](the-first-look), [how you talk about a colleague’s work](the-room). We expect that part to travel. The arrangements with patients are where you will have to do your own thinking, because an adult who is awake can be asked.',
       'If you try it in another field, we would like to hear how it went.',
     ],
     open: 'A first account from outside neonatal care.',
@@ -278,4 +288,6 @@ export const LINKS = {
 export const NAMES = {
   'Paper 1': 'Narrative review (2022)', 'Paper 2': 'What it is like, 28 interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Two units (2026)', units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: FAQ', 'Quick-start': 'Toolbox: Quick-start',
+  'Toolbox 1.1': 'Toolbox 1.1: Beyond the procedure', 'Toolbox 1.3': 'Toolbox 1.3: History', 'Toolbox 2.1': 'Toolbox 2.1: Pioneer team',
+  'Toolbox 5.3': 'Toolbox 5.3: Privacy', 'Toolbox 8.2': 'Toolbox 8.2: Settings', 'Toolbox 9': 'Toolbox 9: After the intervention',
 };

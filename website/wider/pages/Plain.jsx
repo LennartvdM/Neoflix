@@ -6,7 +6,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SOURCES } from '../../travelling/places';
 import { Crumb, On } from '../Around';
-import { GROUPS, LINKS, NAMES, PLACES, WELCOME } from '../content/places';
+import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, cut } from '../content/places';
 import { SHEETS } from '../content/sheets';
 
 function Source({ name }) {
@@ -28,7 +28,7 @@ export function Contents() {
       {GROUPS.map((g) => (
         <section key={g.name} className="wd-group">
           <div><h2>{g.name}</h2><p>{g.intro}</p></div>
-          <ul>{g.places.map((slug) => <li key={slug}><Link to={`/questions/${slug}`}><b>{PLACES[slug].title}</b><span>{leads(PLACES[slug].text[0])}</span></Link></li>)}</ul>
+          <ul>{g.places.map((slug) => <li key={slug}><Link to={`/questions/${slug}`}><b>{PLACES[slug].title}</b><span>{leads(bare(PLACES[slug].text[0]))}</span></Link></li>)}</ul>
         </section>
       ))}
       <section className="wd-group">
@@ -48,7 +48,7 @@ export function Place({ slug }) {
       <Crumb here={title} />
       <article className="wd-read">
         <h1>{title}</h1>
-        <div className="wd-text">{text.map((p) => <p key={p}>{p}</p>)}</div>
+        <div className="wd-text">{text.map((p) => <p key={p}>{cut(p).map((bit) => (bit.to ? <Link key={bit.at} to={bit.to}>{bit.words}</Link> : bit))}</p>)}</div>
         <aside>
           {sheets ? <><h2>To take along</h2><ul>{sheets.map((id) => <li key={id}><Link to={`/sheets/${id}`}>{SHEETS[id].title}</Link></li>)}</ul></> : null}
           <h2>What we don’t know</h2>

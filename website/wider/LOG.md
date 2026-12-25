@@ -24,6 +24,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 13 · Links in the text
+
+Expected: a dozen or so would do. It became thirteen on sixteen pages. **Kept.**
+
+- Where the reader of that sentence would want to go: "who can open the recording, and when it will be deleted" for whoever is asked; the proposal, where it says that you need your management.
+- Not made: links on a word because there happens to be a page about it. That is what `/neoflix` did ("anticipate" led to Archiving).
+- They are written in the text itself (`[words](slug)`), and the build fails when one leads nowhere.
+- The organisers' page about the team now points to the page for the one who is asked, so that it can be passed on.
+
+**Next:** the contents for whoever draws: which of the sixteen most need a drawing, and which are better without.
+
 ### 12 · Four doors, and a page for whoever is asked
 
 Expected: the contents page needs a better order. It needed another way in: people come with a part to play as often as with a question. Four doors above the list now: asked to be recorded, wanting to start, having to decide, going to chair. **Kept.**

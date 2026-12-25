@@ -3,14 +3,14 @@
  *   node scripts/wider-content.mjs <out.html>
  */
 import { writeFileSync } from 'node:fs';
-import { GROUPS, LINE, NAMES, PLACES } from '../wider/content/places.js';
+import { GROUPS, LINE, NAMES, PLACES, cut } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const p = (all) => all.map((x) => `<p>${esc(x)}</p>`).join('');
+const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="#${bit.at.replace(':', '-')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
 const nameOf = (n) => NAMES[n] || n;
 const known = GROUPS.flatMap((g) => g.places);
 for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Error(`${slug} is in no group`);

@@ -20,7 +20,7 @@
 import { FILMS } from '../system/content/films.js';
 import { PATHS } from '../system/content/paths.js';
 import { PAPER_NOTES } from '../system/content/papers.js';
-import { PLACES, WELCOME } from '../wider/content/places.js';
+import { PLACES, WELCOME, bare } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { publicationSlugs } from '../pages/publications/records.js';
 
@@ -48,7 +48,7 @@ function widerRoutes() {
   const page = (title, text) => ({ title: `${title} | ${SITE_NAME}`, description: cut(text), canonicalPath: '/' });
   return {
     '/questions': page('What do you want to know?', WELCOME.text[0]),
-    ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, x.text[0])])),
+    ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, bare(x.text[0]))])),
     ...Object.fromEntries(Object.entries(SHEETS).map(([id, x]) => [`/sheets/${id}`, page(x.title, x.use)])),
   };
 }
