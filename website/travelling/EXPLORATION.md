@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 213 · Each unit's eight answers side by side (2026-12-25)
+
+**Expected:** 212 found two answers that contradicted each other, by accident. So all eight of each unit under one another, with the unit's own page.
+
+**Seen:** Vienna, Philadelphia and Melbourne agree with themselves. Leiden's first answer did not, within two lines: "Hands, monitor, room and sound
+in one picture" and then "With only our hands in view, nobody can be recognised". Those are two kinds of recording, and four of its later answers
+(your team, the family, keeping it, the family sees it) rest on that difference.
+
+**Now** the second line is the second kind: "Or hands only: then nobody can be recognised." That is what the picture did all along: the room goes out of
+focus and away, the hands stay. And "hands only" is said here for the first time, so that it is known when it comes back.
+
+**Learnt:** a word that later answers lean on has to be introduced by the first one that uses it.
+
 ### 212 · Two answers that said too much (2026-12-25)
 
 The session of the wider site had a cold reader, who tripped over two of ours. Checked on the units' pages: both right.
