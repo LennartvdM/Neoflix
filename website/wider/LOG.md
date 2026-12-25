@@ -33,6 +33,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 29 · What was left of that
+
+- "What do I say when I ask somebody the first time?" had no answer anywhere. It has one now, in three sentences, at "How do we begin?". They are ours, and the page says so.
+- My habits: "that is normal", "both are fine", "and that is a …". Said once they reassure; said on five pages they sound like a leaflet. Out where they added nothing. **Kept.**
+
+**Next:** corrections, and following the story.
+
 ### 28 · Somebody who had never seen it
 
 A reader without our notes, as an uneasy nurse, a head of department with ten minutes, and a paediatrician in a small hospital; and then the claims against the sources. Expected: words. Found: gaps I had read past for ten rounds.

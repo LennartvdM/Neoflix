@@ -103,7 +103,7 @@ If you only have two minutes, start at the third of these moments.`,
     title: 'We already talk it through afterwards',
     text: `That is worth keeping, and recordings can make it better. The trouble with talking afterwards is that everybody works from memory, and people who were concentrating on their own part remember mostly that. Notes don’t solve it: when researchers compared the medical file with the recording of the same resuscitation, the file was often inaccurate.
 
-There is some research on what a recording adds. In a trauma team, people followed the guidelines better after reviewing video than after spoken feedback alone. And in a study with recordings of newborn resuscitations, teams that used them in their debriefings worked together better the next time.
+Two studies looked at what a recording adds. In a trauma team, people followed the guidelines better after reviewing video than after spoken feedback alone. And in a study with recordings of newborn resuscitations, teams that used them in their debriefings worked together better the next time.
 
 Practising in a simulation is useful for another reason, and it has a similar limit. It shows what people do when they know it is an exercise. The habits you no longer notice, and the solutions you find on a busy evening, only turn up in real work.
 
@@ -151,7 +151,7 @@ If you do agree, you do your work as usual, and afterwards you watch the recordi
 
 Some recordings show only hands, without sound. Leiden makes those at nearly every birth where a baby needs help. Staff are told about it and can object, but they aren’t asked each time, and the recording is kept in the baby’s medical record. If your unit does something similar, it should tell you.
 
-Being nervous about it is quite normal. Some people in Leiden were, and everybody who was interviewed said they forgot about the camera once the work began. Those who had been recorded more than once no longer minded.
+Some people in Leiden were nervous beforehand, and everybody who was interviewed said they forgot about the camera once the work began. Those who had been recorded more than once no longer minded.
 
 What you get out of it is mostly practical. People noticed things they did without being aware of it, saw how long something really took, and picked up a trick or two from colleagues.
 
@@ -167,7 +167,7 @@ There are three things to ask before you agree: [who can open the recording, and
 
 Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Philadelphia looks straight down on the bed and records the monitor as well. Melbourne manages with a single wide lens that takes in both, although that camera does overheat now and then.
 
-Sound is worth a thought of its own. Without it you miss how people talk to each other, and that is a large part of working together. With it, people can be recognised by their voice. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.
+Sound is worth a thought of its own. Without it you miss how people talk to each other. With it, people can be recognised by their voice. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.
 
 The hardest part turns out to be remembering to press the button. One of the hospitals in Philadelphia misses the beginning because of it now and then, though not often, and in Leiden it was one of the main reasons nothing was recorded. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on. The picture itself doesn’t need to be special; ordinary HD will do.`,
     open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
@@ -205,7 +205,7 @@ And it needs keeping up. People in Leiden warned that the more used you get to t
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `Some will be from the start, and some will want to see it first. Both are fine. In Leiden, people trusted it more once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part. You can also point them to [a page written for them](/questions/being-recorded).
+    text: `Some will be from the start, and some will want to see it first. In Leiden, people trusted it more once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part. You can also point them to [a page written for them](/questions/being-recorded).
 
 What people said about being filmed is fairly reassuring. Of the 28 who were interviewed, some were nervous at first and some didn’t mind at all, and all of them forgot about the camera once the work began. What did worry them was that a session might become about doing everything perfectly. People who know they are being watched may work a little differently, and where that has been studied it was usually for the better.
 
@@ -279,7 +279,9 @@ Each of these pages ends with an address, and an invitation to write if you have
     title: 'How do we begin?',
     text: `With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
 
-Before you record anything, tell the team what it is for and [what will happen to the recordings](/questions/kept-for), and get the agreement of your management. There is [a proposal you can adapt](/sheets/proposal). Expect to explain it more than once; that is normal, and it says little about whether people will come round.
+Before you record anything, tell the team what it is for and [what will happen to the recordings](/questions/kept-for), and get the agreement of your management. There is [a proposal you can adapt](/sheets/proposal). Expect to explain it more than once. It says little about whether people will agree in the end.
+
+When you ask somebody for the first time, it can be as simple as this: “Would you mind if we recorded this, so that we can look back at it together? You see it first. If you would rather not show it to anybody else, we delete it.” Those are our words, so change them until they sound like you. And only promise what you have arranged.
 
 Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one. It may feel a little awkward the first time. Ask IT beforehand how the recording gets from the phone to a protected place in the hospital, and delete it from the phone once it is there.
 
@@ -292,7 +294,7 @@ Leiden calls its sessions Neoflix, because the name has a positive ring to it. C
     title: 'Can two units watch together?',
     text: `Leiden and Vienna did, five times. They chose a procedure both do often, wrote down beforehand how each does it, and then watched one recording from each side in an online meeting of half an hour to an hour.
 
-They found nineteen differences. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were, and that is a useful result too: Leiden stitches a breathing tube in place, Vienna tapes it, and both kept doing so after they had seen the other.
+They found nineteen differences. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were: Leiden stitches a breathing tube in place, Vienna tapes it, and both kept doing so after they had seen the other.
 
 The recordings never left the hospital they were made in. Each side shared its screen, and patients were made unrecognisable first.
 
@@ -304,7 +306,7 @@ It took a good deal of organising, and both units had years of experience with t
     title: 'We are not a neonatal unit',
     text: `The four units here all are, so that is where our experience ends. Recording and reviewing isn’t new elsewhere, though. It has been studied in trauma care, obstetrics, paediatrics and resuscitation teams, and it goes back to the 1960s.
 
-Much of this site is about people rather than about newborns: [who gets asked](/questions/the-staffs-say), [who watches first](/questions/the-first-look), [how you talk about a colleague’s work](/questions/the-room). We expect that part to travel. The arrangements with patients are where you will have to do your own thinking, because an adult who is awake can be asked.
+Much of this site is about people rather than about newborns: [who gets asked](/questions/the-staffs-say), [who watches first](/questions/the-first-look), [how you talk about a colleague’s work](/questions/the-room). That part should be of use to you as well. We expect the arrangements with patients to be different, because an adult who is awake can be asked.
 
 If you try it in another field, we would like to hear how it went.`,
     open: 'A first account from outside neonatal care.',
