@@ -6,7 +6,7 @@
  * 2,000. Given two poses it can go from one to the other (`.open(k)`).
  */
 import * as THREE from 'three';
-import { capGeometry, clay, hand, mix, person, thread, v3 } from '../kit.js';
+import { GROUND, capGeometry, clay, hand, mix, person, stands, thread, v3 } from '../kit.js';
 import { tieOf } from '../ties.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
@@ -24,7 +24,7 @@ function melt(obj) {
   const [pos, nor, col, idx, str] = [[], [], [], [], []];
   const [p, n, m] = [v3(), v3(), new THREE.Matrix3()];
   obj.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.material === GROUND) return;
     const geo = lighter(o.geometry);
     const { position, normal, string } = geo.attributes;
     const from = pos.length / 3;
@@ -86,6 +86,7 @@ export function figure({ tone, size = 1, hands = true, pose = null }) {
   const p = person({ tone });
   pose?.(p);
   const { head, cap, left, right } = p.parts;
+
   cap.geometry = capGeometry(7, 22, tieOf(tone));
   cap.geometry.userData.asIs = true; // it is tilted: not to be made again from its points
   left.visible = right.visible = hands;
@@ -99,6 +100,7 @@ export function figure({ tone, size = 1, hands = true, pose = null }) {
   const top = bake(head);
   top.rotation.order = 'YXZ';
   g.add(bake(p), top);
+  stands(g);
   g.scale.setScalar(size);
   g.look = (x = 0, y = 0) => {
     top.position.set(Math.sin(x) * 0.05, at.y - y * 0.04, Math.cos(x) * 0.03 + y * 0.09);

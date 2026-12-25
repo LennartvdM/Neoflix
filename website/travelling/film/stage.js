@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { follower, operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { clamp, ease, mix } from './kit.js';
+import { GROUND, clamp, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
@@ -133,6 +133,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       key.castShadow = yes;
       cel.lines = yes;
       floor.visible = yes;
+      GROUND.visible = !yes;
     },
     /** The shadows every other frame, and a recording that is only on a screen as well (headcam.js): nobody sees it. */
     thrift(yes) {

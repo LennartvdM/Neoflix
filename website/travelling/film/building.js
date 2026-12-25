@@ -24,7 +24,7 @@
  */
 import * as THREE from 'three';
 import { LINE } from './ring.js';
-import { clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
+import { GROUND, clamp, clay, ease, glow, INK, mesh, mix, person, rnd, ROLE, slab } from './kit.js';
 import { hazed } from './haze.js';
 import { sideOf } from '../captions.js';
 import { SCENES, roomOf } from '../world.js';
@@ -280,7 +280,7 @@ function storey(line) {
   });
   const people = stock(5, () => {
     const p = person({ tone: ROLE.doctor, size: 1.02 });
-    p.traverse((o) => o.material && stuff(o.material));
+    p.traverse((o) => o.material && o.material !== GROUND && stuff(o.material));
     return p;
   });
   const paint = stuff(clay('#ffffff', { vertexColors: true }));
