@@ -17,7 +17,7 @@ export function saidAt(name) {
   if (a === 's') {
     const beat = STORY[b];
     const proof = beat.film || (beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film);
-    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof };
+    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof, forks: beat.forks };
   }
   const [q, u] = [Number(a), Number(b)];
   const [cell, unit] = [answerOf(q, u), UNITS[u]];
@@ -35,6 +35,10 @@ export function saidAt(name) {
     under: QUESTIONS[q].under,
   };
 }
+
+/** The nine rooms of the fork: each question by its name, and one for whoever wants to begin. */
+const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'Start yourself', ask: 'How do we begin?' }];
+const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
 const place = ({ x, y, w, hold }) => ({ left: x, top: y, width: w, translate: hold === 'middle' ? '0 -50%' : hold === 'bottom' ? '0 -100%' : undefined });
@@ -77,7 +81,7 @@ function Moment({ film }) {
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
  * `stays`: only to another unit, the room is the same.
  */
-export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
+export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked, onPath }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -121,7 +125,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
   }, [name, gone, at.words.x, at.words.y]);
   // Of an answer in parts, the one the film is showing just now stands out.
   const partRef = useRef([]);
-  const [asked, setAsked] = useState(null);
+  const [replied, setReplied] = useState(null);
   useEffect(() => {
     if (!said.parts || gone || cue < 2) return undefined;
     let raf = 0;
@@ -131,7 +135,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       const now = flightRef.current.says?.(said.scene) ?? -1;
       if (now === was) return;
       // All parts of it have been told once: then what somebody may well say to that.
-      if (said.aside && was === said.parts.length - 1) setAsked(name);
+      if (said.aside && was === said.parts.length - 1) setReplied(name);
       was = now;
       partRef.current.forEach((el, n) => {
         el?.classList.toggle('told', n === now);
@@ -142,10 +146,14 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     return () => cancelAnimationFrame(raf);
   }, [name, gone, cue >= 2]);
   // Things that open: whoever points at one, or presses it, looks in there (`opens` in captions.js).
+  const [looks, setLooks] = useState(-1); // at the fork: at which one
   const opens = at.opens && cue >= 1 && !gone ? at.opens : null;
   const openRef = useRef([]);
   const [pressed, setPressed] = useState(-1);
-  const picks = (n) => flightRef.current.picks?.(said.scene, n);
+  const picks = (n) => {
+    flightRef.current.picks?.(said.scene, n);
+    if (said.forks) setLooks(n);
+  };
   useEffect(() => {
     if (!opens) return undefined;
     let raf = 0;
@@ -157,6 +165,13 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
         const el = openRef.current[n];
         const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
         if (!el || !a || !b) return;
+        // At the fork the name of a room that lies under the open one is not to stand on that.
+        if (said.forks) {
+          const top = now?.findIndex((o) => o[5] > 0.25) ?? -1;
+          const box = top >= 0 && top !== n ? openRef.current[top]?.getBoundingClientRect() : null;
+          const its = box && el.firstChild.getBoundingClientRect();
+          el.classList.toggle('under', !!box && its.right > box.left - 4 && its.left < box.right + 4 && its.bottom > box.top - 4 && its.top < box.bottom + 4);
+        }
         Object.assign(el.style, { left: `${a.x.toFixed(1)}px`, top: `${a.y.toFixed(1)}px`, width: `${(b.x - a.x).toFixed(1)}px`, height: `${(b.y - a.y).toFixed(1)}px`, zIndex: open > 0.02 ? 2 : 1 }); // what lies over the others is what you point at
       });
     };
@@ -167,9 +182,11 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
     };
   }, [name, !!opens]);
   const on = (n) => (cue >= n ? ' on' : '');
-  const turn = said.turn ? <p className={`trv-words__turn${on(2)}`}>{said.turn}</p> : null;
+  const heard = said.forks && asked ? asked.filter(Boolean).length : 0;
+  const invites = !said.forks ? said.turn : looks >= 0 ? PATHS[looks].ask : heard === 0 ? said.turn : heard < QUESTIONS.length ? `${COUNT[QUESTIONS.length - heard]} to go.` : 'That was all of them. Now you.';
+  const turn = invites ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`}>{invites}</p> : null;
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
-  const aside = said.aside && asked === name && !gone ? said.aside : null;
+  const aside = said.aside && replied === name && !gone ? said.aside : null;
   const foot = (
     <>
       {aside ? (
@@ -203,7 +220,23 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
       {labels ? said.parts.map((part, n) => (
         <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
       )) : null}
-      {opens ? opens.map((_, n) => (
+      {opens && said.forks ? opens.map((_, n) => (
+        <button
+          key={PATHS[n].name}
+          type="button"
+          className={`trv-opens path${looks === n ? ' looks' : ''}${asked?.[n] ? ' asked' : ''}${n === QUESTIONS.length ? ' yours' : ''}`}
+          ref={(el) => (openRef.current[n] = el)}
+          aria-label={`${PATHS[n].ask}${asked?.[n] ? ' (asked)' : ''}`}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && picks(n)}
+          onPointerLeave={(event) => event.pointerType === 'mouse' && picks(-1)}
+          onFocus={(event) => event.target.matches(':focus-visible') && picks(n)}
+          onBlur={() => picks(-1)}
+          onClick={() => onPath(n)}
+        >
+          <span>{PATHS[n].name}</span>
+        </button>
+      )) : null}
+      {opens && !said.forks ? opens.map((_, n) => (
         <button
           key={said.parts[n]}
           type="button"
@@ -228,7 +261,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave }) {
  * the journey are still to go, or null when it is over (Travelling.jsx).
  */
 const OUT = 2000;
-export default function WordsIn({ name, shown, lit, depth, back, still, flightRef, onLeave }) {
+export default function WordsIn({ name, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath }) {
   const said = saidAt(name);
   // Who comes back to a sentence has heard it: all of it is there at once.
   const cues = arrange(said.scene, said.unit).at.map((at) => (back ? Math.min(at, 0) : at));
@@ -258,7 +291,7 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   return (
     <>
       {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} flightRef={flightRef} />)}
-      <Words key={name} name={name} cue={cue} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} />
+      <Words key={name} name={name} cue={cue} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />
     </>
   );
 }

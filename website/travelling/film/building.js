@@ -399,11 +399,12 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name_, t, seconds, wait, long = LONG) {
+    go(name_, t, seconds, wait, long = LONG, on = false) {
       const name = roomOf(name_);
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
-      const way = j < i ? -1 : 1;
+      // On is to the right, wherever it was on the drawing: from the last question to one that was passed over is on as well. (Only the story begins at its beginning.)
+      const way = j < i && !(on && j > 0) ? -1 : 1;
       if (i === j) return undefined;
       const at = stops.indexOf(target);
       const next = stops[at + way];
@@ -411,7 +412,7 @@ export function makeBuilding() {
       else {
         const keep = stops.filter((s) => (s.x - target.x) * way <= 0 && Math.abs(s.x - target.x) < LONG * 1.5);
         segs = segs.filter((s) => (s.a + s.b - 2 * target.x) * way < 0 && Math.abs(s.a - target.x) < LONG * 1.5);
-        stops = keep;
+        stops = keep.filter((s) => s.name !== name); // (a place there is one of)
         const names = way > 0 ? [target.name, name] : [name, target.name];
         // Words on the wall at both ends: then it is further, or there would be nobody in between.
         const both = long === LONG && sideOf(names[0], unit) === 'right' && sideOf(names[1], unit) === 'left';

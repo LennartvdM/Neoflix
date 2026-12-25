@@ -15,7 +15,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUESTIONS, UNITS } from '../travelling/places.js';
-import { CLOSING, DEPTHS, addressOf } from '../travelling/world.js';
+import { CLOSING, FORK, DEPTHS, addressOf } from '../travelling/world.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
@@ -345,7 +345,14 @@ async function tale(n) {
     await page.goto(`${base}${addressOf(QUESTIONS.length - 1, 0)}`);
     await page.waitForSelector('.trv-film.shown[data-plays]');
     await page.waitForTimeout(1500);
-    await on();
+    // Back to all eight, and out by the ninth.
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    await page.keyboard.press(' ');
+    await said(`s:${FORK}`);
+    await page.locator('.trv-opens.path.yours').dispatchEvent('click');
+    await page.waitForTimeout(300);
+    await page.keyboard.press(' ');
     await said(`s:${CLOSING}`);
   } catch (e) {
     found.push(`${at}: ${e.message.split('\n')[0]}`);

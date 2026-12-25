@@ -58,6 +58,36 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 186 · The fork (2026-12-25)
+
+The owner: "The eight questions could be a fork." So after "Ask them how" there is a wall of nine little rooms
+(`film/scenes/fork.js`, `fork-acts.js`, `film/wall.js`), like a page of a comic: every question once, as small as it can
+be told, and a ninth for whoever wants to begin (it leads to `yours`, and from there to the Quick-start). In every row
+another room is the wide one, so it is no strict grid.
+
+- **Each has two things it does**: hardly anything when nobody looks, and its own small piece when somebody points at it.
+  By turns one does its piece by itself: under a finger there is nothing to point with.
+- **Pointed at** it comes forward and grows over the others, which get smaller and go back and aside. The masking is
+  the one of `wider`, now in `film/niche.js`. At the left the question itself is asked in full.
+- **Chosen** it comes all the way to the front, and the question's own scene follows. From there on the ones that were not
+  asked yet, round and round, and then back to the wall, where what was asked has a tick. A step back is the way you came.
+  Escape, and the small wall at the beginning of the route, go back to it from anywhere.
+- On is always to the right now, also from the last question to the first (`building.go`, `on`): nobody walks backwards.
+- Found on the way: what opens (`tells.opens`) never reached the page (Film.jsx did not pass it on), so in `wider` the
+  places to point at stayed where they were while the rooms grew. Mended for both.
+- A pair of round hands over a child on a small screen was a frog's face; a hand up before a face is a nose. Both gone.
+
+Checked: the whole visit in the preview (story, eight questions, wall, `yours`), sweeps `beside` and `tale`, clips from the
+wall to each of the nine. Left: on the way to `firstlook`, `room` and `changed` the one who brings the recording grazes a bed
+in the corridor for a tenth of a second; `travelling-hands` names two hands before a face in the rooms, both read well.
+Also, from the session of the wider site, checked in paper 6: Vienna *updated* its draping checklist, it was not a new one.
+Mended. **Next:** look at its other two finds (Melbourne may have an answer to "what changed": a 45-minute film of
+highlights in the resuscitation training; the hours a chair needs are in paper 4), and leave room at `what-changed` for
+the way on to the second layer.
+
+**For the owner:** does the ninth go to the toolbox itself, or to `yours` first, as it does now? And: Vienna's own page says
+parents are not asked but can opt out, paper 6 says consent was obtained beforehand. Which one holds?
+
 ### 185 · What the film does behind the words
 
 Expected: only the grains at `kept` Leiden, left from 184. A logger found more.

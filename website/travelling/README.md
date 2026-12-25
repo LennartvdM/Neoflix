@@ -200,13 +200,21 @@ one step, the same keys and wheel, the hover that aims
 What was walked of the way in is drawn in the blue of a walked way
 (`ledWay`), like every other track.
 
+## The fork
+
+The last sentence before the questions is a wall of nine little rooms (`forks` in `STORY`, `FORK` in `world.js`,
+`film/scenes/fork.js`): the eight questions, each acted out once as small as it can be told, and "Start yourself".
+They can be entered in any order. On from a question goes to the next one that was not asked yet, round and round
+(`nextAsk`), and after the eighth back to the wall; a step back is the way you came (`path` in the state). Escape, "Skip
+to the questions" and the small wall at the beginning of the route all lead here. The first scroll on from it, without
+choosing, takes them in order.
+
 ## The way out
 
-One step past the last question is a closing sentence (`closes` in
+The ninth room, or a step on from the fork when all eight were asked, is a closing sentence (`closes` in
 `STORY`, `CLOSING` in `world.js`): "Film something you do well." It hangs
 on the last question's hub, on the side with most room. It is reached
-from any unit's answer to that question, up goes back to the answer you
-came from, down does nothing, and its button goes to the toolbox's
+from the fork, up goes back to the fork, down does nothing, and its button goes to the toolbox's
 Quick-start. The three people of "Beside you" are in the film again, and
 now they see how. `LED_IN` counts the sentences on the way in; don't use
 `STORY.length` for that. In the list (a small touch screen without 3D) there is no story, so no way
@@ -309,8 +317,8 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   where the answer comes from. View, depth and the small matrix open under
   it, over the picture, with the button at its end. In the list it is a
   stack with everything in it.
-- **Back onto the way in:** up from the first question (↑ or a scroll
-  up) is the last sentence again, and the panel goes away; the name in
+- **Back to the fork:** up from the question you entered by (↑ or a scroll
+  up) is the wall again, and the panel goes away; the name in
   the panel goes to the first sentence.
 
 There are no phases. The state is where you are: on sentence `s` of the

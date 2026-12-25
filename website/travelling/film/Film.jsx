@@ -99,6 +99,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
   flightRef.current.names = (name) => stageRef.current?.names(name) ?? null;
+  flightRef.current.opens = (name) => stageRef.current?.opens(name) ?? null;
   flightRef.current.picks = (name, n) => !still && stageRef.current?.picks(name, n);
   flightRef.current.holds = (name) => !still && !!stageRef.current?.holds(name);
   flightRef.current.where = (...point) => stageRef.current?.where(...point) ?? null;

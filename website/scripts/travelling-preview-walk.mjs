@@ -1,4 +1,4 @@
-// Walks the whole story in the preview (travelling-preview.mjs), and says what
+// Walks the whole visit in the preview (travelling-preview.mjs): the story, all eight questions, back at the fork, and on; and says what
 // breaks: what is not packed along only shows on the station that needs it, and
 // what goes wrong in leaving a scene only when you really travel (so with motion;
 // only the drawing itself is left out, as in travelling-sweep.mjs). At the end the
@@ -6,7 +6,9 @@
 //   node scripts/travelling-preview-walk.mjs <preview.html>
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import { STORY } from '../travelling/places.js';
+import { QUESTIONS, STORY } from '../travelling/places.js';
+
+const ALL = STORY.length + QUESTIONS.length + 1; // the fork twice
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -25,7 +27,7 @@ for (let i = 0; i < 40 && !wrong.length; i++) {
   const now = await on();
   if (!now) wrong.push(`nothing there after ${seen.at(-1)}`);
   if (now !== seen.at(-1)) seen.push(now);
-  if (seen.length >= STORY.length + 1) break; // and the first question
+  if (seen.length >= ALL) break;
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(700);
   await page.waitForFunction(() => !document.querySelector('.is-hopping'), null, { timeout: 30000 }).catch(() => wrong.push(`does not arrive after ${now}`));
@@ -43,7 +45,7 @@ if (!wrong.length) {
   if ((await on()) !== was) wrong.push(`the graphics were taken away at ${was}, and now it is ${await on()}`);
 }
 await browser.close();
-if (seen.length < STORY.length + 1 && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);
+if (seen.length < ALL && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);
 wrong.forEach((w) => console.log(`✗ ${w}`));
 console.log(`[travelling-preview-walk] ${seen.join(' ')}${wrong.length ? '' : ', all good'}`);
 process.exit(wrong.length ? 1 : 0);

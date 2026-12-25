@@ -25,6 +25,7 @@
  * Everything but `at` and `on` is a share of the stage. Node-safe.
  */
 import { STAGE, VIEW } from './world.js';
+import { H, standing } from './film/wall.js';
 
 // Beside the picture, on either side of it; and over it.
 const LEFT = { film: [0.635, 0.51, 0.79], words: [0.05, 0.5, 0.275, 'middle'] };
@@ -52,6 +53,7 @@ const STORY = {
   wider: { film: [0.645, 0.5, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 1.6], on: [[-3.05, 2.82, -0.9], [0, 2.82, -0.95], [3.05, 2.82, -0.9]], stalk: [10, 10, 10], opens: [[-3.05, 0.36, -0.5, 2.4, 2.25], [0, 0.36, -0.5, 3.05, 2.25], [3.05, 0.36, -0.5, 2.4, 2.25]] },
   teach: { film: [0.645, 0.51, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2.2] },
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2] },
+  fork: { film: [0.645, 0.5, 0.735], words: [0.045, 0.42, 0.245, 'middle'], at: [-1.2, 1.2], opens: standing(Array(9).fill(0)).map(({ x, y, z, s, w }) => [x, y, z + 0.57 * s, w, H * s]) },
   // The questions they will meet are laid along the foot (world.js, laidOut).
   yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
 };
@@ -94,7 +96,7 @@ const SIDES = {
   moment: [8.1, -0.15], beside: [8.7, -0.25], offer: [8.3, -0.2],
   recorded: [8.2, 0.1], // (everybody at their post, from the counter to the monitor)
   desk: [8.9, -0.62], notes: [8.9, -0.62], peer: [9.4, -0.3],
-  plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], yours: [9.1, -0.35],
+  plan: [8.3, 0.35], wider: [8.5, 0], teach: [8.4, -0.3], units: [8.4, 0], fork: [8.75, 0], yours: [9.1, -0.35],
   'family:0': [8.1, -0.5], 'family:1': [8.1, -0.5], 'family:2': [8.1, -0.5], 'family:3': [9.1, -0.1], // (the cot; and who comes to ask)
   'changed:0': [9.6, -0.35], 'firstlook:0': [8.3, -0.25], 'firstlook:3': [8.3, 0],
   'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],

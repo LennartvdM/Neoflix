@@ -88,7 +88,7 @@ MEANT.push(
   [/packet #(0\.4|1\.4) × packet #(0\.5|1\.5)/, 'the case: its lid, and who sits on it to get it shut', 0.16],
 );
 
-const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units'];
+const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork'];
 const ASK = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
 /** The ways: each a row of places, `stay` seconds apart. In pieces, so that they can be played side by side. */
 const row = (names, stay, end = '') => ({ plan: names.map((n, i) => ({ name: n.split(':')[0], unit: Number(n.split(':')[1] ?? 0), at: i * stay, end: i && end ? 'end' : 'start' })), from: 0, lasts: names.length * stay });
