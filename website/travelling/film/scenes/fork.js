@@ -14,7 +14,7 @@
  * ON. The one that is chosen comes all the way to the front, and there it goes on, at its full size.
  */
 import * as THREE from 'three';
-import { clamp, ease, mix, rnd, seg } from '../kit.js';
+import { GROUND, clamp, ease, groundIn, mix, rnd, seg } from '../kit.js';
 import { poses } from '../acting.js';
 import { strides } from '../carry.js';
 import { niche } from '../niche.js';
@@ -43,7 +43,11 @@ export default function fork({ scene }) {
     const play = act(inside, ROOMS[i].w);
     // Whoever comes in from the side is not there yet beyond the frame.
     const cut = [new THREE.Plane(new THREE.Vector3(1, 0, 0)), new THREE.Plane(new THREE.Vector3(-1, 0, 0))];
-    inside.traverse((o) => o.material && (o.material.clippingPlanes = cut));
+    const ground = groundIn(cut);
+    inside.traverse((o) => {
+      if (o.material === GROUND) o.material = ground;
+      else if (o.material) o.material.clippingPlanes = cut;
+    });
     return { g, lies, play, cut, near: 0, by: 0, k: 0, into: 0 };
   });
   const who = thinker(scene);

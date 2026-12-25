@@ -59,6 +59,24 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 210 · Feet on the floor, also on a slow machine (2026-12-25)
+
+**Expected:** 209 found the slow mode's walls paler than they are, by accident. So all twenty-four places beside each other, ordinary and
+barest (`--bare`: no shadows, no line; what `pace.js` ends with). The colours are the same now.
+
+**Seen:** without shadows nobody touches the floor. They hang in a pale field, and somebody who jumps looks like somebody who stands
+further back. That may well be what a phone shows.
+
+**Now** everybody has a flat patch under them (`stands`, kit.js), a little to the side the light does not come from, and only when there
+are no shadows. It stays on the floor when they jump, and under the stool when they sit. One more thing to draw per person, with no light
+to reckon: next to nothing beside the shadows it stands in for.
+
+- One material for all of them is one switch, but then nobody may do anything to it: the fork cut it off at a room's walls (and with that
+  everybody's, everywhere), the hall put its haze on it, and `bake` melted it solid: dark discs in the operating room.
+- `--thrift` in the strips is only the first step (every other frame). For what a slow machine ends with: `--bare`.
+- Seen while checking, and there before this round too: in the fork the hands logger finds two people standing in something (rooms 4 and 6), and between
+  `fork` and `changed` a passing bed grazes somebody for a fifth of a second. For the next round to look at.
+
 ### 209 · The press that did nothing (2026-12-25)
 
 **Expected:** nothing in particular; the whole story walked through once more at the owner's window size, one press every seven seconds. Two

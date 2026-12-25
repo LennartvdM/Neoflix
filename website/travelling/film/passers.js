@@ -29,7 +29,7 @@
  *   KINDS.bed.pace                metres a second; `long`: half of its length; `takes`: half of the floor they need with all they do, across and along
  */
 import * as THREE from 'three';
-import { HAIR, HEAD, INK, LARGE, PALM, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, onBody, person, rnd, seg, span, v3 } from './kit.js';
+import { HAIR, HEAD, INK, LARGE, PALM, ROLE, capGeometry, clamp, clay, hair as locks, mesh, mix, onBody, person, rnd, seg, span, stands, v3 } from './kit.js';
 import { tieOf } from './ties.js';
 import { wide } from './acting.js';
 import { improv, settles, whole } from './improv.js';
@@ -71,6 +71,7 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
   const g = new THREE.Group();
   g.rotation.order = 'YXZ';
   g.add(trunk, face, left, right);
+  stands(g);
   g.scale.setScalar(size);
   /**
    * One step is `step` metres. In each they come up by `lift` and stretch by

@@ -247,6 +247,41 @@ export function hair(tone, { bun = false } = {}) {
  *   .bob(t, n)    small life, never the same for two people
  *   .mask(k)      over nose and mouth, for at the table; below 1 it slips under the chin and is gone
  */
+/**
+ * Where somebody stands, when there are no shadows (the last step of pace.js): a flat patch under them, a
+ * little to the side the light does not come from. Without it nobody touches the floor. On whatever their
+ * group stands on, also while they jump, sit or lean. (stage.js shows it; one more thing to draw per person.)
+ */
+export const GROUND = new THREE.MeshBasicMaterial({ color: '#2a3a72', transparent: true, opacity: 0.2, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, visible: false });
+const PATCH = { r: 0.5, x: 0.14, z: -0.02 };
+let patches = null;
+/** The same within walls: `cut`, clipping planes. */
+export const groundIn = (cut) => {
+  const own = GROUND.clone();
+  own.clippingPlanes = cut;
+  return Object.defineProperty(own, 'visible', { get: () => GROUND.visible });
+};
+/** Puts it under `g`, who stands at 0, 0, 0 of itself. */
+export function stands(g) {
+  patches ??= new THREE.CircleGeometry(PATCH.r, 28).rotateX(-Math.PI / 2).scale(1.12, 1, 0.8);
+  const o = new THREE.Mesh(patches, GROUND);
+  o.name = 'patch';
+  o.rotation.order = 'ZXY';
+  const under = () => {
+    const [c, s, size] = [Math.cos(g.rotation.y), Math.sin(g.rotation.y), Math.max(g.scale.x, 0.001)];
+    const up = Math.max(g.position.y, 0);
+    o.position.set(PATCH.x * c - PATCH.z * s, (0.012 - up) / Math.max(g.scale.y, 0.001), PATCH.x * s + PATCH.z * c);
+    o.rotation.set(-g.rotation.x, -g.rotation.y, -g.rotation.z);
+    o.scale.setScalar(Math.max(1 - 0.35 * up, 0.4) * Math.min(1, size * 4));
+  };
+  const { updateMatrix } = g;
+  g.updateMatrix = () => {
+    if (GROUND.visible) under();
+    updateMatrix.call(g);
+  };
+  g.add(o);
+  return o;
+}
 export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = false, cap = !locks } = {}) {
   const g = new THREE.Group();
   // Turned first, then leaning: forward is where they look.
@@ -279,10 +314,11 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
     head.scale.set(long ** 0.22, long ** -0.5, long ** 0.22);
     THREE.Object3D.prototype.updateMatrix.call(g);
   };
+  const on = stands(g);
   // (What has a name is followed by scripts/travelling-motion.mjs.)
   [g.name, body.name, head.name, left.name, right.name] = ['person', 'body', 'head', 'hand l', 'hand r'];
   Object.assign(g, {
-    parts: { body, head, cap: hat, left, right, upper },
+    parts: { body, head, cap: hat, left, right, upper, on },
     look(x = 0, y = 0) {
       head.position.set(Math.sin(x) * 0.05, HEAD.y - y * 0.04, Math.cos(x) * 0.03 + y * 0.09);
       head.rotation.set(y * 0.5, x, 0);
