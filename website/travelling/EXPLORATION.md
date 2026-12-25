@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 174. The twenty-eight stays in sight
+All 32 answers looked at next to each other, seventeen seconds in. One thing wrong: in Philadelphia ("Is the family all right with it?") the parents say yes just as the calendar
+stands at 28, and their two balloons came up right over the number, which is the answer.
+**Now** that calendar stands on a taller pole (`y: 3.15`), above the balloons.
+- Melbourne's screen in "What do you record?" goes empty for a few seconds. That is meant: the camera is warm, it steams, and they wait.
+**Kept.**
+
 ### 173. For whoever cannot see the film
 The whole story looked at again, later in every scene than usual: nothing wrong (the doctor who hangs over a stool in `wider` is jumping onto it; it is too high, and that is the joke).
 Then with a screen reader's eyes. The words are all there, in order, and the tab key goes where it should. But the film, which is the real slide, was not there at all.

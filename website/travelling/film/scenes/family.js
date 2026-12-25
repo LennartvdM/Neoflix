@@ -154,7 +154,8 @@ export default ({ scene }) => asked({
   scene, name: 'family', journey: 3.4, near: NEAR, still: 3.4 + 14.2, places: PLACES, reels: AGAIN,
   folk: [{ tone: '#d7e2f3', hair: HAIR.dark, bun: true, size: 1.02 }, { tone: '#d7e2f3', hair: HAIR.fair, size: 1.1 }, { tone: ROLE.guide, hair: HAIR.grey }, { tone: '#a5b4f5', hair: HAIR.dark }],
   props(group, film, wanted) {
-    const days = makeCalendar({ word: 'DAY', heads: Array.from({ length: DAYS }, (_, i) => String(i + 1)) });
+    // (High on its pole: their yes comes up over their heads, and the twenty-eight has to stay in sight.)
+    const days = makeCalendar({ y: 3.15, word: 'DAY', heads: Array.from({ length: DAYS }, (_, i) => String(i + 1)) });
     const copies = [0, 1].map(() => screenOf(film, 1));
     const cot = makeCot();
     group.add(days, ...copies, cot);
