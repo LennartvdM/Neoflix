@@ -59,6 +59,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 202 · Where it goes is to be seen (2026-12-25)
+
+Walked the whole story as a visitor, a few seconds in every place. It reads. The one picture that was hard to parse was "Pack up what you learned": three
+copies leave the table, and two of the three places they go to were behind the people at it. The other group had only half their heads above somebody's, and the
+shelf was behind a cap. (It was made before the heads grew by 70%.)
+
+**Now** the other group comes up out of the floor on a round step, as the hall does, and it is handed up to them; they hold it low, so that one sees three faces bent over
+it. And in the cabinet it goes on the empty shelf above the books. Their labels moved up along with them.
+
+- What is behind people has to be higher than people. Heads this large are a wall.
+- `travelling-hands` said it at once: a gift held at chest height by somebody on a step hides their face.
+
 ### 201 · Who else can be asked this (2026-12-25)
 
 Walked it as a visitor: from the wall into "The room", to the right along the units, on, and back to the wall. It holds together; but that four units answer

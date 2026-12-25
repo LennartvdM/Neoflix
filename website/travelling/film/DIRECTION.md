@@ -454,6 +454,7 @@ Parts: your hands, your words, your way with a patient.
   a case that would not shut. The owner: "confusing, it's like they're stowing it".)
 - *Place.* One stays, three leave: one is handed to another group, one is
   thrown onto the globe, where it spreads, the last goes into the cabinet.
+  All three are higher than the heads at the table: the group comes up on a round step, and it goes on the shelf above the books.
 - *Afterwards* the case after all, as something to do when nobody needs anything
   ("it's fun as an idle animation"): a copy in it, it will not shut, somebody
   jumps on it, is proud, gets off, it springs open. Without the copy it shuts perfectly.
