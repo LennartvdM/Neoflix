@@ -8,6 +8,7 @@
 //   node scripts/travelling-check.mjs
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
+import { toldOf } from '../travelling/told.js';
 import { STAGE, SHAPE, VIEW, MAP, CAMERA, DEPTHS, PILE, STATION, CAPTION, SCENES, stationAt, hubBox, around, cameraAt, pileBox, besideBox, beside, storyBox, storyAround, storyCamera, wideCamera, signposts, laidOut, inWindow, CLOSING } from '../travelling/world.js';
 
 const problems = [];
@@ -15,6 +16,10 @@ const overlap = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pa
 const name = (q, u) => `${QUESTIONS[q].short} / ${UNITS[u].name}`;
 const places = QUESTIONS.flatMap((_, q) => UNITS.map((__, u) => [q, u]));
 const inMap = (box) => box.x >= 0 && box.y >= 0 && box.x + box.w <= MAP.w && box.y + box.h <= MAP.h;
+
+// Whoever cannot see the film is told what is in it, at every place.
+SCENES.story.forEach((scene) => toldOf(scene) || problems.push(`${scene}: nothing says what is in the picture (told.js)`));
+SCENES.questions.forEach((scene) => UNITS.forEach((unit, u) => toldOf(scene, u) || problems.push(`${scene} / ${unit.name}: nothing says what is in the picture (told.js)`)));
 
 // Everything once for every shape the stage can take.
 function check(h) {

@@ -58,6 +58,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 173. For whoever cannot see the film
+The whole story looked at again, later in every scene than usual: nothing wrong (the doctor who hangs over a stool in `wider` is jumping onto it; it is too high, and that is the joke).
+Then with a screen reader's eyes. The words are all there, in order, and the tab key goes where it should. But the film, which is the real slide, was not there at all.
+**Now** `told.js` has one or two sentences for each picture, 15 for the story and 32 for the answers: what happens, not what it means. They are read out after the words, and only when
+there is a film. `travelling-check` wants one for every place. Nothing changes for whoever looks.
+- They are descriptions, ours; the words of the story and the answers are as they were.
+- A mistake on the way: the tab key seemed to stop at something invisible. That was the page itself, after the last button.
+**Kept.**
+
 ### 172. With the browser at 200%
 Never looked at: somebody who has the page enlarged. An ordinary laptop then leaves a window of 960 x 600 (150%) or 720 x 450 (200%).
 At 150% all was well. At 200% the stage stood still at a height of 520 and stuck out below: half of "Next", all of the route and "Scroll to walk on" were out of the window, and the page

@@ -63,6 +63,7 @@ import {
   addressOf,
   placeAt,
 } from './world.js';
+import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
 import './travelling.css';
 
@@ -1642,6 +1643,7 @@ export default function Travelling() {
 
           <div className="trv-sr" aria-live="polite">
             {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].lead} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
+            {filmed ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
           </div>
         </div>
       </div>
