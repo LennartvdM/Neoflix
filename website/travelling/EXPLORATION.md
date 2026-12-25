@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 180. On to the last place, on his feet
+After 179: every step between the questions at normal pace, all four units, looking for anybody who is there twice, or comes out of nothing. Nobody is there twice any more.
+From the last question on he grew out of the floor, in between two who were talking: `yours` had his way begin in the middle of that room, and he had long walked out of it. **Now** he comes running in from the left, past the front, just ahead of the one with the phone (`comes` in `yours.js`). Only if he is still there (somebody in a hurry) he goes from where he is.
+- He has to be back out of the lane at 1.5 s, or the phone runs him over: the clip logger saw that at once, and nothing in all four units after it.
+- What looked wrong and was not: the collage that lets go of its frame. A strip with large steps shows it hanging in the air; at a tenth of a second it is gone in a quarter.
+**Kept.**
+
 ### 179. In a hurry, the other way; and through the questions
 As 178, but back, and in Philadelphia and Melbourne. One mistake of the stage, one that only shows here, and one that everybody could see.
 - Going back past the meeting the globe, the bookcase and the case are cleared away; one more step, and they were back at full size. Whether something is cleared or stays behind with its room was decided anew every moment. **Now** what is being cleared stays so (`old.clears` in `stage.js`).

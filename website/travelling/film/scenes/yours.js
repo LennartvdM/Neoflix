@@ -50,6 +50,8 @@ const LATER = 1.4; // what follows is told from there
 const walks = poses([
   [0, { x: -1.2, z: 0.55, turn: Math.PI }], [0.55, { turn: Math.PI / 2 }], [0.6, { z: 2.4 }, ease.sine], [1.05, { x: -0.4, z: 2.4 }, ease.sine], [1.5, { z: 1.25 }, ease.sine], [2.6, { z: -0.4 }, ease.sine], [WAITS + ARRIVES - 0.3, {}], [WAITS + ARRIVES + 0.6, { at: 0 }],
 ]);
+/** In from the left, past the front of whoever is still at it: he was not in that room any more. (He grew out of the floor, in between two who were talking.) */
+const comes = poses([[0, { x: -8.2, z: 2.95 }], [0.85, { z: 2.7 }], [1.12, { x: -0.4 }, ease.sine], [1.52, { z: 1.2 }, ease.sine]]);
 const runs = poses([
   [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],
 ]);
@@ -80,6 +82,7 @@ const WORK = [0.1, 0.8];
 export default function yours({ scene }) {
   const group = new THREE.Group();
   const who = thinker(scene);
+  let far = false; // he was out of the picture when they went on
   const wanted = { need: [false, false, false, false, false], first: false };
   const recorded = headcam(scene);
   const lens = { ...recorded, of: 'yours', on: false, whole: false, hang() {}, record: (...all) => recorded.record(...all, wanted) };
@@ -157,14 +160,18 @@ export default function yours({ scene }) {
 
       // Who it is about: at work, with all of it over their head. Then it is over every head.
       const shared = seg(t, ON + 0.9, ON + 2.1);
-      if (!left && !again) who.take(group, clock);
-      else if (!left && (entered > MEETS || !who.near(clock))) who.take(group, clock, 0.01); // (opened by its address: nobody else has them)
+      if (!left && !again && !who.holds(group)) {
+        far = !(who.near(clock) && who.was()?.size > 0.5);
+        who.take(group, clock, far ? 0.01 : undefined);
+      }
+      if (!left && again && (entered > MEETS || !who.near(clock))) who.take(group, clock, 0.01); // (opened by its address: nobody else has them)
       const pose = table.pose(clock);
       const at_ = again ? 1 : seg(T, WAITS + ARRIVES - 0.35, WAITS + ARRIVES + 0.6, ease.sine);
       const does = again ? 1 : seg(T, WAITS + ARRIVES + 0.45, WAITS + ARRIVES + 1.0);
       const him = { ...pose, x: pose.x + (again ? there : 0) };
       if (!again) {
         const w = walks(T);
+        if (far && T < 1.52) Object.assign(w, comes(T), { turn: Math.PI / 2 });
         const f = steps(T, 0.45, WAITS + ARRIVES + 0.55, { every: 0.44 });
         for (const k of ['x', 'z', 'turn']) him[k] = mix(w[k], pose[k], at_);
         him.y = Math.max(f.y, -0.2) * 0.085;
