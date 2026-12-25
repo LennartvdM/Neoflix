@@ -263,7 +263,7 @@ export const QUESTIONS = [
       },
       {
         h: "The bed, from above.",
-        b: "We have a bird’s-eye view of the resuscitation bed, a wide angle and the monitor, with sound. On the unit we use mobile and eye-tracking devices.",
+        b: "We have a bird’s-eye view of the resuscitation bed, a wide angle and the monitor, with sound. At our University hospital we also use mobile and eye-tracking devices on the unit.",
       },
       {
         h: "One camera, on magnets.",
@@ -289,7 +289,7 @@ export const QUESTIONS = [
       null,
       {
         h: "Whoever wants to.",
-        b: "Our staff can watch their own recordings alone, or come to a session.",
+        b: "At our University hospital, staff can watch their own recordings alone, or come to a session.",
       },
       {
         h: "One to one.",
@@ -318,7 +318,7 @@ export const QUESTIONS = [
       },
       {
         h: "Our fellows run it.",
-        b: "Six times a year they lead a review for the whole unit.",
+        b: "Six times a year, at our University hospital, they lead a review for the whole unit.",
       },
       {
         h: "Doctors and nurses, apart.",
@@ -351,7 +351,7 @@ export const QUESTIONS = [
       },
       {
         h: "We let them know.",
-        b: "They don’t have to agree to being recorded, or to the review. To teach with the video outside our unit, we do ask.",
+        b: "At our University hospital, staff don’t have to agree to being recorded, or to the review. To teach with the video outside the unit, we do ask.",
       },
       {
         h: "First a word, then a signature.",
@@ -437,7 +437,7 @@ export const QUESTIONS = [
       },
       {
         h: "No, not here.",
-        b: "We don’t show videos to parents.",
+        b: "At our University hospital, we don’t show videos to parents. What our Children’s Hospital does, our page doesn’t say.",
       },
       {
         h: "No, not here.",

@@ -24,7 +24,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
-- **Bringing the two branches together** (the Studio's and this one): when, and which way round. Rounds from 105 on are not in the Studio's copy.
+- **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
 - **The researcher's film as a file** (an .mp4): then its own shots can be used,
   moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
   counted from the stills, so roughly: the corridor with the word on its wall (0:40, p017); the camera starts, "it's working" (0:05, p003); two before a screen (1:23, p034);
@@ -58,6 +58,24 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 206 · Philadelphia is two hospitals (2026-12-25)
+
+**Seen by the wider site's session**, and checked here against the unit's own
+page: five of Philadelphia's answers said "we" for two hospitals, while the page says it
+of the University hospital only: staff are told and not asked, they may watch
+their own, the fellows' six reviews a year, no videos to parents (four theirs), and
+mobile and eye-tracking devices on the unit (the fifth, found while checking).
+
+**Changed:** each now says whose it is. For the parents it also says that the page
+doesn't tell what the Children's Hospital does. "Keeping it" already had both.
+
+**Not done:** "our coordinator" at Leiden's first look stays as it is (For the
+owner), and so do the names of the fields here: taking over the Studio's
+belongs to bringing the branches together, and when is the owner's to say. The wider
+site's session wrote a proposal for that: `website/wider/TOGETHER.md` on its branch.
+
+**Learned:** a "we" for two is a claim about both.
 
 ### 205 · No, not here (2026-12-25)
 
