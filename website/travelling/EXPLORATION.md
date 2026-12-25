@@ -59,6 +59,42 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 213 · Each unit's eight answers side by side (2026-12-25)
+
+**Expected:** 212 found two answers that contradicted each other, by accident. So all eight of each unit under one another, with the unit's own page.
+
+**Seen:** Vienna, Philadelphia and Melbourne agree with themselves. Leiden's first answer did not, within two lines: "Hands, monitor, room and sound
+in one picture" and then "With only our hands in view, nobody can be recognised". Those are two kinds of recording, and four of its later answers
+(your team, the family, keeping it, the family sees it) rest on that difference.
+
+**Now** the second line is the second kind: "Or hands only: then nobody can be recognised." That is what the picture did all along: the room goes out of
+focus and away, the hands stay. And "hands only" is said here for the first time, so that it is known when it comes back.
+
+**Learnt:** a word that later answers lean on has to be introduced by the first one that uses it.
+
+### 212 · Two answers that said too much (2026-12-25)
+
+The session of the wider site had a cold reader, who tripped over two of ours. Checked on the units' pages: both right.
+
+- **Leiden, the staff:** the three opportunities to opt out are for recordings in which people can be recognised. Hands only is standard care there;
+  staff know, and can still say no. Our own first answer ("Every birth, hands only") contradicted it. The heading is the owner's and stays; the line under it now says when it holds.
+- **Philadelphia, the first look:** staff can watch the recordings by themselves, not only their own ones.
+
+**Learnt:** 207 held every answer against its source, but not against the unit's other answers. Two that are each nearly right can still contradict each other.
+
+### 211 · Two rooms in the fork that hid a face (2026-12-25)
+
+**Expected:** 210 left three things of the loggers. With heads this large, what stood behind something in a little room is now hidden by it.
+
+- **The family** (room 5): the other parent stood behind the cot, and the child lay before their face, for as long as anybody looked. Now one
+  stands on either side of it, bent over it, and when they look up they look at each other. Two and a child between them: that needs no words.
+- **The family sees it** (room 7): the doctor stood half behind the frame, and when the screen was turned round it was before their face.
+  The screen is lower and further in: who turns it looks over it, at the ones it is for.
+- The bed that passes between `fork` and `changed` grazes somebody for a fifth of a second. Grazes are fine (the owner): left as it is.
+
+**Learnt:** a room that was laid out for small heads is not right because nothing goes through anything. Of every little picture: how many
+faces do you see, and is that all of them?
+
 ### 210 · Feet on the floor, also on a slow machine (2026-12-25)
 
 **Expected:** 209 found the slow mode's walls paler than they are, by accident. So all twenty-four places beside each other, ordinary and

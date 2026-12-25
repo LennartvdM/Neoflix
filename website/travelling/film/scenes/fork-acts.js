@@ -182,20 +182,21 @@ function staff(room) {
     at(yes, 0.05, 1.52 + 0.03 * Math.sin(clock * 2), 0.25);
   };
 }
-/** The family: two, and a cot. And a question over their heads. */
+/** The family: one on either side of a cot. And a question over their heads. (Behind it, the child was before a face.) */
 function family(room) {
   const [one, two] = [person({ tone: ROLE.family, hair: HAIR.dark, bun: true }), person({ tone: '#c9d6f2', hair: HAIR.fair })];
-  const cot = at(makeCot({ seed: 9 }), 0.3, 0, 0.2);
+  const cot = at(makeCot({ seed: 9 }), 0.02, 0, 0.12);
   const asks = query(INK.indigo);
   room.add(one, two, cot, asks);
   return (clock, h, k) => {
     cot.sleeps(clock);
     const up = h * seg(k, 0.25, 0.6);
+    const after = h * seg(k, 0.5, 0.85);
     const each = h * span(k, 1.5, 1.8, 2.8, 3.2);
-    stands(one, clock, 51, { x: -0.82, z: 0.1, turn: 1.1 - 0.75 * up, look: 0.5 * each, down: 0.55 * (1 - up), lean: 0.2 * (1 - up), free: 0.5, r: [[1 - up, [-0.28, 0.66, 0.3]]] });
-    stands(two, clock, 52, { x: 0.62, z: -0.5, turn: -0.35 + 0.3 * up, look: -0.9 * each, down: 0.6 * (1 - h * seg(k, 0.5, 0.85)), free: 0.5, l: [[1, [0.3, 0.68, -0.08]]] });
+    stands(one, clock, 51, { x: -1.0, z: 0, turn: 1.1 - 0.75 * up, look: 0.6 * each, down: 0.55 * (1 - up), lean: 0.2 * (1 - up), free: 0.5, l: [[1 - up, [-0.54, 0.68, 0.32]]] });
+    stands(two, clock, 52, { x: 1.04, z: -0.04, turn: -1.05 + 0.75 * after, look: -0.6 * each, down: 0.6 * (1 - after), lean: 0.2 * (1 - after), free: 0.5, r: [[1 - after, [0.58, 0.68, 0.3]]] });
     grow(asks, h * pops(clamp((k - 0.55) / 0.5)), 1.05);
-    at(asks, -0.15, 1.52 + 0.03 * Math.sin(clock * 1.9), 0.15);
+    at(asks, 0.02, 1.52 + 0.03 * Math.sin(clock * 1.9), 0.15);
     asks.rotation.z = 0.12 * Math.sin(clock * 1.4);
   };
 }
@@ -231,21 +232,22 @@ function kept(room) {
 /** The family sees it: it is on over there. And then it is turned round to them. */
 function shown(room) {
   const [one, two, him] = [person({ tone: ROLE.family, hair: HAIR.dark, bun: true }), person({ tone: '#c9d6f2', hair: HAIR.fair }), person({ tone: ROLE.doctor })];
-  const screen = panel(1.0, 0.74);
-  const stem = at(pill(0.04, 0.62, clay(INK.sky)), 0.6, 0.38, 0.1);
-  const foot = at(mesh(new THREE.CylinderGeometry(0.2, 0.23, 0.06, 28), clay(INK.sky)), 0.6, 0.03, 0.1);
+  // Low: who turns it round looks over it.
+  const screen = panel(0.86, 0.62);
+  const stem = at(pill(0.04, 0.3, clay(INK.sky)), 0.52, 0.22, 0.1);
+  const foot = at(mesh(new THREE.CylinderGeometry(0.2, 0.23, 0.06, 28), clay(INK.sky)), 0.52, 0.03, 0.1);
   room.add(one, two, him, screen, stem, foot);
   return (clock, h, k) => {
     const turns = h * seg(k, 0.25, 1.1);
-    const turn = mix(1.55, -0.5, turns);
-    at(screen, 0.6, 1.05, 0.1);
+    const turn = mix(1.55, -0.62, turns);
+    at(screen, 0.52, 0.66, 0.1);
     screen.rotation.y = turn;
     screen.plays(clock);
-    const edge = (side, y) => [0.6 + side * 0.5 * Math.cos(turn), y, 0.1 - side * 0.5 * Math.sin(turn)];
+    const edge = (side, y) => [0.52 + side * 0.45 * Math.cos(turn), y, 0.1 - side * 0.45 * Math.sin(turn)];
     const leans = h * seg(k, 1.0, 1.6);
-    stands(him, clock, 73, { x: 1.2, z: -0.42, turn: -0.75 + 0.1 * turns, look: -0.25 * turns, down: 0.15 * (1 - turns), free: 0.4, r: [[h * span(k, 0.05, 0.25, 1.2, 1.5), edge(turns > 0.45 ? 1 : 1, 0.9)]] });
-    stands(one, clock, 71, { x: -1.1, z: 0.12, turn: 1.2, look: -0.1, down: 0.1, lean: 0.35 * leans, tall: 1 + 0.03 * leans });
-    stands(two, clock, 72, { x: -0.42, z: -0.42, turn: 1.05, lean: 0.25 * leans, free: 1 - leans, l: [[leans, [-0.86, 0.62, -0.1]]] });
+    stands(him, clock, 73, { x: 1.05, z: -0.42, turn: -0.75 + 0.1 * turns, look: -0.25 * turns, down: 0.15 * (1 - turns), free: 0.4, r: [[h * span(k, 0.05, 0.25, 1.2, 1.5), edge(1, 0.72)]] });
+    stands(one, clock, 71, { x: -1.02, z: 0.12, turn: 1.2, look: -0.1, down: 0.1, lean: 0.35 * leans, tall: 1 + 0.03 * leans });
+    stands(two, clock, 72, { x: -0.46, z: -0.42, turn: 1.05, lean: 0.25 * leans, free: 1 - leans, l: [[leans, [-0.86, 0.62, -0.1]]] });
   };
 }
 /**

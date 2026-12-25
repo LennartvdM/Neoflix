@@ -250,8 +250,8 @@ export const QUESTIONS = [
     cells: [
       {
         h: "We add the monitor.",
-        b: "Hands, monitor, room and sound in one picture: what we did, and what it did for the baby. With only our hands in view, nobody can be recognised. And it stays on our own server.",
-        parts: ["Hands, monitor, room and sound in one picture: what we did, and what it did for the baby.", "With only our hands in view, nobody can be recognised. And it stays on our own server."],
+        b: "Hands, monitor, room and sound in one picture: what we did, and what it did for the baby. Or hands only: then nobody can be recognised. All of it stays on our own server.",
+        parts: ["Hands, monitor, room and sound in one picture: what we did, and what it did for the baby.", "Or hands only: then nobody can be recognised. All of it stays on our own server."],
         from: ["own", "Paper 1"],
         // The owner's own thought, not Leiden's: it comes afterwards, and says so. (2026-12-24: "an afterthought in case people say 'wait a minute you're asking me to become a film director'".)
         aside: { ask: "Wait, do I have to become a film director?", says: "No. Trimming and blurring is simple. AI can help put it together, as long as it runs on a computer of your own.", to: "/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing", name: "Simple video editing" },
@@ -289,7 +289,7 @@ export const QUESTIONS = [
       null,
       {
         h: "Whoever wants to.",
-        b: "At our University hospital, staff can watch their own recordings alone, or come to a session.",
+        b: "At our University hospital, staff can watch the recordings by themselves, or come to a session.",
       },
       {
         h: "One to one.",
@@ -340,9 +340,9 @@ export const QUESTIONS = [
       {
         h: "Three opportunities to opt out.",
         brief: "Three times to opt out.",
-        b: "Before recording, after it, and before a session. And it doesn’t end there: a yes can still be taken back later.",
+        b: "Before recording, after it, and before a session, when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
         parts: ["Before recording.", "After it.", "Before a session."],
-        all: "And it doesn’t end there: a yes can still be taken back later.",
+        all: "That’s when we can be recognised in it. Hands only is standard care here, and there too we can say no. A yes can still be taken back later.",
         from: ["own", "Toolbox 3.1"],
       },
       {
