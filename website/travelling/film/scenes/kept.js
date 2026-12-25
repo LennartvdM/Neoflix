@@ -603,17 +603,26 @@ export default function kept({ scene }) {
       const lift = sneezes ? 0 : span(vie, 9.2, 9.9, 11.3, 12.0);
       rolls(blank, BLANK, inV, now);
       blank.day(0, { lift: blown + 1.5 * lift });
-      visitor.visible = duster.visible = V * here > 0.01;
+      // On to another unit: off they go on their own feet, to the right, along the front. (They shrank away where they stood.)
+      const leaves = prev === 1 && unit !== 1;
+      const goes = leaves ? seg(since, 0.1, unit === 3 ? 1.3 : 1.75, ease.sine) : 0; // (out before Melbourne's guard comes in that way)
+      const stops = leaves ? 1 - seg(since, 0, 0.3) : 1; // whatever they were at
+      visitor.visible = duster.visible = (leaves ? +(since < 1.75) : V) * here > 0.01;
       if (visitor.visible) {
-        const [s, w] = [visitsAt(vie), wipes(vie)];
+        const [s, w] = [{ ...visitsAt(vie) }, { ...wipes(vie) }];
         const ahead = visitsAt(vie + 0.05);
-        const walks = clamp(Math.hypot(ahead.x - s.x, ahead.z - s.z) / 0.05);
-        const size = V * here * clamp((5.6 - s.x) * 1.2);
-        const winds = sneezes ? span(vie, SNEEZE - 1.1, SNEEZE - 0.12, SNEEZE - 0.1, SNEEZE + 0.02) : 0;
-        const bursts = sneezes ? span(vie, SNEEZE - 0.1, SNEEZE + 0.06, SNEEZE + 0.35, SNEEZE + 1.0) : 0;
-        const wonders = sneezes ? span(vie, SNEEZE + 0.7, SNEEZE + 1.1, 11.8, 12.2) : lift; // nothing under it
-        const pats = span(vie, 11.7, 12.05, 12.3, 12.6);
-        const round = span(vie, 12.7, 13.2, 13.7, 14.1); // at us, over the shoulder
+        const walks = leaves ? span(goes, 0, 0.05, 0.95, 1) : clamp(Math.hypot(ahead.x - s.x, ahead.z - s.z) / 0.05);
+        const size = (leaves ? 1 : V) * here * clamp((5.6 - s.x) * 1.2);
+        if (leaves) {
+          Object.assign(s, { x: mix(s.x, 8.6, goes), z: mix(s.z, 2.6, seg(since, 0.05, 0.6, ease.sine)), turn: s.turn + Math.atan2(Math.sin(1.57 - s.turn), Math.cos(1.57 - s.turn)) * seg(since, 0, 0.35) });
+          w.onTop *= stops;
+          w.onEdge *= stops;
+        }
+        const winds = sneezes ? stops * span(vie, SNEEZE - 1.1, SNEEZE - 0.12, SNEEZE - 0.1, SNEEZE + 0.02) : 0;
+        const bursts = sneezes ? stops * span(vie, SNEEZE - 0.1, SNEEZE + 0.06, SNEEZE + 0.35, SNEEZE + 1.0) : 0;
+        const wonders = stops * (sneezes ? span(vie, SNEEZE + 0.7, SNEEZE + 1.1, 11.8, 12.2) : lift); // nothing under it
+        const pats = stops * span(vie, 11.7, 12.05, 12.3, 12.6);
+        const round = stops * span(vie, 12.7, 13.2, 13.7, 14.1); // at us, over the shoulder
         visitor.position.set(s.x, 0, s.z);
         stroll(visitor, s.turn, s.x, walks);
         visitor
@@ -632,14 +641,14 @@ export default function kept({ scene }) {
         tip.x += 0.1 * REACH * turned[0];
         tip.z -= 0.1 * REACH * turned[1];
         tip.y += REACH;
-        const under = lift * (1 - Math.max(w.onTop, w.onEdge));
+        const under = stops * lift * (1 - Math.max(w.onTop, w.onEdge));
         const reach = (k, to, from) => {
           if (k < 0.001) return;
           tip.lerp(to, k);
           hand.lerp(from, k);
         };
         // Out of the way of what there is to see: low, to the right.
-        const away = sneezes ? span(vie, 8.5, 9.2, 13.9, 14.6) : 0;
+        const away = sneezes ? stops * span(vie, 8.5, 9.2, 13.9, 14.6) : 0;
         reach(away, e.set(s.x + 1.55, 0.5 + 0.3 * bursts, s.z + 0.62), f.set(s.x + 0.4, 0.78 + 0.1 * winds, s.z + 0.4));
         reach(w.onTop, topOf(w.top, e), f.set(s.x - 0.34, 1.6, s.z + 0.12));
         reach(under, e.set(-0.02 + 0.2 * Math.sin((vie - 9.9) * 5.2), 1.42, 0.24).applyMatrix4(blank.matrix), f.set(s.x - 0.1, 0.72, s.z + 0.42));
@@ -657,7 +666,7 @@ export default function kept({ scene }) {
         const leaf = lift > pats ? 1.5 * lift : 0.12 * (1 - pats) + blown;
         const free = into(a.set(-0.16, 1.62 + 0.29 - drop * Math.cos(leaf), 0.13 + drop * Math.sin(leaf)).applyMatrix4(blank.matrix));
         visitor.hands(
-          hold([-0.3, 0.52, 0.26], [[Math.max(winds, bursts), [-0.06, 0.98, 0.4]], [Math.max(span(vie, 8.8, 9.25, 11.3, 12.0) * (sneezes ? 0 : 1), pats), free]]),
+          hold([-0.3, 0.52, 0.26], [[Math.max(winds, bursts), [-0.06, 0.98, 0.4]], [Math.max(span(vie, 8.8, 9.25, 11.3, 12.0) * (sneezes ? 0 : stops), pats), free]]),
           into(q.copy(duster.position).addScaledVector(along, 0.06))
         );
       }

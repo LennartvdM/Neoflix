@@ -58,6 +58,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 181. The cleaner walks off too
+The kind of step not yet looked at this way: the same question, from one unit to the next. All eight, all four units round, at normal pace (256 pictures).
+One stood out: at "How long is it kept?", leaving Vienna, the one with the feather duster shrank to nothing where they stood, duster and all, while everybody else in this film goes off on foot. **Now** they stop what they are at, take the duster upright and go off to the right, along the front, before the calendars or the cabinet roll in (`leaves` in `kept.js`). Tried from three moments of their visit (dusting the calendar, just in, dusting the recording's edge): nobody through anybody.
+- To Melbourne they go a little sooner (1.3 s instead of 1.75): `travelling-flow units` saw them bump into the guard, who comes in by the same way.
+The other seven questions: nobody shrinks, nobody is there twice.
+**Kept.**
+
 ### 180. On to the last place, on his feet
 After 179: every step between the questions at normal pace, all four units, looking for anybody who is there twice, or comes out of nothing. Nobody is there twice any more.
 From the last question on he grew out of the floor, in between two who were talking: `yours` had his way begin in the middle of that room, and he had long walked out of it. **Now** he comes running in from the left, past the front, just ahead of the one with the phone (`comes` in `yours.js`). Only if he is still there (somebody in a hurry) he goes from where he is.
