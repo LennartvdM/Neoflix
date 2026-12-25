@@ -98,9 +98,9 @@ function cuttable(actor) {
   return cut;
 }
 
-/** Where bead `i` of a recording that lets go is, `gone` (0..2) of the way; `at` = { x, y, z, s }. Gives its size. */
+/** Where bead `i` of a recording that lets go is, `gone` (0..2) of the way; `at` = { x, y, z, s }. They rise, or (`falls` 1) run off it like sand: there are words over it. Gives its size. */
 const LIFE = 0.85; // of a bead
-function letGo(i, gone, at, out) {
+function letGo(i, gone, at, out, falls = 0) {
   const [w, h, d] = [BOX.w / 2, BOX.h / 2, BOX.d / 2];
   // Mostly off its rim, some off what is in it.
   const round = rnd(i) * 2 * (w + h) * 2;
@@ -113,7 +113,9 @@ function letGo(i, gone, at, out) {
   const k = (gone - born) / LIFE;
   if (k <= 0 || k >= 1) return 0;
   const rise = k * k * (1.3 + rnd(i + 5) * 1.1) + k * 0.15;
-  out.set(at.x + (x + (rnd(i + 7) - 0.5) * 0.5 * k + 0.12 * Math.sin(k * 5 + i)) * at.s, at.y + y * at.s + rise, at.z + (d + (rnd(i + 9) - 0.5) * 0.36) * at.s);
+  const y0 = at.y + y * at.s;
+  const sinks = Math.max(y0 - k * k * (2.2 + rnd(i + 5) * 1.3), Math.min(y0, 0.05));
+  out.set(at.x + (x + (rnd(i + 7) - 0.5) * 0.5 * k + 0.12 * Math.sin(k * 5 + i) * (1 - falls)) * at.s, mix(y0 + rise, sinks, falls), at.z + (d + (rnd(i + 9) - 0.5) * 0.36 * (1 - falls) + 0.3 * rnd(i + 9) * Math.min(k * 4, 1) * falls) * at.s);
   return Math.min(k / 0.1, 1) * (1 - k) ** 0.8 * (0.6 + rnd(i + 11) * 0.9);
 }
 
@@ -538,7 +540,7 @@ export default function kept({ scene }) {
         cut2.thin.value = 0;
       }
       cut.thin.value = seg(at.copy.gone, 0, 0.6, ease.sine) * 1.001;
-      freed.set((i, p) => letGo(i, at.copy.gone, at.copy, p) * mix(0.75, 1, L) * here * (s > 0.05 ? 1 : 0));
+      freed.set((i, p) => letGo(i, at.copy.gone, at.copy, p, L) * mix(0.75, 1, L) * here * (s > 0.05 ? 1 : 0));
       freed2.set((i, p) => letGo(i, at.lost, at.hero, p) * here);
 
       // Leiden.

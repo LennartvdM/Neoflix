@@ -674,7 +674,8 @@ function vienna(film) {
 // ── not here yet: somebody who sees to it ─────────────────────────────
 /** They stay with it for a good while; then they go, and for some time there is nobody. */
 const VISIT = 17.5;
-const VISITS = [46, 47].map((seed) => reel((n, r) => [[0, VISIT, mix(4, 9, r(1))]], { seed }));
+const WATERS = 20; // (theirs goes all the way back)
+const VISITS = [[46, VISIT], [47, WATERS]].map(([seed, long]) => reel((n, r) => [[0, long, mix(4, 9, r(1))]], { seed }));
 /** `x`, `y`, `z` as whoever stands like `s` has it, in the room. */
 const from = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), onBody([x, y, z])[1], s.z - x * Math.sin(s.r) + z * Math.cos(s.r)];
 
@@ -847,12 +848,12 @@ function crate() {
   const water = motes(16, INK.iris, 0.024);
   g.add(can, water);
   const tip = v3();
-  // From the left, past the recording, round the table; the box; and back out.
+  // From the left, past the recording, round the table; the box; and back the way they came (on the right are the words: they went straight through the links).
   const way = poses([
-    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.25 }, ease.sine], [6.7, { x: CRATE.x + 0.75, z: 0.25 }, (k) => k], [7.2, { x: CRATE.x + 1.27, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.27, z: 0.95 }], [VISIT, { x: 7, z: 1.4 }],
+    [0, { x: -7, z: 2.6 }], [3.4, { x: -0.55, z: 2.05 }], [5.0, { x: -0.55, z: 2.05 }], [5.9, { x: CRATE.x - 0.7, z: 0.25 }, ease.sine], [6.7, { x: CRATE.x + 0.75, z: 0.25 }, (k) => k], [7.2, { x: CRATE.x + 1.27, z: 0.95 }, ease.out], [14.0, { x: CRATE.x + 1.27, z: 0.95 }], [15.1, { x: CRATE.x + 0.85, z: 2.5 }, ease.sine], [15.7, { x: CRATE.x + 0.1, z: 2.75 }, (k) => k], [WATERS, { x: -7, z: 2.6 }, (k) => k],
   ]);
   const turn = poses([
-    [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.4, { r: 1.5 }],
+    [0, { r: 1.57 }], [2.9, { r: 1.57 }], [3.6, { r: 3.4 }], [4.9, { r: 3.4 }], [5.4, { r: 2.2 }], [6.4, { r: 1.5 }], [7.2, { r: -1.05 }], [13.2, { r: -1.05 }], [13.5, { r: 0.1 }], [13.9, { r: 0.1 }], [14.3, { r: -0.25 }], [14.9, { r: -0.35 }], [15.6, { r: -1.5 }], [WATERS, { r: -1.57 }],
   ]);
   g.draw = (far, [off, comes], u, clock) => {
     const inK = 1 - off;

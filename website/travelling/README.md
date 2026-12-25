@@ -129,6 +129,7 @@ coherent to focus on and it makes the site feel more calmer."
   Whether anybody walks through anybody: `node scripts/travelling-clips.mjs onfilm desk notes …` (in the order they are visited).
   The same for who skips a question, all 56 ways: `node scripts/travelling-hops.mjs [unit]`.
   Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
+  What passes behind the words while the film plays: `node scripts/travelling-behind.mjs changed:3 --show out.png`.
   What a frame costs, in triangles and draw calls, everywhere: `node scripts/travelling-weight.mjs`.
   And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`
   (`story`, `ask`, `back`, `units` or `here` for a part, about a minute each): who or what goes **through** anything

@@ -58,6 +58,27 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 185 · What the film does behind the words
+
+Expected: only the grains at `kept` Leiden, left from 184. A logger found more.
+
+- **New logger, `scripts/travelling-behind.mjs`**: takes every line's place from the
+  built page (927 x 800, or `--size`), draws the film without the site and measures at
+  every moment how hard the letters are to read there (`dark`) and how much edge there
+  is (`busy`). `--show out.png` keeps each place's worst moment with the lines over it.
+  It also judges the top bar with "All four" there, which the sweep never saw. Tested
+  on the old grains: it sees them. About seven minutes for all 32, so give it places.
+- **`changed` Melbourne**: whoever waters the plant left to the right, straight
+  through the links. They go back the way they came now (`WATERS`, 20 s).
+- **`shown` Leiden**: the parent sat against "Rests on"; the picture is a little to
+  the left. **`room` Leiden**: the hall touched the film quote; a little smaller.
+- **`kept` Leiden**: the deleted recording runs off like sand instead of rising
+  through its label (`falls` in `letGo`).
+- Left as it is: at `recorded` the big screen passes under the words for about half
+  a second when we come out of a lens. Keeping the words' side pale for longer made no
+  difference (it is the room's own screen by then, not the lens's picture); undone.
+- Not seen by it: the arrival, and the story (it has no addresses).
+
 ### 184 · The words at the owner's window size, from one step to the next
 
 Expected: the doctor, who stands a little further left since 183, gets in the
