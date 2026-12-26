@@ -59,6 +59,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 231 · The signpost asks too (2026-12-26)
+
+After 229 and 230 one place was left that sent you on with a name: the signpost beside an answer ("Next: Keeping it"). It says the question now, "How long do you keep it?". So from the wall to the last answer it is always the question that invites, and the name that says where you are (the bar, the route).
+
+- A question is twice as long as a name, and the width of a sign was counted per letter for names: half of it stood empty, and at 1440 "Ask Vienna" was pushed over somebody's feet. One smaller number for all letters cut off "What do you record?" (three wide letters). Now an i counts for less than a w (`wide` in `world.js`): all eight fit in four windows, and the feet are free.
+
+**Learnt:** names say where you are, questions say where you could go.
+
 ### 230 · A wall of questions (2026-12-26)
 
 "What do you want to ask them?", and then nine rooms called "Keeping it", "Your team" and "The room". What 229 did for the answers, for the wall: every room now says the question as one asks it. The ninth: "How do we start?".
