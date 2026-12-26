@@ -317,7 +317,7 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   ("Scroll to walk on", then what you do next: "Put it on", "Take a door", `on` in places.js). The panel is there but away, above
   the stage, and inert.
 - **At the first question the panel comes down** across the top (the
-  question, the units, the view switch, depth, the small matrix) and
+  question, the units, the view switch, the small matrix) and
   **the route comes up** along the bottom: the eight questions in the
   order a unit meets them, a dark marker with the unit you are in, what
   you have walked in blue. Every stop is a link. They arrive with the
@@ -329,7 +329,8 @@ pixels), not on the map. A walked cross-link is drawn on its own track
   in the list (a small touch screen without 3D), where there is no route.
 - **It is one line** (`.trv-console.line`): question, units, "All four" and
   where the answer comes from. View, depth and the small matrix open under
-  it, over the picture, with the button at its end. In the list it is a
+  it, over the picture, with the button at its end (depth only on the map without a film: with it, what comes by staying is
+  two lines and two signs, and three buttons for that told nobody anything). In the list it is a
   stack with everything in it.
 - **Back to the fork:** up from the question you entered by (↑ or a scroll
   up) is the wall again, and the panel goes away; the name in
@@ -490,7 +491,7 @@ camera has come down: the ways on at once; the stations two steps away
 brighten after 1.2 s; after 3 s the sources the question rests on slide
 out from under the station's lower edge and a film moment (Leiden only)
 from under its lower right corner (under = rests on). Every move resets it. Space
-brings the next depth now; the three pills set it by hand (for
+brings the next depth now; on the map without a film three pills set it by hand (for
 presenting) and stop the clock until the next move.
 
 A place has an address: `/travelling?q=the-staffs-say&unit=vienna`. It

@@ -60,6 +60,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 247 · Three buttons nobody could have understood (2026-12-26)
+
+Under the little arrow in the panel stood "Next door", "Further on" and "Underneath": how deep you want to go at a place, from when the place was a card on a map. With the film all that comes by staying is the sources, a moment from the film and two signposts,
+within three seconds and by itself; on the phone not even the signposts. So where the film plays they are gone; the drawn map keeps them. What opens now has only what one may want there: the film or the toolbox as published, all 32 in small, and where the
+answer comes from. At once, not only after the first step: whoever opens it asks for it. On the phone it takes a fifth less of the picture.
+
+- Dead end: at 927 wide the wall of questions seemed cut off at the right. It had not arrived yet: at rest it fits, at every width from 760 to 1200. A picture taken nine seconds after a key is not a picture at rest here.
+
 ### 246 · A source says what it is (2026-12-26)
 
 The same walk as in 245, now past the eight questions. Under every answer stood "**Paper 4** The guideline", "**Toolbox 10.1** Seven questions": our own numbering large and as the link, and what one gets to read small behind it. Turned round: what it is

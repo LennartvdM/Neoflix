@@ -213,8 +213,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The view switch and the whole in small come after the first step. */
 .trv-console__switch,
 .trv-console__whole { transition: opacity 0.6s 0.5s, transform 0.6s 0.5s var(--fold); }
-.trv-console:not(.walked) .trv-console__switch,
-.trv-console:not(.walked) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.trv-console:not(.walked):not(.films) .trv-console__switch,
+.trv-console:not(.walked):not(.films) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .trv-mini { position: relative; width: 48px; height: 80px; }
 /* One line, on a desktop (the picture is what to look at). What it opens
    comes under it, over the picture, and does not move anything. */
@@ -231,6 +231,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console__more svg { width: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .line .trv-console__switch { right: auto; left: 640px; top: 88px; }
 .line .trv-console__depth { right: auto; left: 164px; top: 90px; }
+.line.films:not(.published) .trv-console__switch { left: 164px; }
 .line .trv-console__whole { right: 74px; top: 66px; }
 .line:not(.open) .trv-console__depth,
 .line:not(.open):not(.published) .trv-console__switch,
@@ -795,6 +796,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .trv-words__label { font-size: 14px; }
 .snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }
+.snug .line.films:not(.published) .trv-console__switch { left: 154px; }
 .snug .line.published .trv-console__switch { left: auto; right: 74px; }
 
 .upright .trv-console.line { height: 96px; }
@@ -815,6 +817,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__switch,
 .upright .line.published .trv-console__switch { left: 18px; right: auto; top: 146px; }
 .upright .line.published:not(.open) .trv-console__switch { left: auto; right: 20px; top: 54px; }
+.upright .line.films:not(.published) .trv-console__switch { top: 118px; }
 .upright .line .trv-console__whole { right: 22px; top: 104px; }
 .upright .trv-route { left: 104px; right: 60px; }
 .upright .trv-route__stop:not(.on) .trv-route__lab { opacity: 0; transition: opacity 0.2s; }
@@ -895,6 +898,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; }
 .pocket.upright .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .pocket.upright .line .trv-console__whole { right: 24px; top: 210px; }
+.pocket.upright .trv-console.line.films.open { height: 264px; }
+.pocket.upright .line.films:not(.published) .trv-console__switch { top: 138px; }
+.pocket.upright .line.films .trv-console__note { top: 214px; }
+.pocket.upright .line.films .trv-console__whole { top: 144px; }
 .pocket.upright .line .trv-console__brand small { display: none; }
 /* The question and the unit are at the top already: here only how far. */
 .pocket.upright .trv-route { bottom: -4px; }
@@ -968,6 +975,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__switch button { font-size: 16.5px; }
 .lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; }
 .lying .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
+.lying .line.films:not(.published) .trv-console__switch { top: 88px; }
 .lying .line .trv-console__whole { right: 24px; top: 72px; }
 .lying .trv-section.tower .trv-section__nr { font-size: 18px; }
 .lying .trv-section__unit { padding: 0 0 5px 8px; font-size: 16px; border-bottom-width: 4px; }
