@@ -10,6 +10,25 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 14 · Whoever goes on at once (2026-12-26)
+
+**From round 260 of the story** (the owner: "the text and its mask cover the travel right off the first walk"): who presses on before there is a film now waits for it, and does not leave without it. So how long the film takes is
+felt, for the first time, by somebody who is waiting. **Seen:** pressed after 1.5 s, one waits 6.4. And for 2.8 of those nothing is done: the film leaves the machine alone until everybody has come in (round 243), and who has pressed on
+is not looking at that any more.
+
+**Now** the film begins the moment somebody goes on (`calm` in `Film.jsx`).
+
+| processor four times slower, 4.5 Mbit/s, twice each | before | now |
+| --- | --- | --- |
+| pressed after 1.5 s, waits | 6.3 and 6.5 s | 4.6 and 4.9 s |
+| pressed after 3.5 s, waits | 4.6 and 4.7 s | 4.7 s (by then it was about to begin anyway) |
+
+What is left is work: some four seconds of it on such a processor, in turns of half a second, the last of 1.2 (the first scene is made after all, for who is in the video goes along). The code is there by then.
+
+**Checked:** the four ways of opening, and `travelling-words.mjs --fresh`, which comes in by the front door and presses on.
+
+**Next here:** that last turn of 1.2 s; and what need not be made at all before one can leave (the other floor of the building, whoever goes by in the corridor of the second floor).
+
 ## 13 · The frosted glass stays (2026-12-26)
 
 **Expected:** the panel over the questions and the signposts blur what is behind them, and behind them is a film: blurred anew at every frame. **Seen**, on and off in turns in the same page, a phone's window with three

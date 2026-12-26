@@ -128,6 +128,12 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     };
   }, []);
 
+  // Whoever goes on already is not looking at who comes in, but waiting for the film: then it begins at once.
+  const cameRef = useRef(scene);
+  useEffect(() => {
+    if (scene !== cameRef.current) calmRef.current.says();
+  }, [scene]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     let lost = false;
