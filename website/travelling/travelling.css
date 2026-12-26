@@ -281,7 +281,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 @keyframes trv-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .trv-ring mask path { animation: none; } }
 /* The first seconds of the film as a video one can see through (film/Opening.jsx). */
-.trv-opening { position: absolute; z-index: 1; max-width: none; object-fit: fill; pointer-events: none; opacity: 0; }
+.trv-opening { position: absolute; z-index: 1; pointer-events: none; opacity: 0; }
+.trv-opening video { display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; }
 .trv-opening.plays { opacity: 1; }
 /* A round, laid flat; what turns in it is a tail that gets paler. */
 .trv-gleam { position: absolute; z-index: 1; pointer-events: none; transition: opacity 0.5s; animation: trv-gleam 0.8s 2.5s backwards; }
