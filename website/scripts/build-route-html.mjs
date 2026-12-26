@@ -391,7 +391,8 @@ async function filmLinks(outDir) {
   const page = names.find((name) => /^Travelling-\w+\.js$/.test(name));
   if (!page) return '';
   const code = await fs.readFile(path.join(outDir, 'assets', page), 'utf8');
-  const film = [...new Set([...code.matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1]))];
+  const film = [...new Set([...code.matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1]))]
+    .filter((name) => !name.startsWith('perf-')); // (the measuring panel: only who asks for it, with ?perf)
   if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
   const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
   return [

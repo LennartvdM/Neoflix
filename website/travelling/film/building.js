@@ -195,6 +195,11 @@ function storey(line) {
   const post = new THREE.CylinderGeometry(WALL.d / 2, WALL.d / 2, 1, 20);
   const bar = new THREE.CylinderGeometry(0.055, 0.055, 1, 12).rotateZ(Math.PI / 2);
   const still = { cast: false, take: false }; // (what takes a shadow also throws one, with this kind)
+  /** The same shape every time, and what it is made of: nine doors are one door. */
+  const same = (make) => {
+    let first = null;
+    return () => (first ? first.clone() : (first = make()));
+  };
   const stock = (n, make) => {
     const all = Array.from({ length: n }, () => {
       const o = make();
@@ -243,15 +248,19 @@ function storey(line) {
     };
     return w;
   });
+  const [frames, insides, wings, sashes, panes] = [
+    () => slab(1.75, 2.85, 0.3, white, { r: 0.24 }), () => slab(1.36, 2.6, 0.06, light, { r: 0.14 }), () => slab(1.36, 2.6, 0.08, leaf, { r: 0.14 }),
+    () => slab(2.3, 1.6, 0.24, sash, { r: 0.3 }), () => slab(1.95, 1.25, 0.06, day, { r: 0.2 }),
+  ].map(same);
   const doors = stock(9, () => {
     const d = new THREE.Group();
-    const frame = slab(1.75, 2.85, 0.3, white, { r: 0.24 });
+    const frame = frames();
     frame.position.set(0, 1.42, front);
-    const inside = slab(1.36, 2.6, 0.06, light, { r: 0.14 });
+    const inside = insides();
     inside.position.set(0, 1.32, front + 0.14);
     const hinge = new THREE.Group();
     hinge.position.set(-0.68, 1.32, front + 0.18);
-    const wing = slab(1.36, 2.6, 0.08, leaf, { r: 0.14 });
+    const wing = wings();
     wing.position.x = 0.68;
     const eye = mesh(new THREE.CircleGeometry(0.24, 32), light, still);
     eye.position.set(0.68, 0.45, 0.06);
@@ -270,8 +279,8 @@ function storey(line) {
   });
   const windows = stock(4, () => {
     const w = new THREE.Group();
-    const frame = slab(2.3, 1.6, 0.24, sash, { r: 0.3 });
-    const pane = slab(1.95, 1.25, 0.06, day, { r: 0.2 });
+    const frame = sashes();
+    const pane = panes();
     pane.position.z = 0.12;
     [frame, pane].forEach((m) => (m.castShadow = m.receiveShadow = false));
     w.add(frame, pane);

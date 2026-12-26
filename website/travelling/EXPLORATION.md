@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 237 · What there is to make before there is a picture (2026-12-26)
+
+What must a phone fetch, and how long until the film is there? Fetching is fine: about 530 kB, and the first words are there after a second (a processor four times slower, half of 4G). The film came only after ten.
+
+- Much of that was our own: every shape is worked out in JavaScript before the first picture. A third of that is gone (1.66 to 1.06 s here, without drawing). Not one pixel is another.
+- The same thing was made over and over: two of each kind of passer in the building and a third in the corridor (`passers.js`, `once`), nine doors, four windows, the frames of the portraits. Now each is made once, and the others are the same shape.
+- The glove took 200 ms: a million times `Math.hypot`, which is slow. Written out: half.
+- The measuring panel (`perf.js`) was fetched by every visitor. Now only with `?perf`.
+- **Dead end:** for the glove, skipping the empty air in blocks. Sorting out the blocks cost what it saved.
+- **Learnt:** "the same" is not quickly the same. The canvas of a portrait takes its colour from who is on it, and for a moment all had the first one's. Compare point by point, not by eye.
+- What is left of the wait is mostly the first drawing. In software here that is slow, on a real phone we do not know: `?perf` can say.
+- Merged: performance 4 (a shadow is made soft only where there is one).
+
 ### 236 · The line, everywhere; and five recordings (2026-12-26)
 
 - The line of 235 in the twenty-four pictures it had not been looked at in (every question at another unit, too): good in all, near, far, small and in a crowd. Nothing changed.
