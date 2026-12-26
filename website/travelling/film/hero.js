@@ -31,7 +31,7 @@ export const HOME = {
   child: 1,
   heads: 0, // faces in the picture: two heads bent over the bed
   keep: 1, // the thread: 0 gone behind the hand at once, 1 it stays
-  light: 0.5, // light inside
+  light: 0.5, // light inside: there is no lamp in it any more. It was out nearly everywhere, and every material in the film was made twice for it, with and without (PERFORMANCE-LOG.md, 2)
   shade: 0, blind: 0, plates: 0, yes0: 0, yes1: 0, yes2: 0, // what can hang on it (blind.js)
   stand: 0, // what it stands on (stand.js): 0 not there, 1 on the floor
 };
@@ -65,12 +65,10 @@ export function makeHero() {
   glass.position.z = d / 2 - 0.05;
   const rec = ball(0.05, glow(INK.indigo, 1));
   rec.position.set(w / 2 - 0.3, h / 2 - 0.27, d / 2 - 0.1);
-  const inner = new THREE.PointLight('#dff4ff', 0, 4, 1.4);
-  inner.position.set(0, h / 2 - 0.3, 0.2);
   const box = new THREE.Group();
   box.name = 'box';
   box.add(walls, back, lid, glass, rec);
-  g.add(box, inner);
+  g.add(box);
 
   const doing = new THREE.Group();
   doing.position.set(0, -h / 2 + 0.12, -0.2);
@@ -130,7 +128,6 @@ export function makeHero() {
     glass.visible = s.glass > 0.01 && s.lid < 0.5;
     glass.material.opacity = 0.13 * s.glass * b;
     grow(rec, s.rec * (0.75 + 0.25 * wave(t, 1.6)));
-    inner.intensity = s.light * 2.4 * b;
 
     // The work. Under a lid that comes down the hands draw back: they are
     // nearer than it is.

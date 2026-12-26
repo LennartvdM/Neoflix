@@ -21,6 +21,7 @@ import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
 import { hazed } from './haze.js';
+import { softens } from './soften.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -49,6 +50,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
+  softens(renderer);
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;

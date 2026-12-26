@@ -33,7 +33,7 @@ import { HAIR, HEAD, INK, LARGE, PALM, ROLE, capGeometry, clamp, clay, hair as l
 import { tieOf } from './ties.js';
 import { wide } from './acting.js';
 import { improv, settles, whole } from './improv.js';
-import { ball, hoop, pill, plain, put, slab } from './light.js';
+import { ball, copies, hoop, pill, plain, put, slab } from './light.js';
 import { lined } from './outline.js';
 import { bake, together } from './scenes/changed-bits.js';
 
@@ -42,8 +42,24 @@ const STEP = 0.52; // metres
 
 const TAU = Math.PI * 2;
 
+/**
+ * What each kind is melted down to, in the order it is made: the second janitor is the same janitor. (Every kind is there
+ * three times, twice in the building and once in the corridors, and they took a third of a second to make before there was any picture.)
+ */
+const SHAPES = {};
+let made = null; // of the kind that is being made
+const once = (make) => {
+  const at = made.next;
+  made.next += 1;
+  const m = made.all[at] ? new THREE.Mesh(made.all[at]) : bake(make());
+  made.all[at] = m.geometry;
+  m.castShadow = m.receiveShadow = true;
+  return m;
+};
+
 /** Someone, light. `hair` for who does not work there; `bun`: grandmother. */
-function figure(stuff, { tone, hair, bun = false, size = 1 }) {
+/** Body, head and two hands, still to be melted. */
+function parts4({ tone, hair, bun }) {
   const p = person({ tone, cap: false });
   const { body, head } = p.parts;
   head.position.set(0, 0, 0);
@@ -61,10 +77,14 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
   }
   body.removeFromParent();
   head.removeFromParent();
-  const line = { color: new THREE.Color(tone) };
   const palm = () => ball(PALM, head.material);
-  const [trunk, face, left, right] = [body, head, palm(), palm()].map((o) => {
-    const m = bake(o);
+  return [body, head, palm(), palm()];
+}
+function figure(stuff, { tone, hair, bun = false, size = 1 }) {
+  const line = { color: new THREE.Color(tone) };
+  let four = null;
+  const [trunk, face, left, right] = [0, 1, 2, 3].map((n) => {
+    const m = once(() => (four ??= parts4({ tone, hair, bun }))[n]);
     m.material = stuff;
     return lined(m, line);
   });
@@ -446,11 +466,15 @@ export function passer(kind, stuff, { shade = false } = {}) {
   const g = new THREE.Group();
   g.name = `passer ${kind}`; // (scripts/travelling-clips.mjs)
   const one = (...parts) => {
-    const m = bake(together(...parts));
+    const m = once(() => together(...parts));
     m.material = stuff;
     return m;
   };
+  made = SHAPES[kind] ??= { all: [] };
+  made.next = 0;
+  copies(made.all.length > 0);
   const [parts, act] = MADE[kind]((how) => figure(stuff, how), one);
+  copies(false);
   g.add(...parts);
   let shadow = null;
   /** (Who stops for a moment is a little behind where they would be: so is their shadow.) */

@@ -420,6 +420,17 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
+  const turns = TAKES.map(() => -9); // and in which frame
+  /** Whose turn it is, when there is time for one a frame: who has waited longest, the first counting double; and none twice in a row. -1: nobody's. */
+  const turnOf = (need) => {
+    let [who, most] = [-1, 0];
+    TAKES.forEach((_, n) => {
+      const waited = turn4 - turns[n];
+      const k = waited * (n ? 1 : 2);
+      if (need[n] && waited > 1 && k > most) [who, most] = [n, k];
+    });
+    return who;
+  };
   const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
   const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0, kin: 0, asks: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
@@ -622,7 +633,22 @@ function recorder(outer) {
     camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
   };
   let frame = null;
-  const fits = []; // where in the window each was when it was drawn last
+  /**
+   * What is on the pane was drawn for one place in the window. In a frame in which it is not drawn anew (`thrift`) it stays as it was
+   * for that place, however it is carried about meanwhile: `keeps` after it was drawn, `kept` after `aim` for anything else.
+   */
+  const was = { scale: v3(), position: v3(), mid: new THREE.Vector2(), halfOf: new THREE.Vector2(), fish: 0, wide: 1 };
+  const keeps = () => {
+    ['scale', 'position'].forEach((f) => was[f].copy(pane[f]));
+    ['mid', 'halfOf'].forEach((f) => was[f].copy(look[f].value));
+    ['fish', 'wide'].forEach((f) => (was[f] = look[f].value));
+  };
+  const kept = () => {
+    if (last[0] < 0) return;
+    ['scale', 'position'].forEach((f) => pane[f].copy(was[f]));
+    ['mid', 'halfOf'].forEach((f) => look[f].value.copy(was[f]));
+    ['fish', 'wide'].forEach((f) => (look[f].value = was[f]));
+  };
   /** Once it is only a screen, only what is on that has to be drawn: on a phone a quarter of the window. */
   const part = () => {
     if (look.all.value > 0) return null;
@@ -757,6 +783,7 @@ function recorder(outer) {
       camera.updateMatrixWorld();
       out.copy(tip).project(camera);
       const [x, y] = [out.x * 0.5 * pane.scale.x + pane.position.x, out.y * 0.5 * pane.scale.y + pane.position.y];
+      kept();
       return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
     },
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
@@ -767,20 +794,17 @@ function recorder(outer) {
       key.castShadow = shadows;
       turn4 += 1;
       panes.forEach((o, i) => (o.material.uniforms.voice.value = i ? clock : now.clock));
+      const next = renderer.thrift ? turnOf(need) : null;
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
         // With one or two of them there is time for every picture; more take turns.
         let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
-        if (renderer.thrift && due) {
-          if (n === 0) aim(n, stage, ratio);
-          // A machine that cannot keep up (pace.js): a picture that is on a screen goes at half the speed. But not while it is
-          // also somewhere else in the window than it was: then what was drawn does not fit any more.
-          const at = n ? 'there' : [stage.x, stage.y, stage.w, stage.h, stage.tall, ratio, look.all.value, look.fish.value].join();
-          due = at !== fits[n] || (n ? n % 2 === turn4 % 2 : look.all.value > 0 || turn4 % 2 === 0);
-          fits[n] = at;
-        }
-        if (!due && Math.abs(clock - last[n]) < 0.12) return;
+        // A machine that cannot keep up (pace.js) draws one of them a frame, also while it is carried about. All there is to see, it is drawn at every one;
+        // and one that was not there a moment ago is drawn at once: what is on it is of long ago.
+        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < 0 || Math.abs(clock - last[n]) > 1.2;
+        if (!due && (next !== null || Math.abs(clock - last[n]) < 0.12)) return;
         last[n] = clock;
+        turns[n] = turn4;
         renderer.films = true; // (this frame has that to draw: stage.js)
         shades(sheets[renderer.light && (n || look.all.value <= 0) ? 1 : 0]);
         aim(n, stage, ratio);
@@ -788,6 +812,7 @@ function recorder(outer) {
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);
         cel.render(scene, camera, targets[n], n ? null : part());
+        if (n === 0) keeps();
       });
       renderer.setRenderTarget(null);
     },

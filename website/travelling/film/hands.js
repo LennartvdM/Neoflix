@@ -62,24 +62,29 @@ const smin = (a, b, k) => {
   const h = Math.max(k - Math.abs(a - b), 0) / k;
   return Math.min(a, b) - h * h * k * 0.25;
 };
+/** `Math.hypot` takes many times as long, and here it is asked a million times before there is any picture. */
+const len = (x, y, z = 0) => Math.sqrt(x * x + y * y + z * z);
 function rod(x, y, z, a, way, long, r0, r1) {
-  const [dx, dy, dz] = [x - a.x, y - a.y, z - a.z];
-  const s = clamp(dx * way.x + dy * way.y + dz * way.z, 0, long);
-  const k = s / long;
-  const r = mix(r0, r1, k);
-  return Math.hypot(dx - way.x * s, dy - way.y * s, dz - way.z * s) - r;
+  const dx = x - a.x;
+  const dy = y - a.y;
+  const dz = z - a.z;
+  const s = Math.max(0, Math.min(long, dx * way.x + dy * way.y + dz * way.z));
+  return len(dx - way.x * s, dy - way.y * s, dz - way.z * s) - (r0 + ((r1 - r0) * s) / long);
 }
 function solid(x, y, z) {
   // The palm: a cushion, hollow underneath, with the ball of the thumb on it.
   let d = 0.1 * ((Math.abs(x / (0.196 - 0.05 * clamp((z + 0.02) / 0.2))) ** 2.5 + Math.abs((y - 0.002) / 0.088) ** 2.1 + Math.abs((z + 0.005) / 0.19) ** 2.6) ** 0.42 - 1);
-  d = smin(d, Math.hypot((x + 0.092) * 0.9, (y + 0.028) * 1.1, (z - 0.05) * 0.78) - 0.068, 0.06);
+  d = smin(d, len((x + 0.092) * 0.9, (y + 0.028) * 1.1, (z - 0.05) * 0.78) - 0.068, 0.06);
   // Over the wrist, a little wider toward its edge; and there a fine bead.
-  d = smin(d, Math.hypot(x * 0.94, y * 1.06, Math.max(Math.abs(z - 0.24) - 0.1, 0)) - mix(0.094, 0.106, clamp((z - 0.16) / 0.17)), 0.12);
-  d = smin(d, Math.hypot(Math.hypot(x * 0.94, y * 1.06) - 0.106, z - WRIST) - 0.0125, 0.012);
+  d = smin(d, len(x * 0.94, y * 1.06, Math.max(Math.abs(z - 0.24) - 0.1, 0)) - mix(0.094, 0.106, clamp((z - 0.16) / 0.17)), 0.12);
+  d = smin(d, len(len(x * 0.94, y * 1.06) - 0.106, z - WRIST) - 0.0125, 0.012);
   const at = chains[LAST];
-  d = smin(d, rod(x, y, z, at.at, at.way, at.all, ...at.r), 0.06);
+  d = smin(d, rod(x, y, z, at.at, at.way, at.all, at.r[0], at.r[1]), 0.06);
   let f = 9;
-  for (let i = 0; i < LAST; i += 1) f = Math.min(f, rod(x, y, z, chains[i].at, chains[i].way, chains[i].all, ...chains[i].r));
+  for (let i = 0; i < LAST; i += 1) {
+    const c = chains[i];
+    f = Math.min(f, rod(x, y, z, c.at, c.way, c.all, c.r[0], c.r[1]));
+  }
   d = smin(d, f, 0.04);
   return Math.max(d, z - WRIST - 0.014);
 }
@@ -92,14 +97,18 @@ function surface(f, lo, hi, cell) {
   for (let k = 0; k < n[2]; k += 1) for (let j = 0; j < n[1]; j += 1) for (let i = 0; i < n[0]; i += 1) D[at(i, j, k)] = f(lo[0] + i * cell, lo[1] + j * cell, lo[2] + k * cell);
   const [pos, nor, idx] = [[], [], []];
   const id = new Int32Array(D.length).fill(-1);
+  const c = new Array(8);
   const grad = (p, e = 0.003) => {
     const g = [f(p[0] + e, p[1], p[2]) - f(p[0] - e, p[1], p[2]), f(p[0], p[1] + e, p[2]) - f(p[0], p[1] - e, p[2]), f(p[0], p[1], p[2] + e) - f(p[0], p[1], p[2] - e)];
     const l = Math.hypot(...g) || 1;
     return g.map((v) => v / l);
   };
   for (let k = 0; k < n[2] - 1; k += 1) for (let j = 0; j < n[1] - 1; j += 1) for (let i = 0; i < n[0] - 1; i += 1) {
-    const c = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => D[at(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2))]);
-    const inside = c.filter((v) => v < 0).length;
+    let inside = 0;
+    for (let q = 0; q < 8; q += 1) {
+      c[q] = D[at(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2))];
+      if (c[q] < 0) inside += 1;
+    }
     if (!inside || inside === 8) continue;
     const p = [0, 0, 0];
     let m = 0;

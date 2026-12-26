@@ -24,6 +24,12 @@ const APART = 0.585;
 /** Hung there long ago. */
 const muted = (color) => new THREE.Color(color).lerp(new THREE.Color('#8593bf'), 0.5);
 
+let around = null; // the frame: of all of them the same (the canvas goes with who is on it)
+const flat = (o) => {
+  const geo = bake(o).geometry;
+  geo.setAttribute('round', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3), 3));
+  return geo;
+};
 function portrait({ tone, cap = false, mask = false }) {
   const at = (o, x, y, z) => {
     o.position.set(x, y, z);
@@ -55,12 +61,9 @@ function portrait({ tone, cap = false, mask = false }) {
     position.setXYZ(i, position.getX(i), position.getY(i) - y + 0.02, 0.028 + position.getZ(i) * 0.05);
     normal.setXYZ(i, 0, 0, 1);
   }
-  const around = bake(together(
-    at(slab(WIDE - EDGE, TALL - EDGE, 0.02, canvas, { r: 0.005, many: true }), 0, 0, 0.01),
-    bar(WIDE, EDGE, 0, y), bar(WIDE, EDGE, 0, -y), bar(EDGE, TALL, x, 0), bar(EDGE, TALL, -x, 0)
-  )).geometry;
-  around.setAttribute('round', new THREE.BufferAttribute(new Float32Array(around.attributes.position.count * 3), 3));
-  return mergeGeometries([around, painted]);
+  const behind = flat(together(at(slab(WIDE - EDGE, TALL - EDGE, 0.02, canvas, { r: 0.005, many: true }), 0, 0, 0.01)));
+  around ??= flat(together(bar(WIDE, EDGE, 0, y), bar(WIDE, EDGE, 0, -y), bar(EDGE, TALL, x, 0), bar(EDGE, TALL, -x, 0)));
+  return mergeGeometries([behind, around, painted]);
 }
 
 const [cap, mask] = [true, true];

@@ -8,6 +8,118 @@ say much about filling in, too little about triangles, and nothing about how a p
 
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
+- On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
+
+## 5 · One picture a frame (2026-12-26)
+
+**Expected:** `units` has five pictures of hands at once (four units' and a thought). On a phone they took turns by odd and even, so two or three of them in every frame, each with its own
+shadows. One a frame should save over half of that. The story's session is fine with it, as long as every hospital keeps its own hands.
+
+**Now** (`turnOf` in `headcam.js`, only as a phone begins or a slow machine ends): one a frame, whoever has waited longest, the first counting double. All there is to see, it is drawn at every
+frame; one that was not there a moment ago at once.
+
+| | before | now |
+| --- | --- | --- |
+| `units`, in software, ms a frame (one in ten takes longer than) | 267 (304) | 169 (203) |
+| triangles a frame | 775,000 (round 1) | 532,000 |
+| our own time, ms | 2.6 | 1.9 |
+
+Where there are one or two pictures nothing changes: they had a frame each already.
+
+**Compared**, 13 moments upright, frame by frame up to there: every screen has its own hands, and they are a few frames older than they were (0.12% of the pixels).
+
+**What it gives up:** at 30 frames a second the large screen shows some 10 pictures a second and the small ones 5. They are 35 to 50 px wide there and the hands go slowly. If it is
+seen to stutter on the phone, `turnOf` is the place.
+
+**In software `recorded` is now the heaviest of those timed** (179).
+
+## 4 · Soft only where there is a shadow (2026-12-26)
+
+**Expected:** the sheet the light draws its shadows on is twice as wide as an upright window sees, so half of it need not be drawn. **Built, and dropped the same round:** the part that
+can be seen, worked out exactly, was 86 to 97% of it. The light looks in at an angle: what is far to the left and what is near to the right lie at opposite ends. To the pixel the same, and nothing gained.
+
+**What it did show:** drawing who throws a shadow is cheap; making it soft afterwards is what costs, ten looks (on a computer 16) at every point of the sheet, twice. And most of it is
+empty floor. **Now** (`film/soften.js`) it is kept, while they are drawn, where on the sheet they are, and only those squares are made soft: 11% of the sheet in `moment`, 28% in `fork`,
+half in the picture in the picture. The rest gets one look instead of ten.
+
+| in software, ms a frame, in one go | `moment` | `desk` | `together` | `wider` | `units` | `fork` |
+| --- | --- | --- | --- | --- | --- | --- |
+| before | 129 | 124 | 126 | 122 | 313 | 140 |
+| now | 110 | 113 | 116 | 113 | 262 | 138 |
+
+A computer's window, where that sheet has four times as many points and is made at every frame: `moment` 607 to 375, `desk` 687 to 574. So this one is for an ordinary laptop too.
+Our own time: up to 0.3 ms more (`units` 2.6 to 2.9).
+
+**Compared:** 27 moments, upright and wide, the picture in the picture as large as the window as well: not one pixel is another.
+
+**Learnt**
+
+- The first try did the whole sheet all the same: the floor is on it too, and lies under everything. It has to be: a shadow is as soft as it is far from what it falls on. But a flat floor made soft is the same flat floor, so one look will do.
+- "Half of it is outside the window" was a guess in this log, two rounds long. It took ten minutes to count.
+- Two of the numbers were nonsense at first: measured while pictures were being made next to it. One thing at a time, when it is about time.
+
+**Next:** `units`, with five pictures at once. The story's session is fine with the three small ones being drawn less often, as long as every hospital keeps its own hands. After that the sheet of four samples.
+
+## 3 · Every other frame, really (2026-12-26)
+
+**First, which part costs what** (in software, ms a frame, with that part left out):
+
+| | all | no picture in the picture | no shadows drawn | neither | one sample, not four | no line round people |
+| --- | --- | --- | --- | --- | --- | --- |
+| `moment` | 127 | 74 | 86 | 45 | 102 | 121 |
+| `desk` | 162 | 85 | 118 | 55 | 131 | 165 |
+| `together` | 163 | 99 | 109 | 53 | 138 | 154 |
+| `units` | 278 | 85 | 197 | 52 | 218 | 260 |
+| `fork` | 144 | 148 | 103 | 100 | 116 | 130 |
+
+The picture in the picture is half of a frame. **Expected:** it to be drawn every other frame, as a phone begins (`pace.js`, round 199 of the story). **Seen:** it was
+drawn at *every* frame in all the slides where somebody carries or watches it. It only skipped one while it stood still in the window, compared to the last digit; and in a
+window higher than wide the film comes to rest ever more slowly and never quite does.
+
+**Now** a picture that is on a screen keeps the placing it was drawn with, however it is carried about meanwhile (`keeps`, `kept` in `headcam.js`). So it can
+skip while it moves as well. All there is to see (`rounds`, `onfilm`), it is drawn at every frame, as before.
+
+| in software, ms a frame (one in ten takes longer than) | `desk` | `together` | `wider` | `moment`, `units`, `fork` |
+| --- | --- | --- | --- | --- |
+| before | 156 (186) | 158 (192) | 153 (185) | |
+| now | 124 (134) | 129 (134) | 119 (128) | the same: they took turns already, or have none |
+
+And it is even: hardly a frame is longer than the next. Our own time: `desk` 1.8 to 1.3 ms, `together` 2.6 to 1.7.
+
+**Compared**, 40 moments upright, in steps of a frame where it could be: what differs is the picture itself being one frame older (0.1% of the pixels), and nothing at its edges.
+
+**With round 234 of the story** (its two lamps out): 109 shader programs over the whole film, 15 while something moves. It was 236 and 49 this morning. The limit in
+`travelling-shaders.mjs` went down with it.
+
+**Learnt:** "while it stands still" compared to the last digit is never. And `travelling-passes.mjs` had shown it in round 1 already: two times `in soft` where there should have been one. I read past it.
+
+**Next:** the shadows, a third of a frame everywhere, with or without the picture: in an upright window half of the sheet they are drawn on is outside the window. And `units`, twice as heavy as anything else, with five pictures at once.
+
+## 2 · A lamp nobody saw (2026-12-26)
+
+**Expected:** a phone stands still while it makes a shader program, and there were 236 of them over the film. How many of those are made while something
+moves, and why so many? **Seen** (`scripts/travelling-shaders.mjs`, new; `--why`): 49 of them, 16 at one step, in `rounds`. Nearly all were the same materials once
+more, for *another number of lamps*: three.js writes the number into every program. In the recording hung a little lamp (`hero.js`). It was out nearly everywhere, but it
+came and went with the recording, and with it every material in the room.
+
+**Now** it is gone. It burned in three places only (the fork, the beginning of `recorded` and of `firstlook`, Leiden), and there nobody could see it: 11 moments, old against
+new, at most 4 in 255 in any pixel.
+
+| | before | now |
+| --- | --- | --- |
+| made over the whole film | 236 | 194 |
+| of them while something moves | 49 | 24 |
+| there are, at the end of the story before the fork | 91 | 58 |
+| at the step into `rounds` | 16 | 2 |
+
+Milliseconds a frame in software: the same, within what it varies by (`moment` 128 to 125, `desk` 162 to 159, `units` and `fork` nothing). So this is about standing still, not about pace.
+
+**Learnt:** a light with nothing in it still costs: one more light to work out for every point of every surface, and one more kind of every material.
+
+**Not known:** how long the A25 takes over one program. `?perf` shows it as the third number of a slide, its longest frame.
+
+**Next:** the same twice over in the questions. The day in `kept` and the lamp in `shown` are there with nothing in them for three of the four units:
+26 and 54 programs in one go, and the day throws a shadow that every surface looks up. Those are scenes: ask the story's session. And the sheet of four samples, as before.
 
 ## 1 · A way to see it, and the shadows (2026-12-26)
 

@@ -178,7 +178,6 @@ export default function shown({ scene }) {
   group.add(pair);
 
   // What falls on them.
-  const lamp = new THREE.SpotLight('#c4ecff', 0, 9, 0.62, 1, 0.6);
   const pool = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.ShaderMaterial({
@@ -191,7 +190,7 @@ export default function shown({ scene }) {
   );
   pool.rotation.x = -Math.PI / 2;
   pool.renderOrder = 1;
-  group.add(lamp, lamp.target, pool);
+  group.add(pool);
 
   // Leiden: the copy, and what comes of what they say. And who is with it.
   const copy = screenOf(film, 0);
@@ -324,9 +323,6 @@ export default function shown({ scene }) {
       box.scale.setScalar(s);
       box.updateMatrixWorld();
       box.localToWorld(a.set(0, 0.1, 1.15));
-      lamp.position.copy(a);
-      lamp.target.position.copy(pair.position).setY(1.05);
-      lamp.intensity = at.light * here * (2.6 + 0.25 * b1);
       const [mx, mz] = [mix(a.x, pair.position.x, 0.42), mix(a.z, pair.position.z, 0.42)];
       pool.position.set(mx, 0.012, mz);
       pool.scale.set(4.6, 3, 1);

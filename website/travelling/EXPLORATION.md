@@ -59,6 +59,44 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 237 · What there is to make before there is a picture (2026-12-26)
+
+What must a phone fetch, and how long until the film is there? Fetching is fine: about 530 kB, and the first words are there after a second (a processor four times slower, half of 4G). The film came only after ten.
+
+- Much of that was our own: every shape is worked out in JavaScript before the first picture. A third of that is gone (1.66 to 1.06 s here, without drawing). Not one pixel is another.
+- The same thing was made over and over: two of each kind of passer in the building and a third in the corridor (`passers.js`, `once`), nine doors, four windows, the frames of the portraits. Now each is made once, and the others are the same shape.
+- The glove took 200 ms: a million times `Math.hypot`, which is slow. Written out: half.
+- The measuring panel (`perf.js`) was fetched by every visitor. Now only with `?perf`.
+- **Dead end:** for the glove, skipping the empty air in blocks. Sorting out the blocks cost what it saved.
+- **Learnt:** "the same" is not quickly the same. The canvas of a portrait takes its colour from who is on it, and for a moment all had the first one's. Compare point by point, not by eye.
+- What is left of the wait is mostly the first drawing. In software here that is slow, on a real phone we do not know: `?perf` can say.
+- Merged: performance 4 (a shadow is made soft only where there is one).
+
+### 236 · The line, everywhere; and five recordings (2026-12-26)
+
+- The line of 235 in the twenty-four pictures it had not been looked at in (every question at another unit, too): good in all, near, far, small and in a crowd. Nothing changed.
+- **Dead end:** `units` is twice as heavy as any other slide, as five recordings run in it. Fewer? No: each hospital has its own hands in it, that is what the slide says. How often the small ones are drawn is the engine's: passed on.
+- Merged: performance 3 (on a phone the recording on a screen is drawn every other frame, also while it is carried).
+
+### 235 · A line as thick as they are (2026-12-26)
+
+The owner: "The outlibe stroke doesnt scale in distance/depth". Right: 3.4 px round everybody, whether they stood before us or at the end of the corridor. Whoever is far off was drawn with a felt pen.
+
+- Now it is a thickness in the room (`outline.js`, `THICK`): their 3.4 px at the distance it was chosen at (`LINE.at`), finer further off, and with the size of the person, so also in the little rooms of the fork.
+- The first go was exact both ways, and up close that was wrong: a band round the head before the camera, and round the hands in a close-up it came loose of them. So nearer than that it grows, but slower (`LINE.near`).
+- Never under 0.9 px, or it breaks up.
+
+### 234 · Two lamps out, one shadow kept (2026-12-26)
+
+The performance session found that three.js makes every material anew for another *number of lamps*, took one out itself, and asked about two in our scenes.
+
+- **`shown`: gone.** With and without, side by side: a slightly softer shade at two people's feet, in two units, nothing in the others. The patch of light on the floor was drawn already, and stays.
+- **`kept`: nearly thrown away as well.** At twelve moments it showed once. But those began at two seconds, and the day is over by then: from 0.6 on its shadow swings right across the floor, and that *is* the day.
+  So the shadow stayed and the lamp went: `film/shade.js`, one plane on the floor that looks towards the light from every point and asks what is in the way (boards and balls). Compared at ten moments: the same sweep, a little softer at its far end.
+- Shader programs over the whole film: 236, then 194 (theirs), now **109**; 49 made while something moves, now 15. In `kept` one shadow less to draw as well.
+
+**Learnt:** before throwing something out, look at the moment it was made for.
+
 ### 233 · And who wanders about? (2026-12-26)
 
 232 was measured forwards, in one unit. A visitor goes back, skips, and asks all four. `travelling-memory.mjs --wander`: the story, every question at every unit with the fork in between, the

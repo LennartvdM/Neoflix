@@ -7,16 +7,22 @@
  * in any scene: cel.js lays it round who is to be seen for as long as the drawing takes. So
  * nothing that walks through a scene (what fades, casts, or is measured by scripts/travelling-*) finds it.
  *
- *   LINE.wide                how wide, in px on a picture 620 high. 0: none at all
+ *   LINE.wide                how wide, in px on a picture 620 high, round somebody who stands `LINE.at` away. 0: none at all.
+ *                            It is as thick as a thing is, not as a pen is: further off it is thinner, nearer thicker, and round
+ *                            somebody small it is small (the owner, 2026-12-26: it "doesnt scale in distance/depth"). Never under `LINE.least`
+ *                            px; and nearer than `at` it grows slower than they do (`LINE.near`: 1 as fast, 0 not at all), or it is a band, and comes loose of a hand in a close-up
  *   lined(mesh, material, on)  this has a line, of that material's colour, whatever that becomes later.
  *                            `on` (one of ON): it lies on something else, and has a line only where that is not right behind it
  *   crowded(mesh, { on, pale })  the same for many in one mesh: of each their own colour; `pale`: it is the lighter one of a head or a hand
- *   const lines = outlines(); lines.round(scene, camera, high); … ; lines.off()
+ *   const lines = outlines(); lines.round(scene, size, high); … ; lines.off()
  */
 import * as THREE from 'three';
 import { HAZE, TELLS, telling } from './haze.js';
 
-export const LINE = { wide: 3.4, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string
+export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string
+
+/** The same, in the units of the room: what `wide` is there, at `at`. */
+const THICK = (LINE.wide / 620) * 2 * Math.tan((13 * Math.PI) / 180) * LINE.at; // (13: half of what the camera sees, `CAMERA_HOME.fov` in stage.js)
 
 const PALER = 0.72; // how much white there is in the colour of a head (kit.js)
 /** How far behind itself the line is of what lies on a head: a cap and its strings hardly (they also hang before a chair), a mask with its bands more. */
@@ -46,7 +52,7 @@ const vertexShader = `
   #include <clipping_planes_pars_vertex>
   uniform vec2 px;
   uniform vec3 tone;
-  uniform float back, paler;
+  uniform float back, paler, thick, usual;
   varying vec3 vTone;
   attribute float string;
   varying float vBack;
@@ -70,7 +76,11 @@ const vertexShader = `
     vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );
     gl_Position = projectionMatrix * mvPosition;
     vec2 out_ = ( projectionMatrix * vec4( normalize( normalMatrix * n ), 0.0 ) ).xy;
-    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * mix( 1.0, ${LINE.fine.toFixed(3)}, string ) * gl_Position.w;
+    // (px: one of them. How many: as thick as it is, that far away.)
+    float many = thick * projectionMatrix[ 1 ][ 1 ] / ( gl_Position.w * px.y );
+    if ( many > usual ) many = usual * pow( many / usual, ${LINE.near.toFixed(2)} );
+    many = max( many, ${LINE.least.toFixed(2)} );
+    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * many * mix( 1.0, ${LINE.fine.toFixed(3)}, string ) * gl_Position.w;
     vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - back, 1.0 );
     gl_Position.z = deeper.z / deeper.w * gl_Position.w;
     vBack = ( modelMatrix * vec4( transformed, 1.0 ) ).z;
@@ -105,7 +115,7 @@ export function outlines() {
       depthWrite: false,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
       vertexShader,
       fragmentShader,
     });
@@ -117,8 +127,9 @@ export function outlines() {
   };
   let [used, full] = [0, 0];
   let where = null;
-  const look = (o) => {
+  const look = (o, size = 1) => {
     if (!o.visible) return;
+    const big = o.name === 'person' ? o.matrixWorld.getMaxScaleOnAxis() : size;
     const { line } = o.userData;
     const { material: m } = o;
     if (line && !(m.transparent && m.opacity < 0.99)) {
@@ -133,12 +144,13 @@ export function outlines() {
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not: it leaves no depth.
       s.renderOrder = o.renderOrder + 2;
       s.material.uniforms.tone.value = line.color;
+      s.material.uniforms.thick.value = THICK * (many ? o.matrixWorld.getMaxScaleOnAxis() : big);
       s.material.uniforms.back.value = o.userData.lineOn;
       s.material.uniforms.haze.value = m.customProgramCacheKey() === 'haze' ? HAZE.much : 0;
       s.material.clippingPlanes = m.clippingPlanes;
       all.children.push(s);
     }
-    o.children.forEach(look);
+    o.children.forEach((c) => look(c, big));
   };
   return {
     all,
@@ -149,8 +161,10 @@ export function outlines() {
       scene.updateMatrixWorld();
       scene.matrixWorldAutoUpdate = false; // (it has just been done)
       look(scene);
-      const px = Math.max((LINE.wide * high) / 620, 1) * 2;
-      all.children.forEach((s) => s.material.uniforms.px.value.set(px / size.x, px / size.y));
+      all.children.forEach(({ material: { uniforms: u } }) => {
+        u.px.value.set(2 / size.x, 2 / size.y);
+        u.usual.value = (LINE.wide * high) / 620;
+      });
       scene.children.push(all);
     },
     off() {

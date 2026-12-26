@@ -27,9 +27,11 @@
  * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
-import { HAIR, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3, PALM, asDrawn } from '../kit.js';
+import { HAIR, HEAD, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3, PALM, asDrawn } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
+import { makeShade } from '../shade.js';
 import { makeStand } from '../stand.js';
+import { thinker } from '../thinker.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
 import { overhead, plays, screenOf } from '../carry.js';
@@ -247,18 +249,11 @@ export default function kept({ scene }) {
   }));
   evening.renderOrder = 4;
   evening.frustumCulled = false;
-  const day = new THREE.DirectionalLight('#eaf4ff', 0);
-  day.castShadow = true;
-  day.shadow.mapSize.set(1024, 1024);
-  Object.assign(day.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 });
-  day.shadow.radius = 7;
-  day.shadow.blurSamples = 12;
-  day.shadow.bias = -0.0004;
-  day.shadow.normalBias = 0.02;
-  day.target.position.set(0, 0.6, 0);
-  day.shadow.autoUpdate = false;
-  group.add(sun, moon, evening, day, day.target);
-  const key = scene.children.find((o) => o.isDirectionalLight);
+  // All there is to see of their light is the shadow that goes round: that is drawn on the floor (shade.js), and there is no lamp.
+  const swings = makeShade({ boards: 2, balls: 2 });
+  const day = v3();
+  group.add(sun, moon, evening, swings);
+  const him = thinker(scene);
 
   // The other recording, and the beads it (or the first) becomes.
   const copy = screenOf(film, 1);
@@ -455,6 +450,7 @@ export default function kept({ scene }) {
 
       // A day, and a night.
       let high = 0;
+      let falls = 0;
       sun.visible = moon.visible = false;
       [[0.3, 2.0, sun], [1.9, 3.8, moon]].forEach(([from, to, one]) => {
         const k = clamp((t - from) / (to - from));
@@ -469,16 +465,12 @@ export default function kept({ scene }) {
         one.scale.setScalar(Math.max(seg(Math.sin(w), one === sun ? 0 : 0.2, one === sun ? 0.3 : 0.5) * here, 0.001));
         one.rotation.z = one === sun ? 0 : mix(0.75, 0.15, k);
         rays.rotation.z = -k * 1.1;
-        day.position.set(-Math.cos(w) * 11, 2.2 + Math.sin(w) * 8, -5.5);
+        day.set(-Math.cos(w) * 11, 1.6 + Math.sin(w) * 8, -5.5);
       });
       const dusk = span(t, 1.4, 2.4, 2.8, 4.0) * here;
       evening.visible = dusk > 0.003;
       evening.material.uniforms.k.value = dusk;
-      if (!sun.visible && !moon.visible) day.position.set(-11, 2.2, -5.5);
-      day.castShadow = key?.castShadow ?? true;
-      day.intensity = (moon.visible ? 0.3 : 0.55) * high * here;
-      day.shadow.intensity = (moon.visible ? 0.7 : 0.95) * high * here;
-      day.shadow.needsUpdate = high * here > 0.003;
+      falls = (moon.visible ? 0.7 : 0.95) * high * here;
 
       // The other one.
       const { s } = at.copy;
@@ -569,6 +561,15 @@ export default function kept({ scene }) {
       cabinet.position.set(CAB.x + (1 - stays) * 3.2, CAB.y, CAB.z - 2.4 * back);
       grow(cabinet, seg(stays, 0.02, 0.6), CAB.s);
       drawer.position.z = 0.95 * at.tray;
+      const one = him.holds(group) ? him.was() : null;
+      const big = cabinet.visible ? cabinet.scale.x : 0;
+      const fore = (BOX.d / 2) * hero.s; // (the screen is the front of its box)
+      swings.falls({
+        from: day,
+        k: falls,
+        boards: [{ x: hero.x + Math.sin(hero.ry) * fore, y: hero.y, z: hero.z + Math.cos(hero.ry) * fore, ry: hero.ry, w: BOX.w * hero.s, h: BOX.h * hero.s, d: BOX.d * (hero.deep ?? 1) * hero.s }, big && { x: cabinet.position.x, y: cabinet.position.y, z: cabinet.position.z + (CAB.d / 2) * big, w: CAB.w * big, h: CAB.h * big, d: CAB.d * big }],
+        balls: one?.size > 0 ? [[one.x, HEAD.y * one.size, one.z, HEAD.r * one.size], [one.x, 0.4 * one.size, one.z, 0.33 * one.size]] : [],
+      });
 
       // Vienna.
       const vie = run(1).p;
