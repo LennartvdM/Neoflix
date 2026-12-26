@@ -229,9 +229,10 @@ export default ({ scene }) => asked({
     const loads = makeLoads(group, people);
     const horn = makeHorn();
     group.add(horn);
-    return (s, { much, clock }) => {
+    return (s, { much, clock, far }) => {
       loads.draw(s.load, clock, much);
-      horn.draw(s.horn, much);
+      // (It stands in the room, as they do: it came gliding along through the hall, all by itself.)
+      horn.draw(far ? { ...s.horn, at: [s.horn.at[0] + far, s.horn.at[1], s.horn.at[2]] } : s.horn, much);
     };
   },
 });

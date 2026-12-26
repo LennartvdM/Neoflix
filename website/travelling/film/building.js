@@ -37,6 +37,8 @@ const WALL = { z: -6.6, d: 0.5, h: 7.4 };
 const FLOOR = 7.9; // from one floor to the next
 const ABOUT = 7; // how many are on their way between two places
 const FREE = [-5.5, -1.6]; // the floor they have, from the ones along the wall to where the screen comes by
+/** Between the questions the recording is pushed along, and whoever does that goes round the back of it: there they leave him that much. (He walked through a bed, a child, a colleague.) */
+const PUSHED = -3.5;
 const WORDS = { left: 8.6, right: 5.8 }; // how much of the wall is for the words, on their side of a place (to the right the window ends sooner)
 const SEEN = [-14, 11]; // what of it can be in the picture
 
@@ -127,6 +129,7 @@ function along(seg, floor) {
   }
   // And who is on their way: one of a kind, each on a piece of floor of their own, which nobody
   // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
+  const nearest = seg.names.some((name) => asked.includes(name)) ? PUSHED : FREE[1];
   const who = Object.keys(KINDS);
   const from = Math.floor(r(40) * who.length);
   // Near, they are about at the place itself, well behind who stands there.
@@ -140,7 +143,7 @@ function along(seg, floor) {
     const { pace, takes: [wide, long] } = KINDS[kind];
     const places = [];
     for (const far of pace ? [5, 4, 3, 2.2, 1.5] : [0]) {
-      for (let z = FREE[0] + wide; z <= FREE[1] - wide + 0.01; z += 0.2) {
+      for (let z = FREE[0] + wide; z <= nearest - wide + 0.01; z += 0.2) {
         for (let lo = starts + long; lo + far <= till(kind, z) - long; lo += 0.5) {
           const floor_ = [lo - long, lo + far + long, z - wide, z + wide];
           if (taken.every((o) => o[0] >= floor_[1] || o[1] <= floor_[0] || o[2] >= floor_[3] || o[3] <= floor_[2])) places.push({ lo, hi: lo + far, z, floor_ });
