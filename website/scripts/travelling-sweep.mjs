@@ -300,6 +300,13 @@ async function swipe() {
     await page.waitForTimeout(500);
     if (!(await page.evaluate(() => [...document.querySelectorAll('.trv-docs, .trv-docs > *')].some((e) => e.scrollTop > 100)))) found.push('swipe: the page as published does not scroll');
     if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: over the page as published it went somewhere');
+    // And with a finger to a source and back: what leads back has to be on the screen there.
+    await page.locator('.trv-console__switch button').first().tap();
+    await deepest(page);
+    await page.locator('.trv-words__under a[href^="/"]').first().tap({ timeout: 15000 });
+    await page.locator('.walk-card__back').tap({ timeout: 9000 }).catch(() => found.push('swipe: no way back from a source'));
+    await page.waitForTimeout(1500);
+    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: back from a source is not where it left');
   } catch (e) {
     found.push(`swipe: ${e.message.split('\n')[0]}`);
   }

@@ -7,6 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **Back from a source the film is built again** (250): 3.5 s here without a graphics card, and until then the words stand on grey. Keeping it alive costs a phone its memory; a still of the last picture, taken on leaving, would do.
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -59,6 +60,13 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 250 · A source was a one-way street on a phone (2026-12-26)
+
+Tapping "The guideline" under an answer opens the paper, and on a desktop the card you left comes along to lead you back. Below 600 px that card was switched off ("the browser's Back does the same"), from before a phone got the film. It is there now: a low strip along the foot with the
+answer's title, that stays where it is, for a finger cannot point at something sunk. Tried by tapping, there and back, to a paper and to a toolbox page. It lies on nothing one needs: both pages scroll on above it.
+
+The sweep's phone part now taps to a source and back too. It had only ever done that with a mouse, on a wide window. That is the second thing in a row (249) that no picture shows and one finger finds: what a phone can do is only tested by doing it.
 
 ### 249 · "As published" can be read on a phone, and scrolled (2026-12-26)
 
