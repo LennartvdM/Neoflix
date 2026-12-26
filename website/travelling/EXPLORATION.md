@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 221 · The calendars at "Kept for" (2026-12-26)
+
+**Looked at:** from one unit to the next, all 24 (0.05 s). The last kind of way that had not been filmed finely.
+
+**Seen:** at "Kept for", a calendar came in from the right and went behind the large screen to its place on the left; and from Philadelphia to Melbourne three calendars went past each other, to end up with one.
+**Now** what stands left of the recording comes up out of the floor on its own spot, and goes down into it (`rises` in kept.js), as the hall does in *room*; the right one still rolls, on its own side. Melbourne's stands where the
+second recording was: that is gone before it comes, and the other way round (`UP`).
+
+**Learnt:** the floor hides nothing, it is only its shadows: what goes under it needs a plane that cuts it off (room.js, building.js). Without it the calendar hung there below the picture.
+
 ### 220 · Back up through the story (2026-12-26)
 
 **Looked at:** the fourteen steps back in the story, eight moments each (0.05 s): nobody through anything, no empty screen, nothing that jumps. And in one go from the fork
