@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 227 · Does the picture say what the words say? (2026-12-26)
+
+226 found a joke that nobody could know was one. So all 32 answers next to their words, from 9 to 27 seconds: what is there to see for whoever has just finished reading? Thirty-one say it. One said something else.
+
+- **Philadelphia, how long do you keep it.** The words say 28 and 45 days; the calendars showed that for three seconds, and then stood at "1" and "1" for two thirds of the time, because the round began again before it rested. **Now** it rests on the answer (`HELD`): 28, and the recording gone; 45, and still there, with the parents' yes over it. Only then do both leaf back. The round in which the large one is the one that goes rests shorter: it is the one that is brought on. Leaving in that very moment looked at in six directions.
+- **The one still, for who wants no motion**: at *what do you record* it was taken in the middle of a dive into a camera, at three of the four; at *can the family see it* before the answer. `still` can now be a function of the unit, and it is the moment in which that unit's answer is on the picture.
+
+**Learnt:** a round that is told again has to rest on its last picture, not on its first one.
+
 ### 226 · Hurrying sideways: never an empty screen (2026-12-26)
 
 The impatient visitor of 224 and 225 again, now from unit to unit within a question: 32 walks through the collision logger, half a second to three seconds each. Nobody through anybody (one brush). But at *what is recorded* the large screen was empty, for up to four seconds, and the owner had said of that: "I don't understand why the screen mutes".

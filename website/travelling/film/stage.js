@@ -273,7 +273,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       leaving.forEach((s) => (on(s.name).group.visible = false));
       if (now && now.name !== name) on(now.name).group.visible = false;
       const s = on(name);
-      const t = s.still ?? s.journey + 2;
+      const t = (typeof s.still === 'function' ? s.still(unit) : s.still) ?? s.journey + 2; // (in a unit there is another moment that tells it)
       leaving = [];
       caught = null;
       now = { name, unit, prev: null, from: 0, start: 0, since: s.journey * 0.6 };
