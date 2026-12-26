@@ -1,6 +1,6 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { assetUrl } from '../../lib/utils/assetUrl';
-import { AREA, LASTS } from './opening.js';
+import { AREA, IN, LASTS } from './opening.js';
 
 /**
  * Opening.jsx: the first seconds of the film, before there is a film.
@@ -11,16 +11,17 @@ import { AREA, LASTS } from './opening.js';
  * when that has to be done again: scripts/travelling-opening.mjs.
  *
  * It goes first: public/travelling-start.js asks for it before the page has any code, and the film, which keeps the machine busy for
- * seconds, waits until it plays (`begun`).
+ * seconds, waits until they have all come in (`begun`: it plays; `calm`: they are there, or it is not going to play).
  *
  * `api`: `on()`: is there anything of it to be seen; `time()`: the second it is at; `gives()`: the film is there, it goes.
  * Not every browser can see through a video (Safari paints it a ground): it looks at a corner first, and there it stays away, and the
  * page opens as it did.
  */
 const AFTER = 400; // ms: the ring on the floor has begun to draw itself
-const MOST = 4000; // ms: the film waits no longer for it
+const MOST = 4000; // ms: the film waits no longer for it to begin
+const ENOUGH = 1500; // ms: it has begun to come in, and waits no longer until it can play to its end
 
-export default function Opening({ frame, w, h, light, api, begun }) {
+export default function Opening({ frame, w, h, light, api, begun, calm }) {
   const ref = useRef(null);
   const videoRef = useRef(null);
   const [is, setIs] = useState('waits'); // 'waits', 'plays', 'gone'
@@ -28,7 +29,8 @@ export default function Opening({ frame, w, h, light, api, begun }) {
   const turns = (to) => {
     isRef.current = to;
     setIs(to);
-    begun(to === 'plays');
+    if (to === 'plays') begun();
+    else calm();
   };
   useImperativeHandle(api, () => ({
     on: () => isRef.current === 'plays',
@@ -57,13 +59,23 @@ export default function Opening({ frame, w, h, light, api, begun }) {
         await video.play();
         if (!live || isRef.current !== 'waits') return video.pause();
         turns('plays');
+        clearTimeout(late);
+        const looks = () => {
+          if (!live || isRef.current === 'gone') return;
+          if (video.currentTime >= IN) calm();
+          else timer = setTimeout(looks, 60);
+        };
+        looks();
       } catch {
         off();
       }
     };
     const can = () => { timer ||= setTimeout(begins, Math.max(0, AFTER - (performance.now() - from))); };
-    const late = setTimeout(() => begun(false), MOST);
-    video.addEventListener('canplay', can);
+    const late = setTimeout(calm, MOST);
+    let some = 0;
+    const comes = () => { some ||= setTimeout(can, ENOUGH); };
+    video.addEventListener('canplay', comes);
+    video.addEventListener('canplaythrough', can);
     video.addEventListener('error', off);
     if (!video.src) {
       Object.assign(video, { muted: true, playsInline: true, preload: 'auto' });
@@ -72,12 +84,15 @@ export default function Opening({ frame, w, h, light, api, begun }) {
     Object.assign(video, { tabIndex: -1, disablePictureInPicture: true });
     ref.current.append(video);
     if (video.error) off();
-    else if (video.readyState >= 3) can();
+    else if (video.readyState >= 4) can();
+    else if (video.readyState === 3) comes();
     return () => {
       live = false;
       clearTimeout(timer);
       clearTimeout(late);
-      video.removeEventListener('canplay', can);
+      clearTimeout(some);
+      video.removeEventListener('canplay', comes);
+      video.removeEventListener('canplaythrough', can);
       video.removeEventListener('error', off);
       video.pause();
       video.removeAttribute('src');

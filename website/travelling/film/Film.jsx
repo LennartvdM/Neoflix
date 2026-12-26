@@ -52,11 +52,11 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const timeRef = useRef(0);
   const openRef = useRef(true);
   const bakedRef = useRef(null); // the opening as a video
-  const begunRef = useRef(null); // it plays, or it is not going to: only then does everything heavy begin
+  const calmRef = useRef(null); // everybody is in, or it is not going to play: only then does everything heavy begin
   const [baked, setBaked] = useState(false); // it plays
-  if (!begunRef.current) {
+  if (!calmRef.current) {
     let says;
-    begunRef.current = Object.assign(new Promise((on) => { says = on; }), { says: (plays) => { says(); if (plays) setBaked(true); } });
+    calmRef.current = Object.assign(new Promise((on) => { says = on; }), { says: () => says() });
   }
   const sceneRef = useRef(scene);
   sceneRef.current = scene;
@@ -68,7 +68,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   useEffect(() => {
     let live = true;
-    const video = begins && !still ? begunRef.current : null; // that goes first
+    const video = begins && !still ? calmRef.current : null; // that goes first
     Promise.all([video, settled()])
       .then(() => (live ? Promise.all([import('./stage.js'), import('./scenes/index.js')]) : []))
       .then(([stage, scenes]) => {
@@ -335,7 +335,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         </svg>
       ) : null}
       <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
-      {first && !still ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={begunRef.current.says} /> : null}
+      {first && !still ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={() => setBaked(true)} calm={calmRef.current.says} /> : null}
       {at ? (
         <div
           className={`trv-gleam${plays || baked || !shown || !begins ? ' gone' : ''}`}
