@@ -25,7 +25,7 @@
  *
  * Everything but `at` and `on` is a share of the stage. Node-safe.
  */
-import { STAGE, VIEW } from './world.js';
+import { LYING, STAGE, VIEW } from './world.js';
 import { H, standing } from './film/wall.js';
 
 // Beside the picture, on either side of it; and over it.
@@ -120,7 +120,7 @@ const BESIDE = { 'kept:0': [8.9, 0.45], units: [9.5, -0.35] };
 /** A phone on its side: the words down the side they are on anyway, the picture in what is left. */
 function lying(scene, story, unit) {
   const [wide, aside] = BESIDE[scene] || BESIDE[`${scene}:${unit}`] || SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
-  const column = Math.round(Math.min(470, STAGE.w * 0.36));
+  const column = Math.round(Math.min(470, STAGE.w * (STAGE.w < LYING.tight ? 0.4 : 0.36)));
   const right = sideOf(scene, unit) === 'right';
   const [top, foot] = [story ? 20 : VIEW.top, story ? STAGE.h - ({ yours: 216, fork: 58 }[scene] || 20) : VIEW.bottom];
   const room = STAGE.w - column - 60;

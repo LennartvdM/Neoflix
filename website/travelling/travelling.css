@@ -937,6 +937,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
 .lying .line .trv-console__ask h2 { font-size: 23px; }
 .lying .line .trv-console__ask b { font-size: 15px; }
+.lying.tight .line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }
+.lying.tight .line .trv-console__ask h2 { font-size: 17px; line-height: 1.1; white-space: normal; text-wrap: balance; }
 .lying .line .trv-console__units { left: auto; right: 124px; top: 13px; gap: 2px; }
 .lying .line .trv-console__units button { font-size: 16.5px; padding: 7px 13px; }
 .lying .line .trv-console__units button.all { margin-left: 2px; }
@@ -955,10 +957,15 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .trv-section.tower .trv-section__room { padding: 2px 5px; border-bottom-width: 3px; }
 .lying .trv-section.tower .trv-section__room > span { padding: 1px 8px; font-size: 16.5px; line-height: 1.05; }
 .lying .trv-section.tower .trv-section__room.open > span { font-size: 19px; border-radius: 12px; }
+.lying.tight .trv-section.tower .trv-section__room > span { padding: 0 5px; font-size: 14.5px; line-height: 1.04; }
+.lying.tight .trv-section.tower .trv-section__room.open > span { font-size: 17px; }
+.lying.tight .trv-sign__tag { font-size: 13px; }
 .lying .trv-laid__title { font-size: 15.5px; }
 .lying .trv-laid__card { padding: 0 12px 0 14px; }
 .lying .trv-laid__card b { font-size: 18px; line-height: 1.1; }
 .lying .trv-laid__card small { display: none; }
+.lying.tight .trv-laid__card { padding: 0 8px 0 11px; }
+.lying.tight .trv-laid__card b { font-size: 15.5px; line-height: 1.08; }
 .lying .trv-wayin.closing .trv-wayin__on { left: 44px; bottom: 30px; transform: none; }
 /* Where to next is a swipe there, as upright. */
 .lying.touch .trv-sign { display: none; }
