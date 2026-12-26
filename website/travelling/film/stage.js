@@ -20,7 +20,9 @@ import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
+import { gloves } from './hands.js';
 import { hazed } from './haze.js';
+import { headcam } from './headcam.js';
 import { softens } from './soften.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
@@ -218,8 +220,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
       renderer.compile(scene, camera);
       renderer.getContext().flush();
     },
-    /** And meanwhile who comes into it is made: that is our own work, and the machine has its own. */
-    makes: (name) => void on(name),
+    /** And meanwhile who comes into it is made: that is our own work, and the machine has its own. One after another: a swipe in between is heard. */
+    makes: (name) => [gloves, () => void headcam(scene), ...(name === SCENES.story[0] ? [() => headcam(scene).walks()] : []), () => void on(name)],
     /** The same for who comes into it, and for the picture in the picture. */
     films() {
       const s = on(now.name);
