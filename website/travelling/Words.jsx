@@ -81,6 +81,9 @@ function Moment({ film }) {
   );
 }
 
+/** Where the labels of a place stood last: who leaves it leaves them there. (What goes is drawn anew, and without this they all lay in the corner.) */
+const STOOD = {};
+
 /**
  * One place's words. `cue` is how many of its cues have gone by: 1 the
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
@@ -105,6 +108,7 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
   // What is said at a thing in the scene goes where that goes.
   const labels = at.on && said.parts;
   const labelRef = useRef([]);
+  const stood = (STOOD[name] ||= []);
   useEffect(() => {
     if (!labels || gone) return undefined;
     let raf = 0;
@@ -122,7 +126,9 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
         if (over > 0) p.x += free * over;
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
         // The camera may leave a thing behind; its words go before they are cut off.
-        el.style.setProperty('--seen', Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 60)).toFixed(2));
+        const seen = Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 60)).toFixed(2);
+        el.style.setProperty('--seen', seen);
+        stood[n] = { transform: el.style.transform, '--seen': seen };
       });
     };
     tick();
@@ -227,7 +233,7 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
-        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, ...(gone ? stood[n] : null) }}>{part}</p>
       )) : null}
       {opens && said.forks ? opens.map((_, n) => (
         <button

@@ -60,6 +60,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 256 · The same, in a window beside the chat (2026-12-26)
+
+The slow-motion check of 255 was only done on a phone. Now at 927 px wide, as the owner has the preview. Expected: some of the same. Found:
+- Labels that belong to a thing in the scene ("Before recording." "After it.") jumped to the top left when you left, and lay over each other there
+  for a second: what goes is drawn anew, and did not know where they had stood. Now it does (`STOOD` in `Words.jsx`). In every window, since long.
+- "Show what you see." came while a door swung by behind it: 1.2 s later now, everywhere (`rounds` in `captions.js`), not only upright.
+
+Left as it is: in a wide window the old words go out with their room, so at the edge they are cut while they fade; that is them leaving. And the
+corridor goes on behind the words of `rounds`; the light behind them is enough.
+
 ### 255 · Words on a phone, on the way (2026-12-26)
 
 The owner: "phone copy text doesn't fit well especially during the travels", and "the travels are fast so you might miss them in storyboard".

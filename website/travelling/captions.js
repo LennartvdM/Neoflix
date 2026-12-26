@@ -45,7 +45,7 @@ const STORY = {
   // What is asked is asked with the thing held out.
   offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 0.3] },
   // In the corridors the floor is the one quiet thing.
-  rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.92, 0.36, 'bottom'], at: [-0.6, 1.2] },
+  rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.92, 0.36, 'bottom'], at: [0.6, 1.6] }, // (first it turns off a wall full of doors)
   // Said while you see it being done; and then it is up there, out of the head.
   onfilm: { film: [0.6, 0.5, 0.88], words: [0.05, 0.4, 0.27, 'middle'], at: [-5.2, 0] },
   desk: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 1.4] },
@@ -108,9 +108,9 @@ const SIDES = {
 
 /**
  * On the way the picture is all over the window, also where the words come: so upright they wait until it is as good as in its place.
- * `offer` is in the room one is in already; in `onfilm` it is there as soon as what they see has become a screen; `rounds` first turns off a wall full of doors.
+ * `offer` is in the room one is in already; in `onfilm` it is there as soon as what they see has become a screen.
  */
-const EARLY = { offer: -3, onfilm: -2.2, rounds: 0.6 };
+const EARLY = { offer: -3, onfilm: -2.2 };
 const waits = (scene, [words, turn] = [-0.6, 0.5]) => [Math.max(words, EARLY[scene] ?? -0.4), turn];
 
 /** Upright the film is at the top and the words are under it, wide. */
