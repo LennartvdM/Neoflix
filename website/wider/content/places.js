@@ -294,7 +294,7 @@ Leiden calls its sessions Neoflix, because the name has a positive ring to it. C
     title: 'Can two units watch together?',
     text: `Leiden and Vienna did, five times. They chose a procedure both do often, wrote down beforehand how each does it, and then watched one recording from each side in an online meeting of half an hour to an hour.
 
-They found nineteen differences. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were: Leiden stitches a breathing tube in place, Vienna tapes it, and both kept doing so after they had seen the other.
+The recordings showed things that comparing the guidelines hadn’t, such as how much attention there is for a baby’s comfort. In all they noted nineteen differences that mattered. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were: Leiden stitches a breathing tube in place, Vienna tapes it, and both kept doing so after they had seen the other.
 
 The recordings never left the hospital they were made in. Each side shared its screen, and patients were made unrecognisable first.
 

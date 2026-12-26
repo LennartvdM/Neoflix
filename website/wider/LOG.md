@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 35 · Why two units would watch, and not just compare guidelines
+
+From round 34: the recordings showed differences that comparing the guidelines had missed. It stands at "Can two units watch together?" now, where it is the reason to do it. **Kept.**
+
 ### 34 · The six introductions, by somebody who checks
 
 They are to be shown to the researcher, and only I had checked them. An independent reader put them beside the papers. The numbers held. **Kept**, all six rewritten where it was needed:
