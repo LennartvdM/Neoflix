@@ -7,6 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- The words that are ours (the eight `lead` lines, the buttons), read as a hesitant colleague would who has no time: plain, no riddles, nothing that sells. (The owner said this on 2026-12-26 about the prose of the wider site, as that session passed it on; not about the story, whose lines follow the owner's own outline and stay.)
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
