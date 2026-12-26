@@ -9,6 +9,33 @@ say much about filling in, too little about triangles, and nothing about how a p
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 
+## 4 · Soft only where there is a shadow (2026-12-26)
+
+**Expected:** the sheet the light draws its shadows on is twice as wide as an upright window sees, so half of it need not be drawn. **Built, and dropped the same round:** the part that
+can be seen, worked out exactly, was 86 to 97% of it. The light looks in at an angle: what is far to the left and what is near to the right lie at opposite ends. To the pixel the same, and nothing gained.
+
+**What it did show:** drawing who throws a shadow is cheap; making it soft afterwards is what costs, ten looks (on a computer 16) at every point of the sheet, twice. And most of it is
+empty floor. **Now** (`film/soften.js`) it is kept, while they are drawn, where on the sheet they are, and only those squares are made soft: 11% of the sheet in `moment`, 28% in `fork`,
+half in the picture in the picture. The rest gets one look instead of ten.
+
+| in software, ms a frame, in one go | `moment` | `desk` | `together` | `wider` | `units` | `fork` |
+| --- | --- | --- | --- | --- | --- | --- |
+| before | 129 | 124 | 126 | 122 | 313 | 140 |
+| now | 110 | 113 | 116 | 113 | 262 | 138 |
+
+A computer's window, where that sheet has four times as many points and is made at every frame: `moment` 607 to 375, `desk` 687 to 574. So this one is for an ordinary laptop too.
+Our own time: up to 0.3 ms more (`units` 2.6 to 2.9).
+
+**Compared:** 27 moments, upright and wide, the picture in the picture as large as the window as well: not one pixel is another.
+
+**Learnt**
+
+- The first try did the whole sheet all the same: the floor is on it too, and lies under everything. It has to be: a shadow is as soft as it is far from what it falls on. But a flat floor made soft is the same flat floor, so one look will do.
+- "Half of it is outside the window" was a guess in this log, two rounds long. It took ten minutes to count.
+- Two of the numbers were nonsense at first: measured while pictures were being made next to it. One thing at a time, when it is about time.
+
+**Next:** `units`, with five pictures at once. The story's session is fine with the three small ones being drawn less often, as long as every hospital keeps its own hands. After that the sheet of four samples.
+
 ## 3 · Every other frame, really (2026-12-26)
 
 **First, which part costs what** (in software, ms a frame, with that part left out):
