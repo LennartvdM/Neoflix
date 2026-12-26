@@ -59,6 +59,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 220 · Back up through the story (2026-12-26)
+
+**Looked at:** the fourteen steps back in the story, eight moments each (0.05 s): nobody through anything, no empty screen, nothing that jumps. And in one go from the fork
+to the peer: who and what you pass is another each time. **Nothing changed.**
+
+**Dead end:** a large screen that floats next to its own pole, from the fork back to *units*. Only in a strip with steps of 0.1; at 0.05, in five different visits, it hangs where it should. What a strip
+shows in a journey is not to be believed before it has been filmed finely.
+
 ### 219 · A screen that went blank as you left (2026-12-26)
 
 **Looked at:** the ways back to the fork, from all nine places, as 218 did for the ways out. Nobody in or under a room, and the numbered doors only where they fit.
