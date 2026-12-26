@@ -2,18 +2,19 @@
 
 The owner, 2026-12-26: *"The bigger heads intersect a lot, mostly with stuff they're holding or interacting with walking past. Lets delegate a
 session with a heartbeat but it can close if it has solved most of the egregious clipping. Though ideally with log tests, storyboards miss a lot."*
+And right after it: *"You only have to analyse head intersection."* So: heads, against everything. Not hands against props, not bodies against furniture, not tubes.
 
 Heads became 70% larger on 2026-12-25 (`BUILD`, `HEAD` in `film/kit.js`); the acting was made for small ones. This is one job with an end: a logger that
 sees it, the worst of it solved, and then this session switches its heartbeats off.
 
 ## 1. First the logger, then the repairs
 
-`scripts/travelling-clips.mjs` passes everywhere and is blind to this: to it a person is a round of 0.34 on the floor. It does not know heads, hands, props,
-furniture, seated crowds (drawn in one go), nor anything above the floor. (It did find the walking through each other, and it must stay good.) The owner has been here before: *"it also means I don't trust your intersect logger"*.
+`scripts/travelling-clips.mjs` passes everywhere and is blind to this: to it a person is a round of 0.34 on the floor, and a head reaches 0.43. It does not know heads,
+nor props, furniture and seated crowds (drawn in one go), nor anything above the floor. (It did find the walking through each other, and it must stay good.) The owner has been here before: *"it also means I don't trust your intersect logger"*.
 
 Make one that looks at the real shapes, e.g. `scripts/travelling-heads.mjs`. A way that should work: a head is a ball of a known size, so for every visible head, in its own
 measure, ask of every other thing in the picture whether a triangle of it comes inside, and how deep. Leave out what belongs to that head (cap, mask, ties, glasses, the
-camera on the forehead) by who it hangs from, not by a list of names. After that the same for bodies and hands against what is carried, tables, boards, screens, tubes, walls.
+camera on the forehead) by who it hangs from, not by a list of names. Heads against heads, too. That is all it has to know.
 
 - Prove it first: put a known bad case in front of it (a clipboard halfway in a head) and one that is only near, and see that it tells them apart. Then compare its worst ten with pictures.
 - It has to rank: how deep, how long, how large on the screen, and whether the camera can see it at all. The top of the list is the work. Many small touches are not.
@@ -25,8 +26,8 @@ camera on the forehead) by who it hangs from, not by a list of names. After that
 
 ## 2. What counts
 
-Egregious: seen by somebody who isn't looking for it. A thing through a face or a head, two heads in each other, a head through a board, a screen, a door frame or a wall, a hand inside a head, a tube through somebody.
-*"Grazes are fine"* (the owner, 2026-12-23): a cap that touches a shoulder for a moment, a hand that rests on what it holds, somebody sitting on their stool.
+Egregious: seen by somebody who isn't looking for it. Something they hold or work at through their face or head, two heads in each other when they pass, a head through a board, a screen, a door frame or a wall, a hand inside a head.
+*"Grazes are fine"* (the owner, 2026-12-23): a cap that touches a shoulder for a moment.
 
 ## 3. How to solve it
 
