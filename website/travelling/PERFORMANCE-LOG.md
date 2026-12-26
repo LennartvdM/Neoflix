@@ -10,6 +10,27 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 9 · The opening may begin (2026-12-26)
+
+**With round 241 of the story:** the first seconds are a video, and the film takes over under it. **Expected:** the film can be ready sooner. **Seen**, with a clock on every step (processor four times slower,
+4.5 Mbit/s): the video was there after 2.7 s and began after 4.8. Two blocks of our own work, 1.1 and 1.5 s, stood before it: a video goes on by itself, but it has to be *begun* by a page that is free.
+
+**Now** the heavier of the two (making who comes into the scene) waits until the video is to be seen, 1.5 s at most (`LETS` in `Film.jsx`, `comes` in `Opening.jsx`).
+
+| seconds after opening the page | before (8 times) | now (6 times) |
+| --- | --- | --- |
+| somebody in the picture | 4.5 to 5.1 | 2.8 to 3.2 |
+| the film takes over | 9.4 to 11.1 | 9.1 to 11.6 |
+
+**Looked at** as pictures of the screen, not of the page: people come in at 3.8 s where there was only the ring, and they keep moving through the block after that. Opened in the usual four ways; and what is baked still is what the film shows (0.14%).
+
+**Learnt**
+
+- First it worked every other time. The video played, but was not to be seen: what says so is drawn by React, and that came after the block. Now it is said at once, and it gets a quarter of a second.
+- A build made without `build-route-html.mjs` loads the film a second and a half later than the real one (what is to be fetched beforehand is written there). I compared the two and believed it for a moment.
+
+**Not nice yet:** the second line of words comes up in the middle of that block now, and hangs half blurred for about a second. Making the scene in three or four pieces would mend that.
+
 ## 8 · The later slides: hardly anything to win (2026-12-26)
 
 **From the owner**, passed on by the story's session: on the A25 "the only thing that loads slow is the start". That session is making an opening for it that is ready beforehand.

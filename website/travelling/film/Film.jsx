@@ -30,6 +30,7 @@ const GLIDE = 1.6;
 const FIRST = 'moment'; // the scene that is in the video
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+const LETS = 1500; // so long at most the heaviest of our own work waits for the opening to begin (ms): that could not, for as long as this took
 const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
 /** When the page has loaded, has its letters, and has nothing to do for a moment. */
 const settled = async () => {
@@ -74,7 +75,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         const first = [() => stageRef.current.begins(), () => stageRef.current.makes(sceneRef.current)];
         const waits = () => {
           if (!live) return;
-          if (first.length) {
+          if (first.length === 1 && bakedRef.current?.comes() && performance.now() - from < LETS) setTimeout(waits, 30);
+          else if (first.length) {
             first.shift()();
             setTimeout(waits, 0);
           } else if (stageRef.current.ready() || performance.now() - from > SHADERS) setReady(true);

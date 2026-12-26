@@ -10,22 +10,25 @@ import { AREA, LASTS } from './opening.js';
  * second the video is at. (The film knows no chance: at the same second it looks the same.) What it is baked with, and
  * when that has to be done again: scripts/travelling-opening.mjs.
  *
- * `api`: `on()`: is there anything of it to be seen; `time()`: the second it is at; `gives()`: the film is there, it goes.
+ * `api`: `on()`: is there anything of it to be seen; `comes()`: not yet, but it may be any moment, or it is only just coming up; `time()`: the second it is at; `gives()`: the film is there, it goes.
  * Not every browser can see through a video (Safari paints it a ground): it looks at a corner first, and there it stays away, and the
  * page opens as it did.
  */
+const SHOWS = 250; // ms: and this long it takes until it is really to be seen
 const AFTER = 1000; // ms: the ring on the floor has been drawn for the most part
 
 export default function Opening({ frame, w, h, light, api, onPlays }) {
   const ref = useRef(null);
   const [is, setIs] = useState('waits'); // 'waits', 'plays', 'gone'
   const isRef = useRef(is);
+  const beganRef = useRef(0);
   const turns = (to) => {
     isRef.current = to;
     setIs(to);
   };
   useImperativeHandle(api, () => ({
     on: () => isRef.current === 'plays',
+    comes: () => isRef.current === 'waits' || (isRef.current === 'plays' && performance.now() - beganRef.current < SHOWS),
     time: () => Math.min(ref.current?.currentTime ?? 0, LASTS - 1 / 30),
     gives() {
       if (isRef.current === 'gone') return;
@@ -49,6 +52,8 @@ export default function Opening({ frame, w, h, light, api, onPlays }) {
         if (corner.getImageData(0, 0, 1, 1).data[3] > 40) return off();
         await video.play();
         if (!live || isRef.current !== 'waits') return video.pause();
+        video.classList.replace('waits', 'plays'); // (at once: React may be a good while later, when there is much to do)
+        beganRef.current = performance.now();
         turns('plays');
         onPlays?.();
       } catch {
