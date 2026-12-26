@@ -66,7 +66,7 @@ First 257 looked at from the other side: every answer on a phone for ten seconds
 words is seen nowhere. What did stand out: what an answer says is 15 px, but its sources were 12 px on lines 17 px high, with a quarter of the
 screen empty under them. Measured in all 32 answers: they are now 14 px, and 28 to 34 px high to press, in most (the longest answer and the
 shortest windows a little less). Two answers got too long by it, both Leiden's; "More on this" goes where an answer is in parts on a low screen, so
-the sources are on one line, and beside three steps a quote keeps its small letters.
+the sources are on one line, and beside three steps a quote keeps its small letters. (Only where there is a finger: in a narrow window with a mouse the sign to the next one stands there.)
 
 ### 257 · And while you read (2026-12-26)
 
