@@ -89,7 +89,7 @@ const OPENS = 1.05;
 
 export default function onfilm({ scene }) {
   const group = new THREE.Group();
-  const real = broll('films', { h: 1.5 }); // beside them: somebody real, whose camera runs
+  const real = broll('films', { h: 1.35 }); // beside them: somebody real, whose camera runs
   const inner = headcam(scene);
   const who = thinker(scene);
   const lens = { ...inner, of: 'onfilm', on: false, whole: false };
@@ -122,7 +122,7 @@ export default function onfilm({ scene }) {
       const again = since - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
       real.plays(again ? e - AGAIN : now - 1.3, 1 - clamp(out * 4), !!left);
-      real.position.set(2.0, 1.35, -1.0);
+      real.position.set(2.5, 1.2, -1.0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);
       cam.dives = again || t > FRAME[0] ? 0 : seg(e, 0.2, 0.8);

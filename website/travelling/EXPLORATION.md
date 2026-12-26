@@ -60,6 +60,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 259 · Beside him, not behind him (2026-12-26)
+
+The story in the height the Claude app leaves on a phone (384 by 560), all fifteen stations twice: nothing cut off, nothing over anything. One
+thing: at "Explain what you do." the bit of real footage went behind his head and behind the recording he holds up, three pictures in one heap.
+It is a little smaller now and stands beside him (`onfilm.js`), in every window.
+
 ### 258 · What you press on a phone is as big as a finger wants (2026-12-26)
 
 First 257 looked at from the other side: every answer on a phone for ten seconds (half of them; the rest by the sweep). The ground under the
