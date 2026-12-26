@@ -1055,7 +1055,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
-        <button type="button" aria-pressed={published} tabIndex={tab} onClick={() => onPublished(true)}>
+        <button type="button" aria-pressed={published} tabIndex={tab} onClick={() => (setOpen(false), onPublished(true))}>
           As published
         </button>
       </div>
@@ -1075,7 +1075,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
         ))}
       </div>}
       <div className="trv-console__whole" inert={(hasWalked || films) && !shut ? undefined : ''}>{children}</div>
-      {narrow || !films ? null : <Moves tab={tab} />}
+      {narrow || !films || published ? null : <Moves tab={tab} />}
       {narrow ? null : (
         <button type="button" className="trv-console__more" aria-expanded={open} aria-label={open ? 'Fewer controls' : 'More controls'} title={open ? 'Fewer controls' : 'More controls'} tabIndex={tab} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1179,7 +1179,7 @@ function AsPublished({ question, onLeave }) {
             </li>
           ))}
         </ol>
-        <p className="trv-docs__back">Switch back: the same pieces, arriving around the one you are on.</p>
+        <p className="trv-docs__back">Switch back, and each unit answers it for you.</p>
       </div>
     </div>
   );

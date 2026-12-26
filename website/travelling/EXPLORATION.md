@@ -60,6 +60,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 248 · An answer without what was asked (2026-12-26)
+
+"All four" shows all 32 answers, and by its rows stood 01 to 08: "On one locked computer", 06. The names stand there now, the same as on the route ("Keeping it"), in every window; on the phone it costs the rooms four pixels each. The question you are at is in full in the panel.
+
+"As published" opened under a panel that stayed open over it: choosing it closes the panel now, and there is no pause button, for nothing moves. In a small window the way back lay over the units, and on a phone on its side it was nowhere; it stands in their place now (that page is about all of
+them). Its last line spoke of the old map ("the same pieces, arriving around the one you are on"); now "Switch back, and each unit answers it for you."
+
+The rooms being narrower, two answers have a shorter form there (`brief`): "Now they teach a course." and "We changed three things." At the place itself they are as they were.
+
 ### 247 · Three buttons nobody could have understood (2026-12-26)
 
 Under the little arrow in the panel stood "Next door", "Further on" and "Underneath": how deep you want to go at a place, from when the place was a card on a map. With the film all that comes by staying is the sources, a moment from the film and two signposts,

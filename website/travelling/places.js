@@ -454,6 +454,7 @@ export const QUESTIONS = [
     cells: [
       {
         h: "We do three things differently.",
+        brief: "We changed three things.",
         from: ["Paper 3"],
         b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. Later sessions showed us whether it held.",
         parts: ["We moved the gloves away from the sink.", "We gave commands one meaning.", "We take a time-out before procedures."],
@@ -473,6 +474,7 @@ export const QUESTIONS = [
       },
       {
         h: "Our recordings now teach a course.",
+        brief: "Now they teach a course.",
         b: "We made a 45-minute film of highlights for the advanced newborn resuscitation training. In 16 training days, an estimated 380 people saw it.",
       },
     ],
