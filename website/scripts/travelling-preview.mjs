@@ -14,9 +14,12 @@
  * it to serve them. That is for the preview only: the site hosts its own
  * fonts (CLAUDE.md, rule 7).
  *
+ * Beside it, and to be published with it, goes opening/ (film/Opening.jsx): in the file itself
+ * those videos would hold up what they are there to shorten. The page asks for the one it needs before anything else.
+ *
  * Not part of build.sh; nothing on the site uses it.
  */
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -41,6 +44,8 @@ const take = (path) => {
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
+const OPENING = ['phone', 'wide'];
+for (const name of OPENING) media[`videos/opening/${name}.webm`] = `opening/${name}.webm`; // the first seconds of the film (film/Opening.jsx)
 // And those of the photographs that it takes from the session film.
 for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
 
@@ -89,6 +94,16 @@ const js = text('.js').replaceAll('</script', '<\\/script');
 const page = `<title>Neoflix Travelling${perf ? ', measured' : ''}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+{
+  const name = matchMedia('(pointer: coarse)').matches ? 'phone' : 'wide';
+  fetch('opening/' + name + '.webm').then((r) => (r.ok ? r.blob() : null)).then((blob) => {
+    if (!blob) return;
+    window.__OPENING = { ['videos/opening/' + name + '.webm']: URL.createObjectURL(blob) };
+    if (window.__MEDIA) Object.assign(window.__MEDIA, window.__OPENING);
+  }).catch(() => {});
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
 <style>
 /* One look by design: the interface's own cold palette (website/travelling/travelling.css). */
@@ -103,9 +118,11 @@ ${text('.css')}
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>${perf ? 'window.__PERF = true; ' : ''}window.__MEDIA = ${JSON.stringify(media)};</script>
+<script>${perf ? 'window.__PERF = true; ' : ''}window.__MEDIA = Object.assign(${JSON.stringify(media)}, window.__OPENING);</script>
 <script>${js}</script>
 `;
 mkdirSync(dirname(resolve(out)), { recursive: true });
 writeFileSync(out, page);
+mkdirSync(resolve(dirname(resolve(out)), 'opening'), { recursive: true });
+for (const name of OPENING) copyFileSync(resolve(site, `public/videos/opening/${name}.webm`), resolve(dirname(resolve(out)), `opening/${name}.webm`));
 console.log(`travelling-preview: ${out}, ${Math.round(page.length / 1024)} kB, ${Object.keys(media).length} images and clips`);

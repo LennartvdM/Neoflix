@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 241 · The opening as a video, and the film takes over (2026-12-26)
+
+The owner, on their A25: "The only thing that loads slow is the start. What if appearance animation was a baked transparent video, while the real thing loads under it (but of course skipping the appearance)".
+
+- It need not even skip it. The film knows no chance: jumped to, a second looks exactly like the same second played up to (0.000% of the points different, at four moments). So it takes over **at the second the video is at**, in the middle of a movement if need be.
+- `scripts/travelling-opening.mjs` bakes it out of the film itself: people and shadows, without the room. Ten seconds, 0.6 MB for a phone, 0.9 MB for a wide window. `film/Opening.jsx` plays it, one second after the ring began to draw itself.
+- **Measured**, processor four times slower on half of 4G: somebody in the picture after 3.6 s, was 12.0. The film takes over at 12.
+- The takeover, frozen at the same second on both sides: only a hair along the edges differs.
+- Found on the way: a general rule narrowed the video by 4% on a phone; the first picture of the film had no shadows there (they are drawn every other time); and whoever scrolled on early saw everybody twice, as long as the one faded and the other walked.
+- Whoever scrolls on during the video takes them along: the film has them exactly there, and goes on.
+- Safari paints a ground under such a video. It looks at a corner first, and there it opens as it did.
+- **Costs:** when somebody's looks change, or this scene, it has to be baked again.
+
 ### 240 · The answers against their sources, once more (2026-12-26)
 
 239 found a wrong fact that 207 had missed. So every answer again, line by line beside the four units' own pages, and beside the paper itself where it is from one.
