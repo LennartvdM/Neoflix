@@ -7,7 +7,7 @@
 export const SHEETS = {
   'first-look': {
     title: 'Questions for a first look',
-    use: 'For the chair, with the people in the recording. Watch it once without stopping, then go through these. You don’t need all of them.',
+    use: 'For the chair, with the people in the recording. Watch it once without stopping first. You won’t need all of these.',
     parts: [
       { name: 'While you watch', lines: ['What stands out to you?', 'What went well?', 'Is there anything you hadn’t noticed at the time?'] },
       { name: 'What the camera missed', lines: ['What was going on that we can’t see here? How busy was it, what time of day, who had just left?'] },
@@ -27,7 +27,7 @@ export const SHEETS = {
       { name: 'During', lines: ['Begin with what went well.', 'Ask people who haven’t spoken yet what they saw.', 'If a remark gets personal, step in straight away and ask for it to be put as an observation or a question.'] },
       { name: 'The last five minutes', lines: ['Sum up what was said.', 'Ask what we can conclude from this.', 'Agree on who takes each point further.', 'Ask everybody to fill in the questions afterwards, before they leave.'] },
     ],
-    note: 'What matters most is that people are willing to come back, and to be recorded again.',
+    note: 'A session went well if people are willing to be recorded again.',
     from: ['level-2-in-action/11.-lets-neoflix/11.3-tasks-of-the-chair', 'level-2-in-action/11.-lets-neoflix/11.2-a-safe-learning-environment', 'level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session'],
   },
   afterwards: {
@@ -38,12 +38,12 @@ export const SHEETS = {
       { name: 'From 1 (not at all) to 5 (completely)', lines: ['I felt safe enough to say what I thought.', 'I had enough opportunity to speak.', 'We kept to the rules for feedback.'] },
       { name: 'In your own words', lines: ['What did you learn from this session?', 'What went well, and what could be better?', 'What would you like to see next time?'] },
     ],
-    note: 'Compare what people say they learned with what you thought the session was about. A low score on the first question deserves attention even if it comes from one person.',
+    note: 'Compare what people say they learned with what you thought the session was about. Take a low score on safety seriously, even if it’s only one.',
     from: ['level-2-in-action/11.-lets-neoflix/11.4-unlocking-insights'],
   },
   proposal: {
     title: 'A proposal for your management',
-    use: 'For a trial with one procedure. The text can go in as it is; what is left open is for your own hospital to decide, and it is better to settle that now than after the first recording.',
+    use: 'For a trial with one procedure. Use the text as it is. What’s open is for your own hospital to decide, before the first recording.',
     parts: [
       { name: 'What we want to do', lines: ['We would like to record a procedure, watch the recording with the people who were there, and discuss it in a short session with doctors and nurses. The aim is to learn from how we work. Recordings will not be used to assess anybody.'] },
       { name: 'How it goes', lines: ['Everybody in the team is told about it beforehand, and taking part is voluntary.', 'We ask before recording. If somebody would rather not, we don’t record.', 'The people in the recording see it first, and decide whether it can be shown.', 'A session takes half an hour, at a time that suits doctors and nurses.', 'What comes out of it is written down, and somebody follows it up.', 'If something goes wrong during a procedure, it is reported in the usual way, whether or not there is a recording.'] },

@@ -25,6 +25,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 39 · The rest of it
+
+`what-changed`, the sheets' introductions and the six papers, for the same reader. In the papers the field's own terms are back (apnoeic, tidal volume, single centre): I had translated them for somebody who isn't there. **Kept**, a third shorter.
+
+**Next:** somebody reads all of it as an attending and as a charge nurse.
+
 ### 38 · For somebody with two minutes
 
 The owner: *"They're peers. They're academic and medical colleagues. They're Roby or Dana from the pitt. They have no time for tech startup bravado."* All eighteen plain pages written again: the answer first, their own terms (MIST, desaturated, adherence), the doubt where it belongs, and

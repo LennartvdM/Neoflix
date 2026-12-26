@@ -227,9 +227,9 @@ It works the other way as well. Parents told the team in Leiden what they had ne
   },
   'what-changed': {
     title: 'What changed because of it?',
-    text: `In nine months Leiden noted 120 things that could be better. Most were small, and seven in ten were colleagues doing the same thing in a different way. Those went round as tips.
+    text: `Leiden noted 120 points in nine months. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips.
 
-The rest led to training, to a change in a protocol or a piece of equipment, or to a question for somebody else. Twenty-five of them came back on a later recording and needed another round. A later recording also shows whether a change has held.`,
+The rest led to training, a change in a protocol or equipment, or a question for an expert. Twenty-five came back on a later recording and needed another round.`,
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6', 'units'],
   },
