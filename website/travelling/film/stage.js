@@ -43,10 +43,12 @@ export const BACK = 2.4;
  */
 const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
 
-export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
+/** `checks`: asks of every shader whether it is right, and stands still until it knows. For scripts; on the page `ready` waits, and nothing else has to. */
+export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}) {
   // (No samples of its own: whatever comes here was drawn on a sheet that has them, cel.js.)
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setClearAlpha(0);
+  renderer.debug.checkShaderErrors = checks;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -204,6 +206,24 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       renderer.compile(s.lens.scene, s.lens.camera);
       renderer.setRenderTarget(null);
     },
+    /** Before anything is drawn: has the machine make the shaders of the empty room, all at once and beside everything else. `ready` says when it has. */
+    begins() {
+      renderer.compile(scene, camera);
+      renderer.getContext().flush();
+    },
+    /** And meanwhile who comes into it is made: that is our own work, and the machine has its own. */
+    makes: (name) => void on(name),
+    /** The same for who comes into it, and for the picture in the picture. */
+    films() {
+      const s = on(now.name);
+      renderer.compile(scene, camera);
+      if (!s.lens) return;
+      renderer.setRenderTarget(s.lens.target);
+      renderer.compile(s.lens.scene, s.lens.camera);
+      renderer.setRenderTarget(null);
+    },
+    /** (Not every browser can say so of a shader: then it is once the machine has come past them all, `done`.) */
+    ready: () => api.done() && renderer.info.programs.every((p) => p.isReady()),
     /** Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. */
     warms() {
       const lens = on(now.name).lens;

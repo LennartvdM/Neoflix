@@ -26,6 +26,7 @@ import { ringIn } from './ring.js';
 const GLIDE = 1.6;
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
 /** When the page has loaded, has its letters, and has nothing to do for a moment. */
 const settled = async () => {
   if (document.readyState !== 'complete') await new Promise((on) => window.addEventListener('load', on, { once: true }));
@@ -46,6 +47,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const [plays, setPlays] = useState(false); // and its clock runs
   const timeRef = useRef(0);
   const openRef = useRef(true);
+  const sceneRef = useRef(scene);
+  sceneRef.current = scene;
   const playedRef = useRef('');
   const noneRef = useRef(onNone);
   noneRef.current = onNone;
@@ -59,9 +62,20 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       .then(([stage, scenes]) => {
         if (!live) return;
         const [{ makeStage }, { FILM }] = [stage, scenes];
-        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048 });
+        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048, checks: false });
         stageRef.current.thrift(isLight());
-        setReady(true);
+        // Its shaders are made while the page goes on (the ring turns): drawn at once, it stood still for each of them.
+        const from = performance.now();
+        const first = [() => stageRef.current.begins(), () => stageRef.current.makes(sceneRef.current)];
+        const waits = () => {
+          if (!live) return;
+          if (first.length) {
+            first.shift()();
+            setTimeout(waits, 0);
+          } else if (stageRef.current.ready() || performance.now() - from > SHADERS) setReady(true);
+          else setTimeout(waits, 30);
+        };
+        setTimeout(waits, 0); // (not in one go with the stage: a tap in between is heard)
       })
       .catch(() => live && noneRef.current());
     return () => {
@@ -177,14 +191,14 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const from = performance.now();
     // One thing at a time, and each until the machine has really done it
     // (`done`): what it is asked for it only puts in line, and says yes.
-    const first = [() => setOpen(true), () => stageRef.current.warms(), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
+    const first = [() => setOpen(true), () => stageRef.current.films(), () => stageRef.current.warms(), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
     let [seen, since, asked] = [0, 0, 0];
     const took = [];
     const looks = () => {
       raf = requestAnimationFrame(looks);
       const now = performance.now();
       if (now - from > OPENS.ever) return void setPlays(true);
-      if (!stageRef.current.done()) return;
+      if (!stageRef.current.ready()) return;
       if (first.length) first.shift()();
       else {
         since ||= now;

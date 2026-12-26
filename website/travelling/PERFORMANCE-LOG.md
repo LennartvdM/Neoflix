@@ -10,6 +10,32 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 6 · Standing still at the start (2026-12-26)
+
+**Seen first:** of our own time before the first picture (1.0 s here, after the story's session had already taken a third off it) a quarter was three.js asking every shader whether
+it had come out right, one by one, and standing still for each answer.
+
+**Expected:** ask nothing, have them all made at once, go on meanwhile, and the start is that quarter shorter, and more on a phone, which can make several at a time.
+
+**Three tries, on the built page, the processor four times slower:** first all shaders and then the film: the room was there a second *later* (6.0 s for 4.8). Then only those of the empty room first: still a
+second later, because the waiting was idle. Then the people made during that wait: as quick as it was.
+
+| eight openings, four each, seconds | before | now |
+| --- | --- | --- |
+| the longest it stands still, mean | 2.8 | 2.4 |
+| until somebody comes, mean | 7.9 | 7.4 (they differ by 1 to 2 from one to the next: no gain to speak of) |
+
+**Kept**, for the shorter blocks, and because every later slide has it too: what `prepare` had made is not asked about any more the moment it is first drawn. Scripts still ask (`checks`), or a broken
+shader would go by unseen; on the page the browser itself still complains.
+
+**Compared:** opened as the story, by a link to an answer, without motion, in a wide window, and by somebody in a hurry who goes on twice before it has begun. All of them come.
+
+**Learnt:** waiting without standing still is still waiting: it only helps if something else is done meanwhile. And the first figure, our own time with a card that does nothing, said a quarter less; the page said nearly nothing.
+
+**Not known:** the gain on the phone. Browsers there can be asked whether a shader is ready without standing still (`KHR_parallel_shader_compile`); the one in this container cannot.
+
+**Next at the start:** `warms`, the one block of 2.4 s that is left, in two or three pieces.
+
 ## 5 · One picture a frame (2026-12-26)
 
 **Expected:** `units` has five pictures of hands at once (four units' and a thought). On a phone they took turns by odd and even, so two or three of them in every frame, each with its own
