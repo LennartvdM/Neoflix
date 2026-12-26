@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 46 · A source by what it is
+
+After the story's round 246: "Toolbox 1.4" and "Paper 4" are our numbers, and the toolbox on the Studio's branch doesn't have them any more. Every source is called what it is now. Two studies that the text leans on weren't listed, den Boer 2018 (the legal side) and 2021 (parents). They are. **Kept.**
+
 ### 45 · Checked again after the rewriting
 
 Rewriting for the ear moves the meaning, so an independent reader put every page beside the papers once more. Seven small things, corrected. **Kept.** The sessions weren't "moved to the handover": the paper says an afternoon hour at which both could come, and the handover is only in the toolbox's sample
