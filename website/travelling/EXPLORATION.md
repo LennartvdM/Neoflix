@@ -7,7 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- The words that are ours (the eight `lead` lines, the buttons), read as a hesitant colleague would who has no time: plain, no riddles, nothing that sells. (The owner said this on 2026-12-26 about the prose of the wider site, as that session passed it on; not about the story, whose lines follow the owner's own outline and stay.)
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -35,7 +34,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
   with them for this too?
 - The new sentences of the story (round 47, and `notes` and `teach` in 61) are
-  Claude's, on your outline. So are the eight lines that lead in, and the answers, now in each unit's own "we" (117, 118): do the units agree to being paraphrased like that?
+  Claude's, on your outline. So are the answers (the eight lines that led in are gone, 229), now in each unit's own "we" (117, 118): do the units agree to being paraphrased like that?
 - "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
   among the eight questions; the researcher's film spends much of its time on
   both.
@@ -59,6 +58,17 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 229 · The question stands over its answer (2026-12-26)
+
+The reader the owner described for the wider site, as that session passed it on: colleagues, academic and medical, hesitant, no time. Our own words read as they would.
+
+- **The line over each answer was a riddle.** "Somebody goes first. The people in it." It was made in 117 to lead from one question into the next, and since the fork nothing comes before it (193 already had to cut the "then" and the "but" out of them). The question itself stood small in the bar at the top. **Now** the question is that line: "Who sees it first? The people in it." "Can the family see it too? No, not here." The answers did not change by a letter, and now they are answers. `lead` is gone.
+- **The bar** has the question's name while the words stand in the film, the same as on the wall and on the route; the question would be there twice. Stepped back, or without a film, it still is the question.
+- **Buttons:** "Back to the wall" is "Back to the questions" (it read like a back against one), "Start yourself" is "How to start".
+- Left alone: the story's sentences (the owner's outline), and every answer.
+
+**Learnt:** a short answer is only short next to its question. With something clever in between it is a riddle.
 
 ### 228 · The story next to its words, and without motion (2026-12-26)
 

@@ -26,7 +26,7 @@ export function saidAt(name) {
     scene: sceneOf(null, q),
     unit: u,
     tag: `${unit.name} · ${unit.where}`,
-    lead: QUESTIONS[q].lead,
+    ask: QUESTIONS[q].question,
     h: cell.h,
     b: cell.parts ? cell.all : cell.b,
     parts: cell.parts,
@@ -39,7 +39,7 @@ export function saidAt(name) {
 }
 
 /** The nine rooms of the fork: each question by its name, and one for whoever wants to begin. */
-const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'Start yourself', ask: 'How do we begin?' }];
+const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'How to start', ask: 'How do we begin?' }];
 const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
@@ -210,7 +210,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
     <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
-        {said.lead ? <p className={`trv-words__lead${on(1)}`}>{said.lead}</p> : null}
+        {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
         <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>
         {at.turn ? null : turn}
         {said.parts && !labels ? (

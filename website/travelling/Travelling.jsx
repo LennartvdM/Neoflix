@@ -988,7 +988,7 @@ function Provenance({ q, u, tab, onLeave }) {
  * keys, the route and the signposts; only a narrow window, which has
  * neither of the last two, gets buttons for it.
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1009,7 +1009,8 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
       </h1>
       <div className="trv-console__ask">
         <b>{number(q)}</b>
-        <h2>{question.question}</h2>
+        {/* Where the words stand in the film the question is among them, over its answer: then this is its name, as on the wall and on the route. */}
+        <h2>{asks ? question.short : question.question}</h2>
         {narrow ? (
           <span className="trv-console__steps">
             <button type="button" aria-label="Previous question" tabIndex={tab} onClick={() => onStep(-1)}>
@@ -1623,7 +1624,7 @@ export default function Travelling() {
                 </Link>
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'Start yourself' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].short.toLowerCase()}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
+                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].short.toLowerCase()}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
@@ -1637,6 +1638,7 @@ export default function Travelling() {
             u={u}
             narrow={flow}
             films={!noFilm}
+            asks={filmed}
             walked={flow || trail.length > 1}
             onStep={(d) => take('along', d, state)}
             onHome={() => toStory(0)}
@@ -1658,7 +1660,7 @@ export default function Travelling() {
           <Route q={q} u={u} asked={asked} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} />
 
           <div className="trv-sr" aria-live="polite">
-            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].lead} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
+            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
             {filmed ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
           </div>
         </div>
