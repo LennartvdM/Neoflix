@@ -259,9 +259,14 @@ function recorder(outer) {
   fill.position.set(3, 2, 4);
   const room = new THREE.Group();
   room.add(place());
-  const halls = corridors({ near: NEAR, end: END });
+  // The corridors are a third of all there is to be made: whoever begins the story has that done on its own (`walks`, stage.js); else whoever is in them first.
+  let halls_ = null;
+  const halls = () => {
+    if (!halls_) scene.add((halls_ = corridors({ near: NEAR, end: END })).group);
+    return halls_;
+  };
   scene.fog = new THREE.Fog('#d9e4f5', 60, 200);
-  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room, halls.group);
+  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room);
 
   // The table, the child, the thread and their own two hands: the same ones as always.
   const work = makeHero();
@@ -470,7 +475,7 @@ function recorder(outer) {
   };
   const roams = (clock) => {
     room.visible = false;
-    halls.roam(clock, walk);
+    halls().roam(clock, walk);
     lit(0, 0);
     const foot = steps(clock, -10, 1e9, STRIDE);
     beside.set(-walk.ahead.z, 0, walk.ahead.x);
@@ -552,11 +557,11 @@ function recorder(outer) {
     // The first may still be on its way in, through a door.
     const e = n || !entry ? Infinity : t - TAKE.there + entry.T;
     const enters = e < entry?.T;
-    halls.group.visible = false;
+    if (halls_) halls_.group.visible = false;
     room.visible = true;
     walk.inside = 1;
     if (enters) {
-      halls.enter(entry, e, clock, walk);
+      halls().enter(entry, e, clock, walk);
       room.visible = walk.open;
       lit(walk.turned, walk.inside);
     } else lit(0, 1);
@@ -766,13 +771,15 @@ function recorder(outer) {
       size.multiplyScalar(NOTE.on);
       return place.copy(notes[i].position).applyMatrix4(front.matrixWorld);
     },
+    /** Makes the corridors: they will walk about, before long. */
+    walks: () => void halls(),
     /** They walk about, and go on doing so. */
     roam(clock) {
       Object.assign(now, { clock, last: clock, roams: true });
     },
     /** They take the nearest door; gives how many seconds before second `TAKE.there` that is. */
     door(clock) {
-      entry = halls.door(clock);
+      entry = halls().door(clock);
       return entry.T;
     },
     /** Where on the screen the hand is right now. */

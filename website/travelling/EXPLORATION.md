@@ -67,6 +67,7 @@ The owner: "The video loads a few frames before it finishes", and then, of 242: 
 - **The video was over before the film was there**: ten seconds, and the film took over 2.5 s after that; so long they stood still. Now sixteen, 0.86 MB for a phone.
 - It also begins only when it expects to play to its end, or after a second and a half.
 - **Costs:** the film takes over about two seconds later than it did. Nobody sees that, unless they swipe in those seconds.
+- Merged after it: performance 10 (making the first scene in four turns: the longest block there 1.7 to 0.6 s). What is left on one core: the picture stood still for 2 s once, just before the film takes over, where the next scene is prepared in one go (`prepare`).
 - Merged: performance 9. Its own wait for the video (1.5 s at most) is not needed beside this one.
 
 ### 242 · In the right order (2026-12-26)

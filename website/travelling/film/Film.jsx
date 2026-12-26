@@ -78,7 +78,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         stageRef.current.thrift(isLight());
         // Its shaders are made while the page goes on (the ring turns): drawn at once, it stood still for each of them.
         const from = performance.now();
-        const first = [() => stageRef.current.begins(), () => stageRef.current.makes(sceneRef.current)];
+        const first = [() => stageRef.current.begins(), () => first.push(...stageRef.current.makes(sceneRef.current))];
         const waits = () => {
           if (!live) return;
           if (first.length) {

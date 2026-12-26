@@ -10,6 +10,28 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 10 · Who comes into it, in four turns (2026-12-26)
+
+**With round 242 of the story:** the video goes first, and the film is not even fetched before it plays. That does what round 9 did, and better: what 9 had for it is out again. Left were two blocks under the
+playing video, in which a swipe has to wait and the words hang half blurred: the film's own code, and making the first scene. This is the second.
+
+**Seen:** of that block a third is the corridors of the hospital, a quarter the shape of the gloves, the rest the recorder, and only a tenth the scene itself.
+**Now** (`makes` in `stage.js`) each has a turn of its own.
+
+| processor four times slower, 4.5 Mbit/s, four openings each | before | now |
+| --- | --- | --- |
+| making the scene: the longest it stands still | 1.6 to 1.7 s | 0.5 to 0.7 s |
+| the film takes over | 11.8 to 11.9 s | 11.3 to 11.9 s |
+
+**Tried and taken back the same round:** the corridors only when the third slide is on, for nobody walks there before the fourth. The film came 0.8 s sooner; and the third slide got a hitch of 0.7 s in the middle of its doings.
+The owner finds only the start slow: so not a hitch later for a second at the start, behind a video.
+
+**Also:** the shape of a glove is asked for at 112,000 points in the air. Where that is far from the hand it goes in larger steps now (`surface` in `hands.js`). The same shape to the last digit; it saves less than hoped, 152 to 139 ms.
+
+**Compared:** 12 moments through the first six slides, not one pixel is another. The four ways of opening.
+
+**Next:** the other block, 1.1 s: the film's code is read, and the stage made (the building with everybody in it, the light of the room). It can have turns too.
+
 ## 9 · The opening may begin (2026-12-26)
 
 **With round 241 of the story:** the first seconds are a video, and the film takes over under it. **Expected:** the film can be ready sooner. **Seen**, with a clock on every step (processor four times slower,
