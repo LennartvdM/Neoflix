@@ -70,15 +70,16 @@ wider site after it, with its text described for the Studio in `site.pages.js`. 
 (it compiles) and by me in a browser: the contents, a question, a sheet, `what-changed` and the wall of the story all work beside today's homepage, without errors. Page titles
 and the old toolbox addresses weren't part of that try.
 
-What (3) has to do there, from that try:
+**Rehearsed on 2026-12-26** (`wider/join/join.mjs`, on 5d6b5b1; run it again on a fresh checkout, it stops at the first thing that no longer fits). Both folders, with titles, addresses, the toolbox's
+new addresses, the font and the list of files that a new site doesn't get. The build passes, every link is walked, and 602 of the Studio's 605 tests pass. *Search & sharing* can still be saved: these pages' titles are a list
+of their own (`MORE_ROUTES` in `routeMeta.js`), beside `ROUTE_META` and not in it.
 
-- `ROUTE_META` stays plain data, or the Studio can't save *Search & sharing* any more. So these pages' titles get a list of their own that `build-route-html.mjs` reads, as
-  the papers have. Mind: the story finds out from `ROUTE_META` whether there is a page behind a question (`travelling/Words.jsx`), so it needs another way to know.
-- The headings' font, Space Grotesk, isn't on that branch: it has to come along in `shared/fonts.css` and `public/fonts/`. It was the only thing that looked different.
-- `wider`, `questions` and `sheets` reserved in `pages/toolbox/address.js`.
-- `WELCOME.mail` comes from `site.config.js`.
-- `wider/`, `public/wider/` and `wider-*.mjs` in the NEOFLIX list of `site-files.mjs`, so that a new site doesn't get them.
-- The old toolbox addresses through `movedPages.js`.
+What is left:
+
+- The three tests that fail are the story's: its words in the Studio's shape (the 24 places), and `OffscreenCanvas` in `travelling-slow.mjs`, a name that `known-names.test.mjs` doesn't know.
+- The line on an old toolbox page that leads to the newer answer (`from-toolbox.js` has the list): here it is in `composition/Page.jsx`, there it has to be made in `pages/toolbox/`.
+- `travelling/Words.jsx` looks in `MORE_ROUTES` instead of `ROUTE_META`; the script does that.
+- `/questions` and `/sheets` stay out of the sitemap (canonical at the homepage) until they are meant to be found.
 
 **How the text gets into the Studio:** not as form fields but as pages, `docs-content/pages/questions/<slug>.md`, with the real text editor, link checks, history and Word. That needs a
 hook in `pages/own/OwnPage.jsx` to draw them in this design; the Studio's session can build it once the platform is live. `content/places.js` is made for it already: a page is one markdown

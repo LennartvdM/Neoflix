@@ -8,13 +8,14 @@ import { LINE, NOTES, WHY } from '../wider/content/notes.js';
 import { CHANGED, DRAWN, OTHERS } from '../wider/content/what-changed.js';
 import { PAPERS } from '../wider/content/papers.js';
 import { publicationRecords } from '../pages/publications/records.js';
+import { SITE_URL } from '../shared/routeMeta.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="${/^\/(questions|sheets)\//.test(bit.to) ? `#${bit.to.replace('/questions/', '').replace('/sheets/', 'sheet-')}` : new URL(bit.to, 'https://neoflix.care')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
+const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="${/^\/(questions|sheets)\//.test(bit.to) ? `#${bit.to.replace('/questions/', '').replace('/sheets/', 'sheet-')}` : new URL(bit.to, SITE_URL)}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
 const nameOf = (n) => NAMES[n] || n;
 const known = GROUPS.flatMap((g) => g.places);
 for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Error(`${slug} is in no group`);

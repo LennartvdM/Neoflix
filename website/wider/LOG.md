@@ -25,6 +25,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 36 · The joining, rehearsed to the end
+
+After three rounds without anything worth changing in the text: what costs time later? Putting these pages on the Studio's version. So that was done, in a scratch copy, with a script that can do it again (`join/join.mjs`). **Kept.**
+
+- It builds, every link is walked, 602 of 605 of the Studio's tests pass, and the three others wait for the story's words.
+- What had stopped it before (with these pages in the list of titles the Studio could save no title at all) is solved by a list of their own.
+- One mistake of mine came out: the site's address typed in a script.
+
 ### 35 · Why two units would watch, and not just compare guidelines
 
 From round 34: the recordings showed differences that comparing the guidelines had missed. It stands at "Can two units watch together?" now, where it is the reason to do it. **Kept.**
