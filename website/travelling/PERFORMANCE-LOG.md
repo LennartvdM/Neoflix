@@ -10,6 +10,30 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 15 · Every head is one head (2026-12-26)
+
+**Expected:** a second less for who presses on at once, by leaving out what need not be there yet. **Looked, turn by turn:** nearly all of it has to be there; but most of it was made over and over. Every person had a body, a head and a cap of
+their own, worked out anew, and every rounded block, ball and pill as well.
+
+**Now** (`shape` in `kit.js`) a shape is made once, and whoever is of that shape has the same one; what `bake` makes lighter, too.
+
+| | before | now |
+| --- | --- | --- |
+| the page's own memory, after all 24 slides | 238 MB | 163 MB |
+| shapes on the card, `packet` / after all | 44 / 35 MB | 26 / 24 MB |
+| making `fork`, `kept`, `recorded` (ours, ms) | 425, 147, 184 | 284, 104, 165 |
+| making the first scene, mean of four | 508 | 396 |
+| pressed on after 1.5 s, waits (processor four times slower) | 5.9, 5.8 s | 5.7, 6.3 s |
+
+So: a third less memory, a fifth to a third less time for a slide to be made; and the wait after an early press **not** measurably shorter. (All of these are slower than in round 14, old and new alike: the container has its days.)
+
+**Compared:** 27 moments in all 24 slides, not one pixel is another; and what is baked still is what the film shows (0.14%).
+
+**A rule from now on:** nobody changes a shape that comes from `ball`, `pill`, `slab`, `rim`, `hoop` or `person`; whoever wants to, takes a `clone()`. Nobody did.
+
+**Tried and taken out:** having the shaders of both scenes made before one leaves. Half as many are left to be made at that moment (20 to 11), and it took as long. The 1.3 s right after leaving is the first picture as large as the
+window, painted without a card.
+
 ## 14 · Whoever goes on at once (2026-12-26)
 
 **From round 260 of the story** (the owner: "the text and its mask cover the travel right off the first walk"): who presses on before there is a film now waits for it, and does not leave without it. So how long the film takes is
