@@ -174,6 +174,23 @@ const found = [];
 const jobs = SCREENS.map(({ some }) => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u), skip: some && u !== 0 && u !== 1 + (q % 3) }))).filter((job) => !job.skip));
 let visited = 0;
 
+/** All there is at a place, at once: set by hand on the map; where the film plays, by the space bar. */
+async function deepest(page) {
+  const set = page.locator('.trv-console__depth button');
+  if (!(await set.count())) {
+    await page.evaluate(() => document.activeElement?.blur());
+    for (let i = 0; i <= DEPTHS.length; i += 1) await page.keyboard.press(' ');
+    return;
+  }
+  const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
+  if (await more.count()) {
+    await more.click();
+    await page.waitForTimeout(500);
+  }
+  await set.nth(DEPTHS.length - 1).click({ force: true });
+  if (await more.count()) await more.click();
+}
+
 async function visit(n) {
   const screen = SCREENS[n];
   const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch }, screen.film);
@@ -185,13 +202,7 @@ async function visit(n) {
     await page.goto(`${base}${to}`);
     await page.waitForTimeout(900);
     if (![question.short, question.question].includes(await page.locator('.trv-console h2').textContent())) found.push(`${at}: the address does not lead there`);
-    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
-    if (await more.count()) {
-      await more.click();
-      await page.waitForTimeout(500);
-    }
-    await page.locator('.trv-console__depth button').nth(DEPTHS.length - 1).click({ force: true });
-    if (await more.count()) await more.click();
+    await deepest(page);
     await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
     // On a busy machine the cards are still sliding out by then.
@@ -298,13 +309,7 @@ async function walk() {
     }
     const before = await state();
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
-    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
-    if (await more.count()) {
-      await more.click();
-      await page.waitForTimeout(500);
-    }
-    await page.locator('.trv-console__depth button').nth(2).click();
-    if (await more.count()) await more.click();
+    await deepest(page);
     await page.waitForTimeout(1000);
     await page.locator('.trv-words__under a[href^="/"]').first().click();
     await page.locator('.walk-card__back').click();

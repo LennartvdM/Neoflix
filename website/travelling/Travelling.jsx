@@ -700,11 +700,11 @@ function Slip({ source: [name, short], onLeave, style }) {
     <>
       <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
-      <b>{name}</b>
-      {short}
+      <b>{short}</b>
+      {name}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${name}, ${title}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${short}, ${name}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}
@@ -987,6 +987,9 @@ function Provenance({ q, u, tab, onLeave }) {
  * is a way walked to show in it. On and back are the wheel, the arrow
  * keys, the route and the signposts; only a narrow window, which has
  * neither of the last two, gets buttons for it.
+ *
+ * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
+ * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
 function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
   const question = QUESTIONS[q];
@@ -995,7 +998,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
   const [open, setOpen] = useState(false);
   const shut = !narrow && !open;
   return (
-    <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
+    <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${films ? ' films' : ''}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
         <button type="button" onClick={onHome} tabIndex={tab} title="Back to the start of the path">
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
@@ -1048,7 +1051,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           </button>
         )}
       </div>
-      <div className="trv-console__switch" role="group" aria-label="View" inert={hasWalked && (!shut || published) ? undefined : ''}>
+      <div className="trv-console__switch" role="group" aria-label="View" inert={(hasWalked || films) && (!shut || published) ? undefined : ''}>
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
@@ -1056,7 +1059,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
           As published
         </button>
       </div>
-      <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published || shut ? '' : undefined}>
+      {films ? null : <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published || shut ? '' : undefined}>
         <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
         {DEPTHS.map((level, i) => (
           <button
@@ -1070,8 +1073,8 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
             <span>{level.name}</span>
           </button>
         ))}
-      </div>
-      <div className="trv-console__whole" inert={hasWalked && !shut ? undefined : ''}>{children}</div>
+      </div>}
+      <div className="trv-console__whole" inert={(hasWalked || films) && !shut ? undefined : ''}>{children}</div>
       {narrow || !films ? null : <Moves tab={tab} />}
       {narrow ? null : (
         <button type="button" className="trv-console__more" aria-expanded={open} aria-label={open ? 'Fewer controls' : 'More controls'} title={open ? 'Fewer controls' : 'More controls'} tabIndex={tab} onClick={() => setOpen(!open)}>

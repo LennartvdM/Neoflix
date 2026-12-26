@@ -60,6 +60,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 247 · Three buttons nobody could have understood (2026-12-26)
+
+Under the little arrow in the panel stood "Next door", "Further on" and "Underneath": how deep you want to go at a place, from when the place was a card on a map. With the film all that comes by staying is the sources, a moment from the film and two signposts,
+within three seconds and by itself; on the phone not even the signposts. So where the film plays they are gone; the drawn map keeps them. What opens now has only what one may want there: the film or the toolbox as published, all 32 in small, and where the
+answer comes from. At once, not only after the first step: whoever opens it asks for it. On the phone it takes a fifth less of the picture.
+
+- Dead end: at 927 wide the wall of questions seemed cut off at the right. It had not arrived yet: at rest it fits, at every width from 760 to 1200. A picture taken nine seconds after a key is not a picture at rest here.
+
+### 246 · A source says what it is (2026-12-26)
+
+The same walk as in 245, now past the eight questions. Under every answer stood "**Paper 4** The guideline", "**Toolbox 10.1** Seven questions": our own numbering large and as the link, and what one gets to read small behind it. Turned round: what it is
+is the link, the number small behind it. Names that only said something next to their number say it by themselves now: "Making it safe" (was "Safe"), "Keeping it simple", "Seven questions to ask", "Running a session", "What staff make of it" (Paper 2), "Ethical dilemmas"
+(den Boer 2018; "No court case yet" was one line out of it).
+
+- On the map without WebGL these are little cards, and the names stuck out: two lines now. No check sees that; `scrollWidth` does. At 700 high there is room for one line under a moment from the film, so "Two units" stayed short.
+- For the Studio's branch: `under` has other names in `places.js`, and the stations have an `on` (245).
+
 ### 245 · The button says what you do (2026-12-26)
 
 Walked through the story as a visitor, on the phone's size, a picture per station. On six of the fifteen the button said "On", two fingers away from a pause button: that is a switch, on or off, and not "go on".
