@@ -59,6 +59,20 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 218 · Out of the fork by the ninth room (2026-12-26)
+
+**Seen**, by chance, on a photo of 217 taken too early: "0102030405060708" on the wall. On the way from the fork to the closing place the building hangs a door for
+every question that is passed: eight, on a wall with room for two or three, all into each other. It was so since the fork came (186).
+**Now** the numbered doors are there when all of them fit, and otherwise it is a wall like any other (`along` in building.js).
+
+**And then** on the strip of it: the ninth room comes forward, and the doctor comes up through its floor, his head on their side of it and his body under it; the one with the
+phone after him. They came in from the left, where that room is just then. **Now** he stands behind it, on the other side: it goes by, and leaves him there, already walking. The one with the
+phone waits until the room is gone. (`leftThere`, `waits` in yours.js; only from the fork.)
+
+The other eight ways out of the fork, on pictures: nobody in or under a room.
+
+**Learnt:** `travelling-clips.mjs` said "nobody through anybody", and was right: it looks at people, on the floor. A room that flies is neither. Every new way out of a place wants its own strip, fine enough (0.05 s).
+
 ### 217 · The browser at 200%, once more (2026-12-26)
 
 **Expected:** 172 (enlarged) and 173 (tab key, screen reader) are from before the fork. Does the fork hold?
