@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 239 · The strings are drawn (2026-12-26)
+
+The owner: "What if the capstrings are sprites. That may even look better as the 3d models look lame from the side anyway". Yes. Beside each other from all sides you saw it at once: from the side the two tubes were one behind the other, an insect's leg.
+
+- Now a string is flat: a knot and two ribbon ends that widen downward. Where it hangs is in the room (so it still goes over the back of a seat); how wide it is, and how far apart the ends are, is as you see it. So there are always two, and a knot (`ties.js`).
+- No loose sprites: they would each be a thing to draw. It is a few points in the cap itself, put in their place by the shader (`string` in `outline.js`, for every material at once). So it also works for who is melted into one mesh, in the crowds and in the shadows. No draw call more, no shader more, and a tenth of the triangles.
+- **Learnt:** the first flat one was the same arch in ribbon, and still a leg. What makes it a tie is the knot, and ends that start at it and get wider.
+- The strings of the masks are still tubes: they go round the head, and there that is right.
+
 ### 238 · Somebody is coming (2026-12-26)
 
 What does a slow phone show in the eight or nine seconds before the film is there? The words, and over them the ring, which had drawn itself in two seconds and then lay there. That looks like something that got stuck.

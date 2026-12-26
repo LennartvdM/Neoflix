@@ -32,8 +32,27 @@ export const ON = { cap: 0.05, mask: 0.16 };
  * A string (of a cap, of a mask) is hardly thicker than the line itself: round it the line is `LINE.fine` as wide. (The owner,
  * 2026-12-24: "The strings should have outlines, or thinner strokes, across all the story".) Said on the geometry itself,
  * so it goes along wherever that is used: `string(g)`, and `string(g, 0)` of what it is merged with.
+ *
+ * From `DRAWN` up it is a drawn one (ties.js): flat, and it always faces whoever looks. Then the first two say how far a point is
+ * from where it hangs, as they see it, in the size of what it is part of; and the third is `DRAWN` and which way is out (0 to 0.9: all round).
  */
-export const string = (g, is = 1) => g.setAttribute('string', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(is), 1));
+export const DRAWN = 2;
+export const string = (g, is = 1) => g.setAttribute('string', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => (i % 3 === 2 ? is : 0)), 3));
+
+/** What has a point put there, in every material there is, and in the shadows (which so have the strings as the light sees them). */
+const chunk = THREE.ShaderChunk;
+const FACES = `if ( string.z >= ${DRAWN.toFixed(1)} ) {
+    mat4 hangs = modelMatrix;
+    #ifdef USE_INSTANCING
+      hangs = hangs * instanceMatrix;
+    #endif
+    mvPosition.xy += string.xy * length( hangs[ 1 ].xyz );
+  }`;
+if (!chunk.stringsDone) {
+  chunk.stringsDone = '';
+  chunk.batching_pars_vertex += '\n#define STRINGS\nattribute vec3 string;\n';
+  chunk.project_vertex = chunk.project_vertex.replace('gl_Position =', `#ifdef STRINGS\n${FACES}\n#endif\ngl_Position =`);
+}
 
 export function lined(mesh, material = mesh.material, on = 0) {
   mesh.userData.line = material;
@@ -54,7 +73,7 @@ const vertexShader = `
   uniform vec3 tone;
   uniform float back, paler, thick, usual;
   varying vec3 vTone;
-  attribute float string;
+  attribute vec3 string;
   varying float vBack;
   // The same hue, calmer and deeper.
   vec3 line( vec3 c ) {
@@ -74,14 +93,19 @@ const vertexShader = `
     #endif
     vTone = line( wears );
     vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );
+    ${FACES}
     gl_Position = projectionMatrix * mvPosition;
     vec2 out_ = ( projectionMatrix * vec4( normalize( normalMatrix * n ), 0.0 ) ).xy;
+    if ( string.z >= ${DRAWN.toFixed(1)} ) {
+      float a = ( string.z - ${DRAWN.toFixed(1)} ) / 0.9 * 6.28319;
+      out_ = vec2( cos( a ), sin( a ) ) * px;
+    }
     // (px: one of them. How many: as thick as it is, that far away.)
     float many = thick * projectionMatrix[ 1 ][ 1 ] / ( gl_Position.w * px.y );
     if ( many > usual ) many = usual * pow( many / usual, ${LINE.near.toFixed(2)} );
     many = max( many, ${LINE.least.toFixed(2)} );
-    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * many * mix( 1.0, ${LINE.fine.toFixed(3)}, string ) * gl_Position.w;
-    vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - back, 1.0 );
+    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * many * ( string.z > 0.5 ? ${LINE.fine.toFixed(3)} : 1.0 ) * gl_Position.w;
+    vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - ( string.z >= ${DRAWN.toFixed(1)} ? max( back, ${ON.cap.toFixed(2)} ) : back ), 1.0 );
     gl_Position.z = deeper.z / deeper.w * gl_Position.w;
     vBack = ( modelMatrix * vec4( transformed, 1.0 ) ).z;
     #include <clipping_planes_vertex>
