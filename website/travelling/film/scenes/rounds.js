@@ -81,7 +81,7 @@ export default function rounds({ scene }) {
     lens,
     arrive: 6,
     journey: JOURNEY,
-    still: JOURNEY + 3,
+    still: JOURNEY + 5.5, // with the people who are at work there
     update({ t, entered: e, out, left, clock, hero, cam, to }) {
       const again = t - e > 0.5; // from the other side
       const outside = left ? out_ : t < IN[1]; // (told to go on before that: it does not get to it any more)

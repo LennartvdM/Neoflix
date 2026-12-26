@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 228 · The story next to its words, and without motion (2026-12-26)
+
+The test of 227 on the fifteen stops of the story. In motion they hold: from the ninth second to the thirty-fourth each says its sentence, nothing to change. So then the walk of somebody who has motion switched off, on the page, by the arrow key.
+
+- **Two real clips stood there as a blur**, for good (`onfilm`, `peer`): the still was taken while the lens was still finding its focus. Now in the second in which they are sharp.
+- **The corridor was empty**: the ghost hospital, in the one picture they get of it. Now with a nurse, the cleaner, somebody who reads, and the portraits.
+- Looked into and right: from Leiden's first look the button asks Philadelphia, not Vienna, because Vienna's page has no answer to that.
+
+**Learnt:** a still is a frame out of something that moves: whatever fades or focuses has to be looked at in that very second. A clip in a scene, so also look at it with motion off.
+
 ### 227 · Does the picture say what the words say? (2026-12-26)
 
 226 found a joke that nobody could know was one. So all 32 answers next to their words, from 9 to 27 seconds: what is there to see for whoever has just finished reading? Thirty-one say it. One said something else.

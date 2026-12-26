@@ -115,7 +115,7 @@ export default function onfilm({ scene }) {
       return JOURNEY - THERE + walks;
     },
     get still() {
-      return JOURNEY - THERE + walks + 1.5;
+      return JOURNEY - THERE + walks + 2.5; // (the clip beside them in focus, not on its way there)
     },
     update({ t: since, entered: e, out, left, clock, hero, cam, came: from }) {
       const t = since - walks + THERE;

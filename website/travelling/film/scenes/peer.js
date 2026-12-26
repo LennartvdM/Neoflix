@@ -284,7 +284,7 @@ export default function peer({ scene }) {
     lens,
     journey: JOURNEY,
     arrive: 1,
-    still: JOURNEY + 2.95,
+    still: JOURNEY + 1.9, // (the clip in focus)
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       photo.plays(again ? e - AGAIN : t - JOURNEY - 0.6, 1 - clamp(out * 4), !!left);
