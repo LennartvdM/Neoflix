@@ -117,7 +117,7 @@ A recording doesn’t have the last word either. It shows what was in view, and 
 
 The people who take part are positive about it as well. In Leiden they were asked to fill in a short questionnaire after every session, and about six in ten did. Nearly all of those were positive, and nine in ten thought the session contributed to better care.
 
-Whether patients end up better off is much less clear. In one study newborns began to breathe well sooner after the staff had been trained and had gone through recordings. Those two came together, so it isn’t clear what the recordings added. The studies in Leiden didn’t measure it. If you are putting a case to your department, we would leave that claim out. The rest is enough to start on.`,
+Whether patients end up better off is much less clear. In one study newborns began to breathe well sooner after the staff had been trained and had gone through recordings. Those two came together, so it isn’t clear what the recordings added. The studies in Leiden didn’t measure it; the researchers have said that they will. If you are putting a case to your department, we would leave that claim out. The rest is enough to start on.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
     from: ['Paper 1', 'Paper 4', 'Toolbox 1.4'],
   },

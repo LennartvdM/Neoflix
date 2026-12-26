@@ -25,6 +25,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 34 · The six introductions, by somebody who checks
+
+They are to be shown to the researcher, and only I had checked them. An independent reader put them beside the papers. The numbers held. **Kept**, all six rewritten where it was needed:
+
+- Too weak: the vocal cords paper does draw a conclusion (help a baby to breathe by itself), and shows that less air goes in when the cords are closed. I had made it "a small study" with a question at the end.
+- Too strong: twelve differences between Leiden and Vienna stayed "because there is often more than one good way". The paper only says that nothing was changed.
+- Missing: the four routes, sitting in before being recorded, what comparing guidelines had not shown, and the difference between looking at one person and looking at how a team works.
+- I ended each paper on what it doesn't show. Fair, but as a last sentence it reads as a verdict. It says now what the study was for.
+
+Also at "Does it work?": the researchers have said that they will study the effect on care and patients.
+
 ### 33 · At 200%, by keyboard, and read aloud
 
 Six pages in a window zoomed to 200%: nothing sticks out, all text has enough contrast, the focus is to be seen, one heading at the top and none skipped. Two things weren't right. **Kept:** links in the margin are high enough to
