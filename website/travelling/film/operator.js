@@ -27,6 +27,7 @@
  *   const by = operator()
  *   const seen = by.sees(cam, t, now)  where the camera is
  *   by.cuts()                          the next picture is there at once
+ *   by.leaves(cam)                     another scene: what they were at is over, they go on from where they are (or from `cam`: where the picture was, by another hand)
  *
  *   const after = follower()
  *   const off = after.goes(building, t, wide)   how far they are from standing right before him: { x, tx, y, ty, z }
@@ -60,6 +61,7 @@ export function operator() {
   let [t0, takes, still, last] = [0, TAKES, 0, -1e9];
   return {
     cuts: () => (seen = null),
+    leaves: (cam = seen) => cam && ([seen, asked, from] = [at(cam), at(cam), null]),
     /** `cam`: where the picture should be. `now`: where it is, if they have only just taken over. */
     sees(cam, t, now = cam) {
       const to = at(cam);

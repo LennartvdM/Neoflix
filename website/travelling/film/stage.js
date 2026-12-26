@@ -102,6 +102,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let drew = null;
   let shaded = false; // the shadows, in the last frame (`thrift`)
   let caught = null; // what `shown` was when the visitor moved on
+  let dove = null; // on the way into someone's eyes: where the picture is, for whoever holds the camera next
   let frame = { x: 0, y: 0, h: 1 };
 
   /** How long a passage between two units takes, there. */
@@ -209,6 +210,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         else now = { ...now, prev: now.unit, prevSince: now.since, unit, since: t };
         return;
       }
+      // Whoever holds the camera goes on from where the picture is: halfway to somewhere it jumped to the next, halfway into someone's eyes it jumped back.
+      if (now) by.leaves(dove ?? undefined);
       if (now) {
         leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
         caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
@@ -355,6 +358,11 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         // Into someone's eyes is one movement, to the very end: no holding, no hopping, no discretion.
         const free = 1 - (spare.cam.dives ?? 0);
         for (const f in c) if (typeof shown.cam[f] === 'number') c[f] = mix(shown.cam[f], c[f] + (off[f] ?? 0), free);
+      }
+      dove = null;
+      if (!whole && spare.cam.dives > 0) {
+        dove = { ...c };
+        for (const f in off) if (typeof dove[f] === 'number') dove[f] -= off[f] ?? 0;
       }
       lenses.forEach((l) => l.hang(shown.hero, c)); // also one that is dissolving stays in its frame
       hero.draw(shown.hero, t);

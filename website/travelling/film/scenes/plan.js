@@ -205,6 +205,9 @@ const held = ({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, at, out) 
   return out.set(...at).applyMatrix4(body.matrix);
 };
 
+/** From where he sets out in his office: he was there, or nowhere (the corridor). From another place, over the route, it would stand right through what is there. */
+const IN_OFFICE = ['rounds', 'desk', 'notes', 'peer'];
+
 export default function plan({ scene }) {
   const group = new THREE.Group();
   const real = broll('plans', { h: 1.75 }); // half behind the calendar: somebody real, who writes the next session on the wall
@@ -331,14 +334,14 @@ export default function plan({ scene }) {
     get still() {
       return JOURNEY + DONE + late();
     },
-    update({ t: since, entered: e, out, left, clock, hero, cam, away }) {
+    update({ t: since, entered: e, out, left, clock, hero, cam, away, came: before }) {
       const again = since - e > 0.5;
       const t = since - late(); // (below 0 they are still on their way to the desk)
       const late_ = !again && !left && t < 0.2 && way ? stands(way.s.at(since), since, clock) : null;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       const rests = now > DONE;
-      real.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4));
+      real.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4), !!left);
       real.position.set(-2.75 + (left ? 0 : away), 3.45, -1.5);
       const life = lives(now - DONE);
       const here = left ? 0 : away;
@@ -406,7 +409,7 @@ export default function plan({ scene }) {
           guest.turn = had.turn + Math.atan2(Math.sin(guest.turn - had.turn), Math.cos(guest.turn - had.turn)) * k;
           for (const n of ['left', 'right']) guest[n] = guest[n].map((v, i) => mix(had[n][i], v, k));
         }
-        room.draw({ at: again ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: had?.drew < 1 ? 1 : 0, wiped: mix(had?.wiped ?? 1, 1, k), right: mix(had?.drew ?? 1, 1, k), guest, clock, cup: late_ && t < 0 ? late_.other : null, other: late_ && t < 0 && way.s.at(0).held ? late_.cup : null });
+        room.draw({ at: again || !IN_OFFICE.includes(before) ? -99 : away - LONG, chair: { ...SEAT, x: SEAT.x + 0.3 * seg(t, 0.1, 0.9, quick), z: SEAT.z + 0.2 * seg(t, 0.1, 0.9, quick), turn: mix(SEAT.turn, 5.6, seg(t, 0.1, 1.4, quick)) }, ink: had?.drew < 1 ? 1 : 0, wiped: mix(had?.wiped ?? 1, 1, k), right: mix(had?.drew ?? 1, 1, k), guest, clock, cup: late_ && t < 0 ? late_.other : null, other: late_ && t < 0 && way.s.at(0).held ? late_.cup : null });
       }
 
       const came = left ? 0 : inner.take(group);

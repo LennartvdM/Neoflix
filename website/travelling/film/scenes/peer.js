@@ -287,7 +287,7 @@ export default function peer({ scene }) {
     still: JOURNEY + 2.95,
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
-      photo.plays(again ? e - AGAIN : t - JOURNEY - 0.6, 1 - clamp(out * 4));
+      photo.plays(again ? e - AGAIN : t - JOURNEY - 0.6, 1 - clamp(out * 4), !!left);
       photo.position.set(0.4 + (left ? 0 : away), 3.62, WALL.z + 0.5);
       const real = t - JOURNEY + (again ? DONE + EXTRA : 0);
       const now = story(real);

@@ -59,6 +59,28 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 224 · The impatient visitor (2026-12-26)
+
+The whole story filmed for somebody who scrolls on every 1.6 seconds, and every 3: before a scene has got going. It holds, but for one place. Told to go on while they put their new camera to use (`rounds`), they were gone at once, the picture jumped, and for over a second there was an empty corridor; then the recording appeared somewhere beside it.
+
+- **The picture they have before them is the one that opens.** `rounds` says where it hangs (`inner.carries`), the stage takes it from there to all there is to see (as it does with every screen), and they stay with it till then (`along`). From 0.5 s after the start to the last moment before we are in their eyes.
+- **Whoever holds the camera goes on from where the picture is** (`by.leaves`). In the middle of a movement they were already on their way in thought, and halfway into someone's eyes they had been left behind: in both cases the next scene began with a jump. That goes for every scene that is left early.
+
+Left: going back to `offer` in that same second, they are out of the picture for half a second. And from there straight to the desk (only by the route) the screen begins as an empty frame.
+
+### 223 · Not from the place before (2026-12-26)
+
+222 taught: begin where a visitor begins. **Looked at:** twelve stops of the story opened by their address, and jumped to over the route (from the opening, and nine other ways).
+
+**Seen:**
+- By address: good; the picture is there within a second.
+- To the planning board from the opening, the time-out, the offer or the film: his **office stood right through the crew** at the table, as he always sets out from there. **Now** only if he was in it, or in the corridor, which
+  is no place (`IN_OFFICE` in plan.js); else he takes the screen from where he stood, as at the round table.
+- **A clip that began after you had left**: at *units* and at *offer*, for who goes on early, the real footage came up at the edge of the window while everything was on its way out. **Now** what has not begun by then does not
+  begin any more (`gone`, broll.js). What was on goes on, and goes with its place. Coming back you still see it once.
+
+**Learnt:** a scene that sets out in the room before it has to know that this was the room before it.
+
 ### 222 · "What do you record?" comes with its recording, and gives it on (2026-12-26)
 
 **Looked at:** all 56 ways from question to question, eight moments each (Leiden). Nobody through anybody, nothing that jumps.

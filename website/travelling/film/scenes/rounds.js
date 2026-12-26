@@ -74,6 +74,7 @@ export default function rounds({ scene }) {
   const lens = { ...inner, of: 'rounds', on: false, whole: false };
   const eye = v3();
   let gone = 0;
+  let out_ = false;
 
   return {
     group,
@@ -81,9 +82,10 @@ export default function rounds({ scene }) {
     arrive: 6,
     journey: JOURNEY,
     still: JOURNEY + 3,
-    update({ t, entered: e, out, left, clock, hero, cam }) {
+    update({ t, entered: e, out, left, clock, hero, cam, to }) {
       const again = t - e > 0.5; // from the other side
-      const outside = t < IN[1];
+      const outside = left ? out_ : t < IN[1]; // (told to go on before that: it does not get to it any more)
+      out_ = outside;
       if (outside && !left) who.take(group, clock, 0.45);
       const has = who.holds(group);
       if (has && !outside) who.put({ size: 0, bubble: 0 }, clock + 9);
@@ -104,7 +106,7 @@ export default function rounds({ scene }) {
           cam: 1,
         }, clock);
       }
-      sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - clamp(out * 3) : 0);
+      sees.show(1.9 * seg(t, 0.85, 1.4), 1 - seg(t, IN[0] + 0.2, IN[1] - 0.1), outside && has ? 1 - (to === 'onfilm' ? seg(clock - gone, 0, 0.25) : clamp(out * 3)) : 0);
 
 
       // ── what it sees ──
@@ -129,6 +131,7 @@ export default function rounds({ scene }) {
 
       if (outside) {
         Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0 });
+        if (!left) Object.assign(hero, inner.carries(ahead, seg(t, 0.85, 1.15), clock)); // (whoever goes on before we are in: from there it opens up, onfilm.js)
         // Somebody carries this one too: a step behind, and a moment late.
         const f = steps(t, 0.9, 9, { every: 0.43 });
         const go = seg(t, 0.5, 2.3, ease.sine);

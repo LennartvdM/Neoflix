@@ -234,7 +234,7 @@ export default function offer({ scene }) {
         who.take(group, since(e, clock));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      real.plays(again ? e - AGAIN : now + REAL.from, 1 - clamp(out * 4));
+      real.plays(again ? e - AGAIN : now + REAL.from, 1 - clamp(out * 4), !!left);
       real.position.x = REAL.x + there;
 
       // ── how everyone stands ──
