@@ -622,7 +622,22 @@ function recorder(outer) {
     camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h);
   };
   let frame = null;
-  const fits = []; // where in the window each was when it was drawn last
+  /**
+   * What is on the pane was drawn for one place in the window. In a frame in which it is not drawn anew (`thrift`) it stays as it was
+   * for that place, however it is carried about meanwhile: `keeps` after it was drawn, `kept` after `aim` for anything else.
+   */
+  const was = { scale: v3(), position: v3(), mid: new THREE.Vector2(), halfOf: new THREE.Vector2(), fish: 0, wide: 1 };
+  const keeps = () => {
+    ['scale', 'position'].forEach((f) => was[f].copy(pane[f]));
+    ['mid', 'halfOf'].forEach((f) => was[f].copy(look[f].value));
+    ['fish', 'wide'].forEach((f) => (was[f] = look[f].value));
+  };
+  const kept = () => {
+    if (last[0] < 0) return;
+    ['scale', 'position'].forEach((f) => pane[f].copy(was[f]));
+    ['mid', 'halfOf'].forEach((f) => look[f].value.copy(was[f]));
+    ['fish', 'wide'].forEach((f) => (look[f].value = was[f]));
+  };
   /** Once it is only a screen, only what is on that has to be drawn: on a phone a quarter of the window. */
   const part = () => {
     if (look.all.value > 0) return null;
@@ -757,6 +772,7 @@ function recorder(outer) {
       camera.updateMatrixWorld();
       out.copy(tip).project(camera);
       const [x, y] = [out.x * 0.5 * pane.scale.x + pane.position.x, out.y * 0.5 * pane.scale.y + pane.position.y];
+      kept();
       return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
     },
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
@@ -772,12 +788,9 @@ function recorder(outer) {
         // With one or two of them there is time for every picture; more take turns.
         let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
         if (renderer.thrift && due) {
-          if (n === 0) aim(n, stage, ratio);
-          // A machine that cannot keep up (pace.js): a picture that is on a screen goes at half the speed. But not while it is
-          // also somewhere else in the window than it was: then what was drawn does not fit any more.
-          const at = n ? 'there' : [stage.x, stage.y, stage.w, stage.h, stage.tall, ratio, look.all.value, look.fish.value].join();
-          due = at !== fits[n] || (n ? n % 2 === turn4 % 2 : look.all.value > 0 || turn4 % 2 === 0);
-          fits[n] = at;
+          // A machine that cannot keep up (pace.js): a picture that is on a screen goes at half the speed, also while it is carried about.
+          // (Until 2026-12-26 only while it stood still, to the last digit. In a window higher than wide it never did: every frame, after all.)
+          due = n % 2 === turn4 % 2 || (n === 0 && look.all.value > 0);
         }
         if (!due && Math.abs(clock - last[n]) < 0.12) return;
         last[n] = clock;
@@ -788,6 +801,7 @@ function recorder(outer) {
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);
         cel.render(scene, camera, targets[n], n ? null : part());
+        if (n === 0) keeps();
       });
       renderer.setRenderTarget(null);
     },
