@@ -59,6 +59,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 217 · The browser at 200%, once more (2026-12-26)
+
+**Expected:** 172 (enlarged) and 173 (tab key, screen reader) are from before the fork. Does the fork hold?
+
+**Seen:** the fork does, both ways: the nine rooms are nine buttons with their whole question as a name, in order, with a ring round the one you are on.
+An **answer** did not, in a laptop's window at 200% (720 x 450). Since 204 a window that low gets the stage of a phone on its side (`.lying`), and that was
+drawn for something twice as wide: the question ran on under the names of the units, and the sources under the route.
+
+**Now** that stage takes the height there is (up to 640), and one less wide than 1100 is `.tight`: the question on two lines, the words a little wider, the rooms
+of the cross-section and the cards at the end in smaller letters, the small ones on the signs in larger. A phone on its side is wider than that and stays as it was.
+
+`travelling-sweep.mjs` has this window now (`at 200%`, with `beside` and `tale`), and tells of words under a stop of the route.
+
+**Learnt:** a stage made for one thing (204, a phone) is used by whatever has the same height. Look who else comes in by that door.
+
 ### 216 · All the loggers over all of it (2026-12-26)
 
 **Expected:** after 214 rounds of looking at one place at a time, something has got through. Hands, leaves, flow, and all 4 × 56 ways between the questions.

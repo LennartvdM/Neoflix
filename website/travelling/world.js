@@ -42,7 +42,8 @@ export const UPRIGHT = { below: 0.95, w: 700, wide: 1000, low: 1180, h: 1600 };
  * one line at the top, the route only its dots, the words down one side
  * and the picture beside them.
  */
-export const LYING = { at: 430, w: 960, wide: 1600, low: 560, h: 560 };
+/** (`h`: a laptop's browser at 200% is as low, and not as wide: there the stage takes the height there is. `tight`: under this the question takes two lines.) */
+export const LYING = { at: 430, w: 960, wide: 1600, low: 560, h: 640, tight: 1100 };
 export function shapeStage(w, h) {
   const ratio = w / h;
   STAGE.upright = ratio < UPRIGHT.below;
