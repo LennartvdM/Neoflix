@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **Clipping of the large heads** is with a session of its own (the owner, 2026-12-26; `CLIPPING.md`, branch `claude/neoflix-clipping`). Until it is done: leave how people move and hold things alone here.
+- **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -59,6 +59,10 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### Taken over: nothing in anybody's head any more (2026-12-26)
+
+The session for the heads is done (`CLIPPING-LOG.md`): from 217 things in a head to none, in 67 minutes of film, by a logger that looks at the real shapes. Checked again after the merge: 0, the sweeps and the preview walk good, the opening need not be baked. Movement is ours again here.
 
 ### 248 · An answer without what was asked (2026-12-26)
 
