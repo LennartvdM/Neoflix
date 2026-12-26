@@ -56,11 +56,11 @@ function Sources({ under, onLeave }) {
       <span>More on this</span>
       {under.map(([name, short]) => {
         const { to, doi, title } = SOURCES[name];
-        const props = { key: name, title, 'aria-label': `More on this: ${name}, ${title}` };
+        const props = { key: name, title, 'aria-label': `More on this: ${short}, ${name}` };
         return to ? (
-          <Link to={to} onClick={onLeave} {...props}>{name}<small>{short}</small></Link>
+          <Link to={to} onClick={onLeave} {...props}>{short}<small>{name}</small></Link>
         ) : (
-          <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer" {...props}>{name}<small>{short}</small></a>
+          <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer" {...props}>{short}<small>{name}</small></a>
         );
       })}
     </p>

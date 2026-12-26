@@ -7,6 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **Clipping of the large heads** is with a session of its own (the owner, 2026-12-26; `CLIPPING.md`, branch `claude/neoflix-clipping`). Until it is done: leave how people move and hold things alone here.
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -58,6 +59,23 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 246 · A source says what it is (2026-12-26)
+
+The same walk as in 245, now past the eight questions. Under every answer stood "**Paper 4** The guideline", "**Toolbox 10.1** Seven questions": our own numbering large and as the link, and what one gets to read small behind it. Turned round: what it is
+is the link, the number small behind it. Names that only said something next to their number say it by themselves now: "Making it safe" (was "Safe"), "Keeping it simple", "Seven questions to ask", "Running a session", "What staff make of it" (Paper 2), "Ethical dilemmas"
+(den Boer 2018; "No court case yet" was one line out of it).
+
+- On the map without WebGL these are little cards, and the names stuck out: two lines now. No check sees that; `scrollWidth` does. At 700 high there is room for one line under a moment from the film, so "Two units" stayed short.
+- For the Studio's branch: `under` has other names in `places.js`, and the stations have an `on` (245).
+
+### 245 · The button says what you do (2026-12-26)
+
+Walked through the story as a visitor, on the phone's size, a picture per station. On six of the fifteen the button said "On", two fingers away from a pause button: that is a switch, on or off, and not "go on".
+It was never chosen, it was what was left where no word had been given. The others had it right: they say what you do next ("Take a door", "Show a colleague"), so the reader does the story. Now all of them do: "Find a way", "Put it on" (the answer to
+"Would you wear this?"), "Look further", "Pass it on", "Meet four units", "Ask them".
+
+- Merged: performance 12. On one core 5 dropped frames under the opening (24), and the film is there 2 s sooner.
 
 ### 244 · The fork gets ready a room at a time (2026-12-26)
 

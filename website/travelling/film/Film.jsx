@@ -74,16 +74,24 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       .then(() => (live ? Promise.all([import('./stage.js'), import('./scenes/index.js')]) : []))
       .then(([stage, scenes]) => {
         if (!live) return;
-        const [{ makeStage }, { FILM }] = [stage, scenes];
-        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048, checks: false });
-        stageRef.current.thrift(isLight());
+        const [{ makeStage, before }, { FILM }] = [stage, scenes];
+        const makes = () => {
+          stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048, checks: false, airs: false });
+          stageRef.current.thrift(isLight());
+        };
         // Its shaders are made while the page goes on (the ring turns): drawn at once, it stood still for each of them.
         const from = performance.now();
-        const first = [() => stageRef.current.begins(), () => first.push(...stageRef.current.makes(sceneRef.current))];
+        const first = [...before(), makes, () => stageRef.current.airs(), () => stageRef.current.begins(), () => first.push(...stageRef.current.makes(sceneRef.current))];
         const waits = () => {
           if (!live) return;
           if (first.length) {
-            first.shift()();
+            // (Without WebGL it is here that it goes wrong.)
+            try {
+              first.shift()();
+            } catch (wrong) {
+              console.error(wrong);
+              return void noneRef.current();
+            }
             setTimeout(waits, 0);
           } else if (stageRef.current.ready() || performance.now() - from > SHADERS) setReady(true);
           else setTimeout(waits, 30);

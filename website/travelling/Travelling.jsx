@@ -700,11 +700,11 @@ function Slip({ source: [name, short], onLeave, style }) {
     <>
       <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
-      <b>{name}</b>
-      {short}
+      <b>{short}</b>
+      {name}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${name}, ${title}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${short}, ${name}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}
@@ -1624,7 +1624,7 @@ export default function Travelling() {
                 </Link>
               ) : (
                 <button type="button" className={`trv-wayin__on${step === 0 && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'On'}</span>
+                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'Go on'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}

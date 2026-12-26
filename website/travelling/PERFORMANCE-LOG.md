@@ -10,6 +10,26 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 12 · The stage itself, in turns (2026-12-26)
+
+**Expected:** the last long block at the start is the film's code being read, and the stage made. **Seen:** read is only a quarter of it. A third is making whoever goes by in the building (nine kinds, kept once
+they are made); and the light of the room is worked out by the card, and waited for.
+
+**Now** (`before` and `airs` in `stage.js`, the turns in `Film.jsx`): the kinds two or three at a time, the gloves, then the stage, then its light, then as before.
+
+| processor four times slower, 4.5 Mbit/s, two openings each | before | now |
+| --- | --- | --- |
+| that block | 1.2 and 1.3 s | 0.5 and 0.6 s at most |
+| the longest anywhere at the start | 1.2 and 1.3 s | 0.75 and 0.65 s (the recorder) |
+| the film takes over | 13.7 and 14.2 s | 14.0 and 14.2 s |
+
+It was 3.2 s in one go this morning (round 6). All of it is under the playing opening.
+
+**Compared:** 4 moments, not one pixel is another; the four ways of opening; and without WebGL, where the map comes. That one needed mending: what goes wrong in a turn is not caught by who asked for all of
+them, and there would have been nothing at all.
+
+**The start is done as far as it can be seen from here.** What is left are blocks of half a second on a slow processor, and the drawing itself. The next thing to go for is what the phone says.
+
 ## 11 · The second slide, in turns (2026-12-26)
 
 **From the story's session**, with the whole browser on one core (`taskset -c 0`): just before the film takes over from the opening there is a block of 2.3 s, `prepare` of the second slide in one go, and once the video stood

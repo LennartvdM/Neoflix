@@ -33,7 +33,7 @@
  *           the still the one who says it is (0-1), `wide` how wide the
  *           still is laid, so that the face is in the part of the card
  *           that shows. The quote must never stand by somebody else.
- * `under` = where one can read more about the question (not what an answer rests on: that is `from`), as [source, short name].
+ * `under` = where one can read more about the question (not what an answer rests on: that is `from`), as [source, what it is]. What it is, is what one reads and clicks; the number only says where it stands.
  * `question` stands over every answer to it, so an answer (`h`) may be as short as somebody says it: "No, not here."
  *           (Until 2026-12-26 there was a line of ours over it, `lead`: "There's one more audience.")
  * `edge`  = what nobody has said. Not shown since 2026-12-23 (the owner: "like a riddle or
@@ -68,6 +68,7 @@
  *
  * These are Claude's words after the owner's outline, NOT the
  * researcher's. `h` is the sentence, `turn` its last, short half.
+ * `on` is the button: what you do next, in your own story (never a bare "On": beside a pause button that is a switch).
  * `mark` is the word that stands huge and faint behind it. The film
  * beside it (film/DIRECTION.md) shows who stands there and what the box
  * turns out to hold; `parts` names it: every practical
@@ -115,6 +116,7 @@ export const STORY = [
     mark: "They",
     h: "If only you could just hand it over.",
     turn: "Put into words, it blurs.",
+    on: "Find a way",
   },
   {
     id: "offer",
@@ -122,6 +124,7 @@ export const STORY = [
     mark: "Here",
     h: "The next best thing is simple.",
     turn: "“Would you wear this?”",
+    on: "Put it on",
   },
   {
     id: "rounds",
@@ -189,6 +192,7 @@ export const STORY = [
     h: "Pack up what you learned.",
     turn: "So others can use it too.",
     parts: ["Other groups.", "The community.", "Documentation."],
+    on: "Look further",
   },
   {
     id: "wider",
@@ -197,6 +201,7 @@ export const STORY = [
     h: "It isn’t only about surgery.",
     turn: "Film what you want to pass on.",
     parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
+    on: "Pass it on",
   },
   {
     id: "teach",
@@ -204,6 +209,7 @@ export const STORY = [
     mark: "Again",
     h: "Then others want to do it too.",
     turn: "Show them how. And it starts again.",
+    on: "Meet four units",
   },
   {
     id: "units",
@@ -212,6 +218,7 @@ export const STORY = [
     h: "Four units already do this.",
     turn: "Each in its own way. Ask them how.",
     parts: ["Leiden", "Vienna", "Philadelphia", "Melbourne"],
+    on: "Ask them",
   },
   {
     id: "fork",
@@ -293,7 +300,7 @@ export const QUESTIONS = [
         b: "By early 2024 we’d held ten private coaching sessions. That year we were studying what they bring.",
       },
     ],
-    under: [["Toolbox 10.1", "Seven questions"], ["Paper 4", "The guideline"]],
+    under: [["Toolbox 10.1", "Seven questions to ask"], ["Paper 4", "The guideline"]],
     edge: "What Melbourne’s coaching study found.",
     pages: ["c10", "c10.1", "u-P", "u-M"],
   },
@@ -323,7 +330,7 @@ export const QUESTIONS = [
         all: "We hold them separately. A few are mixed.",
       },
     ],
-    under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "The session"]],
+    under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "Running a session"]],
     edge: "Together or apart. No one has compared.",
     pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -355,7 +362,7 @@ export const QUESTIONS = [
         all: "Our sign-in sheet doubles as agreement to the session’s rules.",
       },
     ],
-    under: [["Paper 2", "What it is like"], ["Paper 4", "The guideline"]],
+    under: [["Paper 2", "What staff make of it"], ["Paper 4", "The guideline"]],
     edge: "Whether three opportunities to opt out are what fills the room.",
     pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -381,7 +388,7 @@ export const QUESTIONS = [
         b: "We’ve had a waiver for teaching and quality since 2019. To show one at a conference, we do ask. For research we go back to the ethics committee.",
       },
     ],
-    under: [["Toolbox 3.1", "Safe"], ["FAQ", "No time to ask?"]],
+    under: [["Toolbox 3.1", "Making it safe"], ["FAQ", "No time to ask?"]],
     edge: "Where the patient is an adult, and awake.",
     pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -410,7 +417,7 @@ export const QUESTIONS = [
         b: "All that time we keep it under a project number.",
       },
     ],
-    under: [["Toolbox 3.2", "Simple"], ["den Boer 2018", "No court case yet"]],
+    under: [["Toolbox 3.2", "Keeping it simple"], ["den Boer 2018", "Ethical dilemmas"]],
     edge: "Whether a recording can be used in court.",
     pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
   },
