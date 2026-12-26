@@ -700,11 +700,11 @@ function Slip({ source: [name, short], onLeave, style }) {
     <>
       <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
-      <b>{name}</b>
-      {short}
+      <b>{short}</b>
+      {name}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${name}, ${title}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${short}, ${name}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}
