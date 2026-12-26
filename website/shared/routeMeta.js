@@ -47,7 +47,7 @@ function widerRoutes() {
   const cut = (text) => (text.length > 155 ? `${text.slice(0, 154).replace(/\s+\S*$/, '')}…` : text);
   const page = (title, text) => ({ title: `${title} | ${SITE_NAME}`, description: cut(text), canonicalPath: '/' });
   return {
-    '/questions': page('What do you want to know?', paragraphs(WELCOME.text)[0]),
+    '/questions': page(WELCOME.title, paragraphs(WELCOME.text)[0]),
     ...Object.fromEntries(Object.entries(PLACES).map(([slug, x]) => [`/questions/${slug}`, page(x.title, bare(paragraphs(x.text)[0] || ''))])),
     ...Object.fromEntries(Object.entries(SHEETS).map(([id, x]) => [`/sheets/${id}`, page(x.title, x.use)])),
   };

@@ -74,7 +74,7 @@ await check('every source and way on of the travelling interface has a page', as
 });
 
 await check('every page behind the story is there, and so is what it leads to', async () => {
-  const { GROUPS, LINKS, NAMES, PLACES, WELCOME, cut, paragraphs } = await import('../wider/content/places.js');
+  const { GROUPS, LINKS, NAMES, PLACES, cut, paragraphs } = await import('../wider/content/places.js');
   const { SHEETS } = await import('../wider/content/sheets.js');
   const listed = GROUPS.flatMap((g) => g.places);
   for (const slug of new Set([...listed, ...Object.keys(PLACES), ...QUESTIONS.map((q) => q.slug)])) {
@@ -96,7 +96,6 @@ await check('every page behind the story is there, and so is what it leads to', 
   const { CHANGED, OTHERS } = await import('../wider/content/what-changed.js');
   for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
-  for (const [, to] of WELCOME.doors) await mustExist(`${to.slice(1)}/index.html`);
   // Every page of the old toolbox leads on to one of them (or says why not).
   const { NOW } = await import('../wider/content/from-toolbox.js');
   const { pages } = JSON.parse(await fs.readFile(new URL('../generated/docs-manifest.json', import.meta.url), 'utf8'));

@@ -28,9 +28,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ### 37 · "Quite jarring and inhumane"
 
 The owner, and it is true. Thirty rounds of checking each sentence for facts, slogans and repetition left sentences that are all right and don't belong together. Nobody was speaking, and nobody was spoken to.
-Three pages written again from the start, as somebody who knows the work talking to the one who asks: "I have been asked to be recorded", "We already talk it through afterwards", "Who is in the room?". The facts are the same ones.
 
-**Next:** the other sixteen, the welcome and the sheets, in the same voice. Read them aloud before anything is checked.
+A first try made it cosy: "It's a strange thing to be asked", "Good, keep doing that". Dropped the same hour. The owner: *"you're talking to medical professionals who have some hesitant interest. You're not offering them a SAS."*
+That was in more than the sentences. "Is it worth it?", "Shall we?", four doors for four kinds of visitor: a product page that handles objections. **Out:** the doors and those headings. **Kept:** three pages as one colleague telling another, with the clinical
+detail in it (a saturation of 60 percent) and without persuading or reassuring anybody.
+
+**Next:** the other sixteen and the sheets, the same way.
 
 ### 36 · The joining, rehearsed to the end
 

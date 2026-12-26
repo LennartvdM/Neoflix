@@ -117,4 +117,6 @@ there under "For the owner". Things asked of the story's session under "Asked".
 
 > The prose is quite jarring and inhumane. But i did give it unusual instructions.
 
-Before anything else: every page rewritten as somebody talking to the one who asks. How: the top of `content/places.js`. The first three (being recorded, we already talk it through, who is in the room) are the example.
+> The thing is, you're talking to medical professionals who have some hesitant interest. You're not offering them a SAS
+
+Before anything else: every page rewritten as one colleague telling another. How: the top of `content/places.js`. The first three (being recorded, we already debrief, who is in the room) are the example.

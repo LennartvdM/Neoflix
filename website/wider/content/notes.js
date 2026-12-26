@@ -20,10 +20,10 @@ export const LINE = {
 
 /** Why each group of questions is there. */
 export const WHY = {
-  'Is it worth it?': 'What a colleague who isn’t sure asks. The story makes somebody curious; this has to hold up when they doubt it.',
-  'How is it done?': 'Three of the story’s eight, each from its short answer onwards.',
-  'Is everybody all right with it?': 'Everything about consent, privacy and safety in one place, because one worry leads to the next.',
-  'Shall we?': 'For whoever decides, whoever starts, and the unit that has been doing it for a while.',
+  'What it is': 'What a colleague who isn’t sure asks. The story makes somebody curious; this has to hold up when they doubt it.',
+  'In practice': 'Three of the story’s eight, each from its short answer onwards.',
+  'Consent and privacy': 'Everything about consent, privacy and safety in one place, because one worry leads to the next.',
+  'Starting, and going on': 'For whoever decides, whoever starts, and the unit that has been doing it for a while.',
 };
 
 export const NOTES = {
