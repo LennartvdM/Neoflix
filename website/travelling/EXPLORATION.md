@@ -60,6 +60,26 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 255 · Words on a phone, on the way (2026-12-26)
+
+The owner: "phone copy text doesn't fit well especially during the travels", and "the travels are fast so you might miss them in storyboard".
+So this was not looked at in strips but measured: `scripts/travelling-words.mjs` has the page go at a quarter of its speed and writes down in
+every frame which words are cut off by the window, lie over each other, or have something of the film behind them. (`--prove` takes the main
+repair out: then it has to find something, and does, up to 1.2 s a step.)
+
+What was wrong, all of it upright only, where the words stand under the picture and the picture comes all over the window while you travel:
+- The old words went with their room, sideways, so they were cut at the edge, and people stood in them. Now they are gone first, where they stand.
+- The new ones came while the picture was still on its way. Now they wait till it is as good as in its place (`EARLY` in `captions.js`).
+- The button already named the step after the one you were still making. On the way it is only its arrow (in every window).
+- Who turned round quickly had the words of the place they went to all the way: the flight that was got one more frame, and that one was nearly
+  there. The flight now says where to; and every visit counts by itself. (In every window.)
+- At the fork the names of the rooms slid in with their wall. They come when it stands still, measured (`comes`).
+
+Learned: a check that says "all good" has to be seen finding the fault first. And half of these measurements were of another build: an old
+`vite preview` still had the port, and the server that should have been there gave up without a word.
+
+Not seen here: whether the phone enlarges letters by itself (a setting of Android). `text-size-adjust: 100%` is there in case it does.
+
 ### 254 · It swells when it gets there (2026-12-26)
 
 The whole story and two more questions through time, at the width of a phone. What could not be told at a glance: "Pack up what you learned." The packet goes to three places, and the largest of the three, the world, was a small ball in an empty wall.

@@ -12,6 +12,8 @@
    into another route's markup or be reached by its sheet. */
 
 .trv {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%; /* (the letters are as large as the stage is: a phone that enlarges them by itself has them run out of their place) */
   --ink: #16163a;
   /* Small letters are in soft, mute and teal: each at least 4.5 to 1 on the wall and on the page (EXPLORATION.md, round 171). */
   --ink-soft: #454a6c;
@@ -132,6 +134,10 @@
 .trv-wayin.shown .trv-wayin__on.later { opacity: 0; visibility: hidden; }
 .trv-wayin.closing .trv-wayin__on { transition: opacity 0.5s 0.5s, visibility 0s 0.5s, background-color 0.2s; }
 .trv-wayin__on i { font-style: normal; opacity: 0.7; }
+/* What comes next is said once this place has said its own: on the way there it is only an arrow, or it runs ahead of the story. */
+.trv-wayin__on span { display: inline-block; overflow: hidden; max-width: 420px; transition: max-width 0.5s cubic-bezier(0.3, 0.6, 0.3, 1), opacity 0.4s 0.1s, margin 0.5s cubic-bezier(0.3, 0.6, 0.3, 1); }
+.trv-words:not(.said) ~ .trv-wayin:not(.closing) .trv-wayin__on:not(.first) span { max-width: 0; margin-right: -12px; opacity: 0; transition-duration: 0.25s, 0.12s, 0.25s; transition-delay: 0s; }
+.trv-words.said ~ .trv-wayin:not(.closing) .trv-wayin__on:not(.first) span { max-width: 420px; margin-right: 0; opacity: 1; transition-duration: 0.5s, 0.4s, 0.5s; }
 /* Before the first step it is the one dark thing besides the station. */
 .trv-wayin__on.first { background: var(--night); color: #fff; box-shadow: 0 8px 22px rgba(12, 18, 34, 0.22); }
 .trv-wayin__on.first:hover { background: var(--brand); }
@@ -672,7 +678,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-opens.path > span { position: absolute; left: 14px; top: 13px; max-width: calc(100% - 28px); padding: 4px 11px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.9); font: 500 15px/1.2 var(--display); color: var(--brand); white-space: nowrap; animation: trv-appear 0.5s 0.3s ease-out backwards; }
 .trv-opens.path.looks { z-index: 3 !important; }
 .trv-opens.path > span { transition: background-color 0.2s, color 0.2s, opacity 0.15s; }
-.trv-opens.path.under > span { opacity: 0; animation: none; }
+.trv-opens.path.under > span, .trv-opens.path.comes > span { opacity: 0; animation: none; }
 .trv-opens.path.looks > span { background: var(--night); color: #fff; }
 .trv-opens.path.asked > span { color: var(--ink-soft); }
 .trv-opens.path.asked.looks > span { color: #fff; }
@@ -687,6 +693,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-opens.path.yours:not(.looks) > span { background: none; color: var(--accent); }
 .trv-words.gone { animation: trv-gone 0.8s 0.5s ease-in both; }
 .trv-words.gone.stays { animation: trv-gone 0.35s ease-out both; }
+/* Upright they stand under the picture, and as soon as one goes the picture comes down over them: so there they are gone before that, where
+   they stand. (The owner, of a phone: "copy text doesn't fit well especially during the travels".) */
+.upright .trv-words.gone { animation: trv-gone 0.16s ease-out both; transform: none !important; }
 @keyframes trv-gone { to { opacity: 0; } }
 .trv-words a { pointer-events: auto; }
 .trv-words__at { position: absolute; z-index: 1; }

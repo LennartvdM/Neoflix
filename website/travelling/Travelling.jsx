@@ -364,7 +364,7 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
       last = now;
       const t = Math.min(1, gone / ms);
       if (gone >= ms - landing) el.classList.add('is-landing');
-      if (!stayed) flight.togo?.((ms - gone) / 1000);
+      if (!stayed) flight.togo?.((ms - gone) / 1000, place);
       const e = ms >= FLIGHT.long ? cruise(t) : easeInOut(t);
       if (inFilm) {
         // The card is put down at the place, once you are there.

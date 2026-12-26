@@ -106,13 +106,20 @@ const SIDES = {
   'shown:0': [8.2, -0.25], 'firstlook:2': [9, -0.45], 'room:3': [8.2, -0.15],
 };
 
+/**
+ * On the way the picture is all over the window, also where the words come: so upright they wait until it is as good as in its place.
+ * `offer` is in the room one is in already; in `onfilm` it is there as soon as what they see has become a screen; `rounds` first turns off a wall full of doors.
+ */
+const EARLY = { offer: -3, onfilm: -2.2, rounds: 0.6 };
+const waits = (scene, [words, turn] = [-0.6, 0.5]) => [Math.max(words, EARLY[scene] ?? -0.4), turn];
+
 /** Upright the film is at the top and the words are under it, wide. */
 function upright(scene, story, unit) {
   const [wide, aside] = SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
   const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
+  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: waits(scene, STORY[scene]?.at) };
 }
 
 /** Where that asks for another: the picture ends at the words on the one side and at the glass on the other. */
