@@ -8,6 +8,30 @@ say much about filling in, too little about triangles, and nothing about how a p
 
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
+- On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
+
+## 5 · One picture a frame (2026-12-26)
+
+**Expected:** `units` has five pictures of hands at once (four units' and a thought). On a phone they took turns by odd and even, so two or three of them in every frame, each with its own
+shadows. One a frame should save over half of that. The story's session is fine with it, as long as every hospital keeps its own hands.
+
+**Now** (`turnOf` in `headcam.js`, only as a phone begins or a slow machine ends): one a frame, whoever has waited longest, the first counting double. All there is to see, it is drawn at every
+frame; one that was not there a moment ago at once.
+
+| | before | now |
+| --- | --- | --- |
+| `units`, in software, ms a frame (one in ten takes longer than) | 267 (304) | 169 (203) |
+| triangles a frame | 775,000 (round 1) | 532,000 |
+| our own time, ms | 2.6 | 1.9 |
+
+Where there are one or two pictures nothing changes: they had a frame each already.
+
+**Compared**, 13 moments upright, frame by frame up to there: every screen has its own hands, and they are a few frames older than they were (0.12% of the pixels).
+
+**What it gives up:** at 30 frames a second the large screen shows some 10 pictures a second and the small ones 5. They are 35 to 50 px wide there and the hands go slowly. If it is
+seen to stutter on the phone, `turnOf` is the place.
+
+**In software `recorded` is now the heaviest of those timed** (179).
 
 ## 4 · Soft only where there is a shadow (2026-12-26)
 

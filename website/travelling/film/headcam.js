@@ -420,6 +420,17 @@ function recorder(outer) {
   let came = 1; // how far gone the picture was when this scene took it over
   let turn4 = 0;
   const last = TAKES.map(() => -9); // when each was recorded
+  const turns = TAKES.map(() => -9); // and in which frame
+  /** Whose turn it is, when there is time for one a frame: who has waited longest, the first counting double; and none twice in a row. -1: nobody's. */
+  const turnOf = (need) => {
+    let [who, most] = [-1, 0];
+    TAKES.forEach((_, n) => {
+      const waited = turn4 - turns[n];
+      const k = waited * (n ? 1 : 2);
+      if (need[n] && waited > 1 && k > most) [who, most] = [n, k];
+    });
+    return who;
+  };
   const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
   const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0, kin: 0, asks: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
@@ -783,17 +794,17 @@ function recorder(outer) {
       key.castShadow = shadows;
       turn4 += 1;
       panes.forEach((o, i) => (o.material.uniforms.voice.value = i ? clock : now.clock));
+      const next = renderer.thrift ? turnOf(need) : null;
       TAKES.forEach((who, n) => {
         if (!need[n]) return;
         // With one or two of them there is time for every picture; more take turns.
         let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
-        if (renderer.thrift && due) {
-          // A machine that cannot keep up (pace.js): a picture that is on a screen goes at half the speed, also while it is carried about.
-          // (Until 2026-12-26 only while it stood still, to the last digit. In a window higher than wide it never did: every frame, after all.)
-          due = n % 2 === turn4 % 2 || (n === 0 && look.all.value > 0);
-        }
-        if (!due && Math.abs(clock - last[n]) < 0.12) return;
+        // A machine that cannot keep up (pace.js) draws one of them a frame, also while it is carried about. All there is to see, it is drawn at every one;
+        // and one that was not there a moment ago is drawn at once: what is on it is of long ago.
+        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < 0 || Math.abs(clock - last[n]) > 1.2;
+        if (!due && (next !== null || Math.abs(clock - last[n]) < 0.12)) return;
         last[n] = clock;
+        turns[n] = turn4;
         renderer.films = true; // (this frame has that to draw: stage.js)
         shades(sheets[renderer.light && (n || look.all.value <= 0) ? 1 : 0]);
         aim(n, stage, ratio);
