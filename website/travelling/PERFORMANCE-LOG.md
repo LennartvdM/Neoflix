@@ -9,6 +9,32 @@ say much about filling in, too little about triangles, and nothing about how a p
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 
+## 2 · A lamp nobody saw (2026-12-26)
+
+**Expected:** a phone stands still while it makes a shader program, and there were 236 of them over the film. How many of those are made while something
+moves, and why so many? **Seen** (`scripts/travelling-shaders.mjs`, new; `--why`): 49 of them, 16 at one step, in `rounds`. Nearly all were the same materials once
+more, for *another number of lamps*: three.js writes the number into every program. In the recording hung a little lamp (`hero.js`). It was out nearly everywhere, but it
+came and went with the recording, and with it every material in the room.
+
+**Now** it is gone. It burned in three places only (the fork, the beginning of `recorded` and of `firstlook`, Leiden), and there nobody could see it: 11 moments, old against
+new, at most 4 in 255 in any pixel.
+
+| | before | now |
+| --- | --- | --- |
+| made over the whole film | 236 | 194 |
+| of them while something moves | 49 | 24 |
+| there are, at the end of the story before the fork | 91 | 58 |
+| at the step into `rounds` | 16 | 2 |
+
+Milliseconds a frame in software: the same, within what it varies by (`moment` 128 to 125, `desk` 162 to 159, `units` and `fork` nothing). So this is about standing still, not about pace.
+
+**Learnt:** a light with nothing in it still costs: one more light to work out for every point of every surface, and one more kind of every material.
+
+**Not known:** how long the A25 takes over one program. `?perf` shows it as the third number of a slide, its longest frame.
+
+**Next:** the same twice over in the questions. The day in `kept` and the lamp in `shown` are there with nothing in them for three of the four units:
+26 and 54 programs in one go, and the day throws a shadow that every surface looks up. Those are scenes: ask the story's session. And the sheet of four samples, as before.
+
 ## 1 · A way to see it, and the shadows (2026-12-26)
 
 **Made first: a way to find out.** `?perf` (`film/perf.js`): pictures a second, milliseconds, how much of it is ours; opened up: the machine, what
