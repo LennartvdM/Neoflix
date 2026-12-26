@@ -219,7 +219,7 @@ export default function shown({ scene }) {
     journey: JOURNEY,
     near: NEAR,
     turn: 2.2,
-    still: JOURNEY + 8.9,
+    still: (u) => JOURNEY + [14.4, 11.4, 14.4, 9.9][u], // with their own copy; explained; no; no
     update(now) {
       // What stands here is measured by where it is in the world, and put in the room: so with the room in the middle of it.
       const shifted = group.position.x;

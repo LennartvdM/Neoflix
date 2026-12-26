@@ -1007,7 +1007,7 @@ export default function recorded({ scene }) {
     lens,
     journey: JOURNEY,
     turn: TURNS,
-    still: JOURNEY + 11,
+    still: (u) => JOURNEY + [22.2, 22.2, 20.1, 23][u], // all that is recorded, together on the screen
     update(now) {
       const { t, entered = t, unit, prev, since, prevSince = since, out, left, clock, hero, cam, away = 0, tells = {}, to: heading } = now;
       const again = t - entered > 0.5; // from the other side

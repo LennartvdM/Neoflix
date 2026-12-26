@@ -123,7 +123,7 @@ coherent to focus on and it makes the site feel more calmer."
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and on a machine that cannot keep up it gives something
   up (`film/pace.js`): first what nobody sees, then pixels, but only if that helps, then the shadows (people keep their outline, always). Reduced motion, Save-Data and little memory
-  get one still picture per scene (`still`). Without WebGL there is no
+  get one still picture per scene (`still`, a second, or a function of the unit: the moment its answer is in the picture). Without WebGL there is no
   film and no veil: the page as it was.
 - Look at it without the site: `node scripts/film-strip.mjs`. And measure how
   it moves: `node scripts/travelling-motion.mjs` (who trembles, leaps, loops).

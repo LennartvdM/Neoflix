@@ -863,7 +863,7 @@ export default function changed({ scene }) {
     lens,
     rides: true,
     journey: JOURNEY,
-    still: 12.4,
+    still: (u) => [15, 15, 16.5, 12.4][u], // the time-out; from hand to hand; mixed; trying it
     turn: 2.1,
     update(now) {
       const { t, entered, unit, prev, since, prevSince, out, left, clock, hero, cam, tells = {} } = now;

@@ -17,8 +17,8 @@
  * VIENNA. One computer, with a lock on it, and only who belongs to it gets in (kept-locked.js).
  * PHILADELPHIA. Two recordings, and beside each a calendar (calendar.js): the leaves
  * fly off, to 28 and to 45. In one round the first is up and its recording
- * is gone, while for the other the parents say yes, and that one begins again
- * at 1; in the next it is the other way round.
+ * is gone, while for the other the parents say yes, and that one stays; in the next
+ * it is the other way round. There it rests (`HELD`), and only then do both begin again at 1.
  * MELBOURNE. The leaves of this one are years. Somebody stands guard, very straight
  * at the first, a little less at each; and every year there is a candle more on
  * the cake. At the seventh they look at us. Then they pull themselves up, blow, and go on.
@@ -46,11 +46,12 @@ const LAP = 14;
 const KEPT = 17; // Leiden's is told once; after that somebody keeps it shut (`KEEPS`)
 const [FEW, MANY, YEARS] = [28, 45, 7];
 const DAY = 0.165; // seconds a day takes in Philadelphia
+const HELD = 12; // both have been counted out: 28, and 45, and what became of the two recordings. That is the answer, so there it rests
 const AGAIN = [
   // Told once. From then on it creeps open, or they see whether it stays shut by itself.
   reel((n, r) => (n ? [r(2) < 0.55 ? [KEPT, 20.5, mix(3, 8, r(1))] : [20.5, 25.5, mix(3, 8, r(1))]] : [[0, KEPT, mix(2.5, 4, r(1))]]), { seed: 31 }),
   (t) => ({ p: t, n: 0, r: () => 0, rest: 0 }), // Vienna's own business
-  reel((n, r) => [[0, LAP, mix(6, 11, r(1))]], { seed: 33 }),
+  reel((n, r) => [[0, HELD, turnOf({ n, r }) ? mix(3, 4.5, r(1)) : mix(9, 14, r(1))], [HELD, LAP, mix(1, 2, r(2))]], { seed: 33 }),
   reel((n, r) => [[0, 9.1, mix(14, 25, r(1))], [9.1, LAP, mix(2, 4, r(2))]], { seed: 34 }), // seven years: that is what there is to see
 ];
 /** Whose turn it is to be kept: the one, the other, and then who knows. */
@@ -187,11 +188,11 @@ const PLACES = [
     return {
       hero: { x: 1.28, y: 2.2, z: 0, ry: 0, s: 0.76 },
       cam: { ...CAM, x: 0.15, y: 2.9, z: 14, tx: 0.15, ty: 1.75 },
-      copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap < 11.5 ? 1 : seg(lap, 11.6, 13)), gone: other || lap >= 11.5 ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k) },
+      copy: { x: -1.98, y: 1.78, z: 0, s: 0.46 * (other || lap <= HELD ? 1 : seg(lap, HELD + 0.1, HELD + 1.5)), gone: other || lap > HELD ? 0 : 2 * seg(lap, 5.7, 9.7, (k) => k) },
       tray: 0,
       lost: other && lap >= 8.6 ? 2 * seg(lap, 8.6, 12, (k) => k) : 0,
-      back: other && lap >= 8.6 ? seg(lap, 11.6, 13) : 1,
-      dim: other ? span(lap, 6.6, 8.4, 12, 13.4) : 0,
+      back: other && lap >= 8.6 ? seg(lap, HELD + 0.1, HELD + 1.5) : 1,
+      dim: other ? span(lap, 6.6, 8.4, HELD, HELD + 1.4) : 0,
     };
   },
   // Melbourne
@@ -407,7 +408,7 @@ export default function kept({ scene }) {
     put: () => away,
     journey: JOURNEY,
     near: NEAR,
-    still: JOURNEY + 6.9,
+    still: JOURNEY + 13.8, // in its drawer; locked; 28 and 45; seven
     turn: (a, b) => (a > 1 || b > 1 ? 2.7 : 1.8), // who belongs to it walks on, or off
     update(now) {
       const { t, unit, prev, since, clock, hero, cam } = now;
@@ -579,12 +580,11 @@ export default function kept({ scene }) {
 
       // Philadelphia: the days.
       const days = (lap - 1) / DAY;
-      const again = other ? [7.3, 11.2] : [11.2, 10.1]; // when each begins again
       const land = other ? 7.1 : 9.9; // when the parents have said yes
       [[first, FIRST, FEW], [second, SECOND, MANY]].forEach(([o, where, n], i) => {
         (i ? rolls : rises)(o, where, inP, now);
-        const d = clamp(days, 0, n - 1) * (1 - seg(lap, again[i], again[i] + 0.9, ease.sine));
-        o.day(d, { per: DAY, on: lap < again[i] ? Math.max(days - n + 1, 0) * DAY : 9 });
+        const d = clamp(days, 0, n - 1) * (1 - seg(lap, HELD + 0.1, HELD + 1, ease.sine));
+        o.day(d, { per: DAY, on: lap <= HELD ? Math.max(days - n + 1, 0) * DAY : 9 });
       });
       const which = other ? 0 : 1;
       const lay = seg(lap, land - 1.7, land, ease.sine);
@@ -607,7 +607,7 @@ export default function kept({ scene }) {
         p.rotation.x = 0;
         onFoot(p, off, -1, comes, 8);
       });
-      says.draw({ x: -0.62 + (which ? 0.4 : -0.4), z: 1.55, size: 0.84 }, { yes: span(lap, land - 1.3, land - 0.9, land + 0.9, land + 1.3) }, 0.85 * P * here);
+      says.draw({ x: -0.62 + (which ? 0.4 : -0.4), z: 1.55, size: 0.84 }, { yes: span(lap, land - 1.3, land - 0.9, HELD, HELD + 0.4) }, 0.85 * P * here);
 
       // Melbourne: a year, and a year, and a year.
       const standing = run(3);
