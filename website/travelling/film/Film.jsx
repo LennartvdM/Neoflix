@@ -150,7 +150,9 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   // Asked when a flight begins, before the scene is told to play.
   const lastedRef = useRef(0);
+  // Null: it is still being made, and says so itself once it can go (`sets`).
   flightRef.current.lasts = () => {
+    if (!ready && shown && !still) return null;
     const s = ready && shown && !still && stageRef.current;
     lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start', unit) : 0;
     return lastedRef.current;
@@ -233,6 +235,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       }
       playedRef.current = `${scene} ${unit}`;
       openRef.current = false;
+      if (flightRef.current.sets) flightRef.current.sets(opens ? 0 : (lastedRef.current = stageRef.current.lasts(scene, timeRef.current, back ? 'end' : 'start', unit)));
       stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
       if (opens && left) stageRef.current.resumes(left.at, timeRef.current);
       stageRef.current.draw(timeRef.current);

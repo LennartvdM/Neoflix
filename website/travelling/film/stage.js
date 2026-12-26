@@ -367,8 +367,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at, unit) {
-      if (!now) return 0;
-      if (now.name !== name) {
+      if (now?.name !== name) {
         if (at !== 'end') on(name).sets?.(unit);
         if (at !== 'end') on(name).ready?.(t);
         return at === 'end' ? BACK : on(name).journey;

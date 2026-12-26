@@ -294,7 +294,9 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
     if (was.name !== name && was.cue > 0 && shown && !still) {
       const gone = { ...was, id: `${was.name}@${Date.now()}` };
       setLeaving((all) => [...all.filter((o) => o.name !== name), gone]);
-      setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT);
+      // (Not while the film is still being made: until it can go they stay, see useCamera.)
+      const ends = () => (flightRef.current.waits ? setTimeout(ends, 300) : setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT));
+      setTimeout(ends, 0);
     }
     wasRef.current = { name, cue };
   }, [name, cue]);

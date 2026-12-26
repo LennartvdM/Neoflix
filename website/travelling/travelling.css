@@ -696,6 +696,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* Upright they stand under the picture, and as soon as one goes the picture comes down over them: so there they are gone before that, where
    they stand. (The owner, of a phone: "copy text doesn't fit well especially during the travels".) */
 .upright .trv-words.gone { animation: trv-gone 0.16s ease-out both; transform: none !important; }
+/* Pressed while the film is still being made (useCamera): what was said stays till it can go, and what you pressed breathes. */
+.trv-stage[data-waits] .trv-words.gone { animation: none; }
+.trv-stage[data-waits] .trv-wayin__on { animation: trv-heard 1.4s 0.3s ease-in-out infinite; }
+@keyframes trv-heard { 50% { opacity: 0.45; } }
 @keyframes trv-gone { to { opacity: 0; } }
 .trv-words a { pointer-events: auto; }
 .trv-words__at { position: absolute; z-index: 1; }

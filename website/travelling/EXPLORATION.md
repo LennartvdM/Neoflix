@@ -60,6 +60,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 260 · The first walk began before the film was there (2026-12-26)
+
+The owner, after 255 to 259 had said it was all good: "No the text and its mask cover the travel right off the first walk." They were right.
+Who comes in sees the opening as a video, while the film is made behind it. Pressed on before it is there (on a slow phone: always), the film
+was asked how long the walk takes and said nothing, 0. So the page made a hop of a second, the new words came down with the light under them,
+and only then did the film walk all of its way behind them. Now nobody leaves until the film can go: what was said stays, the arrow you pressed
+breathes, and the way on is as long as the film says (`lasts` null, `waits`, `sets`: `useCamera` and `Film.jsx`).
+
+Why it was not seen: every measurement began at the fork and went back from there, where the film has long been there. A check has to come in by
+the door the visitor comes in by. `travelling-words.mjs --fresh` does: from the opening, pressing on at once, and after a while. It also calls
+it wrong when words are there and the film has not moved yet.
+
 ### 259 · Beside him, not behind him (2026-12-26)
 
 The story in the height the Claude app leaves on a phone (384 by 560), all fifteen stations twice: nothing cut off, nothing over anything. One

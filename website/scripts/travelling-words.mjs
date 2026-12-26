@@ -10,6 +10,7 @@
  *
  *   bash build.sh, serve dist/ at 4179, and:  node website/scripts/travelling-words.mjs [phone|wide] [--size 384x700] [--only 3,4] [--pictures <folder>]
  *
+ * `--fresh`: from the opening on, as somebody comes in.
  * `--prove`: without the rule that has the words go in time (travelling.css), so it has to find something.
  *
  * A step is told as `from → to`: s:0 … s:15 the story, 0:0 … the questions (question:unit). `s:3 ‹ s:4` is the way back.
@@ -142,6 +143,9 @@ async function one(step) {
   }
   const log = await page.evaluate(() => { window.__look = null; return window.__log; });
   await context.close();
+  report(step, log);
+}
+function report(step, log) {
   const runs = new Map();
   log.forEach(({ t, bad }, i) => {
     const next = log[i + 1]?.t ?? t;
@@ -151,11 +155,43 @@ async function one(step) {
       runs.set(what + who, r);
     }
   });
+  if (!log.length) runs.set('0', { what: 'still', who: 'the new words are there and the film has not moved yet', from: 0, lasts: 1, much: 0 });
   const wrong = [...runs.values()].filter((r) => r.lasts >= LONG);
   const empty = log.reduce((sum, { t, lines }, i) => sum + (lines <= 1 ? (log[i + 1]?.t ?? t) - t : 0), 0); // (only the way past is there)
   told.push({ n: step.n, out: `${wrong.length ? '✗' : ' '} ${step.name.padEnd(34)} ${String(log.length).padStart(4)} frames, behind them ${Math.round(Math.max(0, ...log.map((r) => r.most || 0)))}, without words ${empty.toFixed(1)} s${wrong.map((r) => `\n     ${r.what} ${r.much}, ${r.lasts.toFixed(1)} s from ${r.from.toFixed(1)}: ${r.who}`).join('')}`, wrong: wrong.length });
 }
-const queue = [...STEPS];
+/**
+ * `--fresh`: as somebody comes in. Opened at the beginning, and pressed on: as soon as there is something to read, or after a while (`patient`).
+ * At its own speed (on this machine that is slow, like a phone), one step after the other. All the other steps begin at the fork, where the
+ * film has long been there: they were all good while the very first walk, from the opening, had its words over it from beginning to end.
+ */
+async function fresh(patient, row) {
+  const context = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: phone, isMobile: phone });
+  await context.addInitScript(clock);
+  const page = await context.newPage();
+  await page.goto(URL_);
+  for (let s = 0; s < WALK; s += 1) {
+    await page.waitForFunction((at) => document.querySelector('.trv-words.said:not(.gone)') && (at === 0 || document.querySelector('.trv-words.said:not(.gone)').dataset.words === `s:${at}`), s, { timeout: 60000 });
+    await page.waitForTimeout(patient ? 3500 : 250);
+    await page.evaluate(watch);
+    // (Pressed while they still come down, it only lands them: then once more.)
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(500);
+      if (await page.evaluate((at) => [...document.querySelectorAll('[data-words]')].some((w) => w.dataset.words === `s:${at + 1}`), s)) break;
+    }
+    await page.waitForFunction((at) => document.querySelector('.trv-words.said:not(.gone)')?.dataset.words === `s:${at + 1}`, s, { timeout: 60000 });
+    await page.waitForTimeout(900);
+    report({ n: row + s, name: `fresh, ${patient ? 'after a while' : 'at once'}: s:${s} → s:${s + 1}` }, await page.evaluate(() => { window.__look = null; return window.__log; }));
+  }
+  await context.close();
+}
+const WALK = Number(flag('walk', 5));
+if (process.argv.includes('--fresh')) {
+  const goes = (patient, row) => fresh(patient, row).catch((e) => told.push({ n: row + WALK, out: `✗ fresh: ${e.message.split('\n')[0]}`, wrong: 1 }));
+  await Promise.all([goes(false, 0), goes(true, 20)]);
+}
+const queue = process.argv.includes('--fresh') ? [] : [...STEPS];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length) { const step = queue.shift(); try { await one(step); } catch (e) { told.push({ n: step.n, out: `✗ ${step.name}: ${e.message.split('\n')[0]}`, wrong: 1 }); } } }));
 await browser.close();
 told.sort((a, b) => a.n - b.n).forEach((r) => console.log(r.out));
