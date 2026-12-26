@@ -25,6 +25,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 43 · Too sure of small things
+
+The owner, about "Leiden hasn't measured it and says it will": *"a correct sentence but also one that is typical claude prose. Subject had verbed x and (actionable conclusion) ... I think it's trying to do the opposite of hedging which is good but it often overdoes it on points that aren't
+important enough to earn the resoluteness."*
+
+It was in nearly every paragraph: each fact its own flat verdict, so a footnote sounded like a finding. All eighteen pages, `what-changed` and the papers gone through again with one question: does this point deserve a sentence of its own? Where not, it leans on another one.
+How is at the top of `content/places.js`. **Kept.**
+
 ### 42 · Once more from beginning to end
 
 Three clumsy sentences repaired, and the old page titles in `DRAWINGS.md`. The rest stands. **Kept.**
