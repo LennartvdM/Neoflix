@@ -13,11 +13,11 @@ The voices are divided (the owner, 2026-12-25): the text is "the dry but warm gr
 |---|---|---|---|
 | 1 | Who is in the room? | Fourteen and one, and then seven and eight, at a glance. And the silence after a remark that got personal | the hall in `travelling/film/scenes/room.js` |
 | 1 | What do you record? | The same moment seen by three cameras: what each shows, and what it leaves out | `recorded.js`, which goes into the lenses |
-| 1 | We already talk it through afterwards | Four memories of one moment that don't match | `together.js`, the thoughts over their heads |
-| 1 | I have been asked to be recorded | That somebody hesitates, and that it is all right | `offer.js`, from the other side |
+| 1 | We already debrief | Four memories of one moment that don't match | `together.js`, the thoughts over their heads |
+| 1 | Being recorded yourself | That somebody hesitates, and that it is all right | `offer.js`, from the other side |
 | 2 | Can the family see it too? | The parents behind all those backs. The same place as the pale one in the first scene | `moment.js` |
 | 2 | Can two units watch together? | The same step, done in two ways, side by side | `changed.js`, Vienna |
-| 2 | What does it cost us? | One block for all, a larger one for the chair, and that it changes hands | `plan.js`, the calendar |
+| 2 | What does it take? | One block for all, a larger one for the chair, and that it changes hands | `plan.js`, the calendar |
 | 3 | Who sees it first? | Little that the story doesn't show already | `firstlook.js` |
 | 3 | How do we begin? | The same | `yours.js` |
 

@@ -71,7 +71,7 @@ export const NOTES = {
     board: ['A row of seats: fourteen doctors, and one nurse at the end. The nurse looks along the row.', 'The clock on the wall is moved. Half the doctors go, seven nurses come in, and the one at the end makes room.', 'Somebody stands up and points at a colleague. Everybody sits very still.', 'The chair raises a hand. The same person now points at the screen, and the colleague leans forward to look.'],
   },
   'the-staffs-say': {
-    plain: 'The story shows this answer already, and the one who hesitates is drawn at “I have been asked to be recorded”.',
+    plain: 'The story shows this answer already, and the one who hesitates is drawn at “Being recorded yourself”.',
   },
   'the-familys-say': {
     check: 'Vienna: its page says opt-out, paper 6 says consent beforehand. To ask Vienna.',

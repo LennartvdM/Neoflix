@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 42 · Once more from beginning to end
+
+Three clumsy sentences repaired, and the old page titles in `DRAWINGS.md`. The rest stands. **Kept.**
+
 ### 41 · The same reader everywhere
 
 The owner's words about who reads this are in `TOGETHER.md`, and passed on to the story's session and the Studio's: one product, one reader. No text changed.

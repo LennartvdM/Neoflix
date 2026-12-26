@@ -89,7 +89,7 @@ There’s a seven-minute film of one in Leiden, in Dutch with English subtitles.
   },
   'we-debrief': {
     title: 'We already debrief',
-    text: `Then the difference is that you’re not relying on memory. Notes don’t solve that: compared with recordings of the same resuscitations, the notes were often inaccurate.
+    text: `Then the difference is that you’re not relying on memory, or on the notes. Compared with recordings of the same resuscitations, those were often inaccurate.
 
 On a recording you can see when ventilation started, who was talking to whom, and what was happening on the other side of the bed. In one trauma team, guideline adherence improved more after video review than after verbal feedback alone. Teams that debriefed newborn resuscitations with video worked together better in later ones.
 
@@ -123,7 +123,7 @@ Equipment is the smaller part. A phone that belongs to the ward will do to start
     title: 'What if a mistake is on it?',
     text: `You report it, as you would without a camera. The recording doesn’t replace the report, and it isn’t used to assess anybody.
 
-Leiden has reviewed recordings since 2014 without a medicolegal case, and no other NICU has reported one. Recordings for quality improvement are often protected by law. Whether one could be used as evidence in court isn’t clear, and it differs by country. Neither is it always clear whether you may still delete one after an incident. Those are the two things to ask your legal department before the first recording.
+Leiden has reviewed recordings since 2014 without a medicolegal case, and no other NICU has reported one. Recordings for quality improvement are often protected by law. Whether one could be used as evidence in court isn’t clear, and it differs by country. Ask your legal department about that before the first recording, and also whether you may still delete one after an incident.
 
 Most of what comes up isn’t error. Of the 120 points Leiden noted in nine months, 84 were colleagues doing the same thing in different ways.`,
     open: 'Whether a recording can be used in court, and what any of the four did with a recording after a serious incident.',
@@ -219,7 +219,7 @@ In any case: the hospital’s own systems, named people with access, and no USB 
 
 It doesn’t seem to invite complaints. Parents in Leiden who had watched a recording said they appreciated it, and that it made them less likely to hold staff responsible for an error.
 
-It works the other way as well. Parents told the team in Leiden what they had needed in those minutes, and on later recordings staff paid more attention to them.`,
+It has been useful to the team too. Parents told the team in Leiden what they had needed in those minutes, and on later recordings staff paid more attention to them.`,
     open: 'What parents said, in their own words, and what the other hospital in Philadelphia does.',
     from: ['Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
   },
