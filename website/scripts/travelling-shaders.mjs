@@ -64,8 +64,8 @@ for (const [n, name] of way.entries()) {
   if (why) r.late.forEach((o) => console.log(`      ${o.at} ${o.name}: ${o.best || 'the first of its kind'}`.slice(0, 260)));
 }
 await browser.close();
-/** It was 236 and 49 until a lamp nobody saw was taken out of the recording (2026-12-26); 194 and 24 since. */
-const MOST = { all: 205, late: 28 };
+/** It was 236 and 49 until a lamp nobody saw was taken out of the recording (2026-12-26); 109 and 15 since two more went out in the questions. */
+const MOST = { all: 120, late: 19 };
 const good = wide || (all <= MOST.all && late <= MOST.late);
 console.log(`[travelling-shaders] ${all} made, ${late} of them while something moves${good ? ': all good' : `; ${MOST.all} and ${MOST.late} at most`}`);
 process.exit(good ? 0 : 1);

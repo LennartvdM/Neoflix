@@ -9,6 +9,41 @@ say much about filling in, too little about triangles, and nothing about how a p
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 
+## 3 · Every other frame, really (2026-12-26)
+
+**First, which part costs what** (in software, ms a frame, with that part left out):
+
+| | all | no picture in the picture | no shadows drawn | neither | one sample, not four | no line round people |
+| --- | --- | --- | --- | --- | --- | --- |
+| `moment` | 127 | 74 | 86 | 45 | 102 | 121 |
+| `desk` | 162 | 85 | 118 | 55 | 131 | 165 |
+| `together` | 163 | 99 | 109 | 53 | 138 | 154 |
+| `units` | 278 | 85 | 197 | 52 | 218 | 260 |
+| `fork` | 144 | 148 | 103 | 100 | 116 | 130 |
+
+The picture in the picture is half of a frame. **Expected:** it to be drawn every other frame, as a phone begins (`pace.js`, round 199 of the story). **Seen:** it was
+drawn at *every* frame in all the slides where somebody carries or watches it. It only skipped one while it stood still in the window, compared to the last digit; and in a
+window higher than wide the film comes to rest ever more slowly and never quite does.
+
+**Now** a picture that is on a screen keeps the placing it was drawn with, however it is carried about meanwhile (`keeps`, `kept` in `headcam.js`). So it can
+skip while it moves as well. All there is to see (`rounds`, `onfilm`), it is drawn at every frame, as before.
+
+| in software, ms a frame (one in ten takes longer than) | `desk` | `together` | `wider` | `moment`, `units`, `fork` |
+| --- | --- | --- | --- | --- |
+| before | 156 (186) | 158 (192) | 153 (185) | |
+| now | 124 (134) | 129 (134) | 119 (128) | the same: they took turns already, or have none |
+
+And it is even: hardly a frame is longer than the next. Our own time: `desk` 1.8 to 1.3 ms, `together` 2.6 to 1.7.
+
+**Compared**, 40 moments upright, in steps of a frame where it could be: what differs is the picture itself being one frame older (0.1% of the pixels), and nothing at its edges.
+
+**With round 234 of the story** (its two lamps out): 109 shader programs over the whole film, 15 while something moves. It was 236 and 49 this morning. The limit in
+`travelling-shaders.mjs` went down with it.
+
+**Learnt:** "while it stands still" compared to the last digit is never. And `travelling-passes.mjs` had shown it in round 1 already: two times `in soft` where there should have been one. I read past it.
+
+**Next:** the shadows, a third of a frame everywhere, with or without the picture: in an upright window half of the sheet they are drawn on is outside the window. And `units`, twice as heavy as anything else, with five pictures at once.
+
 ## 2 · A lamp nobody saw (2026-12-26)
 
 **Expected:** a phone stands still while it makes a shader program, and there were 236 of them over the film. How many of those are made while something
