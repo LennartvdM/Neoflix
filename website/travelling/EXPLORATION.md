@@ -7,7 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **Back from a source the film is built again** (250): 3.5 s here without a graphics card, and until then the words stand on grey. Keeping it alive costs a phone its memory; a still of the last picture, taken on leaving, would do.
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -60,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 251 · Back from a source, it goes on where you left (2026-12-26)
+
+Off to a source, the film is put away: a phone has no memory to spare. Coming back it was made again, 3.5 to 4.6 s here, and until then the words stood on grey; and then the scene began at its arrival, as if you had just come in.
+
+Now its last picture stays behind (one canvas of at most 1400 px; `kept` in `Film.jsx`), with the second it was at. Coming back, that picture is there within a quarter of a second, the film is made under it, comes up over it, and goes on from that very second (`leaves` and `resumes` in `stage.js`).
+Because the film knows no chance, the two are the same picture, so there is nothing to see of it. Looked at next to each other for five questions, also after a step to another unit, on a phone and at 927 wide: the same, down to the page of the calendar.
+
+- Only from where one has arrived, and only for who comes back by the card or the browser's Back; in a window of another shape the picture stays away and the film still goes on from there.
+- Learned: in the story itself there is no link to a page of ours, only at the questions and at the end.
 
 ### 250 · A source was a one-way street on a phone (2026-12-26)
 

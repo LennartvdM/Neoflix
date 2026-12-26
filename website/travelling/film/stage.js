@@ -355,6 +355,16 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       now = { name, unit, came: now?.name ?? null, prev: null, from: t, start: end || at === 'here' ? t - s.journey : t, since: end ? t - 60 : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
+    /** Where the scene that is on has got to, to go on from there another time (`resumes`); null while anybody is on the way. */
+    leaves(t) {
+      if (!api.arrived(t)) return null;
+      const { name, unit, prev, from, start, since } = now;
+      return { name, unit, prev, from: from - t, start: start - t, since: since - t };
+    },
+    /** The scene that is on goes on from there: the same second gives the same picture. */
+    resumes({ name, unit, prev, from, start, since }, t) {
+      if (now.name === name && now.unit === unit) Object.assign(now, { prev, from: from + t, start: start + t, since: since + t });
+    },
     /** How long going there from what is on now takes, in seconds: the scene's journey, or the passage between two units. */
     lasts(name, t, at, unit) {
       if (!now) return 0;

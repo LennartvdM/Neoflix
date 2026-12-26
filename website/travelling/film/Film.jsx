@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Opening from './Opening.jsx';
+import { leftWalk } from '../walk.js';
 import { makePace } from './pace.js';
 import { ringIn } from './ring.js';
 
@@ -32,6 +33,21 @@ const FIRST = 'moment'; // the scene that is in the video
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
 const BREATH = 100; // between one step of what is prepared and the next (ms)
 const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
+/**
+ * Off to a source, the film is put away: a phone has no memory to spare for it. What stays is its last picture, and the second it was
+ * at. Coming back, that picture is there at once, and the film goes on from it when it has been made again.
+ */
+let kept = null;
+const LEFT = 1400; // that picture: so many pixels, the longer way
+const keeps = (stage, canvas, t, w, h) => {
+  const at = stage.leaves(t);
+  if (!at || !canvas.width) return null;
+  stage.draw(t); // (a canvas is empty again once it has been shown)
+  const k = Math.min(1, LEFT / Math.max(canvas.width, canvas.height));
+  const picture = Object.assign(document.createElement('canvas'), { width: Math.round(canvas.width * k), height: Math.round(canvas.height * k) });
+  picture.getContext('2d').drawImage(canvas, 0, 0, picture.width, picture.height);
+  return { at, picture, w, h };
+};
 /** When the page has loaded, has its letters, and has nothing to do for a moment. */
 const settled = async () => {
   if (document.readyState !== 'complete') await new Promise((on) => window.addEventListener('load', on, { once: true }));
@@ -51,6 +67,9 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const [open, setOpen] = useState(false); // there is a picture to be seen
   const [plays, setPlays] = useState(false); // and its clock runs
   const timeRef = useRef(0);
+  const [left] = useState(() => (leftWalk() && !still ? kept : null));
+  const sizeRef = useRef([w, h]);
+  sizeRef.current = [w, h];
   const openRef = useRef(true);
   const bakedRef = useRef(null); // the opening as a video
   const calmRef = useRef(null); // everybody is in, or it is not going to play: only then does everything heavy begin
@@ -69,6 +88,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   useEffect(() => {
     let live = true;
+    kept = null;
+    const canvas = canvasRef.current;
     const video = begins && !still ? calmRef.current : null; // that goes first
     Promise.all([video, settled()])
       .then(() => (live ? Promise.all([import('./stage.js'), import('./scenes/index.js')]) : []))
@@ -101,6 +122,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       .catch(() => live && noneRef.current());
     return () => {
       live = false;
+      if (stageRef.current && leftWalk()) kept = keeps(stageRef.current, canvas, timeRef.current, ...sizeRef.current);
       stageRef.current?.dispose();
       stageRef.current = null;
     };
@@ -212,6 +234,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       playedRef.current = `${scene} ${unit}`;
       openRef.current = false;
       stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
+      if (opens && left) stageRef.current.resumes(left.at, timeRef.current);
       stageRef.current.draw(timeRef.current);
     }
   }, [ready, scene, unit, still, w, h, scale, x, y, tall]);
@@ -336,6 +359,12 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   }, [plays]);
   const at = first && !over ? ringIn(frame) : null;
   const line = plays ? null : at;
+  const [gone, setGone] = useState(false); // the picture it was left at
+  useEffect(() => {
+    if (!open || !left) return undefined;
+    const id = setTimeout(() => setGone(true), 750); // (the film has come up over it)
+    return () => clearTimeout(id);
+  }, [open]);
   // Whoever stops the film, or looks at something else, does not get the video either.
   useEffect(() => {
     if (still || !shown) bakedRef.current?.gives();
@@ -350,6 +379,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
           <path d={line.ring} fill="#fff" fillRule="evenodd" mask="url(#trv-ring)" />
         </svg>
       ) : null}
+      {left && !gone && shown && left.w === w && left.h === h ? <div className="trv-left" ref={(el) => el?.replaceChildren(left.picture)} aria-hidden="true" /> : null}
       <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
       {first && !still ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={() => setBaked(true)} calm={calmRef.current.says} /> : null}
       {at ? (

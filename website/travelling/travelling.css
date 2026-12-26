@@ -275,6 +275,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The film: over the whole stage, behind everything. */
 .trv-film { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
 .trv-film.shown { opacity: 1; }
+.trv-left canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; } /* the picture it was left at, until it is there again */
 /* Before there is a film: the ring on its floor, drawn by itself (film/ring.js). It goes once the film's own is over it. */
 .trv-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transition: opacity 0.3s 0.7s; }
 .trv-ring.gone { opacity: 0; }
