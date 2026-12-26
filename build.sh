@@ -30,6 +30,8 @@ node scripts/travelling-gestures.mjs
 node scripts/travelling-corridors.mjs
 # And whether a machine that cannot keep up gives up the right things
 node scripts/travelling-pace.mjs
+# And that it holds on to nothing: what lies on the graphics card, slide after slide.
+node scripts/travelling-memory.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
 npx vite build --outDir "../$OUT"

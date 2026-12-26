@@ -58,6 +58,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         if (!live) return;
         const [{ makeStage }, { FILM }] = [stage, scenes];
         stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048 });
+        stageRef.current.thrift(isLight());
         setReady(true);
       })
       .catch(() => live && noneRef.current());
@@ -109,7 +110,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
   const paceRef = useRef(null);
-  paceRef.current ||= makePace();
+  paceRef.current ||= makePace({ thrift: isLight() });
   // In the same window the picture glides to another place in it (`GLIDE`
   // seconds, with the journey); in another window it is simply there.
   const glideRef = useRef(null);

@@ -19,8 +19,9 @@ const HELPS = 0.88; // it has to come down to this
 const COARSER = 0.75;
 const LEAST = 0.45;
 
-export function makePace() {
-  const is = { ratio: 1, thrift: false, shadows: true };
+/** `thrift`: a phone begins with the first of these: nobody sees it, and it need not falter first. */
+export function makePace({ thrift = false } = {}) {
+  const is = { ratio: 1, thrift, shadows: true };
   let slow = 0;
   let rests = 0;
   let took = [];

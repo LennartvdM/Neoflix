@@ -59,6 +59,27 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 232 · "It slows down with every subsequent slide, and crashes" (2026-12-26)
+
+The owner, on a Galaxy A25: slow, slower with every slide, and "eventually crashes around five ish slides in … it also suggests poor memory management". It did.
+
+**Measured** (`scripts/travelling-memory.mjs`, new: every picture and list that is asked of the graphics card, counted for as long as it is there). A phone's window, MB on the card:
+
+| after slide | 1 | 3 | 4 (`rounds`) | 6 (`desk`) | all 24 |
+| --- | --- | --- | --- | --- | --- |
+| before | 113 | 111 | 1,817 | 3,001 | never got there |
+| now | 100 | 99 | 144 | 194 | 249 at most |
+
+- **The leak.** Everything is drawn on a sheet first, four samples to a pixel (`cel.js`), and there was one for every *size* there had ever been, for good. The picture through the doctor's eyes takes as many pixels as it covers; in a window higher than wide the film grows on the way and shrinks on arrival, so that was another size at every frame. In a wide window the size stands still: nobody saw it here. Now that picture always has the window's own size, and a sheet nobody draws on is thrown away.
+- **Twice as heavy as needed.** The pictures had four samples as well (they only get a finished sheet laid into them), a depth they never used, and two bytes a colour. So did the canvas itself. One byte in the colours of a screen does it: old against new, 60 moments, no pixel visibly different.
+- **Who is not on, is not there.** Every scene that had ever been built stayed in the world, hidden, and where all its things are was worked out at every frame. They are taken out now; and of who is three slides behind, nothing stays on the card.
+- **A phone begins thrifty** (`pace.js`): the shadows every other frame from the start, not after it has faltered for two seconds.
+- In the build now, over all 24.
+
+**Not known:** how fast it is on the phone itself. The crash had a cause that is gone; the slowness partly. The rest is for a session of its own (the owner, the same day: "add a performance session … with a heartbeat … allowed to do anything, even rust, webassembly. We could virtualise characters that are passed by quickly and add concessions based on device strength").
+
+**Learnt:** I had weighed what one frame costs (160, 199) and never what stays behind after it. And the leak was only there in the shape of window I look at least.
+
 ### 231 · The signpost asks too (2026-12-26)
 
 After 229 and 230 one place was left that sent you on with a name: the signpost beside an answer ("Next: Keeping it"). It says the question now, "How long do you keep it?". So from the wall to the last answer it is always the question that invites, and the name that says where you are (the bar, the route).

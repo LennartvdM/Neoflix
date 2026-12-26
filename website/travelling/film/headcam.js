@@ -39,6 +39,7 @@
  */
 import * as THREE from 'three';
 import { TRACE } from './trace.js';
+import { picture } from './cel.js';
 import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
@@ -289,7 +290,6 @@ function recorder(outer) {
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
 
-  const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
   const seen = (target, i) => ({
     voice: { value: 0 },
     blur: { value: 0 }, // a thought put into words (thinker.js, `same`)
@@ -318,7 +318,7 @@ function recorder(outer) {
     line: { value: new THREE.Color(INK.iris) },
     lit: { value: 1 },
   });
-  const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
+  const targets = [picture(4, 4), ...[1, 2, 3, 4].map(() => picture(...SMALL))];
   // Out of focus is a coarser picture of it.
   Object.assign(targets[THOUGHT].texture, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const panes = targets.map((target, i) => new THREE.Mesh(
@@ -591,7 +591,9 @@ function recorder(outer) {
     const least = look.all.value < 1 ? [SCREEN.w, SCREEN.h].map((v) => (0.51 * v) / unit) : [0, 0];
     const [x, y] = [Math.max(stage.x, least[0]), Math.max(stage.y, least[1])];
     const [w, h] = [x + Math.max(stage.w - stage.x, least[0]), y + Math.max(stage.h - stage.y, least[1])];
-    const s = [Math.max(4, Math.round(w * ratio)), Math.max(4, Math.round(h * ratio))];
+    // As many pixels as the window has, however much of the room there is on them: that changes all along a journey, and every other size is another
+    // set of sheets (cel.js). As large as the window (`all`) it is exactly those.
+    const s = [Math.max(4, Math.round(stage.w * ratio)), Math.max(4, Math.round(stage.h * ratio))];
     if (size !== s.join()) {
       size = s.join();
       targets[0].setSize(...s);
