@@ -60,6 +60,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 258 · What you press on a phone is as big as a finger wants (2026-12-26)
+
+First 257 looked at from the other side: every answer on a phone for ten seconds (half of them; the rest by the sweep). The ground under the
+words is seen nowhere. What did stand out: what an answer says is 15 px, but its sources were 12 px on lines 17 px high, with a quarter of the
+screen empty under them. Measured in all 32 answers: they are now 14 px, and 28 to 34 px high to press, in most (the longest answer and the
+shortest windows a little less). Two answers got too long by it, both Leiden's; "More on this" goes where an answer is in parts on a low screen, so
+the sources are on one line, and beside three steps a quote keeps its small letters.
+
 ### 257 · And while you read (2026-12-26)
 
 The slow-motion check over every question, from each unit to the next, on a phone (24 more moves: 24 to 47 in `travelling-words.mjs`): all clean

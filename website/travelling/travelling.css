@@ -860,7 +860,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-words__parts { display: block; }
 .pocket.upright .trv-words__tag { font-size: 21px; }
 .pocket.upright .trv-words__ask { font-size: 29px; }
-.pocket.upright .trv-words__under, .pocket.upright .trv-words__more { font-size: 23px; }
+.pocket.upright .trv-words__under, .pocket.upright .trv-words__more { font-size: 25px; }
+/* A finger is wider than a line of small letters: the lines stand further apart, and a source can be pressed beside its words too. */
+.pocket.upright .trv-words__under { line-height: 1.75; column-gap: 14px; }
+.pocket.upright .trv-words__under a { position: relative; }
+.pocket.upright .trv-words__under a::after { content: ''; position: absolute; inset: -9px -8px; }
 .pocket.upright .trv-wayin__brand { font-size: 32px; left: 30px; top: 30px; }
 .pocket.upright .trv-wayin__skip { font-size: 23px; padding: 12px 22px; right: 100px; top: 20px; }
 .pocket.upright .trv-moves { width: 62px; height: 62px; }
@@ -869,10 +873,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-moves { right: 84px; top: 4px; }
 .pocket.upright .trv-wayin__on { font-size: 25px; padding: 20px 30px 20px 36px; }
 /* A phone with its browser's bar: under a moment from the film, what it rests on is one line. */
-@media (max-height: 730px) { .pocket.upright .trv-words__film + .trv-words__under > span { display: none; } }
+@media (max-height: 730px) { .pocket.upright :is(.trv-words__film, .trv-words__parts) ~ .trv-words__under > span { display: none; } }
 .pocket.upright .trv-words__under small,
-.pocket.upright .trv-words__film b { font-size: 18px; }
-.pocket.upright .trv-words__film figcaption { font-size: 23px; }
+.pocket.upright .trv-words__film b { font-size: 20px; }
+.pocket.upright .trv-words__film figcaption { font-size: 25px; }
+.pocket.upright .trv-words__parts ~ .trv-words__film { margin-top: 6px !important; }
+.pocket.upright .trv-words__parts ~ .trv-words__film figcaption { font-size: 22px; line-height: 1.3; }
+.pocket.upright .trv-words__parts ~ .trv-words__film + .trv-words__under { margin-top: 4px !important; line-height: 1.5; }
 .pocket.upright .trv-words__b,
 .pocket.upright .trv-words__parts { margin-top: 14px !important; }
 .pocket.upright .trv-words__aside { margin-top: 18px !important; padding: 16px 20px 18px; border-radius: 20px; font-size: 25px; line-height: 1.36; }
