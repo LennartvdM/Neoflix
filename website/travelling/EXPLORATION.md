@@ -60,6 +60,18 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 252 · Look, that is you (2026-12-26)
+
+Six questions in all four units next to each other, with a fresh eye. "Can the family see it too?" in Vienna is the warmest answer of the four ("Yes, we watch it with them"), and for forty seconds nearly nothing happened there: two backs. The code did lift the child "to see", by a few centimetres, from before the
+heads grew: it disappeared behind them.
+
+Now it goes up for real (`UPS` in `shown.js`): in front of its parent first, then up between the two heads and over them, upright, with its face to the screen on which it lies itself; it wriggles, both parents look at it instead of at the screen, and it comes down again. The first time two seconds after they sit there,
+then every eight to fifteen. Going to another unit halfway it simply comes down.
+
+- The motion logger found what no picture showed: the hand jumped for one frame as it took hold. It started from numbers that were nearly where the hand was. What takes over a hand begins from the hand (`hold2`).
+- Heads: still nothing in any of them, 24 minutes of this scene.
+- False alarm: in a small picture the back of a head with short hair looks like a face, for there is a white rim under it.
+
 ### 251 · Back from a source, it goes on where you left (2026-12-26)
 
 Off to a source, the film is put away: a phone has no memory to spare. Coming back it was made again, 3.5 to 4.6 s here, and until then the words stood on grey; and then the scene began at its arrival, as if you had just come in.
