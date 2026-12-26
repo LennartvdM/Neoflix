@@ -354,7 +354,7 @@ export function corridors({ near, end }) {
           at_ = to;
           turn = Math.atan2(-dz * to, dx * to);
         } else {
-          const there = n * D + (how === 'toward' ? 4.7 : 9.9) + (dice(n + 400) - 0.5) * 0.5;
+          const there = n * D + (how === 'toward' ? 4.7 : kind === 'janitor' ? 9.9 : 10.6) + (dice(n + 400) - 0.5) * 0.5;
           const v = how === 'toward' ? -pace : pace;
           const gone = v * (clock - when(there));
           far = there - n * D + gone;
@@ -366,6 +366,8 @@ export function corridors({ near, end }) {
           const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
           const wide = Math.max(...corners(p).map(([a, b]) => at_ * (-dz * (a * cos + b * sin) + dx * (b * cos - a * sin))));
           off = at_ * Math.min(1.24, W - 0.06 - wide);
+          // Somebody stands on that side: round them, a head is as wide as half the way.
+          if (how === 'along' && pace) off -= at_ * 1.02 * (1 - ease.sine(clamp((Math.abs(n * D + far - stands(n).at) - 0.45 - 0.6 * long) / 0.9)));
         }
         // `off`: to the right of where they are going.
         p.position.set(x + dx * far - dz * off, 0, z + dz * far + dx * off);
