@@ -460,9 +460,9 @@ function pane(target) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { map: { value: target.texture }, size: { value: new THREE.Vector2(1, 1) }, there: { value: 0 }, lit: { value: 0 }, pale: { value: 0 }, says: { value: 0 }, soft: { value: 0 }, drawn: { value: 0 }, lifts: { value: 0 }, clock: { value: 0 }, paper: { value: PAPER }, rim: { value: new THREE.Color(INK.mint) }, line: { value: new THREE.Color('#ffffff') }, ink: { value: new THREE.Color(INK.indigo) }, teal: { value: new THREE.Color(INK.teal) } },
+    uniforms: { map: { value: target.texture }, size: { value: new THREE.Vector2(1, 1) }, there: { value: 0 }, lit: { value: 0 }, pale: { value: 0 }, says: { value: 0 }, soft: { value: 0 }, drawn: { value: 0 }, heat: { value: 0 }, level: { value: 0 }, lifts: { value: 0 }, clock: { value: 0 }, paper: { value: PAPER }, rim: { value: new THREE.Color(INK.mint) }, line: { value: new THREE.Color('#ffffff') }, ink: { value: new THREE.Color(INK.indigo) }, teal: { value: new THREE.Color(INK.teal) } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform vec3 ink,teal; uniform vec2 size; uniform float there,lit,pale,says,soft,drawn,lifts,clock; uniform vec3 paper,rim,line; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform vec3 ink,teal; uniform vec2 size; uniform float there,lit,pale,says,soft,drawn,heat,level,lifts,clock; uniform vec3 paper,rim,line; varying vec2 vU;
       ${TRACE}
       float edge(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
       void main(){
@@ -477,6 +477,19 @@ function pane(target) {
           c=mix(c,trace(p,size,clock,w,1.,paper,rim,teal,ink),drawn);
         }
         c=mix(c,paper,pale);
+        // Too warm: a thermometer over a picture that stands still.
+        if(heat>.01){
+          vec2 q=p/(.3*min(size.x,size.y))+vec2(0.,.45); // (its top is behind the bar)
+          float v=w/(.3*min(size.x,size.y));
+          float plate=length(q)-1.*heat;
+          float tube=length(q-vec2(-.12,clamp(q.y,-.42,.52)))-.17; float bulb=length(q-vec2(-.12,-.46))-.29;
+          float glass=min(tube,bulb);
+          float top=mix(-.3,.52,level); float full=min(length(q-vec2(-.12,clamp(q.y,-.42,top)))-.085,length(q-vec2(-.12,-.46))-.2);
+          float marks=min(min(edge(q-vec2(.27,.46),vec2(.12,.03),.03),edge(q-vec2(.23,.2),vec2(.08,.03),.03)),edge(q-vec2(.27,-.06),vec2(.12,.03),.03));
+          vec3 on=vec3(1.); on=mix(on,rim,1.-smoothstep(-v,v,abs(glass)-.028)); on=mix(on,rim,1.-smoothstep(-v,v,marks)); on=mix(on,mix(teal,ink,level),1.-smoothstep(-v,v,full));
+          on=mix(on,rim,1.-smoothstep(-v,v,abs(plate+.04)-.03));
+          c=mix(c,on,(1.-smoothstep(-v,v,plate))*smoothstep(.1,.5,heat));
+        }
         float i=floor(p.x/.045+.5); float said=.3+.7*smoothstep(-.3,.3,sin(clock*1.1)+.6*sin(clock*2.7+1.));
         float tall=(.008+.055*said*abs(sin(clock*7.+i*1.9)*sin(clock*4.3+i*.8)))*(1.-abs(i)/7.);
         float bar=edge(vec2(p.x-i*.045,p.y+size.y*.5-.13),vec2(.011,max(tall,.011)),.011);
@@ -817,7 +830,7 @@ export default function recorded({ scene }) {
       p.z += 0.1 + q * 0.6 + (rnd(i + 4) - 0.5) * 0.2;
       return warm * Math.sin(Math.PI * q) * (0.6 + rnd(i + 2) * 0.8);
     });
-    return { warm, now };
+    return { warm, level: span(hot, 0.5, 2.4, 4.0, 6.2) * is[3], now };
   };
 
   // ── the pictures ──
@@ -963,9 +976,10 @@ export default function recorded({ scene }) {
         u.pale.value = s.pale;
         u.says.value = s.says * fly;
         u.soft.value = s.soft;
+        [u.heat.value, u.level.value] = s.heat ?? [0, 0];
         u.lifts.value = s.what === '0:0' ? 1 : 0;
         u.drawn.value = s.shot.drawn ? seg(fly, 0.45, 1) : 0;
-        u.clock.value = state.clock;
+        if (!s.stands) u.clock.value = state.clock;
       });
     },
     dispose() {
@@ -974,11 +988,14 @@ export default function recorded({ scene }) {
     },
   };
 
+  let only = false;
+  let remains = []; // what is on the screen, for who goes on before there is anything new
   const flying = (shot, q) => shot.dive == null && q < FLIES[1];
   /** What unit `u` had on the screen at its second `s`, as it stays there after somebody goes on to the next. */
-  const stayed = (u, s, there, blurs) => {
+  const stayed = (u, s, there, blurs_) => {
     const at = divesAt(u, s);
-    const has = SHOTS[u].map((shot, n) => (at?.n === n ? true : shot.dive == null ? s - shot.from > FLIES[1] : s > outAt(shot) + shot.from));
+    const blurs = at && at.k < 1 ? 1 : blurs_; // (not all the way in yet: then it went out of focus while we drew back)
+    const has = SHOTS[u].map((shot, n) => (at?.n === n ? at.k > 0.6 : shot.dive == null ? s - shot.from > FLIES[1] : s > outAt(shot) + shot.from));
     const many = has.filter(Boolean).length;
     const ready = s - READY[u];
     const rects = ready > 0 ? (u ? split(SHOTS[u].length, ready) : together_(ready)).at : laidIn(u, many);
@@ -1001,7 +1018,7 @@ export default function recorded({ scene }) {
       const is = [0, 1, 2, 3].map((u) => (u === unit ? k : u === prev ? 1 - k : 0));
       room.position.x = away;
       state = { unit, prev, since: since - (waited[unit] ?? 0), prevSince, clock, is, k, was, watch: t - 5 }; // (`watch`: from when the screen hangs; till then everybody stays where he expects them)
-      const { warm } = pose(state);
+      const { warm, level } = pose(state);
       const secs = state.since;
 
       // ── the screen: pushed in, and it stays behind the bed ──
@@ -1031,7 +1048,9 @@ export default function recorded({ scene }) {
       const came = left || (again ? entered > 1.2 : t > 5) ? 0 : film.take(group) * (again ? 1 : 1 - seg(t, 0.15, 1));
       const holds = film.holds(group);
       const first = SHOTS[unit][0].from; // it goes on until we are in the first of them
-      const melt = again ? Math.max(came, seg(entered, 0.7, 1.15)) : Math.max(came, seg(secs, first + 1.3, first + 2), prev == null ? 0 : seg(since, 0, 0.6)); // (going back too it dissolves: never a cut)
+      // (Going back too it dissolves: never a cut.)
+      const melt = again ? Math.max(came, seg(entered, 0.7, 1.15)) : Math.max(came, seg(secs, first + 1.3, first + 2), prev == null || only ? 0 : seg(since, 0, 0.6));
+      if (!left) only = (prev == null || only) && melt < 0.5; // all there is on the screen as yet: then it stays, for whoever goes on to the next unit
       lens.film = holds && melt < 0.995 && !left;
       lens.others = t < 3;
       if (holds && !left) {
@@ -1057,8 +1076,9 @@ export default function recorded({ scene }) {
         else in_.o = mix(in_.o, 1, clamp(since / 0.95));
       }
       // How long it is on the screen: one we go in with, from when we draw back.
-      const from_ = left ? divesAt(u, s_) : null; // left while we were in there: then what it sees hangs there already
-      const qs = how.map(({ q, dives }, n) => (!dives ? q : from_?.n === n && from_.k > 0.6 ? 1 : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
+      const from_ = left || old != null ? divesAt(u, s_) : null; // left while we were in there: then what it sees hangs there already
+      const inside = (n) => from_?.n === n && from_.k > 0.6 && (left || !from_.o);
+      const qs = how.map(({ q, dives }, n) => (!dives ? q : inside(n) ? 1 : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
       // The last one that came makes room for itself.
       const began = qs.filter((q) => q > 0).length;
       const last = qs.reduce((m, q, n) => (q > 0 ? n : m), 0);
@@ -1071,6 +1091,7 @@ export default function recorded({ scene }) {
       slots.length = 0;
       const opens = beams.map(() => 0);
       let signals = 0;
+      const hot_ = u === 3 && warm > 0.35; // Melbourne's only camera is too warm: what it had stands still (it was an empty screen, and nobody knew why)
       list.forEach((shot, n) => {
         const q = qs[n];
         if (q > 0) {
@@ -1078,7 +1099,7 @@ export default function recorded({ scene }) {
           const before = now_ || n === last ? full : laidIn(u, began - 1)[n];
           const live = shot.held == null;
           const rect = full.map((v, i) => mix(before[i], v, room_));
-          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : (old != null && !flying(shot, q) ? 1 : fades) * (1 - (!how[n].dives && flying(shot, q) ? quits : goes)), lit: 0, soft: Math.max(n === 2 && !u ? (now_?.soft ?? 0) : 0, old == null ? 0 : blur), pale: Math.max(u === 3 ? 0.96 * warm : 0, old == null ? 0 : blur * (shot.drawn ? 0.7 : 0.3)), says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
+          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0 && !hot_, stands: hot_, what: `${u}:${n}`, rect, there: (in_?.n === n && !inside(n)) || !rect[2] ? 0 : (old != null && !flying(shot, q) ? 1 : fades) * (1 - (!how[n].dives && flying(shot, q) ? quits : goes)), lit: 0, soft: Math.max(n === 2 && !u ? (now_?.soft ?? 0) : 0, old == null ? 0 : blur), pale: Math.max(u === 3 ? 0.55 * warm : 0, old == null ? 0 : blur * (shot.drawn ? 0.7 : 0.3)), says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
         // Its lines: out before we go in, and until the next one lights up. Never two at once.
         const next = list[n + 1];
@@ -1091,7 +1112,13 @@ export default function recorded({ scene }) {
         }
         opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - quits) * (shot.cam === SMALL ? 1 - warm : 1));
       });
+      if (u === 3 && warm > 0.01 && slots.length) slots.reduce((m, o_) => (o_.rect[2] * o_.rect[3] > m.rect[2] * m.rect[3] ? o_ : m)).heat = [warm, level]; // (on the largest)
       if (old == null && stay) slots.push(...stayed(prev, was.at, 1 - goes, seg(since, LEAVES, LEAVES + 0.6, ease.sine)));
+      // Through a unit that had nothing on the screen yet: what was there before it stays.
+      const seen = slots.filter((o_) => o_.there > 0.5 && made[o_.n].what === o_.what);
+      if (!left && prev != null && !stay) remains = [];
+      else if (!left && seen.length) remains = seen.map((o_) => ({ ...o_, q: 99, past: true, flies: false, held: null, live: false, stands: true, lit: 0, says: 0, there: 1, soft: 1, pale: o_.shot.drawn ? 0.7 : 0.3, heat: null }));
+      else if (!left && prev != null && remains.length) slots.splice(0, slots.length, ...remains);
       edge.material.opacity = signals;
       edge.visible = signals > 0.01;
       beams.forEach((g, n) => {
