@@ -786,6 +786,18 @@ function recorder(outer) {
       kept();
       return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
     },
+    /** Draws one of the others that never was, while nothing is asked of the machine: so there is something on it when it comes into sight. */
+    early(renderer, cel) {
+      const n = last.findIndex((when, i) => i > 0 && i < HANDS && when < -1);
+      if (n < 0) return;
+      const { clock } = now;
+      last[n] = Math.max(clock, 0);
+      shades(sheets[renderer.light ? 1 : 0]);
+      aim(n);
+      pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
+      cel.render(scene, camera, targets[n], null);
+      renderer.setRenderTarget(null);
+    },
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
     record(renderer, cel, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
       frame = { ...stage, ratio };
@@ -800,8 +812,8 @@ function recorder(outer) {
         // With one or two of them there is time for every picture; more take turns.
         let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
         // A machine that cannot keep up (pace.js) draws one of them a frame, also while it is carried about. All there is to see, it is drawn at every one;
-        // and one that was not there a moment ago is drawn at once: what is on it is of long ago.
-        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < 0 || Math.abs(clock - last[n]) > 1.2;
+        // and one that never was is drawn at once: it is black. (Not one of long ago as well: where four come into sight together that was all four in one frame.)
+        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < -1;
         if (!due && (next !== null || Math.abs(clock - last[n]) < 0.12)) return;
         last[n] = clock;
         turns[n] = turn4;

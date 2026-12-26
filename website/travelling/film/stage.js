@@ -193,7 +193,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare(name) {
       clearsUp(name);
-      if (built[name]) return;
+      const films = () => built[name].lens?.early?.(renderer, cel);
+      if (built[name]) return void films();
       const s = on(name);
       s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
       // Some scenes bring a light, and every material is made for the lights
@@ -203,11 +204,14 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
       if (now) on(now.name).group.visible = false;
       renderer.compile(scene, camera);
       if (now) on(now.name).group.visible = true;
+      // (A recording may be of this very room, `recorded`: then they have to be in it.)
+      if (s.lens) {
+        renderer.setRenderTarget(s.lens.target);
+        renderer.compile(s.lens.scene, s.lens.camera);
+        renderer.setRenderTarget(null);
+      }
       there(s, false);
-      if (!s.lens) return;
-      renderer.setRenderTarget(s.lens.target);
-      renderer.compile(s.lens.scene, s.lens.camera);
-      renderer.setRenderTarget(null);
+      films();
     },
     /** Before anything is drawn: has the machine make the shaders of the empty room, all at once and beside everything else. `ready` says when it has. */
     begins() {
