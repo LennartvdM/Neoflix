@@ -156,7 +156,7 @@ export function outlines() {
     const big = o.name === 'person' ? o.matrixWorld.getMaxScaleOnAxis() : size;
     const { line } = o.userData;
     const { material: m } = o;
-    if (line && !(m.transparent && m.opacity < 0.99)) {
+    if (line && o.layers.mask && !(m.transparent && m.opacity < 0.99)) {
       const many = o.isInstancedMesh;
       const s = many ? (crowds[full++] ?? skin(true)) : (pool[used++] ?? skin(false));
       if (many) {

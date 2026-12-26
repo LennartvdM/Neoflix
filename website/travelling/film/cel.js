@@ -119,7 +119,7 @@ export function drawn(renderer) {
   const api = {
     lines: true,
     /**
-     * `part`: only that much of the target is looked at ([x, y, w, h], in parts of it).
+     * `part`: only that much of the target, or of the window, is looked at ([x, y, w, h], in parts of it).
      * `much`: of the line. A picture held before everything (headcam.js) has its own; what is behind that shows none.
      */
     render(scene, camera, target = null, part = null, much = 1) {
@@ -134,13 +134,14 @@ export function drawn(renderer) {
       if (target) only(target);
       telling.value = api.lines ? 1 : 0;
       const o = sheet(size.x, size.y, target);
-      if (target) only(o);
+      if (target || part) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
       const lines = target ? in_ : out;
       if (!renderer.spares?.round) lines.round(scene, size, tall(camera));
       renderer.render(scene, camera);
       lines.off();
+      if (part && !target) return void (o.scissorTest = false); // (`parts` in stage.js: it is not to be seen)
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
       u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
       u.map.value = o.texture;

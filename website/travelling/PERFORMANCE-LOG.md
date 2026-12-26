@@ -10,6 +10,28 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 7 · In pieces, in a corner (2026-12-26)
+
+**Expected:** `warms` draws everything of the first scene once before anybody comes, so that nothing has to be made the moment they appear. It was one block of two seconds: in three pieces, three of a third.
+
+**Tried first:** three pieces on a small sheet of its own, 32 points wide. Half as long (1.3 s), but 20 shaders made on the way instead of 15: drawn into a picture three.js writes other colours than drawn
+to the window, and that is another program. So all of it had been got ready for a sheet nobody uses. **Now** (`parts` in `stage.js`) it is a corner of the real one, 45 things at a time, everything
+that is new once (another person of the same shape and stuff is not), and the picture that is there stays until it is done.
+
+| on the built page, processor four times slower, four openings each | before | now |
+| --- | --- | --- |
+| the longest it stands still once the room is there | 2.0 s | 0.15 s |
+| the longest before that (who comes into it is made) | 1.1 s | 1.1 s |
+| until somebody comes | 5.65 s | 5.8 s |
+| shaders made while something moves | 15 | 15 |
+
+**Compared:** five moments, not one pixel is another. Opened in five ways, also by a link to an answer, moment by moment beside the old one.
+
+**Learnt:** what took the time was the card's first use of every shape and shader, not the number of points: a sheet of 32 points took hardly less than the whole window. So it is the number of new things in a go that counts.
+
+**Next, and probably the best yet for a phone:** the same for every *later* slide. `prepare` makes the shaders of the next one while they look, but its shapes go to the card, and every shader is used for the first
+time, when it comes into sight: on the way, while everything moves.
+
 ## 6 · Standing still at the start (2026-12-26)
 
 **Seen first:** of our own time before the first picture (1.0 s here, after the story's session had already taken a third off it) a quarter was three.js asking every shader whether

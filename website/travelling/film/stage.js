@@ -29,6 +29,8 @@ export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
 const ROOM = 5.8; // from the middle of a place to the last thing in it: a room that is left stays as it is until that is out of the window
 export const HANDOVER = 1.0;
+/** What is drawn beforehand so that it has been drawn (`parts`): so many things at a time, in this corner of the sheet. */
+const [PIECE, CORNER] = [45, [0, 0, 0.05, 0.05]];
 /** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
 export const TURN = 1.5;
 /** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
@@ -224,25 +226,49 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
     },
     /** (Not every browser can say so of a shader: then it is once the machine has come past them all, `done`.) */
     ready: () => api.done() && renderer.info.programs.every((p) => p.isReady()),
-    /** Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. */
-    warms() {
-      const lens = on(now.name).lens;
-      const was = new Map();
-      const all = (root, lit) => {
-        // A light that is out stays out: what things are made of depends on how many there are.
-        if (root.isLight) {
-          was.set(root, [root.visible]);
-          root.visible = lit && root.visible;
-        }
-        root.children.forEach((o) => all(o, lit && root.visible));
-        if (root.isLight) return;
-        was.set(root, [root.visible, root.frustumCulled]);
-        Object.assign(root, { visible: true, frustumCulled: false });
+    /**
+     * Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. In pieces
+     * (`parts`), so many things each, to be done one after another with a breath in between; and only in a corner of the sheet, for it is
+     * about having been drawn. (In one go, as large as the window, the page stood still for as long as all of that took.)
+     */
+    warms: () => api.parts().forEach((part) => part()),
+    parts() {
+      const { group, lens } = on(now.name);
+      const pieces = (roots, inside, eye, target) => {
+        const things = [];
+        // (The same shape in the same stuff has been drawn once it has been drawn.)
+        const known = new Set();
+        roots.forEach((root) => root.traverse((o) => {
+          if (!o.isMesh || (known.has(o.geometry) && known.has(o.material))) return;
+          known.add(o.geometry).add(o.material);
+          things.push(o);
+        }));
+        return Array.from({ length: Math.ceil(things.length / PIECE) }, (_, i) => () => {
+          const now_ = new Set(things.slice(i * PIECE, (i + 1) * PIECE));
+          const was = new Map();
+          const all = (root, lit) => {
+            // A light that is out stays out: what things are made of depends on how many there are.
+            if (root.isLight) {
+              was.set(root, [root.visible]);
+              root.visible = lit && root.visible;
+            }
+            root.children.forEach((o) => all(o, lit && root.visible));
+            if (root.isLight) return;
+            was.set(root, [root.visible, root.frustumCulled, root.layers.mask]);
+            Object.assign(root, { visible: true, frustumCulled: false });
+            if (root.isMesh && !now_.has(root)) root.layers.mask = 0; // (not there itself; what hangs on it may be)
+          };
+          roots.forEach((o) => all(o, true));
+          cel.render(inside, eye, target, CORNER);
+          was.forEach(([visible, culled, mask], o) => {
+            o.visible = visible;
+            if (culled === undefined) return;
+            o.frustumCulled = culled;
+            o.layers.mask = mask;
+          });
+        });
       };
-      [on(now.name).group, building.group, hero, stand, blind, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
-      if (lens) cel.render(lens.scene, lens.camera, lens.target);
-      cel.render(scene, camera);
-      was.forEach(([visible, culled], o) => Object.assign(o, culled === undefined ? { visible } : { visible, frustumCulled: culled }));
+      return [...(lens ? pieces([lens.scene], lens.scene, lens.camera, lens.target) : []), ...pieces([group, building.group, hero, stand, blind], scene, camera, null)];
     },
     /** Asks the machine to say when it has done all of this; true once it has. */
     done() {

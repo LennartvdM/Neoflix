@@ -191,7 +191,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const from = performance.now();
     // One thing at a time, and each until the machine has really done it
     // (`done`): what it is asked for it only puts in line, and says yes.
-    const first = [() => setOpen(true), () => stageRef.current.films(), () => stageRef.current.warms(), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
+    const first = [() => setOpen(true), () => stageRef.current.films(), () => first.unshift(...stageRef.current.parts()), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
     let [seen, since, asked] = [0, 0, 0];
     const took = [];
     const looks = () => {
@@ -199,8 +199,12 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       const now = performance.now();
       if (now - from > OPENS.ever) return void setPlays(true);
       if (!stageRef.current.ready()) return;
-      if (first.length) first.shift()();
-      else {
+      if (first.length) {
+        first.shift()();
+        seen ||= now;
+        // Until all of that is done the picture that is there stays.
+        if (first.length) return void stageRef.current.done(); // (asks)
+      } else {
         since ||= now;
         if (asked) took.push(now - asked);
         const lately = took.slice(-OPENS.even);
@@ -209,7 +213,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         asked = now;
       }
       seen ||= now;
-      stageRef.current.draw(timeRef.current); // also right after `warms`: nobody sees that
+      stageRef.current.draw(timeRef.current);
       stageRef.current.done(); // (asks)
     };
     raf = requestAnimationFrame(looks);
