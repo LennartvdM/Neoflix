@@ -186,6 +186,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
     /** Leaves something out, to see what it costs (perf.js); null: nothing any more. */
     spares(what) {
       renderer.spares = what;
+      if (what?.walls) building.group.traverse((o) => o.isLight || o.layers.disableAll()); // only its light stays (scripts/travelling-opening.mjs)
       key.shadow.autoUpdate = !renderer.thrift && !what?.shadow;
       if (!what?.shadow) key.shadow.needsUpdate = true;
     },
@@ -425,6 +426,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
       // On the way, in a window higher than wide.
       const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / OPENS.by)) : 0;
       opens = mix(up, opens, drew == null ? 0 : Math.exp(-OPENS.eases * Math.max(0, t - drew)));
+      if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
       const seen = { ...frame, y: mix(frame.y, frame.h * OPENS.to, opens), tall: frame.tall * mix(1, OPENS.grows, opens) };
       // A camera in the picture (headcam.js) records first; while that is all
