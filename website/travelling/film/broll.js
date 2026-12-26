@@ -27,7 +27,7 @@
  *
  *   const real = broll('glasses', { h: 4.4 })   public/videos/broll/glasses.mp4, and .webp: the one picture of it
  *   group.add(real)
- *   real.plays(second)        at that second of the clip: it comes into focus, plays, and is gone (`left` 0: it has to go now)
+ *   real.plays(second)        at that second of the clip: it comes into focus, plays, and is gone (`left` 0: it has to go now; `gone`: they have left the scene, and what has not begun by then does not begin any more)
  *
  * Or on a screen (`yours`): then without that edge, `{ h, round }`, with
  * corners that round, in parts of its height.
@@ -117,7 +117,10 @@ export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
       ready.needsUpdate = true;
     }, { once: true });
   };
-  o.plays = (second, left = 1) => {
+  let begun = false;
+  o.plays = (at, left = 1, gone = false) => {
+    if (!gone) begun = at > 0;
+    const second = gone && !begun ? -1 : at;
     const comes = clamp(second / KEYS.comes);
     const goes = Math.min(clamp((lasts - second) / KEYS.goes), left);
     const k = Math.min(soft(clamp(comes / 0.6)), soft(clamp(goes / 0.6)));

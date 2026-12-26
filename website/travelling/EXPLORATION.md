@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 223 · Not from the place before (2026-12-26)
+
+222 taught: begin where a visitor begins. **Looked at:** twelve stops of the story opened by their address, and jumped to over the route (from the opening, and nine other ways).
+
+**Seen:**
+- By address: good; the picture is there within a second.
+- To the planning board from the opening, the time-out, the offer or the film: his **office stood right through the crew** at the table, as he always sets out from there. **Now** only if he was in it, or in the corridor, which
+  is no place (`IN_OFFICE` in plan.js); else he takes the screen from where he stood, as at the round table.
+- **A clip that began after you had left**: at *units* and at *offer*, for who goes on early, the real footage came up at the edge of the window while everything was on its way out. **Now** what has not begun by then does not
+  begin any more (`gone`, broll.js). What was on goes on, and goes with its place. Coming back you still see it once.
+
+**Learnt:** a scene that sets out in the room before it has to know that this was the room before it.
+
 ### 222 · "What do you record?" comes with its recording, and gives it on (2026-12-26)
 
 **Looked at:** all 56 ways from question to question, eight moments each (Leiden). Nobody through anybody, nothing that jumps.

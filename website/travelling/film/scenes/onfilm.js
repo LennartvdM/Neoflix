@@ -116,7 +116,7 @@ export default function onfilm({ scene }) {
       const t = since - walks + THERE;
       const again = since - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
-      real.plays(again ? e - AGAIN : now - 1.3, 1 - clamp(out * 4));
+      real.plays(again ? e - AGAIN : now - 1.3, 1 - clamp(out * 4), !!left);
       real.position.set(2.0, 1.35, -1.0);
       const life = lives(now);
       const settled = seg(now, 0, 0.7);

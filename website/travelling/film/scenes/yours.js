@@ -201,7 +201,7 @@ export default function yours({ scene }) {
       film.position.z = face + 0.03;
       film.melt(1 - seg(t, ON + 0.1, ON + 0.8) * enter);
       real.position.z = face + 0.1; // over the recording, that is still melting
-      real.plays(again ? entered - AGAIN : t - REAL, enter);
+      real.plays(again ? entered - AGAIN : t - REAL, enter, !!left);
       on.position.set(w / 2 - 0.36, h / 2 - 0.36, face + 0.02);
       const lamp = seg(t, ON, ON + 0.3);
       grow(on, lamp * (0.85 + 0.15 * wave(clock, 1.8)));
