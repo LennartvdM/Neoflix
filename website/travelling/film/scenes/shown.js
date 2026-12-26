@@ -10,7 +10,8 @@
  * written down, and the note goes on the edge of the screen. (Until 2026-12-23 a
  * line came out of a mouth and wound round the screen.)
  * VIENNA. It turns to them, and we sit behind them: they watch together, and
- * who stands beside it tells.
+ * who stands beside it tells. And every so often the child goes up between them,
+ * into the air, to see itself (`UPS`): that is the "with" in their answer.
  * PHILADELPHIA. It stops beside them, and they have the child itself. One
  * asks; the answer is no, and whoever is with it turns it away from them.
  * Now and then one asks again: a shake of the head.
@@ -81,6 +82,15 @@ const AGAIN = [
 /** One of them looks up after it, now and then; or the one looks at the other. */
 const LOOKS = [2, 3].map((n) => improv({ looks: [3, 4.8] }, { seed: 20 + n, pause: [4.5, 11] }));
 const PAIR = improv({ asks: [3, 4.6] }, { seed: 24, pause: [4, 10] });
+/** Vienna: the child goes up to see; the first time soon, or who walks on has never seen it. */
+const UPS = improv({ up: [6.6, 8.4] }, { seed: 31, pause: [8, 15] });
+const firstUp = (() => {
+  let at = 0;
+  while (!UPS(at).is) at += 0.05;
+  return at - UPS(at).k;
+})();
+const UP = { soon: 2.2, x: 0.02, y: 1.62, z: 0.5, by: 0.17 }; // between their heads and over them, in the pair's own space; `by`: a hand on either side
+const UPRIGHT = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -Math.PI / 2, -Math.PI / 2, 'YXZ')); // (its face to the screen)
 /**
  * pair: where the parents are, `a` degrees round the middle (0 = right,
  *   90 = towards us) at distance `r`, facing `f` (degrees, 0 = towards us)
@@ -210,6 +220,8 @@ export default function shown({ scene }) {
   const [theirs, answer] = [balloon({ ...SIGNS, talk: DOTS }), balloon({ ...SIGNS, talk: DOTS })];
   group.add(copy, box, nurse, ...notes, theirs, answer);
   const [a, b, c, d] = [v3(), v3(), v3(), v3()];
+  const tips = new THREE.Quaternion();
+  const wags = new THREE.Euler();
 
   return {
     group,
@@ -278,6 +290,8 @@ export default function shown({ scene }) {
       // Vienna: one turns to the other, and the child is lifted to see.
       const lift = span(lapOf(1), 1.5, 3.4, 9.4, 11.4) * V;
       const aside = Math.max(span(lapOf(1), 4.2, 5.4, 6.8, 8), 0.8 * whole(PAIR(loop(now, 1, JOURNEY)), 0.9) * turnOf(1).rest) * V;
+      const up_ = UPS(loop(now, 1, JOURNEY) + firstUp - UP.soon);
+      const high_ = up_.is && loop(now, 1, JOURNEY) > 0 ? span(up_.k, 0, 2, up_.lasts - 2.2, up_.lasts, ease.sine) * V : 0;
       // No: once a round one of them looks up after it, and back to the child.
       const looks = (n) => whole(LOOKS[n - 2](timeOf(now, n)), 1.1);
       const up = looks(2) * P + looks(3) * M;
@@ -290,21 +304,36 @@ export default function shown({ scene }) {
         one.rotation.y = -side * (0.16 + 0.12 * down) + (i ? -0.1 : 0.1) * V;
         const turn = i ? (-0.75 * talk) * L - 0.9 * aside - 0.75 * down * (1 - up) + 0.5 * up : 0.55 * gaze * L + 0.35 * aside + 0.2 * down - 0.5 * talk * L;
         const bow = i ? 0.95 * gaze * L + 0.75 * down * (1 - up) : 0.55 * gaze * L + 0.95 * down;
+        const sees = (v_, to) => mix(v_, to, high_); // both of them look at the child, not at the screen
         // And small things: how one sits, where one looks. The hands have the child.
         const own = life(t, 400 + i, { at: [[0, 0], [0.12, 0.1], [-0.1, 0], [0.05, 0.18], [-0.05, -0.08]], every: [2.5, 6.5] });
         p.rotation.z = own.roll * come;
         p.scale.y = 1 + (own.tall - 1) * 0.7 * come;
-        p.look(turn + own.look * come, bow + own.down * 0.6 * come).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
+        p.look(sees(turn + own.look * come, i ? -0.75 : 0.75), sees(bow + own.down * 0.6 * come, -0.25)).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
       });
       const rock = 0.05 * Math.sin(clock * 0.7);
       child.position.set(0.04 + rock, 0.3 + 0.2 * lift + 0.015 * b1, 0.4 + 0.04 * lift);
       child.rotation.set(0.75 + 0.15 * down, -0.42, -0.2 + rock);
+      const [p0, p1] = [parents[0].p, parents[1].p];
+      if (high_ > 0) {
+        // In front of them first, and then up: never past a face.
+        const [fore, rises] = [clamp(high_ * 2.2), seg(high_, 0.25, 1)];
+        p0.parts.upper.updateWorldMatrix(true, false);
+        p0.parts.upper.worldToLocal(pair.localToWorld(c.set(UP.x, UP.y + 0.05 * Math.sin(up_.k * 2.6) * rises, UP.z)));
+        child.position.set(mix(child.position.x, c.x, rises), mix(child.position.y, c.y, rises), mix(child.position.z, c.z, rises) + 0.34 * fore * (1 - rises));
+        wags.set(0, 0, 0.13 * Math.sin(up_.k * 5.2) * rises); // it wriggles: that is me!
+        child.quaternion.slerp(tips.setFromEuler(wags).multiply(UPRIGHT), rises);
+      }
       child.breathe(b1);
       child.parts.heart.scale.multiplyScalar(1.25);
-      const [p0, p1] = [parents[0].p, parents[1].p];
-      const free = Math.max(touch * L, span(lapOf(1), 1, 2.6, 10, 12) * V, 0.75 * down); // the first one's free hand goes to the other
+      const free = (1 - high_) * Math.max(touch * L, span(lapOf(1), 1, 2.6, 10, 12) * V, 0.75 * down); // the first one's free hand goes to the other
       const reachX = wide - 0.33;
-      p0.hands([-0.2, 0.52 + 0.26 * lift, 0.52], [mix(0.32, reachX * 0.86, free * (1 - down)), mix(0.52, 0.5, free) + 0.3 * lift * (1 - free), mix(0.5, 0.46, free)]);
+      let held = [[-0.2, 0.52 + 0.26 * lift, 0.52], [mix(0.32, reachX * 0.86, free * (1 - down)), mix(0.52, 0.5, free) + 0.3 * lift * (1 - free), mix(0.5, 0.46, free)]];
+      if (high_ > 0) {
+        const { x: cx, y: cy, z: cz } = child.position;
+        held = hold2(held, seg(high_, 0, 0.3), () => [-1, 1].map((n) => asDrawn([cx + n * UP.by, cy - 0.06, cz + 0.02])));
+      }
+      p0.hands(...held);
       // He takes it over his head, and it stays in his lap.
       const takes = seg(T, 1.3, 1.8) * L;
       const lap = seg(over, 0.55, 1);

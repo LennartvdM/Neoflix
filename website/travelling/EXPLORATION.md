@@ -7,7 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **Back from a source the film is built again** (250): 3.5 s here without a graphics card, and until then the words stand on grey. Keeping it alive costs a phone its memory; a still of the last picture, taken on leaving, would do.
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -60,6 +59,113 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 260 · The first walk began before the film was there (2026-12-26)
+
+The owner, after 255 to 259 had said it was all good: "No the text and its mask cover the travel right off the first walk." They were right.
+Who comes in sees the opening as a video, while the film is made behind it. Pressed on before it is there (on a slow phone: always), the film
+was asked how long the walk takes and said nothing, 0. So the page made a hop of a second, the new words came down with the light under them,
+and only then did the film walk all of its way behind them. Now nobody leaves until the film can go: what was said stays, the arrow you pressed
+breathes, and the way on is as long as the film says (`lasts` null, `waits`, `sets`: `useCamera` and `Film.jsx`).
+
+Why it was not seen: every measurement began at the fork and went back from there, where the film has long been there. A check has to come in by
+the door the visitor comes in by. `travelling-words.mjs --fresh` does: from the opening, pressing on at once, and after a while. It also calls
+it wrong when words are there and the film has not moved yet.
+
+### 259 · Beside him, not behind him (2026-12-26)
+
+The story in the height the Claude app leaves on a phone (384 by 560), all fifteen stations twice: nothing cut off, nothing over anything. One
+thing: at "Explain what you do." the bit of real footage went behind his head and behind the recording he holds up, three pictures in one heap.
+It is a little smaller now and stands beside him (`onfilm.js`), in every window.
+
+### 258 · What you press on a phone is as big as a finger wants (2026-12-26)
+
+First 257 looked at from the other side: every answer on a phone for ten seconds (half of them; the rest by the sweep). The ground under the
+words is seen nowhere. What did stand out: what an answer says is 15 px, but its sources were 12 px on lines 17 px high, with a quarter of the
+screen empty under them. Measured in all 32 answers: they are now 14 px, and 28 to 34 px high to press, in most (the longest answer and the
+shortest windows a little less). Two answers got too long by it, both Leiden's; "More on this" goes where an answer is in parts on a low screen, so
+the sources are on one line, and beside three steps a quote keeps its small letters. (Only where there is a finger: in a narrow window with a mouse the sign to the next one stands there.)
+
+### 257 · And while you read (2026-12-26)
+
+The slow-motion check over every question, from each unit to the next, on a phone (24 more moves: 24 to 47 in `travelling-words.mjs`): all clean
+but two, both out of "What do you record?". They had been put down as the last of the old words fading (255). They were not: in that room the
+film goes in and out of lenses all the time, and upright, where the words stand under the picture, people and light cones came through the text
+while you were reading. So there is ground under an answer there now, in the colour the floor has anyway: while all is still you do not see it.
+Beside the chat (927 wide) the words have the wall to themselves; nothing changed.
+
+Learned: "that is only the tail of it" was a guess, and twice the same place is not a tail. And walking through everything does not show
+what happens to who stays.
+
+### 256 · The same, in a window beside the chat (2026-12-26)
+
+The slow-motion check of 255 was only done on a phone. Now at 927 px wide, as the owner has the preview. Expected: some of the same. Found:
+- Labels that belong to a thing in the scene ("Before recording." "After it.") jumped to the top left when you left, and lay over each other there
+  for a second: what goes is drawn anew, and did not know where they had stood. Now it does (`STOOD` in `Words.jsx`). In every window, since long.
+- "Show what you see." came while a door swung by behind it: 1.2 s later now, everywhere (`rounds` in `captions.js`), not only upright.
+
+Left as it is: in a wide window the old words go out with their room, so at the edge they are cut while they fade; that is them leaving. And the
+corridor goes on behind the words of `rounds`; the light behind them is enough.
+
+### 255 · Words on a phone, on the way (2026-12-26)
+
+The owner: "phone copy text doesn't fit well especially during the travels", and "the travels are fast so you might miss them in storyboard".
+So this was not looked at in strips but measured: `scripts/travelling-words.mjs` has the page go at a quarter of its speed and writes down in
+every frame which words are cut off by the window, lie over each other, or have something of the film behind them. (`--prove` takes the main
+repair out: then it has to find something, and does, up to 1.2 s a step.)
+
+What was wrong, all of it upright only, where the words stand under the picture and the picture comes all over the window while you travel:
+- The old words went with their room, sideways, so they were cut at the edge, and people stood in them. Now they are gone first, where they stand.
+- The new ones came while the picture was still on its way. Now they wait till it is as good as in its place (`EARLY` in `captions.js`).
+- The button already named the step after the one you were still making. On the way it is only its arrow (in every window).
+- Who turned round quickly had the words of the place they went to all the way: the flight that was got one more frame, and that one was nearly
+  there. The flight now says where to; and every visit counts by itself. (In every window.)
+- At the fork the names of the rooms slid in with their wall. They come when it stands still, measured (`comes`).
+
+Learned: a check that says "all good" has to be seen finding the fault first. And half of these measurements were of another build: an old
+`vite preview` still had the port, and the server that should have been there gave up without a word.
+
+Not seen here: whether the phone enlarges letters by itself (a setting of Android). `text-size-adjust: 100%` is there in case it does.
+
+### 254 · It swells when it gets there (2026-12-26)
+
+The whole story and two more questions through time, at the width of a phone. What could not be told at a glance: "Pack up what you learned." The packet goes to three places, and the largest of the three, the world, was a small ball in an empty wall.
+
+When the packet lands in it, the world now swells to half as large again, over the packet, and stays that way (`SWELLS` in `packet.js`); it hangs by its top, so it grows down into what was empty. The lines from Leiden to everywhere can be seen on it now.
+
+- The other group and the cabinet stay as they are: somebody walks right past both.
+- The rest of the story, and "Who is in the room?" and "Does the team agree?" in all units: good, also small.
+
+### 253 · Three things, one at a time (2026-12-26)
+
+Leiden's "We do three things differently" has three small plays: the gloves go away from the sink, a word gets one meaning, everybody stops for a moment. All three at one size, a third of the width each: on a phone somebody's head was 30 px, and what they held could not be seen.
+
+The one that is told now comes to the front and is nearly half as large again, the two others make room (`FORE` in `changed.js`), as the rooms of "It isn't only about surgery" do; with the line of text that lights up by it. At the end they stand there as equals again, all three done.
+
+- Tried first: the others a step back. Then whoever comes by with the camera walks through a head; so nobody goes back, and the room is found sideways. The head logger said so, in no picture did I see it.
+- And who comes to the front at the edge also comes in a little, or it falls out of the picture.
+
+### 252 · Look, that is you (2026-12-26)
+
+Six questions in all four units next to each other, with a fresh eye. "Can the family see it too?" in Vienna is the warmest answer of the four ("Yes, we watch it with them"), and for forty seconds nearly nothing happened there: two backs. The code did lift the child "to see", by a few centimetres, from before the
+heads grew: it disappeared behind them.
+
+Now it goes up for real (`UPS` in `shown.js`): in front of its parent first, then up between the two heads and over them, upright, with its face to the screen on which it lies itself; it wriggles, both parents look at it instead of at the screen, and it comes down again. The first time two seconds after they sit there,
+then every eight to fifteen. Going to another unit halfway it simply comes down.
+
+- The motion logger found what no picture showed: the hand jumped for one frame as it took hold. It started from numbers that were nearly where the hand was. What takes over a hand begins from the hand (`hold2`).
+- Heads: still nothing in any of them, 24 minutes of this scene.
+- False alarm: in a small picture the back of a head with short hair looks like a face, for there is a white rim under it.
+
+### 251 · Back from a source, it goes on where you left (2026-12-26)
+
+Off to a source, the film is put away: a phone has no memory to spare. Coming back it was made again, 3.5 to 4.6 s here, and until then the words stood on grey; and then the scene began at its arrival, as if you had just come in.
+
+Now its last picture stays behind (one canvas of at most 1400 px; `kept` in `Film.jsx`), with the second it was at. Coming back, that picture is there within a quarter of a second, the film is made under it, comes up over it, and goes on from that very second (`leaves` and `resumes` in `stage.js`).
+Because the film knows no chance, the two are the same picture, so there is nothing to see of it. Looked at next to each other for five questions, also after a step to another unit, on a phone and at 927 wide: the same, down to the page of the calendar.
+
+- Only from where one has arrived, and only for who comes back by the card or the browser's Back; in a window of another shape the picture stays away and the film still goes on from there.
+- Learned: in the story itself there is no link to a page of ours, only at the questions and at the end.
 
 ### 250 · A source was a one-way street on a phone (2026-12-26)
 

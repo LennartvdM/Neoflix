@@ -48,6 +48,8 @@ const SMALL = 0.2;
 /** What is behind the table is seen over it, and those are large heads: the others stand on something, and it goes on the shelf above the books. */
 const GROUP = { x: -3.45, z: -2.3, r: 1.08, up: 0.86 };
 const WORLD = { x: 0, y: 3.95, z: -3.2, r: 0.8 };
+/** Once it has the packet it swells, over the packet, and stays so large: hanging by its top, down into the empty wall. */
+const SWELLS = 1.55;
 const CABINET = { x: 3.25, z: -1.9, w: 1.25, h: 2.4, d: 0.62, turn: -0.3, shelves: [0.09, 0.74, 1.42] };
 const FILED = SMALL * 1.25;
 const ENDS = [[GROUP.x, GROUP.up + 0.46, GROUP.z + 0.7], [WORLD.x, WORLD.y + 0.1, WORLD.z + WORLD.r], [CABINET.x, CABINET.shelves[2] + 0.05 + (BOX.h * FILED) / 2, CABINET.z + 0.12]];
@@ -613,7 +615,7 @@ export default function packet({ scene }) {
           if (i !== 3) sees.push([0.9 * does('packs', 1.0 + i * 0.22, 1.5 + i * 0.22, 9.9 - i * 0.12, 10.5 - i * 0.12), ofCase(0, CASE.h + 0.1 + 0.9 * upon, 0)]);
           sees.push([(i ? 0.8 : 1) * does('travels', 0.5 + i * 0.25, 1.1 + i * 0.25, T - 1.0 - i * 0.12, T - 0.3 - i * 0.12), [WORLD.x, WORLD.y, WORLD.z]]);
         }
-        const free = life ? glances(life, [feels(s, [[1, [SET.x, 1.7, SET.z - 0.6]]]), feels(s, [[1, [GROUP.x, GROUP.up + 1, GROUP.z]]]), feels(s, [[1, [all[(i + 1) % 5].x, 1.4, all[(i + 1) % 5].z]]]), feels(s, [[1, [WORLD.x, WORLD.y, WORLD.z]]]), feels(s, [[1, [SET.x, 1.3, SET.z]]]), feels(s, [[1, [all[(i + 3) % 5].x, 1.4, all[(i + 3) % 5].z]]])], { seed: 60 + i, every: [3.5, 10], takes: 0.7 }) : undefined;
+        const free = life ? glances(life, [feels(s, [[1, [SET.x, 1.7, SET.z - 0.6]]]), feels(s, [[1, [GROUP.x, GROUP.up + 1, GROUP.z]]]), feels(s, [[1, [all[(i + 1) % 5].x, 1.4, all[(i + 1) % 5].z]]]), feels(s, [[1, [WORLD.x, WORLD.y - 0.4, WORLD.z]]]), feels(s, [[1, [SET.x, 1.3, SET.z]]]), feels(s, [[1, [all[(i + 3) % 5].x, 1.4, all[(i + 3) % 5].z]]])], { seed: 60 + i, every: [3.5, 10], takes: 0.7 }) : undefined;
         const [look, down] = feels(s, sees, free);
         const how = { ...s, look, down: down + 0.6 * nods, lean: s.lean + 0.04 * Math.sin(clock * 0.45 + i * 2) };
         if (own) {
@@ -652,8 +654,9 @@ export default function packet({ scene }) {
       const swings = again || t < LANDS[1] ? 0 : Math.exp(-(t - LANDS[1]) * 2.4) * Math.sin((t - LANDS[1]) * 9);
       // From where such things come from: down, in, and on foot. (Nothing grows out of nothing.)
       const down_ = again ? 1 : seg(t, 8.3, 9.7, ease.out);
-      globe.position.set(WORLD.x, WORLD.y + 3.4 * (1 - down_) - 0.07 * swings, WORLD.z - 0.12 * swings);
-      grow(globe, down_ > 0 ? here : 0);
+      const large = mix(1, SWELLS, again ? 1 : seg(t, LANDS[1] + 0.06, LANDS[1] + 1.1, ease.land));
+      globe.position.set(WORLD.x, WORLD.y - WORLD.r * (large - 1) + 3.4 * (1 - down_) - 0.07 * swings, WORLD.z - 0.12 * swings);
+      grow(globe, down_ > 0 ? here : 0, large);
       globe.scale.z *= dents;
       turns.rotation.y = overhead(2) + (t - LANDS[1]) * 0.12; // (we are here when it comes down)
       turns.rotation.x = 0.25;

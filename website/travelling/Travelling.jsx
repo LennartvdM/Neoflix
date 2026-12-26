@@ -236,7 +236,8 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
  * at take-off, the film plays, and the card comes in with its arrival.
  * `flightRef` is the clock both keep: `lasts()` the film's length in
  * seconds, `pace` how fast time goes, `hurry()` lands within
- * `FLIGHT.hurryMs` (null when there is nothing to hurry).
+ * `FLIGHT.hurryMs` (null when there is nothing to hurry). `lasts()` is null while the film is
+ * still being made: then nobody leaves (`waits`) until it says how long (`sets`).
  *
  * `onTurn` is called once, `CAMERA.turn` of the way into a hop: from
  * there the station you are going to is the dark one, turning dark as
@@ -278,6 +279,9 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     const flight = flightRef.current;
     flight.pace = 1;
     flight.hurry = null;
+    flight.sets = null;
+    flight.waits = false;
+    el?.closest('.trv-stage')?.removeAttribute('data-waits');
     if (!el) {
       camRef.current = rest;
       heldRef.current = heldAt(rest, inWindow(rest, under));
@@ -331,25 +335,43 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
       return () => cancelAnimationFrame(rafRef.current);
     }
     const hop = Math.min(CAMERA.maxMs, CAMERA.ms * (0.8 + 0.2 * Math.sqrt(far / SPAN.x)));
-    const ms = Math.max(hop, stayed ? 0 : flight.lasts() * 1000);
+    // The film may still be being made (a slow phone, and somebody who does not wait for it). Then nobody leaves yet: what was
+    // said stays, and the way on begins when the film can. (It was a hop of a second then, and the words came down over the whole walk.)
+    const lasts = stayed ? 0 : flight.lasts();
+    const stage = el.closest('.trv-stage');
+    let waits = lasts == null;
+    let ms = Math.max(hop, (lasts || 0) * 1000);
     const dip = Math.log(Math.min(from.s, to.s) / hopTop(from, to));
     // With the film you travel in there; without one, over the map.
     const inFilm = flight.filmed && !stayed;
     // The new card is seen when it is past the film's picture, coming down.
-    const landing = Math.min(FLIGHT.landMs, ms * 0.32);
+    let landing = 0;
     // The dot on the route is where you are: under way as long as you are.
     // (Set on the animation: by now it has begun, at its length in the CSS.)
     const onRoute = (change) => el.closest('.trv-stage').querySelector('.trv-route')?.getAnimations({ subtree: true }).filter((a) => ['left', 'width'].includes(a.transitionProperty)).forEach(change);
-    onRoute((a) => a.effect.updateTiming({ duration: ms }));
-    if (ms >= FLIGHT.long) {
-      flight.hurry = () => {
+    let gone = 0;
+    const leaves = () => {
+      landing = Math.min(FLIGHT.landMs, ms * 0.32);
+      onRoute((a) => a.effect.updateTiming({ duration: ms }));
+      flight.hurry = ms < FLIGHT.long ? null : () => {
         const pace = Math.max(1, (ms - gone) / FLIGHT.hurryMs);
         if (pace <= flight.pace) return;
         flight.pace = pace;
         onRoute((a) => a.updatePlaybackRate(pace));
       };
-    }
-    let gone = 0;
+    };
+    if (waits) {
+      flight.waits = true;
+      stage.setAttribute('data-waits', '');
+      flight.hurry = () => {}; // (pressed again: it is heard already)
+      flight.sets = (secs) => {
+        flight.sets = null;
+        waits = flight.waits = false;
+        stage.removeAttribute('data-waits');
+        ms = Math.max(hop, secs * 1000);
+        leaves();
+      };
+    } else leaves();
     let last = performance.now();
     // Where the pile is in the window now: the map leaves, it stays.
     const up = { ...inWindow(from, heldRef.current), k: heldRef.current.k * from.s };
@@ -359,12 +381,18 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
     // Taking off: no station is lit until the camera comes down.
     landRef.current(false);
     const frame = (now) => {
+      if (waits && !flight.filmed) flight.sets(0); // it did not come
+      if (waits) {
+        last = now;
+        rafRef.current = requestAnimationFrame(frame);
+        return;
+      }
       // As the film counts: a long frame, or a tab that was away, is no flying time.
       gone += Math.max(0, Math.min(now - last, 100)) * flight.pace;
       last = now;
       const t = Math.min(1, gone / ms);
       if (gone >= ms - landing) el.classList.add('is-landing');
-      if (!stayed) flight.togo?.((ms - gone) / 1000);
+      if (!stayed) flight.togo?.((ms - gone) / 1000, place);
       const e = ms >= FLIGHT.long ? cruise(t) : easeInOut(t);
       if (inFilm) {
         // The card is put down at the place, once you are there.

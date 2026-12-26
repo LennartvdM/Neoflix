@@ -81,12 +81,15 @@ function Moment({ film }) {
   );
 }
 
+/** Where the labels of a place stood last: who leaves it leaves them there. (What goes is drawn anew, and without this they all lay in the corner.) */
+const STOOD = {};
+
 /**
  * One place's words. `cue` is how many of its cues have gone by: 1 the
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
  * `stays`: only to another unit, the room is the same.
  */
-export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked, onPath }) {
+export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave, asked, onPath }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -105,6 +108,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
   // What is said at a thing in the scene goes where that goes.
   const labels = at.on && said.parts;
   const labelRef = useRef([]);
+  const stood = (STOOD[name] ||= []);
   useEffect(() => {
     if (!labels || gone) return undefined;
     let raf = 0;
@@ -122,7 +126,9 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
         if (over > 0) p.x += free * over;
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
         // The camera may leave a thing behind; its words go before they are cut off.
-        el.style.setProperty('--seen', Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 60)).toFixed(2));
+        const seen = Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 60)).toFixed(2);
+        el.style.setProperty('--seen', seen);
+        stood[n] = { transform: el.style.transform, '--seen': seen };
       });
     };
     tick();
@@ -152,7 +158,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
   }, [name, gone, cue >= 2]);
   // Things that open: whoever points at one, or presses it, looks in there (`opens` in captions.js).
   const [looks, setLooks] = useState(-1); // at the fork: at which one
-  const opens = at.opens && cue >= 1 && !gone ? at.opens : null;
+  const opens = at.opens && cue >= 1 && there && !gone ? at.opens : null; // (not while its wall still comes by)
   const openRef = useRef([]);
   const [pressed, setPressed] = useState(-1);
   const picks = (n) => {
@@ -162,14 +168,17 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
   useEffect(() => {
     if (!opens) return undefined;
     let raf = 0;
+    let comes = true;
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const now = flightRef.current.opens?.(said.scene);
+      if (comes) comes = Math.abs(flightRef.current.away?.(said.scene) ?? 0) > 5; // its wall is still sliding in: no names on it yet
       opens.forEach((rests, n) => {
         const [x, y, z, w, h, open = 0] = now?.[n] || rests;
         const el = openRef.current[n];
         const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
         if (!el || !a || !b) return;
+        el.classList.toggle('comes', comes);
         // At the fork the name of a room that lies under the open one is not to stand on that.
         if (said.forks) {
           const top = now?.findIndex((o) => o[5] > 0.25) ?? -1;
@@ -207,7 +216,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
     </>
   );
   return (
-    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
+    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
@@ -224,7 +233,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
-        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px` }}>{part}</p>
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, ...(gone ? stood[n] : null) }}>{part}</p>
       )) : null}
       {opens && said.forks ? opens.map((_, n) => (
         <button
@@ -270,23 +279,30 @@ const OUT = 2000;
 export default function WordsIn({ name, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath }) {
   const said = saidAt(name);
   // Who comes back to a sentence has heard it: all of it is there at once.
-  const cues = arrange(said.scene, said.unit).at.map((at) => (back ? Math.min(at, 0) : at));
-  const [state, setState] = useState({ name, cue: still ? 2 : 0 });
+  // And the way back is short: they come as it ends, not before it has begun.
+  const cues = arrange(said.scene, said.unit).at.map((at) => (back ? Math.max(Math.min(at, 0), -0.6) : at));
+  // Every time you come somewhere is another time. (Back, and on again before you were there: then its words were still up, all the way.)
+  const [visit, setVisit] = useState({ name, n: 0 });
+  if (visit.name !== name) setVisit({ name, n: visit.n + 1 });
+  const [state, setState] = useState({ n: 0, cue: still ? 2 : 0 });
   const [leaving, setLeaving] = useState([]);
-  const cue = state.name === name ? state.cue : 0;
-  const pass = (n) => setState((s) => (s.name === name && s.cue >= n ? s : { name, cue: n }));
+  const cue = visit.name === name && state.n === visit.n ? state.cue : 0;
+  const pass = (n) => setState((s) => (s.n === visit.n && s.cue >= n ? s : { n: visit.n, cue: n }));
   const wasRef = useRef({ name, cue });
   useLayoutEffect(() => {
     const was = wasRef.current;
     if (was.name !== name && was.cue > 0 && shown && !still) {
       const gone = { ...was, id: `${was.name}@${Date.now()}` };
       setLeaving((all) => [...all.filter((o) => o.name !== name), gone]);
-      setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT);
+      // (Not while the film is still being made: until it can go they stay, see useCamera.)
+      const ends = () => (flightRef.current.waits ? setTimeout(ends, 300) : setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT));
+      setTimeout(ends, 0);
     }
     wasRef.current = { name, cue };
   }, [name, cue]);
   // On the way: the camera says how long it still is.
-  flightRef.current.togo = (s) => cues.forEach((at, n) => at < 0 && s <= -at && pass(n + 1));
+  // (And to where: who turns round gets one more frame of the flight that was, and that one was nearly there.)
+  flightRef.current.togo = (s, to) => to === name && cues.forEach((at, n) => at < 0 && s <= -at && pass(n + 1));
   useEffect(() => {
     if (!lit || !shown) return undefined;
     if (still) return pass(2);
@@ -297,7 +313,7 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   return (
     <>
       {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} flightRef={flightRef} />)}
-      <Words key={name} name={name} cue={cue} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />
+      <Words key={name} name={name} cue={cue} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />
     </>
   );
 }

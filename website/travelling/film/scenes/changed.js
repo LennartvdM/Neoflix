@@ -87,6 +87,13 @@ const pace = (way, t) => {
 const AT = [-2.3, 0, 2.3]; // the three
 const DEEP = 0.85; // and how far to the front they stand
 const FROM = [0.3, 3.6, 8]; // when each begins
+const TOLD = 13.8; // and when the last is over
+/**
+ * The one that is told comes to the front and is large, the other two make room, as the three rooms of `wider`:
+ * all three at one size they are too small to follow on a phone. `[in the middle of it, while another is told]`.
+ */
+const FORE = { size: [1.42, 0.86], z: [0.55, 0.1], aside: 0.46, inwards: 0.12 };
+const fore = (u, i) => span(u, FROM[i] - 0.5, FROM[i] + 0.5, (FROM[i + 1] ?? TOLD) - 0.5, (FROM[i + 1] ?? TOLD) + 0.5, ease.sine);
 /** That hand keeps coming for where the box always was. */
 const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const CALLS = improv({ says: [3.4, 3.4] }, { seed: 43, pause: [6, 13] });
@@ -312,10 +319,16 @@ function leiden() {
   g.draw = (gone, comes, u, clock) => {
     g.visible = gone < 0.999;
     if (!g.visible) return;
+    const front = stages.map((_, i) => fore(u, i));
     stages.forEach((it, i) => {
+      const me = front[i];
+      const other = clamp(front.reduce((sum, k) => sum + k, 0) - me);
+      const from = front.reduce((sum, k, n) => sum + k * Math.sign(i - n), 0); // which way is away from it
+      it.scale.setScalar(1 + (FORE.size[0] - 1) * me + (FORE.size[1] - 1) * other);
+      it.position.z = DEEP + FORE.z[0] * me + FORE.z[1] * other;
       it.draw(u, clock, 1); // (told once; after that each goes on by itself, without end)
       // Everybody from the right and back there: one group after the other. What they stand at rolls along with them.
-      it.position.x = AT[i] + 8.2 * gone ** 1.5;
+      it.position.x = AT[i] * (1 - FORE.inwards * me) + FORE.aside * from + 8.2 * gone ** 1.5;
       it.folk.forEach((p) => {
         const x = p.position.x;
         onFoot(p, gone, 1, comes);
