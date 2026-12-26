@@ -59,6 +59,20 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 219 · A screen that went blank as you left (2026-12-26)
+
+**Looked at:** the ways back to the fork, from all nine places, as 218 did for the ways out. Nobody in or under a room, and the numbered doors only where they fit.
+
+**Seen:** at "What do you record?" the large screen faded to nothing within half a second of leaving, and hung there empty for as long again. On to another question that is
+right: the screen goes along, and the next picture comes up through this one. But to the fork nobody takes it along. **Now** all of it stays up there, as it was, until it is out of the window
+(`EMPTY_HANDED` in recorded.js: the fork, and the closing place). The owner asked about this once, of another moment (138, "I don't understand why the screen mutes"): never an empty screen.
+Leaving from inside a camera, before its picture had come up, it was empty as well: what that camera sees hangs there already then.
+
+- Seen and left: whoever leaves Melbourne in the very seconds that we look through its camera, comes out through that camera's back, for one picture.
+
+**Learnt:** `travelling-flow.mjs` had told of it ("recording is gone"), among eighty others, and was not believed. And twice in one round a name that was taken already
+(`ALONE`, `to`): the second one built without a word, and broke only for Leiden.
+
 ### 218 · Out of the fork by the ninth room (2026-12-26)
 
 **Seen**, by chance, on a photo of 217 taken too early: "0102030405060708" on the wall. On the way from the fork to the closing place the building hangs a door for
