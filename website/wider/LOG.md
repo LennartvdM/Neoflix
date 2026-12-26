@@ -25,6 +25,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 33 · At 200%, by keyboard, and read aloud
+
+Six pages in a window zoomed to 200%: nothing sticks out, all text has enough contrast, the focus is to be seen, one heading at the top and none skipped. Two things weren't right. **Kept:** links in the margin are high enough to
+tap, and none of them is called "Their page" or "page 1" any more: whoever hears only the links knows where they go.
+
 ### 32 · The one page nobody could edit
 
 The words of "What changed because of it?" stood in the page's code: out of reach for the Studio, and missing from the page with all text. They are in `content/what-changed.js` now, in the same shape as the rest. **Kept**; not a word changed (compared by script).

@@ -111,7 +111,7 @@
 .wd-read aside { font-size: 15px; line-height: 1.55; color: var(--soft); }
 .wd-read aside h2 { font: 600 15px/1.4 Inter, system-ui, sans-serif; letter-spacing: 0; margin: 0 0 6px; }
 .wd-read aside p, .wd-read aside ul { margin-bottom: 26px; }
-.wd-read aside li { padding: 3px 0; }
+.wd-read aside li a { display: inline-block; padding: 4px 0; }
 .wd .wd-small { font-size: 14px; color: var(--soft); }
 .wd-board { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
 .wd-board li { min-height: 130px; padding: 14px 16px; border: 1.5px dashed #a9b8de; border-radius: 12px; font-size: 14px; color: var(--soft); }

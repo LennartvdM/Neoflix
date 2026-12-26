@@ -16,6 +16,8 @@ function Source({ name }) {
   const title = NAMES[name] || `${name}: ${SOURCES[name]?.title || 'the page'}`.replace(': the page', '');
   return <Way to={to}>{title}</Way>;
 }
+/** What a toolbox page is called, from its address: …/11.3-tasks-of-the-chair is “Tasks of the chair”. */
+const called = (f) => f.replace(/\/README$/, '').split('/').pop().replace(/^[\d.]+-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 const leads = (text) => (text.length > 0 ? text.split(/(?<=[.?!])\s/)[0] : '');
 
 export function Contents() {
@@ -85,7 +87,7 @@ export function Sheet({ id }) {
           </section>
         ))}
         <p className="wd-small">{note}</p>
-        <p className="wd-small wd-noprint">Reworded from the toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Link to={`/toolbox/${f.replace(/\/README$/, '')}`}>page {i + 1}</Link></React.Fragment>)}.</p>
+        <p className="wd-small wd-noprint">Reworded from the toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Link to={`/toolbox/${f.replace(/\/README$/, '')}`}>{called(f)}</Link></React.Fragment>)}.</p>
       </article>
       <nav className="wd-on" aria-label="On from here"><Link to={`/questions/${back}`}><span>Goes with</span> {PLACES[back].title}</Link></nav>
     </div>
