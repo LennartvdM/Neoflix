@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 226 · Hurrying sideways: never an empty screen (2026-12-26)
+
+The impatient visitor of 224 and 225 again, now from unit to unit within a question: 32 walks through the collision logger, half a second to three seconds each. Nobody through anybody (one brush). But at *what is recorded* the large screen was empty, for up to four seconds, and the owner had said of that: "I don't understand why the screen mutes".
+
+- **Melbourne's camera overheats, and now you see that.** The screen went white, "meant", said this log; only nobody could know. **Now** the picture stands still and pales, and a thermometer comes up on it: it rises, stays, sinks, and it goes on. It is their own sentence ("It does overheat"). In indigo: no warm colours, not even here.
+- **Two units on in a hurry**: what was there before the one you skipped stays, out of focus (`remains`).
+- **While you look through the first camera, or before that**: what it saw stays on the screen (`inside`), or the recording that he brought (`only`).
+
+**Learnt:** "meant" is no answer to an empty screen; it has to say why. And a strip of pictures 0.3 s apart does not record like the site does: look with `--step 0.1`.
+
 ### 225 · Hurrying past the questions (2026-12-26)
 
 The impatient visitor of 224, now from the fork through all eight questions and back, at 0.8 to 4.5 seconds each, in the four units: 72 walks through the collision logger, and a look at the slower ones.
@@ -778,7 +788,7 @@ One sign could not be read. In Melbourne ("Is the family all right with it?") so
 All 32 answers looked at next to each other, seventeen seconds in. One thing wrong: in Philadelphia ("Is the family all right with it?") the parents say yes just as the calendar
 stands at 28, and their two balloons came up right over the number, which is the answer.
 **Now** that calendar stands on a taller pole (`y: 3.15`), above the balloons.
-- Melbourne's screen in "What do you record?" goes empty for a few seconds. That is meant: the camera is warm, it steams, and they wait.
+- Melbourne's screen in "What do you record?" goes empty for a few seconds. That is meant: the camera is warm, it steams, and they wait. (No longer: see 226.)
 **Kept.**
 
 ### 173. For whoever cannot see the film
