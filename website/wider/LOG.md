@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 44 · The same question on both sides
+
+The story's wall asks its questions in full now (its round 230), and the ninth is "How do we start?". Our page is called that too.
+
 ### 43 · Too sure of small things
 
 The owner, about "Leiden hasn't measured it and says it will": *"a correct sentence but also one that is typical claude prose. Subject had verbed x and (actionable conclusion) ... I think it's trying to do the opposite of hedging which is good but it often overdoes it on points that aren't

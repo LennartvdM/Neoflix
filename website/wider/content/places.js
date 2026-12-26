@@ -242,7 +242,7 @@ All four are academic centres, so we can’t say much about how this would work 
     from: ['units', 'Paper 4'],
   },
   'how-to-begin': {
-    title: 'How do we begin?',
+    title: 'How do we start?',
     text: `It’s easiest with a few people from different professions who don’t mind being recorded first. Take a routine procedure and a phone that belongs to the ward, and watch it afterwards with the people who were there, preferably starting with what went well.
 
 Before that, the rest of the team will want to know what it’s for, who gets to see it and [how long it’s kept](/questions/kept-for), and you’ll probably have to explain it more than once. Management, legal and IT need to be involved early on. There’s [a proposal](/sheets/proposal) that you can adapt, and it’s useful to ask IT how a recording gets from the phone to a protected folder, so that it doesn’t stay on the phone.

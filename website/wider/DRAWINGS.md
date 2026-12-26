@@ -19,7 +19,7 @@ The voices are divided (the owner, 2026-12-25): the text is "the dry but warm gr
 | 2 | Can two units watch together? | The same step, done in two ways, side by side | `changed.js`, Vienna |
 | 2 | What does it take? | One block for all, a larger one for the chair, and that it changes hands | `plan.js`, the calendar |
 | 3 | Who sees it first? | Little that the story doesn't show already | `firstlook.js` |
-| 3 | How do we begin? | The same | `yours.js` |
+| 3 | How do we start? | The same | `yours.js` |
 
 "What changed because of it?" is done, and is the example: `pages/WhatChanged.jsx`, `film/`, `director.js`, `Act.jsx`.
 
