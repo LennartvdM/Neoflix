@@ -88,12 +88,14 @@ const watch = () => {
         const [w, h] = [Math.min(box.right, m.box.right) - Math.max(box.left, m.box.left), Math.min(box.bottom, m.box.bottom) - Math.max(box.top, m.box.top)];
         if (w > 3 && h > 3) row.bad.push(['over', `${l.text} × ${m.text}`, Math.round(Math.min(w, h))]);
       }
-      if (l.el.matches('.trv-words__h')) { const s = spread(box); row.most = Math.max(row.most || 0, s); if (s > 14) row.bad.push(['busy', l.text, Math.round(s)]); }
+      if (l.el.matches('.trv-words__h')) { const under = getComputedStyle(l.el.closest('.trv-words__at'), '::before'); // (the ground an answer stands on, upright)
+        const s = spread(box) * (under.backgroundImage.startsWith('linear') ? 1 - 0.94 * Number(under.opacity) : 1); row.most = Math.max(row.most || 0, s); if (s > 14) row.bad.push(['busy', l.text, Math.round(s)]); }
     });
     window.__log.push(row);
   };
 };
 
+const QUESTIONS = ['what-is-recorded', 'the-first-look', 'the-room', 'the-staffs-say', 'the-familys-say', 'kept-for', 'the-family-sees-it', 'what-changed'];
 const STEPS = [
   ...Array.from({ length: 15 }, (_, s) => ({ name: `s:${s} → s:${s + 1}`, walk: s, key: 'ArrowDown' })).slice(0, 14),
   ...[3, 8, 12].map((s) => ({ name: `s:${s - 1} ‹ s:${s}`, walk: s, key: 'ArrowUp' })),
@@ -104,6 +106,8 @@ const STEPS = [
   { name: '7:0 → 7:1', q: 'what-changed', key: 'ArrowRight' },
   { name: '4:0 → 5:0', q: 'the-familys-say', key: 'ArrowDown' },
   { name: '3:0 → fork', q: 'the-staffs-say', key: 'Escape' },
+  // 24 to 47: every question, from each unit to the next one.
+  ...QUESTIONS.flatMap((q) => ['leiden', 'vienna', 'philadelphia'].map((unit) => ({ name: `${q} ${unit} →`, q, unit, key: 'ArrowRight' }))),
 ].map((s, n) => ({ ...s, n })).filter((s) => !only || only.includes(s.n));
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -114,7 +118,7 @@ async function one(step) {
   const page = await context.newPage();
   const dev = await context.newCDPSession(page);
   await dev.send('Animation.enable');
-  await page.goto(step.q ? `${URL_}?q=${step.q}&unit=leiden` : `${URL_}?at=questions`);
+  await page.goto(step.q ? `${URL_}?q=${step.q}&unit=${step.unit || 'leiden'}` : `${URL_}?at=questions`);
   await page.waitForSelector('.trv-film[data-plays]', { timeout: 60000 });
   await page.waitForTimeout(2500);
   // From the fork back to where the step begins: back is quick, who comes back is there at once.
@@ -149,7 +153,7 @@ async function one(step) {
   });
   const wrong = [...runs.values()].filter((r) => r.lasts >= LONG);
   const empty = log.reduce((sum, { t, lines }, i) => sum + (lines <= 1 ? (log[i + 1]?.t ?? t) - t : 0), 0); // (only the way past is there)
-  told.push({ n: step.n, out: `${wrong.length ? '✗' : ' '} ${step.name.padEnd(26)} ${String(log.length).padStart(4)} frames, behind them ${Math.round(Math.max(0, ...log.map((r) => r.most || 0)))}, without words ${empty.toFixed(1)} s${wrong.map((r) => `\n     ${r.what} ${r.much}, ${r.lasts.toFixed(1)} s from ${r.from.toFixed(1)}: ${r.who}`).join('')}`, wrong: wrong.length });
+  told.push({ n: step.n, out: `${wrong.length ? '✗' : ' '} ${step.name.padEnd(34)} ${String(log.length).padStart(4)} frames, behind them ${Math.round(Math.max(0, ...log.map((r) => r.most || 0)))}, without words ${empty.toFixed(1)} s${wrong.map((r) => `\n     ${r.what} ${r.much}, ${r.lasts.toFixed(1)} s from ${r.from.toFixed(1)}: ${r.who}`).join('')}`, wrong: wrong.length });
 }
 const queue = [...STEPS];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length) { const step = queue.shift(); try { await one(step); } catch (e) { told.push({ n: step.n, out: `✗ ${step.name}: ${e.message.split('\n')[0]}`, wrong: 1 }); } } }));

@@ -703,6 +703,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at.on::before { opacity: 1; }
 /* Where the film is all round them (the corridor), the light reaches the corners too. */
 .trv-words.within .trv-words__at::before { inset: -40px -64px -46px; border-radius: 45%; background: rgba(233, 240, 250, 0.86); filter: blur(36px); }
+/* Upright an answer stands under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
+   So under them there is ground, in the colour it has there: while all is still you do not see it. */
+.upright .trv-words:not(.story) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
 .trv-words p,
 .trv-words ul { margin: 0; }
 .trv-words__tag { display: block; font: 600 13px/1.2 var(--text); letter-spacing: 0.11em; text-transform: uppercase; color: var(--teal); }

@@ -60,6 +60,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 257 · And while you read (2026-12-26)
+
+The slow-motion check over every question, from each unit to the next, on a phone (24 more moves: 24 to 47 in `travelling-words.mjs`): all clean
+but two, both out of "What do you record?". They had been put down as the last of the old words fading (255). They were not: in that room the
+film goes in and out of lenses all the time, and upright, where the words stand under the picture, people and light cones came through the text
+while you were reading. So there is ground under an answer there now, in the colour the floor has anyway: while all is still you do not see it.
+Beside the chat (927 wide) the words have the wall to themselves; nothing changed.
+
+Learned: "that is only the tail of it" was a guess, and twice the same place is not a tail. And walking through everything does not show
+what happens to who stays.
+
 ### 256 · The same, in a window beside the chat (2026-12-26)
 
 The slow-motion check of 255 was only done on a phone. Now at 927 px wide, as the owner has the preview. Expected: some of the same. Found:
