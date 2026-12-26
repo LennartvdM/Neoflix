@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 32 · The one page nobody could edit
+
+The words of "What changed because of it?" stood in the page's code: out of reach for the Studio, and missing from the page with all text. They are in `content/what-changed.js` now, in the same shape as the rest. **Kept**; not a word changed (compared by script).
+
 ### 31 · The story's 32 answers beside our pages
 
 After its rounds 206 to 215. No two contradict each other any more; "coordinator" beside "chair" is the one word that differs. Nothing changed here. The drawings (`DRAWINGS.md`) are what is left to make, and those are for another session (the owner, 2026-12-25).

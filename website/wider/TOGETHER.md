@@ -84,6 +84,8 @@ What (3) has to do there, from that try:
 hook in `pages/own/OwnPage.jsx` to draw them in this design; the Studio's session can build it once the platform is live. `content/places.js` is made for it already: a page is one markdown
 text, links are full addresses, and what is for makers is in `notes.js`.
 
+One page isn't prose alone: `what-changed` has its words tied to drawings. Those are lists with an `id` (`content/what-changed.js`), for a described page in `site.pages.js` with `fixed: true`.
+
 **The addresses don't change any more**, and no check depends on what the words say or how long they are.
 
 ## The owner's

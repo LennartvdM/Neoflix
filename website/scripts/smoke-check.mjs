@@ -93,6 +93,8 @@ await check('every page behind the story is there, and so is what it leads to', 
     for (const m of PLACES[slug].moments || []) await mustExist(`videos/session/${m.still}.webp`, 500);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
+  const { CHANGED, OTHERS } = await import('../wider/content/what-changed.js');
+  for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
   for (const [, to] of WELCOME.doors) await mustExist(`${to.slice(1)}/index.html`);
   // Every page of the old toolbox leads on to one of them (or says why not).

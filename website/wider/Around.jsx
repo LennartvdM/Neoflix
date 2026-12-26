@@ -3,9 +3,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { QUESTIONS } from '../travelling/places';
 import { FORK_ADDRESS, addressOf } from '../travelling/world';
-import { GROUPS, PLACES } from './content/places';
+import { GROUPS, PLACES, cut, paragraphs } from './content/places';
 
 const ORDER = GROUPS.flatMap((g) => g.places);
+
+/** A link in a text, on this site or away from it; a text of one paragraph; and one of more. */
+export const Way = ({ to, children }) => (to.startsWith('/') ? <Link to={to}>{children}</Link> : <a href={to} target="_blank" rel="noopener">{children}</a>);
+export const Line = ({ text }) => cut(text).map((bit) => (bit.to ? <Way key={bit.to} to={bit.to}>{bit.words}</Way> : bit));
+export const Prose = ({ text }) => paragraphs(text).map((p) => <p key={p}><Line text={p} /></p>);
 
 export function Crumb({ here, children }) {
   return (

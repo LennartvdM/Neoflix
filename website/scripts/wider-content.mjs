@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { GROUPS, NAMES, PLACES, cut, paragraphs } from '../wider/content/places.js';
 import { LINE, NOTES, WHY } from '../wider/content/notes.js';
+import { CHANGED, DRAWN, OTHERS } from '../wider/content/what-changed.js';
 import { PAPERS } from '../wider/content/papers.js';
 import { publicationRecords } from '../pages/publications/records.js';
 import { SHEETS } from '../wider/content/sheets.js';
@@ -13,7 +14,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="#${bit.to.replace('/questions/', '').replace('/sheets/', 'sheet-')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
+const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="${/^\/(questions|sheets)\//.test(bit.to) ? `#${bit.to.replace('/questions/', '').replace('/sheets/', 'sheet-')}` : new URL(bit.to, 'https://neoflix.care')}">${esc(bit.words)}</a>` : esc(bit))).join('')}</p>`).join('');
 const nameOf = (n) => NAMES[n] || n;
 const known = GROUPS.flatMap((g) => g.places);
 for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Error(`${slug} is in no group`);
@@ -21,7 +22,7 @@ const place = (slug) => {
   const x = { ...PLACES[slug], ...NOTES[slug] };
   return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(paragraphs(x.text))}
 ${x.moments ? `<ul>${x.moments.map((m) => `<li>${Math.floor(m.at / 60)}:${String(m.at % 60).padStart(2, '0')} ${esc(m.text)}</li>`).join('')}</ul>` : ''}
-${x.page ? `<p><a class="go" href="index.html#what-changed">Open the finished page</a></p>` : ''}
+${x.page ? `<p><a class="go" href="index.html#what-changed">Open the finished page</a></p><p><b>And what stands on it:</b></p>${CHANGED.map((c) => `${c.title ? `<h4>${esc(c.title)}</h4>` : ''}${p(paragraphs(c.text))}`).join('')}<h4>With the drawings</h4>${p(DRAWN.filter((d) => d.say).map((d) => d.say))}<h4>${esc(OTHERS.title)}</h4>${p(OTHERS.units.map((u) => `${u.name} ${u.text}`))}` : ''}
 <dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
 ${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : x.plain ? `<p class="nb">No drawing. ${esc(x.plain)}</p>` : ''}</section>`;
 };
