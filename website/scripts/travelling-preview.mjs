@@ -2,7 +2,9 @@
  * travelling-preview.mjs — the travelling interface as one HTML file, to
  * look at outside the site (a shared preview page).
  *
- *   node scripts/travelling-preview.mjs <out.html>
+ *   node scripts/travelling-preview.mjs <out.html> [--perf]
+ *
+ * --perf: with what it costs at the foot of it, as `/travelling?perf` has on the site (film/perf.js).
  *
  * Built from the real source, not a copy of it, with three swaps:
  *   - React comes from a CDN instead of the bundle;
@@ -22,7 +24,8 @@ import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const out = process.argv[2];
+const perf = process.argv.includes('--perf');
+const out = process.argv.slice(2).find((a) => !a.startsWith('--'));
 if (!out) {
   console.error('usage: node scripts/travelling-preview.mjs <out.html>');
   process.exit(1);
@@ -83,7 +86,7 @@ const result = await build({
 const text = (ext) => result.outputFiles.find((file) => file.path.endsWith(ext)).text.trim();
 const js = text('.js').replaceAll('</script', '<\\/script');
 
-const page = `<title>Neoflix Travelling</title>
+const page = `<title>Neoflix Travelling${perf ? ', measured' : ''}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
@@ -100,7 +103,7 @@ ${text('.css')}
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>window.__MEDIA = ${JSON.stringify(media)};</script>
+<script>${perf ? 'window.__PERF = true; ' : ''}window.__MEDIA = ${JSON.stringify(media)};</script>
 <script>${js}</script>
 `;
 mkdirSync(dirname(resolve(out)), { recursive: true });

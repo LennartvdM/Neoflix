@@ -69,7 +69,7 @@ export function drawn(renderer) {
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
         c.rgb=min(c.rgb,c.a); // (at an edge: never brighter than it is there)
-        if(much<=0.){ gl_FragColor=c; return; }
+        if(much<=0.||c.a<=0.){ gl_FragColor=c; return; } // (where nothing is there is no line either: on a phone half of the window)
         float d=at(vec2(0.)); float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
         float e=0.; float lim=.07+.006*z;
@@ -96,11 +96,12 @@ export function drawn(renderer) {
   });
   /** What it is drawn on first. For the window in its own colours, so what is see-through mixes as it would there. */
   const sheet = (w, h, target) => {
-    const key = target ? `${w},${h}` : 'window';
+    const samples = renderer.spares?.samples ? 0 : 4;
+    const key = (target ? `${w},${h}` : 'window') + (samples ? '' : ' bare');
     let o = rough[key];
     if (!o) {
       drops(STALE.soon);
-      o = rough[key] = new THREE.WebGLRenderTarget(w, h, { samples: 4, colorSpace: THREE.SRGBColorSpace, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
+      o = rough[key] = new THREE.WebGLRenderTarget(w, h, { samples, colorSpace: THREE.SRGBColorSpace, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
       if (!target) {
         o.isXRRenderTarget = true;
         o.texture.internalFormat = 'RGBA8'; // and not converted once more by the machine
@@ -111,7 +112,8 @@ export function drawn(renderer) {
     return o;
   };
   const size = new THREE.Vector2();
-  const lines = outlines();
+  // One set for the window and one for the picture in it: that has a haze of its own (fog), and with one set for both every program was looked up anew, twice a frame.
+  const [out, in_] = [outlines(), outlines()];
   /** How high the frame is in the picture, in real px. */
   const tall = (camera) => (camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
   const api = {
@@ -135,11 +137,12 @@ export function drawn(renderer) {
       if (target) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
-      lines.round(scene, size, tall(camera));
+      const lines = target ? in_ : out;
+      if (!renderer.spares?.round) lines.round(scene, size, tall(camera));
       renderer.render(scene, camera);
       lines.off();
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
-      u.much.value = api.lines ? much : 0;
+      u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);
@@ -158,7 +161,8 @@ export function drawn(renderer) {
         o.depthTexture.dispose();
         o.dispose();
       });
-      lines.dispose();
+      out.dispose();
+      in_.dispose();
       looks.dispose();
       quad.geometry.dispose();
     },

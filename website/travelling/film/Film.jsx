@@ -35,6 +35,8 @@ const settled = async () => {
 const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
+/** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
+const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
 export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone, onLost }) {
   const canvasRef = useRef(null);
@@ -109,6 +111,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   const { x, y, tall } = frame;
   const ratioRef = useRef(1);
+  const givesRef = useRef({ ratio: 1, thrift: isLight(), shadows: true });
   const paceRef = useRef(null);
   paceRef.current ||= makePace({ thrift: isLight() });
   // In the same window the picture glides to another place in it (`GLIDE`
@@ -210,8 +213,18 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     if (!ready || !plays || !shown || still) return undefined;
     let raf = 0;
     let last = 0;
+    let perf = null;
+    let live = true;
+    const share = (k) => {
+      const was = ratioRef.current;
+      ratioRef.current *= k;
+      fitRef.current();
+      ratioRef.current = was;
+    };
+    if (looksIn) import('./perf.js').then(({ makePerf }) => live && (perf = makePerf({ stage: stageRef.current, canvas: canvasRef.current, tries: share })));
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
+      if (perf?.busy) return void (last = lasted = 0);
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
@@ -220,6 +233,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       // Before it is drawn: another size empties the canvas.
       const gives = step && paceRef.current(step);
       if (gives) {
+        givesRef.current = gives;
         if (ratioRef.current !== gives.ratio) {
           ratioRef.current = gives.ratio;
           fitRef.current();
@@ -228,10 +242,19 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         stageRef.current.shadows(gives.shadows);
       }
       if (glideRef.current) stageRef.current.look(placedRef.current());
-      stageRef.current.draw(timeRef.current);
+      if (!perf) return void stageRef.current.draw(timeRef.current);
+      const between = lasted ? (now - lasted) / 1000 : 0;
+      lasted = now;
+      const ours = perf.draws(() => stageRef.current.draw((timeRef.current += perf.busy ? 1 / 60 : 0)));
+      perf.frame(between, ours, { place: playedRef.current, moves: !stageRef.current.arrived(timeRef.current), is: givesRef.current });
     };
+    let lasted = 0;
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      live = false;
+      perf?.dispose();
+      cancelAnimationFrame(raf);
+    };
   }, [ready, plays, shown, still]);
 
   // Until then: the ring they will stand in, and it draws itself.

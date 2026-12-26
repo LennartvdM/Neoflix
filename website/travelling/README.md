@@ -136,6 +136,8 @@ coherent to focus on and it makes the site feel more calmer."
   (`story`, `ask`, `back`, `units` or `here` for a part, about a minute each): who or what goes **through** anything
   solid, which thing stands **in** another, what is there or gone at **once**, and whether the recording fills its screen in every window.
   With `--shots <dir>` it photographs what it finds. What is meant is listed in it (`MEANT`), with the reason.
+  The same pass by pass, in a phone's window, and how long our own part takes: `node scripts/travelling-passes.mjs` (`--profile`: which functions).
+  And what it really costs on a machine: `/travelling?perf` (`film/perf.js`), on the page itself, sent nowhere; the log is `PERFORMANCE-LOG.md`.
   Hands and arms alone, from five sides: `node scripts/hands-bench.mjs`.
 
 ## The way in: the story is the first stretch of the path

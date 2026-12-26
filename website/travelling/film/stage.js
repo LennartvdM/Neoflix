@@ -62,7 +62,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   key.shadow.mapSize.set(shadows, shadows);
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 7, bottom: -5, near: 1, far: 28 });
   key.shadow.radius = (9 * shadows) / 2048;
-  key.shadow.blurSamples = 16;
+  // (As many as there are points under it: on a phone, with half the points, 16 looked at the same ones twice. And as many as
+  // the picture in the picture has there: with another number the program for it was looked up anew at every frame.)
+  const light = shadows < 2048;
+  key.shadow.blurSamples = light ? 10 : 16;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), hazed(new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 })));
@@ -81,6 +84,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const building = makeBuilding();
   scene.add(building.group);
   renderer.localClippingEnabled = true;
+  renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
 
   const built = {};
@@ -128,7 +132,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
   let opens = 0; // 0 where one is, 1 on the way
   let drew = null;
-  let shaded = false; // the shadows, in the last frame (`thrift`)
+  let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
+  let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
   let caught = null; // what `shown` was when the visitor moved on
   let dove = null; // on the way into someone's eyes: where the picture is, for whoever holds the camera next
   let frame = { x: 0, y: 0, h: 1 };
@@ -171,6 +176,12 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (yes === !key.shadow.autoUpdate) return;
       key.shadow.autoUpdate = !yes;
       key.shadow.needsUpdate = true;
+    },
+    /** Leaves something out, to see what it costs (perf.js); null: nothing any more. */
+    spares(what) {
+      renderer.spares = what;
+      key.shadow.autoUpdate = !renderer.thrift && !what?.shadow;
+      if (!what?.shadow) key.shadow.needsUpdate = true;
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare(name) {
@@ -372,6 +383,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // there is to see, the rest need not be there.
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
+      renderer.films = false;
       inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
@@ -399,7 +411,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       hero.draw(shown.hero, t);
       stand.under(shown.hero, shown.hero.stand);
       blind.on(shown.hero);
-      building.group.visible = !whole;
+      building.group.visible = !whole && !renderer.spares?.building;
       floor.visible = !whole && key.castShadow;
       if (whole) hero.visible = stand.visible = blind.visible = false;
       camera.position.set(c.x, c.y, c.z);
@@ -410,7 +422,14 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      if (!key.shadow.autoUpdate) key.shadow.needsUpdate = !whole && (shaded = !shaded);
+      // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
+      if (!key.shadow.autoUpdate) {
+        const { films } = renderer;
+        shaded += 1;
+        key.shadow.needsUpdate = !whole && !renderer.spares?.shadow && (shaded > 3 || (shaded > 1 && (!films || filmed)));
+        if (key.shadow.needsUpdate) shaded = 0;
+        filmed = films;
+      }
       cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
     },
     dispose() {
