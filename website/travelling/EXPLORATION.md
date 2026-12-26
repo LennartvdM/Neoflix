@@ -59,6 +59,19 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 222 · "What do you record?" comes with its recording, and gives it on (2026-12-26)
+
+**Looked at:** all 56 ways from question to question, eight moments each (Leiden). Nobody through anybody, nothing that jumps.
+
+**Seen, twice the same place:**
+- From there to another question the large screen went pale for a third of a second: its own pictures were gone before the next one was there. **Now** they stay until the next is up behind them (0.8 to 1.25 s; `goes`), and only
+  the lines of the cameras, and a picture still on its way to the screen, go at once (`quits`). From inside a camera too.
+- From the *fork*, so by the way that most people come, and by its address: he wheeled in an **empty** screen, for five seconds, and then the recording was on it from one picture to the next. **Now** it comes up in the first second,
+  as at the other seven (looked at: they had it).
+
+**Learnt:** `film.take()` says how much of the recording was gone where it came from: from a place without one that is all of it, and it stayed so. The strips of this question always began at the question before it, and there it was fine.
+Begin where the visitor begins: at the fork.
+
 ### 221 · The calendars at "Kept for" (2026-12-26)
 
 **Looked at:** from one unit to the next, all 24 (0.05 s). The last kind of way that had not been filmed finely.

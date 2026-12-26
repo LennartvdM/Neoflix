@@ -1007,7 +1007,9 @@ export default function recorded({ scene }) {
       // ── the screen: pushed in, and it stays behind the bed ──
       if (!left) gone = clock;
       const stays = left && EMPTY_HANDED.includes(heading);
-      const goes = stays ? 0 : seg(clock - gone, 0, 0.5); // the next has it; or nobody, and then all of it stays up there
+      // The next has it; or nobody, and then all of it stays up there. What was on the screen goes only when the next picture is behind it (carry.js, `SHOWS`): never an empty screen.
+      const goes = stays ? 0 : seg(clock - gone, 0.8, 1.25);
+      const quits = stays ? 0 : seg(clock - gone, 0, 0.5); // the lines of the cameras, and what is on its way there
       const comes = seg(t, 0.2, 3.2, ease.sine);
       // Low while he pushes it, round the back of whoever is at their post (BACK); and up it goes, on its pole, over their heads.
       const rises = seg(t, 3.7, 4.9, ease.land);
@@ -1025,7 +1027,8 @@ export default function recorded({ scene }) {
       Object.assign(cam, home);
 
       // The recording that was on it goes on until the cameras have theirs.
-      const came = left || (again ? entered > 1.2 : t > 5) ? 0 : film.take(group);
+      // From a place that had none (the fork, an address), it comes up as he wheels it in.
+      const came = left || (again ? entered > 1.2 : t > 5) ? 0 : film.take(group) * (again ? 1 : 1 - seg(t, 0.15, 1));
       const holds = film.holds(group);
       const first = SHOTS[unit][0].from; // it goes on until we are in the first of them
       const melt = again ? Math.max(came, seg(entered, 0.7, 1.15)) : Math.max(came, seg(secs, first + 1.3, first + 2), prev == null ? 0 : seg(since, 0, 0.6)); // (going back too it dissolves: never a cut)
@@ -1054,7 +1057,7 @@ export default function recorded({ scene }) {
         else in_.o = mix(in_.o, 1, clamp(since / 0.95));
       }
       // How long it is on the screen: one we go in with, from when we draw back.
-      const from_ = stays ? divesAt(u, s_) : null; // left while we were in there: then what it sees hangs there already
+      const from_ = left ? divesAt(u, s_) : null; // left while we were in there: then what it sees hangs there already
       const qs = how.map(({ q, dives }, n) => (!dives ? q : from_?.n === n && from_.k > 0.6 ? 1 : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
       // The last one that came makes room for itself.
       const began = qs.filter((q) => q > 0).length;
@@ -1075,7 +1078,7 @@ export default function recorded({ scene }) {
           const before = now_ || n === last ? full : laidIn(u, began - 1)[n];
           const live = shot.held == null;
           const rect = full.map((v, i) => mix(before[i], v, room_));
-          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : (old != null && !flying(shot, q) ? 1 : fades) * (1 - goes), lit: 0, soft: Math.max(n === 2 && !u ? (now_?.soft ?? 0) : 0, old == null ? 0 : blur), pale: Math.max(u === 3 ? 0.96 * warm : 0, old == null ? 0 : blur * (shot.drawn ? 0.7 : 0.3)), says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
+          slots.push({ n, shot, q, flies: !how[n].dives, held: shot.held ?? null, live: live && !left && rect[2] > 0, what: `${u}:${n}`, rect, there: in_?.n === n || !rect[2] ? 0 : (old != null && !flying(shot, q) ? 1 : fades) * (1 - (!how[n].dives && flying(shot, q) ? quits : goes)), lit: 0, soft: Math.max(n === 2 && !u ? (now_?.soft ?? 0) : 0, old == null ? 0 : blur), pale: Math.max(u === 3 ? 0.96 * warm : 0, old == null ? 0 : blur * (shot.drawn ? 0.7 : 0.3)), says: shot.says && !(u === 3 && warm > 0.5) ? 1 : 0 });
         }
         // Its lines: out before we go in, and until the next one lights up. Never two at once.
         const next = list[n + 1];
@@ -1083,10 +1086,10 @@ export default function recorded({ scene }) {
         const first = seg(how[n].q, 0, OPENS) * goes_;
         const k_ = !now_ ? first : shot.held != null ? 0 : lead.one === n ? (n === last ? lead.k : lead.k * seg(ready, 0.35, 0.9)) : first * (1 - seg(ready, 0, 0.35));
         if (shot.cam === SIGNAL) {
-          signals = k_ * fades * (1 - goes);
+          signals = k_ * fades * (1 - quits);
           return;
         }
-        opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - goes) * (shot.cam === SMALL ? 1 - warm : 1));
+        opens[shot.cam] = Math.max(opens[shot.cam], k_ * fades * (1 - quits) * (shot.cam === SMALL ? 1 - warm : 1));
       });
       if (old == null && stay) slots.push(...stayed(prev, was.at, 1 - goes, seg(since, LEAVES, LEAVES + 0.6, ease.sine)));
       edge.material.opacity = signals;
