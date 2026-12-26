@@ -10,18 +10,18 @@
 /** The text, part by part: `text` is markdown, a blank line between paragraphs. */
 export const CHANGED = [
   { id: 'opening', title: '', text: `Eighteen sessions in nine months, in Leiden. The team noted 120 points for improvement and sorted them by what to do with them.` },
-  { id: 'variation', title: 'Most of it was variation, not error', text: `Seven in ten were colleagues doing the same thing in different ways: putting on a tourniquet, keeping a baby warm, calling out a falling saturation. Those went round as tips. What works best depends on the child and the situation, so nobody made rules of them.
+  { id: 'variation', title: 'Most of it was variation, not error', text: `Seven in ten were colleagues doing the same thing in different ways: putting on a tourniquet, thermal care, calling out a desaturation. Those went round as tips. What works best depends on the child and the situation, so nobody made rules of them.
 
 One tip was that nurses could take the lead in judging how much sedation a baby needs, since they know the baby best. On later recordings they were more assertive about it.` },
   { id: 'gloves', title: 'The gloves by the sink', text: `Some things did need a rule. During line insertions, the recordings showed the sterile gloves lying next to the sink.` },
-  { id: 'held', title: 'The recordings showed what to change, and later on whether the change had held.', text: `Of the 120 points, 25 came back on a later recording and needed another round.` },
-  { id: 'command', title: 'One command, two meanings', text: `During intubation, “lift” turned out not to mean the same to everybody. The team made a short training film that shows what each command asks for. It didn’t come up again in later sessions.` },
+  { id: 'held', title: 'Not everything held the first time.', text: `Of the 120 points, 25 came back on a later recording and needed another round.` },
+  { id: 'command', title: 'One command, two meanings', text: `During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short training film that shows what each command asks for. It didn’t come up again in later sessions.` },
   { id: 'longer', title: 'Some things take longer', text: `Communication kept coming back. Adding good examples to the training wasn’t enough; the next recordings showed that.
 
 So they introduced a time-out before a procedure: who does what, and is everything there. They tried the checklist on camera, reviewed that recording too, and adjusted it. It took up to six months.` },
   { id: 'questions', title: 'Some points were questions', text: `Six of the 120 went to an expert, another unit or the research team. That can end in a study. An older example: recordings of births had raised the question whether closed vocal cords keep air out of the lungs of very preterm infants. Leiden looked with ultrasound, in twenty of them. In those who were apnoeic, the cords were closed for a median of 93 percent of the time during ventilation. [The study of the vocal cords](/publications/driving-research)` },
   { id: 'source', title: '', text: `The 120 points: Leiden, 2021 to 2022, after [“Record, reflect and refine”](/publications/record-reflect-refine) (2024). The words are ours, and so is what the people in the drawings hold up or carry.` },
-  { id: 'film', title: '', text: `Ruben, in the middle, after a session on his own recording. This sort of thing never reaches a protocol.` },
+  { id: 'film', title: '', text: `Ruben, in the middle, after a session on his own recording. A tip like that is useful, and never reaches a protocol.` },
   { id: 'unknown', title: 'What we don’t know', text: `Whether any of this made a difference to the babies. The study counted what the team noticed and what was done about it, and the researchers are clear about that. We also don’t know which changes are still in place years later.` },
 ];
 
@@ -49,7 +49,7 @@ export const DRAWN = [
 export const OTHERS = {
   title: 'And the other units?',
   units: [
-    { id: 'vienna', name: 'Vienna', text: 'watched together with Leiden, five times. Of nineteen differences, seven led to something new on one side or both. The other twelve stayed as they were: Leiden stitches a breathing tube in place, Vienna tapes it. [The paper about it](/publications/international-collaboration)' },
+    { id: 'vienna', name: 'Vienna', text: 'watched together with Leiden, five times. Of nineteen differences, seven led to something new on one side or both. The other twelve stayed as they were: Leiden sutures the ET tube, Vienna tapes it. [The paper about it](/publications/international-collaboration)' },
     { id: 'melbourne', name: 'Melbourne', text: 'made a 45-minute film of highlights for its resuscitation training. An estimated 380 people have seen it. [Melbourne’s own page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia)' },
     { id: 'philadelphia', name: 'Philadelphia', text: 'reports very well attended sessions that get the professions talking to each other. Its page doesn’t name specific changes. [Philadelphia’s own page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa)' },
   ],

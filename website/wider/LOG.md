@@ -6,7 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Eight questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Eleven questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
@@ -24,6 +24,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 40 · Read by an attending and a charge nurse
+
+A fresh reader in both parts, and every point checked at the source. **Kept.**
+
+- The biggest: 63 to 77 percent comes from Leiden's *older* sessions, weekly, hands only, mostly doctors. We used it for the sessions as they are now. It says so, and that the present form hasn't been measured that way.
+- The 45 who were never recorded weren't asked why; the reasons are from the interviews. Melbourne's consultants give standing consent. The parents who appreciated watching were Leiden's own.
+- 47 or 48 recordings: two papers differ. The number is out.
+- Still some selling in it: "it won't last", "you'd expect complaints", "call it whatever you like". Out.
+- What they ask and nobody answers: who covers the beds, is it paid time, what happened to a recording after a serious incident. Those are named as not known now, and belong on the list for the researcher.
 
 ### 39 · The rest of it
 
