@@ -119,6 +119,11 @@ coherent to focus on and it makes the site feel more calmer."
   words; an empty room; everything heavy, while nothing moves, each until the
   graphics card says it is done (`done` in `stage.js`); and only then does the clock run and do they
   appear. `data-plays` on the canvas says it does.
+- **The first sixteen seconds are a video, until the film is there** (`film/Opening.jsx`): the people of the first scene, baked out of the film
+  itself with everything round them left transparent. The film takes over at the second it is at. **Whoever changes how anybody looks, or what
+  happens in `moment`, bakes it again** (`node scripts/travelling-opening.mjs`, a quarter of an hour; `--check` says whether it has to be). Without
+  transparent video (Safari) it opens as it did. **It goes before everything:** `public/travelling-start.js` asks for it before the page has code, and the
+  film's code runs only once everybody has come in (`IN` in `film/opening.js`).
 - **Until it is there** the ring on its floor draws itself in the page (`film/ring.js`, no three.js), exactly where the film's own will be.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and on a machine that cannot keep up it gives something
@@ -621,6 +626,7 @@ and Nurse Jeroen (chapter 5). None of them happened.
 
 ## The preview page
 
-`node scripts/travelling-preview.mjs <out.html>` (from `website/`) packs
-the interface into one HTML file, for the shared preview. It is built
-from this source each time; never edit the output.
+`node scripts/travelling-preview.mjs <folder>` (from `website/`) makes a small
+site of the interface, for the shared preview: all files in that folder go along (its
+last line lists them). It is built from this source each time; never edit the output.
+(It was one HTML file, and showed nothing until all 3.3 MB of it was there.)

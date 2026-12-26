@@ -1,23 +1,23 @@
 /**
- * travelling-preview.mjs — the travelling interface as one HTML file, to
+ * travelling-preview.mjs — the travelling interface as a small site of its own, to
  * look at outside the site (a shared preview page).
  *
- *   node scripts/travelling-preview.mjs <out.html> [--perf]
+ *   node scripts/travelling-preview.mjs <folder> [--perf]
  *
  * --perf: with what it costs at the top of it, as `/travelling?perf` has on the site (film/perf.js).
  *
- * Built from the real source, not a copy of it, with three swaps:
- *   - React comes from a CDN instead of the bundle;
- *   - the stills and the clip are data URIs in the file (`window.__MEDIA`);
- *   - there is no router: a <Link> is an ordinary link to the live site.
- * The fonts come from Google here, because the file has no site next to
- * it to serve them. That is for the preview only: the site hosts its own
- * fonts (CLAUDE.md, rule 7).
+ * Built from the real source, not a copy of it. Two swaps: files are found beside
+ * the page, not at the root; and there is no router: a <Link> is an ordinary link to the live site.
+ *
+ * It was one file with everything in it, 3.3 MB, and showed nothing before all of that was there: more than five
+ * seconds on a slow phone, before anything the film does. Now it is loaded as the site itself is: a small page, the
+ * video it opens with, its code, and then the film. Everything in the folder is published together; the
+ * last line it prints is the list.
  *
  * Not part of build.sh; nothing on the site uses it.
  */
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { dirname, extname, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { QUESTIONS, STORY } from '../travelling/places.js';
@@ -25,30 +25,34 @@ import { SITE_URL } from '../shared/routeMeta.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const perf = process.argv.includes('--perf');
-const out = process.argv.slice(2).find((a) => !a.startsWith('--'));
-if (!out) {
-  console.error('usage: node scripts/travelling-preview.mjs <out.html>');
+const to = process.argv.slice(2).find((a) => !a.startsWith('--'));
+if (!to || /\.html$/.test(to)) {
+  console.error('usage: node scripts/travelling-preview.mjs <folder>');
   process.exit(1);
 }
+const out = resolve(to);
+const MADE = ['index.html', 'code', 'fonts', 'videos']; // what it puts there, and so may take away
+for (const name of MADE) rmSync(resolve(out, name), { recursive: true, force: true });
 
-// Everything it shows from public/, as data URIs under its path.
-const TYPES = { '.webp': 'image/webp', '.mp4': 'video/mp4' };
-const media = {};
+// Everything it shows from public/, under the same path.
+const media = new Set();
 const take = (path) => {
   const file = resolve(site, 'public', path);
   if (!existsSync(file)) throw new Error(`not in public/: ${path}`);
-  media[path] = `data:${TYPES[extname(path)]};base64,${readFileSync(file).toString('base64')}`;
+  mkdirSync(dirname(resolve(out, path)), { recursive: true });
+  copyFileSync(file, resolve(out, path));
+  media.add(path);
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
+for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)
 // And those of the photographs that it takes from the session film.
 for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
+for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 
 const shims = {
-  react: 'module.exports = window.React;',
-  'react-dom/client': 'module.exports = window.ReactDOM;',
-  'react-router-dom': `const React = window.React;
-    exports.Link = ({ to, ...rest }) => React.createElement('a', { ...rest, href: ${JSON.stringify(SITE_URL)} + to, target: '_blank', rel: 'noopener' });`,
+  'react-router-dom': `import React from 'react';
+    export const Link = ({ to, ...rest }) => React.createElement('a', { ...rest, href: ${JSON.stringify(SITE_URL)} + to, target: '_blank', rel: 'noopener' });`,
 };
 
 const result = await build({
@@ -59,20 +63,25 @@ const result = await build({
   },
   bundle: true,
   minify: true,
-  write: false,
-  outdir: 'preview',
+  format: 'esm',
+  splitting: true, // the film in files of its own, as on the site
+  outdir: resolve(out, 'code'),
+  entryNames: 'page',
+  chunkNames: '[name]-[hash]',
+  metafile: true,
   target: 'es2020',
+  define: { 'process.env.NODE_ENV': '"production"' },
   plugins: [
     {
       name: 'preview',
       setup(b) {
-        b.onResolve({ filter: /^react/ }, ({ path }) => {
+        b.onResolve({ filter: /^react-router-dom$/ }, ({ path }) => {
           if (!shims[path]) return { errors: [{ text: `the preview has no stand-in for "${path}"` }] };
           return { path, namespace: 'shim' };
         });
-        b.onLoad({ filter: /.*/, namespace: 'shim' }, ({ path }) => ({ contents: shims[path] }));
+        b.onLoad({ filter: /.*/, namespace: 'shim' }, ({ path }) => ({ contents: shims[path], resolveDir: site }));
         b.onLoad({ filter: /utils\/assetUrl\.js$/ }, () => ({
-          contents: "export const assetUrl = (path) => { if (!window.__MEDIA[path]) throw new Error('not packed: ' + path); return window.__MEDIA[path]; };",
+          contents: `const HAS = new Set(${JSON.stringify([...media])}); export const assetUrl = (path) => { if (!HAS.has(path)) throw new Error("not in the preview: " + path); return new URL(path, document.baseURI).href; };`,
         }));
         b.onLoad({ filter: /Travelling\.jsx$/ }, ({ path }) => {
           const contents = readFileSync(path, 'utf8');
@@ -83,29 +92,52 @@ const result = await build({
     },
   ],
 });
-const text = (ext) => result.outputFiles.find((file) => file.path.endsWith(ext)).text.trim();
-const js = text('.js').replaceAll('</script', '<\\/script');
+const code = Object.entries(result.metafile.outputs).map(([path, { entryPoint, imports }]) => ({ path: relative(out, resolve(path)), entryPoint, imports }));
+const styles = readFileSync(resolve(out, code.find(({ path }) => path.endsWith('.css')).path), 'utf8').trim();
+rmSync(resolve(out, code.find(({ path }) => path.endsWith('.css')).path));
+const page = code.find(({ path }) => basename(path) === 'page.js');
+const named = (kind) => page.imports.filter((i) => i.kind === kind).map((i) => relative(out, resolve(i.path)));
+// What the page needs, and then the film, with everything that needs in turn (and not the measuring panel: only who asks for it).
+const film = new Set(named('dynamic-import').filter((path) => !basename(path).startsWith('perf-')));
+film.forEach((path) => code.find((c) => c.path === path).imports.forEach((i) => i.kind === 'import-statement' && film.add(relative(out, resolve(i.path)))));
+const early = [page.path, ...named('import-statement')];
+early.forEach((path) => film.delete(path));
 
-const page = `<title>Neoflix Travelling${perf ? ', measured' : ''}</title>
+const FACES = [['Inter', 'inter-latin', [400, 500, 600]], ['Space Grotesk', 'space-grotesk-latin', [400, 500, 600]]];
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neoflix Travelling${perf ? ', measured' : ''}</title>
+<meta name="claude:search" content="An animated walk through how four hospital teams record and review their own work: a short cartoon story about a doctor with a camera on the head, and then eight questions that each team answers in its own room. Scroll or swipe to walk on.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<script data-base="./">${readFileSync(resolve(site, 'public/travelling-start.js'), 'utf8').trim()}</script>
+${FACES.map(([, file]) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/${file}.woff2">`).join('\n')}
+${early.map((path) => `<link rel="modulepreload" href="${path}">`).join('\n')}
+${[...film].map((path) => `<link rel="modulepreload" fetchpriority="low" href="${path}">`).join('\n')}
 <style>
+${FACES.flatMap(([family, file, weights]) => weights.map((weight) => `@font-face { font-family: '${family}'; font-weight: ${weight}; font-display: swap; src: url(fonts/${file}.woff2) format('woff2'); }`)).join('\n')}
 /* One look by design: the interface's own cold palette (website/travelling/travelling.css). */
 :root { --page: #cfd9e8; --ink: #16163a; color-scheme: light; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); }
-${text('.css')}
+${styles}
 /* Clear of a screen's rounded corners and notch, where the page runs under them. */
 .trv { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .trv.flow { padding: 0; }
 </style>
-<div id="root"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>${perf ? 'window.__PERF = true; ' : ''}window.__MEDIA = ${JSON.stringify(media)};</script>
-<script>${js}</script>
+</head>
+<body>
+<div id="root"></div>${perf ? '\n<script>window.__PERF = true;</script>' : ''}
+<script type="module" src="${page.path}"></script>
+</body>
+</html>
 `;
-mkdirSync(dirname(resolve(out)), { recursive: true });
-writeFileSync(out, page);
-console.log(`travelling-preview: ${out}, ${Math.round(page.length / 1024)} kB, ${Object.keys(media).length} images and clips`);
+writeFileSync(resolve(out, 'index.html'), html);
+const files = [];
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : files.push(resolve(dir, e.name))));
+MADE.forEach((name) => (name === 'index.html' ? files.push(resolve(out, name)) : walk(resolve(out, name))));
+const kB = (list) => Math.round(list.reduce((sum, path) => sum + statSync(path).size, 0) / 1024);
+console.log(`travelling-preview: ${out}, ${files.length} files, ${kB(files)} kB; the page ${kB([resolve(out, 'index.html'), ...early.map((path) => resolve(out, path))])} kB, the film ${kB([...film].map((path) => resolve(out, path)))} kB`);
+console.log(JSON.stringify(files.map((path) => ({ as: relative(out, path), path }))));

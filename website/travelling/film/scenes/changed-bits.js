@@ -31,13 +31,14 @@ function melt(obj) {
     const c = o.material.color;
     m.getNormalMatrix(o.matrixWorld);
     const flip = o.matrixWorld.determinant() < 0;
+    const size = o.matrixWorld.getMaxScaleOnAxis();
     for (let i = 0; i < position.count; i += 1) {
       p.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld);
       n.fromBufferAttribute(normal, i).applyMatrix3(m).normalize();
       pos.push(p.x, p.y, p.z);
       nor.push(n.x, n.y, n.z);
       col.push(c.r, c.g, c.b);
-      str.push(string?.getX(i) ?? 0); // (outline.js)
+      str.push((string?.getX(i) ?? 0) * size, (string?.getY(i) ?? 0) * size, string?.getZ(i) ?? 0); // (outline.js)
     }
     const count = geo.index ? geo.index.count : position.count;
     for (let i = 0; i < count; i += 3) {
@@ -57,7 +58,7 @@ export function bake(obj, then) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(one.pos, 3));
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(one.nor, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(one.col, 3));
-  if (one.str.some(Boolean)) geo.setAttribute('string', new THREE.Float32BufferAttribute(one.str, 1));
+  if (one.str.some(Boolean)) geo.setAttribute('string', new THREE.Float32BufferAttribute(one.str, 3));
   geo.setIndex(one.idx);
   if (then) {
     then(obj);

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Opening from './Opening.jsx';
 import { makePace } from './pace.js';
 import { ringIn } from './ring.js';
 
@@ -7,6 +8,8 @@ import { ringIn } from './ring.js';
  * glass. It plays the scene it is told to (`scene`, `unit`); `back` says
  * it has been told already: it is there at once.
  * `begins`: this is where the film itself begins.
+ *
+ * Until the film is there the first seconds of it are a video (Opening.jsx): the film takes over from it, at the second it is at.
  *
  * `flightRef` is the clock it shares with the camera (Travelling.jsx,
  * useCamera): `lasts` tells the camera how long the flight is, `pace` how
@@ -24,8 +27,11 @@ import { ringIn } from './ring.js';
  * when it may move again it goes on from the picture that is there.
  */
 const GLIDE = 1.6;
+const FIRST = 'moment'; // the scene that is in the video
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+const BREATH = 100; // between one step of what is prepared and the next (ms)
+const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
 /** When the page has loaded, has its letters, and has nothing to do for a moment. */
 const settled = async () => {
   if (document.readyState !== 'complete') await new Promise((on) => window.addEventListener('load', on, { once: true }));
@@ -46,6 +52,15 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const [plays, setPlays] = useState(false); // and its clock runs
   const timeRef = useRef(0);
   const openRef = useRef(true);
+  const bakedRef = useRef(null); // the opening as a video
+  const calmRef = useRef(null); // everybody is in, or it is not going to play: only then does everything heavy begin
+  const [baked, setBaked] = useState(false); // it plays
+  if (!calmRef.current) {
+    let says;
+    calmRef.current = Object.assign(new Promise((on) => { says = on; }), { says: () => says() });
+  }
+  const sceneRef = useRef(scene);
+  sceneRef.current = scene;
   const playedRef = useRef('');
   const noneRef = useRef(onNone);
   noneRef.current = onNone;
@@ -54,14 +69,26 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   useEffect(() => {
     let live = true;
-    settled()
+    const video = begins && !still ? calmRef.current : null; // that goes first
+    Promise.all([video, settled()])
       .then(() => (live ? Promise.all([import('./stage.js'), import('./scenes/index.js')]) : []))
       .then(([stage, scenes]) => {
         if (!live) return;
         const [{ makeStage }, { FILM }] = [stage, scenes];
-        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048 });
+        stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048, checks: false });
         stageRef.current.thrift(isLight());
-        setReady(true);
+        // Its shaders are made while the page goes on (the ring turns): drawn at once, it stood still for each of them.
+        const from = performance.now();
+        const first = [() => stageRef.current.begins(), () => first.push(...stageRef.current.makes(sceneRef.current))];
+        const waits = () => {
+          if (!live) return;
+          if (first.length) {
+            first.shift()();
+            setTimeout(waits, 0);
+          } else if (stageRef.current.ready() || performance.now() - from > SHADERS) setReady(true);
+          else setTimeout(waits, 30);
+        };
+        setTimeout(waits, 0); // (not in one go with the stage: a tap in between is heard)
       })
       .catch(() => live && noneRef.current());
     return () => {
@@ -132,6 +159,18 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
+  /** The film takes over from the video, from one picture to the next. (Side by side they would be there twice: the film moves on. So its own picture is there at once as well, also where that was only just coming up.) */
+  const takes = () => {
+    const baked = bakedRef.current;
+    if (!baked?.on()) return void baked?.gives();
+    timeRef.current = baked.time();
+    stageRef.current.draw(timeRef.current);
+    const { style } = canvasRef.current;
+    Object.assign(style, { transition: 'none', opacity: 1 });
+    setTimeout(() => Object.assign(style, { transition: '', opacity: '' }), 300); // (by then it is `shown`)
+    baked.gives();
+  };
+
   // Told in the same breath as the camera: the journey begins with the hop.
   useEffect(() => {
     if (!ready) return;
@@ -150,6 +189,12 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       openRef.current = false;
     } else {
       // A link to an answer: the card gives it at once, so the film is there too.
+      // Who is in the video: the film has them, exactly there, and then it goes on with them.
+      if (bakedRef.current?.on() && scene !== FIRST) {
+        if (openRef.current) stageRef.current.go(FIRST, 0, 0, 'start');
+        openRef.current = false;
+        takes();
+      }
       const opens = openRef.current && !begins;
       // On to another before it had begun: then it begins with that.
       if (!openRef.current && playedRef.current !== `${scene} ${unit}`) {
@@ -164,6 +209,10 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   }, [ready, scene, unit, still, w, h, scale, x, y, tall]);
 
   // It opens: the empty room; everything that takes long, while nothing moves; and then it begins.
+  const begin = () => {
+    takes();
+    setPlays(true);
+  };
   const nextRef = useRef(next);
   nextRef.current = next;
   useEffect(() => {
@@ -177,25 +226,29 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const from = performance.now();
     // One thing at a time, and each until the machine has really done it
     // (`done`): what it is asked for it only puts in line, and says yes.
-    const first = [() => setOpen(true), () => stageRef.current.warms(), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
+    const first = [() => setOpen(true), () => stageRef.current.films(), () => first.unshift(...stageRef.current.parts()), () => nextRef.current && first.push(...stageRef.current.steps(nextRef.current, true))];
     let [seen, since, asked] = [0, 0, 0];
     const took = [];
     const looks = () => {
       raf = requestAnimationFrame(looks);
       const now = performance.now();
-      if (now - from > OPENS.ever) return void setPlays(true);
-      if (!stageRef.current.done()) return;
-      if (first.length) first.shift()();
-      else {
+      if (now - from > OPENS.ever) return void begin();
+      if (!stageRef.current.ready()) return;
+      if (first.length) {
+        first.shift()();
+        seen ||= now;
+        // Until all of that is done the picture that is there stays.
+        if (first.length) return void stageRef.current.done(); // (asks)
+      } else {
         since ||= now;
         if (asked) took.push(now - asked);
         const lately = took.slice(-OPENS.even);
         const even = lately.length === OPENS.even && Math.max(...lately) < Math.max(50, 1.5 * Math.min(...lately));
-        if ((even || now - since > OPENS.most) && now - seen > OPENS.room) return void setPlays(true);
+        if ((even || now - since > OPENS.most) && now - seen > OPENS.room) return void begin();
         asked = now;
       }
       seen ||= now;
-      stageRef.current.draw(timeRef.current); // also right after `warms`: nobody sees that
+      stageRef.current.draw(timeRef.current);
       stageRef.current.done(); // (asks)
     };
     raf = requestAnimationFrame(looks);
@@ -205,7 +258,14 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // The scene that is likely next is built while nothing moves.
   useEffect(() => {
     if (!ready || !plays || !next) return undefined;
-    const timer = setTimeout(() => stageRef.current?.prepare(next), 2600 + lastedRef.current * 1000);
+    let [timer, steps] = [0, null];
+    const goes = () => {
+      if (!stageRef.current) return;
+      if (steps) steps.shift()();
+      else steps = stageRef.current.steps(next);
+      if (steps.length) timer = setTimeout(goes, BREATH);
+    };
+    timer = setTimeout(goes, 2600 + lastedRef.current * 1000);
     return () => clearTimeout(timer);
   }, [ready, plays, next]);
 
@@ -257,13 +317,25 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     };
   }, [ready, plays, shown, still]);
 
-  // Until then: the ring they will stand in, and it draws itself.
+  // Until then: the ring they will stand in, and it draws itself. When that is done and nobody has come yet, a gleam runs round it,
+  // until they do: something is coming. (It only turns: that goes on while the page has its hands full.)
   const [first] = useState(begins);
-  const line = first && !plays ? ringIn(frame) : null;
+  const [over, setOver] = useState(false); // the gleam has gone
+  useEffect(() => {
+    if (!plays) return undefined;
+    const id = setTimeout(() => setOver(true), 700);
+    return () => clearTimeout(id);
+  }, [plays]);
+  const at = first && !over ? ringIn(frame) : null;
+  const line = plays ? null : at;
+  // Whoever stops the film, or looks at something else, does not get the video either.
+  useEffect(() => {
+    if (still || !shown) bakedRef.current?.gives();
+  }, [still, shown]);
   return (
     <>
       {line ? (
-        <svg className={`trv-ring${open || !shown || !begins ? ' gone' : ''}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+        <svg className={`trv-ring${open || !shown || !(begins || baked) ? ' gone' : ''}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
           <mask id="trv-ring" maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}>
             <path d={line.round} pathLength="1" fill="none" stroke="#fff" strokeWidth={line.wide} />
           </mask>
@@ -271,6 +343,16 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         </svg>
       ) : null}
       <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
+      {first && !still ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={() => setBaked(true)} calm={calmRef.current.says} /> : null}
+      {at ? (
+        <div
+          className={`trv-gleam${plays || baked || !shown || !begins ? ' gone' : ''}`}
+          style={{ left: at.runs.left, top: at.runs.top, width: at.runs.size, height: at.runs.size, transform: `scaleY(${at.runs.flat})`, '--half': `${at.runs.half}%` }}
+          aria-hidden="true"
+        >
+          <i />
+        </div>
+      ) : null}
     </>
   );
 }

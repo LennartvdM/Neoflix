@@ -89,12 +89,20 @@ function solid(x, y, z) {
   return Math.max(d, z - WRIST - 0.014);
 }
 
+const STEEP = 1.5;
 /** A surface where `f` is 0: a point in every cell it goes through, and those joined up. */
 function surface(f, lo, hi, cell) {
   const n = lo.map((v, i) => Math.ceil((hi[i] - v) / cell) + 1);
   const at = (i, j, k) => i + n[0] * (j + n[1] * k);
   const D = new Float32Array(n[0] * n[1] * n[2]);
-  for (let k = 0; k < n[2]; k += 1) for (let j = 0; j < n[1]; j += 1) for (let i = 0; i < n[0]; i += 1) D[at(i, j, k)] = f(lo[0] + i * cell, lo[1] + j * cell, lo[2] + k * cell);
+  // `f` is about how far off the surface is (`STEEP`: how much faster it goes at most). Far from it only the side it is on matters, so
+  // there it is not worked out at every point; near it, where the surface goes through a cell, it is, to the last digit.
+  for (let k = 0; k < n[2]; k += 1) for (let j = 0; j < n[1]; j += 1) for (let i = 0; i < n[0]; i += 1) {
+    const d = f(lo[0] + i * cell, lo[1] + j * cell, lo[2] + k * cell);
+    const row = at(0, j, k);
+    D[row + i] = d;
+    for (let far = Math.min(Math.floor(Math.abs(d) / (STEEP * cell) - 2.8), n[0] - 1 - i); far > 0; far -= 1) D[row + (i += 1)] = d;
+  }
   const [pos, nor, idx] = [[], [], []];
   const id = new Int32Array(D.length).fill(-1);
   const c = new Array(8);
@@ -144,6 +152,8 @@ function surface(f, lo, hi, cell) {
 }
 
 let skins = null;
+/** Has them made: that takes a moment, and whoever has one to spare may do it before they are needed. */
+export const gloves = () => void skin(1);
 /** The two skins, right and left, each with who pulls at every point of it. */
 function skin(side) {
   if (!skins) {

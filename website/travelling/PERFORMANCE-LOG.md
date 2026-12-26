@@ -10,6 +10,141 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 11 · The second slide, in turns (2026-12-26)
+
+**From the story's session**, with the whole browser on one core (`taskset -c 0`): just before the film takes over from the opening there is a block of 2.3 s, `prepare` of the second slide in one go, and once the video stood
+still with it. **Expected:** in turns, as `makes`, and it is gone.
+
+**Seen**, step by step in software: of the 190 ms that takes, 164 were the card's, and nearly all of those were the one picture of the recorder that is drawn beforehand since round 8 (`early`). That is for the slide with
+the four units, a dozen slides on. **Now** (`steps` in `stage.js`) it is not done under the opening any more, and what is prepared goes in steps with a breath in between, there and at every later slide.
+
+| `beside`, in software | before | now |
+| --- | --- | --- |
+| under the opening | 190 ms in one go | four steps, 13 ms all together |
+
+**On the page itself, one core, it cannot be told apart from chance:** the last block before the film was 0.9, 1.0, 2.5, 2.8 s; now 0.3, 0.7, 1.4, 1.8, and once 4.2 in a run in which everything was slow. What is left of it is not a
+step at all: it is the film's first picture as large as the window, which this container paints without a card.
+
+**Compared:** 5 moments, not one pixel is another; the four ways of opening. 115 shader programs, as before.
+
+**Learnt:** what I had put there myself was the heaviest. And a step has two parts, ours and the card's: a profile of our own time showed nothing at all here.
+
+**Now I know what this container can no longer tell.** What is left at the start is the drawing itself, and for that there is no card here. From here on a figure from the phone is worth more than another round of guessing.
+
+**Still to do without it:** the block in which the film's code is read and the stage made (1.0 to 1.3 s, processor two to four times slower); `fork`, whose nine rooms are made in one go of 0.3 s (over 1 s on a phone) while they look at `units`.
+
+## 10 · Who comes into it, in four turns (2026-12-26)
+
+**With round 242 of the story:** the video goes first, and the film is not even fetched before it plays. That does what round 9 did, and better: what 9 had for it is out again. Left were two blocks under the
+playing video, in which a swipe has to wait and the words hang half blurred: the film's own code, and making the first scene. This is the second.
+
+**Seen:** of that block a third is the corridors of the hospital, a quarter the shape of the gloves, the rest the recorder, and only a tenth the scene itself.
+**Now** (`makes` in `stage.js`) each has a turn of its own.
+
+| processor four times slower, 4.5 Mbit/s, four openings each | before | now |
+| --- | --- | --- |
+| making the scene: the longest it stands still | 1.6 to 1.7 s | 0.5 to 0.7 s |
+| the film takes over | 11.8 to 11.9 s | 11.3 to 11.9 s |
+
+**Tried and taken back the same round:** the corridors only when the third slide is on, for nobody walks there before the fourth. The film came 0.8 s sooner; and the third slide got a hitch of 0.7 s in the middle of its doings.
+The owner finds only the start slow: so not a hitch later for a second at the start, behind a video.
+
+**Also:** the shape of a glove is asked for at 112,000 points in the air. Where that is far from the hand it goes in larger steps now (`surface` in `hands.js`). The same shape to the last digit; it saves less than hoped, 152 to 139 ms.
+
+**Compared:** 12 moments through the first six slides, not one pixel is another. The four ways of opening.
+
+**Next:** the other block, 1.1 s: the film's code is read, and the stage made (the building with everybody in it, the light of the room). It can have turns too.
+
+## 9 · The opening may begin (2026-12-26)
+
+**With round 241 of the story:** the first seconds are a video, and the film takes over under it. **Expected:** the film can be ready sooner. **Seen**, with a clock on every step (processor four times slower,
+4.5 Mbit/s): the video was there after 2.7 s and began after 4.8. Two blocks of our own work, 1.1 and 1.5 s, stood before it: a video goes on by itself, but it has to be *begun* by a page that is free.
+
+**Now** the heavier of the two (making who comes into the scene) waits until the video is to be seen, 1.5 s at most (`LETS` in `Film.jsx`, `comes` in `Opening.jsx`).
+
+| seconds after opening the page | before (8 times) | now (6 times) |
+| --- | --- | --- |
+| somebody in the picture | 4.5 to 5.1 | 2.8 to 3.2 |
+| the film takes over | 9.4 to 11.1 | 9.1 to 11.6 |
+
+**Looked at** as pictures of the screen, not of the page: people come in at 3.8 s where there was only the ring, and they keep moving through the block after that. Opened in the usual four ways; and what is baked still is what the film shows (0.14%).
+
+**Learnt**
+
+- First it worked every other time. The video played, but was not to be seen: what says so is drawn by React, and that came after the block. Now it is said at once, and it gets a quarter of a second.
+- A build made without `build-route-html.mjs` loads the film a second and a half later than the real one (what is to be fetched beforehand is written there). I compared the two and believed it for a moment.
+
+**Not nice yet:** the second line of words comes up in the middle of that block now, and hangs half blurred for about a second. Making the scene in three or four pieces would mend that.
+
+## 8 · The later slides: hardly anything to win (2026-12-26)
+
+**From the owner**, passed on by the story's session: on the A25 "the only thing that loads slow is the start". That session is making an opening for it that is ready beforehand.
+
+**Expected** ("probably the best yet", round 7): what was done for the first slide, every later one drawn once in pieces while they look at the one before, takes the hitches out of the way there.
+**Measured first this time:** most slides have none to speak of. **Built all the same, and dropped:** 0 to 23% less time lost at a slide (within what it varies by), for up to 14 pieces and a second of extra
+work while somebody is looking.
+
+**What was wrong, and is not any more:** screens that come into sight together were all drawn in that one frame. My own rule, of rounds 3 and 5: "one that was not there a moment ago is drawn at once".
+Now each is drawn once beforehand, one per slide, while nothing is asked (`early` in `headcam.js`), and then they take turns like the others. The first frame of `units`, in software: 588 to 385 ms, all the time lost
+there 271 to 73. Each of the three slides before that has some 100 ms more to do, in a quiet moment.
+
+Also: `recorded` films its own room, and its shaders were prepared while its people were out of it (`prepare`): one shader less while something moves (14).
+
+**Compared:** 12 moments, frame by frame, not one pixel is another.
+
+**Not solved:** `recorded` stands still for 0.8 s at its sixth second, in software. It is not the screens and hardly the shaders: it is the first time the whole room is drawn as seen by one of its own cameras. It may well be
+this container's way of drawing. The panel on the phone would tell: the third number behind `recorded`.
+
+**Learnt:** the round before had promised this one. A promise in a log is a guess with a date on it: measure it before building.
+
+## 7 · In pieces, in a corner (2026-12-26)
+
+**Expected:** `warms` draws everything of the first scene once before anybody comes, so that nothing has to be made the moment they appear. It was one block of two seconds: in three pieces, three of a third.
+
+**Tried first:** three pieces on a small sheet of its own, 32 points wide. Half as long (1.3 s), but 20 shaders made on the way instead of 15: drawn into a picture three.js writes other colours than drawn
+to the window, and that is another program. So all of it had been got ready for a sheet nobody uses. **Now** (`parts` in `stage.js`) it is a corner of the real one, 45 things at a time, everything
+that is new once (another person of the same shape and stuff is not), and the picture that is there stays until it is done.
+
+| on the built page, processor four times slower, four openings each | before | now |
+| --- | --- | --- |
+| the longest it stands still once the room is there | 2.0 s | 0.15 s |
+| the longest before that (who comes into it is made) | 1.1 s | 1.1 s |
+| until somebody comes | 5.65 s | 5.8 s |
+| shaders made while something moves | 15 | 15 |
+
+**Compared:** five moments, not one pixel is another. Opened in five ways, also by a link to an answer, moment by moment beside the old one.
+
+**Learnt:** what took the time was the card's first use of every shape and shader, not the number of points: a sheet of 32 points took hardly less than the whole window. So it is the number of new things in a go that counts.
+
+**Next, and probably the best yet for a phone:** the same for every *later* slide. `prepare` makes the shaders of the next one while they look, but its shapes go to the card, and every shader is used for the first
+time, when it comes into sight: on the way, while everything moves.
+
+## 6 · Standing still at the start (2026-12-26)
+
+**Seen first:** of our own time before the first picture (1.0 s here, after the story's session had already taken a third off it) a quarter was three.js asking every shader whether
+it had come out right, one by one, and standing still for each answer.
+
+**Expected:** ask nothing, have them all made at once, go on meanwhile, and the start is that quarter shorter, and more on a phone, which can make several at a time.
+
+**Three tries, on the built page, the processor four times slower:** first all shaders and then the film: the room was there a second *later* (6.0 s for 4.8). Then only those of the empty room first: still a
+second later, because the waiting was idle. Then the people made during that wait: as quick as it was.
+
+| eight openings, four each, seconds | before | now |
+| --- | --- | --- |
+| the longest it stands still, mean | 2.8 | 2.4 |
+| until somebody comes, mean | 7.9 | 7.4 (they differ by 1 to 2 from one to the next: no gain to speak of) |
+
+**Kept**, for the shorter blocks, and because every later slide has it too: what `prepare` had made is not asked about any more the moment it is first drawn. Scripts still ask (`checks`), or a broken
+shader would go by unseen; on the page the browser itself still complains.
+
+**Compared:** opened as the story, by a link to an answer, without motion, in a wide window, and by somebody in a hurry who goes on twice before it has begun. All of them come.
+
+**Learnt:** waiting without standing still is still waiting: it only helps if something else is done meanwhile. And the first figure, our own time with a card that does nothing, said a quarter less; the page said nearly nothing.
+
+**Not known:** the gain on the phone. Browsers there can be asked whether a shader is ready without standing still (`KHR_parallel_shader_compile`); the one in this container cannot.
+
+**Next at the start:** `warms`, the one block of 2.4 s that is left, in two or three pieces.
+
 ## 5 · One picture a frame (2026-12-26)
 
 **Expected:** `units` has five pictures of hands at once (four units' and a thought). On a phone they took turns by odd and even, so two or three of them in every frame, each with its own

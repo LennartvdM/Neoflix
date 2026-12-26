@@ -304,8 +304,8 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Doctors and nurses, together.",
-        from: ["own", "Toolbox 2.3"],
-        b: "We take thirty minutes every other week, at the nurses’ handover. There are about seventeen of us, the recorded staff among them.",
+        from: ["own", "Paper 4"],
+        b: "We take thirty minutes every other week, on an afternoon when nurses and doctors can both come. There are about seventeen of us, the recorded staff among them.",
         film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
       {
@@ -448,9 +448,9 @@ export const QUESTIONS = [
       {
         h: "We do three things differently.",
         from: ["Paper 3"],
-        b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. We checked each on a later recording.",
+        b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. Later sessions showed us whether it held.",
         parts: ["We moved the gloves away from the sink.", "We gave commands one meaning.", "We take a time-out before procedures."],
-        all: "We checked each on a later recording.",
+        all: "Later sessions showed us whether it held.",
         film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {

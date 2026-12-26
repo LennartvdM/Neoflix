@@ -6,7 +6,7 @@
  * made, and the rows fill from both sides.
  * PLACE. Leiden: a lecture theatre, four rows one above the other, half full (the owner:
  * "should be in a lecture theatre not on a flat floor"); seventeen, the two tones mixed all through; what is said
- * goes from one to one other (over their head, not as a line: "very cerebral", the owner of the gates in `staff`); and it is the nurses' handover: some get up
+ * goes from one to one other (over their head, not as a line: "very cerebral", the owner of the gates in `staff`); and the ward goes on meanwhile: some get up
  * and go, others come. Vienna: every tone, size and shape, the rows run
  * on past where one can see. Philadelphia: three of the younger ones
  * stand up and go to the front; beside them the year goes by on a calendar,

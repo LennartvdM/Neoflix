@@ -259,9 +259,14 @@ function recorder(outer) {
   fill.position.set(3, 2, 4);
   const room = new THREE.Group();
   room.add(place());
-  const halls = corridors({ near: NEAR, end: END });
+  // The corridors are a third of all there is to be made: whoever begins the story has that done on its own (`walks`, stage.js); else whoever is in them first.
+  let halls_ = null;
+  const halls = () => {
+    if (!halls_) scene.add((halls_ = corridors({ near: NEAR, end: END })).group);
+    return halls_;
+  };
   scene.fog = new THREE.Fog('#d9e4f5', 60, 200);
-  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room, halls.group);
+  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room);
 
   // The table, the child, the thread and their own two hands: the same ones as always.
   const work = makeHero();
@@ -470,7 +475,7 @@ function recorder(outer) {
   };
   const roams = (clock) => {
     room.visible = false;
-    halls.roam(clock, walk);
+    halls().roam(clock, walk);
     lit(0, 0);
     const foot = steps(clock, -10, 1e9, STRIDE);
     beside.set(-walk.ahead.z, 0, walk.ahead.x);
@@ -552,11 +557,11 @@ function recorder(outer) {
     // The first may still be on its way in, through a door.
     const e = n || !entry ? Infinity : t - TAKE.there + entry.T;
     const enters = e < entry?.T;
-    halls.group.visible = false;
+    if (halls_) halls_.group.visible = false;
     room.visible = true;
     walk.inside = 1;
     if (enters) {
-      halls.enter(entry, e, clock, walk);
+      halls().enter(entry, e, clock, walk);
       room.visible = walk.open;
       lit(walk.turned, walk.inside);
     } else lit(0, 1);
@@ -766,13 +771,15 @@ function recorder(outer) {
       size.multiplyScalar(NOTE.on);
       return place.copy(notes[i].position).applyMatrix4(front.matrixWorld);
     },
+    /** Makes the corridors: they will walk about, before long. */
+    walks: () => void halls(),
     /** They walk about, and go on doing so. */
     roam(clock) {
       Object.assign(now, { clock, last: clock, roams: true });
     },
     /** They take the nearest door; gives how many seconds before second `TAKE.there` that is. */
     door(clock) {
-      entry = halls.door(clock);
+      entry = halls().door(clock);
       return entry.T;
     },
     /** Where on the screen the hand is right now. */
@@ -785,6 +792,18 @@ function recorder(outer) {
       const [x, y] = [out.x * 0.5 * pane.scale.x + pane.position.x, out.y * 0.5 * pane.scale.y + pane.position.y];
       kept();
       return out.set(clamp(x / SCREEN.w, -0.42, 0.42) * SCREEN.w, clamp(y / SCREEN.h, -0.42, 0.42) * SCREEN.h, 0);
+    },
+    /** Draws one of the others that never was, while nothing is asked of the machine: so there is something on it when it comes into sight. */
+    early(renderer, cel) {
+      const n = last.findIndex((when, i) => i > 0 && i < HANDS && when < -1);
+      if (n < 0) return;
+      const { clock } = now;
+      last[n] = Math.max(clock, 0);
+      shades(sheets[renderer.light ? 1 : 0]);
+      aim(n);
+      pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
+      cel.render(scene, camera, targets[n], null);
+      renderer.setRenderTarget(null);
     },
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
     record(renderer, cel, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
@@ -800,8 +819,8 @@ function recorder(outer) {
         // With one or two of them there is time for every picture; more take turns.
         let due = (n === 0 && first) || need.filter(Boolean).length < 3 || n % 2 === turn4 % 2;
         // A machine that cannot keep up (pace.js) draws one of them a frame, also while it is carried about. All there is to see, it is drawn at every one;
-        // and one that was not there a moment ago is drawn at once: what is on it is of long ago.
-        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < 0 || Math.abs(clock - last[n]) > 1.2;
+        // and one that never was is drawn at once: it is black. (Not one of long ago as well: where four come into sight together that was all four in one frame.)
+        if (next !== null) due = n === next || (n === 0 && look.all.value > 0) || last[n] < -1;
         if (!due && (next !== null || Math.abs(clock - last[n]) < 0.12)) return;
         last[n] = clock;
         turns[n] = turn4;

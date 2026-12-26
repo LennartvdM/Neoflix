@@ -20,7 +20,9 @@ import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
+import { gloves } from './hands.js';
 import { hazed } from './haze.js';
+import { headcam } from './headcam.js';
 import { softens } from './soften.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
@@ -29,6 +31,8 @@ export const LEAVE = 1.7;
 const STAY = 0.35; // the part of it in which they are still simply there, left behind
 const ROOM = 5.8; // from the middle of a place to the last thing in it: a room that is left stays as it is until that is out of the window
 export const HANDOVER = 1.0;
+/** What is drawn beforehand so that it has been drawn (`parts`): so many things at a time, in this corner of the sheet. */
+const [PIECE, CORNER] = [45, [0, 0, 0.05, 0.05]];
 /** Seconds from one unit's picture to another's, unless a scene says otherwise (`turn`). */
 export const TURN = 1.5;
 /** The part of a scene's journey after which you are at the place; and the seconds back to one that has been told. */
@@ -43,10 +47,12 @@ export const BACK = 2.4;
  */
 const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
 
-export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
+/** `checks`: asks of every shader whether it is right, and stands still until it knows. For scripts; on the page `ready` waits, and nothing else has to. */
+export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}) {
   // (No samples of its own: whatever comes here was drawn on a sheet that has them, cel.js.)
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setClearAlpha(0);
+  renderer.debug.checkShaderErrors = checks;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -182,47 +188,109 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     /** Leaves something out, to see what it costs (perf.js); null: nothing any more. */
     spares(what) {
       renderer.spares = what;
+      if (what?.walls) building.group.traverse((o) => o.isLight || o.layers.disableAll()); // only its light stays (scripts/travelling-opening.mjs)
       key.shadow.autoUpdate = !renderer.thrift && !what?.shadow;
       if (!what?.shadow) key.shadow.needsUpdate = true;
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
-    prepare(name) {
+    prepare: (name) => api.steps(name).forEach((step) => step()),
+    /** The same in turns, with a breath in between: made (if need be in parts), put in its place, its shaders, those of the picture in it, one of the others' pictures. (Not that one under the opening, `opens`: nobody
+     * sees them for a long time yet, and it was heavier than all the rest.) */
+    steps(name, opens = false) {
       clearsUp(name);
-      if (built[name]) return;
-      const s = on(name);
-      s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
-      // Some scenes bring a light, and every material is made for the lights
-      // there are: with the scene that is on beside it, and without.
-      there(s, true);
+      const films = () => built[name].lens?.early?.(renderer, cel);
+      const last = opens ? [] : [films];
+      if (built[name]) return last;
+      // (They may be there already before it comes to a turn: then it is as they are.)
+      const unless = (step) => () => {
+        if (now?.name !== name && !leaving.some((o) => o.name === name)) step(on(name));
+      };
+      const compiles = (inside, eye) => {
+        renderer.compile(inside, eye);
+        renderer.getContext().flush();
+      };
+      return [
+        () => void on(name),
+        ...Array.from({ length: scenes[name]?.turns ?? 0 }, () => unless((s) => s.makes())), // (a scene that is a lot to make does so in parts)
+        unless((s) => s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } })),
+        unless((s) => {
+          there(s, true);
+          compiles(scene, camera);
+          there(s, false);
+        }),
+        unless((s) => {
+          if (!s.lens) return;
+          // (A recording may be of this very room, `recorded`: then they have to be in it.)
+          there(s, true);
+          renderer.setRenderTarget(s.lens.target);
+          compiles(s.lens.scene, s.lens.camera);
+          renderer.setRenderTarget(null);
+          there(s, false);
+        }),
+        ...last,
+      ];
+    },
+    /** Before anything is drawn: has the machine make the shaders of the empty room, all at once and beside everything else. `ready` says when it has. */
+    begins() {
       renderer.compile(scene, camera);
-      if (now) on(now.name).group.visible = false;
+      renderer.getContext().flush();
+    },
+    /** And meanwhile who comes into it is made: that is our own work, and the machine has its own. One after another: a swipe in between is heard. */
+    makes: (name) => [gloves, () => void headcam(scene), ...(name === SCENES.story[0] ? [() => headcam(scene).walks()] : []), () => void on(name)],
+    /** The same for who comes into it, and for the picture in the picture. */
+    films() {
+      const s = on(now.name);
       renderer.compile(scene, camera);
-      if (now) on(now.name).group.visible = true;
-      there(s, false);
       if (!s.lens) return;
       renderer.setRenderTarget(s.lens.target);
       renderer.compile(s.lens.scene, s.lens.camera);
       renderer.setRenderTarget(null);
     },
-    /** Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. */
-    warms() {
-      const lens = on(now.name).lens;
-      const was = new Map();
-      const all = (root, lit) => {
-        // A light that is out stays out: what things are made of depends on how many there are.
-        if (root.isLight) {
-          was.set(root, [root.visible]);
-          root.visible = lit && root.visible;
-        }
-        root.children.forEach((o) => all(o, lit && root.visible));
-        if (root.isLight) return;
-        was.set(root, [root.visible, root.frustumCulled]);
-        Object.assign(root, { visible: true, frustumCulled: false });
+    /** (Not every browser can say so of a shader: then it is once the machine has come past them all, `done`.) */
+    ready: () => api.done() && renderer.info.programs.every((p) => p.isReady()),
+    /**
+     * Everything of the scene that is on, once, also who is not there yet: so nothing has to be made the moment they appear. In pieces
+     * (`parts`), so many things each, to be done one after another with a breath in between; and only in a corner of the sheet, for it is
+     * about having been drawn. (In one go, as large as the window, the page stood still for as long as all of that took.)
+     */
+    warms: () => api.parts().forEach((part) => part()),
+    parts() {
+      const { group, lens } = on(now.name);
+      const pieces = (roots, inside, eye, target) => {
+        const things = [];
+        // (The same shape in the same stuff has been drawn once it has been drawn.)
+        const known = new Set();
+        roots.forEach((root) => root.traverse((o) => {
+          if (!o.isMesh || (known.has(o.geometry) && known.has(o.material))) return;
+          known.add(o.geometry).add(o.material);
+          things.push(o);
+        }));
+        return Array.from({ length: Math.ceil(things.length / PIECE) }, (_, i) => () => {
+          const now_ = new Set(things.slice(i * PIECE, (i + 1) * PIECE));
+          const was = new Map();
+          const all = (root, lit) => {
+            // A light that is out stays out: what things are made of depends on how many there are.
+            if (root.isLight) {
+              was.set(root, [root.visible]);
+              root.visible = lit && root.visible;
+            }
+            root.children.forEach((o) => all(o, lit && root.visible));
+            if (root.isLight) return;
+            was.set(root, [root.visible, root.frustumCulled, root.layers.mask]);
+            Object.assign(root, { visible: true, frustumCulled: false });
+            if (root.isMesh && !now_.has(root)) root.layers.mask = 0; // (not there itself; what hangs on it may be)
+          };
+          roots.forEach((o) => all(o, true));
+          cel.render(inside, eye, target, CORNER);
+          was.forEach(([visible, culled, mask], o) => {
+            o.visible = visible;
+            if (culled === undefined) return;
+            o.frustumCulled = culled;
+            o.layers.mask = mask;
+          });
+        });
       };
-      [on(now.name).group, building.group, hero, stand, blind, ...(lens ? [lens.scene] : [])].forEach((o) => all(o, true));
-      if (lens) cel.render(lens.scene, lens.camera, lens.target);
-      cel.render(scene, camera);
-      was.forEach(([visible, culled], o) => Object.assign(o, culled === undefined ? { visible } : { visible, frustumCulled: culled }));
+      return [...(lens ? pieces([lens.scene], lens.scene, lens.camera, lens.target) : []), ...pieces([group, building.group, hero, stand, blind], scene, camera, null)];
     },
     /** Asks the machine to say when it has done all of this; true once it has. */
     done() {
@@ -379,6 +447,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // On the way, in a window higher than wide.
       const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / OPENS.by)) : 0;
       opens = mix(up, opens, drew == null ? 0 : Math.exp(-OPENS.eases * Math.max(0, t - drew)));
+      if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
       const seen = { ...frame, y: mix(frame.y, frame.h * OPENS.to, opens), tall: frame.tall * mix(1, OPENS.grows, opens) };
       // A camera in the picture (headcam.js) records first; while that is all

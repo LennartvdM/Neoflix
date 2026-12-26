@@ -59,6 +59,80 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 244 · The fork gets ready a room at a time (2026-12-26)
+
+- `fork` was made in one go while people look at "The four units": 0.3 s here, on a phone three or four times that. Now each of its nine rooms has a turn (`turns` and `makes` in fork.js, `steps` in stage.js), some 30 ms each. The picture is the same, bit by bit. (Tip of the performance session.) Any scene that is a lot to make can do this.
+- Merged: performance 11. What comes next is prepared in turns everywhere, also under the opening: that was the 2 s standstill of 243.
+
+### 243 · Nothing heavy while they come in (2026-12-26)
+
+The owner: "The video loads a few frames before it finishes", and then, of 242: "Your new solution is better". What they saw of the first was not to be seen here with only the page slowed down: that leaves the decoder and the graphics alone. With the whole browser on one core there are two things that fit:
+
+- **The film's code began half a second into their entrance**, just where a hitch shows most. Now that waits until everybody is in (`IN`, 2.2 s of the video). The second line of words has come up by then as well (it hung half blurred through that block, the performance session saw).
+- **The video was over before the film was there**: ten seconds, and the film took over 2.5 s after that; so long they stood still. Now sixteen, 0.86 MB for a phone.
+- It also begins only when it expects to play to its end, or after a second and a half.
+- **Costs:** the film takes over about two seconds later than it did. Nobody sees that, unless they swipe in those seconds.
+- Merged after it: performance 10 (making the first scene in four turns: the longest block there 1.7 to 0.6 s). What is left on one core: the picture stood still for 2 s once, just before the film takes over, where the next scene is prepared in one go (`prepare`).
+- Merged: performance 9. Its own wait for the video (1.5 s at most) is not needed beside this one.
+
+### 242 · In the right order (2026-12-26)
+
+The owner, about 241 on their phone: "Not really. Let's try better methods". Right: I had measured the site, and they look at the preview. Filmed second by second, on a processor four times slower and half of 4G:
+
+| | words | somebody there | the film takes over |
+|---|---|---|---|
+| the preview, 241 | 5.7 s (empty until then) | 9.0 | 13.9 |
+| the preview, now | 1.1 | 1.6 | 8.2 |
+| the site, 241 | 1.3 | 4.2 | 8.4 |
+| the site, now | 1.2 | 1.6 | 8.3 |
+
+- **The preview was one file of 3.3 MB**, and shows nothing until all of it is there. Now it is a folder, loaded as the site is: a small page, and the rest beside it.
+- **The video waited for the page, and then for the film's code**, which holds everything up for two seconds. Now it is asked for before there is any code (`public/travelling-start.js`), and that code runs only once the video plays. It goes on through it: a video does not need the page for that.
+- **Learnt:** measure what the owner opens, not what it was made from. And a thing that is to bridge a wait must not stand in the same queue.
+- Merged: performance 8.
+- **Next, if it still stutters on a real phone:** the film in a worker (`OffscreenCanvas`), so that the page never stands still for it. Words.jsx asks the film where things are in the middle of a frame; that has to be turned round first.
+
+### 241 · The opening as a video, and the film takes over (2026-12-26)
+
+The owner, on their A25: "The only thing that loads slow is the start. What if appearance animation was a baked transparent video, while the real thing loads under it (but of course skipping the appearance)".
+
+- It need not even skip it. The film knows no chance: jumped to, a second looks exactly like the same second played up to (0.000% of the points different, at four moments). So it takes over **at the second the video is at**, in the middle of a movement if need be.
+- `scripts/travelling-opening.mjs` bakes it out of the film itself: people and shadows, without the room. Ten seconds, 0.6 MB for a phone, 0.9 MB for a wide window. `film/Opening.jsx` plays it, one second after the ring began to draw itself.
+- **Measured**, processor four times slower on half of 4G: somebody in the picture after 3.6 s, was 12.0. The film takes over at 12.
+- The takeover, frozen at the same second on both sides: only a hair along the edges differs.
+- Found on the way: a general rule narrowed the video by 4% on a phone; the first picture of the film had no shadows there (they are drawn every other time); and whoever scrolled on early saw everybody twice, as long as the one faded and the other walked.
+- Whoever scrolls on during the video takes them along: the film has them exactly there, and goes on.
+- Safari paints a ground under such a video. It looks at a corner first, and there it opens as it did.
+- **Costs:** when somebody's looks change, or this scene, it has to be baked again.
+
+### 240 · The answers against their sources, once more (2026-12-26)
+
+239 found a wrong fact that 207 had missed. So every answer again, line by line beside the four units' own pages, and beside the paper itself where it is from one.
+
+- **Leiden, what changed:** "We checked each on a later recording" said too much. The paper (3, table 1): of the gloves they saw it in later sessions; the commands did not come up again; the time-out was filmed and looked at before it was brought in. Now: "Later sessions showed us whether it held." That is their method, and it holds for all three.
+- The other thirty hold.
+- **Learnt:** our own notes on a paper are a summary, and a sentence that sums up three things has to be true of each of them. For those: the paper itself, not the notes.
+- Merged: performance 7 (what is drawn beforehand goes in pieces: at the start the page no longer freezes for two seconds on a slow processor).
+
+### 239 · The strings are drawn (2026-12-26)
+
+The owner: "What if the capstrings are sprites. That may even look better as the 3d models look lame from the side anyway". Yes. Beside each other from all sides you saw it at once: from the side the two tubes were one behind the other, an insect's leg.
+
+- Now a string is flat: a knot and two ribbon ends that widen downward. Where it hangs is in the room (so it still goes over the back of a seat); how wide it is, and how far apart the ends are, is as you see it. So there are always two, and a knot (`ties.js`).
+- No loose sprites: they would each be a thing to draw. It is a few points in the cap itself, put in their place by the shader (`string` in `outline.js`, for every material at once). So it also works for who is melted into one mesh, in the crowds and in the shadows. No draw call more, no shader more, and a tenth of the triangles.
+- **Learnt:** the first flat one was the same arch in ribbon, and still a leg. What makes it a tie is the knot, and ends that start at it and get wider.
+- Also: Leiden's answer to "Who is in the room?" said "at the nurses' handover". That is an example in the toolbox (2.3); the paper on their own sessions (4) says an afternoon at which nurses and doctors could both come. Now it says that. The picture (some have to go, others come in) holds for that too. Found by the session of the wider site.
+- The strings of the masks are still tubes: they go round the head, and there that is right.
+
+### 238 · Somebody is coming (2026-12-26)
+
+What does a slow phone show in the eight or nine seconds before the film is there? The words, and over them the ring, which had drawn itself in two seconds and then lay there. That looks like something that got stuck.
+
+- Now, when the ring is done and nobody has come yet, a gleam runs round it (`.trv-gleam`), until they stand in it. Where the film is there within two and a half seconds you never see it. With less motion asked for: only the ring.
+- It only turns, so it goes on while the page has its hands full. Measured: filmed on a processor four times slower, it went on evenly through a block of four seconds.
+- **Learnt:** screenshots taken while a page is blocked are all from about the same moment. For whether something moves: film it (`Page.startScreencast`).
+- Merged: performance 5 (on a phone one recording is drawn per frame, the large one twice as often; only `units` has more than two). Looked at frame by frame: every hospital its own hands, nothing jumps out.
+
 ### 237 · What there is to make before there is a picture (2026-12-26)
 
 What must a phone fetch, and how long until the film is there? Fetching is fine: about 530 kB, and the first words are there after a second (a processor four times slower, half of 4G). The film came only after ten.
