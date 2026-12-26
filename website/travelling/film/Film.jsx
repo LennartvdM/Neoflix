@@ -257,9 +257,17 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     };
   }, [ready, plays, shown, still]);
 
-  // Until then: the ring they will stand in, and it draws itself.
+  // Until then: the ring they will stand in, and it draws itself. When that is done and nobody has come yet, a gleam runs round it,
+  // until they do: something is coming. (It only turns: that goes on while the page has its hands full.)
   const [first] = useState(begins);
-  const line = first && !plays ? ringIn(frame) : null;
+  const [over, setOver] = useState(false); // the gleam has gone
+  useEffect(() => {
+    if (!plays) return undefined;
+    const id = setTimeout(() => setOver(true), 700);
+    return () => clearTimeout(id);
+  }, [plays]);
+  const at = first && !over ? ringIn(frame) : null;
+  const line = plays ? null : at;
   return (
     <>
       {line ? (
@@ -271,6 +279,15 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         </svg>
       ) : null}
       <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
+      {at ? (
+        <div
+          className={`trv-gleam${plays || !shown || !begins ? ' gone' : ''}`}
+          style={{ left: at.runs.left, top: at.runs.top, width: at.runs.size, height: at.runs.size, transform: `scaleY(${at.runs.flat})`, '--half': `${at.runs.half}%` }}
+          aria-hidden="true"
+        >
+          <i />
+        </div>
+      ) : null}
     </>
   );
 }

@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 238 · Somebody is coming (2026-12-26)
+
+What does a slow phone show in the eight or nine seconds before the film is there? The words, and over them the ring, which had drawn itself in two seconds and then lay there. That looks like something that got stuck.
+
+- Now, when the ring is done and nobody has come yet, a gleam runs round it (`.trv-gleam`), until they stand in it. Where the film is there within two and a half seconds you never see it. With less motion asked for: only the ring.
+- It only turns, so it goes on while the page has its hands full. Measured: filmed on a processor four times slower, it went on evenly through a block of four seconds.
+- **Learnt:** screenshots taken while a page is blocked are all from about the same moment. For whether something moves: film it (`Page.startScreencast`).
+- Merged: performance 5 (on a phone one recording is drawn per frame, the large one twice as often; only `units` has more than two). Looked at frame by frame: every hospital its own hands, nothing jumps out.
+
 ### 237 · What there is to make before there is a picture (2026-12-26)
 
 What must a phone fetch, and how long until the film is there? Fetching is fine: about 530 kB, and the first words are there after a second (a processor four times slower, half of 4G). The film came only after ten.
