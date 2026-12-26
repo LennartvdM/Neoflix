@@ -531,7 +531,7 @@ function recorder(outer) {
       const [a, b] = settles(clock, { seed: 40 + i * 3 + n * 17, every: busy ? [1.4, 4] : [1.0, 2.8], takes: 0.6, many: 2 });
       // Out of the picture is further for who stands further.
       const off = Math.sign(at) * 1.7 * (END + 0.3 - z) * alone;
-      p.position.set(at + off + who.side * tries * (0.5 + 0.5 * a), 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z);
+      p.position.set(at + off + who.side * tries * (0.5 + 0.5 * a), 0.07 * span(t, SNAP + 0.05 + i * 0.03, SNAP + 0.16 + i * 0.03, SNAP + 0.17 + i * 0.03, SNAP + 0.4 + i * 0.03), z + (i === 2 ? 1.1 * Math.sin(Math.PI * alone) : 0)); // (round the machine)
       p.rotation.y = Math.atan2(who.side * tx - at, tz - z) + busy * a;
       // Somebody comes in: a look over the shoulder, as far as a head goes.
       const hi = span(t, greets, greets + 0.3, greets + 1.0, greets + 1.4);

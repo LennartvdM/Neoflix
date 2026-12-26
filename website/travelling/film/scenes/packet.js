@@ -227,8 +227,8 @@ export default function packet({ scene }) {
   place.add(valise_, along);
 
   // Another group.
-  const others3 = [-0.62, 0, 0.62];
-  const others = [[-0.62, 0.1, ROLE.nurse], [0, -0.35, ROLE.guide], [0.62, 0.05, ROLE.other]].map(([x, z, tone]) => {
+  const others3 = [-0.7, 0, 0.7];
+  const others = [[-0.7, 0.14, ROLE.nurse], [0, -0.4, ROLE.guide], [0.7, 0.1, ROLE.other]].map(([x, z, tone]) => {
     const p = person({ tone, size: 0.86 });
     p.position.set(GROUP.x + x, 0, GROUP.z + z);
     place.add(p);
@@ -393,7 +393,7 @@ export default function packet({ scene }) {
           o.position.copy(a).lerp(b, comesOut);
           const winds = seg(t, 11.42, 11.72);
           const throws = seg(t, 11.84, TAKES[1][1], falls);
-          b.set(-1.75, 0.98, 1.62);
+          b.set(-1.35, 0.9, 1.0);
           o.position.lerp(b, winds).lerp(b.set(-1.6, 2.35, 0.75), throws);
           const k = clamp((t - TAKES[1][1]) / (TAKES[1][2] - TAKES[1][1]));
           if (k > 0) {

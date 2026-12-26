@@ -35,8 +35,20 @@ const [top, json, pages, own, lasts] = [Number(opt('top', 40)), opt('json', null
 
 /** From this score on it is one somebody sees who isn't looking for it. */
 const BAD = 9;
-/** Looked at, and as it should be: [what, why]. */
-const ACCEPTED = [];
+/** Two who brush past each other for less than a third of a second ("Grazes are fine", the owner, 2026-12-23): only from here on. */
+const [BRIEF, BAD_BRIEF] = [0.35, 30];
+/** Looked at, and as it should be: [what, why]. (Pictures: 2026-12-26.) */
+const ACCEPTED = [
+  [/plan board .* head × plan board/, 'faces on the calendar, let into it: a row per person'],
+  [/wider:0 wider #0 #2 person #1 head × wider #0 #2 #0/, 'whoever is ill lies with their head in the pillow'],
+  // Left over: small, short, and seen only by who looks for it. (CLIPPING-LOG.md)
+  [/recorded:2 filmed: recorded #0 person #17 head × recorded #0 tray/, 'seen from straight above, the edge of the tray against a mask'],
+  [/recorded:0 filmed: recorded #0 person #16 head × recorded #0 person #18/, 'two at work beside each other, 13 px'],
+  [/recorded:. fork #9 person #0 head × recording/, 'the recording comes past him, at the edge of the window, as the wall is left'],
+  [/wider:0 wider #0 #2 person #2 head × wider #0 #2 #4/, 'the hop onto the stool, past the papers'],
+  [/firstlook:. firstlook #0 #1 head/, 'the group far off: they pass, and sit down'],
+  [/changed:0 changed #0 #1 person #3 head × changed #0 #2 person #5 hand/, 'the one group comes past the other'],
+];
 
 const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork'];
 const ASK = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed'];
@@ -46,7 +58,7 @@ const jobs = [];
 const add = (list, each, first = 4) => { const plan = chain(list, each); jobs.push({ plan, from: first, to: plan.at(-1).at + each }); };
 if (own) {
   const plan = own.split(',').map((s) => { const [what, at = '0'] = s.replace('!', '').split('@'); const [name, unit = 0] = what.split(':'); return { name, unit: Number(unit), at: Number(at), end: s.endsWith('!') ? 'end' : 'start' }; });
-  jobs.push({ plan, from: plan.length > 1 || plan[0].name !== 'moment' ? 4 : 0, to: plan.at(-1).at + lasts });
+  jobs.push({ plan, from: plan[0].name === 'moment' && !plan[0].at ? 0 : plan[0].at + 4, /* (the first one comes from nowhere) */ to: plan.at(-1).at + lasts });
 } else {
   add(STORY.slice(0, 5), 45, 0);
   add(STORY.slice(4, 9), 45);
@@ -163,12 +175,12 @@ await browser.close();
 rows.sort((a, b) => b.score - a.score);
 /** The same two things in the same scene are one line: the worst time, and how often. */
 const lines = new Map();
-for (const r of rows) { const key = `${r.scene.replace('!', '')} ${r.id}`; if (!lines.has(key)) lines.set(key, { ...r, times: 0, sum: 0 }); const l = lines.get(key); l.times += r.score >= BAD ? 1 : 0; l.sum += r.long; }
+for (const r of rows) { const key = `${r.scene.replace('!', '')} ${r.id}`; if (!lines.has(key)) lines.set(key, { ...r, times: 0, sum: 0 }); const l = lines.get(key); l.times += r.score >= (r.long < BRIEF ? BAD_BRIEF : BAD) ? 1 : 0; l.sum += r.long; }
 const list = [...lines.values()];
 if (json) writeFileSync(json, JSON.stringify(list, null, 1));
 let [bad, judged, shown] = [0, 0, 0];
 for (const r of list) {
-  const why = ACCEPTED.find(([re]) => re.test(`${r.scene.replace('!', '')} ${r.id}`)); const wrong = r.score >= BAD;
+  const why = ACCEPTED.find(([re]) => re.test(`${r.scene.replace('!', '')} ${r.id}`)); const wrong = r.score >= (r.long < BRIEF ? BAD_BRIEF : BAD);
   if (wrong) why ? (judged += 1) : (bad += 1);
   if ((!all && (why || !wrong)) || shown >= top) continue;
   shown += 1;

@@ -62,7 +62,11 @@ export function heads({ THREE, HEAD }) {
     infos.set(m, i);
     return i;
   };
-  const solid = (m) => { const a = m.material; if (Array.isArray(a)) return true; return a.visible !== false && !a.isShadowMaterial && a.colorWrite !== false && !(a.transparent && (a.opacity < 0.5 || a.isShaderMaterial || a.depthWrite === false)); };
+  const solid = (m) => { const a = m.material; if (Array.isArray(a)) return true; if (a.uniforms?.melt) return a.uniforms.melt.value < 0.5 && !!m.geometry.parameters?.width; /* a recording (`pane`) */ return a.visible !== false && !a.isShadowMaterial && a.colorWrite !== false && !(a.transparent && (a.opacity < 0.5 || a.isShaderMaterial || a.depthWrite === false)); };
+
+  /** The picture of a recording: a sheet that dissolves, and of which only so much is there as its screen is large (headcam.js). It hides, and is in nobody. */
+  const pane = (m) => m.material.uniforms?.melt;
+  const cutOff = (m, x, y) => { const { halfOf: h, mid, all } = m.material.uniforms; const { width: w, height: t } = m.geometry.parameters; return !!h && !!mid && !(all?.value > 0.5) && (Math.abs(x / w + 0.5 - mid.value.x) > h.value.x || Math.abs(y / t + 0.5 - mid.value.y) > h.value.y); };
 
   const [inv, M, N, W] = Array.from({ length: 4 }, () => new THREE.Matrix4());
   const [eye, v, ray] = Array.from({ length: 3 }, () => new THREE.Vector3());
@@ -128,7 +132,7 @@ export function heads({ THREE, HEAD }) {
       for (const o of things) {
         if (o.m === b.m && o.n === b.n) continue;
         const gx = o.x - b.ox, gy = o.y - b.oy, gz = o.z - b.oz, gr = o.r + bs; if (gx * gx + gy * gy + gz * gz > gr * gr) continue;
-        if (o.i.on === b.m) continue; // it hangs from it
+        if (o.i.on === b.m || pane(o.m)) continue; // it hangs from it
         if (worn(o, b)) continue; // round the very same point: worn
         const mine = o.i.who && o.i.who === b.i.who;
         if (mine && (o.m.name === 'body' || o.m.userData.trunk)) continue;
@@ -215,6 +219,7 @@ export function heads({ THREE, HEAD }) {
             const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x; const r = (D[0] * qx + D[1] * qy + D[2] * qz) / det; if (r < 0 || u + r > 1) continue;
             const T = (e2x * qx + e2y * qy + e2z * qz) / det; if (T <= 0 || T >= end) continue;
             if (q.m.material.clippingPlanes?.length && clippedBy(q, x + dx * T, y + dy * T, z + dz * T)) continue;
+            if (pane(q.m) && cutOff(q.m, O[0] + D[0] * T, O[1] + D[1] * T)) continue;
             return true;
           }
         }

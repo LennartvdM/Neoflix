@@ -349,7 +349,7 @@ export function corridors({ near, end }) {
           const to = right > 0 ? -1 : right < 0 ? 1 : dice(n + 610) < 0.5 ? -1 : 1;
           const gone = pace * (clock - when((n + 1) * D - 7));
           if (Math.abs(gone) > 13) continue;
-          far = D + (to > 0 ? 0.85 : -0.85);
+          far = D + (to > 0 ? 0.8 : -0.8);
           off = to * gone;
           at_ = to;
           turn = Math.atan2(-dz * to, dx * to);

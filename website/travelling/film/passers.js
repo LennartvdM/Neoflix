@@ -205,11 +205,11 @@ const MADE = {
       const w = Math.sin(clock * 4.2);
       const free = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
       a.go(d, clock, {
-        x: -0.53 + 0.02 * laughs + 0.02 * whispers, turn: 0.22 * tells + 0.2 * whispers, look: mix(look, 0.75, Math.max(tells, 0.7 * laughs, whispers, 0.8 * answers)), n: 1, lift: 0.055, tall: 1 + 0.06 * large, lean: 0.12 - 0.3 * large, roll: 0.08 * laughs - 0.09 * whispers, swing: 0,
+        x: -0.5 + 0.02 * laughs + 0.02 * whispers, turn: 0.22 * tells + 0.2 * whispers, look: mix(look, 0.75, Math.max(tells, 0.7 * laughs, whispers, 0.8 * answers)), n: 1, lift: 0.055, tall: 1 + 0.06 * large, lean: 0.12 - 0.3 * large, roll: 0.08 * laughs - 0.09 * whispers, swing: 0,
         held: [blend(blend(free[0], [-0.3, 0.8 + 0.09 * w, 0.4], tells), [-0.72, 1.1, 0.26], large), blend(blend(blend(free[1], [0.28, 0.84 - 0.09 * w, 0.42], tells), [0.42, 1.04, 0.52], large), [0.24, 1.1, 0.42], whispers)],
       });
       b.go(d, clock, {
-        x: 0.53, z: -0.1, turn: -0.12 * tells, look: mix(look, -0.8, Math.max(tells, 0.4 * laughs, answers)), down: 0.05 + 0.5 * laughs + 0.22 * tells * Math.max(0, Math.sin(clock * 3)), lean: 0.12 + 0.6 * laughs, n: 1.35, y: 0.012 * shakes, tall: 1 - 0.03 * laughs + 0.012 * shakes, roll: 0.05 * laughs,
+        x: 0.5, z: -0.1, turn: -0.12 * tells, look: mix(look, -0.8, Math.max(tells, 0.4 * laughs, answers)), down: 0.05 + 0.5 * laughs + 0.22 * tells * Math.max(0, Math.sin(clock * 3)), lean: 0.12 + 0.6 * laughs, n: 1.35, y: 0.012 * shakes, tall: 1 - 0.03 * laughs + 0.012 * shakes, roll: 0.05 * laughs,
         held: laughs + answers > 0.001 ? [blend(blend(free[0], [-0.3, 0.82 - 0.08 * w, 0.42], answers), [-0.12, 0.98, 0.4], laughs), blend(blend(free[1], [0.28, 0.76 + 0.08 * w, 0.4], answers), [0.2, 0.62, 0.36], laughs)] : null, swing: 0,
       });
     }];

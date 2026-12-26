@@ -37,7 +37,7 @@ const MEANT = [
   [/teach:0 floats teach #2/, 'the marker, on the edge of the board that they push'],
   [/kept:\d floats/, 'a drawer, a calendar on its foot: pushed, not carried'],
   [/family:1 (covers|floats) family #13/, 'the mother reads what she signs'],
-  [/shown:0 covers shown #4/, 'the copy comes down before him, into his hands'],
+  [/shown:0 covers shown #[24]/, 'the copy comes down before him, into his hands'],
   [/changed:1 covers changed #1 #[13]/, 'they take their things off the table'],
   // (On photographs, 2026-12-25.)
   [/packet:0 covers packet #1 #1 .*person #6/, 'the other group, bent over it, and as they turn it over'],

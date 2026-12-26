@@ -105,9 +105,9 @@ const bedMoves = poses([
   // Away with that.
   [2.55, { lean: -0.2, down: 0.1 }], [2.9, { lean: 0.35, down: 0.5, tall: 0.97 }], [3.15, { lean: 0.35, down: 0.5 }], [3.45, { lean: 0, down: 0.1, tall: 1.03 }, quick],
   // The stool: a hand behind them, and a pull.
-  [3.6, { x: -0.72, z: 0, see: 1.4, turn: 0.95 }], [3.95, { x: -0.8, z: 0.1, see: 2.4, turn: 1.3, down: 0.5, lean: 0.5, tall: 0.94 }], [4.15, { lean: 0.55 }], [4.5, { x: -0.84, lean: -0.35, tall: 1.05, down: 0.4, see: 2.0 }, quick], [4.75, { see: 1.6, lean: 0, tall: 1, x: -0.84, z: 0.1, y: 0 }],
+  [3.6, { x: -0.72, z: 0, see: 1.4, turn: 0.95 }], [3.95, { x: -0.8, z: 0.1, see: 2.4, turn: 1.3, down: 0.5, lean: 0.5, tall: 0.94 }], [4.15, { lean: 0.55 }], [4.5, { x: -0.84, lean: -0.35, tall: 1.05, down: 0.4, see: 2.0 }, quick], [4.75, { see: 1.6, lean: 0, tall: 1, x: -0.9, z: 0.1, y: 0 }],
   // And up.
-  [5.0, { tall: 0.84, lean: -0.1, down: 0.2, y: 0 }], [5.22, { tall: 1.17, y: 0.7, lean: 0.1, down: 0, x: -0.75, z: 0, turn: 1.1 }, quick], [5.42, { ...AT_BED, y: HIGH, tall: 1.06 }, falls],
+  [5.0, { tall: 0.84, lean: -0.2, down: 0.1, y: 0, x: -0.94 }], [5.22, { tall: 1.17, y: 0.7, lean: 0.1, down: 0, x: -0.75, z: 0, turn: 1.1 }, quick], [5.42, { ...AT_BED, y: HIGH, tall: 1.06 }, falls],
   [5.52, { tall: 0.84, y: HIGH - 0.03 }, quick], [5.72, { tall: 1.05, y: HIGH }], [5.9, { tall: 1, see: 1.4 }],
   // Hm. That is higher. They look at us with it.
   [6.15, { see: 1.45, down: 0.75, lean: 0.1 }], [6.6, { see: 1.45, down: 0.75 }], [6.85, { see: 0.0, down: 0 }, quick], [7.45, { see: 0.0, down: 0, roll: 0, lean: 0.1 }], [7.7, { see: 1.4, down: 0.3, roll: 0.1, lean: 0.3 }],
@@ -123,7 +123,7 @@ export function bedside(into) {
   const backrest = put(slab(0.4, 0.56, 0.1, clay('#e3eafb'), { r: 0.1 }), 0.74, 0.5, BED.z, flat, -1.07, 0);
   const things = [
     put(slab(1.42, 0.56, 0.14, white, { r: 0.12 }), 0.36, BED.y, BED.z, flat), put(slab(1.42, 0.52, 0.18, steel, { r: 0.08 }), 0.36, BED.y - 0.15, BED.z, flat),
-    put(slab(0.07, 0.42, 0.54, frame, { r: 0.03 }), 1.07, 0.54, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.44, BED.z),
+    put(slab(0.07, 0.3, 0.54, frame, { r: 0.03 }), 1.1, 0.46, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.44, BED.z),
     ...[-0.22, 0.94].flatMap((x) => [-0.18, 0.18].map((z) => put(pill(0.026, 0.18, steel), x, 0.12, BED.z + z))),
     backrest,
   ];
@@ -188,7 +188,7 @@ export function bedside(into) {
     const reads = 1 - seg(s, 3.0, 3.2);
     const [lh, rh] = [[-0.17, 0.56, 0.62], [0.17, 0.56, 0.62]];
     const down = seg(s, 2.6, 2.98);
-    const lies_ = [-0.17, 0.66, 0.29];
+    const lies_ = [-0.1, 0.66, 0.3];
     const held = lerp(one.on([0, 0.64, 0.66]), lies_, down);
     a.setFromEuler(e.set(-0.85, 0, 0)).premultiply(q.setFromEuler(e.set(one.p.rotation.x, one.p.rotation.y, 0, 'YXZ')));
     board.quaternion.copy(a).slerp(q.setFromEuler(e.set(-1.42, 0, 1.45, 'YXZ')), down);
@@ -401,7 +401,7 @@ export function holding(into) {
 
     // From the one's arms into the other's, along a slow line, and never without two hands under it.
     const over = seg(s, 3.2, 4.5);
-    const [a, b] = [nurse.on([0.04, 0.7, 0.44]), parent.on([0.0, 0.68, 0.45])];
+    const [a, b] = [nurse.on([0.04, 0.62, 0.53]), parent.on([0.0, 0.6, 0.54])];
     const c = lerp(a, b, over);
     child.position.set(c[0], c[1] - 0.05 + 0.07 * Math.sin(Math.PI * over), c[2] + 0.02);
     child.rotation.set(0.3, mix(0.25, -0.22, over), mix(-0.12, -0.1, over) + mix(nurse.p.rotation.z, parent.p.rotation.z, over));

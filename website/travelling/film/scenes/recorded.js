@@ -757,7 +757,7 @@ export default function recorded({ scene }) {
         // At the counter; with the tray; and at the child.
         const post2 = 1 - clamp(Math.hypot(at[0] - post_[0], at[1] - post_[1]) / 0.3);
         const own_ = [lays(rest[0], [[post2 * works_, on([COUNTER.x + 0.28, COUNTER.y + 0.09, COUNTER.z - 0.42 + 0.07 * busy])]]), lays(rest[1], [[post2 * works_, on([COUNTER.x + 0.24, COUNTER.y + 0.09, COUNTER.z + 0.34 + 0.09 * busy])]])];
-        const held_ = from_(me, 0.12, 0.7, 1.04);
+        const held_ = from_(me, 0.12, 0.68, 1.12);
         c.set(-1.3, 0.98, -0.2);
         tray.position.set(...TRAY.map((w, n) => mix(w, mix(held_[n], c.getComponent(n), offers), carries)));
         tray.rotation.y = mix(Math.PI / 2, me.r, carries);
