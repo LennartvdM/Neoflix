@@ -59,6 +59,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 225 · Hurrying past the questions (2026-12-26)
+
+The impatient visitor of 224, now from the fork through all eight questions and back, at 0.8 to 4.5 seconds each, in the four units: 72 walks through the collision logger, and a look at the slower ones.
+
+- **Whoever pushes the recording walked through a bed, a child, a colleague.** They come from behind the fork, and go round the back of the screen, and there the corridor went by. In Vienna and Philadelphia also for who does not hurry. **Now** the corridors between the questions leave them that room (`PUSHED`, building.js): everybody there walks closer to the wall. As busy as it was.
+- **Philadelphia's megaphone came gliding through the hall by itself**, a step ahead of the doctor. **Now** it stands in the room, with those who are about to hear it (`far`, staff.js).
+
+**Dead end:** letting them go less far round the back. Then they walk through the crew of the first question.
+
+Left: single brushes, a twelfth of a second, at 1.2 and 1.6 seconds per question.
+
 ### 224 · The impatient visitor (2026-12-26)
 
 The whole story filmed for somebody who scrolls on every 1.6 seconds, and every 3: before a scene has got going. It holds, but for one place. Told to go on while they put their new camera to use (`rounds`), they were gone at once, the picture jumped, and for over a second there was an empty corridor; then the recording appeared somewhere beside it.
