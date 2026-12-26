@@ -163,16 +163,16 @@ const PEOPLE = [
   { at: [-0.94, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
   { at: [0.92, -1.52], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
   { at: [-3.0, -1.0], turn: -1.57, tone: ROLE.nurse, lean: 0.15 }, // at the counter
-  { at: [2.65, -0.5], turn: 0.05, tone: ROLE.doctor, lean: 0.25 }, // at the trolley
+  { at: [2.65, -0.62], turn: 0.05, tone: ROLE.doctor, lean: 0.05 }, // at the trolley
   { at: [2.55, -2.1], turn: 1.3, tone: '#93a5cf', lean: 0.05 }, // at the monitor
   { at: [-2.1, -2.5], turn: 0.9, tone: ROLE.other, lean: 0.05 }, // with the log
 ];
 /** What they get up for: where they are, `v` seconds into it (`r`: which way they face, never the long way round). */
-const BEDSIDE = { x: -2.2, z: -0.5, r: 1.25 };
+const BEDSIDE = { x: -2.26, z: -0.12, r: 1.5 }; // (beside whoever is at the head, not in them)
 const at_ = (i) => ({ x: PEOPLE[i].at[0], z: PEOPLE[i].at[1], r: PEOPLE[i].turn });
 const ERRANDS = {
   // From the counter: something for whoever is at the head, a hand on the child, and back.
-  brings: { who: 2, lasts: 8.6, way: poses([[0, at_(2)], [1.1, { r: -1.57 }], [1.7, { r: 1.17 }], [1.5, { x: -3.0, z: -1.0 }], [2.9, BEDSIDE], [6.0, { r: 1.25 }], [6.3, { x: BEDSIDE.x, z: BEDSIDE.z }], [6.7, { r: -1.9 }], [7.7, at_(2)]]) },
+  brings: { who: 2, lasts: 8.6, way: poses([[0, at_(2)], [1.1, { r: -1.57 }], [1.7, { r: 1.17 }], [1.5, { x: -3.0, z: -1.0 }], [2.9, BEDSIDE], [6.0, { r: BEDSIDE.r }], [6.3, { x: BEDSIDE.x, z: BEDSIDE.z }], [6.7, { r: -1.9 }], [7.7, at_(2)]]) },
   // Along the back to the monitor; what it says is written down; and back.
   logs: { who: 5, lasts: 12, way: poses([[0, at_(5)], [0.6, { r: 1.57 }], [0.5, { x: -2.1, z: -2.5 }], [2.2, { z: -2.62 }], [4.1, { x: 1.25, z: -2.65 }], [4.0, { r: 1.57 }], [4.5, { r: 0.9 }], [7.5, { r: 0.9 }], [8.1, { r: -1.57 }], [7.9, { x: 1.25, z: -2.65 }], [9.8, { z: -2.62 }], [11.3, { x: -2.1, z: -2.5 }], [11.2, { r: -1.57 }], [11.9, { r: 0.9 }]]) },
   // A step up to whoever is at the head: what was that? It is written down.
@@ -191,7 +191,7 @@ const FACE = [-0.34, 1.17, -0.14];
 const TOUCH = [
   [[-0.72, 1.42, -0.3], [-0.24, 1.3, -0.3]], // round the balloon, and the cup on the face
   [[0.42, 1.18, -0.36], [0.1, 1.24, -0.16]],
-  [[-0.74, 1.02, 0.08], [-0.8, 1.02, -0.4]], // only when they have come to the bed
+  [[-0.72, 1.02, 0.3], [-0.78, 1.02, -0.06]], // only when they have come to the bed
 ];
 const CHILD = [0, 1.14, -0.1];
 /** The bracket on the bed: what Melbourne's camera is caught by. */
@@ -199,7 +199,7 @@ const POST = { x: -1.42, z: 0.5, tall: 2.3 };
 const DOCK = v3(POST.x + 0.2, POST.tall + 0.06, POST.z);
 /** How it gets there, by whoever stands at the bed, turned to it: out from under their head, and up before them at arm's length (their right, height, ahead). */
 const TO_DOCK = Math.atan2(DOCK.x - BEDSIDE.x, DOCK.z - BEDSIDE.z);
-const LIFTS = new THREE.CatmullRomCurve3([v3(0.1, 0.5, 0.25), v3(0.08, 0.55, 0.92), v3(0.04, 1.4, 1.06), v3(0.02, DOCK.y - 0.02, 1.08)]);
+const LIFTS = new THREE.CatmullRomCurve3([v3(0.1, 0.5, 0.25), v3(0.08, 0.45, 1.02), v3(0.04, 1.4, 1.06), v3(0.02, DOCK.y - 0.02, 1.08)]);
 const SCREENED = { x: 3.95, y: 2.0, z: -1.85, ry: -0.5 }; // the monitor's face
 const TROLLEY = { x: 2.85, y: 0.62, z: 0.62 };
 /** Where thing `i` lies on it. */
@@ -757,8 +757,8 @@ export default function recorded({ scene }) {
         // At the counter; with the tray; and at the child.
         const post2 = 1 - clamp(Math.hypot(at[0] - post_[0], at[1] - post_[1]) / 0.3);
         const own_ = [lays(rest[0], [[post2 * works_, on([COUNTER.x + 0.28, COUNTER.y + 0.09, COUNTER.z - 0.42 + 0.07 * busy])]]), lays(rest[1], [[post2 * works_, on([COUNTER.x + 0.24, COUNTER.y + 0.09, COUNTER.z + 0.34 + 0.09 * busy])]])];
-        const held_ = from_(me, 0.12, 0.8, 0.9);
-        c.set(-1.24, 1.14, -0.5);
+        const held_ = from_(me, 0.12, 0.68, 1.12);
+        c.set(-1.3, 0.98, -0.2);
         tray.position.set(...TRAY.map((w, n) => mix(w, mix(held_[n], c.getComponent(n), offers), carries)));
         tray.rotation.y = mix(Math.PI / 2, me.r, carries);
         const edge = (d_) => on(from_({ x: tray.position.x, z: tray.position.z, r: me.r }, d_, tray.position.y - 0.02, 0));

@@ -91,7 +91,14 @@ const DEEP = 0.62; // from the middle of a row to its edge
 const EDGE = 0.57; // and to its front one: the seats before it have the strings of a cap hanging over their back
 const spread = (row) => (((HALL_ROWS[row][0] - 1) / 2) * PITCH + 0.62) / HALL_ROWS[row][1];
 /** How high the floor is under who sits in, or goes to, `row`, at `x`: at its end there is a step down. */
-const floor = (row, x) => HIGH[row] * (1 - seg(Math.abs(x) - Math.sin(spread(row)) * HALL_ROWS[row][1], -0.05, 0.5, ease.sine));
+const floor = (row, x) => HIGH[row] * (1 - seg(Math.abs(x) - Math.sin(spread(row)) * HALL_ROWS[row][1], 0.3, 1.1, ease.sine));
+/** Along a row one goes as it bends (straight on, their head went through the desk behind them): how far to the front that is, at `x`. */
+const bends = (row, x) => {
+  const r = HALL_ROWS[row][1];
+  const end = Math.sin(spread(row)) * r;
+  const [at, on] = [Math.min(Math.abs(x), end), Math.max(Math.abs(x) - end, 0)];
+  return BACK + Math.sqrt(r * r - at * at) - on * Math.tan(spread(row)) * 0.5;
+};
 /** A bent slab: from `r0` to `r1`, `h` high, its top at 0. */
 function bow(r0, r1, a, h, tone) {
   const s = new THREE.Shape();
@@ -237,11 +244,11 @@ const BESIDE = APART.map((p, i) => ({ ...p, i })).filter((p) => p.side === 1 && 
  * meet. Worked out once for each pair of units.
  */
 const STEPS = 36;
-function ways(a, b, room = 1.02) {
+function ways(a, b, room = 1.12) {
   const n = a.length;
   const at = (i, k) => [mix(a[i].x, b[i].x, k / STEPS), mix(a[i].z, b[i].z, k / STEPS)];
   const off = Array.from({ length: n }, () => Array.from({ length: STEPS + 1 }, () => [0, 0]));
-  for (let round = 0; round < 90; round += 1) {
+  for (let round = 0; round < 220; round += 1) {
     for (let k = 1; k < STEPS; k += 1) {
       for (let i = 0; i < n; i += 1)
         for (let j = i + 1; j < n; j += 1) {
@@ -249,7 +256,7 @@ function ways(a, b, room = 1.02) {
           const [dx, dz] = [p[0] + o[0] - q[0] - e[0], p[1] + o[1] - q[1] - e[1]];
           const d = Math.hypot(dx, dz);
           if (d >= room) continue;
-          const push = ((room - d) / 2) * 0.6;
+          const push = ((room - d) / 2) * 0.9;
           const [ux, uz] = d > 0.05 ? [dx / d, dz / d] : [0, 1];
           // Mostly fore and aft: that is where there is space between the rows.
           o[0] += ux * push * 0.7; o[1] += uz * push + 0.02 * (rnd(i * 31 + j) - 0.5);
@@ -281,8 +288,8 @@ const speaks = ({ from, s }, i) => (from === i ? span(s, -0.6, 0, 0.9, 1.5) : 0)
 const LATE = 2;
 const LATE_TALK = [[12, 9, 0.2], [14, 4, 11.4]];
 const LATE_FOR = 14;
-const DOOR = { x: 4.55, z: 4.3 }; // behind most of them: so they have to turn round
-const INTO = new THREE.CatmullRomCurve3([v3(DOOR.x, 0, DOOR.z), v3(4.6, 0, 1.9), v3(3.1, 0, -0.1), v3(0.5, 0, 0.62), v3(-0.5, 0, 1.25), v3(HALL[LATE].x, 0, HALL[LATE].z)]);
+const DOOR = { x: 5.4, z: 4.3 }; // behind most of them: so they have to turn round
+const INTO = new THREE.CatmullRomCurve3([v3(DOOR.x, 0, DOOR.z), v3(5.2, 0, 1.6), v3(3.9, 0, -0.5), v3(2.4, 0, 0.0), v3(0.5, 0, 0.62), v3(-0.5, 0, 1.25), v3(HALL[LATE].x, 0, HALL[LATE].z)]);
 const late = (L) => {
   const seat = HALL[LATE];
   const [come, on] = [seg(L, 2.4, 4.1), seg(L, 6.7, 9.9, ease.sine)];
@@ -381,7 +388,7 @@ const PLACE = [
     const far = gone ? 1 - come : go;
     const sit = gone ? seg(it.k, T - 1.1, T - 0.3) : 1 - seg(it.k, 0, 0.7);
     const away = gone ? -side * 1.5 : side * 1.5;
-    return { ...self, look: self.look * sit, y: floor(p.row, p.x + side * far * 4.2), x: p.x + side * far * 4.2, z: p.z - far * 0.2, sit, turn: swing(p.turn, away, Math.min((1 - sit) * 1.2, 1)), seat: sit, walk: far * 2.9 };
+    return { ...self, look: self.look * sit, y: floor(p.row, p.x + side * far * 4.2), x: p.x + side * far * 4.2, z: bends(p.row, p.x + side * far * 4.2), sit, turn: swing(p.turn, away, Math.min((1 - sit) * 1.2, 1)), seat: sit, walk: far * 2.9 };
   },
   (L, i) => ({ ...WIDE[i], tone: MANY[Math.floor(rnd(i + 3.3) * MANY.length)], size: 0.74 + rnd(i + 7) * 0.36, wide: 0.86 + rnd(i + 21) * 0.24, sit: 1, on: 1, ...sits(L, i) }),
   (L, i) => {
@@ -440,7 +447,9 @@ export default function room({ scene }) {
   group.add(step);
   const from = v3();
   const known = {};
-  const way = (a, b) => (known[`${a}${b}`] ??= ways(...[a, b].map((u) => SPOTS.map((_, i) => homeOf(u, i)))));
+  /** `swapped`: in Melbourne two have just changed places, and they set off from there. */
+  const outOf = (u, i, swapped) => homeOf(u, swapped && SWAP.includes(i) ? SWAP[1 - SWAP.indexOf(i)] : i);
+  const way = (a, b, swapped) => (known[`${a}${b}${swapped}`] ??= ways(SPOTS.map((_, i) => outOf(a, i, swapped)), SPOTS.map((_, i) => homeOf(b, i))));
 
   /** When the hall begins to rise: as they get there. (Whoever changes their mind on the way has less time.) */
   const builds = () => (J === LONG ? 2.45 : 0.9);
@@ -465,8 +474,8 @@ export default function room({ scene }) {
     const goes = 1.9;
     const at = 1.07 + u * 0.16 + q.row * 0.22 + rnd(i) * 0.15;
     const k = seg(t, at, at + goes, ease.sine);
-    const x = q.x + side * (1 - k) * (6.4 - u * 0.5);
-    return { ...q, x, y: q.y ? floor(q.row, x) : q.y, z: q.z, sit: seg(t, at + goes - 0.15, at + goes + 0.65), on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 3.8, ...(hall && { at: q, seat: seatUp(HALL[i], t - 0.35) }) };
+    const x = q.x + side * (1 - k) * (7.3 - u * 0.5);
+    return { ...q, x, y: q.y ? floor(q.row, x) : q.y, z: hall ? bends(q.row, x) : q.z, sit: seg(t, at + goes - 0.15, at + goes + 0.65), on: 1, turn: swing(-side * 1.5, q.turn, seg(k, 0.8, 1)), walk: k * 3.8, ...(hall && { at: q, seat: seatUp(HALL[i], t - 0.35) }) };
   };
 
   return {
@@ -547,6 +556,8 @@ export default function room({ scene }) {
         months.day(its.is ? Math.min((its.k / its.lasts) * 12, 11) * (1 - over) : 0, { per: its.lasts / 12 || 1 });
       }
 
+      const mid = before === 3 && w < 1 ? PLACE[3](L0, SWAP[0]) : null;
+      const swapped = !!mid && Math.hypot(mid.x - homeOf(3, SWAP[1]).x, mid.z - homeOf(3, SWAP[1]).z) < Math.hypot(mid.x - homeOf(3, SWAP[0]).x, mid.z - homeOf(3, SWAP[0]).z);
       const cast = Array.from({ length: TOTAL }, (_, i) => {
         const here = (u, l, f) => (i < N || u === 1 ? PLACE[u](l, i, f) : null);
         const q = here(unit, L, fresh);
@@ -561,9 +572,9 @@ export default function room({ scene }) {
         }
         let r = q;
         if (w < 1) {
-          const [x, z] = way(before, unit)(i, w);
+          const [x, z] = way(before, unit, swapped)(i, w);
           const [m, n] = [p.at ?? p, q.at ?? q];
-          const [fromHome, toHome] = [[p.x - homeOf(before, i).x, p.z - homeOf(before, i).z], [q.x - homeOf(unit, i).x, q.z - homeOf(unit, i).z]];
+          const [fromHome, toHome] = [[p.x - outOf(before, i, swapped).x, p.z - outOf(before, i, swapped).z], [q.x - homeOf(unit, i).x, q.z - homeOf(unit, i).z]];
           const seat = { x: x + (p.at ? 0 : fromHome[0] * (1 - w)) + (q.at ? 0 : toHome[0] * w), z: z + (p.at ? 0 : fromHome[1] * (1 - w)) + (q.at ? 0 : toHome[1] * w), turn: swing(m.turn, n.turn, w), y: unit === 0 ? tiers.high(HALL[i].row) : before === 0 ? tiers.high(HALL[i].row) : mix(m.y ?? 0, n.y ?? 0, w) };
           r = { ...q, id: i, ...seat, tone: p.tone.clone().lerp(q.tone, w), size: mix(p.size, q.size, w), wide: mix(p.wide ?? 1, q.wide ?? 1, w), sit: mix(p.sit, q.sit, w), look: mix(p.look ?? 0, q.look ?? 0, w), seat: mix(p.seat ?? 1, q.seat ?? 1, w), at: null, walk: 0 };
           if (i === LATE && p.at) {

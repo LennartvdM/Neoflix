@@ -339,13 +339,14 @@ export default function shown({ scene }) {
       const spot = (n) => {
         if (n === 2) {
           const [near_, back] = [seg(since2, ...TURNS.goes, ease.sine), seg(since2, ...TURNS.back, ease.sine)];
-          box.localToWorld(b.set(-BOX.w / 2, 0, RIM));
-          const there_ = [b.x + TURNS.by[0], b.z + TURNS.by[1]];
+          box.localToWorld(c.set(-BOX.w / 2, 0, RIM)); // (`a` and `b` are where Leiden's walks: from here to there both are asked)
+          const there_ = [c.x + TURNS.by[0], c.z + TURNS.by[1]];
           return { x: mix(STANDS[2].x, there_[0], near_), z: mix(STANDS[2].z, there_[1], near_), turn: mix(mix(STANDS[2].turn, TURNS.faces, near_), TURNS.then, back) };
         }
         if (n) return STANDS[n];
         const [px, pz] = [mix(a.x, b.x, goes), mix(a.z, b.z, goes)];
-        return { x: px, z: pz, turn: mix(at.pair.f * DEG, toThem(px, pz), goes) - 0.9 * Math.sin(Math.PI * goes) };
+        const round = 0.7 * Math.sin(Math.PI * goes); // (behind them: not through whoever sits on that side)
+        return { x: px - round * Math.sin(at.pair.f * DEG), z: pz - round * Math.cos(at.pair.f * DEG), turn: mix(at.pair.f * DEG, toThem(px, pz), goes) - 0.9 * Math.sin(Math.PI * goes) };
       };
       const [s0, s1] = [spot(prev ?? unit), spot(unit)];
       const [by_, long] = ROUND[`${prev}${unit}`] ?? [-2, 2.2];
@@ -387,14 +388,14 @@ export default function shown({ scene }) {
         note.visible = L * here > 0.01 && k > NOTE.writes[0];
         if (!note.visible) return;
         const put_ = seg(k, ...NOTE.sticks);
-        const front = nurse.localToWorld(b.set(0.02, 0.74, 0.5));
+        const front = nurse.localToWorld(b.set(-0.4, 0.46, 0.44));
         box.localToWorld(c.set(BOX.w / 2 - 0.13 - 0.05 * (i % 2), 0.62 - i * 0.42, BOX.d / 2 + 0.06));
         note.position.lerpVectors(front, c, put_);
         note.position.y += 0.1 * Math.sin(Math.PI * put_);
         note.rotation.set(-0.5 * (1 - put_), mix(me.turn, ry, put_), 0.07 * (i % 2 ? 1 : -1) * put_);
         note.scale.setScalar(Math.max(seg(k, NOTE.writes[0], NOTE.writes[1]) * L * here, 0.001));
         if (i !== beat) return;
-        const jot = 0.05 * writes;
+        const jot = 0.032 * writes;
         const at_ = reach(d.copy(note.position));
         lh = lh.map((v_, n) => mix(v_, [at_[0] - 0.13, at_[1] - 0.06, at_[2]][n], writes * (1 - put_)));
         rh = rh.map((v_, n) => mix(v_, [at_[0] + 0.05 + jot * Math.sin(k * 17), at_[1] + jot * 0.5 * Math.sin(k * 11), at_[2] + 0.07][n], Math.max(writes, sticks)));

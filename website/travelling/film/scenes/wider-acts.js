@@ -103,11 +103,11 @@ const bedMoves = poses([
   [0, { x: -0.72, z: 0, y: 0, turn: 0.95, see: 0.9, down: 0.95, lean: 0.25, roll: 0, tall: 1 }],
   [1.7, { see: 0.9, down: 0.95, lean: 0.25 }], [1.95, { see: 1.4, down: 0.2, lean: 0, tall: 1.05 }, quick], [2.4, { tall: 1, see: 1.4, down: 0.2 }],
   // Away with that.
-  [2.55, { lean: -0.2, down: 0.1 }], [2.9, { lean: 0.75, down: 0.6, tall: 0.95 }], [3.15, { lean: 0.75, down: 0.6 }], [3.45, { lean: 0, down: 0.1, tall: 1.03 }, quick],
+  [2.55, { lean: -0.2, down: 0.1 }], [2.9, { lean: 0.35, down: 0.5, tall: 0.97 }], [3.15, { lean: 0.35, down: 0.5 }], [3.45, { lean: 0, down: 0.1, tall: 1.03 }, quick],
   // The stool: a hand behind them, and a pull.
-  [3.6, { x: -0.72, z: 0, see: 1.4, turn: 0.95 }], [3.95, { x: -0.8, z: 0.1, see: 2.4, turn: 1.3, down: 0.5, lean: 0.5, tall: 0.94 }], [4.15, { lean: 0.55 }], [4.5, { x: -0.84, lean: -0.35, tall: 1.05, down: 0.4, see: 2.0 }, quick], [4.75, { see: 1.6, lean: 0, tall: 1, x: -0.84, z: 0.1, y: 0 }],
+  [3.6, { x: -0.72, z: 0, see: 1.4, turn: 0.95 }], [3.95, { x: -0.8, z: 0.1, see: 2.4, turn: 1.3, down: 0.5, lean: 0.5, tall: 0.94 }], [4.15, { lean: 0.55 }], [4.5, { x: -0.84, lean: -0.35, tall: 1.05, down: 0.4, see: 2.0 }, quick], [4.75, { see: 1.6, lean: 0, tall: 1, x: -0.9, z: 0.1, y: 0 }],
   // And up.
-  [5.0, { tall: 0.82, lean: 0.4, down: 0.35, y: 0 }], [5.22, { tall: 1.17, y: 0.7, lean: 0.1, down: 0, x: -0.75, z: 0, turn: 1.1 }, quick], [5.42, { ...AT_BED, y: HIGH, tall: 1.06 }, falls],
+  [5.0, { tall: 0.84, lean: -0.2, down: 0.1, y: 0, x: -0.94 }], [5.22, { tall: 1.17, y: 0.7, lean: 0.1, down: 0, x: -0.75, z: 0, turn: 1.1 }, quick], [5.42, { ...AT_BED, y: HIGH, tall: 1.06 }, falls],
   [5.52, { tall: 0.84, y: HIGH - 0.03 }, quick], [5.72, { tall: 1.05, y: HIGH }], [5.9, { tall: 1, see: 1.4 }],
   // Hm. That is higher. They look at us with it.
   [6.15, { see: 1.45, down: 0.75, lean: 0.1 }], [6.6, { see: 1.45, down: 0.75 }], [6.85, { see: 0.0, down: 0 }, quick], [7.45, { see: 0.0, down: 0, roll: 0, lean: 0.1 }], [7.7, { see: 1.4, down: 0.3, roll: 0.1, lean: 0.3 }],
@@ -123,7 +123,7 @@ export function bedside(into) {
   const backrest = put(slab(0.4, 0.56, 0.1, clay('#e3eafb'), { r: 0.1 }), 0.74, 0.5, BED.z, flat, -1.07, 0);
   const things = [
     put(slab(1.42, 0.56, 0.14, white, { r: 0.12 }), 0.36, BED.y, BED.z, flat), put(slab(1.42, 0.52, 0.18, steel, { r: 0.08 }), 0.36, BED.y - 0.15, BED.z, flat),
-    put(slab(0.07, 0.42, 0.54, frame, { r: 0.03 }), 1.07, 0.54, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.44, BED.z),
+    put(slab(0.07, 0.3, 0.54, frame, { r: 0.03 }), 1.1, 0.46, BED.z), put(slab(0.07, 0.26, 0.54, frame, { r: 0.03 }), -0.36, 0.44, BED.z),
     ...[-0.22, 0.94].flatMap((x) => [-0.18, 0.18].map((z) => put(pill(0.026, 0.18, steel), x, 0.12, BED.z + z))),
     backrest,
   ];
@@ -186,10 +186,10 @@ export function bedside(into) {
 
     // Their hands: the board, the stool, the lever; and then the other's.
     const reads = 1 - seg(s, 3.0, 3.2);
-    const [lh, rh] = [[-0.17, 0.72, 0.44], [0.17, 0.72, 0.44]];
+    const [lh, rh] = [[-0.17, 0.56, 0.62], [0.17, 0.56, 0.62]];
     const down = seg(s, 2.6, 2.98);
-    const lies_ = [-0.17, 0.66, 0.29];
-    const held = lerp(one.on([0, 0.8, 0.46]), lies_, down);
+    const lies_ = [-0.1, 0.66, 0.3];
+    const held = lerp(one.on([0, 0.64, 0.66]), lies_, down);
     a.setFromEuler(e.set(-0.85, 0, 0)).premultiply(q.setFromEuler(e.set(one.p.rotation.x, one.p.rotation.y, 0, 'YXZ')));
     board.quaternion.copy(a).slerp(q.setFromEuler(e.set(-1.42, 0, 1.45, 'YXZ')), down);
     board.position.set(...held);
@@ -222,9 +222,9 @@ export function bedside(into) {
  * behind them. And there it is the patient who holds out both hands. Only
  * then do they notice that they have let go.
  */
-const RAIL = { y: 0.46, front: 0.31, back: -0.33, from: -1.4, to: 0.18 };
+const RAIL = { y: 0.46, front: 0.4, back: -0.4, from: -1.4, to: 0.18 };
 const APART = 0.12; // (heads as large as these want some room between them)
-const BALL = { x: 1.28, z: -0.04, r: 0.26 };
+const BALL = { x: 1.1, z: -0.04, r: 0.26 };
 const steps = [[1.35, -0.97], [2.2, -0.79], [3.05, -0.6], [5.45, -0.41], [6.05, -0.23], [6.55, -0.06]];
 const walkRows = [[1.1, { x: -1.14 }]];
 steps.forEach(([at, x], i) => walkRows.push([at, { x: i ? steps[i - 1][1] : -1.14 }], [at + (i < 3 ? 0.62 : 0.42), { x }]));
@@ -233,7 +233,7 @@ const walks = poses([
 ]);
 const mood = poses([
   [0, { down: 0.8, lean: 0.35, tall: 0.96, roll: 0, see: 1.5, y: 0 }], [0.5, { down: 0.8 }], [0.8, { down: 0 }], [1.05, { tall: 1, lean: 0.1, down: 0 }], [1.3, { tall: 0.93, lean: 0.35, down: 0.6 }],
-  [3.6, { roll: 0, lean: 0.35, tall: 0.95 }], [3.85, { roll: 0.17, lean: 0.75, tall: 0.97 }, quick], [4.05, { roll: -0.1, lean: 0.1 }], [4.25, { roll: 0.06, lean: 0.5, tall: 0.88 }], [4.45, { roll: 0, lean: 0.4, down: 0.6 }],
+  [3.6, { roll: 0, lean: 0.35, tall: 0.95 }], [3.85, { roll: 0.17, lean: 0.45, tall: 0.97 }, quick], [4.05, { roll: -0.1, lean: 0.1 }], [4.25, { roll: 0.06, lean: 0.5, tall: 0.88 }], [4.45, { roll: 0, lean: 0.4, down: 0.6 }],
   // Nobody moves. Then: a breath, and chin up.
   [4.75, { tall: 0.9, lean: 0.4, down: 0.6 }], [5.2, { tall: 1.05, lean: -0.1, down: -0.12 }, io], [5.45, { tall: 1, lean: 0.2, down: 0 }], [7.0, { lean: 0.22, down: 0, tall: 1.02 }],
   // Oh! And hands out.
@@ -243,15 +243,15 @@ const mood = poses([
 ]);
 const guides = poses([
   [0, { gap: 0.86, down: 0.1, lean: 0.15, tall: 1, roll: 0, y: 0, see: -1.5, z: 0 }], [0.8, { down: 0.1 }], [1.0, { down: 0.5 }], [1.2, { down: 0.1 }],
-  [3.65, { lean: 0.15, tall: 1, gap: 0.86 }], [3.88, { lean: 0.45, tall: 0.84, gap: 0.84 }, quick], [4.75, { lean: 0.45, tall: 0.84 }], [5.2, { lean: 0.05, tall: 1.02, gap: 0.84 }, io], [6.0, { gap: 0.84 }], [6.97, { lean: 0.05, tall: 1.04, y: 0, gap: 0.76 }],
+  [3.65, { lean: 0.15, tall: 1, gap: 0.86 }], [3.88, { lean: 0.1, tall: 0.86, gap: 0.96 }, quick], [4.75, { lean: 0.1, tall: 0.86, gap: 0.96 }], [5.2, { lean: 0.05, tall: 1.02, gap: 0.84 }, io], [6.0, { gap: 0.84 }], [6.97, { lean: 0.05, tall: 1.04, y: 0, gap: 0.76 }],
 ]);
 /** From where the ball is on: `x`, in the room. */
 const lands = poses([
   [6.97, { x: 0.7, y: 0, lean: 0.05, tall: 1.04, roll: 0, down: 0, see: -1.5, z: 0 }], [7.1, { lean: -0.1, tall: 0.94 }, quick],
-  [7.35, { x: 1.02, y: 0.52, lean: -1.0, tall: 1.12, down: -0.3 }, quick], [7.6, { x: 1.14, y: 0.36, lean: -0.6, tall: 0.86 }, falls], [7.85, { y: 0.52, tall: 1.06, lean: 0.3 }, quick], [8.1, { y: 0.38, tall: 0.94, lean: -0.1, down: 0 }, falls], [8.3, { y: 0.44, tall: 1 }, quick], [8.5, { y: 0.41, roll: 0, lean: 0.05 }],
-  [8.75, { down: 0.05 }], [9.0, { down: 0.65 }], [9.4, { down: 0.65 }], [9.65, { down: -0.05 }, quick], [9.85, { x: 1.14, z: 0, tall: 1, y: 0.41, lean: 0 }],
+  [7.35, { x: 0.86, y: 0.52, lean: -0.55, tall: 1.12, down: -0.3 }, quick], [7.6, { x: 0.94, y: 0.36, lean: -0.3, tall: 0.86 }, falls], [7.85, { y: 0.52, tall: 1.06, lean: 0.3 }, quick], [8.1, { y: 0.38, tall: 0.94, lean: -0.1, down: 0 }, falls], [8.3, { y: 0.44, tall: 1 }, quick], [8.5, { y: 0.41, roll: 0, lean: 0.05 }],
+  [8.75, { down: 0.05 }], [9.0, { down: 0.65 }], [9.4, { down: 0.65 }], [9.65, { down: -0.05 }, quick], [9.85, { x: 0.94, z: 0, tall: 1, y: 0.41, lean: 0 }],
   // Off, and up with both hands.
-  [10.05, { tall: 0.84, y: 0.36, lean: 0.5 }], [10.28, { x: 1.0, y: 0.62, z: 0.08, tall: 1.16, lean: 0.1 }, quick], [10.5, { x: 0.86, z: 0.12, y: 0, tall: 1.05 }, falls], [10.6, { tall: 0.82 }, quick], [10.8, { tall: 0.92, lean: -0.2 }], [11.0, { tall: 1.13, lean: 0.35 }, quick], [11.35, { tall: 0.96, lean: 0 }], [11.7, { tall: 1, lean: 0.1, see: -1.5 }],
+  [10.05, { tall: 0.84, y: 0.36, lean: 0.5 }], [10.28, { x: 0.9, y: 0.62, z: 0.08, tall: 1.16, lean: 0.1 }, quick], [10.5, { x: 0.86, z: 0.12, y: 0, tall: 1.05 }, falls], [10.6, { tall: 0.82 }, quick], [10.8, { tall: 0.92, lean: -0.2 }], [11.0, { tall: 1.13, lean: 0.35 }, quick], [11.35, { tall: 0.96, lean: 0 }], [11.7, { tall: 1, lean: 0.1, see: -1.5 }],
 ]);
 /** Hand over hand: [from, till, where]; `s` seconds in. */
 const LEFT = [[1.3, 1.75, -0.74], [3.0, 3.45, -0.35], [5.95, 6.25, 0.0]]; // on the bar behind
@@ -307,7 +307,7 @@ export function walking(into) {
     if (!on) g.x = w.x + g.gap;
     g.x += APART;
     const nods = 0.35 * it.t('looks', 1.4, 1.7, 1.9, 2.3) + 0.3 * it.t('steps', -1.0, -0.7, -0.5, -0.1);
-    Object.assign(g, { x: g.x + makesWay + 0.32 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: g.see + 0.7 * look2 });
+    Object.assign(g, { x: g.x + makesWay + 0.16 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: g.see + 0.7 * look2 });
     guide.put({ ...g, turn: -1.2, y: g.y + (on ? 0 : 0.03 * going) + 0.12 * jolt, roll: g.roll - (on ? 0.05 * Math.sin((s - 7.3) * 7) * (1 - seg(s, 7.4, 8.6)) : 0.05 * foot), down: g.down + nods }, clock);
 
     // The ball gives, and comes back; and afterwards it rolls aside.
@@ -401,7 +401,7 @@ export function holding(into) {
 
     // From the one's arms into the other's, along a slow line, and never without two hands under it.
     const over = seg(s, 3.2, 4.5);
-    const [a, b] = [nurse.on([0.04, 0.7, 0.44]), parent.on([0.0, 0.68, 0.45])];
+    const [a, b] = [nurse.on([0.04, 0.62, 0.53]), parent.on([0.0, 0.6, 0.54])];
     const c = lerp(a, b, over);
     child.position.set(c[0], c[1] - 0.05 + 0.07 * Math.sin(Math.PI * over), c[2] + 0.02);
     child.rotation.set(0.3, mix(0.25, -0.22, over), mix(-0.12, -0.1, over) + mix(nurse.p.rotation.z, parent.p.rotation.z, over));

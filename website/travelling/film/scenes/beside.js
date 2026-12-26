@@ -40,7 +40,7 @@ import { glances, settles as shifted } from '../improv.js';
 import { BESIDE, company } from '../company.js';
 import { thinker } from '../thinker.js';
 import { lived, walks } from './lives.js';
-import { EASY, from, since, springs, stretched, toward } from './troupe.js';
+import { EASY, before, from, since, springs, stretched, toward } from './troupe.js';
 
 const JOURNEY = 6.9;
 const [WAITS, WALKS] = [0.7, 4.1];
@@ -403,6 +403,7 @@ export default function beside({ scene }) {
           if (low > 0) heard.position.lerp(from(one, [0, act.high, act.far], there3), low);
           Object.assign(c, { size: mix(SMALL, HELD, low), k: 1, lifts: 1 - low, round: act.round });
         }
+        before(heard.position, EDGE * c.size, 0.62 * EDGE * c.size, [one, doc]);
         // Seen, from where they stand: who speaks, what comes, what it is, the others, and that jumping.
         const eyes = toward(one, MIDDLE.x, MIDDLE.z);
         const comes = toward(one, heard.position.x, heard.position.z);
@@ -477,7 +478,7 @@ export default function beside({ scene }) {
         // Come along, you three. And there: a hand on two shoulders.
         const waves = again ? 0 : span(t, 0.95, 1.15, 1.75, 2.0);
         const both = again ? 0 : span(t, HUDDLE[0] + 0.1, HUDDLE[1], HUDDLE[2] - 0.1, HUDDLE[2] + 0.25);
-        const on = (n) => (both ? grasp(doc, [crew(n, t, trails).x * 0.72, 1.0, crew(n, t, trails).z]) : null);
+        const on = (n) => (both ? grasp(doc, [crew(n, t, trails).x * 0.68, 0.46, crew(n, t, trails).z + 0.05]) : null);
         hands.l = hold(hands.l, [[waves, [-0.55, 1.3 + 0.16 * Math.sin(t * 13), -0.1]], [both, on(0)]]);
         hands.r = hold([0.4, 0.55, 0.12 - swing], [[stops, [0.6, 0.72, 0.05]], [both, on(1)], [pulls, [0.1, mix(1.12, 0.8, seg(t, 0.2, 0.42)), 0.4]]]);
       }

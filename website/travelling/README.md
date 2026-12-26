@@ -135,6 +135,9 @@ coherent to focus on and it makes the site feel more calmer."
   Whether anybody walks through anybody: `node scripts/travelling-clips.mjs onfilm desk notes …` (in the order they are visited).
   The same for who skips a question, all 56 ways: `node scripts/travelling-hops.mjs [unit]`.
   Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
+  Whether anything is in anybody's head (what they hold, a board, another head): `node scripts/travelling-heads.mjs`, and `--phone`; a minute and a half each. It ranks by what is to be
+  seen, fails on what is new, and names the second; `travelling-heads-look.mjs` draws it, `travelling-heads-passers.mjs` does whoever goes by (two seconds). `CLIPPING-LOG.md` says what it taught. Everything somebody
+  holds goes through `onBody` (kit.js), as their hands do; what is flat and faces us goes by a head with `before` (troupe.js).
   What passes behind the words while the film plays: `node scripts/travelling-behind.mjs changed:3 --show out.png`.
   What a frame costs, in triangles and draw calls, everywhere: `node scripts/travelling-weight.mjs` (`--what 15`: and which shapes that goes to).
   And the whole visit, every way there and back and every unit: `node scripts/travelling-flow.mjs`

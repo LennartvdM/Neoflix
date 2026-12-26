@@ -184,7 +184,7 @@ const philadelphia = (t, since) => {
     const [behind, off] = [seg(b, 0.35, 1.05), seg(b, 0.8, 3.4)]; // a step back, and round behind the others
     const there = goes > 0 ? 1 : 0;
     const p = at[i];
-    seated[i] = { ...seated[i], on: seated[i].on, x: there ? mix(-8.6, p.x, goes) : mix(p.x, 9.6, off), z: p.z - (there ? 0 : 0.95 * behind), turn: there ? swing(Math.PI / 2, seated[i].turn, seg(goes, 0.85, 1)) : swing(seated[i].turn, Math.PI / 2, seg(off, 0, 0.2)), look: there ? 0 : seated[i].look * (1 - seg(b, 0, 0.5)), sit: there ? seg(b, from + 3.9, from + 4.7) : 1 - seg(b, 0.05, 0.7), walk: there ? goes * 4.5 : off * 3 };
+    seated[i] = { ...seated[i], on: seated[i].on, x: there ? mix(-8.6, p.x, goes) : mix(p.x, 9.6, off), z: p.z - 0.95 * (there ? 1 - seg(goes, 0.9, 1) : behind), turn: there ? swing(Math.PI / 2, seated[i].turn, seg(goes, 0.85, 1)) : swing(seated[i].turn, Math.PI / 2, seg(off, 0, 0.2)), look: there ? 0 : seated[i].look * (1 - seg(b, 0, 0.5)), sit: there ? seg(b, from + 3.9, from + 4.7) : 1 - seg(b, 0.05, 0.7), walk: there ? goes * 4.5 : off * 3 };
     return seated[i];
   });
   if (b > 6) {
