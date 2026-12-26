@@ -52,7 +52,7 @@ const [TAKES, THEIRS, UP, ON, LIT] = [3.7, 4.16, 4.95, 5.85, 7.85];
 /** Where the pale one brings it to, and where they stand once it is on. */
 const BEFORE = { x: -1.24, z: 0.66, turn: 1.75 };
 const ASIDE = { x: -1.72, z: 1.0, turn: 1.45 };
-const OUT = v3(-0.6, 0.96, 0.72);
+const OUT = v3(-0.5, 0.78, 0.98);
 /** The footage: over the shoulders of who stands before it; and which second of it is on when we arrive. */
 const REAL = { x: 2.75, y: 3.0, z: -2.6, from: -4.7 };
 const BIG = 1.7; // it is small, and it is what this is about
@@ -295,7 +295,7 @@ export default function offer({ scene }) {
       const { yaw, dip } = faces(now);
       if (!worn) {
         // In the pale one's hands; and then held out, a little nearer each time.
-        from(one, [0, 0.86, 0.46], held);
+        from(one, [0, 0.76, 0.66], held);
         if (now < PLUCK + 0.3) held.lerpVectors(cloudAt, spot.copy(held), seg(now, PLUCK + 0.04, PLUCK + 0.4));
         const far = seg(now, -0.1, 0.12, quick);
         const nearer = span(now, 1.95, 2.05, 2.5, 2.8);
@@ -303,7 +303,7 @@ export default function offer({ scene }) {
         held.lerp(spot.set(OUT.x + 0.05 * nearer + tug, OUT.y + 0.015 * Math.sin(clock * 2) + 0.03 * nearer, OUT.z), far);
         held.y -= 0.02 * span(now, 3.18, 3.22, 3.24, 3.4);
         // In theirs: before them; over the head; and down.
-        held.lerp(from(doc, [0, 1.0, 0.52], spot), seg(now, THEIRS, THEIRS + 0.24));
+        held.lerp(from(doc, [0, 0.8, 0.72], spot), seg(now, THEIRS, THEIRS + 0.24));
         onHead(doc, [0, BROW.y, BROW.z], brow);
         if (up > 0) {
           from(doc, [0, 1.74, 0.3], spot);

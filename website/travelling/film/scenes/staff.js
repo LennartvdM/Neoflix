@@ -32,7 +32,7 @@ const ACROSS = 8.4; // so far they walk, before everybody: from beyond `AWAY`, o
 const GUEST = { ...ONE, x: -3.35, z: 0.75, ry: 0.9 };
 /** Vienna's two, each with something to carry. */
 const TOWELS = { ...FIRST, x: 2.38 };
-const TRAY = { ...SECOND, x: 3.42, z: 0.5, ry: -0.75 };
+const TRAY = { ...SECOND, x: 3.68, z: 0.42, ry: -0.75 };
 /** (Each as far as the other: who goes off beside somebody does not end up in them.) */
 const gone = (who, side = 1, on = 0) => ({ ...who, x: side * (AWAY + on + Math.max(0, side * who.x - 1.8)) });
 /** On foot, from outside the window or to it: `k` 0 there, 1 here. */
@@ -164,13 +164,13 @@ const PLACES = [
     const ask = asking(p, 9.2, 1.5);
     const pushes = Math.max(span(p, 6.9, 7.4, 8.1, 8.6), span(p, 11.6, 12.0, 13.0, 13.4), span(p, 13.9, 14.2, 15.6, 15.9));
     const box = { ...SCREEN, x: SCREEN.x - 0.5 * goes, z: SCREEN.z + 0.3 * goes };
-    let doc = doctor({ asks: ask, x: 1.05 - 0.45 * goes, z: 0.3 + 0.2 * goes, side: -0.75 * Math.max(wants, pushes) * (1 - ask), box });
+    let doc = doctor({ asks: ask, x: 0.9 - 0.3 * goes, z: 0.3 + 0.2 * goes, side: -0.75 * Math.max(wants, pushes) * (1 - ask), box });
     doc = touch(doc, 'r', [box.x + 1.5, 1.2, box.z + 0.55], pushes);
     doc = { ...touch(doc, 'r', [STANDS[0], STANDS[1], STANDS[2]], takes), lean: doc.lean + 0.4 * takes * (1 - up) + 0.12 * loud, side: doc.side + 0.35 * takes * (1 - up), down: doc.down + 0.35 * takes * (1 - up) };
     doc.r = mixed(doc.r, SPEAKS, up);
     const [c, s] = [Math.cos(doc.ry), Math.sin(doc.ry)];
     const [hx, hy, hz] = onBody(doc.r);
-    let [a, b] = [yes(FIRST, p, 10.9), yes({ ...SECOND, x: 3.12, z: 0 }, p, 11.2)];
+    let [a, b] = [yes({ ...FIRST, x: FIRST.x + 0.3 }, p, 10.9), yes({ ...SECOND, x: 3.5, z: 0 }, p, 11.2)] /* (as far off as the horn is long) */;
     [a, b] = [a, b].map((who, i) => ({ ...who, l: mixed(who.l, EARS[0], ears), r: mixed(who.r, EARS[1], ears), x: who.x + (i ? 0 : 0.2) * back, z: who.z - (i ? 0.12 : 0.02) * back, lean: who.lean - (i ? 0.28 : 0.45) * loud, down: who.down + 0.12 * loud + nod(p, 3.4 + 0.3 * i) }));
     a = { ...a, lean: a.lean + 0.25 * stop, tall: a.tall + 0.06 * stop, l: mixed(a.l, [-0.4, 1.6, 0.3], stop) };
     const guest = comes(GUEST, here, -1, p > 9);
@@ -194,7 +194,7 @@ const PLACES = [
     const writes = span(p, 12.9, 13.3, 16.6, 17);
     const blind = 1 - seg(p, 10.4, 11.3) + seg(p, 19.2, 20.1);
     const pulls = Math.max(span(p, 9.75, 10.4, 11.3, 11.8), span(p, 18.55, 19.2, 20.1, 20.5));
-    const board = { ...STATE.board, k: out, x: mix(1.75, 1.95, out), y: mix(0.6, 0.56, out), z: 1.2, ry: 0.35, tip: 0 };
+    const board = { ...STATE.board, k: out, x: mix(1.75, 1.72, out), y: mix(0.6, 0.52, out), z: mix(1.2, 1.42, out), ry: 0.35, tip: 0 };
     const pen = [board.x - 0.12 + 0.3 * wrote, board.y - 0.02 + 0.03 * Math.sin(p * 9) * writes, board.z + 0.2];
     let doc = doctor({ asks: ask, pulls, blind, cam: on, side: 0.1 * writes });
     doc = { ...doc, r: mixed(mixed(doc.r, [0.34, 0.98, 0.6], holds), [0.05, 1.42, 0.42], span(p, 3.1, 3.5, 3.75, 4.15)) };
@@ -203,7 +203,7 @@ const PLACES = [
     const firm = (s) => 0.07 * span(p, s - 0.2, s + 0.1, s + 0.9, s + 1.3);
     let a = yes(yes(FIRST, p, 2.0), p, 8.6);
     a = { ...a, tall: a.tall + firm(8.6) };
-    a = touch({ ...a, lean: a.lean + 0.25 * writes, down: a.down + 0.5 * writes }, 'l', pen, writes);
+    a = touch({ ...a, lean: a.lean + 0.1 * writes, down: a.down + 0.42 * writes }, 'l', pen, writes);
     a = touch(a, 'r', [board.x + 0.28, board.y - 0.12, board.z + 0.08], span(p, 12.4, 12.9, 17.1, 17.5));
     let b = yes(SECOND, p, 8.95);
     b = { ...b, tall: b.tall + firm(8.95), down: b.down + 0.35 * writes, side: b.side - 0.15 * writes };

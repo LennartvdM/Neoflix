@@ -28,7 +28,8 @@ const WAITS = 1.25;
 const ARRIVES = 3.5;
 /** Out of the hall by its middle, ahead of us; and across the place, along the front of it. */
 const walks = poses([
-  [0, { x: 0.02, z: -1.75, turn: -0.1 }], [0.3, { turn: 0 }], [WAITS + 0.35, { z: 2.1 }, ease.sine], [WAITS + 0.05, { turn: 0.1 }], [WAITS + 0.5, { turn: Math.PI / 2 }],
+  [0, { x: 0.02, z: -1.75, turn: -0.1 }], [0.3, { turn: 0 }], [WAITS + 0.35, { z: 2.85 }, ease.sine], [WAITS + 1.6, { z: 2.85 }], [WAITS + ARRIVES - 0.2, { z: 2.1 }, ease.sine], // (round the front of who has the phone)
+  [WAITS + 0.05, { turn: 0.1 }], [WAITS + 0.5, { turn: Math.PI / 2 }],
   [WAITS + 0.3, { x: 0.02 }], [WAITS + ARRIVES - 0.5, { x: -0.6 }, ease.sine], [WAITS + ARRIVES + 0.1, { x: 0.4 }, ease.in], [JOURNEY + 1.9, { x: 10.5 }, (k) => k],
 ]);
 const GONE = JOURNEY + 2;
@@ -96,7 +97,7 @@ export default function fork({ scene }) {
         if (from) {
           // From anywhere: to the front, and along.
           const k = seg(t, 0.1, WAITS + 0.45, ease.sine);
-          Object.assign(one, { x: mix(from.x, one.x, k), z: mix(from.z, 2.1, k) });
+          Object.assign(one, { x: mix(from.x, one.x, k), z: mix(from.z, one.z, k) });
           if (from.x < -7) one.turn = Math.PI / 2;
         }
         passes = one.x;

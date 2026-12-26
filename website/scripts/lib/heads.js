@@ -3,6 +3,7 @@
  *
  *   const { look } = heads({ THREE, HEAD });
  *   look(scene, camera, w, h, { full }) → [{ id, deep, px, shows, at }]     deep: 0 at the skin, 1 at its middle; px: how large the seam that shows is;
+ *                                          `clip`: the part of the picture that is shown (-1 to 1: left, foot, right, top)
  *                                          shows: how much of it (null: not asked, `full` false); at: where
  */
 const BLOCK = 24; // triangles at a time
@@ -90,7 +91,11 @@ export function heads({ THREE, HEAD }) {
   const cut = (m, x, y, z) => m.material.clippingPlanes?.some((p) => p.normal.x * x + p.normal.y * y + p.normal.z * z + p.constant < 0);
   const clippedBy = (o, x, y, z) => cut(o.m, x, y, z);
 
-  function look(scene, camera, w, h, { full = true, count = null } = {}) {
+  /** Round the very same point as that head, itself or what it is part of (hair): then it belongs to it. */
+  const same = (e, b) => Math.hypot(e[12] - b.ox, e[13] - b.oy, e[14] - b.oz) < 0.02 * b.r;
+  const worn = (o, b) => !o.i.head && (same(o.world.elements, b) || (o.n < 0 && !!o.m.parent && same(o.m.parent.matrixWorld.elements, b)));
+
+  function look(scene, camera, w, h, { full = true, count = null, clip = [-1, -1, 1, 1] } = {}) {
     const [balls, things] = [[], []];
     eye.setFromMatrixPosition(camera.matrixWorld);
     const high = (h / 2) * camera.projectionMatrix.elements[5]; // px of 1, at 1 away
@@ -103,7 +108,7 @@ export function heads({ THREE, HEAD }) {
       if (!i.head) return;
       const r = HEAD.r * big; v.set(e[12], e[13], e[14]); const far = v.distanceTo(eye); v.project(camera);
       const px = (high * r) / far;
-      if (v.z > 1 || px < 5 || Math.abs(v.x) > 1 + (px * 2) / w || Math.abs(v.y) > 1 + (px * 2) / h || clippedBy(o, e[12], e[13], e[14])) return;
+      if (v.z > 1 || px < 5 || v.x < clip[0] - (px * 2) / w || v.x > clip[2] + (px * 2) / w || v.y < clip[1] - (px * 2) / h || v.y > clip[3] + (px * 2) / h || clippedBy(o, e[12], e[13], e[14])) return;
       balls.push({ ...o, r, px });
     };
     const walk = (o) => {
@@ -124,7 +129,7 @@ export function heads({ THREE, HEAD }) {
         if (o.m === b.m && o.n === b.n) continue;
         const gx = o.x - b.ox, gy = o.y - b.oy, gz = o.z - b.oz, gr = o.r + bs; if (gx * gx + gy * gy + gz * gz > gr * gr) continue;
         if (o.i.on === b.m) continue; // it hangs from it
-        if (!o.i.head && Math.hypot(o.ox - b.ox, o.oy - b.oy, o.oz - b.oz) < 0.02 * b.r) continue; // round the very same point: worn
+        if (worn(o, b)) continue; // round the very same point: worn
         const mine = o.i.who && o.i.who === b.i.who;
         if (mine && (o.m.name === 'body' || o.m.userData.trunk)) continue;
         if (o.i.head && o.m.id * 1e4 + o.n < b.m.id * 1e4 + b.n && balls.some((x) => x.m === o.m && x.n === o.n)) continue; // the two of them once
@@ -171,7 +176,7 @@ export function heads({ THREE, HEAD }) {
       // Who can be in between at all.
       const [tx, ty, tz] = [eye.x - b.ox, eye.y - b.oy, eye.z - b.oz]; const away = Math.sqrt(tx * tx + ty * ty + tz * tz);
       between = b.between ??= things.filter((q) => {
-        if ((q.m === b.m && q.n === b.n) || q.i.on === b.m || (!q.i.head && Math.hypot(q.ox - b.ox, q.oy - b.oy, q.oz - b.oz) < 0.02 * b.r)) return false;
+        if ((q.m === b.m && q.n === b.n) || q.i.on === b.m || (worn(q, b))) return false;
         const [mx, my, mz] = [q.x - b.ox, q.y - b.oy, q.z - b.oz]; const along = (mx * tx + my * ty + mz * tz) / away; const wide = q.r + b.r * 1.2;
         return along > -wide && along < away + wide && mx * mx + my * my + mz * mz - along * along < wide * wide;
       });
@@ -187,7 +192,7 @@ export function heads({ THREE, HEAD }) {
         const [ex, ey, ez] = [eye.x - x, eye.y - y, eye.z - z];
         if ((x - b.ox) * ex + (y - b.oy) * ey + (z - b.oz) * ez < 0) continue; // on the far side of the head itself
         if (hidden(x, y, z, b)) continue;
-        v.project(camera); if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1) continue;
+        v.project(camera); if (v.x < clip[0] || v.x > clip[2] || v.y < clip[1] || v.y > clip[3]) continue;
         n += 1; const [sx, sy] = [(v.x * w) / 2, (v.y * h) / 2]; box[0] = Math.min(box[0], sx); box[1] = Math.min(box[1], sy); box[2] = Math.max(box[2], sx); box[3] = Math.max(box[3], sy);
       }
       return n ? { shows: n / some.length, px: Math.max(Math.hypot(box[2] - box[0], box[3] - box[1]), 3) } : { shows: 0, px: 0 };

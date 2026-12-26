@@ -22,7 +22,7 @@
  */
 import * as THREE from 'three';
 import { ON, crowded } from '../outline.js';
-import { HAIR, HEAD, INK, PALM, ROLE, capGeometry, hair, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
+import { HAIR, HEAD, INK, PALM, ROLE, beside, capGeometry, hair, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
 import { TIES } from '../ties.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, screenOf, strides } from '../carry.js';
@@ -49,9 +49,9 @@ const SEATS = ROWS.flatMap((z, n) => [-1, 0, 1, 2].map((i) => ({ x: HALL.x + (i 
 /** Beside it, whoever brought it. */
 const TELLS = { x: 0.02, z: -1.75 };
 /** The others: what it is on, how large, and how it is held; recording `take` is on it. */
-const TABLET = { x: -3.3, y: 0.74, z: 1.0, s: 0.27, rx: -0.62, take: 1 };
+const TABLET = { x: -3.3, y: 0.6, z: 1.3, s: 0.27, rx: -0.62, take: 1 };
 const PC = { x: -1.12, y: 1.3, z: -0.95, s: 0.4, turn: -0.12, take: 2 };
-const PHONE = { x: 3.12, y: 0.86, z: 2.3, s: 0.19, turn: 0.08, rx: -0.5, take: 3 };
+const PHONE = { x: 3.1, y: 0.7, z: 2.4, s: 0.19, turn: 0.08, rx: -0.5, take: 3 };
 /** Who watches: a mother and a doctor, one, and one with a coach. */
 const PAIR = [{ x: -4.02, z: 0.6, tone: '#d7e2f3', hair: HAIR.dark }, { x: -2.58, z: 0.55, tone: ROLE.doctor }];
 const ALONE = { x: -1.88, z: -0.1, y: 0.16, tone: ROLE.nurse };
@@ -138,8 +138,9 @@ function crowd(who) {
       caps.setMatrixAt(i, none);
       ties[i % ties.length].setMatrixAt(Math.floor(i / ties.length), none);
     }
-    put(hands, i * 2, ...onBody(l));
-    put(hands, i * 2 + 1, ...onBody(r));
+    const head = { x: Math.sin(look) * 0.05, y: HEAD.y - down * 0.04 + bob, z: Math.cos(look) * 0.03 + down * 0.09 };
+    put(hands, i * 2, ...beside(onBody(l), head));
+    put(hands, i * 2 + 1, ...beside(onBody(r), head));
   };
   g.done = () => [bodies, heads, caps, hands, ...ties].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
   return g;
@@ -266,8 +267,8 @@ export default function units({ scene }) {
       // The phone: far off; and then very near.
       const far = does('squints', 0.4, 1.3, 2.4, 3.0);
       const close = does('squints', 2.4, 3.2, T - 1.3, T - 0.4);
-      const reach = 0.36 * far - 0.27 * close;
-      phone.position.set(PHONE.x + HOLDS[0] * reach, PHONE.y + 0.12 * close + 0.012 * Math.sin(clock * 1.1 + 2), PHONE.z + HOLDS[1] * reach);
+      const reach = 0.36 * far - 0.1 * close;
+      phone.position.set(PHONE.x + HOLDS[0] * reach, PHONE.y + 0.03 * close + 0.012 * Math.sin(clock * 1.1 + 2), PHONE.z + HOLDS[1] * reach);
       phone.updateMatrix();
 
       // ── who watches ──
@@ -308,7 +309,7 @@ export default function units({ scene }) {
       const keys = (x) => grasp(sits, [PC.x - 0.28 + x, 0.67 + 0.02 * Math.sin(clock * 5 + x * 20) * types, PC.z + 0.4]);
       puts(2, sits, [PC.x, PC.y - 0.1, PC.z], { mine: 1, l: keys(-0.18), r: keys(0.18) });
       // And one with a phone.
-      const walker = { x: WALKER.x, z: WALKER.z, turn: Math.atan2(...HOLDS), lean: 0.2 - 0.5 * far + 0.4 * close };
+      const walker = { x: WALKER.x, z: WALKER.z, turn: Math.atan2(...HOLDS), lean: 0.2 - 0.5 * far + 0.15 * close };
       puts(3, walker, [phone.position.x, phone.position.y, phone.position.z], { mine: 3, l: grasp(walker, at(phone, 1, -0.3)), r: grasp(walker, a.set(0.5, -1.15, 0.05).applyMatrix4(phone.matrix).toArray()) });
       // Whoever teaches them looks along, and points at it.
       const coach = { x: COACH.x, z: COACH.z, lean: 0.2 + 0.25 * far };

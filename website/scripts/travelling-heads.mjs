@@ -104,9 +104,12 @@ const { outputFiles } = await build({
           const ours = camera.far === 80 && scene.children.some((o) => o.isMesh && o.material?.isShadowMaterial);
           if (ours ? renderer.covered : !camera.view?.enabled) return; // (what others film is the same work)
           done.add(scene); scene.updateMatrixWorld(); if (!camera.parent) camera.updateMatrixWorld();
-          const small = ours || renderer.covered ? 1 : 0.35; // (a recording on a screen)
+          // (A recording on a screen: that shows only a part of what was filmed, and small.)
+          const on_ = !ours && renderer.into?.scissorTest ? renderer.into : null;
+          const clip = on_ ? [on_.scissor.x / on_.width, on_.scissor.y / on_.height, (on_.scissor.x + on_.scissor.z) / on_.width, (on_.scissor.y + on_.scissor.w) / on_.height].map((x) => x * 2 - 1) : undefined;
+          const small = ours || renderer.covered ? 1 : on_ ? Math.min(1, (0.35 * on_.height) / on_.scissor.w) : 0.35;
           const t0 = performance.now();
-          const hits = look(scene, camera, STAGE.w * k * small, STAGE.h * k * small, { full: true, clock: t, count: (c) => { most = Math.max(most, c); } }); spent += performance.now() - t0;
+          const hits = look(scene, camera, STAGE.w * k * small, STAGE.h * k * small, { full: true, clip, count: (c) => { most = Math.max(most, c); } }); spent += performance.now() - t0;
           for (const r of hits) {
             const id = (ours ? '' : 'filmed: ') + r.id; if (!found.has(id)) found.set(id, []);
             found.get(id).push([t, r.deep, r.px, r.shows, r.at]);
