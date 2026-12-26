@@ -68,6 +68,7 @@
  *
  * These are Claude's words after the owner's outline, NOT the
  * researcher's. `h` is the sentence, `turn` its last, short half.
+ * `on` is the button: what you do next, in your own story (never a bare "On": beside a pause button that is a switch).
  * `mark` is the word that stands huge and faint behind it. The film
  * beside it (film/DIRECTION.md) shows who stands there and what the box
  * turns out to hold; `parts` names it: every practical
@@ -115,6 +116,7 @@ export const STORY = [
     mark: "They",
     h: "If only you could just hand it over.",
     turn: "Put into words, it blurs.",
+    on: "Find a way",
   },
   {
     id: "offer",
@@ -122,6 +124,7 @@ export const STORY = [
     mark: "Here",
     h: "The next best thing is simple.",
     turn: "“Would you wear this?”",
+    on: "Put it on",
   },
   {
     id: "rounds",
@@ -189,6 +192,7 @@ export const STORY = [
     h: "Pack up what you learned.",
     turn: "So others can use it too.",
     parts: ["Other groups.", "The community.", "Documentation."],
+    on: "Look further",
   },
   {
     id: "wider",
@@ -197,6 +201,7 @@ export const STORY = [
     h: "It isn’t only about surgery.",
     turn: "Film what you want to pass on.",
     parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
+    on: "Pass it on",
   },
   {
     id: "teach",
@@ -204,6 +209,7 @@ export const STORY = [
     mark: "Again",
     h: "Then others want to do it too.",
     turn: "Show them how. And it starts again.",
+    on: "Meet four units",
   },
   {
     id: "units",
@@ -212,6 +218,7 @@ export const STORY = [
     h: "Four units already do this.",
     turn: "Each in its own way. Ask them how.",
     parts: ["Leiden", "Vienna", "Philadelphia", "Melbourne"],
+    on: "Ask them",
   },
   {
     id: "fork",

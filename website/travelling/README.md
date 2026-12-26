@@ -314,7 +314,7 @@ pixels), not on the map. A walked cross-link is drawn on its own track
 
 - **On the way in there is almost no chrome**: the name, "Skip to the
   questions" (Esc does the same), and one button that says what to do
-  ("Scroll to walk on", then "On"). The panel is there but away, above
+  ("Scroll to walk on", then what you do next: "Put it on", "Take a door", `on` in places.js). The panel is there but away, above
   the stage, and inert.
 - **At the first question the panel comes down** across the top (the
   question, the units, the view switch, depth, the small matrix) and
