@@ -59,6 +59,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 236 · The line, everywhere; and five recordings (2026-12-26)
+
+- The line of 235 in the twenty-four pictures it had not been looked at in (every question at another unit, too): good in all, near, far, small and in a crowd. Nothing changed.
+- **Dead end:** `units` is twice as heavy as any other slide, as five recordings run in it. Fewer? No: each hospital has its own hands in it, that is what the slide says. How often the small ones are drawn is the engine's: passed on.
+- Merged: performance 3 (on a phone the recording on a screen is drawn every other frame, also while it is carried).
+
 ### 235 · A line as thick as they are (2026-12-26)
 
 The owner: "The outlibe stroke doesnt scale in distance/depth". Right: 3.4 px round everybody, whether they stood before us or at the end of the corridor. Whoever is far off was drawn with a felt pen.
