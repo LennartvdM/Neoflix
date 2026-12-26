@@ -59,6 +59,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 234 · Two lamps out, one shadow kept (2026-12-26)
+
+The performance session found that three.js makes every material anew for another *number of lamps*, took one out itself, and asked about two in our scenes.
+
+- **`shown`: gone.** With and without, side by side: a slightly softer shade at two people's feet, in two units, nothing in the others. The patch of light on the floor was drawn already, and stays.
+- **`kept`: nearly thrown away as well.** At twelve moments it showed once. But those began at two seconds, and the day is over by then: from 0.6 on its shadow swings right across the floor, and that *is* the day.
+  So the shadow stayed and the lamp went: `film/shade.js`, one plane on the floor that looks towards the light from every point and asks what is in the way (boards and balls). Compared at ten moments: the same sweep, a little softer at its far end.
+- Shader programs over the whole film: 236, then 194 (theirs), now **109**; 49 made while something moves, now 15. In `kept` one shadow less to draw as well.
+
+**Learnt:** before throwing something out, look at the moment it was made for.
+
 ### 233 · And who wanders about? (2026-12-26)
 
 232 was measured forwards, in one unit. A visitor goes back, skips, and asks all four. `travelling-memory.mjs --wander`: the story, every question at every unit with the fork in between, the
