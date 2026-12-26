@@ -304,8 +304,8 @@ export const QUESTIONS = [
     cells: [
       {
         h: "Doctors and nurses, together.",
-        from: ["own", "Toolbox 2.3"],
-        b: "We take thirty minutes every other week, at the nurses’ handover. There are about seventeen of us, the recorded staff among them.",
+        from: ["own", "Paper 4"],
+        b: "We take thirty minutes every other week, on an afternoon when nurses and doctors can both come. There are about seventeen of us, the recorded staff among them.",
         film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
       {

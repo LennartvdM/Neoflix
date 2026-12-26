@@ -66,6 +66,7 @@ The owner: "What if the capstrings are sprites. That may even look better as the
 - Now a string is flat: a knot and two ribbon ends that widen downward. Where it hangs is in the room (so it still goes over the back of a seat); how wide it is, and how far apart the ends are, is as you see it. So there are always two, and a knot (`ties.js`).
 - No loose sprites: they would each be a thing to draw. It is a few points in the cap itself, put in their place by the shader (`string` in `outline.js`, for every material at once). So it also works for who is melted into one mesh, in the crowds and in the shadows. No draw call more, no shader more, and a tenth of the triangles.
 - **Learnt:** the first flat one was the same arch in ribbon, and still a leg. What makes it a tie is the knot, and ends that start at it and get wider.
+- Also: Leiden's answer to "Who is in the room?" said "at the nurses' handover". That is an example in the toolbox (2.3); the paper on their own sessions (4) says an afternoon at which nurses and doctors could both come. Now it says that. The picture (some have to go, others come in) holds for that too. Found by the session of the wider site.
 - The strings of the masks are still tubes: they go round the head, and there that is right.
 
 ### 238 · Somebody is coming (2026-12-26)
