@@ -10,6 +10,27 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 8 · The later slides: hardly anything to win (2026-12-26)
+
+**From the owner**, passed on by the story's session: on the A25 "the only thing that loads slow is the start". That session is making an opening for it that is ready beforehand.
+
+**Expected** ("probably the best yet", round 7): what was done for the first slide, every later one drawn once in pieces while they look at the one before, takes the hitches out of the way there.
+**Measured first this time:** most slides have none to speak of. **Built all the same, and dropped:** 0 to 23% less time lost at a slide (within what it varies by), for up to 14 pieces and a second of extra
+work while somebody is looking.
+
+**What was wrong, and is not any more:** screens that come into sight together were all drawn in that one frame. My own rule, of rounds 3 and 5: "one that was not there a moment ago is drawn at once".
+Now each is drawn once beforehand, one per slide, while nothing is asked (`early` in `headcam.js`), and then they take turns like the others. The first frame of `units`, in software: 588 to 385 ms, all the time lost
+there 271 to 73. Each of the three slides before that has some 100 ms more to do, in a quiet moment.
+
+Also: `recorded` films its own room, and its shaders were prepared while its people were out of it (`prepare`): one shader less while something moves (14).
+
+**Compared:** 12 moments, frame by frame, not one pixel is another.
+
+**Not solved:** `recorded` stands still for 0.8 s at its sixth second, in software. It is not the screens and hardly the shaders: it is the first time the whole room is drawn as seen by one of its own cameras. It may well be
+this container's way of drawing. The panel on the phone would tell: the third number behind `recorded`.
+
+**Learnt:** the round before had promised this one. A promise in a log is a guess with a date on it: measure it before building.
+
 ## 7 · In pieces, in a corner (2026-12-26)
 
 **Expected:** `warms` draws everything of the first scene once before anybody comes, so that nothing has to be made the moment they appear. It was one block of two seconds: in three pieces, three of a third.
