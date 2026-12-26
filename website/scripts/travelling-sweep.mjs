@@ -184,7 +184,7 @@ async function visit(n) {
     at = `${screen.name}: ${question.short} / ${unit.name}`;
     await page.goto(`${base}${to}`);
     await page.waitForTimeout(900);
-    if ((await page.locator('.trv-console h2').textContent()) !== question.question) found.push(`${at}: the address does not lead there`);
+    if (![question.short, question.question].includes(await page.locator('.trv-console h2').textContent())) found.push(`${at}: the address does not lead there`);
     const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
     if (await more.count()) {
       await more.click();

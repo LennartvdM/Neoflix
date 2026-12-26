@@ -729,7 +729,7 @@ const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name
 export function signposts(q, u, seen = {}) {
   const next = nextAsk(seen, q);
   const other = [1, 2, 3].map((d) => roundHub(u, d)).find((j) => cellOf(q, j) && !seen[`${q}:${j}`]);
-  const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the wall' }];
+  const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the questions' }];
   ways[0].way = '↓'; // as one scrolls
   if (other != null) ways.push({ goto: `${q}:${other}`, tag: 'Same question', name: `Ask ${UNITS[other].name}`, way: '→', same: true });
   let right = STAGE.w - SIGN.inset;
