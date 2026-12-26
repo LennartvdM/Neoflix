@@ -384,6 +384,7 @@ const BEND = 0.17; // so far before and after the elbow the sleeve is round
 const PARTS = [7, 14, 20, 7]; // rings: out of the glove, forearm, elbow, upper arm
 const ALONG = PARTS.reduce((a, b) => a + b);
 const ROUND = 32;
+const [COS, SIN] = [Math.cos, Math.sin].map((f) => Float64Array.from({ length: ROUND + 1 }, (_, j) => f((j / ROUND) * Math.PI * 2)));
 const [d3, pole] = [v3(), v3()];
 /** Where the elbow is, for a wrist that is there. `wings`: how far it is lifted out to the side, 0 against the body. */
 export function elbow(side, shoulder, wrist, out, wings = 0.5) {
@@ -415,6 +416,41 @@ export function sleeve(cloth, side = 1) {
     idx.push(a, a + 1, a + ROUND + 1, a + 1, a + ROUND + 2, a + ROUND + 1);
   }
   geo.setIndex(idx);
+  const normal = new Float32Array(n * 3);
+  geo.setAttribute('normal', new THREE.BufferAttribute(normal, 3).setUsage(THREE.DynamicDrawUsage));
+  /** What `computeVertexNormals` does, on the bare numbers (and written out: with a list for every corner it was as slow): it took an eighth of all our own time. */
+  const rounds = () => {
+    normal.fill(0);
+    for (let i = 0; i < idx.length; i += 3) {
+      const a = idx[i] * 3;
+      const b = idx[i + 1] * 3;
+      const c = idx[i + 2] * 3;
+      const cx = pos[c] - pos[b];
+      const cy = pos[c + 1] - pos[b + 1];
+      const cz = pos[c + 2] - pos[b + 2];
+      const ax = pos[a] - pos[b];
+      const ay = pos[a + 1] - pos[b + 1];
+      const az = pos[a + 2] - pos[b + 2];
+      const x = cy * az - cz * ay;
+      const y = cz * ax - cx * az;
+      const z = cx * ay - cy * ax;
+      normal[a] += x;
+      normal[a + 1] += y;
+      normal[a + 2] += z;
+      normal[b] += x;
+      normal[b + 1] += y;
+      normal[b + 2] += z;
+      normal[c] += x;
+      normal[c + 1] += y;
+      normal[c + 2] += z;
+    }
+    for (let i = 0; i < normal.length; i += 3) {
+      const l = Math.sqrt(normal[i] ** 2 + normal[i + 1] ** 2 + normal[i + 2] ** 2) || 1;
+      normal[i] /= l;
+      normal[i + 1] /= l;
+      normal[i + 2] /= l;
+    }
+  };
   const m = new THREE.Mesh(geo, cloth);
   m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;
@@ -450,10 +486,11 @@ export function sleeve(cloth, side = 1) {
         const [point, folds] = [0.036 * Math.exp(-((s / 0.42) ** 2)), 0.017 * Math.exp(-((s / 0.85) ** 2)) * Math.cos(s * 9.5)];
         side_.copy(flat).addScaledVector(tan, -flat.dot(tan)).normalize();
         over.crossVectors(side_, tan);
+        const tight = 0.012 * Math.exp(-((s / 0.6) ** 2));
         for (let j = 0; j <= ROUND; j += 1) {
-          const a = (j / ROUND) * Math.PI * 2;
-          const [c, z] = [Math.cos(a), Math.sin(a)];
-          const rr = r + (c > 0 ? point * c * c : folds * c * c - 0.012 * Math.exp(-((s / 0.6) ** 2)) * c * c);
+          const c = COS[j];
+          const z = SIN[j];
+          const rr = r + (c > 0 ? point : folds - tight) * c * c;
           const o = (i * (ROUND + 1) + j) * 3;
           pos[o] = p.x + (over.x * c + side_.x * z) * rr;
           pos[o + 1] = p.y + (over.y * c + side_.y * z) * rr;
@@ -462,7 +499,7 @@ export function sleeve(cloth, side = 1) {
       }
     });
     geo.attributes.position.needsUpdate = true;
-    geo.computeVertexNormals();
+    rounds();
     // One seam, and nobody needs to see it.
     const nor = geo.attributes.normal;
     for (let r = 0; r <= ALONG; r += 1) {

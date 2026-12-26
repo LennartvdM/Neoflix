@@ -43,7 +43,8 @@ export const BACK = 2.4;
 const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
 
 export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  // (No samples of its own: whatever comes here was drawn on a sheet that has them, cel.js.)
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setClearAlpha(0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
@@ -61,7 +62,10 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   key.shadow.mapSize.set(shadows, shadows);
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 7, bottom: -5, near: 1, far: 28 });
   key.shadow.radius = (9 * shadows) / 2048;
-  key.shadow.blurSamples = 16;
+  // (As many as there are points under it: on a phone, with half the points, 16 looked at the same ones twice. And as many as
+  // the picture in the picture has there: with another number the program for it was looked up anew at every frame.)
+  const light = shadows < 2048;
+  key.shadow.blurSamples = light ? 10 : 16;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), hazed(new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 })));
@@ -80,6 +84,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   const building = makeBuilding();
   scene.add(building.group);
   renderer.localClippingEnabled = true;
+  renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
 
   const built = {};
@@ -87,9 +92,36 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     if (!built[name]) {
       built[name] = (scenes[name] || (() => ({ group: new THREE.Group(), journey: 1, still: 1, update() {} })))({ THREE, scene, camera });
       built[name].group.visible = false;
-      scene.add(built[name].group);
     }
     return built[name];
+  };
+  /** Who is not to be seen is not there at all: where everything in the room is, is worked out anew at every frame, also of what is hidden. */
+  const there = (s, yes) => {
+    s.group.visible = yes;
+    if (yes) s.onCard = true;
+    if (yes && !s.group.parent) scene.add(s.group);
+    else if (!yes && s.group.parent) s.group.removeFromParent();
+  };
+  const lately = []; // the last scenes that were on
+  /** Of the scenes that are far behind, nothing stays on the graphics card. They are still made: whoever comes back finds them as they were. */
+  const clearsUp = (next) => {
+    const near = new Set([next, now?.name, ...leaving.map((s) => s.name), ...lately]);
+    const [used, gone] = [new Set(), []];
+    const shapes = (root, to) => root.traverse((o) => o.geometry && to(o));
+    shapes(scene, (o) => used.add(o.geometry));
+    for (const name in built) {
+      const s = built[name];
+      if (near.has(name)) shapes(s.group, (o) => used.add(o.geometry));
+      else if (s.onCard) gone.push(s);
+      if (s.lens) shapes(s.lens.scene, (o) => used.add(o.geometry));
+    }
+    gone.forEach((s) => {
+      s.onCard = false;
+      shapes(s.group, (o) => {
+        if (!used.has(o.geometry)) o.geometry.dispose();
+        if (o.isInstancedMesh) o.dispose();
+      });
+    });
   };
   const spare = { hero: {}, cam: {}, point: new THREE.Vector3() };
   let now = null; // { name, unit, prev, start, since, from }: who is on, and since when
@@ -100,7 +132,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
   let opens = 0; // 0 where one is, 1 on the way
   let drew = null;
-  let shaded = false; // the shadows, in the last frame (`thrift`)
+  let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
+  let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
   let caught = null; // what `shown` was when the visitor moved on
   let dove = null; // on the way into someone's eyes: where the picture is, for whoever holds the camera next
   let frame = { x: 0, y: 0, h: 1 };
@@ -115,6 +148,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
   let asked = null; // of the machine: see `done`
   const api = {
     renderer,
+    world: () => scene, // (for scripts/travelling-memory.mjs)
     /**
      * The canvas is `w` by `h`; the frame the scenes are made for (5.6
      * high in it, see DIRECTION.md) has its middle at `x`, `y` and is
@@ -143,19 +177,26 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       key.shadow.autoUpdate = !yes;
       key.shadow.needsUpdate = true;
     },
+    /** Leaves something out, to see what it costs (perf.js); null: nothing any more. */
+    spares(what) {
+      renderer.spares = what;
+      key.shadow.autoUpdate = !renderer.thrift && !what?.shadow;
+      if (!what?.shadow) key.shadow.needsUpdate = true;
+    },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare(name) {
+      clearsUp(name);
       if (built[name]) return;
       const s = on(name);
       s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
       // Some scenes bring a light, and every material is made for the lights
       // there are: with the scene that is on beside it, and without.
-      s.group.visible = true;
+      there(s, true);
       renderer.compile(scene, camera);
       if (now) on(now.name).group.visible = false;
       renderer.compile(scene, camera);
       if (now) on(now.name).group.visible = true;
-      s.group.visible = false;
+      there(s, false);
       if (!s.lens) return;
       renderer.setRenderTarget(s.lens.target);
       renderer.compile(s.lens.scene, s.lens.camera);
@@ -219,6 +260,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         if (at === 'start' && built[now.name].put?.()) Object.assign(caught.hero, HOME, { x: -9.5, z: -2.5 });
       }
       const s = on(name);
+      if (lately.push(name) > 3) lately.shift();
       const end = at === 'end';
       if (!end) s.sets?.(unit);
       if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
@@ -270,8 +312,8 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
     },
     /** The one picture of a scene that tells it best, for who wants no motion. Gives the second it is of: from there it can go on. */
     still(name, unit) {
-      leaving.forEach((s) => (on(s.name).group.visible = false));
-      if (now && now.name !== name) on(now.name).group.visible = false;
+      leaving.forEach((s) => there(on(s.name), false));
+      if (now && now.name !== name) there(on(now.name), false);
       const s = on(name);
       const t = (typeof s.still === 'function' ? s.still(unit) : s.still) ?? s.journey + 2; // (in a unit there is another moment that tells it)
       leaving = [];
@@ -291,7 +333,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       building.draw(t);
-      s.group.visible = true;
+      there(s, true);
       // Back to it: who stands there comes along with the room, as they had left with it.
       const far = building.away(now.name) ?? 0;
       const rides = s.rides && t - now.start > t - now.from + 0.5;
@@ -327,7 +369,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
         const room = !along && !same && x != null && t - old.left < LEAVE * 2.5;
         const out = room ? +!(inSight(x) || old.holds) : clamp((t - old.left - wait) / (LEAVE - LEAVE * STAY));
         const was = on(old.name);
-        was.group.visible = out < 1;
+        there(was, out < 1);
         was.group.position.x = along ? 0 : (building.away(old.name) ?? 0);
         if (out < 1) was.update({ tells: {}, away: 0, trails, high: frame.h > frame.w, short: old.short, t: t - old.start, entered: t - old.from, unit: old.unit, to: now.name, prev: old.prev, since: Math.max(t - old.since, 0), prevSince: Math.max(t - (old.prevSince ?? old.since), 0), out: ease.io(out), left: true, clock: t, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
         return out < 1;
@@ -341,6 +383,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       // there is to see, the rest need not be there.
       const lenses = [now, ...leaving].map((o) => on(o.name).lens).filter((l) => l?.on);
       const inner = lenses[0];
+      renderer.films = false;
       inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
@@ -368,7 +411,7 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       hero.draw(shown.hero, t);
       stand.under(shown.hero, shown.hero.stand);
       blind.on(shown.hero);
-      building.group.visible = !whole;
+      building.group.visible = !whole && !renderer.spares?.building;
       floor.visible = !whole && key.castShadow;
       if (whole) hero.visible = stand.visible = blind.visible = false;
       camera.position.set(c.x, c.y, c.z);
@@ -379,15 +422,22 @@ export function makeStage(canvas, scenes, { shadows = 2048 } = {}) {
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      if (!key.shadow.autoUpdate) key.shadow.needsUpdate = !whole && (shaded = !shaded);
+      // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
+      if (!key.shadow.autoUpdate) {
+        const { films } = renderer;
+        shaded += 1;
+        key.shadow.needsUpdate = !whole && !renderer.spares?.shadow && (shaded > 3 || (shaded > 1 && (!films || filmed)));
+        if (key.shadow.needsUpdate) shaded = 0;
+        filmed = films;
+      }
       cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
     },
     dispose() {
       Object.values(built).forEach((s) => s.lens?.dispose());
-      scene.traverse((o) => {
+      [scene, ...Object.values(built).map((s) => s.group)].forEach((root) => root.traverse((o) => {
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());
-      });
+      }));
       scene.environment.dispose();
       cel.dispose();
       renderer.dispose();

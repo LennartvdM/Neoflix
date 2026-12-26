@@ -59,6 +59,43 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 233 · And who wanders about? (2026-12-26)
+
+232 was measured forwards, in one unit. A visitor goes back, skips, and asks all four. `travelling-memory.mjs --wander`: the story, every question at every unit with the fork in between, the
+story backwards, and all of that a second time (140 slides). **The second time round takes nothing more than the first**: 301 MB on the card at most, the page's own memory stands still at 276 MB.
+
+- What is cleared off the card three slides later is back as it was: eight places gone back to, with and without clearing, not a pixel different.
+- The page's own memory grows only while things are seen for the first time (90 to 275 MB). It is the next thing to look at, for the performance session.
+
+### 232 · "It slows down with every subsequent slide, and crashes" (2026-12-26)
+
+The owner, on a Galaxy A25: slow, slower with every slide, and "eventually crashes around five ish slides in … it also suggests poor memory management". It did.
+
+**Measured** (`scripts/travelling-memory.mjs`, new: every picture and list that is asked of the graphics card, counted for as long as it is there). A phone's window, MB on the card:
+
+| after slide | 1 | 3 | 4 (`rounds`) | 6 (`desk`) | all 24 |
+| --- | --- | --- | --- | --- | --- |
+| before | 113 | 111 | 1,817 | 3,001 | never got there |
+| now | 100 | 99 | 144 | 194 | 249 at most |
+
+- **The leak.** Everything is drawn on a sheet first, four samples to a pixel (`cel.js`), and there was one for every *size* there had ever been, for good. The picture through the doctor's eyes takes as many pixels as it covers; in a window higher than wide the film grows on the way and shrinks on arrival, so that was another size at every frame. In a wide window the size stands still: nobody saw it here. Now that picture always has the window's own size, and a sheet nobody draws on is thrown away.
+- **Twice as heavy as needed.** The pictures had four samples as well (they only get a finished sheet laid into them), a depth they never used, and two bytes a colour. So did the canvas itself. One byte in the colours of a screen does it: old against new, 60 moments, no pixel visibly different.
+- **Who is not on, is not there.** Every scene that had ever been built stayed in the world, hidden, and where all its things are was worked out at every frame. They are taken out now; and of who is three slides behind, nothing stays on the card.
+- **A phone begins thrifty** (`pace.js`): the shadows every other frame from the start, not after it has faltered for two seconds.
+- In the build now, over all 24.
+
+**Not known:** how fast it is on the phone itself. The crash had a cause that is gone; the slowness partly. The rest is for a session of its own (the owner, the same day: "add a performance session … with a heartbeat … allowed to do anything, even rust, webassembly. We could virtualise characters that are passed by quickly and add concessions based on device strength").
+
+**Learnt:** I had weighed what one frame costs (160, 199) and never what stays behind after it. And the leak was only there in the shape of window I look at least.
+
+### 231 · The signpost asks too (2026-12-26)
+
+After 229 and 230 one place was left that sent you on with a name: the signpost beside an answer ("Next: Keeping it"). It says the question now, "How long do you keep it?". So from the wall to the last answer it is always the question that invites, and the name that says where you are (the bar, the route).
+
+- A question is twice as long as a name, and the width of a sign was counted per letter for names: half of it stood empty, and at 1440 "Ask Vienna" was pushed over somebody's feet. One smaller number for all letters cut off "What do you record?" (three wide letters). Now an i counts for less than a w (`wide` in `world.js`): all eight fit in four windows, and the feet are free.
+
+**Learnt:** names say where you are, questions say where you could go.
+
 ### 230 · A wall of questions (2026-12-26)
 
 "What do you want to ask them?", and then nine rooms called "Keeping it", "Your team" and "The room". What 229 did for the answers, for the wall: every room now says the question as one asks it. The ninth: "How do we start?".

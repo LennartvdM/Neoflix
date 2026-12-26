@@ -725,11 +725,13 @@ export const linkOf = (q, i) => LINKS.find((l) => (l.a === q && l.b === i) || (l
  * said: bookkeeping, in the middle of a story. The map still has those tracks.)
  */
 export const SIGN = { h: 58, inset: 26, gap: 12, from: 2 };
-const signWidth = (tag, name) => Math.round(64 + Math.max(tag.length * 8.9, name.length * 10.4));
+/** How wide a name is, about: an i takes half the room of an a, and an m or a w half as much again. */
+const wide = (name) => [...name].reduce((all, c) => all + (/[iljtfrI .,'?!]/.test(c) ? 6.4 : /[mwMW]/.test(c) ? 14.5 : 10.3), 0);
+const signWidth = (tag, name) => Math.round(66 + Math.max(tag.length * 8.9, wide(name)));
 export function signposts(q, u, seen = {}) {
   const next = nextAsk(seen, q);
   const other = [1, 2, 3].map((d) => roundHub(u, d)).find((j) => cellOf(q, j) && !seen[`${q}:${j}`]);
-  const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].short } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the questions' }];
+  const ways = [next != null ? { goto: `${next}:${u}`, tag: 'Next', name: QUESTIONS[next].question } : { goto: `s:${FORK}`, tag: 'That was all eight', name: 'Back to the questions' }];
   ways[0].way = '↓'; // as one scrolls
   if (other != null) ways.push({ goto: `${q}:${other}`, tag: 'Same question', name: `Ask ${UNITS[other].name}`, way: '→', same: true });
   let right = STAGE.w - SIGN.inset;

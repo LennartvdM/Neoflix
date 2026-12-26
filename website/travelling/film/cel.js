@@ -18,6 +18,14 @@
  *   const cel = drawn(renderer)
  *   cel.render(scene, camera, target)   to the window, or into a picture (headcam.js)
  *   cel.lines = false                   without the line round things: for who has a slow machine. People keep theirs (outline.js)
+ *   picture(w, h)                       a picture to draw into
+ *
+ * MEMORY. All of it is drawn on a sheet first, four samples to a pixel: some 40 bytes of each. A window full of that is
+ * 40 MB on a phone, so there is one of a size and no more, and one that nobody has drawn on for a while is thrown away.
+ * (Until 2026-12-26 there was one for every size there had ever been, for good. In a window higher than wide the size changed
+ * at every frame of a journey: 3 GB after six slides. The owner, on a Galaxy A25: "slows down with every subsequent slide and
+ * eventually crashes". `scripts/travelling-memory.mjs` watches it.) What is drawn on a sheet and laid into a picture needs no
+ * samples there, nor depth; and in the colours of a screen a byte is enough, half of what it took.
  */
 import * as THREE from 'three';
 import { TELLS, telling } from './haze.js';
@@ -42,6 +50,11 @@ if (!chunk.celDone) {
 ${chunk.opaque_fragment}`;
 }
 
+/** To draw a scene into (`cel.render`), and to be shown on something: as light as it can be. */
+export const picture = (w, h) => new THREE.WebGLRenderTarget(w, h, { colorSpace: THREE.SRGBColorSpace, depthBuffer: false });
+/** A sheet nobody has drawn on for so many frames goes; `soon`, when another size is asked for. */
+const STALE = { ever: 90, soon: 3 };
+
 export function drawn(renderer) {
   const looks = new THREE.ShaderMaterial({
     depthTest: false,
@@ -56,6 +69,7 @@ export function drawn(renderer) {
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
         c.rgb=min(c.rgb,c.a); // (at an edge: never brighter than it is there)
+        if(much<=0.||c.a<=0.){ gl_FragColor=c; return; } // (where nothing is there is no line either: on a phone half of the window)
         float d=at(vec2(0.)); float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
         float e=0.; float lim=.07+.006*z;
@@ -73,23 +87,33 @@ export function drawn(renderer) {
   const page = new THREE.Scene().add(quad);
   const eye = new THREE.Camera();
   const rough = {};
+  let frames = 0;
+  const drops = (after) => Object.entries(rough).forEach(([key, o]) => {
+    if (frames - o.used <= after) return;
+    o.depthTexture.dispose();
+    o.dispose();
+    delete rough[key];
+  });
   /** What it is drawn on first. For the window in its own colours, so what is see-through mixes as it would there. */
   const sheet = (w, h, target) => {
-    const key = target ? `${w},${h}` : 'window';
+    const samples = renderer.spares?.samples ? 0 : 4;
+    const key = (target ? `${w},${h}` : 'window') + (samples ? '' : ' bare');
     let o = rough[key];
     if (!o) {
-      o = rough[key] = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: target ? THREE.HalfFloatType : THREE.UnsignedByteType, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
+      drops(STALE.soon);
+      o = rough[key] = new THREE.WebGLRenderTarget(w, h, { samples, colorSpace: THREE.SRGBColorSpace, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
       if (!target) {
         o.isXRRenderTarget = true;
-        o.texture.colorSpace = THREE.SRGBColorSpace;
         o.texture.internalFormat = 'RGBA8'; // and not converted once more by the machine
       }
     }
     o.setSize(w, h);
+    o.used = frames;
     return o;
   };
   const size = new THREE.Vector2();
-  const lines = outlines();
+  // One set for the window and one for the picture in it: that has a haze of its own (fog), and with one set for both every program was looked up anew, twice a frame.
+  const [out, in_] = [outlines(), outlines()];
   /** How high the frame is in the picture, in real px. */
   const tall = (camera) => (camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
   const api = {
@@ -109,23 +133,16 @@ export function drawn(renderer) {
       };
       if (target) only(target);
       telling.value = api.lines ? 1 : 0;
-      if (!api.lines) {
-        renderer.setRenderTarget(target);
-        if (target) renderer.clear();
-        lines.round(scene, size, tall(camera)); // (whoever is there keeps theirs: the owner's)
-        renderer.render(scene, camera);
-        lines.off();
-        return;
-      }
       const o = sheet(size.x, size.y, target);
       if (target) only(o);
       renderer.setRenderTarget(o);
       renderer.clear();
-      lines.round(scene, size, tall(camera));
+      const lines = target ? in_ : out;
+      if (!renderer.spares?.round) lines.round(scene, size, tall(camera));
       renderer.render(scene, camera);
       lines.off();
       const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
-      u.much.value = much;
+      u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);
@@ -135,13 +152,17 @@ export function drawn(renderer) {
       if (!target) u.ink.value.convertLinearToSRGB();
       renderer.setRenderTarget(target);
       renderer.render(page, eye);
+      if (target) return;
+      frames += 1;
+      drops(STALE.ever);
     },
     dispose() {
       Object.values(rough).forEach((o) => {
         o.depthTexture.dispose();
         o.dispose();
       });
-      lines.dispose();
+      out.dispose();
+      in_.dispose();
       looks.dispose();
       quad.geometry.dispose();
     },

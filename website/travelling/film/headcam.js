@@ -39,6 +39,7 @@
  */
 import * as THREE from 'three';
 import { TRACE } from './trace.js';
+import { picture } from './cel.js';
 import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
@@ -244,6 +245,16 @@ function recorder(outer) {
   key.shadow.blurSamples = 10;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
+  /** On a phone a picture on a screen is some 150 px wide: a quarter of the points will do for its shadows. Each its own sheets, so none is made anew. */
+  const sheets = [{ size: 1024, map: null, mapPass: null }, { size: 512, map: null, mapPass: null }];
+  let sheet = sheets[0];
+  const shades = (next) => {
+    if (next === sheet) return;
+    Object.assign(sheet, { map: key.shadow.map, mapPass: key.shadow.mapPass });
+    sheet = next;
+    Object.assign(key.shadow, { map: sheet.map, mapPass: sheet.mapPass, radius: (5 * sheet.size) / 1024 });
+    key.shadow.mapSize.set(sheet.size, sheet.size);
+  };
   const fill = new THREE.DirectionalLight('#dbe6ff', 0.5);
   fill.position.set(3, 2, 4);
   const room = new THREE.Group();
@@ -289,7 +300,6 @@ function recorder(outer) {
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
 
-  const shot = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
   const seen = (target, i) => ({
     voice: { value: 0 },
     blur: { value: 0 }, // a thought put into words (thinker.js, `same`)
@@ -318,7 +328,7 @@ function recorder(outer) {
     line: { value: new THREE.Color(INK.iris) },
     lit: { value: 1 },
   });
-  const targets = [shot(4, 4), shot(...SMALL), shot(...SMALL), shot(...SMALL), shot(...SMALL)];
+  const targets = [picture(4, 4), ...[1, 2, 3, 4].map(() => picture(...SMALL))];
   // Out of focus is a coarser picture of it.
   Object.assign(targets[THOUGHT].texture, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const panes = targets.map((target, i) => new THREE.Mesh(
@@ -591,7 +601,9 @@ function recorder(outer) {
     const least = look.all.value < 1 ? [SCREEN.w, SCREEN.h].map((v) => (0.51 * v) / unit) : [0, 0];
     const [x, y] = [Math.max(stage.x, least[0]), Math.max(stage.y, least[1])];
     const [w, h] = [x + Math.max(stage.w - stage.x, least[0]), y + Math.max(stage.h - stage.y, least[1])];
-    const s = [Math.max(4, Math.round(w * ratio)), Math.max(4, Math.round(h * ratio))];
+    // As many pixels as the window has, however much of the room there is on them: that changes all along a journey, and every other size is another
+    // set of sheets (cel.js). As large as the window (`all`) it is exactly those.
+    const s = [Math.max(4, Math.round(stage.w * ratio)), Math.max(4, Math.round(stage.h * ratio))];
     if (size !== s.join()) {
       size = s.join();
       targets[0].setSize(...s);
@@ -750,6 +762,8 @@ function recorder(outer) {
     /** `need`: which of the four are to be seen; `first`: the first of them at every frame. */
     record(renderer, cel, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
       frame = { ...stage, ratio };
+      if (renderer.spares?.picture) return;
+      key.shadow.autoUpdate = !renderer.spares?.shadow;
       key.castShadow = shadows;
       turn4 += 1;
       panes.forEach((o, i) => (o.material.uniforms.voice.value = i ? clock : now.clock));
@@ -767,6 +781,8 @@ function recorder(outer) {
         }
         if (!due && Math.abs(clock - last[n]) < 0.12) return;
         last[n] = clock;
+        renderer.films = true; // (this frame has that to draw: stage.js)
+        shades(sheets[renderer.light && (n || look.all.value <= 0) ? 1 : 0]);
         aim(n, stage, ratio);
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
@@ -777,6 +793,7 @@ function recorder(outer) {
     },
     dispose() {
       made.delete(outer);
+      sheets.forEach((o) => o !== sheet && (o.map?.depthTexture?.dispose(), o.map?.dispose(), o.mapPass?.dispose()));
       targets.forEach((o) => o.dispose());
       panes.forEach((o) => o.material.dispose());
       scene.traverse((o) => {

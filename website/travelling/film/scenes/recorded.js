@@ -58,6 +58,7 @@
  */
 import * as THREE from 'three';
 import { TRACE } from '../trace.js';
+import { picture } from '../cel.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { headcam } from '../headcam.js';
 import { BOX, HOME, makeHero } from '../hero.js';
@@ -628,11 +629,11 @@ export default function recorded({ scene }) {
   // ── what they see ──
   const beams = [0, 1, 2, 3, 4].map(() => beam());
   room.add(...beams);
-  const targets = Array.from({ length: MANY }, () => new THREE.WebGLRenderTarget(768, 512, { type: THREE.HalfFloatType, samples: 4 }));
+  const targets = Array.from({ length: MANY }, () => picture(768, 512));
   const panes = targets.map((o) => pane(o));
   group.add(...panes);
   // The one we are in: as large as the window.
-  const wide = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+  const wide = picture(4, 4);
   const filled = whole(wide);
   group.add(filled);
   let window_ = null; // the stage's, as it was last recorded for
