@@ -205,6 +205,8 @@ const PLACES = [
 ];
 /** Where the calendars stand: the two of Philadelphia, Melbourne's; and Melbourne's cake. */
 const [FIRST, SECOND, LONG] = [{ x: -0.62, z: -0.35, ry: 0 }, { x: 3.15, z: -0.2, ry: -0.12 }, { x: -2.4, z: -0.7, ry: 0.12 }];
+/** From where on one that stands on the left is on its way up (the one it takes over from is down by then), and how deep it goes. */
+const [UP, DEEP] = [[0.5, 0.97], 3.4];
 const CAKE = { x: 2.85, z: 1.15, y: 0.72 };
 const layout = (unit, u) => ({ back: 1, dim: 0, rest: 0, ...PLACES[unit](u) });
 const only = (unit, n) => (unit === n ? 1 : 0);
@@ -329,6 +331,8 @@ export default function kept({ scene }) {
   const long = makeCalendar({ word: 'YEAR', heads: upTo(YEARS), y: 1.65 });
   [first, second, long].forEach((o) => o.scale.setScalar(1.22));
   const says = balloon();
+  const floor = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.001)]; // (`rises`: under it there is nothing to see)
+  [first, long].forEach((c) => c.traverse((o) => o.material && Object.assign(o.material, { clippingPlanes: floor })));
   group.add(first, second, long, says);
   const parents = [-1, 1].map((side) => {
     const p = person({ tone: '#d7e2f3', size: 0.84, hair: side < 0 ? HAIR.dark : HAIR.fair, bun: side < 0 });
@@ -388,6 +392,12 @@ export default function kept({ scene }) {
     o.position.set(x + far + (7.5 + Math.max(-x, 0)) * (1 - k), 0, z); // (what stands on the left has further to go before it is out of the window)
     o.rotation.y = ry;
   };
+  /** What stands left of the recording does not roll: it would have to go behind it, past whatever else is on its way. It comes up out of the floor, and goes down into it. */
+  const rises = (o, { x, z, ry }, k, now) => {
+    rolls(o, { x, z, ry }, 1, now);
+    o.visible = k > UP[0] && now.out < 0.99;
+    o.position.y = -DEEP * (1 - seg(k, ...UP, ease.sine));
+  };
 
   return {
     group,
@@ -417,6 +427,9 @@ export default function kept({ scene }) {
         free = clamp((round - 0.32 * old.rest) / (1 - 0.32 * old.rest));
         const own = blend(old.hero, there.hero, free);
         there = { ...blend(old, there, round), hero: own };
+        // Melbourne's calendar stands where the second recording was: the one is gone before the other comes.
+        if (unit === 3) there.copy.s = old.copy.s * (1 - seg(round, 0, UP[0], ease.sine));
+        if (prev === 3) there.copy.s = layout(unit, run(unit)).copy.s * seg(round, UP[0], 1, ease.sine);
       }
       const at = blend({ back: 1, dim: 0, rest: 0, ...WAIT, copy: { ...there.copy, ...WAIT.copy } }, there, come);
       const how = (n) => (prev === null ? only(unit, n) : mix(only(prev, n), only(unit, n), round)) * come;
@@ -569,7 +582,7 @@ export default function kept({ scene }) {
       const again = other ? [7.3, 11.2] : [11.2, 10.1]; // when each begins again
       const land = other ? 7.1 : 9.9; // when the parents have said yes
       [[first, FIRST, FEW], [second, SECOND, MANY]].forEach(([o, where, n], i) => {
-        rolls(o, where, inP, now);
+        (i ? rolls : rises)(o, where, inP, now);
         const d = clamp(days, 0, n - 1) * (1 - seg(lap, again[i], again[i] + 0.9, ease.sine));
         o.day(d, { per: DAY, on: lap < again[i] ? Math.max(days - n + 1, 0) * DAY : 9 });
       });
@@ -610,7 +623,7 @@ export default function kept({ scene }) {
         grow(c, there_);
         c.flame.scale.set(1, 1.35 + 0.12 * Math.sin(clock * 7 + i * 2), 1).multiplyScalar(Math.max(seg(mel, from + 0.3, from + 0.5) * (1 - seg(blows, i / 9, i / 9 + 0.2)), 0.001));
       });
-      rolls(long, LONG, inM, now);
+      rises(long, LONG, inM, now);
       long.day(year * (1 - seg(mel, 13, 13.8, ease.sine)), { per: 0.85, on: Math.max(mel - 6.05, 0) });
       rolls(cake, { ...CAKE, ry: 0 }, inM, now);
       // Somebody has to stay with it.

@@ -59,6 +59,37 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 222 · "What do you record?" comes with its recording, and gives it on (2026-12-26)
+
+**Looked at:** all 56 ways from question to question, eight moments each (Leiden). Nobody through anybody, nothing that jumps.
+
+**Seen, twice the same place:**
+- From there to another question the large screen went pale for a third of a second: its own pictures were gone before the next one was there. **Now** they stay until the next is up behind them (0.8 to 1.25 s; `goes`), and only
+  the lines of the cameras, and a picture still on its way to the screen, go at once (`quits`). From inside a camera too.
+- From the *fork*, so by the way that most people come, and by its address: he wheeled in an **empty** screen, for five seconds, and then the recording was on it from one picture to the next. **Now** it comes up in the first second,
+  as at the other seven (looked at: they had it).
+
+**Learnt:** `film.take()` says how much of the recording was gone where it came from: from a place without one that is all of it, and it stayed so. The strips of this question always began at the question before it, and there it was fine.
+Begin where the visitor begins: at the fork.
+
+### 221 · The calendars at "Kept for" (2026-12-26)
+
+**Looked at:** from one unit to the next, all 24 (0.05 s). The last kind of way that had not been filmed finely.
+
+**Seen:** at "Kept for", a calendar came in from the right and went behind the large screen to its place on the left; and from Philadelphia to Melbourne three calendars went past each other, to end up with one.
+**Now** what stands left of the recording comes up out of the floor on its own spot, and goes down into it (`rises` in kept.js), as the hall does in *room*; the right one still rolls, on its own side. Melbourne's stands where the
+second recording was: that is gone before it comes, and the other way round (`UP`).
+
+**Learnt:** the floor hides nothing, it is only its shadows: what goes under it needs a plane that cuts it off (room.js, building.js). Without it the calendar hung there below the picture.
+
+### 220 · Back up through the story (2026-12-26)
+
+**Looked at:** the fourteen steps back in the story, eight moments each (0.05 s): nobody through anything, no empty screen, nothing that jumps. And in one go from the fork
+to the peer: who and what you pass is another each time. **Nothing changed.**
+
+**Dead end:** a large screen that floats next to its own pole, from the fork back to *units*. Only in a strip with steps of 0.1; at 0.05, in five different visits, it hangs where it should. What a strip
+shows in a journey is not to be believed before it has been filmed finely.
+
 ### 219 · A screen that went blank as you left (2026-12-26)
 
 **Looked at:** the ways back to the fork, from all nine places, as 218 did for the ways out. Nobody in or under a room, and the numbered doors only where they fit.
