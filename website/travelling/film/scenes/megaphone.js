@@ -11,7 +11,7 @@ import { INK, clay, grow, mesh, pill } from '../kit.js';
 const BIG = 1.28;
 const LONG = 0.42; // from where it is held to its mouth
 /** Where it stands, and so where a hand has to be to take it. */
-export const STANDS = [1.72, (LONG + 0.03) * BIG, -0.02];
+export const STANDS = [1.6, (LONG + 0.03) * BIG, -0.4];
 
 /** Where there is none. */
 export const NO_HORN = { k: 0, up: 0, ry: 0, at: STANDS };

@@ -125,7 +125,7 @@ function firstlook(room) {
     stands(him, clock, 21, { x: -0.12 + 0.06 * near, z: 0.1 - 0.42 * lets, turn: 1.15 - 0.1 * lets, look: -1.5 * sees * (1 - lets), down: 0.12, lean: 0.22 + 0.2 * near, free: 1 - sees });
     const comes = h * seg(k, 0.1, 1.0, ease.sine);
     const looks = span(k, 0.95, 1.2, 1.6, 1.9);
-    stands(other, clock, 22, { x: mix(-2.35, -0.95 + 0.28 * lets, comes), z: 0.24, turn: 1.35, look: 0.15, lean: 0.35 * comes, tall: 1 + 0.12 * h * looks, roll: 0.05 * Math.sin(k * 9) * span(k, 0.05, 0.2, 0.9, 1.05), free: 1 - h });
+    stands(other, clock, 22, { x: mix(-2.35, -1.1 + 0.2 * lets, comes), z: 0.24, turn: 1.35, look: 0.15, lean: 0.35 * comes, tall: 1 + 0.12 * h * looks, roll: 0.05 * Math.sin(k * 9) * span(k, 0.05, 0.2, 0.9, 1.05), free: 1 - h });
     other.visible = comes > 0.01;
   };
 }
@@ -134,7 +134,7 @@ function theRoom(room) {
   const screen = at(panel(1.75, 1.0), 0, 1.38, -0.5);
   const all = [ROLE.nurse, ROLE.doctor, ROLE.guide, ROLE.other, '#a5b4f5'].map((tone) => person({ tone }));
   room.add(screen, ...all);
-  const X = [-0.62, 0, 0.62, -1.24, 1.24];
+  const X = [-0.62, 0, 0.62, -1.24, 1.24]; // (every other one a little nearer: side by side their heads do not fit)
   return (clock, h, k) => {
     screen.plays(clock);
     all.forEach((p, i) => {
@@ -144,7 +144,7 @@ function theRoom(room) {
       // Who sits there makes some room, with a small hop.
       const moves = late ? 0 : h * span(k, 0.55, 0.75, 0.8, 1.05);
       const hi = i < 3 ? h * span(k, 0.6 + 0.35 * (i === 2), 0.9 + 0.35 * (i === 2), 1.7, 2.1) : 0;
-      stands(p, clock, 31 + i, { x: X[i] * (1 + 0.06 * h) + (late ? side * 1.0 * (1 - comes) : 0), y: 0.07 * moves, z: 0.3 + (i % 2 ? 0.02 : 0.08), turn: Math.PI + 0.12 * X[i] + (late ? side * 1.2 * (1 - seg(comes, 0.75, 1)) : 0), look: hi * (i === 0 ? 1.1 : i === 2 ? -1.1 : 0), down: -0.15, size: 0.74 });
+      stands(p, clock, 31 + i, { x: X[i] * (1 + 0.06 * h) + (late ? side * 1.0 * (1 - comes) : 0), y: 0.07 * moves, z: i === 0 || i === 2 ? 0.2 : 0.42, turn: Math.PI + 0.12 * X[i] + (late ? side * 1.2 * (1 - seg(comes, 0.75, 1)) : 0), look: hi * (i === 0 ? 1.1 : i === 2 ? -1.1 : 0), down: -0.15, size: 0.74 });
       p.visible = comes > 0.01;
     });
   };
@@ -246,8 +246,8 @@ function shown(room) {
     const edge = (side, y) => [0.52 + side * 0.45 * Math.cos(turn), y, 0.1 - side * 0.45 * Math.sin(turn)];
     const leans = h * seg(k, 1.0, 1.6);
     stands(him, clock, 73, { x: 1.05, z: -0.42, turn: -0.75 + 0.1 * turns, look: -0.25 * turns, down: 0.15 * (1 - turns), free: 0.4, r: [[h * span(k, 0.05, 0.25, 1.2, 1.5), edge(1, 0.72)]] });
-    stands(one, clock, 71, { x: -1.02, z: 0.12, turn: 1.2, look: -0.1, down: 0.1, lean: 0.35 * leans, tall: 1 + 0.03 * leans });
-    stands(two, clock, 72, { x: -0.46, z: -0.42, turn: 1.05, lean: 0.25 * leans, free: 1 - leans, l: [[leans, [-0.86, 0.62, -0.1]]] });
+    stands(one, clock, 71, { x: -1.12, z: 0.2, turn: 1.2, look: -0.1, down: 0.1, lean: 0.35 * leans, tall: 1 + 0.03 * leans });
+    stands(two, clock, 72, { x: -0.38, z: -0.32, turn: 1.05, lean: 0.25 * leans, free: 1 - leans, l: [[leans, [-0.86, 0.62, -0.1]]] });
   };
 }
 /**
@@ -315,7 +315,7 @@ function yours(room) {
     const again = h * span(k, 1.3, 1.55, 1.6, 1.95) + h * span(k, 3.0, 3.25, 3.3, 3.65);
     const [turns] = settles(clock, { seed: 14, every: [2, 5], takes: 0.7 });
     // (Beside the head: before it, it was an eye.)
-    const where = [0.02 + 0.6 * gives, 0.62 + 0.16 * gives + 0.07 * again, 0.34 + 0.32 * gives + 0.12 * again];
+    const where = [0.02 + 0.6 * gives, 0.62 + 0.16 * gives + 0.07 * again, 0.52 + 0.2 * gives + 0.12 * again];
     at(cam, ...where);
     cam.rotation.set(-0.15 + 0.1 * gives, 0.35 * turns * (1 - gives), 0.05 * Math.sin(clock * 1.7));
     cam.scale.setScalar(1.15 + 0.4 * gives);

@@ -174,6 +174,23 @@ const found = [];
 const jobs = SCREENS.map(({ some }) => QUESTIONS.flatMap((question, q) => UNITS.map((unit, u) => ({ question, unit, to: addressOf(q, u), skip: some && u !== 0 && u !== 1 + (q % 3) }))).filter((job) => !job.skip));
 let visited = 0;
 
+/** All there is at a place, at once: set by hand on the map; where the film plays, by the space bar. */
+async function deepest(page) {
+  const set = page.locator('.trv-console__depth button');
+  if (!(await set.count())) {
+    await page.evaluate(() => document.activeElement?.blur());
+    for (let i = 0; i <= DEPTHS.length; i += 1) await page.keyboard.press(' ');
+    return;
+  }
+  const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
+  if (await more.count()) {
+    await more.click();
+    await page.waitForTimeout(500);
+  }
+  await set.nth(DEPTHS.length - 1).click({ force: true });
+  if (await more.count()) await more.click();
+}
+
 async function visit(n) {
   const screen = SCREENS[n];
   const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch }, screen.film);
@@ -185,13 +202,7 @@ async function visit(n) {
     await page.goto(`${base}${to}`);
     await page.waitForTimeout(900);
     if (![question.short, question.question].includes(await page.locator('.trv-console h2').textContent())) found.push(`${at}: the address does not lead there`);
-    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
-    if (await more.count()) {
-      await more.click();
-      await page.waitForTimeout(500);
-    }
-    await page.locator('.trv-console__depth button').nth(DEPTHS.length - 1).click({ force: true });
-    if (await more.count()) await more.click();
+    await deepest(page);
     await page.mouse.move(screen.width / 2, screen.height - 3);
     await page.waitForTimeout(2300);
     // On a busy machine the cards are still sliding out by then.
@@ -274,6 +285,28 @@ async function swipe() {
       const at = await page.evaluate(() => window.location.search);
       if (at !== to) found.push(`swipe: it ends at ${at}, not at ${to}`);
     }
+    // "As published" is a page: there the same swipe scrolls it, and goes nowhere.
+    const was = await page.evaluate(() => window.location.search);
+    await page.locator('.trv-console__more').click();
+    await page.waitForTimeout(500);
+    await page.locator('.trv-console__switch button').last().click();
+    await page.waitForTimeout(1200);
+    await send('touchStart', 190, 480);
+    for (let k = 1; k <= 20; k += 1) {
+      await send('touchMove', 190, 480 - k * 14);
+      await page.waitForTimeout(16);
+    }
+    await send('touchEnd');
+    await page.waitForTimeout(500);
+    if (!(await page.evaluate(() => [...document.querySelectorAll('.trv-docs, .trv-docs > *')].some((e) => e.scrollTop > 100)))) found.push('swipe: the page as published does not scroll');
+    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: over the page as published it went somewhere');
+    // And with a finger to a source and back: what leads back has to be on the screen there.
+    await page.locator('.trv-console__switch button').first().tap();
+    await deepest(page);
+    await page.locator('.trv-words__under a[href^="/"]').first().tap({ timeout: 15000 });
+    await page.locator('.walk-card__back').tap({ timeout: 9000 }).catch(() => found.push('swipe: no way back from a source'));
+    await page.waitForTimeout(1500);
+    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: back from a source is not where it left');
   } catch (e) {
     found.push(`swipe: ${e.message.split('\n')[0]}`);
   }
@@ -298,13 +331,7 @@ async function walk() {
     }
     const before = await state();
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
-    const more = page.locator('.trv-console__more'); // (a narrow window shows it all)
-    if (await more.count()) {
-      await more.click();
-      await page.waitForTimeout(500);
-    }
-    await page.locator('.trv-console__depth button').nth(2).click();
-    if (await more.count()) await more.click();
+    await deepest(page);
     await page.waitForTimeout(1000);
     await page.locator('.trv-words__under a[href^="/"]').first().click();
     await page.locator('.walk-card__back').click();
@@ -400,8 +427,9 @@ async function flick(film) {
 }
 
 // All of it, or one part: `desk` (the large windows), `beside` (the small
-// ones, and no film), `phone`, `tale` (the story), `walk`.
+// ones, and no film), `phone` (with `swipe`, which also goes alone), `tale` (the story), `walk`.
 const part = process.argv[2];
+if (part === 'swipe') await swipe();
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), visit(8), narrow()]);
 if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);

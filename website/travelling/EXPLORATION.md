@@ -7,7 +7,8 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **Clipping of the large heads** is with a session of its own (the owner, 2026-12-26; `CLIPPING.md`, branch `claude/neoflix-clipping`). Until it is done: leave how people move and hold things alone here.
+- **Back from a source the film is built again** (250): 3.5 s here without a graphics card, and until then the words stand on grey. Keeping it alive costs a phone its memory; a still of the last picture, taken on leaving, would do.
+- **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
 - **The film on a real graphics card**: is it smooth, and where not? The
@@ -59,6 +60,44 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 250 · A source was a one-way street on a phone (2026-12-26)
+
+Tapping "The guideline" under an answer opens the paper, and on a desktop the card you left comes along to lead you back. Below 600 px that card was switched off ("the browser's Back does the same"), from before a phone got the film. It is there now: a low strip along the foot with the
+answer's title, that stays where it is, for a finger cannot point at something sunk. Tried by tapping, there and back, to a paper and to a toolbox page. It lies on nothing one needs: both pages scroll on above it.
+
+The sweep's phone part now taps to a source and back too. It had only ever done that with a mouse, on a wide window. That is the second thing in a row (249) that no picture shows and one finger finds: what a phone can do is only tested by doing it.
+
+### 249 · "As published" can be read on a phone, and scrolled (2026-12-26)
+
+First all the words of the story and the 32 answers once more, as a busy colleague would read them. They stay: two lines I doubted ("Nobody is waiting for it.", "The community.") are the owner's own remarks, and the picture says the same.
+
+Then "As published". On a phone its letters were 8 px, for the list of all pages stood beside it. Now the pages this question takes come first, in letters as large as an answer's, and the whole list under them. And it could not be scrolled there at all: the film takes every swipe
+(`touch-action: none`), and this page inherited that. So everything past the first screen was out of reach, on a phone on its side most of the list. A picture does not show that; a finger did (`Input.dispatchTouchEvent`, move by move). The sweep does it now too
+(`travelling-sweep.mjs swipe` alone). `Input.synthesizeScrollGesture` does nothing here: it said the repair did not work, while it did.
+
+- Dead end: `column-reverse` to get the page above the list. What sticks out of such a box at the bottom can never be scrolled to. `order` does it.
+
+### Taken over: nothing in anybody's head any more (2026-12-26)
+
+The session for the heads is done (`CLIPPING-LOG.md`): from 217 things in a head to none, in 67 minutes of film, by a logger that looks at the real shapes. Checked again after the merge: 0, the sweeps and the preview walk good, the opening need not be baked. Movement is ours again here.
+
+### 248 · An answer without what was asked (2026-12-26)
+
+"All four" shows all 32 answers, and by its rows stood 01 to 08: "On one locked computer", 06. The names stand there now, the same as on the route ("Keeping it"), in every window; on the phone it costs the rooms four pixels each. The question you are at is in full in the panel.
+
+"As published" opened under a panel that stayed open over it: choosing it closes the panel now, and there is no pause button, for nothing moves. In a small window the way back lay over the units, and on a phone on its side it was nowhere; it stands in their place now (that page is about all of
+them). Its last line spoke of the old map ("the same pieces, arriving around the one you are on"); now "Switch back, and each unit answers it for you."
+
+The rooms being narrower, two answers have a shorter form there (`brief`): "Now they teach a course." and "We changed three things." At the place itself they are as they were.
+
+### 247 · Three buttons nobody could have understood (2026-12-26)
+
+Under the little arrow in the panel stood "Next door", "Further on" and "Underneath": how deep you want to go at a place, from when the place was a card on a map. With the film all that comes by staying is the sources, a moment from the film and two signposts,
+within three seconds and by itself; on the phone not even the signposts. So where the film plays they are gone; the drawn map keeps them. What opens now has only what one may want there: the film or the toolbox as published, all 32 in small, and where the
+answer comes from. At once, not only after the first step: whoever opens it asks for it. On the phone it takes a fifth less of the picture.
+
+- Dead end: at 927 wide the wall of questions seemed cut off at the right. It had not arrived yet: at rest it fits, at every width from 760 to 1200. A picture taken nine seconds after a key is not a picture at rest here.
 
 ### 246 · A source says what it is (2026-12-26)
 

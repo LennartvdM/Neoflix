@@ -12,12 +12,13 @@ import { cellOf, isSnug, STAGE } from './world.js';
  * compare; the other rooms say theirs small. Every room is a way there; your
  * own takes you back in. It comes out of the room you are in and goes back
  * into it (a scale round that room). In a window that is not so wide the
- * questions are the floors, and the units stand side by side.
+ * questions are the floors, and the units stand side by side. Each has its name by it (as on the route): an answer without what was asked says nothing.
  */
 const headlineOf = (q, u) => answerOf(q, u).brief ?? answerOf(q, u).h; // (`brief`: where the title is too long for a room)
 const BOX = { x: 40, y: 100, foot: 116, name: 104, roof: 46, open: 330 };
 const LOW = { y: 76, foot: 62, roof: 30 }; // a phone on its side
-const TOWER = { x: 40, y: 124, foot: 116, nr: 52, roof: 40, open: 1.7 }; // `open`: times as high as the others
+const TOWER = { x: 40, y: 124, foot: 116, roof: 40, open: 1.7 }; // `open`: times as high as the others
+const names = () => (STAGE.upright ? 90 : 104); // the room for a question's name before its floor
 
 export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onGo, onIn }) {
   // Going somewhere else, it closes on the room you were in, as it stood.
@@ -34,9 +35,10 @@ export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onG
   const { y, foot, roof } = STAGE.lying ? LOW : TOWER;
   const high = STAGE.h - y - foot;
   const row = (high - roof) / (QUESTIONS.length - 1 + TOWER.open);
-  const wing = (w - TOWER.nr) / UNITS.length;
+  const nr = names();
+  const wing = (w - nr) / UNITS.length;
   const box = tower
-    ? { left: TOWER.x, top: y, width: w, height: high, gridAutoFlow: 'column', transformOrigin: `${TOWER.nr + (u + 0.5) * wing}px ${roof + (q + TOWER.open / 2) * row}px`, gridTemplateColumns: `${TOWER.nr}px repeat(${UNITS.length}, ${wing}px)`, gridTemplateRows: `${roof}px ${QUESTIONS.map((_, i) => `${row * (i === q ? TOWER.open : 1)}px`).join(' ')}` }
+    ? { left: TOWER.x, top: y, width: w, height: high, gridAutoFlow: 'column', transformOrigin: `${nr + (u + 0.5) * wing}px ${roof + (q + TOWER.open / 2) * row}px`, gridTemplateColumns: `${nr}px repeat(${UNITS.length}, ${wing}px)`, gridTemplateRows: `${roof}px ${QUESTIONS.map((_, i) => `${row * (i === q ? TOWER.open : 1)}px`).join(' ')}` }
     : { left: BOX.x, top: BOX.y, width: w, height: h, transformOrigin: `${middle.x}px ${middle.y}px`, gridTemplateColumns: `${BOX.name}px ${columns}`, gridTemplateRows: `${BOX.roof}px repeat(${UNITS.length}, ${floor}px)` };
   const order = tower ? [...UNITS.keys()] : [...UNITS.keys()].reverse();
   return (
@@ -49,7 +51,7 @@ export default function CrossSection({ shown, q: nowQ, u: nowU, seen, whole, onG
       <i />
       {QUESTIONS.map((question, i) => (
         <b key={question.id} className={`trv-section__nr${i === q ? ' on' : ''}`} aria-hidden="true">
-          {String(i + 1).padStart(2, '0')}
+          {question.short}
         </b>
       ))}
       {order.map((j) => (

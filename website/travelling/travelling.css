@@ -187,8 +187,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-view { transition: opacity 0.4s 0.3s; }
 .trv-view.is-outside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0s 0.2s; }
 .trv-view.is-outside * { pointer-events: none !important; }
-.trv-section__nr { align-self: center; text-align: center; font: 500 20px/1 var(--display); color: #8b9ce0; }
-.trv-section__nr.on { font-size: 34px; color: var(--accent); }
+.trv-section__nr { align-self: center; text-align: center; font: 500 13.5px/1.2 var(--display); color: #5d6cb4; text-wrap: balance; }
+.trv-section__nr.on { font-size: 20px; color: var(--accent); }
 .trv-section .floor-0 { --tone: #cdd5f9; }
 .trv-section .floor-1 { --tone: #c6e4e8; }
 .trv-section .floor-2 { --tone: #d3dcef; }
@@ -213,8 +213,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The view switch and the whole in small come after the first step. */
 .trv-console__switch,
 .trv-console__whole { transition: opacity 0.6s 0.5s, transform 0.6s 0.5s var(--fold); }
-.trv-console:not(.walked) .trv-console__switch,
-.trv-console:not(.walked) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.trv-console:not(.walked):not(.films) .trv-console__switch,
+.trv-console:not(.walked):not(.films) .trv-console__whole { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .trv-mini { position: relative; width: 48px; height: 80px; }
 /* One line, on a desktop (the picture is what to look at). What it opens
    comes under it, over the picture, and does not move anything. */
@@ -231,6 +231,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console__more svg { width: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .line .trv-console__switch { right: auto; left: 640px; top: 88px; }
 .line .trv-console__depth { right: auto; left: 164px; top: 90px; }
+.line.films:not(.published) .trv-console__switch { left: 164px; }
 .line .trv-console__whole { right: 74px; top: 66px; }
 .line:not(.open) .trv-console__depth,
 .line:not(.open):not(.published) .trv-console__switch,
@@ -795,6 +796,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .trv-words__label { font-size: 14px; }
 .snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }
+.snug .line.films:not(.published) .trv-console__switch { left: 154px; }
 .snug .line.published .trv-console__switch { left: auto; right: 74px; }
 
 .upright .trv-console.line { height: 96px; }
@@ -812,9 +814,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__note { left: auto; right: 24px; top: 61px; }
 .upright .line .trv-console__brand small { left: 208px; top: 130px; }
 .upright .line .trv-console__depth { left: 14px; top: 106px; }
-.upright .line .trv-console__switch,
-.upright .line.published .trv-console__switch { left: 18px; right: auto; top: 146px; }
-.upright .line.published:not(.open) .trv-console__switch { left: auto; right: 20px; top: 54px; }
+.upright .line .trv-console__switch { left: 18px; right: auto; top: 146px; }
+.upright .line.published .trv-console__switch { left: 18px; right: auto; top: 52px; }
+/* The page as published has no unit to choose: in a small window the way back stands there. */
+.upright .line.published .trv-console__units,
+.lying .line.published .trv-console__units { display: none; }
+.upright .line.films:not(.published) .trv-console__switch { top: 118px; }
 .upright .line .trv-console__whole { right: 22px; top: 104px; }
 .upright .trv-route { left: 104px; right: 60px; }
 .upright .trv-route__stop:not(.on) .trv-route__lab { opacity: 0; transition: opacity 0.2s; }
@@ -824,8 +829,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 236px; }
 .upright .trv-docs { grid-template-columns: 210px 1fr; }
 .upright .trv-docs__page { padding: 32px 30px; }
-.trv-section.tower .trv-section__nr { align-self: center; }
-.trv-section.tower .trv-section__nr.on { font-size: 26px; }
+.trv-section.tower .trv-section__nr { align-self: center; text-align: left; padding-right: 10px; }
+.trv-section.tower .trv-section__nr.on { font-size: 16.5px; }
 .trv-section.tower .trv-section__unit { padding: 0 0 8px 10px; }
 .trv-section.tower .trv-section__room { padding: 6px 7px; border-bottom-width: 5px; }
 .trv-section.tower .trv-section__room.open { padding: 8px 9px; font-size: 19px; }
@@ -891,16 +896,40 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-console__depth button span { max-width: 240px; padding: 0 16px; opacity: 1; }
 .pocket.upright .line .trv-console__switch { left: 14px; top: 204px; }
 .pocket.upright .line .trv-console__switch button { font-size: 21px; padding: 9px 20px; }
-.pocket.upright .line.published:not(.open) .trv-console__switch { left: auto; right: 14px; top: 60px; }
+.pocket.upright .line.published .trv-console__switch { left: 14px; top: 62px; }
 .pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; }
 .pocket.upright .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .pocket.upright .line .trv-console__whole { right: 24px; top: 210px; }
+.pocket.upright .trv-console.line.films.open { height: 264px; }
+.pocket.upright .line.films:not(.published) .trv-console__switch { top: 138px; }
+.pocket.upright .line.films .trv-console__note { top: 214px; }
+.pocket.upright .line.films .trv-console__whole { top: 144px; }
 .pocket.upright .line .trv-console__brand small { display: none; }
+/* As published, on a phone: the list of every page beside it leaves no room for letters one can read. The pages it takes come first,
+   and the whole list under them. */
+.pocket .trv-docs,
+.pocket .trv-docs * { touch-action: pan-y; } /* (this one scrolls; the film does not) */
+.pocket.upright .trv-docs { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
+.pocket.upright .trv-docs > * { flex: none; }
+.pocket.upright .trv-docs nav { order: 1; }
+.pocket.upright .trv-docs__page { padding: 34px 30px 10px; overflow: visible; }
+.pocket.upright .trv-docs__crumb { font-size: 20px; }
+.pocket.upright .trv-docs__page h3 { font-size: 42px; line-height: 1.1; }
+.pocket.upright .trv-docs__page p { font-size: 28px; line-height: 1.4; }
+.pocket.upright .trv-docs__page ol { font-size: 28px; line-height: 1.25; }
+.pocket.upright .trv-docs__page ol li { padding: 11px 0; }
+.pocket.upright .trv-docs__page ol small { display: block; margin: 0; font-size: 20px; }
+.pocket.upright .trv-docs nav { border-right: 0; border-top: 1px solid #e6e9f2; margin-top: 26px; font-size: 25px; overflow: visible; }
+.pocket.upright .trv-docs__lv { padding: 22px 30px 8px; font-size: 20px; }
+.pocket.upright .trv-docs__it { padding: 11px 30px; }
+.pocket.upright .trv-docs__it.sub { padding-left: 54px; font-size: 24px; }
 /* The question and the unit are at the top already: here only how far. */
 .pocket.upright .trv-route { bottom: -4px; }
 .pocket.upright .trv-route__lab,
 .pocket.upright .trv-route__here i { display: none; }
 .upright .trv-route__chapter { height: 36px; left: calc(var(--from) - 24px); width: calc(var(--wide) + 48px); }
+.pocket.upright .trv-section.tower .trv-section__nr { font-size: 17px; line-height: 1.1; letter-spacing: -0.01em; margin-left: -14px; padding-right: 6px; }
+.pocket.upright .trv-section.tower .trv-section__nr.on { font-size: 19px; }
 .pocket.upright .trv-section__unit { font-size: 19px; }
 .pocket.upright .trv-section.tower .trv-section__room > span { padding: 4px 7px; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
 .pocket.upright .trv-section.tower .trv-section__room.open,
@@ -963,13 +992,14 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-moves { right: 68px; top: 9px; }
 .lying .line .trv-console__depth { left: 84px; top: 74px; }
 .lying .line .trv-console__depth button { height: 40px; font-size: 16.5px; }
-.lying .line .trv-console__switch,
-.lying .line.published .trv-console__switch { left: 84px; right: auto; top: 134px; }
+.lying .line .trv-console__switch { left: 84px; right: auto; top: 134px; }
+.lying .line.published .trv-console__switch { left: auto; right: 76px; top: 10px; }
 .lying .line .trv-console__switch button { font-size: 16.5px; }
 .lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; }
 .lying .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
+.lying .line.films:not(.published) .trv-console__switch { top: 88px; }
 .lying .line .trv-console__whole { right: 24px; top: 72px; }
-.lying .trv-section.tower .trv-section__nr { font-size: 18px; }
+.lying .trv-section.tower .trv-section__nr { font-size: 15px; line-height: 1.05; }
 .lying .trv-section__unit { padding: 0 0 5px 8px; font-size: 16px; border-bottom-width: 4px; }
 .lying .trv-section.tower .trv-section__room { padding: 2px 5px; border-bottom-width: 3px; }
 .lying .trv-section.tower .trv-section__room > span { padding: 1px 8px; font-size: 16.5px; line-height: 1.05; }

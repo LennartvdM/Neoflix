@@ -273,7 +273,7 @@ function timeout() {
     const nods = span(a, 4.0, 4.15, 4.2, 4.5);
     two.forEach(({ p, s }, i) => {
       const own = life(clock, 610 + i);
-      stands(p, { x: s * 0.66, z: -0.3, turn: -s * 0.72, look: -s * (0.5 * span(a, 0.7, 1.1, 2.4, 2.8) + 0.55 * asks * i), down: 0.75 * (1 - halt) + 0.5 * nods, lean: 0.45 * (1 - halt) }, own, free * 0.5);
+      stands(p, { x: s * 0.8, z: -0.34, turn: -s * 0.78, look: -s * (0.5 * span(a, 0.7, 1.1, 2.4, 2.8) + 0.55 * asks * i), down: 0.75 * (1 - halt) + 0.5 * nods, lean: 0.45 * (1 - halt) }, own, free * 0.5);
       // At work over the child; and then up, and off.
       const w = clock * (1.1 + i * 0.2) + i * 2;
       const hands = [-1, 1].map((n) => {
@@ -282,7 +282,7 @@ function timeout() {
       });
       p.hands(...hands);
     });
-    says.draw({ x: 0.66, z: -0.3, size: 0.74 }, { stop: says_ }, 0.62);
+    says.draw({ x: 0.8, z: -0.34, size: 0.74 }, { stop: says_ }, 0.62);
     child.breathe(breath(clock));
   };
   return g;

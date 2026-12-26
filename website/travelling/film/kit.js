@@ -156,7 +156,7 @@ const along = (y, a, b) => {
 export const onBody = ([x, y, z]) => [x, along(y, 0, 1), z];
 export const asDrawn = ([x, y, z]) => [x, along(y, 1, 0), z];
 /** A hand is never in a head: then it is on it. */
-const beside = ([x, y, z], head) => {
+export const beside = ([x, y, z], head) => {
   const [dx, dy, dz] = [x - head.x, y - head.y, z - head.z];
   const [d, r] = [Math.hypot(dx, dy, dz), HEAD.r + PALM * 0.8];
   const k = d < r ? r / Math.max(d, 0.001) : 1;

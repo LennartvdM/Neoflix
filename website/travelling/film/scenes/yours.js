@@ -226,7 +226,7 @@ export default function yours({ scene }) {
       const puts = again ? 1 : seg(T, ...PUTS);
       const up_ = Math.max(f.y, -0.2) * 0.1 * (again ? 0 : 1);
       const [sin, cos] = [Math.sin(bears.turn), Math.cos(bears.turn)];
-      rig.position.set(mix(bears.x + sin * 0.86 + FOOT, PIVOT.x + there, puts), (0.26 + up_) * (1 - puts), mix(bears.z + cos * 0.86, PIVOT.z, puts));
+      rig.position.set(mix(bears.x + sin * 1.12 + FOOT, PIVOT.x + there, puts), (0.26 + up_) * (1 - puts), mix(bears.z + cos * 1.12, PIVOT.z, puts));
       const inHands = again ? 0 : 1 - seg(T, PUTS[1], PUTS[1] + 0.25);
       // Up to the front, round to us; out with it; and back.
       const offers = is('offers');
