@@ -10,6 +10,13 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 13 · The frosted glass stays (2026-12-26)
+
+**Expected:** the panel over the questions and the signposts blur what is behind them, and behind them is a film: blurred anew at every frame. **Seen**, on and off in turns in the same page, a phone's window with three
+points to a pixel: 157, 190, 195, 323 ms a frame with it, 172, 177, 178, 230 without. No difference. **Nothing changed.** It is a strip of 67 px high; a phone may still tell otherwise, and then it is two lines of css.
+
+**Also:** the clipping session's work came in; ten slides cost what they did, and the opening still is what the film shows (0.14%). What would come next, a person drawn as fewer things (18 now, all passes together), waits for figures from the phone.
+
 ## 12 · The stage itself, in turns (2026-12-26)
 
 **Expected:** the last long block at the start is the film's code being read, and the stage made. **Seen:** read is only a quarter of it. A third is making whoever goes by in the building (nine kinds, kept once
