@@ -119,4 +119,6 @@ there under "For the owner". Things asked of the story's session under "Asked".
 
 > The thing is, you're talking to medical professionals who have some hesitant interest. You're not offering them a SAS
 
-Before anything else: every page rewritten as one colleague telling another. How: the top of `content/places.js`. The first three (being recorded, we already debrief, who is in the room) are the example.
+> They're peers. They're academic and medical colleagues. They're Roby or Dana from the pitt. They have no time for tech startup bravado
+
+An attending and a charge nurse with two minutes. The answer first, in their terms, with the doubt in it; then stop. How: the top of `content/places.js`.

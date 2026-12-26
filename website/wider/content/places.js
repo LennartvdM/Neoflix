@@ -4,7 +4,8 @@
  * THE VOICE (the owner, 2026-12-25): "a casual business yet conversational tone for prose. No quirks or forced comedy", "the dry but
  * warm grounding". And on what came of it (2026-12-26): "The prose is quite jarring and inhumane."
  * And the same day: "you're talking to medical professionals who have some hesitant interest. You're not offering them a SAS".
- * So: colleague to colleague, in the terms they use themselves. What the units do, what came of it, what is uncertain; the judgement is
+ * "They're peers. They're academic and medical colleagues. They're Roby or Dana from the pitt. They have no time for tech startup bravado."
+ * So: the answer first, then what they'd ask next, then stop. Colleague to colleague, in the terms they use themselves. What the units do, what came of it, what is uncertain; the judgement is
  * theirs. No persuading, no answering of objections, no reassuring, no telling them what to do or how they feel. A clinical detail says
  * more than a claim. Sentences that follow from each other, as somebody would tell it after a presentation.
  *
@@ -61,33 +62,27 @@ export const GROUPS = [
 export const PLACES = {
   'to-decide': {
     title: 'For a head of department',
-    text: `Then somebody in your department probably wants to record part of the work and watch it back with colleagues. What they need from you to begin with is modest: a trial with one procedure, a few volunteers, a camera or phone that belongs to the ward, and a short session at a time when both doctors and nurses can come.
+    text: `You’ll be asked for a small trial: one procedure, a few volunteers, a camera or phone that belongs to the ward, and half an hour at a time when doctors and nurses can both come.
 
-What you can expect is a steady supply of small, practical improvements. In nine months Leiden noted 120 of them. Most were colleagues picking up how somebody else does the same thing, and ten led to a change in a protocol or a piece of equipment. There is also evidence that [people follow guidelines more closely](/questions/does-it-work). Whether patients are better off is still [an open question](/questions/does-it-work).
+At Leiden’s pace that’s four to six hours a month for whoever prepares it. In nine months it gave them 120 points. Most were differences between colleagues that went round as tips, and ten changed a protocol or a piece of equipment. [Guideline adherence improves; patient outcomes haven’t been shown](/questions/does-it-work).
 
-[What it costs](/questions/what-it-costs) is mainly time: two to three hours for whoever prepares a session, half an hour for everybody who comes, and somebody who follows up on what was said. At the pace of Leiden, with a session every other week and seventeen people in it, that comes to four to six hours a month for whoever prepares, and about seventeen hours for everybody else together. The time to prepare has to come from you. If it is left to spare hours, we wouldn’t count on it lasting.
+Two things are yours to settle beforehand. One is that recordings are never used to assess staff. The other is legal and privacy: consent, access, how long you keep it, and what happens with an incident. If you can’t commit to the first, it’s better not to start. The same goes for a team in open conflict. That’s our view; nobody has studied it.
 
-The [legal and privacy questions](/questions/a-mistake) need an answer before the first recording. Most of them can be settled with your own legal and privacy officers. One can’t be, for now: whether a recording could be used in court. Trust is not something they can arrange for you. People need to know that a recording will never be used to assess them, and you are the one who can promise that and keep to it.
-
-There are good reasons to wait. If you can’t make that promise, if nobody can be given the time to prepare, or if people in the team are in conflict with each other and a recording could be used in it, we would deal with that first. This is our own advice and not something that has been studied.
-
-If you say yes, agree on a date to look at it again together, and on what you will look at: whether people came, whether they felt safe to speak, and whether anything changed on the ward. And do come to a session yourself; the rules are the same for everybody. If you want to see one before you decide, [there is a film of seven minutes](/questions/a-session).`,
+And the time has to come from somewhere. Done on top of everything else, it won’t last.`,
     open: 'What makes a unit stop. What we know comes from four units that kept going, and not from any that gave up.',
     from: ['Paper 3', 'Paper 4', 'Toolbox 2.3', 'Toolbox 3.2'],
     sheets: ['proposal'],
   },
   'a-session': {
     title: 'What does a session look like?',
-    text: `There is a short film about one, made by the unit in Leiden, with a voice that explains what you see. It takes less than seven minutes. Doctors and nurses look back at how Ruben, one of the doctors, gave a very small baby medicine for the lungs through a thin catheter. They speak Dutch, with English subtitles.
+    text: `Half an hour, around a nursing handover. The chair shows up to fifteen minutes of video, the people in it say what was going on, and the rest of the room asks questions.
 
-You don’t need to know the procedure to follow it. What is worth watching is how people talk to each other: who begins, what the chair does, and what happens when a remark comes out too sharply. Not everything in it goes smoothly.
-
-If you only have two minutes, start at the third of these moments.`,
+There’s a seven-minute film of one in Leiden, in Dutch with English subtitles. Ruben looks back at a MIST from an evening shift. The catheter kept slipping back, the baby desaturated, and not everybody would have gone on as long. The film was made to explain Neoflix, so there is a voice-over. The session itself starts at 1:54.`,
     moments: [
-      { at: 57, still: 'p023', text: 'Ruben watches his recording with one colleague first. The question is what he remembers, and not what he did wrong.' },
+      { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what he remembers.' },
       { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
-      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair asks her to put it differently. She does: “Is there a particular reason to wait longer in this situation?” It is the same concern, and now he can answer it.' },
-      { at: 270, still: 'p109', text: 'Somebody noticed the bend he put in the catheter, and wonders whether others do that too.' },
+      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair asks her to rephrase.' },
+      { at: 270, still: 'p109', text: 'A colleague asks about the bend he put in the catheter, and whether others do that too.' },
       { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
     open: 'What a session looks like in Vienna, Philadelphia or Melbourne. We only have a film of the one in Leiden.',
@@ -96,145 +91,137 @@ If you only have two minutes, start at the third of these moments.`,
   },
   'we-debrief': {
     title: 'We already debrief',
-    text: `Then you’ll be familiar with its limits. Everybody remembers the part they were busy with, and the file doesn’t always settle it: compared with recordings of the same resuscitations, the notes were often inaccurate.
+    text: `Then you know the problem: everybody remembers the part they were busy with. The notes don’t settle it either. Compared with recordings of the same resuscitations, they were often inaccurate.
 
-A recording gives the debriefing something to refer to. You can see when ventilation was started, who was talking to whom, and what was happening on the other side of the bed. In a trauma team, adherence to guidelines improved more after video review than after verbal feedback alone. Teams that debriefed newborn resuscitations with video worked together better in later ones.
+On a recording you can see when ventilation started, who was talking to whom, and what was happening on the other side of the bed. In a trauma team, guideline adherence improved more after video review than after verbal feedback alone. Teams that debriefed newborn resuscitations with video worked together better in later ones.
 
-Simulation covers other ground. It lets you rehearse what is rare, but everybody knows that it’s an exercise. Recordings show ordinary practice, including the habits and workarounds that nobody would think to mention.
+Simulation is for rehearsing what’s rare. Recordings show ordinary shifts, including the workarounds nobody would think to mention.
 
-They have blind spots of their own. A recording doesn’t show how full the unit was, or what had been agreed beforehand, so [the people who were there](/questions/the-first-look) are still needed to explain it. It doesn’t replace a debriefing that works. It’s the same conversation, with something to look at.`,
+They don’t show how full the unit was, or what was agreed in the corridor beforehand. You still need [the people who were there](/questions/the-first-look).`,
     open: 'How much it adds in a unit where debriefing already goes very well.',
     from: ['Paper 1'],
   },
   'does-it-work': {
     title: 'Does it work?',
-    text: `That depends on what you want it to do. There is reasonable evidence that teams who review their recordings follow their guidelines more closely. In Leiden that went from 63 to 77 percent after weekly sessions began, and correct documentation from 39 to 65 percent. Elsewhere, teams worked together better in later resuscitations after going through recordings. And in an endoscopy unit that used video to improve its check before each procedure, the improvement was still there after two years.
+    text: `For guideline adherence, reasonably well. After weekly review started in Leiden it went from 63 to 77 percent, and correct documentation from 39 to 65. Teams elsewhere show similar effects, most of all when review is combined with training. An endoscopy unit that used video to improve its time-out still had the gain two years later.
 
-The people who take part are positive about it as well. In Leiden they were asked to fill in a short questionnaire after every session, and about six in ten did. Nearly all of those were positive, and nine in ten thought the session contributed to better care.
+For patient outcomes, nobody knows yet. One study found a shorter time to effective spontaneous breathing in newborns, but skills training was introduced at the same time. Leiden hasn’t measured it and says it will.
 
-Whether patients end up better off is much less clear. In one study newborns began to breathe well sooner after the staff had been trained and had gone through recordings. Those two came together, so it isn’t clear what the recordings added. The studies in Leiden didn’t measure it; the researchers have said that they will. If you are putting a case to your department, we would leave that claim out. The rest is enough to start on.`,
+Staff think well of it. In Leiden 177 of 179 questionnaires were positive, and nine in ten thought it improved care. That’s opinion, from the six in ten who filled one in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
     from: ['Paper 1', 'Paper 4', 'Toolbox 1.4'],
   },
   'what-it-costs': {
-    title: 'What does it cost us?',
-    text: `Mostly time, and most of that is the chair’s. Preparing a session took two to three hours in Leiden, including [watching the recording beforehand](/questions/the-first-look) with the people in it. The session itself is half an hour, every other week. Leiden shares the chairing among several trained doctors and nurses, so that it doesn’t all land on one person.
+    title: 'What does it take?',
+    text: `Time, and mostly the chair’s: two to three hours to prepare a session, including going through the recording with the people in it. For everybody else it’s half an hour every other week. In Leiden five trained doctors and nurses take turns chairing. They’re strict about the half hour, because otherwise people can’t come.
 
-The half hour matters. They found it important to stay within it, discussion included, because that is what makes it possible for people to come during a working day.
+Somebody has to follow up as well. During the study a small group met every two weeks to do that, with a researcher to keep it moving. Whether it can be done with less, we don’t know.
 
-Then there is the follow-up. In Leiden a small group from different professions met every two weeks to decide [what to do with what came up](/questions/what-changed). That was during a study, with a researcher to keep things moving, so you may be able to do it more lightly. Somebody does have to be responsible for it, or nothing is done with what was said.
-
-Equipment doesn’t have to cost much. A phone that belongs to the ward is enough to start with. Glasses with a camera that also follows the eyes run from ten to twenty thousand (our source doesn’t say in which currency), and nobody needs them for a first recording. The page from Philadelphia adds that eye-tracking also takes a lot of time, to set up and to analyse.`,
+Equipment is the smaller part. A phone that belongs to the ward will do to start with. Eye-tracking glasses cost ten to twenty thousand, and Philadelphia finds them slow to set up and to analyse.`,
     open: 'What it costs in money, and how little follow-up a unit can do with. None of the four says.',
     from: ['Paper 4', 'Toolbox 6', 'units'],
   },
   'a-mistake': {
     title: 'What if a mistake is on it?',
-    text: `Then you do what you would have done without a camera: you report it. An incident has to be reported whether or not there is a recording, and it helps to say so clearly before you start. The recording is there to learn from, and doesn’t take the place of that report.
+    text: `You report it, as you would without a camera. The recording doesn’t replace the report, and it isn’t used to assess anybody.
 
-People will also ask about the law. Leiden has reviewed recordings since 2014 without any legal trouble, and no cases have been reported from other neonatal units. Recordings made for quality improvement often have some legal protection, but it isn’t clear whether they could be used in court. That differs by country, so have this conversation with your own legal department early on.
+Leiden has reviewed recordings since 2014 without a medicolegal case, and no other NICU has reported one. Recordings for quality improvement are often protected by law. Whether one could be used as evidence in court isn’t clear, and it differs by country, so your legal department should be in on it before the first recording.
 
-The other risk is a session that turns into finding fault. That is why there are rules for feedback, and [a chair who holds people to them](/questions/the-room). It also helps to look at the ordinary days. Most procedures go well, under circumstances no guideline foresaw, and finding out how people manage that is at least as instructive as going over the one time it went wrong.`,
+Most of what comes up isn’t error. Of the 120 points Leiden noted in nine months, 84 were colleagues doing the same thing in different ways.`,
     open: 'Whether a recording can be used in court.',
     from: ['Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `Clinicians are used to being observed. Being recorded, and then discussed by the people you work with every day, is something else. Some of the staff in Leiden were nervous about it beforehand. In the interviews afterwards, all of them said that they stopped noticing the camera once they were working.
+    text: `You can say no. In Leiden you’re asked before anything is recorded. Afterwards you watch it with the chair of the session, a doctor or nurse from the unit, and then you decide whether it’s shown. If you’d rather not, it isn’t, also when the others in it don’t mind.
 
-The procedure there is built around the person in the recording. You’re asked before anything is recorded. Afterwards you watch it with the chair of the session, a doctor or nurse from the unit, and decide whether it is shown. If you’d rather not, it isn’t, also when others in the recording have no objection. During the nine months of the study nobody refused. The researchers add that they can’t be certain everybody felt free to.
+Some of the staff there were nervous beforehand. All of them said they stopped noticing the camera once they were working. In the session you’re the one who knows what the camera missed. The discussion is about the procedure, and the chair steps in when it isn’t.
 
-In the session you’re there to give the context: what the camera missed, and what you were weighing at the time. The discussion is about the procedure, and the chair steps in when it isn’t. What people mention afterwards is mostly modest. A habit they hadn’t noticed, how long something really took, a technique that a colleague asked about.
+What people took from it was mostly small: a habit they hadn’t noticed, how long something really took, a technique a colleague asked about.
 
-Nurses in particular said that they trusted it more after sitting in on a few sessions. There is also [a short film of one](/questions/a-session).
+Nurses in particular trusted it more after sitting in on a few sessions first. [The film](/questions/a-session) is the short version.
 
-Recordings that show only hands are treated differently. In Leiden they are made at nearly every stabilisation at birth and kept in the medical record; staff are informed and can object, but aren’t asked each time. Elsewhere it may be arranged in another way, so it’s worth asking about, along with [who has access and when recordings are deleted](/questions/kept-for), and whether it has been agreed that they won’t be used for assessment.`,
+Recordings that show only hands work differently. Leiden makes them at nearly every stabilisation at birth and keeps them in the medical record. Staff are informed and can object, but aren’t asked each time.
+
+Worth asking in your own unit: [who has access, when it’s deleted](/questions/kept-for), and whether it’s been agreed that recordings aren’t used for assessment.`,
     open: 'Whether everybody who agreed felt free to refuse. The researchers in Leiden raise this themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
   },
   'what-is-recorded': {
     title: 'What do you record?',
-    text: `Start with something your team does often and knows well. The first recordings are as much about getting used to the camera as about the procedure.
+    text: `Leiden records stabilisation at birth, intubation and surfactant, and sterile line insertions: things that happen often enough to compare. For a first recording, take something routine.
 
-Then think about what you want to be able to see. A camera above the bed shows how people work together. A camera on somebody’s head, or in their glasses, shows what their hands do and very little else. Leiden settled for one or two angles, because every extra camera takes time to set up, and that time isn’t there when it matters. Philadelphia looks straight down on the bed and records the monitor as well. Melbourne manages with a single wide lens that takes in both, although that camera does overheat now and then.
+An overhead camera shows the team. One on somebody’s head shows their hands and not much else. Philadelphia records the bed from above, the room and the monitor. Melbourne gets the bed and the monitor with a single wide-lens action camera on magnets, which overheats now and then. Leiden kept it to one or two angles, because there’s no time to set up more.
 
-Sound is worth a thought of its own. Without it you miss how people talk to each other. With it, people can be recognised by their voice. Leiden found after a few sessions that the sound was too poor to follow, and added microphones.
+You want sound. Without it you can’t hear how people communicate, and Leiden added microphones after a few sessions because nobody could follow what was said. It does make people recognisable. Ordinary HD is good enough for the picture.
 
-The hardest part turns out to be remembering to press the button. One of the hospitals in Philadelphia misses the beginning because of it now and then, though not often, and in Leiden it was one of the main reasons nothing was recorded. A short instruction sheet helps, and so does a reminder at the morning handover. So does equipment that only has to be switched on. The picture itself doesn’t need to be special; ordinary HD will do.`,
+A common failure is that nobody pressed record. A reminder at the morning handover helps, and so does equipment that only has to be switched on.`,
     open: 'An easy way to combine the picture with the monitor’s data. It still takes special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
   },
   'the-first-look': {
     title: 'Who sees it first?',
-    text: `The people who are in it, before anybody else. In Leiden the chair, the colleague who will lead the session, sits down with them, they watch it together, and they decide whether it goes to a session. It can be lighter than that. In one of the two hospitals in Philadelphia everybody on the unit can open the recordings and look at them alone, and Melbourne offers one-to-one coaching with a recording.
+    text: `The people in it, before anybody else. In Leiden the chair goes through it with them, hears what the camera missed, and asks what they’d like to put to the group. Then they decide whether it’s shown. During the study all 48 recorded procedures were previewed this way.
 
-This does more than settle permission. It gives the people in the recording time to get past seeing themselves, which takes a moment for most of us. It brings up what the camera missed, such as how busy the ward was that evening. And it is the moment to find out what they would like to ask their colleagues.
+It takes time, and on a busy unit it’s the first thing you’d want to skip. In the interviews it was one of the things staff valued. Without it, somebody sees their own recording for the first time in front of a full room.
 
-People in Leiden thought highly of this step. It does take time, for the chair in particular, so it will be tempting to skip it when the unit is busy. Without it, though, the first time somebody sees their own recording is in front of a full room.`,
+It can be lighter. In one of the hospitals in Philadelphia staff can open the recordings and watch by themselves. Melbourne has used them for one-to-one coaching.`,
     open: 'What Melbourne’s study of one-to-one coaching found.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
     sheets: ['first-look'],
   },
   'the-room': {
     title: 'Who is in the room?',
-    text: `Everybody who provides hands-on care, doctors and nurses together. In Leiden that took a deliberate change. In 2018 a session drew about fourteen doctors and one nurse. After nurses were invited explicitly, and the session was held around their handover, it became about seven doctors and eight nurses. In the interviews this was one of the things people valued most: two professions that work at the same bedside, and seldom hear each other’s reasoning.
+    text: `Everybody who provides hands-on care, doctors and nurses together. That took some work in Leiden. In 2018 a session drew about fourteen doctors and one nurse. After nurses were invited explicitly and it moved to their handover, it was about seven doctors and eight nurses. Staff said this was a large part of the value: they work at the same bedside and seldom hear each other’s reasoning.
 
-The session is chaired by one of them, who has also prepared it. There are three ground rules: be specific, describe what you see without judging it, and discuss what was done and not the person who did it.
+One of them chairs. There are three rules: be specific, describe without judging, and discuss what was done and not who did it.
 
-They matter most when somebody is concerned. In [the film from Leiden](/questions/a-session) a senior nurse asks how it can be that a colleague “just didn’t stop”, with the saturation already at 60 percent. The chair asks her to rephrase it. It becomes: “Is there a particular reason to wait longer in this situation?” The clinical concern is the same, and now it gets an answer.
+You need those when somebody is worried. In [the film](/questions/a-session) a senior nurse asks how it can be that Ruben “just didn’t stop”, with the saturation already at 60 percent. The chair asks her to rephrase. “Is there a particular reason to wait longer in this situation?” Same concern, and now he can answer it.
 
-Of the questionnaires that were filled in, 97 percent said that it felt safe enough to speak. Those who held back were mostly less experienced, and people who joined online found it harder to take part. Staff in Leiden also warned that attention to this wears off once the sessions are routine.
+In the questionnaires 97 percent said they felt safe enough to speak. Those who held back were mostly less experienced, and joining online made it harder. Staff also warned that people get careless once it’s routine.
 
-How it is organised varies. Leiden meets every other week for half an hour, with at most fifteen minutes of video. In one of the hospitals in Philadelphia the fellows lead a session for the whole unit six times a year. Melbourne mostly holds separate sessions for junior doctors and for nurses, and asks everybody to sign for the same starting point: everyone in the room and on the video is smart, well trained, trying their best and wants to improve.`,
+Leiden does half an hour every other week. In one of the hospitals in Philadelphia the fellows run one for the whole unit six times a year. Melbourne mostly keeps junior doctors and nurses apart, and has everybody sign for the same starting point: everyone in the room and on the video is smart, well trained, trying their best and wants to improve.`,
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `Some will be from the start, and some will want to see it first. In Leiden, people trusted it more once they had sat in on a few sessions, and that was especially true of nurses. So invite them to watch before you ask them to take part. You can also point them to [a page written for them](/questions/being-recorded).
+    text: `Usually, once they’ve seen a session. In Leiden some were nervous about being recorded and some weren’t, and all of them forgot the camera once they were working. What they did worry about was that it would become about doing everything perfectly. Consultants hesitated to record trainees. The trainees saw it as another chance to learn.
 
-What people said about being filmed is fairly reassuring. Of the 28 who were interviewed, some were nervous at first and some didn’t mind at all, and all of them forgot about the camera once the work began. What did worry them was that a session might become about doing everything perfectly. People who know they are being watched may work a little differently, and where that has been studied it was usually for the better.
+Leiden asks three times when people can be recognised: before recording, afterwards, and before it’s shown. For hands-only recordings staff are informed and can object. Vienna asks for verbal consent. Melbourne asks before recording, and again before review. One of the hospitals in Philadelphia informs its staff, and only asks when a recording is used for teaching elsewhere.
 
-How you arrange it differs. Leiden asks three times if people can be recognised: before recording, afterwards, and before the recording is shown. For the recordings that show only hands, which it makes at nearly every birth where a baby needs help, staff are informed and can object. Vienna and Melbourne ask as well, mostly out loud. One of the two hospitals in Philadelphia doesn’t ask but informs people, and only needs their agreement to use a recording for teaching elsewhere. If you are starting, we would ask. A no should then be accepted at any point and without consequences, and somebody can also have their recording for themselves only.
+Nobody in the Leiden study refused to have a recording shown. The researchers say they can’t rule out that some felt obliged. And 45 of the 125 staff were never recorded, mostly, they said, for lack of time, because they forgot, or because they didn’t know the equipment.
 
-There are two things to promise out loud: recordings are never used to assess somebody’s performance, and [only the people you have named can open them](/questions/kept-for). If you can’t promise that in your hospital, sort it out first.
-
-Trainees are a case of their own. Consultants in Leiden were careful about recording them, while the trainees themselves saw it as one more chance to learn. It is best to ask them.
-
-During the nine months of the study, nobody objected to their recording being shown. The researchers add that they can’t be sure whether people felt obliged. And 45 of the 125 people on the unit were never recorded, for which the usual reasons were a lack of time, forgetting, and not knowing the equipment. That matters most when the person asking is also somebody’s supervisor.`,
+If one of your staff has been asked and isn’t sure, [this is written for them](/questions/being-recorded).`,
     open: 'Whether people feel free to say no, and how this goes in a unit that isn’t used to being recorded. Leiden had been recording for years.',
     from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
-    text: `The four units handle this in four different ways, and each fits its own hospital and country. Leiden asks when a family can be seen in the recording. Vienna gives parents a form with which they can opt out. Philadelphia includes it in the agreement on admission, and Melbourne has a waiver for teaching and quality.
+    text: `It depends on the hospital. Leiden doesn’t ask when a recording is made to improve care, unless family can be seen in it; then it asks before the review. Vienna gives parents a form to opt out. Philadelphia includes it in the consent on admission, also with an opt-out. Melbourne has had a waiver for teaching and quality since 2019, and asks when it wants to use a recording for a conference or a publication.
 
-So we can’t tell you what the rule is. We can tell you what to ask at your own hospital: whether recordings for quality improvement need consent, what changes when somebody can be recognised, and what changes when you want to use a recording for teaching or research. That last step usually asks for more.
-
-In an emergency there is often no time to ask anything. That is one of the reasons units arrange this beforehand, and one of the reasons to record only hands where that will do.`,
+It gets stricter when people can be recognised, and when a recording leaves quality improvement for research or teaching elsewhere. Your privacy officer will know what applies to you. In an acute situation there’s no time to ask, so it has to be settled beforehand.`,
     open: 'How this works when the patient is an adult who can speak for themselves.',
     from: ['units', 'Toolbox 3.1', 'FAQ'],
   },
   'kept-for': {
     title: 'How long do you keep it?',
-    text: `Anything from “until we have used it” to seven years. Leiden deletes recordings in which people can be recognised and keeps the ones that show only hands, as part of the medical record. The two hospitals in Philadelphia delete after 28 and 45 days unless parents agree to longer. Melbourne has to keep everything for seven years, because the state requires it.
+    text: `Leiden deletes recordings in which people can be recognised once they’ve been used. Hands-only recordings go into the medical record. The two hospitals in Philadelphia delete after 28 and 45 days, unless parents consent to longer. Melbourne has to keep everything for seven years by state rule. Vienna keeps them de-identified on one computer, for the study team only.
 
-What you choose follows from two things: whether people can be recognised, and whether the recording counts as part of the medical record. Decide both before the first recording, together with whoever is responsible for privacy and IT. It is also one of the first things [your team](/questions/the-staffs-say) will ask, and it helps to have an answer.
+So there are two things to settle first: whether people can be recognised, and whether it’s part of the medical record. The rest follows from that, and staff will ask about it.
 
-Keep it on the hospital’s own systems, limit who can open it, and don’t carry it around on a USB stick.`,
+In any case: the hospital’s own systems, named people with access, and no USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
     from: ['units', 'Toolbox 3.2', 'Toolbox 9'],
   },
   'the-family-sees-it': {
     title: 'Can the family see it too?',
-    text: `In Leiden and Vienna they can. In Leiden, parents can watch the recording of their child’s first minutes with a member of staff. Of the one that shows only hands, which is in the medical record, they can also ask for a copy.
+    text: `In Leiden and Vienna, yes. Leiden goes through the first minutes after birth with the parents. The hands-only recording is part of the medical record, so they can ask for a copy. Melbourne doesn’t show recordings to parents, and neither does one of the hospitals in Philadelphia.
 
-You might expect this to lead to complaints. The parents who were asked said they appreciated the openness, and that it made them less inclined to hold the staff responsible if something had gone wrong.
+You’d expect complaints. Earlier research found that parents appreciated the openness, and were less likely to hold staff responsible for an error.
 
-It has also been useful to the team. What parents said about those first minutes was shared in the sessions, and later recordings showed more attention for the parents while the work was going on.
-
-Melbourne doesn’t show recordings to parents, and neither does one of the two hospitals in Philadelphia. If you are just starting, there is no need to settle this straight away.`,
+It works the other way as well. Parents told the team in Leiden what they had needed in those minutes, and on later recordings staff paid more attention to them.`,
     open: 'What parents said, in their own words, and what the other hospital in Philadelphia does.',
     from: ['Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
   },
@@ -247,55 +234,47 @@ The rest led to training, to a change in a protocol or a piece of equipment, or 
     from: ['Paper 3', 'Paper 6', 'units'],
   },
   'like-ours': {
-    title: 'Which of the four is most like us?',
-    text: `The four units have the same idea and quite different circumstances. None of them is a small hospital: all four have a university or a research group behind them. You don’t have to follow one of them all the way, but it helps to know whose situation looks like yours before you borrow something.
+    title: 'How the four compare',
+    text: `[Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) does it with one action camera. In four and a half years it recorded 108 resuscitations and formally reviewed 37, mostly with junior doctors. The best of it became a 45-minute film for resuscitation training.
 
-[Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) is the one to look at if you have little to work with. It has one action camera, fixed to the resuscitation table with magnets. In four and a half years it recorded 108 resuscitations and went through 37 of them in formal sessions, mostly with junior doctors. That is less than one recording a fortnight. From those came 64 sessions, coaching included, and a film that is used in resuscitation training.
+[Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands) has doctors and nurses reviewing daily work together, recognisable and with sound, and asks for consent three times. It takes the most preparation. It’s also the best documented: most of the studies on this site are theirs.
 
-[Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands) is the one to look at if you want doctors and nurses to learn from each other’s daily work. It records people recognisably, with sound, and has built everything around their say in it: they are asked three times. That takes time, and there was a researcher to help. It is also the unit that has written most about it, so you can look up nearly every step.
+[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is two hospitals with cameras built into the resuscitation rooms, consent as part of admission, and deletion after a fixed number of days. More of it is arranged by the hospital, and less by the team.
 
-[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals, and there the hospital has arranged most of it. Rooms have cameras in place, parents are asked as part of admission, and recordings are deleted after a fixed number of days. In one of the two, staff are informed and not asked each time. That has to be agreed with the hospital first, so it suits a unit whose management is already behind it.
+[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range, from respiratory support to lumbar punctures and surgery, partly with camera glasses. By its own account, privacy approval and consent were the hard part.
 
-[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) is the one to look at if you want to record more than resuscitations. Its list is the longest of the four and runs from breathing support to lumbar punctures and surgery, partly with cameras in glasses. Its own page is open about what was hard: getting approval on privacy, and arranging consent.
-
-Each of these pages ends with an address, and an invitation to write if you have questions.`,
+All four are academic centres; we don’t know how it goes in a smaller hospital. Each page has a contact if you want to ask them something.`,
     open: 'How a small hospital does this.',
     from: ['units', 'Paper 4'],
   },
   'how-to-begin': {
     title: 'How do we begin?',
-    text: `With a few people who are trusted, from more than one profession. They are recorded first. It is much easier to ask colleagues for something you have already done yourself.
+    text: `With a few people from different professions, and record yourselves first. Take one routine procedure and the ward’s phone, and watch it with whoever was there. Start with what went well.
 
-Before you record anything, tell the team what it is for and [what will happen to the recordings](/questions/kept-for), and get the agreement of your management. There is [a proposal you can adapt](/sheets/proposal). Expect to explain it more than once. It says little about whether people will agree in the end.
+Tell the rest of the team what it’s for, who sees it and [when it’s deleted](/questions/kept-for). Expect to explain it more than once. Management, legal and IT have to agree before the first recording, and there’s [a proposal you can adapt](/sheets/proposal). Ask IT how it gets from the phone to a protected folder, and delete it from the phone after that.
 
-When you ask somebody for the first time, it can be as simple as this: “Would you mind if we recorded this, so that we can look back at it together? You see it first. If you would rather not show it to anybody else, we delete it.” Those are our words, so change them until they sound like you. And only promise what you have arranged.
-
-Then keep the first one small: a routine procedure, a phone that belongs to the ward, and some time afterwards to watch it with the people who were there. Begin with what went well. Ask them how it was, including the watching itself, and use that to decide on the next one. It may feel a little awkward the first time. Ask IT beforehand how the recording gets from the phone to a protected place in the hospital, and delete it from the phone once it is there.
-
-Leiden calls its sessions Neoflix, because the name has a positive ring to it. Call yours whatever suits your unit. And if you would like an example to hold on to, see [which of the four units is most like yours](/questions/like-ours).`,
+Leiden called it Neoflix because it wanted a name that sounded positive. Call it whatever you like.`,
     open: 'A unit where it didn’t catch on, and why. And what to do if you are the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['proposal'],
   },
   'two-units': {
     title: 'Can two units watch together?',
-    text: `Leiden and Vienna did, five times. They chose a procedure both do often, wrote down beforehand how each does it, and then watched one recording from each side in an online meeting of half an hour to an hour.
+    text: `Leiden and Vienna did, five times, online, for half an hour to an hour. For each session they took one procedure, compared their guidelines beforehand, and watched one recording from each side.
 
-The recordings showed things that comparing the guidelines hadn’t, such as how much attention there is for a baby’s comfort. In all they noted nineteen differences that mattered. Seven led to a change or a new insight in one of the units or both. The other twelve stayed as they were: Leiden stitches a breathing tube in place, Vienna tapes it, and both kept doing so after they had seen the other.
+The recordings showed things the guidelines hadn’t, such as how much attention there was for a baby’s comfort. They noted nineteen differences. Seven led to a change or a new insight. Vienna uses CO₂ detectors more often at intubation now, and Leiden took over its face masks. Twelve stayed as they were: Leiden still sutures the tube, Vienna still tapes it.
 
-The recordings never left the hospital they were made in. Each side shared its screen, and patients were made unrecognisable first.
-
-It took a good deal of organising, and both units had years of experience with their own sessions. It makes more sense as a later step.`,
+The recordings were anonymised and never left the hospital; each side shared its screen. It took a lot of organising, and both had been doing this for years.`,
     open: 'Whether the changes lasted, and whether it works for units with less experience. We know of one pair that has tried it.',
     from: ['Paper 6'],
   },
   elsewhere: {
-    title: 'We are not a neonatal unit',
-    text: `The four units here all are, so that is where our experience ends. Recording and reviewing isn’t new elsewhere, though. It has been studied in trauma care, obstetrics, paediatrics and resuscitation teams, and it goes back to the 1960s.
+    title: 'Outside neonatology',
+    text: `All four units are NICUs, so that’s where our experience ends. Recording and review has been studied in trauma, obstetrics, paediatrics and resuscitation teams, and goes back to the 1960s.
 
-Much of this site is about people rather than about newborns: [who gets asked](/questions/the-staffs-say), [who watches first](/questions/the-first-look), [how you talk about a colleague’s work](/questions/the-room). That part should be of use to you as well. We expect the arrangements with patients to be different, because an adult who is awake can be asked.
+[Consent from staff](/questions/the-staffs-say), [watching it first with the people in it](/questions/the-first-look) and [how you discuss a colleague’s work](/questions/the-room) should carry over. Consent from patients won’t, because yours may be awake.
 
-If you try it in another field, we would like to hear how it went.`,
+If you try it, we’d like to hear how it went.`,
     open: 'A first account from outside neonatal care.',
     from: ['Paper 1', 'Toolbox 1.3'],
   },

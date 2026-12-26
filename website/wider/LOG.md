@@ -25,6 +25,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 38 · For somebody with two minutes
+
+The owner: *"They're peers. They're academic and medical colleagues. They're Roby or Dana from the pitt. They have no time for tech startup bravado."* All eighteen plain pages written again: the answer first, their own terms (MIST, desaturated, adherence), the doubt where it belongs, and
+shorter. "What does it cost us?" is "What does it take?", "Which of the four is most like us?" is "How the four compare", "We are not a neonatal unit" is "Outside neonatology". **Kept.**
+
+**Next:** the sheets, `what-changed`, and the papers' introductions, read with the same two minutes.
+
 ### 37 · "Quite jarring and inhumane"
 
 The owner, and it is true. Thirty rounds of checking each sentence for facts, slogans and repetition left sentences that are all right and don't belong together. Nobody was speaking, and nobody was spoken to.
@@ -32,8 +39,6 @@ The owner, and it is true. Thirty rounds of checking each sentence for facts, sl
 A first try made it cosy: "It's a strange thing to be asked", "Good, keep doing that". Dropped the same hour. The owner: *"you're talking to medical professionals who have some hesitant interest. You're not offering them a SAS."*
 That was in more than the sentences. "Is it worth it?", "Shall we?", four doors for four kinds of visitor: a product page that handles objections. **Out:** the doors and those headings. **Kept:** three pages as one colleague telling another, with the clinical
 detail in it (a saturation of 60 percent) and without persuading or reassuring anybody.
-
-**Next:** the other sixteen and the sheets, the same way.
 
 ### 36 · The joining, rehearsed to the end
 
