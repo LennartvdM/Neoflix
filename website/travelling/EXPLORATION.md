@@ -60,6 +60,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 262 · The corridor's words stand on its floor (2026-12-27)
+
+"The text and its mask cover the travel": the travel is free since 260, the mask itself still showed. In the corridor on a phone it was a white
+patch on a blue floor. The floor is empty there, so the light under the words is now the floor's own colour, a shade lighter: you no longer see
+it, and somebody who walks by still goes out of sight behind the words. On a wide window the words have walls behind them; there it stays as it was.
+
 ### 261 · The other doors (2026-12-26)
 
 Performance 13 and 14 merged (whoever presses on before everybody is in waits a second and a half less). And 260 looked at from the other

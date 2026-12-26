@@ -707,6 +707,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at.on::before { opacity: 1; }
 /* Where the film is all round them (the corridor), the light reaches the corners too. */
 .trv-words.within .trv-words__at::before { inset: -40px -64px -46px; border-radius: 45%; background: rgba(233, 240, 250, 0.86); filter: blur(36px); }
+/* Upright they stand on the corridor's own floor, which is empty: there the light is the floor's colour, a shade lighter, and no white patch on blue. */
+.upright .trv-words.within.story .trv-words__at::before { background: rgba(203, 220, 255, 0.9); }
 /* Upright an answer stands under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
    So under them there is ground, in the colour it has there: while all is still you do not see it. */
 .upright .trv-words:not(.story) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
