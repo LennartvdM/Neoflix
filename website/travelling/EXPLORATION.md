@@ -60,6 +60,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 253 · Three things, one at a time (2026-12-26)
+
+Leiden's "We do three things differently" has three small plays: the gloves go away from the sink, a word gets one meaning, everybody stops for a moment. All three at one size, a third of the width each: on a phone somebody's head was 30 px, and what they held could not be seen.
+
+The one that is told now comes to the front and is nearly half as large again, the two others make room (`FORE` in `changed.js`), as the rooms of "It isn't only about surgery" do; with the line of text that lights up by it. At the end they stand there as equals again, all three done.
+
+- Tried first: the others a step back. Then whoever comes by with the camera walks through a head; so nobody goes back, and the room is found sideways. The head logger said so, in no picture did I see it.
+- And who comes to the front at the edge also comes in a little, or it falls out of the picture.
+
 ### 252 · Look, that is you (2026-12-26)
 
 Six questions in all four units next to each other, with a fresh eye. "Can the family see it too?" in Vienna is the warmest answer of the four ("Yes, we watch it with them"), and for forty seconds nearly nothing happened there: two backs. The code did lift the child "to see", by a few centimetres, from before the
