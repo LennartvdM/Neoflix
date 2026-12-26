@@ -54,7 +54,9 @@ Checked against the units' own pages and the papers on 2026-12-25.
 
 - Who prepares and leads a session is **the chair** (papers, toolbox, `/session`). The story says "our coordinator" once, at `the-first-look`.
 - **A recording**, not footage or a video, except for the researcher's film. **A session**. **The people in the recording**. **The unit**. **Leiden, Vienna, Philadelphia, Melbourne**, in that order.
-- The site's own voice is the owner's: casual business, conversational, no jokes; the characters do those. A unit speaks as "we" only in the story, and the site as "we" elsewhere. Never both on one page.
+- The reader, in the owner's words (2026-12-26, about these pages): *"medical professionals who have some hesitant interest. You're not offering them a SAS"*, *"They're peers. They're academic and medical colleagues. They're Roby or Dana from
+  the pitt. They have no time for tech startup bravado."* So: the answer first, in their own terms, with the doubt in it, and then stop. No persuading, reassuring or lecturing; the characters do the jokes.
+- A unit speaks as "we" only in the story. On these pages "we" is the site, and only for an opinion that is ours or something we don't know.
 - What we don't know is said as such. What is ours and not from a source says so.
 
 ## Bringing it together
