@@ -58,6 +58,7 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
         if (corner.getImageData(0, 0, 1, 1).data[3] > 40) return off();
         await video.play();
         if (!live || isRef.current !== 'waits') return video.pause();
+        ref.current?.classList.replace('waits', 'plays'); // (at once: React may be a good while later, when there is much to do)
         turns('plays');
         clearTimeout(late);
         const looks = () => {
