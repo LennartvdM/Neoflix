@@ -22,7 +22,7 @@ their own, worked out anew, and every rounded block, ball and pill as well.
 | the page's own memory, after all 24 slides | 238 MB | 163 MB |
 | shapes on the card, `packet` / after all | 44 / 35 MB | 26 / 24 MB |
 | making `fork`, `kept`, `recorded` (ours, ms) | 425, 147, 184 | 284, 104, 165 |
-| making the first scene | 460 | 370 |
+| making the first scene, mean of four | 508 | 396 |
 | pressed on after 1.5 s, waits (processor four times slower) | 5.9, 5.8 s | 5.7, 6.3 s |
 
 So: a third less memory, a fifth to a third less time for a slide to be made; and the wait after an early press **not** measurably shorter. (All of these are slower than in round 14, old and new alike: the container has its days.)
