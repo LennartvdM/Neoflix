@@ -28,7 +28,7 @@ import { NO_HORN, STANDS, makeHorn } from './megaphone.js';
 /** Two more, for the session: in front, before the screen, with their backs to us. (Behind the first two, one of them was not to be seen.) And the one from elsewhere. */
 const THIRD = { ...ONE, x: -0.35, z: 2.05, ry: -2.88 };
 const FOURTH = { ...ONE, x: -1.85, z: 1.95, ry: -3.4 };
-const ACROSS = 7; // so far they walk, before everybody
+const ACROSS = 8.4; // so far they walk, before everybody: from beyond `AWAY`, or they are seen waiting when the room comes in from aside
 const GUEST = { ...ONE, x: -3.35, z: 0.75, ry: 0.9 };
 /** Vienna's two, each with something to carry. */
 const TOWELS = { ...FIRST, x: 2.38 };
@@ -105,8 +105,8 @@ const PLACES = [
       b = { ...b, side: b.side - 0.5 * span(p, sorry, sorry + 0.4, sorry + 1.6, sorry + 2.1) };
     }
     // They come in for the session, in good time. They look round when it is asked; and when there is none after all, at each other, and go.
-    const leave = stop === 3 ? SITS + 1.6 : end + 0.2;
-    const here = (stop >= 2 ? 1 : 0) * (p < 11 ? seg(p, 7.5, 10.4, ease.sine) : 1 - seg(p, leave, leave + 2.8, ease.sine));
+    const leave = stop === 3 ? SITS + 1.4 : end + 0.2;
+    const here = (stop >= 2 ? 1 : 0) * (p < 11 ? seg(p, 7.0, 10.4, ease.sine) : 1 - seg(p, leave, leave + 3, ease.sine));
     const round = span(p, 10.6, 11, 13, 13.5) + (stop < 3 ? 0 : span(p, SITS + 0.4, SITS + 0.6, SITS + 0.9, SITS + 1.1));
     const well = span(p, leave - 0.55, leave - 0.35, leave - 0.05, leave + 0.15);
     const [third, fourth] = [THIRD, FOURTH].map((who, i) => {

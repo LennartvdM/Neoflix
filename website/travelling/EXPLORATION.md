@@ -59,6 +59,21 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 216 · All the loggers over all of it (2026-12-26)
+
+**Expected:** after 214 rounds of looking at one place at a time, something has got through. Hands, leaves, flow, and all 4 × 56 ways between the questions.
+
+**Seen, and mended:** *family → staff* (back), Leiden: the doctor went right through one of the two who come for the session. That is 214's own: they wait beside
+the room, 7 units off, for their turn, and on the way back the camera comes in from exactly that side. They wait further off now (`ACROSS` 8.4), and set out a
+little sooner. On pictures: nobody stands there any more.
+
+**Seen, and left:** Philadelphia, *shown → recorded* (back): the screen passes the nurse at 0.3 s; on pictures it goes behind her. What the flow log
+still tells are grazes in half a second of travelling, the rooms of the fork among themselves, and changes of picture in the recording. Leaving any scene at any moment: 540 times, all good.
+
+`travelling-hands.mjs` did not know the mother's form by its new number, nor Melbourne's hand behind the back: both were seen as they should be, and are in `MEANT`.
+
+**Learnt:** who waits outside the picture has to wait outside every picture: the one of the way back too. After somebody new comes into a question: `travelling-hops.mjs`.
+
 ### 215 · The whole story read, in every window (2026-12-25)
 
 **Expected:** what 214 did for the answers, for the story: is anybody hidden behind somebody? And does it all fit a phone of 700 high?

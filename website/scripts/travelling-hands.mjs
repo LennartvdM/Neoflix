@@ -36,14 +36,14 @@ const MEANT = [
   [/wider:0 covers/, 'a room, and who is in it, before the next room: they mask each other'],
   [/teach:0 floats teach #2/, 'the marker, on the edge of the board that they push'],
   [/kept:\d floats/, 'a drawer, a calendar on its foot: pushed, not carried'],
-  [/family:1 (covers|floats) family #9/, 'the mother reads what she signs'],
+  [/family:1 (covers|floats) family #13/, 'the mother reads what she signs'],
   [/shown:0 covers shown #4/, 'the copy comes down before him, into his hands'],
   [/changed:1 covers changed #1 #[13]/, 'they take their things off the table'],
   // (On photographs, 2026-12-25.)
   [/packet:0 covers packet #1 #1 .*person #6/, 'the other group, bent over it, and as they turn it over'],
   [/packet:0 floats packet #1 #9/, 'what the other group stands on, up out of the floor'],
   [/(packet|peer|plan|notes):0 flips/, 'a leap, or a spin in a chair, with the hands behind it: quick, and round it'],
-  [/(staff:0|family:2) into .*#0 hand r/, 'on its way to the blind, behind him: not to be seen'],
+  [/(staff:[03]|family:2) into .*#0 hand r/, 'on its way to the blind, behind him: not to be seen'],
   [/(family:0|recorded:3) into/, 'against the front of them'],
 ];
 const STORY = ['moment', 'beside', 'offer', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork', 'yours'];
