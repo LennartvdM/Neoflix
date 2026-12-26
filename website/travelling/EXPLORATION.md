@@ -59,6 +59,23 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 242 · In the right order (2026-12-26)
+
+The owner, about 241 on their phone: "Not really. Let's try better methods". Right: I had measured the site, and they look at the preview. Filmed second by second, on a processor four times slower and half of 4G:
+
+| | words | somebody there | the film takes over |
+|---|---|---|---|
+| the preview, 241 | 5.7 s (empty until then) | 9.0 | 13.9 |
+| the preview, now | 1.1 | 1.6 | 8.2 |
+| the site, 241 | 1.3 | 4.2 | 8.4 |
+| the site, now | 1.2 | 1.6 | 8.3 |
+
+- **The preview was one file of 3.3 MB**, and shows nothing until all of it is there. Now it is a folder, loaded as the site is: a small page, and the rest beside it.
+- **The video waited for the page, and then for the film's code**, which holds everything up for two seconds. Now it is asked for before there is any code (`public/travelling-start.js`), and that code runs only once the video plays. It goes on through it: a video does not need the page for that.
+- **Learnt:** measure what the owner opens, not what it was made from. And a thing that is to bridge a wait must not stand in the same queue.
+- Merged: performance 8.
+- **Next, if it still stutters on a real phone:** the film in a worker (`OffscreenCanvas`), so that the page never stands still for it. Words.jsx asks the film where things are in the middle of a frame; that has to be turned round first.
+
 ### 241 · The opening as a video, and the film takes over (2026-12-26)
 
 The owner, on their A25: "The only thing that loads slow is the start. What if appearance animation was a baked transparent video, while the real thing loads under it (but of course skipping the appearance)".

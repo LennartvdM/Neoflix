@@ -3,9 +3,11 @@
 // what goes wrong in leaving a scene only when you really travel (so with motion;
 // only the drawing itself is left out, as in travelling-sweep.mjs). At the end the
 // graphics are taken away once, and it has to come back.
-//   node scripts/travelling-preview-walk.mjs <preview.html>
+//   node scripts/travelling-preview-walk.mjs <the preview's folder>
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 
 const ALL = STORY.length + QUESTIONS.length + 1; // the fork twice
@@ -18,7 +20,16 @@ await page.addInitScript(() => {
 });
 const wrong = [];
 page.on('pageerror', (e) => wrong.push(e.message));
-await page.goto(`file://${resolve(process.argv[2])}`);
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webm': 'video/webm', '.mp4': 'video/mp4', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const root = resolve(process.argv[2]);
+const server = createServer(({ url }, answer) => {
+  const file = resolve(root, `.${decodeURI(new URL(url, 'http://x').pathname)}`, url === '/' ? 'index.html' : '');
+  const there = file.startsWith(root + sep) && existsSync(file) && statSync(file).isFile();
+  if (!there && !url.endsWith('favicon.ico')) wrong.push(`not in the preview: ${url}`);
+  answer.writeHead(there ? 200 : 404, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(there ? readFileSync(file) : '');
+});
+await new Promise((on) => server.listen(0, '127.0.0.1', on));
+await page.goto(`http://127.0.0.1:${server.address().port}/`);
 await page.waitForSelector('.trv-film.shown', { timeout: 60000 });
 const on = () => page.evaluate(() => [...document.querySelectorAll('.trv-words')].map((e) => e.dataset.words).pop());
 const seen = [];
@@ -45,6 +56,7 @@ if (!wrong.length) {
   if ((await on()) !== was) wrong.push(`the graphics were taken away at ${was}, and now it is ${await on()}`);
 }
 await browser.close();
+server.close();
 if (seen.length < ALL && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);
 wrong.forEach((w) => console.log(`✗ ${w}`));
 console.log(`[travelling-preview-walk] ${seen.join(' ')}${wrong.length ? '' : ', all good'}`);

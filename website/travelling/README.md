@@ -122,7 +122,8 @@ coherent to focus on and it makes the site feel more calmer."
 - **The first ten seconds are a video, until the film is there** (`film/Opening.jsx`): the people of the first scene, baked out of the film
   itself with everything round them left transparent. The film takes over at the second it is at. **Whoever changes how anybody looks, or what
   happens in `moment`, bakes it again** (`node scripts/travelling-opening.mjs`, seven minutes; `--check` says whether it has to be). Without
-  transparent video (Safari) it opens as it did.
+  transparent video (Safari) it opens as it did. **It goes before everything:** `public/travelling-start.js` asks for it before the page has code, and the
+  film's code runs only once it plays.
 - **Until it is there** the ring on its floor draws itself in the page (`film/ring.js`, no three.js), exactly where the film's own will be.
 - **It is loaded after the page** (three.js is in its own chunk), runs only
   while it can be seen, and on a machine that cannot keep up it gives something

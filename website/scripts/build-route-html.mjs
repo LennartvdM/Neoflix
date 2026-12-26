@@ -396,6 +396,7 @@ async function filmLinks(outDir) {
   if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
   const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
   return [
+    '<script src="/travelling-start.js" async></script>', // the video it opens with, before anything else
     `<link rel="modulepreload" crossorigin href="/assets/${page}">`,
     styles && `<link rel="preload" as="style" href="/assets/${styles}">`,
     ...film.map((name) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/assets/${name}">`),
