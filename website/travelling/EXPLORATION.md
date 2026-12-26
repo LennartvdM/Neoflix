@@ -59,6 +59,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 233 · And who wanders about? (2026-12-26)
+
+232 was measured forwards, in one unit. A visitor goes back, skips, and asks all four. `travelling-memory.mjs --wander`: the story, every question at every unit with the fork in between, the
+story backwards, and all of that a second time (140 slides). **The second time round takes nothing more than the first**: 301 MB on the card at most, the page's own memory stands still at 276 MB.
+
+- What is cleared off the card three slides later is back as it was: eight places gone back to, with and without clearing, not a pixel different.
+- The page's own memory grows only while things are seen for the first time (90 to 275 MB). It is the next thing to look at, for the performance session.
+
 ### 232 · "It slows down with every subsequent slide, and crashes" (2026-12-26)
 
 The owner, on a Galaxy A25: slow, slower with every slide, and "eventually crashes around five ish slides in … it also suggests poor memory management". It did.
