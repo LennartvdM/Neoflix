@@ -68,7 +68,7 @@ export const PLACES = {
     title: 'For a head of department',
     text: `What you’ll probably be asked for is a small trial, with one procedure, a few volunteers and a phone or camera that belongs to the ward, and half an hour at a time when both doctors and nurses are able to come.
 
-At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. Over nine months they noted 120 points there. Most were differences between colleagues that could be passed on as tips, and ten led to a change in a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, but nobody has been able to show an effect on patients so far.
+At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. Over nine months they noted 120 points there. Most were differences between colleagues that could be passed on as tips, and ten led to a change in a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too: consent, access, how long recordings are kept, and what happens after an incident.
 
@@ -79,7 +79,7 @@ We also suspect that it’s difficult to keep going if people have to do it on t
   },
   'a-session': {
     title: 'What does a session look like?',
-    text: `Half an hour, usually around a nursing handover. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
+    text: `Half an hour, at a time when both doctors and nurses can come. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
 
 The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST from an evening shift, where the catheter kept slipping back and the baby desaturated while he was trying. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
@@ -105,7 +105,7 @@ It has gaps of its own, of course. You can’t tell from a recording how full th
   },
   'does-it-work': {
     title: 'Does it work?',
-    text: `For guideline adherence there’s reasonable evidence. When resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in one endoscopy unit the improvement was still there after two years.
+    text: `For guideline adherence there’s reasonable evidence. When resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where people had become better at doing the time-out before a procedure, that was still the case after two years.
 
 Whether patients are better off is an open question. There is one study in which newborns reached effective spontaneous breathing sooner, but skills training was introduced at the same time, which makes it difficult to separate the two. The group in Leiden is planning to look into this.
 
@@ -151,7 +151,7 @@ It’s a little different for recordings that only show hands. In Leiden those a
 
 What you get to see depends a lot on where the camera is. From above you can follow how the team works together, whereas a head-mounted camera mostly shows what one person’s hands are doing. Philadelphia combines a view from above with the room and the monitor. Melbourne manages with a single wide-lens action camera that takes in the bed and the monitor, although it does overheat now and then. Leiden settled on one or two angles, since there’s rarely time to set up more.
 
-Sound is worth the trouble, even though it makes people easier to recognise. A lot of what you’d want to discuss is in how people talk to each other, and in Leiden the first sessions were hard to follow until they added microphones.
+Sound is worth the trouble, even though it makes people easier to recognise. A lot of what you’d want to discuss is in how people talk to each other, and in Leiden the sound in the first sessions wasn’t good enough for that until they added microphones.
 
 Recordings are often missing simply because nobody remembered to start one. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
@@ -170,7 +170,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
   },
   'the-room': {
     title: 'Who is in the room?',
-    text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly and the session was moved to their handover. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
+    text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly, and the session was held in the afternoon at a time when both could come. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
 
 One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. That may sound rather formal until somebody is worried. In [the film](/questions/a-session) a senior nurse asks how it can be that Ruben “just didn’t stop”, with the saturation already at 60 percent. The chair asks if she could put it differently, and she ends up asking whether there was a particular reason to wait longer in this situation, which is the same concern in a form that he can answer.
 
@@ -183,7 +183,7 @@ Other units have found their own form. In one of the hospitals in Philadelphia t
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, but all 28 who were interviewed said that they forgot about it while they were working. What concerned them more was that it might become about doing everything perfectly. Consultants were also somewhat hesitant to record trainees, although the trainees themselves tended to see it as another chance to learn.
+    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, but all 28 who were interviewed said that they forgot about it while they were working. They did have some concern that it might become about doing everything perfectly. Consultants were also somewhat hesitant to record trainees, although the trainees themselves tended to see it as another chance to learn.
 
 Consent is arranged differently in each unit. Leiden asks three times when people can be recognised: before recording, afterwards, and again before it’s shown. For hands-only recordings staff are informed and can object. In Vienna it’s verbal consent, and in Melbourne they ask before recording and again before review, with a standing consent for the consultants. One of the hospitals in Philadelphia informs its staff, and asks for consent only if a recording is going to be used for teaching elsewhere.
 
@@ -195,7 +195,7 @@ There is [a separate page](/questions/being-recorded) for colleagues who have be
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
-    text: `This depends very much on the hospital and the country. Leiden doesn’t ask for consent when a recording is made to improve care, unless family can be seen in it, in which case they’re asked before it’s reviewed. In Vienna parents receive a form with which they can opt out. Philadelphia includes it in the consent on admission, also with an opt-out, and Melbourne has had a waiver for teaching and quality since 2019, although it does ask when a recording is going to be shown at a conference or used in a publication.
+    text: `This depends very much on the hospital and the country. Leiden doesn’t ask for consent when a recording is made to improve care, unless family can be seen in it, in which case they’re asked before it’s reviewed. In Vienna parents receive a form with which they can opt out, although their consent was asked beforehand for the recordings that were watched together with Leiden. Philadelphia includes it in the consent on admission, also with an opt-out, and Melbourne has had a waiver for teaching and quality since 2019, although it does ask when a recording is going to be shown at a conference or used in a publication.
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask.`,
     open: 'How this works when the patient is an adult who can speak for themselves.',
@@ -256,7 +256,7 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
     title: 'Can two units watch together?',
     text: `Leiden and Vienna have done it five times, in online sessions of half an hour to an hour. Each time they picked one procedure, compared their guidelines beforehand, and then watched a recording from either side.
 
-What they saw went beyond what was in the guidelines, for instance in how much attention there was for a baby’s comfort. They noted nineteen relevant differences, of which seven led to a change or a new insight. Vienna now uses CO₂ detectors more often at intubation, for example, and Leiden took over the type of face mask they use there. In the other cases both kept doing what they did, such as suturing or taping the tube.
+What they saw went beyond what was in the guidelines, for instance in how much attention there was for a baby’s comfort. They noted nineteen relevant differences, of which seven led to a change or a new insight. Vienna now uses CO₂ detectors more often at intubation, for example, and Leiden changed the way it cuts the cord when placing an umbilical line, so that the clamp stays out of the sterile field. In the other cases both kept doing what they did, such as suturing or taping the tube.
 
 The recordings were anonymised and only shared on screen, so they never left the hospital. It did take a fair amount of organising, and both units already had years of experience with their own sessions, so it’s probably something for later.`,
     open: 'Whether the changes lasted, and whether it works for units with less experience.',

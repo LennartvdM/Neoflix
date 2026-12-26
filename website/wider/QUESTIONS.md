@@ -1,6 +1,6 @@
 # Questions for Veerle
 
-Eleven things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
+Twelve things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
 
 ---
 
@@ -22,13 +22,14 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 7. Vienna: their page in the toolbox says that parents aren't asked beforehand but can opt out. Your paper with Vienna says that consent was obtained before recording. Which is right, or was that only for the study?
 8. The Neoflix network: does it exist, and how does a unit join?
 9. The pictures from Melbourne in the toolbox show a newborn in full view. Do we have permission to use them on other pages?
+10. After the joint session on intubation, who took over whose face masks? Section 3.3 of the paper says Leiden did, and Table 1 says Vienna did.
 
 **About the text**
 
-10. "This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website." Is that right, and complete?
-11. We wrote a new, plainer introduction to each of your six papers, which also says what the study can't tell. Would you like to look at them? They would only replace the current ones if you want that.
+11. "This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website." Is that right, and complete?
+12. We wrote a new, plainer introduction to each of your six papers, which also says what the study can't tell. Would you like to look at them? They would only replace the current ones if you want that.
 
 ---
 
 What changes with each answer: 1 "Being recorded yourself" and "Is your team all right with it?", and the story; 2 "How long do you keep it?"; 3 "What does a session look like?"; 4 and 5 "What does it take?" and "What if a mistake is on it?"; 6 nothing visible; 7 "Is the family all right with it?", and the
-story; 8 whether the toolbox's page about it goes; 9 nothing until then, they aren't used; 10 the foot of the contents page; 11 `/publications`.
+story; 8 whether the toolbox's page about it goes; 9 nothing until then, they aren't used; 10 "Can two units watch together?"; 11 the foot of the contents page; 12 `/publications`.

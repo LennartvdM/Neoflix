@@ -6,7 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Eleven questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Twelve questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
@@ -24,6 +24,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 45 · Checked again after the rewriting
+
+Rewriting for the ear moves the meaning, so an independent reader put every page beside the papers once more. Seven small things, corrected. **Kept.** The sessions weren't "moved to the handover": the paper says an afternoon hour at which both could come, and the handover is only in the toolbox's sample
+protocol. And the paper on Leiden and Vienna contradicts itself about the face masks, which is a question for the researcher now.
 
 ### 44 · The same question on both sides
 
