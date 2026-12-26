@@ -59,6 +59,17 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 230 · A wall of questions (2026-12-26)
+
+"What do you want to ask them?", and then nine rooms called "Keeping it", "Your team" and "The room". What 229 did for the answers, for the wall: every room now says the question as one asks it. The ninth: "How do we start?".
+
+- What the large blue line did when you pointed at a room (say the question) is not needed any more: it would be there twice. It stands still now, and the room that grows is all that moves.
+- **On a phone** a question takes two lines: the rows stand further apart (`APART` in `film/wall.js`). On its side there is no room for that, two lines would lie over the faces: there the names stay.
+- **A label does not wrap** while the rooms make way for the one you point at, and with its tick (asked) it still fits, also in a narrow window.
+- The button under it says the question as well.
+
+**Learnt:** a name is for whoever has been there. Before that it is the question that opens a door.
+
 ### 229 · The question stands over its answer (2026-12-26)
 
 The reader the owner described for the wider site, as that session passed it on: colleagues, academic and medical, hesitant, no time. Our own words read as they would.

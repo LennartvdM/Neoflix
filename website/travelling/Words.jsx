@@ -38,8 +38,8 @@ export function saidAt(name) {
   };
 }
 
-/** The nine rooms of the fork: each question by its name, and one for whoever wants to begin. */
-const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'How to start', ask: 'How do we begin?' }];
+/** The nine rooms of the fork: each question as one asks it, and one for whoever wants to begin. (By its name only where a question would lie over the faces: a phone on its side.) */
+const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'How to start', ask: 'How do we start?' }];
 const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
@@ -188,7 +188,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
   }, [name, !!opens]);
   const on = (n) => (cue >= n ? ' on' : '');
   const heard = said.forks && asked ? asked.filter(Boolean).length : 0;
-  const invites = !said.forks ? said.turn : looks >= 0 ? PATHS[looks].ask : heard === 0 ? said.turn : heard < QUESTIONS.length ? `${COUNT[QUESTIONS.length - heard]} to go.` : 'That was all of them. Now you.';
+  const invites = !said.forks ? said.turn : heard === 0 ? said.turn : heard < QUESTIONS.length ? `${COUNT[QUESTIONS.length - heard]} to go.` : 'That was all of them. Now you.';
   const turn = invites ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`}>{invites}</p> : null;
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
   const aside = said.aside && replied === name && !gone ? said.aside : null;
@@ -239,7 +239,7 @@ export function Words({ name, cue, depth, gone, stays, flightRef, onLeave, asked
           onBlur={() => picks(-1)}
           onClick={() => onPath(n)}
         >
-          <span>{PATHS[n].name}</span>
+          <span>{STAGE.lying ? PATHS[n].name : PATHS[n].ask}</span>
         </button>
       )) : null}
       {opens && !said.forks ? opens.map((_, n) => (
