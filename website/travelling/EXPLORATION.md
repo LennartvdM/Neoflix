@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 240 · The answers against their sources, once more (2026-12-26)
+
+239 found a wrong fact that 207 had missed. So every answer again, line by line beside the four units' own pages, and beside the paper itself where it is from one.
+
+- **Leiden, what changed:** "We checked each on a later recording" said too much. The paper (3, table 1): of the gloves they saw it in later sessions; the commands did not come up again; the time-out was filmed and looked at before it was brought in. Now: "Later sessions showed us whether it held." That is their method, and it holds for all three.
+- The other thirty hold.
+- **Learnt:** our own notes on a paper are a summary, and a sentence that sums up three things has to be true of each of them. For those: the paper itself, not the notes.
+- Merged: performance 7 (what is drawn beforehand goes in pieces: at the start the page no longer freezes for two seconds on a slow processor).
+
 ### 239 · The strings are drawn (2026-12-26)
 
 The owner: "What if the capstrings are sprites. That may even look better as the 3d models look lame from the side anyway". Yes. Beside each other from all sides you saw it at once: from the side the two tubes were one behind the other, an insect's leg.

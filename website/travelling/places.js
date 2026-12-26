@@ -448,9 +448,9 @@ export const QUESTIONS = [
       {
         h: "We do three things differently.",
         from: ["Paper 3"],
-        b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. We checked each on a later recording.",
+        b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. Later sessions showed us whether it held.",
         parts: ["We moved the gloves away from the sink.", "We gave commands one meaning.", "We take a time-out before procedures."],
-        all: "We checked each on a later recording.",
+        all: "Later sessions showed us whether it held.",
         film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {
