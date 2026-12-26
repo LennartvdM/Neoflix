@@ -59,6 +59,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 243 · Nothing heavy while they come in (2026-12-26)
+
+The owner: "The video loads a few frames before it finishes", and then, of 242: "Your new solution is better". What they saw of the first was not to be seen here with only the page slowed down: that leaves the decoder and the graphics alone. With the whole browser on one core there are two things that fit:
+
+- **The film's code began half a second into their entrance**, just where a hitch shows most. Now that waits until everybody is in (`IN`, 2.2 s of the video). The second line of words has come up by then as well (it hung half blurred through that block, the performance session saw).
+- **The video was over before the film was there**: ten seconds, and the film took over 2.5 s after that; so long they stood still. Now sixteen, 0.86 MB for a phone.
+- It also begins only when it expects to play to its end, or after a second and a half.
+- **Costs:** the film takes over about two seconds later than it did. Nobody sees that, unless they swipe in those seconds.
+- Merged: performance 9. Its own wait for the video (1.5 s at most) is not needed beside this one.
+
 ### 242 · In the right order (2026-12-26)
 
 The owner, about 241 on their phone: "Not really. Let's try better methods". Right: I had measured the site, and they look at the preview. Filmed second by second, on a processor four times slower and half of 4G:

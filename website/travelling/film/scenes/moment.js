@@ -36,7 +36,7 @@
  * assistant points to the audience explaining that he obscures their view and
  * gently escorts him to his default position"): `fronts`. (Gently was too slow.)
  *
- * Its first ten seconds are a video as well (../Opening.jsx): whoever changes something here bakes that again (scripts/travelling-opening.mjs).
+ * Its first sixteen seconds are a video as well (../Opening.jsx): whoever changes something here bakes that again (scripts/travelling-opening.mjs).
  */
 import * as THREE from 'three';
 import { FIRST } from '../ring.js';
