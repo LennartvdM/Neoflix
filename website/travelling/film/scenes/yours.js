@@ -52,6 +52,10 @@ const walks = poses([
 ]);
 /** In from the left, past the front of whoever is still at it: he was not in that room any more. (He grew out of the floor, in between two who were talking.) */
 const comes = poses([[0, { x: -8.2, z: 2.95 }], [0.85, { z: 2.7 }], [1.12, { x: -0.4 }, ease.sine], [1.52, { z: 1.24 }, ease.sine]]);
+/** From the fork: the ninth room has come forward and goes by to the left, and he stands behind it, on its other side: it leaves him there. (He came up through its floor.) */
+const leftThere = poses([[0, { x: 9, z: 2.0 }], [0.86, { x: 5.9 }], [1.2, { x: 0.35 }, (k) => k], [1.4, { x: -0.4 }, ease.out], [1.52, { z: 1.24 }, ease.sine]]);
+/** And who runs waits until that room is out of the way. */
+const waits = (T) => (T < 2.9 ? 0.35 + ((T - 1.25) / 1.65) * 1.95 : Math.max(T - 0.6, Math.min(T, 2.3 + (T - 2.9) * 2)));
 const runs = poses([
   [0.35, { x: -7.5, z: 2.0, turn: 1.45 }], [2.3, { x: 1.7 }, ease.sine], [WAITS + ARRIVES - 0.1, {}], [WAITS + ARRIVES + 0.7, { x: 3.05, z: 1.2 }, ease.sine], [WAITS + ARRIVES + 0.35, {}], [WAITS + ARRIVES + 1.0, { turn: -1.05 }],
 ]);
@@ -144,7 +148,7 @@ export default function yours({ scene }) {
     arrive: ARRIVES,
     waits: WAITS,
     still: 15 + LATER,
-    update({ t: T, entered, out, left, clock, hero, cam, away }) {
+    update({ t: T, entered, out, left, clock, hero, cam, away, came }) {
       const t = T - LATER;
       const enter = 1 - out;
       const again = T - entered > 0.5;
@@ -171,7 +175,7 @@ export default function yours({ scene }) {
       const him = { ...pose, x: pose.x + (again ? there : 0) };
       if (!again) {
         const w = walks(T);
-        if (far && T < 1.52) Object.assign(w, comes(T), { turn: Math.PI / 2 });
+        if (far && T < 1.52) Object.assign(w, (came === 'fork' ? leftThere : comes)(T), { turn: Math.PI / 2 });
         const f = steps(T, 0.45, WAITS + ARRIVES + 0.55, { every: 0.44 });
         for (const k of ['x', 'z', 'turn']) him[k] = mix(w[k], pose[k], at_);
         him.y = Math.max(f.y, -0.2) * 0.085;
@@ -218,7 +222,7 @@ export default function yours({ scene }) {
 
       // On the way it is in the hands of the one who runs; and then it stands there.
       const f = steps(T, 0.35, WAITS + ARRIVES + 0.7, { every: 0.42 });
-      const bears = again ? { x: PEOPLE[KEEPER].x + there, z: PEOPLE[KEEPER].z, turn: PEOPLE[KEEPER].turn } : runs(T);
+      const bears = again ? { x: PEOPLE[KEEPER].x + there, z: PEOPLE[KEEPER].z, turn: PEOPLE[KEEPER].turn } : runs(came === 'fork' ? waits(T) : T);
       const puts = again ? 1 : seg(T, ...PUTS);
       const up_ = Math.max(f.y, -0.2) * 0.1 * (again ? 0 : 1);
       const [sin, cos] = [Math.sin(bears.turn), Math.cos(bears.turn)];

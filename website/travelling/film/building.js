@@ -101,7 +101,7 @@ function sign(n) {
   return (signs[n] = map);
 }
 
-/** What there is along the wall between two places: `passed` are the questions in between, each its own door. */
+/** What there is along the wall between two places: `passed` are the questions in between, each its own door, if there is room for them. */
 function along(seg, floor) {
   if (seg.b - seg.a < 2 * OPEN + 2) return []; // one hall: there is no wall between them
   const near = seg.b - seg.a < LONG - 1;
@@ -111,13 +111,15 @@ function along(seg, floor) {
   const a = seg.a + OPEN + (from_ === 'right' ? WORDS.right : 1.6);
   const b = seg.b - OPEN - (near ? 1.6 : seg.last ? 11 : to_ === 'left' ? WORDS.left : 4.6);
   const r = (n) => rnd(seg.seed * 31 + floor * 7.3 + n);
-  const count = near ? 0 : Math.max(Math.min(3, Math.floor((b - a) / 2.2)), seg.passed.length); // (near, all the wall there is is for the words)
+  const fits = Math.floor((b - a) / 2.2); // (a door is 1.75 wide)
+  const passed = seg.passed.length > fits ? [] : seg.passed; // all of them or none: from the fork to the end there were eight, into each other
+  const count = near ? 0 : Math.max(Math.min(3, fits), passed.length); // (near, all the wall there is is for the words)
   const gap = (b - a) / count;
   const things = [];
   const start = Math.floor(r(1) * 3);
   for (let i = 0; i < count; i += 1) {
     const x = a + gap * (i + 0.5);
-    const n = seg.passed.find((p, j) => Math.floor(((j + 0.5) * count) / seg.passed.length) === i);
+    const n = passed.find((p, j) => Math.floor(((j + 0.5) * count) / passed.length) === i);
     if (n) things.push({ kind: 'door', x, n, ajar: 0 });
     else if ((i + start) % 3 === 1) things.push({ kind: 'window', x });
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
