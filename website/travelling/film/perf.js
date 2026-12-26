@@ -92,7 +92,7 @@ shaders ${programs.length} · shapes ${memory.geometries} · pictures ${memory.t
 graphics lost ${lost}× · straight to tile ${gl.getExtension('WEBGL_multisampled_render_to_texture') ? 'yes' : 'no'} · card's clock ${timer ? 'yes' : 'no'}`;
     const table = document.createElement('div');
     table.style.cssText = 'display:flex;gap:14px;margin-top:6px;font:500 9.5px/1.4 ui-monospace,monospace;white-space:pre';
-    const head = `${'ms'.padEnd(12)}  way   at most`;
+    const head = `${'ms'.padEnd(12)}  way stay  max`;
     [rows.slice(0, half), rows.slice(half)].forEach((some) => {
       if (!some.length) return;
       const o = document.createElement('div');
