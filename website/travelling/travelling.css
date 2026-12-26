@@ -905,6 +905,24 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line.films .trv-console__note { top: 214px; }
 .pocket.upright .line.films .trv-console__whole { top: 144px; }
 .pocket.upright .line .trv-console__brand small { display: none; }
+/* As published, on a phone: the list of every page beside it leaves no room for letters one can read. The pages it takes come first,
+   and the whole list under them. */
+.pocket .trv-docs,
+.pocket .trv-docs * { touch-action: pan-y; } /* (this one scrolls; the film does not) */
+.pocket.upright .trv-docs { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
+.pocket.upright .trv-docs > * { flex: none; }
+.pocket.upright .trv-docs nav { order: 1; }
+.pocket.upright .trv-docs__page { padding: 34px 30px 10px; overflow: visible; }
+.pocket.upright .trv-docs__crumb { font-size: 20px; }
+.pocket.upright .trv-docs__page h3 { font-size: 42px; line-height: 1.1; }
+.pocket.upright .trv-docs__page p { font-size: 28px; line-height: 1.4; }
+.pocket.upright .trv-docs__page ol { font-size: 28px; line-height: 1.25; }
+.pocket.upright .trv-docs__page ol li { padding: 11px 0; }
+.pocket.upright .trv-docs__page ol small { display: block; margin: 0; font-size: 20px; }
+.pocket.upright .trv-docs nav { border-right: 0; border-top: 1px solid #e6e9f2; margin-top: 26px; font-size: 25px; overflow: visible; }
+.pocket.upright .trv-docs__lv { padding: 22px 30px 8px; font-size: 20px; }
+.pocket.upright .trv-docs__it { padding: 11px 30px; }
+.pocket.upright .trv-docs__it.sub { padding-left: 54px; font-size: 24px; }
 /* The question and the unit are at the top already: here only how far. */
 .pocket.upright .trv-route { bottom: -4px; }
 .pocket.upright .trv-route__lab,

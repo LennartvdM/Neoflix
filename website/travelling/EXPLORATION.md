@@ -60,6 +60,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 249 · "As published" can be read on a phone, and scrolled (2026-12-26)
+
+First all the words of the story and the 32 answers once more, as a busy colleague would read them. They stay: two lines I doubted ("Nobody is waiting for it.", "The community.") are the owner's own remarks, and the picture says the same.
+
+Then "As published". On a phone its letters were 8 px, for the list of all pages stood beside it. Now the pages this question takes come first, in letters as large as an answer's, and the whole list under them. And it could not be scrolled there at all: the film takes every swipe
+(`touch-action: none`), and this page inherited that. So everything past the first screen was out of reach, on a phone on its side most of the list. A picture does not show that; a finger did (`Input.dispatchTouchEvent`, move by move). The sweep does it now too
+(`travelling-sweep.mjs swipe` alone). `Input.synthesizeScrollGesture` does nothing here: it said the repair did not work, while it did.
+
+- Dead end: `column-reverse` to get the page above the list. What sticks out of such a box at the bottom can never be scrolled to. `order` does it.
+
 ### Taken over: nothing in anybody's head any more (2026-12-26)
 
 The session for the heads is done (`CLIPPING-LOG.md`): from 217 things in a head to none, in 67 minutes of film, by a logger that looks at the real shapes. Checked again after the merge: 0, the sweeps and the preview walk good, the opening need not be baked. Movement is ours again here.
