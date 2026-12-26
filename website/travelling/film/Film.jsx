@@ -71,6 +71,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const sizeRef = useRef([w, h]);
   sizeRef.current = [w, h];
   const openRef = useRef(true);
+  const [opening] = useState(begins); // came in there (`begins` is no longer so once they go on)
   const bakedRef = useRef(null); // the opening as a video
   const calmRef = useRef(null); // everybody is in, or it is not going to play: only then does everything heavy begin
   const [baked, setBaked] = useState(false); // it plays
@@ -156,9 +157,10 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   // Asked when a flight begins, before the scene is told to play.
   const lastedRef = useRef(0);
-  // Null: it is still being made, and says so itself once it can go (`sets`).
+  // Null: it is still being made, and says so itself once it can go (`sets`). Only from the opening: who came in by a link sees no picture
+  // yet, and once it is there it is simply there (`here`), so nobody has to wait for that.
   flightRef.current.lasts = () => {
-    if (!ready && shown && !still) return null;
+    if (!ready && opening && shown && !still) return null;
     const s = ready && shown && !still && stageRef.current;
     lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start', unit) : 0;
     return lastedRef.current;

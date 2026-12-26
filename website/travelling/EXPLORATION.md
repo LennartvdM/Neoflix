@@ -60,6 +60,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 261 · The other doors (2026-12-26)
+
+Performance 13 and 14 merged (whoever presses on before everybody is in waits a second and a half less). And 260 looked at from the other
+doors: a link to a question, or to the eight, and pressed on at once. No words over a picture. But they waited there too, four seconds before
+the old question, for a walk that never comes: by a link the film is not a walk, it is simply there once it is made. So waiting is only for who
+came in at the opening.
+(First built with `begins`, which stops being so in the very moment one goes on: 260 was back, and `--fresh` said so at once.)
+
 ### 260 · The first walk began before the film was there (2026-12-26)
 
 The owner, after 255 to 259 had said it was all good: "No the text and its mask cover the travel right off the first walk." They were right.
