@@ -30,6 +30,7 @@ const GLIDE = 1.6;
 const FIRST = 'moment'; // the scene that is in the video
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+const BREATH = 100; // between one step of what is prepared and the next (ms)
 const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
 /** When the page has loaded, has its letters, and has nothing to do for a moment. */
 const settled = async () => {
@@ -225,7 +226,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const from = performance.now();
     // One thing at a time, and each until the machine has really done it
     // (`done`): what it is asked for it only puts in line, and says yes.
-    const first = [() => setOpen(true), () => stageRef.current.films(), () => first.unshift(...stageRef.current.parts()), () => nextRef.current && stageRef.current.prepare(nextRef.current)];
+    const first = [() => setOpen(true), () => stageRef.current.films(), () => first.unshift(...stageRef.current.parts()), () => nextRef.current && first.push(...stageRef.current.steps(nextRef.current, true))];
     let [seen, since, asked] = [0, 0, 0];
     const took = [];
     const looks = () => {
@@ -257,7 +258,14 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // The scene that is likely next is built while nothing moves.
   useEffect(() => {
     if (!ready || !plays || !next) return undefined;
-    const timer = setTimeout(() => stageRef.current?.prepare(next), 2600 + lastedRef.current * 1000);
+    let [timer, steps] = [0, null];
+    const goes = () => {
+      if (!stageRef.current) return;
+      if (steps) steps.shift()();
+      else steps = stageRef.current.steps(next);
+      if (steps.length) timer = setTimeout(goes, BREATH);
+    };
+    timer = setTimeout(goes, 2600 + lastedRef.current * 1000);
     return () => clearTimeout(timer);
   }, [ready, plays, next]);
 

@@ -193,27 +193,41 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
       if (!what?.shadow) key.shadow.needsUpdate = true;
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
-    prepare(name) {
+    prepare: (name) => api.steps(name).forEach((step) => step()),
+    /** The same in turns, with a breath in between: made, put in its place, its shaders, those of the picture in it, one of the others' pictures. (Not that one under the opening, `opens`: nobody
+     * sees them for a long time yet, and it was heavier than all the rest.) */
+    steps(name, opens = false) {
       clearsUp(name);
       const films = () => built[name].lens?.early?.(renderer, cel);
-      if (built[name]) return void films();
-      const s = on(name);
-      s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } });
-      // Some scenes bring a light, and every material is made for the lights
-      // there are: with the scene that is on beside it, and without.
-      there(s, true);
-      renderer.compile(scene, camera);
-      if (now) on(now.name).group.visible = false;
-      renderer.compile(scene, camera);
-      if (now) on(now.name).group.visible = true;
-      // (A recording may be of this very room, `recorded`: then they have to be in it.)
-      if (s.lens) {
-        renderer.setRenderTarget(s.lens.target);
-        renderer.compile(s.lens.scene, s.lens.camera);
-        renderer.setRenderTarget(null);
-      }
-      there(s, false);
-      films();
+      const last = opens ? [] : [films];
+      if (built[name]) return last;
+      // (They may be there already before it comes to a turn: then it is as they are.)
+      const unless = (step) => () => {
+        if (now?.name !== name && !leaving.some((o) => o.name === name)) step(on(name));
+      };
+      const compiles = (inside, eye) => {
+        renderer.compile(inside, eye);
+        renderer.getContext().flush();
+      };
+      return [
+        () => void on(name),
+        unless((s) => s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } })),
+        unless((s) => {
+          there(s, true);
+          compiles(scene, camera);
+          there(s, false);
+        }),
+        unless((s) => {
+          if (!s.lens) return;
+          // (A recording may be of this very room, `recorded`: then they have to be in it.)
+          there(s, true);
+          renderer.setRenderTarget(s.lens.target);
+          compiles(s.lens.scene, s.lens.camera);
+          renderer.setRenderTarget(null);
+          there(s, false);
+        }),
+        ...last,
+      ];
     },
     /** Before anything is drawn: has the machine make the shaders of the empty room, all at once and beside everything else. `ready` says when it has. */
     begins() {

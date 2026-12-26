@@ -10,6 +10,29 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 11 · The second slide, in turns (2026-12-26)
+
+**From the story's session**, with the whole browser on one core (`taskset -c 0`): just before the film takes over from the opening there is a block of 2.3 s, `prepare` of the second slide in one go, and once the video stood
+still with it. **Expected:** in turns, as `makes`, and it is gone.
+
+**Seen**, step by step in software: of the 190 ms that takes, 164 were the card's, and nearly all of those were the one picture of the recorder that is drawn beforehand since round 8 (`early`). That is for the slide with
+the four units, a dozen slides on. **Now** (`steps` in `stage.js`) it is not done under the opening any more, and what is prepared goes in steps with a breath in between, there and at every later slide.
+
+| `beside`, in software | before | now |
+| --- | --- | --- |
+| under the opening | 190 ms in one go | four steps, 13 ms all together |
+
+**On the page itself, one core, it cannot be told apart from chance:** the last block before the film was 0.9, 1.0, 2.5, 2.8 s; now 0.3, 0.7, 1.4, 1.8, and once 4.2 in a run in which everything was slow. What is left of it is not a
+step at all: it is the film's first picture as large as the window, which this container paints without a card.
+
+**Compared:** 5 moments, not one pixel is another; the four ways of opening. 115 shader programs, as before.
+
+**Learnt:** what I had put there myself was the heaviest. And a step has two parts, ours and the card's: a profile of our own time showed nothing at all here.
+
+**Now I know what this container can no longer tell.** What is left at the start is the drawing itself, and for that there is no card here. From here on a figure from the phone is worth more than another round of guessing.
+
+**Still to do without it:** the block in which the film's code is read and the stage made (1.0 to 1.3 s, processor two to four times slower); `fork`, whose nine rooms are made in one go of 0.3 s (over 1 s on a phone) while they look at `units`.
+
 ## 10 · Who comes into it, in four turns (2026-12-26)
 
 **With round 242 of the story:** the video goes first, and the film is not even fetched before it plays. That does what round 9 did, and better: what 9 had for it is out again. Left were two blocks under the
