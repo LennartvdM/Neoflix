@@ -6,6 +6,7 @@
  *
  *   from(s, [x, y, z], out)     where in the room that is, seen from who stands like `s` (`grasp`, the other way round)
  *   onHead(s, [x, y, z], out)   the same, on their head
+ *   before(at, w, h, [s, …])   what is flat and faces us (half `w` wide, `h` high) and comes by a head goes by the front of it, and never through it
  *   toward(s, x, z)             how far to turn their head to look there
  *   since(e, clock)             from when on a scene has them, for `take`: a single picture (`still`) has no time to blend in
  *   springs(k)                  coming up out of the floor: { size, tall }
@@ -36,6 +37,18 @@ export function onHead(s, [x, y, z], out = v3()) {
   const { look = 0, down = 0, tilt = 0 } = s;
   p3.set(x, y, z).applyEuler(e3.set(down * 0.5, look, tilt));
   return from(s, asDrawn([p3.x + Math.sin(look) * 0.05, p3.y + HEAD.y - down * 0.04, p3.z + Math.cos(look) * 0.03 + down * 0.09]), out);
+}
+const h3 = v3();
+const FREE = 0.12; // between it and a head
+export function before(at, w, h, whose) {
+  for (const s of whose) {
+    from(s, [0, 1.2, 0.03], h3);
+    const need = HEAD.r * (s.size ?? 1) + FREE;
+    const far = Math.hypot(Math.max(Math.abs(at.x - h3.x) - w, 0), Math.max(Math.abs(at.y - h3.y) - h, 0));
+    const to = h3.z + Math.sqrt(Math.max(need * need - far * far, 0));
+    if (to > at.z) at.z = mix(at.z, to, 1 - seg(far, need, need * 1.5, ease.sine));
+  }
+  return at;
 }
 export const toward = ({ x, z, turn = 0 }, tx, tz) => {
   const a = Math.atan2(tx - x, tz - z) - turn;
