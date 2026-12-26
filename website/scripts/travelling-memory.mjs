@@ -6,9 +6,10 @@
  * ish slides in". So: whatever is not on, nor next, must not cost anything any more. This walks the whole film as a visitor does (the
  * next one is built while they look), the window changes height now and then as a phone's does, and it fails (exit 1) over `MOST`.
  *
- *   node scripts/travelling-memory.mjs [--wide] [--short]
+ *   node scripts/travelling-memory.mjs [--wide] [--short] [--wander]
  *
- * --wide: a desktop window. --short: only the first eight. Bytes, not milliseconds: there is no graphics card here.
+ * --wander: as somebody who looks round: every question at all four units, back to the fork between them, the story backwards, and all of that once more:
+ * the second time round may not take more than the first. --wide: a desktop window. --short: only the first eight. Bytes, not milliseconds: there is no graphics card here.
  */
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
@@ -20,9 +21,11 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const wide = process.argv.includes('--wide');
 const STORY = ['moment', 'beside', 'offer', 'rounds', 'onfilm', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'fork'];
 const ASKED = ['recorded', 'firstlook', 'room', 'staff', 'family', 'kept', 'shown', 'changed', 'yours'];
-const way = (process.argv.includes('--short') ? STORY.slice(0, 8) : [...STORY, ...ASKED]);
+const wander = process.argv.includes('--wander');
+const round = [...STORY, ...ASKED.slice(0, 8).flatMap((n) => [`${n}:0`, `${n}:2`, `${n}:3`, `${n}:1`, 'fork!']), 'yours', ...STORY.slice(0, 14).reverse().map((n) => `${n}!`)];
+const way = process.argv.includes('--short') ? STORY.slice(0, 8) : wander ? [...round, ...round] : [...STORY, ...ASKED];
 /** MB on the card, all of it together (it was 3,000 after six slides; 100 to 250 since); and how many things in the world, whatever has been before. */
-const MOST = { card: wide ? 480 : 280, things: 2600 };
+const MOST = { card: (wide ? 480 : 280) + (process.argv.includes('--wander') ? 40 : 0), things: 2600 };
 const [W, H] = wide ? [1440, 900] : [384, 700];
 const code = await build({
   stdin: {
@@ -36,13 +39,14 @@ const code = await build({
       let [T, high] = [0, ${H}];
       const fit = () => stage.size(${W}, high, 2, ${wide} ? {} : { x: ${W} / 2, y: high * 0.27, tall: ${W} / 1.5 });
       fit();
-      window.visit = (name, next, n) => {
-        stage.go(name, 0, T, 'start');
-        for (let i = 0; i < 150; i++) { T += i < 130 ? 0.06 : 0.35; stage.draw(T); if (i === 130 && next) stage.prepare(next); if (i === 140 && n % 3 === 2) { high = high === ${H} ? ${H} - 56 : ${H}; fit(); } }
+      window.visit = (place, then, n) => {
+        const [name, unit = 0] = place.replace('!', '').split(':'); const next = then?.replace('!', '').split(':')[0];
+        stage.go(name, Number(unit), T, place.endsWith('!') ? 'end' : 'start');
+        for (let i = 0; i < ${wander ? 40 : 150}; i++) { T += i < ${wander ? 25 : 130} ? 0.06 : 0.35; stage.draw(T); if (i === ${wander ? 30 : 130} && next) stage.prepare(next); if (i === ${wander ? 34 : 140} && n % 3 === 2) { high = high === ${H} ? ${H} - 56 : ${H}; fit(); } }
         let all = 0; stage.world().traverse(() => (all += 1));
         gl.finish();
         const t = performance.now(); for (let i = 0; i < 60; i++) stage.world().updateMatrixWorld(); 
-        return { name, ...window.held(), things: all, walks: (performance.now() - t) / 60, geometries: info.memory.geometries, textures: info.memory.textures, programs: info.programs.length };
+        return { name: place, ...window.held(), things: all, walks: (performance.now() - t) / 60, geometries: info.memory.geometries, textures: info.memory.textures, programs: info.programs.length };
       };`,
     resolveDir: site,
     loader: 'js',
@@ -89,11 +93,16 @@ const rows = [];
 for (const [n, name] of way.entries()) {
   const r = await page.evaluate(([a, b, c]) => window.visit(a, b, c), [name, way[n + 1], n]);
   rows.push(r);
-  console.log(`${name.padEnd(11)}${cols.map((c) => (['pictures', 'lists', 'heap', 'walks'].includes(c) ? r[c].toFixed(c === 'walks' ? 2 : 0) : String(r[c])).padStart(11)).join('')}`);
+  if (!wander || n % 9 === 0 || n === way.length - 1) console.log(`${name.padEnd(11)}${cols.map((c) => (['pictures', 'lists', 'heap', 'walks'].includes(c) ? r[c].toFixed(c === 'walks' ? 2 : 0) : String(r[c])).padStart(11)).join('')}`);
 }
 console.log('largest on the card (MB):', (await page.evaluate(() => window.largest(14))).join(', '));
 await browser.close();
 const card = Math.max(...rows.map((r) => r.pictures + r.lists));
+if (wander) {
+  const most = (part, k) => Math.max(...part.map((r) => r[k]));
+  const [one, two] = [rows.slice(0, round.length), rows.slice(round.length)];
+  for (const k of ['pictures', 'lists', 'heap', 'geometries', 'textures', 'programs']) if (most(two, k) > most(one, k) * 1.06 + 2) wrong.push(`${k}: ${most(one, k).toFixed(0)} the first time round, ${most(two, k).toFixed(0)} the second`);
+}
 const things = Math.max(...rows.map((r) => r.things));
 if (card > MOST.card) wrong.push(`${card.toFixed(0)} MB on the card, ${MOST.card} at most`);
 if (things > MOST.things) wrong.push(`${things} things gone through at every frame, ${MOST.things} at most`);
