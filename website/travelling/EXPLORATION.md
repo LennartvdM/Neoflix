@@ -59,6 +59,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 235 · A line as thick as they are (2026-12-26)
+
+The owner: "The outlibe stroke doesnt scale in distance/depth". Right: 3.4 px round everybody, whether they stood before us or at the end of the corridor. Whoever is far off was drawn with a felt pen.
+
+- Now it is a thickness in the room (`outline.js`, `THICK`): their 3.4 px at the distance it was chosen at (`LINE.at`), finer further off, and with the size of the person, so also in the little rooms of the fork.
+- The first go was exact both ways, and up close that was wrong: a band round the head before the camera, and round the hands in a close-up it came loose of them. So nearer than that it grows, but slower (`LINE.near`).
+- Never under 0.9 px, or it breaks up.
+
 ### 234 · Two lamps out, one shadow kept (2026-12-26)
 
 The performance session found that three.js makes every material anew for another *number of lamps*, took one out itself, and asked about two in our scenes.
