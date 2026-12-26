@@ -40,6 +40,19 @@ try {
     await click('.wd-on a');
     if (i === order.length - 1) await at(`/questions/${order[0]}`, PLACES[order[0]].title);
   }
+  // To a source and back by the card that comes along, by finger and by mouse.
+  for (const [width, height] of [[384, 780], [1280, 800]]) {
+    const p = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    p.setDefaultTimeout(5000);
+    for (const from of ['/questions/the-room', '/questions/what-changed', '/sheets/chair']) {
+      await p.goto(`http://localhost:4182${from}/`);
+      await p.locator('.wd a[href^="/toolbox/"], .wd a[href^="/publications/"]').first().click();
+      await p.locator('.walk-card__back').click().catch(() => wrong.push(`${width}, ${from}: no way back from a source`));
+      await p.waitForSelector('.wd h1').catch(() => {});
+      if (!p.url().replace(/\/$/, '').endsWith(from)) wrong.push(`${width}, ${from}: the way back leads to ${p.url()}`);
+    }
+    await p.close();
+  }
   await browser.close();
 } finally {
   server.kill();
@@ -48,4 +61,4 @@ if (wrong.length) {
   console.error([...new Set(wrong)].map((w) => `✗ ${w}`).join('\n'));
   process.exit(1);
 }
-console.log('wider-walk: round, and every sheet and back');
+console.log('wider-walk: round, and every sheet and back, and to a source and back');

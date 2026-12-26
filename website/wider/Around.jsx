@@ -2,13 +2,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { QUESTIONS } from '../travelling/places';
+import { leaveWalk, leftWalk } from '../travelling/walk.js';
 import { FORK_ADDRESS, addressOf } from '../travelling/world';
 import { GROUPS, PLACES, cut, paragraphs } from './content/places';
 
 const ORDER = GROUPS.flatMap((g) => g.places);
 
+/** Off to a source on this site: the story's card (WalkCard.jsx) comes along and leads back to this page. What was asked in the story is kept. */
+const leaves = () => {
+  const { state, published } = leftWalk() || {};
+  leaveWalk({ state, published }, { tag: '', headline: document.querySelector('.wd h1')?.textContent || 'All questions', to: window.location.pathname.replace(/\/$/, '') });
+};
 /** A link in a text, on this site or away from it; a text of one paragraph; and one of more. */
-export const Way = ({ to, children }) => (to.startsWith('/') ? <Link to={to}>{children}</Link> : <a href={to} target="_blank" rel="noopener">{children}</a>);
+export const Way = ({ to, children }) => (to.startsWith('/') ? <Link to={to} onClick={/^\/(toolbox|publications)\//.test(to) ? leaves : undefined}>{children}</Link> : <a href={to} target="_blank" rel="noopener">{children}</a>);
 export const Line = ({ text }) => cut(text).map((bit) => (bit.to ? <Way key={bit.to} to={bit.to}>{bit.words}</Way> : bit));
 export const Prose = ({ text }) => paragraphs(text).map((p) => <p key={p}><Line text={p} /></p>);
 

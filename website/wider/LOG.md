@@ -25,6 +25,10 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 47 · Back from a source
+
+Whoever opened a paper from one of these pages had only the browser's Back; the story has a card that comes along and leads back (its round 250). These pages use it now, on a phone too. What somebody had asked in the story is kept. `wider-walk.mjs` goes there and back in two windows. **Kept.**
+
 ### 46 · A source by what it is
 
 After the story's round 246: "Toolbox 1.4" and "Paper 4" are our numbers, and the toolbox on the Studio's branch doesn't have them any more. Every source is called what it is now. Two studies that the text leans on weren't listed, den Boer 2018 (the legal side) and 2021 (parents). They are. **Kept.**

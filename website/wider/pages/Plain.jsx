@@ -86,7 +86,7 @@ export function Sheet({ id }) {
           </section>
         ))}
         <p className="wd-small">{note}</p>
-        <p className="wd-small wd-noprint">Reworded from the toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Link to={`/toolbox/${f.replace(/\/README$/, '')}`}>{called(f)}</Link></React.Fragment>)}.</p>
+        <p className="wd-small wd-noprint">Reworded from the toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Way to={`/toolbox/${f.replace(/\/README$/, '')}`}>{called(f)}</Way></React.Fragment>)}.</p>
       </article>
       <nav className="wd-on" aria-label="On from here"><Link to={`/questions/${back}`}><span>Goes with</span> {PLACES[back].title}</Link></nav>
     </div>
