@@ -4,7 +4,7 @@
  *
  *   node scripts/travelling-preview.mjs <out.html> [--perf]
  *
- * --perf: with what it costs at the foot of it, as `/travelling?perf` has on the site (film/perf.js).
+ * --perf: with what it costs at the top of it, as `/travelling?perf` has on the site (film/perf.js).
  *
  * Built from the real source, not a copy of it, with three swaps:
  *   - React comes from a CDN instead of the bundle;

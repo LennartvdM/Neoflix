@@ -3,7 +3,7 @@
  * `/travelling?perf` (or `window.__PERF`, in a preview, where an address has no such thing). It shows it on the page and
  * nowhere else: nothing is sent, nothing is kept (CLAUDE.md, rule 8). One screenshot says it all.
  *
- * Small, at the foot: pictures a second, milliseconds each, and which part of them is ours (JavaScript).
+ * Small, under the name: pictures a second, milliseconds each, and which part of them is ours (JavaScript).
  * A tap opens it: the machine, what was given up (pace.js), every slide there has been, and "Test this slide":
  * the same moment drawn a dozen times with one thing left out, each time until the card has really done it. What
  * that saves is what that thing costs (`renderer.spares`, read by cel.js, headcam.js and stage.js).
@@ -52,7 +52,7 @@ export function makePerf({ stage, canvas, tries, host = document.body }) {
   const api = { busy: false };
 
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;max-width:calc(100vw - 16px);box-sizing:border-box;background:#16163a;color:#fff;border-radius:10px;padding:8px 10px;font:500 12px/1.35 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:pre-wrap;touch-action:manipulation';
+  box.style.cssText = 'position:fixed;left:8px;top:calc(50px + env(safe-area-inset-top, 0px));z-index:9999;max-width:calc(100vw - 16px);box-sizing:border-box;background:#16163a;color:#fff;border-radius:10px;padding:8px 10px;font:500 12px/1.35 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:pre-wrap;touch-action:manipulation';
   const line = document.createElement('div');
   line.style.cssText = 'font-size:15px;font-weight:600;cursor:pointer';
   const more = document.createElement('div');
@@ -81,7 +81,7 @@ export function makePerf({ stage, canvas, tries, host = document.body }) {
     if (more.hidden) return;
     const { memory, programs } = renderer.info;
     const heap = performance.memory ? ` · page ${(performance.memory.usedJSHeapSize / 1e6).toFixed(0)} MB` : '';
-    const rows = [...slides].map(([name, s]) => `${name.padEnd(13)}${[mid(s.way), mid(s.there), Math.max(s.worst, 0)].map((v) => (v ? ms(v) : '·').padStart(6)).join('')}`);
+    const rows = [...slides].map(([name, s]) => `${name.padEnd(12)}${[mid(s.way), mid(s.there), Math.max(s.worst, 0)].map((v) => (v ? ms(v) : '·').padStart(5)).join('')}`);
     const half = Math.ceil(rows.length / 2);
     words.innerHTML = '';
     const plain = document.createElement('div');
@@ -92,7 +92,7 @@ shaders ${programs.length} · shapes ${memory.geometries} · pictures ${memory.t
 graphics lost ${lost}× · straight to tile ${gl.getExtension('WEBGL_multisampled_render_to_texture') ? 'yes' : 'no'} · card's clock ${timer ? 'yes' : 'no'}`;
     const table = document.createElement('div');
     table.style.cssText = 'display:flex;gap:14px;margin-top:6px;font:500 9.5px/1.4 ui-monospace,monospace;white-space:pre';
-    const head = `${'ms a picture'.padEnd(13)}   way there worst`;
+    const head = `${'ms'.padEnd(12)}  way   at most`;
     [rows.slice(0, half), rows.slice(half)].forEach((some) => {
       if (!some.length) return;
       const o = document.createElement('div');

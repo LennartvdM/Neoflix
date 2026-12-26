@@ -6,7 +6,7 @@ say much about filling in, too little about triangles, and nothing about how a p
 
 ## For the owner
 
-- One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line at the foot, press
+- One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 
 ## 1 · A way to see it, and the shadows (2026-12-26)
