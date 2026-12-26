@@ -59,6 +59,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 224 · The impatient visitor (2026-12-26)
+
+The whole story filmed for somebody who scrolls on every 1.6 seconds, and every 3: before a scene has got going. It holds, but for one place. Told to go on while they put their new camera to use (`rounds`), they were gone at once, the picture jumped, and for over a second there was an empty corridor; then the recording appeared somewhere beside it.
+
+- **The picture they have before them is the one that opens.** `rounds` says where it hangs (`inner.carries`), the stage takes it from there to all there is to see (as it does with every screen), and they stay with it till then (`along`). From 0.5 s after the start to the last moment before we are in their eyes.
+- **Whoever holds the camera goes on from where the picture is** (`by.leaves`). In the middle of a movement they were already on their way in thought, and halfway into someone's eyes they had been left behind: in both cases the next scene began with a jump. That goes for every scene that is left early.
+
+Left: going back to `offer` in that same second, they are out of the picture for half a second. And from there straight to the desk (only by the route) the screen begins as an empty frame.
+
 ### 223 · Not from the place before (2026-12-26)
 
 222 taught: begin where a visitor begins. **Looked at:** twelve stops of the story opened by their address, and jumped to over the route (from the opening, and nine other ways).

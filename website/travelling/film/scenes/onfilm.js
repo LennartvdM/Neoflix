@@ -84,6 +84,9 @@ const ACTS = {
 };
 const lives = lived(ACTS, { rest: { one: ONE }, seed: 11, pause: [1.4, 3.8] });
 
+/** Told to go on before we were in their eyes: in so many seconds what they have before them opens, till it is all there is. (They were gone, and the corridor empty.) */
+const OPENS = 1.05;
+
 export default function onfilm({ scene }) {
   const group = new THREE.Group();
   const real = broll('films', { h: 1.5 }); // beside them: somebody real, whose camera runs
@@ -91,6 +94,7 @@ export default function onfilm({ scene }) {
   const who = thinker(scene);
   const lens = { ...inner, of: 'onfilm', on: false, whole: false };
   let walks = 4;
+  let borne = null; // the picture as they had it before them, if that is as far as we got
   const [spot, turned] = [v3(), new THREE.Euler()];
   /** A place on the edge of the screen: `px`, `py` from its middle. For a hand of `one`. */
   const on = (one, s, px, py) => {
@@ -104,6 +108,7 @@ export default function onfilm({ scene }) {
     group,
     lens,
     arrive: 4,
+    along: 'rounds', // it goes on with them, wherever they are by then
     /** Told to go: they take the nearest door, however far that is. */
     ready: (clock) => (walks = inner.door(clock)),
     get journey() {
@@ -112,7 +117,7 @@ export default function onfilm({ scene }) {
     get still() {
       return JOURNEY - THERE + walks + 1.5;
     },
-    update({ t: since, entered: e, out, left, clock, hero, cam }) {
+    update({ t: since, entered: e, out, left, clock, hero, cam, came: from }) {
       const t = since - walks + THERE;
       const again = since - e > 0.5; // from the other side
       const now = Math.max(t - JOURNEY, 0);
@@ -124,10 +129,11 @@ export default function onfilm({ scene }) {
 
       // ── what it records ──
       const came = left ? 0 : inner.take(group);
-      const melt = Math.max(came * (1 - (again ? seg(e, 0.4, 1.2) : seg(e, 0.8, 1.15))), clamp(out * 1.6));
+      if (!left && e < 0.02) borne = from === 'rounds' && !again ? inner.carried(clock) : null;
+      const melt = Math.max(came * (1 - (again ? seg(e, 0.4, 1.2) : borne ? 1 : seg(e, 0.8, 1.15))), clamp(out * 1.6));
       const edge = seg(t, ...FRAME);
       lens.on = inner.holds(group) && melt < 0.995;
-      lens.whole = lens.on && t < FRAME[0] && melt < 0.005;
+      lens.whole = lens.on && t < FRAME[0] && melt < 0.005 && !(borne && e < OPENS);
       if (lens.on) {
         if (left || again) inner.on(clock);
         else inner.at(t - THERE + TAKE.there, clock);
@@ -155,7 +161,7 @@ export default function onfilm({ scene }) {
       const there = again || t > FRAME[0] - 0.6;
       Object.assign(hero, placed(screen), { deep: SCREEN_DEEP, box: there ? 1 : 0 });
       if (!there) Object.assign(hero, OPEN, { x: 0, z: 0 });
-      if (!left) who.take(group, clock, again ? 0.7 : 0.01);
+      if (!left && (again || !borne || e > OPENS)) who.take(group, clock, again ? 0.7 : 0.01); // (till then they are on their way in, in `rounds`)
       if (who.holds(group)) {
         const h = grips(one, screen, 1 - up);
         const wag = Math.sin(now * 6.5) * act.wag;

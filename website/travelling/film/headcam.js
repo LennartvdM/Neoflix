@@ -423,6 +423,7 @@ function recorder(outer) {
   const beside = v3();
   const STRIDE = { every: 0.5 };
 
+  const borne = { clock: -9, box: null, at: v3(), turn: new THREE.Quaternion(), size: v3(), face: new THREE.Euler(0, 0, 0, 'YXZ') };
   /** Outside every wall has its own light; in the room it is the room's. The change is made on the threshold. */
   const lit = (turned, inside) => {
     key.position.set(-2.2, 6, 3.2).applyAxisAngle(camera.up, turned);
@@ -641,6 +642,16 @@ function recorder(outer) {
       return came;
     },
     holds: (group) => holder === group,
+    /** Where somebody carries it before them, and how large (`ahead`: a `sight`), as a place for the box; for whoever goes on from there within a moment (`carried(clock)`). */
+    carries(ahead, k, clock) {
+      ahead.updateWorldMatrix(true, false);
+      ahead.matrixWorld.decompose(borne.at, borne.turn, borne.size);
+      const r = borne.face.setFromQuaternion(borne.turn);
+      const s = Math.max((k * OPEN.s * ahead.geometry.parameters.width * borne.size.x) / SCREEN.w / LOOSE, 0.001);
+      Object.assign(borne, { clock, box: { x: borne.at.x, y: borne.at.y, z: borne.at.z, rx: r.x, ry: r.y, rz: r.z, s } });
+      return borne.box;
+    },
+    carried: (clock) => (Math.abs(clock - borne.clock) < 0.2 ? borne.box : null),
     /** What it takes in, in a frame ahead of it (`rounds`): whoever then goes in through the lens is in that very picture. */
     sight(w, h) {
       const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({
