@@ -89,6 +89,7 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
     return lined(m, line);
   });
   const g = new THREE.Group();
+  g.userData.figure = trunk.userData.trunk = face.userData.head = true; // (for scripts/travelling-heads.mjs)
   g.rotation.order = 'YXZ';
   g.add(trunk, face, left, right);
   stands(g);

@@ -100,6 +100,7 @@ export function figure({ tone, size = 1, hands = true, pose = null }) {
   if (!hands) [left, right].forEach((h) => h.removeFromParent());
   const top = bake(head);
   top.rotation.order = 'YXZ';
+  g.userData.figure = top.userData.head = true; // (for scripts/travelling-heads.mjs)
   g.add(bake(p), top);
   stands(g);
   g.scale.setScalar(size);
