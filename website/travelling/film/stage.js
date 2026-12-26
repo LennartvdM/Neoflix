@@ -194,7 +194,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
     },
     /** Builds a scene before it is needed. `left`: it is not on, so what scenes share (the person, the recording) stays where it is. */
     prepare: (name) => api.steps(name).forEach((step) => step()),
-    /** The same in turns, with a breath in between: made, put in its place, its shaders, those of the picture in it, one of the others' pictures. (Not that one under the opening, `opens`: nobody
+    /** The same in turns, with a breath in between: made (if need be in parts), put in its place, its shaders, those of the picture in it, one of the others' pictures. (Not that one under the opening, `opens`: nobody
      * sees them for a long time yet, and it was heavier than all the rest.) */
     steps(name, opens = false) {
       clearsUp(name);
@@ -211,6 +211,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
       };
       return [
         () => void on(name),
+        ...Array.from({ length: scenes[name]?.turns ?? 0 }, () => unless((s) => s.makes())), // (a scene that is a lot to make does so in parts)
         unless((s) => s.update({ tells: {}, away: 0, trails: () => 0, t: s.journey + 1, entered: 60, unit: 0, prev: null, since: 60, prevSince: 60, out: 0, left: true, clock: 0, hero: { ...HOME }, cam: { ...CAMERA_HOME } })),
         unless((s) => {
           there(s, true);

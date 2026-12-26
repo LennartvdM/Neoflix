@@ -59,6 +59,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 244 · The fork gets ready a room at a time (2026-12-26)
+
+- `fork` was made in one go while people look at "The four units": 0.3 s here, on a phone three or four times that. Now each of its nine rooms has a turn (`turns` and `makes` in fork.js, `steps` in stage.js), some 30 ms each. The picture is the same, bit by bit. (Tip of the performance session.) Any scene that is a lot to make can do this.
+- Merged: performance 11. What comes next is prepared in turns everywhere, also under the opening: that was the 2 s standstill of 243.
+
 ### 243 · Nothing heavy while they come in (2026-12-26)
 
 The owner: "The video loads a few frames before it finishes", and then, of 242: "Your new solution is better". What they saw of the first was not to be seen here with only the page slowed down: that leaves the decoder and the graphics alone. With the whole browser on one core there are two things that fit:

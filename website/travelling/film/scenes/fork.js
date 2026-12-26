@@ -37,7 +37,12 @@ const [SHOWS, PAUSE] = [4.6, 2.2]; // one that does its piece by itself, and the
 
 export default function fork({ scene }) {
   const group = new THREE.Group();
-  const rooms = ACTS.map(([act, tone], i) => {
+  const rooms = [];
+  /** The next of the rooms. */
+  const makes = () => {
+    const i = rooms.length;
+    if (i >= ACTS.length) return;
+    const [act, tone] = ACTS[i];
     const { g, inside, lies } = niche(tone, ROOMS[i].w, H);
     group.add(g);
     const play = act(inside, ROOMS[i].w);
@@ -48,8 +53,8 @@ export default function fork({ scene }) {
       if (o.material === GROUND) o.material = ground;
       else if (o.material) o.material.clippingPlanes = cut;
     });
-    return { g, lies, play, cut, near: 0, by: 0, k: 0, into: 0 };
-  });
+    rooms.push({ g, lies, play, cut, near: 0, by: 0, k: 0, into: 0 });
+  };
   const who = thinker(scene);
   let points = -1;
   let from = null; // where they were, if that was not the hall
@@ -57,6 +62,7 @@ export default function fork({ scene }) {
 
   return {
     group,
+    makes,
     picks(n) {
       points = n;
     },
@@ -68,6 +74,7 @@ export default function fork({ scene }) {
     waits: WAITS,
     still: JOURNEY + 4,
     update({ tells, t, entered: e, out, left, to, came, clock, hero, cam, away, high }) {
+      while (rooms.length < ACTS.length) makes(); // (whoever is here before that was done)
       const again = t - e > 0.5;
       const there = left ? 0 : away;
       const now = again ? e + 3 : t - JOURNEY;
@@ -133,3 +140,5 @@ export default function fork({ scene }) {
     },
   };
 }
+/** Nine rooms are a lot to make in one go: beforehand they get a turn each (`steps` in stage.js). */
+fork.turns = ACTS.length;
