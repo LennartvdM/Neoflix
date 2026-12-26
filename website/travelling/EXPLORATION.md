@@ -60,6 +60,15 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 254 · It swells when it gets there (2026-12-26)
+
+The whole story and two more questions through time, at the width of a phone. What could not be told at a glance: "Pack up what you learned." The packet goes to three places, and the largest of the three, the world, was a small ball in an empty wall.
+
+When the packet lands in it, the world now swells to half as large again, over the packet, and stays that way (`SWELLS` in `packet.js`); it hangs by its top, so it grows down into what was empty. The lines from Leiden to everywhere can be seen on it now.
+
+- The other group and the cabinet stay as they are: somebody walks right past both.
+- The rest of the story, and "Who is in the room?" and "Does the team agree?" in all units: good, also small.
+
 ### 253 · Three things, one at a time (2026-12-26)
 
 Leiden's "We do three things differently" has three small plays: the gloves go away from the sink, a word gets one meaning, everybody stops for a moment. All three at one size, a third of the width each: on a phone somebody's head was 30 px, and what they held could not be seen.
