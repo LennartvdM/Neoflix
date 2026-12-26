@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { follower, operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { GROUND, clamp, ease, mix } from './kit.js';
+import { GROUND, clamp, clay, ease, mix } from './kit.js';
 import { HOME, makeHero } from './hero.js';
 import { makeStand } from './stand.js';
 import { makeBlind } from './blind.js';
@@ -20,6 +20,7 @@ import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
+import { passer } from './passers.js';
 import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
@@ -47,8 +48,12 @@ export const BACK = 2.4;
  */
 const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
 
-/** `checks`: asks of every shader whether it is right, and stands still until it knows. For scripts; on the page `ready` waits, and nothing else has to. */
-export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}) {
+/** What takes long and is kept once it is made (whoever goes by in the building, by kind; the gloves): in turns, before there is a stage at all. */
+export const before = () => [['doctor', 'duo'], ['bed', 'drip'], ['wheelchair', 'rollator'], ['janitor', 'kids', 'visitor']].map((kinds) => () => kinds.forEach((kind) => passer(kind, clay('#ffffff')))).concat(gloves);
+
+/** `airs`: false: the light of the room is worked out when `airs` is called: that is the machine's work, and it is waited for.
+ *  `checks`: asks of every shader whether it is right, and stands still until it knows. For scripts; on the page `ready` waits, and nothing else has to. */
+export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs = true } = {}) {
   // (No samples of its own: whatever comes here was drawn on a sheet that has them, cel.js.)
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setClearAlpha(0);
@@ -58,10 +63,13 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
   renderer.toneMapping = THREE.NoToneMapping;
   softens(renderer);
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+  const air = () => {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+    pmrem.dispose();
+  };
+  if (airs) air();
   scene.environmentIntensity = 0.42;
-  pmrem.dispose();
 
   const sky = new THREE.HemisphereLight('#f2f7ff', '#a9bbdd', 0.95);
   const key = new THREE.DirectionalLight('#ffffff', 1.6);
@@ -230,13 +238,15 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
         ...last,
       ];
     },
+    /** The light of the room, if that was put off (`airs`). */
+    airs: air,
     /** Before anything is drawn: has the machine make the shaders of the empty room, all at once and beside everything else. `ready` says when it has. */
     begins() {
       renderer.compile(scene, camera);
       renderer.getContext().flush();
     },
     /** And meanwhile who comes into it is made: that is our own work, and the machine has its own. One after another: a swipe in between is heard. */
-    makes: (name) => [gloves, () => void headcam(scene), ...(name === SCENES.story[0] ? [() => headcam(scene).walks()] : []), () => void on(name)],
+    makes: (name) => [() => void headcam(scene), ...(name === SCENES.story[0] ? [() => headcam(scene).walks()] : []), () => void on(name)],
     /** The same for who comes into it, and for the picture in the picture. */
     films() {
       const s = on(now.name);
@@ -509,7 +519,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true } = {}
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());
       }));
-      scene.environment.dispose();
+      scene.environment?.dispose();
       cel.dispose();
       renderer.dispose();
     },
