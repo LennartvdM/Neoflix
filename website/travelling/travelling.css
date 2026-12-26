@@ -661,9 +661,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-opens.path.asked > span::before { content: ''; display: inline-block; width: 5px; height: 10px; margin: 0 9px 1px 3px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: rotate(42deg); }
 .trv-opens.path.asked.looks > span::before { border-color: #a9f0e6; }
 .trv-opens.path.yours:not(.looks) > span { color: #fff; background: var(--accent); }
-.snug .trv-opens.path > span { left: 11px; top: 10px; font-size: 13.5px; padding: 3px 9px 4px; }
+.snug .trv-opens.path > span { left: 7px; top: 9px; font-size: 13px; letter-spacing: -0.012em; padding: 3px 7px 4px; max-width: none; }
+.snug .trv-opens.path.asked > span::before { width: 4px; height: 9px; margin: 0 6px 1px 1px; }
 /* Upright the rooms are too small to have a name in them: it stands above its room, in the wall. */
-.upright .trv-opens.path:not(.looks) > span { left: 1px; top: auto; bottom: calc(100% + 1px); max-width: none; padding: 2px 4px; background: none; font-size: 19px; }
+.upright .trv-opens.path:not(.looks) > span { left: 1px; top: auto; bottom: calc(100% + 1px); max-width: 100%; padding: 2px 4px; background: none; font-size: 19px; text-align: left; white-space: normal; text-wrap: balance; }
 .upright .trv-opens.path.looks > span { left: 0; top: auto; bottom: calc(100% + 2px); max-width: none; font-size: 19px; padding: 3px 9px 4px; }
 .upright .trv-opens.path.yours:not(.looks) > span { background: none; color: var(--accent); }
 .trv-words.gone { animation: trv-gone 0.8s 0.5s ease-in both; }

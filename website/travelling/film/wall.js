@@ -15,8 +15,8 @@ const [WIDE, SLIM, GAP] = [4.3, 3.45, 0.17];
 const ROWS = [[WIDE, SLIM, SLIM], [SLIM, WIDE, SLIM], [SLIM, SLIM, WIDE]];
 const ALL = { w: (WIDE + 2 * SLIM + 2 * GAP) * REST, h: (3 * H + 2 * GAP) * REST };
 export const MID = 2.68; // the middle of the wall, above the floor
-/** In a window that is higher than wide the rooms are small, and a name would lie over what they show: there the rows stand apart, with the names in between. */
-const APART = 0.47 * REST;
+/** In a window that is higher than wide the rooms are small, and a question would lie over what they show: there the rows stand apart, with the questions in between. */
+const APART = 0.76 * REST; // (two lines: they are questions)
 const Z = -0.4;
 /** The one pointed at: how much larger, and how much nearer; and what the others do: smaller, further, and out of its way. */
 const OPENED = { s: 0.5, z: 1.5 };
