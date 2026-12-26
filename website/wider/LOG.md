@@ -25,6 +25,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 37 · "Quite jarring and inhumane"
+
+The owner, and it is true. Thirty rounds of checking each sentence for facts, slogans and repetition left sentences that are all right and don't belong together. Nobody was speaking, and nobody was spoken to.
+Three pages written again from the start, as somebody who knows the work talking to the one who asks: "I have been asked to be recorded", "We already talk it through afterwards", "Who is in the room?". The facts are the same ones.
+
+**Next:** the other sixteen, the welcome and the sheets, in the same voice. Read them aloud before anything is checked.
+
 ### 36 · The joining, rehearsed to the end
 
 After three rounds without anything worth changing in the text: what costs time later? Putting these pages on the Studio's version. So that was done, in a scratch copy, with a script that can do it again (`join/join.mjs`). **Kept.**

@@ -112,3 +112,9 @@ and the ninth place, if there is one, to the toolbox.
 Rounds go in `website/wider/LOG.md`, newest first: what was expected, what was
 made, what it looked like, kept or dropped. Decisions that are the owner's go
 there under "For the owner". Things asked of the story's session under "Asked".
+
+## The owner, 2026-12-26
+
+> The prose is quite jarring and inhumane. But i did give it unusual instructions.
+
+Before anything else: every page rewritten as somebody talking to the one who asks. How: the top of `content/places.js`. The first three (being recorded, we already talk it through, who is in the room) are the example.

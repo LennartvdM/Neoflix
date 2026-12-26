@@ -1,10 +1,11 @@
 /**
  * places.js — what the second layer says, place by place. The one home of its text (node-safe, plain data).
  *
- * THE VOICE (the owner, 2026-12-25): "a casual business yet conversational tone for prose. No quirks or forced comedy.
- * You're not trying to entertain (any opportunities are acted out by the characters), You're the dry but warm grounding".
- * So: whole sentences, in the order somebody would tell it across a table. What it is, what came of it, what to watch out for.
- * No slogans, no punchlines, no questions put for effect.
+ * THE VOICE (the owner, 2026-12-25): "a casual business yet conversational tone for prose. No quirks or forced comedy", "the dry but
+ * warm grounding". And on what came of it (2026-12-26): "The prose is quite jarring and inhumane."
+ * So: somebody who knows the work, talking to one person who has this question today. Begin with what it is like for them. Sentences that
+ * follow from each other. A number only where it tells something, a reservation once and where it matters. Contractions are fine.
+ * What went wrong before: every sentence checked and trimmed on its own, until nobody was speaking any more.
  *
  * THE SHAPE is made for the Studio (TOGETHER.md): `text` is one markdown text, a blank line between paragraphs, and a link is
  * `[words](/questions/slug)` or `[words](/sheets/id)`: only where somebody reading that sentence would want to go there, at
@@ -101,13 +102,15 @@ If you only have two minutes, start at the third of these moments.`,
   },
   'we-debrief': {
     title: 'We already talk it through afterwards',
-    text: `That is worth keeping, and recordings can make it better. The trouble with talking afterwards is that everybody works from memory, and people who were concentrating on their own part remember mostly that. Notes don’t solve it: when researchers compared the medical file with the recording of the same resuscitation, the file was often inaccurate.
+    text: `Good, keep doing that. It says something about a team if people sit down together after a hard moment.
 
-Two studies looked at what a recording adds. In a trauma team, people followed the guidelines better after reviewing video than after spoken feedback alone. And in a study with recordings of newborn resuscitations, teams that used them in their debriefings worked together better the next time.
+You may also know how those conversations can go. Everybody was busy with their own part, so that is the part they remember. Someone is sure it took two minutes, and someone else would have said five. The notes don’t always help: when researchers laid medical files next to recordings of the same resuscitations, the files were often wrong.
 
-Practising in a simulation is useful for another reason, and it has a similar limit. It shows what people do when they know it is an exercise. The habits you no longer notice, and the solutions you find on a busy evening, only turn up in real work.
+With a recording you can simply look. You see how long it took, who said what, and where everybody was standing while you were watching the monitor. And then you still have the conversation, only now it’s about the same thing. It seems to help. In one trauma team people kept to their guidelines better after watching themselves than after only talking about it. Teams that used recordings after a newborn’s resuscitation worked together better the next time.
 
-A recording doesn’t have the last word either. It shows what was in view, and it can miss what was obvious to the people in the room. That is why [the people who were there](/questions/the-first-look) have to be part of the conversation.`,
+You can practise a lot in a simulation too, and it’s well worth doing. But you know that it’s an exercise. The little solutions you come up with at the end of a long evening shift only show up in real work.
+
+A camera doesn’t see everything, though. It won’t show that the ward was full that night, or that you’d agreed something in the corridor just before. So you still need [the people who were there](/questions/the-first-look) to tell you.`,
     open: 'How much it adds in a unit where debriefing already goes very well.',
     from: ['Paper 1'],
   },
@@ -145,19 +148,21 @@ The other risk is a session that turns into finding fault. That is why there are
   },
   'being-recorded': {
     title: 'I have been asked to be recorded',
-    text: `You can say no, and you can also say “not yet”. If you haven’t seen a session, ask whether you can sit in on one first, or [watch the film of one](/questions/a-session). Sitting in gave people in Leiden confidence, nurses in particular.
+    text: `It’s a strange thing to be asked. You’re just doing your work, and now a colleague would like to put a camera on it and talk about it afterwards. If your first thought was “rather not”, that makes sense.
 
-If you do agree, you do your work as usual, and afterwards you watch the recording with the chair, the colleague who will lead the session. You can explain what was going on, say what you would like to ask your colleagues, and decide whether it can be shown. If you prefer to keep it to yourself, that is where it ends, also when others in the same recording say yes. This is how Leiden does it with recordings in which people can be recognised, so do ask how it is arranged in your own unit.
+So first of all: you can say no. You can also say that you’d like to see it for yourself before you decide. Ask if you can sit in on a session, or [watch the film of one](/questions/a-session). In Leiden that helped, for nurses especially. They had seen how people talked to each other, and trusted it more after that.
 
-Some recordings show only hands, without sound. Leiden makes those at nearly every birth where a baby needs help. Staff are told about it and can object, but they aren’t asked each time, and the recording is kept in the baby’s medical record. If your unit does something similar, it should tell you.
+If you say yes, you do your work the way you always do. You’ll probably forget about the camera. Some people in Leiden had been nervous about it, and every one of them told the researchers that it was gone from their mind once they got to work.
 
-Some people in Leiden were nervous beforehand, and everybody who was interviewed said they forgot about the camera once the work began. Those who had been recorded more than once no longer minded.
+Afterwards you sit down with one colleague, the one who will lead the session, and you watch it together. Seeing yourself takes some getting used to. Take your time, and tell them what was going on, what you were thinking, and what you’d like to ask the others. Then you decide whether anybody else gets to see it. If you’d rather keep it to yourself, that’s the end of it, even if the others in the recording are fine with it.
 
-What you get out of it is mostly practical. People noticed things they did without being aware of it, saw how long something really took, and picked up a trick or two from colleagues.
+If you do show it, try to be there. Nobody can explain that moment better than you can. You won’t have to defend yourself: the colleague who leads the session makes sure it stays about the work, and steps in when somebody forgets.
 
-You are welcome at the session where your recording is shown, and it helps if you come, because you know what was happening. Everybody keeps to the same rules: they are specific, they don’t judge, and they talk about what was done and not about you. If somebody forgets, it is the chair’s job to step in, and not yours.
+What people get out of it is often something small. A habit they never knew they had. How long something really took. Or a colleague who asks about a trick that they thought everybody knew.
 
-There are three things to ask before you agree: [who can open the recording, and when it will be deleted](/questions/kept-for), and whether your manager has promised that it won’t be used to assess you. If you are worried about something going wrong while it records, [there is a page about that](/questions/a-mistake).`,
+This is how Leiden does it, so ask how it goes where you work. We’d want to know three things before saying yes: [who can open the recording, when it will be deleted](/questions/kept-for), and whether your manager has promised that it will never be used to judge you. Ask about recordings that show only hands, too. Leiden makes those at nearly every birth where a baby needs help. The staff know about it and can object, but nobody asks them each time.
+
+And if you’re worried about something going wrong while the camera is on, [we’ve written about that as well](/questions/a-mistake).`,
     open: 'Whether everybody who agreed felt free to refuse. The researchers in Leiden raise this themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
   },
@@ -186,19 +191,19 @@ People in Leiden thought highly of this step. It does take time, for the chair i
   },
   'the-room': {
     title: 'Who is in the room?',
-    text: `Everybody who gives hands-on care, and in particular doctors and nurses together. That took some doing. In 2018 a session in Leiden drew about fourteen doctors and one nurse. Once the nurses were properly invited, and the session was held around their handover, it became about seven doctors and eight nurses.
+    text: `The people who do the work: everyone who stands at the bedside, and doctors and nurses together if you can manage it.
 
-People say that this is where the value is. There are few other moments when doctors and nurses go through their work together in this much detail, and each side finds out why the other does things the way they do.
+That didn’t happen by itself in Leiden. In 2018 there would be about fourteen doctors in the room, and one nurse. So they started inviting the nurses properly and moved the session to their handover, when they could actually come. Now it’s about seven doctors and eight nurses. Ask people there what they like about it, and this is what they mention. They work side by side every day, and hardly ever get to ask each other why they do things the way they do.
 
-You won’t show everything you record. Leiden chose recordings with decent picture and sound that could be discussed properly in half an hour. If somebody asked for their own recording to be discussed, it often was. How often you meet is up to you. Leiden does it every other week, and in one of the hospitals in Philadelphia the fellows (doctors training to be specialists) lead a session for the whole unit six times a year.
+Someone has to lead it, and it makes a big difference who does. In most places that’s called the chair: a doctor or a nurse who has prepared the session and keeps the conversation kind and to the point. They start with three simple rules. Be specific. Say what you see, without judging it. Talk about what was done, and not about the person who did it.
 
-It needs a chair, somebody who prepares the session and leads it. There are three rules: be specific, describe what you see without judging it, and talk about what was done rather than about the person. The chair opens with them and steps in when somebody forgets. You can see that happen in [the film of a session](/questions/a-session).
+Those rules sound obvious until somebody is upset. You can [see that happen in the film](/questions/a-session). A nurse is worried about the baby and it comes out as an accusation, and the room goes quiet. The chair asks her to say it differently, and she does, and then they have the conversation that she wanted to have in the first place.
 
-Melbourne has everybody sign for its own version of this: everyone in the room and on the video is smart, well trained, trying their best and wants to improve, and what is said stays in the room.
+In Melbourne everybody signs for it before they come in: everyone in this room and on this video is smart, well trained, doing their best and wants to get better, and what we say here stays here.
 
-Of those who filled in the questionnaire, 97 percent felt safe enough to speak up. What held people back, if anything, was mostly a lack of experience. A chair can do something about that by asking the quieter ones what they saw. It also helps to have people in the room: joining online was possible in Leiden, but it was hard to take part that way.
+Most people do feel safe enough to speak. In Leiden 97 percent of those who filled in the questionnaire said so. When somebody stays quiet it’s often because they’re new, so ask them what they saw. Being in the same room helps as well; people who joined online found it hard to get a word in. And keep an eye on it, also when it’s been going well for years. The people in Leiden said themselves that you get careless about how you say things once you’re used to it.
 
-And it needs keeping up. People in Leiden warned that the more used you get to these sessions, the easier it is to become careless about how things are said.`,
+How often you do this is up to you. Leiden meets every other week for half an hour. At one of the hospitals in Philadelphia the fellows, doctors who are training to be specialists, lead a session for the whole unit six times a year. You don’t have to show everything you record. Pick something that you can see and hear properly, and that you can talk about in half an hour. And if somebody asks to have their own recording discussed, start with that one.`,
     open: 'Whether mixed sessions work better than separate ones. Melbourne mostly holds them apart, and nobody has compared.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
