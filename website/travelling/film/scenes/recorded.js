@@ -71,6 +71,8 @@ import { chat } from './asks.js';
 
 const JOURNEY = 6.4;
 const TURNS = 3; // seconds a passage between two units takes
+/** Who goes there does not take the screen along. */
+const EMPTY_HANDED = ['fork', 'yours'];
 const LEAVES = 1.25; // of which the unit you leave has so many, to come out of what you were in
 const WAITS = 1.3; // and the cameras of the next begin then
 const K = 0.76;
@@ -990,7 +992,7 @@ export default function recorded({ scene }) {
     turn: TURNS,
     still: JOURNEY + 11,
     update(now) {
-      const { t, entered = t, unit, prev, since, prevSince = since, out, left, clock, hero, cam, away = 0, tells = {} } = now;
+      const { t, entered = t, unit, prev, since, prevSince = since, out, left, clock, hero, cam, away = 0, tells = {}, to: heading } = now;
       const again = t - entered > 0.5; // from the other side
       // The cameras' own seconds: they begin once you are there, and after a passage once they are.
       if (!left) waited[unit] = prev == null ? 0 : WAITS;
@@ -1004,7 +1006,8 @@ export default function recorded({ scene }) {
 
       // ── the screen: pushed in, and it stays behind the bed ──
       if (!left) gone = clock;
-      const goes = seg(clock - gone, 0, 0.5); // the next has it
+      const stays = left && EMPTY_HANDED.includes(heading);
+      const goes = stays ? 0 : seg(clock - gone, 0, 0.5); // the next has it; or nobody, and then all of it stays up there
       const comes = seg(t, 0.2, 3.2, ease.sine);
       // Low while he pushes it, round the back of whoever is at their post (BACK); and up it goes, on its pole, over their heads.
       const rises = seg(t, 3.7, 4.9, ease.land);
@@ -1051,7 +1054,8 @@ export default function recorded({ scene }) {
         else in_.o = mix(in_.o, 1, clamp(since / 0.95));
       }
       // How long it is on the screen: one we go in with, from when we draw back.
-      const qs = how.map(({ q, dives }, n) => (!dives ? q : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
+      const from_ = stays ? divesAt(u, s_) : null; // left while we were in there: then what it sees hangs there already
+      const qs = how.map(({ q, dives }, n) => (!dives ? q : from_?.n === n && from_.k > 0.6 ? 1 : in_?.n === n ? (in_.o > 0 ? in_.o * OUT : -1) : q - outAt(list[n])));
       // The last one that came makes room for itself.
       const began = qs.filter((q) => q > 0).length;
       const last = qs.reduce((m, q, n) => (q > 0 ? n : m), 0);
