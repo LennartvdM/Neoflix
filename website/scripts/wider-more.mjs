@@ -61,5 +61,6 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
 }
+if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.push('looking up “GDPR”: the first hit doesn’t have the word itself');
 if (wrong.length) { console.error(`[wider-more]\n  ${wrong.join('\n  ')}`); process.exit(1); }
 console.log(`[wider-more] ${count} things under the answers: all good`);

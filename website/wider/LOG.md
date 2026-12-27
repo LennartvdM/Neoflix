@@ -31,6 +31,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 63 · On the contents page
+
+- The story's session put both on `/questions`: looking something up on top, the story in pictures, and what there is to use below it. Looked at there.
+- Their remark: for "GDPR", the part with the word itself belongs above one that only says privacy. First try made rare words count for so much that "what does it cost" led to the cameras; the test in the build stopped it. Now both are right.
+- The first sentence of each page stands on the contents. Two didn't work there: "How the four compare" began with Melbourne's camera, and "Does it work?" gave half the answer. Rewritten.
+- **Kept.**
+
 ### 62 · A toolbox, as a way in
 
 - The owner: "we may need a new toolbox a well for an integral site that does everything". The material is on 21 pages now, in the story's order. That is right for whoever reads, and no help to somebody who has a session on Thursday or wants to know about GDPR.

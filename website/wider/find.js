@@ -20,7 +20,7 @@ const ABOUT = {
   'we-debrief': 'debriefing', 'being-recorded': 'nervous camera refuse', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
   'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other specialties',
   'like-ours': 'leiden vienna philadelphia melbourne compare', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
-  'the-staffs-say': 'consent staff permission refuse', 'the-familys-say': 'consent parents family patients permission privacy gdpr', 'kept-for': 'store storage delete keep access server usb', 'the-family-sees-it': 'parents watch copy',
+  'the-staffs-say': 'consent staff permission refuse', 'the-familys-say': 'consent parents family patients permission privacy', 'kept-for': 'store storage delete keep access server usb', 'the-family-sees-it': 'parents watch copy',
   'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first', 'to-decide': 'management manager head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
 };
 const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
@@ -47,16 +47,18 @@ export function find(asked, most = 12) {
   if (!words.length) return [];
   const ways = words.map((w) => {
     const s = stem(w);
-    return [s, ...ALSO.filter((all) => all.some((a) => a === w || stem(a) === s)).flat().map(stem).filter((a) => a !== s)];
+    // A word that stands in one or two places only (“GDPR”) is what somebody is after: there it counts for most.
+    const rare = EVERY.filter((x) => x.low.some((row) => starts(row, s))).length <= 3;
+    return [rare, s, ...ALSO.filter((all) => all.some((a) => a === w || stem(a) === s)).flat().map(stem).filter((a) => a !== s)];
   });
   const look = (missing) => EVERY.map((x) => {
     let points = 0;
     let without = 0;
     const seen = x.low.map(() => 0);
-    for (const [own, ...others] of ways) {
+    for (const [rare, own, ...others] of ways) {
       const at = (text, much) => (starts(text, own) ? much : others.some((o) => starts(text, o)) ? much * 0.6 : 0);
       let best = Math.max(at(x.called, 10), at(x.about, 9), at(x.under, 4));
-      x.low.forEach((row, i) => { const p = at(row, 3); seen[i] += p; best = Math.max(best, p); });
+      x.low.forEach((row, i) => { const p = rare && starts(row, own) ? 7 : at(row, 3); seen[i] += p; best = Math.max(best, p); });
       if (!best && (without += 1) > missing) return null;
       points += best + Math.min(2, x.low.filter((row) => at(row, 1)).length * 0.4);
     }
@@ -66,7 +68,7 @@ export function find(asked, most = 12) {
   // Every word has to be there, in one form or another; if that gives nothing, all but one.
   const all = look(0);
   const hits = all.length || ways.length < 2 ? all : look(1);
-  return hits.map(({ x, row }) => ({ ...(x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flat()) }));
+  return hits.map(({ x, row }) => ({ ...(x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flatMap(([, ...all]) => all)) }));
 }
 /** A piece of `row` round the first word that was found, some 140 characters, with what was found apart. */
 function marked(row, all) {
