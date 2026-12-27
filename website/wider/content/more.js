@@ -149,4 +149,64 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 4'],
     },
   ],
+  'the-first-look': [
+    {
+      kind: 'dialogue', name: 'Ruben looks back with a colleague', at: 57,
+      lines: [
+        { who: 'Colleague', text: 'I’m curious. What do you remember about the procedure?' },
+        { who: 'Ruben', text: 'I found it difficult to get the catheter right. I could see everything clearly, however actually inserting the catheter was tough.' },
+        { who: 'Ruben', text: 'It kept moving backward. I couldn’t manage to get it ventral. It just wouldn’t stay forward.' },
+        { who: 'Colleague', text: 'Right, do you have any questions for your colleagues about the footage?' },
+        { who: 'Ruben', text: 'Yeah, I’m curious how they handle this, if they’ve ever had the same issue, and how they fixed it.' },
+      ],
+      note: 'The film’s own subtitles, without the voice-over in between.',
+      from: ['film'],
+    },
+    {
+      kind: 'steps', name: 'From the recording to the session',
+      steps: [
+        { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },
+        { title: 'Decide what it’s about', text: 'A theme such as communication, or an open discussion. Leiden lets it depend on how intensive the care was.' },
+        { title: 'Choose the fragments', text: 'Fifteen minutes at most for a session of half an hour. Cut the beginning and the end where nothing happens.' },
+        { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
+        { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
+      ],
+      from: ['Paper 4', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
+    },
+    {
+      kind: 'table', name: 'What to ask, and why',
+      heads: ['', 'What it brings up'],
+      rows: [
+        ['What do you remember?', 'Best asked before you press play. In the delivery room, what was written in the file afterwards turned out to differ often from what the recording showed.'],
+        ['What went well?', 'Something to begin the session with.'],
+        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
+        ['What was going on that we can’t see?', 'How busy it was, the time of day, what had happened just before. The group won’t know unless somebody says so.'],
+        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. Ruben’s was about the catheter, and it led to a tip that others could use.'],
+      ],
+      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
+      from: ['Toolbox 10', 'Paper 1', 'Paper 2', 'film'],
+    },
+    {
+      kind: 'passage',
+      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'How the units arrange it',
+      heads: ['', 'Who can see a recording', 'What staff are asked'],
+      rows: [
+        ['Leiden', 'The people in it, with the chair, and after that the session', 'Before recording, afterwards, and again before it’s shown, if they can be recognised'],
+        ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
+        ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
+        ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
+        ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked.'],
+      ],
+      from: ['units', 'Paper 4'],
+    },
+    {
+      kind: 'number', figure: '2 to 3 hours',
+      what: 'is what a session takes the chair in Leiden to prepare, with this first look included.',
+      from: ['Paper 4'],
+    },
+  ],
 };

@@ -26,6 +26,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 50 · The first look
+
+- Expected: thin, since the toolbox's questions are already the sheet. So the table doesn't list them again, it says what a question brings up, with what is behind it (the file and the recording often differ; Ruben's own question became the tip).
+- Made: Ruben's first look in the film word for word, from the recording to the session in five steps, what to ask and why, who can see a recording and what staff are asked in the five hospitals.
+- Out again: that nobody refused, which already stands at "Is your team all right with it?". Put right while looking: Leiden asks three times, as that page says.
+- **Kept.** Next: how to begin, the fourteen steps.
+
 ### 49 · The room, with what was said in it
 
 - Expected: mostly the toolbox's chapter 11, which is long. It is already in the sheet for the chair, so none of it is repeated. What the page lacked is in the papers and the film.
