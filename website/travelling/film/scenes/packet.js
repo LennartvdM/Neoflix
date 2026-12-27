@@ -23,6 +23,7 @@ import * as THREE from 'three';
 import { ROOMS } from '../operator.js';
 import { globe as earth, overhead } from '../globe.js';
 import { INK, ROLE, clamp, clay, ease, grow, mesh, mix, person, rim, seg, slab, span, v3 } from '../kit.js';
+import { gives } from '../notice.js';
 import { grasp, hold, poses } from '../acting.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { NOTES, OPEN, SCREEN, headcam, note } from '../headcam.js';
@@ -210,7 +211,7 @@ export default function packet({ scene }) {
   const { people } = room;
 
   // The box is the hero; what belongs to it goes where it goes.
-  const box = new THREE.Group();
+  const box = gives(new THREE.Group(), 'rocks');
   const seal = band();
   box.add(seal);
 
