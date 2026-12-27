@@ -10,6 +10,25 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 22 · The opening as a plain picture (2026-12-27)
+
+**From the owner's own browser,** through the story's session: black grains along the one side of everybody, white along the other. The browser lays the see-through part of a video a point beside its colours. Not to be seen in this container,
+so round 21 had not found it. That session has the page put the two together itself (`lays`, `Opening.jsx`): above the colours, below how much of it is there, in a video like any other. **Expected:** the same picture for the same bytes.
+
+**Seen:** a far better one. An ordinary video may look back and ahead further (`alt-ref`), one with an alpha channel may not.
+
+| phone, off along the edges (the film itself: 7.1) | off | kB, 4 s |
+| --- | --- | --- |
+| see-through, 720, crf 36 / 40 | 7.2 / 7.6 | 411 / 296 |
+| plain, 720, crf 38 / 46 / 50 | 6.3 / 6.7 / 7.0 | 474 / 291 / 232 |
+
+**Now** crf 48 and 46: `phone.webm` 924 kB (1232 in round 21), `wide.webm` 1763. Baked anew, for the cap has one edge now. Other than the film: 0.16 and 0.05%.
+
+**What it costs:** without a graphics card the page takes every picture out of the video itself, 10 ms (wide: 31), and with a processor four times slower that is all of its time: the film takes over after 13.5 to 14.3 s instead of 9.6 to 9.8. A phone's own card does that,
+so there it should be next to nothing; **not measured.** For a machine where it is not: once they have all come in, one that needs more than `DEAR` ms draws every other picture. Here: 12.4 to 12.8 s. The video begins 0.1 s later (1.7 to 1.8 s).
+
+**Learnt:** what the owner sees is not what this container shows. A complaint about how it looks: ask for a picture of their screen first, and then bake.
+
 ## 21 · The silhouettes of the opening (2026-12-27)
 
 **From the owner:** "On page load the silhouette is grainy, but elsewhere it looks much better now than before." It is the video. **Expected:** packed too hard, so more bytes.

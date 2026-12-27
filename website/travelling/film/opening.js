@@ -12,4 +12,4 @@ export const IN = 2.2;
  * has it). `shadows`: the film's own on such a machine. More px than it is shown with, and packed closer: at the same number of bytes that is by far the cleaner edge,
  * for the colours of a video have only half its px (PERFORMANCE-LOG 21; the owner, 2026-12-27: "On page load the silhouette is grainy").
  */
-export const SIZES = { phone: { tall: 720, crf: 38, shown: 266, shadows: 1024 }, wide: { tall: 1200, crf: 40, shown: 786, shadows: 2048 } };
+export const SIZES = { phone: { tall: 720, crf: 48, shown: 266, shadows: 1024 }, wide: { tall: 1200, crf: 46, shown: 786, shadows: 2048 } };
