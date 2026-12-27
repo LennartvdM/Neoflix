@@ -225,6 +225,14 @@ The wider site's session made looking up take a whole question ("can parents ref
 word, or a whole question", and under it, while it is empty: "For instance" and four questions (`ASK` in `site.js`: can parents refuse, a mistake on the
 recording, how long we keep one, which camera). Pressing one asks it. **Seen** at 927 and on the phone: quiet, one or two lines, and gone once something is
 asked. **Kept.** `travelling-pages` checks that each leads to its page first and that pressing one finds something. On paper the field is left out.
+
+### 298. How much of the pages loads before the film (2026-12-27): measured, left
+
+`site.js` needs every page's title (the door "Read more"), and takes `wider/content/places.js` whole for it: the pages' opening texts come along in the
+story's first file. **Expected** a gain for the start on a phone from taking only the titles. **Measured:** that text is 8 kB of the 30 kB (compressed) the
+story's own file weighs, and the start as a whole is some 440 kB compressed before any picture (the site's frame 169, React 52, the story 30, the film's
+engine 192). Two per cent. **Left as it is:** a second file of titles beside `places.js` would be one more thing to keep equal, for nothing one can see.
+The large parts of the start are the frame and the engine, and those are the performance session's.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
