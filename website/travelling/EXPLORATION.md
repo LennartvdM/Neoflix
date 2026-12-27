@@ -63,6 +63,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 268 · Nor a white patch in the corridor on a wide window (2026-12-27)
+
+All fifteen looked at at the owner's width (927). One left: in the corridor the light under the words was the white patch that 262 took away on the
+phone. Now the floor's colour there too, one rule for every window, and it reaches a little higher, so that a head going by does not come behind the small heading.
+
 ### 267 · An impatient thumb (2026-12-27)
 
 Nothing built. Looked at what opens from the bar on a phone (more controls, "All four": in order, at 700 and at 560 high) and tried 260 with a
