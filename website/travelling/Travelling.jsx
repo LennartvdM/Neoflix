@@ -370,6 +370,9 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
         flight.pace = pace;
         onRoute((a) => a.updatePlaybackRate(pace));
       };
+      // Asked for by name (a picture on the contents, a unit on a page): then one is there, as after a second press. The journey is for who walks.
+      if (flight.soon) flight.hurry?.();
+      flight.soon = false;
     };
     if (waits) {
       flight.waits = true;
@@ -1385,10 +1388,13 @@ export default function Travelling() {
   const whereNow = () => (stateRef.current.s != null ? `s:${stateRef.current.s}` : `${stateRef.current.q}:${stateRef.current.u}`);
   const moveTo = (home) => {
     const here = stateRef.current;
-    if (!home) return;
+    if (!home) return false;
     if (home.s != null) {
-      if (here.s !== home.s) toStory(home.s);
+      if (here.s === home.s) return false;
+      toStory(home.s);
     } else if (here.s != null || here.q !== home.q || (home.u != null && home.u !== here.u)) go(home.q, home.u ?? here.u, 'on');
+    else return false;
+    return true; // (it moved)
   };
   /** Open a page, or go on to another. From a place's own door (`here`) the film stays where it is: shutting the page, one is where one was. */
   const read = (slug, to = null, here = false) => {
@@ -1415,7 +1421,8 @@ export default function Travelling() {
   /** Back to the film: where it is, or at `to`. */
   const shut = (to) => {
     const { history, location } = window;
-    moveTo(to);
+    // (Out of a page to a place one chose there: no journey first, one lands.)
+    if (moveTo(to)) flightRef.current.soon = true;
     try {
       // (Opened here and nothing has moved since: that is one Back. Else the stop stays, and becomes the place the film is at.)
       if (history.state?.opened && !to && openedAt.current === whereNow()) return history.back();

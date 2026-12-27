@@ -68,6 +68,13 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   await page.goBack();
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
+  // A picture on the contents leads to that place of the film, and one is there: the words do not wait for a journey (a step on foot takes over
+  // twenty seconds on this machine, a landing about six).
+  await page.goto(`${base}/questions/`);
+  await page.waitForSelector('.trv-pg__beat', { timeout: 20000 });
+  await page.waitForTimeout(2500);
+  await page.click('.trv-pg__beat >> nth=4');
+  if (!(await page.waitForFunction(() => { const door = document.querySelector('.trv-wayin__more'); return !document.querySelector('.trv-pg h1') && door && !door.classList.contains('later'); }, null, { timeout: 15000, polling: 250 }).catch(() => null))) fault('the contents', 'a picture leads into a journey, not to its place (no words after 15 s)');
   // The contents: looking something up leads to that part of its page, Back is the contents again with what was asked; and everything "to use" has its part.
   await page.goto(`${base}/questions/`);
   await page.waitForSelector('#trv-lookup');

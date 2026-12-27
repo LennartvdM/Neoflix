@@ -208,6 +208,15 @@ them empty but for the address: the sheet is a box that hides what overflows, an
 long one left a hole), and the page's own air round it is gone (that alone still sent the proposal to a second sheet). **Seen** as PDFs: all six on one
 sheet each. `travelling-pages` now prints every sheet by itself and counts. Lesson: I had looked at whole pages on paper in round 290, never at "Print
 this"; a button is a door too.
+
+### 296. Every button on a page, pressed once (2026-12-27)
+
+After "Print this": which other buttons had nobody pressed? **Pressed** each kind once: a unit's name, the place in the bar, "Back to the film", the band,
+a picture on the contents, "In the old toolbox"; and followed every link of all 22 pages (97 inside the site: all exist; outside: the film and three
+papers, each in a new window; no anchor without its part). **Found one fault:** a picture on the contents says "To this place in the film", and gave the
+whole journey to that place first: 33 to 49 seconds without a word on this machine (a step on foot takes 22 here). A journey is for who walks; who chooses a
+place by name wants to be there. **Built:** leaving a page for a place one chose there, the film lands as after a second press (`flight.soon`, the same
+hurry). About 6 seconds here. "Back to the film" where the film already is was right and stays. `travelling-pages` follows a picture and waits for the words.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
