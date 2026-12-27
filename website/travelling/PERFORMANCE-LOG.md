@@ -15,7 +15,7 @@ say much about filling in, too little about triangles, and nothing about how a p
 **With the story's round 284** a page comes up under the film (`ONE-SITE.md`), and the wider site is one with this one. **Expected:** the start is heavier by it; and somebody who reads has a film running that they don't see.
 
 **Seen, the start:** the film took over 1.2 s later. Not by what there is more to fetch: another page draws with the film's shapes now, so the bundler cut the film otherwise, and what was named in the HTML to be fetched beforehand was
-a twentieth of `stage` and not the 766 kB it needs. **Now** (`filmLinks` in `build-route-html.mjs`) it names whatever a chunk needs, and what that needs; also the page's own, which had come later as well (`world`).
+a small part of `stage` and not the 766 kB it needs. **Now** (`filmLinks` in `build-route-html.mjs`) it names whatever a chunk needs, and what that needs; also the page's own, which had come later as well (`world`).
 
 | processor four times slower, 4.5 Mbit/s, three openings each | before the merge | after it | now |
 | --- | --- | --- | --- |
