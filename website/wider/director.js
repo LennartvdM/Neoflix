@@ -18,6 +18,7 @@ export function direct(load) {
   const all = new Set(); // { name, canvas, box, t, lasts, seen, near, pointed }
   let stage = null;
   let asked = false;
+  let over = false;
   let frame = 0;
   let last = 0;
   let paused = false;
@@ -87,6 +88,7 @@ export function direct(load) {
     if (asked) return;
     asked = true;
     load().then(({ small, acts }) => {
+      if (over) return; // (they had left before it came: nobody would clear this stage away)
       stage = small(document.createElement('canvas'), acts);
       stage.size(W, H);
       stage.renderer.domElement.addEventListener('webglcontextlost', () => {
@@ -144,6 +146,7 @@ export function direct(load) {
       wakes();
     },
     ends() {
+      over = true;
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', wakes);
       watch.disconnect();
