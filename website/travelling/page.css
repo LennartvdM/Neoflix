@@ -312,8 +312,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 @media print {
   .trv.reads { position: static; overflow: visible; background: #fff; display: block; padding: 0; }
   .trv.reads .trv-fit { display: none; }
-  .trv-pg__leaf { width: auto; }
-  .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; height: auto; overflow: visible; animation: none; }
+  .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
