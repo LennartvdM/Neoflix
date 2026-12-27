@@ -1348,8 +1348,8 @@ export default function Travelling() {
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
-  // At the closing station the pile comes apart, if there is an answer in it.
-  const apart = closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
+  // At the closing station the pile comes apart, if there is an answer in it. (Upright the way to begin needs that room, and the wall one step back says what you asked.)
+  const apart = !STAGE.upright && closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
 
   const stateRef = useRef(state);
   stateRef.current = state;

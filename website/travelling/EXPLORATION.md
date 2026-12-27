@@ -60,6 +60,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 266 · The end has room (2026-12-27)
+
+The sixteen other answers and the end looked at on a phone. The answers are good. At the end the words stood on the button, and under it either
+an empty strip or, once you had asked something, eight small cards with the questions again. What matters most there is how to begin. So in a
+window that is higher than wide the cards are gone (the wall, one step back, has the ticks, and says how many there are to go), the picture and
+the words have that height, and the button is where it is in the whole story. In a wide window the cards stay: there is room beside the picture.
+
 ### 265 · On a phone there is a way on again (2026-12-27)
 
 All through the story a button takes you on; at the questions, on a phone, there was none: only the dots, and you had to know that you may

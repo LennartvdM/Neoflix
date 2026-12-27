@@ -578,7 +578,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-laid__card b { font: 500 15.5px/1.18 var(--display); color: var(--brand); text-wrap: balance; }
 .trv-laid__card small { font: 400 12.5px/1.25 var(--text); color: var(--ink-mute); text-wrap: balance; }
 .snug .trv-laid__card small,
-.upright .trv-laid__card small { display: none; }
 /* A question you have not read an answer to: nothing to deal, so it does
    not come out of the pile. The place is there, and the question on it. */
 .trv-laid__card.open { background: rgba(255, 255, 255, 0.34); box-shadow: none; animation: trv-appear 0.6s calc(0.7s + var(--d, 0s)) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
@@ -846,7 +845,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-route__stop:not(.on):hover .trv-route__lab,
 .upright .trv-route__stop:focus-visible .trv-route__lab { opacity: 1; }
 .upright .trv-route:has(.trv-route__stop:not(.on):hover) .trv-route__stop.on .trv-route__lab { opacity: 0; }
-.upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 236px; }
+.upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 47px; }
 .upright .trv-docs { grid-template-columns: 210px 1fr; }
 .upright .trv-docs__page { padding: 32px 30px; }
 .trv-section.tower .trv-section__nr { align-self: center; text-align: left; padding-right: 10px; }
@@ -964,11 +963,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-section.tower .trv-section__room > span { padding: 4px 7px; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
 .pocket.upright .trv-section.tower .trv-section__room.open,
 .pocket.upright .trv-section.tower .trv-section__room.open > span { font-size: 21px; }
-.pocket.upright .trv-laid__title { font-size: 18px; letter-spacing: 0.08em; margin-top: -6px; }
-.pocket.upright .trv-laid__card { padding: 0 9px 0 12px; }
-.pocket.upright .trv-laid__card b { font-size: 17.5px; line-height: 1.08; letter-spacing: -0.01em; }
-/* The words of the end are many: the way on is in the corner under them. */
-.pocket.upright .trv-wayin.closing .trv-wayin__on { bottom: 218px; padding: 13px 24px 13px 28px; }
 .pocket.upright .trv-route__stop::before { content: ''; position: absolute; inset: -18px -26px; }
 /* As the story's button, and under the same thumb; the dots make room for it. */
 .pocket.upright.touch .trv-route { right: 232px; }
