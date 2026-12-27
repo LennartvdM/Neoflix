@@ -4,7 +4,7 @@
  * The owner, 2026-12-27: one site that flows out of the story, where this layer was "quite meagre ... substance wise", and it "merges seamlessly
  * into the toolbox". So: no more prose, but tables, steps, lists, figures, and passages as they stand. The voice is that of places.js; a cell or a line may be short.
  *
- * Kinds: table { name, heads, rows, note } (the first column names the row) · steps { name, steps: [{ title, text }] } · list { name, lines }
+ * Kinds: table { name, heads, rows, note } (the first column names the row) · steps { name, steps: [{ title, text? }], continues? } (`continues`: counts on from the steps before) · list { name, lines }
  * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
  * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
@@ -209,29 +209,71 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 4'],
     },
   ],
-  // The toolbox's quick-start: its fourteen steps in its own four parts, in our words; each leads to where it is told in full. (`continues`: the count goes on.)
+  // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
   'how-to-begin': [
-      { kind: 'steps', name: 'Before anything is recorded', from: ['Quick-start'], steps: [
-        { title: 'Decide what you want from it', text: 'Getting better at one procedure, for instance, or seeing where a process stalls.' },
-        { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide).' },
-        { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say) and [families](/questions/the-familys-say), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for).' },
-      ] },
-      { kind: 'steps', name: 'A first recording', continues: true, from: ['Quick-start'], steps: [
-        { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
-        { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
-        { title: 'Keep the equipment simple', text: 'A phone will do, and ask for technical help where you need it.' },
-        { title: 'Watch it with the people who are in it', text: 'What went well comes first, and then what could be better. There are [questions for that first look](/sheets/first-look).' },
-      ] },
-      { kind: 'steps', name: 'A first session', continues: true, from: ['Quick-start'], steps: [
-        { title: 'Agree on how feedback is given', text: 'Be specific, describe without judging, and talk about what was done instead of who did it. [Who is in the room](/questions/the-room) has more on why.' },
-        { title: 'Say that it’s for learning', text: 'At the start, every time.' },
-        { title: 'Thank the people who let themselves be recorded' },
-        { title: 'Help people say what they saw', text: 'There’s [a list for the chair](/sheets/chair), from the week before to the last five minutes.' },
-        { title: 'End with what you take from it' },
-      ] },
-      { kind: 'steps', name: 'Afterwards', continues: true, from: ['Quick-start'], steps: [
-        { title: 'Ask the team how it was', text: 'What they learned, and whether it felt safe. [A few questions](/sheets/afterwards) they can fill in before they leave.' },
-        { title: 'Then decide how to go on', text: 'With the trial and what the team said about it you can write your own way of working, and widen it from there: longer recordings, and procedures that are less simple.' },
-      ] },
-    ],
+    { kind: 'steps', name: 'Before anything is recorded', steps: [
+      { title: 'Decide what you want from it', text: 'Getting better at one procedure, for instance, or seeing where a process stalls.' },
+      { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide).' },
+      { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say) and [families](/questions/the-familys-say), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for).' },
+    ], from: ['Quick-start'] },
+    { kind: 'steps', name: 'A first recording', continues: true, steps: [
+      { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
+      { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
+      { title: 'Keep the equipment simple', text: 'A phone will do, and ask for technical help where you need it.' },
+      { title: 'Watch it with the people who are in it', text: 'What went well comes first, and then what could be better. There are [questions for that first look](/sheets/first-look).' },
+    ], from: ['Quick-start'] },
+    { kind: 'steps', name: 'A first session', continues: true, steps: [
+      { title: 'Agree on how feedback is given', text: 'Be specific, describe without judging, and talk about what was done instead of who did it. [Who is in the room](/questions/the-room) has more on why.' },
+      { title: 'Say that it’s for learning', text: 'At the start, every time.' },
+      { title: 'Thank the people who let themselves be recorded' },
+      { title: 'Help people say what they saw', text: 'There’s [a list for the chair](/sheets/chair), from the week before to the last five minutes.' },
+      { title: 'End with what you take from it' },
+    ], from: ['Quick-start'] },
+    { kind: 'steps', name: 'Afterwards', continues: true, steps: [
+      { title: 'Ask the team how it was', text: 'What they learned, and whether it felt safe. [A few questions](/sheets/afterwards) they can fill in before they leave.' },
+      { title: 'Then decide how to go on', text: 'With the trial and what the team said about it you can write your own way of working, and widen it from there: longer recordings, and procedures that are less simple.' },
+    ], from: ['Quick-start'] },
+    {
+      kind: 'table', name: 'Who you need',
+      heads: ['', 'What for', 'In Leiden'],
+      rows: [
+        ['A few people who go first', 'To be recorded, and to explain it to the others. It helps if colleagues trust them, and if they aren’t all from one profession.', 'Not described'],
+        ['Somebody to chair', 'To prepare a session and to lead it. The whole unit has to be able to trust them.', 'Five trained chairs, doctors and nurses, who take turns'],
+        ['A small group behind it', 'To look at how the sessions are going, and change what doesn’t work.', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety, who met every two weeks'],
+        ['Management', 'To give permission, and to tell the staff about it themselves.', 'Not described'],
+        ['Legal, privacy and IT', 'To settle where recordings go, who can open them, and when they’re deleted.', 'Not described'],
+      ],
+      from: ['Paper 4', 'Paper 2', 'Toolbox 2.1', 'Toolbox 2.3'],
+    },
+    {
+      kind: 'table', name: 'What Leiden ran into',
+      heads: ['', 'What they did about it'],
+      rows: [
+        ['People forgot to record', 'A short manual with the equipment, and a reminder at the morning handover. It stayed voluntary.'],
+        ['It wasn’t clear what would happen to a recording', 'A fixed route for consent, so that everybody knew nothing would be shown without their agreement.'],
+        ['Nurses hesitated to be recorded', 'It helped to have sat in on a few sessions first.'],
+        ['You couldn’t hear what was said', 'Separate wireless microphones.'],
+        ['It’s a lot of work for one chair', 'Several people were trained, and they alternate.'],
+        ['Not everybody can come', 'The afternoon, when both doctors and nurses can, and the possibility to join online, although people found it hard to take part that way.'],
+        ['What comes out of it has to reach everybody', 'A closing round at the end of each session, and a newsletter for those who weren’t there.'],
+      ],
+      from: ['Paper 4', 'Paper 2'],
+    },
+    {
+      kind: 'table', name: 'How it grew in Leiden',
+      heads: ['', 'What was recorded', 'What for'],
+      rows: [
+        ['From 2009', 'The baby and the hands, at birth', 'Research'],
+        ['From 2014', 'The same', 'Weekly review, mostly with doctors'],
+        ['From December 2021', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'],
+      ],
+      note: 'So they were used to being recorded when Neoflix began, and the researchers say themselves that this may have made it easier.',
+      from: ['Paper 4', 'Paper 2'],
+    },
+    {
+      kind: 'passage',
+      text: 'Also, following the observed preconditions and success factors, we recommend to focus implementation of VR on keeping it safe, small and simple.',
+      who: 'The team in Leiden, in their guideline (VR is video review)', from: ['Paper 4'],
+    },
+  ],
 };

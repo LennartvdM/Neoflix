@@ -20,9 +20,10 @@ const p = (all) => all.map((x) => `<p>${cut(x).map((bit) => (bit.to ? `<a href="
 const nameOf = (n) => NAMES[n] || n;
 /** What stands under an answer (content/more.js), set plainly. */
 const line = (text) => p([text]).replace(/^<p>|<\/p>$/g, '');
-const under = (x) => `<div class="m">${x.name ? `<h4>${esc(x.name)}</h4>` : ''}${{
+const countBefore = (all, n) => (all[n].continues && all[n - 1]?.steps ? countBefore(all, n - 1) + all[n - 1].steps.length : 0);
+const under = (x, n, all) => `<div class="m">${x.name ? `<h4>${esc(x.name)}</h4>` : ''}${{
   table: () => `<div class="w"><table><thead><tr>${x.heads.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(([a, ...rest]) => `<tr><th scope="row">${esc(a)}</th>${rest.map((c) => `<td>${line(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
-  steps: () => `<ol>${x.steps.map((s) => `<li><b>${esc(s.title)}.</b> ${line(s.text)}</li>`).join('')}</ol>`,
+  steps: () => `<ol start="${countBefore(all, n) + 1}">${x.steps.map((s) => `<li><b>${esc(s.title)}.</b>${s.text ? ` ${line(s.text)}` : ''}</li>`).join('')}</ol>`,
   list: () => `<ul>${x.lines.map((l) => `<li>${line(l)}</li>`).join('')}</ul>`,
   number: () => `<p><b class="fig">${esc(x.figure)}</b> ${line(x.what)}</p>`,
   passage: () => `<blockquote><p>${esc(x.text)}</p><footer>${esc(x.who)}</footer></blockquote>`,
@@ -72,7 +73,7 @@ dl{margin:20px 0 0;display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;fon
 .sh{display:grid;gap:22px;margin-top:26px}article{background:#e6edf7;border-radius:14px;padding:clamp(20px,4vw,44px)}h4{font:600 16px/1.3 Inter,system-ui,sans-serif;color:#1c1c6e;margin:24px 0 8px}
 article ul{margin:0;padding-left:1.2em;max-width:66ch}article li{padding:4px 0}article .k{list-style:none;padding:0}.k li{padding:5px 0 5px 28px;position:relative}.k li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border:1.5px solid #5c6084;border-radius:3px;background:#fff}
 .f p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin:0;padding:10px 0;border-bottom:1.5px dotted #8f9bc0;max-width:none}.f b{font-weight:500}.f span{font-size:15px;color:#454a6c}.n{margin:24px 0 0;color:#454a6c;font-size:15px}
-.under{grid-column:1/-1;display:grid;gap:34px;margin-top:10px}.m h4{font-size:19px;margin:0 0 10px}.m ol,.m ul{margin:0;padding-left:1.3em;max-width:66ch}.m li{padding:5px 0}.m .n{margin:10px 0 0;font-size:14px}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid #d3deed}th{font-weight:500;color:#1c1c6e}tbody th{width:20%}blockquote{margin:0;padding-left:18px;border-left:3px solid #a9b8de}blockquote p{margin:0 0 6px}blockquote footer{height:auto;font-size:14px;color:#454a6c}.fig{font:500 34px/1.1 "Space Grotesk",Inter,sans-serif;color:#1c1c6e;display:block}.m .d{font-size:16px;color:#16163a;margin:0;gap:10px 12px}
+.under{grid-column:1/-1;display:grid;gap:34px;margin-top:10px}.m h4{font-size:19px;margin:0 0 10px}.m ol,.m ul{margin:0;padding-left:1.7em;max-width:66ch}.m li{padding:5px 0}.m .n{margin:10px 0 0;font-size:14px}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid #d3deed}th{font-weight:500;color:#1c1c6e}tbody th{width:20%}blockquote{margin:0;padding-left:18px;border-left:3px solid #a9b8de}blockquote p{margin:0 0 6px}blockquote footer{height:auto;font-size:14px;color:#454a6c}.fig{font:500 34px/1.1 "Space Grotesk",Inter,sans-serif;color:#1c1c6e;display:block}.m .d{font-size:16px;color:#16163a;margin:0;gap:10px 12px}
 body>footer{height:70px}
 @media(max-width:720px){section,nav{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.f p{grid-template-columns:1fr;gap:0}.b li{min-height:0}}
 </style></head><body>

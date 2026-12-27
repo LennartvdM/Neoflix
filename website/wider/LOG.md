@@ -14,6 +14,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-27 (round 51): let the page under the film read `MORE[slug]` from `content/more.js`, `from` as a list, and draw `dialogue`.
 - The story's session, 2026-12-27: let the end of the story lead to `/questions/how-to-begin` where that is there, and to the old Quick-start where it isn't.
 - The story's session, 2026-12-25 (round 28): two of its answers on Leiden's staff and Philadelphia's first look, see there.
 - The Studio's session, 2026-12-25 (round 26): six small things from my sheets that its forms don't have (`TOGETHER.md`).
@@ -25,6 +26,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 51 · How to begin, and the frame
+
+- Merged the story's frame (`ONE-SITE.md`): a page comes up under the film, in the story's order. It draws `more` from `PLACES`; the material is in `content/more.js`, so the frame has to read that. Asked.
+- The fourteen steps of the quick-start were made there, and are good. Moved here unchanged. Added what somebody who starts asks next: who you need, what Leiden ran into and did about it, how it grew there since 2009.
+- Put right while looking: who went first in Leiden isn't described anywhere (the list I had put there is the group behind it).
+- **Kept.** Next: the rest, beginning with what weighs most: does it work, what does it take.
 
 ### 50 · The first look
 
