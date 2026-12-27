@@ -16,6 +16,9 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
+- **When the wider site's branch meets this one**: the end (`yours`, `leads`) can go to its page for that same question, `/questions/how-to-begin`, "How do we start?"
+  (that session, 2026-12-27; a short page for somebody with two minutes). Then the button says the question; where ROUTE_META lacks the page it stays the Quick-start.
+
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
 data, a question's `slug` is `id`, an answer with `parts` has no `b`, and a scene with real footage has `clip: { name, on: true }`. Take those parts over
