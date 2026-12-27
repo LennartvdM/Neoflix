@@ -262,6 +262,25 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 
+### 304. A clean opening, one edge to a cap, and a film that is a bookmark (2026-12-27)
+
+**The owner:** "intro slide still has grainy outlines … They improve after a few seconds but it's a jarring first impression"; "the side view of the characters has a
+weird double line around their caps/face border"; "In the text sections the story has to be smaller and its strook (bar or column) has to take up less space, it's
+mainly cosmetic and a bookmark/index attribute"; "I like the camera movements on hover but the angles need to be way more stiff, it only needs a faint respond (with a
+bit of inertia and overshoot)".
+
+- **The grains** were not in the video. In the owner's own picture they are black along the lower right of everybody and white along the upper left: the browser laid what
+  is there of a point a pixel beside its colour. Our own browser doesn't, so no check saw it. The video now has the colours above and the mask below, and the page puts them together on
+  a canvas (`lays`, `Opening.jsx`). With the performance session's sharper pictures (its round 21).
+- **The double line** came with round 302: the lower side of every line comes out of the floor, and so did a cap's, through the face, beside its edge. What somebody wears stays where it is.
+- **The film beside the text:** a strip of a fifth of the window (124 to 190 px; it was two fifths), a column of a fifth (190 to 290 px; it was 38%). It shows a little less to its sides.
+  On a phone the strip also says where one is, left of the film.
+- **Hovering:** 5% nearer (was 16%) and at most a tenth of a unit to the side (was half a unit), in a spring that goes an eighth too far and is still after a second (`LEAN`, `springs`, `stage.js`).
+- **Whoever is pointed at notices** (`notice.js`): turns their head to the visitor, and a moment later those beside them look at them too. In the film as well as above a page. The three rooms
+  and the wall of questions open above a page as they do in the film.
+
+**Kept.** The opening's file is packed twice for now, and has the old line on the caps until it is baked again. Next: what a scene does of its own when one points at something in it.
+
 ### 303. The story stays in the window, and the text follows it (2026-12-27)
 
 **The owner:** "I like this system. But the block … needs its own internal scroll (with that gradient fade to imply where text is left. That way the story
