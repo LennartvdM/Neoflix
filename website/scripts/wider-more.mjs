@@ -1,8 +1,8 @@
 /**
- * wider-more.mjs — wider/content/more.js: is every passage word for word in its source, does every source lead somewhere, are the tables square,
+ * wider-more.mjs — wider/content/more.js: is every passage word for word in its source, does every source lead somewhere, is every drawing there, are the tables square,
  * and do its links go to pages that exist. In build.sh. It says nothing about what the words are, or how long.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCES } from '../travelling/places.js';
@@ -30,6 +30,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     if (!KINDS[x.kind]) { no(`no such kind: ${x.kind}`); continue; }
     for (const key of [...KINDS[x.kind], 'from']) if (!x[key]?.length) no(`no ${key}`);
     for (const n of x.from || []) if (!NAMES[n] || !(LINKS[n] || SOURCES[n])) no(`the source ${n} has no name or leads nowhere`);
+    for (const d of [x, ...(x.steps || [])].map((y) => y.draw).filter(Boolean)) if (!existsSync(resolve(root, `website/public/wider/${d}.webp`))) no(`no drawing ${d}`);
     if (x.kind === 'table') for (const row of x.rows) if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`);
     if (x.kind === 'dialogue') for (const l of x.lines) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
     if (x.kind === 'passage') {
