@@ -18,6 +18,7 @@
  */
 import * as THREE from 'three';
 import { INK, LARGE, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
+import { gives } from './notice.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 import { wide } from './acting.js';
 import { lined } from './outline.js';
@@ -65,7 +66,7 @@ export function notion(mark) {
   });
   mark.position.z = 0.12;
   g.add(cloud(white, 0.02), mark, ...dots);
-  return g;
+  return gives(g, 'puffs');
 }
 
 /** Where on a head the camera sits. */

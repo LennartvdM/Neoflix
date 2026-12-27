@@ -262,6 +262,17 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 
+### 305. Things give when they are touched (2026-12-27)
+
+**Expected:** whoever is pointed at looks up (304), but a pointer on the monitor or on a note did nothing, and in half of the scenes a thing is the largest there is.
+
+**Built.** `gives(o, how)` (`notice.js`), said once where a thing is made and so in every scene it stands in: notes flutter, a thought puffs up, the monitor, the lamp, the screens of the four units and
+the ribboned recording rock, the plant sways, the coffee machine hums. One push as the pointer comes on, stiff, over in a second and a half; its foot stays where it is. Of what lies under
+the pointer the smallest is meant, and a person goes first. Laid over what the scene does and taken off again before the next picture, so nothing in a scene had to change.
+
+**Seen:** the push is there in the monitor, the thought, the lamp, the machine and the recording (measured against the same second without a pointer). The big screen and the great thought cloud don't take
+part: their picture is drawn for one place in the window. **Kept.** Next: something of its own per scene (the globe turns, the board gets a stroke), and more than one gag for the rides.
+
 ### 304. A clean opening, one edge to a cap, and a film that is a bookmark (2026-12-27)
 
 **The owner:** "intro slide still has grainy outlines … They improve after a few seconds but it's a jarring first impression"; "the side view of the characters has a

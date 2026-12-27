@@ -41,6 +41,7 @@
 import * as THREE from 'three';
 import { FIRST } from '../ring.js';
 import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, v3 } from '../kit.js';
+import { gives } from '../notice.js';
 import { grasp, gaze, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps, steps } from '../handheld.js';
@@ -111,6 +112,7 @@ function scope() {
   const rec = ball(0.028, glow(INK.mint, 0.9));
   rec.position.set(0.53, 0.37, 0.095);
   g.add(body, inside, ground, plug, pole, foot, rec);
+  gives(g, 'rocks', { foot: -SCOPE.y });
   g.position.set(SCOPE.x, SCOPE.y, SCOPE.z);
   g.rotation.y = SCOPE.turn;
   /** It goes where the hand goes; but who would know. */

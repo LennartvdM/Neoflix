@@ -6,6 +6,9 @@
  * holding), laid over whatever their scene has them do, and taken off again before the scene has its say: so a scene need not know about it.
  * What a scene does of its own with a pointer is `picks` (stage.js).
  *
+ * And things that give when they are touched: `gives(o, how)`, said where they are made, and then in every scene they stand in. One push as the pointer
+ * comes on, short and stiff, and it settles (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
+ *
  *   const notice = makeNotice(camera)
  *   notice.off()                    before the scene puts everybody where they are
  *   notice.on(group, point, t, view)      after it, and after the camera: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
@@ -19,12 +22,32 @@ const REACH = 1.25; // how much larger than their head what one has to hit is
 const SOON = { up: 5.5, down: 2.6, wait: 0.35 }; // a second: how quickly they look, and look away again; and how much later the ones beside them do
 const POP = { secs: 0.42, up: 0.085 }; // their head comes up a little first
 
+/** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger). */
+const GIVES = {
+  flutters: { roll: 0.2, nod: 0.35 }, // paper on a wall
+  puffs: { puff: 0.07 }, // a thought
+  rocks: { roll: 0.05, nod: 0.03 }, // what stands on a foot
+  sways: { roll: 0.09 }, // what grows
+  hums: { puff: 0.018, roll: 0.012 }, // a machine
+};
+const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
+/** How far out it is, `s` seconds after the push: -1..1. */
+const pushed = (s) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(PUSH.stiff * s) * (1 - s / PUSH.secs));
+export function gives(o, how, { foot = 0 } = {}) {
+  o.userData.gives = { ...GIVES[how], foot };
+  return o;
+}
+
 const turned = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export function makeNotice(camera) {
   const known = new Map(); // who has noticed: { k, side, since }
   const laid = []; // what was laid over whom, to be taken off
   let [found, foundIn, foundAt] = [[], null, -9];
+  const moved = []; // the same of things
+  const pushes = new Map(); // what was touched: { since, side }
+  let [things, touched] = [[], null];
+  const [box, part, corner, back] = [new THREE.Box3(), new THREE.Box3(), new THREE.Vector3(), new THREE.Matrix4()];
   let [who, whoSince, was] = [null, 0, null];
   const [at, to, mid] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   const seen = (o) => {
@@ -37,6 +60,56 @@ export function makeNotice(camera) {
     one.parts.upper.worldToLocal(to).sub(one.parts.head.position);
     return [turned(Math.atan2(to.x, to.z)), -Math.atan2(to.y, Math.hypot(to.x, to.z))];
   };
+  /** Where on the picture it is, in pixels: [left, top, right, foot]; null: not to be seen. */
+  const where = (o, view) => {
+    o.updateWorldMatrix(true, true);
+    back.copy(o.matrixWorld).invert();
+    box.makeEmpty();
+    o.traverse((m) => {
+      if (!m.isMesh || !m.visible || !m.geometry) return;
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      box.union(part.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld).applyMatrix4(back));
+    });
+    if (box.isEmpty()) return null;
+    const out = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < 8; i += 1) {
+      corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(o.matrixWorld).project(camera);
+      if (!(Math.abs(corner.z) < 1)) return null;
+      const [x, y] = [((corner.x + 1) / 2) * view.w, ((1 - corner.y) / 2) * view.h];
+      [out[0], out[1], out[2], out[3]] = [Math.min(out[0], x), Math.min(out[1], y), Math.max(out[2], x), Math.max(out[3], y)];
+    }
+    return out;
+  };
+  /** Of what the pointer is on, the smallest is meant; and it gets its push as the pointer comes on it. */
+  const touches = (point, t, view) => {
+    let [on, least, side] = [null, Infinity, 1];
+    if (point) {
+      for (const o of things) {
+        if (!seen(o)) continue;
+        const b = where(o, view);
+        if (!b || point[0] < b[0] || point[0] > b[2] || point[1] < b[1] || point[1] > b[3]) continue;
+        const size = (b[2] - b[0]) * (b[3] - b[1]);
+        if (size < least) [on, least, side] = [o, size, point[0] < (b[0] + b[2]) / 2 ? -1 : 1];
+      }
+    }
+    if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
+    touched = on;
+    for (const [o, { since, side: way }] of pushes) {
+      if (t < since || t - since > PUSH.secs) {
+        pushes.delete(o);
+        continue;
+      }
+      const { roll = 0, nod = 0, puff = 0, foot } = o.userData.gives;
+      const k = pushed(t - since);
+      moved.push({ o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() });
+      // Its foot stays where it is.
+      o.position.x += foot * Math.sin(roll * way * k) * o.scale.y;
+      o.position.y += foot * (1 - Math.cos(roll * k)) * o.scale.y;
+      o.rotation.z += roll * way * k;
+      o.rotation.x -= nod * k;
+      o.scale.multiplyScalar(1 + puff * k);
+    }
+  };
   return {
     off() {
       while (laid.length) {
@@ -45,17 +118,28 @@ export function makeNotice(camera) {
         head.rotation.x = rx;
         head.rotation.y = ry;
       }
+      while (moved.length) {
+        const { o, p, r, s } = moved.pop();
+        o.position.copy(p);
+        o.rotation.copy(r);
+        o.scale.copy(s);
+      }
     },
     on(group, point, t, view) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
       was = t;
-      if (!point && !known.size) {
-        who = null;
+      if (!point && !known.size && !pushes.size) {
+        who = touched = null;
         return;
       }
       if (group !== foundIn || t - foundAt > 1 || t < foundAt) {
         found = [];
-        group.traverse((o) => o.name === 'person' && o.parts?.upper && found.push(o));
+        things = [];
+        group.traverse((o) => {
+          if (o.name === 'person' && o.parts?.upper) found.push(o);
+          if (o.userData.gives) things.push(o);
+        });
+        for (const o of pushes.keys()) if (!things.includes(o)) pushes.delete(o);
         [foundIn, foundAt] = [group, t];
         for (const one of known.keys()) if (!found.includes(one)) known.delete(one);
       }
@@ -78,6 +162,7 @@ export function makeNotice(camera) {
         }
       }
       if (hit !== who) [who, whoSince] = [hit, t];
+      touches(point && !hit ? point : null, t, view);
       if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
       const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : null;
       if (goal && t - whoSince > SOON.wait) {

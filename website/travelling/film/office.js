@@ -26,6 +26,7 @@
  */
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, seg, person, pill, rnd, slab, thread, v3 } from './kit.js';
+import { gives } from './notice.js';
 import { wide } from './acting.js';
 import { path } from './hero.js';
 
@@ -260,7 +261,7 @@ function make() {
   lid.position.set(0, low + 1.34, -0.02);
   const streams = [0, 1].map(() => mesh(new THREE.CylinderGeometry(0.016, 0.016, 1, 10), clay('#7f90c8'), still));
   machine.add(lit_, ...spouts, button, beans, jar, lid, ...streams);
-  at(machine, mx, 0, mz - 0.07);
+  at(gives(machine, 'hums'), mx, 0, mz - 0.07);
   // A lamp, and something that grows.
   const lamp = new THREE.Group();
   const pole = pill(0.03, 1.9, clay(INK.sky));
@@ -270,7 +271,7 @@ function make() {
   const hood = mesh(new THREE.CylinderGeometry(0.17, 0.34, 0.4, 36), clay('#e9f1fd'), { take: false });
   hood.position.y = 2.1;
   lamp.add(pole, foot, hood);
-  at(lamp, -3.45, 0, -1.9);
+  at(gives(lamp, 'rocks'), -3.45, 0, -1.9);
   const plant = new THREE.Group();
   const pot = mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.42, 32), clay('#ffffff'));
   pot.position.y = 0.21;
@@ -285,7 +286,7 @@ function make() {
     l.rotation.set(Math.sin(a) * 0.5, -a, -Math.cos(a) * 0.55);
     plant.add(l);
   }
-  at(plant, 4.25, 0, -2.3);
+  at(gives(plant, 'sways'), 4.25, 0, -2.3);
 
   // ── the board: the way the hand goes, drawn once more, and what they noted ──
   const board = new THREE.Group();
