@@ -28,6 +28,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 55 · Four pages on consent and privacy
+
+- The drawings of "What changed" are back, on its page under the film (`draw` on a part or a step). `wider-more` checks that each exists.
+- Four at once, because they rest on the same few pages and had to agree with each other: the staff, the family, how long, and a mistake.
+- Expected: another table per unit on each. Not needed: the page already shows the four units side by side. So the tables go by what one has to decide (what is recorded and what for; what people were hesitant about), and only "How long" is by unit, because where and for whom isn't in the short answers.
+- Learned from seeing them in place: the answers were written to stand alone, and now the units and a table come right below. How long each unit keeps a recording was told three times. Three answers are shorter now; a fact stands once on a page.
+- Left out: the toolbox's story of Dr. van der Velde and nurse Jeroen. It is made up, and reads like it.
+- **Kept.** Next: can the family see it, being recorded yourself, a session, we debrief already.
+
 ### 54 · What changed, as material
 
 - Merged: `/questions/<slug>` is the story now, with that page open under its film. One version of a page, which is right. It does mean that `pages/WhatChanged.jsx`, with its eight drawings, has no address on the site any more. Asked for a place for the drawings.

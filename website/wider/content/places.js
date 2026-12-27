@@ -185,7 +185,7 @@ Other units have found their own form. In one of the hospitals in Philadelphia t
     title: 'Is your team all right with it?',
     text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, but all 28 who were interviewed said that they forgot about it while they were working. They did have some concern that it might become about doing everything perfectly. Consultants were also somewhat hesitant to record trainees, although the trainees themselves tended to see it as another chance to learn.
 
-Consent is arranged differently in each unit. Leiden asks three times when people can be recognised: before recording, afterwards, and again before it’s shown. For hands-only recordings staff are informed and can object. In Vienna it’s verbal consent, and in Melbourne they ask before recording and again before review, with a standing consent for the consultants. One of the hospitals in Philadelphia informs its staff, and asks for consent only if a recording is going to be used for teaching elsewhere.
+Consent is arranged differently in each unit, from being asked three times in Leiden to being informed in one of the hospitals in Philadelphia. When only hands are recorded, staff in Leiden are informed as well, and can object.
 
 During the study in Leiden nobody refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff were never recorded. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment as reasons, but it isn’t clear whether that holds for those 45.
 
@@ -195,7 +195,7 @@ There is [a separate page](/questions/being-recorded) for colleagues who have be
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
-    text: `This depends very much on the hospital and the country. Leiden doesn’t ask for consent when a recording is made to improve care, unless family can be seen in it, in which case they’re asked before it’s reviewed. In Vienna parents receive a form with which they can opt out, although their consent was asked beforehand for the recordings that were watched together with Leiden. Philadelphia includes it in the consent on admission, also with an opt-out, and Melbourne has had a waiver for teaching and quality since 2019, although it does ask when a recording is going to be shown at a conference or used in a publication.
+    text: `This depends very much on the hospital and the country. As a rule none of the four asks parents separately for each recording that is made to improve care. How it’s arranged instead differs: a form for opting out, consent on admission, a waiver, or asking only when family can be seen in it.
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask.`,
     open: 'How this works when the patient is an adult who can speak for themselves.',
@@ -203,9 +203,9 @@ The rules usually become stricter once people can be recognised, or when a recor
   },
   'kept-for': {
     title: 'How long do you keep it?',
-    text: `That differs a lot, up to seven years. Leiden deletes recordings in which people can be recognised once they have been used, while the hands-only ones stay in the medical record. In Philadelphia one hospital deletes them after 28 days and the other after 45, unless parents have agreed to longer. Melbourne has to keep everything for seven years because of state regulations. In Vienna they’re stored without names on a computer that only the study team can open, though we don’t know for how long.
+    text: `That differs a lot between the units, from until it has been used in a session to seven years. Much of it follows from whether people can be recognised, and whether the recording is considered part of the medical record, so it’s useful to have decided on that before you begin. Staff will probably want to know as well.
 
-Much of this follows from whether people can be recognised, and whether the recording is considered part of the medical record, so it’s useful to have decided on that before you begin. Staff will probably want to know as well. Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
+Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
     from: ['units', 'Toolbox 3.2', 'Toolbox 9'],
   },
@@ -284,6 +284,7 @@ export const LINKS = {
   'Toolbox 1.3': '/toolbox/level-1-fundamentals/1.-preproduction/1.3-history-of-videorecording-in-healthcare',
   'Toolbox 1.4': '/toolbox/level-1-fundamentals/1.-preproduction/1.4-unburdening-the-process',
   'Toolbox 2.1': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team',
+  'Toolbox 5.1': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.1-obtain-consent',
   'Toolbox 5.3': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations',
   'Toolbox 3.3': '/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.3-small',
   'Toolbox 7.2': '/toolbox/level-2-in-action/7.-creating-footage/7.2-clear-audio',
@@ -304,7 +305,7 @@ export const NAMES = {
   'den Boer 2018': 'Ethical dilemmas, den Boer (2018)', 'den Boer 2021': 'Reviewing with parents, den Boer (2021)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
-  'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
+  'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
   'Toolbox 13.1': 'Toolbox: what to do with a point', 'Toolbox 13.2': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.4': 'Toolbox: training that came out of it',
   'Toolbox 10': 'Toolbox: watching it first', 'Toolbox 11.3': 'Toolbox: tasks of the chair',
 };

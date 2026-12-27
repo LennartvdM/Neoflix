@@ -200,7 +200,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
         ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
         ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
-        ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked.'],
+        ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
       ],
       from: ['units', 'Paper 4'],
     },
@@ -421,6 +421,160 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'Look again', text: 'Leiden recorded one procedure a month and three in turn, so each came round after three months. One in five points came back at that stage and needed another round.' },
       ],
       from: ['Paper 3', 'Toolbox 13.1'],
+    },
+  ],
+  'the-staffs-say': [
+    {
+      kind: 'steps', name: 'Asking three times, as in Leiden',
+      steps: [
+        { title: 'Before you record', text: 'Say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence. If somebody in the team would rather not, you don’t record.' },
+        { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look), and say whether it can be used.' },
+        { title: 'Before a session', text: 'Ask again, because it’s then about showing it to everybody. Somebody who agreed earlier can still say no.' },
+      ],
+      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units'],
+    },
+    {
+      kind: 'table', name: 'What people were hesitant about',
+      heads: ['', 'Who mentioned it', 'What became of it'],
+      rows: [
+        ['Having a camera on you', 'Some of the staff', 'They forgot about it once they were working.'],
+        ['Going first', 'Nurses in particular', 'They trusted it more after sitting in on a few sessions.'],
+        ['Recording a trainee', 'Consultants', 'The trainees saw it as one more chance to learn.'],
+        ['That it has to be perfect', 'Some of the staff', 'Something to keep an eye on. The chair says at each session that it’s for learning, and not an assessment.'],
+      ],
+      note: 'From interviews with 28 people in one unit, by a researcher from the team itself.',
+      from: ['Paper 2', 'Paper 4'],
+    },
+    {
+      kind: 'list', name: 'If somebody says no',
+      lines: [
+        'It has no consequences for them.',
+        'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
+        'Write down that they refused, just as you would if they had agreed, so that nobody uses the recording later by accident.',
+      ],
+      from: ['Toolbox 5.3'],
+    },
+    {
+      kind: 'list', name: 'What to have on paper before you begin',
+      lines: [
+        'What the recordings are for, and that they won’t be used against anybody.',
+        'When and how staff are told about it.',
+        'Whether they agree each time, or are informed and can object.',
+        'Whether one person can refuse for the whole recording.',
+        'What happens to it [after an incident](/questions/a-mistake).',
+      ],
+      from: ['Toolbox 3.1'],
+    },
+    {
+      kind: 'passage',
+      text: 'Although no one objected to the use of their recordings for the review sessions, we are not sure whether participants felt duty-bound.',
+      who: 'The team in Leiden', from: ['Paper 4'],
+    },
+  ],
+  'the-familys-say': [
+    {
+      kind: 'table', name: 'It depends on what is recorded, and what for',
+      heads: ['', 'What is asked', 'Where'],
+      rows: [
+        ['Only the baby and the hands', 'Nothing. It’s part of the medical record, so parents can see it.', 'Leiden'],
+        ['Staff can be recognised, for improving care', 'Nothing beforehand. If family can be seen, they’re asked before it’s reviewed.', 'Leiden'],
+        ['To watch with another hospital', 'Consent before it was recorded, and for this use', 'Leiden and Vienna, for their sessions together'],
+        ['Longer than it’s normally kept', 'Consent again', 'Philadelphia, after 28 or 45 days'],
+        ['For a conference, a case report or a publication', 'Consent, with the hospital’s own form', 'Melbourne'],
+        ['For research', 'A separate application to the ethics committee', 'Melbourne'],
+      ],
+      from: ['units', 'Paper 6'],
+    },
+    {
+      kind: 'list', name: 'What a family will want to know',
+      lines: [
+        'What it’s for, and what it won’t be used for.',
+        'Who gets to see it, and where it’s kept.',
+        'How long it’s kept, and whether they can have it deleted.',
+        'Whether they can see it themselves.',
+        'Who they can call with a question.',
+      ],
+      note: 'The European privacy rules (GDPR) ask for most of this as well. Your data protection officer can tell you whether consent has to be in writing.',
+      from: ['Toolbox 3.1', 'FAQ'],
+    },
+    {
+      kind: 'text', name: 'When there’s no time to ask',
+      text: 'With an emergency you can’t explain a recording first. The units have solved that in advance, each in a different way: Philadelphia with the consent on admission, Vienna with a form for opting out, and Melbourne with a waiver for teaching and quality. According to the toolbox the law often allows for exceptions here, but it advises asking your legal department or ethics committee, since this differs by country.',
+      from: ['units', 'FAQ'],
+    },
+    {
+      kind: 'passage',
+      text: 'However, if parents were visible in the identifiable recordings, they were asked for consent for protection of privacy, but were also offered the possibility of reviewing the recording.',
+      who: 'The team in Leiden', from: ['Paper 4'],
+    },
+  ],
+  'kept-for': [
+    {
+      kind: 'table', name: 'How long, where, and for whom',
+      heads: ['', 'How long', 'Where', 'Who can open it'],
+      rows: [
+        ['Leiden, people recognisable', 'Until it has been used', 'A protected server in the hospital', 'Named members of the team'],
+        ['Leiden, hands only', 'As part of the medical record', 'The same', 'The same, and parents can ask for a copy'],
+        ['Vienna', 'Not described', 'A computer of the study team with a password, without names', 'The study team'],
+        ['Philadelphia, University hospital', '28 days, longer with consent', 'A secure server, also by remote access', 'Everybody who works on the unit'],
+        ['Philadelphia, Children’s Hospital', '45 days, longer with consent', 'A secure server with a login', 'Those with permission from the audiovisual committee'],
+        ['Melbourne', 'Seven years, because of the rules in Victoria', 'A secure location with a password', 'Not described'],
+      ],
+      from: ['units'],
+    },
+    {
+      kind: 'list', name: 'To arrange with IT',
+      lines: [
+        'How a recording gets from the camera to the server, encrypted and over the hospital’s network, so not on a USB stick.',
+        'Who can open the folder, and whether you can see afterwards who did.',
+        'A backup, and what happens to that when the recording is deleted.',
+        'Fixed names for the files, such as the procedure and the date, so that you can find something again.',
+        'Who deletes, and when.',
+      ],
+      from: ['Toolbox 9', 'Toolbox 3.2'],
+    },
+    {
+      kind: 'passage',
+      text: 'Because VR was meant for quality assurance purposes, identifiable recordings were deleted at the end of the project, potentially limiting the use of VR for further research.',
+      who: 'The team in Leiden, on what deleting costs (VR is video review)', from: ['Paper 4'],
+    },
+  ],
+  'a-mistake': [
+    {
+      kind: 'passage',
+      text: 'Of note, if an adverse event had occurred during an intervention, this had to be reported regardless of whether a video had been made or not.',
+      who: 'The team in Leiden', from: ['Paper 4'],
+    },
+    {
+      kind: 'list', name: 'To ask your legal department, before the first recording',
+      lines: [
+        'Could a recording be used in court here?',
+        'Is it protected if it was made to improve care?',
+        'Do we have to keep it if there has been an incident, also when we’d normally delete it?',
+        'Is it part of the medical record, so that a patient or family can ask for it?',
+      ],
+      from: ['Toolbox 3.1', 'Toolbox 3.2'],
+    },
+    {
+      kind: 'table', name: 'Two ways of looking at a recording',
+      heads: ['', 'Looking for what went wrong', 'Looking at how it usually goes right'],
+      rows: [
+        ['What you look for', 'Errors, and where people departed from the guideline', 'How people adapt to this child, this team and this situation'],
+        ['What you assume', 'Something or somebody failed', 'Things vary all the time, and mostly turn out well'],
+        ['What it does in the room', 'People may worry that their mistakes will be used against them', 'An error is discussed as well, and the question is how it could come about'],
+      ],
+      note: 'The first is known as Safety-I and the second as Safety-II, after Erik Hollnagel and others. The toolbox recommends the second.',
+      from: ['Toolbox 1.1'],
+    },
+    {
+      kind: 'list', name: 'What to watch for',
+      lines: [
+        'Looking for somebody to blame.',
+        'Attending mostly to whether it was done perfectly.',
+        'Commenting on every small thing somebody does.',
+      ],
+      note: 'The toolbox’s answer to what the dangers of video review are.',
+      from: ['FAQ'],
     },
   ],
 };
