@@ -14,6 +14,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-27: let the end of the story lead to `/questions/how-to-begin` where that is there, and to the old Quick-start where it isn't.
 - The story's session, 2026-12-25 (round 28): two of its answers on Leiden's staff and Philadelphia's first look, see there.
 - The Studio's session, 2026-12-25 (round 26): six small things from my sheets that its forms don't have (`TOGETHER.md`).
 - The Studio's session and the story's, 2026-12-25: `TOGETHER.md`. The Studio: 179 are forms, not people; the leaflet promises better care. The story: Philadelphia is two hospitals, and "coordinator" is the chair.
