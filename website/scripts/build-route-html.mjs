@@ -390,7 +390,7 @@ function legacyRedirects() {
 async function filmLinks(outDir, template) {
   const names = await fs.readdir(path.join(outDir, 'assets')).catch(() => []);
   const page = names.find((name) => /^Travelling-\w+\.js$/.test(name));
-  if (!page) return '';
+  if (!page) return { story: '', page: '' };
   const codeOf = (name) => fs.readFile(path.join(outDir, 'assets', name), 'utf8');
   /** These, and whatever they can't begin without. (How the bundler cuts is its own affair: once another page shared the film's shapes, most of the film stood in a chunk nobody had named, and it came 1.2 s later.) */
   const withAll = async (from) => {
@@ -402,15 +402,19 @@ async function filmLinks(outDir, template) {
   const first = (await withAll([page])).filter((name) => !inPage.has(name));
   const later = [...(await codeOf(page)).matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1])
     .filter((name) => !name.startsWith('perf-')); // (the measuring panel: only who asks for it, with ?perf)
-  const film = (await withAll(later)).filter((name) => !inPage.has(name) && !first.includes(name));
+  // Who arrives on a page under the story (/questions/…) reads first: what that page is made of goes with the first, and the film after it.
+  const reads = (await withAll(later.filter((name) => name.startsWith('Page-')))).filter((name) => !inPage.has(name) && !first.includes(name));
+  const film = (await withAll(later.filter((name) => !reads.includes(name)))).filter((name) => !inPage.has(name) && !first.includes(name) && !reads.includes(name));
+  if (!reads.length) throw new Error('[route-html] the page under the story is not among the chunks of /travelling any more');
   if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
   const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
-  return [
-    '<script src="/travelling-start.js" async></script>', // the video it opens with, before anything else
-    ...first.map((name) => `<link rel="modulepreload" crossorigin href="/assets/${name}">`),
-    styles && `<link rel="preload" as="style" href="/assets/${styles}">`,
-    ...film.map((name) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/assets/${name}">`),
-  ].filter(Boolean).map((link) => `    ${link}\n`).join('');
+  const link = (name, low) => `<link rel="modulepreload" crossorigin${low ? ' fetchpriority="low"' : ''} href="/assets/${name}">`;
+  const inOrder = (...links) => links.flat().filter(Boolean).map((x) => `    ${x}\n`).join('');
+  const begins = [first.map((name) => link(name)), styles && `<link rel="preload" as="style" href="/assets/${styles}">`];
+  return {
+    story: inOrder('<script src="/travelling-start.js" async></script>', ...begins, [...film, ...reads].map((name) => link(name, true))), // (the video it opens with, before anything else)
+    page: inOrder(...begins, reads.map((name) => link(name)), film.map((name) => link(name, true))),
+  };
 }
 
 async function main() {
@@ -454,7 +458,8 @@ async function main() {
     // duplicate-content signal.
     if (meta.canonical === canonicalUrl(routePath)) sitemapPaths.push(routePath);
     let html = applyMeta(template, meta);
-    if (routePath === '/travelling') html = html.replace('  </head>', `${FIRST.head}\n${film}  </head>`).replace('<div id="root"></div>', `${FIRST.ground}\n    <div id="root"></div>\n    ${FIRST.words}`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
+    if (routePath === '/travelling') html = html.replace('  </head>', `${FIRST.head}\n${film.story}  </head>`).replace('<div id="root"></div>', `${FIRST.ground}\n    <div id="root"></div>\n    ${FIRST.words}`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
+    if (/^\/questions(\/|$)/.test(routePath)) html = html.replace('  </head>', `${film.page}  </head>`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
     if (routePath === '/') {
       html = withJsonLd(html, siteJsonLd());
     } else if (routePath === '/publications') {

@@ -10,6 +10,24 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 17 · Arriving on a page (2026-12-27)
+
+**From the story's session:** a page has an address of its own now (`/questions/…`), the film stands above it; the HTML there named nothing beforehand, and the film might wait until its band is in sight.
+**Expected:** a round trip or two less before the text is there. **Now** (`filmLinks` in `build-route-html.mjs`) that HTML names what the page is made of first, the film's chunks after it (`low`), and the letters it really uses.
+
+| processor four times slower, 4.5 Mbit/s, three arrivals each | before | now |
+| --- | --- | --- |
+| the text is there | 1.56 to 1.68 s | 1.37 to 1.51 s |
+| the last of the film's code is in | 2.7 to 2.8 s | 1.7 to 1.8 s |
+| the film moves | 9.7 to 10.0 s | 7.9 to 10.1 s |
+
+So 0.2 s for the reader; the film sooner now and then, but not surely. What `/travelling` names has not changed.
+
+**Looked at and not built:** making the film only once its band is in sight. While somebody reads is the best moment there is to make it: afterwards "Back to the film" would mean six seconds of waiting. It is made, plays until everybody is where
+they should be, and then rests under the page (round 16). The page has its hands full in pieces of 0.1 to 0.5 s meanwhile, on such a processor.
+
+**Checked:** all pages in two windows, the four ways of opening. Nothing of how it is drawn was touched.
+
 ## 16 · The film rests under a page, and is fetched ahead again (2026-12-27)
 
 **With the story's round 284** a page comes up under the film (`ONE-SITE.md`), and the wider site is one with this one. **Expected:** the start is heavier by it; and somebody who reads has a film running that they don't see.
