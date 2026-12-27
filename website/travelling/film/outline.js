@@ -136,7 +136,9 @@ export function outlines() {
   const skin = (many) => {
     const stuff = new THREE.ShaderMaterial({
       side: THREE.BackSide,
-      depthWrite: false,
+      // The line is a thing in the room: what is behind it stays behind it. (It left no depth until 2026-12-27; the owner: "more like halos through which
+      // anything can pass". The line of whoever stood behind, and everything that is drawn late because it is see-through, ran through it.)
+      depthWrite: true,
       fog: true,
       clipping: true,
       uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
@@ -165,7 +167,7 @@ export function outlines() {
       }
       s.geometry = o.geometry;
       s.matrixWorld.copy(o.matrixWorld);
-      // After all that is solid (of the same layer, scenes/wider.js) and before all that is not: it leaves no depth.
+      // After all that is solid (of the same layer, scenes/wider.js) and before all that is not.
       s.renderOrder = o.renderOrder + 2;
       s.material.uniforms.tone.value = line.color;
       s.material.uniforms.thick.value = THICK * (many ? o.matrixWorld.getMaxScaleOnAxis() : big);

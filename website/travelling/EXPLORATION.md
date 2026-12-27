@@ -242,6 +242,18 @@ button, wheel and key: each opens "How do we start?" under the film; from there 
 the contents (with what there is to use); Back is the film again. Nothing to build. `CLAUDE.md` still said the closing goes on to the old Quick-start: put
 right. `travelling-pages` now walks from the wall's ninth room over the closing place into that page. (`leads.to` in `places.js` is only what a browser
 without that page would get, and what the smoke check looks up.)
+
+### 300. The line round somebody is a thing, not a halo (2026-12-27; the owner)
+
+The owner: "Outlines are buggy actually, they're more like halos through which anything can pass." **Found:** the line is a second skin, inside out, and
+it was drawn without leaving depth. So nothing knew it was there: the line of whoever stood behind ran through it (a hand's ring through a baby's line, a
+body's line through its own hand's ring), and so did everything drawn late because it is see-through. **Measured** by drawing thirteen frames both ways:
+1,400 to 9,700 pixels differ per frame, all of them on a line. **Built:** it leaves depth (`depthWrite`, `film/outline.js`). What is nearer covers what is
+behind, lines included. **Seen** in those thirteen frames, enlarged: lines are whole where they were eaten, rings lie on bodies; the three rooms that mask
+each other and the wall of nine rooms hold. One thing moves with it: the fine ink line (the one found from depth, `cel.js`) now runs along the outside of
+the coloured line, where it ran between body and line: the coloured line reads as the edge of the body, closed off, not as a glow round it. **Kept.**
+Lesson: a still shows a line; only laying two drawings over each other shows what passes through it. (I had first set out to make the name "Neoflix" a
+door to the contents on the phone; not begun, it stays in "Next".)
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
