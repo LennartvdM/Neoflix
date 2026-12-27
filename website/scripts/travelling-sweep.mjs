@@ -222,6 +222,8 @@ async function visit(n) {
     if (unit === UNITS[0] && screen.film !== false) {
       await page.locator('.trv-console__units .all').dispatchEvent('click');
       await page.waitForTimeout(1600);
+      // (On a busy machine the building was still on its way then, and its rooms outside the window.)
+      await page.waitForFunction(() => !document.querySelector('.trv-section')?.getAnimations({ subtree: true }).some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity), null, { timeout: 15000 }).catch(() => {});
       const wide = [];
       const out = await page.evaluate(() => {
         const bad = [];
