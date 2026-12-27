@@ -63,6 +63,33 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 277 · Two fingers make it larger (2026-12-27)
+
+The page forbade zooming on a phone (`touch-action: none`), and larger letters do not come through either (275): who cannot read the small ones had no way at all. Now two fingers enlarge it, one finger then
+moves what is enlarged and does not walk on, and back at its own size a swipe is a step again. Tried with real touches, also with the second finger coming later. The letters stay sharp, the film goes soft.
+The same for a trackpad: enlarged, it moves about instead of walking on (that part is not tried).
+**Learned:** a diagonal pinch in the test ended in the corner; the same pinch on an empty page is how to tell the test from the page.
+Not known: inside the Claude app the page is a window in another one, and that one decides about zooming.
+
+### 276 · The first sentence before any code (2026-12-27)
+
+Opened over a slow line (1.6 Mbit/s), and with parts that do not come. Without the opening's video the film builds itself, without the film there is the map with its cards: good. But
+until all the code was there the window was white: more than four seconds. Now the ground is in the page itself, and on a phone held upright the first sentence too, exactly where the page puts it
+(`first.js`; within half a pixel on four phones), to be read within two. Its own words take over from one picture to the next. A link to a place gets the ground only.
+**Dead end:** letting the two lie over each other for a second while the real ones come up: the letters look bold. (No script in the page: the site allows none.)
+In the preview too.
+
+### 275 · Larger letters on the phone (2026-12-27)
+
+Android can be set to larger letters. Imitated at 1.3 times (Chromium's own switch for it, and the style a browser would apply): five places, the same as ever, nothing runs out of its place.
+`text-size-adjust: 100%` on the stage sees to that. The other side of it: who has their phone on larger letters does not get them here. Nothing changed.
+
+### 274 · The film taken away, and the phone turned (2026-12-27)
+
+A phone may take the graphics away while one is in another app, and it gets turned. Both tried on the way and at rest: the words stay, the film is back by itself, and lying down or
+upright again everything finds its place, also when turned in the middle of a journey. One flaw: at the wall the tiles of 271 went when the film was *made*, up to a second before it could be
+*seen*. Now they stay until then (`flight.open`), at a first visit too. **Learnt:** look a moment before as well: the "vanished" words of one picture had simply not come yet.
+
 ### 273 · Back goes out the way you came in (2026-12-27)
 
 All 23 places looked at at a phone's own density: sharp. Then the one button nobody had tried: Back, on Android a swipe from the edge. It left the site from

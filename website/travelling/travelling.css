@@ -860,7 +860,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 
 /* ── on a phone: from edge to edge, and letters one can read there (the
    stage is drawn at a little over half its size). ─────────────────── */
-.trv.pocket { padding: 0; touch-action: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+.trv.pocket { padding: 0; touch-action: pinch-zoom; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+.trv.pocket[data-zoomed] { touch-action: pan-x pan-y pinch-zoom; } /* (enlarged with two fingers, one moves it about) */
 .trv.pocket .trv-stage { border-radius: 0; }
 .pocket.upright .trv-words__b,
 .pocket.upright .trv-words__parts,
@@ -939,7 +940,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* As published, on a phone: the list of every page beside it leaves no room for letters one can read. The pages it takes come first,
    and the whole list under them. */
 .pocket .trv-docs,
-.pocket .trv-docs * { touch-action: pan-y; } /* (this one scrolls; the film does not) */
+.pocket .trv-docs * { touch-action: pan-y pinch-zoom; } /* (this one scrolls; the film does not) */
 .pocket.upright .trv-docs { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
 .pocket.upright .trv-docs > * { flex: none; }
 .pocket.upright .trv-docs nav { order: 1; }
