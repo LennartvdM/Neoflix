@@ -63,6 +63,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 277 · Two fingers make it larger (2026-12-27)
+
+The page forbade zooming on a phone (`touch-action: none`), and larger letters do not come through either (275): who cannot read the small ones had no way at all. Now two fingers enlarge it, one finger then
+moves what is enlarged and does not walk on, and back at its own size a swipe is a step again. Tried with real touches, also with the second finger coming later. The letters stay sharp, the film goes soft.
+The same for a trackpad: enlarged, it moves about instead of walking on (that part is not tried).
+**Learned:** a diagonal pinch in the test ended in the corner; the same pinch on an empty page is how to tell the test from the page.
+Not known: inside the Claude app the page is a window in another one, and that one decides about zooming.
+
 ### 276 · The first sentence before any code (2026-12-27)
 
 Opened over a slow line (1.6 Mbit/s), and with parts that do not come. Without the opening's video the film builds itself, without the film there is the map with its cards: good. But

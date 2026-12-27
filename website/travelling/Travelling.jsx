@@ -191,6 +191,7 @@ const isList = () => isTouch() && window.innerWidth < 932 && !has3D();
 
 /** How far a finger goes before it is a step, in px. */
 const SWIPE = 36;
+const ZOOMED = 1.02; // from here on the page counts as enlarged
 
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
 function useFit() {
@@ -1498,9 +1499,13 @@ export default function Travelling() {
         stage.classList.add('is-aimed');
       }
     };
+    // Zoomed in with two fingers, one finger (or the trackpad) moves what is enlarged; back at its own size it walks on again.
+    const view = window.visualViewport;
+    const zoomed = () => !!view && view.scale > ZOOMED;
+    const onZoom = () => stage.closest('.trv').toggleAttribute('data-zoomed', zoomed());
     const onWheel = (event) => {
       // A pinch is a zoom, not a step; "As published" scrolls by itself.
-      if (idleRef.current || event.ctrlKey) return;
+      if (idleRef.current || event.ctrlKey || zoomed()) return;
       event.preventDefault();
       // A mouse wheel may count in lines (Firefox) or pages, not pixels.
       const unit = event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? window.innerHeight : 1;
@@ -1529,10 +1534,10 @@ export default function Travelling() {
     let finger = null;
     const onDown = (event) => {
       const [t] = event.touches;
-      finger = event.touches.length === 1 && !idleRef.current ? [t.clientX, t.clientY] : null;
+      finger = event.touches.length === 1 && !idleRef.current && !zoomed() ? [t.clientX, t.clientY] : null;
     };
     const onSwipe = (event) => {
-      if (idleRef.current || event.touches.length > 1) return;
+      if (idleRef.current || event.touches.length > 1 || zoomed()) return;
       event.preventDefault();
       if (!finger) return;
       const [x, y] = [finger[0] - event.touches[0].clientX, finger[1] - event.touches[0].clientY];
@@ -1545,11 +1550,13 @@ export default function Travelling() {
     stage.addEventListener('touchmove', onSwipe, { passive: false });
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('pointermove', onMove);
+    view?.addEventListener('resize', onZoom);
     return () => {
       stage.removeEventListener('touchstart', onDown);
       stage.removeEventListener('touchmove', onSwipe);
       stage.removeEventListener('wheel', onWheel);
       stage.removeEventListener('pointermove', onMove);
+      view?.removeEventListener('resize', onZoom);
     };
   }, []);
 
