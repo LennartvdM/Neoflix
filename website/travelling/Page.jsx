@@ -10,7 +10,7 @@
  * has more (wider/content/more.js: a table, steps, a list, a number, a passage, what was said, a small history); what to take along, in full, not behind a
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
@@ -19,6 +19,8 @@ import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { TOOLS } from '../wider/content/tools.js';
+import { find } from '../wider/find.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
@@ -334,12 +336,90 @@ function Place({ slug, does }) {
   );
 }
 
-/** All of it, in the story's order: each place of the story with the pages under it, then what to take along. */
+/** Where on its page a part is: `part` is its name in more.js. (A part without a name, a quote, has no place of its own: then the page's top.) */
+const anchorOf = (page, part) => {
+  const n = part ? (MORE[page] || []).findIndex((x) => x.name === part) : -1;
+  return n >= 0 ? partId(n) : null;
+};
+/** A way straight to a part of a page, or to a sheet on its page. */
+function To({ page, part, sheet, does, children, ...rest }) {
+  const slug = sheet ? pageWith(sheet) : page;
+  const anchor = sheet ? `sheet-${sheet}` : anchorOf(page, part);
+  const onClick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    does.onRead(slug, anchor);
+  };
+  return <a href={pageAddress(slug)} onClick={onClick} {...rest}>{children}</a>;
+}
+
+/**
+ * Looking something up: somebody with a question about GDPR doesn't read the story first (wider/find.js goes through all the pages and the sheets as one
+ * types; nothing is fetched). What is found leads to that part of its page.
+ */
+const kept = { asked: '', top: 0 }; // what was asked in the contents and how far down one was: still so when one comes back from a page
+function Lookup({ does }) {
+  const [asked, ask] = useState(kept.asked);
+  const setAsked = (words) => { kept.asked = words; ask(words); };
+  const words = asked.trim();
+  const found = useMemo(() => (words.length >= 2 ? find(words, 8) : null), [words]);
+  return (
+    <section className="trv-pg__lookup" role="search">
+      <label htmlFor="trv-lookup">Look something up</label>
+      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="consent, GDPR, a camera, the chair…" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+      <div aria-live="polite">
+        {found && !found.length ? <p className="trv-pg__small">Nothing on these pages about “{words}”. Everything there is stands below, in the story’s order and by the moment you need it.</p> : null}
+        {found?.length ? (
+          <ol className="trv-pg__found">
+            {found.map((hit) => (
+              <li key={`${hit.page || hit.sheet}:${hit.part || ''}`}>
+                <To page={hit.page} part={hit.part} sheet={hit.sheet} does={does}>
+                  <b>{hit.part || hit.title}</b>
+                  {hit.sheet ? <i>To take along</i> : hit.part ? <i>{hit.title}</i> : null}
+                  <span>{hit.says.map(([said, is], n) => (is ? <mark key={n}>{said}</mark> : said))}</span>
+                </To>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** What there is to use, by the moment somebody needs it (wider/content/tools.js): the toolbox, as a way into the pages. */
+function Tools({ does }) {
+  return (
+    <section className="trv-pg__tools">
+      <h2 id="to-use">What there is to use</h2>
+      <p>By the moment you need it. Each leads straight to that part of its page.</p>
+      <div>
+        {TOOLS.map((group) => (
+          <div key={group.name}>
+            <h3>{group.name}</h3>
+            <ul>
+              {group.of.map((tool) => (
+                <li key={tool.sheet || `${tool.page}:${tool.part}`}>
+                  <To {...tool} does={does} className={tool.sheet ? 'sheet' : undefined}>{tool.sheet ? SHEETS[tool.sheet].title : tool.as || tool.part}{tool.sheet ? <i>one page, to print</i> : null}</To>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 function Contents({ does }) {
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
+      <Lookup does={does} />
+      <Outline outline={[{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }]} />
+      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
         {CONTENTS.map(({ s, pages }) => (
           <li key={s}>
@@ -356,15 +436,8 @@ function Contents({ does }) {
             </ul>
           </li>
         ))}
-        <li>
-          <p className="trv-pg__beat"><span>To take along</span>One page each, for the moment you need it.</p>
-          <ul>
-            {Object.entries(SHEETS).map(([id, sheet]) => (
-              <li key={id}><Go to={`/sheets/${id}`} does={does}><b>{sheet.title}</b><span>{sheet.use.split(/(?<=[.?!])\s/)[0]}</span></Go></li>
-            ))}
-          </ul>
-        </li>
       </ol>
+      <Tools does={does} />
       <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
     </article>
   );
@@ -391,11 +464,11 @@ export default function Page({ slug, anchor, band, said, does }) {
       document.title = story || was;
     };
   }, [slug]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     const to = anchor ? el.querySelector(`#${anchor}`) : null;
-    if (to) el.scrollTo({ top: to.offsetTop - 70 });
-    else el.scrollTo({ top: 0 });
+    if (to) el.scrollTo({ top: el.scrollTop + to.getBoundingClientRect().top - el.getBoundingClientRect().top - 74 });
+    else el.scrollTo({ top: isContents ? kept.top : 0 }); // (the contents: where one was in it)
     el.querySelector('h1')?.focus({ preventScroll: true });
   }, [slug, anchor]);
   useEffect(() => {
@@ -406,7 +479,10 @@ export default function Page({ slug, anchor, band, said, does }) {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
   // Read on far enough and nothing of the film is to be seen any more: then it can rest (film/Film.jsx).
-  const covers = () => does.onCovers(ref.current.scrollTop > band + ROUND);
+  const covers = () => {
+    if (isContents) kept.top = ref.current.scrollTop;
+    does.onCovers(ref.current.scrollTop > band + ROUND);
+  };
   useEffect(() => {
     covers();
     return () => does.onCovers(false);

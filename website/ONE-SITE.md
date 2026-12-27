@@ -65,8 +65,8 @@ its page.
 
 ## What is not there yet
 
-1. **Substance on most pages.** It is in `wider/content/more.js` (`MORE[slug]`, not in `places.js`: that is in the first chunk of every page), written by the wider site's
-   session and checked by `scripts/wider-more.mjs`. There so far: what-is-recorded, the-room, the-first-look, how-to-begin. The rest follows, one a round.
+1. ~~Substance on most pages.~~ All 21 pages have theirs, in `wider/content/more.js` (`MORE[slug]`, not in `places.js`: that is in the first chunk of every
+   page), written by the wider site's session, checked claim by claim against the papers, and by `scripts/wider-more.mjs`.
 2. ~~One address.~~ A page's address is `/questions/<slug>` (`/questions` is the contents), whether one comes by the story's door or by a
    link: `App.jsx` gives both to the story (`PAGE_ROUTE`), `site.js` reads and writes the address (`readAt`, `toPage`, `toStory`).
    `?read=<slug>` is only for where the site's addresses are not there (the preview). `/sheets/<id>` is still the wider site's own
@@ -74,8 +74,12 @@ its page.
 3. **Pictures in the page.** The wider site's small living drawings have their place: a part or a step in `more.js` names one
    (`draw: 'changed/gloves1'`), and the page draws it beside a few lines, above a table, or as a strip of panels where every step
    has one ("What changed?": the piles, the gloves in four panels, the command, the time-out). They play in a window and are
-   stills on a phone. Not yet: drawings for the other pages (`wider/film/`), and stills of the story's own scenes (`scripts/film-strip.mjs`).
-4. **The old toolbox's pages** leading on to their new page (on this branch that line is in `composition/Page.jsx`).
+   stills on a phone. The story's own places are pictures in the contents (`scripts/travelling-stills.mjs`), and the toolbox's real clips stand on
+   "What do you record?" (kind `clip`). Not yet: drawings for the other pages (`wider/film/`).
+4. ~~The old toolbox's pages leading on to their new page.~~ They do (`composition/Page.jsx`, `wider/content/from-toolbox.js`), and a card leads back.
+   What is still only in the old toolbox, and waits for the owner: `wider/OLD-TOOLBOX.md`.
+4b. ~~A new toolbox.~~ On the contents (`/questions`): "Look something up" (`wider/find.js`) and "What there is to use", by the moment one needs it
+   (`wider/content/tools.js`); both lead straight to a part of a page. A long page says what is on it ("On this page"), and every page prints as a document.
 5. ~~The film rests while it is covered by the page.~~ It does (`onCovers` in `Page.jsx`, `covered` in `film/Film.jsx`; PERFORMANCE-LOG 16).
 6. **Places of the story without a page of their own**: the desk, the notes and the colleague all open "Who sees it first?";
    "Your turn to teach" opens "How do we start?".

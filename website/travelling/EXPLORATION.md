@@ -153,6 +153,18 @@ old page, and back. It holds: the old page says there is a newer answer and name
 was called before"). Now a page only puts a name back if nobody has named the window since, and in the story it is the story's name. And the old page called
 the new answer "shorter", which it no longer is: "a newer answer to this, with its sources". **Not solved:** the old toolbox itself (the composition) is
 cramped at 927 wide; whether it stays is the owner's decision (OLD-TOOLBOX.md).
+
+### 292. The new toolbox: looking something up, and what there is to use (2026-12-27)
+
+The owner: "we may need a new toolbox as well for an integral site that does everything". The pages stand in the story's order, which is right for a reader;
+somebody with a session on Thursday, or a question about GDPR, had no quick way in. The wider site's session made the two modules (`wider/content/tools.js`:
+thirty things to use by the moment one needs them, each a part of a page or a sheet; `wider/find.js`: a search through all pages and sheets as one types,
+nothing fetched). **Built** on the contents (`/questions`): a field "Look something up" with what is found right under it (the part's name, its page, the
+sentence with the words marked), the story in pictures as it was, and "What there is to use" in five groups in place of "To take along" (its four sheets are
+in it). Each leads straight to that part of its page. **Found while trying:** Back from a page opened out of the contents left the site (from page to page
+is one stop, on purpose). Out of the contents a page is now a stop of its own: Back is the contents again, at the same height, with what one had asked.
+**Seen:** at 927 and on the phone; "GDPR" gives eight parts, the second opens at "What a family will want to know". **Kept.** `travelling-pages` looks
+something up, follows it, goes back, and opens three of the things to use.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

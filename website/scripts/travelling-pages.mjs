@@ -61,6 +61,36 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   await page.goBack();
   await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault('the story', 'Back does not shut the page'));
   if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault('the story', `after Back, the address is ${page.url()}`);
+  // The contents: looking something up leads to that part of its page, Back is the contents again with what was asked; and everything "to use" has its part.
+  await page.goto(`${base}/questions/`);
+  await page.waitForSelector('#trv-lookup');
+  await page.fill('#trv-lookup', 'GDPR');
+  const hit = page.locator('.trv-pg__found a', { has: page.locator('i') }).first(); // (one that is a part of a page)
+  const part = await hit.locator('b').innerText().catch(() => null);
+  if (!part) fault('contents', 'looking up "GDPR" finds no part of a page');
+  else {
+    await hit.click();
+    await page.waitForTimeout(500);
+    const at = await page.evaluate((name) => { const h = [...document.querySelectorAll('.trv-pg h2')].find((x) => x.textContent === name); return h ? Math.round(h.getBoundingClientRect().top) : null; }, part);
+    if (at == null || at < 40 || at > 160) fault('contents', `"${part}", found by looking up, is at ${at} px`);
+    await page.goBack();
+    await page.waitForTimeout(600);
+    const asked = await page.inputValue('#trv-lookup').catch(() => null);
+    if (asked !== 'GDPR') fault('contents', `Back from what was found is not the contents with the question still asked (${asked})`);
+  }
+  const lost = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__tools a')].length);
+  if (lost < 25) fault('contents', `only ${lost} things to use`);
+  for (const n of [1, 12, 22]) {
+    await page.goto(`${base}/questions/`);
+    await page.waitForSelector('.trv-pg__tools a');
+    const tool = page.locator('.trv-pg__tools a').nth(n);
+    const sheet = (await tool.getAttribute('class')) === 'sheet';
+    const name = (await tool.innerText()).split('\n')[0];
+    await tool.click();
+    await page.waitForTimeout(500);
+    const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top; return t > 40 && t < 260; }).length);
+    if (!near) fault('contents', `"${name}"${sheet ? ' (a sheet)' : ''} doesn't open at its part of the page`);
+  }
   await page.goto(`${base}/travelling/?read=${ORDER[2]}`);
   await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => fault(ORDER[2], 'does not open by ?read='));
   errors.forEach((e) => fault('an error', e.slice(0, 200)));

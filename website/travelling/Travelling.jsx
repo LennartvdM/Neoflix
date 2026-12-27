@@ -1396,11 +1396,14 @@ export default function Travelling() {
     try {
       const url = new URL(location.href);
       toPage(url, slug);
-      if (readRef.current) history.replaceState({ ...history.state, read: slug }, '', url);
+      // From page to page is one stop (Back leads out of the pages). But out of the contents, where one looks things up, a page is a stop of its own:
+      // Back is the contents again, with what one had asked.
+      const fromContents = readRef.current === CONTENTS_PAGE && slug !== CONTENTS_PAGE;
+      if (readRef.current && !fromContents) history.replaceState({ ...history.state, read: slug }, '', url);
       else {
         const { idx } = history.state || {};
-        openedAt.current = whereNow();
-        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: true }, '', url);
+        if (!fromContents) openedAt.current = whereNow();
+        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: fromContents ? undefined : true }, '', url);
       }
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
