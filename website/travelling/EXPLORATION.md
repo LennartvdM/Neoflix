@@ -63,6 +63,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 269 · The first walks at the owner's width (2026-12-27)
+
+`--fresh` at 927 wide, four walks on, at once and after a while: no words over a walk there either. In the corridor the floor under the words came
+later than the words (0.7 s); now before you can read them (0.25). The logger now counts that floor, does not call it wrong that what was said
+leaves the window with its room, and in a large window sends one visitor after the other: two at once were more than the machine could do.
+
 ### 268 · Nor a white patch in the corridor on a wide window (2026-12-27)
 
 All fifteen looked at at the owner's width (927). One left: in the corridor the light under the words was the white patch that 262 took away on the

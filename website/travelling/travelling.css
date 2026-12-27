@@ -706,7 +706,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at::before { content: ''; position: absolute; z-index: -1; inset: -56px -76px; background: radial-gradient(closest-side, rgba(233, 240, 250, 0.86) 45%, rgba(233, 240, 250, 0)); opacity: 0; transition: opacity 0.7s; }
 .trv-words__at.on::before { opacity: 1; }
 /* Where the film is all round them (the corridor), the light reaches the corners too. They stand on its floor: it is the floor's colour, a shade lighter, and no white patch on blue. */
-.trv-words.within .trv-words__at::before { inset: -74px -80px -46px; border-radius: 40%; background: rgba(203, 220, 255, 0.92); filter: blur(36px); }
+.trv-words.within .trv-words__at::before { inset: -74px -80px -46px; border-radius: 40%; background: rgba(203, 220, 255, 0.92); filter: blur(36px); transition-duration: 0.25s; }
 /* Upright the words stand under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
    So under them there is ground, in the colour it has there: while all is still you do not see it. */
 .upright .trv-words:not(.within) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
