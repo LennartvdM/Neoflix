@@ -191,6 +191,14 @@ standing over it as a headline: the same words (nothing rewritten, and "Seven ye
 Nothing to see. `CLAUDE.md` ("One site, out of the story") and this folder's README said what was true at round 284; since then the pages got their
 substance, their address, the contents became the toolbox (looking up, what there is to use), a page lists its parts and prints. Both say so now, so that a
 next session starts from what is there.
+
+### 295. The way on, with its picture (2026-12-27)
+
+**Expected:** at the foot of a page "Before this" and "Next" are two cards of words; with the picture of where they lead, reading on is the story going on,
+as on the contents. **Built:** each of the two carries the picture of its place of the story; a question's page the picture of that question's room in
+Leiden (eight new stills, under the page's own name in `public/travelling/places/`; `travelling-stills.mjs` makes them). **Seen** at 927 and on the phone, on
+a question, a story page and "Your unit": the pictures are small and calm, the titles keep their size, and the three pages of "Your unit" share one picture
+(they are one place). **Kept.** The questions' stills are not used on the contents (there the wall of questions is one picture, and that is what it is).
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

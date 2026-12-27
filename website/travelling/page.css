@@ -187,6 +187,10 @@
 .trv-pg__on a { display: block; padding: 18px 22px 20px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 21px/1.25 var(--display); text-decoration: none; }
 .trv-pg__on a.next { background: var(--brand); color: #fff; }
 .trv-pg__on a:hover { text-decoration: underline; }
+/* With the picture of where it leads: the story goes on there. */
+.trv-pg__on a.seen { display: grid; grid-template-columns: clamp(96px, 13vw, 150px) minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 12px 20px 12px 12px; }
+.trv-pg__on a.seen img { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; border-radius: 10px; background: #dfe8f6; }
+.trv-pg__on a.seen span { align-self: end; }
 .trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; }
 
 /* The contents: the story down the side, the pages under each of its places. */

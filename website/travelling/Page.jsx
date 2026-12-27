@@ -289,6 +289,13 @@ function Outline({ outline }) {
   );
 }
 
+/** The picture of where a page is at home: its place of the story, or its question's room in Leiden (scripts/travelling-stills.mjs). */
+const pictureOf = (slug) => {
+  const home = homeOf(slug);
+  return media(`travelling/places/${home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id}.webp`);
+};
+const Seen = ({ slug }) => <img src={pictureOf(slug)} alt="" loading="lazy" width="640" height="412" />;
+
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
@@ -330,8 +337,8 @@ function Place({ slug, does }) {
         </div>
       </article>
       <nav className="trv-pg__on" aria-label="On from here">
-        {before ? <Go to={`/questions/${before}`} does={does}><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}
-        {next ? <Go to={`/questions/${next}`} does={does} className="next"><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : <a href="#contents" className="next" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>That was the last</span>Contents</a>}
+        {before ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}
+        {next ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : <a href="#contents" className="next" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>That was the last</span>Contents</a>}
       </nav>
     </>
   );
