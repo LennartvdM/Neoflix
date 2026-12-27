@@ -117,11 +117,11 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
     title: 'What does it take?',
     text: `Mostly time, and most of that falls to the chair, who needs two to three hours to prepare a session and go through the recording with the people in it. In Leiden five doctors and nurses have been trained for this, so that it rotates. For everybody else it’s half an hour every other week, and they try not to run over, because people have to fit it around their shift.
 
-The follow-up is easy to underestimate. During the study a small group met every two weeks to go through what had come up, with a researcher who kept things moving, and it’s difficult to say how well that would run without one.
+The follow-up is easy to underestimate. During the study a small group met every two weeks to go through what had come up, with a researcher who had observed the sessions, and it’s difficult to say how well that would run without one.
 
 For equipment you can start with a phone that belongs to the ward. The more expensive things can wait.`,
     open: 'What it costs in money, whether the chair’s hours are paid time, and who covers the beds during a session.',
-    from: ['Paper 4', 'Toolbox 6', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'units'],
   },
   'a-mistake': {
     title: 'What if a mistake is on it?',
@@ -153,7 +153,7 @@ What you get to see depends a lot on where the camera is. From above you can fol
 
 Sound is worth the trouble, even though it makes people easier to recognise. A lot of what you’d want to discuss is in how people talk to each other.
 
-Recordings are often missing simply because nobody remembered to start one. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.`,
+Recordings are often missing because nobody remembered to start one, there was no time, or people weren’t used to the equipment. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
   },
@@ -174,7 +174,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
 
 One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. That may sound rather formal until somebody is worried, as in the exchange from the film below. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
-Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. Some of the staff in Leiden also mentioned that you can become a bit careless about this once you’re used to the sessions.`,
+Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It also needs watching for as long as you go on. According to one of the consultants in Leiden it even matters more once everybody is used to it.`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
@@ -185,7 +185,7 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
 
 Consent is arranged differently in each unit, from being asked three times in Leiden to being informed in one of the hospitals in Philadelphia. When only hands are recorded, staff in Leiden are informed as well, and can object.
 
-During the study in Leiden nobody refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff were never recorded. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment as reasons, but it isn’t clear whether that holds for those 45.
+During the study in Leiden nobody refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff weren’t recorded in those nine months. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment as reasons, but it isn’t clear whether that holds for those 45.
 
 There is [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
     open: 'Whether people feel free to say no, and how this goes in a unit that isn’t used to being recorded.',
@@ -256,7 +256,7 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
 
 It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
-What needs attention again, after it has gone well for a while, is whether people still feel safe. Staff in Leiden said themselves that you can become careless about that, and there are always new colleagues who weren’t there at the beginning.`,
+What needs attention again, after it has gone well for a while, is whether people still feel safe. According to one of the consultants in Leiden that even matters more once everybody is used to it, and there are always new colleagues who weren’t there at the beginning.`,
     open: 'What makes a unit stop, and how it goes in Leiden without a researcher who organises it.',
     from: ['FAQ', 'Paper 2', 'Paper 4', 'Toolbox 17'],
   },
@@ -266,9 +266,9 @@ What needs attention again, after it has gone well for a while, is whether peopl
 
 Melbourne has gone furthest with teaching. Highlights of their recordings are part of the hospital’s own resuscitation training, and most of their sessions are for junior doctors. In Leiden, examples of clear communication went into the newborn life support course.
 
-A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff have to be asked again, so it helps to think about this before you delete everything.`,
+A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
     open: 'What Melbourne found when it studied one-to-one coaching.',
-    from: ['units', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
+    from: ['units', 'Paper 3', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
   },
   'two-units': {
     title: 'Can two units watch together?',

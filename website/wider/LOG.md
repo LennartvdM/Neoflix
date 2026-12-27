@@ -30,6 +30,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 60 · Checked by somebody else
+
+- All 21 pages against the papers (their figures and tables too), the toolbox and the film, by a reader who hadn't seen how they came about. Expected a few slips after a day of fast writing. Twenty, six of them plainly wrong.
+- The worst: both units checking a PICC tip alike (Vienna used X-ray, Leiden both); minimum times for cord clamping without saying that they hold for a stable baby on the trolley; and "not described" for things that are described, in tables and figures the readings on this site leave out.
+- Out: the neonatologist's quote. The toolbox prints it, but it is from paper 2, which is the publisher's.
+- Found on the way: Leiden used the sessions to introduce a new ventilator. The page called that a suggestion.
+- Taught: "not described" is a claim too. Look in the figures and tables of the PDF before writing it.
+- For Veerle: when are recordings with people recognisable deleted now, after use or at a fixed moment? Two sources differ.
+- **Kept.**
+
 ### 59 · The clips, at the equipment
 
 - The story's session made a way to show clips, and put the three there. Looked at each from beginning to end in stills: no patient in view. The third isn't the same moment as the second (another room, and it begins on a table), so its caption says so now.
