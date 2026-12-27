@@ -83,3 +83,12 @@ export function toStory(url) {
   if (PAGES.test(url.pathname)) url.pathname = '/travelling';
 }
 export const pageAddress = (slug) => (slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`);
+
+/** Looking something up takes a whole question too (wider/find.js): four that show it, under the empty field on the contents, for whoever does not know
+    yet what to type. Each has to find its page (scripts/travelling-pages.mjs). */
+export const ASK = [
+  ['Can parents refuse?', 'the-familys-say'],
+  ['What if a mistake is on the recording?', 'a-mistake'],
+  ['How long do we keep a recording?', 'kept-for'],
+  ['Which camera do we need?', 'does-it-work'],
+];

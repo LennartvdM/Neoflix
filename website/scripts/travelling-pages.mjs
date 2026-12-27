@@ -5,7 +5,8 @@
  */
 import { createRequire } from 'node:module';
 import { PLACES } from '../wider/content/places.js';
-import { CONTENTS_PAGE, ORDER } from '../travelling/site.js';
+import { ASK, CONTENTS_PAGE, ORDER } from '../travelling/site.js';
+import { find } from '../wider/find.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] || 'http://localhost:4179';
@@ -78,6 +79,11 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   // The contents: looking something up leads to that part of its page, Back is the contents again with what was asked; and everything "to use" has its part.
   await page.goto(`${base}/questions/`);
   await page.waitForSelector('#trv-lookup');
+  // (the questions offered under the empty field: each finds its page first, and pressing one asks it)
+  for (const [asked, slug] of ASK) if (find(asked)[0]?.page !== slug) fault('contents', `"${asked}" leads to ${find(asked)[0]?.page || find(asked)[0]?.sheet || 'nothing'} first, not to ${slug}`);
+  await page.click('.trv-pg__ask button');
+  if (!(await page.waitForSelector('.trv-pg__found a', { timeout: 5000 }).catch(() => null))) fault('contents', 'a question offered under the field finds nothing');
+  if (await page.$('.trv-pg__ask')) fault('contents', 'the offered questions stay once something is asked');
   await page.fill('#trv-lookup', 'GDPR');
   const hit = page.locator('.trv-pg__found a', { has: page.locator('i') }).first(); // (one that is a part of a page)
   const part = await hit.locator('b').innerText().catch(() => null);

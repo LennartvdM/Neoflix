@@ -23,7 +23,7 @@ import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
 
 const ROUND = 30; // the paper's round corners (page.css): beside them one still sees the film
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
@@ -374,7 +374,13 @@ function Lookup({ does }) {
   return (
     <section className="trv-pg__lookup" role="search">
       <label htmlFor="trv-lookup">Look something up</label>
-      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="consent, GDPR, a camera, the chair…" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+      {words ? null : (
+        <p className="trv-pg__ask">
+          For instance
+          {ASK.map(([one]) => <button key={one} type="button" onClick={() => setAsked(one)}>{one}</button>)}
+        </p>
+      )}
       <div aria-live="polite">
         {found && !found.length ? <p className="trv-pg__small">Nothing on these pages about “{words}”. Everything there is stands below, in the story’s order and by the moment you need it.</p> : null}
         {found?.length ? (

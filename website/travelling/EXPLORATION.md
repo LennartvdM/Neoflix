@@ -217,6 +217,14 @@ papers, each in a new window; no anchor without its part). **Found one fault:** 
 whole journey to that place first: 33 to 49 seconds without a word on this machine (a step on foot takes 22 here). A journey is for who walks; who chooses a
 place by name wants to be there. **Built:** leaving a page for a place one chose there, the film lands as after a second press (`flight.soon`, the same
 hurry). About 6 seconds here. "Back to the film" where the film already is was right and stays. `travelling-pages` follows a picture and waits for the words.
+
+### 297. What one could ask (2026-12-27)
+
+The wider site's session made looking up take a whole question ("can parents refuse"). **Expected:** nobody tries that if the field only shows words
+("consent, GDPR, a camera…"); four questions under the empty field show it and give a hesitant visitor somewhere to start. **Built:** the field says "A
+word, or a whole question", and under it, while it is empty: "For instance" and four questions (`ASK` in `site.js`: can parents refuse, a mistake on the
+recording, how long we keep one, which camera). Pressing one asks it. **Seen** at 927 and on the phone: quiet, one or two lines, and gone once something is
+asked. **Kept.** `travelling-pages` checks that each leads to its page first and that pressing one finds something. On paper the field is left out.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
