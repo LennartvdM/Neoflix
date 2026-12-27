@@ -10,11 +10,14 @@
  * has more (wider/content/more.js: a table, steps, a list, a number, a passage, what was said, a small history); what to take along, in full, not behind a
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
+import Act, { Acts } from '../wider/Act';
 import { MORE } from '../wider/content/more.js';
+import { DRAWN } from '../wider/content/what-changed';
+import { assetUrl } from '../lib/utils/assetUrl';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
@@ -102,10 +105,44 @@ const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')
 /** Steps that go on from the list before (`continues`) count on from it: the fourteen steps in four parts. */
 const countBefore = (more, n) => (more[n].kind === 'steps' && more[n].continues && n > 0 && more[n - 1].kind === 'steps' ? countBefore(more, n - 1) + more[n - 1].steps.length : 0);
 
+/**
+ * The wider site's small living drawings (wider/Act.jsx, wider/film/): the story's people, in a small act beside what it tells.
+ * A part of a page, or one step, names its own: `draw: 'changed/gloves1'` (the folder of its pictures in public/wider/, and the act).
+ * On a phone it is the picture of its best moment: the film above is one moving picture already, and a second is much for it.
+ */
+const DRAWINGS = {
+  changed: { load: () => Promise.all([import('../wider/film/small.js'), import('../wider/film/changed.js')]).then(([{ small }, acts]) => ({ small, acts })), alts: Object.fromEntries(DRAWN.map((x) => [x.id, x.alt])) },
+};
+const drawsOf = (more) => (more || []).flatMap((part) => [part.draw, ...(part.steps || []).map((step) => step.draw)]).filter(Boolean);
+const Lives = React.createContext(false);
+function Drawing({ draw }) {
+  const lives = React.useContext(Lives);
+  const [from, name] = draw.split('/');
+  const alt = DRAWINGS[from]?.alts[name] || '';
+  return (
+    <div className="trv-pg__draw">
+      {lives ? <Act name={name} alt={alt} /> : <img src={assetUrl(`/wider/${from}/${name}.webp`)} alt={alt} loading="lazy" width="1100" height="700" />}
+    </div>
+  );
+}
+/** Around a page that has drawings: they play where there is room for it. */
+function Drawings({ more, children }) {
+  const from = drawsOf(more)[0]?.split('/')[0];
+  const lives = useMemo(() => !!DRAWINGS[from] && !window.matchMedia('(max-width: 560px)').matches, [from]);
+  if (!lives) return children;
+  return <Lives.Provider value><Acts from={from} load={DRAWINGS[from].load}>{children}</Acts></Lives.Provider>;
+}
+
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
 function More({ part, does, count = 0 }) {
+  // (A drawing stands beside a few lines, and between the name and the body of a table or a list.)
+  if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} does={does} count={count} />;
+  return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} does={does} count={count} /><Drawing draw={part.draw} /></div>;
+}
+const BESIDE = ['history', 'text', 'passage', 'dialogue'];
+function Part({ part, does, count }) {
   const { kind, name, note } = part;
-  const head = name ? <h2>{name}</h2> : null;
+  const head = <>{name ? <h2>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
   const foot = note || part.from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{part.from ? <span className="trv-pg__from">From: <Froms names={part.from} does={does} />.</span> : null}</p> : null;
   if (kind === 'table') {
     return (
@@ -123,9 +160,9 @@ function More({ part, does, count = 0 }) {
   }
   if (kind === 'steps') {
     return (
-      <section className="trv-pg__steps">
+      <section className={`trv-pg__steps${part.steps.every((step) => step.draw) ? ' panels' : ''}`}>
         {head}
-        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}><i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span><Line text={step.text} does={does} /></span> : null}</li>)}</ol>
+        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span><Line text={step.text} does={does} /></span> : null}</li>)}</ol>
         {foot}
       </section>
     );
@@ -229,7 +266,7 @@ function Place({ slug, does }) {
         <div className="trv-pg__main">
           {home.q != null ? <Units q={home.q} does={does} /> : null}
           {moments ? <Moments moments={moments} /> : null}
-          {more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} does={does} count={countBefore(more, n)} />)}
+          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} does={does} count={countBefore(more, n)} />)}</Drawings>
           {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
         </div>
       </article>

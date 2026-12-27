@@ -54,6 +54,7 @@ more: [
   { kind: 'passage', text, who, from },      // word for word: an open-licence paper, the film's subtitles, the toolbox
   { kind: 'history', name, text },           // what went wrong, and what they did
   { kind: 'dialogue', name, at, lines: [{ who, text }], note },   // what was said in the film, from second `at`
+  // any part, and any one step: draw: '<folder>/<act>'              a small living drawing beside it
   { kind: 'text', name, text },
 ]
 ```
@@ -69,8 +70,10 @@ its page.
    link: `App.jsx` gives both to the story (`PAGE_ROUTE`), `site.js` reads and writes the address (`readAt`, `toPage`, `toStory`).
    `?read=<slug>` is only for where the site's addresses are not there (the preview). `/sheets/<id>` is still the wider site's own
    page, a sheet alone to print; `wider/pages/Plain.jsx` is no longer routed.
-3. **Pictures in the page.** Stills of the story's own scenes as panels between the parts (`scripts/film-strip.mjs` can make
-   them), and small living scenes where one earns it (`wider/film/`).
+3. **Pictures in the page.** The wider site's small living drawings have their place: a part or a step in `more.js` names one
+   (`draw: 'changed/gloves1'`), and the page draws it beside a few lines, above a table, or as a strip of panels where every step
+   has one ("What changed?": the piles, the gloves in four panels, the command, the time-out). They play in a window and are
+   stills on a phone. Not yet: drawings for the other pages (`wider/film/`), and stills of the story's own scenes (`scripts/film-strip.mjs`).
 4. **The old toolbox's pages** leading on to their new page (on this branch that line is in `composition/Page.jsx`).
 5. ~~The film rests while it is covered by the page.~~ It does (`onCovers` in `Page.jsx`, `covered` in `film/Film.jsx`; PERFORMANCE-LOG 16).
 6. **Places of the story without a page of their own**: the desk, the notes and the colleague all open "Who sees it first?";

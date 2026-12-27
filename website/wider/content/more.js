@@ -8,6 +8,7 @@
  * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
  * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
+ * A part, or one step, may name a small living drawing beside it: `draw: 'changed/gloves1'` (the folder in public/wider/ and the act; travelling/Page.jsx draws it).
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
  */
@@ -365,7 +366,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'what-changed': [
     {
-      kind: 'table', name: 'Where the 120 points went',
+      kind: 'table', name: 'Where the 120 points went', draw: 'changed/stacks',
       heads: ['', 'What they did with it', 'For example'],
       rows: [
         ['84 were variation', 'Passed on as a tip, in the session, by email, in the newsletter or on a poster. What works best depends on the child and the situation, so it didn’t become a rule.', 'Putting on a tourniquet, thermal care, calling out a desaturation'],
@@ -378,15 +379,15 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'steps', name: 'The gloves by the sink',
       steps: [
-        { title: 'They saw it', text: 'On recordings of line insertions, the sterile gloves had been laid next to the sink before people washed their hands, which raises the risk of contamination.' },
-        { title: 'They changed the protocol', text: 'No gloves by the sink any more, and everybody was told.' },
-        { title: 'It didn’t hold', text: 'On the next recordings the gloves were still there.' },
-        { title: 'They said it again', text: 'This time in the newsletter. On the recordings after that, the rule was followed.' },
+        { draw: 'changed/gloves1', title: 'They saw it', text: 'On recordings of line insertions, the sterile gloves had been laid next to the sink before people washed their hands, which raises the risk of contamination.' },
+        { draw: 'changed/gloves2', title: 'They changed the protocol', text: 'No gloves by the sink any more, and everybody was told.' },
+        { draw: 'changed/gloves3', title: 'It didn’t hold', text: 'On the next recordings the gloves were still there.' },
+        { draw: 'changed/gloves4', title: 'They said it again', text: 'This time in the newsletter. On the recordings after that, the rule was followed.' },
       ],
       from: ['Paper 3', 'Toolbox 13.2'],
     },
     {
-      kind: 'steps', name: 'How it came to a time-out',
+      kind: 'steps', name: 'How it came to a time-out', draw: 'changed/stop',
       steps: [
         { title: 'The same thing kept coming up', text: 'Instructions weren’t always clear, or weren’t confirmed.' },
         { title: 'Good examples went into the training', text: 'As a film, in the newborn life support course for all the staff.' },
@@ -397,7 +398,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 3', 'Toolbox 13.4'],
     },
     {
-      kind: 'history', name: 'One command, two meanings',
+      kind: 'history', name: 'One command, two meanings', draw: 'changed/words',
       text: 'During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short film that shows what each command asks for, and in later sessions it didn’t come up again.',
       from: ['Paper 3', 'Toolbox 13.4'],
     },

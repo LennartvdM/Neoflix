@@ -89,6 +89,15 @@ opens with that page under its film; `site.js` reads and writes the address; the
 has no addresses. **Seen:** all twenty by their address in two windows, through the door at a place of the story and one Back to it, both sweeps 96 good.
 Merged with it: the wider site's "How do we start?" (what Leiden ran into) and the performance session's round 16 (the film rests when the page covers it).
 **Kept.** What it costs: who comes by a link to a page fetches the film too (it comes after the page, at low priority). `/sheets/<id>` is still the plain sheet.
+
+### 286. The small drawings, in the page (2026-12-27)
+
+One address had cost the wider site's "What changed?" its own page, the one with eight small living drawings (the wider session said so). **Expected:** that they
+belong in the new page, beside what they tell, and that four steps with a drawing each read as a strip. **Built:** `draw: 'changed/gloves1'` on a part or a step
+(`more.js`); `Page.jsx` shows it with the wider site's own `Act` (beside a few lines, between a table's name and its body, a panel a step). **Seen:** at 927 the
+gloves are two by two, at 1440 four in a row, on the phone one under the other as stills (a second moving picture beside the film is much for it). They play in
+the preview too. **Kept.** The first try had four narrow columns at 927: the people were too small to read, and the number floated over the picture.
+Merged with it: "What does it cost?", "What changed?" in words, performance 17 (the page's HTML names the page's code first, the film's after).
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

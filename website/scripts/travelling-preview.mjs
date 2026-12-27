@@ -24,6 +24,7 @@ import { build } from 'esbuild';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 import { PLACES } from '../wider/content/places.js';
+import { MORE } from '../wider/content/more.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const perf = process.argv.includes('--perf');
@@ -33,7 +34,7 @@ if (!to || /\.html$/.test(to)) {
   process.exit(1);
 }
 const out = resolve(to);
-const MADE = ['index.html', 'code', 'fonts', 'videos']; // what it puts there, and so may take away
+const MADE = ['index.html', 'code', 'fonts', 'videos', 'wider']; // what it puts there, and so may take away
 for (const name of MADE) rmSync(resolve(out, name), { recursive: true, force: true });
 
 // Everything it shows from public/, under the same path.
@@ -47,6 +48,7 @@ const take = (path) => {
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 Object.values(PLACES).forEach((x) => x.moments?.forEach((m) => take(`videos/session/${m.still}.webp`))); // the pages under the story (travelling/Page.jsx)
+Object.values(MORE).flat().flatMap((part) => [part.draw, ...(part.steps || []).map((step) => step.draw)]).filter(Boolean).forEach((draw) => ['', '-start'].forEach((which) => take(`wider/${draw}${which}.webp`))); // and their small drawings
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)
 // And those of the photographs that it takes from the session film.
@@ -84,7 +86,7 @@ const result = await build({
         });
         b.onLoad({ filter: /.*/, namespace: 'shim' }, ({ path }) => ({ contents: shims[path], resolveDir: site }));
         b.onLoad({ filter: /utils\/assetUrl\.js$/ }, () => ({
-          contents: `const HAS = new Set(${JSON.stringify([...media])}); export const assetUrl = (path) => { if (!HAS.has(path)) throw new Error("not in the preview: " + path); return new URL(path, document.baseURI).href; };`,
+          contents: `const HAS = new Set(${JSON.stringify([...media])}); export const assetUrl = (from) => { const path = from.replace(/^\\//, ""); if (!HAS.has(path)) throw new Error("not in the preview: " + path); return new URL(path, document.baseURI).href; };`,
         }));
         b.onLoad({ filter: /Travelling\.jsx$/ }, ({ path }) => {
           const contents = readFileSync(path, 'utf8');
