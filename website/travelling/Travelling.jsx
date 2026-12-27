@@ -1705,6 +1705,41 @@ export default function Travelling() {
     const at = besideRef.current?.film;
     flightRef.current.lean = px == null || !at ? null : [((px - at.x) * 5.6) / at.tall, ((py - at.y) * 5.6) / at.tall];
   };
+  // Where the pointer is on the film, wherever that is: over the words or a button it is on those. Who is there notices (film/notice.js); and what
+  // opens (the wall of questions, the three rooms) does so above a page as well, where its own buttons are not there (Words.jsx).
+  const opensRef = useRef(null);
+  opensRef.current = beside && filmed ? { scene, all: arrange(scene).opens } : null;
+  useEffect(() => {
+    let picked = -1;
+    const picks = (n) => {
+      if (n !== picked && opensRef.current) flightRef.current.picks?.(opensRef.current.scene, n);
+      picked = n;
+    };
+    const nowhere = () => {
+      flightRef.current.point = null;
+      picks(-1);
+    };
+    const onPoint = ({ clientX, clientY, pointerType, target }) => {
+      const canvas = stageRef.current?.querySelector('.trv-film');
+      if (pointerType === 'touch' || !canvas || (target.closest?.('a, button, input') && !target.closest('.trv-pg__band')) || target.closest?.('.trv-pg__sheet-of-paper')) return nowhere();
+      const box = canvas.getBoundingClientRect();
+      const [x, y] = [((clientX - box.left) * STAGE.w) / box.width, ((clientY - box.top) * STAGE.h) / box.height];
+      flightRef.current.point = [x, y];
+      const { all } = opensRef.current || {};
+      const { where } = flightRef.current;
+      if (!all || !where) return picks(-1);
+      return picks(all.findIndex(([px, py, z, w, h]) => {
+        const [a, b] = [where(px - w / 2, py + h, z), where(px + w / 2, py, z)];
+        return x > a.x && x < b.x && y > a.y && y < b.y;
+      }));
+    };
+    window.addEventListener('pointermove', onPoint, { passive: true });
+    document.documentElement.addEventListener('pointerleave', nowhere);
+    return () => {
+      window.removeEventListener('pointermove', onPoint);
+      document.documentElement.removeEventListener('pointerleave', nowhere);
+    };
+  }, []);
   const asked = askedOf(seen);
   const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
   const question = QUESTIONS[q];

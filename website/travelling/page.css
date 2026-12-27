@@ -25,19 +25,19 @@
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
 .trv-pg__band { display: block; position: absolute; left: 0; right: 0; top: 0; height: var(--band); border: 0; padding: 0; background: none; text-align: left; touch-action: none; }
-.trv-pg__band em { position: absolute; left: max(20px, calc(50% - 560px)); bottom: 16px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
+.trv-pg__band em { position: absolute; left: max(20px, calc(50% - 560px)); bottom: 12px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
 .trv-pg__band em.gone { opacity: 0; }
-.trv-pg__said { animation: trv-pg-said 0.5s 0.1s both; position: absolute; left: max(20px, calc(50% - 560px)); top: 50%; translate: 0 -50%; width: min(34%, 330px); display: grid; gap: 8px; }
+.trv-pg__said { animation: trv-pg-said 0.5s 0.1s both; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 20px); translate: 0 -50%; width: min(38%, 340px); display: grid; gap: 5px; }
 .trv-pg__said i { font: 600 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
-.trv-pg__said b { font: 500 clamp(22px, 2.6vw, 32px)/1.1 var(--display); letter-spacing: -0.015em; color: var(--brand); text-wrap: balance; }
+.trv-pg__said b { font: 500 clamp(18px, 2.1vw, 24px)/1.12 var(--display); letter-spacing: -0.015em; color: var(--brand); text-wrap: balance; }
 
 @keyframes trv-pg-said { from { opacity: 0; } }
 .trv-pg.beside .trv-pg__band { left: auto; width: var(--side); height: 100%; }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
 .trv-pg.beside .trv-pg__band em { left: 28px; translate: none; bottom: 22px; }
-.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px 26px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
+.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; overflow: hidden; border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
 
-.trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 26px 26px 0; }
+.trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 20px 20px 0; }
 
 /* The text scrolls by itself, under the bar. Where there is more of it, it goes over into the paper. */
 .trv-pg__leaves { position: relative; flex: 1; min-height: 0; }
@@ -271,9 +271,12 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__read > aside { margin-top: 26px; padding: 18px 20px 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.6); }
   .trv-pg__units > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* (A strip is low: what it says stands high in it, and the way on under that.) */
 @media (max-width: 860px) {
-  .trv-pg:not(.beside) .trv-pg__said { display: none; }
-  .trv-pg:not(.beside) .trv-pg__band em { left: 50%; translate: -50% 0; bottom: 10px; }
+  .trv-pg:not(.beside) .trv-pg__said { left: 16px; top: 14px; translate: none; width: 46%; }
+  .trv-pg:not(.beside) .trv-pg__said i { font-size: 11px; }
+  .trv-pg:not(.beside) .trv-pg__said b { font-size: 17px; }
+  .trv-pg:not(.beside) .trv-pg__band em { left: 16px; bottom: 10px; font-size: 12px; padding: 5px 10px 6px; }
 }
 @media (max-width: 560px) {
   .trv-pg__crumb { font-size: 14px; gap: 7px; padding-inline: 16px; }

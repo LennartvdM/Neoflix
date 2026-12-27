@@ -25,6 +25,7 @@ import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
+import { makeNotice } from './notice.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -60,9 +61,19 @@ const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
 
 /**
  * A pointer over the film while a page is open: the picture leans in there. (The owner, 2026-12-27: "scenes respond to hover (as well as a zoom in
- * or out …)".) `near`: so much larger, about the pointer; `side`: whoever holds the camera steps that much of the way after it; `eases`: how soon.
+ * or out …)"; and then, having had it: "the angles need to be way more stiff, it only needs a faint respond (with a bit of inertia and overshoot)".)
+ * `near`: so much larger, about the pointer; `side`: whoever holds the camera steps that much of the way after it, over `most` units. The camera
+ * has a weight and hangs in a spring: `stiff` (rad/s), and `rests`: under 1 it goes a little too far first (0.55: an eighth).
  */
-export const LEAN = { near: 1.16, side: 0.16, most: 3, eases: 4.5 };
+export const LEAN = { near: 1.05, side: 0.045, most: 2.2, stiff: 9, rests: 0.55 };
+/** `it` { at, goes } on its way to `to` in that spring, `dt` seconds on. In small steps: a slow machine has the same spring. */
+function springs(it, to, dt) {
+  const many = Math.ceil(dt * 120);
+  for (let i = 0; i < many; i += 1) {
+    it.goes += ((to - it.at) * LEAN.stiff ** 2 - 2 * LEAN.rests * LEAN.stiff * it.goes) * (dt / many);
+    it.at += it.goes * (dt / many);
+  }
+}
 
 /** What takes long and is kept once it is made (whoever goes by in the building, by kind; the gloves): in turns, before there is a stage at all. */
 export const before = () => [['doctor', 'duo'], ['bed', 'drip'], ['wheelchair', 'rollator'], ['janitor', 'kids', 'visitor']].map((kinds) => () => kinds.forEach((kind) => passer(kind, clay('#ffffff')))).concat(gloves);
@@ -163,8 +174,10 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const after = follower();
   let off = { x: 0, tx: 0, y: 0, ty: 0, z: 0 }; // where they are, seen from right before him
   let opens = 0; // 0 where one is, 1 on the way
+  let point = null; // where the pointer is on the canvas
+  const notice = makeNotice(camera);
   let skipped = 0; // how many times by a link
-  const lean = { to: null, k: 0, x: 0, y: 0 }; // where the pointer is, and how far the picture has leaned
+  const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
   let drew = null;
   let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
   let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
@@ -200,6 +213,10 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** The pointer is there over the picture: [x, y] in units of the room from its middle, y down; null: nowhere. */
     leans(to) {
       lean.to = to ?? null;
+    },
+    /** It is at this point of the canvas, in pixels: whoever is there notices (notice.js). Null: nowhere. */
+    points(at) {
+      point = at ?? null;
     },
     shadows(yes) {
       if (key.castShadow === yes) return;
@@ -444,6 +461,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     draw(t) {
       if (!now) return;
+      notice.off();
       const s = on(now.name);
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
@@ -493,10 +511,13 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / OPENS.by)) : 0;
       opens = mix(up, opens, drew == null ? 0 : Math.exp(-OPENS.eases * Math.max(0, t - drew)));
       {
-        const e = drew == null || t < drew ? 0 : 1 - Math.exp(-LEAN.eases * Math.min(t - drew, 0.1));
-        lean.k += ((lean.to ? 1 : 0) - lean.k) * e;
-        if (lean.k < 0.001 && !lean.to) lean.k = 0;
-        for (const [n, f] of ['x', 'y'].entries()) if (lean.to) lean[f] += (clamp(lean.to[n], -LEAN.most, LEAN.most) - lean[f]) * (lean.k < 0.02 ? 1 : e);
+        const dt = drew == null || t < drew ? 0 : Math.min(t - drew, 0.1);
+        const [k, ...xy] = lean.in;
+        const [still, to] = [!k.at && !k.goes, lean.to?.map((v) => clamp(v, -LEAN.most, LEAN.most))];
+        if (to || !still) springs(k, to ? 1 : 0, dt);
+        if (!to && Math.abs(k.at) < 0.002 && Math.abs(k.goes) < 0.02) Object.assign(k, { at: 0, goes: 0 });
+        if (to) xy.forEach((o, n) => (still ? Object.assign(o, { at: to[n], goes: 0 }) : springs(o, to[n], dt)));
+        [lean.k, lean.x, lean.y] = lean.in.map((o) => o.at);
       }
       if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
@@ -556,6 +577,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
+      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

@@ -191,17 +191,19 @@ export const COLUMN = {
 /**
  * Where the film and the page are in a window of `W` by `H`: `film` { x, y, tall } in px, `band` its height above the page, or `side` its width beside it.
  * A window that lies low (a phone on its side) has only room beside.
+ * It is small there: the text is what one is reading, and the film says where in the story that is (the owner, 2026-12-27: "the story has to be smaller and its strook
+ * has to take up less space, it's mainly cosmetic and a bookmark/index"). So a column shows less of the room to its sides than a whole picture would.
  */
 export function besidePage(scene, W, H) {
   const low = H < 480 && W > H * 1.4;
   const of = COLUMN[scene];
   if (low || (of && W >= 820)) {
     const { wide, x } = of || { wide: 8, x: 0 };
-    const side = Math.round(Math.max(300, Math.min(640, W * 0.38)));
-    const tall = Math.min((side / wide) * 5.6, H * 0.86);
+    const side = Math.round(Math.max(190, Math.min(290, W * 0.21)));
+    const tall = Math.min((side / (wide * 0.74)) * 5.6, H * 0.86);
     return { side, band: 0, film: { x: W - side / 2 - (x * tall) / 5.6, y: H * (low ? 0.52 : 0.57), tall }, middle: W - side / 2 };
   }
-  const band = Math.round(Math.max(180, Math.min(420, H * 0.42)));
-  const x = W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W / 2;
+  const band = Math.round(Math.max(124, Math.min(190, H * 0.21)));
+  const x = W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W * 0.72; // (beside what it says there)
   return { side: 0, band, film: { x, y: band / 2 + 8, tall: Math.min(band * 0.98, W / 1.3) }, middle: x };
 }

@@ -180,7 +180,9 @@ export function outlines() {
       s.material.uniforms.back.value = o.userData.lineOn;
       if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
       const wide = o.geometry.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis();
-      s.material.uniforms.most.value = wide > LINE.stands || o.geometry.type === 'CapsuleGeometry' ? wide * LINE.most : 0;
+      // (What somebody wears stands on no floor. Lifted all the same, the line of a cap came through their face, a finger's breadth beside its edge. The owner, 2026-12-27:
+      // "a weird double line around their caps/face border".)
+      s.material.uniforms.most.value = o.userData.lineOn ? 0 : wide > LINE.stands || o.geometry.type === 'CapsuleGeometry' ? wide * LINE.most : 0;
       s.material.uniforms.haze.value = m.customProgramCacheKey() === 'haze' ? HAZE.much : 0;
       s.material.clippingPlanes = m.clippingPlanes;
       all.children.push(s);
