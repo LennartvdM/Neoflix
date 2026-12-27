@@ -316,4 +316,110 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The team in Leiden, about the sessions as they are now (VR is video review)', from: ['Paper 4'],
     },
   ],
+  'what-it-costs': [
+    {
+      kind: 'table', name: 'The hours in Leiden',
+      heads: ['', 'How much', 'What isn’t known'],
+      rows: [
+        ['The chair', '2 to 3 hours for each session, with the first look included', 'Whether this is paid time'],
+        ['Whoever attends', 'Half an hour, with seventeen people on average', 'Who takes over their patients in the meantime'],
+        ['The people in the recording', 'The time to look at it beforehand', 'How long that takes them'],
+        ['The group behind it', 'A meeting every two weeks', 'How long, and how much was done in between'],
+        ['A researcher', 'Observed the sessions, and worked out what came of them', 'How many hours, and whether it runs without one'],
+        ['Training the chairs', 'Five people', 'How long it took'],
+      ],
+      from: ['Paper 4', 'Paper 2'],
+    },
+    {
+      kind: 'number', figure: '11 hours',
+      what: 'of staff time, roughly, goes into one session: eight and a half for the seventeen people who come, and two to three for the chair. The sum is ours, and everything we don’t know the hours of is left out.',
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'What to put in a budget',
+      heads: ['', 'To begin with', 'Later on'],
+      rows: [
+        ['Recording', 'A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras. Eye-tracking glasses are 10,000 to 20,000. All of it needs maintenance.'],
+        ['Storage', 'A protected place on the hospital’s own network', 'More of it, depending on [how long you keep recordings](/questions/kept-for)'],
+        ['Editing', 'Something simple to cut the beginning and the end, that IT agrees with', 'Software that can put several recordings side by side'],
+        ['IT', 'Help with getting recordings off the device safely', 'Connecting the monitor’s data usually has to be made to measure'],
+      ],
+      note: 'The glasses are the only item with a price in the material we have. If it has to come from outside the department, the toolbox suggests looking for a grant.',
+      from: ['Toolbox 6', 'Toolbox 3.2', 'Toolbox 9', 'FAQ'],
+    },
+    {
+      kind: 'list', name: 'What keeps it small',
+      lines: [
+        'One or two camera angles, set up beforehand.',
+        'Several people who can chair, so that it’s each person’s turn less often.',
+        'Half an hour, discussion included, and not longer.',
+        'A fixed moment, at which doctors and nurses can both come.',
+      ],
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'history', name: 'Where it took a lot of time',
+      text: 'Philadelphia calls video review time-consuming, and mentions the eye-tracking glasses in particular, both setting them up and analysing the recordings. When Leiden and Vienna reviewed together, organising it took so much time that it stayed at five meetings, and fewer nurses from Vienna could come.',
+      from: ['units', 'Paper 6'],
+    },
+  ],
+  'what-changed': [
+    {
+      kind: 'table', name: 'Where the 120 points went',
+      heads: ['', 'What they did with it', 'For example'],
+      rows: [
+        ['84 were variation', 'Passed on as a tip, in the session, by email, in the newsletter or on a poster. What works best depends on the child and the situation, so it didn’t become a rule.', 'Putting on a tourniquet, thermal care, calling out a desaturation'],
+        ['20 were something to practise', 'Training, or something made for it', 'A short film about the commands during intubation'],
+        ['10 were a protocol or a piece of equipment', 'Discussed at a larger staff meeting first, since only part of the team is at any session', 'Where the sterile gloves are laid out'],
+        ['6 were a question', 'Taken to an expert, another unit, or the research team', 'None of the six is described in what we have. An older one was whether [closed vocal cords keep air out of the lungs](/publications/driving-research).'],
+      ],
+      from: ['Paper 3', 'Toolbox 13.1'],
+    },
+    {
+      kind: 'steps', name: 'The gloves by the sink',
+      steps: [
+        { title: 'They saw it', text: 'On recordings of line insertions, the sterile gloves had been laid next to the sink before people washed their hands, which raises the risk of contamination.' },
+        { title: 'They changed the protocol', text: 'No gloves by the sink any more, and everybody was told.' },
+        { title: 'It didn’t hold', text: 'On the next recordings the gloves were still there.' },
+        { title: 'They said it again', text: 'This time in the newsletter. On the recordings after that, the rule was followed.' },
+      ],
+      from: ['Paper 3', 'Toolbox 13.2'],
+    },
+    {
+      kind: 'steps', name: 'How it came to a time-out',
+      steps: [
+        { title: 'The same thing kept coming up', text: 'Instructions weren’t always clear, or weren’t confirmed.' },
+        { title: 'Good examples went into the training', text: 'As a film, in the newborn life support course for all the staff.' },
+        { title: 'More came up', text: 'Who does what, for instance, and whether everything is there before you begin.' },
+        { title: 'A checklist was drafted', text: 'With comments from both doctors and nurses.' },
+        { title: 'They tried it on camera', text: 'That recording was reviewed in a session as well, and the list was adjusted before it came into use. Altogether it took up to six months.' },
+      ],
+      from: ['Paper 3', 'Toolbox 13.4'],
+    },
+    {
+      kind: 'history', name: 'One command, two meanings',
+      text: 'During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short film that shows what each command asks for, and in later sessions it didn’t come up again.',
+      from: ['Paper 3', 'Toolbox 13.4'],
+    },
+    {
+      kind: 'history', name: 'Who judges how much sedation is needed',
+      text: 'Nurses know the baby best, so in a session it was suggested that they could take the lead in this. It was passed on to the whole team, and on later recordings they were more assertive about the baby’s comfort.',
+      from: ['Paper 3', 'Toolbox 13.3'],
+    },
+    {
+      kind: 'passage',
+      text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
+      who: 'Ruben, at the end of the session about his own recording', from: ['film'],
+    },
+    {
+      kind: 'steps', name: 'How a point is followed up',
+      steps: [
+        { title: 'Go through it soon after the session', text: 'With a small group from every profession, the notes, and what people wrote on [the forms](/sheets/afterwards).' },
+        { title: 'Decide what kind of point it is', text: 'A tip, something to practise, a protocol or a question. That determines who takes it further.' },
+        { title: 'Tell everybody', text: 'Also those who weren’t there.' },
+        { title: 'Look again', text: 'Leiden recorded one procedure a month and three in turn, so each came round after three months. One in five points came back at that stage and needed another round.' },
+      ],
+      from: ['Paper 3', 'Toolbox 13.1'],
+    },
+  ],
 };

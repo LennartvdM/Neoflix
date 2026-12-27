@@ -50,7 +50,7 @@ writeFileSync(out, `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>:root{color-scheme:light}body{margin:0;background:#e6edf7}
-${text('.css')}</style></head><body><p style="margin:0;padding:9px 16px;background:#1c1c6e;color:#fff;font:14px/1.4 Inter,sans-serif">Draft. <a style="color:#fff" href="all-text.html">All text on one page, with the rough storyboards</a></p><div id="root"></div>
+${text('.css')}</style></head><body><p style="margin:0;padding:9px 16px;background:#1c1c6e;color:#fff;font:14px/1.4 Inter,sans-serif">Draft. <a style="color:#fff" href="index.html">All text on one page, with the rough storyboards</a></p><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script>window.__MEDIA = ${JSON.stringify(media)};</script>
