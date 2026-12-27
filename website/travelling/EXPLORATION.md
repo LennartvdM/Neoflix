@@ -63,6 +63,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 272 · The corridor sharp on a phone (2026-12-27)
+
+Walked the story with motion switched off: the stills tell it too, and going on works at once everywhere. One was soft, the corridor, and it was so in
+the moving film as well, on every upright window. Not the pixels of the screen: the lens. For its bend the middle of the picture is drawn out as
+far as the furthest corner asks, and on a phone that corner is far down on bare floor under the words: 2.75 times, against 1.7 at 927 wide. So the
+middle had a third of its pixels. Now the bend levels off past the viewfinder (`BENT`, headcam.js): 1.68 there too, the same view, not a pixel more to
+draw, and a wide window is the same to the pixel. **Learnt:** a still shows what a moving picture hides; and look at a phone at its own density (`deviceScaleFactor`), at 1 it all seems soft.
+
 ### 271 · Something to choose from before there is a film (2026-12-27)
 
 The other fourteen answers looked at at the owner's width: nothing touches anything. Then the first seconds on a slowed-down phone (3x), coming in by a link.

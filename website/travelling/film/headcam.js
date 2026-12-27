@@ -53,6 +53,12 @@ export const OPEN = { s: 1.24, y: 1.62 };
 export const SCREEN = { w: (BOX.w - 0.2) * OPEN.s, h: (BOX.h - 0.2) * OPEN.s, z: (BOX.d / 2) * OPEN.s + 0.05 };
 /** A wide little lens, as such cameras have: what is straight bends a little towards the edges (the owner: "some mild fish eye look to get the go pro feel"). In the corridors; at the table your own hands are to look like your own. */
 const FISH = 0.1;
+/**
+ * The further the furthest corner, the more the middle is drawn out for it. In a window that is higher than wide that corner is far down on the bare
+ * floor under the words, and the middle had a third of its pixels left (2.75 times drawn out; 1.7 at 927 wide). From here on the bend levels off:
+ * nothing further than this counts for more, and what is in the viewfinder bends as it did.
+ */
+const BENT = 6.8;
 /** How far off it is when it lets go of our eyes: near, with its whole edge in view. */
 const LOOSE = 1.16;
 export const CLOSE = { fov: 26, reach: (LOOSE * SCREEN.h) / 2 / Math.tan((13 * Math.PI) / 180) };
@@ -319,6 +325,7 @@ function recorder(outer) {
     halfOf: { value: new THREE.Vector2(0.5, 0.5) }, // half of what the screen holds of it
     ratio: { value: SCREEN.w / SCREEN.h },
     fish: { value: 0 },
+    levels: { value: 0 },
     wide: { value: 1 }, // so much more is recorded than is shown, to have something to bend
     roundOf: { value: 0.07 },
     all: { value: 0 },
@@ -344,7 +351,7 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops,monitor; uniform vec3 dark,red,marks,paper,rim,teal,line; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,levels,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops,monitor; uniform vec3 dark,red,marks,paper,rim,teal,line; varying vec2 vU;
         #ifndef CLOUD
         ${TRACE}
         #endif
@@ -361,7 +368,7 @@ function recorder(outer) {
           #endif
           float w=fwidth(p.y)*1.5;
           float in_=1.-smoothstep(-w,w,d);
-          vec3 c=texture2D(map,mid+(vU-mid)*(1.+fish*dot(p,p))/wide).rgb;
+          vec3 c=texture2D(map,mid+(vU-mid)*(1.+fish*dot(p,p)/(1.+levels*dot(p,p)))/wide).rgb;
           #ifdef CLOUD
           if(blur>.001){ vec3 s=vec3(0.); for(int i=0;i<16;i++){ float k=float(i); float r=sqrt((k+.5)/16.)*.11*blur; s+=textureLod(map,vU+r*vec2(cos(k*2.4),sin(k*2.4)*ratio),blur*4.6).rgb; } c=mix(s/16.,vec3(1.),.3*blur); }
           #else
@@ -631,7 +638,8 @@ function recorder(outer) {
     // The furthest corner is bent most; it has to be in the picture.
     const far = (Math.max(x, w - x) ** 2 + Math.max(y, h - y) ** 2) * (unit / (SCREEN.h / 2)) ** 2;
     look.fish.value = bends();
-    look.wide.value = 1 + look.fish.value * far;
+    look.levels.value = Math.max(0, 1 / BENT - 1 / far);
+    look.wide.value = 1 + look.fish.value * Math.min(far, BENT);
     const wide = tall * 1.55;
     camera.fov = (Math.atan(Math.tan((LENS * Math.PI) / 360) * look.wide.value) * 360) / Math.PI;
     camera.aspect = wide / tall;
@@ -642,17 +650,17 @@ function recorder(outer) {
    * What is on the pane was drawn for one place in the window. In a frame in which it is not drawn anew (`thrift`) it stays as it was
    * for that place, however it is carried about meanwhile: `keeps` after it was drawn, `kept` after `aim` for anything else.
    */
-  const was = { scale: v3(), position: v3(), mid: new THREE.Vector2(), halfOf: new THREE.Vector2(), fish: 0, wide: 1 };
+  const was = { scale: v3(), position: v3(), mid: new THREE.Vector2(), halfOf: new THREE.Vector2(), fish: 0, levels: 0, wide: 1 };
   const keeps = () => {
     ['scale', 'position'].forEach((f) => was[f].copy(pane[f]));
     ['mid', 'halfOf'].forEach((f) => was[f].copy(look[f].value));
-    ['fish', 'wide'].forEach((f) => (was[f] = look[f].value));
+    ['fish', 'levels', 'wide'].forEach((f) => (was[f] = look[f].value));
   };
   const kept = () => {
     if (last[0] < 0) return;
     ['scale', 'position'].forEach((f) => pane[f].copy(was[f]));
     ['mid', 'halfOf'].forEach((f) => look[f].value.copy(was[f]));
-    ['fish', 'wide'].forEach((f) => (look[f].value = was[f]));
+    ['fish', 'levels', 'wide'].forEach((f) => (look[f].value = was[f]));
   };
   /** Once it is only a screen, only what is on that has to be drawn: on a phone a quarter of the window. */
   const part = () => {
@@ -700,13 +708,13 @@ function recorder(outer) {
       const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        uniforms: { ...Object.fromEntries(['map', 'mid', 'halfOf', 'ratio', 'fish', 'wide'].map((k) => [k, look[k]])), holds: { value: new THREE.Vector2(w / h, 1).multiplyScalar(LOOSE) }, k: { value: 0 } },
+        uniforms: { ...Object.fromEntries(['map', 'mid', 'halfOf', 'ratio', 'fish', 'levels', 'wide'].map((k) => [k, look[k]])), holds: { value: new THREE.Vector2(w / h, 1).multiplyScalar(LOOSE) }, k: { value: 0 } },
         vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-        fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf,holds; uniform float ratio,fish,wide,k; varying vec2 vU;
+        fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf,holds; uniform float ratio,fish,levels,wide,k; varying vec2 vU;
           void main(){
             // As much of it as there is on both sides of the middle: on a phone that is less.
             vec2 most=min(mid,1.-mid)/halfOf*vec2(ratio,1.); vec2 p=(vU-.5)*2.*holds*min(1.,min(most.x/holds.x,most.y/holds.y));
-            gl_FragColor=vec4(texture2D(map,mid+p/vec2(ratio,1.)*halfOf*(1.+fish*dot(p,p))/wide).rgb,k);
+            gl_FragColor=vec4(texture2D(map,mid+p/vec2(ratio,1.)*halfOf*(1.+fish*dot(p,p)/(1.+levels*dot(p,p)))/wide).rgb,k);
             #include <colorspace_fragment>
           }`,
       }));
