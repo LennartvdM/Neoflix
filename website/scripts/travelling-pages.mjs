@@ -9,10 +9,12 @@ import { ASK, CONTENTS_PAGE, ORDER } from '../travelling/site.js';
 import { find } from '../wider/find.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const base = process.argv[2] || 'http://localhost:4179';
+const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, false], ['phone', { width: 384, height: 700 }, true]]) {
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper`: one of them.)
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
   const page = await context.newPage();
   const errors = [];
@@ -40,9 +42,9 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.trv-pg__here a').last().click();
       await page.waitForTimeout(200);
-      const top = await page.evaluate((to) => document.querySelector(to).getBoundingClientRect().top, doors.at(-1).to);
-      const end = await page.evaluate(() => { const el = document.querySelector('.trv-pg'); return el.scrollTop + el.clientHeight >= el.scrollHeight - 2; });
-      if (!end && (top < 50 || top > 140)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
+      const top = await page.evaluate((to) => { const el = document.querySelector(to); return el.getBoundingClientRect().top - el.closest('.trv-pg__scroll').getBoundingClientRect().top; }, doors.at(-1).to);
+      const end = await page.evaluate(() => { const el = document.querySelector('.trv-pg__scroll'); return el.scrollTop + el.clientHeight >= el.scrollHeight - 2; });
+      if (!end && (top < 0 || top > 90)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
     }
   }
   // On to the next from a page, and back to the film.
@@ -105,8 +107,8 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   else {
     await hit.click();
     await page.waitForTimeout(500);
-    const at = await page.evaluate((name) => { const h = [...document.querySelectorAll('.trv-pg h2')].find((x) => x.textContent === name); return h ? Math.round(h.getBoundingClientRect().top) : null; }, part);
-    if (at == null || at < 40 || at > 160) fault('contents', `"${part}", found by looking up, is at ${at} px`);
+    const at = await page.evaluate((name) => { const h = [...document.querySelectorAll('.trv-pg h2')].find((x) => x.textContent === name); return h ? Math.round(h.getBoundingClientRect().top - h.closest('.trv-pg__scroll').getBoundingClientRect().top) : null; }, part);
+    if (at == null || at < 0 || at > 110) fault('contents', `"${part}", found by looking up, is at ${at} px`);
     await page.goBack();
     await page.waitForTimeout(600);
     const asked = await page.inputValue('#trv-lookup').catch(() => null);
@@ -122,17 +124,55 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
     const name = (await tool.innerText()).split('\n')[0];
     await tool.click();
     await page.waitForTimeout(500);
-    const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top; return t > 40 && t < 260; }).length);
+    const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top - x.closest('.trv-pg__scroll').getBoundingClientRect().top; return t >= 0 && t < 210; }).length);
     if (!near) fault('contents', `"${name}"${sheet ? ' (a sheet)' : ''} doesn't open at its part of the page`);
   }
   await page.goto(`${base}/travelling/?read=${ORDER[2]}`);
   await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => fault(ORDER[2], 'does not open by ?read='));
+  // The film never leaves the window: the text scrolls by itself under it, and fades where there is more of it. The wheel over the film walks on in
+  // the story, and the text comes after it; two steps in a row are two places and one text.
+  await page.goto(`${base}/questions/${ORDER[0]}/`);
+  await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault('walking on', 'no film'));
+  const text = () => page.evaluate(() => { const l = document.querySelector('.trv-pg__leaf'); return { h: l.querySelector('h1').textContent, top: Math.round(l.querySelector('.trv-pg__scroll').scrollTop), above: l.classList.contains('above'), below: l.classList.contains('below'), film: Math.round(document.querySelector('.trv-pg__band').getBoundingClientRect().top), n: document.querySelectorAll('.trv-pg__leaf').length }; });
+  const first = await text();
+  if (!first.below || first.above) fault('the text', 'does not fade only below at its top');
+  await page.evaluate(() => { const el = document.querySelector('.trv-pg__scroll'); el.scrollTo(0, el.scrollHeight); });
+  await page.waitForTimeout(200);
+  const last = await text();
+  if (last.below || !last.above || !last.top) fault('the text', 'does not fade only above at its end');
+  if (last.film !== 0) fault('the text', 'takes the film out of the window');
+  const walks = async (key) => {
+    if (phone) await page.keyboard.press(key);
+    else {
+      await page.mouse.move(600, 120);
+      await page.mouse.wheel(0, key === 'ArrowRight' ? 120 : -120);
+    }
+  };
+  if (!phone) {
+    await page.mouse.move(400, 500);
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(300);
+    const scrolled = await text();
+    if (scrolled.top >= last.top || scrolled.h !== first.h) fault('the text', 'the wheel over it does not scroll it, and only it');
+  }
+  await walks('ArrowRight');
+  await page.waitForTimeout(300);
+  if ((await text()).h !== first.h) fault('walking on', 'the text goes along at once');
+  const turned = (not) => page.waitForFunction((h) => { const all = document.querySelectorAll('.trv-pg__leaf'); return all.length === 1 && all[0].querySelector('h1').textContent !== h; }, not, { timeout: 20000, polling: 200 }).catch(() => null);
+  // (The first places share a page: so on until there is another.)
+  for (let n = 0; n < 6 && (await text()).h === first.h; n += 1) { await walks('ArrowRight'); await page.waitForTimeout(1500); }
+  if (!(await turned(first.h))) fault('walking on', 'the text does not follow');
+  else {
+    const now = await text();
+    if (now.top) fault('walking on', 'the next text does not begin at its top');
+    if (!/^\/questions\/[\w-]+$/.test(new URL(page.url()).pathname) || page.url().endsWith(ORDER[0])) fault('walking on', `the address stays ${page.url()}`);
+  }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
-}
+};
 // On paper (an A4 sheet between its margins is about 690 px wide): nothing scrolls there, so a table has to fit whole, the sheet says where it is from,
 // and a thing to take along is one sheet of paper by itself.
-{
+const onPaper = async () => {
   const context = await browser.newContext({ viewport: { width: 690, height: 980 } });
   const page = await context.newPage();
   await page.emulateMedia({ media: 'print' });
@@ -157,7 +197,12 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
     }
   }
   await context.close();
-}
+};
+await Promise.all([
+  ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
+  ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
+  ['paper', onPaper],
+].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);
 process.exit(faults.length ? 1 : 0);

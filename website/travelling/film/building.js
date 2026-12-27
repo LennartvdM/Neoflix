@@ -13,7 +13,7 @@
  * was, so going back you meet it again. Some places are near (`near` in a scene): round the corner, at walking pace.
  *
  *   .put(name, unit)              be there
- *   .go(name, t, seconds, wait)   travel there, from wherever it is now (after `wait`, if it stands still)
+ *   .go(name, t, seconds, wait)   travel there, from wherever it is now (after `wait`, if it stands still); `race`: with two who are in a hurry too
  *   .lift(unit, t, seconds)       to another floor
  *   .draw(t)
  *   .away(name)                   how far off that place is now, along x
@@ -127,6 +127,13 @@ function along(seg, floor) {
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
     if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.78 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
   }
+  if (seg.race && !near) {
+    // Two wheelchairs, neck and neck; and the one behind gets there first. Nobody else is about, then.
+    const { t, way } = seg.race;
+    const from = way > 0 ? seg.a : seg.b;
+    RACERS.forEach((o) => things.push({ kind: 'passer', who: 'wheelchair', pace: 1, z: o.z, race: { t, way, from: from + way * o.from, to: from + way * o.to } }));
+    return things;
+  }
   // And who is on their way: one of a kind, each on a piece of floor of their own, which nobody
   // else reaches, not even with a wheel (scripts/travelling-clips.mjs). The largest first.
   const nearest = seg.names.some((name) => asked.includes(name)) ? PUSHED : FREE[1];
@@ -158,8 +165,17 @@ function along(seg, floor) {
   }
   return things;
 }
+/** From where to where they race, from the place one leaves; and how: flat out, and rolling on when it is over. (`secs`: about as long as the ride, stage.js `SKIP`.) */
+const RACERS = [{ z: -4.7, from: 10.2, to: 18.6 }, { z: -3.2, from: 6.9, to: 21.8 }];
+const RACES = { secs: 4 };
+function races({ t, way, from, to }, clock) {
+  const k = clamp((clock - t) / RACES.secs);
+  const x = mix(from, to, 1 - (1 - k) ** 1.7);
+  return { x, d: Math.abs(x - from), turn: (way * Math.PI) / 2 };
+}
 /** Where someone on their way is, at `clock`: they turn round at the ends. What is long goes one way, and has arrived. */
 function strolls(o, clock) {
+  if (o.race) return races(o.race, clock);
   const { lo, hi, at, way, pace, once } = o;
   const long = hi - lo;
   if (once && pace) {
@@ -413,7 +429,7 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name_, t, seconds, wait, long = LONG, on = false) {
+    go(name_, t, seconds, wait, long = LONG, on = false, race = false) {
       const name = roomOf(name_);
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
@@ -433,7 +449,7 @@ export function makeBuilding() {
         const to = target.x + way * (both ? LONG + MORE : long);
         const passed = asked.filter((q) => (ORDER.indexOf(q) - i) * way > 0 && (ORDER.indexOf(q) - j) * way < 0).map(numberOf);
         seed += 1;
-        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), things: {} });
+        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), race: race && { t, way }, things: {} });
         target = add(name, to);
       }
       x.send(target.x, t, seconds, wait);

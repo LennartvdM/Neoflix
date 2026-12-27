@@ -9,6 +9,7 @@
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
+ * `shown@3~` skips there, as by a link (stage.js, `SKIP`).
  * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
  * `--thrift`: as on a machine that cannot keep up (film/pace.js). Take `--step 0.034` with it.
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
@@ -43,8 +44,8 @@ const upright = args.includes('--upright') && args.splice(args.indexOf('--uprigh
 const plain = args.includes('--plain') && args.splice(args.indexOf('--plain'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
-  const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : 'start';
-  const [what, sec = '0'] = s.replace(/[!=]$/, '').split('@');
+  const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : s.endsWith('~') ? 'skip' : 'start';
+  const [what, sec = '0'] = s.replace(/[!=~]$/, '').split('@');
   const [name, unit = '0'] = what.split(':');
   return { name, unit: Number(unit), at: Number(sec), end };
 });

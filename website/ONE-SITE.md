@@ -16,8 +16,10 @@ otherwise. Rounds are logged in `travelling/EXPLORATION.md` (from 284) and `wide
   they scroll, they have real letters, a link, a table, something to print.
 - **"But the same story":** the pages are in the story's order and each belongs to a place of it. The contents *is* the
   story, with under every place what there is to read.
-- **"Seamlessly":** a page comes up *under the film*. The picture and its sentence stay, small, above; shutting the page,
-  one is where one was. From page to page the film walks along to where each page is at home.
+- **"Seamlessly":** a page comes up *under the film*, or beside it where the scene wants height. The film and its sentence
+  stay in the window, always: the text has its own scroll and fades where there is more. Scrolling over the film walks on in
+  the story, and the text follows a moment later; by a link the film rides to where the page is at home (round 303).
+  Shutting the page, one is where one was.
 - **"Meagre, substance wise":** a page is an answer first (short, as it is) and then *material*, not more prose: the four
   units side by side, a table to compare, steps, numbers with their source, a passage as it stands, a moment of the real
   session, what went wrong.

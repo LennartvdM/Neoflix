@@ -160,10 +160,12 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const lastedRef = useRef(0);
   // Null: it is still being made, and says so itself once it can go (`sets`). Only from the opening: who came in by a link sees no picture
   // yet, and once it is there it is simply there (`here`), so nobody has to wait for that.
+  // By a link (Travelling.jsx, `moveTo`): from anywhere to anywhere.
+  const comes = () => (flightRef.current.skips === scene ? 'skip' : back ? 'end' : 'start');
   flightRef.current.lasts = () => {
     if (!ready && opening && shown && !still) return null;
     const s = ready && shown && !still && stageRef.current;
-    lastedRef.current = s ? s.lasts(scene, timeRef.current, back ? 'end' : 'start', unit) : 0;
+    lastedRef.current = s ? s.lasts(scene, timeRef.current, comes(), unit) : 0;
     return lastedRef.current;
   };
 
@@ -249,8 +251,9 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       }
       playedRef.current = `${scene} ${unit}`;
       openRef.current = false;
-      if (flightRef.current.sets) flightRef.current.sets(opens ? 0 : (lastedRef.current = stageRef.current.lasts(scene, timeRef.current, back ? 'end' : 'start', unit)));
-      stageRef.current.go(scene, unit, timeRef.current, back ? 'end' : opens ? 'here' : 'start');
+      if (flightRef.current.sets) flightRef.current.sets(opens ? 0 : (lastedRef.current = stageRef.current.lasts(scene, timeRef.current, comes(), unit)));
+      stageRef.current.go(scene, unit, timeRef.current, opens ? (back ? 'end' : 'here') : comes());
+      flightRef.current.skips = null;
       if (opens && left) stageRef.current.resumes(left.at, timeRef.current);
       stageRef.current.draw(timeRef.current);
     }
@@ -333,8 +336,6 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
       if (perf?.busy) return void (last = lasted = 0);
-      // A page lies over all of it (Page.jsx) and nobody is on the way anywhere: it stands still until there is something to see.
-      if (flightRef.current.covered && stageRef.current.arrived(timeRef.current)) return void (last = lasted = 0);
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
@@ -359,6 +360,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         stageRef.current.shadows(gives.shadows);
       }
       if (glideRef.current) stageRef.current.look(placedRef.current());
+      stageRef.current.leans(flightRef.current.lean);
       if (!perf) return void stageRef.current.draw(timeRef.current);
       const between = lasted ? (now - lasted) / 1000 : 0;
       lasted = now;
