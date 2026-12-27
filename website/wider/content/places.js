@@ -135,7 +135,7 @@ In practice error is a smaller part of it than you might expect. Of the 120 poin
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `In Leiden nothing is recorded or shown without you agreeing to it, and you can still say no when you’ve seen it. If you’d rather not, it isn’t used, even when the others in it have no objection.
+    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it, and you can still say no when you’ve seen it. If you’d rather not, it isn’t used, even when the others in it have no objection.
 
 Several of the staff there had been nervous beforehand, but in the interviews all of them said that they forgot about the camera once they were working. During the session they were mainly there to explain what the camera hadn’t caught. What they took away from it was often something practical, such as a habit they hadn’t been aware of, or a colleague asking about a technique they used.
 

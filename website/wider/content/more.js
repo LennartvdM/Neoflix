@@ -731,6 +731,11 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-session': [
     {
+      kind: 'passage',
+      text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.',
+      who: 'The chair, opening the session', from: ['film'],
+    },
+    {
       kind: 'dialogue', name: 'About what had been agreed beforehand', at: 177,
       lines: [
         { who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' },
@@ -754,13 +759,8 @@ So the form changed along the way. They added a closing round, in which the chai
         { who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' },
         { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' },
       ],
-      note: 'All three are the film’s own subtitles, without the voice-over in between. What happens when somebody is worried is at [Who is in the room?](/questions/the-room)',
+      note: 'What happens when somebody is worried is at [Who is in the room?](/questions/the-room)',
       from: ['film'],
-    },
-    {
-      kind: 'passage',
-      text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.',
-      who: 'The chair, opening the session', from: ['film'],
     },
   ],
   elsewhere: [
