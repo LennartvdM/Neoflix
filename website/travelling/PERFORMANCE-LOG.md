@@ -10,6 +10,13 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 19 · The small drawings on a page (2026-12-27)
+
+**From the story's session:** "What changed?" has living drawings now, with a renderer of their own beside the film's, in a window (a phone has their pictures). **Expected:** two at once is much.
+**Read:** it is well arranged already (`wider/director.js`): fetched when one comes near, mostly one at a time, half the frames, smaller where it takes too long; and by then the paper lies over the film, which rests (round 16). Nothing to win.
+
+**One leak, mended:** whoever left the page while the drawings were still being fetched left a renderer behind that nobody cleared away, one more each time. Counted: 2 contexts after leaving, now 1 (the film's).
+
 ## 18 · As many points as it is large (2026-12-27)
 
 **Expected** (round 16): above a page the film stands there small and is drawn as large as ever; drawn as large as it is, half the work goes, on a phone too.
