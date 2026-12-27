@@ -756,14 +756,14 @@ export function signposts(q, u, seen = {}) {
  * their way, so that none of them slides over the sentence the reader
  * has just begun.
  */
-export const LAID = { from: 2, h: 70, tall: 88, gap: 10, cols: 4, title: 26, right: 34, foot: 30 };
+export const LAID = { from: 2, h: 114, tall: 88, gap: 10, cols: 4, title: 26, right: 34, foot: 30 };
 export function laidOut(pile) {
   const read = pile.filter((name) => !name.startsWith('s:')).map((name) => name.split(':').map(Number));
   const cards = QUESTIONS.map(({ cells }, q) => {
     const u = read.find(([i]) => i === q)?.[1] ?? null;
     return { q, u: u == null || cells[u] ? u : cells.findIndex(Boolean) };
   });
-  const h = isSnug() ? LAID.h : LAID.tall; // (in a wide window there is room for the answer too)
+  const h = isSnug() ? LAID.h : LAID.tall; // (narrower cards: the question and the answer take two lines each)
   const rows = Math.ceil(cards.length / LAID.cols);
   const x0 = CAPTION.right + 24;
   const w = Math.floor((STAGE.w - LAID.right - x0 - (LAID.cols - 1) * LAID.gap) / LAID.cols);

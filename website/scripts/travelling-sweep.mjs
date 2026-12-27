@@ -82,6 +82,11 @@ function measure(view) {
   if (words) {
     each(words, read);
     const solid = [...document.querySelectorAll('.trv-sign, .trv-route__stop, .trv-laid__card, .trv-wayin.shown button, .trv-wayin.shown a, .trv-console:not(.is-away)')].filter((e) => seen(e) > 0.15).map((e) => e.getBoundingClientRect());
+    // What stands at a thing in the picture fades near the edge: at rest it has to be there altogether.
+    words.querySelectorAll('.trv-words__label').forEach((el) => {
+      const there = Number(el.style.getPropertyValue('--seen'));
+      if (there < 0.95) wrong.push(`only ${there} there: "${el.textContent}"`);
+    });
     each(words, (node) => {
       if (seen(node.parentElement) < 0.15) return wrong.push(`never said: "${node.data.trim().slice(0, 40)}"`);
       for (const r of boxes(node)) {
@@ -152,6 +157,8 @@ const SCREENS = [
   { name: 'lying', width: 832, height: 330, least: 8.7, wide: 8, touch: true },
   // A laptop whose browser is at 200%: as low, less wide, and with a mouse.
   { name: 'at 200%', width: 720, height: 450, least: 8.7, wide: 8 },
+  // The preview beside a conversation, as the owner has it open.
+  { name: 'preview', width: 927, height: 640, least: 9, wide: 8 },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -428,14 +435,14 @@ async function flick(film) {
   await page.close();
 }
 
-// All of it, or one part: `desk` (the large windows), `beside` (the small
+// All of it, or one part: `desk` (the large windows, and the preview's), `beside` (the small
 // ones, and no film), `phone` (with `swipe`, which also goes alone), `tale` (the story), `walk`.
 const part = process.argv[2];
 if (part === 'swipe') await swipe();
-if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1)]);
+if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1), visit(9), visit(9)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), visit(8), narrow()]);
 if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8].map(tale));
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8, 9].map(tale));
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
 await browser.close();

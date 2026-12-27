@@ -571,15 +571,14 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The pile laid out at the closing station. The cards leave from where
    the pile lay, so the pile itself is gone at once. */
 .trv-pile.apart .trv-pile__card { opacity: 0; transition: opacity 0.4s; }
-.trv-laid__title { position: absolute; z-index: 7; font: 600 12px/1.2 var(--text); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-mute); animation: trv-appear 0.5s 0.4s ease-out both; }
+.trv-laid__title { position: absolute; z-index: 7; font: 600 calc(12px * (0.5 + 0.5 * var(--up)))/1.2 var(--text); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-mute); animation: trv-appear 0.5s 0.4s ease-out both; }
 .trv-laid__card { position: absolute; z-index: 7; border: 0; margin: 0; padding: 0 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; transition: box-shadow 0.2s; animation: trv-deal 0.9s var(--d, 0s) both; }
 @keyframes trv-deal {
   0% { opacity: 0; transform: translate(var(--fx), var(--fy)); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6); }
   45% { opacity: 1; transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1); }
 }
 .trv-laid__card b { font: 500 15.5px/1.18 var(--display); color: var(--brand); text-wrap: balance; }
-.trv-laid__card small { font: 400 12.5px/1.25 var(--text); color: var(--ink-mute); text-wrap: balance; }
-.snug .trv-laid__card small,
+.trv-laid__card small { font: 400 calc(12.5px * (0.5 + 0.5 * var(--up)))/1.25 var(--text); color: var(--ink-mute); text-wrap: balance; }
 /* A question you have not read an answer to: nothing to deal, so it does
    not come out of the pile. The place is there, and the question on it. */
 .trv-laid__card.open { background: rgba(255, 255, 255, 0.34); box-shadow: none; animation: trv-appear 0.6s calc(0.7s + var(--d, 0s)) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
@@ -818,7 +817,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line .trv-console__units { left: 474px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
-.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(120px * var(--up-row)); white-space: normal; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
+.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(192px * var(--up-row)); white-space: normal; text-wrap: balance; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* (two lines, also with two sources: three run to the foot of the panel) */
 .snug .trv-words__label { font-size: calc(14px * var(--up-row)); --most: calc(150px * var(--up-row)); } /* (side by side: three of them come close to each other) */
 .snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }

@@ -779,7 +779,7 @@ function Satellites({ q, u, depth, flow, onLeave }) {
 
 /**
  * The pile laid out at the closing station: the questions a unit meets, and
- * under each the answer you read, where there is room for it (a wide window). Each goes to its place.
+ * under each the answer you read. Each goes to its place.
  */
 function LaidOut({ pile, u: unit, onGo }) {
   const { title, cards } = laidOut(pile);
