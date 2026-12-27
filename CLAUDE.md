@@ -115,6 +115,11 @@ working in; they're short, and GitHub renders them when browsing too.
   things on it overlap or fall outside the window. Ported from the owner's prototype (2026-11); the newest
   interface logic, and where the new site continues from. Its answers
   are paraphrased by Claude in each unit's own voice ("we"), not the researcher's wording, and it says so.
+- **One site, out of the story** → `website/ONE-SITE.md` (the owner, 2026-12-27: "the entire site … flow out of this
+  story, not as this journey … the same story … finally it merges seamlessly into the toolbox"). Every place of the story
+  has a page under it (`travelling/Page.jsx`, the order in `travelling/site.js`): the film stays small above, the page is
+  an ordinary one, in the story's order, and what is to use stands whole on it. What a page says is
+  `wider/content/places.js`; its substance goes in `more`. `scripts/travelling-pages.mjs` opens them all.
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.

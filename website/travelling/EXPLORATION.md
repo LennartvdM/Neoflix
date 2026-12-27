@@ -16,8 +16,9 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **When the wider site's branch meets this one**: the end (`yours`, `leads`) can go to its page for that same question, `/questions/how-to-begin`, "How do we start?"
-  (that session, 2026-12-27; a short page for somebody with two minutes). Then the button says the question; where ROUTE_META lacks the page it stays the Quick-start.
+- **One site (284, `website/ONE-SITE.md`), in this order:** one address for a page (`/questions/<slug>` opens the page under the film; today it is still the plain page);
+  the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; a page for the desk, the notes and the colleague, which
+  now share "Who sees it first?". Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
@@ -26,6 +27,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **One site (284):** is a page that comes up under the film what you meant by "flow out of this story"? And the contents as the story with its pages beside it? Substance is on one page so far ("How do we start?", the fourteen steps);
+  the others have their short answer, the four units, the sheets and their sources, and get more as the other session writes it.
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
@@ -62,6 +65,20 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 284 · The site comes up under the film (the owner, 2026-12-27)
+
+"Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same story, which the other session started on but was quite meagre about, substance wise, finally it merges
+seamlessly into the toolbox but we may need a new toolbox a well for an integral site that does everything". Read and written up in `website/ONE-SITE.md`.
+
+**Expected:** that a page which rises under the picture, with the picture and its sentence still above it, reads as the same place said in full, and not as another site; and that the story's own order is a better contents than a list of questions.
+**Made:** the wider site's branch merged in (its nineteen pages and five sheets). `site.js` gives every page a home in the story; `Page.jsx` is the page under the film (the answer, the four units side by side, moments of the session film,
+`more`, the sheet whole and printable by itself, what isn't known, sources, the old toolbox's pages, before and next), and the contents: the story down the left, its pages on the right. Doors: "Read more" on every slide, "The whole story"
+on an answer, "Contents" on the wall, and walking on from the last slide. In the address as `?read=`, one Back shuts it. "How do we start?" got the toolbox's fourteen steps, each leading to where it is told.
+**Looked at:** at 927x640 and on a phone: the band is the slide in small, the page reads as a page, the contents reads as the story. From a slide's own door the film first walked off to the page's home (a question's room), so shutting
+it left one somewhere else: a door now leaves the film where it is; only going on from page to page moves it.
+**Kept.** `scripts/travelling-pages.mjs` opens all twenty in two windows.
+**Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
 

@@ -11,19 +11,23 @@
  */
 import { useEffect, useRef } from 'react';
 import { FORK, FORK_ADDRESS, addressOf, placeAt } from './world.js';
+import { readAt } from './site.js';
 
 /** The story, the wall, and what lies behind that. */
 const deep = ({ s }) => (s == null || s > FORK ? 2 : s === FORK ? 1 : 0);
 
-export function useBacks({ s, q, u, step }, flow, { toStory, go }) {
+export function useBacks({ s, q, u, step }, flow, { toStory, go }, reads = false) {
   const waits = useRef(false); // we go back ourselves, and the browser takes its time over that
   const hereRef = useRef(null);
   hereRef.current = { s, q, u, step };
   const doesRef = useRef(null);
   doesRef.current = { toStory, go };
 
+  const readsRef = useRef(reads);
+  readsRef.current = reads;
   const marks = () => {
-    if (waits.current) return;
+    // (While a page is open over the place the address is that page's: site.js, and Travelling.jsx keeps it.)
+    if (waits.current || readsRef.current) return;
     const here = hereRef.current;
     const { history, location } = window;
     try {
@@ -46,7 +50,7 @@ export function useBacks({ s, q, u, step }, flow, { toStory, go }) {
       // A sandboxed frame may refuse; the address is a convenience.
     }
   };
-  useEffect(marks, [step, s, q, u, flow]);
+  useEffect(marks, [step, s, q, u, flow, reads]);
 
   useEffect(() => {
     const onPop = ({ state }) => {
@@ -56,7 +60,7 @@ export function useBacks({ s, q, u, step }, flow, { toStory, go }) {
         return;
       }
       const to = state?.trv;
-      if (!to) return;
+      if (!to || readAt(window.location.search)) return; // (back at a page: it says itself where the film goes)
       const here = hereRef.current;
       if (to.s != null) {
         if (to.s !== here.s) doesRef.current.toStory(to.s);

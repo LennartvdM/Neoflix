@@ -1,0 +1,79 @@
+# One site, out of the story
+
+The owner, 2026-12-27, word for word:
+
+> Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same
+> story, which the other session started on but was quite meagre about, substance wise, finally it merges seamlessly into
+> the toolbox but we may need a new toolbox a well for an integral site that does everything
+
+This file says how that is read and what is built. It goes before `wider/SHAPE.md` and `wider/TOGETHER.md` where they say
+otherwise. Rounds are logged in `travelling/EXPLORATION.md` (from 284) and `wider/LOG.md`.
+
+## How it is read
+
+- **The story is the way in and stays the spine.** Nothing about `/travelling` as a film changes.
+- **"Not as this journey":** the rest of the site is not more stations with a camera hopping between them. It is pages:
+  they scroll, they have real letters, a link, a table, something to print.
+- **"But the same story":** the pages are in the story's order and each belongs to a place of it. The contents *is* the
+  story, with under every place what there is to read.
+- **"Seamlessly":** a page comes up *under the film*. The picture and its sentence stay, small, above; shutting the page,
+  one is where one was. From page to page the film walks along to where each page is at home.
+- **"Meagre, substance wise":** a page is an answer first (short, as it is) and then *material*, not more prose: the four
+  units side by side, a table to compare, steps, numbers with their source, a passage as it stands, a moment of the real
+  session, what went wrong.
+- **"Merges into the toolbox … a new toolbox":** the toolbox is no longer a building next door. What is to *use* (a list
+  for the chair, questions, a proposal, the cameras compared, the fourteen steps) stands whole on the page it belongs to,
+  and the story ends on "How do we start?", which is the toolbox's quick-start and leads to all of them. The 74 old pages
+  keep their addresses; each new page says which of them it took over.
+
+## What is built (round 284)
+
+| | Where |
+|---|---|
+| The order: which page is under which place | `travelling/site.js` |
+| The page under the film, and the contents | `travelling/Page.jsx`, `travelling/page.css` |
+| Opening, shutting, the address (`/travelling?read=<slug>`), Back | `travelling/Travelling.jsx` (search for `reading`), `backs.js` |
+| What a page says | `wider/content/places.js`, `sheets.js`, `from-toolbox.js` (the wider site's session) |
+| The check | `scripts/travelling-pages.mjs` |
+
+Doors: every slide of the story has "Read more" with the name of its page; an answer has "The whole story"; the wall has
+"Contents"; and walking on from the last slide brings up "How do we start?".
+
+A page is built from parts, always in this order: the answer · the four units (for the eight questions) · moments of the
+session film · `more` · what to take along, whole · what we don't know · where it is from · the old toolbox's pages on it
+· the page before and the next.
+
+`more` is the substance, as plain data in `places.js`:
+
+```js
+more: [
+  { kind: 'table', name, heads: [...], rows: [[...]], note },
+  { kind: 'steps', name, steps: [{ title, text }], continues },   // continues: counts on from the steps before
+  { kind: 'list', name, lines: [...] },
+  { kind: 'number', figure, what, from },
+  { kind: 'passage', text, who, from },      // word for word: an open-licence paper, the film's subtitles, the toolbox
+  { kind: 'history', name, text },           // what went wrong, and what they did
+  { kind: 'text', name, text },
+]
+```
+
+Text may carry links as elsewhere: `[words](/questions/slug)` opens that page, `[words](/sheets/id)` goes to that sheet on
+its page.
+
+## What is not there yet
+
+1. **Substance on most pages.** Only "How do we start?" has `more` (the fourteen steps). Asked of the wider site's session,
+   in this order: what-is-recorded (the cameras: toolbox 6 to 8, 3.3), the-room, the-first-look, then the rest.
+2. **One address.** `/questions/<slug>` still shows the plain page (`wider/pages/Plain.jsx`); it should open this one, with
+   the film above. Then `/sheets/<id>` is only the printable sheet.
+3. **Pictures in the page.** Stills of the story's own scenes as panels between the parts (`scripts/film-strip.mjs` can make
+   them), and small living scenes where one earns it (`wider/film/`).
+4. **The old toolbox's pages** leading on to their new page (on this branch that line is in `composition/Page.jsx`).
+5. **The film rests while it is covered** by the page (the performance session's: `stage.js`).
+6. **Places of the story without a page of their own**: the desk, the notes and the colleague all open "Who sees it first?";
+   "Your turn to teach" opens "How do we start?".
+
+## Holds, as before
+
+`CLAUDE.md`; `wider/BRIEF.md` on facts, sources, the voice and the reader ("They're peers … no time for tech startup
+bravado"); `docs-content/` is never edited; passages are never rewritten; what is ours says so.
