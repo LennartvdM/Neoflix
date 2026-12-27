@@ -17,7 +17,6 @@ import { NOW } from '../wider/content/from-toolbox.js';
 import Act, { Acts } from '../wider/Act';
 import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
-import { assetUrl } from '../lib/utils/assetUrl';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
@@ -121,7 +120,7 @@ function Drawing({ draw }) {
   const alt = DRAWINGS[from]?.alts[name] || '';
   return (
     <div className="trv-pg__draw">
-      {lives ? <Act name={name} alt={alt} /> : <img src={assetUrl(`/wider/${from}/${name}.webp`)} alt={alt} loading="lazy" width="1100" height="700" />}
+      {lives ? <Act name={name} alt={alt} /> : <img src={media(`/wider/${from}/${name}.webp`)} alt={alt} loading="lazy" width="1100" height="700" />}
     </div>
   );
 }
@@ -288,6 +287,8 @@ function Contents({ does }) {
         {CONTENTS.map(({ s, pages }) => (
           <li key={s}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
+              {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
+              <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
               <span>{STORY[s].tag}</span>
               {STORY[s].h}
             </button>
