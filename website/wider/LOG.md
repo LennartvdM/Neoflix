@@ -26,6 +26,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 49 · The room, with what was said in it
+
+- Expected: mostly the toolbox's chapter 11, which is long. It is already in the sheet for the chair, so none of it is repeated. What the page lacked is in the papers and the film.
+- Made: the exchange in the film word for word (a new kind, `dialogue`), the three rules as they stand in the guideline, who comes and how often per unit, the questionnaire in counts with what it can't say, what had to be adjusted in Leiden, Melbourne's line that everybody signs. And under "What do you record?": what gets missed in Philadelphia, which was the most useful thing on that unit's page and nowhere here.
+- Corrected while looking: the well attended sessions in Philadelphia aren't clearly of one of the two hospitals.
+- **Kept.** Next: the first look, then how to begin.
+
 ### 48 · Something to use, under the first answer
 
 The owner, 2026-12-27, to the story's session: "Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same story, which the other session started on but was quite meagre about, substance wise, finally it merges seamlessly into the toolbox but we may need a new toolbox a well for an integral site that does everything". The story's session builds the frame; the substance is from here.

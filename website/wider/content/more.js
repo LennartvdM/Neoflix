@@ -5,7 +5,8 @@
  * into the toolbox". So: no more prose, but tables, steps, lists, figures, and passages as they stand. The voice is that of places.js; a cell or a line may be short.
  *
  * Kinds: table { name, heads, rows, note } (the first column names the row) · steps { name, steps: [{ title, text }] } · list { name, lines }
- * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }. Each has `from`: names of sources (places.js, NAMES).
+ * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
+ * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
@@ -67,6 +68,11 @@ export const MORE = {
       from: ['Toolbox 8.2', 'Toolbox 7.2'],
     },
     {
+      kind: 'history', name: 'What gets missed in Philadelphia',
+      text: 'The biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
+      from: ['units'],
+    },
+    {
       kind: 'history', name: 'The sound in Leiden',
       text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound. After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated, so wireless microphones (Rode Wireless Go) were added. Since people can be recognised by their voices, the toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
       from: ['Paper 4', 'Toolbox 3.3'],
@@ -79,6 +85,67 @@ export const MORE = {
     {
       kind: 'number', figure: '80 of 125',
       what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
+      from: ['Paper 4'],
+    },
+  ],
+  'the-room': [
+    {
+      kind: 'dialogue', name: 'When somebody is worried', at: 202,
+      lines: [
+        { who: 'Senior nurse', text: 'Alright, let me say something here. How can it be that you just didn’t stop? Clearly the saturations were already at 60%. The baby wasn’t doing well at all.' },
+        { who: 'Chair', text: 'Currently you’re levying feedback at the person, which isn’t what we agreed to. Could you consider rephrasing your question, using the feedback guidelines?' },
+        { who: 'Senior nurse', text: 'Alright, let’s see. Personally, I’m used to stopping earlier when the baby desaturates. Is there a particular reason to wait longer in this situation?' },
+        { who: 'Ruben', text: 'Yeah, I also had some trepidations myself.' },
+      ],
+      note: 'The film’s own subtitles, without the voice-over in between.',
+      from: ['film'],
+    },
+    {
+      kind: 'passage',
+      text: 'Three rules were used to ensure feedback was given constructively and respectfully during the sessions: (1) be specific and to the point, (2) describe the situation without judgement and (3) to focus on behaviour and do not make comments personal.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'Who comes, and how often',
+      heads: ['', 'Who', 'How often'],
+      rows: [
+        ['Leiden, in 2018', 'Fourteen medical staff and one nurse, on average', 'Three times a month'],
+        ['Leiden, in 2022', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour'],
+        ['Vienna', 'Staff from more than one discipline', 'Part of the weekly routine'],
+        ['Philadelphia, University hospital', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year'],
+        ['Melbourne', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years'],
+        ['Leiden and Vienna together', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
+      ],
+      note: 'The Children’s Hospital in Philadelphia doesn’t describe its sessions separately. On the page the two hospitals share, the multidisciplinary ones are said to be very well attended.',
+      from: ['Paper 4', 'Paper 6', 'units'],
+    },
+    {
+      kind: 'table', name: 'What people said afterwards',
+      heads: ['After a session in Leiden', 'Agreed, or agreed strongly'],
+      rows: [
+        ['I felt safe enough to voice my opinion', '173 of 179'],
+        ['I had enough opportunity to speak', '169 of 179'],
+        ['The rules for feedback were used sufficiently', '170 of 179'],
+        ['The sessions contribute to better care', '161 of 179'],
+      ],
+      note: 'These are forms, not people: somebody who came more often could fill one in each time. There were 297 attendances, so about four in ten left without filling one in, and what they thought isn’t known. The questions are shortened here.',
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'history', name: 'What had to be adjusted',
+      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
+
+So the form changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'passage',
+      text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
+      who: 'What everybody signs for in Melbourne', from: ['units'],
+    },
+    {
+      kind: 'number', figure: '101 of 125',
+      what: 'people working on the unit in Leiden had been to at least one session after nine months.',
       from: ['Paper 4'],
     },
   ],
