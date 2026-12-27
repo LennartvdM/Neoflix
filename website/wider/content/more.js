@@ -131,6 +131,11 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'passage',
+      text: 'In my opinion, a team improves in a way that is not measurable. Through video review, openness within a team is created. Here you can give feedback to each other, which leads to better teamwork.',
+      who: 'A consultant neonatologist', from: ['Toolbox 2.2'],
+    },
+    {
+      kind: 'passage',
       text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
       who: 'What everybody signs for in Melbourne', from: ['units'],
     },
@@ -359,7 +364,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['10 were a protocol or a piece of equipment', 'Discussed at a larger staff meeting first, since only part of the team is at any session', 'Where the sterile gloves are laid out'],
         ['6 were a question', 'Taken to an expert, another unit, or the research team', 'None of the six is described in what we have. An older one was whether [closed vocal cords keep air out of the lungs](/publications/driving-research).'],
       ],
-      from: ['Paper 3', 'Toolbox 13.1'],
+      from: ['Paper 3', 'Toolbox 13'],
     },
     {
       kind: 'steps', name: 'The gloves by the sink',
@@ -369,7 +374,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { draw: 'changed/gloves3', title: 'It didn’t hold', text: 'On the next recordings the gloves were still there.' },
         { draw: 'changed/gloves4', title: 'They said it again', text: 'This time in the newsletter. On the recordings after that, the rule was followed.' },
       ],
-      from: ['Paper 3', 'Toolbox 13.2'],
+      from: ['Paper 3', 'Toolbox 13.1'],
     },
     {
       kind: 'steps', name: 'How it came to a time-out', draw: 'changed/stop',
@@ -405,7 +410,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'Tell everybody', text: 'Also those who weren’t there.' },
         { title: 'Look again', text: 'Leiden recorded one procedure a month and three in turn, so each came round after three months. One in five points came back at that stage and needed another round.' },
       ],
-      from: ['Paper 3', 'Toolbox 13.1'],
+      from: ['Paper 3', 'Toolbox 13'],
     },
   ],
   'the-staffs-say': [
@@ -773,6 +778,90 @@ So the form changed along the way. They added a closing round, in which the chai
         'Keeping to it if somebody would rather not take part.',
       ],
       from: ['Toolbox 2.3', 'Quick-start'],
+    },
+  ],
+  'to-keep-going': [
+    {
+      kind: 'number', figure: '58 sessions',
+      what: 'in about two years in Leiden, with 113 recordings of nine different procedures. The count is their own, from around 2023.',
+      from: ['FAQ'],
+    },
+    {
+      kind: 'list', name: 'What helps, according to Leiden',
+      lines: [
+        'More than one person who leads it, from more than one profession.',
+        'As few steps as possible to make a recording, and to prepare a session.',
+        'Telling everybody what came out of it, and marking it when something has worked.',
+        'Recording the same procedure again after a few months, so that you can see [whether anything changed](/questions/what-changed).',
+      ],
+      from: ['FAQ', 'Toolbox 17', 'Paper 3'],
+    },
+    {
+      kind: 'list', name: 'To go through together, once in a while',
+      lines: [
+        'Do people still say on [the forms](/sheets/afterwards) that they feel safe enough to speak?',
+        'What came out of the sessions, and what has been done with it?',
+        'What else would colleagues like to see recorded?',
+        'Would it help to put the camera somewhere else?',
+        'Is there somebody whose side we never see, such as the nurse’s, or the family’s?',
+      ],
+      from: ['Toolbox 17', 'Paper 2'],
+    },
+    {
+      kind: 'list', name: 'What you could keep count of',
+      lines: [
+        'The points that were noted, and how many led to a tip, some training, a change in a protocol or a question.',
+        'How many of the staff have been to a session, and how many have been recorded.',
+        'What people think of it. Ask that before you begin as well, otherwise there’s nothing to compare it with.',
+      ],
+      from: ['Toolbox 17', 'Paper 3', 'Paper 4'],
+    },
+    {
+      kind: 'list', name: 'What staff in Leiden would like to add',
+      lines: ['Chest drains and lumbar punctures.', 'The nurse’s point of view.', 'Teaching.', 'What parents think.'],
+      note: 'From the interviews, so some of it may have been done by now.',
+      from: ['Paper 2'],
+    },
+    {
+      kind: 'passage',
+      text: 'Den Boer et al already noticed that previous VR meetings on our department evolved into more open discussions when VR sessions were performed regularly.',
+      who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
+    },
+  ],
+  'other-uses': [
+    {
+      kind: 'table', name: 'For teaching',
+      heads: ['', 'How', 'Where'],
+      rows: [
+        ['Highlights in a course', 'A film of 45 minutes, shown on sixteen training days to an estimated 380 people', 'Melbourne'],
+        ['Sessions for one group', '37 sessions for junior doctors and nine for nurses', 'Melbourne'],
+        ['One-to-one coaching', 'Ten sessions, and a study of it in 2024', 'Melbourne'],
+        ['A film of one skill', 'What each command during intubation asks for', 'Leiden'],
+        ['Trainees who record themselves', 'For instance an elective intubation, to look at afterwards with a specialist and each other', 'Suggested in the toolbox'],
+        ['A new technique', 'Record how it’s done before and after you introduce it', 'Suggested in the toolbox'],
+      ],
+      from: ['units', 'Toolbox 13.4', 'Toolbox 1.2', 'Toolbox 14', 'Toolbox 16'],
+    },
+    {
+      kind: 'steps', name: 'From a recording to a study',
+      steps: [
+        { title: 'Something keeps coming back', text: 'On recordings of births, ventilating very preterm babies through a mask often did little as long as they didn’t breathe themselves.' },
+        { title: 'It becomes a question', text: 'Could it be that their vocal cords are closed?' },
+        { title: 'You look at it properly', text: 'Leiden did so with ultrasound, in twenty babies born before thirty weeks. The ethics committee had approved it, and parents had given consent before the birth.' },
+        { title: 'There’s an answer', text: 'In babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation. [The study](/publications/driving-research) is on this site.' },
+        { title: 'And you can look again', text: 'If practice changes because of it, new recordings can show whether that helps.' },
+      ],
+      from: ['Paper 5', 'Toolbox 13.2'],
+    },
+    {
+      kind: 'list', name: 'Before you use a recording for something else',
+      lines: [
+        'Ask the staff and the family for consent for this use, also if they agreed to the first.',
+        'For research, go to the ethics committee before you collect anything.',
+        'Blur faces and change voices where you can, bearing in mind that somebody may still be recognised.',
+        'Decide who keeps it, and [for how long](/questions/kept-for).',
+      ],
+      from: ['Toolbox 15', 'Toolbox 9', 'FAQ'],
     },
   ],
 };

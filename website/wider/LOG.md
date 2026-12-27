@@ -11,9 +11,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
+- **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
 ## Asked
 
+- The story's session, 2026-12-27 (round 58): a place in the order for `to-keep-going` and `other-uses`, and a way to show a clip and offer a file.
 - The story's session, 2026-12-27 (round 54): a place for the drawings of "What changed because of it?" on its page under the film.
 - The story's session, 2026-12-27 (round 51): let the page under the film read `MORE[slug]` from `content/more.js`, `from` as a list, and draw `dialogue`.
 - The story's session, 2026-12-27: let the end of the story lead to `/questions/how-to-begin` where that is there, and to the old Quick-start where it isn't.
@@ -27,6 +29,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 58 · What the old toolbox still said
+
+- Went through all 74 old pages against the new ones. Expected a handful of loose ends; found two whole subjects that were nowhere: how you keep it going, and what else you can use a recording for (teaching, a study, something new). Two new pages, `to-keep-going` and `other-uses`.
+- Found on the way: Leiden's own count, 58 sessions and 113 recordings of nine procedures in about two years. It stood in the FAQ and nowhere here.
+- `OLD-TOOLBOX.md`: the list for the owner. What is still only there and what it needs, what was left behind on purpose, and where every page went.
+- The two pages stand at the end, under "yours", until the story's session gives them their place.
+- **Kept.** Next: the clips and the PowerPoint need a way onto a page; asked.
 
 ### 57 · Read from beginning to end
 

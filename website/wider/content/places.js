@@ -59,7 +59,7 @@ export const GROUPS = [
   {
     name: 'Starting, and going on',
     intro: 'For heads of department, for a first recording, and for later.',
-    places: ['to-decide', 'like-ours', 'how-to-begin', 'two-units', 'elsewhere'],
+    places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
 ];
 
@@ -250,6 +250,26 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['proposal'],
   },
+  'to-keep-going': {
+    title: 'How do you keep it going?',
+    text: `As far as we know nobody has looked into why it lasts in one unit and not in another, so all we can offer is what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
+
+It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
+
+What needs attention again, after it has gone well for a while, is whether people still feel safe. Staff in Leiden said themselves that you can become careless about that, and there are always new colleagues who weren’t there at the beginning.`,
+    open: 'What makes a unit stop, and how it goes in Leiden without a researcher who organises it.',
+    from: ['FAQ', 'Paper 2', 'Paper 4', 'Toolbox 17'],
+  },
+  'other-uses': {
+    title: 'What else can you use it for?',
+    text: `For teaching mostly, and now and then a recording is the beginning of a study.
+
+Melbourne has gone furthest with teaching. Highlights of their recordings are part of the hospital’s own resuscitation training, and most of their sessions are for junior doctors. In Leiden, examples of clear communication went into the newborn life support course.
+
+A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff have to be asked again, so it helps to think about this before you delete everything.`,
+    open: 'What Melbourne found when it studied one-to-one coaching.',
+    from: ['units', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
+  },
   'two-units': {
     title: 'Can two units watch together?',
     text: `Leiden and Vienna have done it five times, in online sessions of half an hour to an hour. Each time they picked one procedure, compared their guidelines beforehand, and then watched a recording from either side.
@@ -290,9 +310,16 @@ export const LINKS = {
   'Toolbox 8.3': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.3-during-recording',
   'Toolbox 8.2': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.2-settings',
   'Toolbox 11.3': '/toolbox/level-2-in-action/11.-lets-neoflix/11.3-tasks-of-the-chair',
-  'Toolbox 13.1': '/toolbox/level-2-in-action/13.1-the-neoflix-approach',
-  'Toolbox 13.2': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.1-protocol-or-equipment-adjustment',
+  'Toolbox 13': '/toolbox/level-2-in-action/13.1-the-neoflix-approach',
+  'Toolbox 13.1': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.1-protocol-or-equipment-adjustment',
+  'Toolbox 13.2': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.2-input-for-research',
   'Toolbox 13.4': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.4-development-of-training-programs-or-educational-material',
+  'Toolbox 14': '/toolbox/level-2-in-action/14.-education-and-training',
+  'Toolbox 15': '/toolbox/level-2-in-action/15.-recordings-for-research',
+  'Toolbox 16': '/toolbox/level-2-in-action/16.-tool-for-implementing-new-practices',
+  'Toolbox 17': '/toolbox/level-3-growth/17.-continuous-improvement',
+  'Toolbox 1.2': '/toolbox/level-1-fundamentals/1.-preproduction/1.2-use-cases',
+  'Toolbox 2.2': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.2-gaining-team-buy-in',
   'Toolbox 18': '/toolbox/level-3-growth/18.-expanding-your-video-program',
   'Toolbox 9': '/toolbox/level-2-in-action/9.-after-the-intervention',
 };
@@ -305,6 +332,7 @@ export const NAMES = {
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
   'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
-  'Toolbox 13.1': 'Toolbox: what to do with a point', 'Toolbox 13.2': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.4': 'Toolbox: training that came out of it',
+  'Toolbox 13': 'Toolbox: what to do with a point', 'Toolbox 13.1': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.2': 'Toolbox: a question for research', 'Toolbox 13.4': 'Toolbox: training that came out of it',
+  'Toolbox 14': 'Toolbox: education and training', 'Toolbox 15': 'Toolbox: recordings for research', 'Toolbox 16': 'Toolbox: introducing something new', 'Toolbox 17': 'Toolbox: going on improving', 'Toolbox 1.2': 'Toolbox: examples of use', 'Toolbox 2.2': 'Toolbox: bringing the team along',
   'Toolbox 18': 'Toolbox: together with another unit', 'Toolbox 10': 'Toolbox: watching it first', 'Toolbox 11.3': 'Toolbox: tasks of the chair',
 };
