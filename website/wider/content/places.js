@@ -81,7 +81,7 @@ We also suspect that it’s difficult to keep going if people have to do it on t
     title: 'What does a session look like?',
     text: `Half an hour, at a time when both doctors and nurses can come. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
 
-The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST from an evening shift, where the catheter kept slipping back and the baby desaturated while he was trying. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
+The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated while he was trying. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
       { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what he remembers.' },
       { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
@@ -125,7 +125,7 @@ For equipment you can start with a phone that belongs to the ward. The more expe
   },
   'a-mistake': {
     title: 'What if a mistake is on it?',
-    text: `An incident still has to be reported in the usual way, whether or not there is a recording. Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other NICU has reported any either.
+    text: `An incident still has to be reported in the usual way, whether or not there is a recording. Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other neonatal intensive care unit has reported any either.
 
 That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. Until your legal department has said otherwise, you’d better assume that a recording can be asked for. It’s something to ask before the first recording.
 
