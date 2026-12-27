@@ -63,6 +63,16 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 270 · What an answer rests on, with the answer (2026-12-27)
+
+Sixteen answers looked at at the owner's width. In three of them the words stand in the middle over the picture, and their sources stood alone in
+the corner at the top left, across a pillar. Now they are under the words. In Vienna's "We took three things home." there is no room for that
+(they came before the screens): there they stand on the free floor, level with the signposts. And no glow behind sources any more: nothing is behind them.
+
+The sweep, on a busy machine, found two labels ("Sessions for nurses.") outside the window: a real fault and not haste. Until the film has drawn its
+first picture it does not know where anything is (NaN), and the labels lay visibly in the top left corner meanwhile. Now they come when they have
+their place. A fault that shows only when the machine is slow is one a phone sees: look at it before calling it the measurement.
+
 ### 269 · The first walks at the owner's width (2026-12-27)
 
 `--fresh` at 927 wide, four walks on, at once and after a while: no words over a walk there either. In the corridor the floor under the words came

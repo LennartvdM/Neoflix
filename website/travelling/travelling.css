@@ -705,6 +705,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at { position: absolute; z-index: 1; }
 .trv-words__at::before { content: ''; position: absolute; z-index: -1; inset: -56px -76px; background: radial-gradient(closest-side, rgba(233, 240, 250, 0.86) 45%, rgba(233, 240, 250, 0)); opacity: 0; transition: opacity 0.7s; }
 .trv-words__at.on::before { opacity: 1; }
+.trv-words__at.foot::before { display: none; } /* (what an answer rests on stands on a bare wall or floor) */
 /* Where the film is all round them (the corridor), the light reaches the corners too. They stand on its floor: it is the floor's colour, a shade lighter, and no white patch on blue. */
 .trv-words.within .trv-words__at::before { inset: -74px -80px -46px; border-radius: 40%; background: rgba(203, 220, 255, 0.92); filter: blur(36px); transition-duration: 0.25s; }
 /* Upright the words stand under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
@@ -743,7 +744,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* They come up where they stand, in their own time. */
 .trv-words__tag, .trv-words__ask, .trv-words__h, .trv-words__turn, .trv-words__b, .trv-words__parts li, .trv-words__label { opacity: 0; }
 .trv-words .on, .trv-words__parts.on li { opacity: 1; }
-.trv-words .trv-words__label.on { opacity: var(--seen, 1); }
+.trv-words .trv-words__label.on { opacity: var(--seen, 0); } /* (until the film has said where it belongs it would lie in the corner) */
 .trv-words__tag.on, .trv-words__ask.on, .trv-words__h.on, .trv-words__turn.on, .trv-words__b.on, .trv-words__parts.on li, .trv-words__label.on { animation: trv-said 0.8s var(--d, 0s) cubic-bezier(0.2, 0.6, 0.3, 1) backwards; }
 @keyframes trv-said { from { opacity: 0; filter: blur(6px); } }
 .trv-words.gone * { animation: none !important; }

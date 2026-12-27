@@ -32,7 +32,7 @@ import { H, standing } from './film/wall.js';
 const LEFT = { film: [0.635, 0.51, 0.79], words: [0.05, 0.5, 0.275, 'middle'] };
 const RIGHT = { film: [0.375, 0.51, 0.79], words: [0.685, 0.46, 0.275, 'middle'] };
 const COT = { film: [0.335, 0.52, 0.72], words: [0.7, 0.46, 0.26, 'middle'] };
-const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true, foot: [0.05, 0.175, 0.17] };
+const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true };
 
 /** The nine rooms of the fork, as they are at rest: where the middle of each one's foot is, and how large it is. */
 const nine = (high) => standing(Array(9).fill(0), [], high).map(({ x, y, z, s, w }) => [x, y, z + 0.57 * s, w, H * s]);
@@ -85,7 +85,7 @@ const ANSWERS = {
   // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
     { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.3, 'top'], foot: [0.725, 0.162, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
-    OVER,
+    { ...OVER, foot: [0.05, 0.785, 0.3] }, // (three things: what it rests on would come before the screens)
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,
   ],
