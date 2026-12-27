@@ -60,6 +60,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 264 · Every question its own place on the wall (2026-12-27)
+
+On a phone 700 high the questions of the second row stood against the rooms above them: the letters are larger there than at 560, and the rows
+were as far apart. Now the rows stand further apart the higher the window is (`apart` in wall.js, from `STAGE`), into the empty air above them.
+
 ### 263 · No patch of light under the story either (2026-12-27)
 
 262 for the rest of the story: upright, the light under the words was a round white glow on the ground. The answers have had ground in the ground's
