@@ -124,6 +124,18 @@ function Drawing({ draw }) {
     </div>
   );
 }
+/** One clip: its picture (public/travelling/clips/<name>.webp) until it plays. Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so. */
+function Clip({ clip, does }) {
+  const name = clip.src.split('/').pop().replace(/\.\w+$/, '');
+  const src = useMemo(() => { try { return media(clip.src); } catch { return null; } }, [clip.src]);
+  const poster = media(`travelling/clips/${name}.webp`);
+  return (
+    <figure>
+      {src ? <video src={src} poster={poster} controls playsInline preload="none" aria-label={clip.alt} /> : <img src={poster} alt={clip.alt} loading="lazy" />}
+      <figcaption><Line text={clip.what} does={does} />{src ? null : <small>The clip itself plays on the site.</small>}</figcaption>
+    </figure>
+  );
+}
 /** Around a page that has drawings: they play where there is room for it. */
 function Drawings({ more, children }) {
   const from = drawsOf(more)[0]?.split('/')[0];
@@ -181,6 +193,17 @@ function Part({ part, does, count }) {
         <blockquote>{paragraphs(part.text).map((p) => <p key={p}>{p}</p>)}</blockquote>
         <figcaption>{part.who || <Froms names={part.from} does={does} />}<small>Word for word.{part.who && part.from ? <> From: <Froms names={part.from} does={does} />.</> : null}</small></figcaption>
       </figure>
+    );
+  }
+  if (kind === 'clip') {
+    // Real clips out of the toolbox: people at work, as it is. Nothing of them is fetched before somebody presses play.
+    const clips = part.clips || [part];
+    return (
+      <section className="trv-pg__clips">
+        {head}
+        <div>{clips.map((clip) => <Clip key={clip.src} clip={clip} does={does} />)}</div>
+        {foot}
+      </section>
     );
   }
   if (kind === 'dialogue') {

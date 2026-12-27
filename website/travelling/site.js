@@ -20,10 +20,11 @@ const HOMES = [
   ['together', 'a-session'],
   ['packet', 'two-units'],
   ['wider', 'elsewhere'],
+  ['teach', 'other-uses'],
   ['units', 'like-ours'],
 ];
 /** After the eight questions: what is yours. */
-const YOURS = ['how-to-begin', 'to-decide'];
+const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide'];
 
 const named = [...HOMES.map(([, page]) => page), ...QUESTIONS.map((x) => x.slug), ...YOURS];
 /** Every page, in the order one reads them. (A page nobody has given a home comes last, so that none is lost.) */
@@ -38,7 +39,7 @@ export function homeOf(slug) {
   return { s: at(home ? home[0] : 'yours') };
 }
 /** The page under a place of the story. Some places share one: the desk, the notes and the one colleague are all the first look. */
-const DOORS = { ...Object.fromEntries(HOMES), beside: 'we-debrief', desk: 'the-first-look', notes: 'the-first-look', peer: 'the-first-look', teach: 'how-to-begin', yours: 'how-to-begin' };
+const DOORS = { ...Object.fromEntries(HOMES), beside: 'we-debrief', desk: 'the-first-look', notes: 'the-first-look', peer: 'the-first-look', yours: 'how-to-begin' };
 export function pageUnder({ s, q }) {
   const slug = s != null ? DOORS[STORY[s]?.id] : QUESTIONS[q]?.slug;
   return slug && PLACES[slug] ? slug : null;

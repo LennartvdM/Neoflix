@@ -8,6 +8,7 @@
  * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
  * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
+ * · clip { name, clips: [{ src, alt, what }] } (real clips out of the toolbox, by their address under /docs-assets/; each needs its picture in public/travelling/clips/<name>.webp)
  * A part, or one step, may name a small living drawing beside it: `draw: 'changed/gloves1'` (the folder in public/wider/ and the act; travelling/Page.jsx draws it).
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
@@ -27,6 +28,15 @@ export const MORE = {
       ],
       note: 'The glasses are the only item the toolbox gives a price for, and it doesn’t mention the currency.',
       from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'units'],
+    },
+    {
+      kind: 'clip', name: 'In use',
+      clips: [
+        { src: '/docs-assets/gopro-aangezet-op-opvangkamer-geknipt.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
+        { src: '/docs-assets/ruben-zet-bril-op.mp4', alt: 'Ruben puts on the eye-tracking glasses.', what: 'Putting on the eye-tracking glasses.' },
+        { src: '/docs-assets/opzetten-tobii-bril.mp4', alt: 'The unit as the eye-tracking glasses record it, while they are put on and adjusted.', what: 'The same, as the glasses see it.' },
+      ],
+      from: ['Toolbox 6'],
     },
     {
       kind: 'table', name: 'What the units use',

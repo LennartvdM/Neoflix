@@ -34,7 +34,7 @@ if (!to || /\.html$/.test(to)) {
   process.exit(1);
 }
 const out = resolve(to);
-const MADE = ['index.html', 'code', 'fonts', 'videos', 'wider', 'travelling']; // what it puts there, and so may take away
+const MADE = ['index.html', 'code', 'fonts', 'videos', 'wider', 'travelling', 'docs-assets']; // what it puts there, and so may take away
 for (const name of MADE) rmSync(resolve(out, name), { recursive: true, force: true });
 
 // Everything it shows from public/, under the same path.
@@ -49,6 +49,9 @@ const take = (path) => {
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 Object.values(PLACES).forEach((x) => x.moments?.forEach((m) => take(`videos/session/${m.still}.webp`))); // the pages under the story (travelling/Page.jsx)
 Object.values(MORE).flat().flatMap((part) => [part.draw, ...(part.steps || []).map((step) => step.draw)]).filter(Boolean).forEach((draw) => ['', '-start'].forEach((which) => take(`wider/${draw}${which}.webp`))); // and their small drawings
+for (const name of readdirSync(resolve(site, 'public/travelling/clips'))) take(`travelling/clips/${name}`); // the pictures of the toolbox's clips
+// (The clips themselves where they are light enough for a preview; Page.jsx shows the picture for the others.)
+for (const clip of Object.values(MORE).flat().flatMap((part) => (part.kind === 'clip' ? part.clips || [part] : []))) { const path = clip.src.replace(/^\//, ''); if (existsSync(resolve(site, 'public', path)) && statSync(resolve(site, 'public', path)).size < 20e6) take(path); }
 for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(`travelling/places/${name}`); // the story's places as pictures, in the contents
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)

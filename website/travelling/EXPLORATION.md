@@ -26,8 +26,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **One site (284):** is a page that comes up under the film what you meant by "flow out of this story"? And the contents as the story with its pages beside it? Substance is on one page so far ("How do we start?", the fourteen steps);
-  the others have their short answer, the four units, the sheets and their sources, and get more as the other session writes it.
+- **One site (284 to 288):** is a page that comes up under the film what you meant by "flow out of this story"? All 21 pages have their substance now, with real
+  clips, the small drawings and the sheets on them; the contents is the story in pictures.
+- **The old toolbox (288):** `website/wider/OLD-TOOLBOX.md` lists what is still only there and needs you: the PowerPoint that compares care to Formula 1 (offer it
+  or not?), "Join the Neoflix network" (what does joining mean, who answers?), the sample protocol's legal lines (Dutch rules; somebody from legal), the guideline
+  as one large figure (to be drawn again).
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
@@ -106,6 +109,16 @@ story's lines with pages beside them, reads as the story itself once every place
 (eleven places, one moment each, chosen by hand, none with a photograph of somebody real; `film-strip.mjs` got `--plain` and writes .webp) into
 `public/travelling/places/`, about 20 kB each; the contents shows them, and a picture leads to that place in the film. **Seen:** at 927 and on the phone it is a
 storyboard down the left with what there is to read beside it. **Kept.** Make the pictures again when a scene changes.
+
+### 288. The old toolbox's clips, and two pages it still had (2026-12-27)
+
+The wider site's session went through all 74 pages of the old toolbox (`wider/OLD-TOOLBOX.md`: where each went, what is still only there, what was left on
+purpose). Two subjects were nowhere: they are pages now, and have their place in the order ("How do you keep it going?" after "How do we start?"; "What else
+can you use it for?" under "Your turn to teach", which has its own page with it, and its picture in the contents). And three real clips: the GoPro switched
+on, the glasses put on, twice. **Built:** kind `clip` (`more.js`, `Page.jsx`): a row of clips, each its picture (`public/travelling/clips/`) until somebody
+plays it, nothing fetched before; in "What do you record?" right under the equipment. **Seen:** at 927 three beside each other, on the phone one under the
+other. The preview has the two light ones; the third (48 MB) shows its picture there and says that it plays on the site. **Kept.** Not built: a file to
+download (the PowerPoint), until the owner has decided about it.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

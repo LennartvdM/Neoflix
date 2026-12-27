@@ -24,6 +24,7 @@ export const MOMENTS = {
   together: ['together', 15],
   packet: ['packet', 15],
   wider: ['wider', 15],
+  teach: ['teach', 15],
   units: ['units', 15],
   fork: ['fork', 15],
   yours: ['yours', 15],

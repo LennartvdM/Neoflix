@@ -135,6 +135,14 @@
 .trv-pg__steps.panels li > b { align-self: center; }
 .trv-pg__steps.panels li > span { grid-column: 1 / -1; }
 
+/* Real clips out of the toolbox, each with a line under it. */
+.trv-pg__clips > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.trv-pg__clips figure { border-radius: 16px; overflow: hidden; background: #fff; }
+.trv-pg__clips :is(video, img) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #dfe8f6; }
+.trv-pg__clips figcaption { padding: 10px 14px 13px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.trv-pg__clips figcaption small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); }
+.trv-pg__clips .trv-pg__small { margin-top: 10px; }
+
 /* What was said in the session, as the subtitles have it. */
 .trv-pg__said-there dl { display: grid; gap: 10px; padding: 18px 22px 20px; border-radius: 16px; background: #fff; }
 .trv-pg__said-there dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; }

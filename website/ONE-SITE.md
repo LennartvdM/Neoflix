@@ -54,6 +54,7 @@ more: [
   { kind: 'passage', text, who, from },      // word for word: an open-licence paper, the film's subtitles, the toolbox
   { kind: 'history', name, text },           // what went wrong, and what they did
   { kind: 'dialogue', name, at, lines: [{ who, text }], note },   // what was said in the film, from second `at`
+  { kind: 'clip', name, clips: [{ src, alt, what }] },            // real clips out of the toolbox; each needs public/travelling/clips/<name>.webp
   // any part, and any one step: draw: '<folder>/<act>'              a small living drawing beside it
   { kind: 'text', name, text },
 ]

@@ -17,7 +17,7 @@ const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replac
 const paper = (id) => JSON.parse(read(`website/system/content/readings/${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
 const docs = (dir) => readdirSync(resolve(root, dir), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => read(`${dir}/${f}`)).join('\n');
 const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read('website/system/content/session-film.js') };
-const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'] };
+const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'], clip: ['name', 'clips'] };
 
 const wrong = [];
 let count = 0;
@@ -32,6 +32,8 @@ for (const [slug, more] of Object.entries(MORE)) {
     for (const n of x.from || []) if (!NAMES[n] || !(LINKS[n] || SOURCES[n])) no(`the source ${n} has no name or leads nowhere`);
     for (const d of [x, ...(x.steps || [])].map((y) => y.draw).filter(Boolean)) if (!existsSync(resolve(root, `website/public/wider/${d}.webp`))) no(`no drawing ${d}`);
     if (x.kind === 'table') for (const row of x.rows) if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`);
+    // (A clip has its picture, which is what shows until it plays: public/travelling/clips/<name>.webp.)
+    if (x.kind === 'clip') for (const c of x.clips) { if (!c.what || !c.alt) no(`a clip without words: ${c.src}`); if (!existsSync(resolve(root, 'website/public/travelling/clips', `${c.src.split('/').pop().replace(/\.\w+$/, '')}.webp`))) no(`no picture for ${c.src}`); }
     if (x.kind === 'dialogue') for (const l of x.lines) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
     if (x.kind === 'passage') {
       const [from] = x.from;
