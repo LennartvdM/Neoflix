@@ -60,6 +60,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 267 · An impatient thumb (2026-12-27)
+
+Nothing built. Looked at what opens from the bar on a phone (more controls, "All four": in order, at 700 and at 560 high) and tried 260 with a
+processor two and three times slower, pressing while the film is still being made: twice counts once; there and back is back within a second;
+"Skip to the questions" goes as soon as the film can. Nothing hangs, and in none of them do words come before the walk.
+
 ### 266 · The end has room (2026-12-27)
 
 The sixteen other answers and the end looked at on a phone. The answers are good. At the end the words stood on the button, and under it either
