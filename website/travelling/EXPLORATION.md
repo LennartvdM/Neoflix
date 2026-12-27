@@ -199,6 +199,15 @@ as on the contents. **Built:** each of the two carries the picture of its place 
 Leiden (eight new stills, under the page's own name in `public/travelling/places/`; `travelling-stills.mjs` makes them). **Seen** at 927 and on the phone, on
 a question, a story page and "Your unit": the pictures are small and calm, the titles keep their size, and the three pages of "Your unit" share one picture
 (they are one place). **Kept.** The questions' stills are not used on the contents (there the wall of questions is one picture, and that is what it is).
+
+**A sheet by itself is one sheet of paper (same day).** The wider site's session corrected the sheets after reading them as a data protection officer, a
+staff representative and a parent (they promised things a hospital can't keep), and asked whether the longest still fits one page when printed from within
+a page. **Measured:** it did not. "Print this" gave the proposal three sheets of paper, the agreement and "What you can tell a parent" two each, the first of
+them empty but for the address: the sheet is a box that hides what overflows, and such a box is moved whole to the next sheet of paper and cut there.
+**Built:** by itself a sheet no longer hides overflow, is set in paper sizes (10 pt), fills two even columns, not rows of a grid (a short part beside a
+long one left a hole), and the page's own air round it is gone (that alone still sent the proposal to a second sheet). **Seen** as PDFs: all six on one
+sheet each. `travelling-pages` now prints every sheet by itself and counts. Lesson: I had looked at whole pages on paper in round 290, never at "Print
+this"; a button is a door too.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

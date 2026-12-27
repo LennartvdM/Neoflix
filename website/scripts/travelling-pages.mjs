@@ -103,7 +103,8 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
 }
-// On paper (an A4 sheet between its margins is about 690 px wide): nothing scrolls there, so a table has to fit whole, and the sheet says where it is from.
+// On paper (an A4 sheet between its margins is about 690 px wide): nothing scrolls there, so a table has to fit whole, the sheet says where it is from,
+// and a thing to take along is one sheet of paper by itself.
 {
   const context = await browser.newContext({ viewport: { width: 690, height: 980 } });
   const page = await context.newPage();
@@ -119,6 +120,14 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
     if (got.wide) faults.push(`paper: ${slug}: ${got.wide} table(s) wider than the sheet`);
     if (!got.from || !got.from.includes(`/questions/${slug}`)) faults.push(`paper: ${slug}: the sheet doesn't say where it is from`);
     if (got.bar) faults.push(`paper: ${slug}: the bar prints`);
+    // Each thing to take along, printed by itself ("Print this", Page.jsx printOnly): one sheet of paper, also the longest.
+    for (const id of await page.$$eval('.trv-pg__sheet', (all) => all.map((one) => one.id))) {
+      await page.evaluate((id) => { document.getElementById(id).classList.add('prints'); document.querySelector('.trv-pg').dataset.prints = ''; }, id);
+      const paper = await page.pdf({ format: 'A4', margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
+      const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of paper`);
+      await page.evaluate((id) => { document.getElementById(id).classList.remove('prints'); delete document.querySelector('.trv-pg').dataset.prints; }, id);
+    }
   }
   await context.close();
 }
