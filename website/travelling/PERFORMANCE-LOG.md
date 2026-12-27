@@ -8,7 +8,33 @@ say much about filling in, too little about triangles, and nothing about how a p
 
 - One screenshot from the Galaxy A25: open the measured preview (or `/travelling?perf`), walk through the story, tap the line under the name, press
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
+- Beside a page the small film is drawn 20 times a second on a phone while one reads. Is that calm, or choppy? (round 23)
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
+
+## 23 · The film beside a page: a strip, and fewer pictures (2026-12-27)
+
+**With the story's round "the story stays in the window"** the film is always to be seen while somebody reads, small, in a strip above the page or beside it. So the rest of round 16 (nothing drawn under the paper) is gone, and round 18 (fewer points) with it.
+**Expected,** from that session: drawing only the strip, a fifth of the window, saves most of it.
+
+| ms a frame, in software | whole window | only the strip |
+| --- | --- | --- |
+| phone, `what-it-costs` / `the-room` | 111 / 150 | 93 / 135 |
+| wide, `what-it-costs` / `what-changed` | 302 / 338 | 279 / 294 |
+
+(From one run to the next these differ by as much as a fifth, and with them the points a machine gives up.) A tenth or so: it is not the window that takes long but who is in it, their shadows and what is on the screens. **Kept** (`bares`, `stage.js`; `strip`, `cel.js`): the camera looks only there, and the sheet it is drawn on is as large as that.
+
+**What does help: fewer pictures.** It is a bookmark there (the owner: "mainly cosmetic"). Once everybody is where they were going and nobody points at it: 20 a second on a phone, 30 elsewhere (`QUIET`, `Film.jsx`). Counted, with drawing itself left out:
+
+| pictures a second | reading | pointing at it | walking on | page shut |
+| --- | --- | --- | --- | --- |
+| phone | 20 (was 60) | | 60 | 60 |
+| wide | 30 (was 60) | 60 | 58 | 41 |
+
+(A phone that does not get to 20 there gains nothing by it.)
+
+**Compared:** four places, whole pages, old beside new: the same. All pages in both windows, the four ways of opening.
+
+**For the owner:** does it look choppy, the small film beside a page, on the phone? `QUIET.light` is the one number.
 
 ## 22 · The opening as a plain picture (2026-12-27)
 

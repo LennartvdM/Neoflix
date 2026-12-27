@@ -120,12 +120,15 @@ export function drawn(renderer) {
     lines: true,
     /**
      * `part`: only that much of the target, or of the window, is looked at ([x, y, w, h], in parts of it).
+     * `strip`: only that of the window is there at all ([x, y, w, h] in real px, from the top left; the camera sees that much too).
      * `much`: of the line. A picture held before everything (headcam.js) has its own; what is behind that shows none.
      */
-    render(scene, camera, target = null, part = null, much = 1) {
+    render(scene, camera, target = null, part = null, much = 1, strip = null) {
       renderer.into = target; // (what is drawn in between is drawn on a sheet they all share: the motion logger asks for whom)
       if (target) size.set(target.width, target.height);
       else renderer.getDrawingBufferSize(size);
+      const high = size.y;
+      if (strip) size.set(strip[2], strip[3]);
       // Also without the lines: what was looked at last is somewhere else by now, and the rest would be black.
       const only = (on) => {
         on.scissorTest = !!part;
@@ -152,7 +155,10 @@ export function drawn(renderer) {
       u.ink.value.set('#3f51a5');
       if (!target) u.ink.value.convertLinearToSRGB();
       renderer.setRenderTarget(target);
+      const by = renderer.getPixelRatio();
+      if (strip) renderer.setViewport(strip[0] / by, (high - strip[1] - strip[3]) / by, strip[2] / by, strip[3] / by);
       renderer.render(page, eye);
+      if (strip) renderer.setViewport(0, 0, renderer.domElement.width / by, high / by);
       if (target) return;
       frames += 1;
       drops(STALE.ever);

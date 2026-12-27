@@ -57,7 +57,8 @@ const settled = async () => {
 const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
-const SHRINKS = 900; // (ms) the page has come up by then, and the film is as small as it gets: before that nothing is taken from it
+const QUIET = { light: 20, else: 30 }; // pictures a second, then
+const LIES = 1000; // (ms) the page has come to rest by then (page.css), and the picture has glided to its place beside it
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
@@ -202,8 +203,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const placedRef = useRef(placed);
   placedRef.current = placed;
   const wasRef = useRef(null);
-  const smallRef = useRef({ is: 1, since: 0 }); // above a page it stands there small (Travelling.jsx, `small`)
-  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current * smallRef.current.is, placed());
+  const bareRef = useRef({ key: '', since: 0 });
+  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current, placed());
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
@@ -336,20 +337,23 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
       if (perf?.busy) return void (last = lasted = 0);
+      // Beside a page somebody is reading, once everybody is where they were going and nobody points at them: fewer pictures a second will do. It keeps a phone cool.
+      const { bare, lean, point } = flightRef.current;
+      const quiet = !!bare && !lean && !point && now - bareRef.current.since > LIES && !glideRef.current && stageRef.current.arrived(timeRef.current);
+      if (quiet && last && now - last < 1000 / (isLight() ? QUIET.light : QUIET.else) - 6) return;
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       timeRef.current += step * flightRef.current.pace;
       // A machine that cannot keep up gives something up (pace.js).
       // Before it is drawn: another size empties the canvas.
-      const small = smallRef.current;
-      const { small: asks = 1 } = flightRef.current;
-      if (asks === small.is) small.since = 0;
-      else if (asks > small.is || now - (small.since ||= now) > SHRINKS) {
-        smallRef.current = { is: asks, since: 0 };
-        fitRef.current();
-      }
-      const gives = step && paceRef.current(step);
+      // With a page open only a strip of it is to be seen (Travelling.jsx, `bare`). More, or another one: at once, and all of it. Less: once the page lies still.
+      const key = bare ? `${bare.x} ${bare.y} ${bare.w} ${bare.h}` : '';
+      if (key !== bareRef.current.key) {
+        bareRef.current = { key, since: now };
+        stageRef.current.bares(null);
+      } else if (bare && now - bareRef.current.since > LIES) stageRef.current.bares(bare);
+      const gives = step && !quiet && paceRef.current(step);
       if (gives) {
         givesRef.current = gives;
         if (ratioRef.current !== gives.ratio) {
