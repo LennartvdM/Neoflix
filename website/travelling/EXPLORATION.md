@@ -63,6 +63,29 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 283 · Her head (the owner, 2026-12-27)
+
+"Sometimes assets go missing, not consistently. The nurse who pushes the eager one away first slide often lacks her head, completely. On mobile." It was so everywhere, and it was ours: since 25 December (b1e23e1) a hand goes
+round a head (`hold` in acting.js), in three directions; where she looks went through that same `hold`, with two. That gave no number, and where that is nothing is drawn: no head, no hands, from the moment she sees the
+eager one until she is back, and that only in the piece they do now and then after half a minute. Where somebody looks has its own now (`gaze`).
+New: `scripts/travelling-present.mjs` (`--phone`) plays 69 minutes of film and asks of everything in every picture whether it is somewhere, and of everybody whether their head is on them. It finds the old fault; now there is none.
+**Learned:** what is nowhere gives no error, overlaps nothing and is in nobody's head: every check there was said "all good". Three times in a row now (281, 282) it was what is *not* there that nobody asked about.
+
+Also: the sweep knows the preview's window (927x640) and says it of a label that is only half there; and the cards at the end ("The questions your unit will meet") are higher in a window that is not so wide, so question and answer both fit.
+
+### 282 · Two names that were missing (2026-12-27)
+
+The last four places looked at for a minute. "Melbourne" was as good as gone under the four units, and "Everyday care." altogether over the third room. A label fades before the frame cuts it off, and for that
+the width of its *box* was taken, that of a label on two lines; with the larger letters of 278 the box grew past the edge and the short words went with it. A label is now as wide as its words
+(`--most`, `--room` in travelling.css), and fades over the last 24 pixels, not 60. "Everyday care." was only half there at 1440 wide too, so that is older than 278.
+**Learned:** the words check counts what overlaps and what is outside; what isn't there at all it does not miss. Measured now: how visible each label is, in five windows.
+
+### 281 · Who stays a minute (2026-12-27)
+
+Twelve places of the story for a minute, a picture every twenty seconds (not "On film", and "The four units" and the wall only their first): everybody keeps doing something of their own. One fault: in "Then others want to do it too" the way on lay over the front row. The picture stands
+a little higher there now. Under the button at the other fourteen, in two windows: at most the ring or the edge of a rug, nobody.
+**Learned:** the film's canvas read outside its own frame is empty, and says 0 everywhere. A measure that finds nothing anywhere is to be tried on something that is there.
+
 ### 280 · All 32 answers side by side (2026-12-27)
 
 In the preview's window, after the larger letters. Two faults. Over Leiden's three ticks it said "Before recording.After it.Before a session.", one sentence: they do not overlap, so no check says so. A label

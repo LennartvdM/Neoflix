@@ -41,7 +41,7 @@
 import * as THREE from 'three';
 import { FIRST } from '../ring.js';
 import { HEAD, INK, ROLE, ball, clamp, clay, ease, glow, grow, hoop, mesh, mix, person, pill, seg, slab, span, v3 } from '../kit.js';
-import { grasp, hold, poses } from '../acting.js';
+import { grasp, gaze, hold, poses } from '../acting.js';
 import { SCREEN_DEEP } from '../hero.js';
 import { jumps, steps } from '../handheld.js';
 import { glances, improv } from '../improv.js';
@@ -621,7 +621,7 @@ export default function moment({ scene }) {
         const acted = rest ? jumps(hand, [[9.4, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 }) : jumps(now, [[0, hands], [1.2, face], [2.5, hands], [4.15, at(p, NEAR, -0.15)], [4.5, at(p, NEAR, 0.1)], [4.95, at(p, NEAR, -0.4)], [5.4, at(p, NEAR, 0.1)], [6.3, hands], [7.15, at(p, SCOPE)], [9.5, hands], [10.0, at(p, ASKS, 0.1)], [11.0, at(p, HOLDS)], [11.6, at(p, ASKS)], [12.2, at(p, HOLDS)], [14.4, hands], [15.4, at(p, ASKS)], [16.6, at(p, HOLDS)], [17.2, hands]], { pace: 8, loose: 0.7 });
         const freely = rest ? glances(now, [hands, at(p, SCOPE), him, face, hands, him], { seed: 33, every: [1.8, 5] }) : acted;
         const off_ = rest ? Math.min(1 - span(hand, 9.5, 10.0, 16.9, 17.35), seg(now, DONE, DONE + 0.7)) : 0;
-        const eyes = goes && hold([0, 0.12], [[Math.max(goes.see, goes.pushes), at(p, guy, 0.05)], [goes.us, at(p, cam, -0.05)]]);
+        const eyes = goes && gaze([0, 0.12], [[Math.max(goes.see, goes.pushes), at(p, guy, 0.05)], [goes.us, at(p, cam, -0.05)]]);
         const shakes = goes ? 0.32 * goes.no * Math.sin(act.k * 14) : 0; // the head: no
         const [look, down] = [mix(acted[0], freely[0], off_), mix(acted[1], freely[1], off_)].map((v, i) => (goes ? mix(v, eyes[i], busy) + (i ? 0.75 * goes.pushes : shakes) : v)); // (pushing: head down)
         const { size, in: k } = comes(0);

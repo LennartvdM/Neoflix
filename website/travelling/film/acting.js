@@ -49,6 +49,8 @@ export function grasp({ x, y = 0, z, turn = 0, lean = 0, roll = 0, tall = 1 }, t
   return asDrawn(at.set(...to).applyMatrix4(stand.matrix.invert()).divideScalar(size).toArray());
 }
 export const hold = (rest, holds) => holds.reduce((h, [k, to]) => (k > 0.001 ? past(h, to, k, Math.sign(rest[0])) : h), rest);
+/** The same for where somebody looks: [sideways, down]. (Not `hold`: a hand goes round a head, in three directions; with two there came no number out, and the whole head was gone.) */
+export const gaze = (rest, looks) => looks.reduce((h, [k, to]) => h.map((v, i) => mix(v, to[i], k)), rest);
 /**
  * From the one place to the other (as a scene writes them), `k` of the way, and not through their own head: where the straight
  * way would, it is a bow, by the front and by the hand's own side (`side`). Everybody's head became that large that nearly
