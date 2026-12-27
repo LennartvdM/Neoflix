@@ -73,7 +73,7 @@ function AppShell() {
     return (
       <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
         <ErrorBoundary>
-          <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#cfd9e8' }} />}>
+          <Suspense fallback={document.getElementById('trv-first') ? null : <div style={{ position: 'fixed', inset: 0, background: '#cfd9e8' }} />}>
             <Travelling />
           </Suspense>
         </ErrorBoundary>

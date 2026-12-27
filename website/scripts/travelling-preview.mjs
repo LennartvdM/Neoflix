@@ -16,6 +16,7 @@
  *
  * Not part of build.sh; nothing on the site uses it.
  */
+import { FIRST } from '../travelling/first.js';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,9 +128,12 @@ ${styles}
 .trv { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .trv.flow { padding: 0; }
 </style>
+${FIRST.head}
 </head>
 <body>
-<div id="root"></div>${perf ? '\n<script>window.__PERF = true;</script>' : ''}
+${FIRST.ground}
+<div id="root"></div>
+${FIRST.words}${perf ? '\n<script>window.__PERF = true;</script>' : ''}
 <script type="module" src="${page.path}"></script>
 </body>
 </html>

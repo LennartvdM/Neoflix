@@ -5,6 +5,7 @@ import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
 import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
+import { firstGoes } from './first.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
 
 /**
@@ -315,6 +316,11 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
     const timers = cues.map((at, n) => setTimeout(() => pass(n + 1), Math.max(at, 0) * 1000));
     return () => timers.forEach(clearTimeout);
   }, [name, lit, shown, still]);
+  // What stood in the page before there was any code (first.js).
+  const heard = name === 's:0' && shown ? cue >= 1 : null;
+  useLayoutEffect(() => {
+    if (heard !== false) firstGoes(heard);
+  }, [heard]);
   if (!shown) return null;
   return (
     <>

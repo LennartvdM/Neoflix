@@ -49,6 +49,7 @@ import {
   doiUrl,
 } from '../pages/publications/records.js';
 import legacySlugMap from '../pages/toolbox/legacySlugMap.js';
+import { FIRST } from '../travelling/first.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -444,7 +445,7 @@ async function main() {
     // duplicate-content signal.
     if (meta.canonical === canonicalUrl(routePath)) sitemapPaths.push(routePath);
     let html = applyMeta(template, meta);
-    if (routePath === '/travelling') html = html.replace('  </head>', `${film}  </head>`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
+    if (routePath === '/travelling') html = html.replace('  </head>', `${FIRST.head}\n${film}  </head>`).replace('<div id="root"></div>', `${FIRST.ground}\n    <div id="root"></div>\n    ${FIRST.words}`).replace('/fonts/montserrat-latin.woff2', '/fonts/space-grotesk-latin.woff2');
     if (routePath === '/') {
       html = withJsonLd(html, siteJsonLd());
     } else if (routePath === '/publications') {

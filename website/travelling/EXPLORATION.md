@@ -63,6 +63,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 276 · The first sentence before any code (2026-12-27)
+
+Opened over a slow line (1.6 Mbit/s), and with parts that do not come. Without the opening's video the film builds itself, without the film there is the map with its cards: good. But
+until all the code was there the window was white: more than four seconds. Now the ground is in the page itself, and on a phone held upright the first sentence too, exactly where the page puts it
+(`first.js`; within half a pixel on four phones), to be read within two. Its own words take over from one picture to the next. A link to a place gets the ground only.
+**Dead end:** letting the two lie over each other for a second while the real ones come up: the letters look bold. (No script in the page: the site allows none.)
+In the preview too.
+
 ### 275 · Larger letters on the phone (2026-12-27)
 
 Android can be set to larger letters. Imitated at 1.3 times (Chromium's own switch for it, and the style a browser would apply): five places, the same as ever, nothing runs out of its place.

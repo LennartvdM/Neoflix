@@ -10,6 +10,7 @@ import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
+import { firstGoes } from './first.js';
 import {
   LYING,
   STAGE,
@@ -1269,6 +1270,8 @@ export default function Travelling() {
     return left.q === linked.q && left.u === linked.u ? left : null;
   });
   useEffect(endWalk, []);
+  // What stood in the page before there was any code: who goes away, or gets no words in a picture, does not take it along (else: Words.jsx).
+  useEffect(() => () => firstGoes(false), []);
   const [state, dispatch] = useReducer(reducer, null, () => back || init(linked || START, (!linked || linked.s != null) && !isList()));
   // Arriving: the stations rise round the one you start on and the
   // tracks lay themselves out from it.
@@ -1322,6 +1325,9 @@ export default function Travelling() {
   // The film is on, and the map veiled where it plays, unless you have
   // stepped back to look at the map itself.
   const filmed = !flow && !published && !wide && !noFilm;
+  useEffect(() => {
+    if (!filmed) firstGoes(false);
+  }, [filmed]);
   // With the film you step back out of its building; without it, over the map.
   const outside = wide && !noFilm;
   const overMap = wide && noFilm;
