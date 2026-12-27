@@ -6,7 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Twelve questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Thirteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
@@ -30,6 +30,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 64 · Read by the colleague it's for
+
+- A sceptical charge nurse and an attending who has to decide, with eight questions of their own. Expected remarks on the wording; the real ones were about what wasn't there.
+- Not answered: "what do I tell a parent?" (we listed what they'd ask, and no words), "will this be used against me?" (we said to put it on paper, and didn't supply the paper), "we have a session on Thursday", and what to do when there's less room for it. The proposal had no evidence, no total hours and no moment to stop.
+- Made: two sheets, **What you can tell a parent** and **An agreement with the staff**; "If your first one is this week", with what has to be there and what can wait; "When there's less room for it"; the proposal completed. Where there is no source the page says that it's our own suggestion.
+- 63 to 77 percent: went to the study itself. 42 births before, 170 after, other recording equipment, and a reviewer who knew the period. It's on the page now, since a head of department will ask.
+- Their list of phrases that sound slick is mostly the story's short answers; passed on. Five of mine rewritten.
+- For Veerle: how many parents were in den Boer's study (couldn't be opened from here).
+- Taught: facts checked and convincing are still two different things. The next check of a page is with a question somebody has, not with a source.
+- **Kept.**
 
 ### 63 · On the contents page
 

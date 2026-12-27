@@ -1,6 +1,6 @@
 # Questions for Veerle
 
-Twelve things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
+Thirteen things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
 
 ---
 
@@ -15,19 +15,20 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 3. The session in the film: was it a real one, or was it (partly) acted for the film? We would like to say so on the page.
 4. Who covers the beds during a session, and are the chair's two to three hours paid time?
 5. Has there ever been a recording of a serious incident, and what happened to it?
-6. One paper says 47 procedures were recorded, another 48. Which is right?
+6. How many parents took part in the study in which they watched the recordings (den Boer, 2021)? We quote what they said, and would like to say how many they were.
+7. One paper says 47 procedures were recorded, another 48. Which is right?
 
 **About the others**
 
-7. Vienna: their page in the toolbox says that parents aren't asked beforehand but can opt out. Your paper with Vienna says that consent was obtained before recording. Which is right, or was that only for the study?
-8. The Neoflix network: does it exist, and how does a unit join?
-9. The pictures from Melbourne in the toolbox show a newborn in full view. Do we have permission to use them on other pages?
-10. After the joint session on intubation, who took over whose face masks? Section 3.3 of the paper says Leiden did, and Table 1 says Vienna did.
+8. Vienna: their page in the toolbox says that parents aren't asked beforehand but can opt out. Your paper with Vienna says that consent was obtained before recording. Which is right, or was that only for the study?
+9. The Neoflix network: does it exist, and how does a unit join?
+10. The pictures from Melbourne in the toolbox show a newborn in full view. Do we have permission to use them on other pages?
+11. After the joint session on intubation, who took over whose face masks? Section 3.3 of the paper says Leiden did, and Table 1 says Vienna did.
 
 **About the text**
 
-11. "This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website." Is that right, and complete?
-12. We wrote a new, plainer introduction to each of your six papers, which also says what the study can't tell. Would you like to look at them? They would only replace the current ones if you want that.
+12. "This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website." Is that right, and complete?
+13. We wrote a new, plainer introduction to each of your six papers, which also says what the study can't tell. Would you like to look at them? They would only replace the current ones if you want that.
 
 ---
 
