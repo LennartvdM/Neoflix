@@ -134,6 +134,16 @@ a recording watch it first with the session's *chair*, not "our coordinator" (pa
 with faces after use" (the unit's own page says so; paper 4 says "at the end of the project": the page under it gives both, and it is a question for Veerle),
 and the aside about AI (the owner's own thought, and it says so in the code). Not in Leiden's answer to "What do you record?": the eye-tracking glasses; they
 are in the table on the page under it.
+
+### 290. A page, on paper (2026-12-27)
+
+ONE-SITE.md says a page is one "one can read, find and print"; nobody had printed one. **Seen first** (three pages as PDF): it came out readable, but the
+table of what the units use lost its last column (on screen it scrolls; paper doesn't), cards, drawings and steps were cut in two by the edge of a sheet, a
+heading stood alone at the bottom, the clips showed their play buttons, and no sheet said where it was from. **Built** (`page.css`, print): tables take the
+sheet's width, smaller; nothing that is one thing is cut, a heading stays with what follows; no play buttons; no "On this page", no old-toolbox list; and one
+small line on top: "Neoflix · www.neoflix.care/questions/…". **Seen:** six sheets for "What do you record?", every table whole, the drawings whole. Half a
+sheet stays white where the four units move on together: left so. `travelling-pages` now also opens every page as paper (tables fit, the line is there, the
+bar is not). **Kept.**
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

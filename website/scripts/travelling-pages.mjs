@@ -66,6 +66,25 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
 }
+// On paper (an A4 sheet between its margins is about 690 px wide): nothing scrolls there, so a table has to fit whole, and the sheet says where it is from.
+{
+  const context = await browser.newContext({ viewport: { width: 690, height: 980 } });
+  const page = await context.newPage();
+  await page.emulateMedia({ media: 'print' });
+  for (const slug of ORDER) {
+    await page.goto(`${base}/questions/${slug}/`);
+    if (!(await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => null))) { faults.push(`paper: ${slug}: no page`); continue; }
+    const got = await page.evaluate(() => ({
+      wide: [...document.querySelectorAll('.trv-pg__table table')].filter((t) => t.getBoundingClientRect().right > window.innerWidth + 1).length,
+      from: getComputedStyle(document.querySelector('.trv-pg__printed')).display !== 'none' && document.querySelector('.trv-pg__printed').textContent,
+      bar: getComputedStyle(document.querySelector('.trv-pg__crumb')).display !== 'none',
+    }));
+    if (got.wide) faults.push(`paper: ${slug}: ${got.wide} table(s) wider than the sheet`);
+    if (!got.from || !got.from.includes(`/questions/${slug}`)) faults.push(`paper: ${slug}: the sheet doesn't say where it is from`);
+    if (got.bar) faults.push(`paper: ${slug}: the bar prints`);
+  }
+  await context.close();
+}
 await browser.close();
-console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows, all good`);
+console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);
 process.exit(faults.length ? 1 : 0);
