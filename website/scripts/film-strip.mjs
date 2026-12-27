@@ -12,13 +12,14 @@
  * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
  * `--thrift`: as on a machine that cannot keep up (film/pace.js). Take `--step 0.034` with it.
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
+ * `--plain`: no seconds written in the pictures. And an `<out>` that ends in .webp is written as one (scripts/travelling-stills.mjs).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
  * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -39,6 +40,7 @@ const points = opt('point', '').split(',').filter(Boolean).map((one) => { const 
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
+const plain = args.includes('--plain') && args.splice(args.indexOf('--plain'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
   const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : 'start';
@@ -78,7 +80,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
           const x = (n % ${cols}) * ${w}, y = Math.floor(n / ${cols}) * ${h};
           const g = c.createRadialGradient(x + ${w * 0.6}, y + ${h * 0.1}, 0, x + ${w * 0.5}, y + ${h * 0.5}, ${w * 0.8}); g.addColorStop(0, '#eef4fc'); g.addColorStop(1, '#d0ddec');
           c.fillStyle = g; c.fillRect(x, y, ${w}, ${h}); c.drawImage(canvas, x, y);
-          c.fillStyle = '#55597a'; c.font = '13px sans-serif'; c.fillText(t.toFixed(2) + ' s', x + 10, y + 20);
+          if (${!plain}) { c.fillStyle = '#55597a'; c.font = '13px sans-serif'; c.fillText(t.toFixed(2) + ' s', x + 10, y + 20); }
         }
         return { calls: stage.renderer.info.render.calls, triangles: stage.renderer.info.render.triangles, ms: Math.round(took.reduce((a, b) => a + b, 0) / took.length) };
       };`,
@@ -100,7 +102,8 @@ await page.goto('http://film.test/');
 await page.setContent(`<body style="margin:0"><canvas id="sheet" width="${cols * w}" height="${Math.ceil(at.length / cols) * h}"></canvas></body>`);
 await page.addScriptTag({ content: result.outputFiles[0].text });
 const info = await page.evaluate(([p, t, o]) => window.shoot(p, t, o), [plan, at, points]);
-await page.locator('#sheet').screenshot({ path: out });
+if (out.endsWith('.webp')) writeFileSync(out, Buffer.from((await page.evaluate(() => document.getElementById('sheet').toDataURL('image/webp', 0.86))).split(',')[1], 'base64'));
+else await page.locator('#sheet').screenshot({ path: out });
 await browser.close();
 console.log(out, info, wrong.length ? `\n✗ ${[...new Set(wrong)].join('\n✗ ')}` : 'no errors');
 process.exit(wrong.length ? 1 : 0);

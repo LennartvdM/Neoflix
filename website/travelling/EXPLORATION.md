@@ -98,6 +98,14 @@ belong in the new page, beside what they tell, and that four steps with a drawin
 gloves are two by two, at 1440 four in a row, on the phone one under the other as stills (a second moving picture beside the film is much for it). They play in
 the preview too. **Kept.** The first try had four narrow columns at 927: the people were too small to read, and the number floated over the picture.
 Merged with it: "What does it cost?", "What changed?" in words, performance 17 (the page's HTML names the page's code first, the film's after).
+
+### 287. The contents is the story, in pictures (2026-12-27)
+
+All nineteen pages have their material now (the wider site's session; merged, with performance 18 and 19). **Expected:** that the contents, which was the
+story's lines with pages beside them, reads as the story itself once every place is a picture out of the film. **Built:** `scripts/travelling-stills.mjs`
+(eleven places, one moment each, chosen by hand, none with a photograph of somebody real; `film-strip.mjs` got `--plain` and writes .webp) into
+`public/travelling/places/`, about 20 kB each; the contents shows them, and a picture leads to that place in the film. **Seen:** at 927 and on the phone it is a
+storyboard down the left with what there is to read beside it. **Kept.** Make the pictures again when a scene changes.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
