@@ -28,6 +28,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 56 · The last eight, and every page has its material
+
+- Written in one go, since most of what they rest on had been read by now; then all eight looked at side by side under the film.
+- Best find: the table in the Leiden and Vienna paper, which the reading on this site leaves out. Seven differences with what each unit did and what changed, six that stayed, and how they went about it. On the masks the paper contradicts itself, and the page says so.
+- "How the four compare" is one table now, seven rows for four units.
+- Dropped after looking: a table of the half hour (the film's moments and the sheet for the chair already tell it), two quotes that repeated the answer, half a paragraph in five answers. In its place on the session page: three exchanges from the film.
+- **Kept.** All nineteen questions have something to use now. Next: read them all in the story's order, as a visitor would, and look for what is said twice and what is missing.
+
 ### 55 · Four pages on consent and privacy
 
 - The drawings of "What changed" are back, on its page under the film (`draw` on a part or a step). `wider-more` checks that each exists.

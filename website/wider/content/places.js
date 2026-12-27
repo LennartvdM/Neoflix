@@ -70,7 +70,7 @@ export const PLACES = {
 
 At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. Over nine months they noted 120 points there. Most were differences between colleagues that could be passed on as tips, and ten led to a change in a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
 
-The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too: consent, access, how long recordings are kept, and what happens after an incident.
+The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too.
 
 We also suspect that it’s difficult to keep going if people have to do it on top of everything else, although nobody has really looked into that.`,
     open: 'What makes a unit stop, since everything we know comes from four that kept going.',
@@ -135,13 +135,13 @@ In practice error is a smaller part of it than you might expect. Of the 120 poin
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `In Leiden you’re asked before anything is recorded, and you can say no at any point after that. You watch the recording with the chair of the session first, who is a doctor or nurse from the unit, and then decide whether it can be shown. If you’d rather not, it isn’t used, even when the others in it have no objection.
+    text: `In Leiden nothing is recorded or shown without you agreeing to it, and you can still say no when you’ve seen it. If you’d rather not, it isn’t used, even when the others in it have no objection.
 
 Several of the staff there had been nervous beforehand, but in the interviews all of them said that they forgot about the camera once they were working. During the session they were mainly there to explain what the camera hadn’t caught. What they took away from it was often something practical, such as a habit they hadn’t been aware of, or a colleague asking about a technique they used.
 
 Nurses in particular said that it helped to have attended a few sessions before being recorded themselves. If there aren’t any where you work yet, [the film](/questions/a-session) gives an idea.
 
-It’s a little different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time. Since every hospital arranges this in its own way, you may want to ask [who has access to a recording and when it’s deleted](/questions/kept-for), and whether it has been agreed that they won’t be used for assessment.`,
+It’s a little different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
   },
@@ -211,7 +211,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
   },
   'the-family-sees-it': {
     title: 'Can the family see it too?',
-    text: `In Leiden and Vienna they can. In Leiden the first minutes after birth are reviewed with the parents, and because the hands-only recording is part of the medical record they can ask for a copy of it as well. Melbourne doesn’t share recordings with parents, and neither does one of the hospitals in Philadelphia.
+    text: `In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.
 
 If you’re concerned that it might lead to complaints, the experience in Leiden has been rather the opposite. Parents who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong.
 
@@ -256,7 +256,7 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
     title: 'Can two units watch together?',
     text: `Leiden and Vienna have done it five times, in online sessions of half an hour to an hour. Each time they picked one procedure, compared their guidelines beforehand, and then watched a recording from either side.
 
-What they saw went beyond what was in the guidelines, for instance in how much attention there was for a baby’s comfort. They noted nineteen relevant differences, of which seven led to a change or a new insight. Vienna now uses CO₂ detectors more often at intubation, for example, and Leiden changed the way it cuts the cord when placing an umbilical line, so that the clamp stays out of the sterile field. In the other cases both kept doing what they did, such as suturing or taping the tube.
+What they saw went beyond what was in the guidelines, for instance in how much attention there was for a baby’s comfort. They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.
 
 The recordings were anonymised and only shared on screen, so they never left the hospital. It did take a fair amount of organising, and both units already had years of experience with their own sessions, so it’s probably something for later.`,
     open: 'Whether the changes lasted, and whether it works for units with less experience.',
@@ -295,6 +295,7 @@ export const LINKS = {
   'Toolbox 13.1': '/toolbox/level-2-in-action/13.1-the-neoflix-approach',
   'Toolbox 13.2': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.1-protocol-or-equipment-adjustment',
   'Toolbox 13.4': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.4-development-of-training-programs-or-educational-material',
+  'Toolbox 18': '/toolbox/level-3-growth/18.-expanding-your-video-program',
   'Toolbox 9': '/toolbox/level-2-in-action/9.-after-the-intervention',
 };
 
@@ -307,5 +308,5 @@ export const NAMES = {
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
   'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
   'Toolbox 13.1': 'Toolbox: what to do with a point', 'Toolbox 13.2': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.4': 'Toolbox: training that came out of it',
-  'Toolbox 10': 'Toolbox: watching it first', 'Toolbox 11.3': 'Toolbox: tasks of the chair',
+  'Toolbox 18': 'Toolbox: together with another unit', 'Toolbox 10': 'Toolbox: watching it first', 'Toolbox 11.3': 'Toolbox: tasks of the chair',
 };

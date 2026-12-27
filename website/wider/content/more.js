@@ -577,4 +577,231 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['FAQ'],
     },
   ],
+  'two-units': [
+    {
+      kind: 'table', name: 'Seven differences that led to something',
+      heads: ['', 'Leiden', 'Vienna', 'What changed'],
+      rows: [
+        ['Checking the position of the tube', 'A CO₂ detector, always', 'A CO₂ detector only when in doubt', 'Vienna uses it more often.'],
+        ['Face masks', 'One brand', 'Another', 'One of the two took over the other’s. The paper isn’t consistent about which.'],
+        ['Comfort during MIST or LISA', 'Sucrose and facilitated tucking, and propofol fairly soon', 'Sucrose and facilitated tucking, and a sedative only if needed', 'Leiden has trained its staff in comfort measures, since January 2024.'],
+        ['The cord clamp in the sterile field', 'The cord is pulled through a drape, with the clamp on it', 'Several small drapes round the cord', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.'],
+        ['Where the tip of an umbilical line is', 'Ultrasound', 'Mostly X-ray', 'Vienna trains junior staff in ultrasound, and has made a guideline.'],
+        ['Where the tip of a PICC is', 'Ultrasound was still being introduced', 'The same', 'Both use ultrasound more often.'],
+        ['Set-up for cord clamping in theatre', 'The baby on its back, the trolley parallel to the mother', 'The baby on its side, the trolley between the mother’s legs', 'Leiden is including Vienna’s set-up in its own plans.'],
+      ],
+      note: 'What the two units reported, not a recommendation. Whether it lasted wasn’t looked at.',
+      from: ['Paper 6'],
+    },
+    {
+      kind: 'table', name: 'And some that stayed as they were',
+      heads: ['', 'Leiden', 'Vienna'],
+      rows: [
+        ['Fixing the tube', 'Sutured', 'Adhesive strips'],
+        ['Medication before intubation', 'Propofol', 'Fentanyl and vecuronium'],
+        ['Judging how deep the sedation is', 'Muscle tone and the reflex of the toes', 'Muscle tone'],
+        ['Antibiotics with an umbilical line', 'If the baby is more than a day old', 'Not as a routine'],
+        ['The baby’s hand when placing a PICC', 'Disinfected, and in the sterile field', 'In a sterile bag'],
+        ['Clamping the cord', 'After three minutes at the earliest', 'After two minutes at the earliest'],
+      ],
+      note: 'Six of the twelve.',
+      from: ['Paper 6'],
+    },
+    {
+      kind: 'steps', name: 'How they went about it',
+      steps: [
+        { title: 'Choose a procedure', text: 'One that both do often, with patients who are comparable.' },
+        { title: 'Find a recording on each side', text: 'As alike as possible, and with consent for this use.' },
+        { title: 'Make a checklist from both guidelines', text: 'The baby and the reason for the procedure, the equipment, medication and comfort, the steps, how the result is checked. People get it beforehand.' },
+        { title: 'Take out what identifies somebody', text: 'And share the screen, not the file.' },
+        { title: 'Watch both, with a chair from each unit', text: 'Each introduces its own case. The checklist is updated as you go.' },
+        { title: 'Take it home', text: 'Discuss in your own unit what you want to change, and write down what became of it.' },
+      ],
+      from: ['Paper 6', 'Toolbox 18'],
+    },
+    {
+      kind: 'passage',
+      text: 'Finally, organizing international sessions was highly time-consuming, resulting in a limited number of meetings and lower nursing staff attendance from the MUV due to scheduling constraints.',
+      who: 'Leiden and Vienna (the MUV is Vienna’s hospital)', from: ['Paper 6'],
+    },
+  ],
+  'the-family-sees-it': [
+    {
+      kind: 'table', name: 'What parents can see in Leiden',
+      heads: ['', 'Can they watch it?', 'Can they have a copy?'],
+      rows: [
+        ['The baby and the hands', 'Yes, it’s in the medical record', 'Yes, or a still from it'],
+        ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'Not described. These recordings are deleted after use.'],
+      ],
+      from: ['units'],
+    },
+    {
+      kind: 'list', name: 'To agree on before you offer it',
+      lines: [
+        'Whether parents can watch, or can have a copy as well.',
+        'What they may do with a copy, for instance on social media.',
+        'That anonymising isn’t watertight: somebody may still be recognised.',
+        'Whether [the staff in it](/questions/the-staffs-say) know that parents may see it.',
+        'Who parents can contact with a question afterwards.',
+      ],
+      from: ['FAQ', 'Toolbox 3.1'],
+    },
+  ],
+  'being-recorded': [
+    {
+      kind: 'steps', name: 'What happens, in Leiden',
+      steps: [
+        { title: 'Somebody asks you', text: 'Before the procedure. If you say no, it isn’t recorded.' },
+        { title: 'You do your work', text: 'The camera is already in place, or one of you wears the glasses.' },
+        { title: 'You look at it', text: 'With the chair and the others who are in it, [before anybody else does](/questions/the-first-look).' },
+        { title: 'You decide', text: 'Whether it can be shown. You can change your mind until the session.' },
+        { title: 'You come along', text: 'To tell the others what isn’t in the picture, and to ask what you’d like to know from them.' },
+        { title: 'It’s deleted', text: 'Once it has been used.' },
+      ],
+      from: ['Paper 4', 'Toolbox 5.1', 'units'],
+    },
+    {
+      kind: 'list', name: 'What you could ask first',
+      lines: [
+        'Has it been agreed that this won’t be used to assess me?',
+        'Who gets to see it, and [when is it deleted](/questions/kept-for)?',
+        'What if [something goes wrong](/questions/a-mistake)?',
+        'Can parents see it?',
+        'Can I sit in on a session before I decide?',
+      ],
+      from: ['Toolbox 3.1', 'Paper 2'],
+    },
+    {
+      kind: 'list', name: 'What colleagues in Leiden got out of it',
+      lines: [
+        'They saw things they did without realising.',
+        'They noticed how they acted towards each other.',
+        'They found out how long something had really taken.',
+        'They heard why a nurse, or a doctor, does it the way they do.',
+      ],
+      from: ['Paper 2'],
+    },
+    {
+      kind: 'passage',
+      text: 'Yeah, that was nice. It helped me feel like I had time to finish the procedure, rather than having to stop halfway through.',
+      who: 'Ruben in the session, after a colleague has said how professional the nurse was', from: ['film'],
+    },
+  ],
+  'we-debrief': [
+    {
+      kind: 'table', name: 'What you get from each',
+      heads: ['', 'Talking it over', 'With the recording'],
+      rows: [
+        ['What happened, and when', 'What people remember, each from where they stood', 'The order and the times can be looked up'],
+        ['How it was for people', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it'],
+        ['What was going on around it', 'Somebody can say so', 'Mostly not in the picture either'],
+        ['When', 'Straight after, with whoever was there', 'Two or three weeks later in the toolbox’s example, with the whole unit invited'],
+        ['What it takes', 'What you spend on it now', '[Two to three hours](/questions/what-it-costs) for the chair, and half an hour for everybody'],
+      ],
+      note: 'The comparison is ours, put together from these sources.',
+      from: ['Paper 1', 'Paper 4', 'Toolbox 2.3', 'Toolbox 10'],
+    },
+    {
+      kind: 'steps', name: 'Doing both',
+      steps: [
+        { title: 'Debrief as you always do', text: 'Straight after the procedure. That stays as it is.' },
+        { title: 'Ask whether the recording can be used', text: 'Those who were in it say so themselves.' },
+        { title: 'Look at it together', text: 'The people in the recording, with the chair.' },
+        { title: 'Bring it to a session', text: 'Then colleagues who weren’t there can learn from it as well.' },
+      ],
+      from: ['Toolbox 2.3'],
+    },
+  ],
+  'like-ours': [
+    {
+      kind: 'table', name: 'Side by side',
+      heads: ['', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
+      rows: [
+        ['What they record', 'Birth, intubation and surfactant, sterile lines', 'The same and more, such as respiratory support, punctures and surgery', 'Resuscitation, and other care on the unit with mobile cameras', 'Resuscitation at birth'],
+        ['With what', 'Two fixed cameras, eye-tracking glasses', 'Fixed cameras, eye-tracking glasses', 'Several fixed cameras and the monitor, eye-tracking glasses', 'One action camera'],
+        ['Who reviews', 'Doctors and nurses together, every other week', 'More than one discipline, as part of the weekly routine', 'The whole unit six times a year, at one of the two hospitals', 'Mostly junior doctors, and nurses separately'],
+        ['Staff', 'Asked three times', 'Asked verbally', 'Informed', 'Asked before recording and before review'],
+        ['Parents', 'Asked if family can be seen', 'Can opt out', 'Consent on admission, can opt out', 'A waiver'],
+        ['How long it’s kept', 'Until it has been used', 'Not described', '28 or 45 days', 'Seven years'],
+        ['What they find difficult', 'Not everything is recorded, because it’s voluntary', 'Privacy approval and consent', 'The beginning is missing if nobody presses the button in time', 'The camera overheats'],
+      ],
+      note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
+      from: ['units', 'Paper 6'],
+    },
+  ],
+  'a-session': [
+    {
+      kind: 'dialogue', name: 'About what had been agreed beforehand', at: 177,
+      lines: [
+        { who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' },
+        { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' },
+        { who: 'Ruben', text: 'But I did ask them to keep me updated on the baby’s condition. They did a great job at that.' },
+      ],
+      from: ['film'],
+    },
+    {
+      kind: 'dialogue', name: 'About a bend in the catheter', at: 272,
+      lines: [
+        { who: 'Colleague', text: 'Yeah, I do. I noticed you used a curve, and it worked really well. Do you do that often?' },
+        { who: 'Ruben', text: 'Yeah, I’ve been doing it since then.' },
+        { who: 'Colleague', text: 'I wonder if others use that too.' },
+      ],
+      from: ['film'],
+    },
+    {
+      kind: 'dialogue', name: 'About something that could be better', at: 309,
+      lines: [
+        { who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' },
+        { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' },
+      ],
+      note: 'All three are the film’s own subtitles, without the voice-over in between. What happens when somebody is worried is at [Who is in the room?](/questions/the-room)',
+      from: ['film'],
+    },
+    {
+      kind: 'passage',
+      text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.',
+      who: 'The chair, opening the session', from: ['film'],
+    },
+  ],
+  elsewhere: [
+    {
+      kind: 'table', name: 'Where it has been done, and what for',
+      heads: ['', 'What they used recordings for', 'Study'],
+      rows: [
+        ['Trauma: the pace', 'To see where time was lost, and set goals for the main steps', 'Taylor'],
+        ['Trauma: leadership', 'To see who was leading, and what the team needed for that', 'Sarcevic'],
+        ['Intensive care', 'To redesign an open ward, so that people were interrupted less often', 'Hor'],
+        ['Caesarean section', 'To look at skin-to-skin contact in the first two hours, of which there turned out to be little', 'Stevens'],
+        ['Endoscopy', 'To check whether the time-out was done', 'Raphael, 2019'],
+        ['Emergency department', 'To improve resuscitation after cardiac arrest', 'Brooks, 2021'],
+      ],
+      note: 'After the literature review from Leiden and the toolbox. We haven’t read the studies themselves in full. [What came of it](/questions/does-it-work), as far as it was measured, is on another page.',
+      from: ['Paper 1', 'Toolbox 1.4'],
+    },
+  ],
+  'to-decide': [
+    {
+      kind: 'table', name: 'What there is to decide',
+      heads: ['', 'What it comes down to', 'More about it'],
+      rows: [
+        ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
+        ['Time', 'About eleven hours of staff time for a session, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
+        ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
+        ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
+        ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if a mistake is on it?](/questions/a-mistake)'],
+        ['Follow-up', 'Who sees to it that something is done with what comes out', '[What changed because of it?](/questions/what-changed)'],
+      ],
+      from: ['Toolbox 2.3', 'Toolbox 3.1', 'Toolbox 3.2', 'Paper 4'],
+    },
+    {
+      kind: 'list', name: 'What has to come from you',
+      lines: [
+        'Permission, for a trial and for a certain period.',
+        'Telling the staff yourself what it’s for, more than once: in a meeting, at the handover, in the newsletter.',
+        'Room in the roster, for whoever chairs and for whoever attends.',
+        'Keeping to it if somebody would rather not take part.',
+      ],
+      from: ['Toolbox 2.3', 'Quick-start'],
+    },
+  ],
 };
