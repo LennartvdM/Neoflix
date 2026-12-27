@@ -6,7 +6,7 @@
  * the first that no longer fits. It never commits. See TOGETHER.md for what is decided and what isn't.
  * Not in here: the Studio's own changes to the story (24 places in 8 files, 5c58c3b). After this the story can't be edited in the Studio until those are taken over.
  */
-import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -24,12 +24,20 @@ const edit = (file, ...changes) => {
 const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
 
 // 1. The folders.
-for (const dir of ['travelling', 'wider', 'public/wider', 'public/videos/session', 'public/videos/broll']) {
+for (const dir of ['travelling', 'wider', 'public/wider', 'public/videos/session', 'public/videos/broll', 'public/videos/opening', 'public/travelling']) {
   rmSync(join(to, dir), { recursive: true, force: true });
   cpSync(join(from, dir), join(to, dir), { recursive: true, filter: (p) => !/wider\/(out|join)$/.test(p) });
 }
+cpSync(join(from, 'public/travelling-start.js'), join(to, 'public/travelling-start.js'));
 const scripts = readdirSync(join(from, 'scripts')).filter((f) => /^(wider|travelling)-|^film-strip/.test(f));
 scripts.forEach((f) => cpSync(join(from, 'scripts', f), join(to, 'scripts', f)));
+
+// What the passages are held to (scripts/wider-more.mjs): the four open papers, and the film's subtitles.
+mkdirSync(join(to, 'wider/sources'), { recursive: true });
+for (const f of ['readings/narrative.json', 'readings/practicalguidance.json', 'readings/drivingresearch.json', 'readings/internationalcollab.json', 'session-film.js']) cpSync(join(from, 'system/content', f), join(to, 'wider/sources', f.split('/').pop()));
+// On a phone their menu stands at the foot, where the way back from a source is with us: it stands above it.
+const card = join(to, 'travelling/walk-card.css');
+writeFileSync(card, `${readFileSync(card, 'utf8').trimEnd()}\n@media (max-width: 599px) {\n  .walk-card { bottom: calc(84px + env(safe-area-inset-bottom)); }\n  .walk-card__back { padding-bottom: 11px; border-radius: 16px; }\n}\n`);
 
 // 2. The toolbox's pages have moved (2026-12-05).
 const { MOVED_PAGES } = await import(pathToFileURL(join(to, 'pages/toolbox/movedPages.js')));
@@ -69,8 +77,11 @@ edit('shared/pageMeta.js',
 edit('pages/toolbox/address.js', ["'index', 'home', '404']", "'index', 'home', '404', 'wider', 'questions', 'sheets']"]);
 edit('travelling/Words.jsx', ["import { ROUTE_META } from '../shared/routeMeta.js';", "import { MORE_ROUTES } from '../shared/routeMeta.js';"], ['(ROUTE_META[`/questions/', '(MORE_ROUTES[`/questions/']);
 edit('wider/content/places.js', ['/** What stands above them all', "import { CONTACT_EMAIL } from '../../site.config.js';\n\n/** What stands above them all"], ["mail: 'info@neoflix.care'", 'mail: CONTACT_EMAIL']);
+edit('travelling/Page.jsx', ["import { resolveRouteMeta } from '../shared/routeMeta.js';", "import { resolveRouteMeta } from '../shared/pageMeta.js';"]);
+// A page of the site is the story with that page open under its film (ONE-SITE.md); only the sheets have a page of their own.
 edit('App.jsx',
-  ['const TRAVELLING_ROUTE', "// Behind a question of the story (website/wider): its own chrome too.\nconst Wider = lazy(() => import('./wider/Wider'));\nconst WIDER_ROUTE = /^\\/(questions|sheets)(\\/|$)/;\nconst TRAVELLING_ROUTE"],
+  ['const TRAVELLING_ROUTE = /^\\/travelling\\/?$/;', "// One page to print of what goes with a question (website/wider).\nconst Wider = lazy(() => import('./wider/Wider'));\nconst WIDER_ROUTE = /^\\/sheets(?:\\/|$)/;\n// A page under the story (/questions/…) is the story with that page open under its film, so that going between them mounts nothing anew.\nconst TRAVELLING_ROUTE = /^\\/(?:travelling\\/?$|questions(?:\\/|$))/;"],
+  ["<Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#cfd9e8' }} />}>", "<Suspense fallback={document.getElementById('trv-first') ? null : <div style={{ position: 'fixed', inset: 0, background: '#cfd9e8' }} />}>"],
   ['  if (TRAVELLING_ROUTE.test(location.pathname)) {', `  if (WIDER_ROUTE.test(location.pathname)) {
     return (
       <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
@@ -84,6 +95,14 @@ edit('App.jsx',
   }
 
   if (TRAVELLING_ROUTE.test(location.pathname)) {`]);
+// The first sentence in the page itself, and its chunks beside each other: taken from our own build script as it stands.
+const ours = readFileSync(join(from, 'scripts/build-route-html.mjs'), 'utf8');
+const piece = (what, found) => { if (!found) throw new Error(`build-route-html.mjs: ${what} isn't there any more`); return found[0]; };
+edit('scripts/build-route-html.mjs',
+  ["import { say } from '../shared/say.js';\n", "import { say } from '../shared/say.js';\nimport { FIRST } from '../travelling/first.js';\n"],
+  ['\nasync function main() {', `\n${piece('filmLinks', ours.match(/\/\* ── The film of \/travelling[\s\S]*?\n}\n/))}\nasync function main() {`],
+  ['  for (const routePath of routePaths) {\n', '  const film = await filmLinks(outDir, template);\n  for (const routePath of routePaths) {\n'],
+  ["    if (routePath === '/') {\n", `${piece('its use', ours.match(/    if \(routePath === '\/travelling'\)[^\n]*\n    if \([^\n]*questions[^\n]*\n/))}    if (routePath === '/') {\n`]);
 
 for (const f of ['wider-content.mjs', 'wider-preview.mjs']) edit(`scripts/${f}`, ["import { SITE_URL } from '../shared/routeMeta.js'", "import { SITE_URL } from '../site.config.js'"]);
 

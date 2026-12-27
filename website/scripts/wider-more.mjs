@@ -13,10 +13,13 @@ import { SHEETS } from '../wider/content/sheets.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (f) => readFileSync(resolve(root, f), 'utf8');
 const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/&#x20;|<[^>]+>|\*\*/g, ' ').replace(/\s+/g, ' ');
+/** (After join.mjs they stand in wider/sources.) */
+const joined = existsSync(resolve(root, 'website/wider/sources'));
+const from = joined ? 'website/wider/sources' : 'website/system/content';
 /** Only what may be quoted: the two papers under a publisher's licence are not here. */
-const paper = (id) => JSON.parse(read(`website/system/content/readings/${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
+const paper = (id) => JSON.parse(read(`${from}/${joined ? '' : 'readings/'}${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
 const docs = (dir) => readdirSync(resolve(root, dir), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => read(`${dir}/${f}`)).join('\n');
-const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read('website/system/content/session-film.js') };
+const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read(`${from}/session-film.js`) };
 const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'], clip: ['name', 'clips'] };
 
 const wrong = [];

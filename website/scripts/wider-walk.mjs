@@ -21,7 +21,7 @@ try {
   page.on('pageerror', (e) => wrong.push(e.message));
   const at = async (path, title) => {
     await page.waitForFunction((t) => document.querySelector('h1')?.textContent === t, title).catch(() => wrong.push(`${path}: not "${title}" but "${page.url()}"`));
-    if (!page.url().endsWith(path)) wrong.push(`${path}: is at ${page.url()}`);
+    if (!page.url().replace(/\/$/, '').endsWith(path.replace(/\/$/, ''))) wrong.push(`${path}: is at ${page.url()}`);
   };
   const click = (what) => page.locator(what).last().evaluate((a) => a.click());
   // The pages themselves are walked by travelling-pages.mjs, since /questions opens them under the film.

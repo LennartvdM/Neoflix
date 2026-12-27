@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 61 · Does it still fit the platform?
+
+- The 32 short answers in the story were checked too; the story's session changed one ("coordinator" is the chair).
+- Then the joining, rehearsed again, since the site has changed shape today. Expected the script to stop somewhere. It didn't, and that was worse: it ran, and `/questions` would have opened the old plain pages, without clips or pictures.
+- Brought up to date: the pages open under the film, the clips and stills come along, the first sentence stands in the page, and the papers' passages are still checked word for word. Found by trying it on a phone: the platform's menu bar lay over the way back from a source.
+- **Kept**, as a script; nothing was joined.
+
 ### 60 · Checked by somebody else
 
 - All 21 pages against the papers (their figures and tables too), the toolbox and the film, by a reader who hadn't seen how they came about. Expected a few slips after a day of fast writing. Twenty, six of them plainly wrong.

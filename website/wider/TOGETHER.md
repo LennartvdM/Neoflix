@@ -72,7 +72,9 @@ wider site after it, with its text described for the Studio in `site.pages.js`. 
 (it compiles) and by me in a browser: the contents, a question, a sheet, `what-changed` and the wall of the story all work beside today's homepage, without errors. Page titles
 and the old toolbox addresses weren't part of that try.
 
-**Rehearsed on 2026-12-26** (`wider/join/join.mjs`, on 5d6b5b1; run it again on a fresh checkout, it stops at the first thing that no longer fits). Both folders, with titles, addresses, the toolbox's
+**Rehearsed again on 2026-12-27, with the pages under the film** (`wider/join/join.mjs`, on 5d6b5b1): the build passes, all 22 pages open, the clips are there, every sheet leads on and back. 602 of the Studio's 605 tests pass; the three that don't are the story's, as before (its data shape, and `OffscreenCanvas` in `travelling-slow.mjs`). On a phone the way back from a source stands above the Studio's menu bar.
+
+**First rehearsed on 2026-12-26** (`wider/join/join.mjs`, on 5d6b5b1; run it again on a fresh checkout, it stops at the first thing that no longer fits). Both folders, with titles, addresses, the toolbox's
 new addresses, the font and the list of files that a new site doesn't get. The build passes, every link is walked, and 602 of the Studio's 605 tests pass. *Search & sharing* can still be saved: these pages' titles are a list
 of their own (`MORE_ROUTES` in `routeMeta.js`), beside `ROUTE_META` and not in it.
 
