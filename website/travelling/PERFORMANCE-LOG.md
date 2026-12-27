@@ -10,6 +10,22 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 18 · As many points as it is large (2026-12-27)
+
+**Expected** (round 16): above a page the film stands there small and is drawn as large as ever; drawn as large as it is, half the work goes, on a phone too.
+**Seen:** in a wide window it is half as large, on a phone hardly smaller (the 0.7 in round 16 was a guess, and wrong).
+
+**Now** (`small`, `Travelling.jsx` to `Film.jsx`): once the page has come up, the canvas has the points it needs there; the moment the page is shut it has them all again, before the first picture.
+
+| ms a frame above a page, in software | before | now |
+| --- | --- | --- |
+| 1440 x 900 | 562 to 674 | 281 to 384 |
+| phone | 206 to 239 | the same |
+
+**Compared:** above the page the lines are a little softer (they were drawn twice as large and made smaller by the browser), the rest is the same; after shutting it is as sharp as it was. All pages in two windows, the four ways of opening.
+
+**Built and taken out:** drawing only the strip that is not under the paper, for the phone (197 to 204 ms against 206 to 239: hardly outside what chance does). Under the paper there is empty floor on a phone, and empty points are passed over since long.
+
 ## 17 · Arriving on a page (2026-12-27)
 
 **From the story's session:** a page has an address of its own now (`/questions/…`), the film stands above it; the HTML there named nothing beforehand, and the film might wait until its band is in sight.
