@@ -65,7 +65,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ### 281 · Who stays a minute (2026-12-27)
 
-Every place of the story for a minute, a picture every twenty seconds: everybody keeps doing something of their own. One fault: in "Then others want to do it too" the way on lay over the front row. The picture stands
+Twelve places of the story for a minute, a picture every twenty seconds (not "On film", and "The four units" and the wall only their first): everybody keeps doing something of their own. One fault: in "Then others want to do it too" the way on lay over the front row. The picture stands
 a little higher there now. Under the button at the other fourteen, in two windows: at most the ring or the edge of a rug, nobody.
 **Learned:** the film's canvas read outside its own frame is empty, and says 0 everywhere. A measure that finds nothing anywhere is to be tried on something that is there.
 
