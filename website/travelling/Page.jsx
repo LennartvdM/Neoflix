@@ -383,7 +383,13 @@ export default function Page({ slug, anchor, band, said, does }) {
     const was = document.title;
     const title = resolveRouteMeta(pageAddress(slug))?.title;
     if (title) document.title = title;
-    return () => { document.title = was; };
+    // Afterwards: only if nobody has named the window since (somebody who leaves for the toolbox gets its name from the site: lib/hooks/useDocumentMeta.js,
+    // and that mustn't be undone here). Back in the story it is the story's name, also for somebody who came in by a page's own address.
+    return () => {
+      if (document.title !== title) return;
+      const story = /^\/travelling\/?$/.test(window.location.pathname) ? resolveRouteMeta('/travelling')?.title : null;
+      document.title = story || was;
+    };
   }, [slug]);
   useEffect(() => {
     const el = ref.current;

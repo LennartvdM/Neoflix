@@ -144,6 +144,15 @@ sheet's width, smaller; nothing that is one thing is cut, a heading stays with w
 small line on top: "Neoflix · www.neoflix.care/questions/…". **Seen:** six sheets for "What do you record?", every table whole, the drawings whole. Half a
 sheet stays white where the four units move on together: left so. `travelling-pages` now also opens every page as paper (tables fit, the line is there, the
 bar is not). **Kept.**
+
+### 291. The seam with the old toolbox, walked (2026-12-27)
+
+The owner: "finally it merges seamlessly into the toolbox". **Walked** as a visitor: a page ("How long do you keep it?"), its "In the old toolbox" list, an
+old page, and back. It holds: the old page says there is a newer answer and names it, a card leads back to where one was, and Back returns to the page.
+**Found:** the window kept the page's name in the toolbox (somebody who came in by a page's own address took that name along; `Page.jsx` put back "what it
+was called before"). Now a page only puts a name back if nobody has named the window since, and in the story it is the story's name. And the old page called
+the new answer "shorter", which it no longer is: "a newer answer to this, with its sources". **Not solved:** the old toolbox itself (the composition) is
+cramped at 927 wide; whether it stays is the owner's decision (OLD-TOOLBOX.md).
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
