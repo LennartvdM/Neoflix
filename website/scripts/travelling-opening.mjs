@@ -122,8 +122,9 @@ async function bake(name, how) {
   const log = resolve(tmpdir(), `opening-${name}-${process.pid}`);
   const to = (pass) => run([
     '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-',
-    '-filter_complex', `[0]split[a][b];[a]crop=iw:ih/2:0:0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[b]crop=iw:ih/2:0:ih/2,format=gray[m];[c][m]alphamerge,format=yuva420p`,
-    '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-auto-alt-ref', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', pass === 1 ? '4' : '1', '-g', '9999',
+    // (Opaque: the page puts the two halves together itself, Opening.jsx. A browser that does it, with an alpha channel, may do it a px out of place: the owner saw black and white along every edge.)
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', pass === 1 ? '4' : '1', '-g', '9999',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-pass', String(pass), '-passlogfile', log,
     ...(pass === 1 ? ['-f', 'null', '-'] : [out(name)]),
   ], (into) => {
@@ -142,7 +143,7 @@ async function check(name, how) {
   let worst = 0;
   for (const n of [30, 105, 240, Math.round(LASTS * FPS) - 20]) {
     const now = await p.evaluate((t) => window.at(t), n / FPS);
-    const was = await run(['-c:v', 'libvpx-vp9', '-i', out(name), '-filter_complex', `select=eq(n\\,${n}),split[a][b];[b]alphaextract,format=rgb24[m];[a]format=rgb24[c];[c][m]vstack`, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-']);
+    const was = await run(['-c:v', 'libvpx-vp9', '-i', out(name), '-vf', `select=eq(n\\,${n}),scale=in_color_matrix=bt709:in_range=tv,format=rgb24`, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-']);
     const off = await p.evaluate(async ([a, b]) => {
       const px = async (u) => {
         const im = new Image();
