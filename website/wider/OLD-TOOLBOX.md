@@ -8,7 +8,6 @@ addresses, and each has a line that leads on (`content/from-toolbox.js`).
 
 | What | Where it could go | What it needs |
 |---|---|---|
-| Three real clips: the GoPro switched on, and the glasses put on (twice) | What do you record? | A way to show a clip on a page (the story's session) |
 | The PowerPoint for introducing it to a team | How do we start? | The owner: it compares care to Formula 1. And a way to offer a file |
 | The four units' own pages, with their contacts | They stay: they are the units' own words | Nothing |
 | "Join the Neoflix network" (18.1) | Can two units watch together? | The owner: what does joining mean, and who answers? The page never says |

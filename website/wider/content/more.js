@@ -33,8 +33,8 @@ export const MORE = {
       kind: 'clip', name: 'In use',
       clips: [
         { src: '/docs-assets/gopro-aangezet-op-opvangkamer-geknipt.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
-        { src: '/docs-assets/ruben-zet-bril-op.mp4', alt: 'Ruben puts on the eye-tracking glasses.', what: 'Putting on the eye-tracking glasses.' },
-        { src: '/docs-assets/opzetten-tobii-bril.mp4', alt: 'The unit as the eye-tracking glasses record it, while they are put on and adjusted.', what: 'The same, as the glasses see it.' },
+        { src: '/docs-assets/ruben-zet-bril-op.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
+        { src: '/docs-assets/opzetten-tobii-bril.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody stands there with a phone.', what: 'What the glasses record themselves, on another occasion: first from the table, then as they’re picked up.' },
       ],
       from: ['Toolbox 6'],
     },
