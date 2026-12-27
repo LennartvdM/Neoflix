@@ -14,6 +14,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-27 (round 54): a place for the drawings of "What changed because of it?" on its page under the film.
 - The story's session, 2026-12-27 (round 51): let the page under the film read `MORE[slug]` from `content/more.js`, `from` as a list, and draw `dialogue`.
 - The story's session, 2026-12-27: let the end of the story lead to `/questions/how-to-begin` where that is there, and to the old Quick-start where it isn't.
 - The story's session, 2026-12-25 (round 28): two of its answers on Leiden's staff and Philadelphia's first look, see there.
@@ -26,6 +27,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 54 · What changed, as material
+
+- Merged: `/questions/<slug>` is the story now, with that page open under its film. One version of a page, which is right. It does mean that `pages/WhatChanged.jsx`, with its eight drawings, has no address on the site any more. Asked for a place for the drawings.
+- So its substance came over: where the 120 points went, the gloves in four steps, how it came to a time-out, the commands, the sedation, Ruben's own line. New, and more useful than all of that: how a point is followed up (toolbox 13.1, paper 3), which was nowhere on the new pages.
+- `wider-walk` walks the sheets, each to its page; `travelling-pages` walks the pages. `wider-check` looks at the drawings in the preview file.
+- The preview opens on the text with its material; the drawn page is behind a link there.
+- **Kept.** Next: the consent pages.
 
 ### 53 · What it takes, added up
 

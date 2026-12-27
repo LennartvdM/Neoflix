@@ -1,6 +1,6 @@
 /**
  * wider-check.mjs — a page of the wider site in three windows: is every drawing there and large enough, does nothing stick out, no errors.
- *   node scripts/wider-check.mjs [address] [dir for pictures]     (after build.sh; it serves dist/ itself)
+ *   node scripts/wider-check.mjs [address] [dir for pictures]     (after wider-preview.mjs to wider/out/drawn.html, which it serves: the drawn page has no address on the site for now)
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -9,8 +9,8 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../../dist');
-const [address = '/questions/what-changed/', shots] = process.argv.slice(2);
+const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../wider/out');
+const [address = '/drawn.html#what-changed', shots] = process.argv.slice(2);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const server = createServer((q, a) => {
   let file = join(dist, decodeURIComponent(new URL(q.url, 'http://x').pathname));
