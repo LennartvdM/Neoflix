@@ -41,11 +41,13 @@ const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage'));
 const SPACE_ROUTES = /^\/(?:$|toolbox(?:\/|$)|films\/|publications\/[^/]|paths(?:\/|$)|search\/?$)/;
 
 const TRAVELLING_ROUTE = /^\/travelling\/?$/;
-const WIDER_ROUTE = /^\/(?:questions|sheets)(?:\/|$)/;
+// A page of the one site (ONE-SITE.md) is the story with that page open under its film: the same thing as /travelling, so that going between them mounts nothing anew.
+const PAGE_ROUTE = /^\/questions(?:\/|$)/;
+const WIDER_ROUTE = /^\/sheets(?:\/|$)/;
 
 function AppShell() {
   const location = useLocation();
-  const inTravelling = TRAVELLING_ROUTE.test(location.pathname);
+  const inTravelling = TRAVELLING_ROUTE.test(location.pathname) || PAGE_ROUTE.test(location.pathname);
   const inSpace = SPACE_ROUTES.test(location.pathname);
   const { width } = useTabletLayout();
   const isNeoflix = location.pathname === '/neoflix' || location.pathname.startsWith('/neoflix/');

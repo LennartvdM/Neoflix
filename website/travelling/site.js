@@ -52,10 +52,33 @@ export const CONTENTS = [
 
 export const titleOf = (slug) => PLACES[slug]?.title;
 
-/** What stands in the address while a page is open: /travelling?read=<slug>, or `contents`. */
+/**
+ * A page's address is /questions/<slug>, and /questions for the contents: one address, whether one comes by the story or by a link.
+ * Where the site's addresses are not there (the preview is one file) it is ?read=<slug>, or `contents`.
+ */
 export const READ = 'read';
 export const CONTENTS_PAGE = 'contents';
-export function readAt(search) {
-  const slug = new URLSearchParams(search || '').get(READ);
-  return slug && (slug === CONTENTS_PAGE || PLACES[slug]) ? slug : null;
+const PAGES = /^\/questions(?:\/([\w-]*))?\/?$/;
+const STORY_AT = /^\/travelling\/?$/;
+const known = (slug) => (slug && (slug === CONTENTS_PAGE || PLACES[slug]) ? slug : null);
+/** The page an address is of, if any. `where`: a location (pathname, search). */
+export function readAt(where) {
+  const { pathname = '', search = '' } = typeof where === 'string' ? { search: where } : where || {};
+  const found = PAGES.exec(pathname);
+  if (found) return found[1] ? known(found[1]) : CONTENTS_PAGE;
+  return known(new URLSearchParams(search).get(READ));
 }
+const onSite = (pathname) => PAGES.test(pathname) || STORY_AT.test(pathname);
+/** The address of a page, from where one is (`url`, changed in place): the site's own, or ?read= where there are none. */
+export function toPage(url, slug) {
+  if (!onSite(url.pathname)) return void url.searchParams.set(READ, slug);
+  url.pathname = slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`;
+  url.search = '';
+  return undefined;
+}
+/** And back to the story's own address (what place it is at, the story says itself: backs.js). */
+export function toStory(url) {
+  url.searchParams.delete(READ);
+  if (PAGES.test(url.pathname)) url.pathname = '/travelling';
+}
+export const pageAddress = (slug) => (slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`);

@@ -65,8 +65,10 @@ its page.
 
 1. **Substance on most pages.** It is in `wider/content/more.js` (`MORE[slug]`, not in `places.js`: that is in the first chunk of every page), written by the wider site's
    session and checked by `scripts/wider-more.mjs`. There so far: what-is-recorded, the-room, the-first-look, how-to-begin. The rest follows, one a round.
-2. **One address.** `/questions/<slug>` still shows the plain page (`wider/pages/Plain.jsx`); it should open this one, with
-   the film above. Then `/sheets/<id>` is only the printable sheet.
+2. ~~One address.~~ A page's address is `/questions/<slug>` (`/questions` is the contents), whether one comes by the story's door or by a
+   link: `App.jsx` gives both to the story (`PAGE_ROUTE`), `site.js` reads and writes the address (`readAt`, `toPage`, `toStory`).
+   `?read=<slug>` is only for where the site's addresses are not there (the preview). `/sheets/<id>` is still the wider site's own
+   page, a sheet alone to print; `wider/pages/Plain.jsx` is no longer routed.
 3. **Pictures in the page.** Stills of the story's own scenes as panels between the parts (`scripts/film-strip.mjs` can make
    them), and small living scenes where one earns it (`wider/film/`).
 4. **The old toolbox's pages** leading on to their new page (on this branch that line is in `composition/Page.jsx`).

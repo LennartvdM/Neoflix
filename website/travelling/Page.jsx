@@ -18,7 +18,8 @@ import { MORE } from '../wider/content/more.js';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
-import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf } from './site.js';
+import { resolveRouteMeta } from '../shared/routeMeta.js';
+import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
 
 const ROUND = 30; // the paper's round corners (page.css): beside them one still sees the film
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
@@ -142,7 +143,7 @@ function More({ part, does, count = 0 }) {
     return (
       <figure className="trv-pg__passage">
         <blockquote>{paragraphs(part.text).map((p) => <p key={p}>{p}</p>)}</blockquote>
-        <figcaption>{part.who ? `${part.who}, ` : ''}{part.from ? <Froms names={part.from} does={does} /> : null}<small>Word for word.</small></figcaption>
+        <figcaption>{part.who || <Froms names={part.from} does={does} />}<small>Word for word.{part.who && part.from ? <> From: <Froms names={part.from} does={does} />.</> : null}</small></figcaption>
       </figure>
     );
   }
@@ -282,6 +283,13 @@ function Contents({ does }) {
 export default function Page({ slug, anchor, band, said, does }) {
   const ref = useRef(null);
   const isContents = slug === CONTENTS_PAGE;
+  // The window is called what the page is called (the address changed without the site's router: Travelling.jsx), and the story's name again after.
+  useEffect(() => {
+    const was = document.title;
+    const title = resolveRouteMeta(pageAddress(slug))?.title;
+    if (title) document.title = title;
+    return () => { document.title = was; };
+  }, [slug]);
   useEffect(() => {
     const el = ref.current;
     const to = anchor ? el.querySelector(`#${anchor}`) : null;
