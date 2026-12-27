@@ -20,7 +20,7 @@ export const MORE = {
       heads: ['', 'What you get', 'What’s difficult about it'],
       rows: [
         ['A camera on the wall or ceiling', 'The whole team, and the same view every time, so that recordings can be compared.', 'It has to be installed, and it can’t follow when things happen elsewhere in the room.'],
-        ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward: on somebody’s own phone the recording goes home with them.'],
+        ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward and be set up by IT, with nothing going to the cloud: on somebody’s own phone the recording goes home with them.'],
         ['An action camera, such as a GoPro', 'A wide view from something small that can be fixed almost anywhere.', 'In its waterproof housing the sound is poor, so you’d add a microphone. Melbourne’s sometimes overheats.'],
         ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000.'],
         ['The videolaryngoscope', 'The airway itself, during an intubation.', 'It’s a separate recording, to be combined with the others.'],
@@ -215,7 +215,7 @@ So the form changed along the way. They added a closing round, in which the chai
     { kind: 'steps', name: 'A first recording', continues: true, steps: [
       { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
       { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
-      { title: 'Keep the equipment simple', text: 'A phone will do, and ask for technical help where you need it.' },
+      { title: 'Keep the equipment simple', text: 'A phone that belongs to the ward will do. Have IT set it up, so that it’s locked and nothing goes to the cloud.' },
       { title: 'Watch it with the people who are in it', text: 'What went well comes first, and then what could be better. There are [questions for that first look](/sheets/first-look).' },
     ], from: ['Quick-start'] },
     { kind: 'steps', name: 'A first session', continues: true, steps: [
@@ -445,8 +445,9 @@ So the form changed along the way. They added a closing round, in which the chai
       lines: [
         'It has no consequences for them.',
         'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
-        'Write down that they refused, just as you would if they had agreed, so that nobody uses the recording later by accident.',
+        'Mark the recording as not to be used, or delete it. There’s no need for a list of who refused.',
       ],
+      note: 'The toolbox does advise writing down a refusal. We’d rather mark the recording than the person.',
       from: ['Toolbox 5.3'],
     },
   ],
@@ -455,13 +456,14 @@ So the form changed along the way. They added a closing round, in which the chai
       kind: 'table', name: 'It depends on what is recorded, and what for',
       heads: ['', 'What is asked', 'Where'],
       rows: [
-        ['Only the baby and the hands', 'Nothing. It’s part of the medical record, so parents can see it.', 'Leiden'],
+        ['Only the baby and the hands', 'Parents aren’t asked separately. It’s part of the medical record, so they can see it.', 'Leiden'],
         ['Staff can be recognised, for improving care', 'Nothing beforehand. If family can be seen, they’re asked before it’s reviewed.', 'Leiden'],
         ['To watch with another hospital', 'Consent before it was recorded, and for this use', 'Leiden and Vienna, for their sessions together'],
         ['Longer than it’s normally kept', 'Consent again', 'Philadelphia, after 28 or 45 days'],
         ['For a conference, a case report or a publication', 'Consent, with the hospital’s own form', 'Melbourne'],
         ['For research', 'A separate application to the ethics committee', 'Melbourne'],
       ],
+      note: 'This is what the units do, not what your own hospital requires. Not asking isn’t the same as not telling: parents should know about it in any case.',
       from: ['units', 'Paper 6'],
     },
     {
@@ -518,7 +520,7 @@ So the form changed along the way. They added a closing round, in which the chai
       kind: 'list', name: 'To ask your legal department, before the first recording',
       lines: [
         'Could a recording be used in court here?',
-        'Is it protected if it was made to improve care?',
+        'Does it have any protection here if it was made to improve care?',
         'Do we have to keep it if there has been an incident, also when we’d normally delete it?',
         'Is it part of the medical record, so that a patient or family can ask for it?',
       ],

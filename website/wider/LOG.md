@@ -31,6 +31,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 65 · Read by those who'd have to stand behind it
+
+- The two new sheets and the proposal, read as a data protection officer, a staff representative and a parent. None of the three would sign or hand them out. Fifteen points, all taken in.
+- The worst were promises a hospital can't keep ("what is said in a session stays there", "a recording isn't used ..." while a court can demand it), a parent asked for permission without hearing what no would mean, and a promise on behalf of the doctor. Also advice of the toolbox's own: write down who refused. That makes a list of refusers; we mark the recording instead, and say that we differ.
+- "Often protected by law" was too reassuring; so was a phone of the ward without IT.
+- The proposal had grown to two sheets of paper. All six fit on one now, with their points as points.
+- Taught: a sheet that somebody copies is a promise in somebody else's name. It needs another reader than a page does.
+- Ruben is introduced wherever he turns up. **Kept.**
+
 ### 64 · Read by the colleague it's for
 
 - A sceptical charge nurse and an attending who has to decide, with eight questions of their own. Expected remarks on the wording; the real ones were about what wasn't there.

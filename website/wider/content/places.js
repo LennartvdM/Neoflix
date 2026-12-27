@@ -127,7 +127,7 @@ For equipment you can start with a phone that belongs to the ward. The more expe
     title: 'What if a mistake is on it?',
     text: `An incident still has to be reported in the usual way, whether or not there is a recording. Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other NICU has reported any either.
 
-That doesn’t settle the legal side entirely. Recordings for quality improvement are often protected by law, but it isn’t clear whether they could be used as evidence in court, and this will differ by country. So that’s something to ask before the first recording.
+That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. Until your legal department has said otherwise, you’d better assume that a recording can be asked for. It’s something to ask before the first recording.
 
 In practice error is a smaller part of it than you might expect. Of the 120 points that Leiden noted in nine months, 84 were about colleagues doing the same thing in different ways.`,
     open: 'Whether a recording can be used in court, and what any of the four did with a recording after a serious incident.',
@@ -215,7 +215,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
     title: 'Can the family see it too?',
     text: `In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.
 
-If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong.
+If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong. It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents said, in their own words, and what the other hospital in Philadelphia does.',
