@@ -21,6 +21,7 @@ import { AREA, IN, LASTS } from './opening.js';
  * Where that can't be drawn it stays away, and the page opens as it did.
  */
 const AFTER = 400; // ms: the ring on the floor has begun to draw itself
+const DEAR = 8; // ms: longer than this a picture ought not to take
 const MOST = 4000; // ms: the film waits no longer for it to begin
 const VERTEX = 'attribute vec2 p; varying vec2 v; void main() { v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
 // (`half`: half a point of the video. Neither half looks over the edge into the other. `step`: a quarter of a point of the canvas: there are more in the video, and each has its say. What is nearly nothing is nothing: a video is never quite black.)
@@ -106,10 +107,15 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
     let [sheet, drawn] = [null, 0];
     // Every picture of it once, and the last one stays.
     const next = () => { drawn = video.requestVideoFrameCallback ? video.requestVideoFrameCallback(draws) : requestAnimationFrame(draws); };
+    let [took, turn] = [0, 0];
     const draws = () => {
       if (!live || isRef.current === 'gone') return;
-      sheet.draw();
       next();
+      // (Where the page itself has to take the pictures out of the video, that stands in the way of the film: once they have all come in, every other one will do.)
+      if (took > DEAR && video.currentTime >= IN && (turn += 1) % 2) return;
+      const from_ = performance.now();
+      sheet.draw();
+      took += (performance.now() - from_ - took) * 0.2;
     };
     const off = () => live && isRef.current === 'waits' && turns('gone');
     const begins = async () => {
