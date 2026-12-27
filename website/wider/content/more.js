@@ -1,0 +1,212 @@
+/**
+ * more.js — what stands under an answer (places.js): what a colleague can use or check. Plain data, node-safe; the story's session draws it.
+ *
+ * The owner, 2026-12-27: one site that flows out of the story, where this layer was "quite meagre ... substance wise", and it "merges seamlessly
+ * into the toolbox". So: no more prose, but tables, steps, lists, figures, and passages as they stand. The voice is that of places.js; a cell or a line may be short.
+ *
+ * Kinds: table { name, heads, rows, note } (the first column names the row) · steps { name, steps: [{ title, text }] } · list { name, lines }
+ * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
+ * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
+ * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
+ * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
+ * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
+ */
+export const MORE = {
+  'what-is-recorded': [
+    {
+      kind: 'table', name: 'The equipment',
+      heads: ['', 'What you get', 'What’s difficult about it'],
+      rows: [
+        ['A camera on the wall or ceiling', 'The whole team, and the same view every time, so that recordings can be compared.', 'It has to be installed, and it can’t follow when things happen elsewhere in the room.'],
+        ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward: on somebody’s own phone the recording goes home with them.'],
+        ['An action camera, such as a GoPro', 'A wide view from something small that can be fixed almost anywhere.', 'In its waterproof housing the sound is poor, so you’d add a microphone. Melbourne’s sometimes overheats.'],
+        ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000.'],
+        ['The videolaryngoscope', 'The airway itself, during an intubation.', 'It’s a separate recording, to be combined with the others.'],
+        ['The respiratory function monitor', 'Pressures and flows during ventilation, next to what people were doing.', 'The recordings have to be synchronised, and not every unit has one.'],
+      ],
+      note: 'The glasses are the only item the toolbox gives a price for, and it doesn’t mention the currency.',
+      from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'units'],
+    },
+    {
+      kind: 'table', name: 'What the units use',
+      heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
+      rows: [
+        ['Leiden', 'A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Eye-tracking glasses (Tobii Pro)', 'Everybody, except on the recording of the hands, which has no sound'],
+        ['Vienna', 'Fixed cameras, among them a GoPro, and glasses', 'The same, with glasses from Tobii Pro and ViewPoint System', 'The baby and the staff'],
+        ['Philadelphia, University hospital', 'One view from above the bed, one of the room, a wide angle, and the monitor, with sound (LiveCapture)', 'Mobile cameras and eye-tracking glasses (Tobii Pro)', 'The baby and the staff'],
+        ['Philadelphia, Children’s Hospital', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'Not described', 'The staff, on the wide angle'],
+        ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, so that the monitor is in the picture as well', 'Not described', 'The baby, and the staff by their voices; of them you see hands and arms'],
+      ],
+      note: 'As the units describe it themselves. Models will have changed since.',
+      from: ['units', 'Paper 6'],
+    },
+    {
+      kind: 'passage',
+      text: 'Although more cameras present to record the procedures would provide a more comprehensive view, it would also take more time to set up. Therefore, we chose one or two camera angles to record the neonatal procedures to minimise the time required to prepare for recording.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'steps', name: 'On the day',
+      steps: [
+        { title: 'Prepare what you can', text: 'Put the camera in place before the procedure, so that it only has to be switched on. Check that nobody will be standing in front of it, and listen to a few seconds of sound.' },
+        { title: 'Say that it’s on', text: 'One sentence before you begin is enough, as long as everybody in the room has heard it.' },
+        { title: 'Start early', text: 'The preparation and the time-out are part of it.' },
+        { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
+        { title: 'Take it off the device', text: 'It goes to a protected place on the hospital’s network. When the camera or phone is emptied isn’t described anywhere, so that’s something to agree on with IT. [How long it’s kept](/questions/kept-for) after that differs a lot between the units.' },
+      ],
+      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9'],
+    },
+    {
+      kind: 'list', name: 'Settings',
+      lines: [
+        '1080p if your storage allows it, and at least 720p.',
+        'Thirty frames a second, or sixty if you want to look closely at quick movements.',
+        'Zoom set beforehand and then left alone.',
+        'White balance and exposure set by hand for that room, if the camera can do that.',
+        'The microphone close to whoever speaks most.',
+      ],
+      from: ['Toolbox 8.2', 'Toolbox 7.2'],
+    },
+    {
+      kind: 'history', name: 'What gets missed in Philadelphia',
+      text: 'The biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
+      from: ['units'],
+    },
+    {
+      kind: 'history', name: 'The sound in Leiden',
+      text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound. After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated, so wireless microphones (Rode Wireless Go) were added. Since people can be recognised by their voices, the toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
+      from: ['Paper 4', 'Toolbox 3.3'],
+    },
+    {
+      kind: 'passage',
+      text: 'Providers had trouble remembering to use recording equipment. To make it less complex for providers, quick start manuals were developed. Reminders to record interventions were given on a regular basis at morning hand-overs, while voluntariness was always emphasised.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'number', figure: '80 of 125',
+      what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
+      from: ['Paper 4'],
+    },
+  ],
+  'the-room': [
+    {
+      kind: 'dialogue', name: 'When somebody is worried', at: 202,
+      lines: [
+        { who: 'Senior nurse', text: 'Alright, let me say something here. How can it be that you just didn’t stop? Clearly the saturations were already at 60%. The baby wasn’t doing well at all.' },
+        { who: 'Chair', text: 'Currently you’re levying feedback at the person, which isn’t what we agreed to. Could you consider rephrasing your question, using the feedback guidelines?' },
+        { who: 'Senior nurse', text: 'Alright, let’s see. Personally, I’m used to stopping earlier when the baby desaturates. Is there a particular reason to wait longer in this situation?' },
+        { who: 'Ruben', text: 'Yeah, I also had some trepidations myself.' },
+      ],
+      note: 'The film’s own subtitles, without the voice-over in between.',
+      from: ['film'],
+    },
+    {
+      kind: 'passage',
+      text: 'Three rules were used to ensure feedback was given constructively and respectfully during the sessions: (1) be specific and to the point, (2) describe the situation without judgement and (3) to focus on behaviour and do not make comments personal.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'Who comes, and how often',
+      heads: ['', 'Who', 'How often'],
+      rows: [
+        ['Leiden, in 2018', 'Fourteen medical staff and one nurse, on average', 'Three times a month'],
+        ['Leiden, in 2022', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour'],
+        ['Vienna', 'Staff from more than one discipline', 'Part of the weekly routine'],
+        ['Philadelphia, University hospital', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year'],
+        ['Melbourne', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years'],
+        ['Leiden and Vienna together', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
+      ],
+      note: 'The Children’s Hospital in Philadelphia doesn’t describe its sessions separately. On the page the two hospitals share, the multidisciplinary ones are said to be very well attended.',
+      from: ['Paper 4', 'Paper 6', 'units'],
+    },
+    {
+      kind: 'table', name: 'What people said afterwards',
+      heads: ['After a session in Leiden', 'Agreed, or agreed strongly'],
+      rows: [
+        ['I felt safe enough to voice my opinion', '173 of 179'],
+        ['I had enough opportunity to speak', '169 of 179'],
+        ['The rules for feedback were used sufficiently', '170 of 179'],
+        ['The sessions contribute to better care', '161 of 179'],
+      ],
+      note: 'These are forms, not people: somebody who came more often could fill one in each time. There were 297 attendances, so about four in ten left without filling one in, and what they thought isn’t known. The questions are shortened here.',
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'history', name: 'What had to be adjusted',
+      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
+
+So the form changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'passage',
+      text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
+      who: 'What everybody signs for in Melbourne', from: ['units'],
+    },
+    {
+      kind: 'number', figure: '101 of 125',
+      what: 'people working on the unit in Leiden had been to at least one session after nine months.',
+      from: ['Paper 4'],
+    },
+  ],
+  'the-first-look': [
+    {
+      kind: 'dialogue', name: 'Ruben looks back with a colleague', at: 57,
+      lines: [
+        { who: 'Colleague', text: 'I’m curious. What do you remember about the procedure?' },
+        { who: 'Ruben', text: 'I found it difficult to get the catheter right. I could see everything clearly, however actually inserting the catheter was tough.' },
+        { who: 'Ruben', text: 'It kept moving backward. I couldn’t manage to get it ventral. It just wouldn’t stay forward.' },
+        { who: 'Colleague', text: 'Right, do you have any questions for your colleagues about the footage?' },
+        { who: 'Ruben', text: 'Yeah, I’m curious how they handle this, if they’ve ever had the same issue, and how they fixed it.' },
+      ],
+      note: 'The film’s own subtitles, without the voice-over in between.',
+      from: ['film'],
+    },
+    {
+      kind: 'steps', name: 'From the recording to the session',
+      steps: [
+        { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },
+        { title: 'Decide what it’s about', text: 'A theme such as communication, or an open discussion. Leiden lets it depend on how intensive the care was.' },
+        { title: 'Choose the fragments', text: 'Fifteen minutes at most for a session of half an hour. Cut the beginning and the end where nothing happens.' },
+        { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
+        { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
+      ],
+      from: ['Paper 4', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
+    },
+    {
+      kind: 'table', name: 'What to ask, and why',
+      heads: ['', 'What it brings up'],
+      rows: [
+        ['What do you remember?', 'Best asked before you press play. In the delivery room, what was written in the file afterwards turned out to differ often from what the recording showed.'],
+        ['What went well?', 'Something to begin the session with.'],
+        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
+        ['What was going on that we can’t see?', 'How busy it was, the time of day, what had happened just before. The group won’t know unless somebody says so.'],
+        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. Ruben’s was about the catheter, and it led to a tip that others could use.'],
+      ],
+      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
+      from: ['Toolbox 10', 'Paper 1', 'Paper 2', 'film'],
+    },
+    {
+      kind: 'passage',
+      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
+      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'How the units arrange it',
+      heads: ['', 'Who can see a recording', 'What staff are asked'],
+      rows: [
+        ['Leiden', 'The people in it, with the chair, and after that the session', 'Before recording, afterwards, and again before it’s shown, if they can be recognised'],
+        ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
+        ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
+        ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
+        ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked.'],
+      ],
+      from: ['units', 'Paper 4'],
+    },
+    {
+      kind: 'number', figure: '2 to 3 hours',
+      what: 'is what a session takes the chair in Leiden to prepare, with this first look included.',
+      from: ['Paper 4'],
+    },
+  ],
+};

@@ -26,6 +26,30 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 50 · The first look
+
+- Expected: thin, since the toolbox's questions are already the sheet. So the table doesn't list them again, it says what a question brings up, with what is behind it (the file and the recording often differ; Ruben's own question became the tip).
+- Made: Ruben's first look in the film word for word, from the recording to the session in five steps, what to ask and why, who can see a recording and what staff are asked in the five hospitals.
+- Out again: that nobody refused, which already stands at "Is your team all right with it?". Put right while looking: Leiden asks three times, as that page says.
+- **Kept.** Next: how to begin, the fourteen steps.
+
+### 49 · The room, with what was said in it
+
+- Expected: mostly the toolbox's chapter 11, which is long. It is already in the sheet for the chair, so none of it is repeated. What the page lacked is in the papers and the film.
+- Made: the exchange in the film word for word (a new kind, `dialogue`), the three rules as they stand in the guideline, who comes and how often per unit, the questionnaire in counts with what it can't say, what had to be adjusted in Leiden, Melbourne's line that everybody signs. And under "What do you record?": what gets missed in Philadelphia, which was the most useful thing on that unit's page and nowhere here.
+- Corrected while looking: the well attended sessions in Philadelphia aren't clearly of one of the two hospitals.
+- **Kept.** Next: the first look, then how to begin.
+
+### 48 · Something to use, under the first answer
+
+The owner, 2026-12-27, to the story's session: "Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same story, which the other session started on but was quite meagre about, substance wise, finally it merges seamlessly into the toolbox but we may need a new toolbox a well for an integral site that does everything". The story's session builds the frame; the substance is from here.
+
+- Expected: the toolbox's three chapters on cameras are too general to be of use. Half true. The general pages say the same thing five times; the tabs of chapter 6 and the units' own pages have what somebody buying a camera would ask.
+- Made: `content/more.js`, what stands under an answer (tables, steps, lists, passages, a figure), for "What do you record?" fully: the equipment and what is difficult about each, what the five hospitals use, the day itself, settings, the sound in Leiden. Checked by `scripts/wider-more.mjs`, in the build: passages word for word, sources that lead somewhere.
+- Left out: the count per procedure (paper 4 gives 23, 8 and 8, of 47), motion-detecting cameras, and prices nobody gives. When a camera or phone is emptied is described nowhere: said so.
+- It is its own file, not part of `PLACES`: that one is in the first chunk of every page.
+- **Kept.** Looked at in the all-text page, wide and at 390. Next: the room, the first look, how to begin, in that order (the story's session asked for it).
+
 ### 47 · Back from a source
 
 Whoever opened a paper from one of these pages had only the browser's Back; the story has a card that comes along and leads back (its round 250). These pages use it now, on a phone too. What somebody had asked in the story is kept. `wider-walk.mjs` goes there and back in two windows. **Kept.**

@@ -1,0 +1,51 @@
+/**
+ * wider-more.mjs — wider/content/more.js: is every passage word for word in its source, does every source lead somewhere, are the tables square,
+ * and do its links go to pages that exist. In build.sh. It says nothing about what the words are, or how long.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SOURCES } from '../travelling/places.js';
+import { LINKS, NAMES, PLACES, cut } from '../wider/content/places.js';
+import { MORE } from '../wider/content/more.js';
+import { SHEETS } from '../wider/content/sheets.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (f) => readFileSync(resolve(root, f), 'utf8');
+const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/&#x20;|<[^>]+>|\*\*/g, ' ').replace(/\s+/g, ' ');
+/** Only what may be quoted: the two papers under a publisher's licence are not here. */
+const paper = (id) => JSON.parse(read(`website/system/content/readings/${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
+const docs = (dir) => readdirSync(resolve(root, dir), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => read(`${dir}/${f}`)).join('\n');
+const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read('website/system/content/session-film.js') };
+const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'] };
+
+const wrong = [];
+let count = 0;
+for (const [slug, more] of Object.entries(MORE)) {
+  if (!PLACES[slug]) wrong.push(`${slug}: no such place`);
+  for (const x of more) {
+    count += 1;
+    const at = `${slug}, ${x.name || x.figure || x.kind}`;
+    const no = (what) => wrong.push(`${at}: ${what}`);
+    if (!KINDS[x.kind]) { no(`no such kind: ${x.kind}`); continue; }
+    for (const key of [...KINDS[x.kind], 'from']) if (!x[key]?.length) no(`no ${key}`);
+    for (const n of x.from || []) if (!NAMES[n] || !(LINKS[n] || SOURCES[n])) no(`the source ${n} has no name or leads nowhere`);
+    if (x.kind === 'table') for (const row of x.rows) if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`);
+    if (x.kind === 'dialogue') for (const l of x.lines) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
+    if (x.kind === 'passage') {
+      const [from] = x.from;
+      const source = from.startsWith('Toolbox') || from === 'units' || from === 'FAQ' ? docs('docs-content') : QUOTED[from]?.();
+      if (!source) no(`${from} may not be quoted`);
+      else if (!flat(source).includes(flat(x.text))) no('not word for word in its source');
+    }
+    for (const text of [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.rows || []).flat(), ...(x.steps || []).map((s) => s.text)].filter(Boolean)) {
+      for (const { to } of cut(text).filter((b) => b.to)) {
+        const [, kind, id] = to.split('/');
+        if ((kind === 'questions' && !PLACES[id]) || (kind === 'sheets' && !SHEETS[id])) no(`${to} is no page`);
+      }
+    }
+  }
+}
+if (!count) wrong.push('there is nothing');
+if (wrong.length) { console.error(`[wider-more]\n  ${wrong.join('\n  ')}`); process.exit(1); }
+console.log(`[wider-more] ${count} things under the answers: all good`);

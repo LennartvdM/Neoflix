@@ -21,6 +21,9 @@ node scripts/build-readings.mjs
 # The library's integrity: links, paths, addresses, layouts (fails fast,
 # naming what broke — e.g. a toolbox page renamed in GitBook)
 node scripts/system-check.mjs
+# What stands under the answers of the second layer: passages word for word,
+# sources that lead somewhere, tables that are square
+node scripts/wider-more.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and
 # what comes up round a station must fit the window at every depth
 node scripts/travelling-check.mjs
