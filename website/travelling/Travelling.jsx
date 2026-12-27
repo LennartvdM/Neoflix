@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import CrossSection from './CrossSection.jsx';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
@@ -10,6 +10,7 @@ import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
+import { CONTENTS_PAGE, READ, homeOf, pageUnder, readAt, titleOf } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -72,6 +73,10 @@ import {
 import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
 import './travelling.css';
+import './page.css';
+
+// The page under a place of the story (ONE-SITE.md): only fetched when somebody opens one.
+const Page = lazy(() => import('./Page.jsx'));
 
 /**
  * The travelling interface: a map of places (a question in a unit), each
@@ -1266,7 +1271,12 @@ function Moves({ tab }) {
  * at that place; so does a narrow screen, which shows a stack.
  */
 export default function Travelling() {
-  const [linked] = useState(() => placeAt(window.location.search));
+  // Who comes in by a page's address (site.js) is at that page's place in the story.
+  const [linked] = useState(() => {
+    const read = readAt(window.location.search);
+    const home = read && read !== CONTENTS_PAGE ? homeOf(read) : null;
+    return placeAt(window.location.search) || (home ? (home.s != null ? { ...START, s: home.s } : { q: home.q, u: 0 }) : null);
+  });
   // Back from a source: the walk as it was left.
   const [back] = useState(() => {
     const left = leftWalk()?.state;
@@ -1364,13 +1374,77 @@ export default function Travelling() {
 
   const stateRef = useRef(state);
   stateRef.current = state;
-  const idleRef = useRef(published || flow);
-  idleRef.current = published || flow;
+  // A PAGE UNDER THE PLACE (Page.jsx, site.js; the owner, 2026-12-27: "the entire site … flow out of this story, not as this
+  // journey"). The film stays, as a band above; the page is an ordinary one, under it. It is in the address (?read=), and one
+  // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
+  const [reading, setReading] = useState(() => readAt(window.location.search));
+  const [anchor, setAnchor] = useState(null);
+  const readRef = useRef(reading);
+  readRef.current = reading;
+  const openedAt = useRef(null);
+  const whereNow = () => (stateRef.current.s != null ? `s:${stateRef.current.s}` : `${stateRef.current.q}:${stateRef.current.u}`);
+  const moveTo = (home) => {
+    const here = stateRef.current;
+    if (!home) return;
+    if (home.s != null) {
+      if (here.s !== home.s) toStory(home.s);
+    } else if (here.s != null || here.q !== home.q || (home.u != null && home.u !== here.u)) go(home.q, home.u ?? here.u, 'on');
+  };
+  /** Open a page, or go on to another. From a place's own door (`here`) the film stays where it is: shutting the page, one is where one was. */
+  const read = (slug, to = null, here = false) => {
+    const { history, location } = window;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set(READ, slug);
+      if (readRef.current) history.replaceState({ ...history.state, read: slug }, '', url);
+      else {
+        const { idx } = history.state || {};
+        openedAt.current = whereNow();
+        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: true }, '', url);
+      }
+    } catch {
+      // A sandboxed frame may refuse; the address is a convenience.
+    }
+    setReading(slug);
+    setAnchor(to);
+    if (slug !== CONTENTS_PAGE && !here) moveTo(homeOf(slug));
+  };
+  /** Back to the film: where it is, or at `to`. */
+  const shut = (to) => {
+    const { history, location } = window;
+    moveTo(to);
+    try {
+      // (Opened here and nothing has moved since: that is one Back. Else the stop stays, and becomes the place the film is at.)
+      if (history.state?.opened && !to && openedAt.current === whereNow()) return history.back();
+      const url = new URL(location.href);
+      url.searchParams.delete(READ);
+      history.replaceState({ ...history.state, read: undefined, opened: undefined }, '', url);
+    } catch {
+      // (as above)
+    }
+    setReading(null);
+    return undefined;
+  };
+  useEffect(() => {
+    const onPop = () => {
+      const slug = readAt(window.location.search);
+      setReading(slug);
+      setAnchor(null);
+      if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  const idleRef = useRef(published || flow || !!reading);
+  idleRef.current = published || flow || !!reading;
 
   const onLeave = () => {
     const here = stateRef.current;
     const name = here.s != null ? `s:${here.s}` : `${here.q}:${here.u}`;
-    leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
+    const page = readRef.current;
+    // (From a page: the card leads back to that page.)
+    if (page) leaveWalk({ state: here, published }, { tag: 'Neoflix', headline: page === CONTENTS_PAGE ? 'Contents' : titleOf(page), to: `/travelling?${READ}=${page}` });
+    else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
     headingRef.current = null;
@@ -1408,7 +1482,9 @@ export default function Travelling() {
   };
   const take = (axis, d, here) => {
     if (here.s === CLOSING) {
+      // On from the last place: its page comes up, and the site goes on from there.
       if (d < 0) toStory(FORK);
+      else if (pageUnder(here)) read(pageUnder(here), null, true);
     } else if (here.s === FORK && d > 0) {
       // Who does not choose gets them in order; and after the eighth, what comes after that.
       const next = nextAsk(here.seen);
@@ -1457,7 +1533,7 @@ export default function Travelling() {
   }, [lit, s, q, u]);
 
   // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
-  useBacks({ s, q, u, step }, flow, { toStory, go });
+  useBacks({ s, q, u, step }, flow, { toStory, go }, !!reading);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -1564,10 +1640,21 @@ export default function Travelling() {
     };
   }, []);
 
+  // While a page is open the picture stands above it, as high as `band`; beside it, where there is room, the place's own words.
+  const band = !reading || flow || noFilm ? 0 : Math.round(Math.max(170, Math.min(330, window.innerHeight * 0.38)));
+  const reads = (() => {
+    if (!band) return null;
+    const { innerWidth: W, innerHeight: H } = window;
+    const k = Math.min(1, (band * 0.98) / (picture.tall * scale));
+    const to = [W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W / 2, band / 2 + 8];
+    const from = [(W - stageW * scale) / 2 + picture.x * scale, (H - stageH * scale) / 2 + picture.y * scale];
+    return { '--read': `translate(${Math.round(to[0] - from[0])}px, ${Math.round(to[1] - from[1])}px) scale(${k.toFixed(3)})`, '--read-from': `${Math.round(picture.x * scale)}px ${Math.round(picture.y * scale)}px` };
+  })();
   const asked = askedOf(seen);
   const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
   const question = QUESTIONS[q];
   const unit = UNITS[u];
+  const under = pageUnder(onStory ? { s } : { q });
   const cell = cellOf(q, u);
   const up = lift(form, scale);
   // On a narrow screen only the place and its ways on, as a stack.
@@ -1580,8 +1667,8 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
-      <div className="trv-fit">
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}${reading ? ' reads' : ''}`} style={{ ...reads, '--s': scale, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
+      <div className="trv-fit" inert={reading ? '' : undefined}>
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
           {published || flow ? null : (
@@ -1639,7 +1726,7 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />}
+          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
@@ -1662,7 +1749,19 @@ export default function Travelling() {
               {s === FORK ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>}
-              {closing ? (
+              {/* The page under this place: the same thing, in full (site.js). At the wall: all of them. */}
+              {closing || (!under && s !== FORK) ? null : (
+                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under || CONTENTS_PAGE, null, true)}>
+                  <span>{under ? 'Read more' : 'Everything in order'}</span>
+                  {under ? titleOf(under) : 'Contents'}
+                </button>
+              )}
+              {closing && under ? (
+                <button type="button" className={`trv-wayin__on first${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
+                  <span>{STORY[CLOSING].leads.label}</span>
+                  <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
+                </button>
+              ) : closing ? (
                 <Link className={`trv-wayin__on first${lit ? '' : ' later'}`} to={STORY[CLOSING].leads.to} onClick={onLeave}>
                   <span>{STORY[CLOSING].leads.label}</span>
                   <i aria-hidden="true">→</i>
@@ -1710,6 +1809,11 @@ export default function Travelling() {
           </div>
         </div>
       </div>
+      {reading ? (
+        <Suspense fallback={null}>
+          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave }} />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
+import { PLACES } from '../wider/content/places.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const perf = process.argv.includes('--perf');
@@ -45,6 +46,7 @@ const take = (path) => {
   media.add(path);
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+Object.values(PLACES).forEach((x) => x.moments?.forEach((m) => take(`videos/session/${m.still}.webp`))); // the pages under the story (travelling/Page.jsx)
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)
 // And those of the photographs that it takes from the session film.
