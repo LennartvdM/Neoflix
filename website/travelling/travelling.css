@@ -12,6 +12,8 @@
    into another route's markup or be reached by its sheet. */
 
 .trv {
+  --up: 1; /* the small letters grow by this where the stage is drawn small (Travelling.jsx, `lift`) */
+  --up-row: 1; /* and those in a row, where the stage is not wide either */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%; /* (the letters are as large as the stage is: a phone that enlarges them by itself has them run out of their place) */
   --ink: #16163a;
@@ -102,7 +104,7 @@
 .trv-console__mark { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
 
 .trv-console__ask { left: 250px; top: 16px; width: 620px; height: 40px; display: flex; align-items: center; gap: 12px; }
-.trv-console__ask b { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--brand); color: #fff; font: 600 12px var(--text); font-variant-numeric: tabular-nums; }
+.trv-console__ask b { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--brand); color: #fff; font: 600 calc(12px * var(--up)) var(--text); font-variant-numeric: tabular-nums; }
 .trv-console__ask h2 { flex: 1; min-width: 0; margin: 0; font: 500 24px/1.2 var(--display); color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trv-console__steps { flex: none; display: flex; gap: 4px; }
 .trv-console__steps button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(28, 28, 110, 0.06); color: var(--brand); font-size: 15px; cursor: pointer; transition: background-color 0.2s; }
@@ -118,7 +120,7 @@
 .trv-wayin.shown a { pointer-events: auto; }
 .trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
-.trv-wayin__skip { position: absolute; right: 78px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 13px var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.trv-wayin__skip { position: absolute; right: 78px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }
 .trv-moves:hover { background: rgba(59, 91, 219, 0.14); }
 .trv-moves:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -126,7 +128,7 @@
 .trv-wayin .trv-moves { right: 34px; top: 27px; background: rgba(255, 255, 255, 0.45); }
 .line .trv-moves { right: 62px; top: 13px; }
 .trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
-.trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+.trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 calc(14px * var(--up)) var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
 .trv-wayin__on:hover { background: #fff; }
 /* At the closing station the pile lies along the foot; the way on is under the caption. */
 .trv-wayin.closing .trv-wayin__on { left: 226px; bottom: 60px; }
@@ -154,7 +156,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console__units { left: 250px; top: 62px; display: flex; gap: 4px; }
 .trv-console__units button,
 .trv-console__switch button,
-.trv-console__depth button { border: 1.5px solid transparent; border-radius: 999px; padding: 5px 12px; background: rgba(255, 255, 255, 0.6); color: var(--ink-soft); font: 600 12px var(--text); cursor: pointer; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+.trv-console__depth button { border: 1.5px solid transparent; border-radius: 999px; padding: 5px 12px; background: rgba(255, 255, 255, 0.6); color: var(--ink-soft); font: 600 calc(12px * var(--up-row)) var(--text); cursor: pointer; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
 /* Not a unit: the four of them together, once there is a way walked. */
 .trv-console__units button.all { margin-left: 8px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(28, 28, 110, 0.14); transition: opacity 0.6s 0.5s; }
 .trv-console:not(.walked) .trv-console__units button.all { opacity: 0; pointer-events: none; }
@@ -350,11 +352,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-route__dot { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
 .trv-route__dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 28, 110, 0.22); }
 .trv-route__stop.been .trv-route__dot::after { background: var(--accent); }
-.trv-route__lab { font-size: 12.5px; color: var(--ink-mute); white-space: nowrap; }
+.trv-route__lab { font-size: calc(12.5px * (0.5 + 0.5 * var(--up))); color: var(--ink-mute); white-space: nowrap; }
 .trv-route__stop:hover .trv-route__lab { color: var(--ink-soft); }
 .trv-route__stop.on .trv-route__lab { color: var(--brand); font-weight: 600; }
 .trv-route__here { position: absolute; top: 22px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.92), 0 8px 20px rgba(12, 18, 34, 0.3); pointer-events: none; transition: left 1s cubic-bezier(0.65, 0, 0.35, 1); }
-.trv-route__here i { position: absolute; bottom: calc(100% + 11px); left: 50%; transform: translateX(-50%); font: 600 12px var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); white-space: nowrap; font-style: normal; }
+.trv-route__here i { position: absolute; bottom: calc(100% + 11px); left: 50%; transform: translateX(-50%); font: 600 calc(12px * (0.5 + 0.5 * var(--up))) var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); white-space: nowrap; font-style: normal; }
 
 /* ── the map ──────────────────────────────────────────────────────── */
 /* Everything below is in map units (world.js: STATION, SPAN); the
@@ -592,7 +594,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    where it is while the camera makes room behind it. */
 .trv-sign { position: absolute; left: 0; top: 0; z-index: 7; border: 0; margin: 0; padding: 0; background: none; text-align: left; cursor: pointer; }
 .trv-sign__face { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 100%; height: 100%; padding: 0 44px 0 18px; border-radius: 16px; background: rgba(248, 251, 255, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(28, 28, 110, 0.07), var(--shadow); animation: trv-appear 0.5s var(--d, 0s) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
-.trv-sign__tag { font: 600 11.5px/1.2 var(--text); letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+.trv-sign__tag { font: 600 calc(11.5px * (0.5 + 0.5 * var(--up)))/1.2 var(--text); letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
 .trv-sign b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; }
 .trv-sign i { position: absolute; right: 16px; top: 50%; margin-top: -10px; width: 20px; height: 20px; font: 400 18px/20px var(--text); text-align: center; color: var(--accent); }
 .trv-sign:hover .trv-sign__face { background: #fff; }
@@ -688,7 +690,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-opens.path.asked > span::before { content: ''; display: inline-block; width: 5px; height: 10px; margin: 0 9px 1px 3px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: rotate(42deg); }
 .trv-opens.path.asked.looks > span::before { border-color: #a9f0e6; }
 .trv-opens.path.yours:not(.looks) > span { color: #fff; background: var(--accent); }
-.snug .trv-opens.path > span { left: 7px; top: 9px; font-size: 13px; letter-spacing: -0.012em; padding: 3px 7px 4px; max-width: none; }
+.snug .trv-opens.path > span { left: 7px; top: 9px; font-size: calc(13px * (0.4 + 0.6 * var(--up-row))); letter-spacing: -0.012em; padding: 3px 7px 4px; max-width: none; }
 .snug .trv-opens.path.asked > span::before { width: 4px; height: 9px; margin: 0 6px 1px 1px; }
 /* Upright the rooms are too small to have a name in them: it stands above its room, in the wall. */
 .upright .trv-opens.path:not(.looks) > span { left: 1px; top: auto; bottom: calc(100% + 1px); max-width: 100%; padding: 2px 4px; background: none; font-size: 19px; text-align: left; white-space: normal; text-wrap: balance; }
@@ -716,7 +718,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-words:not(.within) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
 .trv-words p,
 .trv-words ul { margin: 0; }
-.trv-words__tag { display: block; font: 600 13px/1.2 var(--text); letter-spacing: 0.11em; text-transform: uppercase; color: var(--teal); }
+.trv-words__tag { display: block; font: 600 calc(13px * var(--up))/1.2 var(--text); letter-spacing: 0.11em; text-transform: uppercase; color: var(--teal); }
 .trv-words__h,
 .trv-words__turn { font: 500 var(--size, 50px)/1.04 var(--display); letter-spacing: -0.02em; color: var(--brand); text-wrap: balance; }
 .trv-words__h { margin-top: 14px !important; }
@@ -744,6 +746,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at.foot { text-align: left; }
 .trv-words__at.foot > :first-child { margin-top: 0 !important; }
 .trv-words.middle .trv-words__at.foot .trv-words__under { justify-content: flex-start; }
+.trv-words__at.foot .trv-words__film + .trv-words__under { margin-top: 8px !important; }
 /* They come up where they stand, in their own time. */
 .trv-words__tag, .trv-words__ask, .trv-words__h, .trv-words__turn, .trv-words__b, .trv-words__parts li, .trv-words__label { opacity: 0; }
 .trv-words .on, .trv-words__parts.on li { opacity: 1; }
@@ -755,11 +758,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__more:hover { text-decoration-color: currentColor; }
 .trv-words__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .trv-words__more + .trv-words__under { margin-top: 12px !important; }
-.trv-words__under { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 14px/1.3 var(--text); color: var(--ink-mute); margin-top: 22px !important; animation: trv-appear 0.6s ease-out both; }
+.trv-words__under { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 calc(14px * var(--up))/1.3 var(--text); color: var(--ink-mute); margin-top: 22px !important; animation: trv-appear 0.6s ease-out both; }
 .trv-words__under a { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(59, 91, 219, 0.3); text-underline-offset: 3px; white-space: nowrap; }
 .trv-words__under a:hover { text-decoration-color: currentColor; }
 .trv-words__under a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-.trv-words__under small { display: inline-block; margin-left: 6px; font: 400 13px var(--text); color: var(--ink-soft); }
+.trv-words__under small { display: inline-block; margin-left: 6px; font: 400 calc(13px * var(--up)) var(--text); color: var(--ink-soft); }
 .trv-words__aside { margin-top: 18px !important; padding: 13px 16px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); box-shadow: var(--shadow); font: 400 15px/1.45 var(--text); color: var(--ink-soft); text-align: left; animation: trv-appear 0.8s ease-out both; }
 .trv-words__aside b { display: block; margin-bottom: 3px; font: 500 16.5px/1.3 var(--display); color: var(--brand); }
 .trv-words__aside a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
@@ -774,8 +777,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 }
 .trv-words__film { display: flex; align-items: center; gap: 14px; margin: 22px 0 0; animation: trv-appear 0.8s ease-out both; text-align: left; }
 .trv-words__film i { flex: none; border-radius: 10px; background-repeat: no-repeat; box-shadow: 0 0 0 3px #fff, var(--shadow); }
-.trv-words__film figcaption { font: 400 14.5px/1.38 var(--text); color: var(--ink-soft); }
-.trv-words__film b { display: block; font: 600 12px/1.3 var(--text); letter-spacing: 0.05em; color: var(--teal); margin-bottom: 2px; }
+.trv-words__film figcaption { font: 400 calc(14.5px * var(--up))/1.38 var(--text); color: var(--ink-soft); }
+.trv-words__film b { display: block; font: 600 calc(12px * var(--up))/1.3 var(--text); letter-spacing: 0.05em; color: var(--teal); margin-bottom: 2px; }
 .trv-words.open .trv-words__h { color: var(--ink-soft); }
 .trv-words.middle .trv-words__at { text-align: center; }
 .trv-words.middle .trv-words__under { justify-content: center; }
@@ -813,8 +816,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line .trv-console__units { left: 474px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
-.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: 130px; white-space: normal; font-size: 11px; line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
-.snug .trv-words__label { font-size: 14px; }
+.snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(120px * var(--up-row)); white-space: normal; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
+.snug .trv-words__label { font-size: calc(14px * var(--up)); width: calc(150px * var(--up)); }
 .snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }
 .snug .line.films:not(.published) .trv-console__switch { left: 154px; }

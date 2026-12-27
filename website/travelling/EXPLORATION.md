@@ -7,6 +7,8 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **Words with the picture moving behind them, briefly** (278, at 927 by 640; there before that round too): "Explain what you do." for half a second when somebody goes on, back and on again quickly
+  (`travelling-words.mjs --only 17`), and "The people in it." for 0.2 s on the way from the first question to the second (`--only 19`).
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -62,6 +64,15 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 278 · The small letters shrink less than the stage (2026-12-27)
+
+The whole story looked at again at the width of the owner's preview, 927 by 640: the picture holds. The letters do not. The stage is one drawing made smaller, there at two thirds, and the small
+letters went along: labels and sources 9 to 10 px, the units 8.2, the note in the bar 7.5. Now they shrink less (`LIFT` in Travelling.jsx, `--up`): at most 1.3 times larger, nothing on a stage at its own
+size, and what stands in a row (units, note, the wall's questions; `--up-row`) only as far as the stage is wide. Measured: labels and sources about 12, units 10.7, the note 9.8, and nothing under 9.
+What Leiden's "What changed" rests on stood in a narrow column over a speech bubble: wider now, and shorter.
+**Learned:** the upright stage and the lying one each got letters of their own; the one in between, the one it is mostly looked at in, never did. And `travelling-words.mjs` takes long in a wide window: leave it
+running, a time limit shows up as 40 faults that are none.
 
 ### 277 · Two fingers make it larger (2026-12-27)
 

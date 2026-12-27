@@ -194,6 +194,10 @@ const SWIPE = 36;
 const ZOOMED = 1.02; // from here on the page counts as enlarged
 
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
+/** A stage drawn at two thirds takes its small letters along, to 8 px. They shrink less: by at most `LIFT.most` larger, and nothing where it is at its own size. (The upright stage and the lying one have sizes of their own.) */
+const LIFT = { to: 0.96, most: 1.3 };
+const lift = (form, scale) => (/upright|lying/.test(form) ? 1 : Math.round(100 * Math.max(1, Math.min(LIFT.most, LIFT.to / scale))) / 100);
+
 function useFit() {
   const measure = () => {
     const phone = isPhone();
@@ -1565,6 +1569,7 @@ export default function Travelling() {
   const question = QUESTIONS[q];
   const unit = UNITS[u];
   const cell = cellOf(q, u);
+  const up = lift(form, scale);
   // On a narrow screen only the place and its ways on, as a stack.
   const stations = [];
   QUESTIONS.forEach((_, i) =>
@@ -1575,7 +1580,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}`} style={{ '--s': scale, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit">
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
