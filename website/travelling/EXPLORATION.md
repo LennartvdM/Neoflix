@@ -119,6 +119,14 @@ on, the glasses put on, twice. **Built:** kind `clip` (`more.js`, `Page.jsx`): a
 plays it, nothing fetched before; in "What do you record?" right under the equipment. **Seen:** at 927 three beside each other, on the phone one under the
 other. The preview has the two light ones; the third (48 MB) shows its picture there and says that it plays on the site. **Kept.** Not built: a file to
 download (the PowerPoint), until the owner has decided about it.
+
+### 289. On this page (2026-12-27)
+
+**Seen first:** all 21 pages whole, on the phone, side by side. They read well, and they are long: "What do you record?" is 24 screens of the A25, with
+eleven things on it, and nothing says what is further down. **Expected:** the names of a page's parts as a row of small doors under the answer make a long
+page one can find one's way on (the owner: "consistent threads and breadcrumbs"). **Built:** `Outline` in `Page.jsx`: only for a page with four named things
+or more (ten of the 21), what is to take along marked as such; a door scrolls there, calmly, under the bar. Not in print. `travelling-pages` checks that every
+door has what it names and lands at the top. **Seen:** at 927 one or two rows, on the phone four; it reads as the page's own contents. **Kept.**
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

@@ -58,7 +58,7 @@ const Prose = ({ text, does }) => paragraphs(text).map((p) => <p key={p}><Line t
 function Units({ q, does }) {
   return (
     <section className="trv-pg__units" aria-label="The four units, in short">
-      <h2>The four units, in short</h2>
+      <h2 id="the-four-units">The four units, in short</h2>
       <div>
         {UNITS.map((unit, u) => {
           const { h, b, open } = answerOf(q, u);
@@ -145,15 +145,15 @@ function Drawings({ more, children }) {
 }
 
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
-function More({ part, does, count = 0 }) {
+function More({ part, id, does, count = 0 }) {
   // (A drawing stands beside a few lines, and between the name and the body of a table or a list.)
-  if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} does={does} count={count} />;
-  return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} does={does} count={count} /><Drawing draw={part.draw} /></div>;
+  if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} id={id} does={does} count={count} />;
+  return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
 }
 const BESIDE = ['history', 'text', 'passage', 'dialogue'];
-function Part({ part, does, count }) {
+function Part({ part, id, does, count }) {
   const { kind, name, note } = part;
-  const head = <>{name ? <h2>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
+  const head = <>{name ? <h2 id={id}>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
   const foot = note || part.from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{part.from ? <span className="trv-pg__from">From: <Froms names={part.from} does={does} />.</span> : null}</p> : null;
   if (kind === 'table') {
     return (
@@ -256,6 +256,36 @@ function Sheet({ id, does }) {
   );
 }
 
+/**
+ * What is on a page, by name, right under its answer: a long page (the equipment has eleven things on it) is one one can find one's way on.
+ * Only what has a name of its own; a short page doesn't get one.
+ */
+const partId = (n) => `part-${n}`;
+function outlineOf({ home, more, sheets }) {
+  const all = [
+    ...(home.q != null ? [{ id: 'the-four-units', name: 'The four units, in short' }] : []),
+    ...(more || []).map((part, n) => (part.name ? { id: partId(n), name: part.name } : null)).filter(Boolean),
+    ...(sheets || []).map((id) => ({ id: `sheet-${id}`, name: SHEETS[id].title, sheet: true })),
+  ];
+  return all.length >= 4 ? all : null;
+}
+function Outline({ outline }) {
+  const to = (event, id) => {
+    event.preventDefault();
+    const page = event.currentTarget.closest('.trv-pg');
+    const el = page.querySelector(`#${id}`);
+    if (!el) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    page.scrollTo({ top: page.scrollTop + el.getBoundingClientRect().top - page.getBoundingClientRect().top - 74, behavior: calm ? 'auto' : 'smooth' });
+  };
+  return (
+    <nav className="trv-pg__here" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>{outline.map(({ id, name, sheet }) => <li key={id}><a href={`#${id}`} onClick={(event) => to(event, id)} className={sheet ? 'sheet' : undefined}>{sheet ? <span>To take along</span> : null}{name}</a></li>)}</ol>
+    </nav>
+  );
+}
+
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
@@ -267,6 +297,7 @@ function Place({ slug, does }) {
   const n = ORDER.indexOf(slug);
   const before = ORDER[n - 1];
   const next = ORDER[n + 1];
+  const outline = outlineOf({ home, more, sheets });
   return (
     <>
       <article className="trv-pg__read">
@@ -285,10 +316,11 @@ function Place({ slug, does }) {
             </details>
           ) : null}
         </aside>
+        {outline ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
           {home.q != null ? <Units q={home.q} does={does} /> : null}
           {moments ? <Moments moments={moments} /> : null}
-          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} does={does} count={countBefore(more, n)} />)}</Drawings>
+          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} count={countBefore(more, n)} />)}</Drawings>
           {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
         </div>
       </article>

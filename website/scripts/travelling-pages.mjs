@@ -32,6 +32,17 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
     if (slug !== CONTENTS_PAGE && !got.named.startsWith(PLACES[slug].title)) fault(slug, `the window is called "${got.named}"`);
     if (got.wide.length) fault(slug, `wider than the window: ${got.wide.join(', ')}`);
     if (got.small) fault(slug, `${got.small} texts under 12 px`);
+    // "On this page": every door has what it names, and the last one brings it to the top of the window.
+    const doors = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__here a')].map((a) => ({ to: a.getAttribute('href'), is: !!document.querySelector(a.getAttribute('href')) })));
+    for (const door of doors) if (!door.is) fault(slug, `"On this page" names ${door.to}, which isn't there`);
+    if (doors.length) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.locator('.trv-pg__here a').last().click();
+      await page.waitForTimeout(200);
+      const top = await page.evaluate((to) => document.querySelector(to).getBoundingClientRect().top, doors.at(-1).to);
+      const end = await page.evaluate(() => { const el = document.querySelector('.trv-pg'); return el.scrollTop + el.clientHeight >= el.scrollHeight - 2; });
+      if (!end && (top < 50 || top > 140)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
+    }
   }
   // On to the next from a page, and back to the film.
   await page.goto(`${base}/questions/${ORDER[0]}/`);
