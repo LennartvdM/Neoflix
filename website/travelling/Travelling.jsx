@@ -1643,10 +1643,12 @@ export default function Travelling() {
   // While a page is open the picture stands above it, as high as `band`; beside it, where there is room, the place's own words.
   const band = !reading || flow || noFilm ? 0 : Math.round(Math.max(170, Math.min(330, window.innerHeight * 0.38)));
   const reads = (() => {
+    flightRef.current.small = 1; // how large the film stands there: it is drawn with as many points as that asks for (film/Film.jsx)
     if (!band) return null;
     const { innerWidth: W, innerHeight: H } = window;
     const k = Math.min(1, (band * 0.98) / (picture.tall * scale));
     const to = [W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W / 2, band / 2 + 8];
+    if (k < 0.85) flightRef.current.small = k; // (on a phone it is hardly any smaller)
     const from = [(W - stageW * scale) / 2 + picture.x * scale, (H - stageH * scale) / 2 + picture.y * scale];
     return { '--read': `translate(${Math.round(to[0] - from[0])}px, ${Math.round(to[1] - from[1])}px) scale(${k.toFixed(3)})`, '--read-from': `${Math.round(picture.x * scale)}px ${Math.round(picture.y * scale)}px` };
   })();
