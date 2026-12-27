@@ -22,7 +22,7 @@ export const MORE = {
         ['A camera on the wall or ceiling', 'The whole team, and the same view every time, so that recordings can be compared.', 'It has to be installed, and it can’t follow when things happen elsewhere in the room.'],
         ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward and be set up by IT, with nothing going to the cloud: on somebody’s own phone the recording goes home with them.'],
         ['An action camera, such as a GoPro', 'A wide view from something small that can be fixed almost anywhere.', 'In its waterproof housing the sound is poor, so you’d add a microphone. Melbourne’s sometimes overheats.'],
-        ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000.'],
+        ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000, according to the toolbox, which doesn’t say in which currency.'],
         ['The videolaryngoscope', 'The airway itself, during an intubation.', 'It’s a separate recording, to be combined with the others.'],
         ['The respiratory function monitor', 'Pressures and flows during ventilation, next to what people were doing.', 'The recordings have to be synchronised, and not every unit has one.'],
       ],
@@ -340,7 +340,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Editing', 'Something simple to cut the beginning and the end, that IT agrees with', 'Software that can put several recordings side by side'],
         ['IT', 'Help with getting recordings off the device safely', 'Connecting the monitor’s data usually has to be made to measure'],
       ],
-      note: 'The glasses are the only item with a price in the material we have. If it has to come from outside the department, the toolbox suggests looking for a grant.',
+      note: 'The glasses are the only item with a price in the material we have, and the toolbox doesn’t say in which currency. We assume euros. If it has to come from outside the department, the toolbox suggests looking for a grant.',
       from: ['Toolbox 6', 'Toolbox 3.2', 'Toolbox 9', 'FAQ'],
     },
     {

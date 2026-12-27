@@ -13,7 +13,7 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 1. The recordings that show only hands: are they still made at nearly every birth where a baby needs help, with staff informed and free to object, but not asked each time?
 2. When do you delete recordings in which people can be recognised: after they have been used in a session, or at the end of the project? We found both.
 3. The session in the film: was it a real one, or was it (partly) acted for the film? We would like to say so on the page.
-4. Who covers the beds during a session, and are the chair's two to three hours paid time?
+4. Who covers the beds during a session, and are the chair's two to three hours paid time? And is the price of the eye-tracking glasses in the toolbox (10,000 to 20,000) in euros?
 5. Has there ever been a recording of a serious incident, and what happened to it?
 6. How many parents took part in the study in which they watched the recordings (den Boer, 2021)? We quote what they said, and would like to say how many they were.
 7. One paper says 47 procedures were recorded, another 48. Which is right?
@@ -32,5 +32,5 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 
 ---
 
-What changes with each answer: 1 "Being recorded yourself" and "Is your team all right with it?", and the story; 2 "How long do you keep it?"; 3 "What does a session look like?"; 4 and 5 "What does it take?" and "What if a mistake is on it?"; 6 nothing visible; 7 "Is the family all right with it?", and the
-story; 8 whether the toolbox's page about it goes; 9 nothing until then, they aren't used; 10 "Can two units watch together?"; 11 the foot of the contents page; 12 `/publications`.
+What changes with each answer: 1 "Being recorded yourself" and "Is your team all right with it?", and the story; 2 "How long do you keep it?"; 3 "What does a session look like?"; 4 and 5 "What does it take?" and "What if a mistake is on it?"; 6 "Can the family see it?"; 7 nothing visible; 8 "Is the family all right with it?", and the
+story; 9 whether the toolbox's page about it goes; 10 nothing until then, they aren't used; 11 "Can two units watch together?"; 12 the foot of the contents page; 13 `/publications`.

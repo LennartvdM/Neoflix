@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 68 · Ten thousand what?
+
+Read four pages as somebody who has to make a budget. The glasses cost "10,000 to 20,000", without a currency: the toolbox (6) has none either, and I had copied the gap.
+Both places say so now, and it is in question 4 for Veerle. In `QUESTIONS.md` the list of what each answer changes had slipped by one since the sixth question went in; put right. **Kept.**
+
 ### 67 · The whole of it on one page
 
 Expected: the guideline's large figure (toolbox 2.3) would have to be drawn again. Looked at it: it is a route with some fifteen steps, and its lines and arrows carry little
