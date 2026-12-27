@@ -60,6 +60,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 265 · On a phone there is a way on again (2026-12-27)
+
+All through the story a button takes you on; at the questions, on a phone, there was none: only the dots, and you had to know that you may
+swipe. The signpost of a wide window had been taken away there, because it took the words' room. In the row of the dots it does not: they stand
+closer together, and beside them, where the thumb already is, stands the story's button again: "Next ↑". It goes to the first question you have
+not asked yet, and after the eighth it says "All eight" and goes back to the wall. Tapped through from the third to the wall.
+
 ### 264 · Every question its own place on the wall (2026-12-27)
 
 On a phone 700 high the questions of the second row stood against the rooms above them: the letters are larger there than at 560, and the rows
