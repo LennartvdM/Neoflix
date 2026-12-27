@@ -61,6 +61,13 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   await page.goBack();
   await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault('the story', 'Back does not shut the page'));
   if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault('the story', `after Back, the address is ${page.url()}`);
+  // The door to the contents, at the wall of questions (the one place where a phone has it too): it opens the contents, and one Back is the wall again.
+  await page.goto(`${base}/travelling/?at=questions`);
+  await page.click('.trv-wayin__all', { timeout: 60000 }).catch(() => fault('the wall', 'no door to the contents'));
+  await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault('the wall', 'its door does not open the contents'));
+  await page.goBack();
+  await page.waitForTimeout(600);
+  if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
   // The contents: looking something up leads to that part of its page, Back is the contents again with what was asked; and everything "to use" has its part.
   await page.goto(`${base}/questions/`);
   await page.waitForSelector('#trv-lookup');

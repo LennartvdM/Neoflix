@@ -165,6 +165,16 @@ in it). Each leads straight to that part of its page. **Found while trying:** Ba
 is one stop, on purpose). Out of the contents a page is now a stop of its own: Back is the contents again, at the same height, with what one had asked.
 **Seen:** at 927 and on the phone; "GDPR" gives eight parts, the second opens at "What a family will want to know". **Kept.** `travelling-pages` looks
 something up, follows it, goes back, and opens three of the things to use.
+
+### 293. One door to the contents, from the film (2026-12-27)
+
+The contents is the toolbox's front door now; **looked** at how one gets there from the film: only at the wall of questions ("Everything in order ·
+Contents"), elsewhere by way of a page and its bar. And on the phone that one door lay over the wall's first label ("What do you record?" under "Contents");
+no check had seen it. **Built:** one small door "Contents" beside the name, in the same spot at every place of the way in (window); upright there is only
+room for it at the wall, where it takes the spot "Skip to the questions" has elsewhere. The wall's own door is gone, and with it what it covered.
+**Seen:** at 927 at a story place and at the wall; on the phone at the wall. **Kept.** Not solved: on the phone, at a story place, the contents is still two
+steps away (Read more, then Contents): the bar is full there. In the questions' bar nothing changed (the name there leads to the start of the path).
+`travelling-pages` opens the contents by this door and goes back.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

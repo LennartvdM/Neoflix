@@ -128,6 +128,13 @@
 .trv-wayin .trv-moves { right: 34px; top: 27px; background: rgba(255, 255, 255, 0.45); }
 .line .trv-moves { right: 62px; top: 13px; }
 .trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
+/* The contents (and looking something up), beside the name: the same door at every place of the way in. */
+.trv-wayin__all { position: absolute; left: 150px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.trv-wayin__all:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
+.upright .trv-wayin__all { display: none; }
+.upright .trv-wayin__all.fork { display: block; left: auto; right: 78px; }
+.pocket.upright .trv-wayin__all.fork { font-size: 23px; padding: 12px 22px; right: 100px; top: 20px; }
+.lying .trv-wayin__all { left: 176px; top: 16px; font-size: 17px; padding: 10px 18px; }
 .trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 calc(14px * var(--up)) var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
 .trv-wayin__on:hover { background: #fff; }
 /* The page under this place (Page.jsx): beside the way on, and quieter than it. */

@@ -1750,15 +1750,17 @@ export default function Travelling() {
                 </svg>
                 Neoflix
               </p>
+              {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
+              <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}
               {s === FORK ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>}
-              {/* The page under this place: the same thing, in full (site.js). At the wall: all of them. */}
-              {closing || (!under && s !== FORK) ? null : (
-                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under || CONTENTS_PAGE, null, true)}>
-                  <span>{under ? 'Read more' : 'Everything in order'}</span>
-                  {under ? titleOf(under) : 'Contents'}
+              {/* The page under this place: the same thing, in full (site.js). */}
+              {closing || !under ? null : (
+                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
+                  <span>Read more</span>
+                  {titleOf(under)}
                 </button>
               )}
               {closing && under ? (
