@@ -119,7 +119,7 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
 
 The follow-up is easy to underestimate. During the study a small group met every two weeks to go through what had come up, with a researcher who kept things moving, and it’s difficult to say how well that would run without one.
 
-For equipment you can start with a phone that belongs to the ward. Eye-tracking glasses cost ten to twenty thousand, and in Philadelphia they found them time-consuming to set up and to analyse, so those can wait.`,
+For equipment you can start with a phone that belongs to the ward. The more expensive things can wait.`,
     open: 'What it costs in money, whether the chair’s hours are paid time, and who covers the beds during a session.',
     from: ['Paper 4', 'Toolbox 6', 'units'],
   },
@@ -127,7 +127,7 @@ For equipment you can start with a phone that belongs to the ward. Eye-tracking 
     title: 'What if a mistake is on it?',
     text: `An incident still has to be reported in the usual way, whether or not there is a recording. Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other NICU has reported any either.
 
-That doesn’t settle the legal side entirely. Recordings for quality improvement are often protected by law, but it isn’t clear whether they could be used as evidence in court, and this will differ by country. It’s a good question for your legal department before the first recording, together with whether you’d be allowed to delete one after an incident.
+That doesn’t settle the legal side entirely. Recordings for quality improvement are often protected by law, but it isn’t clear whether they could be used as evidence in court, and this will differ by country. So that’s something to ask before the first recording.
 
 In practice error is a smaller part of it than you might expect. Of the 120 points that Leiden noted in nine months, 84 were about colleagues doing the same thing in different ways.`,
     open: 'Whether a recording can be used in court, and what any of the four did with a recording after a serious incident.',
@@ -149,9 +149,9 @@ It’s a little different for recordings that only show hands. In Leiden those a
     title: 'What do you record?',
     text: `In Leiden it’s stabilisation at birth, intubation and surfactant administration, and sterile line insertions, which all happen often enough to see how different people go about them. For a first recording, something routine is probably easiest.
 
-What you get to see depends a lot on where the camera is. From above you can follow how the team works together, whereas a head-mounted camera mostly shows what one person’s hands are doing. Philadelphia combines a view from above with the room and the monitor. Melbourne manages with a single wide-lens action camera that takes in the bed and the monitor, although it does overheat now and then. Leiden settled on one or two angles, since there’s rarely time to set up more.
+What you get to see depends a lot on where the camera is. From above you can follow how the team works together, whereas a head-mounted camera mostly shows what one person’s hands are doing. More angles show more, but they also have to be set up, and there’s rarely time for that.
 
-Sound is worth the trouble, even though it makes people easier to recognise. A lot of what you’d want to discuss is in how people talk to each other, and in Leiden the sound in the first sessions wasn’t good enough for that until they added microphones.
+Sound is worth the trouble, even though it makes people easier to recognise. A lot of what you’d want to discuss is in how people talk to each other.
 
 Recordings are often missing simply because nobody remembered to start one. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
@@ -161,7 +161,7 @@ Recordings are often missing simply because nobody remembered to start one. Leid
     title: 'Who sees it first?',
     text: `In Leiden, the people who are in it. They go through the recording with the chair before anybody else sees it, which gives them the chance to explain what the camera missed and to think about what they’d like to ask the group. After that they decide whether it can be shown.
 
-It does take time, and on a busy unit it would be tempting to skip. The staff who were interviewed valued it, though, and you can see why if the alternative is watching yourself for the first time in front of a full room.
+It does take time: preparing a session costs the chair two to three hours, with this included, and on a busy unit it would be tempting to skip. The staff who were interviewed valued it, though, and you can see why if the alternative is watching yourself for the first time in front of a full room.
 
 Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and Melbourne has also used them for one-to-one coaching.`,
     open: 'What Melbourne’s study of one-to-one coaching found.',
@@ -172,18 +172,16 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
     title: 'Who is in the room?',
     text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly, and the session was held in the afternoon at a time when both could come. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
 
-One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. That may sound rather formal until somebody is worried. In [the film](/questions/a-session) a senior nurse asks how it can be that Ruben “just didn’t stop”, with the saturation already at 60 percent. The chair asks if she could put it differently, and she ends up asking whether there was a particular reason to wait longer in this situation, which is the same concern in a form that he can answer.
+One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. That may sound rather formal until somebody is worried, as in the exchange from the film below. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
-Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. Some of the staff in Leiden also mentioned that you can become a bit careless about this once you’re used to the sessions.
-
-Other units have found their own form. In one of the hospitals in Philadelphia the fellows lead a session for the whole unit six times a year, and Melbourne mostly has separate sessions for junior doctors and for nurses. Everybody there signs for the same starting point: everyone in the room and on the video is smart, well trained, trying their best and wants to improve.`,
+Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. Some of the staff in Leiden also mentioned that you can become a bit careless about this once you’re used to the sessions.`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, but all 28 who were interviewed said that they forgot about it while they were working. They did have some concern that it might become about doing everything perfectly. Consultants were also somewhat hesitant to record trainees, although the trainees themselves tended to see it as another chance to learn.
+    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, or concerned that everything had to be perfect, and consultants were somewhat hesitant to record trainees.
 
 Consent is arranged differently in each unit, from being asked three times in Leiden to being informed in one of the hospitals in Philadelphia. When only hands are recorded, staff in Leiden are informed as well, and can object.
 
@@ -235,7 +233,7 @@ In [Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-
 
 [Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days, so more of it has been arranged by the hospital itself.
 
-[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses. They mention that privacy approval and consent were the difficult part.
+[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
 
 All four are academic centres, so we can’t say much about how this would work in a smaller hospital. If you’d like to ask one of them, there’s a contact on each page.`,
     open: 'How a small hospital does this.',

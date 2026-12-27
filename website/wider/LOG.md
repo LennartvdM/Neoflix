@@ -28,6 +28,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 57 · Read from beginning to end
+
+- All nineteen pages in the story's order, as one text (10,000 words), as somebody would who reads on.
+- Expected contradictions between pages; found none that weren't already named. What did show: the answers date from before there was anything under them. The camera page told Melbourne's one camera three times, the room told the film's exchange in prose and then in full.
+- Cut in nine answers, and six parts taken out that only repeated an answer. No fact is gone.
+- One exchange from the film began with an answer to a question that wasn't there; the question is there now.
+- **Kept.** Next: which of the old toolbox's pages still say something that is nowhere here.
+
 ### 56 · The last eight, and every page has its material
 
 - Written in one go, since most of what they rest on had been read by now; then all eight looked at side by side under the film.

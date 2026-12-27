@@ -79,11 +79,6 @@ export const MORE = {
       from: ['Paper 4', 'Toolbox 3.3'],
     },
     {
-      kind: 'passage',
-      text: 'Providers had trouble remembering to use recording equipment. To make it less complex for providers, quick start manuals were developed. Reminders to record interventions were given on a regular basis at morning hand-overs, while voluntariness was always emphasised.',
-      who: 'The team in Leiden', from: ['Paper 4'],
-    },
-    {
       kind: 'number', figure: '80 of 125',
       what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
       from: ['Paper 4'],
@@ -98,13 +93,8 @@ export const MORE = {
         { who: 'Senior nurse', text: 'Alright, let’s see. Personally, I’m used to stopping earlier when the baby desaturates. Is there a particular reason to wait longer in this situation?' },
         { who: 'Ruben', text: 'Yeah, I also had some trepidations myself.' },
       ],
-      note: 'The film’s own subtitles, without the voice-over in between.',
+      note: 'Without the voice-over in between.',
       from: ['film'],
-    },
-    {
-      kind: 'passage',
-      text: 'Three rules were used to ensure feedback was given constructively and respectfully during the sessions: (1) be specific and to the point, (2) describe the situation without judgement and (3) to focus on behaviour and do not make comments personal.',
-      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'table', name: 'Who comes, and how often',
@@ -160,7 +150,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { who: 'Colleague', text: 'Right, do you have any questions for your colleagues about the footage?' },
         { who: 'Ruben', text: 'Yeah, I’m curious how they handle this, if they’ve ever had the same issue, and how they fixed it.' },
       ],
-      note: 'The film’s own subtitles, without the voice-over in between.',
+      note: 'Without the voice-over in between.',
       from: ['film'],
     },
     {
@@ -203,11 +193,6 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
       ],
       from: ['units', 'Paper 4'],
-    },
-    {
-      kind: 'number', figure: '2 to 3 hours',
-      what: 'is what a session takes the chair in Leiden to prepare, with this first look included.',
-      from: ['Paper 4'],
     },
   ],
   // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
@@ -465,11 +450,6 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       from: ['Toolbox 3.1'],
     },
-    {
-      kind: 'passage',
-      text: 'Although no one objected to the use of their recordings for the review sessions, we are not sure whether participants felt duty-bound.',
-      who: 'The team in Leiden', from: ['Paper 4'],
-    },
   ],
   'the-familys-say': [
     {
@@ -501,11 +481,6 @@ So the form changed along the way. They added a closing round, in which the chai
       kind: 'text', name: 'When there’s no time to ask',
       text: 'With an emergency you can’t explain a recording first. The units have solved that in advance, each in a different way: Philadelphia with the consent on admission, Vienna with a form for opting out, and Melbourne with a waiver for teaching and quality. According to the toolbox the law often allows for exceptions here, but it advises asking your legal department or ethics committee, since this differs by country.',
       from: ['units', 'FAQ'],
-    },
-    {
-      kind: 'passage',
-      text: 'However, if parents were visible in the identifiable recordings, they were asked for consent for protection of privacy, but were also offered the possibility of reviewing the recording.',
-      who: 'The team in Leiden', from: ['Paper 4'],
     },
   ],
   'kept-for': [
@@ -540,11 +515,6 @@ So the form changed along the way. They added a closing round, in which the chai
     },
   ],
   'a-mistake': [
-    {
-      kind: 'passage',
-      text: 'Of note, if an adverse event had occurred during an intervention, this had to be reported regardless of whether a video had been made or not.',
-      who: 'The team in Leiden', from: ['Paper 4'],
-    },
     {
       kind: 'list', name: 'To ask your legal department, before the first recording',
       lines: [
@@ -745,8 +715,9 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['film'],
     },
     {
-      kind: 'dialogue', name: 'About a bend in the catheter', at: 272,
+      kind: 'dialogue', name: 'About a bend in the catheter', at: 270,
       lines: [
+        { who: 'Chair', text: 'Anyone have a question about this?' },
         { who: 'Colleague', text: 'Yeah, I do. I noticed you used a curve, and it worked really well. Do you do that often?' },
         { who: 'Ruben', text: 'Yeah, I’ve been doing it since then.' },
         { who: 'Colleague', text: 'I wonder if others use that too.' },
