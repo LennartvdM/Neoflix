@@ -262,6 +262,15 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 
+### 306. The globe goes round, and people look what that was (2026-12-27)
+
+**Expected:** a push that is the same for everything is a toy; a globe is there to be spun. And in a room with people in it, nobody looked up when something moved.
+
+**Built.** `gives(globe, 'spins')`: once round in 2.4 s, a little too far, and where it was, so the scene knows nothing of it; the way round is the side one comes on from. And whatever is touched, the two
+who stand nearest look at it a moment later, for as long as the pointer is on it (`notice.js`).
+
+**Seen:** the lines between the units come by one after the other, which is what that globe is about. **Kept.** Next: the board gets a stroke; more than one gag for the rides.
+
 ### 305. Things give when they are touched (2026-12-27)
 
 **Expected:** whoever is pointed at looks up (304), but a pointer on the monitor or on a note did nothing, and in half of the scenes a thing is the largest there is.

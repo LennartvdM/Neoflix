@@ -7,7 +7,7 @@
  * What a scene does of its own with a pointer is `picks` (stage.js).
  *
  * And things that give when they are touched: `gives(o, how)`, said where they are made, and then in every scene they stand in. One push as the pointer
- * comes on, short and stiff, and it settles (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
+ * comes on, short and stiff, and it settles; and whoever stands near looks what that was (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
  *
  *   const notice = makeNotice(camera)
  *   notice.off()                    before the scene puts everybody where they are
@@ -22,17 +22,20 @@ const REACH = 1.25; // how much larger than their head what one has to hit is
 const SOON = { up: 5.5, down: 2.6, wait: 0.35 }; // a second: how quickly they look, and look away again; and how much later the ones beside them do
 const POP = { secs: 0.42, up: 0.085 }; // their head comes up a little first
 
-/** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger). */
+/** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger), `turns` (that many times round, in `secs`). */
 const GIVES = {
   flutters: { roll: 0.2, nod: 0.35 }, // paper on a wall
   puffs: { puff: 0.07 }, // a thought
   rocks: { roll: 0.05, nod: 0.03 }, // what stands on a foot
   sways: { roll: 0.09 }, // what grows
   hums: { puff: 0.018, roll: 0.012 }, // a machine
+  spins: { turns: 1, secs: 2.4 }, // a globe
 };
 const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
 /** How far out it is, `s` seconds after the push: -1..1. */
 const pushed = (s) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(PUSH.stiff * s) * (1 - s / PUSH.secs));
+/** Once round, and a little too far. */
+const round = (k) => 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2;
 export function gives(o, how, { foot = 0 } = {}) {
   o.userData.gives = { ...GIVES[how], foot };
   return o;
@@ -46,7 +49,7 @@ export function makeNotice(camera) {
   let [found, foundIn, foundAt] = [[], null, -9];
   const moved = []; // the same of things
   const pushes = new Map(); // what was touched: { since, side }
-  let [things, touched] = [[], null];
+  let [things, touched, thing, thingSince] = [[], null, null, 0];
   const [box, part, corner, back] = [new THREE.Box3(), new THREE.Box3(), new THREE.Vector3(), new THREE.Matrix4()];
   let [who, whoSince, was] = [null, 0, null];
   const [at, to, mid] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
@@ -71,6 +74,7 @@ export function makeNotice(camera) {
       box.union(part.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld).applyMatrix4(back));
     });
     if (box.isEmpty()) return null;
+    o.userData.middle = box.getCenter(corner).toArray();
     const out = [Infinity, Infinity, -Infinity, -Infinity];
     for (let i = 0; i < 8; i += 1) {
       corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(o.matrixWorld).project(camera);
@@ -95,11 +99,11 @@ export function makeNotice(camera) {
     if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
     touched = on;
     for (const [o, { since, side: way }] of pushes) {
-      if (t < since || t - since > PUSH.secs) {
+      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, foot } = o.userData.gives;
+      if (t < since || t - since > secs) {
         pushes.delete(o);
         continue;
       }
-      const { roll = 0, nod = 0, puff = 0, foot } = o.userData.gives;
       const k = pushed(t - since);
       moved.push({ o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() });
       // Its foot stays where it is.
@@ -107,6 +111,7 @@ export function makeNotice(camera) {
       o.position.y += foot * (1 - Math.cos(roll * k)) * o.scale.y;
       o.rotation.z += roll * way * k;
       o.rotation.x -= nod * k;
+      if (turns) o.rotation.y += Math.PI * 2 * turns * way * round((t - since) / secs);
       o.scale.multiplyScalar(1 + puff * k);
     }
   };
@@ -164,15 +169,19 @@ export function makeNotice(camera) {
       if (hit !== who) [who, whoSince] = [hit, t];
       touches(point && !hit ? point : null, t, view);
       if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
-      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : null;
-      if (goal && t - whoSince > SOON.wait) {
-        found.filter((one) => one !== who && seen(one) && one.getWorldPosition(mid).distanceTo(who.getWorldPosition(at)) < NEAR).slice(0, 3).forEach((one) => !known.has(one) && known.set(one, { k: 0, beside: true, since: t }));
+      // (Of a thing that is touched: its middle.)
+      if (touched !== thing) [thing, thingSince] = [touched, t];
+      const [what, since] = who ? [who, whoSince] : [thing, thingSince];
+      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : thing ? new THREE.Vector3(...thing.userData.middle).applyMatrix4(thing.matrixWorld) : null;
+      if (goal && t - since > SOON.wait) {
+        const away = (one) => { one.getWorldPosition(mid); return Math.hypot(mid.x - goal.x, mid.z - goal.z); };
+        found.filter((one) => one !== who && seen(one) && away(one) < NEAR).sort((a, b) => away(a) - away(b)).slice(0, who ? 3 : 2).forEach((one) => !known.has(one) && known.set(one, { k: 0, beside: true, since: t }));
       }
       for (const [one, how] of known) {
         const is = one === who;
         if (is && how.beside) Object.assign(how, { beside: false, since: t });
-        else if (!is && who && !how.beside && how.k < 0.3) how.beside = true;
-        const wants = is ? 1 : how.beside && who && t - whoSince > SOON.wait ? 0.6 : 0;
+        else if (!is && what && !how.beside && how.k < 0.3) how.beside = true;
+        const wants = is ? 1 : how.beside && what && t - since > SOON.wait ? 0.6 : 0;
         how.k = clamp(how.k + Math.sign(wants - how.k) * Math.min(Math.abs(wants - how.k), step * (wants > how.k ? SOON.up : SOON.down)));
         if (!wants && how.k === 0) {
           known.delete(one);

@@ -241,7 +241,7 @@ export default function packet({ scene }) {
   const step_ = mesh(new THREE.CylinderGeometry(GROUP.r, GROUP.r + 0.04, GROUP.up, 64), clay('#ffffff'));
   place.add(step_);
   // The community: the world, and who is in it.
-  const globe = new THREE.Group();
+  const globe = gives(new THREE.Group(), 'spins');
   const { group: turns, places: pins, arcs } = earth(WORLD.r);
   globe.add(turns);
   // Documentation.
