@@ -32,7 +32,7 @@ import { H, standing } from './film/wall.js';
 const LEFT = { film: [0.635, 0.51, 0.79], words: [0.05, 0.5, 0.275, 'middle'] };
 const RIGHT = { film: [0.375, 0.51, 0.79], words: [0.685, 0.46, 0.275, 'middle'] };
 const COT = { film: [0.335, 0.52, 0.72], words: [0.7, 0.46, 0.26, 'middle'] };
-const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true, foot: [0.05, 0.175, 0.17] };
+const OVER = { film: [0.5, 0.635, 0.7], words: [0.24, 0.17, 0.52, 'top'], middle: true };
 
 /** The nine rooms of the fork, as they are at rest: where the middle of each one's foot is, and how large it is. */
 const nine = (high) => standing(Array(9).fill(0), [], high).map(({ x, y, z, s, w }) => [x, y, z + 0.57 * s, w, H * s]);
@@ -85,7 +85,7 @@ const ANSWERS = {
   // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
     { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.3, 'top'], foot: [0.725, 0.162, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
-    OVER,
+    { ...OVER, foot: [0.05, 0.785, 0.3] }, // (three things: what it rests on would come before the screens)
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,
   ],
@@ -116,10 +116,10 @@ const waits = (scene, [words, turn] = [-0.6, 0.5]) => [Math.max(words, EARLY[sce
 /** Upright the film is at the top and the words are under it, wide. */
 function upright(scene, story, unit) {
   const [wide, aside] = SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
-  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
+  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' || scene === 'wider' ? 0.56 : story ? 0.6 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: waits(scene, STORY[scene]?.at) };
+  return { within: scene === 'rounds', film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: waits(scene, STORY[scene]?.at) };
 }
 
 /** Where that asks for another: the picture ends at the words on the one side and at the glass on the other. */

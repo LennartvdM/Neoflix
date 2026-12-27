@@ -83,14 +83,16 @@ const watch = () => {
     all.forEach((l, i) => {
       const { box } = l;
       const cut = Math.max(-box.left, box.right - innerWidth, -box.top, box.bottom - innerHeight);
-      if (cut > 1.5) row.bad.push(['cut', l.text, Math.round(cut)]);
+      const goes = innerWidth > innerHeight * 0.95 && l.el.closest('.gone'); // (what was said goes out of sight with its room there)
+      if (cut > 1.5 && !goes) row.bad.push(['cut', l.text, Math.round(cut)]);
       for (const m of all.slice(i + 1)) {
         if (l.el.contains(m.el) || m.el.contains(l.el)) continue;
         const [w, h] = [Math.min(box.right, m.box.right) - Math.max(box.left, m.box.left), Math.min(box.bottom, m.box.bottom) - Math.max(box.top, m.box.top)];
         if (w > 3 && h > 3) row.bad.push(['over', `${l.text} × ${m.text}`, Math.round(Math.min(w, h))]);
       }
-      if (l.el.matches('.trv-words__h')) { const under = getComputedStyle(l.el.closest('.trv-words__at'), '::before'); // (the ground an answer stands on, upright)
-        const s = spread(box) * (under.backgroundImage.startsWith('linear') ? 1 - 0.94 * Number(under.opacity) : 1); row.most = Math.max(row.most || 0, s); if (s > 14) row.bad.push(['busy', l.text, Math.round(s)]); }
+      if (l.el.matches('.trv-words__h')) { const under = getComputedStyle(l.el.closest('.trv-words__at'), '::before'); // (the ground they stand on: upright, and in the corridor)
+        const ground = under.backgroundImage.startsWith('linear') ? 0.94 : Number(under.backgroundColor.match(/^rgba\(.*, ([\d.]+)\)$/)?.[1] ?? 0);
+        const s = spread(box) * (1 - ground * Number(under.opacity)); row.most = Math.max(row.most || 0, s); if (s > 14) row.bad.push(['busy', l.text, Math.round(s)]); }
     });
     window.__log.push(row);
   };
@@ -189,7 +191,8 @@ async function fresh(patient, row) {
 const WALK = Number(flag('walk', 5));
 if (process.argv.includes('--fresh')) {
   const goes = (patient, row) => fresh(patient, row).catch((e) => told.push({ n: row + WALK, out: `✗ fresh: ${e.message.split('\n')[0]}`, wrong: 1 }));
-  await Promise.all([goes(false, 0), goes(true, 20)]);
+  if (W < 600) await Promise.all([goes(false, 0), goes(true, 20)]);
+  else for (const patient of [false, true]) await goes(patient, patient ? 20 : 0); // (two large ones at once are more than this machine can do)
 }
 const queue = process.argv.includes('--fresh') ? [] : [...STEPS];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length) { const step = queue.shift(); try { await one(step); } catch (e) { told.push({ n: step.n, out: `✗ ${step.name}: ${e.message.split('\n')[0]}`, wrong: 1 }); } } }));

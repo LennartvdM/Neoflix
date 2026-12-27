@@ -345,6 +345,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-route__all { position: absolute; left: -100px; top: 17px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 13px; padding: 0; background: rgba(255, 255, 255, 0.7); box-shadow: var(--shadow); cursor: pointer; }
 .trv-route__all svg { width: 20px; fill: var(--accent); }
 .trv-route__all:hover { background: #fff; }
+.trv-route__on { display: none; }
 .trv-route__stop { position: absolute; top: 27px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; border: 0; background: none; padding: 0; cursor: pointer; }
 .trv-route__dot { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
 .trv-route__dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 28, 110, 0.22); }
@@ -577,7 +578,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-laid__card b { font: 500 15.5px/1.18 var(--display); color: var(--brand); text-wrap: balance; }
 .trv-laid__card small { font: 400 12.5px/1.25 var(--text); color: var(--ink-mute); text-wrap: balance; }
 .snug .trv-laid__card small,
-.upright .trv-laid__card small { display: none; }
 /* A question you have not read an answer to: nothing to deal, so it does
    not come out of the pile. The place is there, and the question on it. */
 .trv-laid__card.open { background: rgba(255, 255, 255, 0.34); box-shadow: none; animation: trv-appear 0.6s calc(0.7s + var(--d, 0s)) ease-out both; transition: background-color 0.2s, box-shadow 0.2s; }
@@ -677,6 +677,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The fork: a room is a way in, with its name in a corner, as a page of a comic has. */
 .trv-opens.path > span { position: absolute; left: 14px; top: 13px; max-width: calc(100% - 28px); padding: 4px 11px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.9); font: 500 15px/1.2 var(--display); color: var(--brand); white-space: nowrap; animation: trv-appear 0.5s 0.3s ease-out backwards; }
 .trv-opens.path.looks { z-index: 3 !important; }
+/* Before there is a film: the room as a plain tile, that goes as the film comes. */
+.trv-opens.path::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 9px; border: 3px solid #f3f6fc; background: linear-gradient(var(--tone) 78%, #e8eefa 78%); box-shadow: 0 4px 14px rgba(60, 80, 160, 0.16); opacity: 0; transition: opacity 0.7s; }
+.trv-opens.path.early::before { opacity: 0.8; animation: trv-appear 0.5s ease-out; }
 .trv-opens.path > span { transition: background-color 0.2s, color 0.2s, opacity 0.15s; }
 .trv-opens.path.under > span, .trv-opens.path.comes > span { opacity: 0; animation: none; }
 .trv-opens.path.looks > span { background: var(--night); color: #fff; }
@@ -705,11 +708,12 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__at { position: absolute; z-index: 1; }
 .trv-words__at::before { content: ''; position: absolute; z-index: -1; inset: -56px -76px; background: radial-gradient(closest-side, rgba(233, 240, 250, 0.86) 45%, rgba(233, 240, 250, 0)); opacity: 0; transition: opacity 0.7s; }
 .trv-words__at.on::before { opacity: 1; }
-/* Where the film is all round them (the corridor), the light reaches the corners too. */
-.trv-words.within .trv-words__at::before { inset: -40px -64px -46px; border-radius: 45%; background: rgba(233, 240, 250, 0.86); filter: blur(36px); }
-/* Upright an answer stands under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
+.trv-words__at.foot::before { display: none; } /* (what an answer rests on stands on a bare wall or floor) */
+/* Where the film is all round them (the corridor), the light reaches the corners too. They stand on its floor: it is the floor's colour, a shade lighter, and no white patch on blue. */
+.trv-words.within .trv-words__at::before { inset: -74px -80px -46px; border-radius: 40%; background: rgba(203, 220, 255, 0.92); filter: blur(36px); transition-duration: 0.25s; }
+/* Upright the words stand under the picture, and the film is behind both: whoever dives through a lens there comes past the words you are reading.
    So under them there is ground, in the colour it has there: while all is still you do not see it. */
-.upright .trv-words:not(.story) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
+.upright .trv-words:not(.within) .trv-words__at::before { inset: -44px -44px -1000px; background: linear-gradient(rgba(224, 232, 243, 0), rgba(224, 232, 243, 0.94) 52px, rgba(211, 222, 237, 0.94) 700px); }
 .trv-words p,
 .trv-words ul { margin: 0; }
 .trv-words__tag { display: block; font: 600 13px/1.2 var(--text); letter-spacing: 0.11em; text-transform: uppercase; color: var(--teal); }
@@ -743,7 +747,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* They come up where they stand, in their own time. */
 .trv-words__tag, .trv-words__ask, .trv-words__h, .trv-words__turn, .trv-words__b, .trv-words__parts li, .trv-words__label { opacity: 0; }
 .trv-words .on, .trv-words__parts.on li { opacity: 1; }
-.trv-words .trv-words__label.on { opacity: var(--seen, 1); }
+.trv-words .trv-words__label.on { opacity: var(--seen, 0); } /* (until the film has said where it belongs it would lie in the corner) */
 .trv-words__tag.on, .trv-words__ask.on, .trv-words__h.on, .trv-words__turn.on, .trv-words__b.on, .trv-words__parts.on li, .trv-words__label.on { animation: trv-said 0.8s var(--d, 0s) cubic-bezier(0.2, 0.6, 0.3, 1) backwards; }
 @keyframes trv-said { from { opacity: 0; filter: blur(6px); } }
 .trv-words.gone * { animation: none !important; }
@@ -843,7 +847,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-route__stop:not(.on):hover .trv-route__lab,
 .upright .trv-route__stop:focus-visible .trv-route__lab { opacity: 1; }
 .upright .trv-route:has(.trv-route__stop:not(.on):hover) .trv-route__stop.on .trv-route__lab { opacity: 0; }
-.upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 236px; }
+.upright .trv-wayin.closing .trv-wayin__on { left: 50%; bottom: 47px; }
 .upright .trv-docs { grid-template-columns: 210px 1fr; }
 .upright .trv-docs__page { padding: 32px 30px; }
 .trv-section.tower .trv-section__nr { align-self: center; text-align: left; padding-right: 10px; }
@@ -899,7 +903,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* The story's are short: side by side, and clear of the button. */
 .pocket.upright .trv-words.story .trv-words__parts { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .pocket.upright .trv-words__label { font-size: 22px; width: 200px; }
-/* Where to next is a swipe there; the signs only take the words' room. (With a mouse there is nothing to swipe.) */
+/* The signs only take the words' room there: the way on is beside the route (`.trv-route__on`). */
 .pocket.upright.touch .trv-sign,
 .pocket.upright .trv-sign.same { display: none; } /* (as narrow as a phone there is room for one) */
 .pocket.upright .trv-sign { transform: translateY(68px) scale(1.35); transform-origin: right bottom; }
@@ -961,12 +965,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-section.tower .trv-section__room > span { padding: 4px 7px; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
 .pocket.upright .trv-section.tower .trv-section__room.open,
 .pocket.upright .trv-section.tower .trv-section__room.open > span { font-size: 21px; }
-.pocket.upright .trv-laid__title { font-size: 18px; letter-spacing: 0.08em; margin-top: -6px; }
-.pocket.upright .trv-laid__card { padding: 0 9px 0 12px; }
-.pocket.upright .trv-laid__card b { font-size: 17.5px; line-height: 1.08; letter-spacing: -0.01em; }
-/* The words of the end are many: the way on is in the corner under them. */
-.pocket.upright .trv-wayin.closing .trv-wayin__on { bottom: 218px; padding: 13px 24px 13px 28px; }
 .pocket.upright .trv-route__stop::before { content: ''; position: absolute; inset: -18px -26px; }
+/* As the story's button, and under the same thumb; the dots make room for it. */
+.pocket.upright.touch .trv-route { right: 232px; }
+.pocket.upright.touch .trv-route__on { position: absolute; right: -206px; top: 6px; height: 62px; padding: 0 26px 0 30px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.82); box-shadow: var(--shadow); font: 600 25px/1 var(--text); color: var(--brand); white-space: nowrap; cursor: pointer; }
+.pocket.upright.touch .trv-route__on i { font-style: normal; opacity: 0.7; }
 
 /* ── a phone on its side (`LYING` in world.js) ──────────────────────
    Hardly any height: one line at the top, of the route the dots, and

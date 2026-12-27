@@ -10,6 +10,56 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 15 · Every head is one head (2026-12-26)
+
+**Expected:** a second less for who presses on at once, by leaving out what need not be there yet. **Looked, turn by turn:** nearly all of it has to be there; but most of it was made over and over. Every person had a body, a head and a cap of
+their own, worked out anew, and every rounded block, ball and pill as well.
+
+**Now** (`shape` in `kit.js`) a shape is made once, and whoever is of that shape has the same one; what `bake` makes lighter, too.
+
+| | before | now |
+| --- | --- | --- |
+| the page's own memory, after all 24 slides | 238 MB | 163 MB |
+| shapes on the card, `packet` / after all | 44 / 35 MB | 26 / 24 MB |
+| making `fork`, `kept`, `recorded` (ours, ms) | 425, 147, 184 | 284, 104, 165 |
+| making the first scene, mean of four | 508 | 396 |
+| pressed on after 1.5 s, waits (processor four times slower) | 5.9, 5.8 s | 5.7, 6.3 s |
+
+So: a third less memory, a fifth to a third less time for a slide to be made; and the wait after an early press **not** measurably shorter. (All of these are slower than in round 14, old and new alike: the container has its days.)
+
+**Compared:** 27 moments in all 24 slides, not one pixel is another; and what is baked still is what the film shows (0.14%).
+
+**A rule from now on:** nobody changes a shape that comes from `ball`, `pill`, `slab`, `rim`, `hoop` or `person`; whoever wants to, takes a `clone()`. Nobody did.
+
+**Tried and taken out:** having the shaders of both scenes made before one leaves. Half as many are left to be made at that moment (20 to 11), and it took as long. The 1.3 s right after leaving is the first picture as large as the
+window, painted without a card.
+
+## 14 · Whoever goes on at once (2026-12-26)
+
+**From round 260 of the story** (the owner: "the text and its mask cover the travel right off the first walk"): who presses on before there is a film now waits for it, and does not leave without it. So how long the film takes is
+felt, for the first time, by somebody who is waiting. **Seen:** pressed after 1.5 s, one waits 6.4. And for 2.8 of those nothing is done: the film leaves the machine alone until everybody has come in (round 243), and who has pressed on
+is not looking at that any more.
+
+**Now** the film begins the moment somebody goes on (`calm` in `Film.jsx`).
+
+| processor four times slower, 4.5 Mbit/s, twice each | before | now |
+| --- | --- | --- |
+| pressed after 1.5 s, waits | 6.3 and 6.5 s | 4.6 and 4.9 s |
+| pressed after 3.5 s, waits | 4.6 and 4.7 s | 4.7 s (by then it was about to begin anyway) |
+
+What is left is work: some four seconds of it on such a processor, in turns of half a second, the last of 1.2 (the first scene is made after all, for who is in the video goes along). The code is there by then.
+
+**Checked:** the four ways of opening, and `travelling-words.mjs --fresh`, which comes in by the front door and presses on.
+
+**Next here:** that last turn of 1.2 s; and what need not be made at all before one can leave (the other floor of the building, whoever goes by in the corridor of the second floor).
+
+## 13 · The frosted glass stays (2026-12-26)
+
+**Expected:** the panel over the questions and the signposts blur what is behind them, and behind them is a film: blurred anew at every frame. **Seen**, on and off in turns in the same page, a phone's window with three
+points to a pixel: 157, 190, 195, 323 ms a frame with it, 172, 177, 178, 230 without. No difference. **Nothing changed.** It is a strip of 67 px high; a phone may still tell otherwise, and then it is two lines of css.
+
+**Also:** the clipping session's work came in; ten slides cost what they did, and the opening still is what the film shows (0.14%). What would come next, a person drawn as fewer things (18 now, all passes together), waits for figures from the phone.
+
 ## 12 · The stage itself, in turns (2026-12-26)
 
 **Expected:** the last long block at the start is the film's code being read, and the stage made. **Seen:** read is only a quarter of it. A third is making whoever goes by in the building (nine kinds, kept once

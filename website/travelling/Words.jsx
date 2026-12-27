@@ -4,6 +4,7 @@ import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
 import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
+import { TONES, seenAt } from './film/wall.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
 
 /**
@@ -176,8 +177,12 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
       opens.forEach((rests, n) => {
         const [x, y, z, w, h, open = 0] = now?.[n] || rests;
         const el = openRef.current[n];
-        const [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
+        let [a, b] = [flightRef.current.where?.(x - w / 2, y + h, z), flightRef.current.where?.(x + w / 2, y, z)];
+        // Whoever comes in at the fork itself has the rooms to choose from before there is a film: each a plain tile, where it will stand.
+        const early = said.forks && !(a && b);
+        if (early) [a, b] = [[x - w / 2, y + h, z], [x + w / 2, y, z]].map((p) => seenAt(p, at.film, STAGE.h > STAGE.w));
         if (!el || !a || !b) return;
+        el.classList.toggle('early', early);
         el.classList.toggle('comes', comes);
         // At the fork the name of a room that lies under the open one is not to stand on that.
         if (said.forks) {
@@ -241,6 +246,7 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
           type="button"
           className={`trv-opens path${looks === n ? ' looks' : ''}${asked?.[n] ? ' asked' : ''}${n === QUESTIONS.length ? ' yours' : ''}`}
           ref={(el) => (openRef.current[n] = el)}
+          style={{ '--tone': TONES[n] }}
           aria-label={`${PATHS[n].ask}${asked?.[n] ? ' (asked)' : ''}`}
           onPointerEnter={(event) => event.pointerType === 'mouse' && picks(n)}
           onPointerLeave={(event) => event.pointerType === 'mouse' && picks(-1)}

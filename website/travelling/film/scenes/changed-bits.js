@@ -10,9 +10,14 @@ import { GROUND, capGeometry, clay, hand, mix, person, stands, thread, v3 } from
 import { tieOf } from '../ties.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
+const lights = new WeakMap(); // (made once for every shape: kit.js)
 function lighter(geo) {
+  if (!geo.parameters || geo.userData.asIs) return geo;
+  if (!lights.has(geo)) lights.set(geo, light(geo));
+  return lights.get(geo);
+}
+function light(geo) {
   const p = geo.parameters;
-  if (!p || geo.userData.asIs) return geo;
   if (geo.type === 'SphereGeometry') return new THREE.SphereGeometry(p.radius, 22, 14, p.phiStart, p.phiLength, p.thetaStart, p.thetaLength);
   if (geo.type === 'CapsuleGeometry') return new THREE.CapsuleGeometry(p.radius, p.height, 4, 10);
   if (geo.type === 'LatheGeometry') return new THREE.LatheGeometry(p.points.filter((_, i) => i % 3 === 0 || i === p.points.length - 1), 26);

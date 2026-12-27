@@ -9,6 +9,7 @@ import WordsIn from './Words.jsx';
 import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
+import { useBacks } from './backs.js';
 import {
   LYING,
   STAGE,
@@ -24,7 +25,6 @@ import {
   START,
   LED_IN,
   FORK,
-  FORK_ADDRESS,
   askedOf,
   nextAsk,
   CLOSING,
@@ -1119,14 +1119,15 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
  * The route: the eight questions in the order a unit meets them, as a
  * line along the bottom, in whatever order they are asked (the fork). The dark marker (with the unit you
  * are in) travels the line. What you have asked is drawn in blue; the little wall at its beginning goes back to all of them. The four that
- * are one chapter stand closer together, on one strip (CHAPTER in places.js).
+ * are one chapter stand closer together, on one strip (CHAPTER in places.js). On a phone the way on is beside it,
+ * where the story has it (`.trv-route__on`; elsewhere the signposts say it).
  */
 const STOPS = (() => {
   const inIt = QUESTIONS.map((one) => CHAPTER.includes(one.slug));
   const far = inIt.reduce((all, is, i) => [...all, i ? all[i - 1] + (is && inIt[i - 1] ? 0.72 : 1) : 0], []);
   return far.map((x) => x / far.at(-1));
 })();
-function Route({ q, u, asked, shown, onGo, onAll }) {
+function Route({ q, u, asked, ahead, shown, onGo, onAll, onNext }) {
   const at = (i) => `${(STOPS[i] * 100).toFixed(2)}%`;
   const [from, to] = [CHAPTER[0], CHAPTER.at(-1)].map((slug) => STOPS[QUESTIONS.findIndex((one) => one.slug === slug)] * 100);
   return (
@@ -1159,6 +1160,10 @@ function Route({ q, u, asked, shown, onGo, onAll }) {
       <span className="trv-route__here" style={{ left: at(q) }} aria-hidden="true">
         <i>{UNITS[u].name}</i>
       </span>
+      <button type="button" className="trv-route__on" onClick={onNext} tabIndex={shown ? 0 : -1} aria-label={ahead == null ? 'That was all eight: back to the questions' : `Next: ${QUESTIONS[ahead].question}`}>
+        {ahead == null ? 'All eight' : 'Next'}
+        <i aria-hidden="true">↑</i>
+      </button>
     </nav>
   );
 }
@@ -1343,8 +1348,8 @@ export default function Travelling() {
   // Only a place you landed on leaves you its card.
   const litRef = useRef(lit);
   litRef.current = lit;
-  // At the closing station the pile comes apart, if there is an answer in it.
-  const apart = closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
+  // At the closing station the pile comes apart, if there is an answer in it. (Upright the way to begin needs that room, and the wall one step back says what you asked.)
+  const apart = !STAGE.upright && closing && lit && tucked && depth >= LAID.from && pile.some((name) => !name.startsWith('s:'));
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -1440,17 +1445,8 @@ export default function Travelling() {
     worldRef.current?.querySelector('.trv-st.here:not(.carried)')?.focus({ preventScroll: true });
   }, [lit, s, q, u]);
 
-  // A place has an address. It follows the reader without filling the
-  // history: Back leaves the interface, the trail is the way back in it.
-  // The way in has none, but for the fork: it is where everyone without a link starts.
-  useEffect(() => {
-    if (step === 0 || (onStory && s !== FORK)) return;
-    try {
-      window.history.replaceState(window.history.state, '', window.location.pathname + (s === FORK ? FORK_ADDRESS : addressOf(q, u)));
-    } catch {
-      // A sandboxed frame may refuse; the address is a convenience.
-    }
-  }, [step, s, q, u, onStory]);
+  // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
+  useBacks({ s, q, u, step }, flow, { toStory, go });
 
   useEffect(() => {
     const onKey = (event) => {
@@ -1688,7 +1684,7 @@ export default function Travelling() {
             <Mini q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
           </Console>
 
-          <Route q={q} u={u} asked={asked} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} />
+          <Route q={q} u={u} asked={asked} ahead={ahead} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} onNext={() => step1('along', 1, true)} />
 
           <div className="trv-sr" aria-live="polite">
             {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}

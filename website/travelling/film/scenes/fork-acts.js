@@ -7,6 +7,7 @@
  * Two things each: what they do when nobody looks (hardly anything, and never on the beat), and the piece
  * they have for whoever does. About 3 wide and 2 high; the floor at 0, whoever looks is at +z.
  */
+import { TONES } from '../wall.js';
 import * as THREE from 'three';
 import { INK, ROLE, HAIR, ball, breath, clamp, clay, ease, glow, grow, infant, mesh, mix, person, pill, query, rim, seg, slab, span } from '../kit.js';
 import { grasp, hold, wide } from '../acting.js';
@@ -327,8 +328,4 @@ function yours(room) {
   };
 }
 
-export const ACTS = [
-  [recorded, '#aebff2'], [firstlook, '#b7d4e6'], [theRoom, '#bccaf0'],
-  [staff, '#aed6dc'], [family, '#c3cdf4'], [kept, '#b4c8ee'],
-  [shown, '#bccaf0'], [changed, '#b7dcdc'], [yours, '#a3b4f3'],
-];
+export const ACTS = [recorded, firstlook, theRoom, staff, family, kept, shown, changed, yours].map((act, n) => [act, TONES[n]]);

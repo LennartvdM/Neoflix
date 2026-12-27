@@ -16,6 +16,9 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
+- **When the wider site's branch meets this one**: the end (`yours`, `leads`) can go to its page for that same question, `/questions/how-to-begin`, "How do we start?"
+  (that session, 2026-12-27; a short page for somebody with two minutes). Then the button says the question; where ROUTE_META lacks the page it stays the Quick-start.
+
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
 data, a question's `slug` is `id`, an answer with `parts` has no `b`, and a scene with real footage has `clip: { name, on: true }`. Take those parts over
@@ -59,6 +62,96 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 273 · Back goes out the way you came in (2026-12-27)
+
+All 23 places looked at at a phone's own density: sharp. Then the one button nobody had tried: Back, on Android a swipe from the edge. It left the site from
+anywhere, also from a room one had only just opened. Now (`backs.js`) from a question to the wall, from the wall to where one was in the story, and from there off
+the site. At most two stops more in the history: walking on adds none, so nobody has to press twenty times. Tried: skip, Esc, forward, a reload, a source
+read in between, in by a link. **Dead end avoided:** only adding a stop leaves the wall there twice after Esc, and then a Back that does nothing; going out is therefore really going back.
+
+### 272 · The corridor sharp on a phone (2026-12-27)
+
+Walked the story with motion switched off: the stills tell it too, and going on works at once everywhere. One was soft, the corridor, and it was so in
+the moving film as well, on every upright window. Not the pixels of the screen: the lens. For its bend the middle of the picture is drawn out as
+far as the furthest corner asks, and on a phone that corner is far down on bare floor under the words: 2.75 times, against 1.7 at 927 wide. So the
+middle had a third of its pixels. Now the bend levels off past the viewfinder (`BENT`, headcam.js): 1.68 there too, the same view, not a pixel more to
+draw, and a wide window is the same to the pixel. **Learnt:** a still shows what a moving picture hides; and look at a phone at its own density (`deviceScaleFactor`), at 1 it all seems soft.
+
+### 271 · Something to choose from before there is a film (2026-12-27)
+
+The other fourteen answers looked at at the owner's width: nothing touches anything. Then the first seconds on a slowed-down phone (3x), coming in by a link.
+At an answer the words are there within a second and the picture follows: good. At the wall it said "What do you want to ask them? Start anywhere."
+for some six seconds with nothing to choose. But the rooms stand where they stand, and the camera before them too: `seenAt` (film/wall.js) works out
+where each will be without a film. Now each is a plain tile in its own colour at once, with its question, and can be pressed; the film comes up exactly
+over it. The camera's place there and the rooms' colours have one home for both (`looksOn`, `TONES`). Pressed in the first second: straight to the answer.
+
+### 270 · What an answer rests on, with the answer (2026-12-27)
+
+Sixteen answers looked at at the owner's width. In three of them the words stand in the middle over the picture, and their sources stood alone in
+the corner at the top left, across a pillar. Now they are under the words. In Vienna's "We took three things home." there is no room for that
+(they came before the screens): there they stand on the free floor, level with the signposts. And no glow behind sources any more: nothing is behind them.
+
+The sweep, on a busy machine, found two labels ("Sessions for nurses.") outside the window: a real fault and not haste. Until the film has drawn its
+first picture it does not know where anything is (NaN), and the labels lay visibly in the top left corner meanwhile. Now they come when they have
+their place. A fault that shows only when the machine is slow is one a phone sees: look at it before calling it the measurement.
+
+### 269 · The first walks at the owner's width (2026-12-27)
+
+`--fresh` at 927 wide, four walks on, at once and after a while: no words over a walk there either. In the corridor the floor under the words came
+later than the words (0.7 s); now before you can read them (0.25). The logger now counts that floor, does not call it wrong that what was said
+leaves the window with its room, and in a large window sends one visitor after the other: two at once were more than the machine could do.
+
+### 268 · Nor a white patch in the corridor on a wide window (2026-12-27)
+
+All fifteen looked at at the owner's width (927). One left: in the corridor the light under the words was the white patch that 262 took away on the
+phone. Now the floor's colour there too, one rule for every window, and it reaches a little higher, so that a head going by does not come behind the small heading.
+
+### 267 · An impatient thumb (2026-12-27)
+
+Nothing built. Looked at what opens from the bar on a phone (more controls, "All four": in order, at 700 and at 560 high) and tried 260 with a
+processor two and three times slower, pressing while the film is still being made: twice counts once; there and back is back within a second;
+"Skip to the questions" goes as soon as the film can. Nothing hangs, and in none of them do words come before the walk.
+
+### 266 · The end has room (2026-12-27)
+
+The sixteen other answers and the end looked at on a phone. The answers are good. At the end the words stood on the button, and under it either
+an empty strip or, once you had asked something, eight small cards with the questions again. What matters most there is how to begin. So in a
+window that is higher than wide the cards are gone (the wall, one step back, has the ticks, and says how many there are to go), the picture and
+the words have that height, and the button is where it is in the whole story. In a wide window the cards stay: there is room beside the picture.
+
+### 265 · On a phone there is a way on again (2026-12-27)
+
+All through the story a button takes you on; at the questions, on a phone, there was none: only the dots, and you had to know that you may
+swipe. The signpost of a wide window had been taken away there, because it took the words' room. In the row of the dots it does not: they stand
+closer together, and beside them, where the thumb already is, stands the story's button again: "Next ↑". It goes to the first question you have
+not asked yet, and after the eighth it says "All eight" and goes back to the wall. Tapped through from the third to the wall.
+
+### 264 · Every question its own place on the wall (2026-12-27)
+
+On a phone 700 high the questions of the second row stood against the rooms above them: the letters are larger there than at 560, and the rows
+were as far apart. Now the rows stand further apart the higher the window is (`apart` in wall.js, from `STAGE`), into the empty air above them.
+
+### 263 · No patch of light under the story either (2026-12-27)
+
+262 for the rest of the story: upright, the light under the words was a round white glow on the ground. The answers have had ground in the ground's
+own colour under them since 257; now the story has the same, and the fork. All fifteen looked at on a phone: the words stand on the floor of the
+picture, and you see no edge, also not with the contrast raised. And in "It isn't only about surgery" the words stand a little higher: the last
+of them touched the button.
+
+### 262 · The corridor's words stand on its floor (2026-12-27)
+
+"The text and its mask cover the travel": the travel is free since 260, the mask itself still showed. In the corridor on a phone it was a white
+patch on a blue floor. The floor is empty there, so the light under the words is now the floor's own colour, a shade lighter: you no longer see
+it, and somebody who walks by still goes out of sight behind the words. On a wide window the words have walls behind them; there it stays as it was.
+
+### 261 · The other doors (2026-12-26)
+
+Performance 13 and 14 merged (whoever presses on before everybody is in waits a second and a half less). And 260 looked at from the other
+doors: a link to a question, or to the eight, and pressed on at once. No words over a picture. But they waited there too, four seconds before
+the old question, for a walk that never comes: by a link the film is not a walk, it is simply there once it is made. So waiting is only for who
+came in at the opening.
+(First built with `begins`, which stops being so in the very moment one goes on: 260 was back, and `--fresh` said so at once.)
 
 ### 260 · The first walk began before the film was there (2026-12-26)
 
