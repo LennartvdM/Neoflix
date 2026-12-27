@@ -63,6 +63,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 282 · Two names that were missing (2026-12-27)
+
+The last four places looked at for a minute. "Melbourne" was as good as gone under the four units, and "Everyday care." altogether over the third room. A label fades before the frame cuts it off, and for that
+the width of its *box* was taken, that of a label on two lines; with the larger letters of 278 the box grew past the edge and the short words went with it. A label is now as wide as its words
+(`--most`, `--room` in travelling.css), and fades over the last 24 pixels, not 60. "Everyday care." was only half there at 1440 wide too, so that is older than 278.
+**Learned:** the words check counts what overlaps and what is outside; what isn't there at all it does not miss. Measured now: how visible each label is, in five windows.
+
 ### 281 · Who stays a minute (2026-12-27)
 
 Twelve places of the story for a minute, a picture every twenty seconds (not "On film", and "The four units" and the wall only their first): everybody keeps doing something of their own. One fault: in "Then others want to do it too" the way on lay over the front row. The picture stands

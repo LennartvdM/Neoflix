@@ -128,7 +128,7 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
         if (over > 0) p.x += free * over;
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, ${at.stalk ? '-100%' : '0'})`;
         // The camera may leave a thing behind; its words go before they are cut off.
-        const seen = Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 60)).toFixed(2);
+        const seen = Math.max(0, Math.min(1, (Math.min(p.x, STAGE.w - p.x) - el.offsetWidth / 2 - 14) / 24)).toFixed(2);
         el.style.setProperty('--seen', seen);
         stood[n] = { transform: el.style.transform, '--seen': seen };
       });
@@ -239,7 +239,7 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
-        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, maxWidth: Number.isFinite(at.room) ? Math.round(at.room) : undefined, ...(gone ? stood[n] : null) }}>{part}</p>
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, '--room': Number.isFinite(at.room) ? `${Math.round(at.room)}px` : undefined, ...(gone ? stood[n] : null) }}>{part}</p>
       )) : null}
       {opens && said.forks ? opens.map((_, n) => (
         <button
