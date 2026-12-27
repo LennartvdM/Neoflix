@@ -316,4 +316,51 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The team in Leiden, about the sessions as they are now (VR is video review)', from: ['Paper 4'],
     },
   ],
+  'what-it-costs': [
+    {
+      kind: 'table', name: 'The hours in Leiden',
+      heads: ['', 'How much', 'What isn’t known'],
+      rows: [
+        ['The chair', '2 to 3 hours for each session, with the first look included', 'Whether this is paid time'],
+        ['Whoever attends', 'Half an hour, with seventeen people on average', 'Who takes over their patients in the meantime'],
+        ['The people in the recording', 'The time to look at it beforehand', 'How long that takes them'],
+        ['The group behind it', 'A meeting every two weeks', 'How long, and how much was done in between'],
+        ['A researcher', 'Observed the sessions, and worked out what came of them', 'How many hours, and whether it runs without one'],
+        ['Training the chairs', 'Five people', 'How long it took'],
+      ],
+      from: ['Paper 4', 'Paper 2'],
+    },
+    {
+      kind: 'number', figure: '11 hours',
+      what: 'of staff time, roughly, goes into one session: eight and a half for the seventeen people who come, and two to three for the chair. The sum is ours, and everything we don’t know the hours of is left out.',
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'What to put in a budget',
+      heads: ['', 'To begin with', 'Later on'],
+      rows: [
+        ['Recording', 'A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras. Eye-tracking glasses are 10,000 to 20,000. All of it needs maintenance.'],
+        ['Storage', 'A protected place on the hospital’s own network', 'More of it, depending on [how long you keep recordings](/questions/kept-for)'],
+        ['Editing', 'Something simple to cut the beginning and the end, that IT agrees with', 'Software that can put several recordings side by side'],
+        ['IT', 'Help with getting recordings off the device safely', 'Connecting the monitor’s data usually has to be made to measure'],
+      ],
+      note: 'The glasses are the only item with a price in the material we have. If it has to come from outside the department, the toolbox suggests looking for a grant.',
+      from: ['Toolbox 6', 'Toolbox 3.2', 'Toolbox 9', 'FAQ'],
+    },
+    {
+      kind: 'list', name: 'What keeps it small',
+      lines: [
+        'One or two camera angles, set up beforehand.',
+        'Several people who can chair, so that it’s each person’s turn less often.',
+        'Half an hour, discussion included, and not longer.',
+        'A fixed moment, at which doctors and nurses can both come.',
+      ],
+      from: ['Paper 4'],
+    },
+    {
+      kind: 'history', name: 'Where it took a lot of time',
+      text: 'Philadelphia calls video review time-consuming, and mentions the eye-tracking glasses in particular, both setting them up and analysing the recordings. When Leiden and Vienna reviewed together, organising it took so much time that it stayed at five meetings, and fewer nurses from Vienna could come.',
+      from: ['units', 'Paper 6'],
+    },
+  ],
 };

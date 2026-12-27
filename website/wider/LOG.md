@@ -27,6 +27,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 53 · What it takes, added up
+
+- Expected: the hours are in the guideline, spread over three places, and nobody has added them up. About eleven hours of staff time for one session (17 people for half an hour, 2.5 for the chair). It is the large number on the page, since it is the one thing the answer doesn't say; and it says that the sum is ours.
+- Made: the hours with what isn't known beside them, what to put in a budget now and later, what keeps it small, where it took a lot of time.
+- Not in it: the toolbox's "return on investment" and time saved, which have no source.
+- **Kept.** Looked at under the film. Next in the story's order: what is left of the consent pages.
+
 ### 52 · Does it work, with what each study can't say
 
 - The story's session draws the material now (`travelling/Page.jsx`), so it can be judged in its place: looked at there.
