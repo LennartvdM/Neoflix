@@ -1698,6 +1698,12 @@ export default function Travelling() {
   const shownAt = beside ? Math.max(window.innerWidth / stageW, window.innerHeight / stageH) : scale;
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
   const frame = beside ? { x: Math.round(inStage(beside.film.x, stageW, window.innerWidth)), y: Math.round(inStage(beside.film.y, stageH, window.innerHeight)), tall: Math.round(beside.film.tall / shownAt) } : picture;
+  // What of the film the page leaves free, in px of the stage: no more is drawn (film/Film.jsx). (30: beside the paper's round corners one sees it as well.)
+  flightRef.current.bare = beside && (beside.band || beside.side) ? (() => {
+    const { innerWidth: W, innerHeight: H } = window;
+    const [x, y] = [inStage(beside.side ? W - beside.side - 30 : 0, stageW, W), inStage(0, stageH, H)];
+    return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.side ? H : beside.band + 30, stageH, H) - y };
+  })() : null;
   const besideRef = useRef(null);
   besideRef.current = beside;
   /** Where the pointer is over the film there, in units of the room from its middle: the picture leans in (stage.js, `leans`). */

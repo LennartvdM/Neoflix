@@ -193,6 +193,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const inSight = (x) => Math.abs(x - off.tx) <= (frame.w * 5.6) / frame.tall / 2 + ROOM;
   const told = { now: -1 };
   let asked = null; // of the machine: see `done`
+  let bare = null; // what of the window is to be seen
   const api = {
     renderer,
     world: () => scene, // (for scripts/travelling-memory.mjs)
@@ -205,6 +206,10 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       frame = { w, h, x, y, tall };
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
+    },
+    /** Only so much of the window is to be seen ({ x, y, w, h }, in its px), for a page lies over the rest: no more is drawn. null: all of it. */
+    bares(part) {
+      bare = part;
     },
     /** Only another place in the window for the same picture. */
     look(at) {
@@ -586,7 +591,15 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         if (key.shadow.needsUpdate) shaded = 0;
         filmed = films;
       }
-      cel.render(scene, camera, null, null, 1 - (inner?.covers?.() ?? 0));
+      const much = 1 - (inner?.covers?.() ?? 0);
+      if (!bare) return void cel.render(scene, camera, null, null, much);
+      // (The camera looks only there meanwhile: whoever is outside it is not drawn at all.)
+      const dpr = renderer.getPixelRatio();
+      const [left, top] = [Math.floor(Math.max(0, bare.x) * dpr), Math.floor(Math.max(0, bare.y) * dpr)];
+      const [right, foot] = [Math.min(renderer.domElement.width, Math.ceil((bare.x + bare.w) * dpr)), Math.min(renderer.domElement.height, Math.ceil((bare.y + bare.h) * dpr))];
+      camera.setViewOffset(wide, tall, wide / 2 - x + left / dpr, tall / 2 - y + top / dpr, (right - left) / dpr, (foot - top) / dpr);
+      cel.render(scene, camera, null, null, much, [left, top, right - left, foot - top]);
+      camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // (`where` and who is pointed at go by the whole window)
     },
     dispose() {
       Object.values(built).forEach((s) => s.lens?.dispose());
