@@ -331,6 +331,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
       if (perf?.busy) return void (last = lasted = 0);
+      // A page lies over all of it (Page.jsx) and nobody is on the way anywhere: it stands still until there is something to see.
+      if (flightRef.current.covered && stageRef.current.arrived(timeRef.current)) return void (last = lasted = 0);
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;

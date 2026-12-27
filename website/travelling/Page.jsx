@@ -20,6 +20,7 @@ import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf } from './site.js';
 
+const ROUND = 30; // the paper's round corners (page.css): beside them one still sees the film
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const leads = (text) => bare(paragraphs(text)[0] || '').split(/(?<=[.?!])\s/)[0];
 /** What a toolbox page is called, from its address: …/11.3-tasks-of-the-chair is “11.3 Tasks of the chair”. */
@@ -276,7 +277,7 @@ function Contents({ does }) {
 /**
  * `slug`: the page, or `contents`. `band`: how high the film stands above it, in pixels (0: there is no film). `said`: the words
  * of the place the film is at, for beside the picture. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place,
- * or where it is), onLeave for a link to elsewhere on this site.
+ * or where it is), onLeave for a link to elsewhere on this site, onCovers(whether the paper lies over the whole film).
  */
 export default function Page({ slug, anchor, band, said, does }) {
   const ref = useRef(null);
@@ -295,9 +296,15 @@ export default function Page({ slug, anchor, band, said, does }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+  // Read on far enough and nothing of the film is to be seen any more: then it can rest (film/Film.jsx).
+  const covers = () => does.onCovers(ref.current.scrollTop > band + ROUND);
+  useEffect(() => {
+    covers();
+    return () => does.onCovers(false);
+  }, [band]);
   const home = isContents ? null : homeOf(slug);
   return (
-    <div className="trv-pg" ref={ref} style={{ '--band': `${band}px` }}>
+    <div className="trv-pg" ref={ref} onScroll={covers} style={{ '--band': `${band}px` }}>
       <button type="button" className="trv-pg__band" onClick={() => does.onShut()} aria-label="Back to the film">
         {said ? <span className="trv-pg__said"><i>{said.tag}</i><b>{said.h}</b></span> : null}
       </button>

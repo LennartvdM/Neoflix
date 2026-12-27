@@ -10,6 +10,28 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 16 · The film rests under a page, and is fetched ahead again (2026-12-27)
+
+**With the story's round 284** a page comes up under the film (`ONE-SITE.md`), and the wider site is one with this one. **Expected:** the start is heavier by it; and somebody who reads has a film running that they don't see.
+
+**Seen, the start:** the film took over 1.2 s later. Not by what there is more to fetch: another page draws with the film's shapes now, so the bundler cut the film otherwise, and what was named in the HTML to be fetched beforehand was
+a small part of `stage` and not the 766 kB it needs. **Now** (`filmLinks` in `build-route-html.mjs`) it names whatever a chunk needs, and what that needs; also the page's own, which had come later as well (`world`).
+
+| processor four times slower, 4.5 Mbit/s, three openings each | before the merge | after it | now |
+| --- | --- | --- | --- |
+| the page is up, and asks for the film's canvas | 1.0 s | 1.3 s | 1.0 s |
+| the film takes over | 12.6 to 13.5 s | 14.0 to 14.3 s | 10.9 to 12.5 s |
+
+**Seen, reading:** with the paper over the whole picture 1,100 to 2,000 things a second were drawn, for nobody. **Now** 0: `Page.jsx` says when it covers everything (`flightRef.current.covered`), and `Film.jsx` stands still, once nobody is
+on the way anywhere (else the walk would still have to be done after the page is shut). Back at the top, or shut, it goes on where it was. That is what keeps a phone cool.
+
+**Checked:** all 20 pages in two windows (`travelling-pages.mjs`), the four ways of opening, what is baked (0.14%). How anything is drawn has not changed.
+
+**Learnt:** a list of names by hand is right until somebody else adds a page. Measure the start after every large merge.
+
+**Next here:** at the top of a page the film stands there small (on a phone some 0.7 of its size, on a window less) and is drawn as large as ever. And the texts of all pages are in the first chunk of every page of the site (12 kB, for
+the titles in `routeMeta.js`).
+
 ## 15 · Every head is one head (2026-12-26)
 
 **Expected:** a second less for who presses on at once, by leaving out what need not be there yet. **Looked, turn by turn:** nearly all of it has to be there; but most of it was made over and over. Every person had a body, a head and a cap of

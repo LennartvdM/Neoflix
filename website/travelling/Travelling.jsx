@@ -1811,7 +1811,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave }} />
+          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave, onCovers: (is) => (flightRef.current.covered = is) }} />
         </Suspense>
       ) : null}
     </div>
