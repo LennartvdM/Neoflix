@@ -312,7 +312,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .trv-ring mask path { animation: none; } }
 /* The first seconds of the film as a video one can see through (film/Opening.jsx). */
 .trv-opening { position: absolute; z-index: 1; pointer-events: none; opacity: 0; }
-.trv-opening video { display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.trv-opening canvas { display: block; width: 100%; height: 100%; }
+.trv-opening video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0.01; } /* (its colours and what is there of it, one above the other: Opening.jsx) */
 .trv-opening.plays { opacity: 1; }
 /* A round, laid flat; what turns in it is a tail that gets paler. */
 .trv-gleam { position: absolute; z-index: 1; pointer-events: none; transition: opacity 0.5s; animation: trv-gleam 0.8s 2.5s backwards; }

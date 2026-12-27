@@ -174,3 +174,36 @@ export function sideOf(scene, unit = 0) {
 export const ARRANGED = { story: Object.keys(STORY), questions: Object.keys(ANSWERS) };
 /** The room on the stage the words may take: clear of the panel and of the route. */
 export const roomFor = (story) => (story ? { top: 70, foot: STAGE.h - 30 } : { top: VIEW.top, foot: VIEW.bottom - 8 });
+
+/**
+ * While a page is open the film stands above it as a band, or beside it as a column (the owner, 2026-12-27: "maybe some scenes need more vertical
+ * space and then the text block moves to the side"). These are the ones that are higher than wide: by the scene, how much of the room has to be in
+ * it from side to side (`wide`, in units of the room; a whole frame is 8.7), and where the middle of that is (`x`).
+ */
+export const COLUMN = {
+  offer: { wide: 5.6, x: -0.5 },
+  together: { wide: 6, x: 0 },
+  packet: { wide: 7, x: 0 },
+  recorded: { wide: 6.8, x: 0 },
+  room: { wide: 6.6, x: 0 },
+  changed: { wide: 5.2, x: 0 },
+};
+/**
+ * Where the film and the page are in a window of `W` by `H`: `film` { x, y, tall } in px, `band` its height above the page, or `side` its width beside it.
+ * A window that lies low (a phone on its side) has only room beside.
+ * It is small there: the text is what one is reading, and the film says where in the story that is (the owner, 2026-12-27: "the story has to be smaller and its strook
+ * has to take up less space, it's mainly cosmetic and a bookmark/index"). So a column shows less of the room to its sides than a whole picture would.
+ */
+export function besidePage(scene, W, H) {
+  const low = H < 480 && W > H * 1.4;
+  const of = COLUMN[scene];
+  if (low || (of && W >= 820)) {
+    const { wide, x } = of || { wide: 8, x: 0 };
+    const side = Math.round(Math.max(190, Math.min(290, W * 0.21)));
+    const tall = Math.min((side / (wide * 0.74)) * 5.6, H * 0.86);
+    return { side, band: 0, film: { x: W - side / 2 - (x * tall) / 5.6, y: H * (low ? 0.52 : 0.57), tall }, middle: W - side / 2 };
+  }
+  const band = Math.round(Math.max(124, Math.min(190, H * 0.21)));
+  const x = W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W * 0.72; // (beside what it says there)
+  return { side: 0, band, film: { x, y: band / 2 + 8, tall: Math.min(band * 0.98, W / 1.3) }, middle: x };
+}

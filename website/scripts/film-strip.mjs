@@ -9,12 +9,14 @@
  *       opens on `moment`, goes to `beside` at second 3
  *
  * `beside@3!` comes back to it from the other side: already arrived.
+ * `shown@3~` skips there, as by a link (stage.js, `SKIP`).
  * `shown:0=` as the first: opened by its address, as the page does it (nobody comes from anywhere).
  * `--thrift`: as on a machine that cannot keep up (film/pace.js). Take `--step 0.034` with it.
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
  * `--plain`: no seconds written in the pictures. And an `<out>` that ends in .webp is written as one (scripts/travelling-stills.mjs).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
+ * `--over 220x195@14,-1x0@16`: the pointer is there in the picture from second 14 on, and nowhere from 16 (film/notice.js). Take `--step 0.05` with it.
  * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
@@ -37,14 +39,15 @@ const cols = Number(opt('cols', 4));
 const [w, h] = opt('size', '640x400').split('x').map(Number);
 const step = Number(opt('step', 0));
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
+const overs = opt('over', '').split(',').filter(Boolean).map((one) => { const [, x, y, sec] = one.match(/^(-?\d+)x(-?\d+)@([\d.]+)$/); return { point: [Number(x), Number(y)], at: Number(sec) }; });
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const plain = args.includes('--plain') && args.splice(args.indexOf('--plain'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
-  const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : 'start';
-  const [what, sec = '0'] = s.replace(/[!=]$/, '').split('@');
+  const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : s.endsWith('~') ? 'skip' : 'start';
+  const [what, sec = '0'] = s.replace(/[!=~]$/, '').split('@');
   const [name, unit = '0'] = what.split(':');
   return { name, unit: Number(unit), at: Number(sec), end };
 });
@@ -74,6 +77,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
         for (const t of all) {
           while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
           while (pointed < points.length && points[pointed].at <= t) { stage.picks(points[pointed].name, points[pointed].n); pointed += 1; }
+          const over = ${JSON.stringify(overs)}.filter((o) => o.at <= t).pop(); stage.points(over && over.point[0] >= 0 ? over.point : null);
           const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
           const n = times.indexOf(t); if (n < 0) continue;
           for (let i = 0; loading > 0 && i < 40; i += 1) { await new Promise((r) => setTimeout(r, 50)); if (!loading) stage.draw(t); }

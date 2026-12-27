@@ -6,11 +6,11 @@ import { setStill, useStill } from '../lib/stillness';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
 import WordsIn from './Words.jsx';
-import { arrange } from './captions.js';
+import { arrange, besidePage } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
-import { CONTENTS_PAGE, homeOf, pageAddress, pageUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
+import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -196,6 +196,8 @@ const isList = () => isTouch() && window.innerWidth < 932 && !has3D();
 
 /** How far a finger goes before it is a step, in px. */
 const SWIPE = 36;
+/** With a page open: so long (ms) after the last step in the story its text follows. */
+const FOLLOW = 900;
 const ZOOMED = 1.02; // from here on the page counts as enlarged
 
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
@@ -370,9 +372,6 @@ function useCamera(worldRef, groundRef, place, rest, aside, active, reduced, onL
         flight.pace = pace;
         onRoute((a) => a.updatePlaybackRate(pace));
       };
-      // Asked for by name (a picture on the contents, a unit on a page): then one is there, as after a second press. The journey is for who walks.
-      if (flight.soon) flight.hurry?.();
-      flight.soon = false;
     };
     if (waits) {
       flight.waits = true;
@@ -1382,6 +1381,8 @@ export default function Travelling() {
   // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
   const [reading, setReading] = useState(() => readAt(window.location));
   const [anchor, setAnchor] = useState(null);
+  const [laid, setLaid] = useState(null); // the scene the page is laid out for, while the film has gone on already and the text has not (else: null)
+  const [way, setWay] = useState(0); // which way one walked to it: on (1), back (-1), or neither
   const readRef = useRef(reading);
   readRef.current = reading;
   const openedAt = useRef(null);
@@ -1394,17 +1395,22 @@ export default function Travelling() {
       toStory(home.s);
     } else if (here.s != null || here.q !== home.q || (home.u != null && home.u !== here.u)) go(home.q, home.u ?? here.u, 'on');
     else return false;
+    // Asked for by name (a link, a picture on the contents, a unit on a page): the journey is for who walks, this is a ride (stage.js, `SKIP`).
+    const to = home.s != null ? sceneOf(home.s, null) : sceneOf(null, home.q);
+    if (to !== sceneOf(here.s, here.q)) flightRef.current.skips = to;
     return true; // (it moved)
   };
   /** Open a page, or go on to another. From a place's own door (`here`) the film stays where it is: shutting the page, one is where one was. */
-  const read = (slug, to = null, here = false) => {
+  const read = (slug, to = null, here = false, walked = 0) => {
+    clearTimeout(followRef.current);
+    setLaid(null);
     const { history, location } = window;
     try {
       const url = new URL(location.href);
       toPage(url, slug);
       // From page to page is one stop (Back leads out of the pages). But out of the contents, where one looks things up, a page is a stop of its own:
       // Back is the contents again, with what one had asked.
-      const fromContents = readRef.current === CONTENTS_PAGE && slug !== CONTENTS_PAGE;
+      const fromContents = !walked && readRef.current === CONTENTS_PAGE && slug !== CONTENTS_PAGE;
       if (readRef.current && !fromContents) history.replaceState({ ...history.state, read: slug }, '', url);
       else {
         const { idx } = history.state || {};
@@ -1416,13 +1422,44 @@ export default function Travelling() {
     }
     setReading(slug);
     setAnchor(to);
+    setWay(walked);
     if (slug !== CONTENTS_PAGE && !here) moveTo(homeOf(slug));
   };
+  /**
+   * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text comes after it, once one has
+   * stood still for `FOLLOW` ms. So whoever walks on three places sees three places go by, and one text.
+   */
+  const followRef = useRef(0);
+  const follows = (d) => {
+    clearTimeout(followRef.current);
+    followRef.current = setTimeout(() => {
+      setLaid(null);
+      const { s: at, q: asks } = stateRef.current;
+      // (At the wall of questions the text is the contents, at the eight.)
+      const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), null];
+      if (readRef.current && slug && (slug !== readRef.current || to)) read(slug, to, true, d);
+    }, FOLLOW);
+  };
+  const walk = (axis, d) => {
+    // The last place has a few pages: those first, one after another.
+    if (stateRef.current.s === CLOSING) {
+      const own = ORDER.filter((slug) => homeOf(slug).s === CLOSING);
+      const n = own.indexOf(readRef.current) + d;
+      if (own[n]) return void read(own[n], null, true, d);
+      if (d > 0) return;
+    }
+    const { s: at, q: asks } = stateRef.current;
+    setLaid((was) => was ?? sceneOf(at, asks));
+    step1(axis, d, true);
+    follows(d);
+  };
+  useEffect(() => () => clearTimeout(followRef.current), []);
   /** Back to the film: where it is, or at `to`. */
   const shut = (to) => {
+    clearTimeout(followRef.current);
+    setLaid(null);
     const { history, location } = window;
-    // (Out of a page to a place one chose there: no journey first, one lands.)
-    if (moveTo(to)) flightRef.current.soon = true;
+    moveTo(to);
     try {
       // (Opened here and nothing has moved since: that is one Back. Else the stop stays, and becomes the place the film is at.)
       if (history.state?.opened && !to && openedAt.current === whereNow()) return history.back();
@@ -1438,8 +1475,11 @@ export default function Travelling() {
   useEffect(() => {
     const onPop = () => {
       const slug = readAt(window.location);
+      clearTimeout(followRef.current);
+      setLaid(null);
       setReading(slug);
       setAnchor(null);
+      setWay(0);
       if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
     };
     window.addEventListener('popstate', onPop);
@@ -1650,18 +1690,56 @@ export default function Travelling() {
     };
   }, []);
 
-  // While a page is open the picture stands above it, as high as `band`; beside it, where there is room, the place's own words.
-  const band = !reading || flow || noFilm ? 0 : Math.round(Math.max(170, Math.min(330, window.innerHeight * 0.38)));
-  const reads = (() => {
-    flightRef.current.small = 1; // how large the film stands there: it is drawn with as many points as that asks for (film/Film.jsx)
-    if (!band) return null;
-    const { innerWidth: W, innerHeight: H } = window;
-    const k = Math.min(1, (band * 0.98) / (picture.tall * scale));
-    const to = [W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W / 2, band / 2 + 8];
-    if (k < 0.85) flightRef.current.small = k; // (on a phone it is hardly any smaller)
-    const from = [(W - stageW * scale) / 2 + picture.x * scale, (H - stageH * scale) / 2 + picture.y * scale];
-    return { '--read': `translate(${Math.round(to[0] - from[0])}px, ${Math.round(to[1] - from[1])}px) scale(${k.toFixed(3)})`, '--read-from': `${Math.round(picture.x * scale)}px ${Math.round(picture.y * scale)}px` };
-  })();
+  // While a page is open the picture stands above it or beside it (captions.js, `besidePage`), with the place's own words, where there is room. The film
+  // is as large as the window all the while: it is its frame that glides there, so the camera goes from the band to the column and back by itself.
+  const scene = sceneOf(s, q);
+  const beside = reading && !flow && !noFilm ? besidePage(laid ?? scene, window.innerWidth, window.innerHeight) : null;
+  // (And all over it: the stage has a margin round it otherwise, and that would be an edge in the picture.)
+  const shownAt = beside ? Math.max(window.innerWidth / stageW, window.innerHeight / stageH) : scale;
+  const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
+  const frame = beside ? { x: Math.round(inStage(beside.film.x, stageW, window.innerWidth)), y: Math.round(inStage(beside.film.y, stageH, window.innerHeight)), tall: Math.round(beside.film.tall / shownAt) } : picture;
+  const besideRef = useRef(null);
+  besideRef.current = beside;
+  /** Where the pointer is over the film there, in units of the room from its middle: the picture leans in (stage.js, `leans`). */
+  const onLean = (px, py) => {
+    const at = besideRef.current?.film;
+    flightRef.current.lean = px == null || !at ? null : [((px - at.x) * 5.6) / at.tall, ((py - at.y) * 5.6) / at.tall];
+  };
+  // Where the pointer is on the film, wherever that is: over the words or a button it is on those. Who is there notices (film/notice.js); and what
+  // opens (the wall of questions, the three rooms) does so above a page as well, where its own buttons are not there (Words.jsx).
+  const opensRef = useRef(null);
+  opensRef.current = beside && filmed ? { scene, all: arrange(scene).opens } : null;
+  useEffect(() => {
+    let picked = -1;
+    const picks = (n) => {
+      if (n !== picked && opensRef.current) flightRef.current.picks?.(opensRef.current.scene, n);
+      picked = n;
+    };
+    const nowhere = () => {
+      flightRef.current.point = null;
+      picks(-1);
+    };
+    const onPoint = ({ clientX, clientY, pointerType, target }) => {
+      const canvas = stageRef.current?.querySelector('.trv-film');
+      if (pointerType === 'touch' || !canvas || (target.closest?.('a, button, input') && !target.closest('.trv-pg__band')) || target.closest?.('.trv-pg__sheet-of-paper')) return nowhere();
+      const box = canvas.getBoundingClientRect();
+      const [x, y] = [((clientX - box.left) * STAGE.w) / box.width, ((clientY - box.top) * STAGE.h) / box.height];
+      flightRef.current.point = [x, y];
+      const { all } = opensRef.current || {};
+      const { where } = flightRef.current;
+      if (!all || !where) return picks(-1);
+      return picks(all.findIndex(([px, py, z, w, h]) => {
+        const [a, b] = [where(px - w / 2, py + h, z), where(px + w / 2, py, z)];
+        return x > a.x && x < b.x && y > a.y && y < b.y;
+      }));
+    };
+    window.addEventListener('pointermove', onPoint, { passive: true });
+    document.documentElement.addEventListener('pointerleave', nowhere);
+    return () => {
+      window.removeEventListener('pointermove', onPoint);
+      document.documentElement.removeEventListener('pointerleave', nowhere);
+    };
+  }, []);
   const asked = askedOf(seen);
   const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
   const question = QUESTIONS[q];
@@ -1679,7 +1757,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}${reading ? ' reads' : ''}`} style={{ ...reads, '--s': scale, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}${reading ? ' reads' : ''}`} style={{ '--s': shownAt, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit" inert={reading ? '' : undefined}>
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
@@ -1711,7 +1789,7 @@ export default function Travelling() {
               w={stageW}
               h={stageH}
               scale={scale}
-              frame={picture}
+              frame={frame}
               onNone={() => setNoFilm(true)}
               onLost={onLost}
             />
@@ -1826,7 +1904,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave, onCovers: (is) => (flightRef.current.covered = is) }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
         </Suspense>
       ) : null}
     </div>

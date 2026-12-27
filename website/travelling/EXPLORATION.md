@@ -26,8 +26,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **One site (284 to 288):** is a page that comes up under the film what you meant by "flow out of this story"? All 21 pages have their substance now, with real
-  clips, the small drawings and the sheets on them; the contents is the story in pictures.
+- **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
 - **The units' short answers (293):** two outside readers found some of the 32 headings slick beside the plain pages ("First a word, then a firm yes.",
   "Seven years. The state says so.", "Yes. They can even have a copy.", "It gets us talking.", "We took three things home.", "No, not here."). On the pages
   they are no longer headlines. In the film they stand as they were: say so if you want those plainer too.
@@ -262,6 +261,48 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 (there it led to the start of the path: that is now the first picture on the contents, which lands there). A finger gets more than the letters, also where
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
+
+### 304. A clean opening, one edge to a cap, and a film that is a bookmark (2026-12-27)
+
+**The owner:** "intro slide still has grainy outlines … They improve after a few seconds but it's a jarring first impression"; "the side view of the characters has a
+weird double line around their caps/face border"; "In the text sections the story has to be smaller and its strook (bar or column) has to take up less space, it's
+mainly cosmetic and a bookmark/index attribute"; "I like the camera movements on hover but the angles need to be way more stiff, it only needs a faint respond (with a
+bit of inertia and overshoot)".
+
+- **The grains** were not in the video. In the owner's own picture they are black along the lower right of everybody and white along the upper left: the browser laid what
+  is there of a point a pixel beside its colour. Our own browser doesn't, so no check saw it. The video now has the colours above and the mask below, and the page puts them together on
+  a canvas (`lays`, `Opening.jsx`). With the performance session's sharper pictures (its round 21).
+- **The double line** came with round 302: the lower side of every line comes out of the floor, and so did a cap's, through the face, beside its edge. What somebody wears stays where it is.
+- **The film beside the text:** a strip of a fifth of the window (124 to 190 px; it was two fifths), a column of a fifth (190 to 290 px; it was 38%). It shows a little less to its sides.
+  On a phone the strip also says where one is, left of the film.
+- **Hovering:** 5% nearer (was 16%) and at most a tenth of a unit to the side (was half a unit), in a spring that goes an eighth too far and is still after a second (`LEAN`, `springs`, `stage.js`).
+- **Whoever is pointed at notices** (`notice.js`): turns their head to the visitor, and a moment later those beside them look at them too. In the film as well as above a page. The three rooms
+  and the wall of questions open above a page as they do in the film.
+
+**Kept.** The opening's file is packed twice for now, and has the old line on the caps until it is baked again. Next: what a scene does of its own when one points at something in it.
+
+### 303. The story stays in the window, and the text follows it (2026-12-27)
+
+**The owner:** "I like this system. But the block … needs its own internal scroll (with that gradient fade to imply where text is left. That way the story
+remains active … so you can simply hover into the story (scenes respond to hover (as well as a zoom in or out …)) … and when they scroll on that hover, the
+story continues and the larger text body follows it (with a horizontal swipe) but on a delay so the user feels in control." And while it was being built:
+"maybe some scenes need more vertical space and then the text block moves to the side", and "hyperlinks to other sections requires animated transitions in
+the story … they only need to not be jarring. And of course if there's an opportunity for an occasional gag".
+
+**Built.**
+- The page is a frame that stands still: the film, and the text with its own scroll (`Page.jsx`, `Leaf`). Where there is more, it fades into the paper.
+- Over the film (`Band`) the wheel, a swipe, and left and right on the keyboard walk on in the story. Its words change at once, the text 0.9 s after the last
+  step (`FOLLOW`), with a swipe to that side. Three quick steps are three places and one text. The places that share a page change nothing below.
+- Band or column: `COLUMN` in `captions.js` names the scenes that are higher than wide (the thought cloud, the round table, the globe, the many cameras, the
+  lecture hall, the film on its pole); the others lie wide. The text stands left of a column. The film's canvas is all of the window now, so between the two only the
+  frame of the picture glides, and the camera with it. A phone keeps the band; on its side it has the column always.
+- Hovering leans in: the picture grows 16% about the pointer and the camera steps after it a little (`LEAN`, `stage.js`). In rather than out: in the band there is
+  little room, and out made the figures smaller than they already are there.
+- A link rides (`SKIP`, `stage.js`): one transition for every pair of places, 2.8 s through the corridor, on or back, past the doors of what one skips, and the scene is at
+  its moment of arriving. It was the whole walk (up to twenty seconds of it) in 0.8 s, or at full length behind the page. Once in three rides two wheelchairs race along (3.7 s;
+  `RACERS`, `building.js`).
+
+**Seen:** the picture had an edge all round (the stage's margin): gone. **Kept.** Next: what each scene does when one points at somebody in it; more than one gag.
 
 ### 302. The line at somebody's feet (2026-12-27)
 
