@@ -63,6 +63,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 273 · Back goes out the way you came in (2026-12-27)
+
+All 23 places looked at at a phone's own density: sharp. Then the one button nobody had tried: Back, on Android a swipe from the edge. It left the site from
+anywhere, also from a room one had only just opened. Now (`backs.js`) from a question to the wall, from the wall to where one was in the story, and from there off
+the site. At most two stops more in the history: walking on adds none, so nobody has to press twenty times. Tried: skip, Esc, forward, a reload, a source
+read in between, in by a link. **Dead end avoided:** only adding a stop leaves the wall there twice after Esc, and then a Back that does nothing; going out is therefore really going back.
+
 ### 272 · The corridor sharp on a phone (2026-12-27)
 
 Walked the story with motion switched off: the stills tell it too, and going on works at once everywhere. One was soft, the corridor, and it was so in

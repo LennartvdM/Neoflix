@@ -285,6 +285,11 @@ mounted by `App.jsx` outside every page, shows it on toolbox and paper
 pages. It has its own small stylesheet because those pages don't load
 `travelling.css`.
 
+## The browser's Back
+
+From a question to the wall of eight, from there to where the visitor was in the story, and from there off the site (`backs.js`). Moving from
+slide to slide, or between questions and units, only changes the address and adds nothing to the history.
+
 ## Stepping back
 
 "All four" beside the units takes you out of the building and shows it in

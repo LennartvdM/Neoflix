@@ -9,6 +9,7 @@ import WordsIn from './Words.jsx';
 import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
+import { useBacks } from './backs.js';
 import {
   LYING,
   STAGE,
@@ -24,7 +25,6 @@ import {
   START,
   LED_IN,
   FORK,
-  FORK_ADDRESS,
   askedOf,
   nextAsk,
   CLOSING,
@@ -1445,17 +1445,8 @@ export default function Travelling() {
     worldRef.current?.querySelector('.trv-st.here:not(.carried)')?.focus({ preventScroll: true });
   }, [lit, s, q, u]);
 
-  // A place has an address. It follows the reader without filling the
-  // history: Back leaves the interface, the trail is the way back in it.
-  // The way in has none, but for the fork: it is where everyone without a link starts.
-  useEffect(() => {
-    if (step === 0 || (onStory && s !== FORK)) return;
-    try {
-      window.history.replaceState(window.history.state, '', window.location.pathname + (s === FORK ? FORK_ADDRESS : addressOf(q, u)));
-    } catch {
-      // A sandboxed frame may refuse; the address is a convenience.
-    }
-  }, [step, s, q, u, onStory]);
+  // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
+  useBacks({ s, q, u, step }, flow, { toStory, go });
 
   useEffect(() => {
     const onKey = (event) => {
