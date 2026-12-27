@@ -116,7 +116,7 @@ const waits = (scene, [words, turn] = [-0.6, 0.5]) => [Math.max(words, EARLY[sce
 /** Upright the film is at the top and the words are under it, wide. */
 function upright(scene, story, unit) {
   const [wide, aside] = SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
-  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : story ? 0.6 : 0.455))];
+  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' ? 0.46 : scene === 'wider' ? 0.56 : story ? 0.6 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
   const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
   return { within: scene === 'rounds', film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: waits(scene, STORY[scene]?.at) };

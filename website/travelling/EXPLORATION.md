@@ -60,6 +60,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 263 · No patch of light under the story either (2026-12-27)
+
+262 for the rest of the story: upright, the light under the words was a round white glow on the ground. The answers have had ground in the ground's
+own colour under them since 257; now the story has the same, and the fork. All fifteen looked at on a phone: the words stand on the floor of the
+picture, and you see no edge, also not with the contrast raised. And in "It isn't only about surgery" the words stand a little higher: the last
+of them touched the button.
+
 ### 262 · The corridor's words stand on its floor (2026-12-27)
 
 "The text and its mask cover the travel": the travel is free since 260, the mask itself still showed. In the corridor on a phone it was a white
