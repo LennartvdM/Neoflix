@@ -68,6 +68,9 @@ first, or it is done twice. No check should depend on what the words are or how 
 Both left over from 278, caught frame by frame at a quarter of the speed. **Back from "On film":** the words went along with their room while the recording came to the front past them. They go at once now (`swift`),
 as they always did upright. **Into "The first look" (Leiden and Melbourne):** whoever wheels the screen in goes off through the place where the words were just coming; they come a third of a second later.
 What stirs behind them goes from 18 to 5 and from 33 to 4 (`travelling-words.mjs --only 17,19`).
+Then all 48 steps at 800 by 640: Leiden's three labels under "Your team" ran into each other, by 278 (labels go by `--up-row` now, as whatever stands side by side), and Philadelphia's first answer had
+its words there while the camera still went down into the lens past them (they wait for it).
+**Learned:** larger letters are to be checked in the narrowest window as well, not only in the one they were made for.
 
 ### 278 · The small letters shrink less than the stage (2026-12-27)
 

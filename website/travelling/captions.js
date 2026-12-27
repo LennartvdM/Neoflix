@@ -65,7 +65,8 @@ const STORY = {
 const after = (s) => ({ at: [s, s + 1.1] });
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
-  recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.63, 0.51, 0.79] })),
+  // (Philadelphia's goes down into its lens at once, past where the words are: they wait for it.)
+  recorded: [0, 1, 2, 3].map((unit) => ({ ...LEFT, film: [0.63, 0.51, 0.79], ...(unit === 2 ? after(0.4) : null) })),
   firstlook: [{ ...LEFT, ...after(0.2) }, RIGHT, OVER, { ...LEFT, ...after(0.2) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [{ ...LEFT, film: [0.645, 0.515, 0.765] }, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],

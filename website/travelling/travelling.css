@@ -818,7 +818,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
 .snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(120px * var(--up-row)); white-space: normal; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* ("All four" comes close to it) */
-.snug .trv-words__label { font-size: calc(14px * var(--up)); width: calc(150px * var(--up)); }
+.snug .trv-words__label { font-size: calc(14px * var(--up-row)); width: calc(150px * var(--up-row)); } /* (side by side: three of them come close to each other) */
 .snug .trv-words__label.name { font-size: 18px; }
 .snug .line .trv-console__switch { left: 700px; }
 .snug .line.films:not(.published) .trv-console__switch { left: 154px; }
