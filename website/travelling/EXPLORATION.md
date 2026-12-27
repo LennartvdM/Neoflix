@@ -63,6 +63,31 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 280 · All 32 answers side by side (2026-12-27)
+
+In the preview's window, after the larger letters. Two faults. Over Leiden's three ticks it said "Before recording.After it.Before a session.", one sentence: they do not overlap, so no check says so. A label
+is now never wider than nine tenths of the way to its neighbour (`roomBetween` in captions.js) and goes on two lines. And in Leiden's "What changed" the heading took three lines for want of a pixel, which put the
+line under it on the tap: a little wider, two lines.
+**Learned:** the checks find what touches; what reads wrong because it nearly touches takes somebody looking.
+
+### 279 · Two moments with the picture behind the words (2026-12-27)
+
+Both left over from 278, caught frame by frame at a quarter of the speed. **Back from "On film":** the words went along with their room while the recording came to the front past them. They go at once now (`swift`),
+as they always did upright. **Into "The first look" (Leiden and Melbourne):** whoever wheels the screen in goes off through the place where the words were just coming; they come a third of a second later.
+What stirs behind them goes from 18 to 5 and from 33 to 4 (`travelling-words.mjs --only 17,19`).
+Then all 48 steps at 800 by 640: Leiden's three labels under "Your team" ran into each other, by 278 (labels go by `--up-row` now, as whatever stands side by side), and Philadelphia's first answer had
+its words there while the camera still went down into the lens past them (they wait for it).
+**Learned:** larger letters are to be checked in the narrowest window as well, not only in the one they were made for.
+
+### 278 · The small letters shrink less than the stage (2026-12-27)
+
+The whole story looked at again at the width of the owner's preview, 927 by 640: the picture holds. The letters do not. The stage is one drawing made smaller, there at two thirds, and the small
+letters went along: labels and sources 9 to 10 px, the units 8.2, the note in the bar 7.5. Now they shrink less (`LIFT` in Travelling.jsx, `--up`): at most 1.3 times larger, nothing on a stage at its own
+size, and what stands in a row (units, note, the wall's questions; `--up-row`) only as far as the stage is wide. Measured: labels and sources about 12, units 10.7, the note 9.8, and nothing under 9.
+What Leiden's "What changed" rests on stood in a narrow column over a speech bubble: wider now, and shorter.
+**Learned:** the upright stage and the lying one each got letters of their own; the one in between, the one it is mostly looked at in, never did. And `travelling-words.mjs` takes long in a wide window: leave it
+running, a time limit shows up as 40 faults that are none.
+
 ### 277 · Two fingers make it larger (2026-12-27)
 
 The page forbade zooming on a phone (`touch-action: none`), and larger letters do not come through either (275): who cannot read the small ones had no way at all. Now two fingers enlarge it, one finger then

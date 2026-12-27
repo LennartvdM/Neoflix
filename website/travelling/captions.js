@@ -65,8 +65,9 @@ const STORY = {
 const after = (s) => ({ at: [s, s + 1.1] });
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
-  recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.63, 0.51, 0.79] })),
-  firstlook: [{ ...LEFT, ...after(-0.15) }, RIGHT, OVER, { ...LEFT, ...after(-0.15) }],
+  // (Philadelphia's goes down into its lens at once, past where the words are: they wait for it.)
+  recorded: [0, 1, 2, 3].map((unit) => ({ ...LEFT, film: [0.63, 0.51, 0.79], ...(unit === 2 ? after(0.4) : null) })),
+  firstlook: [{ ...LEFT, ...after(0.2) }, RIGHT, OVER, { ...LEFT, ...after(0.2) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [{ ...LEFT, film: [0.645, 0.515, 0.765] }, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
@@ -84,7 +85,7 @@ const ANSWERS = {
   shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
   // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
-    { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.3, 'top'], foot: [0.725, 0.162, 0.235], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
+    { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.32, 'top'], foot: [0.63, 0.162, 0.33], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
     { ...OVER, foot: [0.05, 0.785, 0.3] }, // (three things: what it rests on would come before the screens)
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,
@@ -137,6 +138,9 @@ function lying(scene, story, unit) {
   return { film: { x: Math.round(x), y: Math.round((top + foot) / 2), tall }, words, turn: null, foot: null, on: null, opens: STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
+/** How far what is said at things side by side is apart: no label is wider than that, or three of them read as one line. */
+const roomBetween = (on) => 0.92 * Math.min(...on.flatMap(([x, y], n) => on.slice(n + 1).filter((o) => Math.abs(o[1] - y) < 0.5).map((o) => Math.abs(o[0] - x))));
+
 export function arrange(scene, unit = 0) {
   const story = !!STORY[scene];
   if (STAGE.upright) return upright(scene, story, unit);
@@ -155,6 +159,7 @@ export function arrange(scene, unit = 0) {
     within: share > 0.9, // the picture is all round the words
     at: a.at || [-0.6, 0.5],
     on: a.on || null,
+    room: a.on && !a.names ? roomBetween(a.on) * (tall / 5.6) : null,
     stalk: a.stalk,
     names: a.names,
     opens: a.opens,
