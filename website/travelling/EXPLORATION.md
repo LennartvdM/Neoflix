@@ -28,6 +28,9 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 - **One site (284 to 288):** is a page that comes up under the film what you meant by "flow out of this story"? All 21 pages have their substance now, with real
   clips, the small drawings and the sheets on them; the contents is the story in pictures.
+- **The units' short answers (293):** two outside readers found some of the 32 headings slick beside the plain pages ("First a word, then a firm yes.",
+  "Seven years. The state says so.", "Yes. They can even have a copy.", "It gets us talking.", "We took three things home.", "No, not here."). On the pages
+  they are no longer headlines. In the film they stand as they were: say so if you want those plainer too.
 - **The old toolbox (288):** `website/wider/OLD-TOOLBOX.md` lists what is still only there and needs you: the PowerPoint that compares care to Formula 1 (offer it
   or not?), "Join the Neoflix network" (what does joining mean, who answers?), the sample protocol's legal lines (Dutch rules; somebody from legal), the guideline
   as one large figure (to be drawn again).
@@ -175,6 +178,13 @@ room for it at the wall, where it takes the spot "Skip to the questions" has els
 **Seen:** at 927 at a story place and at the wall; on the phone at the wall. **Kept.** Not solved: on the phone, at a story place, the contents is still two
 steps away (Read more, then Contents): the bar is full there. In the questions' bar nothing changed (the name there leads to the start of the path).
 `travelling-pages` opens the contents by this door and goes back.
+
+**The units' answers on a page (same day).** The wider site's session had the pages read by a sceptical charge nurse and an attending (readers without
+context). About the story's 32 short answers they said: on a page, next to plain text, the headings "sound like a different, slicker author than the rest"
+("First a word, then a firm yes.", "Seven years. The state says so.", "It gets us talking."…). In the film they are captions under a picture and stay as
+they are. On the pages ("The four units, in short") the caption now opens the unit's answer as its first sentence, in the text's own letter, instead of
+standing over it as a headline: the same words (nothing rewritten, and "Seven years" and the yes or no stay where one looks), without the row of headlines.
+**Seen** at 927 and on the phone: it reads as a unit speaking. **Kept**; whether the wording itself should be plainer is the owner's (see "For the owner").
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

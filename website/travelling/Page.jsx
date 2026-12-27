@@ -67,8 +67,9 @@ function Units({ q, does }) {
           return (
             <article key={unit.slug} className={open ? 'open' : undefined}>
               <button type="button" onClick={() => does.onShut({ q, u })} title={`To ${unit.name}’s room in the film`}>{unit.name}</button>
-              <b>{h}</b>
-              <p>{b}</p>
+              {/* The film's caption opens the answer here as its first sentence, not as a headline over it: on a page, beside plain text, a row of
+                  headlines read as a slicker author than the rest (two readers of the wider site's session, 2026-12-27). */}
+              <p><b>{h}</b> {b}</p>
             </article>
           );
         })}
