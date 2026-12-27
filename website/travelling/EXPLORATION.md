@@ -254,6 +254,14 @@ each other and the wall of nine rooms hold. One thing moves with it: the fine in
 the coloured line, where it ran between body and line: the coloured line reads as the edge of the body, closed off, not as a glow round it. **Kept.**
 Lesson: a still shows a line; only laying two drawings over each other shows what passes through it. (I had first set out to make the name "Neoflix" a
 door to the contents on the phone; not begun, it stays in "Next".)
+
+### 301. The name is the door to all of it (2026-12-27)
+
+Left over from 293: on the phone, at a story place, the contents was two taps away (the bar is full). **Expected:** the name itself can be that door; a
+name that leads to everything is what people try anyway. **Built:** "Neoflix" opens the contents, in the bar of the way in and in the bar of the questions
+(there it led to the start of the path: that is now the first picture on the contents, which lands there). A finger gets more than the letters, also where
+only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
+it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

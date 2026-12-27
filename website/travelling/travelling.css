@@ -100,7 +100,9 @@
 .trv-console > * { position: absolute; margin: 0; }
 
 .trv-console__brand { display: flex; align-items: baseline; left: 24px; top: 20px; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); white-space: nowrap; }
-.trv-console__brand button { display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+.trv-console__brand button { position: relative; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+/* (where only its four dots are left, a finger still finds it) */
+.trv-console__brand button::after { content: ''; position: absolute; inset: -18px -10px -18px -18px; }
 .trv-console__mark { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
 
 .trv-console__ask { left: 250px; top: 16px; width: 620px; height: 40px; display: flex; align-items: center; gap: 12px; }
@@ -118,7 +120,9 @@
 .trv-wayin.shown { opacity: 1; transition-delay: 0.3s; }
 .trv-wayin.shown button,
 .trv-wayin.shown a { pointer-events: auto; }
-.trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); }
+.trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); cursor: pointer; }
+/* (a finger needs more than the letters) */
+.trv-wayin__brand::after { content: ''; position: absolute; inset: -14px -12px; }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
 .trv-wayin__skip { position: absolute; right: 78px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }

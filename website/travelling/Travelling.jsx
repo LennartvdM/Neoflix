@@ -1033,7 +1033,7 @@ function Provenance({ q, u, tab, onLeave }) {
  * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
  * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1042,7 +1042,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onHome, onGo, 
   return (
     <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${films ? ' films' : ''}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
-        <button type="button" onClick={onHome} tabIndex={tab} title="Back to the start of the path">
+        <button type="button" onClick={onAll} tabIndex={tab} title="Contents: everything on these pages, and looking something up">
           <svg className="trv-console__mark" viewBox="0 0 44 8" aria-hidden="true">
             {[4, 16, 28, 40].map((cx, i) => (
               <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
@@ -1749,14 +1749,15 @@ export default function Travelling() {
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
             <div className={`trv-wayin${onStory ? ' shown' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
-              <p className="trv-wayin__brand">
+              {/* The name is the door to all of it, wherever one is: the contents, with the story in pictures (and so the way back to its start). */}
+              <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} title="Contents: everything on these pages, and looking something up">
                 <svg viewBox="0 0 44 8" aria-hidden="true">
                   {[4, 16, 28, 40].map((cx, i) => (
                     <circle key={cx} cx={cx} cy="4" r="3.4" opacity={1 - i * 0.18} />
                   ))}
                 </svg>
                 Neoflix
-              </p>
+              </button>
               {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
               <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}
@@ -1799,7 +1800,7 @@ export default function Travelling() {
             asks={filmed}
             walked={flow || trail.length > 1}
             onStep={(d) => take('along', d, state)}
-            onHome={() => toStory(0)}
+            onAll={() => read(CONTENTS_PAGE, null, true)}
             onGo={go}
             depth={depth}
             held={held || wide}

@@ -69,6 +69,15 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   await page.goBack();
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
+  // The name is that door everywhere: in the way in's bar and in the questions' bar.
+  for (const [where, at, name] of [['a story place', '/travelling/?s=3', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button']]) {
+    await page.goto(base + at);
+    await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the name cannot be pressed'));
+    await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault(where, 'the name does not open the contents'));
+    await page.goBack();
+    await page.waitForTimeout(600);
+    if (await page.$('.trv-pg h1')) fault(where, 'Back from the contents does not shut it');
+  }
   // Where the story ends it goes on as pages: the wall's ninth room, the closing place, and its one button opens "How do we start?" under the film.
   await page.goto(`${base}/travelling/?at=questions`);
   await page.getByText('How do we start?').first().click({ timeout: 60000 }).catch(() => fault('the wall', 'no ninth room'));
