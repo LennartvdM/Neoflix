@@ -43,7 +43,7 @@ export const MORE = {
     {
       kind: 'passage',
       text: 'Although more cameras present to record the procedures would provide a more comprehensive view, it would also take more time to set up. Therefore, we chose one or two camera angles to record the neonatal procedures to minimise the time required to prepare for recording.',
-      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'steps', name: 'On the day',
@@ -80,7 +80,7 @@ export const MORE = {
     {
       kind: 'passage',
       text: 'Providers had trouble remembering to use recording equipment. To make it less complex for providers, quick start manuals were developed. Reminders to record interventions were given on a regular basis at morning hand-overs, while voluntariness was always emphasised.',
-      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'number', figure: '80 of 125',
@@ -103,7 +103,7 @@ export const MORE = {
     {
       kind: 'passage',
       text: 'Three rules were used to ensure feedback was given constructively and respectfully during the sessions: (1) be specific and to the point, (2) describe the situation without judgement and (3) to focus on behaviour and do not make comments personal.',
-      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'table', name: 'Who comes, and how often',
@@ -189,7 +189,7 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'passage',
       text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
-      who: 'The team in Leiden, in their guideline', from: ['Paper 4'],
+      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'table', name: 'How the units arrange it',
@@ -273,7 +273,47 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'passage',
       text: 'Also, following the observed preconditions and success factors, we recommend to focus implementation of VR on keeping it safe, small and simple.',
-      who: 'The team in Leiden, in their guideline (VR is video review)', from: ['Paper 4'],
+      who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
+    },
+  ],
+  'does-it-work': [
+    {
+      kind: 'table', name: 'What the studies found',
+      heads: ['', 'What improved', 'To bear in mind'],
+      rows: [
+        ['Births in Leiden (Root, 2019)', 'Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'A comparison of before and after. The recordings showed hands only, and it was mostly doctors who came.'],
+        ['Newborns (Skåre, 2018)', 'The time to effective spontaneous breathing, and following the guideline', 'Skills training was introduced together with the review, so it can’t be said which of the two did it.'],
+        ['Resuscitation of newborns (Nadler, 2011)', 'Teamwork at the resuscitations that followed', 'The review doesn’t give figures.'],
+        ['Trauma care (Scherer, 2003)', 'Following the guideline, and more so than after feedback without a recording', 'Trauma teams, so another kind of care.'],
+        ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, still so after two years', 'One specific habit, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
+        ['Cardiac arrest in the emergency department (Brooks, 2021)', 'Quality measures of the resuscitation', 'An association, in patients who aren’t newborns.'],
+      ],
+      note: 'After the literature review from Leiden, which searched up to October 2021, and the toolbox. We haven’t read the studies themselves in full.',
+      from: ['Paper 1', 'Toolbox 1.4'],
+    },
+    {
+      kind: 'list', name: 'What seems to matter',
+      lines: [
+        'Doing it regularly, for instance weekly and at a fixed time, because skills and knowledge fade.',
+        'Combining it with skills training or a quality improvement programme.',
+        'Following up on what comes out of it, and looking again later whether it changed anything. [Leiden’s 120 points](/questions/what-changed) are an example.',
+      ],
+      from: ['Paper 1'],
+    },
+    {
+      kind: 'passage',
+      text: 'However, the catch with video-reflection is how to actually use the findings for education or improvement in a way that is effective and sustainable.',
+      who: 'The authors in Leiden', from: ['Paper 1'],
+    },
+    {
+      kind: 'text', name: 'The camera itself',
+      text: 'People may also work differently because they know they’re being recorded. According to the review that is usually a change for the better, but it’s something to bear in mind when before and after are compared.',
+      from: ['Paper 1'],
+    },
+    {
+      kind: 'passage',
+      text: 'We currently did not aim for measuring the effect of VR on improving care, but we will use our improved guideline and perform studies with the focus on the value of VR for improving neonatal procedures.',
+      who: 'The team in Leiden, about the sessions as they are now (VR is video review)', from: ['Paper 4'],
     },
   ],
 };

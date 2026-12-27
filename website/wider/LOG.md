@@ -27,6 +27,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 52 · Does it work, with what each study can't say
+
+- The story's session draws the material now (`travelling/Page.jsx`), so it can be judged in its place: looked at there.
+- Expected: a table of studies looks stronger than the evidence is. So a third column says what to bear in mind with each.
+- Found while checking the review's reference list: the endoscopy study, the only one with an effect after two years, was auditing from a distance, not review among colleagues. The table says so.
+- Dropped after seeing it: 63 to 77% as a large number. It repeated the first paragraph, and it sold the evidence harder than it is. A number is for something the answer doesn't say.
+- Not in it: time saved and breathing room (toolbox 1.4 promises these without a source).
+- **Kept.** Next: what it takes.
+
 ### 51 · How to begin, and the frame
 
 - Merged the story's frame (`ONE-SITE.md`): a page comes up under the film, in the story's order. It draws `more` from `PLACES`; the material is in `content/more.js`, so the frame has to read that. Asked.
