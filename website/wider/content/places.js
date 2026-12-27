@@ -99,19 +99,19 @@ The film from Leiden gives a fair impression, although it was made to explain Ne
 
 With the recording on the screen you can look up when ventilation was started, or who was talking to whom while you were watching the monitor. There’s some evidence that this helps. In one trauma team, guideline adherence improved more after video review than after verbal feedback alone, and teams that debriefed newborn resuscitations with video worked together better in later ones.
 
-It has gaps of its own, of course. You can’t tell from a recording how full the unit was, or what had been agreed in the corridor just before, which is why you’d still want [the people who were there](/questions/the-first-look) in the discussion.`,
+A recording leaves things out as well. You can’t tell from a recording how full the unit was, or what had been agreed in the corridor just before, which is why you’d still want [the people who were there](/questions/the-first-look) in the discussion.`,
     open: 'How much it adds in a unit where debriefing already goes very well.',
     from: ['Paper 1'],
   },
   'does-it-work': {
     title: 'Does it work?',
-    text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question. When resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
+    text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question. When 212 resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
 
 As for patients, there is one study in which newborns reached effective spontaneous breathing sooner, but skills training was introduced at the same time, which makes it difficult to separate the two. The group in Leiden is planning to look into this.
 
 The people who attend are mostly positive about it. In Leiden nearly all of the questionnaires were, although about four in ten were never filled in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
-    from: ['Paper 1', 'Paper 4', 'Toolbox 1.4'],
+    from: ['Paper 1', 'Root 2019', 'Paper 4', 'Toolbox 1.4'],
   },
   'what-it-costs': {
     title: 'What does it take?',
@@ -141,13 +141,15 @@ Several of the staff there had been nervous beforehand, but in the interviews al
 
 Nurses in particular said that it helped to have attended a few sessions before being recorded themselves. If there aren’t any where you work yet, [the film](/questions/a-session) gives an idea.
 
-It’s a little different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.`,
+It’s a little different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.
+
+Wherever you work, it’s reasonable to want it on paper that recordings aren’t used to assess you. There’s [an agreement](/sheets/agreement) you could ask for.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
   },
   'what-is-recorded': {
     title: 'What do you record?',
-    text: `In Leiden it’s stabilisation at birth, intubation and surfactant administration, and sterile line insertions, which all happen often enough to see how different people go about them. For a first recording, something routine is probably easiest.
+    text: `In Leiden it’s stabilisation at birth, intubation and surfactant administration, and sterile line insertions, which all happen often enough to see how different people go about them. For a first recording, something routine is probably easiest, with a phone that belongs to the ward, on a stand and with its notifications off.
 
 What you get to see depends a lot on where the camera is. From above you can follow how the team works together, whereas a head-mounted camera mostly shows what one person’s hands are doing. More angles show more, but they also have to be set up, and there’s rarely time for that.
 
@@ -172,7 +174,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
     title: 'Who is in the room?',
     text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly, and the session was held in the afternoon at a time when both could come. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
 
-One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. That may sound rather formal until somebody is worried, as in the exchange from the film below. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
+One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
 Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It also needs watching for as long as you go on. According to one of the consultants in Leiden it even matters more once everybody is used to it.`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
@@ -187,17 +189,19 @@ Consent is arranged differently in each unit, from being asked three times in Le
 
 During the study in Leiden nobody refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff weren’t recorded in those nine months. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment as reasons, but it isn’t clear whether that holds for those 45.
 
-There is [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
+There is [a separate page](/questions/being-recorded) for colleagues who have been asked themselves, and [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for.`,
     open: 'Whether people feel free to say no, and how this goes in a unit that isn’t used to being recorded.',
     from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
+    sheets: ['agreement'],
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
     text: `This depends very much on the hospital and the country. As a rule none of the four asks parents separately for each recording that is made to improve care. How it’s arranged instead differs: a form for opting out, consent on admission, a waiver, or asking only when family can be seen in it.
 
-The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask.`,
+The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask. There are [a few sentences](/sheets/parents) you could use at the bedside.`,
     open: 'How this works when the patient is an adult who can speak for themselves.',
     from: ['units', 'Toolbox 3.1', 'FAQ'],
+    sheets: ['parents'],
   },
   'kept-for': {
     title: 'How long do you keep it?',
@@ -211,7 +215,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
     title: 'Can the family see it too?',
     text: `In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.
 
-If you’re concerned that it might lead to complaints, the experience in Leiden has been rather the opposite. Parents who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong.
+If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong.
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents said, in their own words, and what the other hospital in Philadelphia does.',
@@ -298,6 +302,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
 export const LINKS = {
   units: '/toolbox/level-1-fundamentals/4.-learning-from-success-stories', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
   'Paper 5': '/publications/driving-research',
+  'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'den Boer 2018': 'https://doi.org/10.1136/archdischild-2017-314191', 'den Boer 2021': 'https://doi.org/10.1136/archdischild-2020-320059',
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
   'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
@@ -330,6 +335,7 @@ export const LINKS = {
 export const NAMES = {
   'Paper 1': 'Review of the literature (2022)', 'Paper 2': 'What staff make of it, interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Leiden and Vienna together (2026)',
+  'Root 2019': 'Guideline and documentation, Root (2019)',
   'den Boer 2018': 'Ethical dilemmas, den Boer (2018)', 'den Boer 2021': 'Reviewing with parents, den Boer (2021)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',

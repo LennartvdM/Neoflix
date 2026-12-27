@@ -277,15 +277,15 @@ So the form changed along the way. They added a closing round, in which the chai
       kind: 'table', name: 'What the studies found',
       heads: ['', 'What improved', 'To bear in mind'],
       rows: [
-        ['Births in Leiden (Root, 2019)', 'Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'A comparison of before and after. The recordings showed hands only, and it was mostly doctors who came.'],
+        ['Births in Leiden (Root, 2019)', 'Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', '42 births from 2012 and 2013, compared with 170 from 2016. The recording equipment had changed in between, and whoever scored the recordings knew which period they were from. It was mostly doctors who attended.'],
         ['Newborns (Skåre, 2018)', 'The time to effective spontaneous breathing, and following the guideline', 'Skills training was introduced together with the review, so it can’t be said which of the two did it.'],
         ['Resuscitation of newborns (Nadler, 2011)', 'Teamwork at the resuscitations that followed', 'The review doesn’t give figures.'],
         ['Trauma care (Scherer, 2003)', 'Following the guideline, and more so than after feedback without a recording', 'Trauma teams, so another kind of care.'],
         ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, still so after two years', 'One specific habit, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
         ['Cardiac arrest in the emergency department (Brooks, 2021)', 'Quality measures of the resuscitation', 'An association, in patients who aren’t newborns.'],
       ],
-      note: 'After the literature review from Leiden, which searched up to October 2021, and the toolbox. We haven’t read the studies themselves in full.',
-      from: ['Paper 1', 'Toolbox 1.4'],
+      note: 'After the literature review from Leiden, which searched up to October 2021, and the toolbox. Of the studies themselves we have only read the first.',
+      from: ['Paper 1', 'Root 2019', 'Toolbox 1.4'],
     },
     {
       kind: 'list', name: 'What seems to matter',
@@ -328,7 +328,7 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'number', figure: '11 hours',
-      what: 'of staff time, roughly, goes into one session: eight and a half for the seventeen people who come, and two to three for the chair. The sum is ours, and everything we don’t know the hours of is left out.',
+      what: 'of staff time, at the least, goes into one session: eight and a half for the seventeen people who come, and two to three for the chair. The sum is ours, and everything we don’t know the hours of is left out.',
       from: ['Paper 4'],
     },
     {
@@ -448,17 +448,6 @@ So the form changed along the way. They added a closing round, in which the chai
         'Write down that they refused, just as you would if they had agreed, so that nobody uses the recording later by accident.',
       ],
       from: ['Toolbox 5.3'],
-    },
-    {
-      kind: 'list', name: 'What to have on paper before you begin',
-      lines: [
-        'What the recordings are for, and that they won’t be used against anybody.',
-        'When and how staff are told about it.',
-        'Whether they agree each time, or are informed and can object.',
-        'Whether one person can refuse for the whole recording.',
-        'What happens to it [after an incident](/questions/a-mistake).',
-      ],
-      from: ['Toolbox 3.1'],
     },
   ],
   'the-familys-say': [
@@ -711,6 +700,20 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-session': [
     {
+      kind: 'table', name: 'If your first one is this week',
+      heads: ['', 'Has to be there', 'Can wait'],
+      rows: [
+        ['The recording', 'Everybody in it has seen it, and agrees that it’s shown', 'A second camera, editing, better sound'],
+        ['The chair', 'Has watched it, knows [the three rules](/questions/the-room), and dares to step in', 'Training'],
+        ['The staff', 'Know what it’s for, and that it isn’t [used to assess anybody](/sheets/agreement)', 'That everybody is in favour'],
+        ['The hospital', 'Management knows, and [privacy has been asked](/questions/the-familys-say) about the family', 'A complete guideline'],
+        ['The room', 'A screen, sound that you can hear, and half an hour in which doctors and nurses can come', 'Joining online'],
+        ['Afterwards', 'Somebody who writes down what came out', 'Forms, a newsletter, a group that follows it up'],
+      ],
+      note: 'What can wait is our own judgement, after what Leiden had in place at the start and what it added later. If something in the first column isn’t there, next month is better.',
+      from: ['Paper 4', 'Quick-start'],
+    },
+    {
       kind: 'passage',
       text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.',
       who: 'The chair, opening the session', from: ['film'],
@@ -766,7 +769,7 @@ So the form changed along the way. They added a closing round, in which the chai
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [
         ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
-        ['Time', 'About eleven hours of staff time for a session, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
+        ['Time', 'At least eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
         ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if a mistake is on it?](/questions/a-mistake)'],
@@ -811,6 +814,20 @@ So the form changed along the way. They added a closing round, in which the chai
         'Is there somebody whose side we never see, such as the nurse’s, or the family’s?',
       ],
       from: ['Toolbox 17', 'Paper 2'],
+    },
+    {
+      kind: 'table', name: 'When there’s less room for it',
+      heads: ['', 'What you could do'],
+      rows: [
+        ['A bad winter', 'Skip a session, rather than the first look or the question whether it can be shown.'],
+        ['Hardly any time to prepare', 'Show five minutes of one recording in a meeting you already have.'],
+        ['Few recordings', 'Six sessions a year is also a rhythm. One of the hospitals in Philadelphia does it that way.'],
+        ['It’s always the same people', 'Ask the others what holds them back, before asking them again to be recorded.'],
+        ['Points pile up and nobody follows them', 'Stop collecting new ones for a while, and finish two.'],
+        ['A recording has been used for something else', 'Stop, tell everybody, and agree on it again before you go on.'],
+      ],
+      note: 'These are our own suggestions. Apart from Philadelphia’s rhythm, no source says how to do this.',
+      from: ['units'],
     },
     {
       kind: 'list', name: 'What you could keep count of',

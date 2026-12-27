@@ -10,7 +10,7 @@ export const TOOLS = [
       { sheet: 'proposal' },
       { page: 'to-decide', part: 'What there is to decide' },
       { page: 'how-to-begin', part: 'Who you need' },
-      { page: 'the-staffs-say', part: 'What to have on paper before you begin', as: 'What to put on paper about staff' },
+      { sheet: 'agreement' },
       { page: 'the-familys-say', part: 'What a family will want to know' },
       { page: 'a-mistake', part: 'To ask your legal department, before the first recording', as: 'What to ask your legal department' },
       { page: 'kept-for', part: 'To arrange with IT', as: 'What to arrange with IT' },
@@ -25,12 +25,14 @@ export const TOOLS = [
       { page: 'what-is-recorded', part: 'Settings', as: 'Camera settings' },
       { page: 'the-staffs-say', part: 'Asking three times, as in Leiden', as: 'Asking staff for consent, three times' },
       { page: 'the-staffs-say', part: 'If somebody says no' },
+      { sheet: 'parents' },
       { page: 'being-recorded', part: 'What you could ask first', as: 'What to ask if you’re going to be recorded' },
     ],
   },
   {
     name: 'For a session',
     of: [
+      { page: 'a-session', part: 'If your first one is this week', as: 'What has to be there for a first session' },
       { sheet: 'first-look' },
       { page: 'the-first-look', part: 'From the recording to the session' },
       { sheet: 'chair' },
@@ -43,6 +45,7 @@ export const TOOLS = [
     of: [
       { page: 'what-changed', part: 'How a point is followed up' },
       { page: 'to-keep-going', part: 'To go through together, once in a while', as: 'How are we doing? Questions for once in a while' },
+      { page: 'to-keep-going', part: 'When there’s less room for it', as: 'What to do when there’s less time for it' },
       { page: 'to-keep-going', part: 'What you could keep count of' },
       { page: 'other-uses', part: 'Before you use a recording for something else' },
       { page: 'two-units', part: 'How they went about it', as: 'Watching together with another unit, step by step' },
