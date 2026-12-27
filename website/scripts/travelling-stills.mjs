@@ -14,7 +14,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-/** place of the story → [scene, the second]. */
+/** place of the story (or a question's page) → [scene, the second]. */
 export const MOMENTS = {
   moment: ['moment', 3],
   offer: ['offer', 6],
@@ -28,6 +28,15 @@ export const MOMENTS = {
   units: ['units', 15],
   fork: ['fork', 15],
   yours: ['yours', 15],
+  // The eight questions, each in Leiden's room, under their page's own name: for the way on at the foot of a page (travelling/Page.jsx, pictureOf).
+  'what-is-recorded': ['recorded', 12],
+  'the-first-look': ['firstlook', 12],
+  'the-room': ['room', 18],
+  'the-staffs-say': ['staff', 18],
+  'the-familys-say': ['family', 6],
+  'kept-for': ['kept', 6],
+  'the-family-sees-it': ['shown', 12],
+  'what-changed': ['changed', 12],
 };
 const [W, H] = [640, 412]; // (the film's own shape, 1.55)
 

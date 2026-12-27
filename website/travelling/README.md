@@ -136,6 +136,7 @@ coherent to focus on and it makes the site feel more calmer."
   The same for who skips a question, all 56 ways: `node scripts/travelling-hops.mjs [unit]`.
   Whether what they carry is in their hand and out of their face: `node scripts/travelling-hands.mjs`.
   Whether every page under the story opens, fits and shuts (Page.jsx, site.js; `website/ONE-SITE.md`): `node scripts/travelling-pages.mjs`, with dist/ served.
+  It also opens each page as paper, presses "On this page", looks something up on the contents and follows it, and comes in by the film's door "Contents".
   The story's places as pictures, for the contents of the one site (`public/travelling/places/`): `node scripts/travelling-stills.mjs`; again when a scene changes.
   Whether everything is there at all (a number that goes wrong is drawn nowhere, and gives no error): `node scripts/travelling-present.mjs`, and `--phone`; a minute each.
   Whether anything is in anybody's head (what they hold, a board, another head): `node scripts/travelling-heads.mjs`, and `--phone`; a minute and a half each. It ranks by what is to be

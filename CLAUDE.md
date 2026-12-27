@@ -116,10 +116,18 @@ working in; they're short, and GitHub renders them when browsing too.
   interface logic, and where the new site continues from. Its answers
   are paraphrased by Claude in each unit's own voice ("we"), not the researcher's wording, and it says so.
 - **One site, out of the story** → `website/ONE-SITE.md` (the owner, 2026-12-27: "the entire site … flow out of this
-  story, not as this journey … the same story … finally it merges seamlessly into the toolbox"). Every place of the story
-  has a page under it (`travelling/Page.jsx`, the order in `travelling/site.js`): the film stays small above, the page is
-  an ordinary one, in the story's order, and what is to use stands whole on it. What a page says is
-  `wider/content/places.js`; its substance goes in `more`. `scripts/travelling-pages.mjs` opens them all.
+  story, not as this journey … the same story … finally it merges seamlessly into the toolbox but we may need a new toolbox
+  as well"). Every place of the story has a page under it at `/questions/<slug>` (`travelling/Page.jsx`, the order in
+  `travelling/site.js`): the film stays small above, the page is an ordinary one, in the story's order, and what is to use
+  stands whole on it. What a page says is `wider/content/places.js`; its substance (tables, steps, numbers with their source,
+  passages, real clips, small living drawings) is `wider/content/more.js`, one name per part. **The new toolbox is the
+  contents** (`/questions`): a field to look something up (`wider/find.js`), the story in pictures
+  (`scripts/travelling-stills.mjs`), and what there is to use by the moment one needs it (`wider/content/tools.js`); both lead
+  straight to a part of a page. A long page lists its parts ("On this page"), every page prints as a document, and the old
+  toolbox's pages lead on to their new page (`wider/OLD-TOOLBOX.md` says where each went and what still waits for the owner).
+  On a page the film's short unit answers open the unit's text; they are headlines only in the film.
+  `scripts/travelling-pages.mjs` opens every page in two windows and on paper, looks something up and follows it (it needs
+  `dist/` served; it is not in `build.sh`).
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.
