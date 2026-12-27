@@ -1,0 +1,62 @@
+/**
+ * tools.js — what there is to use, by the moment somebody needs it: the toolbox, as a way into the pages (the owner, 2026-12-27: "we may need a
+ * new toolbox"). Plain data, node-safe. Nothing is told here: every line is a part of a page (its `name` in more.js) or a sheet (sheets.js), and leads there.
+ * `as`: what it is called here, where its own name only says something on its page. scripts/wider-more.mjs checks that each is there.
+ */
+export const TOOLS = [
+  {
+    name: 'Before you begin',
+    of: [
+      { sheet: 'proposal' },
+      { page: 'to-decide', part: 'What there is to decide' },
+      { page: 'how-to-begin', part: 'Who you need' },
+      { page: 'the-staffs-say', part: 'What to have on paper before you begin', as: 'What to put on paper about staff' },
+      { page: 'the-familys-say', part: 'What a family will want to know' },
+      { page: 'a-mistake', part: 'To ask your legal department, before the first recording', as: 'What to ask your legal department' },
+      { page: 'kept-for', part: 'To arrange with IT', as: 'What to arrange with IT' },
+      { page: 'what-it-costs', part: 'What to put in a budget' },
+    ],
+  },
+  {
+    name: 'To record',
+    of: [
+      { page: 'what-is-recorded', part: 'The equipment', as: 'The equipment compared' },
+      { page: 'what-is-recorded', part: 'On the day', as: 'Recording, step by step' },
+      { page: 'what-is-recorded', part: 'Settings', as: 'Camera settings' },
+      { page: 'the-staffs-say', part: 'Asking three times, as in Leiden', as: 'Asking staff for consent, three times' },
+      { page: 'the-staffs-say', part: 'If somebody says no' },
+      { page: 'being-recorded', part: 'What you could ask first', as: 'What to ask if you’re going to be recorded' },
+    ],
+  },
+  {
+    name: 'For a session',
+    of: [
+      { sheet: 'first-look' },
+      { page: 'the-first-look', part: 'From the recording to the session' },
+      { sheet: 'chair' },
+      { page: 'the-room', part: 'When somebody is worried', as: 'When a remark gets personal, an example' },
+      { sheet: 'afterwards' },
+    ],
+  },
+  {
+    name: 'Afterwards',
+    of: [
+      { page: 'what-changed', part: 'How a point is followed up' },
+      { page: 'to-keep-going', part: 'To go through together, once in a while', as: 'How are we doing? Questions for once in a while' },
+      { page: 'to-keep-going', part: 'What you could keep count of' },
+      { page: 'other-uses', part: 'Before you use a recording for something else' },
+      { page: 'two-units', part: 'How they went about it', as: 'Watching together with another unit, step by step' },
+    ],
+  },
+  {
+    name: 'To look something up',
+    of: [
+      { page: 'like-ours', part: 'Side by side', as: 'The four units side by side' },
+      { page: 'does-it-work', part: 'What the studies found' },
+      { page: 'what-it-costs', part: 'The hours in Leiden' },
+      { page: 'kept-for', part: 'How long, where, and for whom', as: 'How long each unit keeps recordings' },
+      { page: 'the-familys-say', part: 'It depends on what is recorded, and what for', as: 'When to ask a family for consent' },
+      { page: 'two-units', part: 'Seven differences that led to something', as: 'Seven differences between Leiden and Vienna' },
+    ],
+  },
+];

@@ -15,6 +15,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The story's session, 2026-12-27 (round 62): a place on the contents page for the toolbox (`content/tools.js`) and for looking something up (`find.js`).
 - The story's session, 2026-12-27 (round 58): a place in the order for `to-keep-going` and `other-uses`, and a way to show a clip and offer a file.
 - The story's session, 2026-12-27 (round 54): a place for the drawings of "What changed because of it?" on its page under the film.
 - The story's session, 2026-12-27 (round 51): let the page under the film read `MORE[slug]` from `content/more.js`, `from` as a list, and draw `dialogue`.
@@ -29,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 62 · A toolbox, as a way in
+
+- The owner: "we may need a new toolbox a well for an integral site that does everything". The material is on 21 pages now, in the story's order. That is right for whoever reads, and no help to somebody who has a session on Thursday or wants to know about GDPR.
+- Expected that a fourth list of pages would only add to it. So it isn't one: `content/tools.js` names what there is to *use*, by the moment somebody needs it (before you begin, to record, for a session, afterwards, to look something up), and each leads straight to that part of a page.
+- And looking something up, `find.js`: all pages and sheets, a few milliseconds, nothing fetched or sent anywhere. It knows what people call things (GDPR, lawyer, facilitator, survey). First version put the management's proposal on top for nearly everything and found "airway" for "AI"; now thirteen searches are a test in `wider-more`.
+- To try at the top of the preview. **Kept.** Asked the story's session to give it a place on the contents page.
 
 ### 61 · Does it still fit the platform?
 

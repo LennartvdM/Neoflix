@@ -1,0 +1,84 @@
+/**
+ * find.js — looking something up in all of the pages and the sheets: `find('consent parents')`. Node-safe, no index to build and nothing fetched:
+ * it goes through the text itself (some 10,000 words), which takes a few milliseconds. Load it with the page, not with the app (more.js is in it).
+ * It gives [{ page | sheet, part, title, says }], best first, at most one for each part: `part` is the name of a part of the page (more.js), or absent
+ * when it is in the answer itself; `says` is the piece of text it was found in, as [words, found?] pairs.
+ */
+import { MORE } from './content/more.js';
+import { PLACES, bare } from './content/places.js';
+import { SHEETS } from './content/sheets.js';
+
+/** What people type, and what it's called here. Only words that a visitor uses and the pages don't, or not everywhere. */
+const ALSO = [
+  ['film', 'video', 'recording', 'footage'], ['privacy', 'gdpr', 'confidential'], ['parent', 'family', 'families', 'mother', 'father'], ['cost', 'price', 'money', 'budget'],
+  ['gopro', 'action camera'], ['tobii', 'eye-tracking', 'glasses'], ['lawyer', 'legal', 'court'], ['error', 'mistake', 'incident', 'complication'], ['permission', 'consent'],
+  ['store', 'storage', 'server', 'kept', 'keep'], ['delete', 'erase'], ['sound', 'audio', 'microphone'], ['evidence', 'study', 'studies'], ['phone', 'smartphone', 'mobile'],
+  ['facilitator', 'moderator', 'chair'], ['safe', 'safety'], ['teach', 'teaching', 'training', 'education'], ['questionnaire', 'form', 'forms', 'survey', 'evaluation'], ['surfactant', 'mist', 'lisa'],
+];
+/** What a page is about, where its title and its text don't say so in the words somebody would type. */
+const ABOUT = {
+  'we-debrief': 'debriefing', 'being-recorded': 'nervous camera refuse', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
+  'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other specialties',
+  'like-ours': 'leiden vienna philadelphia melbourne compare', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
+  'the-staffs-say': 'consent staff permission refuse', 'the-familys-say': 'consent parents family patients permission privacy gdpr', 'kept-for': 'store storage delete keep access server usb', 'the-family-sees-it': 'parents watch copy',
+  'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first', 'to-decide': 'management manager head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
+};
+const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
+const SMALL = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'is', 'are', 'do', 'does', 'we', 'i', 'you', 'it', 'and', 'or', 'for', 'how', 'what', 'who', 'when', 'can', 'my', 'our', 'with', 'if', 'be', 'no', 'not', 'say', 'says', 'there', 'they', 'them', 'this', 'that', 'should', 'have', 'has', 'get', 'which', 'where', 'why']);
+/** Without its ending, so that “recordings” finds “recorded”; short words stay whole. */
+const stem = (w) => {
+  const s = w.replace(/(ings?|ed|es|s)$/, '');
+  return s.length >= 5 ? s : w.length > 3 ? w.replace(/s$/, '') : w;
+};
+const rowsOf = (x) => [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what)].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
+const EVERY = [
+  ...Object.entries(PLACES).flatMap(([page, x]) => [
+    { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },
+    ...(MORE[page] || []).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', rows: rowsOf(m) })),
+  ]),
+  ...Object.entries(SHEETS).map(([sheet, x]) => ({ sheet, title: x.title, name: x.title, rows: [x.use, ...x.parts.flatMap((p) => p.lines || p.fill.map((f) => f.join(': '))), x.note].filter(Boolean) })),
+].map((x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) }));
+
+/** At the beginning of a word; a very short one (“AI”, “usb”) has to be the whole word. */
+const starts = (text, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9 -]/g, '.')}${w.length < 4 ? '(?![a-z0-9])' : ''}`).test(text);
+export function find(asked, most = 12) {
+  const typed = flat(asked).split(/[^a-z0-9'-]+/).filter(Boolean);
+  const words = typed.filter((w) => !SMALL.has(w) && w.length > 1);
+  if (!words.length) return [];
+  const ways = words.map((w) => {
+    const s = stem(w);
+    return [s, ...ALSO.filter((all) => all.some((a) => a === w || stem(a) === s)).flat().map(stem).filter((a) => a !== s)];
+  });
+  const look = (missing) => EVERY.map((x) => {
+    let points = 0;
+    let without = 0;
+    const seen = x.low.map(() => 0);
+    for (const [own, ...others] of ways) {
+      const at = (text, much) => (starts(text, own) ? much : others.some((o) => starts(text, o)) ? much * 0.6 : 0);
+      let best = Math.max(at(x.called, 10), at(x.about, 9), at(x.under, 4));
+      x.low.forEach((row, i) => { const p = at(row, 3); seen[i] += p; best = Math.max(best, p); });
+      if (!best && (without += 1) > missing) return null;
+      points += best + Math.min(2, x.low.filter((row) => at(row, 1)).length * 0.4);
+    }
+    const i = seen.indexOf(Math.max(...seen));
+    return { x, points, row: x.rows[i] || '' };
+  }).filter(Boolean).sort((a, b) => b.points - a.points).slice(0, most);
+  // Every word has to be there, in one form or another; if that gives nothing, all but one.
+  const all = look(0);
+  const hits = all.length || ways.length < 2 ? all : look(1);
+  return hits.map(({ x, row }) => ({ ...(x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flat()) }));
+}
+/** A piece of `row` round the first word that was found, some 140 characters, with what was found apart. */
+function marked(row, all) {
+  const any = new RegExp(`(?<![a-z0-9])(?:${all.map((w) => w.replace(/[^a-z0-9 -]/g, '.') + (w.length < 4 ? '(?![a-z0-9])' : '')).sort((a, b) => b.length - a.length).join('|')})[a-z]*`, 'gi');
+  const first = Math.max(0, row.search(any));
+  let from = first < 60 ? 0 : row.lastIndexOf(' ', first - 40) + 1;
+  let to = row.length - from <= 150 ? row.length : row.lastIndexOf(' ', from + 140);
+  if (to <= first) { from = 0; to = row.length; }
+  const piece = `${from ? '… ' : ''}${row.slice(from, to)}${to < row.length ? ' …' : ''}`;
+  const out = [];
+  let done = 0;
+  for (const m of piece.matchAll(any)) { if (m.index > done) out.push([piece.slice(done, m.index), false]); out.push([m[0], true]); done = m.index + m[0].length; }
+  if (done < piece.length) out.push([piece.slice(done), false]);
+  return out;
+}
