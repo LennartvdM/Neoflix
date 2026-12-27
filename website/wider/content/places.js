@@ -285,6 +285,10 @@ export const LINKS = {
   'Toolbox 1.4': '/toolbox/level-1-fundamentals/1.-preproduction/1.4-unburdening-the-process',
   'Toolbox 2.1': '/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.1-pioneer-team',
   'Toolbox 5.3': '/toolbox/level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations',
+  'Toolbox 3.3': '/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.3-small',
+  'Toolbox 7.2': '/toolbox/level-2-in-action/7.-creating-footage/7.2-clear-audio',
+  'Toolbox 8.1': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.1-positioning',
+  'Toolbox 8.3': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.3-during-recording',
   'Toolbox 8.2': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.2-settings',
   'Toolbox 9': '/toolbox/level-2-in-action/9.-after-the-intervention',
 };
@@ -296,6 +300,6 @@ export const NAMES = {
   'den Boer 2018': 'Ethical dilemmas, den Boer (2018)', 'den Boer 2021': 'Reviewing with parents, den Boer (2021)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
-  'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 9': 'Toolbox: after the recording',
+  'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
   'Toolbox 10': 'Toolbox: watching it first',
 };

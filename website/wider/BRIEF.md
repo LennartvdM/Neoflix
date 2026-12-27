@@ -122,3 +122,9 @@ there under "For the owner". Things asked of the story's session under "Asked".
 > They're peers. They're academic and medical colleagues. They're Roby or Dana from the pitt. They have no time for tech startup bravado
 
 An attending and a charge nurse with two minutes. The answer first, in their terms, with the doubt in it; then stop. How: the top of `content/places.js`.
+
+## The owner, 2026-12-27 (to the story's session)
+
+> Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same story, which the other session started on but was quite meagre about, substance wise, finally it merges seamlessly into the toolbox but we may need a new toolbox a well for an integral site that does everything
+
+So: substance under each answer (`content/more.js`), one page fully at a time. The frame is the story's session's; it wires in `pages/Plain.jsx`, `Around.jsx`, `Wider.jsx` and `wider.css`, so leave those alone for now.
