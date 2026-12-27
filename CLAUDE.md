@@ -96,7 +96,7 @@ working in; they're short, and GitHub renders them when browsing too.
   begin; `film/scenes/fork.js`); from a question on to the ones not asked yet, and back to it; the control panel and the route arrive there, with
   what they control. Moving is a camera hop (out, over, in; one gesture,
   one station), staying goes deeper. From the fork a closing station hands it over and goes on to the
-  Quick-start. **The slide is a film, and the words stand in it** (the owner,
+  page "How do we start?" under the film (`/questions/how-to-begin`), and from there page by page to the contents. **The slide is a film, and the words stand in it** (the owner,
   2026-12-22; there are no cards: `travelling/captions.js` says per place
   where picture and words are): one abstract 3D cartoon (`travelling/film/`, three.js, read
   its `DIRECTION.md`) that goes on through every step, in one spot, with

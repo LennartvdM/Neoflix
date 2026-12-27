@@ -234,6 +234,14 @@ story's first file. **Expected** a gain for the start on a phone from taking onl
 story's own file weighs, and the start as a whole is some 440 kB compressed before any picture (the site's frame 169, React 52, the story 30, the film's
 engine 192). Two per cent. **Left as it is:** a second file of titles beside `places.js` would be one more thing to keep equal, for nothing one can see.
 The large parts of the start are the frame and the engine, and those are the performance session's.
+
+### 299. Where the story ends and the pages begin (2026-12-27): looked, in order
+
+The owner's sentence ends with "finally it merges seamlessly into the toolbox". **Looked** at the closing place in both windows and walked on from it by
+button, wheel and key: each opens "How do we start?" under the film; from there "Next" goes to "How do you keep it going?", "For a head of department" and
+the contents (with what there is to use); Back is the film again. Nothing to build. `CLAUDE.md` still said the closing goes on to the old Quick-start: put
+right. `travelling-pages` now walks from the wall's ninth room over the closing place into that page. (`leads.to` in `places.js` is only what a browser
+without that page would get, and what the smoke check looks up.)
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

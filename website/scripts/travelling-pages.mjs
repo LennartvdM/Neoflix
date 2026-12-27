@@ -69,6 +69,11 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   await page.goBack();
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
+  // Where the story ends it goes on as pages: the wall's ninth room, the closing place, and its one button opens "How do we start?" under the film.
+  await page.goto(`${base}/travelling/?at=questions`);
+  await page.getByText('How do we start?').first().click({ timeout: 60000 }).catch(() => fault('the wall', 'no ninth room'));
+  await page.click('.trv-wayin__on.first:not(.later)', { timeout: 70000 }).catch(() => fault('the closing place', 'no way on'));
+  if (!(await page.waitForFunction(() => document.querySelector('.trv-pg h1')?.textContent === 'How do we start?', null, { timeout: 8000 }).catch(() => null))) fault('the closing place', 'its way on does not open "How do we start?"');
   // A picture on the contents leads to that place of the film, and one is there: the words do not wait for a journey (a step on foot takes over
   // twenty seconds on this machine, a landing about six).
   await page.goto(`${base}/questions/`);
