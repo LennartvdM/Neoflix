@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 69 · What is a MIST?
+
+Went through all pages for abbreviations, for the reader from another department ("Outside neonatology" invites them). Four weren't explained: MIST, LISA, PICC and NICU. **Kept:** each
+is said in words where it first matters. VR and MUV stand only in passages, which aren't touched; the line under them explains them.
+
 ### 68 · Ten thousand what?
 
 Read four pages as somebody who has to make a budget. The glasses cost "10,000 to 20,000", without a currency: the toolbox (6) has none either, and I had copied the gap.

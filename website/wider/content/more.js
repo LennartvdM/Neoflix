@@ -555,10 +555,10 @@ So the form changed along the way. They added a closing round, in which the chai
       rows: [
         ['Checking the position of the tube', 'A CO₂ detector, always', 'A CO₂ detector only when in doubt', 'Vienna uses it more often.'],
         ['Face masks', 'One brand', 'Another', 'One of the two took over the other’s. The paper isn’t consistent about which.'],
-        ['Comfort during MIST or LISA', 'Sucrose and facilitated tucking, and propofol fairly soon', 'Sucrose and facilitated tucking, and a sedative only if needed', 'Leiden has trained its staff in comfort measures, since January 2024.'],
+        ['Comfort while surfactant is given through a thin catheter (MIST or LISA)', 'Sucrose and facilitated tucking, and propofol fairly soon', 'Sucrose and facilitated tucking, and a sedative only if needed', 'Leiden has trained its staff in comfort measures, since January 2024.'],
         ['The cord clamp in the sterile field', 'The cord is pulled through a drape, with the clamp on it', 'Several small drapes round the cord', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.'],
         ['Where the tip of an umbilical line is', 'Ultrasound, and an X-ray if that isn’t clear', 'Mostly X-ray', 'Vienna trains junior staff in ultrasound, and has made a guideline.'],
-        ['Where the tip of a PICC is', 'Ultrasound or X-ray', 'X-ray', 'Both use ultrasound more often.'],
+        ['Where the tip of a long line put in through the arm or leg is (a PICC)', 'Ultrasound or X-ray', 'X-ray', 'Both use ultrasound more often.'],
         ['Set-up for cord clamping in theatre', 'The baby on its back, the trolley parallel to the mother', 'The baby on its side, the trolley between the mother’s legs', 'Leiden is including Vienna’s set-up in its own plans.'],
       ],
       note: 'What the two units reported, not a recommendation. Whether it lasted wasn’t looked at.',
