@@ -33,7 +33,8 @@ first, or it is done twice. No check should depend on what the words are or how 
   they are no longer headlines. In the film they stand as they were: say so if you want those plainer too.
 - **The old toolbox (288):** `website/wider/OLD-TOOLBOX.md` lists what is still only there and needs you: the PowerPoint that compares care to Formula 1 (offer it
   or not?), "Join the Neoflix network" (what does joining mean, who answers?), the sample protocol's legal lines (Dutch rules; somebody from legal), the guideline
-  as one large figure (to be drawn again).
+  as one large figure (to be drawn again; since 2026-12-27 its content stands in plain words as the sheet "The whole of it on one page", under "How do we
+  start?": is that enough, or do you still want the figure itself?).
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
