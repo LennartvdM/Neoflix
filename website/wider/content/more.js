@@ -160,7 +160,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { who: 'Colleague', text: 'Right, do you have any questions for your colleagues about the footage?' },
         { who: 'Ruben', text: 'Yeah, I’m curious how they handle this, if they’ve ever had the same issue, and how they fixed it.' },
       ],
-      note: 'Without the voice-over in between.',
+      note: 'From the film about a session in Leiden: Ruben did the procedure, on an evening shift. Without the voice-over in between.',
       from: ['film'],
     },
     {
@@ -182,7 +182,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['What went well?', 'Something to begin the session with.'],
         ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
         ['What was going on that we can’t see?', 'How busy it was, the time of day, what had happened just before. The group won’t know unless somebody says so.'],
-        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. Ruben’s was about the catheter, and it led to a tip that others could use.'],
+        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
       ],
       note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
       from: ['Toolbox 10', 'Paper 1', 'Paper 2', 'film'],
@@ -405,7 +405,7 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'passage',
       text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
-      who: 'Ruben, at the end of the session about his own recording', from: ['film'],
+      who: 'Ruben, in the film, at the end of the session about his own recording', from: ['film'],
     },
     {
       kind: 'steps', name: 'How a point is followed up',
@@ -653,7 +653,7 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'passage',
       text: 'Yeah, that was nice. It helped me feel like I had time to finish the procedure, rather than having to stop halfway through.',
-      who: 'Ruben in the session, after a colleague has said how professional the nurse was', from: ['film'],
+      who: 'Ruben, whose recording is discussed in the film, after a colleague has said how professional the nurse was', from: ['film'],
     },
   ],
   'we-debrief': [
