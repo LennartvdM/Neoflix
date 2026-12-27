@@ -13,7 +13,8 @@ addresses, and each has a line that leads on (`content/from-toolbox.js`).
 | "Join the Neoflix network" (18.1) | Can two units watch together? | The owner: what does joining mean, and who answers? The page never says |
 | "Share your experience" (4.1) | Nowhere | It promises a forum that doesn't exist, and has a note to the makers in it |
 | The sample protocol (2.3), in full | The proposal under "How do we start?" is a shorter version | Its legal lines follow Dutch rules. Somebody from legal should read them before they go into a new version |
-| The guideline as one large figure (2.3) | How do we start? | To be drawn again; it is the whole toolbox on one sheet |
+
+The guideline as one large figure (2.3) is a sheet now, in words: “The whole of it on one page”, under How do we start?
 
 ## What was left behind on purpose
 

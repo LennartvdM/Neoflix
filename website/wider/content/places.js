@@ -254,7 +254,7 @@ Before that, the rest of the team will want to know what it’s for, who gets to
 You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
     open: 'Why it doesn’t catch on in some places, and what to do if you’re the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
-    sheets: ['proposal'],
+    sheets: ['overview', 'proposal'],
   },
   'to-keep-going': {
     title: 'How do you keep it going?',

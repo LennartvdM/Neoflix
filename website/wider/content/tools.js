@@ -7,6 +7,7 @@ export const TOOLS = [
   {
     name: 'Before you begin',
     of: [
+      { sheet: 'overview' },
       { sheet: 'proposal' },
       { page: 'to-decide', part: 'What there is to decide' },
       { page: 'how-to-begin', part: 'Who you need' },

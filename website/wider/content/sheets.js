@@ -5,6 +5,37 @@
  * `lines` are things to do or ask; `fill` are gaps the hospital fills in itself, with what to think of.
  */
 export const SHEETS = {
+  overview: {
+    title: 'The whole of it on one page',
+    use: 'What happens and in which order, from telling the team to seeing whether something changed. To hang up, or to bring to a first meeting.',
+    parts: [
+      { name: '1. Before you record', lines: [
+        'Tell the team what it’s for, how consent is asked, where recordings are kept and when they’re deleted.',
+        'Choose a procedure, and equipment that is easy to use. Whether to record is up to the people doing it.',
+        'Ask the staff who will be in it. Agree beforehand on how families are told or asked.',
+      ] },
+      { name: '2. When something has been recorded', lines: [
+        'Take the recording off the equipment and put it on a protected server.',
+        'Find out who is in it, and check that all of them had agreed to be recorded. If not, it isn’t used.',
+        'Watch it with them.',
+        'Ask each of them whether it can be shown in a session. If one says no, it isn’t.',
+        'The chair prepares the session together with them.',
+      ] },
+      { name: '3. The session', lines: [
+        'Make it part of the ordinary work, at a time when both doctors and nurses can come. The people in the recording are invited too.',
+        'The chair says what it’s about, and keeps it safe to speak. Everybody keeps to the rules for feedback.',
+      ] },
+      { name: '4. What comes out of it', lines: [
+        'If a protocol or equipment has to change, it goes to the doctors’ staff meeting and to the management of the nursing team. They decide together, and everybody hears about it.',
+        'A useful tip goes to everybody, by email, newsletter or poster.',
+        'Something to do more often goes into training or teaching material.',
+        'A question nobody can answer goes to a researcher or an expert, and what they find comes back to the unit.',
+        'Look at the next recordings to see whether it changed. If it didn’t, go round again.',
+      ] },
+    ],
+    note: 'After the guideline that Leiden made for its own unit and published in 2024, in our words. What it says about families is ours: the guideline’s own overview doesn’t mention them.',
+    from: ['level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks'],
+  },
   'first-look': {
     title: 'Questions for a first look',
     use: 'For the chair, with the people in the recording. Watch it once without stopping first. You won’t need all of these.',

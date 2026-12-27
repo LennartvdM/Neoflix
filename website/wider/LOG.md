@@ -31,6 +31,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 67 · The whole of it on one page
+
+Expected: the guideline's large figure (toolbox 2.3) would have to be drawn again. Looked at it: it is a route with some fifteen steps, and its lines and arrows carry little
+that an order doesn't. **Kept** as a seventh sheet, `overview`, in plain words: before you record, when something has been recorded, the session, what comes out of it. It is
+under How do we start? and first in "What there is to use"; looking up *flowchart*, *guideline* or *summary* leads to it. One A4, with room left.
+
+- The figure says nothing about families. The sheet does, in half a sentence, and says that this is ours.
+- First version sent nursing points to "the meeting of the nurses"; the figure says team management. Corrected.
+
 ### 66 · Asked as a visitor asks
 
 Expected: the search field answers most of what a colleague would type. Tried forty questions in their words. Single terms did well; whole sentences did not
