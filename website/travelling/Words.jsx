@@ -239,7 +239,7 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
-        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, ...(gone ? stood[n] : null) }}>{part}</p>
+        <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, maxWidth: Number.isFinite(at.room) ? Math.round(at.room) : undefined, ...(gone ? stood[n] : null) }}>{part}</p>
       )) : null}
       {opens && said.forks ? opens.map((_, n) => (
         <button

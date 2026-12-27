@@ -63,6 +63,13 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 280 · All 32 answers side by side (2026-12-27)
+
+In the preview's window, after the larger letters. Two faults. Over Leiden's three ticks it said "Before recording.After it.Before a session.", one sentence: they do not overlap, so no check says so. A label
+is now never wider than nine tenths of the way to its neighbour (`roomBetween` in captions.js) and goes on two lines. And in Leiden's "What changed" the heading took three lines for want of a pixel, which put the
+line under it on the tap: a little wider, two lines.
+**Learned:** the checks find what touches; what reads wrong because it nearly touches takes somebody looking.
+
 ### 279 · Two moments with the picture behind the words (2026-12-27)
 
 Both left over from 278, caught frame by frame at a quarter of the speed. **Back from "On film":** the words went along with their room while the recording came to the front past them. They go at once now (`swift`),

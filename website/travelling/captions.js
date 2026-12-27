@@ -85,7 +85,7 @@ const ANSWERS = {
   shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
   // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
-    { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.3, 'top'], foot: [0.63, 0.162, 0.33], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
+    { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.32, 'top'], foot: [0.63, 0.162, 0.33], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
     { ...OVER, foot: [0.05, 0.785, 0.3] }, // (three things: what it rests on would come before the screens)
     { ...LEFT, ...after(-0.05), film: [0.66, 0.51, 0.75] },
     RIGHT,
@@ -138,6 +138,9 @@ function lying(scene, story, unit) {
   return { film: { x: Math.round(x), y: Math.round((top + foot) / 2), tall }, words, turn: null, foot: null, on: null, opens: STORY[scene]?.opens, at: STORY[scene]?.at || [-0.6, 0.5] };
 }
 
+/** How far what is said at things side by side is apart: no label is wider than that, or three of them read as one line. */
+const roomBetween = (on) => 0.92 * Math.min(...on.flatMap(([x, y], n) => on.slice(n + 1).filter((o) => Math.abs(o[1] - y) < 0.5).map((o) => Math.abs(o[0] - x))));
+
 export function arrange(scene, unit = 0) {
   const story = !!STORY[scene];
   if (STAGE.upright) return upright(scene, story, unit);
@@ -156,6 +159,7 @@ export function arrange(scene, unit = 0) {
     within: share > 0.9, // the picture is all round the words
     at: a.at || [-0.6, 0.5],
     on: a.on || null,
+    room: a.on && !a.names ? roomBetween(a.on) * (tall / 5.6) : null,
     stalk: a.stalk,
     names: a.names,
     opens: a.opens,
