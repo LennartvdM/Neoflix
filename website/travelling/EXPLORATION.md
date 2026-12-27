@@ -63,6 +63,12 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 274 · The film taken away, and the phone turned (2026-12-27)
+
+A phone may take the graphics away while one is in another app, and it gets turned. Both tried on the way and at rest: the words stay, the film is back by itself, and lying down or
+upright again everything finds its place, also when turned in the middle of a journey. One flaw: at the wall the tiles of 271 went when the film was *made*, up to a second before it could be
+*seen*. Now they stay until then (`flight.open`), at a first visit too. **Learnt:** look a moment before as well: the "vanished" words of one picture had simply not come yet.
+
 ### 273 · Back goes out the way you came in (2026-12-27)
 
 All 23 places looked at at a phone's own density: sharp. Then the one button nobody had tried: Back, on Android a swipe from the edge. It left the site from

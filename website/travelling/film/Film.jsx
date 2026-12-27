@@ -174,6 +174,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   flightRef.current.opens = (name) => stageRef.current?.opens(name) ?? null;
   flightRef.current.picks = (name, n) => !still && stageRef.current?.picks(name, n);
   flightRef.current.holds = (name) => !still && !!stageRef.current?.holds(name);
+  flightRef.current.open = open && shown; // whether there is a film to be seen at all
   flightRef.current.where = (...point) => {
     const p = stageRef.current?.where(...point);
     return p && Number.isFinite(p.x + p.y) ? p : null; // (before its first picture the camera stands nowhere yet)
